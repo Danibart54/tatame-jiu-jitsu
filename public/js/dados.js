@@ -143,14 +143,30 @@ export const principal = (t) => t.principios.find((p) => p.principal)?.id;
 
 const normalizar = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
-/** Busca por nome (ignora acentos). Também casa o nome do bloco e da posição de partida. */
-export function buscar(termo, limite = 30) {
-  const q = normalizar(termo.trim());
+/** Extrai o ID de 11 caracteres de um link do YouTube (watch, youtu.be, shorts, embed) ou do próprio ID. */
+export function extrairId(texto) {
+  const s = (texto || '').trim();
+  if (/^[\w-]{11}$/.test(s)) return s;
+  const m = s.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/);
+  return m ? m[1] : null;
+}
+
+/* A interface fornece os vídeos pessoais do aluno. A busca de catálogo funciona sem estado. */
+export function buscar(termo, limite = 30, videosCustom = {}) {
+  const texto = termo.trim();
+  const codigo = extrairId(texto);
+  if (codigo) {
+    const relacionadas = base.tecnicas.filter(t =>
+      videosCustom[t.id] === codigo || t.videos?.some(v => v.youtube_id === codigo));
+    if (codigo !== texto || relacionadas.length) return relacionadas.slice(0, limite);
+  }
+  const q = normalizar(texto);
   if (!q) return base.tecnicas.slice(0, limite);
   const partes = q.split(/\s+/);
   const pontuar = (t) => {
+    if (t.id.toLowerCase() === q) return 100;
     const nome = normalizar(t.nome);
-    const extra = normalizar(`${nomeBloco(t.bloco)} ${t.posicao_partida}`);
+    const extra = normalizar(`${t.id} ${nomeBloco(t.bloco)} ${t.posicao_partida} ${t.posicao_chegada}`);
     if (!partes.every((p) => nome.includes(p) || extra.includes(p))) return -1;
     return (nome.startsWith(q) ? 3 : 0) + (nome.includes(q) ? 2 : 0) + partes.filter((p) => nome.includes(p)).length;
   };

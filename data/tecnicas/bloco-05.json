@@ -1,0 +1,1290 @@
+[
+  {
+    "id": "G01",
+    "nome": "Estrangulamento de gola cruzada",
+    "bloco": 5,
+    "nivel": 1,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular com as duas mãos cruzadas na gola",
+    "prerequisito": "Primeira mão bem funda na gola",
+    "passos": [
+      "Primeira mão funda na gola",
+      "Puxar o adversário com as pernas",
+      "Segunda mão na gola oposta",
+      "Abrir os cotovelos"
+    ],
+    "pontos_atencao": [
+      "Profundidade da primeira pegada",
+      "Puxar com as pernas",
+      "Cotovelos para fora"
+    ],
+    "erro_comum": "Primeira pegada rasa",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Levanta a postura",
+    "continuacao": "G02",
+    "conexoes": [
+      "G02",
+      "G15"
+    ],
+    "videos": [
+      {
+        "youtube_id": "iijeaSXKuxY",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "r6QLRJ-A3r8",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+  },
+  {
+    "id": "G02",
+    "nome": "Armlock da guarda fechada",
+    "bloco": 5,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Hiperestender o cotovelo do adversário a partir da guarda",
+    "prerequisito": "Controlar o braço e girar o quadril",
+    "passos": [
+      "Controlar o braço no peito",
+      "Pé no quadril para girar",
+      "Passar a perna pela frente do rosto",
+      "Quadril alto e polegar para cima"
+    ],
+    "pontos_atencao": [
+      "Pé no quadril para girar",
+      "Joelho apertando a cabeça",
+      "Polegar para cima"
+    ],
+    "erro_comum": "Não girar e atacar reto",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Empilha e esconde o cotovelo",
+    "continuacao": "G05",
+    "conexoes": [
+      "G05",
+      "G03",
+      "G23"
+    ],
+    "videos": [
+      {
+        "youtube_id": "6qL2cSLaHOg",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "2AsYY7HaAOg",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+  },
+  {
+    "id": "G03",
+    "nome": "Armlock invertido",
+    "bloco": 5,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Finalizar o braço com pressão de antebraço",
+    "prerequisito": "Braço preso no peito com o cotovelo para fora",
+    "passos": [
+      "Prender o braço no peito",
+      "Cotovelo dele para fora",
+      "Antebraço acima do cotovelo",
+      "Pressionar"
+    ],
+    "pontos_atencao": [
+      "Cotovelo para fora",
+      "Pressão acima do cotovelo",
+      "Controle total"
+    ],
+    "erro_comum": "Pressionar no cotovelo",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Puxa o braço",
+    "continuacao": "G02",
+    "conexoes": [
+      "G02",
+      "S15"
+    ],
+    "videos": [
+      {
+        "youtube_id": "l3aJVfJ3KR8",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+  },
+  {
+    "id": "G04",
+    "nome": "Kimura da guarda",
+    "bloco": 5,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Torcer o ombro com a pegada em figura 4",
+    "prerequisito": "Sentar e passar o braço por cima do ombro dele",
+    "passos": [
+      "Sentar",
+      "Pegar o punho",
+      "Pegada em figura 4",
+      "Abrir a guarda e girar o quadril"
+    ],
+    "pontos_atencao": [
+      "Figura 4 firme",
+      "Girar o quadril",
+      "Mão dele para trás"
+    ],
+    "erro_comum": "Não sentar e tentar puxar",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Agarra a própria faixa",
+    "continuacao": "R13",
+    "conexoes": [
+      "R13",
+      "R03"
+    ],
+    "videos": [
+      {
+        "youtube_id": "k26bhbE2ScQ",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "EUCcQg9CVMQ",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+  },
+  {
+    "id": "G05",
+    "nome": "Triângulo",
+    "bloco": 5,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular com as pernas prendendo braço e pescoço",
+    "prerequisito": "Um braço dentro e um fora",
+    "passos": [
+      "Um braço dentro, outro fora",
+      "Ajustar o ângulo",
+      "Fechar as pernas atrás do joelho",
+      "Puxar a cabeça e subir o quadril"
+    ],
+    "pontos_atencao": [
+      "Ângulo antes de fechar",
+      "Travar atrás do joelho",
+      "Puxar a cabeça"
+    ],
+    "erro_comum": "Fechar sem ângulo",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Levanta a postura",
+    "continuacao": "G06",
+    "conexoes": [
+      "G06",
+      "G21",
+      "S17"
+    ],
+    "videos": [
+      {
+        "youtube_id": "NSqMHNQkzEc",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "KISGv_r_OzI",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+  },
+  {
+    "id": "G06",
+    "nome": "Omoplata",
+    "bloco": 5,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Torcer o ombro com as pernas",
+    "prerequisito": "Girar o quadril para o lado",
+    "passos": [
+      "Girar o quadril",
+      "Perna por cima do ombro",
+      "Controlar a cintura",
+      "Sentar e inclinar"
+    ],
+    "pontos_atencao": [
+      "Controlar a cintura",
+      "Sentar",
+      "Inclinar para frente"
+    ],
+    "erro_comum": "Não controlar a cintura e ele rola",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Rola para frente",
+    "continuacao": "R15",
+    "conexoes": [
+      "R15",
+      "G05",
+      "G14"
+    ],
+    "videos": [
+      {
+        "youtube_id": "zvGv7gYjBFU",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "HAZyWEEfQxE",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+  },
+  {
+    "id": "G07",
+    "nome": "Guilhotina da guarda",
+    "bloco": 5,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular com o antebraço sob o queixo",
+    "prerequisito": "Antebraço por baixo do queixo",
+    "passos": [
+      "Antebraço sob o queixo",
+      "Mão travada",
+      "Quadril para trás",
+      "Esticar o adversário com a guarda"
+    ],
+    "pontos_atencao": [
+      "Antebraço fundo",
+      "Quadril para trás",
+      "Esticar o adversário"
+    ],
+    "erro_comum": "Puxar para cima sem esticar",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Passa para o lado",
+    "continuacao": "G22",
+    "conexoes": [
+      "G22",
+      "R03",
+      "D09"
+    ],
+    "videos": [
+      {
+        "youtube_id": "JZ5FzQTCEm0",
+        "idioma": "es",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+  },
+  {
+    "id": "G08",
+    "nome": "Estrangulamento de gola paralela",
+    "bloco": 5,
+    "nivel": 1,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular com as duas mãos na gola em paralelo",
+    "prerequisito": "Duas pegadas fundas",
+    "passos": [
+      "Duas pegadas fundas",
+      "Palmas na mesma direção",
+      "Puxar com as pernas",
+      "Abrir os cotovelos"
+    ],
+    "pontos_atencao": [
+      "Pegadas fundas",
+      "Puxar com as pernas",
+      "Cotovelos abertos"
+    ],
+    "erro_comum": "Pegadas rasas",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Levanta a postura",
+    "continuacao": "G01",
+    "conexoes": [
+      "G01",
+      "G19"
+    ],
+    "videos": [
+      {
+        "youtube_id": "mK1sufmo2l8",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+  },
+  {
+    "id": "G09",
+    "nome": "Mão de vaca / americana da guarda",
+    "bloco": 5,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Torcer o punho preso no peito",
+    "prerequisito": "Prender o punho no peito",
+    "passos": [
+      "Prender o punho dele no peito com as duas mãos",
+      "Fugir o quadril para criar ângulo",
+      "Torcer o punho girando o quadril",
+      "Finalizar devagar"
+    ],
+    "pontos_atencao": [
+      "Punho preso contra o peito",
+      "Torcer com o quadril, não só com os braços",
+      "Ângulo antes de torcer"
+    ],
+    "erro_comum": "Torcer só com os braços",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Puxa o braço",
+    "continuacao": "G04",
+    "conexoes": [
+      "G04",
+      "G03"
+    ],
+    "videos": [
+      {
+        "youtube_id": "OUAsRYtU05c",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+  },
+  {
+    "id": "G10",
+    "nome": "Ezequiel da guarda",
+    "bloco": 5,
+    "nivel": 2,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular usando a própria manga",
+    "prerequisito": "Mão dentro da própria manga",
+    "passos": [
+      "Mão dentro da manga",
+      "Braço oposto pela frente do pescoço",
+      "Fechar os cotovelos",
+      "Apertar"
+    ],
+    "pontos_atencao": [
+      "Mão bem dentro da própria manga",
+      "Cotovelos fechando como uma tesoura",
+      "Puxar o adversário para baixo com as pernas"
+    ],
+    "erro_comum": "Pegada solta",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Afasta a cabeça",
+    "continuacao": "G01",
+    "conexoes": [
+      "G01",
+      "L09"
+    ],
+    "videos": [
+      {
+        "youtube_id": "EvjjJwE0joY",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "ehP4OU4uH0w",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+  },
+  {
+    "id": "G11",
+    "nome": "Chave de pé reta",
+    "bloco": 5,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Finalizar o tornozelo com o antebraço",
+    "prerequisito": "Pé do adversário preso na axila",
+    "passos": [
+      "Pé na axila",
+      "Antebraço no tendão",
+      "Não cruzar as pernas por dentro",
+      "Arquear"
+    ],
+    "pontos_atencao": [
+      "Antebraço no tendão",
+      "Respeitar a regra da faixa",
+      "Arquear devagar"
+    ],
+    "erro_comum": "Cruzar as pernas por dentro",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Puxa o pé",
+    "continuacao": "R06",
+    "conexoes": [
+      "R06",
+      "R22"
+    ],
+    "videos": [
+      {
+        "youtube_id": "gXcJItaU-rA",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "cQF7a2oWhgA",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+  },
+  {
+    "id": "G12",
+    "nome": "Estrangulamento com overhook",
+    "bloco": 5,
+    "nivel": 2,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular prendendo o braço por cima",
+    "prerequisito": "Overhook firme",
+    "passos": [
+      "Prender o braço dele por cima (overhook)",
+      "Com essa mão, pegar a gola oposta",
+      "Outra mão empurra a cabeça para o lado",
+      "Apertar puxando a gola"
+    ],
+    "pontos_atencao": [
+      "Overhook firme",
+      "Pegada na gola",
+      "Empurrar a cabeça"
+    ],
+    "erro_comum": "Overhook solto",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Puxa o braço",
+    "continuacao": "G05",
+    "conexoes": [
+      "G05",
+      "G01"
+    ],
+    "videos": [
+      {
+        "youtube_id": "JZ5FzQTCEm0",
+        "idioma": "es",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+  },
+  {
+    "id": "G13",
+    "nome": "Armlock da guarda aberta (gola e manga)",
+    "bloco": 5,
+    "nivel": 2,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Finalizar o braço a partir da guarda gola e manga",
+    "prerequisito": "Pé no bíceps e controle da manga",
+    "passos": [
+      "Pé no bíceps",
+      "Controlar a manga",
+      "Girar o quadril",
+      "Passar a perna pela frente do rosto"
+    ],
+    "pontos_atencao": [
+      "Pé no bíceps",
+      "Manga controlada",
+      "Girar rápido"
+    ],
+    "erro_comum": "Perder a manga",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Puxa o braço",
+    "continuacao": "G14",
+    "conexoes": [
+      "G14",
+      "R19"
+    ],
+    "videos": [
+      {
+        "youtube_id": "ZyhWzt4Yvls",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+  },
+  {
+    "id": "G14",
+    "nome": "Omoplata da guarda gola e manga",
+    "bloco": 5,
+    "nivel": 2,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Entrar na omoplata a partir da guarda aberta",
+    "prerequisito": "Pé no bíceps empurrando o braço para dentro",
+    "passos": [
+      "Pé no bíceps",
+      "Girar o quadril",
+      "Perna por cima do ombro",
+      "Controlar a cintura"
+    ],
+    "pontos_atencao": [
+      "Empurrar o braço para dentro",
+      "Girar",
+      "Controlar a cintura"
+    ],
+    "erro_comum": "Não girar o quadril",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Rola para frente",
+    "continuacao": "R15",
+    "conexoes": [
+      "G06",
+      "G13"
+    ],
+    "videos": [
+      {
+        "youtube_id": "Ya7R0HReS-Y",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+  },
+  {
+    "id": "G15",
+    "nome": "Quebra de postura",
+    "bloco": 5,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por baixo",
+    "posicao_chegada": "Guarda fechada – por baixo",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Puxar o adversário para baixo e impedir que ele se levante",
+    "prerequisito": "Guarda fechada apertada",
+    "passos": [
+      "Fechar a guarda",
+      "Puxar com as pernas",
+      "Mãos na nuca",
+      "Manter o controle"
+    ],
+    "pontos_atencao": [
+      "Puxar com as pernas",
+      "Mãos na nuca",
+      "Cabeça dele baixa"
+    ],
+    "erro_comum": "Puxar só com os braços",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "postura",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Levanta a postura",
+    "continuacao": "G01",
+    "conexoes": [
+      "G01",
+      "G16",
+      "P01"
+    ],
+    "videos": [
+      {
+        "youtube_id": "hphK6O05pQY",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      },
+      {
+        "youtube_id": "o19rqcjGgeY",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+  },
+  {
+    "id": "G16",
+    "nome": "Controle de manga cruzada",
+    "bloco": 5,
+    "nivel": 2,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por baixo",
+    "posicao_chegada": "Guarda fechada – por baixo",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Controlar um braço do adversário para preparar ataques",
+    "prerequisito": "Pegada cruzada na manga",
+    "passos": [
+      "Pegar a manga do braço oposto",
+      "Puxar o braço para o centro do corpo",
+      "Fugir o quadril e criar ângulo",
+      "Escolher o ataque (kimura, costas, armlock)"
+    ],
+    "pontos_atencao": [
+      "Braço dele no centro do seu corpo",
+      "Pegada firme no punho",
+      "Ângulo antes de atacar"
+    ],
+    "erro_comum": "Pegada solta que ele desfaz fácil",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Puxa o braço de volta",
+    "continuacao": "G04",
+    "conexoes": [
+      "G04",
+      "G15",
+      "C02"
+    ],
+    "videos": [
+      {
+        "youtube_id": "hphK6O05pQY",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+  },
+  {
+    "id": "G17",
+    "nome": "Triângulo da guarda borboleta",
+    "bloco": 5,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda borboleta – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Encaixar o triângulo a partir da borboleta",
+    "prerequisito": "Um braço do adversário dentro e outro fora",
+    "passos": [
+      "Ganchos de borboleta e pegadas",
+      "Empurrar um braço dele para dentro",
+      "Subir a perna por cima do ombro",
+      "Fechar o triângulo e ajustar o ângulo"
+    ],
+    "pontos_atencao": [
+      "Um braço dentro, outro fora",
+      "Subir a perna rápido",
+      "Ângulo antes de apertar"
+    ],
+    "erro_comum": "Fechar o triângulo sem ângulo",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Puxa o braço para fora",
+    "continuacao": "R20",
+    "conexoes": [
+      "R20",
+      "G05"
+    ],
+    "videos": [
+      {
+        "youtube_id": "XZZKqcx_9Ng",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+  },
+  {
+    "id": "G18",
+    "nome": "Armlock com giro completo",
+    "bloco": 5,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Finalizar o braço quando o adversário empilha",
+    "prerequisito": "Perceber o adversário empilhando",
+    "passos": [
+      "Atacar o armlock",
+      "Ele empilha para defender",
+      "Girar o corpo por baixo dele",
+      "Passar a perna e finalizar"
+    ],
+    "pontos_atencao": [
+      "Usar o peso dele a seu favor",
+      "Girar sem soltar o braço",
+      "Quadril alto ao finalizar"
+    ],
+    "erro_comum": "Insistir reto contra o empilhamento",
+    "principios": [
+      {
+        "id": "timing",
+        "principal": true
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Puxa o braço",
+    "continuacao": "G05",
+    "conexoes": [
+      "G02",
+      "G05"
+    ],
+    "videos": [
+      {
+        "youtube_id": "X5DsW1N-S28",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+  },
+  {
+    "id": "G19",
+    "nome": "Estrangulamento de lapela",
+    "bloco": 5,
+    "nivel": 2,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Usar a lapela como corda em volta do pescoço",
+    "prerequisito": "Lapela solta e puxada para fora",
+    "passos": [
+      "Soltar a lapela do adversário",
+      "Passar a lapela por trás do pescoço",
+      "Pegar com a outra mão",
+      "Puxar para baixo e apertar"
+    ],
+    "pontos_atencao": [
+      "Lapela bem esticada",
+      "Puxar para baixo, não para o lado",
+      "Pescoço controlado"
+    ],
+    "erro_comum": "Lapela frouxa que não aperta",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Afasta a cabeça",
+    "continuacao": "G08",
+    "conexoes": [
+      "G08",
+      "G01"
+    ],
+    "videos": [
+      {
+        "youtube_id": "mK1sufmo2l8",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+  },
+  {
+    "id": "G20",
+    "nome": "Chave de bíceps do triângulo",
+    "bloco": 5,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Finalizar o bíceps quando o triângulo não aperta",
+    "prerequisito": "Triângulo encaixado com o braço preso",
+    "passos": [
+      "Montar o triângulo",
+      "Esticar o braço preso sobre a coxa",
+      "Pressionar o bíceps com a canela",
+      "Finalizar devagar"
+    ],
+    "pontos_atencao": [
+      "Pressão no bíceps, não no cotovelo",
+      "Controle do braço",
+      "Finalizar devagar"
+    ],
+    "erro_comum": "Pressionar no lugar errado",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Defende o triângulo",
+    "continuacao": "G21",
+    "conexoes": [
+      "G05",
+      "G21"
+    ],
+    "videos": [
+      {
+        "youtube_id": "NSqMHNQkzEc",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+  },
+  {
+    "id": "G21",
+    "nome": "Armlock do triângulo",
+    "bloco": 5,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Finalizar o braço quando o triângulo é defendido",
+    "prerequisito": "Triângulo encaixado",
+    "passos": [
+      "Montar o triângulo",
+      "Segurar o braço preso",
+      "Girar o quadril",
+      "Finalizar no armlock"
+    ],
+    "pontos_atencao": [
+      "Braço preso no peito",
+      "Girar o quadril",
+      "Quadril alto"
+    ],
+    "erro_comum": "Soltar o braço na transição",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Puxa o braço",
+    "continuacao": "G05",
+    "conexoes": [
+      "G05",
+      "G20"
+    ],
+    "videos": [
+      {
+        "youtube_id": "HAZyWEEfQxE",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+  },
+  {
+    "id": "G22",
+    "nome": "Kimura a partir da guilhotina defendida",
+    "bloco": 5,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Usar a defesa da guilhotina para entrar na kimura",
+    "prerequisito": "Guilhotina defendida com o braço dele exposto",
+    "passos": [
+      "Atacar a guilhotina",
+      "Ele defende puxando o braço",
+      "Pegar o punho dele e fazer a figura 4",
+      "Girar o quadril e finalizar"
+    ],
+    "pontos_atencao": [
+      "A defesa dele deixa o braço livre",
+      "Figura 4 firme",
+      "Girar o quadril"
+    ],
+    "erro_comum": "Insistir na guilhotina sem pressão",
+    "principios": [
+      {
+        "id": "timing",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Puxa o braço",
+    "continuacao": "G04",
+    "conexoes": [
+      "G07",
+      "G04"
+    ],
+    "videos": [
+      {
+        "youtube_id": "JZ5FzQTCEm0",
+        "idioma": "es",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+  },
+  {
+    "id": "G23",
+    "nome": "Sequência armlock → triângulo → omoplata",
+    "bloco": 5,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Encadear os ataques conforme a defesa do adversário",
+    "prerequisito": "Saber ler a defesa do adversário",
+    "passos": [
+      "Atacar o armlock",
+      "Ele defende empilhando: trocar para o triângulo",
+      "Ele defende postura: girar para a omoplata",
+      "Finalizar ou raspar"
+    ],
+    "pontos_atencao": [
+      "Ler a defesa antes de trocar",
+      "Transições rápidas",
+      "Manter o controle do braço"
+    ],
+    "erro_comum": "Parar entre os ataques",
+    "principios": [
+      {
+        "id": "timing",
+        "principal": true
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Defende cada ataque",
+    "continuacao": "G06",
+    "conexoes": [
+      "G02",
+      "G05",
+      "G06"
+    ],
+    "videos": [
+      {
+        "youtube_id": "o19rqcjGgeY",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "HAZyWEEfQxE",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+  },
+  {
+    "id": "G24",
+    "nome": "Armlock da guarda aranha",
+    "bloco": 5,
+    "nivel": 2,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Finalizar o braço a partir da guarda aranha",
+    "prerequisito": "Pés nos bíceps e mangas controladas",
+    "passos": [
+      "Pés nos bíceps",
+      "Puxar uma manga",
+      "Girar o quadril",
+      "Passar a perna pela frente do rosto e finalizar"
+    ],
+    "pontos_atencao": [
+      "Mangas controladas",
+      "Girar rápido",
+      "Quadril alto"
+    ],
+    "erro_comum": "Perder as mangas",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Puxa o braço",
+    "continuacao": "G13",
+    "conexoes": [
+      "R18",
+      "G13"
+    ],
+    "videos": [
+      {
+        "youtube_id": "ZyhWzt4Yvls",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+  },
+  {
+    "id": "G25",
+    "nome": "Triângulo da guarda gola e manga",
+    "bloco": 5,
+    "nivel": 2,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Encaixar o triângulo a partir da guarda aberta",
+    "prerequisito": "Pé no bíceps e manga controlada",
+    "passos": [
+      "Pé no bíceps",
+      "Puxar a manga",
+      "Subir a outra perna por cima do ombro",
+      "Fechar o triângulo"
+    ],
+    "pontos_atencao": [
+      "Manga controlada",
+      "Subir rápido",
+      "Ângulo antes de apertar"
+    ],
+    "erro_comum": "Fechar sem ângulo",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Puxa o braço",
+    "continuacao": "G05",
+    "conexoes": [
+      "G13",
+      "G05"
+    ],
+    "videos": [
+      {
+        "youtube_id": "ZyhWzt4Yvls",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+  }
+]

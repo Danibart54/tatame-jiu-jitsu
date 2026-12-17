@@ -1,0 +1,889 @@
+[
+  {
+    "id": "PA01",
+    "nome": "Passagem long step",
+    "bloco": 13,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por cima",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "passar",
+    "objetivo": "Contornar a guarda dando um passo longo para trás, por cima da perna de baixo",
+    "prerequisito": "Controle das pernas ou do quadril e peso sobre a perna de dentro dele",
+    "passos": [
+      "Pressionar o joelho dele com o peso",
+      "Dar o passo longo para trás com a perna de fora",
+      "Girar o quadril para o lado e baixar",
+      "Fechar o 100 kg"
+    ],
+    "pontos_atencao": [
+      "Peso no quadril dele durante o passo",
+      "Passo longo e baixo",
+      "Cabeça do lado oposto ao passo"
+    ],
+    "erro_comum": "Passo curto: ele recoloca o joelho na frente",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Tenta recolocar o joelho",
+    "continuacao": "L18",
+    "conexoes": [
+      "P04",
+      "PA04",
+      "PA06"
+    ],
+    "videos": [
+      {
+        "youtube_id": "kAuNvXx5XL0",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "ofWEa0WdZNg",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "PA02",
+    "nome": "Passagem body lock",
+    "bloco": 13,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Meia guarda – por cima",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "passar",
+    "objetivo": "Abraçar a cintura do adversário e usar o peso para passar a guarda",
+    "prerequisito": "Mãos travadas atrás da cintura dele e quadril colado",
+    "passos": [
+      "Travar as mãos na cintura dele",
+      "Pressionar o quadril dele no chão",
+      "Soltar uma perna e passar o joelho por cima",
+      "Ir para o 100 kg ou para a montada"
+    ],
+    "pontos_atencao": [
+      "Cabeça no peito dele",
+      "Quadril pesado",
+      "Liberar a perna com movimentos curtos"
+    ],
+    "erro_comum": "Ficar com a cabeça alta e ser raspado",
+    "principios": [
+      {
+        "id": "base",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Coloca a meia guarda",
+    "continuacao": "L18",
+    "conexoes": [
+      "P14",
+      "P10",
+      "PA10"
+    ],
+    "videos": [
+      {
+        "youtube_id": "YEO21xIVZm4",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "PEE8G2ow3Uk",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "PA03",
+    "nome": "Passagem flutuando (float pass)",
+    "bloco": 13,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda borboleta – por cima",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "passar",
+    "objetivo": "Flutuar sobre os ganchos com o peso no peito do adversário até passar",
+    "prerequisito": "Pressão de peito e controle do braço ou da calça",
+    "passos": [
+      "Colocar o peso no peito dele",
+      "Tirar o quadril do alcance dos ganchos",
+      "Flutuar girando o quadril para o lado",
+      "Baixar no 100 kg"
+    ],
+    "pontos_atencao": [
+      "Peso no peito, não nos joelhos",
+      "Quadril longe dos ganchos",
+      "Movimento leve e rápido"
+    ],
+    "erro_comum": "Ficar de joelhos na frente e deixar os ganchos levantarem você",
+    "principios": [
+      {
+        "id": "base",
+        "principal": true
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Levanta os ganchos",
+    "continuacao": "L18",
+    "conexoes": [
+      "P12",
+      "PA11"
+    ],
+    "videos": [
+      {
+        "youtube_id": "YbGa33ydQz4",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "cza7vpaSRWU",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "PA04",
+    "nome": "Passagem de costas (backstep)",
+    "bloco": 13,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Meia guarda – por cima",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "passar",
+    "objetivo": "Girar de costas sobre a perna presa para soltar a meia guarda",
+    "prerequisito": "Controle do quadril dele e peso em cima",
+    "passos": [
+      "Pressionar o quadril dele",
+      "Girar de costas passando a perna livre por cima",
+      "Soltar a perna presa",
+      "Voltar de frente no 100 kg"
+    ],
+    "pontos_atencao": [
+      "Girar perto dele",
+      "Controle do quadril o tempo todo",
+      "Não deixar as costas expostas por muito tempo"
+    ],
+    "erro_comum": "Girar longe e deixar ele pegar as costas",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Tenta pegar as costas durante o giro",
+    "continuacao": "L18",
+    "conexoes": [
+      "PA01",
+      "P25",
+      "PE08"
+    ],
+    "videos": [
+      {
+        "youtube_id": "fFyWK5Bh3NM",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "VMkAZCbUN18",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "PA05",
+    "nome": "Passagem contra a De La Riva",
+    "bloco": 13,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "De La Riva – por cima",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "passar",
+    "objetivo": "Neutralizar o gancho De La Riva e passar pelo lado",
+    "prerequisito": "Soltar a pegada dele no seu tornozelo",
+    "passos": [
+      "Soltar a pegada do tornozelo",
+      "Girar o joelho da perna enganchada para dentro",
+      "Segurar o joelho dele e baixar o quadril",
+      "Passar pelo lado e estabilizar"
+    ],
+    "pontos_atencao": [
+      "Quebrar as pegadas primeiro",
+      "Joelho para dentro desfaz o gancho",
+      "Baixar o quadril antes de passar"
+    ],
+    "erro_comum": "Ficar parado em pé com o gancho encaixado",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Troca para a Reverse De La Riva",
+    "continuacao": "PA06",
+    "conexoes": [
+      "GM01",
+      "PA11",
+      "P13"
+    ],
+    "videos": [
+      {
+        "youtube_id": "LPK_hclm6WI",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "EQRSxAMug3s",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "PA06",
+    "nome": "Passagem contra a Reverse De La Riva",
+    "bloco": 13,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Reverse De La Riva – por cima",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "passar",
+    "objetivo": "Desfazer o gancho da Reverse De La Riva e passar",
+    "prerequisito": "Controle do joelho de dentro dele",
+    "passos": [
+      "Pegar o joelho de dentro dele",
+      "Dar o passo longo ou puxar para o leg drag",
+      "Prender as pernas dele para um lado",
+      "Fechar o 100 kg"
+    ],
+    "pontos_atencao": [
+      "Mão no joelho de dentro",
+      "Peso para baixo",
+      "Mudar de lado rápido"
+    ],
+    "erro_comum": "Andar para o lado do gancho",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Inverte para o beijo do dragão",
+    "continuacao": "PA01",
+    "conexoes": [
+      "GM02",
+      "RA02",
+      "P13"
+    ],
+    "videos": [
+      {
+        "youtube_id": "l_t5hRzQMt4",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "mbb0ShUw2S4",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "PA07",
+    "nome": "Passagem contra a guarda aranha",
+    "bloco": 13,
+    "nivel": 4,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por cima",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "passar",
+    "objetivo": "Soltar os pés dos bíceps e passar a guarda aranha",
+    "prerequisito": "Quebrar uma pegada de manga",
+    "passos": [
+      "Girar o punho para soltar a manga",
+      "Empurrar o pé dele para baixo",
+      "Segurar a perna e girar para o lado",
+      "Passar e estabilizar"
+    ],
+    "pontos_atencao": [
+      "Soltar uma pegada por vez",
+      "Postura alta",
+      "Controle da perna antes de passar"
+    ],
+    "erro_comum": "Puxar o braço contra o pé dele",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "postura",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Troca para o laço",
+    "continuacao": "PA08",
+    "conexoes": [
+      "R18",
+      "G24"
+    ],
+    "videos": [
+      {
+        "youtube_id": "I1e-1p60704",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "5luItB-upmg",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "PA08",
+    "nome": "Passagem contra a guarda laço",
+    "bloco": 13,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda laço – por cima",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "passar",
+    "objetivo": "Desfazer o laço e passar sem deixar o braço preso",
+    "prerequisito": "Postura e pressão na perna do laço",
+    "passos": [
+      "Baixar o quadril e pressionar a perna do laço",
+      "Girar o braço para soltar o laço",
+      "Prender a perna dele no chão",
+      "Passar pelo lado"
+    ],
+    "pontos_atencao": [
+      "Não puxar o braço para trás",
+      "Pressionar a perna do laço",
+      "Passar para o lado do laço"
+    ],
+    "erro_comum": "Puxar o braço preso e ser raspado",
+    "principios": [
+      {
+        "id": "base",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Recoloca o laço",
+    "continuacao": "L18",
+    "conexoes": [
+      "GM05",
+      "RA04",
+      "PA07"
+    ],
+    "videos": [
+      {
+        "youtube_id": "AVinnGGHi0I",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "Q2O_E1N-3_g",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "PA09",
+    "nome": "Passagem contra a meia guarda profunda",
+    "bloco": 13,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Meia guarda profunda – por cima",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "passar",
+    "objetivo": "Ganhar base e controlar a cabeça para sair da meia guarda profunda",
+    "prerequisito": "Base larga e mão no quadril dele",
+    "passos": [
+      "Abrir a base e sentar o quadril",
+      "Controlar a cabeça ou o braço dele",
+      "Trocar o quadril e soltar a perna",
+      "Passar para o 100 kg"
+    ],
+    "pontos_atencao": [
+      "Não deixar a perna livre ser levantada",
+      "Quadril baixo",
+      "Controlar a cabeça dele"
+    ],
+    "erro_comum": "Ficar alto e ser raspado pela raspagem garçom",
+    "principios": [
+      {
+        "id": "base",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Tenta a raspagem garçom",
+    "continuacao": "L18",
+    "conexoes": [
+      "GM08",
+      "RA06",
+      "P10"
+    ],
+    "videos": [
+      {
+        "youtube_id": "J0Mq7oPff-Y",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "Yte5VFLQur8",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "PA10",
+    "nome": "Passagem amassando (smash pass)",
+    "bloco": 13,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Meia guarda – por cima",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "passar",
+    "objetivo": "Juntar as pernas do adversário para um lado e amassar para passar",
+    "prerequisito": "Pernas dele juntas e controle do quadril",
+    "passos": [
+      "Empurrar os joelhos dele para um lado",
+      "Colocar o peso em cima das pernas",
+      "Levar o peito para o peito dele",
+      "Passar e estabilizar"
+    ],
+    "pontos_atencao": [
+      "Peso nas pernas, depois no peito",
+      "Joelhos dele juntos",
+      "Ombro pressionando o quadril"
+    ],
+    "erro_comum": "Juntar as pernas sem colocar peso",
+    "principios": [
+      {
+        "id": "base",
+        "principal": true
+      },
+      {
+        "id": "espaco",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Coloca o escudo de joelho",
+    "continuacao": "L18",
+    "conexoes": [
+      "PA12",
+      "P11"
+    ],
+    "videos": [
+      {
+        "youtube_id": "VdH4vLLhmh4",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "-e_qRKn0vqw",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "PA11",
+    "nome": "Headquarters (HQ)",
+    "bloco": 13,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por cima",
+    "posicao_chegada": "Headquarters – por cima",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Entrar com um joelho entre as pernas do adversário para ter base contra várias guardas abertas",
+    "prerequisito": "Joelho por dentro da perna dele e mão no joelho",
+    "passos": [
+      "Colocar o joelho entre as pernas dele",
+      "Prender a perna de fora com o seu joelho",
+      "Mão no joelho e outra no quadril",
+      "Escolher o lado e passar"
+    ],
+    "pontos_atencao": [
+      "Joelho de dentro prende a perna dele",
+      "Postura reta",
+      "Base larga"
+    ],
+    "erro_comum": "Ficar parado no HQ e ser raspado",
+    "principios": [
+      {
+        "id": "base",
+        "principal": true
+      },
+      {
+        "id": "postura",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Tenta a De La Riva",
+    "continuacao": "PA12",
+    "conexoes": [
+      "PA05",
+      "PA03",
+      "P04"
+    ],
+    "videos": [
+      {
+        "youtube_id": "aVeb553vftQ",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "iLXmD9Us7vc",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "PA12",
+    "nome": "Passagem leg weave",
+    "bloco": 13,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Headquarters – por cima",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "passar",
+    "objetivo": "Prender uma perna com o braço por baixo e a outra com o ombro para passar",
+    "prerequisito": "Joelho dele dentro e espaço para passar o braço",
+    "passos": [
+      "Passar o braço por baixo da perna de baixo",
+      "Pressionar a perna de cima com o ombro",
+      "Girar o quadril e passar o joelho por cima",
+      "Fechar o 100 kg"
+    ],
+    "pontos_atencao": [
+      "Braço fundo",
+      "Ombro pesado",
+      "Trocar de lado se ele empurrar a cabeça"
+    ],
+    "erro_comum": "Deixar a cabeça ser empurrada e perder a passagem",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Empurra a sua cabeça",
+    "continuacao": "PA10",
+    "conexoes": [
+      "PA11",
+      "P11"
+    ],
+    "videos": [
+      {
+        "youtube_id": "3g1mRVQfRCk",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "5WXeqEuOBaQ",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "PA13",
+    "nome": "Passagem da single-leg X (tirar o pé do quadril)",
+    "bloco": 13,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Single-leg X – por cima",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "passar",
+    "objetivo": "Tirar o pé dele do seu quadril, passar a linha do joelho e estabilizar no 100 kg",
+    "prerequisito": "Centro de gravidade baixo e equilíbrio na perna presa",
+    "passos": [
+      "Baixar o centro de gravidade e empurrar a perna presa na direção da barriga dele, para ganhar equilíbrio",
+      "Segurar o pé dele pela ponta, projetar o quadril para frente e abaixar para tirar o pé do seu quadril",
+      "Levar o peito e a axila para além da linha do joelho dele",
+      "Cortar o joelho (com kimono: pegada na manga e na gola) e estabilizar no 100 kg"
+    ],
+    "pontos_atencao": [
+      "Baixar o quadril antes de mexer no pé dele",
+      "Pé dele fora do seu quadril antes de passar",
+      "Peito além da linha do joelho dele"
+    ],
+    "erro_comum": "Ficar alto, com o pé dele ainda no seu quadril: ele levanta a sua perna e raspa",
+    "principios": [
+      {
+        "id": "base",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Gira para o lado e tenta recompor a guarda",
+    "continuacao": "P17",
+    "conexoes": [
+      "GM04",
+      "RA08",
+      "PE01",
+      "PE09",
+      "P04",
+      "PA04",
+      "P17"
+    ],
+    "videos": [
+      {
+        "youtube_id": "NZFyBsVtJjY",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=NZFyBsVtJjY"
+      },
+      {
+        "youtube_id": "BDAAdAZzLVM",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=BDAAdAZzLVM"
+      }
+    ],
+    "seguranca": "Com a perna presa entre as dele, não gire o joelho para fora: se ele entrar no ashi garami, defenda com a PE10 e bata cedo se a pressão chegar.",
+    "fontes": [
+      "https://bjjfanatics.com/blogs/news/shut-down-the-single-leg-x-guard-with-lachlan-giles-and-lucas-lepri",
+      "https://bjjfanatics.com/blogs/news/how-to-shut-down-single-leg-x",
+      "https://www.grapplearts.com/slx"
+    ],
+    "origem": [
+      "inbox/posicoes/2026-12-16-passagem-single-leg-x.json"
+    ],
+    "aprovado_em": "2026-12-17",
+    "quiz": {
+      "id_tecnica": "PA13",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/PA13.json",
+      "perguntas": [
+        {
+          "id": "PA13-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Ele te pegou na single-leg X e você está em pé. Qual é o objetivo desta passagem?",
+          "alternativas": [
+            "Tirar o pé do quadril e passar o joelho",
+            "Sentar no chão e atacar a perna dele",
+            "Puxar a perna presa com força",
+            "Ficar alto esperando ele cansar"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o pé no quadril é a alavanca dele; sem ela, você passa.",
+            "Sentar para atacar a perna é outro jogo; esta técnica é uma passagem.",
+            "Puxar a perna para trás tira o seu equilíbrio e ajuda a raspagem.",
+            "Alto e parado, você está na posição que ele quer para raspar."
+          ]
+        },
+        {
+          "id": "PA13-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Qual é a primeira coisa a fazer quando ele fecha a single-leg X na sua perna?",
+          "alternativas": [
+            "Levantar a perna presa no ar",
+            "Baixar o centro de gravidade",
+            "Dar um passo para trás com a perna livre",
+            "Pular por cima das pernas dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Levantar a perna presa ajuda ele a tirar o seu equilíbrio.",
+            "Certo: baixo e com equilíbrio, você resiste à raspagem e pode trabalhar o pé.",
+            "Passo para trás com a perna presa deixa você numa perna só.",
+            "Pular com a perna presa é cair na raspagem dele."
+          ]
+        },
+        {
+          "id": "PA13-Q3",
+          "tipo": "principio",
+          "enunciado": "Baixar o quadril antes de mexer no pé dele aplica qual princípio principal?",
+          "alternativas": [
+            "Alavanca",
+            "Espaço e moldura (frames)",
+            "Base",
+            "Proteção"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Alavanca é a arma dele aqui: o pé no seu quadril.",
+            "Frames criam distância; aqui você quer ficar perto para passar.",
+            "Certo: com o centro de gravidade baixo, ele não tira o seu equilíbrio.",
+            "Proteção é cuidar do pescoço e dos braços; aqui o risco é a raspagem."
+          ]
+        },
+        {
+          "id": "PA13-Q4",
+          "tipo": "erro",
+          "enunciado": "O que acontece se você ficar alto, com o pé dele ainda no seu quadril?",
+          "alternativas": [
+            "Ele perde a guarda",
+            "Você passa mais rápido",
+            "Ele é obrigado a soltar o tornozelo",
+            "Ele levanta a sua perna e raspa"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Alto, você dá a ele o melhor ângulo; ele não perde nada.",
+            "Alto e com o pé dele no quadril, você não passa.",
+            "Nada obriga ele a soltar; a posição favorece ele.",
+            "Certo: esse é o erro comum; é a raspagem da single-leg X (RA08)."
+          ],
+          "tecnica_relacionada": "RA08"
+        },
+        {
+          "id": "PA13-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você passou e chegou ao 100 kg, mas ele gira para o lado tentando recompor a guarda. O que vem depois?",
+          "alternativas": [
+            "Levantar e recomeçar a passagem",
+            "Atacar uma finalização na hora",
+            "Estabilização após a passagem (P17)",
+            "Afrouxar o peito para ajustar a pegada"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Levantar devolve o espaço para ele recompor a guarda.",
+            "Finalizar antes de estabilizar dá a ele a chance de recompor.",
+            "Certo: primeiro estabiliza o 100 kg, depois ataca.",
+            "Afrouxar o peito é exatamente o espaço que ele procura."
+          ],
+          "tecnica_relacionada": "P17"
+        },
+        {
+          "id": "PA13-Q6",
+          "tipo": "situacao",
+          "enunciado": "Você segurou o pé dele pela ponta. Como tira esse pé do seu quadril?",
+          "alternativas": [
+            "Puxa o pé para cima com força",
+            "Projeta o quadril para frente e abaixa",
+            "Gira o joelho preso para fora",
+            "Dá um passo para trás"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Puxar o pé para cima ajuda ele a levantar a sua perna.",
+            "Certo: quadril para frente e mais baixo faz o pé escorregar para fora.",
+            "Girar o joelho para fora com a perna presa expõe o joelho a chaves.",
+            "Passo para trás com a perna presa tira o seu equilíbrio."
+          ]
+        },
+        {
+          "id": "PA13-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Qual é a diferença entre esta passagem e a raspagem da single-leg X (RA08)?",
+          "alternativas": [
+            "A RA08 é o jogo de baixo; esta, o de cima",
+            "As duas são feitas por quem está por baixo",
+            "A RA08 termina com os dois na guarda fechada",
+            "Esta passagem começa com você nas costas dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é a mesma posição, cada técnica de um lado.",
+            "Esta passagem é de quem está em pé, por cima.",
+            "A RA08 termina com quem raspa no 100 kg, por cima.",
+            "Esta passagem começa na single-leg X, em pé."
+          ],
+          "tecnica_relacionada": "RA08"
+        },
+        {
+          "id": "PA13-Q8",
+          "tipo": "situacao",
+          "enunciado": "Você está passando e o pé de fora dele encosta no seu quadril. O que essa situação abre para você?",
+          "alternativas": [
+            "Agarrar a cabeça dele para encaixar o mata-leão",
+            "Soltar o pé e recuar para recomeçar a passagem",
+            "Sentar na guarda fechada dele para trabalhar",
+            "Abraçar o pé para o Estima lock (PE09)"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "A cabeça dele está longe; você está na altura das pernas.",
+            "Recuar desperdiça o pé que ele entregou.",
+            "Ele está na single-leg X, não na guarda fechada.",
+            "Certo: o pé encostado no seu quadril é o momento do Estima lock."
+          ],
+          "tecnica_relacionada": "PE09",
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Baixo primeiro, pé para fora, peito além do joelho.",
+      "dica_drill": "1 minuto em dupla: o parceiro fecha a single-leg X. Baixe o quadril, segure o pé pela ponta, projete o quadril para frente e tire o pé. Passe o peito além do joelho e volte. Alterne os lados.",
+      "reequilibrado_em": "2026-12-17"
+    }
+  }
+]

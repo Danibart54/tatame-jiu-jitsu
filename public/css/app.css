@@ -666,3 +666,28 @@ details.placar[open] { padding-bottom: 12px; }
 .rota-pos { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .rota-pos .desenho-posicao { max-width: 160px; }
 .rota-pos .rota-nome a { display: inline-block; min-height: 44px; padding-top: 10px; font-weight: 600; }
+
+/* Plano do dia, transição de posição e placar */
+.ficha-plano { background: var(--superficie); border: 1px solid var(--costura); }
+.ficha-plano h3 { color: var(--primaria-texto); font: 700 1rem var(--fonte-texto); }
+.ficha-plano .nome-plano, .mapa-titulo { font: 700 2rem/1.06 var(--fonte-titulo); margin: 0 0 var(--e-3); }
+.arte-plano { max-width: 240px; margin: var(--e-3) auto; position: relative; isolation: isolate; }
+.arte-plano:not(:empty)::before { content: ""; position: absolute; inset: 0; margin: auto; width: 61%; aspect-ratio: 1; background: var(--sol); border-radius: 50%; z-index: -1; }
+.arte-plano .posicao { color: var(--sobre-sol); --pz-recorte: var(--superficie); }
+.mapa-transicao { margin: var(--e-3) 0; background: var(--sol-suave); padding: var(--e-3); border-radius: var(--raio-controle); }
+.mapa-transicao .rota-posicoes { gap: var(--e-6); position: relative; text-align: center; }
+.mapa-transicao .rota-posicoes::before { content: "→"; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); color: var(--primaria-texto); font-size: 1.5rem; }
+.mapa-transicao .desenho-posicao { margin: auto; width: 100%; }
+.mapa-transicao .rota-nome { font-weight: 600; overflow-wrap: anywhere; }
+.mapa-passos { list-style: none; padding: 0 0 0 var(--e-2); margin: var(--e-4) 0; }
+.mapa-passos li { padding: 0 0 var(--e-3) var(--e-5); position: relative; }
+.mapa-passos li::before { content: ""; position: absolute; left: -6px; top: 5px; width: 14px; height: 14px; border: 3px solid var(--primaria-linha); border-radius: 50%; box-sizing: border-box; }
+.mapa-passos li:last-child::before { background: var(--primaria-linha); }
+.mapa-passos li:not(:last-child)::after { content: ""; position: absolute; left: 0; top: 19px; bottom: -5px; border-left: 2px dashed var(--primaria-linha); }
+.placar-treino { margin-bottom: var(--e-4); background: #2A0F14; color: #FFF3F1; padding: var(--e-4); border-radius: var(--raio-cartao); border: 1px solid #6B2A35; border-bottom: 5px solid var(--fita); }
+.placar-treino .num { color: var(--sol); }
+.placar-treino ol { list-style: none; display: flex; justify-content: space-between; padding: 0; font-size: .875rem; text-align: center; }
+.placar-treino li > span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; margin: var(--e-1) auto 0; border: 1px solid #FF8F98; }
+.placar-treino .contou > span { background: var(--sol); color: var(--sobre-sol); border-color: var(--sol); font-weight: bold; }
+.placar-treino .grade-2 { border-top: 1px dashed #FF8F98; padding-top: var(--e-3); }
+.placar-treino .grade-2 strong { display:block; font:700 2rem/1.1 var(--fonte-titulo); }

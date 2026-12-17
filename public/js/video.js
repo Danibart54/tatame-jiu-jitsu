@@ -3,6 +3,8 @@
 // (E.videosFalhos); se nenhum tocar, mostra um aviso e deixa colar outro link.
 // Com trecho marcado pelo dono (E.trechos), o vídeo abre no ponto certo; "Marcar trecho" lê o segundo do player.
 import { obter, trocarVideo, videosDaTecnica, videoFalhando, registrarFalhaVideo, registrarVideoTocou, ERROS_EMBED, trechosDoVideo, marcarTrecho, excluirTrecho } from './estado.js';
+import { extrairId } from './dados.js';
+export { extrairId };
 import { esc, toast } from './ui.js';
 
 let apiPromessa = null;
@@ -20,14 +22,6 @@ function carregarApi() {
     }).catch((e) => { apiPromessa = null; throw e; });
   }
   return apiPromessa;
-}
-
-/** Extrai o ID de 11 caracteres de um link do YouTube (watch, youtu.be, shorts, embed) ou do próprio ID. */
-export function extrairId(texto) {
-  const s = (texto || '').trim();
-  if (/^[\w-]{11}$/.test(s)) return s;
-  const m = s.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/);
-  return m ? m[1] : null;
 }
 
 const IDIOMAS = { pt: 'português', es: 'espanhol', en: 'inglês' };
@@ -71,11 +65,29 @@ export function montarTrechoIframe(el, { youtube_id, inicio_seg = null, fim_seg 
 }
 
 /** Monta a área de vídeo da técnica dentro do elemento. */
-export function montarVideo(el, t) {
+export function montarVideo(el, t, { youtubeId, aoSelecionar } = {}) {
+  let desmontar;
+  function trocar(id) {
+    desmontar();
+    trocarVideo(t.id, id);
+    desmontar = criarPlayer(el, t, id, aoSelecionar, trocar);
+  }
+  desmontar = criarPlayer(el, t, youtubeId, aoSelecionar, trocar);
+  return () => desmontar();
+}
+
+function criarPlayer(el, t, preferido, aoSelecionar, trocar) {
   const custom = obter().videosCustom[t.id];
   const videos = videosDaTecnica(t);
   let atual = 0;
   let player = null;
+  // Uma resposta tardia da API não pode trocar o vídeo depois de um clique ou do início do quiz.
+  let versao = 0;
+  function limpar() {
+    versao++;
+    player?.destroy?.();
+    player = null;
+  }
   let inteiro = false; // "ver vídeo inteiro": ignora o trecho marcado
   let marcando = false;
   const falharamAgora = new Set(); // índices que falharam nesta tela (não tenta de novo em círculo)
@@ -184,10 +196,10 @@ export function montarVideo(el, t) {
     aviso.innerHTML = `
       <div class="video-aviso" role="alert">
         <p><strong>${esc(motivo)}</strong></p>
-        <p class="pequeno">Cole o link ou o ID de outro vídeo do YouTube para usar no lugar deste. Ele fica salvo só neste aparelho.</p>
+        <p class="pequeno">Cole o link ou o ID de outro vídeo do YouTube para usar no lugar deste. Ele fica salvo no seu perfil.</p>
         <form class="linha" data-form>
           <label class="visual-oculto" for="novo-video-${t.id}">Link ou ID do vídeo</label>
-          <input id="novo-video-${t.id}" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" style="flex:1;min-width:200px">
+          <input id="novo-video-${t.id}" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://www.youtube.com/watch?v=…" style="flex:1;min-width:200px">
           <button class="botao" type="submit">Usar este vídeo</button>
           ${custom ? '<button class="botao discreto" type="button" data-restaurar>Voltar ao original</button>' : ''}
         </form>
@@ -197,10 +209,9 @@ export function montarVideo(el, t) {
       e.preventDefault();
       const id = extrairId(aviso.querySelector('input').value);
       if (!id) { aviso.querySelector('[data-erro]').textContent = 'Não reconheci um link do YouTube. Confira e tente de novo.'; return; }
-      trocarVideo(t.id, id);
-      montarVideo(el, t);
+      trocar(id);
     };
-    aviso.querySelector('[data-restaurar]')?.addEventListener('click', () => { trocarVideo(t.id, null); montarVideo(el, t); });
+    aviso.querySelector('[data-restaurar]')?.addEventListener('click', () => trocar(null));
   }
 
   function iframeSimples(v) {
@@ -214,8 +225,8 @@ export function montarVideo(el, t) {
     if (deEmbed) registrarFalhaVideo(videos[i].youtube_id, t.id, codigo);
     const prox = [...videos.keys()].map((k) => (i + k) % videos.length).find((k) => !falharamAgora.has(k));
     if (prox == null) {
-      const fora = deEmbed ? ' A pergunta sobre o vídeo fica de fora da análise.' : '';
-      mostrarAviso(`${videos.length > 1 ? 'Nenhum vídeo desta técnica tocou aqui.' : 'Este vídeo não tocou aqui.'}${fora}`);
+      aoSelecionar?.(null);
+      mostrarAviso(videos.length > 1 ? 'Nenhum vídeo desta técnica tocou aqui.' : 'Este vídeo não tocou aqui.');
       return;
     }
     tocar(prox);
@@ -227,6 +238,8 @@ export function montarVideo(el, t) {
   }
 
   function tocar(i) {
+    limpar();
+    const vigente = versao;
     if (atual !== i) { inteiro = false; marcando = false; }
     atual = i;
     aviso.innerHTML = '';
@@ -242,30 +255,40 @@ export function montarVideo(el, t) {
     if (v.idioma && v.idioma !== 'pt') partes.push(`em ${IDIOMAS[v.idioma] ?? v.idioma}`);
     legenda.textContent = partes.join(' · ');
 
+    aoSelecionar?.(navigator.onLine && !videoFalhando(v.youtube_id) ? v.youtube_id : null);
     if (!navigator.onLine) { mostrarAviso('Sem internet: o vídeo não pode carregar agora.'); return; }
     el.querySelector('.video-caixa').innerHTML = `<div id="player-${t.id}"></div>`;
     carregarApi()
       .then((YT) => {
-        player?.destroy?.();
+        if (vigente !== versao || !el.isConnected) return;
         player = new YT.Player(`player-${t.id}`, {
           host: 'https://www.youtube-nocookie.com',
           videoId: v.youtube_id,
           playerVars: { playsinline: 1, rel: 0, modestbranding: 1, ...(v.inicio_seg != null && { start: v.inicio_seg }), ...(v.fim_seg != null && { end: v.fim_seg }) },
           events: {
-            onError: (e) => { if (atual === i) falhou(i, e.data); },
-            onStateChange: (e) => { if (e.data === 1) registrarVideoTocou(v.youtube_id); }, // 1 = tocando
+            onError: (e) => { if (vigente === versao && el.isConnected) falhou(i, e.data); },
+            onStateChange: (e) => {
+              if (vigente !== versao || !el.isConnected || e.data !== 1) return;
+              falharamAgora.delete(i);
+              registrarVideoTocou(v.youtube_id);
+              aoSelecionar?.(v.youtube_id);
+            },
           },
         });
       })
-      .catch(() => { player = null; iframeSimples(v); });
+      .catch(() => { if (vigente === versao && el.isConnected) iframeSimples(v); });
   }
 
   el.querySelectorAll('[data-video]').forEach((b) => b.addEventListener('click', () => tocar(Number(b.dataset.video))));
   el.querySelector('[data-trocar]').addEventListener('click', () => mostrarAviso('Trocar o vídeo desta técnica'));
-  // Começa pelo vídeo com trecho marcado (se ele toca) ou pelo primeiro que não está marcado como quebrado.
+  // Ao rever, mantenha a seleção do quiz mesmo se outro vídeo tiver um trecho marcado.
+  const escolhido = videos.findIndex(v => v.youtube_id === preferido);
   const comTrecho = videos.findIndex((v) => trechoDe(v) && !videoFalhando(v.youtube_id));
   const inicial = comTrecho >= 0 ? comTrecho : videos.findIndex((v) => !videoFalhando(v.youtube_id));
-  if (videos.length) tocar(inicial >= 0 ? inicial : 0);
-  else mostrarAviso('Esta técnica ainda não tem vídeo.');
-  return () => player?.destroy?.();
+  if (videos.length) tocar(escolhido >= 0 ? escolhido : Math.max(inicial, 0));
+  else {
+    aoSelecionar?.(null);
+    mostrarAviso('Esta técnica ainda não tem vídeo.');
+  }
+  return limpar;
 }

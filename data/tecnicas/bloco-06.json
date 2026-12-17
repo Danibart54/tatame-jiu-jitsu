@@ -1,0 +1,1283 @@
+[
+  {
+    "id": "P01",
+    "nome": "Postura de joelhos na guarda fechada",
+    "bloco": 6,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por cima",
+    "posicao_chegada": "Guarda fechada – por cima",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Manter postura sólida antes de abrir a guarda",
+    "prerequisito": "Coluna reta e cotovelos fechados",
+    "passos": [
+      "Joelhos afastados",
+      "Coluna reta",
+      "Mãos no quadril",
+      "Cotovelos fechados"
+    ],
+    "pontos_atencao": [
+      "Coluna reta",
+      "Cotovelos fechados",
+      "Mãos firmes"
+    ],
+    "erro_comum": "Inclinar para frente",
+    "principios": [
+      {
+        "id": "postura",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Puxa com as pernas",
+    "continuacao": "P06",
+    "conexoes": [
+      "P06",
+      "P02",
+      "G15"
+    ],
+    "videos": [
+      {
+        "youtube_id": "wbgNVFqFTTo",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+  },
+  {
+    "id": "P02",
+    "nome": "Postura em pé na guarda fechada",
+    "bloco": 6,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por cima",
+    "posicao_chegada": "Guarda fechada – por cima",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Ficar em pé dentro da guarda sem perder a postura",
+    "prerequisito": "Pegadas firmes antes de levantar",
+    "passos": [
+      "Pegadas firmes",
+      "Um pé de cada vez",
+      "Base larga",
+      "Postura reta"
+    ],
+    "pontos_atencao": [
+      "Um pé de cada vez",
+      "Base larga",
+      "Não soltar a pegada"
+    ],
+    "erro_comum": "Levantar sem pegada",
+    "principios": [
+      {
+        "id": "postura",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Puxa a perna",
+    "continuacao": "P07",
+    "conexoes": [
+      "P01",
+      "P07"
+    ],
+    "videos": [
+      {
+        "youtube_id": "ZaNmN3JEWdA",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+  },
+  {
+    "id": "P03",
+    "nome": "Passagem toreando",
+    "bloco": 6,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por cima",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "passar",
+    "objetivo": "Passar a guarda aberta contornando as pernas",
+    "prerequisito": "Controlar as calças na altura do joelho",
+    "passos": [
+      "Pegar as calças",
+      "Empurrar as pernas para o lado",
+      "Dar a volta rápido",
+      "Terminar no 100 kg"
+    ],
+    "pontos_atencao": [
+      "Pegada nas calças",
+      "Volta rápida",
+      "Estabilizar"
+    ],
+    "erro_comum": "Ficar parado na frente",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Recompõe a guarda",
+    "continuacao": "P04",
+    "conexoes": [
+      "P04",
+      "P13",
+      "P15"
+    ],
+    "videos": [
+      {
+        "youtube_id": "Br_rPX6amrA",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "uD_Eo2ysZB4",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+  },
+  {
+    "id": "P04",
+    "nome": "Passagem cruzando o joelho",
+    "bloco": 6,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por cima",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "passar",
+    "objetivo": "Cortar sobre a coxa e chegar ao 100 kg",
+    "prerequisito": "Controle da gola ou underhook e da calça",
+    "passos": [
+      "Controlar a gola",
+      "Pegar a calça",
+      "Joelho cortando",
+      "Cabeça baixa"
+    ],
+    "pontos_atencao": [
+      "Joelho na coxa",
+      "Cabeça baixa",
+      "Underhook"
+    ],
+    "erro_comum": "Cabeça alta e ele pega as costas",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Pega o underhook",
+    "continuacao": "P10",
+    "conexoes": [
+      "P03",
+      "P10"
+    ],
+    "videos": [
+      {
+        "youtube_id": "XurAK-OCmTM",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "AMnli7iPK9Q",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+  },
+  {
+    "id": "P05",
+    "nome": "Passagem emborcando",
+    "bloco": 6,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por cima",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "passar",
+    "objetivo": "Passar pressionando as pernas para cima",
+    "prerequisito": "Abraçar as pernas com o quadril dele levantado",
+    "passos": [
+      "Abraçar as pernas",
+      "Pressionar com o ombro",
+      "Circular para o lado",
+      "Estabilizar"
+    ],
+    "pontos_atencao": [
+      "Quadril dele levantado",
+      "Ombro pressionando",
+      "Circular"
+    ],
+    "erro_comum": "Ficar sem pressão",
+    "principios": [
+      {
+        "id": "quadril",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Vira de lado",
+    "continuacao": "C04",
+    "conexoes": [
+      "C04",
+      "P14"
+    ],
+    "videos": [
+      {
+        "youtube_id": "WL-ZiAjhGKY",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "0rlSn97AQMk",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+  },
+  {
+    "id": "P06",
+    "nome": "Passagem da guarda fechada de joelhos",
+    "bloco": 6,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por cima",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "passar",
+    "objetivo": "Abrir e passar a guarda de joelhos",
+    "prerequisito": "Joelho no cóccix e postura",
+    "passos": [
+      "Com postura, colocar o joelho no cóccix dele",
+      "Abrir a guarda pressionando a coxa",
+      "Passar um braço por baixo da perna",
+      "Empilhar o adversário e ir para o lado"
+    ],
+    "pontos_atencao": [
+      "Postura sólida antes de abrir",
+      "Empilhar bem alto antes de passar",
+      "Nunca deixar um braço sozinho dentro da guarda"
+    ],
+    "erro_comum": "Braço solto no meio",
+    "principios": [
+      {
+        "id": "postura",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Fecha a guarda",
+    "continuacao": "P14",
+    "conexoes": [
+      "P01",
+      "P14"
+    ],
+    "videos": [
+      {
+        "youtube_id": "hMy0t4Bxw04",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "J_68TRvXO7Y",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+  },
+  {
+    "id": "P07",
+    "nome": "Passagem da guarda fechada em pé",
+    "bloco": 6,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por cima",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "passar",
+    "objetivo": "Abrir e passar a guarda em pé",
+    "prerequisito": "Postura em pé sólida",
+    "passos": [
+      "Ficar em pé com postura e pegadas",
+      "Abrir a guarda empurrando os joelhos",
+      "Controlar os joelhos dele com as mãos",
+      "Passar para o lado e estabilizar"
+    ],
+    "pontos_atencao": [
+      "Postura reta em pé",
+      "Controlar os joelhos o tempo todo",
+      "Não deixar um braço dentro e outro fora (triângulo)"
+    ],
+    "erro_comum": "Abrir sem controlar os joelhos",
+    "principios": [
+      {
+        "id": "postura",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Ataca o triângulo",
+    "continuacao": "P03",
+    "conexoes": [
+      "P02",
+      "P03"
+    ],
+    "videos": [
+      {
+        "youtube_id": "7Ftkwo7Mh5U",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "82dK9C5rtP0",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+  },
+  {
+    "id": "P08",
+    "nome": "Domínio da meia guarda",
+    "bloco": 6,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Meia guarda – por cima",
+    "posicao_chegada": "Meia guarda – por cima",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Dominar a meia guarda antes de passar",
+    "prerequisito": "Underhook e peso no peito",
+    "passos": [
+      "Conquistar o underhook do lado da perna presa",
+      "Colocar o peso no peito dele",
+      "Cabeça do lado oposto ao underhook dele",
+      "Estabilizar antes de soltar a perna"
+    ],
+    "pontos_atencao": [
+      "Vencer a disputa do underhook",
+      "Cabeça baixa, do lado certo",
+      "Peso no peito, quadril baixo"
+    ],
+    "erro_comum": "Deixar ele pegar o underhook",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Pega o underhook",
+    "continuacao": "P09",
+    "conexoes": [
+      "P09",
+      "P10"
+    ],
+    "videos": [
+      {
+        "youtube_id": "a9o0yv9S5eo",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "gcU61ADD5XA",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+  },
+  {
+    "id": "P09",
+    "nome": "Passagem de meia guarda tirando a perna",
+    "bloco": 6,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Meia guarda – por cima",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "passar",
+    "objetivo": "Soltar a perna presa e passar",
+    "prerequisito": "Domínio da meia guarda",
+    "passos": [
+      "Dominar a meia guarda com underhook e peso",
+      "Apoiar o pé livre na coxa dele",
+      "Empurrar a coxa e tirar a perna presa",
+      "Estabilizar no 100 kg"
+    ],
+    "pontos_atencao": [
+      "Domínio antes de tentar soltar a perna",
+      "Pé na coxa empurra, não chuta",
+      "Estabilizar assim que a perna sair"
+    ],
+    "erro_comum": "Tirar sem domínio",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Prende de novo",
+    "continuacao": "P10",
+    "conexoes": [
+      "P08",
+      "P10"
+    ],
+    "videos": [
+      {
+        "youtube_id": "a9o0yv9S5eo",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "JbZloIFxlc0",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+  },
+  {
+    "id": "P10",
+    "nome": "Passagem de meia guarda cortando o joelho",
+    "bloco": 6,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Meia guarda – por cima",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "passar",
+    "objetivo": "Cortar o joelho sobre a coxa para soltar a meia guarda",
+    "prerequisito": "Underhook e controle da cabeça do adversário",
+    "passos": [
+      "Conquistar o underhook",
+      "Pressionar com o peito",
+      "Cortar com o joelho sobre a coxa dele",
+      "Tirar a perna e estabilizar no 100 kg"
+    ],
+    "pontos_atencao": [
+      "Cabeça baixa, junto à dele",
+      "Joelho cortando na diagonal",
+      "Peso no peito durante o corte"
+    ],
+    "erro_comum": "Cortar com a cabeça alta e ele pegar as costas",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Busca o underhook",
+    "continuacao": "L18",
+    "conexoes": [
+      "P04",
+      "P09"
+    ],
+    "videos": [
+      {
+        "youtube_id": "a9o0yv9S5eo",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+  },
+  {
+    "id": "P11",
+    "nome": "Passagem por cima das pernas (pressão)",
+    "bloco": 6,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por cima",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "passar",
+    "objetivo": "Passar amassando as pernas do adversário",
+    "prerequisito": "Controlar as duas pernas juntas",
+    "passos": [
+      "Juntar as pernas dele para um lado",
+      "Colocar o peso em cima delas",
+      "Passar o joelho por cima",
+      "Estabilizar no 100 kg"
+    ],
+    "pontos_atencao": [
+      "Pressão contínua",
+      "Pernas dele juntas e presas",
+      "Estabilizar antes de soltar"
+    ],
+    "erro_comum": "Pressão fraca que deixa ele recompor",
+    "principios": [
+      {
+        "id": "base",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Gira para recompor",
+    "continuacao": "P05",
+    "conexoes": [
+      "P05",
+      "P14"
+    ],
+    "videos": [
+      {
+        "youtube_id": "J_68TRvXO7Y",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+  },
+  {
+    "id": "P12",
+    "nome": "Passagem sobre a borboleta",
+    "bloco": 6,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por cima",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "passar",
+    "objetivo": "Neutralizar os ganchos de borboleta e passar",
+    "prerequisito": "Base baixa e quadril pesado",
+    "passos": [
+      "Baixar o quadril",
+      "Afastar um gancho com a mão",
+      "Passar para o lado do gancho neutralizado",
+      "Estabilizar"
+    ],
+    "pontos_atencao": [
+      "Quadril baixo tira a força do gancho",
+      "Afastar o gancho antes de mover",
+      "Ir para o lado"
+    ],
+    "erro_comum": "Ficar alto e ser levantado",
+    "principios": [
+      {
+        "id": "base",
+        "principal": true
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Levanta o gancho",
+    "continuacao": "P04",
+    "conexoes": [
+      "R09",
+      "P04"
+    ],
+    "videos": [
+      {
+        "youtube_id": "J_68TRvXO7Y",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+  },
+  {
+    "id": "P13",
+    "nome": "Passagem leg drag",
+    "bloco": 6,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por cima",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "passar",
+    "objetivo": "Arrastar as pernas para o lado e passar",
+    "prerequisito": "Controle de uma perna na altura do joelho",
+    "passos": [
+      "Pegar a perna dele",
+      "Arrastar para o outro lado do corpo",
+      "Colar o quadril no quadril dele",
+      "Estabilizar"
+    ],
+    "pontos_atencao": [
+      "Perna arrastada para fora da linha",
+      "Quadril colado",
+      "Peso no peito"
+    ],
+    "erro_comum": "Soltar a perna e ele recompõe",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Recompõe a guarda",
+    "continuacao": "P03",
+    "conexoes": [
+      "P03",
+      "L18"
+    ],
+    "videos": [
+      {
+        "youtube_id": "Br_rPX6amrA",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+  },
+  {
+    "id": "P14",
+    "nome": "Passagem de duplo underhook",
+    "bloco": 6,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por cima",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "passar",
+    "objetivo": "Empilhar com os dois braços por baixo das pernas",
+    "prerequisito": "Dois braços por baixo das pernas dele",
+    "passos": [
+      "Passar os dois braços por baixo das pernas",
+      "Empilhar o adversário sobre os ombros",
+      "Ir para o lado",
+      "Estabilizar"
+    ],
+    "pontos_atencao": [
+      "Empilhar bem alto",
+      "Cabeça protegida do triângulo",
+      "Ir para o lado"
+    ],
+    "erro_comum": "Deixar ele triangular",
+    "principios": [
+      {
+        "id": "quadril",
+        "principal": true
+      },
+      {
+        "id": "postura",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Ataca o triângulo",
+    "continuacao": "P05",
+    "conexoes": [
+      "P05",
+      "P06"
+    ],
+    "videos": [
+      {
+        "youtube_id": "J_68TRvXO7Y",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+  },
+  {
+    "id": "P15",
+    "nome": "Passagem X (passo ao lado)",
+    "bloco": 6,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por cima",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "passar",
+    "objetivo": "Dar um passo ao lado e passar a guarda aberta",
+    "prerequisito": "Controle dos joelhos",
+    "passos": [
+      "Controlar os joelhos",
+      "Dar um passo largo para o lado",
+      "Descer o corpo",
+      "Estabilizar"
+    ],
+    "pontos_atencao": [
+      "Passo largo",
+      "Descer rápido",
+      "Estabilizar"
+    ],
+    "erro_comum": "Passo curto que não sai da linha",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Recompõe a guarda",
+    "continuacao": "P03",
+    "conexoes": [
+      "P03",
+      "P04"
+    ],
+    "videos": [
+      {
+        "youtube_id": "uD_Eo2ysZB4",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+  },
+  {
+    "id": "P16",
+    "nome": "Abertura da guarda com joelho no cóccix",
+    "bloco": 6,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por cima",
+    "posicao_chegada": "Guarda aberta – por cima",
+    "objetivo_tipo": "passar",
+    "objetivo": "Abrir a guarda fechada com pressão no cóccix",
+    "prerequisito": "Postura sólida antes de abrir",
+    "passos": [
+      "Postura com as mãos no quadril",
+      "Joelho no cóccix dele",
+      "Abrir a outra perna para trás",
+      "Pressionar a coxa para baixo e abrir"
+    ],
+    "pontos_atencao": [
+      "Postura antes de abrir",
+      "Pressão no cóccix",
+      "Cotovelos fechados"
+    ],
+    "erro_comum": "Abrir sem postura e ser puxado",
+    "principios": [
+      {
+        "id": "postura",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Fecha a guarda de novo",
+    "continuacao": "P06",
+    "conexoes": [
+      "P01",
+      "P06"
+    ],
+    "videos": [
+      {
+        "youtube_id": "82dK9C5rtP0",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+  },
+  {
+    "id": "P17",
+    "nome": "Estabilização após a passagem",
+    "bloco": 6,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "100 kg – por cima",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Estabilizar 3 segundos após passar",
+    "prerequisito": "Peso no peito do adversário",
+    "passos": [
+      "Peso no peito",
+      "Quadril baixo",
+      "Controlar a cabeça e o quadril dele",
+      "Contar três segundos"
+    ],
+    "pontos_atencao": [
+      "Peso no peito",
+      "Quadril baixo",
+      "Bloquear o quadril dele"
+    ],
+    "erro_comum": "Atacar antes de estabilizar",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Tenta repor a guarda",
+    "continuacao": "L18",
+    "conexoes": [
+      "L18",
+      "P03"
+    ],
+    "videos": [
+      {
+        "youtube_id": "J_68TRvXO7Y",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+  },
+  {
+    "id": "P18",
+    "nome": "Retenção de guarda com fuga de quadril",
+    "bloco": 6,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por baixo",
+    "posicao_chegada": "Guarda aberta – por baixo",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Não deixar a guarda ser passada",
+    "prerequisito": "Fuga de quadril bem feita",
+    "passos": [
+      "Perceber o passador ganhando o lado",
+      "Fugir o quadril para longe",
+      "Joelho entra por dentro",
+      "Recompor a guarda"
+    ],
+    "pontos_atencao": [
+      "Fuga de quadril",
+      "Joelho por dentro",
+      "Recompor"
+    ],
+    "erro_comum": "Ficar parado",
+    "principios": [
+      {
+        "id": "quadril",
+        "principal": true
+      },
+      {
+        "id": "espaco",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Tenta passar",
+    "continuacao": "P19",
+    "conexoes": [
+      "F03",
+      "P19"
+    ],
+    "videos": [
+      {
+        "youtube_id": "h_xvTQ4hIlc",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "7HT5Y7loDcU",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+  },
+  {
+    "id": "P19",
+    "nome": "Retenção de guarda com frames",
+    "bloco": 6,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por baixo",
+    "posicao_chegada": "Guarda aberta – por baixo",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Enquadrar o pescoço e o quadril para não ser passado",
+    "prerequisito": "Antebraços prontos para a moldura",
+    "passos": [
+      "Moldura no pescoço ou ombro",
+      "Outra mão no quadril",
+      "Fugir o quadril",
+      "Recompor a guarda"
+    ],
+    "pontos_atencao": [
+      "Moldura antes da fuga",
+      "Cotovelos dobrados",
+      "Recompor rápido"
+    ],
+    "erro_comum": "Empurrar com os braços esticados",
+    "principios": [
+      {
+        "id": "espaco",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Pressiona com o peito",
+    "continuacao": "P20",
+    "conexoes": [
+      "P18",
+      "F12"
+    ],
+    "videos": [
+      {
+        "youtube_id": "7HT5Y7loDcU",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+  },
+  {
+    "id": "P20",
+    "nome": "Retenção com pés no quadril e bíceps",
+    "bloco": 6,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por baixo",
+    "posicao_chegada": "Guarda aberta – por baixo",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Manter a distância com os pés",
+    "prerequisito": "Pés ativos no quadril e nos bíceps",
+    "passos": [
+      "Pé no quadril",
+      "Outro pé no bíceps",
+      "Ajustar a distância",
+      "Recompor quando ele avançar"
+    ],
+    "pontos_atencao": [
+      "Pés sempre em contato",
+      "Distância controlada",
+      "Recompor rápido"
+    ],
+    "erro_comum": "Pés soltos sem pressão",
+    "principios": [
+      {
+        "id": "espaco",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Avança para cima",
+    "continuacao": "R18",
+    "conexoes": [
+      "P18",
+      "R18"
+    ],
+    "videos": [
+      {
+        "youtube_id": "h_xvTQ4hIlc",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+  },
+  {
+    "id": "P21",
+    "nome": "Retenção com inversão",
+    "bloco": 6,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por baixo",
+    "posicao_chegada": "Guarda aberta – por baixo",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Girar sobre os ombros para recompor a guarda",
+    "prerequisito": "Mobilidade e pescoço protegido",
+    "passos": [
+      "Perceber o passador ganhando o lado",
+      "Girar sobre os ombros, nunca sobre o pescoço",
+      "Trazer as pernas de volta",
+      "Recompor a guarda"
+    ],
+    "pontos_atencao": [
+      "Girar sobre os ombros",
+      "Cabeça de lado",
+      "Recompor rápido"
+    ],
+    "erro_comum": "Girar sobre o pescoço",
+    "principios": [
+      {
+        "id": "quadril",
+        "principal": true
+      },
+      {
+        "id": "protecao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Tenta passar",
+    "continuacao": "P18",
+    "conexoes": [
+      "P18",
+      "P22"
+    ],
+    "videos": [
+      {
+        "youtube_id": "n9yI1hx7jCY",
+        "idioma": "en",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+  },
+  {
+    "id": "P22",
+    "nome": "Retenção contra o toreando",
+    "bloco": 6,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por baixo",
+    "posicao_chegada": "Guarda aberta – por baixo",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Defender o toreando trazendo a perna para dentro",
+    "prerequisito": "Perna por dentro",
+    "passos": [
+      "Perceber a volta do passador",
+      "Trazer a perna para dentro",
+      "Fugir o quadril",
+      "Recompor a guarda"
+    ],
+    "pontos_atencao": [
+      "Perna entra entre vocês",
+      "Fuga junto",
+      "Recompor"
+    ],
+    "erro_comum": "Ficar parado",
+    "principios": [
+      {
+        "id": "quadril",
+        "principal": true
+      },
+      {
+        "id": "espaco",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Tenta passar",
+    "continuacao": "P18",
+    "conexoes": [
+      "P03",
+      "P18"
+    ],
+    "videos": [
+      {
+        "youtube_id": "n9yI1hx7jCY",
+        "idioma": "en",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+  },
+  {
+    "id": "P23",
+    "nome": "Retenção contra o corte de joelho",
+    "bloco": 6,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Meia guarda – por baixo",
+    "posicao_chegada": "Meia guarda – por baixo",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Defender o corte de joelho na meia guarda",
+    "prerequisito": "Escudo de joelho",
+    "passos": [
+      "Montar o escudo de joelho",
+      "Pegar o underhook",
+      "Fugir o quadril",
+      "Recompor a guarda"
+    ],
+    "pontos_atencao": [
+      "Escudo firme",
+      "Underhook",
+      "Recompor"
+    ],
+    "erro_comum": "Escudo frouxo",
+    "principios": [
+      {
+        "id": "espaco",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Corta o joelho",
+    "continuacao": "R23",
+    "conexoes": [
+      "P04",
+      "R23"
+    ],
+    "videos": [
+      {
+        "youtube_id": "7HT5Y7loDcU",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+  },
+  {
+    "id": "P24",
+    "nome": "Repor a guarda fechada",
+    "bloco": 6,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por baixo",
+    "posicao_chegada": "Guarda fechada – por baixo",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Voltar à guarda fechada a partir da guarda aberta",
+    "prerequisito": "Quadril perto do adversário",
+    "passos": [
+      "Fugir o quadril para perto",
+      "Trazer as pernas em volta da cintura",
+      "Fechar os pés",
+      "Puxar com as pernas"
+    ],
+    "pontos_atencao": [
+      "Quadril perto",
+      "Fechar baixo, na cintura",
+      "Puxar com as pernas"
+    ],
+    "erro_comum": "Fechar alto no peito",
+    "principios": [
+      {
+        "id": "quadril",
+        "principal": true
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Abre a guarda",
+    "continuacao": "G15",
+    "conexoes": [
+      "P18",
+      "G15"
+    ],
+    "videos": [
+      {
+        "youtube_id": "e2gWZR16XMA",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+  },
+  {
+    "id": "P25",
+    "nome": "Passagem de meia guarda pelo lado oposto",
+    "bloco": 6,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Meia guarda – por cima",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "passar",
+    "objetivo": "Trocar a base e passar a meia guarda",
+    "prerequisito": "Domínio da meia guarda",
+    "passos": [
+      "Dominar a meia guarda",
+      "Trocar a base virando o quadril",
+      "Soltar a perna presa",
+      "Estabilizar"
+    ],
+    "pontos_atencao": [
+      "Domínio antes da troca",
+      "Base ampla",
+      "Estabilizar"
+    ],
+    "erro_comum": "Trocar a base sem domínio",
+    "principios": [
+      {
+        "id": "base",
+        "principal": true
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Prende de novo",
+    "continuacao": "P17",
+    "conexoes": [
+      "P08",
+      "P17"
+    ],
+    "videos": [
+      {
+        "youtube_id": "gcU61ADD5XA",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+  }
+]

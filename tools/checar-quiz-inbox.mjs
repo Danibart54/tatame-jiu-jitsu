@@ -1,8 +1,10 @@
 // Confere rascunhos de quiz em inbox/quiz/ antes da aprovação (v2, proposta de eficiência 2026-12-17).
 // Uso: node tools/checar-quiz-inbox.mjs ID1 ID2 ...
-//      node tools/checar-quiz-inbox.mjs --lote      (todos os rascunhos de inbox/quiz/ que ainda não estão em data/quiz/)
+//      node tools/checar-quiz-inbox.mjs --lote      (todos os rascunhos de inbox/quiz/ que ainda não estão no catálogo aprovado)
 // ERRO = precisa corrigir (sai com código 1). AVISO = corrigir ou justificar em "observacoes" (não bloqueia).
 import fs from 'node:fs';
+import { lerCatalogo } from './catalogo.mjs';
+const catalogo = new Map(lerCatalogo().map(t => [t.id, t]));
 
 const base = JSON.parse(fs.readFileSync('public/data/tecnicas.json', 'utf8'));
 const porId = new Map(base.tecnicas.map((t) => [t.id, t]));
@@ -19,7 +21,7 @@ const parecido = (a, b) => {
 
 let ids = process.argv.slice(2);
 if (ids[0] === '--lote') {
-  const publicados = new Set(fs.readdirSync('data/quiz').map((f) => f.replace(/\.json$/, '')));
+  const publicados = new Set([...catalogo.values()].filter(t => t.quiz).map(t => t.id));
   ids = fs.readdirSync('inbox/quiz').filter((f) => /^[A-Z]{1,2}\d{2}\.json$/.test(f)).map((f) => f.replace(/\.json$/, '')).filter((id) => !publicados.has(id));
 }
 
@@ -35,7 +37,7 @@ for (const id of ids) {
   const chavesId = Object.keys(q).filter((k) => PADRAO_ID.test(k));
   if (chavesId.length) erros.push(`chave com nome de técnica no nível de cima (${chavesId.join(', ')}): formato aninhado`);
   if (q.tecnica) {
-    if (porId.has(id) && !fs.existsSync(`data/tecnicas/${id}.json`)) avisos.push('bloco "tecnica" num quiz de técnica que já existe (a ficha publicada não muda por aqui)');
+    if (porId.has(id) && !catalogo.has(id)) avisos.push('bloco "tecnica" num quiz de técnica que já existe (a ficha publicada não muda por aqui)');
     else {
       const t = q.tecnica;
       if (t.id !== id) erros.push(`tecnica.id "${t.id}" diferente do arquivo`);
@@ -44,13 +46,25 @@ for (const id of ids) {
       if ((t.bloco ?? 0) > 10 && !ligadas.some(doExame)) erros.push(`${id} não está ligada a nenhuma técnica do exame (blocos 1-10)`);
       if ((t.bloco ?? 0) >= 1 && (t.bloco ?? 0) <= 10) erros.push(`técnica nova no bloco ${t.bloco}: técnica nova fica no bloco 11 ou maior (regra do dono)`);
       if ((t.principios ?? []).filter((p) => p.principal).length !== 1) erros.push('tecnica.principios precisa de exatamente um principal');
-      for (const v of t.videos ?? []) if (!v.fonte) erros.push(`vídeo ${v.youtube_id} sem "fonte"`);
+      for (const v of Array.isArray(t.videos) ? t.videos : []) if (!v?.fonte) erros.push(`vídeo ${v?.youtube_id} sem "fonte"`);
     }
   } else if (!porId.has(id)) erros.push('técnica nova sem bloco "tecnica"');
 
+  // Para uma técnica já publicada, os ajustes do gerador prevalecem sobre o rascunho.
+  const videos = (porId.get(id) ?? q.tecnica)?.videos;
+  const idsVideo = new Set();
+  if (!Array.isArray(videos) || videos.length < 1 || videos.length > 2) erros.push('a técnica precisa de 1 a 2 vídeos oficiais');
+  if (Array.isArray(videos)) for (const v of videos) {
+    if (typeof v?.youtube_id !== 'string' || !/^[\w-]{11}$/.test(v.youtube_id)) { erros.push('vídeo com youtube_id inválido'); continue; }
+    if (idsVideo.has(v.youtube_id)) erros.push(`vídeo repetido na técnica: ${v.youtube_id}`);
+    idsVideo.add(v.youtube_id);
+  }
+
   // ---- perguntas ----
-  const ps = Array.isArray(q.perguntas) ? q.perguntas : [];
+  const ps = Array.isArray(q.perguntas) ? q.perguntas.map(p => p ?? {}) : [];
   if (ps.length !== 8) erros.push(`${ps.length} perguntas (precisa de 8)`);
+  const gerais = ps.filter(p => !('youtube_id' in p) && !['video', 'momento_video'].includes(p.tipo)).length;
+  if (gerais < 5) erros.push(`só ${gerais} perguntas gerais (mínimo 5 para o quiz sem vídeo)`);
   const pos = [0, 0, 0, 0];
   let certaMaisLonga = 0, absolutas = 0;
   const contagemDistrator = new Map();
@@ -58,7 +72,12 @@ for (const id of ids) {
     const n = `Q${i + 1}`;
     if (!p.enunciado) erros.push(`${n}: sem enunciado`);
     else if (palavras(p.enunciado).length > 25) avisos.push(`${n}: enunciado com mais de 25 palavras`);
-    if (p.timestamp_seg != null) erros.push(`${n}: timestamp_seg sem conferência`);
+    if ('youtube_id' in p && !idsVideo.has(p.youtube_id)) erros.push(`${n}: vídeo ${p.youtube_id} não pertence à técnica`);
+    if ('timestamp_seg' in p) {
+      if (!('youtube_id' in p) || !Number.isSafeInteger(p.timestamp_seg) || p.timestamp_seg < 0)
+        erros.push(`${n}: timestamp_seg exige youtube_id e segundos inteiros não negativos`);
+      else avisos.push(`${n}: confirmar o trecho com o dono antes da aprovação`);
+    }
     if (p.alternativas?.length !== 4) { erros.push(`${n}: ${p.alternativas?.length ?? 0} alternativas`); return; }
     if (new Set(p.alternativas.map((a) => a.trim().toLowerCase())).size !== 4) erros.push(`${n}: alternativas repetidas`);
     if (p.explicacoes?.length !== 4) erros.push(`${n}: explicacoes precisa de 4`);

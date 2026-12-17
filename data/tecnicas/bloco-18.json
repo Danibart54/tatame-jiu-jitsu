@@ -1,0 +1,558 @@
+[
+  {
+    "id": "NC01",
+    "nome": "Retenção de guarda sem kimono",
+    "bloco": 18,
+    "nivel": 2,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por baixo",
+    "posicao_chegada": "Guarda aberta – por baixo",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Manter a guarda sem pegadas na roupa, usando molduras e pernas que trocam de lugar",
+    "prerequisito": "Joelhos e pés entre você e o passador",
+    "passos": [
+      "Colocar molduras com os antebraços no ombro e no quadril dele",
+      "Girar a perna por dentro para recolocar o joelho (pummel)",
+      "Fugir o quadril para o lado da passagem",
+      "Voltar de frente com os pés no quadril"
+    ],
+    "pontos_atencao": [
+      "Joelho por dentro sempre",
+      "Molduras antes de fugir o quadril",
+      "Nunca deixar ele colar o peito"
+    ],
+    "erro_comum": "Ficar de costas no chão esperando, sem trocar as pernas",
+    "principios": [
+      {
+        "id": "espaco",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Corta o joelho e cola o peito",
+    "continuacao": "NE06",
+    "conexoes": [
+      "P18",
+      "P19",
+      "F03"
+    ],
+    "videos": [
+      {
+        "youtube_id": "IFWV2AIeq64",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "iLnLwQ0q48M",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/nogi.mjs"
+  },
+  {
+    "id": "NC02",
+    "nome": "Passagem cortando o joelho sem kimono",
+    "bloco": 18,
+    "nivel": 2,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "Meia guarda – por cima",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "passar",
+    "objetivo": "Cortar o joelho por cima da coxa do adversário com controle de cabeça e underhook",
+    "prerequisito": "Underhook do lado oposto e cabeça controlada (crossface)",
+    "passos": [
+      "Fazer o underhook do lado de longe",
+      "Controlar a cabeça com o crossface",
+      "Deslizar o joelho por cima da coxa dele",
+      "Soltar a perna de trás e fechar o 100 kg"
+    ],
+    "pontos_atencao": [
+      "Cabeça dele virada para longe",
+      "Quadril baixo durante o corte",
+      "Underhook impede ele de virar de lado"
+    ],
+    "erro_comum": "Cortar o joelho alto, sem controle da parte de cima",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Faz o underhook e vira de lado",
+    "continuacao": "L18",
+    "conexoes": [
+      "P04",
+      "P10",
+      "PA10"
+    ],
+    "videos": [
+      {
+        "youtube_id": "Bfou2H_G4ow",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "aYLxwUZ7mis",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/nogi.mjs"
+  },
+  {
+    "id": "NC03",
+    "nome": "Passagem toreando sem kimono",
+    "bloco": 18,
+    "nivel": 2,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por cima",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "passar",
+    "objetivo": "Jogar as pernas do adversário para o lado segurando nos joelhos ou canelas",
+    "prerequisito": "Mãos nos joelhos ou nas canelas e postura em pé",
+    "passos": [
+      "Segurar os joelhos dele por fora",
+      "Empurrar as pernas para um lado e correr para o outro",
+      "Prender o quadril com a mão",
+      "Cair no 100 kg ou no joelho na barriga"
+    ],
+    "pontos_atencao": [
+      "Empurrar para baixo e para o lado",
+      "Correr em ângulo, não em linha reta",
+      "Prender o quadril antes de ele girar"
+    ],
+    "erro_comum": "Esperar parado e ele recolocar os pés",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Gira e recoloca os pés",
+    "continuacao": "NC02",
+    "conexoes": [
+      "P03",
+      "PA05",
+      "NC01"
+    ],
+    "videos": [
+      {
+        "youtube_id": "8_gyx-T86jU",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "1_qN_Qnkn0k",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/nogi.mjs"
+  },
+  {
+    "id": "NC04",
+    "nome": "Luta de mãos nas costas (hand fighting)",
+    "bloco": 18,
+    "nivel": 3,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "Costas – atacando",
+    "posicao_chegada": "Costas – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Tirar as mãos do adversário do caminho para encaixar o mata-leão",
+    "prerequisito": "Costas com ganchos e cinto de segurança",
+    "passos": [
+      "Prender o punho da mão que defende o pescoço",
+      "Puxar a mão dele para baixo, para o quadril",
+      "Passar o braço do estrangulamento por baixo do queixo",
+      "Fechar o mata-leão"
+    ],
+    "pontos_atencao": [
+      "Controlar o punho, não os dedos",
+      "Uma mão de cada vez",
+      "Cabeça colada atrás da dele"
+    ],
+    "erro_comum": "Forçar o braço contra as duas mãos dele",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Troca as mãos para defender",
+    "continuacao": "C06",
+    "conexoes": [
+      "C05",
+      "C06",
+      "CA07"
+    ],
+    "videos": [
+      {
+        "youtube_id": "Jg4llGHY7xs",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "kTgxP47RPV4",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/nogi.mjs"
+  },
+  {
+    "id": "NC05",
+    "nome": "Guilhotina de cotovelo alto",
+    "bloco": 18,
+    "nivel": 3,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular o pescoço do adversário com o cotovelo alto, por cima do ombro dele",
+    "prerequisito": "Braço por baixo do queixo e cabeça dele baixa",
+    "passos": [
+      "Envolver o pescoço com o braço por baixo do queixo",
+      "Fechar a mão em cima do punho",
+      "Levantar o cotovelo acima do ombro dele",
+      "Puxar para o lado e para cima devagar"
+    ],
+    "pontos_atencao": [
+      "Cotovelo alto, por cima do ombro dele",
+      "Antebraço na garganta",
+      "Puxar para o lado, não só para cima"
+    ],
+    "erro_comum": "Puxar para cima com o cotovelo baixo, só forçando o pescoço",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Passa a cabeça para o lado e tenta passar a guarda",
+    "continuacao": "NC06",
+    "conexoes": [
+      "G07",
+      "S20",
+      "NC08"
+    ],
+    "videos": [
+      {
+        "youtube_id": "Qw6froy7tcw",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "SfjTtyyK7mY",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "seguranca": "A guilhotina também força a coluna cervical: aperte devagar, solte no primeiro tapinha e nunca dê tranco puxando o pescoço. O professor decide.",
+    "origem": "tools/fonte-congelada/nogi.mjs"
+  },
+  {
+    "id": "NC06",
+    "nome": "Guilhotina com braço dentro (arm-in)",
+    "bloco": 18,
+    "nivel": 3,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular prendendo a cabeça e um braço do adversário juntos",
+    "prerequisito": "Braço dele dentro da sua guilhotina",
+    "passos": [
+      "Envolver o pescoço e o braço dele juntos",
+      "Fechar as mãos (palma com palma)",
+      "Fechar a guarda ou prender o quadril",
+      "Puxar e apertar com os cotovelos"
+    ],
+    "pontos_atencao": [
+      "Braço dele bem encaixado",
+      "Pegada perto do pescoço",
+      "Apertar com os cotovelos, não com as mãos"
+    ],
+    "erro_comum": "Pegada longe do pescoço, deixando espaço",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Tira o braço para fora",
+    "continuacao": "NC05",
+    "conexoes": [
+      "G07",
+      "FA01",
+      "NC07"
+    ],
+    "videos": [
+      {
+        "youtube_id": "p-GCzBN4tH8",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "thTqY3H3rF0",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "seguranca": "A guilhotina também força a coluna cervical: aperte devagar, solte no primeiro tapinha e nunca dê tranco puxando o pescoço. O professor decide.",
+    "origem": "tools/fonte-congelada/nogi.mjs"
+  },
+  {
+    "id": "NC07",
+    "nome": "Guilhotina de dez dedos",
+    "bloco": 18,
+    "nivel": 3,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "Gravata de frente (front headlock) – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular com as duas mãos entrelaçadas por baixo do queixo do adversário",
+    "prerequisito": "Gravata de frente e mãos livres para entrelaçar",
+    "passos": [
+      "Da gravata de frente, passar o braço por baixo do queixo",
+      "Entrelaçar os dedos das duas mãos",
+      "Colar o peito na cabeça dele",
+      "Puxar as mãos para o peito devagar"
+    ],
+    "pontos_atencao": [
+      "Antebraço na garganta",
+      "Peito na cabeça",
+      "Apertar devagar"
+    ],
+    "erro_comum": "Entrelaçar as mãos longe do pescoço",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Esconde o queixo e gira",
+    "continuacao": "FA01",
+    "conexoes": [
+      "NE03",
+      "FA01",
+      "NC06",
+      "G07",
+      "Q12"
+    ],
+    "videos": [
+      {
+        "youtube_id": "1JzoISbWbXc",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "6kcnCEgrPhk",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "seguranca": "A guilhotina também força a coluna cervical: aperte devagar, solte no primeiro tapinha e nunca dê tranco puxando o pescoço. O professor decide.",
+    "origem": "tools/fonte-congelada/nogi.mjs"
+  },
+  {
+    "id": "NC08",
+    "nome": "Estrangulamento Von Flue (contra a guilhotina)",
+    "bloco": 18,
+    "nivel": 3,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "100 kg – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular com o ombro quando o adversário segura a guilhotina e você já passou para o 100 kg",
+    "prerequisito": "Ter passado para o lado contrário ao braço da guilhotina",
+    "passos": [
+      "Passar para o 100 kg do lado oposto ao braço dele",
+      "Manter a cabeça colada ao peito dele",
+      "Empurrar o ombro no pescoço dele",
+      "Pressionar com o peso, devagar"
+    ],
+    "pontos_atencao": [
+      "Passar para o lado certo",
+      "Ombro no pescoço",
+      "Peso do corpo, não força do braço"
+    ],
+    "erro_comum": "Ficar do lado do braço da guilhotina",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Solta a guilhotina",
+    "continuacao": "L18",
+    "conexoes": [
+      "S20",
+      "G07",
+      "NC05"
+    ],
+    "videos": [
+      {
+        "youtube_id": "VQmn_23mWk8",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "ppfGLzKCNJo",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/nogi.mjs"
+  },
+  {
+    "id": "NC09",
+    "nome": "Raspagem de quadril para guilhotina",
+    "bloco": 18,
+    "nivel": 2,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Usar a raspagem de quadril e, se o adversário apoiar a mão, encaixar a guilhotina",
+    "prerequisito": "Adversário com postura alta e raspagem de quadril armada",
+    "passos": [
+      "Sentar e tentar a raspagem de quadril",
+      "Quando ele apoiar a mão, envolver o pescoço",
+      "Fechar a guarda ou prender o quadril",
+      "Puxar a guilhotina devagar"
+    ],
+    "pontos_atencao": [
+      "Sentar rápido",
+      "Envolver o pescoço quando ele apoia",
+      "Combinar as duas ameaças"
+    ],
+    "erro_comum": "Insistir na raspagem quando ele já apoiou a mão",
+    "principios": [
+      {
+        "id": "timing",
+        "principal": true
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Apoia a mão no chão para segurar a raspagem",
+    "continuacao": "NC05",
+    "conexoes": [
+      "R03",
+      "G07",
+      "NC05"
+    ],
+    "videos": [
+      {
+        "youtube_id": "TDnbsXpkKQU",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "1Tlv4uhZT-g",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "seguranca": "A guilhotina também força a coluna cervical: aperte devagar, solte no primeiro tapinha e nunca dê tranco puxando o pescoço. O professor decide.",
+    "origem": "tools/fonte-congelada/nogi.mjs"
+  },
+  {
+    "id": "NC10",
+    "nome": "Triângulo de braço da meia guarda por cima",
+    "bloco": 18,
+    "nivel": 3,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "Meia guarda – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular com a cabeça e o braço do adversário presos, ainda na meia guarda",
+    "prerequisito": "Braço dele levantado e cabeça presa",
+    "passos": [
+      "Empurrar o braço dele para cima da cabeça",
+      "Passar o braço por trás do pescoço e fechar a pegada",
+      "Passar a perna para fora da meia guarda",
+      "Cair de lado e apertar"
+    ],
+    "pontos_atencao": [
+      "Braço dele levantado",
+      "Pegada fechada",
+      "Passar a perna antes de apertar"
+    ],
+    "erro_comum": "Apertar ainda preso na meia guarda",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Abaixa o braço e se defende",
+    "continuacao": "L04",
+    "conexoes": [
+      "L04",
+      "P10",
+      "NC02"
+    ],
+    "videos": [
+      {
+        "youtube_id": "Jfxq7bqE7uU",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "2DU9lo3WnCM",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/nogi.mjs"
+  }
+]

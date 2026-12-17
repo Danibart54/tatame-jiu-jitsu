@@ -1,0 +1,725 @@
+[
+  {
+    "id": "C01",
+    "nome": "Pegada de costas do 4 apoios",
+    "bloco": 9,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "4 apoios – por cima",
+    "posicao_chegada": "Costas – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Pegar as costas de quem está nos 4 apoios",
+    "prerequisito": "Cinto de segurança antes do primeiro gancho",
+    "passos": [
+      "Peso sobre as costas do adversário",
+      "Fazer o cinto de segurança",
+      "Colocar o primeiro gancho",
+      "Rolar para o lado do braço de baixo e colocar o segundo"
+    ],
+    "pontos_atencao": [
+      "Peso nas costas dele",
+      "Cinto antes do gancho",
+      "Rolar para o lado do braço de baixo"
+    ],
+    "erro_comum": "Colocar os ganchos sem controlar o tronco",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Fecha os cotovelos nos joelhos",
+    "continuacao": "C15",
+    "conexoes": [
+      "C15",
+      "C05",
+      "S09"
+    ],
+    "videos": [
+      {
+        "youtube_id": "EcOIGzL9SBU",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+  },
+  {
+    "id": "C02",
+    "nome": "Pegada de costas da guarda fechada",
+    "bloco": 9,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por baixo",
+    "posicao_chegada": "Costas – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Arrastar o braço e subir pelas costas a partir da guarda",
+    "prerequisito": "Controle do braço do adversário",
+    "passos": [
+      "Puxar o braço dele para o outro lado do corpo",
+      "Fugir o quadril para o lado",
+      "Subir pelas costas abraçando",
+      "Soltar a guarda e colocar os ganchos"
+    ],
+    "pontos_atencao": [
+      "Controlar o braço antes de sair",
+      "Abraçar antes de soltar a guarda",
+      "Peito colado"
+    ],
+    "erro_comum": "Soltar a guarda antes de abraçar",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Puxa o braço de volta",
+    "continuacao": "C05",
+    "conexoes": [
+      "G16",
+      "C05"
+    ],
+    "videos": [
+      {
+        "youtube_id": "m722mKpUgGM",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "pepGMEnwg5U",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+  },
+  {
+    "id": "C03",
+    "nome": "Pegada de costas da meia guarda",
+    "bloco": 9,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Meia guarda – por baixo",
+    "posicao_chegada": "Costas – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Sair por baixo da meia guarda e subir pelas costas",
+    "prerequisito": "Vencer o underhook",
+    "passos": [
+      "Ganhar o underhook",
+      "Sair de lado por baixo do adversário",
+      "Subir pelas costas",
+      "Colocar os ganchos"
+    ],
+    "pontos_atencao": [
+      "Underhook profundo",
+      "Cabeça colada",
+      "Subir pelas costas, não pela frente"
+    ],
+    "erro_comum": "Ficar de costas no chão e perder o underhook",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Faz o whizzer",
+    "continuacao": "C05",
+    "conexoes": [
+      "R17",
+      "C05"
+    ],
+    "videos": [
+      {
+        "youtube_id": "9Hjwi1Fk2OQ",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+  },
+  {
+    "id": "C04",
+    "nome": "Pegada de costas da emborcada",
+    "bloco": 9,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por cima",
+    "posicao_chegada": "Costas – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Acompanhar o giro de quem defende a passagem e pegar as costas",
+    "prerequisito": "Pressão da emborcada",
+    "passos": [
+      "Pressionar na emborcada",
+      "Ele vira para defender a passagem",
+      "Acompanhar o giro",
+      "Colocar os ganchos"
+    ],
+    "pontos_atencao": [
+      "Acompanhar o giro sem soltar",
+      "Ganchos assim que ele virar",
+      "Peito colado"
+    ],
+    "erro_comum": "Soltar a pressão no giro",
+    "principios": [
+      {
+        "id": "timing",
+        "principal": true
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Vira de bruços",
+    "continuacao": "C05",
+    "conexoes": [
+      "P05",
+      "C05"
+    ],
+    "videos": [
+      {
+        "youtube_id": "AAZ4g_6SslU",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "WL-ZiAjhGKY",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+  },
+  {
+    "id": "C05",
+    "nome": "Cinto de segurança e ganchos",
+    "bloco": 9,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Costas – atacando",
+    "posicao_chegada": "Costas – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Controlar as costas com cinto de segurança e ganchos",
+    "prerequisito": "Peito colado nas costas",
+    "passos": [
+      "Uma mão por cima do ombro, outra por baixo do braço",
+      "Mãos fechadas no peito dele",
+      "Ganchos com os pés para fora",
+      "Peito colado"
+    ],
+    "pontos_atencao": [
+      "Cinto de segurança firme",
+      "Pés para fora, sem cruzar",
+      "Peito colado nas costas"
+    ],
+    "erro_comum": "Cruzar os pés e ficar exposto à chave de pé",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Escorrega para o lado",
+    "continuacao": "C06",
+    "conexoes": [
+      "C06",
+      "C11",
+      "C12"
+    ],
+    "videos": [
+      {
+        "youtube_id": "nHwgyNykZj8",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+  },
+  {
+    "id": "C06",
+    "nome": "Mata-leão",
+    "bloco": 9,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Costas – atacando",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular nas costas com o braço em volta do pescoço",
+    "prerequisito": "Controle das costas com ganchos",
+    "passos": [
+      "Braço em volta do pescoço, cotovelo no queixo",
+      "Mão no bíceps do outro braço",
+      "Outra mão atrás da cabeça",
+      "Peito colado e fechar os cotovelos"
+    ],
+    "pontos_atencao": [
+      "Cotovelo alinhado com o queixo",
+      "Peito colado",
+      "Ajustar o queixo antes de apertar"
+    ],
+    "erro_comum": "Apertar com o queixo dele baixo, só machucando a mandíbula",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Puxa o braço com as duas mãos",
+    "continuacao": "C07",
+    "conexoes": [
+      "C07",
+      "C08",
+      "S21"
+    ],
+    "videos": [
+      {
+        "youtube_id": "7JvP8UwnUQA",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "iGPnOEGdbho",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+  },
+  {
+    "id": "C07",
+    "nome": "Lapela cruzada das costas",
+    "bloco": 9,
+    "nivel": 2,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Costas – atacando",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular com a gola a partir das costas",
+    "prerequisito": "Pegada funda na gola",
+    "passos": [
+      "Puxar a gola para baixo com uma mão",
+      "Pegada funda com a outra",
+      "Outra mão na lapela oposta",
+      "Puxar e apertar"
+    ],
+    "pontos_atencao": [
+      "Pegada funda",
+      "Puxar a gola para baixo antes",
+      "Peito colado",
+      "Se a lapela não entrar, troque por gola funda e empurre a nuca com a outra mão (acabamento da antiga C10)"
+    ],
+    "erro_comum": "Pegada rasa",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Protege a gola",
+    "continuacao": "C08",
+    "conexoes": [
+      "C06",
+      "C08"
+    ],
+    "videos": [
+      {
+        "youtube_id": "XThBm4jaJFE",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "fhUB9Bg0oNY",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": [
+      "tools/fonte-congelada/bloco-09-10.mjs",
+      "decisions/2026-12-16.md (C10 → C07, decisão do dono)"
+    ]
+  },
+  {
+    "id": "C08",
+    "nome": "Arco e flecha",
+    "bloco": 9,
+    "nivel": 2,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Costas – atacando",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular puxando gola e calça como um arco",
+    "prerequisito": "Gola funda com uma mão",
+    "passos": [
+      "Gola funda com uma mão",
+      "Outra mão na calça ou joelho",
+      "Sair de lado e passar a perna por cima",
+      "Esticar o corpo como um arco"
+    ],
+    "pontos_atencao": [
+      "Gola funda",
+      "Sair de lado",
+      "Esticar o corpo"
+    ],
+    "erro_comum": "Ficar atrás sem sair de lado",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Protege a gola",
+    "continuacao": "C09",
+    "conexoes": [
+      "C07",
+      "C09"
+    ],
+    "videos": [
+      {
+        "youtube_id": "ZXbBlOR4Uv0",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "SYnJx5_E8II",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+  },
+  {
+    "id": "C09",
+    "nome": "Armlock das costas",
+    "bloco": 9,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Costas – atacando",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Finalizar o braço que defende o pescoço",
+    "prerequisito": "Isolar o braço que defende",
+    "passos": [
+      "Prender o braço que defende o pescoço",
+      "Passar a perna por cima da cabeça dele",
+      "Girar mantendo o braço no peito",
+      "Estender o quadril e finalizar"
+    ],
+    "pontos_atencao": [
+      "Isolar o braço",
+      "Passar a perna sem perder o controle",
+      "Finalizar devagar"
+    ],
+    "erro_comum": "Perder o controle das costas no giro",
+    "principios": [
+      {
+        "id": "timing",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Puxa o braço",
+    "continuacao": "C06",
+    "conexoes": [
+      "C06",
+      "C08"
+    ],
+    "videos": [
+      {
+        "youtube_id": "xV7bYjiogLc",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+  },
+  {
+    "id": "C11",
+    "nome": "Triângulo de corpo (body triangle)",
+    "bloco": 9,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Costas – atacando",
+    "posicao_chegada": "Costas – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Travar o tronco do adversário com as pernas em triângulo",
+    "prerequisito": "Costas controladas",
+    "passos": [
+      "Com os ganchos, passar uma perna em volta do tronco",
+      "Cruzar o pé por baixo da outra perna",
+      "Travar atrás do joelho",
+      "Apertar o tronco e manter o cinto"
+    ],
+    "pontos_atencao": [
+      "Travar atrás do joelho",
+      "Apertar o tronco",
+      "Manter o cinto"
+    ],
+    "erro_comum": "Cruzar os pés pela frente",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Tenta virar",
+    "continuacao": "C06",
+    "conexoes": [
+      "C05",
+      "C06"
+    ],
+    "videos": [
+      {
+        "youtube_id": "nHwgyNykZj8",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+  },
+  {
+    "id": "C12",
+    "nome": "Recuperar as costas quando ele escapa",
+    "bloco": 9,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Costas – atacando",
+    "posicao_chegada": "Costas – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Trocar de lado quando o adversário escorrega",
+    "prerequisito": "Cinto de segurança mantido",
+    "passos": [
+      "Perceber o adversário escorregando para um lado",
+      "Manter o cinto de segurança",
+      "Tirar o gancho e trocar de lado",
+      "Recolocar os ganchos e estabilizar"
+    ],
+    "pontos_atencao": [
+      "Manter o cinto",
+      "Trocar rápido",
+      "Peito colado"
+    ],
+    "erro_comum": "Soltar o cinto",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Escorrega para o lado",
+    "continuacao": "C13",
+    "conexoes": [
+      "C05",
+      "C13",
+      "S08"
+    ],
+    "videos": [
+      {
+        "youtube_id": "02lfKGoskds",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+  },
+  {
+    "id": "C13",
+    "nome": "Das costas para a montada",
+    "bloco": 9,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Costas – atacando",
+    "posicao_chegada": "Montada – por cima",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Subir para a montada quando o adversário escapa das costas para o lado",
+    "prerequisito": "Perceber a fuga do adversário para o lado",
+    "passos": [
+      "Sentir o adversário escorregar para o lado e encostar as costas no chão",
+      "Soltar o gancho de baixo",
+      "Passar a perna por cima do quadril dele",
+      "Estabilizar na montada"
+    ],
+    "pontos_atencao": [
+      "Reagir no começo da fuga",
+      "Peso em cima dele durante a troca",
+      "Estabilizar antes de atacar"
+    ],
+    "erro_comum": "Atrasar a troca e ele repor a guarda",
+    "principios": [
+      {
+        "id": "timing",
+        "principal": true
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Vira de frente para você",
+    "continuacao": "M03",
+    "conexoes": [
+      "C12",
+      "M10"
+    ],
+    "videos": [
+      {
+        "youtube_id": "nHwgyNykZj8",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-09-10.mjs"
+  },
+  {
+    "id": "C14",
+    "nome": "Costas a partir do sprawl",
+    "bloco": 9,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "Costas – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Girar para as costas depois de defender a queda",
+    "prerequisito": "Sprawl encaixado e quadril pesado",
+    "passos": [
+      "Defender a entrada com o sprawl",
+      "Afastar a cabeça do adversário",
+      "Girar para trás dele sem tirar o peso",
+      "Fazer o cinto e colocar os ganchos"
+    ],
+    "pontos_atencao": [
+      "Quadril pesado no sprawl",
+      "Girar sem soltar o peso",
+      "Cinto antes dos ganchos"
+    ],
+    "erro_comum": "Ficar parado no sprawl e deixar ele recompor",
+    "principios": [
+      {
+        "id": "timing",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Puxa a perna e tenta levantar",
+    "continuacao": "C01",
+    "conexoes": [
+      "Q11",
+      "C01"
+    ],
+    "videos": [
+      {
+        "youtube_id": "3CFY47UsWvA",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-09-10.mjs"
+  },
+  {
+    "id": "C15",
+    "nome": "Segundo gancho no 4 apoios",
+    "bloco": 9,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "4 apoios – por cima",
+    "posicao_chegada": "Costas – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Colocar o segundo gancho no adversário que está nos 4 apoios",
+    "prerequisito": "Primeiro gancho e cinto de segurança firmes",
+    "passos": [
+      "Com o primeiro gancho, fazer o cinto de segurança",
+      "Colocar o peso em cima das costas",
+      "Rolar para o lado do braço de baixo",
+      "Encaixar o segundo gancho com o pé para fora"
+    ],
+    "pontos_atencao": [
+      "Cinto firme antes de rolar",
+      "Rolar para o lado certo",
+      "Pés para fora, sem cruzar"
+    ],
+    "erro_comum": "Tentar o segundo gancho cedo demais e ser derrubado",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Fecha os cotovelos nos joelhos",
+    "continuacao": "C05",
+    "conexoes": [
+      "C01",
+      "C05"
+    ],
+    "videos": [
+      {
+        "youtube_id": "DrzqUm6652s",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-09-10.mjs"
+  }
+]

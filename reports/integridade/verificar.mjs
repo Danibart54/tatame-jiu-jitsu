@@ -28,7 +28,12 @@ const ARQ_TR = 'public/data/trilhas.json';
 
 const dados = ler(ARQ_T);
 const trilhas = ler(ARQ_TR);
-const T = dados.tecnicas ?? [];
+// Listas ausentes contam como vazias para registrar bloqueios e concluir o relatório.
+const T = (dados.tecnicas ?? []).map(t => ({
+  ...t,
+  videos: Array.isArray(t.videos) ? t.videos.map(v => v ?? {}) : [],
+  perguntas: Array.isArray(t.perguntas) ? t.perguntas.map(p => p ?? {}) : [],
+}));
 const stats = {};
 
 // ---------- topo ----------
@@ -87,12 +92,13 @@ for (const t of T) {
   if (typeof t.reacao_parceiro !== 'string') add('importante', ARQ_T, c('reacao_parceiro'), 'deve ser string (pode ser vazia)', AG.cur);
   if (['finalizar', 'derrubar'].includes(t.objetivo_tipo) && !texto(t.seguranca)) add('importante', ARQ_T, c('seguranca'), `objetivo ${t.objetivo_tipo} sem orientação de segurança`, AG.cur);
   // vídeos
-  if (!Array.isArray(t.videos) || t.videos.length < 1) add('bloqueante', ARQ_T, c('videos'), 'sem vídeo', AG.cur);
+  if (t.videos.length < 1) add('bloqueante', ARQ_T, c('videos'), 'sem vídeo', AG.cur);
   else {
+    if (t.videos.length > 2) add('bloqueante', ARQ_T, c('videos'), 'máximo de 2 vídeos oficiais por técnica', AG.cur);
     const vistos = new Set();
     t.videos.forEach((v, i) => {
-      if (!RE_YT.test(v.youtube_id ?? '')) add('bloqueante', ARQ_T, c(`videos[${i}].youtube_id`), `id de vídeo inválido ${v.youtube_id}${/!$/.test(v.youtube_id ?? '') ? ' (marcador de revisão "!" ficou no id: fonte usa "ID!@idioma" e o parser de tools/fonte/comum.mjs só tira "!" no fim)' : ''}`, AG.ger);
-      if (vistos.has(v.youtube_id)) add('melhoria', ARQ_T, c(`videos[${i}]`), 'vídeo repetido na mesma técnica', AG.cur);
+      if (typeof v.youtube_id !== 'string' || !RE_YT.test(v.youtube_id)) add('bloqueante', ARQ_T, c(`videos[${i}].youtube_id`), `id de vídeo inválido ${v.youtube_id}${/!$/.test(v.youtube_id ?? '') ? ' (marcador de revisão "!" ficou no id: fonte usa "ID!@idioma" e o parser de tools/fonte/comum.mjs só tira "!" no fim)' : ''}`, AG.ger);
+      if (vistos.has(v.youtube_id)) add('bloqueante', ARQ_T, c(`videos[${i}]`), 'vídeo repetido na mesma técnica', AG.cur);
       vistos.add(v.youtube_id);
       if (!texto(v.idioma)) add('importante', ARQ_T, c(`videos[${i}].idioma`), 'sem idioma', AG.cur);
       if (v.inicio_seg != null && v.fim_seg != null && !(v.inicio_seg < v.fim_seg)) add('bloqueante', ARQ_T, c(`videos[${i}]`), `inicio_seg ${v.inicio_seg} >= fim_seg ${v.fim_seg}`, AG.cur);
@@ -188,15 +194,22 @@ stats.coberturaSequenciaPorBloco = Object.fromEntries([...blocos.values()].map((
 // ---------- perguntas ----------
 const enunciados = new Map(); const pares = new Map();
 let nPerg = 0; const porTipo = {}; let ambiguas = 0; let semDistratorProximo = 0;
+const dependeDeVideo = (p) => 'youtube_id' in p || ['video', 'momento_video'].includes(p.tipo);
 const campoDoTipo = { objetivo: 'objetivo', prerequisito: 'prerequisito', erro: 'erro_comum' };
 for (const t of T) {
   const c = (campo) => `${t.id}.${campo}`;
   const P = t.perguntas ?? [];
-  if (P.length < 5) add('bloqueante', ARQ_T, c('perguntas'), `só ${P.length} perguntas (mínimo 5)`, AG.quiz);
+  const gerais = P.filter(p => !dependeDeVideo(p)).length;
+  if (gerais < 5) add('bloqueante', ARQ_T, c('perguntas'), `só ${gerais} perguntas gerais (mínimo 5 para o quiz sem vídeo)`, AG.quiz);
+  const videos = new Set(t.videos.map(v => v.youtube_id));
   const tipos = new Set();
   P.forEach((p, i) => {
     nPerg++; porTipo[p.tipo] = (porTipo[p.tipo] ?? 0) + 1; tipos.add(p.tipo);
     const cp = c(`perguntas[${i}]`);
+    if ('youtube_id' in p && !videos.has(p.youtube_id))
+      add('bloqueante', ARQ_T, `${cp}.youtube_id`, `vídeo ${p.youtube_id} não pertence à técnica`, AG.quiz);
+    if ('timestamp_seg' in p && (!('youtube_id' in p) || !Number.isSafeInteger(p.timestamp_seg) || p.timestamp_seg < 0))
+      add('bloqueante', ARQ_T, `${cp}.timestamp_seg`, 'timestamp_seg exige youtube_id e segundos inteiros não negativos', AG.quiz);
     if (!TIPOS_PERGUNTA.includes(p.tipo)) add('importante', ARQ_T, `${cp}.tipo`, `tipo desconhecido ${p.tipo}`, AG.quiz);
     if (!texto(p.enunciado)) add('bloqueante', ARQ_T, `${cp}.enunciado`, 'vazio', AG.quiz);
     if (!texto(p.explicacao)) add('bloqueante', ARQ_T, `${cp}.explicacao`, 'sem explicação', AG.quiz);
@@ -209,7 +222,7 @@ for (const t of T) {
     const esperado = p.tipo === 'continuacao' ? porId.get(t.continuacao)?.nome
       : p.tipo === 'principio' ? dados.principios.find((x) => x.id === t.principios.find((y) => y.principal)?.id)?.nome
       : p.tipo === 'video' ? t.pontos_atencao[0] : t[campoDoTipo[p.tipo]];
-    // Só vale para perguntas de template; as aprovadas (data/quiz, com explicacoes[]) não copiam a ficha.
+    // Só vale para perguntas de template; as aprovadas (com explicacoes[]) não copiam a ficha.
     if (!p.explicacoes && esperado && certa !== esperado) add('bloqueante', ARQ_T, `${cp}.correta`, `alternativa marcada “${certa}” não é a da ficha “${esperado}”`, AG.quiz);
     // Mais de uma alternativa defensável: distrator igual a outro campo da própria ficha.
     const daFicha = [t.objetivo, t.prerequisito, t.erro_comum, ...t.pontos_atencao, ...t.passos].map(norm);
@@ -246,9 +259,10 @@ stats.perguntas = nPerg; stats.perguntasPorTipo = porTipo;
 stats.perguntasComDistratorSuspeito = ambiguas;
 stats.perguntasSemDistratorProximo = semDistratorProximo;
 stats.tecnicasComMenosDe6 = T.filter((t) => t.perguntas.length < 6).length;
-const video = T.flatMap((t) => t.perguntas.filter((p) => p.tipo === 'video').map(() => t));
-stats.perguntasVideoSemTrecho = T.filter((t) => t.perguntas.some((p) => p.tipo === 'video' && p.inicio_seg == null)).length;
-stats.perguntasVideoEmVideoDeRevisao = T.filter((t) => t.videos[0]?.revisao && t.perguntas.some((p) => p.tipo === 'video')).length;
+stats.perguntasVideoSemTrecho = T.filter(t => t.perguntas.some(p => dependeDeVideo(p) && p.timestamp_seg == null)).length;
+stats.perguntasVideoEmVideoDeRevisao = T.filter(t => t.perguntas.some(p =>
+  dependeDeVideo(p) && t.videos.some(v => v.revisao && (!p.youtube_id || p.youtube_id === v.youtube_id))
+)).length;
 
 // ---------- obrigatórias ----------
 const marcadas = T.filter((t) => t.obrigatoria).map((t) => t.id).sort();

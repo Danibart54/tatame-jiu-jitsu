@@ -1,0 +1,1245 @@
+[
+  {
+    "id": "NE01",
+    "nome": "Controle de punho e 2 contra 1",
+    "bloco": 17,
+    "nivel": 1,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "Em pé",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Sem roupa para segurar, controlar o punho e prender um braço com as duas mãos para atacar",
+    "prerequisito": "Mão em cima do punho dele, com o polegar junto aos dedos",
+    "passos": [
+      "Segurar o punho dele com a mão do mesmo lado",
+      "Passar a outra mão por baixo e abraçar o braço acima do cotovelo",
+      "Colar o braço dele no seu peito, com o cotovelo para baixo",
+      "Usar o controle para entrar na queda, no arm drag ou nas costas"
+    ],
+    "pontos_atencao": [
+      "Controle acima do cotovelo, não só no punho",
+      "Braço dele colado no seu peito",
+      "Cabeça perto do ombro dele, protegida"
+    ],
+    "erro_comum": "Segurar só o punho com os braços esticados e ele girar a mão para soltar",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Gira o punho e puxa o cotovelo para trás",
+    "continuacao": "NE05",
+    "conexoes": [
+      "F09",
+      "RA11",
+      "NE02"
+    ],
+    "videos": [
+      {
+        "youtube_id": "F-9tV6kU018",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "KeYzG9249X0",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/nogi.mjs"
+  },
+  {
+    "id": "NE02",
+    "nome": "Underhook e overhook (luta de braços)",
+    "bloco": 17,
+    "nivel": 1,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "Em pé",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Ganhar o braço por baixo (underhook) para controlar a postura e o quadril do adversário",
+    "prerequisito": "Postura baixa e cabeça encostada na dele",
+    "passos": [
+      "Encostar a testa na têmpora dele",
+      "Passar o braço por dentro e por baixo da axila dele",
+      "Levantar o cotovelo para tirar a base",
+      "Se ele ganhar o seu braço, girar o seu braço por dentro de novo (pummel)"
+    ],
+    "pontos_atencao": [
+      "Cabeça do lado do underhook",
+      "Cotovelo alto, mão nas costas dele",
+      "Pummel rápido, sem parar"
+    ],
+    "erro_comum": "Ficar com a cabeça longe e deixar ele ganhar os dois braços por baixo",
+    "principios": [
+      {
+        "id": "base",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Passa o braço por dentro para recuperar o underhook",
+    "continuacao": "NE10",
+    "conexoes": [
+      "F07",
+      "Q01",
+      "NE01"
+    ],
+    "videos": [
+      {
+        "youtube_id": "H0XpUFwtlaI",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "a_w8F7XGVbw",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/nogi.mjs"
+  },
+  {
+    "id": "NE03",
+    "nome": "Snap down para a gravata de frente",
+    "bloco": 17,
+    "nivel": 2,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "Gravata de frente (front headlock) – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Puxar a cabeça do adversário para baixo e cair na gravata de frente",
+    "prerequisito": "Mão na nuca e controle de um punho ou cotovelo",
+    "passos": [
+      "Segurar a nuca e o cotovelo do mesmo lado",
+      "Dar um passo para trás puxando a cabeça para baixo",
+      "Quando as mãos dele tocarem o chão, envolver a cabeça",
+      "Fechar a gravata de frente com o peito pesando"
+    ],
+    "pontos_atencao": [
+      "Puxar com o passo para trás, não só com o braço",
+      "Fazer quando ele avança",
+      "Peito na cabeça dele logo depois"
+    ],
+    "erro_comum": "Puxar sem se mover e ele levantar a cabeça",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Levanta a cabeça e volta a ficar em pé",
+    "continuacao": "NE04",
+    "conexoes": [
+      "Q11",
+      "Q12",
+      "FA01"
+    ],
+    "videos": [
+      {
+        "youtube_id": "VM2OCINT3kI",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "z-srqu_6HDw",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "seguranca": "O parceiro precisa dominar o rolamento e a queda. Controle a descida e não caia com o peso em cima dele.",
+    "origem": "tools/fonte-congelada/nogi.mjs"
+  },
+  {
+    "id": "NE04",
+    "nome": "Giro para as costas da gravata de frente (go-behind)",
+    "bloco": 17,
+    "nivel": 2,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "Gravata de frente (front headlock) – por cima",
+    "posicao_chegada": "Costas – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Contornar o adversário que está de 4 apoios a partir da gravata de frente e chegar às costas",
+    "prerequisito": "Gravata de frente com peso no peito e controle de um braço",
+    "passos": [
+      "Prender a cabeça e um braço dele",
+      "Bloquear o ombro com o peito e girar para o lado do braço preso",
+      "Passar o joelho por trás do ombro dele",
+      "Chegar às costas e segurar a cintura ou o cinto de segurança"
+    ],
+    "pontos_atencao": [
+      "Peso no ombro dele durante o giro",
+      "Girar curto e perto",
+      "Controlar o quadril ao chegar"
+    ],
+    "erro_comum": "Girar longe e ele sentar de frente",
+    "principios": [
+      {
+        "id": "quadril",
+        "principal": true
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Senta e tenta virar de frente",
+    "continuacao": "C05",
+    "conexoes": [
+      "C01",
+      "C14",
+      "NE03"
+    ],
+    "videos": [
+      {
+        "youtube_id": "NgTGWMA-c_k",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "6wakzXnNVcc",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/nogi.mjs"
+  },
+  {
+    "id": "NE05",
+    "nome": "Arm drag em pé",
+    "bloco": 17,
+    "nivel": 2,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "Costas – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Puxar o braço do adversário através do seu corpo para chegar às costas ou às pernas",
+    "prerequisito": "Controle de punho e pegada no tríceps",
+    "passos": [
+      "Controlar o punho dele com a mão cruzada",
+      "Segurar o tríceps com a outra mão",
+      "Puxar o braço através do seu corpo e dar um passo para o lado",
+      "Abraçar a cintura por trás ou atacar a perna"
+    ],
+    "pontos_atencao": [
+      "Puxar e mover os pés ao mesmo tempo",
+      "Cabeça perto das costas dele",
+      "Entrar logo, antes de ele virar"
+    ],
+    "erro_comum": "Puxar o braço parado no lugar",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Gira para ficar de frente",
+    "continuacao": "NE10",
+    "conexoes": [
+      "RA11",
+      "Q07",
+      "NE01"
+    ],
+    "videos": [
+      {
+        "youtube_id": "rwq5g9RvPz8",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "HalaX_WHJ6c",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/nogi.mjs"
+  },
+  {
+    "id": "NE06",
+    "nome": "Levantar da guarda sentada (wrestle-up)",
+    "bloco": 17,
+    "nivel": 2,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda sentada – por baixo",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "inverter",
+    "objetivo": "Da guarda sentada, levantar agarrando a perna do adversário e derrubar",
+    "prerequisito": "Controle de um braço ou underhook e apoio de uma mão no chão",
+    "passos": [
+      "Da guarda sentada, pegar o underhook ou o controle do braço",
+      "Apoiar a mão de trás e tirar o quadril do chão",
+      "Agarrar a perna dele e subir de joelhos",
+      "Terminar com a queda de uma perna ou duas"
+    ],
+    "pontos_atencao": [
+      "Tirar o quadril do chão antes de agarrar",
+      "Cabeça do lado de fora",
+      "Subir junto com a pegada"
+    ],
+    "erro_comum": "Ficar sentado tentando puxar só com os braços",
+    "principios": [
+      {
+        "id": "quadril",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Empurra a cabeça e tenta guilhotina",
+    "continuacao": "Q07",
+    "conexoes": [
+      "R24",
+      "F04",
+      "Q06"
+    ],
+    "videos": [
+      {
+        "youtube_id": "TUnCBOrU_Ew",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "NtVCL6fHkbU",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/nogi.mjs"
+  },
+  {
+    "id": "NE07",
+    "nome": "Body lock por trás e volta ao chão (mat return)",
+    "bloco": 17,
+    "nivel": 3,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "Costas – atacando",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Com o adversário em pé de costas, travar a cintura e trazê-lo de volta ao chão com controle",
+    "prerequisito": "Mãos travadas na cintura dele, por trás",
+    "passos": [
+      "Travar as mãos na frente do quadril dele",
+      "Colar o peito nas costas",
+      "Prender o joelho dele com o seu joelho (knee pinch) e sentar para o lado",
+      "Cair junto e colocar os ganchos"
+    ],
+    "pontos_atencao": [
+      "Mãos baixas, na altura do quadril",
+      "Peito colado",
+      "Sentar para o lado, não para trás"
+    ],
+    "erro_comum": "Levantar ele alto e cair de costas",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Tenta soltar as mãos e virar de frente",
+    "continuacao": "C05",
+    "conexoes": [
+      "D11",
+      "Q15",
+      "C14"
+    ],
+    "videos": [
+      {
+        "youtube_id": "_bMKyEK9SaI",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "yhj0c_7QZOA",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "seguranca": "O parceiro precisa dominar o rolamento e a queda. Controle a descida e não caia com o peso em cima dele.",
+    "origem": "tools/fonte-congelada/nogi.mjs"
+  },
+  {
+    "id": "NE08",
+    "nome": "Defesa da queda de uma perna com whizzer",
+    "bloco": 17,
+    "nivel": 2,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "Em pé",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Defender a queda de uma perna com o overhook (whizzer) e o sprawl",
+    "prerequisito": "Reagir assim que ele agarra a perna",
+    "passos": [
+      "Passar o braço por cima do braço dele (overhook) e pressionar o ombro",
+      "Jogar o quadril para baixo e para a frente",
+      "Esticar a perna presa para trás",
+      "Empurrar a cabeça dele para fora e girar para soltar a perna"
+    ],
+    "pontos_atencao": [
+      "Quadril pesado no ombro dele",
+      "Whizzer apertado",
+      "Cabeça dele empurrada para fora"
+    ],
+    "erro_comum": "Ficar em pé reto, pulando numa perna só",
+    "principios": [
+      {
+        "id": "base",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Sobe a perna presa e muda de pegada",
+    "continuacao": "NE03",
+    "conexoes": [
+      "Q11",
+      "Q07",
+      "F13"
+    ],
+    "videos": [
+      {
+        "youtube_id": "5SmCpBtNnRM",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "oDnt6Nflakc",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/nogi.mjs"
+  },
+  {
+    "id": "NE09",
+    "nome": "Passar por baixo do braço (duck under)",
+    "bloco": 17,
+    "nivel": 2,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "Costas – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Passar a cabeça por baixo do braço do adversário para chegar às costas",
+    "prerequisito": "Controle da nuca ou do braço e ele empurrando você",
+    "passos": [
+      "Levantar o cotovelo dele com a mão",
+      "Abaixar e passar a cabeça por baixo do braço",
+      "Dar o passo para o lado de trás",
+      "Travar a cintura e levar ao chão"
+    ],
+    "pontos_atencao": [
+      "Abaixar com as pernas, não com as costas",
+      "Passo profundo para trás dele",
+      "Travar a cintura logo"
+    ],
+    "erro_comum": "Abaixar a cabeça na frente dele e tomar guilhotina",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Abaixa o braço e fecha o espaço",
+    "continuacao": "NE07",
+    "conexoes": [
+      "Q06",
+      "D06",
+      "NE02"
+    ],
+    "videos": [
+      {
+        "youtube_id": "LfjM-ot3sBg",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "BRXaBhuJLsE",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/nogi.mjs"
+  },
+  {
+    "id": "NE10",
+    "nome": "Queda pegando o tornozelo (ankle pick)",
+    "bloco": 17,
+    "nivel": 2,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Puxar a cabeça para baixo e pegar o tornozelo da frente para derrubar",
+    "prerequisito": "Controle da nuca e ele com o peso na perna da frente",
+    "passos": [
+      "Puxar a cabeça dele para baixo e para o lado",
+      "Dar o passo e abaixar a postura",
+      "Pegar o calcanhar da perna da frente",
+      "Empurrar com o ombro e cair por cima"
+    ],
+    "pontos_atencao": [
+      "Puxar a cabeça antes de abaixar",
+      "Pegar atrás do calcanhar",
+      "Ombro empurra o joelho dele"
+    ],
+    "erro_comum": "Abaixar sem tirar o peso da perna dele",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Levanta a perna e recua",
+    "continuacao": "L18",
+    "conexoes": [
+      "Q07",
+      "GM12",
+      "NE03"
+    ],
+    "videos": [
+      {
+        "youtube_id": "scSz133WGyA",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "hjwFc7FwHS4",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "seguranca": "O parceiro precisa dominar o rolamento e a queda. Controle a descida e não caia com o peso em cima dele.",
+    "origem": "tools/fonte-congelada/nogi.mjs"
+  },
+  {
+    "id": "NE11",
+    "nome": "Queda batendo no joelho (knee tap)",
+    "bloco": 17,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Levar o peso dele para uma perna e travar esse joelho com a mão para derrubar",
+    "prerequisito": "Pegada na nuca e o peso dele na perna que vai ser bloqueada",
+    "passos": [
+      "Pegar a nuca (ou a gola) com uma mão",
+      "Puxar a cabeça dele para baixo e para o lado da perna que vai bloquear",
+      "Dar um passo para dentro e travar por fora o joelho dessa perna com a mão livre",
+      "Empurrar com o corpo na diagonal, por cima do joelho travado, e cair por cima"
+    ],
+    "pontos_atencao": [
+      "Peso dele na perna antes de tocar o joelho",
+      "A mão trava o joelho, não puxa a perna",
+      "Empurrar na direção da perna travada"
+    ],
+    "erro_comum": "Bater no joelho sem antes levar o peso dele para aquela perna",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Afasta o quadril e se curva para a frente",
+    "continuacao": "NE03",
+    "conexoes": [
+      "F07",
+      "F10",
+      "NE01",
+      "NE02",
+      "NE03",
+      "NE10",
+      "P17",
+      "Q06",
+      "Q07",
+      "Q18"
+    ],
+    "videos": [
+      {
+        "youtube_id": "uJLvjDXQ5NU",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=uJLvjDXQ5NU"
+      }
+    ],
+    "seguranca": "O parceiro precisa dominar a queda lateral (F10). Trave o joelho com a mão aberta, sem bater nem empurrar o joelho para dentro. Caia ao lado dele, não com o peso em cima.",
+    "fontes": [
+      "https://thegrapplingconjecture.blogspot.com/2026/01/the-year-in-nogi-grappling-2025-pt2.html"
+    ],
+    "aprovado_em": "2026-12-16",
+    "origem": [
+      "inbox/posicoes/2026-12-16-knee-tap.json",
+      "inbox/quiz/NE11.json"
+    ],
+    "quiz": {
+      "id_tecnica": "NE11",
+      "aprovado_em": "2026-12-16",
+      "origem": "inbox/quiz/NE11.json",
+      "perguntas": [
+        {
+          "id": "NE11-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Você está em pé com a mão na nuca dele. Qual é a ideia do knee tap?",
+          "alternativas": [
+            "Agarrar as duas pernas e tirar ele do chão de uma vez",
+            "Pôr o peso dele numa perna e travar esse joelho com a mão",
+            "Varrer o pé dele com a sola do seu pé",
+            "Puxar a cabeça até ele cair de joelhos"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Agarrar as duas pernas é a baiana (Q06), que exige entrar fundo nas pernas.",
+            "Certo: com o peso na perna e o joelho travado, ele não dá o passo para se salvar.",
+            "Varrer o pé com a sola é rasteira (de-ashi-barai, Q17), outra técnica.",
+            "Só puxar a cabeça leva ao snap down (NE03), não derruba de lado."
+          ]
+        },
+        {
+          "id": "NE11-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Antes de levar a mão ao joelho dele, o que precisa acontecer?",
+          "alternativas": [
+            "Ele estar com o peso na perna que você vai travar",
+            "Você estar ajoelhado no tatame",
+            "Ele estar com as duas mãos apoiadas na sua cintura",
+            "Você soltar a pegada da nuca"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: perna com peso não sai do lugar; é isso que o toque no joelho aproveita.",
+            "Ajoelhar não é preciso: o knee tap é uma queda curta, quase sem mudar de nível.",
+            "As mãos dele na sua cintura não preparam a queda; o que importa é onde está o peso.",
+            "A pegada da nuca é o que leva o peso para a perna; soltar desfaz o preparo."
+          ]
+        },
+        {
+          "id": "NE11-Q3",
+          "tipo": "principio",
+          "enunciado": "Puxar a cabeça dele para o lado antes de travar o joelho aplica qual princípio?",
+          "alternativas": [
+            "Proteção (pescoço e braços)",
+            "Espaço e moldura (frames)",
+            "Desequilíbrio (kuzushi)",
+            "Posição antes da finalização"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Proteção é cuidar do seu pescoço e braços; aqui você está atacando.",
+            "Frames criam distância; o knee tap precisa de você perto.",
+            "Certo: o puxão tira a base e prende o peso numa perna; é o princípio principal.",
+            "Esse princípio vale no chão, para estabilizar antes de finalizar."
+          ]
+        },
+        {
+          "id": "NE11-Q4",
+          "tipo": "erro",
+          "enunciado": "O que acontece se você tocar o joelho sem antes puxar a cabeça dele?",
+          "alternativas": [
+            "Ele cai do mesmo jeito, só que mais devagar e para o lado",
+            "Ele tira a perna do lugar e você fica abaixado, sem queda",
+            "Você chega direto às costas dele pelo lado da perna",
+            "Ele é obrigado a sentar na guarda"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Sem peso na perna, o toque não derruba: ele só dá um passo.",
+            "Certo: esse é o erro comum; a perna sem peso escapa e você fica exposto.",
+            "O toque no joelho não leva às costas; isso pede o duck under (NE09) ou o body lock.",
+            "Ele não tem motivo para sentar; continua em pé e em base."
+          ]
+        },
+        {
+          "id": "NE11-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você puxou a cabeça, mas ele afasta o quadril e se curva para a frente. O que vem depois?",
+          "alternativas": [
+            "Insistir no toque no mesmo joelho",
+            "Soltar tudo e voltar para a base em pé",
+            "Sentar e puxar a guarda",
+            "Snap down para a gravata de frente"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Com o quadril longe, o joelho dele fica fora do seu alcance.",
+            "Soltar desperdiça a cabeça baixa dele, que é uma oportunidade.",
+            "Puxar a guarda troca uma posição de ataque por uma por baixo, sem usar a reação dele.",
+            "Certo: cabeça baixa e quadril para trás são a deixa do snap down (NE03)."
+          ],
+          "tecnica_relacionada": "NE03"
+        },
+        {
+          "id": "NE11-Q6",
+          "tipo": "situacao",
+          "enunciado": "Ele avança e põe o peso na perna da frente. Você está com a nuca dele. O que faz?",
+          "alternativas": [
+            "Puxa a cabeça para o lado dessa perna e trava o joelho",
+            "Espera ele recuar o peso para atacar a outra perna",
+            "Solta a nuca e recua um passo para recomeçar as pegadas",
+            "Puxa ele para cima e para trás"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: ele mesmo carregou a perna; você só completa o desequilíbrio (timing).",
+            "Esperar desperdiça o momento em que o peso já está onde você quer.",
+            "Recomeçar joga fora a pegada e o peso dele, que já estão prontos.",
+            "Puxar para trás tira o peso da perna da frente, o contrário do que você quer."
+          ]
+        },
+        {
+          "id": "NE11-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Qual é a diferença entre o knee tap e o hiza-guruma (Q18)?",
+          "alternativas": [
+            "Knee tap trava o joelho com a mão; hiza-guruma, com o pé",
+            "Os dois agarram o tornozelo dele e puxam o pé para o alto",
+            "O knee tap só funciona com kimono, puxando a gola",
+            "O hiza-guruma leva às costas; o knee tap, à guarda"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: a ideia de travar o joelho é a mesma; a ferramenta muda.",
+            "Agarrar o tornozelo é o ankle pick (NE10).",
+            "O knee tap funciona com e sem kimono; sem kimono, a pegada é na nuca.",
+            "Os dois terminam com você por cima, no 100 kg."
+          ],
+          "tecnica_relacionada": "Q18"
+        },
+        {
+          "id": "NE11-Q8",
+          "tipo": "comparacao",
+          "enunciado": "Por que o knee tap é uma boa queda para quem ainda tem medo da baiana (Q06)?",
+          "alternativas": [
+            "Porque não precisa entrar fundo nas pernas dele",
+            "Porque termina sempre em finalização",
+            "Porque derruba sem precisar de pegada",
+            "Porque dispensa o parceiro saber cair na hora da queda"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é uma queda curta; você fica mais alto e não põe a cabeça embaixo dele.",
+            "Termina por cima, no 100 kg; a finalização é outra etapa.",
+            "Precisa sim: a pegada da nuca é o que leva o peso para a perna.",
+            "Toda queda exige que o parceiro saiba cair."
+          ],
+          "tecnica_relacionada": "Q06"
+        }
+      ],
+      "ancora_memoria": "Cabeça para o lado, mão no joelho, empurra na diagonal.",
+      "dica_drill": "1 minuto em dupla: com a pegada na nuca, puxe a cabeça para um lado e toque o joelho daquele lado, sem derrubar. Alterne os lados. Nas 3 últimas, complete a queda devagar, com o parceiro caindo em ukemi lateral (F10).",
+      "reequilibrado_em": "2026-12-17"
+    }
+  },
+  {
+    "id": "NE12",
+    "nome": "Queda com body lock pela frente",
+    "bloco": 17,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "Meia guarda – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Travar as mãos atrás das costas dele, colar o quadril e cair peito com peito por cima",
+    "prerequisito": "Mãos travadas atrás das costas dele, baixas, e quadril colado",
+    "passos": [
+      "Do over-under ou dos dois underhooks, travar as mãos atrás das costas dele",
+      "Colar o quadril no dele e puxar a lombar dele para você",
+      "Dar um passo para o lado e prender a perna dele com a sua",
+      "Girar e cair junto, peito com peito, sem soltar o abraço",
+      "Chegar por cima na meia guarda e dominar antes de passar"
+    ],
+    "pontos_atencao": [
+      "Mãos travadas baixas, na lombar dele",
+      "Quadril colado no dele",
+      "Cabeça colada no peito ou no lado dele",
+      "Cair junto, sem levantar e bater no chão"
+    ],
+    "erro_comum": "Travar as mãos alto com o quadril longe, dando espaço para os frames dele",
+    "principios": [
+      {
+        "id": "quadril",
+        "principal": true
+      },
+      {
+        "id": "kuzushi",
+        "principal": false
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Gira de costas para escapar do abraço",
+    "continuacao": "NE07",
+    "conexoes": [
+      "F07",
+      "F10",
+      "NE02",
+      "NE07",
+      "P08",
+      "PA02",
+      "Q06",
+      "Q09",
+      "Q14"
+    ],
+    "videos": [
+      {
+        "youtube_id": "4jeDyQulyh0",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=4jeDyQulyh0"
+      },
+      {
+        "youtube_id": "o3BuNFvrytw",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=o3BuNFvrytw"
+      }
+    ],
+    "seguranca": "Caia junto e com controle. Nunca levante o parceiro e bata com ele no chão (slam/bate-estaca): é proibido e perigoso. O parceiro precisa dominar a queda (ukemi). Prefira travar mão com mão a entrelaçar os dedos.",
+    "fontes": [
+      "https://www.flograppling.com/articles/12792696-bear-traps-mir-locks-more-technical-trends-from-2024-adcc-worlds",
+      "https://thegrapplingconjecture.blogspot.com/2026/01/the-year-in-nogi-grappling-2025-pt2.html"
+    ],
+    "aprovado_em": "2026-12-16",
+    "origem": [
+      "inbox/posicoes/2026-12-16-queda-body-lock-pela-frente.json",
+      "inbox/quiz/NE12.json"
+    ],
+    "quiz": {
+      "id_tecnica": "NE12",
+      "aprovado_em": "2026-12-16",
+      "origem": "inbox/quiz/NE12.json",
+      "perguntas": [
+        {
+          "id": "NE12-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Por que o body lock pela frente é uma boa queda para quem gosta de jogar por cima?",
+          "alternativas": [
+            "Porque você cai peito com peito e já prende ele no chão por cima",
+            "Porque termina direto nas costas dele, sem passar por nada",
+            "Porque derruba sem precisar ficar perto dele",
+            "Porque obriga ele a puxar a guarda fechada"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: caindo colado, sobra pouco espaço para ele levantar ou repor a guarda.",
+            "As costas só aparecem se ele virar; aí é o body lock por trás (NE07).",
+            "É o contrário: o body lock depende de estar colado nele.",
+            "Ninguém é obrigado a puxar guarda; a queda termina com você por cima."
+          ]
+        },
+        {
+          "id": "NE12-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Antes de tentar a queda, o que precisa estar pronto?",
+          "alternativas": [
+            "Uma mão na nuca e a outra no punho dele",
+            "As duas mãos em uma perna dele",
+            "Mãos travadas baixas nas costas dele e quadril colado",
+            "Pegada na gola e na manga, com os dois braços esticados"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Nuca e punho preparam o snap down ou o knee tap, não o body lock.",
+            "Mãos numa perna são o single leg (Q07).",
+            "Certo: sem as mãos travadas e o quadril junto, não existe body lock.",
+            "Braço esticado mantém distância, o contrário do que essa queda pede."
+          ]
+        },
+        {
+          "id": "NE12-Q3",
+          "tipo": "principio",
+          "enunciado": "Qual princípio explica \"quadril colado no dele antes de derrubar\"?",
+          "alternativas": [
+            "Ângulo",
+            "Controle de quadril",
+            "Espaço e moldura (frames)",
+            "Proteção (pescoço e braços)"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Sair em ângulo ajuda no passo, mas a queda nasce do quadril colado.",
+            "Certo: quem controla o quadril controla a queda; é o princípio principal.",
+            "Frames criam espaço; aqui você quer tirar o espaço.",
+            "Proteção é para quem se defende; aqui você ataca."
+          ]
+        },
+        {
+          "id": "NE12-Q4",
+          "tipo": "erro",
+          "enunciado": "O que acontece se você travar as mãos alto, nas costelas, com o quadril longe?",
+          "alternativas": [
+            "Ele cai mais rápido, porque o seu abraço alto fica mais forte",
+            "Nada muda, o abraço é o que importa",
+            "Você ganha as costas dele na hora",
+            "Ele afasta o quadril, põe os braços no seu peito e escapa"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Abraço alto não tira a base; ele continua em pé.",
+            "Muda tudo: sem quadril colado, o abraço não derruba.",
+            "As costas só aparecem se ele virar; com o quadril longe, ele só se afasta.",
+            "Certo: esse é o erro comum; quadril longe dá espaço para os frames dele."
+          ]
+        },
+        {
+          "id": "NE12-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você travou o body lock pela frente e ele gira de costas para escapar. O que vem depois?",
+          "alternativas": [
+            "Soltar o abraço e recomeçar a luta de pegadas em pé",
+            "Manter o abraço travado e ir para o body lock por trás",
+            "Sentar e puxar a guarda com ele de costas",
+            "Trocar para o knee tap no joelho da frente"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Soltar desperdiça o melhor presente que ele pode dar: as costas.",
+            "Certo: se ele vira, você segue o quadril dele e entra no NE07.",
+            "Puxar a guarda troca uma posição de ataque por uma por baixo.",
+            "O knee tap precisa dele de frente, com o peso numa perna."
+          ],
+          "tecnica_relacionada": "NE07"
+        },
+        {
+          "id": "NE12-Q6",
+          "tipo": "situacao",
+          "enunciado": "Vocês caem e você aterrissa por cima, na meia guarda dele, ainda abraçado. O que faz primeiro?",
+          "alternativas": [
+            "Solta o abraço e levanta para passar a guarda em pé",
+            "Parte direto para uma finalização de braço",
+            "Mantém o peito colado e domina a meia guarda",
+            "Volta a ficar em pé para tentar outra queda"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Soltar e levantar dá o espaço que ele precisa para repor a guarda.",
+            "Atacar sem estabilizar fura a regra: posição antes da finalização.",
+            "Certo: domínio da meia guarda (P08) e depois a passagem body lock (PA02).",
+            "Você já está por cima; voltar em pé joga a queda fora."
+          ],
+          "tecnica_relacionada": "P08"
+        },
+        {
+          "id": "NE12-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Qual é a diferença entre o body lock pela frente e a baiana (Q06)?",
+          "alternativas": [
+            "A baiana agarra as pernas; o body lock prende o tronco",
+            "Os dois agarram as duas pernas dele para derrubar",
+            "O body lock exige kimono para puxar; a baiana não exige",
+            "A baiana termina nas costas; o body lock, na guarda"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: pegadas diferentes; peito com peito, ele tem menos chance de levantar.",
+            "Só a baiana vai nas pernas.",
+            "O body lock não usa a roupa; funciona com e sem kimono.",
+            "A baiana termina por cima, no 100 kg, não nas costas."
+          ],
+          "tecnica_relacionada": "Q06"
+        },
+        {
+          "id": "NE12-Q8",
+          "tipo": "situacao",
+          "enunciado": "No fim da queda, você tirou o parceiro do chão. Como termina a queda?",
+          "alternativas": [
+            "Solta ele lá de cima, para cair mais forte",
+            "Projeta ele de cabeça para garantir os pontos",
+            "Desce junto com ele, de lado, sem soltar o abraço",
+            "Larga o abraço no alto e deixa ele cair sozinho no tatame"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Soltar de cima é perigoso; levantar e bater no chão (slam) é proibido.",
+            "Projetar de cabeça é proibido e pode lesionar o pescoço.",
+            "Certo: cair junto e com controle protege o parceiro e já deixa você por cima.",
+            "Sem o abraço, você perde o controle e ele cai sem proteção."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Mãos baixas, quadril colado, cai junto.",
+      "dica_drill": "1 minuto em dupla: do over-under, trave as mãos atrás das costas dele, cole o quadril e puxe a lombar dele para você, sem derrubar. Solte e repita, trocando o lado do underhook. Nas 2 últimas, complete a queda devagar e caia junto.",
+      "reequilibrado_em": "2026-12-17"
+    }
+  },
+  {
+    "id": "NE13",
+    "nome": "Saída da gravata de frente para as costas (sucker drag)",
+    "bloco": 17,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Gravata de frente – por baixo",
+    "posicao_chegada": "Costas – atacando",
+    "objetivo_tipo": "sair",
+    "objetivo": "Sair da gravata de frente puxando o braço dele por cima da sua cabeça e passando para as costas",
+    "prerequisito": "Pescoço protegido e postura levantada, antes de qualquer pegada dele fechar",
+    "passos": [
+      "Proteger o pescoço: queixo para baixo e mão no punho do braço que abraça a cabeça",
+      "Levantar a postura, com os quadris sob os ombros, sem ficar de quatro com o corpo esticado",
+      "Puxar o braço dele por cima da sua cabeça e girar a cabeça para fora",
+      "Passar para o lado e por trás e pegar as costas (cinto de segurança)"
+    ],
+    "pontos_atencao": [
+      "Queixo para baixo e mão no punho dele",
+      "Quadril sob os ombros, sem corpo esticado",
+      "Sair antes de a pegada dele fechar"
+    ],
+    "erro_comum": "Ficar parado de quatro com a cabeça baixa, esperando a pegada dele fechar",
+    "principios": [
+      {
+        "id": "postura",
+        "principal": true
+      },
+      {
+        "id": "protecao",
+        "principal": false
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Abaixa o quadril e tenta virar de frente para esconder as costas",
+    "continuacao": "C05",
+    "conexoes": [
+      "NE03",
+      "NE04",
+      "FA07",
+      "FA08",
+      "NC07",
+      "C05",
+      "S09"
+    ],
+    "videos": [
+      {
+        "youtube_id": "Etm-WTuI_g0",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=Etm-WTuI_g0"
+      },
+      {
+        "youtube_id": "6xEaLFIjlQ8",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=6xEaLFIjlQ8"
+      }
+    ],
+    "seguranca": "Esta saída vale antes de a pegada fechar. Se a guilhotina ou a gravata já encaixou e o aperto chegou, bata. No drill, quem está por cima segura a cabeça sem apertar.",
+    "fontes": [
+      "https://bjjfanatics.com/blogs/news/the-standing-front-headlock",
+      "https://www.youtube.com/watch?v=Etm-WTuI_g0",
+      "https://bjjmore.com/mexican-ground-karate-escapes-review-craig-jones/"
+    ],
+    "origem": [
+      "inbox/posicoes/2026-12-16-saida-gravata-de-frente-sucker-drag.json"
+    ],
+    "aprovado_em": "2026-12-17",
+    "quiz": {
+      "id_tecnica": "NE13",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/NE13.json",
+      "perguntas": [
+        {
+          "id": "NE13-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Ele segura a sua cabeça na gravata de frente. Qual é a ideia do sucker drag?",
+          "alternativas": [
+            "Agarrar as duas pernas dele e derrubar mesmo com a cabeça presa",
+            "Puxar o braço dele por cima da sua cabeça e ir às costas",
+            "Deitar de costas e puxar a guarda",
+            "Empurrar a cabeça dele para trás com as mãos"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Ir às pernas com a cabeça presa entrega a guilhotina para ele.",
+            "Certo: a cabeça sai por baixo do braço dele e você passa por trás.",
+            "Puxar a guarda com a cabeça presa ajuda a guilhotina dele.",
+            "Empurrar a cabeça dele não tira o braço que abraça o seu pescoço."
+          ]
+        },
+        {
+          "id": "NE13-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Ele acabou de pegar a sua cabeça na gravata de frente. Qual é a primeira coisa a fazer?",
+          "alternativas": [
+            "Girar a cabeça para fora logo de cara, antes de tudo",
+            "Ficar de quatro e esperar",
+            "Proteger o pescoço: queixo baixo e mão no punho dele",
+            "Levar as duas mãos às pernas dele para tentar a queda"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Girar a cabeça antes de proteger o pescoço pode ajudar a pegada dele a fechar.",
+            "Esperar dá tempo para ele escolher o ataque.",
+            "Certo: pescoço protegido primeiro; a saída vem depois.",
+            "Com as duas mãos nas pernas, o seu pescoço fica livre para ele."
+          ]
+        },
+        {
+          "id": "NE13-Q3",
+          "tipo": "principio",
+          "enunciado": "Levantar o tronco, com o quadril sob os ombros, aplica qual princípio principal?",
+          "alternativas": [
+            "Postura",
+            "Alavanca",
+            "Espaço e moldura (frames)",
+            "Posição antes da finalização"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: com a postura alta, o peso dele sai da sua cabeça e você consegue se mexer.",
+            "Alavanca é usar um apoio para torcer ou dobrar; aqui você se levanta.",
+            "Frames afastam o corpo dele; aqui você precisa ficar perto para passar por trás.",
+            "Esse princípio é de quem ataca, antes de finalizar."
+          ]
+        },
+        {
+          "id": "NE13-Q4",
+          "tipo": "erro",
+          "enunciado": "O que acontece se você ficar de quatro, esticado e com a cabeça baixa?",
+          "alternativas": [
+            "Ele perde o equilíbrio por cima e cai para o lado",
+            "Você ganha tempo para respirar e se organizar embaixo",
+            "Ele é obrigado a soltar a sua cabeça para não cair junto de você",
+            "Ele fecha a pegada e escolhe guilhotina, D'Arce ou anaconda"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Ele está por cima, com o peso em você; quem perde a base é você.",
+            "Parado, você perde tempo em vez de ganhar.",
+            "Nada obriga ele a soltar; a pegada dele só melhora.",
+            "Certo: cabeça baixa e corpo esticado são o cenário dos ataques dele."
+          ]
+        },
+        {
+          "id": "NE13-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você passou por trás e chegou às costas. Ele abaixa o quadril para virar de frente. O que vem depois?",
+          "alternativas": [
+            "Soltar tudo e levantar para recomeçar em pé",
+            "Cinto de segurança e ganchos (C05)",
+            "Voltar para a frente dele e brigar pela cabeça",
+            "Puxar a guarda com ele virando de frente"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Soltar desperdiça as costas que você acabou de pegar.",
+            "Certo: o cinto e os ganchos seguram as costas antes de ele virar.",
+            "Voltar para a frente devolve a gravata para ele.",
+            "Puxar a guarda troca as costas por uma posição pior."
+          ],
+          "tecnica_relacionada": "C05"
+        },
+        {
+          "id": "NE13-Q6",
+          "tipo": "situacao",
+          "enunciado": "Você levantou a postura, mas ele ainda abraça a sua cabeça com um braço. Qual é o próximo passo?",
+          "alternativas": [
+            "Puxar o braço dele por cima e girar a cabeça para fora",
+            "Abaixar de novo a cabeça para proteger o pescoço",
+            "Soltar o punho dele para empurrar o quadril com as mãos",
+            "Pular para a guarda fechada com a cabeça presa"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: com a postura alta, o braço dele passa por cima e a cabeça sai.",
+            "Abaixar a cabeça desfaz a postura que você conquistou.",
+            "Soltar o punho libera o braço dele para apertar.",
+            "Pular na guarda com a cabeça presa ajuda a guilhotina dele."
+          ]
+        },
+        {
+          "id": "NE13-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Qual é a diferença entre o sucker drag e o go-behind (NE04)?",
+          "alternativas": [
+            "Os dois são feitos por quem está por cima, prendendo a cabeça dele",
+            "O go-behind é uma finalização de braço; o sucker drag, uma passagem",
+            "Go-behind é de quem prende a cabeça; sucker drag, de quem está preso",
+            "O sucker drag termina na guarda; o go-behind, nas costas"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O sucker drag é de quem está com a cabeça presa.",
+            "O go-behind é um giro para as costas, não uma finalização de braço.",
+            "Certo: é o mesmo momento da luta, visto de cada lado.",
+            "O sucker drag termina nas costas dele."
+          ],
+          "tecnica_relacionada": "NE04"
+        },
+        {
+          "id": "NE13-Q8",
+          "tipo": "situacao",
+          "enunciado": "No treino, a guilhotina dele já encaixou e o aperto chegou. O que você faz?",
+          "alternativas": [
+            "Tenta o sucker drag na força",
+            "Aguenta até ele cansar",
+            "Puxa a cabeça para trás de uma vez",
+            "Bate"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "A saída é para antes de a pegada fechar; na força, com aperto, você arrisca apagar.",
+            "Você apaga antes de ele cansar.",
+            "Puxar de uma vez com o pescoço preso pode lesionar.",
+            "Certo: com o aperto já no pescoço, bater é o seguro."
+          ],
+          "tecnica_relacionada": "NC07",
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Pescoço, postura, braço por cima, costas.",
+      "dica_drill": "1 minuto em dupla: o parceiro segura a gravata de frente sem apertar. Proteja o pescoço, levante a postura, puxe o braço dele por cima da cabeça e passe às costas. Alterne os lados.",
+      "reequilibrado_em": "2026-12-17"
+    }
+  }
+]

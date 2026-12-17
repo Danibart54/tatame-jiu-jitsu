@@ -630,37 +630,46 @@ export function tecnicaVizinha(t) {
   return misturar(t.conexoes ?? []).map(comPerguntas).find(Boolean) ?? null;
 }
 
+/** Uma revisão da vizinha ou sem vídeo usa apenas perguntas independentes de imagens. */
+const perguntaGeral = (p) => !p.youtube_id && !['video', 'momento_video'].includes(p.tipo) && p.timestamp_seg == null;
+
 /**
- * Escolhe as 5 perguntas de uma análise:
- * 1. as que você errou da última vez nesta técnica (primeiro);
- * 2. as que ainda não apareceram;
- * 3. o resto, sorteado.
- * Na revisão de 7 dias, 1 das 5 vem de uma técnica vizinha (e conta para aprovar).
- * Cada pergunta volta com `chave` e, se for da vizinha, `vizinha` (id da técnica).
+ * Prioriza erros anteriores, depois uma pergunta do vídeo ativo, inéditas e demais.
+ * Omitir youtubeId usa o primeiro vídeo disponível. null indica que nenhum está ativo.
+ * Na revisão de 7 dias, uma das cinco perguntas vem da vizinha e conta para aprovar.
  */
-export function montarQuiz(t, { data = hoje(), total = 5, semVideo = tecnicaSemVideo(t) } = {}) {
+export function montarQuiz(t, { data = hoje(), total = 5, semVideo = false, youtubeId } = {}) {
+  const ativo = youtubeId === undefined
+    ? videosDaTecnica(t).find(v => !videoFalhando(v.youtube_id))?.youtube_id
+    : youtubeId;
+  const oficial = !semVideo && ativo && !videoFalhando(ativo) && t.videos?.some(v => v.youtube_id === ativo);
   const erradas = new Set(erradasDaUltima(t.id));
   const vistas = new Set([
     ...estado.analises.filter((a) => a.tecnicaId === t.id).flatMap((a) => a.perguntas ?? []),
     ...(estado.analisesArquivadas?.tecnicas?.[t.id]?.vistas ?? []),
   ]);
-  // Sem nenhum vídeo que toque, a pergunta do tipo "video" fica de fora (há 6 ou mais por técnica).
-  const itens = t.perguntas.map((p, i) => ({ ...p, chave: chavePergunta(t, i) })).filter((p) => !(semVideo && p.tipo === 'video'));
-  const ordem = [
-    ...misturar(itens.filter((p) => erradas.has(p.chave))),
-    ...misturar(itens.filter((p) => !erradas.has(p.chave) && !vistas.has(p.chave))),
-    ...misturar(itens.filter((p) => !erradas.has(p.chave) && vistas.has(p.chave))),
+  // O índice na ficha original faz parte do histórico das perguntas sem id.
+  const itens = t.perguntas.map((p, i) => ({ ...p, chave: chavePergunta(t, i) }))
+    .filter(p => oficial ? !p.youtube_id || p.youtube_id === ativo : perguntaGeral(p));
+  const erros = misturar(itens.filter(p => erradas.has(p.chave)));
+  const demais = [
+    ...misturar(itens.filter(p => !erradas.has(p.chave) && !vistas.has(p.chave))),
+    ...misturar(itens.filter(p => !erradas.has(p.chave) && vistas.has(p.chave))),
   ];
-  const viz = ehRevisaoFinal(t.id, data) ? tecnicaVizinha(t) : null;
-  const escolhidas = ordem.slice(0, viz ? total - 1 : total);
-  if (viz) {
-    // Prefere pergunta da vizinha que aponta de volta para esta técnica; se não houver, sorteia.
-    const idxs = viz.perguntas.map((_, i) => i);
-    const ligadas = idxs.filter((i) => viz.perguntas[i].tecnica_relacionada === t.id);
-    const i = (ligadas.length ? misturar(ligadas) : misturar(idxs))[0];
-    escolhidas.push({ ...viz.perguntas[i], chave: chavePergunta(viz, i), vizinha: viz.id });
+  // Garante espaço para uma específica sem monopolizar o quiz com as já vistas.
+  if (!erros.some(p => p.youtube_id)) {
+    const indice = demais.findIndex(p => p.youtube_id);
+    if (indice > 0) demais.unshift(...demais.splice(indice, 1));
   }
-  return escolhidas;
+  const ordem = [...erros, ...demais];
+  const viz = ehRevisaoFinal(t.id, data) ? tecnicaVizinha(t) : null;
+  if (viz) {
+    const gerais = viz.perguntas.map((p, i) => ({ ...p, chave: chavePergunta(viz, i) })).filter(perguntaGeral);
+    const ligadas = gerais.filter(p => p.tecnica_relacionada === t.id);
+    const pergunta = misturar(ligadas.length ? ligadas : gerais)[0];
+    if (pergunta) return [...ordem.slice(0, total - 1), { ...pergunta, vizinha: viz.id }];
+  }
+  return ordem.slice(0, total);
 }
 
 /** A primeira análise do dia desta posição? (só ela soma na sequência 3 → 5 → 7) */
@@ -975,15 +984,25 @@ export function exportarTrechos() {
 }
 
 /**
- * Onde ver o trecho de uma pergunta errada: o `timestamp_seg` da pergunta (no vídeo principal
- * da técnica) ou, se não houver, o trecho marcado da técnica. Pergunta de técnica vizinha usa a vizinha.
+ * Usa o tempo da pergunta ou a marcação do aluno. Respeita o vínculo com o vídeo
+ * mesmo sem tempo específico. Pergunta de técnica vizinha usa a vizinha.
  */
-export function trechoDaPergunta(p, t) {
+export function trechoDaPergunta(p, t, youtubeId) {
   const alvo = (p?.vizinha && tecnica(p.vizinha)) || t;
   if (!alvo) return null;
   if (p?.timestamp_seg != null && Number.isFinite(Number(p.timestamp_seg))) {
     const yid = p.youtube_id ?? alvo.videos?.[0]?.youtube_id;
     if (yid) return { youtube_id: yid, inicio_seg: Math.max(0, Math.floor(Number(p.timestamp_seg))), fim_seg: null, tecnicaId: alvo.id };
+  }
+  if (p?.youtube_id) {
+    const video = alvo.videos?.find(v => v.youtube_id === p.youtube_id);
+    if (!video) return null;
+    const trecho = trechosDoVideo(p.youtube_id, alvo.id)[0] ?? video;
+    return { youtube_id: p.youtube_id, inicio_seg: trecho.inicio_seg ?? 0, fim_seg: trecho.fim_seg ?? null, tecnicaId: alvo.id };
+  }
+  if (!p?.vizinha && youtubeId !== undefined) {
+    const trecho = youtubeId && trechosDoVideo(youtubeId, alvo.id)[0];
+    return trecho ? { ...trecho, youtube_id: youtubeId } : null;
   }
   return trechoDaTecnica(alvo);
 }

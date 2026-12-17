@@ -1,0 +1,916 @@
+[
+  {
+    "id": "D01",
+    "nome": "Defesa de gravata por trás",
+    "bloco": 2,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé – agarrado pelo agressor",
+    "posicao_chegada": "Em pé",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Aliviar e sair da gravata aplicada por trás",
+    "prerequisito": "Proteger o pescoço puxando o braço do agressor",
+    "passos": [
+      "Puxar o braço do agressor para baixo com as duas mãos",
+      "Virar o queixo para dentro do cotovelo",
+      "Baixar o centro de gravidade",
+      "Sair por baixo ou derrubar"
+    ],
+    "pontos_atencao": [
+      "Pescoço primeiro, saída depois",
+      "Base baixa antes de agir",
+      "Reação imediata"
+    ],
+    "erro_comum": "Tentar sair antes de aliviar o pescoço",
+    "principios": [
+      {
+        "id": "protecao",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Aperta mais e puxa para trás",
+    "continuacao": "D02",
+    "conexoes": [
+      "D02",
+      "D13"
+    ],
+    "videos": [
+      {
+        "youtube_id": "cSZwmva4aC8",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+  },
+  {
+    "id": "D02",
+    "nome": "Defesa de gravata por trás puxando",
+    "bloco": 2,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé – agarrado pelo agressor",
+    "posicao_chegada": "Em pé",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Acompanhar o puxão e escapar da gravata sem cair",
+    "prerequisito": "Dar passos para trás acompanhando o puxão",
+    "passos": [
+      "Puxar o braço do agressor para aliviar",
+      "Andar para trás acompanhando o puxão",
+      "Baixar a base ao lado dele",
+      "Sair ou derrubar"
+    ],
+    "pontos_atencao": [
+      "Não travar no lugar",
+      "Aliviar o pescoço enquanto anda",
+      "Base baixa ao final"
+    ],
+    "erro_comum": "Resistir parado e ser arrastado",
+    "principios": [
+      {
+        "id": "timing",
+        "principal": true
+      },
+      {
+        "id": "protecao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Continua puxando",
+    "continuacao": "D13",
+    "conexoes": [
+      "D01",
+      "D13"
+    ],
+    "videos": [
+      {
+        "youtube_id": "lKlVNtrcmcE",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+  },
+  {
+    "id": "D03",
+    "nome": "Saída de gravata lateral",
+    "bloco": 2,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé – agarrado pelo agressor",
+    "posicao_chegada": "Em pé",
+    "objetivo_tipo": "sair",
+    "objetivo": "Sair da gravata lateral em pé sem ser derrubado",
+    "prerequisito": "Mão na frente do rosto/queixo do agressor",
+    "passos": [
+      "Proteger o pescoço virando o queixo",
+      "Mão de fora no rosto do agressor",
+      "Encaixar o quadril atrás dele com base baixa",
+      "Empurrar o rosto e sair ou derrubar"
+    ],
+    "pontos_atencao": [
+      "Base baixa o tempo todo",
+      "Quadril encaixado atrás dele",
+      "Controlar a cabeça pelo queixo"
+    ],
+    "erro_comum": "Ficar com as pernas retas e ser derrubado",
+    "principios": [
+      {
+        "id": "base",
+        "principal": true
+      },
+      {
+        "id": "protecao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Tenta derrubar para o chão",
+    "continuacao": "D05",
+    "conexoes": [
+      "D04",
+      "D05"
+    ],
+    "videos": [
+      {
+        "youtube_id": "QtgyRrRk9O8",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+  },
+  {
+    "id": "D04",
+    "nome": "Saída de gravata lateral com soco",
+    "bloco": 2,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé – agarrado pelo agressor",
+    "posicao_chegada": "Em pé",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Se proteger dos socos enquanto sai da gravata lateral",
+    "prerequisito": "Proteger o rosto com a mão livre",
+    "passos": [
+      "Mão livre protege o rosto",
+      "Bloquear o braço que soca",
+      "Baixar a base e encaixar o quadril",
+      "Sair pelas costas do agressor"
+    ],
+    "pontos_atencao": [
+      "Rosto protegido antes de tudo",
+      "Bloqueio no braço, não no punho",
+      "Não abrir a guarda das mãos"
+    ],
+    "erro_comum": "Tentar sair sem proteger o rosto",
+    "principios": [
+      {
+        "id": "protecao",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Continua socando",
+    "continuacao": "D03",
+    "conexoes": [
+      "D03",
+      "D05"
+    ],
+    "videos": [
+      {
+        "youtube_id": "tCwfpvUCFl8",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+  },
+  {
+    "id": "D05",
+    "nome": "Saída de gravata lateral no chão",
+    "bloco": 2,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": true,
+    "posicao_partida": "Kesa-gatame – por baixo",
+    "posicao_chegada": "Guarda aberta – por baixo",
+    "objetivo_tipo": "sair",
+    "objetivo": "Escapar da gravata no chão e repor a guarda",
+    "prerequisito": "Proteger o pescoço com a mão de dentro",
+    "passos": [
+      "Mão de dentro protege o pescoço",
+      "Ficar de lado, de frente para o agressor",
+      "Criar espaço com fuga de quadril",
+      "Recolocar a perna e repor a guarda"
+    ],
+    "pontos_atencao": [
+      "Ficar de lado, nunca chapado",
+      "Fuga de quadril antes de virar",
+      "Pescoço sempre protegido"
+    ],
+    "erro_comum": "Tentar empurrar a cabeça dele de costas no chão",
+    "principios": [
+      {
+        "id": "protecao",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Aperta mais a gravata",
+    "continuacao": "S13",
+    "conexoes": [
+      "D03",
+      "S13",
+      "F03"
+    ],
+    "videos": [
+      {
+        "youtube_id": "iaIrYyTf78o",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "ob_vcbUU92c",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-01-03.mjs",
+    "quiz": {
+      "id_tecnica": "D05",
+      "aprovado_em": "2026-12-16",
+      "origem": "inbox/quiz/D05.json",
+      "perguntas": [
+        {
+          "id": "D05-Q1",
+          "tipo": "objetivo",
+          "enunciado": "O agressor caiu com você e mantém a gravata lateral, por cima. Qual é a sua meta nessa técnica?",
+          "alternativas": [
+            "Empurrar a cabeça dele até ele soltar",
+            "Escapar da gravata e repor a guarda",
+            "Levantar direto, ainda com a cabeça presa",
+            "Pegar as costas dele de imediato"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Empurrar a cabeça de costas no chão é o erro comum: gasta força e não solta o pescoço.",
+            "Certo: primeiro sair da gravata e depois colocar a guarda entre você e ele.",
+            "Levantar com a cabeça presa deixa o pescoço sob o peso dele.",
+            "Pegar as costas não é o objetivo; antes é preciso sair do controle dele."
+          ]
+        },
+        {
+          "id": "D05-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Você acabou de cair na gravata lateral no chão. Qual é a primeira ação?",
+          "alternativas": [
+            "Fazer fuga de quadril para longe dele",
+            "Prender a perna dele com a sua",
+            "Colocar a mão de dentro protegendo o pescoço",
+            "Empurrar o rosto dele com as duas mãos"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "A fuga de quadril vem depois; sem o pescoço protegido, mexer pode apertar a gravata.",
+            "Prender a perna não alivia o pescoço, que é o perigo imediato.",
+            "Certo: pescoço protegido primeiro, depois o resto da saída.",
+            "Usar as duas mãos no rosto deixa o pescoço sem proteção e gasta força."
+          ]
+        },
+        {
+          "id": "D05-Q3",
+          "tipo": "principio",
+          "enunciado": "Qual princípio explica a regra \"pescoço protegido antes de qualquer fuga\"?",
+          "alternativas": [
+            "Proteção (pescoço e braços)",
+            "Desequilíbrio (kuzushi)",
+            "Posição antes da finalização",
+            "Pegadas"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: proteção é o princípio principal desta saída.",
+            "Kuzushi é tirar a base de quem está em pé ou por cima; aqui a prioridade é o pescoço.",
+            "Esse princípio vale para quem ataca; você está se defendendo.",
+            "A mão no pescoço não é uma pegada no agressor, é uma proteção."
+          ]
+        },
+        {
+          "id": "D05-Q4",
+          "tipo": "erro",
+          "enunciado": "O que acontece se você ficar chapado de costas e empurrar a cabeça dele?",
+          "alternativas": [
+            "Ele perde a base e você inverte por cima dele",
+            "Você cria espaço com os braços e repõe a guarda",
+            "Nada muda; a saída só fica mais lenta e cansativa",
+            "Seus braços cansam e ele mantém ou aperta a gravata"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Empurrar com os braços não tira a base de quem está deitado com peso em você.",
+            "De costas, o quadril fica preso e não sai espaço para a perna entrar.",
+            "Muda sim: você gasta energia e não sai do lugar.",
+            "Certo: chapado, sem quadril, sobra só força de braço contra o peso dele."
+          ]
+        },
+        {
+          "id": "D05-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você protegeu o pescoço, mas ele está colado e não sai espaço para a guarda. Qual técnica continua daqui?",
+          "alternativas": [
+            "Saída de gravata lateral em pé, mantendo a base",
+            "Saída do kesa-gatame: quadril por baixo e inverter",
+            "Virada de quatro: girar de bruços e subir nos joelhos",
+            "Saída de cotovelo: cotovelo no joelho e repor a guarda"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Essa é a versão em pé (D03), que vem antes de cair no chão.",
+            "Certo: sem espaço para repor, você inverte o kesa-gatame (S13).",
+            "A virada de quatro (S04) parte do 100 kg, não da gravata lateral.",
+            "A saída de cotovelo (S02) é para a montada, não para o kesa-gatame."
+          ],
+          "tecnica_relacionada": "S13"
+        },
+        {
+          "id": "D05-Q6",
+          "tipo": "situacao",
+          "enunciado": "Ao sentir sua mão no pescoço, o agressor aperta mais a gravata. O que você faz?",
+          "alternativas": [
+            "Solta a mão para empurrar o rosto dele com as duas",
+            "Vira de costas para ele para fugir do aperto",
+            "Mantém a mão, fica de lado e foge o quadril",
+            "Fica parado esperando ele cansar de apertar"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Tirar a mão do pescoço é exatamente o que o aperto dele quer.",
+            "Virar de costas expõe o pescoço e as costas.",
+            "Certo: a proteção segura o aperto e o quadril cria a saída. No treino, se apertar de verdade, bata.",
+            "Parado, o peso e o aperto dele só aumentam."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "D05-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Qual é a principal diferença entre sair da gravata lateral em pé (D03) e no chão (D05)?",
+          "alternativas": [
+            "Em pé, evitar a queda; no chão, proteger pescoço e usar quadril",
+            "Em pé se usa fuga de quadril; no chão, só a força dos braços",
+            "No chão não precisa proteger o pescoço, porque o peso dele alivia",
+            "As duas são iguais, só muda o lado da gravata"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: D03 cuida da base em pé; D05 cuida do pescoço e do quadril no chão.",
+            "É o contrário: no chão o quadril é a ferramenta principal.",
+            "No chão o peso dele aumenta a pressão no pescoço, não alivia.",
+            "Mudam a posição, o perigo e a ferramenta da saída."
+          ],
+          "tecnica_relacionada": "D03"
+        },
+        {
+          "id": "D05-Q8",
+          "tipo": "principio",
+          "enunciado": "Por que ficar de lado, de frente para ele, antes de tentar repor a guarda?",
+          "alternativas": [
+            "Para ficar de costas para ele e proteger o rosto",
+            "Para empurrar a cabeça dele com os braços esticados",
+            "Para levantar direto, mesmo com a cabeça ainda presa",
+            "Porque de lado o quadril se move e abre espaço"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "De frente para ele, não de costas; de costas você entrega o pescoço.",
+            "Braço esticado é o erro comum; ficar de lado serve para usar o quadril.",
+            "Ficar de lado não serve para levantar; com a cabeça presa, o pescoço fica sob o peso dele.",
+            "Certo: controle de quadril só funciona de lado; chapado, o peso dele prende."
+          ]
+        }
+      ],
+      "ancora_memoria": "Mão no pescoço, de lado, quadril para fora.",
+      "dica_drill": "1 minuto em dupla: o parceiro monta a gravata lateral no chão sem apertar; você põe a mão no pescoço, vira de lado, faz 2-3 fugas de quadril e repõe a guarda. Alterne os lados a cada repetição.",
+      "reequilibrado_em": "2026-12-17"
+    }
+  },
+  {
+    "id": "D06",
+    "nome": "Abraço por trás por cima dos braços",
+    "bloco": 2,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé – agarrado pelo agressor",
+    "posicao_chegada": "Em pé",
+    "objetivo_tipo": "sair",
+    "objetivo": "Abrir espaço e escapar do abraço que prende os braços",
+    "prerequisito": "Baixar a base e abrir os cotovelos",
+    "passos": [
+      "Baixar o quadril imediatamente",
+      "Abrir os cotovelos para afrouxar",
+      "Levar o quadril para o lado",
+      "Atacar a perna ou girar para frente"
+    ],
+    "pontos_atencao": [
+      "Base baixa evita ser levantado",
+      "Quadril para o lado antes de agir",
+      "Movimento rápido"
+    ],
+    "erro_comum": "Ficar ereto e ser levantado do chão",
+    "principios": [
+      {
+        "id": "base",
+        "principal": true
+      },
+      {
+        "id": "espaco",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Tenta levantar",
+    "continuacao": "D11",
+    "conexoes": [
+      "D11",
+      "Q14"
+    ],
+    "videos": [
+      {
+        "youtube_id": "eRBl6okJaGg",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+  },
+  {
+    "id": "D07",
+    "nome": "Abraço pela frente por cima dos braços",
+    "bloco": 2,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé – agarrado pelo agressor",
+    "posicao_chegada": "Em pé",
+    "objetivo_tipo": "sair",
+    "objetivo": "Criar distância e reagir ao abraço frontal",
+    "prerequisito": "Mãos no quadril do agressor",
+    "passos": [
+      "Levar as mãos ao quadril dele",
+      "Quadril para trás criando distância",
+      "Baixar a base",
+      "Entrar com joelhada ou queda"
+    ],
+    "pontos_atencao": [
+      "Distância antes de entrar",
+      "Não ser levantado",
+      "Postura firme"
+    ],
+    "erro_comum": "Ficar de quadril colado e ser levantado",
+    "principios": [
+      {
+        "id": "espaco",
+        "principal": true
+      },
+      {
+        "id": "postura",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Aperta mais o abraço",
+    "continuacao": "D12",
+    "conexoes": [
+      "D12",
+      "Q01"
+    ],
+    "videos": [
+      {
+        "youtube_id": "OInCEtDMrgA",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+  },
+  {
+    "id": "D08",
+    "nome": "Defesa de pegada de duas golas",
+    "bloco": 2,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé – agarrado pelo agressor",
+    "posicao_chegada": "Em pé",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Neutralizar e controlar quem agarra suas duas golas",
+    "prerequisito": "Travar as mãos do agressor contra o próprio peito",
+    "passos": [
+      "Prender as mãos do agressor no peito",
+      "Girar o corpo para torcer o punho",
+      "Abaixar levando-o ao chão",
+      "Controlar a posição"
+    ],
+    "pontos_atencao": [
+      "Travar antes de girar",
+      "Usar o corpo inteiro, não só os braços",
+      "Aceitar variações da academia"
+    ],
+    "erro_comum": "Tentar soltar as mãos dele uma por uma",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Empurra contra a parede",
+    "continuacao": "D15",
+    "conexoes": [
+      "D15",
+      "F09"
+    ],
+    "videos": [
+      {
+        "youtube_id": "Dn77P863_A0",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "hop-kfA-tw4",
+        "idioma": "es",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+  },
+  {
+    "id": "D09",
+    "nome": "Defesa de gravata técnica (guilhotina em pé)",
+    "bloco": 2,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé – agarrado pelo agressor",
+    "posicao_chegada": "Em pé",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Aliviar a guilhotina em pé e sair",
+    "prerequisito": "Puxar o braço do agressor para aliviar o pescoço",
+    "passos": [
+      "Puxar o antebraço dele para baixo",
+      "Queixo protegido",
+      "Passar o ombro por cima do braço que estrangula",
+      "Ir para o lado das costas dele"
+    ],
+    "pontos_atencao": [
+      "Aliviar antes de sair",
+      "Ombro por cima",
+      "Não empurrar para trás"
+    ],
+    "erro_comum": "Puxar a cabeça para trás com força",
+    "principios": [
+      {
+        "id": "protecao",
+        "principal": true
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Puxa a guarda com a guilhotina",
+    "continuacao": "S20",
+    "conexoes": [
+      "S20",
+      "G07",
+      "Q12"
+    ],
+    "videos": [
+      {
+        "youtube_id": "ls8SYuKIdPQ",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "53LSi_dlg5c",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+  },
+  {
+    "id": "D10",
+    "nome": "Defesa de tapa",
+    "bloco": 2,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "Em pé",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Fechar a distância por dentro do tapa e controlar",
+    "prerequisito": "Mão protegendo o rosto ao avançar",
+    "passos": [
+      "Perceber o movimento do braço",
+      "Avançar por dentro protegendo o rosto",
+      "Fechar o clinche",
+      "Controlar ou derrubar"
+    ],
+    "pontos_atencao": [
+      "Avançar, nunca recuar",
+      "Rosto protegido",
+      "Clinche colado"
+    ],
+    "erro_comum": "Recuar e ficar na distância do tapa",
+    "principios": [
+      {
+        "id": "timing",
+        "principal": true
+      },
+      {
+        "id": "protecao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Tenta empurrar para afastar",
+    "continuacao": "D07",
+    "conexoes": [
+      "D07",
+      "Q01"
+    ],
+    "videos": [
+      {
+        "youtube_id": "_JKIkr2tJ0A",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+  },
+  {
+    "id": "D11",
+    "nome": "Abraço por trás por baixo dos braços",
+    "bloco": 2,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé – agarrado pelo agressor",
+    "posicao_chegada": "Em pé",
+    "objetivo_tipo": "sair",
+    "objetivo": "Desfazer o abraço por baixo dos braços com alavanca",
+    "prerequisito": "Baixar a base antes de qualquer ação",
+    "passos": [
+      "Baixar a base",
+      "Proteger a cabeça",
+      "Atacar os dedos ou girar o quadril",
+      "Derrubar com a perna atrás"
+    ],
+    "pontos_atencao": [
+      "Base primeiro",
+      "Usar alavanca nos dedos",
+      "Girar para frente dele"
+    ],
+    "erro_comum": "Tentar soltar o abraço só com força dos braços",
+    "principios": [
+      {
+        "id": "base",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Tenta levantar e jogar",
+    "continuacao": "D06",
+    "conexoes": [
+      "D06",
+      "Q15"
+    ],
+    "videos": [
+      {
+        "youtube_id": "hop-kfA-tw4",
+        "idioma": "es",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+  },
+  {
+    "id": "D12",
+    "nome": "Abraço pela frente por baixo dos braços",
+    "bloco": 2,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé – agarrado pelo agressor",
+    "posicao_chegada": "Em pé",
+    "objetivo_tipo": "sair",
+    "objetivo": "Criar espaço e reverter o abraço frontal por baixo dos braços",
+    "prerequisito": "Empurrar o rosto/queixo do agressor",
+    "passos": [
+      "Mão no queixo dele empurrando para trás",
+      "Quadril para trás",
+      "Baixar a base",
+      "Derrubar ou fugir"
+    ],
+    "pontos_atencao": [
+      "Cabeça dele para trás quebra a postura",
+      "Quadril afastado",
+      "Movimento contínuo"
+    ],
+    "erro_comum": "Abraçar de volta e ficar parado",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "postura",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Aperta e tenta erguer",
+    "continuacao": "D07",
+    "conexoes": [
+      "D07",
+      "Q08"
+    ],
+    "videos": [
+      {
+        "youtube_id": "hop-kfA-tw4",
+        "idioma": "es",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+  },
+  {
+    "id": "D13",
+    "nome": "Defesa de mata-leão em pé",
+    "bloco": 2,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé – agarrado pelo agressor",
+    "posicao_chegada": "Em pé",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Defender o mata-leão aplicado em pé",
+    "prerequisito": "Duas mãos puxando o braço que estrangula",
+    "passos": [
+      "Puxar o antebraço com as duas mãos",
+      "Queixo para baixo",
+      "Baixar a base",
+      "Girar para dentro ou derrubar"
+    ],
+    "pontos_atencao": [
+      "Pescoço protegido primeiro",
+      "Base baixa para não ser arrastado",
+      "Girar em direção ao cotovelo dele"
+    ],
+    "erro_comum": "Tentar sair sem puxar o braço",
+    "principios": [
+      {
+        "id": "protecao",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Pula nas costas",
+    "continuacao": "S21",
+    "conexoes": [
+      "D01",
+      "S21"
+    ],
+    "videos": [
+      {
+        "youtube_id": "ukMzxt5ZlUM",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+  },
+  {
+    "id": "D14",
+    "nome": "Defesa de empurrão",
+    "bloco": 2,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "Em pé",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Absorver o empurrão sem perder a base",
+    "prerequisito": "Pés em base antes do contato",
+    "passos": [
+      "Recuar um pé ao sentir o empurrão",
+      "Absorver com a base",
+      "Controlar o braço que empurra",
+      "Fechar o clinche"
+    ],
+    "pontos_atencao": [
+      "Base nunca com os pés paralelos",
+      "Usar a força dele",
+      "Reação imediata"
+    ],
+    "erro_comum": "Ficar com os pés juntos e cair para trás",
+    "principios": [
+      {
+        "id": "base",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Tenta empurrar de novo",
+    "continuacao": "D10",
+    "conexoes": [
+      "D10",
+      "F07"
+    ],
+    "videos": [
+      {
+        "youtube_id": "hop-kfA-tw4",
+        "idioma": "es",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+  },
+  {
+    "id": "D15",
+    "nome": "Defesa de pegada no punho",
+    "bloco": 2,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé – agarrado pelo agressor",
+    "posicao_chegada": "Em pé",
+    "objetivo_tipo": "sair",
+    "objetivo": "Soltar o punho agarrado usando o ponto fraco da pegada",
+    "prerequisito": "Girar o punho na direção do polegar do agressor",
+    "passos": [
+      "Aproximar o cotovelo do corpo",
+      "Girar o punho em direção ao polegar dele",
+      "Puxar com o corpo",
+      "Afastar ou contra-atacar"
+    ],
+    "pontos_atencao": [
+      "Polegar é o ponto fraco",
+      "Usar o corpo inteiro",
+      "Movimento curto e rápido"
+    ],
+    "erro_comum": "Puxar o braço reto contra a força da mão",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Agarra com as duas mãos",
+    "continuacao": "D08",
+    "conexoes": [
+      "D08",
+      "F09"
+    ],
+    "videos": [
+      {
+        "youtube_id": "hop-kfA-tw4",
+        "idioma": "es",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+  }
+]

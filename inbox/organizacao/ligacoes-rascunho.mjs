@@ -16,11 +16,9 @@ const declaradas = new Set();
 const chave = (a, b) => [a, b].sort().join('|');
 {
   // Fonte das conexões declaradas: data/tecnicas/*.json (a fonte nova, convertida de tools/fonte-congelada).
-  const { readdirSync } = await import('node:fs');
+  const { lerCatalogo } = await import('../../tools/catalogo.mjs');
   const red = Object.fromEntries(JSON.parse(readFileSync(join(raiz, 'data/ids_redirecionados.json'), 'utf8')).map((r) => [r.id_antigo, r.id_atual]));
-  const dir = join(raiz, 'data/tecnicas');
-  for (const f of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
-    const t = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+  for (const t of lerCatalogo()) {
     if (!t || !t.id || !Array.isArray(t.conexoes)) continue;
     const a = red[t.id] ?? t.id;
     for (const c of t.conexoes) { const b = red[c] ?? c; if (a !== b) declaradas.add(chave(a, b)); }

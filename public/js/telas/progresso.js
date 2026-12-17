@@ -135,6 +135,28 @@ function perfilHtml(perfil) {
       </div></fieldset>`;
 }
 
+function placarTreino() {
+  const dias = E.sequenciaDias();
+  const semana = E.resumoSemana();
+  const meta = E.metaAnalisesDoDia();
+  const feitas = E.analisesFeitasNoDia();
+  const rotulos = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+  return `<section class="placar-treino" aria-labelledby="titulo-placar">
+    <h3 id="titulo-placar">Placar de treino</h3>
+    <div class="linha"><strong class="num num-gg">${dias.atual}</strong>
+      <div><b>${dias.atual === 1 ? 'dia seguido' : 'dias seguidos'}</b><br>Recorde de ${dias.recorde} ${dias.recorde === 1 ? 'dia' : 'dias'}</div></div>
+    <ol aria-label="Últimos sete dias">${dias.semana.map((d,i) => `<li class="${d.feito ? 'contou' : ''}">
+      ${i === 6 ? 'Hoje' : rotulos[new Date(d.data+'T12:00').getDay()]}
+      <span>${d.feito ? '<span aria-hidden="true">✓</span>' : Number(d.data.slice(-2))}<span class="visual-oculto">${d.feito ? 'Contou' : 'Ainda sem meta cumprida'}</span></span>
+    </li>`).join('')}</ol>
+    <p>${dias.hojeFeito ? 'Hoje já conta para a sequência.' : `Registre um treino ou complete ${meta-feitas} ${meta-feitas === 1 ? 'análise' : 'análises'} para hoje contar.`}</p>
+    <div class="grade-2">
+      <div><strong>${feitas} / ${meta}</strong>análises hoje</div>
+      <div><strong>${semana.treinos} / ${semana.metaTreinos}</strong>treinos na semana</div>
+    </div>
+  </section>`;
+}
+
 export function renderProgresso(el, irPara) {
   const est = E.obter();
   const pr = E.prontidaoExame();
@@ -167,6 +189,7 @@ export function renderProgresso(el, irPara) {
 
   el.innerHTML = `
     <h2 class="titulo-tela">Progresso</h2>
+    ${placarTreino()}
 
     <section class="cartao" aria-labelledby="t-exame">
       <div class="cartao-cabeca"><h3 id="t-exame">Prontidão para o exame</h3><span class="selo ${pr.pronto ? 'certo' : 'sol'}">${pr.pronto ? 'Pronto pela regra do roteiro' : 'Em preparação'}</span></div>

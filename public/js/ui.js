@@ -1,3 +1,4 @@
+import { obter } from './estado.js';
 import { buscar, nomeBloco } from './dados.js';
 
 const MAPA_ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -98,13 +99,13 @@ export const fecharFolha = () => document.getElementById('folha').close();
 /** Seletor de técnica com busca por nome (a posição é sempre ligada ao id). */
 export function escolherTecnica(titulo, aoEscolher) {
   const corpo = abrirFolha(titulo, `
-    <label class="campo" for="busca-tecnica">Buscar pelo nome</label>
-    <input id="busca-tecnica" type="search" autocomplete="off" placeholder="Ex.: armlock, raspagem, 100 kg…">
+    <label class="campo" for="busca-tecnica">Buscar por nome, ID, posição ou vídeo</label>
+    <input id="busca-tecnica" type="search" autocomplete="off" placeholder="Ex.: armlock ou link do YouTube…">
     <ul class="lista" id="resultado-busca" aria-live="polite"></ul>`);
   const input = corpo.querySelector('input');
   const lista = corpo.querySelector('#resultado-busca');
   const desenhar = () => {
-    const r = buscar(input.value, 40);
+    const r = buscar(input.value, 40, obter().videosCustom);
     lista.innerHTML = r.length
       ? r.map((t) => `<li><button type="button" class="item" data-id="${t.id}"><span class="corpo"><span class="nome">${esc(t.nome)}</span><br><span class="meta">${esc(nomeBloco(t.bloco))} · ${esc(t.posicao_partida)}</span></span></button></li>`).join('')
       : '<li class="vazio">Nenhuma técnica encontrada.</li>';

@@ -4,15 +4,16 @@ Tudo aqui foi aprovado pelo dono do app. Os agentes nunca escrevem nesta pasta.
 Desde 2026-12-16, `data/` é a **única fonte** da base (ADR 005): `node tools/gerar-dados.mjs` lê só esta pasta
 e gera `public/data/` (`tecnicas.json`, `trilhas.json`, `lutas.json` e `novidades.json`). `tools/fonte-congelada/` é só histórico e não é lido.
 
+- Localizar uma ficha por nome, ID ou vídeo na base gerada: `node tools/buscar.mjs P01`. Para editar, procure o ID no arquivo indicado. Mantenha a ordem por ID e deixe os rascunhos em `inbox/quiz/`.
 - Conferir sem escrever nada: `node tools/gerar-dados.mjs --verificar`
 - Testar as travas do gerador: `node tools/testar-gerador.mjs` (também confere que `data/` gera exatamente a base publicada)
 
 | Arquivo | O que faz |
 | --- | --- |
-| `tecnicas/<id>.json` | Uma técnica por arquivo; o nome do arquivo é o id. O bloco vem do campo `bloco`. `principios`: lista de `{ id, principal }` (ou de ids; o primeiro é o principal). `modalidade` é obrigatória (`gi`, `nogi`, `ambos`). |
+| `tecnicas/bloco-NN.json` | Lista de fichas por bloco. Cada ficha reúne `id`, `videos` e o campo opcional `quiz` com `id_tecnica` igual ao id da ficha. `principios`: lista de `{ id, principal }` (ou de ids; o primeiro é o principal). `modalidade` é obrigatória (`gi`, `nogi`, `ambos`). |
 | `trilhas-sequencia.json` | Trilhas por sequência: `[{ id, nome, descricao, fase, ids }]`, na ordem em que aparecem no app. |
 | `trilhas.json` | Ajuste de ordem aprovado depois, aplicado por cima: `{ "<id da trilha>": [ids na nova ordem] }`. |
-| `quiz/<id>.json` | Quiz aprovado (`perguntas` com `explicacoes[4]`, `ancora_memoria`, `dica_drill`). Substitui as perguntas de template da técnica. |
+| `quiz` na ficha | Quiz aprovado (`perguntas` com `explicacoes[4]`, `ancora_memoria`, `dica_drill`). Substitui as perguntas de template da técnica. |
 | `ajustes.json` | Aplicado por cima das técnicas: `{ "<id>": { campo: valor, videos_remover: [ids], videos_adicionar: [{ youtube_id, idioma, fonte }], motivo, resumo?, aprovado_em, tipo_novidade?, origem } }`. `aprovado_em` é obrigatório (vira novidade). |
 | `ids_redirecionados.json` | Técnicas unidas ou renomeadas: `[{ id_antigo, id_atual, motivo, data, resumo?, origem }]`. O app passa o progresso salvo do id antigo para o atual. |
 | `lutas/<ano>-<slug>.json` | Luta aprovada (item 13 do conselho): a análise do `inbox/lutas/` com `aprovado_em` e `origem`. O nome do arquivo é o id da luta. Ver abaixo. |
@@ -24,17 +25,25 @@ e gera `public/data/` (`tecnicas.json`, `trilhas.json`, `lutas.json` e `novidade
   cadeia. Pode ser uma lista (ex.: proposta do curador + ficha/quiz do professor). Técnicas convertidas da fonte
   original apontam para `tools/fonte-congelada/<arquivo>.mjs`.
 - **`fonte`** (vídeo): url de onde o vídeo foi tirado. **Vídeo novo sem `fonte` é recusado pelo gerador**, tanto
-  em `tecnicas/<id>.json` quanto em `ajustes.json` (`videos_adicionar`).
+  em `tecnicas/bloco-NN.json` quanto em `ajustes.json` (`videos_adicionar`).
 - **`legado: true`** (vídeo): só os vídeos que vieram de `tools/fonte-congelada/` (não têm fonte registrada).
   Nunca marque um vídeo novo como legado; numa técnica nova o gerador recusa.
 - `fontes` (técnica): evidências escritas da proposta (regras, artigos).
 - `origem`, `fonte`, `legado`, `fontes`, `aprovado_em` e `revisao_professor` **não são publicados** no app (`aprovado_em` só vira a `data` das novidades).
 
+## Perguntas por vídeo (ADR 007)
+
+Mantenha cada pergunta em `quiz.perguntas` na ficha do bloco. A lista final da técnica deve ter um ou dois vídeos oficiais distintos depois de aplicar os ajustes. O mesmo vídeo pode aparecer em outras técnicas.
+
+- Para uma pergunta exclusiva, copie o `youtube_id` de um dos vídeos oficiais da técnica para a pergunta. Para rever um instante específico, acrescente `timestamp_seg` em segundos inteiros a partir de zero, após confirmação do dono.
+- Uma pergunta sem vínculo vale para os dois vídeos. Reserve ao menos cinco perguntas sem vínculo e de tipo diferente de `video` e `momento_video` para estudo offline, falhas ou vídeos pessoais sem correspondência oficial.
+- Preserve IDs e a ordem de perguntas sem ID. Ao trocar um vídeo, revise todos os vínculos antes de gerar os dados. A busca por vídeos pessoais só está disponível no app do aluno.
+
 ## Ids (o progresso salvo depende disto)
 
 O gerador **para com erro** quando:
 - um arquivo de `data/` usa um id que já está em `ids_redirecionados.json` (id reaproveitado);
-- o nome de `tecnicas/<id>.json` não bate com o `id` de dentro;
+- o bloco não bate com o arquivo, há id duplicado ou o quiz pertence a outra ficha;
 - há redirecionamento em cadeia (`A → B` e `B → C`; aponte direto para o id final), para si mesmo, repetido
   ou para id que não existe;
 - uma `continuacao` aponta para a própria técnica ou para um id redirecionado.
@@ -89,10 +98,10 @@ O gerador publica `public/data/novidades.json`: `[{ data, tecnica_id, tipo, resu
 
 | Vem de | `data` | `tipo` | `resumo` (se não houver o campo) |
 | --- | --- | --- | --- |
-| `tecnicas/<id>.json` com `aprovado_em` | `aprovado_em` | `nova` (ou `tipo_novidade`, ex.: `variacao`) | "Técnica nova na base: <nome>." |
+| `tecnicas/bloco-NN.json` com `aprovado_em` | `aprovado_em` | `nova` (ou `tipo_novidade`, ex.: `variacao`) | "Técnica nova na base: <nome>." |
 | `ajustes.json` | `aprovado_em` | `ajuste` (ou `tipo_novidade`) | tirado do `motivo` |
 | `ids_redirecionados.json` | `data` | `uniao`, na técnica que fica (`id_atual`) | tirado do `motivo` |
-| `quiz/<id>.json` | `aprovado_em` | `ajuste` (não repete técnica `nova` do mesmo dia) | "Quiz novo, revisado pelo professor, ..." |
+| `quiz` na ficha | `aprovado_em` | `ajuste` (não repete técnica `nova` do mesmo dia) | "Quiz novo, revisado pelo professor, ..." |
 
 Resumo padrão tirado do `motivo`: sem o prefixo "agente n.n:", sem parênteses, até o primeiro ";". Prefira escrever um
 `resumo` curto pensado para o aluno. `resumo`, `aprovado_em` e `tipo_novidade` de `ajustes.json` não entram na ficha.

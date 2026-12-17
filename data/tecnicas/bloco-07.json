@@ -1,0 +1,1023 @@
+[
+  {
+    "id": "L01",
+    "nome": "Americana do 100 kg",
+    "bloco": 7,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "100 kg – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Torcer o ombro com o punho do adversário colado no chão",
+    "prerequisito": "Estabilizar o 100 kg com peso no peito",
+    "passos": [
+      "Prender o punho dele no chão",
+      "Fazer a figura 4 por baixo do braço",
+      "Cotovelo dele perto do corpo",
+      "Levantar o cotovelo arrastando o punho no chão"
+    ],
+    "pontos_atencao": [
+      "Punho colado no chão",
+      "Cotovelo dele perto do corpo",
+      "Arrastar o punho, não levantar"
+    ],
+    "erro_comum": "Deixar o braço dele esticado",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Estica o braço para fugir",
+    "continuacao": "L03",
+    "conexoes": [
+      "L02",
+      "L03",
+      "S23"
+    ],
+    "videos": [
+      {
+        "youtube_id": "NOAfLBV-oDM",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+  },
+  {
+    "id": "L02",
+    "nome": "Kimura do 100 kg",
+    "bloco": 7,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "100 kg – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Torcer o ombro levando a mão do adversário às costas",
+    "prerequisito": "Pegada em figura 4 no punho dele",
+    "passos": [
+      "Pegar o punho dele",
+      "Passar o braço por baixo e fazer a figura 4",
+      "Peso sobre o tronco dele",
+      "Levar a mão dele para trás das costas"
+    ],
+    "pontos_atencao": [
+      "Figura 4 firme",
+      "Peso sobre o tronco",
+      "Movimento lento e controlado"
+    ],
+    "erro_comum": "Atacar sem peso e ele virar",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Agarra a própria faixa",
+    "continuacao": "L11",
+    "conexoes": [
+      "L01",
+      "L11",
+      "L13"
+    ],
+    "videos": [
+      {
+        "youtube_id": "3gabwf6AGAQ",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "NOAfLBV-oDM",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+  },
+  {
+    "id": "L03",
+    "nome": "Armlock do 100 kg",
+    "bloco": 7,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "100 kg – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Esticar o braço do adversário girando a partir do 100 kg",
+    "prerequisito": "Prender o braço antes de girar",
+    "passos": [
+      "Prender o braço dele",
+      "Subir o joelho no peito ou cabeça",
+      "Girar e sentar perto do ombro",
+      "Passar a perna e finalizar"
+    ],
+    "pontos_atencao": [
+      "Braço preso antes do giro",
+      "Sentar perto do ombro",
+      "Joelhos apertados"
+    ],
+    "erro_comum": "Girar sem prender o braço",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Vira de lado durante o giro",
+    "continuacao": "L04",
+    "conexoes": [
+      "L01",
+      "L04"
+    ],
+    "videos": [
+      {
+        "youtube_id": "SFUgwUBKQYY",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "ws8KbXo-KN8",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+  },
+  {
+    "id": "L04",
+    "nome": "Katagatame (triângulo de mão)",
+    "bloco": 7,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "100 kg – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular com o próprio braço do adversário",
+    "prerequisito": "Braço do adversário preso junto ao pescoço",
+    "passos": [
+      "Empurrar o braço dele para cruzar o pescoço",
+      "Cabeça colada ao braço preso",
+      "Sair para o lado oposto",
+      "Fechar as mãos e apertar com o quadril no chão"
+    ],
+    "pontos_atencao": [
+      "Braço dele colado no próprio pescoço",
+      "Sair para o lado oposto",
+      "Cabeça baixa e quadril no chão"
+    ],
+    "erro_comum": "Ficar do mesmo lado do braço",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Puxa o braço de volta",
+    "continuacao": "L03",
+    "conexoes": [
+      "L03",
+      "M09"
+    ],
+    "videos": [
+      {
+        "youtube_id": "RJY0JrwTN4U",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "CVyMWIu_zBE",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+  },
+  {
+    "id": "L05",
+    "nome": "Estrangulamento baseball",
+    "bloco": 7,
+    "nivel": 2,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "100 kg – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular com as mãos invertidas na gola girando o corpo",
+    "prerequisito": "Duas pegadas na gola com as mãos invertidas",
+    "passos": [
+      "Pegar a gola com uma mão de palma para cima",
+      "Outra mão de palma para baixo",
+      "Girar o corpo para o norte-sul",
+      "Apertar no giro"
+    ],
+    "pontos_atencao": [
+      "Mãos invertidas, como num taco",
+      "Controle do quadril dele no giro",
+      "Apertar girando, não puxando"
+    ],
+    "erro_comum": "Soltar o controle do quadril no giro",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Vira para dentro",
+    "continuacao": "L13",
+    "conexoes": [
+      "L13",
+      "L06"
+    ],
+    "videos": [
+      {
+        "youtube_id": "iW0GQEd95ck",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "9a_1im2i7Ok",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+  },
+  {
+    "id": "L06",
+    "nome": "Estrangulamento com uma gola",
+    "bloco": 7,
+    "nivel": 2,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "100 kg – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular usando só uma gola e o antebraço",
+    "prerequisito": "Pegada funda na gola",
+    "passos": [
+      "Pegada funda na gola",
+      "Antebraço ou ombro contra o pescoço",
+      "Peso para baixo",
+      "Apertar fechando o cotovelo"
+    ],
+    "pontos_atencao": [
+      "Pegada funda",
+      "Usar o ombro como alavanca",
+      "Peso no peito"
+    ],
+    "erro_comum": "Pegada rasa sem alavanca",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Protege o pescoço com a mão",
+    "continuacao": "L08",
+    "conexoes": [
+      "L05",
+      "L08"
+    ],
+    "videos": [
+      {
+        "youtube_id": "iALfpJ6CKiU",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+  },
+  {
+    "id": "L07",
+    "nome": "Gola cruzada passando a perna",
+    "bloco": 7,
+    "nivel": 2,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "100 kg – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular passando a perna por cima da cabeça do adversário",
+    "prerequisito": "Pegada na gola antes de passar a perna",
+    "passos": [
+      "Pegar a gola",
+      "Passar a perna por cima da cabeça dele",
+      "Sentar e colocar peso para baixo",
+      "Apertar"
+    ],
+    "pontos_atencao": [
+      "Pegada antes de passar a perna",
+      "Peso para baixo",
+      "Não perder o controle do quadril"
+    ],
+    "erro_comum": "Passar a perna sem pegada",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Vira de lado",
+    "continuacao": "L03",
+    "conexoes": [
+      "L06",
+      "L03"
+    ],
+    "videos": [
+      {
+        "youtube_id": "OKnwf3R-474",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+  },
+  {
+    "id": "L08",
+    "nome": "Estrangulamento com braço enrolado",
+    "bloco": 7,
+    "nivel": 2,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "100 kg – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular com a pegada atrás da nuca e troca de base",
+    "prerequisito": "Quatro dedos por dentro da gola abaixo da nuca",
+    "passos": [
+      "Quatro dedos dentro da gola atrás da nuca",
+      "Enrolar o braço em volta do pescoço",
+      "Inverter a base",
+      "Deixar o peso cair sobre o adversário"
+    ],
+    "pontos_atencao": [
+      "Pegada atrás da nuca",
+      "Troca de base",
+      "Peso no adversário"
+    ],
+    "erro_comum": "Pegada no lugar errado",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Protege o pescoço",
+    "continuacao": "L09",
+    "conexoes": [
+      "L06",
+      "L09"
+    ],
+    "videos": [
+      {
+        "youtube_id": "zZhyQve2KTU",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+  },
+  {
+    "id": "L09",
+    "nome": "Ezequiel por cima",
+    "bloco": 7,
+    "nivel": 2,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "100 kg – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular com a mão dentro da própria manga",
+    "prerequisito": "Mão dentro da própria manga",
+    "passos": [
+      "Colocar a mão dentro da própria manga",
+      "Antebraço passa pela frente do pescoço",
+      "Fechar os cotovelos",
+      "Apertar"
+    ],
+    "pontos_atencao": [
+      "Mão bem dentro da manga",
+      "Antebraço fino no pescoço",
+      "Fechar os cotovelos"
+    ],
+    "erro_comum": "Abrir os cotovelos",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Afasta a cabeça",
+    "continuacao": "M08",
+    "conexoes": [
+      "G10",
+      "M08"
+    ],
+    "videos": [
+      {
+        "youtube_id": "s3RN7dyNUU0",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+  },
+  {
+    "id": "L10",
+    "nome": "Triângulo do 100 kg",
+    "bloco": 7,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "100 kg – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Fechar o triângulo de pernas a partir do 100 kg",
+    "prerequisito": "Trocar a base para o kuzure-kesa e prender o braço",
+    "passos": [
+      "Trocar a base para o kuzure-kesa",
+      "Prender o braço dele",
+      "Passar as pernas em volta da cabeça e do braço",
+      "Fechar e apertar"
+    ],
+    "pontos_atencao": [
+      "Braço preso antes das pernas",
+      "Troca de base suave",
+      "Apertar devagar"
+    ],
+    "erro_comum": "Encaixar as pernas sem prender o braço",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Gira para fora",
+    "continuacao": "L11",
+    "conexoes": [
+      "L11",
+      "L02"
+    ],
+    "videos": [
+      {
+        "youtube_id": "kxlq3AbuYz4",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "RvjpseRK51A",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+  },
+  {
+    "id": "L11",
+    "nome": "Kimura para triângulo",
+    "bloco": 7,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "100 kg – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Encadear a kimura defendida com o triângulo",
+    "prerequisito": "Pegada da kimura mantida",
+    "passos": [
+      "Atacar a kimura",
+      "Ele defende segurando a faixa",
+      "Manter a pegada e passar as pernas",
+      "Fechar o triângulo"
+    ],
+    "pontos_atencao": [
+      "Não soltar o braço",
+      "Passar as pernas com calma",
+      "Apertar no final"
+    ],
+    "erro_comum": "Soltar a kimura para trocar",
+    "principios": [
+      {
+        "id": "timing",
+        "principal": true
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Segura a faixa",
+    "continuacao": "L10",
+    "conexoes": [
+      "L02",
+      "L10"
+    ],
+    "videos": [
+      {
+        "youtube_id": "eUJ3PpfND18",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+  },
+  {
+    "id": "L12",
+    "nome": "Finalização com a faixa",
+    "bloco": 7,
+    "nivel": 3,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "100 kg – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular usando a faixa",
+    "prerequisito": "Conhecer a regra do uso da faixa",
+    "passos": [
+      "Soltar a faixa com controle",
+      "Passar pelo pescoço",
+      "Manter o quadril controlado",
+      "Apertar"
+    ],
+    "pontos_atencao": [
+      "Respeitar a regra",
+      "Controle do quadril",
+      "Apertar devagar"
+    ],
+    "erro_comum": "Perder a posição ao soltar a faixa",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Escapa ao perder o controle",
+    "continuacao": "L13",
+    "conexoes": [
+      "L05",
+      "L13"
+    ],
+    "videos": [
+      {
+        "youtube_id": "v-cqeOO7Ruo",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+  },
+  {
+    "id": "L13",
+    "nome": "Estrangulamento no norte-sul",
+    "bloco": 7,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Norte-sul – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular a partir do norte-sul",
+    "prerequisito": "Transição do 100 kg sem dar espaço",
+    "passos": [
+      "Do 100 kg, girar para o norte-sul",
+      "Peso no peito",
+      "Braço em volta do pescoço",
+      "Apertar com o ombro"
+    ],
+    "pontos_atencao": [
+      "Sem espaço na transição",
+      "Peso no peito",
+      "Apertar com o ombro"
+    ],
+    "erro_comum": "Abrir espaço na troca de posição",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Vira para fugir",
+    "continuacao": "L02",
+    "conexoes": [
+      "L20",
+      "L02"
+    ],
+    "videos": [
+      {
+        "youtube_id": "ZSg01lXs9mc",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "OK5tRGE5gaY",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+  },
+  {
+    "id": "L14",
+    "nome": "Estrangulamento de gola no 100 kg",
+    "bloco": 7,
+    "nivel": 2,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "100 kg – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular na gola sem sair do 100 kg",
+    "prerequisito": "Pegada na gola antes de ajustar",
+    "passos": [
+      "Pegada na gola",
+      "Peito com peito",
+      "Segunda pegada",
+      "Apertar"
+    ],
+    "pontos_atencao": [
+      "Pegada primeiro",
+      "Peito colado",
+      "Apertar devagar"
+    ],
+    "erro_comum": "Afastar o peito",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Protege o pescoço",
+    "continuacao": "L06",
+    "conexoes": [
+      "L06",
+      "L05"
+    ],
+    "videos": [
+      {
+        "youtube_id": "lsl2TVSbRK4",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+  },
+  {
+    "id": "L15",
+    "nome": "Armlock do joelho na barriga (braço distante)",
+    "bloco": 7,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Joelho na barriga – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Finalizar o braço que empurra o joelho",
+    "prerequisito": "Joelho na barriga estável",
+    "passos": [
+      "Ele empurra o joelho",
+      "Prender o braço",
+      "Girar por cima da cabeça",
+      "Finalizar"
+    ],
+    "pontos_atencao": [
+      "Usar o empurrão dele",
+      "Girar sem soltar o braço",
+      "Sentar perto"
+    ],
+    "erro_comum": "Soltar o braço no giro",
+    "principios": [
+      {
+        "id": "timing",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Puxa o braço",
+    "continuacao": "L16",
+    "conexoes": [
+      "L16",
+      "L17",
+      "S07"
+    ],
+    "videos": [
+      {
+        "youtube_id": "dn1mfIKjQ34",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+  },
+  {
+    "id": "L16",
+    "nome": "Estrangulamento do joelho na barriga",
+    "bloco": 7,
+    "nivel": 2,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Joelho na barriga – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular na gola mantendo o joelho na barriga",
+    "prerequisito": "Pegada funda na gola com o joelho estável",
+    "passos": [
+      "Do joelho na barriga, abrir a gola com uma mão",
+      "Pegada funda com a outra",
+      "Girar o corpo em direção ao norte-sul",
+      "Apertar no giro"
+    ],
+    "pontos_atencao": [
+      "Pegada funda antes de girar",
+      "Controle do quadril dele no giro",
+      "Manter o peso no joelho"
+    ],
+    "erro_comum": "Perder o joelho na barriga ao pegar a gola",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Protege o pescoço com as mãos",
+    "continuacao": "L15",
+    "conexoes": [
+      "L15",
+      "L19"
+    ],
+    "videos": [
+      {
+        "youtube_id": "MzbV7pfT2jI",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-07-08.mjs"
+  },
+  {
+    "id": "L17",
+    "nome": "Ataque surpresa do joelho na barriga",
+    "bloco": 7,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Joelho na barriga – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Finalizar o braço próximo numa transição rápida",
+    "prerequisito": "Base sólida no joelho na barriga",
+    "passos": [
+      "Manter o joelho na barriga com o pé de trás afastado",
+      "Perceber o braço próximo exposto",
+      "Girar rápido em volta da cabeça",
+      "Sentar e finalizar"
+    ],
+    "pontos_atencao": [
+      "Base sólida antes de atacar",
+      "Transição curta e rápida",
+      "Controle do braço o tempo todo"
+    ],
+    "erro_comum": "Perder a base e cair para trás",
+    "principios": [
+      {
+        "id": "timing",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Recolhe o braço",
+    "continuacao": "L15",
+    "conexoes": [
+      "L15",
+      "L16"
+    ],
+    "videos": [
+      {
+        "youtube_id": "n72RzEBv3rU",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "6RXfJxRkXAQ",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-07-08.mjs"
+  },
+  {
+    "id": "L18",
+    "nome": "Controle do 100 kg",
+    "bloco": 7,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "100 kg – por cima",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Manter o adversário imobilizado no 100 kg",
+    "prerequisito": "Peso no peito e quadril baixo",
+    "passos": [
+      "Peito no peito",
+      "Braço controlando a cabeça",
+      "Outro braço bloqueando o quadril",
+      "Joelhos colados"
+    ],
+    "pontos_atencao": [
+      "Peso no peito",
+      "Bloquear o quadril",
+      "Joelhos colados ao corpo dele"
+    ],
+    "erro_comum": "Ficar alto e dar espaço",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Faz moldura e fuga de quadril",
+    "continuacao": "M01",
+    "conexoes": [
+      "M01",
+      "L19",
+      "L01"
+    ],
+    "videos": [
+      {
+        "youtube_id": "GiE9XBP22WY",
+        "idioma": "es",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+  },
+  {
+    "id": "L19",
+    "nome": "Transição 100 kg → joelho na barriga",
+    "bloco": 7,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "100 kg – por cima",
+    "posicao_chegada": "Joelho na barriga – por cima",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Subir para o joelho na barriga sem perder o controle",
+    "prerequisito": "Controle firme do 100 kg",
+    "passos": [
+      "Com o 100 kg estável, segurar gola e calça",
+      "Subir o joelho sobre a barriga",
+      "Pé de trás afastado para a base",
+      "Estabilizar o peso no joelho"
+    ],
+    "pontos_atencao": [
+      "Joelho na barriga, não no peito",
+      "Pé de trás afastado",
+      "Segurar gola e calça"
+    ],
+    "erro_comum": "Subir sem base e ser derrubado",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Empurra o joelho",
+    "continuacao": "L15",
+    "conexoes": [
+      "L18",
+      "L15"
+    ],
+    "videos": [
+      {
+        "youtube_id": "6RXfJxRkXAQ",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-07-08.mjs"
+  },
+  {
+    "id": "L20",
+    "nome": "Transição 100 kg → norte-sul",
+    "bloco": 7,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "100 kg – por cima",
+    "posicao_chegada": "Norte-sul – por cima",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Girar para o norte-sul sem dar espaço",
+    "prerequisito": "Peso no peito durante o giro",
+    "passos": [
+      "Manter o peito no peito",
+      "Girar a cabeça em volta da dele",
+      "Chegar ao norte-sul",
+      "Estabilizar"
+    ],
+    "pontos_atencao": [
+      "Peso no peito o tempo todo",
+      "Girar perto do corpo dele",
+      "Estabilizar antes de atacar"
+    ],
+    "erro_comum": "Dar espaço no giro e ele repor a guarda",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Vira para dentro",
+    "continuacao": "L13",
+    "conexoes": [
+      "L18",
+      "L13"
+    ],
+    "videos": [
+      {
+        "youtube_id": "ZSg01lXs9mc",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-07-08.mjs"
+  }
+]

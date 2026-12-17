@@ -1,0 +1,670 @@
+[
+  {
+    "id": "RA01",
+    "nome": "Berimbolo",
+    "bloco": 12,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "De La Riva – por baixo",
+    "posicao_chegada": "Costas – atacando",
+    "objetivo_tipo": "inverter",
+    "objetivo": "Inverter por baixo da De La Riva para chegar às costas do adversário",
+    "prerequisito": "De La Riva firme, pegada na faixa ou na calça e ele já desequilibrado",
+    "passos": [
+      "Da De La Riva, pegar a faixa ou a calça de trás",
+      "Derrubar ele de lado com o gancho",
+      "Inverter, girando sobre os ombros por baixo das pernas dele",
+      "Puxar o quadril dele para chegar às costas e colocar os ganchos"
+    ],
+    "pontos_atencao": [
+      "Derrubar antes de inverter",
+      "Rolar sobre o ombro, não sobre o pescoço",
+      "Pegada na faixa puxa você para as costas"
+    ],
+    "erro_comum": "Inverter com ele ainda de base e ficar de cabeça para baixo sem chegar",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Senta e esconde as costas",
+    "continuacao": "CA09",
+    "conexoes": [
+      "GM01",
+      "GM11",
+      "C05",
+      "R08",
+      "F01"
+    ],
+    "videos": [
+      {
+        "youtube_id": "PAf2iCezKzY",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "rzetvR6qo1Y",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "seguranca": "Inversões forçam o pescoço: role sobre o ombro, nunca sobre a cabeça, e treine devagar até ter mobilidade. O professor decide quando incluir no treino.",
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "RA02",
+    "nome": "Beijo do dragão (kiss of the dragon)",
+    "bloco": 12,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Reverse De La Riva – por baixo",
+    "posicao_chegada": "Costas – atacando",
+    "objetivo_tipo": "inverter",
+    "objetivo": "Passar por baixo das pernas do adversário vindo da Reverse De La Riva e sair nas costas",
+    "prerequisito": "Reverse De La Riva com a perna dele bem presa",
+    "passos": [
+      "Da Reverse De La Riva, levar a cabeça para baixo do quadril dele",
+      "Inverter, passando o corpo entre as pernas dele",
+      "Prender a perna de trás com o braço",
+      "Subir por trás e pegar as costas ou as pernas"
+    ],
+    "pontos_atencao": [
+      "Gancho firme durante a inversão",
+      "Passar rente ao chão, entre os tornozelos",
+      "Pegar a faixa ou a perna logo ao sair"
+    ],
+    "erro_comum": "Inverter longe dele e ficar preso entre as pernas",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Fecha as pernas e senta",
+    "continuacao": "CA09",
+    "conexoes": [
+      "GM02",
+      "RA01",
+      "GM03",
+      "P23",
+      "F01"
+    ],
+    "videos": [
+      {
+        "youtube_id": "q_QLNhKTQYE",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "WlJIBp9reMM",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "seguranca": "Inversões forçam o pescoço: role sobre o ombro, nunca sobre a cabeça, e treine devagar até ter mobilidade. O professor decide quando incluir no treino.",
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "RA03",
+    "nome": "Raspagem tornado",
+    "bloco": 12,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por baixo",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "inverter",
+    "objetivo": "Girar por baixo segurando a perna para jogar o adversário por cima e cair no 100 kg",
+    "prerequisito": "Pegada na perna ou na calça e o peso dele à frente",
+    "passos": [
+      "Pegar a perna do lado da raspagem",
+      "Levantar o quadril e girar sobre os ombros",
+      "Varrer a perna dele por cima com a perna livre",
+      "Terminar por cima no 100 kg"
+    ],
+    "pontos_atencao": [
+      "Peso dele à frente antes de girar",
+      "Ombro como eixo do giro",
+      "Pegada não solta durante o giro"
+    ],
+    "erro_comum": "Girar sem ele estar desequilibrado",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Abre a base para o lado do giro",
+    "continuacao": "L18",
+    "conexoes": [
+      "R05",
+      "GM11",
+      "L18"
+    ],
+    "videos": [
+      {
+        "youtube_id": "MOn1BkqeiAM",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "3Kp_kCQG8kE",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "seguranca": "Inversões forçam o pescoço: role sobre o ombro, nunca sobre a cabeça, e treine devagar até ter mobilidade. O professor decide quando incluir no treino.",
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "RA04",
+    "nome": "Raspagem da guarda laço",
+    "bloco": 12,
+    "nivel": 4,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda laço – por baixo",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "inverter",
+    "objetivo": "Usar o laço e o pé no quadril para tirar a base e inverter",
+    "prerequisito": "Laço profundo e pegada no tornozelo ou na calça do outro lado",
+    "passos": [
+      "Manter o laço e pegar a calça do outro lado",
+      "Empurrar o quadril com o pé",
+      "Puxar o braço preso para cima e para o lado com o laço",
+      "Virar por cima e estabilizar"
+    ],
+    "pontos_atencao": [
+      "Laço e pé trabalham juntos",
+      "Puxar a perna de base dele",
+      "Subir junto com a raspagem"
+    ],
+    "erro_comum": "Soltar o laço antes de terminar a raspagem",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Abaixa e coloca peso no laço",
+    "continuacao": "L18",
+    "conexoes": [
+      "GM05",
+      "R18",
+      "PA08"
+    ],
+    "videos": [
+      {
+        "youtube_id": "8rqbEgLNTGY",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "guJNcwj3GSg",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "RA05",
+    "nome": "Raspagem da worm guard",
+    "bloco": 12,
+    "nivel": 5,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Worm guard – por baixo",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "inverter",
+    "objetivo": "Usar a lapela presa na perna para tirar a base e subir por cima",
+    "prerequisito": "Worm guard ajustada com a lapela curta",
+    "passos": [
+      "Manter a lapela presa na perna",
+      "Puxar a manga do outro lado",
+      "Empurrar o quadril com o pé e puxar a lapela",
+      "Subir por cima quando ele cair de lado"
+    ],
+    "pontos_atencao": [
+      "Lapela curta e esticada",
+      "Puxar e empurrar ao mesmo tempo",
+      "Acompanhar a raspagem até o fim"
+    ],
+    "erro_comum": "Tentar raspar com a lapela frouxa",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Ajoelha para tirar a tensão da lapela",
+    "continuacao": "L18",
+    "conexoes": [
+      "GM07",
+      "RA09",
+      "G19"
+    ],
+    "videos": [
+      {
+        "youtube_id": "wsqvp8j9H6c",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "5xRwmt0SaIY",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "RA06",
+    "nome": "Raspagem garçom (waiter)",
+    "bloco": 12,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Meia guarda profunda – por baixo",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "inverter",
+    "objetivo": "Da meia guarda profunda, levantar a perna livre como um garçom com a bandeja e derrubar",
+    "prerequisito": "Meia guarda profunda firme e ele apoiando o pé livre no chão",
+    "passos": [
+      "Da meia guarda profunda, segurar o pé da perna livre dele",
+      "Levantar a perna livre com o braço, como uma bandeja",
+      "Empurrar a perna presa com as suas pernas",
+      "Sair por trás e subir por cima"
+    ],
+    "pontos_atencao": [
+      "Fazer quando ele apoia o pé",
+      "Levantar bem alto o pé livre",
+      "Sair de lado, não por baixo"
+    ],
+    "erro_comum": "Empurrar com as pernas sem levantar a perna livre",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Afasta a perna livre para longe",
+    "continuacao": "RA12",
+    "conexoes": [
+      "GM08",
+      "R12"
+    ],
+    "videos": [
+      {
+        "youtube_id": "u84CBOPxvyg",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "uPplo6kOXG4",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "RA07",
+    "nome": "Cadeira elétrica (electric chair)",
+    "bloco": 12,
+    "nivel": 4,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "Lockdown (meia guarda travada) – por baixo",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "inverter",
+    "objetivo": "Do lockdown, entrar embaixo e abrir as pernas do adversário para raspar",
+    "prerequisito": "Lockdown firme e underhook",
+    "passos": [
+      "Do lockdown, pegar a perna livre dele por baixo",
+      "Passar o ombro embaixo da perna livre",
+      "Esticar o lockdown e levantar a perna livre",
+      "Raspar e subir por cima"
+    ],
+    "pontos_atencao": [
+      "Lockdown esticado o tempo todo",
+      "Ombro bem embaixo da perna livre",
+      "Subir por cima logo depois da raspagem"
+    ],
+    "erro_comum": "Forçar a abertura das pernas rápido demais, machucando o quadril dele",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Cai para o lado para aliviar a pressão",
+    "continuacao": "L18",
+    "conexoes": [
+      "GM09",
+      "GM08"
+    ],
+    "videos": [
+      {
+        "youtube_id": "HKeP2D1hmmU",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "-2Uuvg3B-WI",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "seguranca": "A abertura das pernas pode lesionar a virilha e o quadril: abra devagar e solte no primeiro sinal. Confira o regulamento do seu evento; o professor decide.",
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "RA08",
+    "nome": "Raspagem do single-leg X",
+    "bloco": 12,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Single-leg X – por baixo",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "inverter",
+    "objetivo": "Derrubar quem está em pé empurrando o quadril e prendendo o tornozelo, e levantar por cima",
+    "prerequisito": "Single-leg X com o tornozelo preso",
+    "passos": [
+      "Empurrar o quadril dele para trás com o pé",
+      "Levantar por trás do joelho com a perna de dentro",
+      "Deixar ele cair sentado",
+      "Levantar com a levantada técnica segurando a perna e passar"
+    ],
+    "pontos_atencao": [
+      "Empurrar na diagonal, para trás e para fora",
+      "Segurar o tornozelo até estar em pé",
+      "Levantar com a levantada técnica"
+    ],
+    "erro_comum": "Soltar a perna para levantar e perder a vantagem",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Senta e tenta atacar a sua perna",
+    "continuacao": "PE02",
+    "conexoes": [
+      "GM04",
+      "F04",
+      "RA09"
+    ],
+    "videos": [
+      {
+        "youtube_id": "LkYyKq0JG24",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "8E1STK25h_4",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "RA09",
+    "nome": "Raspagem da Reverse De La Riva",
+    "bloco": 12,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Reverse De La Riva – por baixo",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "inverter",
+    "objetivo": "Desequilibrar com o gancho da Reverse De La Riva e subir por cima ou entrar na 50/50",
+    "prerequisito": "Reverse De La Riva e pegada na calça da perna de trás",
+    "passos": [
+      "Manter o gancho por dentro e pegar a calça de trás",
+      "Puxar a perna de trás com a mão",
+      "Empurrar a perna da frente com o gancho",
+      "Subir por cima ou entrar na 50/50"
+    ],
+    "pontos_atencao": [
+      "Gancho fundo",
+      "Puxar a base de trás antes de empurrar",
+      "Seguir rápido para não ficar embaixo"
+    ],
+    "erro_comum": "Raspar sem puxar a perna de trás",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Pisa à frente e recupera a base",
+    "continuacao": "GM06",
+    "conexoes": [
+      "GM02",
+      "RA02",
+      "P23"
+    ],
+    "videos": [
+      {
+        "youtube_id": "xVCOgqpEU4s",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "0v5anYg57nE",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "RA10",
+    "nome": "Raspagem da 50/50",
+    "bloco": 12,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "50/50",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "inverter",
+    "objetivo": "Sair da 50/50 por cima levantando a perna do adversário",
+    "prerequisito": "50/50 firme e controle do pé dele",
+    "passos": [
+      "Segurar o pé e a calça dele",
+      "Sentar e girar para o lado da perna presa",
+      "Levantar a perna dele",
+      "Subir por cima e seguir para a passagem ou as costas"
+    ],
+    "pontos_atencao": [
+      "Sentar antes de girar",
+      "Controle do pé o tempo todo",
+      "Esconder o próprio calcanhar"
+    ],
+    "erro_comum": "Girar deitado e ele vira junto",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Senta e copia o movimento",
+    "continuacao": "P13",
+    "conexoes": [
+      "GM06",
+      "PE06"
+    ],
+    "videos": [
+      {
+        "youtube_id": "AfZa5Jif9ZA",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "gEU75TYB-NQ",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "RA11",
+    "nome": "Arm drag para as costas",
+    "bloco": 12,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda sentada – por baixo",
+    "posicao_chegada": "Costas – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Puxar o braço do adversário para fora da linha e ir para as costas",
+    "prerequisito": "Pegada no punho e no tríceps do mesmo braço",
+    "passos": [
+      "Pegar o punho dele com a mão cruzada",
+      "Agarrar o tríceps com a outra mão",
+      "Puxar o braço através do seu corpo e sair de lado",
+      "Abraçar as costas e colocar o gancho"
+    ],
+    "pontos_atencao": [
+      "Puxar e se mover ao mesmo tempo",
+      "Cabeça perto das costas dele",
+      "Prender o braço logo depois do puxão"
+    ],
+    "erro_comum": "Puxar o braço sem tirar o corpo do lugar",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Gira para ficar de frente",
+    "continuacao": "C05",
+    "conexoes": [
+      "F09",
+      "C05",
+      "C14"
+    ],
+    "videos": [
+      {
+        "youtube_id": "fjHd_V3LN7Y",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "e_c7G5T_ZR8",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "RA12",
+    "nome": "Costas da meia guarda profunda",
+    "bloco": 12,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Meia guarda profunda – por baixo",
+    "posicao_chegada": "Costas – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Sair por trás do adversário a partir da meia guarda profunda e pegar as costas",
+    "prerequisito": "Meia guarda profunda com a perna dele presa e cabeça escondida",
+    "passos": [
+      "Prender a perna dele com as pernas",
+      "Sair com o quadril por trás dele",
+      "Agarrar a faixa ou a cintura",
+      "Subir nas costas e colocar o gancho"
+    ],
+    "pontos_atencao": [
+      "Sair por trás, nunca pela frente",
+      "Controlar o quadril dele",
+      "Gancho entra logo"
+    ],
+    "erro_comum": "Subir pela frente e tomar o sprawl",
+    "principios": [
+      {
+        "id": "quadril",
+        "principal": true
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Gira o quadril para ficar de frente",
+    "continuacao": "C05",
+    "conexoes": [
+      "GM08",
+      "C03"
+    ],
+    "videos": [
+      {
+        "youtube_id": "z-ZHfxo-PNE",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "ar58qo1C5mo",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  }
+]

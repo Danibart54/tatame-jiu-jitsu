@@ -1,0 +1,1230 @@
+[
+  {
+    "id": "CA01",
+    "nome": "Crucifixo",
+    "bloco": 15,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "4 apoios – por cima",
+    "posicao_chegada": "Crucifixo – por cima",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Prender os dois braços do adversário a partir dos 4 apoios para atacar sem que ele possa se defender",
+    "prerequisito": "Prender o braço de perto entre as suas pernas",
+    "passos": [
+      "Por cima dos 4 apoios, ficar de lado e prender o braço de perto entre as pernas",
+      "Fechar as pernas no braço como uma tesoura",
+      "Passar o braço por baixo e segurar o outro braço dele",
+      "Rolar sobre o ombro e deixar ele de costas, com os dois braços presos"
+    ],
+    "pontos_atencao": [
+      "Pernas fecham acima do cotovelo dele",
+      "Peito pesando nas costas antes de rolar",
+      "Puxar o outro braço junto no rolamento"
+    ],
+    "erro_comum": "Rolar com o braço mal preso: ele puxa o braço e vira de frente",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Tenta sentar e puxar o braço preso",
+    "continuacao": "CA02",
+    "conexoes": [
+      "S09",
+      "C01",
+      "CA05"
+    ],
+    "videos": [
+      {
+        "youtube_id": "nuw5ofI4jP0",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "641yvmGiP1w",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "CA02",
+    "nome": "Estrangulamento no crucifixo",
+    "bloco": 15,
+    "nivel": 5,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Crucifixo – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular com a gola enquanto o adversário não tem os braços para defender",
+    "prerequisito": "Crucifixo com os dois braços dele presos",
+    "passos": [
+      "Com os dois braços presos, passar a mão por trás do pescoço e pegar a gola do lado oposto",
+      "Puxar a gola para esticar",
+      "Girar o tronco para longe da cabeça dele",
+      "Apertar devagar"
+    ],
+    "pontos_atencao": [
+      "Os dois braços dele continuam presos",
+      "Gola funda, perto da orelha",
+      "O aperto vem do giro do tronco, não do braço"
+    ],
+    "erro_comum": "Soltar as pernas do braço para fazer força e ele se defender",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Tenta liberar o braço preso pelas pernas",
+    "continuacao": "CA05",
+    "conexoes": [
+      "CA01",
+      "C07"
+    ],
+    "videos": [
+      {
+        "youtube_id": "GVNZEhnaS_o",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "nuw5ofI4jP0",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "CA03",
+    "nome": "Truck",
+    "bloco": 15,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "4 apoios – por cima",
+    "posicao_chegada": "Truck",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Travar a perna do adversário com a sua para chegar às costas ou atacar a perna",
+    "prerequisito": "Perna de trás dele travada com a sua perna, como um lockdown por trás",
+    "passos": [
+      "Dos 4 apoios, passar a perna por dentro da perna de trás dele",
+      "Travar a perna com o pé atrás do seu joelho",
+      "Rolar de lado levando ele junto",
+      "Do truck, ir para as costas ou atacar a perna"
+    ],
+    "pontos_atencao": [
+      "Trava da perna firme como um lockdown",
+      "Controle do quadril com as mãos",
+      "Rolar junto, sem soltar a trava"
+    ],
+    "erro_comum": "Soltar a trava da perna no rolamento",
+    "principios": [
+      {
+        "id": "quadril",
+        "principal": true
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Gira para ficar de frente",
+    "continuacao": "PE05",
+    "conexoes": [
+      "CA01",
+      "C05"
+    ],
+    "videos": [
+      {
+        "youtube_id": "42CSgWQ3vMs",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "QkBQoCka7z8",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "seguranca": "A abertura das pernas pode lesionar a virilha e o quadril: abra devagar e solte no primeiro sinal. Confira o regulamento do seu evento; o professor decide.",
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "CA04",
+    "nome": "Kimura trap para as costas",
+    "bloco": 15,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "100 kg – por cima",
+    "posicao_chegada": "Costas – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Usar a pegada de kimura como alça para controlar o tronco e chegar às costas",
+    "prerequisito": "Pegada de kimura no braço dele, vinda do 100 kg, da guarda ou dos 4 apoios",
+    "passos": [
+      "Fazer a pegada de kimura e trazer o braço dele para as costas",
+      "Usar o braço como alça para controlar o tronco",
+      "Girar o quadril para o lado das costas",
+      "Trocar a kimura pelo cinto de segurança e colocar os ganchos"
+    ],
+    "pontos_atencao": [
+      "Pegada em figura quatro firme",
+      "Cotovelo dele colado ao seu peito",
+      "Trocar de pegada só com os ganchos prontos"
+    ],
+    "erro_comum": "Soltar a kimura antes de controlar as costas e ele girar de frente",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Gira o corpo para tirar o braço",
+    "continuacao": "C05",
+    "conexoes": [
+      "L02",
+      "G04",
+      "G22"
+    ],
+    "videos": [
+      {
+        "youtube_id": "uV5ux4VkQmc",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "M5ue9YTKbTw",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "CA05",
+    "nome": "Kimura do crucifixo",
+    "bloco": 15,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Crucifixo – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Do crucifixo, prender o braço livre do adversário em kimura",
+    "prerequisito": "Crucifixo com um braço preso pelas pernas",
+    "passos": [
+      "Manter o braço de perto preso com as pernas",
+      "Pegar o punho do outro braço",
+      "Passar o braço por cima e fechar a figura quatro",
+      "Girar o braço dele para as costas devagar"
+    ],
+    "pontos_atencao": [
+      "Pernas não soltam o braço preso",
+      "Punho dele puxado para trás",
+      "Rotação lenta do ombro"
+    ],
+    "erro_comum": "Soltar as pernas para ajudar na pegada",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Tenta virar de frente",
+    "continuacao": "FA10",
+    "conexoes": [
+      "CA01",
+      "CA02",
+      "L02"
+    ],
+    "videos": [
+      {
+        "youtube_id": "XaSb_xRZFVQ",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "Ok6NvL79NNk",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "CA06",
+    "nome": "Costas pelo leg drag",
+    "bloco": 15,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Leg drag – por cima",
+    "posicao_chegada": "Costas – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Pegar as costas quando o adversário vira para fugir do leg drag",
+    "prerequisito": "Leg drag firme, com o quadril dele preso",
+    "passos": [
+      "Do leg drag, pressionar o quadril dele contra o chão",
+      "Quando ele virar para fugir, segurar a faixa ou a calça",
+      "Colocar o primeiro gancho por trás",
+      "Fechar o cinto de segurança e o segundo gancho"
+    ],
+    "pontos_atencao": [
+      "Peito colado no quadril dele",
+      "Gancho entra no momento em que ele vira",
+      "Não deixar ele sentar"
+    ],
+    "erro_comum": "Ir para as costas sem controlar o quadril e ele voltar para a guarda",
+    "principios": [
+      {
+        "id": "quadril",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Senta para esconder as costas",
+    "continuacao": "C05",
+    "conexoes": [
+      "P13",
+      "RA10"
+    ],
+    "videos": [
+      {
+        "youtube_id": "BUbjd939WnY",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "XHEVh8ECQMU",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "CA07",
+    "nome": "Mata-leão curto (short choke)",
+    "bloco": 15,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Costas – atacando",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular mesmo com o adversário segurando o seu braço, encurtando o braço do mata-leão",
+    "prerequisito": "Costas com ganchos e um braço por baixo do queixo dele",
+    "passos": [
+      "Passar o braço de cima por baixo do queixo",
+      "Segurar o próprio ombro ou a outra mão, sem precisar do bíceps",
+      "Colar a cabeça na dele",
+      "Puxar o cotovelo para trás e para baixo"
+    ],
+    "pontos_atencao": [
+      "Cotovelo alinhado ao queixo dele",
+      "Cabeça colada atrás da dele",
+      "Aperto curto e progressivo"
+    ],
+    "erro_comum": "Insistir no mata-leão completo com o braço travado e cansar o braço",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Puxa o seu braço para baixo com as duas mãos",
+    "continuacao": "C08",
+    "conexoes": [
+      "C06",
+      "C05"
+    ],
+    "videos": [
+      {
+        "youtube_id": "AKF007D6xrQ",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "ld80o7n_DFU",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "CA08",
+    "nome": "Montada em S",
+    "bloco": 15,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Montada – por cima",
+    "posicao_chegada": "Montada em S",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Isolar o braço do adversário com a montada em S para encaixar o armlock",
+    "prerequisito": "Montada alta com um braço dele afastado do corpo",
+    "passos": [
+      "Da montada alta, subir um joelho para perto da cabeça dele",
+      "Passar o outro pé para perto do quadril, formando um S",
+      "Prender o braço dele no seu peito",
+      "Girar e encaixar o armlock"
+    ],
+    "pontos_atencao": [
+      "Peso nos joelhos, colado no tronco dele",
+      "Braço dele preso no seu peito",
+      "Cotovelo dele apontado para cima"
+    ],
+    "erro_comum": "Subir sem peso e ele fugir com a ponte",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Puxa o cotovelo para junto do corpo",
+    "continuacao": "M07",
+    "conexoes": [
+      "M04",
+      "C13"
+    ],
+    "videos": [
+      {
+        "youtube_id": "c8eCbqAyyuw",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "zppT9Oqd06w",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "CA09",
+    "nome": "Crab ride",
+    "bloco": 15,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por baixo",
+    "posicao_chegada": "Crab ride",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Controlar o quadril do adversário por trás com ganchos invertidos para chegar às costas",
+    "prerequisito": "Ganchos por dentro das coxas dele, vindo do berimbolo, da K-guard ou da passagem",
+    "passos": [
+      "Por trás, colocar os ganchos por dentro das coxas dele",
+      "Prender o quadril com as pernas",
+      "Segurar a faixa ou a cintura",
+      "Puxar para baixo e subir para as costas"
+    ],
+    "pontos_atencao": [
+      "Ganchos firmes por dentro",
+      "Quadril dele preso",
+      "Chegar às costas antes de ele sentar"
+    ],
+    "erro_comum": "Ganchos rasos e ele sentar no seu quadril",
+    "principios": [
+      {
+        "id": "quadril",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Senta para esconder as costas",
+    "continuacao": "C05",
+    "conexoes": [
+      "RA01",
+      "GM10"
+    ],
+    "videos": [
+      {
+        "youtube_id": "gQV5nIuNwIU",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "EWZ7DW7ZM7I",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "CA10",
+    "nome": "Saída do crucifixo",
+    "bloco": 15,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Crucifixo – por baixo",
+    "posicao_chegada": "4 apoios – por baixo",
+    "objetivo_tipo": "sair",
+    "objetivo": "Liberar o braço preso e virar antes de o adversário estrangular",
+    "prerequisito": "Pescoço protegido pela mão livre",
+    "passos": [
+      "Proteger o pescoço com a mão livre",
+      "Puxar o braço preso para dentro antes de ele fechar as pernas",
+      "Virar o corpo na direção dele",
+      "Voltar aos 4 apoios ou à guarda"
+    ],
+    "pontos_atencao": [
+      "Pescoço protegido o tempo todo",
+      "Puxar o braço logo no início",
+      "Virar para o lado dele, não para longe"
+    ],
+    "erro_comum": "Esperar os dois braços ficarem presos para reagir",
+    "principios": [
+      {
+        "id": "protecao",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Aperta o estrangulamento pela gola",
+    "continuacao": "S09",
+    "conexoes": [
+      "CA01",
+      "CA02"
+    ],
+    "videos": [
+      {
+        "youtube_id": "gUy0ycrx7mM",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "e0MW3VPYq4Y",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "CA11",
+    "nome": "Saída do truck e defesa do esmaga-panturrilha",
+    "bloco": 15,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Truck – defendendo",
+    "posicao_chegada": "Meia guarda – por baixo",
+    "objetivo_tipo": "sair",
+    "objetivo": "Proteger o pescoço e a panturrilha no truck, soltar a perna presa e recompor a meia guarda",
+    "prerequisito": "Pescoço protegido e perna presa esticada, antes de ele dobrá-la sobre a canela",
+    "passos": [
+      "Proteger o pescoço primeiro: duas mãos no braço que busca o cinto de segurança e queixo para baixo",
+      "Manter a perna presa esticada, para ele não dobrá-la sobre a canela",
+      "Segurar o joelho da perna que faz o gancho e empurrá-lo para baixo, para abrir folga",
+      "Girar o quadril de frente para ele (sem puxar a perna para fora), soltar a perna e recompor a meia guarda"
+    ],
+    "pontos_atencao": [
+      "Pescoço primeiro, perna depois",
+      "Perna presa esticada",
+      "Girar o quadril para dentro, sem puxar a perna para fora",
+      "Bater cedo se a panturrilha apertar"
+    ],
+    "erro_comum": "Puxar a perna presa reto para fora: o gancho aperta e a panturrilha fica exposta",
+    "principios": [
+      {
+        "id": "protecao",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Amassa por cima com o peso no seu peito para passar a meia guarda",
+    "continuacao": "GM08",
+    "conexoes": [
+      "PE05",
+      "CA03",
+      "S12",
+      "S09",
+      "C05"
+    ],
+    "videos": [
+      {
+        "youtube_id": "nb_CL25cJTQ",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=nb_CL25cJTQ"
+      },
+      {
+        "youtube_id": "9l-XOzg5DCA",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=9l-XOzg5DCA"
+      }
+    ],
+    "seguranca": "Chave de perna lesiona antes de doer: no treino, quem ataca entra devagar e quem defende bate cedo. O calf slicer só é permitido a partir da faixa marrom pela IBJJF; confira o regulamento do seu evento.",
+    "fontes": [
+      "https://digitsu.com/t/truck-escape",
+      "https://bjjfanatics.com/blogs/news/the-truck-don-t-be-a-victim",
+      "https://bjjfanatics.com/blogs/news/the-wonderful-world-of-calf-slicers"
+    ],
+    "origem": [
+      "inbox/posicoes/2026-12-16-saida-do-truck-esmaga-panturrilha.json"
+    ],
+    "aprovado_em": "2026-12-17",
+    "quiz": {
+      "id_tecnica": "CA11",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/CA11.json",
+      "perguntas": [
+        {
+          "id": "CA11-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Ele te prendeu no truck. Qual é a ideia desta saída?",
+          "alternativas": [
+            "Puxar a perna presa com força, reto para fora, antes de tudo",
+            "Proteger o pescoço, soltar a perna e voltar à meia guarda",
+            "Virar de barriga para baixo e esperar ele soltar",
+            "Atacar o pé dele com uma chave reta, sem soltar a sua perna"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Puxar reto para fora aperta o gancho e expõe a panturrilha.",
+            "Certo: pescoço, perna, quadril e meia guarda, nessa ordem.",
+            "De barriga para baixo você entrega as costas.",
+            "Atacar o pé sem soltar a sua perna deixa o calf slicer livre para ele."
+          ]
+        },
+        {
+          "id": "CA11-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "No truck, ele pode ir às suas costas ou à sua perna. O que você protege primeiro?",
+          "alternativas": [
+            "A perna, puxando-a para fora antes que ele aperte",
+            "O braço de baixo, escondendo-o colado na barriga",
+            "Nada: espera ele escolher o ataque e reage",
+            "O pescoço: duas mãos no braço dele, queixo baixo"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Puxar a perna para fora é o erro comum desta posição.",
+            "Esconder o braço não impede o cinto de segurança no pescoço.",
+            "Esperar deixa ele escolher entre as costas e a panturrilha.",
+            "Certo: o truck também leva às costas; o pescoço vem primeiro."
+          ]
+        },
+        {
+          "id": "CA11-Q3",
+          "tipo": "principio",
+          "enunciado": "Manter a perna presa esticada, para ela não dobrar sobre a canela dele, aplica qual princípio principal?",
+          "alternativas": [
+            "Proteção",
+            "Desequilíbrio (kuzushi)",
+            "Base",
+            "Posição antes da finalização"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: perna esticada não vira cunha para o calf slicer dele.",
+            "Kuzushi é tirar a base dele; aqui você se defende.",
+            "Base vale para quem está em equilíbrio por cima; você está preso.",
+            "Esse princípio é de quem ataca, antes de finalizar."
+          ]
+        },
+        {
+          "id": "CA11-Q4",
+          "tipo": "erro",
+          "enunciado": "O que acontece se você puxar a perna presa reto para fora?",
+          "alternativas": [
+            "A perna sai do gancho e você fica livre para levantar",
+            "Ele perde o controle das costas e precisa recomeçar",
+            "O gancho dele aperta e a panturrilha fica exposta",
+            "Ele precisa soltar o seu tronco para segurar a perna"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O gancho segura a perna; puxar reto só aperta.",
+            "Puxar a perna não mexe no controle das costas.",
+            "Certo: esse é o erro comum; a perna puxada aperta o gancho.",
+            "Tronco e perna são controles separados; ele mantém os dois."
+          ],
+          "tecnica_relacionada": "PE05"
+        },
+        {
+          "id": "CA11-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você recompôs a meia guarda, mas ele amassa por cima com o peso no seu peito. O que vem depois?",
+          "alternativas": [
+            "Entrar por baixo na meia guarda profunda (GM08)",
+            "Soltar a meia guarda e virar de quatro para levantar",
+            "Esticar os braços e empurrar o peito dele para longe",
+            "Ficar parado na meia guarda esperando ele subir"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: com o peso dele em cima, ir por baixo dele é o caminho.",
+            "Virar de quatro sem controle devolve o truck ou as costas.",
+            "Braços esticados contra o peso dele ficam expostos a chaves.",
+            "Parado, ele passa a meia guarda com calma."
+          ],
+          "tecnica_relacionada": "GM08"
+        },
+        {
+          "id": "CA11-Q6",
+          "tipo": "situacao",
+          "enunciado": "Você empurrou para baixo o joelho do gancho dele e abriu folga. Como tira a perna?",
+          "alternativas": [
+            "Puxa a perna reto para trás, com força",
+            "Fica parado esperando ele soltar o gancho",
+            "Vira o quadril para dentro e recolhe a perna",
+            "Rola para longe dele, ficando de costas"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Puxar reto aperta o gancho de novo.",
+            "Parado, você dá tempo para ele refazer o gancho.",
+            "Certo: virando o quadril para dentro, a perna sai sem apertar o gancho.",
+            "Dar as costas entrega o que ele queria no truck."
+          ]
+        },
+        {
+          "id": "CA11-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Qual é a diferença entre esta saída e a defesa de quatro apoios (S09)?",
+          "alternativas": [
+            "Na S09 ele já está com o calf slicer encaixado na perna",
+            "Aqui uma perna está presa no gancho; na S09 estão livres",
+            "A S09 só funciona sem kimono; esta funciona com e sem",
+            "Esta saída termina nas costas dele, não na meia guarda"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O calf slicer sai do truck (PE05), não do quatro apoios simples.",
+            "Certo: no truck, soltar a perna presa vem antes de recompor a guarda.",
+            "A S09 funciona com e sem kimono.",
+            "Esta saída termina na meia guarda, por baixo."
+          ],
+          "tecnica_relacionada": "S09"
+        },
+        {
+          "id": "CA11-Q8",
+          "tipo": "situacao",
+          "enunciado": "No treino, ele dobrou a sua perna sobre a canela e a panturrilha começa a apertar. O que faz?",
+          "alternativas": [
+            "Aguenta e tenta girar",
+            "Bate cedo, logo no aperto",
+            "Puxa a perna com força",
+            "Espera para ver se dói mais"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Girar com o joelho preso pode lesionar o joelho.",
+            "Certo: chave de perna lesiona antes de doer; com o aperto chegando, bata.",
+            "Puxar com a canela dele encaixada aumenta a pressão.",
+            "Quando doer mais, o joelho pode já estar lesionado."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Pescoço primeiro, perna esticada, quadril para dentro.",
+      "dica_drill": "1 minuto em dupla: o parceiro monta o truck sem atacar. Você segura o braço do cinto, estica a perna presa, empurra o joelho do gancho e gira o quadril até a meia guarda. Troquem a cada 2 saídas.",
+      "reequilibrado_em": "2026-12-17"
+    }
+  },
+  {
+    "id": "CA12",
+    "nome": "Costas pelo crab ride",
+    "bloco": 15,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Crab ride",
+    "posicao_chegada": "Costas – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Sair do crab ride para as costas, estendendo o corpo dele e trocando os ganchos invertidos pelos normais",
+    "prerequisito": "Ganchos invertidos atrás dos joelhos dele e pegada na faixa ou no quadril",
+    "passos": [
+      "Do crab ride, manter os ganchos invertidos atrás dos joelhos dele e as mãos na faixa (com kimono) ou no quadril e nas coxas (sem kimono)",
+      "Levantar o quadril e estender o corpo dele para trás, expondo as costas",
+      "Subir pelas costas dele trocando a pegada para o cinto de segurança",
+      "Trocar os ganchos invertidos pelos ganchos normais e estabilizar (C05)"
+    ],
+    "pontos_atencao": [
+      "Ganchos presos até o tronco estar controlado",
+      "Quadril alto para estender o corpo dele",
+      "Cinto de segurança antes de trocar os ganchos"
+    ],
+    "erro_comum": "Soltar os ganchos antes de ter o tronco dele controlado: ele senta e vira de frente",
+    "principios": [
+      {
+        "id": "quadril",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Tenta descer o quadril e sentar no tatame para esconder as costas",
+    "continuacao": "C05",
+    "conexoes": [
+      "CA09",
+      "C05",
+      "RA01",
+      "RA02",
+      "GM10",
+      "C06"
+    ],
+    "videos": [
+      {
+        "youtube_id": "U5cY6NFd_WI",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=U5cY6NFd_WI"
+      },
+      {
+        "youtube_id": "-0xdWKfbbYE",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=-0xdWKfbbYE"
+      }
+    ],
+    "seguranca": "Os ganchos invertidos prendem os joelhos dele: ao estender o corpo, suba devagar e solte se ele avisar dor no joelho ou nas costas.",
+    "fontes": [
+      "https://www.bjjee.com/articles/the-crab-ride-for-bjj-gi-and-no-gi/",
+      "https://www.grapplearts.com/?p=20957",
+      "https://live.atosbjjondemand.com/back-takes/videos/crab-ride-to-back-take",
+      "https://bjjfanatics.com/blogs/news/crab-ride-back-take"
+    ],
+    "origem": [
+      "inbox/posicoes/2026-12-16-costas-pelo-crab-ride.json"
+    ],
+    "aprovado_em": "2026-12-17",
+    "quiz": {
+      "id_tecnica": "CA12",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/CA12.json",
+      "perguntas": [
+        {
+          "id": "CA12-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Você está no crab ride, com os ganchos invertidos. Qual é o objetivo desta técnica?",
+          "alternativas": [
+            "Raspar pelo crab ride e cair por cima no 100 kg",
+            "Estender o corpo dele e trocar os ganchos nas costas",
+            "Estrangular pela gola na hora, sem chegar às costas",
+            "Soltar as pernas e levantar para pegar distância dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Cair no 100 kg é outro destino; aqui o crab ride serve de ponte para as costas.",
+            "Certo: o crab ride é a ponte; o fim é a pegada de costas.",
+            "Sem as costas, o estrangulamento não tem posição para entrar.",
+            "Soltar os ganchos joga fora o controle do quadril dele."
+          ]
+        },
+        {
+          "id": "CA12-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "O que precisa estar firme antes de subir pelas costas dele?",
+          "alternativas": [
+            "Ele sentado de frente para você, base baixa",
+            "Os seus dois pés firmes no chão, atrás dele",
+            "Uma pegada firme na gola dele, pela frente",
+            "Ganchos invertidos e pegada na faixa ou no quadril"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Se ele já sentou de frente, o crab ride foi perdido.",
+            "Com os pés no chão você não controla o quadril dele.",
+            "A pegada pela frente não ajuda a ir para trás dele.",
+            "Certo: os ganchos e a pegada prendem o quadril dele."
+          ]
+        },
+        {
+          "id": "CA12-Q3",
+          "tipo": "principio",
+          "enunciado": "Levantar o seu quadril para estender o corpo dele aplica qual princípio principal?",
+          "alternativas": [
+            "Quadril (mover o quadril)",
+            "Base (equilíbrio por cima)",
+            "Proteção (pescoço e braços)",
+            "Espaço e moldura (frames)"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o seu quadril é o motor que estende o corpo dele e abre as costas.",
+            "Base é ficar firme por cima; aqui você levanta o quadril de propósito.",
+            "Proteção é defesa; aqui você ataca.",
+            "Frames criam distância; aqui você precisa ficar colado nele."
+          ]
+        },
+        {
+          "id": "CA12-Q4",
+          "tipo": "erro",
+          "enunciado": "O que acontece se você soltar os ganchos invertidos antes de controlar o tronco dele?",
+          "alternativas": [
+            "Ele cai de barriga e entrega as costas",
+            "Você encaixa o mata-leão na hora",
+            "Ele senta e vira de frente",
+            "Nada muda"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Sem os ganchos, nada prende o quadril dele para baixo.",
+            "Sem as costas estabilizadas, não há mata-leão.",
+            "Certo: é o erro comum; sem os ganchos, o quadril dele fica livre.",
+            "Muda tudo: os ganchos eram o que segurava ele."
+          ]
+        },
+        {
+          "id": "CA12-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você chegou às costas, mas ele tenta descer o quadril e sentar. O que vem depois?",
+          "alternativas": [
+            "Soltar tudo e levantar para recomeçar em pé",
+            "Fechar cinto e ganchos (C05) para estabilizar",
+            "Voltar para a De La Riva e tentar de novo o berimbolo",
+            "Puxar a cabeça dele para trás com as duas mãos"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Soltar desperdiça as costas que você conquistou.",
+            "Certo: o cinto e os ganchos seguram as costas antes de ele sentar.",
+            "Voltar para a guarda troca as costas por uma posição pior.",
+            "Puxar a cabeça não segura o quadril que está escapando."
+          ],
+          "tecnica_relacionada": "C05"
+        },
+        {
+          "id": "CA12-Q6",
+          "tipo": "situacao",
+          "enunciado": "No crab ride, ele começa a sentar no seu quadril. O que faz?",
+          "alternativas": [
+            "Levanta o quadril e estende ele antes de sentar",
+            "Solta os ganchos para se ajeitar melhor atrás dele",
+            "Espera ele parar de se mexer para então subir",
+            "Puxa a guarda fechada para controlar o quadril"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o momento é antes de ele sentar; estender o corpo expõe as costas.",
+            "Soltar os ganchos é o erro comum; o quadril dele fica livre.",
+            "Parado, ele senta e esconde as costas.",
+            "Ele está de costas para você; não há guarda fechada para puxar."
+          ]
+        },
+        {
+          "id": "CA12-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Qual é a diferença entre o crab ride (CA09) e esta técnica?",
+          "alternativas": [
+            "As duas terminam no 100 kg, por caminhos diferentes",
+            "O CA09 é uma finalização; esta é controle de costas",
+            "Esta técnica começa na guarda fechada, e o CA09 não",
+            "O CA09 chega ao crab ride; esta sai dele para as costas"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "As duas são caminho para as costas, não para o 100 kg.",
+            "O CA09 é controle de quadril, não finalização.",
+            "Esta técnica começa no crab ride, já atrás dele.",
+            "Certo: uma chega à posição, a outra termina o trabalho."
+          ],
+          "tecnica_relacionada": "CA09"
+        },
+        {
+          "id": "CA12-Q8",
+          "tipo": "comparacao",
+          "enunciado": "Como o berimbolo (RA01) se liga a esta técnica?",
+          "alternativas": [
+            "São a mesma técnica, ensinada com nomes diferentes",
+            "O berimbolo leva ao crab ride; esta termina nas costas",
+            "O berimbolo é a defesa de quem ficou preso no crab ride",
+            "Esta técnica vem antes do berimbolo, na De La Riva"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O berimbolo é uma inversão da De La Riva; esta técnica começa depois dela.",
+            "Certo: berimbolo, crab ride e costas formam uma sequência.",
+            "O berimbolo é ataque de quem está por baixo, não defesa.",
+            "A ordem é a contrária: o berimbolo vem antes."
+          ],
+          "tecnica_relacionada": "RA01"
+        }
+      ],
+      "ancora_memoria": "Ganchos presos, quadril alto, cinto antes dos ganchos.",
+      "dica_drill": "1 minuto em dupla: comece no crab ride com o parceiro de quatro. Levante o quadril, estenda o corpo dele, feche o cinto e troque os ganchos. Volte ao crab ride e repita, alternando os lados.",
+      "reequilibrado_em": "2026-12-17"
+    }
+  },
+  {
+    "id": "CA13",
+    "nome": "Costas pelo truck (rolamento do truck)",
+    "bloco": 15,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Truck",
+    "posicao_chegada": "Costas – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Usar a perna presa no truck como âncora e rolar com o cinto de segurança até as costas dele",
+    "prerequisito": "Perna dele presa no seu gancho tipo lockdown e braço por baixo do braço dele",
+    "passos": [
+      "Do truck, manter a perna dele presa no seu gancho tipo lockdown",
+      "Passar o braço por baixo do braço dele e pegar o tronco (cinto de segurança)",
+      "Rolar por cima do seu ombro, levando-o junto, até ficar atrás dele",
+      "Colocar o segundo gancho e estabilizar nas costas (C05)"
+    ],
+    "pontos_atencao": [
+      "Gancho da perna firme o tempo todo",
+      "Cinto de segurança fechado antes de rolar",
+      "Segundo gancho só depois de estar atrás dele"
+    ],
+    "erro_comum": "Rolar sem a pegada no tronco: ele senta e solta a perna",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Ataca com as mãos o seu segundo gancho para tirá-lo",
+    "continuacao": "C11",
+    "conexoes": [
+      "CA03",
+      "PE05",
+      "C05",
+      "C11",
+      "C06"
+    ],
+    "videos": [
+      {
+        "youtube_id": "0EaMFfNuCVA",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=0EaMFfNuCVA"
+      },
+      {
+        "youtube_id": "hApWzZ_f_bA",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=hApWzZ_f_bA"
+      }
+    ],
+    "seguranca": "No rolamento, a perna dele fica presa no seu gancho: role devagar e solte se ele avisar dor no joelho ou na virilha. O twister, que também sai do truck, não faz parte desta técnica.",
+    "fontes": [
+      "https://bjjfanatics.com/blogs/news/the-truck-don-t-be-a-victim",
+      "https://digitsu.com/t/truck-escape"
+    ],
+    "origem": [
+      "inbox/posicoes/2026-12-16-costas-pelo-truck.json"
+    ],
+    "aprovado_em": "2026-12-17",
+    "quiz": {
+      "id_tecnica": "CA13",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/CA13.json",
+      "perguntas": [
+        {
+          "id": "CA13-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Você está no truck. Qual é o objetivo desta técnica?",
+          "alternativas": [
+            "Finalizar com o esmaga-panturrilha na perna presa",
+            "Soltar a perna dele e levantar para recomeçar em pé",
+            "Chegar às costas sem depender de chave de perna",
+            "Voltar para o 4 apoios por cima, de frente para ele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O esmaga-panturrilha (PE05) é a outra saída do truck, a de chave de perna.",
+            "Soltar a perna perde a âncora do truck.",
+            "Certo: é a saída do truck que vai às costas.",
+            "Voltar para o 4 apoios desfaz o truck que você montou."
+          ]
+        },
+        {
+          "id": "CA13-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Antes de rolar, o que precisa estar firme?",
+          "alternativas": [
+            "Gancho na perna dele e cinto no tronco",
+            "Só a pegada na faixa dele, com as duas mãos",
+            "As duas pernas dele soltas e esticadas",
+            "Ele virado de frente para você, de joelhos"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: a perna ancora o quadril, e o cinto traz o tronco junto.",
+            "Sem o cinto, o tronco dele fica livre no rolamento.",
+            "Com as pernas soltas, não há truck.",
+            "De frente para você, ele já saiu do truck."
+          ]
+        },
+        {
+          "id": "CA13-Q3",
+          "tipo": "principio",
+          "enunciado": "Ir às costas pelo truck, em vez de arriscar a perna dele, aplica qual princípio principal?",
+          "alternativas": [
+            "Base (equilíbrio por cima)",
+            "Posição antes da finalização",
+            "Espaço e moldura (com frames)",
+            "Proteção (pescoço e braços)"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Base é ficar firme por cima; aqui você rola de propósito.",
+            "Certo: as costas são a posição mais forte; dali vêm as finalizações.",
+            "Frames criam distância; aqui você precisa ficar colado.",
+            "Proteção é defesa; aqui você ataca."
+          ]
+        },
+        {
+          "id": "CA13-Q4",
+          "tipo": "erro",
+          "enunciado": "O que acontece se você rolar sem a pegada no tronco dele?",
+          "alternativas": [
+            "Ele vai junto e entrega as costas",
+            "Você cai montado",
+            "Ele bate na hora",
+            "Ele senta e solta a perna"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Sem o cinto, nada traz o tronco dele junto.",
+            "O rolamento leva às costas, não à montada.",
+            "Rolar não é finalização; ele não tem motivo para bater.",
+            "Certo: esse é o erro comum; o tronco solto senta e a perna escapa."
+          ]
+        },
+        {
+          "id": "CA13-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você chegou às costas, e ele luta com as mãos para tirar o seu segundo gancho. O que vem depois?",
+          "alternativas": [
+            "Soltar o cinto para segurar os pés dele",
+            "Triângulo de corpo (C11)",
+            "Voltar ao truck",
+            "Levantar e passar para o 100 kg"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Soltar o cinto libera o tronco dele.",
+            "Certo: o triângulo de corpo prende o quadril sem depender do gancho que ele ataca.",
+            "Voltar ao truck desperdiça as costas.",
+            "Trocar as costas pelo 100 kg é trocar uma posição melhor por uma pior."
+          ],
+          "tecnica_relacionada": "C11"
+        },
+        {
+          "id": "CA13-Q6",
+          "tipo": "situacao",
+          "enunciado": "No truck, você não alcança a perna dele, mas tem o braço por baixo do braço dele. O que faz?",
+          "alternativas": [
+            "Solta o gancho para ir buscar a perna dele",
+            "Espera ele se mexer para ver o que faz",
+            "Fecha o cinto e rola para as costas",
+            "Abraça a cabeça dele pela frente"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Soltar o gancho perde a âncora do truck.",
+            "Esperar dá tempo para ele virar de frente.",
+            "Certo: sem a perna, o braço por baixo abre o caminho das costas.",
+            "Pela frente você perde o ângulo de trás que o truck dá."
+          ]
+        },
+        {
+          "id": "CA13-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Qual é a diferença entre esta técnica e o esmaga-panturrilha (PE05)?",
+          "alternativas": [
+            "Esta vai às costas; o PE05 ataca a panturrilha",
+            "As duas são chaves de perna que saem do truck",
+            "O PE05 começa nas costas; esta, no truck",
+            "Esta técnica é a defesa de quem sofre o PE05"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: são as duas saídas de quem está no truck.",
+            "Esta técnica é ida às costas, não chave de perna.",
+            "O PE05 também começa no truck, igual a esta técnica.",
+            "As duas são de quem ataca; a defesa do truck é outra técnica."
+          ],
+          "tecnica_relacionada": "PE05"
+        },
+        {
+          "id": "CA13-Q8",
+          "tipo": "situacao",
+          "enunciado": "No treino, durante o rolamento, o parceiro avisa dor no joelho preso no seu gancho. O que faz?",
+          "alternativas": [
+            "Termina o rolamento bem rápido",
+            "Aperta o gancho para ele não escapar",
+            "Ignora: é só posição",
+            "Solta o gancho e para o rolamento"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Rolar rápido com o joelho preso pode lesionar.",
+            "Apertar o gancho aumenta a torção no joelho.",
+            "Mesmo sem finalização, a perna presa pode lesionar.",
+            "Certo: o gancho torce o joelho e a virilha; pare no primeiro aviso."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Perna presa, cinto fechado, rola junto.",
+      "dica_drill": "1 minuto em dupla: do truck, feche o cinto de segurança e role devagar até as costas, sem soltar o gancho. Coloque o segundo gancho, volte ao truck e repita.",
+      "reequilibrado_em": "2026-12-17"
+    }
+  }
+]

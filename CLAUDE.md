@@ -8,9 +8,9 @@ PWA em português do Brasil, JavaScript puro (módulos ES, sem build), publicado
 
 | O README fala em | Neste projeto é |
 | --- | --- |
-| `data/tecnicas/<bloco>.json` (base aprovada) | `data/tecnicas/<id>.json` (um arquivo por técnica) é a **única fonte** (ADR 005) → `node tools/gerar-dados.mjs` gera `public/data/tecnicas.json` (o app lê este). `tools/fonte-congelada/` é só histórico |
+| `data/tecnicas/<bloco>.json` (base aprovada) | `data/tecnicas/bloco-NN.json` (lista por bloco, com quiz opcional em cada ficha) é a **única fonte** (ADR 005) → `node tools/gerar-dados.mjs` gera `public/data/tecnicas.json` (o app lê este). `tools/fonte-congelada/` é só histórico |
 | trilhas | `data/trilhas-sequencia.json` (+ ajustes em `data/trilhas.json`) → `public/data/trilhas.json` |
-| `data/` (conteúdo aprovado) | Existe: `data/quiz/`, `data/tecnicas/`, `data/ajustes.json`, `data/trilhas.json`, `data/ids_redirecionados.json` (ver `data/README.md`). Inclui `ligacoes.json` (conexões com tipo); só a sessão principal escreve aqui, depois da aprovação do dono |
+| `data/` (conteúdo aprovado) | Existe: `data/tecnicas/`, `data/ajustes.json`, `data/trilhas.json`, `data/ids_redirecionados.json` (ver `data/README.md`). Inclui `ligacoes.json` (conexões com tipo); só a sessão principal escreve aqui, depois da aprovação do dono |
 | `data/glossario.json` | Ainda não aprovado; a proposta está em `inbox/organizacao/glossario-proposto.json` |
 | `schema/` | Rascunho do arquiteto (16/12/2026): 10 JSON Schema + `schema/README.md`; ainda não é o formato oficial nem está ligado ao gerador ou aos testes |
 | testes automatizados | `node tools/testar-regras.mjs` (regras do app), `node tools/testar-gerador.mjs` (travas do gerador), `node tools/gerar-dados.mjs --verificar` (valida a base sem escrever) e `node reports/integridade/verificar.mjs [--videos]` |

@@ -25,7 +25,9 @@ Fazer o aluno **entender** a posição e lembrar dela no tatame. Cada pergunta d
 4. **Dica de drill**: um exercício de 1 minuto para fazer no treino.
 
 ## Formato da pergunta
-`{ id, tipo, enunciado, alternativas: [4], correta: índice, explicacoes: [4], timestamp_seg?, tecnica_relacionada? }`
+`{ id, tipo, enunciado, alternativas: [4], correta: índice, explicacoes: [4], youtube_id?, timestamp_seg?, tecnica_relacionada? }`
+
+Para perguntas específicas de um vídeo, use o `youtube_id` oficial da técnica. Só inclua `timestamp_seg` com esse vínculo e o tempo confirmado pelo dono. Reserve cinco ou mais perguntas gerais sem vínculo e fora dos tipos `video` e `momento_video` (ADR 007).
 
 ## Saída
 `inbox/quiz/<id_tecnica>.json`. Use também as `perguntas_sugeridas` vindas do analista de lutas.

@@ -1,0 +1,1125 @@
+[
+  {
+    "id": "FA01",
+    "nome": "Estrangulamento D'Arce (brabo)",
+    "bloco": 16,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Gravata de frente (front headlock) – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular passando o braço por baixo da axila e do pescoço do adversário",
+    "prerequisito": "Gravata de frente com o braço dele dentro da sua gravata",
+    "passos": [
+      "Da gravata de frente, passar o braço por baixo da axila e do pescoço dele",
+      "Segurar o próprio bíceps com a mão",
+      "Fechar a outra mão atrás da cabeça dele",
+      "Cair de lado e apertar espremendo os cotovelos"
+    ],
+    "pontos_atencao": [
+      "Braço entra fundo, até o ombro",
+      "Ombro dele colado no pescoço",
+      "Apertar espremendo, não puxando"
+    ],
+    "erro_comum": "Braço raso, na altura do queixo: ele esconde o pescoço",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Esconde o braço e levanta a cabeça",
+    "continuacao": "FA02",
+    "conexoes": [
+      "Q12",
+      "FA07",
+      "FA08"
+    ],
+    "videos": [
+      {
+        "youtube_id": "i45k6JccjQY",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "VOliFfkp5Ik",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "FA02",
+    "nome": "Estrangulamento anaconda",
+    "bloco": 16,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Gravata de frente (front headlock) – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular por baixo do pescoço e do braço e rolar para fechar o aperto",
+    "prerequisito": "Gravata de frente com o braço dele dentro",
+    "passos": [
+      "Da gravata de frente, passar o braço por baixo do pescoço e do braço dele",
+      "Segurar o próprio bíceps com a mão",
+      "Rolar sobre o ombro para o lado do braço preso",
+      "Apertar fechando os cotovelos"
+    ],
+    "pontos_atencao": [
+      "Pegada fechada antes do rolamento",
+      "Rolar para o lado do braço preso",
+      "Apertar com os cotovelos"
+    ],
+    "erro_comum": "Rolar para o lado errado e soltar o pescoço",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Senta para não rolar junto",
+    "continuacao": "FA01",
+    "conexoes": [
+      "FA08",
+      "C01"
+    ],
+    "videos": [
+      {
+        "youtube_id": "8fVLIPrVK1g",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "RyMTBir7svk",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "FA03",
+    "nome": "Estrangulamento rodado (loop choke)",
+    "bloco": 16,
+    "nivel": 4,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular com a gola quando o adversário abaixa a cabeça para passar",
+    "prerequisito": "Pegada cruzada e funda na gola",
+    "passos": [
+      "Pegar a gola do lado oposto, com a mão por dentro",
+      "Esperar ele abaixar a cabeça para passar",
+      "Passar a cabeça dele por dentro do laço com o outro braço",
+      "Rolar por baixo e apertar"
+    ],
+    "pontos_atencao": [
+      "Gola funda, perto do pescoço",
+      "Fazer quando a cabeça desce",
+      "Rolar para fechar o laço"
+    ],
+    "erro_comum": "Pegar a gola rasa e o laço ficar largo",
+    "principios": [
+      {
+        "id": "timing",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Levanta a cabeça e tira do laço",
+    "continuacao": "G01",
+    "conexoes": [
+      "G08",
+      "FA04"
+    ],
+    "videos": [
+      {
+        "youtube_id": "GKKwc3hFCEc",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "7PvzoOFqVuE",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "FA04",
+    "nome": "Estrangulamento relógio (clock choke)",
+    "bloco": 16,
+    "nivel": 4,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "4 apoios – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular o adversário nos 4 apoios andando em volta dele como o ponteiro de um relógio",
+    "prerequisito": "Gola funda nos 4 apoios",
+    "passos": [
+      "Por cima dos 4 apoios, passar a mão por baixo do pescoço e pegar a gola funda",
+      "Prender o braço dele com a outra mão ou com a perna",
+      "Deitar o peso nas costas dele",
+      "Andar com as pernas em volta da cabeça para apertar"
+    ],
+    "pontos_atencao": [
+      "Gola funda",
+      "Peso nas costas",
+      "Andar devagar, em círculo"
+    ],
+    "erro_comum": "Ficar parado puxando só com o braço",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Levanta a cabeça e tenta virar",
+    "continuacao": "C01",
+    "conexoes": [
+      "C01",
+      "L14"
+    ],
+    "videos": [
+      {
+        "youtube_id": "JEHTAR1gFVo",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "s8b6z50uvek",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "FA05",
+    "nome": "Estrangulamento papel cortado (paper cutter)",
+    "bloco": 16,
+    "nivel": 4,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "100 kg – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular do 100 kg cortando o pescoço com o antebraço",
+    "prerequisito": "Gola funda e 100 kg firme",
+    "passos": [
+      "Do 100 kg, passar a mão por baixo e pegar a gola funda",
+      "Levar o antebraço do outro braço até o pescoço",
+      "Baixar o cotovelo como uma guilhotina de papel",
+      "Apertar devagar"
+    ],
+    "pontos_atencao": [
+      "Gola funda e firme",
+      "Cotovelo desce em direção ao chão",
+      "Peso do 100 kg mantido"
+    ],
+    "erro_comum": "Levantar o peso e deixar ele virar",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Gira para fugir do 100 kg",
+    "continuacao": "M01",
+    "conexoes": [
+      "L14",
+      "L18",
+      "FA04"
+    ],
+    "videos": [
+      {
+        "youtube_id": "cJgLSOlD3YQ",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "pDHc7do5I20",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "FA06",
+    "nome": "Gogoplata",
+    "bloco": 16,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular com a canela atravessando a garganta do adversário",
+    "prerequisito": "Guarda alta, com a perna perto do pescoço dele",
+    "passos": [
+      "Da guarda alta, puxar a cabeça dele para baixo",
+      "Passar a canela por baixo do queixo, atravessando a garganta",
+      "Segurar a cabeça dele por trás com as duas mãos",
+      "Puxar a cabeça contra a canela devagar"
+    ],
+    "pontos_atencao": [
+      "Canela na garganta, não no queixo",
+      "Quadril alto",
+      "Puxar devagar"
+    ],
+    "erro_comum": "Canela no queixo, sem pressão no pescoço",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Levanta a postura",
+    "continuacao": "G05",
+    "conexoes": [
+      "G05",
+      "G06",
+      "FA11"
+    ],
+    "videos": [
+      {
+        "youtube_id": "BOSwV2taN1E",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "uTKDmjU88Jc",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "seguranca": "Além de estrangular, esta técnica força a coluna cervical: aplique devagar, solte no primeiro tapinha e confira o regulamento, porque alguns eventos restringem a técnica para faixas coloridas. O professor decide.",
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "FA07",
+    "nome": "Gravata japonesa (japanese necktie)",
+    "bloco": 16,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Gravata de frente (front headlock) – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular da gravata de frente usando a pressão do peito nas costas do adversário",
+    "prerequisito": "Gravata de frente com o braço por baixo do pescoço dele",
+    "passos": [
+      "Da gravata de frente, passar o braço por baixo do pescoço e do braço dele",
+      "Sentar de lado, perpendicular a ele",
+      "Deitar o peito sobre as costas dele",
+      "Apertar trazendo o braço para você"
+    ],
+    "pontos_atencao": [
+      "Braço fundo",
+      "Pressão do peito nas costas",
+      "Aplicar devagar"
+    ],
+    "erro_comum": "Fazer força com o braço sem a pressão do peito",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Gira para o lado para fugir",
+    "continuacao": "FA01",
+    "conexoes": [
+      "FA01",
+      "FA08",
+      "Q12"
+    ],
+    "videos": [
+      {
+        "youtube_id": "JuQKlZfhpHA",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "NVpsG9HqgUY",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "seguranca": "Além de estrangular, esta técnica força a coluna cervical: aplique devagar, solte no primeiro tapinha e confira o regulamento, porque alguns eventos restringem a técnica para faixas coloridas. O professor decide.",
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "FA08",
+    "nome": "Gravata peruana (peruvian necktie)",
+    "bloco": 16,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Gravata de frente (front headlock) – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular da gravata de frente com as pernas pressionando as costas e a nuca",
+    "prerequisito": "Gravata de frente com o braço dele dentro",
+    "passos": [
+      "Da gravata de frente, fechar a pegada como na D’Arce",
+      "Sentar ao lado dele",
+      "Colocar uma perna sobre as costas e a outra sobre a nuca",
+      "Pressionar com as pernas devagar"
+    ],
+    "pontos_atencao": [
+      "Braço fundo",
+      "Pernas pressionando as costas",
+      "Aplicar devagar"
+    ],
+    "erro_comum": "Pernas longe das costas: não há pressão",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Levanta a cabeça",
+    "continuacao": "FA02",
+    "conexoes": [
+      "FA01",
+      "FA02",
+      "Q12",
+      "S20"
+    ],
+    "videos": [
+      {
+        "youtube_id": "kxCCrUACAwM",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "Xeb-RCFwmCQ",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "seguranca": "Além de estrangular, esta técnica força a coluna cervical: aplique devagar, solte no primeiro tapinha e confira o regulamento, porque alguns eventos restringem a técnica para faixas coloridas. O professor decide.",
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "FA09",
+    "nome": "Estrangulamento buggy (buggy choke)",
+    "bloco": 16,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "100 kg – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular por baixo do 100 kg, prendendo a cabeça e o braço do adversário juntos",
+    "prerequisito": "Por baixo do 100 kg, com a cabeça e o braço dele perto do seu peito",
+    "passos": [
+      "Por baixo do 100 kg, passar o braço por trás do pescoço dele",
+      "Prender o braço dele junto à cabeça",
+      "Cruzar as pernas por trás do seu próprio braço",
+      "Fechar a pegada e apertar"
+    ],
+    "pontos_atencao": [
+      "Cabeça e braço dele presos juntos",
+      "Pernas cruzadas reforçam o aperto",
+      "Aplicar devagar"
+    ],
+    "erro_comum": "Fazer só com os braços, sem cruzar as pernas",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Levanta a cabeça e afasta o peso",
+    "continuacao": "S12",
+    "conexoes": [
+      "S12",
+      "S03",
+      "L18"
+    ],
+    "videos": [
+      {
+        "youtube_id": "zixbOyLpoOc",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "0_3YYrWEGoU",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "seguranca": "Além de estrangular, esta técnica força a coluna cervical: aplique devagar, solte no primeiro tapinha e confira o regulamento, porque alguns eventos restringem a técnica para faixas coloridas. O professor decide.",
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "FA10",
+    "nome": "Tarikoplata",
+    "bloco": 16,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "4 apoios – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Torcer o ombro prendendo o braço do adversário nas costas com a perna",
+    "prerequisito": "Pegada de kimura nos 4 apoios",
+    "passos": [
+      "Da kimura, levar o braço dele para as costas",
+      "Passar a perna por cima do braço e prender o cotovelo",
+      "Deitar ao lado dele",
+      "Girar o braço para cima devagar"
+    ],
+    "pontos_atencao": [
+      "Pegada de kimura firme",
+      "Cotovelo preso pela perna",
+      "Rotação lenta"
+    ],
+    "erro_comum": "Soltar a kimura antes de prender o cotovelo",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Rola para aliviar o ombro",
+    "continuacao": "CA04",
+    "conexoes": [
+      "CA04",
+      "CA05",
+      "G04"
+    ],
+    "videos": [
+      {
+        "youtube_id": "3jeat9KYSHc",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "ZrxFyuwgFfg",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "FA11",
+    "nome": "Baratoplata",
+    "bloco": 16,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Torcer o ombro do adversário quando ele defende o triângulo",
+    "prerequisito": "Triângulo defendido, com o braço dele preso",
+    "passos": [
+      "Quando ele defende o triângulo, girar o quadril para o lado do braço",
+      "Passar a perna por cima do braço e prender o cotovelo",
+      "Sentar e segurar a cabeça ou a faixa",
+      "Girar o tronco para frente devagar"
+    ],
+    "pontos_atencao": [
+      "Cotovelo preso pela perna",
+      "Sentar antes de girar",
+      "Rotação lenta"
+    ],
+    "erro_comum": "Girar sem prender o cotovelo",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Tira o braço e levanta a postura",
+    "continuacao": "G05",
+    "conexoes": [
+      "G05",
+      "G06",
+      "FA06",
+      "S17"
+    ],
+    "videos": [
+      {
+        "youtube_id": "UAm-5ENxC5g",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "EzexyNFC6cU",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "FA12",
+    "nome": "Chave de punho (mão de vaca)",
+    "bloco": 16,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Torcer o punho quando o adversário segura você para defender o estrangulamento",
+    "prerequisito": "Mão dele segurando você, presa contra o seu peito",
+    "passos": [
+      "Quando ele segura a sua gola ou o seu braço, prender a mão dele no seu peito",
+      "Dobrar o punho dele para dentro",
+      "Pressionar com o antebraço",
+      "Aplicar devagar"
+    ],
+    "pontos_atencao": [
+      "Mão dele presa no seu peito",
+      "Punho dobrado para dentro",
+      "Pressão lenta: o punho lesiona rápido"
+    ],
+    "erro_comum": "Tentar dobrar o punho com a mão dele solta",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Solta a pegada",
+    "continuacao": "G01",
+    "conexoes": [
+      "G01",
+      "G09",
+      "FA03"
+    ],
+    "videos": [
+      {
+        "youtube_id": "cDliFYMX1Zc",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "2ZOB9THQ3bs",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "FA13",
+    "nome": "Mir lock da guarda fechada",
+    "bloco": 16,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Torcer o ombro prendendo o braço no overhook e levando o cotovelo dele para dentro",
+    "prerequisito": "Postura dele quebrada e overhook firme no braço",
+    "passos": [
+      "Quebrar a postura dele e prender o braço por cima (overhook)",
+      "Prender o punho e a mão dele no seu ombro",
+      "Travar as mãos, palma com palma, com o braço dele dentro do abraço",
+      "Com os antebraços, levar o cotovelo dele para dentro devagar, girando o ombro"
+    ],
+    "pontos_atencao": [
+      "Overhook firme antes de travar as mãos",
+      "Punho dele preso no seu ombro",
+      "Pressão lenta: a chave entra rápido"
+    ],
+    "erro_comum": "Overhook solto: ele puxa o braço antes de você travar as mãos",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Estica o braço para tirar o cotovelo da chave",
+    "continuacao": "G02",
+    "conexoes": [
+      "G02",
+      "G04",
+      "G05",
+      "G09",
+      "G12",
+      "G15",
+      "NE02",
+      "S23"
+    ],
+    "videos": [
+      {
+        "youtube_id": "JOp-kzrRBw8",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=JOp-kzrRBw8"
+      },
+      {
+        "youtube_id": "RgfvoXZhzug",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=RgfvoXZhzug"
+      }
+    ],
+    "seguranca": "Chave de ombro que entra rápido e dá pouco aviso: aplique devagar e solte no primeiro tapa. A regra por faixa ainda não foi confirmada: não use em competição de faixa branca até o professor confirmar.",
+    "fontes": [
+      "https://www.flograppling.com/articles/12792696-bear-traps-mir-locks-more-technical-trends-from-2024-adcc-worlds"
+    ],
+    "aprovado_em": "2026-12-16",
+    "origem": [
+      "inbox/posicoes/2026-12-16-mir-lock-guarda-fechada.json",
+      "inbox/quiz/FA13.json"
+    ],
+    "quiz": {
+      "id_tecnica": "FA13",
+      "aprovado_em": "2026-12-16",
+      "origem": "inbox/quiz/FA13.json",
+      "perguntas": [
+        {
+          "id": "FA13-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Da guarda fechada, com o braço dele preso no overhook, qual é o objetivo do Mir lock?",
+          "alternativas": [
+            "Estrangular puxando a gola dele com a mão do overhook",
+            "Torcer o ombro dele levando o cotovelo dele para dentro",
+            "Hiperestender o cotovelo girando o quadril",
+            "Raspar e cair montado"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Isso é o estrangulamento com overhook (G12), outra saída da mesma pegada.",
+            "Certo: é uma chave de ombro que gira, parecida com a americana.",
+            "Hiperestender o cotovelo é o armlock (G02).",
+            "Raspar é outra família; o Mir lock é finalização."
+          ]
+        },
+        {
+          "id": "FA13-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "O que precisa estar pronto antes de montar o Mir lock?",
+          "alternativas": [
+            "Pé no quadril dele e guarda aberta para ganhar ângulo",
+            "Pegada em figura 4 no punho dele",
+            "Postura dele quebrada e overhook firme no braço",
+            "Ele em pé dentro da sua guarda"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O Mir lock parte da guarda fechada; abrir cedo dá espaço para ele tirar o braço.",
+            "Figura 4 no punho é a kimura (G04).",
+            "Certo: sem postura quebrada (G15) e overhook firme, o braço escapa.",
+            "Em pé ele tem postura e afasta o braço; você precisa dele perto."
+          ]
+        },
+        {
+          "id": "FA13-Q3",
+          "tipo": "principio",
+          "enunciado": "Mãos travadas e antebraços levando o cotovelo para dentro: qual é o princípio principal?",
+          "alternativas": [
+            "Alavanca",
+            "Base",
+            "Desequilíbrio (kuzushi)",
+            "Espaço e moldura (frames)"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: com o punho preso, os antebraços giram o ombro sem força bruta.",
+            "Base é para quem está em pé ou por cima.",
+            "Kuzushi é tirar a base para derrubar ou raspar.",
+            "Frames criam espaço; aqui você quer o braço dele colado."
+          ]
+        },
+        {
+          "id": "FA13-Q4",
+          "tipo": "erro",
+          "enunciado": "O que acontece se o overhook ficar solto antes de você travar as mãos?",
+          "alternativas": [
+            "Ele puxa o braço para fora e a chave some",
+            "A chave aperta mais rápido, porque o braço fica mais livre",
+            "Ele fica preso do mesmo jeito",
+            "Você passa direto para a montada"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é o mesmo erro do G12; overhook solto deixa o braço escapar.",
+            "Sem o braço preso, não há o que torcer.",
+            "O braço só fica preso enquanto o overhook aperta.",
+            "Overhook solto não leva à montada; só dá espaço para ele."
+          ]
+        },
+        {
+          "id": "FA13-Q5",
+          "tipo": "continuacao",
+          "enunciado": "No Mir lock, ele estica o braço para tirar o cotovelo da chave. O que vem depois?",
+          "alternativas": [
+            "Armlock da guarda fechada",
+            "Kimura com figura 4 no punho",
+            "Soltar tudo e quebrar a postura de novo",
+            "Raspagem tesoura"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: braço esticado é o que o armlock (G02) precisa, como na americana para o armlock.",
+            "A kimura também precisa do braço dobrado; esticado, ela perde a alavanca.",
+            "Recomeçar joga fora o braço que ele acabou de entregar.",
+            "A tesoura (R01) não responde ao braço esticado; ela pede outra pegada e outro ângulo."
+          ],
+          "tecnica_relacionada": "G02"
+        },
+        {
+          "id": "FA13-Q6",
+          "tipo": "situacao",
+          "enunciado": "No treino, você encaixou o Mir lock e sente o ombro dele começar a girar. Como aperta?",
+          "alternativas": [
+            "Num tranco rápido, para ele não ter tempo de defender",
+            "Devagar, soltando no primeiro tapa",
+            "Só depois que ele bater duas vezes",
+            "Com toda a força, já que é treino"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Tranco em chave de ombro machuca antes de ele conseguir bater.",
+            "Certo: chave de ombro dá pouco aviso; pressão lenta e soltar no tapa.",
+            "Um tapa basta; esperar o segundo arrisca lesão.",
+            "Força total no treino é o jeito mais rápido de machucar o parceiro."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "FA13-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Qual é a diferença entre o Mir lock e a kimura da guarda (G04)?",
+          "alternativas": [
+            "Kimura: figura 4 no punho; Mir lock: overhook e mãos travadas",
+            "Os dois são estrangulamentos, só muda a mão que puxa a gola",
+            "O Mir lock ataca o cotovelo dele; a kimura ataca o punho dele",
+            "A kimura só funciona sem kimono; o Mir lock usa a roupa"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: as duas torcem o ombro, mas a pegada e a entrada mudam.",
+            "Nenhuma das duas estrangula; as duas são chaves de ombro.",
+            "As duas atacam o ombro; chave de punho é a mão de vaca (G09).",
+            "A kimura funciona com e sem kimono."
+          ],
+          "tecnica_relacionada": "G04"
+        },
+        {
+          "id": "FA13-Q8",
+          "tipo": "situacao",
+          "enunciado": "Você tem o overhook, mas ele mantém a postura alta e afasta o tronco. O que faz antes do Mir lock?",
+          "alternativas": [
+            "Quebra a postura dele puxando com as pernas para perto",
+            "Abre a guarda e empurra ele para longe com os pés",
+            "Solta o overhook para pegar a gola",
+            "Ataca o Mir lock mesmo com a postura alta"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: a quebra de postura (G15) traz o braço e o ombro dele para perto.",
+            "Abrir e empurrar dá espaço para ele tirar o braço.",
+            "Soltar o overhook desfaz a base da chave.",
+            "Com a postura alta, o braço dele tem espaço para escapar."
+          ],
+          "tecnica_relacionada": "G15"
+        }
+      ],
+      "ancora_memoria": "Overhook firme, mãos juntas, cotovelo para dentro.",
+      "dica_drill": "1 minuto em dupla: da guarda fechada, quebre a postura, pegue o overhook, prenda o punho dele no seu ombro e trave as mãos. Gire só até o parceiro sentir e solte. Alterne os lados.",
+      "reequilibrado_em": "2026-12-17"
+    }
+  },
+  {
+    "id": "FA14",
+    "nome": "Defesa do D'Arce e do anaconda",
+    "bloco": 16,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Gravata de frente – por baixo",
+    "posicao_chegada": "Guarda aberta – por baixo",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Impedir que o laço de braço e cabeça feche, brigando pelo punho dele antes do aperto",
+    "prerequisito": "Perceber o braço dele passando por baixo da sua axila, antes de ele segurar o próprio bíceps",
+    "passos": [
+      "Ao sentir o braço dele passando por baixo da sua axila, segurar com as duas mãos o punho que estrangula",
+      "Colar no corpo o cotovelo do braço preso e não deixar a mão dele chegar ao próprio bíceps",
+      "Manter os joelhos sob o quadril, sem esticar o corpo nem baixar a cabeça",
+      "Rolar para o lado do braço preso, para tirar o ângulo de aperto, e recompor a guarda"
+    ],
+    "pontos_atencao": [
+      "Brigar pelo punho antes de a pegada fechar",
+      "Cotovelo do braço preso colado no corpo",
+      "Não esticar o corpo no sprawl dele",
+      "Bater cedo se o aperto já chegou"
+    ],
+    "erro_comum": "Brigar contra o aperto depois que a pegada fechou, em vez de brigar pelo punho antes",
+    "principios": [
+      {
+        "id": "protecao",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Solta o laço e volta para a gravata de frente para buscar as costas",
+    "continuacao": "S09",
+    "conexoes": [
+      "FA01",
+      "FA02",
+      "NE03",
+      "NE04",
+      "S09",
+      "Q11"
+    ],
+    "videos": [
+      {
+        "youtube_id": "0RU9BQXwCYk",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=0RU9BQXwCYk"
+      },
+      {
+        "youtube_id": "AuXIy3KHlM8",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=AuXIy3KHlM8"
+      }
+    ],
+    "seguranca": "Estrangulamento encaixado faz apagar em segundos: bata cedo se o aperto já chegou. No treino, quem ataca aperta devagar e solta no primeiro tapa.",
+    "fontes": [
+      "https://digitsu.com/t/darce-defense",
+      "https://bjjmore.com/mexican-ground-karate-escapes-review-craig-jones/",
+      "https://en.wikipedia.com/wiki/Side_choke"
+    ],
+    "origem": [
+      "inbox/posicoes/2026-12-16-defesa-darce-anaconda.json"
+    ],
+    "aprovado_em": "2026-12-17",
+    "quiz": {
+      "id_tecnica": "FA14",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/FA14.json",
+      "perguntas": [
+        {
+          "id": "FA14-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Você está de quatro e sente o braço dele passando por baixo da sua axila. Qual é o objetivo da defesa?",
+          "alternativas": [
+            "Esperar o aperto e então puxar o braço dele para fora",
+            "Brigar pelo punho dele antes de a pegada fechar",
+            "Esticar o corpo e deitar de barriga para baixo",
+            "Agarrar as pernas dele para derrubar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Depois do aperto a pegada já fechou; brigar tarde é o erro comum.",
+            "Certo: sem o punho livre, ele não leva a mão ao bíceps e o laço não fecha.",
+            "Corpo esticado deixa você pesado na cabeça e facilita o aperto.",
+            "Ir às pernas com o pescoço preso não desfaz o laço."
+          ]
+        },
+        {
+          "id": "FA14-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Qual é a primeira coisa a fazer quando o braço dele entra sob a sua axila?",
+          "alternativas": [
+            "Rolar na hora para qualquer lado",
+            "Soltar o braço preso para empurrar o quadril dele",
+            "Segurar com as duas mãos o punho que estrangula",
+            "Esperar ele cair de lado para reagir"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Rolar sem controlar o punho pode deixar o laço mais fundo.",
+            "Soltar o braço deixa ele ajustar o laço com calma.",
+            "Certo: duas mãos no punho impedem que a mão dele chegue ao bíceps.",
+            "Quando ele cai de lado, o aperto já está montado."
+          ]
+        },
+        {
+          "id": "FA14-Q3",
+          "tipo": "principio",
+          "enunciado": "Brigar pelo punho antes de o laço fechar aplica qual princípio principal?",
+          "alternativas": [
+            "Desequilíbrio (kuzushi)",
+            "Proteção (pescoço e braços)",
+            "Base",
+            "Posição antes da finalização"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Kuzushi é tirar a base dele; aqui você está se defendendo.",
+            "Certo: a defesa inteira existe para proteger o pescoço antes do aperto.",
+            "Base ajuda a não ser esmagado, mas não abre um laço no pescoço.",
+            "Esse princípio é de quem ataca, para estabilizar antes de finalizar."
+          ]
+        },
+        {
+          "id": "FA14-Q4",
+          "tipo": "erro",
+          "enunciado": "O que acontece se você deixar a mão dele chegar ao próprio bíceps?",
+          "alternativas": [
+            "Nada: você ainda tira o braço na força",
+            "Ele perde a gravata e você pega as costas",
+            "A pegada fecha e brigar contra o aperto já é tarde",
+            "Ele é obrigado a soltar para não machucar o braço"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Com o laço fechado, força no braço não abre o laço.",
+            "Com a mão no bíceps ele fica mais firme, não mais fraco.",
+            "Certo: esse é o erro comum; a defesa vale antes de a pegada fechar.",
+            "A mão no bíceps é exatamente o que ele quer; não há motivo para soltar."
+          ]
+        },
+        {
+          "id": "FA14-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você defendeu o laço, e ele volta para a gravata de frente buscando as suas costas. O que vem depois?",
+          "alternativas": [
+            "Deitar de barriga para baixo e esperar",
+            "Puxar o braço preso para trás com força",
+            "Levantar só a cabeça e empurrar o peito dele com as mãos",
+            "Defesa de quatro apoios (S09) para voltar à guarda"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "De barriga para baixo você entrega as costas.",
+            "Puxar o braço sem plano não impede o giro dele para as costas.",
+            "Levantar só a cabeça, com o peso dele no seu ombro, abre outra gravata.",
+            "Certo: de quatro, a S09 recompõe a guarda antes de ele contornar."
+          ],
+          "tecnica_relacionada": "S09"
+        },
+        {
+          "id": "FA14-Q6",
+          "tipo": "situacao",
+          "enunciado": "Ele deu sprawl e você ficou de quatro, com o corpo esticado. Ele começa a passar o braço. O que faz?",
+          "alternativas": [
+            "Traz os joelhos sob o quadril e briga pelo punho",
+            "Estica mais o corpo para fugir do braço dele",
+            "Encosta a cabeça no tatame para esconder o pescoço",
+            "Abraça a perna dele e fica parado esperando"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: joelhos sob o quadril dão mobilidade, e o punho impede o laço.",
+            "Esticar mais deixa você sem base e com o peso na cabeça.",
+            "Cabeça no tatame deixa o braço dele entrar fundo.",
+            "Parado, você dá tempo para ele fechar o laço."
+          ],
+          "tecnica_relacionada": "Q11"
+        },
+        {
+          "id": "FA14-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Por que a mesma defesa serve para o D'Arce (FA01) e para o anaconda (FA02)?",
+          "alternativas": [
+            "Os dois são chaves de braço que torcem o seu ombro preso",
+            "Os dois só funcionam com kimono, puxando a gola",
+            "São o mesmo laço de braço e cabeça; muda a entrada",
+            "Os dois prendem só o pescoço, sem o braço dentro"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Os dois estrangulam; o seu braço preso só ajuda a fechar o laço.",
+            "Os dois funcionam com e sem kimono.",
+            "Certo: muda a entrada, mas é o mesmo laço com o seu braço dentro.",
+            "Sem braço dentro seria a guilhotina de dez dedos (NC07)."
+          ],
+          "tecnica_relacionada": "FA02"
+        },
+        {
+          "id": "FA14-Q8",
+          "tipo": "situacao",
+          "enunciado": "No treino, ele já fechou o laço, caiu de lado e você sente o aperto chegar. O que faz?",
+          "alternativas": [
+            "Aguenta para ganhar tempo",
+            "Bate antes de apagar",
+            "Puxa a cabeça para trás com força",
+            "Espera ele cansar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Aguentar um estrangulamento encaixado pode fazer você apagar.",
+            "Certo: com o laço fechado e o aperto chegando, bater é a defesa segura.",
+            "Puxar a cabeça com o laço fechado aperta ainda mais.",
+            "Você apaga muito antes de ele cansar."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Punho antes do bíceps, cotovelo colado.",
+      "dica_drill": "1 minuto em dupla: de quatro, o parceiro passa o braço do D'Arce devagar, sem apertar. Você briga pelo punho com as duas mãos e cola o cotovelo. Troquem a cada 3 entradas.",
+      "reequilibrado_em": "2026-12-17"
+    }
+  }
+]
