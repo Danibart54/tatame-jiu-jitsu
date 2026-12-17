@@ -1,0 +1,730 @@
+{
+  "posicoes": [
+    {
+      "id": "exercicio-individual",
+      "nome": "Exercício individual",
+      "lado": "individual",
+      "par": null,
+      "faixa_mapa": "individual",
+      "textos": [
+        "Exercício individual"
+      ],
+      "especial": true,
+      "nota": "Tipo especial: não é posição de luta. Não aparece em \"Estou em…\"."
+    },
+    {
+      "id": "finalizacao",
+      "nome": "Finalização",
+      "lado": "neutro",
+      "par": null,
+      "faixa_mapa": "finalizacao",
+      "textos": [
+        "Finalização"
+      ],
+      "especial": true,
+      "nota": "Tipo especial: só chegada. É a última faixa do mapa; não tem técnica partindo dela."
+    },
+    {
+      "id": "em-pe",
+      "nome": "Em pé",
+      "lado": "em-pe",
+      "par": "em-pe",
+      "faixa_mapa": "em-pe",
+      "textos": [
+        "Em pé"
+      ]
+    },
+    {
+      "id": "em-pe-agarrado",
+      "nome": "Em pé – agarrado pelo agressor",
+      "lado": "em-pe",
+      "par": null,
+      "faixa_mapa": "em-pe",
+      "textos": [
+        "Em pé – agarrado pelo agressor"
+      ],
+      "nota": "Defesa pessoal. Sem par: o app não ensina o lado do agressor."
+    },
+    {
+      "id": "guarda-fechada-por-baixo",
+      "nome": "Guarda fechada – por baixo",
+      "lado": "por-baixo",
+      "par": "guarda-fechada-por-cima",
+      "faixa_mapa": "guarda",
+      "textos": [
+        "Guarda fechada – por baixo"
+      ]
+    },
+    {
+      "id": "guarda-fechada-por-cima",
+      "nome": "Guarda fechada – por cima",
+      "lado": "por-cima",
+      "par": "guarda-fechada-por-baixo",
+      "faixa_mapa": "passagem",
+      "textos": [
+        "Guarda fechada – por cima"
+      ]
+    },
+    {
+      "id": "guarda-aberta-por-baixo",
+      "nome": "Guarda aberta – por baixo",
+      "lado": "por-baixo",
+      "par": "guarda-aberta-por-cima",
+      "faixa_mapa": "guarda",
+      "textos": [
+        "Guarda aberta – por baixo"
+      ]
+    },
+    {
+      "id": "guarda-aberta-por-cima",
+      "nome": "Guarda aberta – por cima",
+      "lado": "por-cima",
+      "par": "guarda-aberta-por-baixo",
+      "faixa_mapa": "passagem",
+      "textos": [
+        "Guarda aberta – por cima"
+      ]
+    },
+    {
+      "id": "guarda-borboleta-por-baixo",
+      "nome": "Guarda borboleta – por baixo",
+      "lado": "por-baixo",
+      "par": "guarda-borboleta-por-cima",
+      "faixa_mapa": "guarda",
+      "textos": [
+        "Guarda borboleta – por baixo"
+      ]
+    },
+    {
+      "id": "guarda-borboleta-por-cima",
+      "nome": "Guarda borboleta – por cima",
+      "lado": "por-cima",
+      "par": "guarda-borboleta-por-baixo",
+      "faixa_mapa": "passagem",
+      "textos": [
+        "Guarda borboleta – por cima"
+      ]
+    },
+    {
+      "id": "guarda-sentada-por-baixo",
+      "nome": "Guarda sentada – por baixo",
+      "lado": "por-baixo",
+      "par": "guarda-sentada-por-cima",
+      "faixa_mapa": "guarda",
+      "textos": [
+        "Guarda sentada – por baixo"
+      ]
+    },
+    {
+      "id": "guarda-sentada-por-cima",
+      "nome": "Guarda sentada – por cima",
+      "lado": "por-cima",
+      "par": "guarda-sentada-por-baixo",
+      "faixa_mapa": "passagem",
+      "textos": []
+    },
+    {
+      "id": "de-la-riva-por-baixo",
+      "nome": "De La Riva – por baixo",
+      "lado": "por-baixo",
+      "par": "de-la-riva-por-cima",
+      "faixa_mapa": "guarda",
+      "textos": [
+        "De La Riva – por baixo"
+      ]
+    },
+    {
+      "id": "de-la-riva-por-cima",
+      "nome": "De La Riva – por cima",
+      "lado": "por-cima",
+      "par": "de-la-riva-por-baixo",
+      "faixa_mapa": "passagem",
+      "textos": [
+        "De La Riva – por cima"
+      ]
+    },
+    {
+      "id": "reverse-de-la-riva-por-baixo",
+      "nome": "Reverse De La Riva – por baixo",
+      "lado": "por-baixo",
+      "par": "reverse-de-la-riva-por-cima",
+      "faixa_mapa": "guarda",
+      "textos": [
+        "Reverse De La Riva – por baixo"
+      ]
+    },
+    {
+      "id": "reverse-de-la-riva-por-cima",
+      "nome": "Reverse De La Riva – por cima",
+      "lado": "por-cima",
+      "par": "reverse-de-la-riva-por-baixo",
+      "faixa_mapa": "passagem",
+      "textos": [
+        "Reverse De La Riva – por cima"
+      ]
+    },
+    {
+      "id": "guarda-laco-por-baixo",
+      "nome": "Guarda laço – por baixo",
+      "lado": "por-baixo",
+      "par": "guarda-laco-por-cima",
+      "faixa_mapa": "guarda",
+      "textos": [
+        "Guarda laço – por baixo"
+      ]
+    },
+    {
+      "id": "guarda-laco-por-cima",
+      "nome": "Guarda laço – por cima",
+      "lado": "por-cima",
+      "par": "guarda-laco-por-baixo",
+      "faixa_mapa": "passagem",
+      "textos": [
+        "Guarda laço – por cima"
+      ]
+    },
+    {
+      "id": "worm-guard-por-baixo",
+      "nome": "Worm guard – por baixo",
+      "lado": "por-baixo",
+      "par": "worm-guard-por-cima",
+      "faixa_mapa": "guarda",
+      "textos": [
+        "Worm guard – por baixo"
+      ]
+    },
+    {
+      "id": "worm-guard-por-cima",
+      "nome": "Worm guard – por cima",
+      "lado": "por-cima",
+      "par": "worm-guard-por-baixo",
+      "faixa_mapa": "passagem",
+      "textos": []
+    },
+    {
+      "id": "guarda-x-por-baixo",
+      "nome": "Guarda X – por baixo",
+      "lado": "por-baixo",
+      "par": "guarda-x-por-cima",
+      "faixa_mapa": "guarda",
+      "textos": [
+        "Guarda X – por baixo"
+      ],
+      "nota": "Abaixo do corte de 2 técnicas (só GM03). Mantida: é guarda com nome próprio e o bloco 12 vai trazer as raspagens dela."
+    },
+    {
+      "id": "guarda-x-por-cima",
+      "nome": "Guarda X – por cima",
+      "lado": "por-cima",
+      "par": "guarda-x-por-baixo",
+      "faixa_mapa": "passagem",
+      "textos": []
+    },
+    {
+      "id": "k-guard-por-baixo",
+      "nome": "K-guard – por baixo",
+      "lado": "por-baixo",
+      "par": "k-guard-por-cima",
+      "faixa_mapa": "guarda",
+      "textos": [
+        "K-guard – por baixo"
+      ],
+      "nota": "Abaixo do corte (só GM10). Mantida pelo mesmo motivo da Guarda X; é a entrada clássica para o ashi garami."
+    },
+    {
+      "id": "k-guard-por-cima",
+      "nome": "K-guard – por cima",
+      "lado": "por-cima",
+      "par": "k-guard-por-baixo",
+      "faixa_mapa": "passagem",
+      "textos": []
+    },
+    {
+      "id": "single-leg-x-por-baixo",
+      "nome": "Single-leg X – por baixo",
+      "lado": "por-baixo",
+      "par": "single-leg-x-por-cima",
+      "faixa_mapa": "guarda",
+      "textos": [
+        "Single-leg X – por baixo"
+      ]
+    },
+    {
+      "id": "single-leg-x-por-cima",
+      "nome": "Single-leg X – por cima",
+      "lado": "por-cima",
+      "par": "single-leg-x-por-baixo",
+      "faixa_mapa": "passagem",
+      "textos": [
+        "Single-leg X – por cima"
+      ]
+    },
+    {
+      "id": "guarda-invertida-por-baixo",
+      "nome": "Guarda invertida – por baixo",
+      "lado": "por-baixo",
+      "par": "guarda-invertida-por-cima",
+      "faixa_mapa": "guarda",
+      "textos": [
+        "Guarda invertida (de cabeça para baixo)"
+      ],
+      "nota": "Abaixo do corte (só GM11). O texto da base não diz o lado; quem inverte está por baixo."
+    },
+    {
+      "id": "guarda-invertida-por-cima",
+      "nome": "Guarda invertida – por cima",
+      "lado": "por-cima",
+      "par": "guarda-invertida-por-baixo",
+      "faixa_mapa": "passagem",
+      "textos": []
+    },
+    {
+      "id": "meia-guarda-por-baixo",
+      "nome": "Meia guarda – por baixo",
+      "lado": "por-baixo",
+      "par": "meia-guarda-por-cima",
+      "faixa_mapa": "guarda",
+      "textos": [
+        "Meia guarda – por baixo"
+      ]
+    },
+    {
+      "id": "meia-guarda-por-cima",
+      "nome": "Meia guarda – por cima",
+      "lado": "por-cima",
+      "par": "meia-guarda-por-baixo",
+      "faixa_mapa": "passagem",
+      "textos": [
+        "Meia guarda – por cima"
+      ]
+    },
+    {
+      "id": "meia-guarda-profunda-por-baixo",
+      "nome": "Meia guarda profunda – por baixo",
+      "lado": "por-baixo",
+      "par": "meia-guarda-profunda-por-cima",
+      "faixa_mapa": "guarda",
+      "textos": [
+        "Meia guarda profunda – por baixo"
+      ]
+    },
+    {
+      "id": "meia-guarda-profunda-por-cima",
+      "nome": "Meia guarda profunda – por cima",
+      "lado": "por-cima",
+      "par": "meia-guarda-profunda-por-baixo",
+      "faixa_mapa": "passagem",
+      "textos": [
+        "Meia guarda profunda – por cima"
+      ]
+    },
+    {
+      "id": "lockdown-por-baixo",
+      "nome": "Lockdown – por baixo",
+      "lado": "por-baixo",
+      "par": "lockdown-por-cima",
+      "faixa_mapa": "guarda",
+      "textos": [
+        "Lockdown (meia guarda travada) – por baixo"
+      ]
+    },
+    {
+      "id": "lockdown-por-cima",
+      "nome": "Lockdown – por cima",
+      "lado": "por-cima",
+      "par": "lockdown-por-baixo",
+      "faixa_mapa": "passagem",
+      "textos": []
+    },
+    {
+      "id": "headquarters-por-cima",
+      "nome": "Headquarters – por cima",
+      "lado": "por-cima",
+      "par": "headquarters-por-baixo",
+      "faixa_mapa": "passagem",
+      "textos": [
+        "Headquarters – por cima"
+      ]
+    },
+    {
+      "id": "headquarters-por-baixo",
+      "nome": "Headquarters – por baixo",
+      "lado": "por-baixo",
+      "par": "headquarters-por-cima",
+      "faixa_mapa": "guarda",
+      "textos": []
+    },
+    {
+      "id": "leg-drag-por-cima",
+      "nome": "Leg drag – por cima",
+      "lado": "por-cima",
+      "par": "leg-drag-por-baixo",
+      "faixa_mapa": "passagem",
+      "textos": [
+        "Leg drag – por cima"
+      ],
+      "nota": "Abaixo do corte (só CA06). Mantida: é a posição de passagem mais comum depois do toreando, e o bloco 13 deve crescer nela."
+    },
+    {
+      "id": "leg-drag-por-baixo",
+      "nome": "Leg drag – por baixo",
+      "lado": "por-baixo",
+      "par": "leg-drag-por-cima",
+      "faixa_mapa": "guarda",
+      "textos": []
+    },
+    {
+      "id": "ashi-garami-atacando",
+      "nome": "Ashi garami – atacando",
+      "lado": "por-baixo",
+      "par": "ashi-garami-defendendo",
+      "faixa_mapa": "guarda",
+      "textos": [
+        "Ashi garami – atacando"
+      ],
+      "revisao_professor": true,
+      "nota": "Ambígua. Proposta: quem ataca fica por baixo, na faixa guarda (entra da single-leg X, da meia guarda, da K-guard); quem defende fica na faixa passagem, porque o trabalho dele é soltar a perna e passar. Alternativa: uma faixa \"pernas\" entre guarda e controle."
+    },
+    {
+      "id": "ashi-garami-defendendo",
+      "nome": "Ashi garami – defendendo",
+      "lado": "por-cima",
+      "par": "ashi-garami-atacando",
+      "faixa_mapa": "passagem",
+      "textos": [
+        "Ashi garami – defendendo"
+      ],
+      "revisao_professor": true,
+      "nota": "Ver ashi-garami-atacando."
+    },
+    {
+      "id": "saddle-atacando",
+      "nome": "Saddle – atacando",
+      "lado": "por-baixo",
+      "par": "saddle-defendendo",
+      "faixa_mapa": "guarda",
+      "textos": [
+        "Saddle (inside sankaku) – atacando"
+      ],
+      "revisao_professor": true,
+      "nota": "Mesma família do ashi garami; segue a mesma escolha de faixa para o mapa não separar as chaves de perna."
+    },
+    {
+      "id": "saddle-defendendo",
+      "nome": "Saddle – defendendo",
+      "lado": "por-cima",
+      "par": "saddle-atacando",
+      "faixa_mapa": "passagem",
+      "textos": [
+        "Saddle (inside sankaku) – defendendo"
+      ],
+      "revisao_professor": true,
+      "nota": "Ver saddle-atacando."
+    },
+    {
+      "id": "50-50",
+      "nome": "50/50",
+      "lado": "neutro",
+      "par": "50-50",
+      "faixa_mapa": "guarda",
+      "textos": [
+        "50/50"
+      ],
+      "revisao_professor": true,
+      "nota": "Ambígua. Proposta: neutra (os dois lados têm a mesma pegada) e na faixa guarda, porque a base só chega nela pela guarda aberta (GM06) e sai dela por raspagem (RA10). É o próprio par."
+    },
+    {
+      "id": "100kg-por-cima",
+      "nome": "100 kg – por cima",
+      "lado": "por-cima",
+      "par": "100kg-por-baixo",
+      "faixa_mapa": "controle",
+      "textos": [
+        "100 kg – por cima"
+      ]
+    },
+    {
+      "id": "100kg-por-baixo",
+      "nome": "100 kg – por baixo",
+      "lado": "por-baixo",
+      "par": "100kg-por-cima",
+      "faixa_mapa": "controle",
+      "textos": [
+        "100 kg – por baixo"
+      ]
+    },
+    {
+      "id": "montada-por-cima",
+      "nome": "Montada – por cima",
+      "lado": "por-cima",
+      "par": "montada-por-baixo",
+      "faixa_mapa": "controle",
+      "textos": [
+        "Montada – por cima",
+        "Montada em S"
+      ],
+      "revisao_professor": true,
+      "variacoes": [
+        "Montada em S"
+      ],
+      "nota": "\"Montada em S\" (só a chegada de CA08) entra aqui como variação, não como posição: abaixo do corte e com os mesmos ataques. Professor confirma."
+    },
+    {
+      "id": "montada-por-baixo",
+      "nome": "Montada – por baixo",
+      "lado": "por-baixo",
+      "par": "montada-por-cima",
+      "faixa_mapa": "controle",
+      "textos": [
+        "Montada – por baixo"
+      ]
+    },
+    {
+      "id": "joelho-na-barriga-por-cima",
+      "nome": "Joelho na barriga – por cima",
+      "lado": "por-cima",
+      "par": "joelho-na-barriga-por-baixo",
+      "faixa_mapa": "controle",
+      "textos": [
+        "Joelho na barriga – por cima"
+      ]
+    },
+    {
+      "id": "joelho-na-barriga-por-baixo",
+      "nome": "Joelho na barriga – por baixo",
+      "lado": "por-baixo",
+      "par": "joelho-na-barriga-por-cima",
+      "faixa_mapa": "controle",
+      "textos": [
+        "Joelho na barriga – por baixo"
+      ]
+    },
+    {
+      "id": "norte-sul-por-cima",
+      "nome": "Norte-sul – por cima",
+      "lado": "por-cima",
+      "par": "norte-sul-por-baixo",
+      "faixa_mapa": "controle",
+      "textos": [
+        "Norte-sul – por cima"
+      ]
+    },
+    {
+      "id": "norte-sul-por-baixo",
+      "nome": "Norte-sul – por baixo",
+      "lado": "por-baixo",
+      "par": "norte-sul-por-cima",
+      "faixa_mapa": "controle",
+      "textos": [
+        "Norte-sul – por baixo"
+      ]
+    },
+    {
+      "id": "kesa-gatame-por-cima",
+      "nome": "Kesa-gatame – por cima",
+      "lado": "por-cima",
+      "par": "kesa-gatame-por-baixo",
+      "faixa_mapa": "controle",
+      "textos": []
+    },
+    {
+      "id": "kesa-gatame-por-baixo",
+      "nome": "Kesa-gatame – por baixo",
+      "lado": "por-baixo",
+      "par": "kesa-gatame-por-cima",
+      "faixa_mapa": "controle",
+      "textos": [
+        "Kesa-gatame – por baixo"
+      ]
+    },
+    {
+      "id": "crucifixo-por-cima",
+      "nome": "Crucifixo – por cima",
+      "lado": "por-cima",
+      "par": "crucifixo-por-baixo",
+      "faixa_mapa": "controle",
+      "textos": [
+        "Crucifixo – por cima"
+      ]
+    },
+    {
+      "id": "crucifixo-por-baixo",
+      "nome": "Crucifixo – por baixo",
+      "lado": "por-baixo",
+      "par": "crucifixo-por-cima",
+      "faixa_mapa": "controle",
+      "textos": [
+        "Crucifixo – por baixo"
+      ]
+    },
+    {
+      "id": "4-apoios-por-cima",
+      "nome": "4 apoios – por cima",
+      "lado": "por-cima",
+      "par": "4-apoios-por-baixo",
+      "faixa_mapa": "controle",
+      "textos": [
+        "4 apoios – por cima"
+      ],
+      "revisao_professor": true,
+      "nota": "Ambígua. Proposta: faixa controle, pela posição e não pelo destino. Quem está por cima tem o domínio (como no 100 kg) e ataca daqui (relógio, tarikoplata, crucifixo); pegar as costas é uma das saídas, e a seta 4 apoios → costas mostra isso no mapa. Alternativa: faixa costas."
+    },
+    {
+      "id": "4-apoios-por-baixo",
+      "nome": "4 apoios – por baixo",
+      "lado": "por-baixo",
+      "par": "4-apoios-por-cima",
+      "faixa_mapa": "controle",
+      "textos": [
+        "4 apoios – por baixo"
+      ],
+      "revisao_professor": true,
+      "nota": "Ver 4-apoios-por-cima. Quem vira de quatro está saindo do 100 kg (S04, S05) e continua na faixa controle."
+    },
+    {
+      "id": "gravata-de-frente-por-cima",
+      "nome": "Gravata de frente – por cima",
+      "lado": "por-cima",
+      "par": "gravata-de-frente-por-baixo",
+      "faixa_mapa": "controle",
+      "textos": [
+        "Gravata de frente (front headlock) – por cima"
+      ],
+      "revisao_professor": true,
+      "nota": "Ambígua. Proposta: faixa controle. Começa em pé (snap down, NE03), mas os ataques da base (D'Arce, anaconda, gravatas japonesa e peruana, guilhotina de dez dedos, go-behind) acontecem com o outro de joelhos ou de quatro, o mesmo momento do 4 apoios. Alternativa: faixa em pé. Nome sem o \"(front headlock)\", que vira sinônimo no glossário."
+    },
+    {
+      "id": "gravata-de-frente-por-baixo",
+      "nome": "Gravata de frente – por baixo",
+      "lado": "por-baixo",
+      "par": "gravata-de-frente-por-cima",
+      "faixa_mapa": "controle",
+      "textos": [
+        "Gravata de frente – por baixo"
+      ],
+      "revisao_professor": true,
+      "nota": "Ver gravata-de-frente-por-cima. Hoje sem nenhuma técnica: é a maior lacuna de defesa da base (5 finalizações sem resposta)."
+    },
+    {
+      "id": "costas-atacando",
+      "nome": "Costas – atacando",
+      "lado": "por-cima",
+      "par": "costas-defendendo",
+      "faixa_mapa": "costas",
+      "textos": [
+        "Costas – atacando"
+      ],
+      "nota": "Lado \"por-cima\" aqui quer dizer \"quem controla\", mesmo deitado por baixo com os ganchos. O nome mantém \"atacando\"."
+    },
+    {
+      "id": "costas-defendendo",
+      "nome": "Costas – defendendo",
+      "lado": "por-baixo",
+      "par": "costas-atacando",
+      "faixa_mapa": "costas",
+      "textos": [
+        "Costas – defendendo"
+      ]
+    },
+    {
+      "id": "truck-por-cima",
+      "nome": "Truck – atacando",
+      "lado": "por-cima",
+      "par": "truck-por-baixo",
+      "faixa_mapa": "costas",
+      "textos": [
+        "Truck"
+      ],
+      "nota": "O texto da base não diz o lado; todas as técnicas são de quem ataca."
+    },
+    {
+      "id": "truck-por-baixo",
+      "nome": "Truck – defendendo",
+      "lado": "por-baixo",
+      "par": "truck-por-cima",
+      "faixa_mapa": "costas",
+      "textos": [
+        "Truck – defendendo"
+      ]
+    },
+    {
+      "id": "crab-ride-por-cima",
+      "nome": "Crab ride – atacando",
+      "lado": "por-cima",
+      "par": "crab-ride-por-baixo",
+      "faixa_mapa": "costas",
+      "textos": [
+        "Crab ride"
+      ],
+      "nota": "Abaixo do corte (só a chegada de CA09). Mantida: é a ponte entre o berimbolo e as costas, que o bloco 15 deve completar."
+    },
+    {
+      "id": "crab-ride-por-baixo",
+      "nome": "Crab ride – defendendo",
+      "lado": "por-baixo",
+      "par": "crab-ride-por-cima",
+      "faixa_mapa": "costas",
+      "textos": []
+    }
+  ],
+  "textos": {
+    "Exercício individual": "exercicio-individual",
+    "Finalização": "finalizacao",
+    "Em pé": "em-pe",
+    "Em pé – agarrado pelo agressor": "em-pe-agarrado",
+    "Guarda fechada – por baixo": "guarda-fechada-por-baixo",
+    "Guarda fechada – por cima": "guarda-fechada-por-cima",
+    "Guarda aberta – por baixo": "guarda-aberta-por-baixo",
+    "Guarda aberta – por cima": "guarda-aberta-por-cima",
+    "Guarda borboleta – por baixo": "guarda-borboleta-por-baixo",
+    "Guarda borboleta – por cima": "guarda-borboleta-por-cima",
+    "Guarda sentada – por baixo": "guarda-sentada-por-baixo",
+    "De La Riva – por baixo": "de-la-riva-por-baixo",
+    "De La Riva – por cima": "de-la-riva-por-cima",
+    "Reverse De La Riva – por baixo": "reverse-de-la-riva-por-baixo",
+    "Reverse De La Riva – por cima": "reverse-de-la-riva-por-cima",
+    "Guarda laço – por baixo": "guarda-laco-por-baixo",
+    "Guarda laço – por cima": "guarda-laco-por-cima",
+    "Worm guard – por baixo": "worm-guard-por-baixo",
+    "Guarda X – por baixo": "guarda-x-por-baixo",
+    "K-guard – por baixo": "k-guard-por-baixo",
+    "Single-leg X – por baixo": "single-leg-x-por-baixo",
+    "Guarda invertida (de cabeça para baixo)": "guarda-invertida-por-baixo",
+    "Meia guarda – por baixo": "meia-guarda-por-baixo",
+    "Meia guarda – por cima": "meia-guarda-por-cima",
+    "Meia guarda profunda – por baixo": "meia-guarda-profunda-por-baixo",
+    "Meia guarda profunda – por cima": "meia-guarda-profunda-por-cima",
+    "Lockdown (meia guarda travada) – por baixo": "lockdown-por-baixo",
+    "Headquarters – por cima": "headquarters-por-cima",
+    "Leg drag – por cima": "leg-drag-por-cima",
+    "Ashi garami – atacando": "ashi-garami-atacando",
+    "Ashi garami – defendendo": "ashi-garami-defendendo",
+    "Saddle (inside sankaku) – atacando": "saddle-atacando",
+    "Saddle (inside sankaku) – defendendo": "saddle-defendendo",
+    "50/50": "50-50",
+    "100 kg – por cima": "100kg-por-cima",
+    "100 kg – por baixo": "100kg-por-baixo",
+    "Montada – por cima": "montada-por-cima",
+    "Montada em S": "montada-por-cima",
+    "Montada – por baixo": "montada-por-baixo",
+    "Joelho na barriga – por cima": "joelho-na-barriga-por-cima",
+    "Joelho na barriga – por baixo": "joelho-na-barriga-por-baixo",
+    "Norte-sul – por cima": "norte-sul-por-cima",
+    "Norte-sul – por baixo": "norte-sul-por-baixo",
+    "Kesa-gatame – por baixo": "kesa-gatame-por-baixo",
+    "Crucifixo – por cima": "crucifixo-por-cima",
+    "Crucifixo – por baixo": "crucifixo-por-baixo",
+    "4 apoios – por cima": "4-apoios-por-cima",
+    "4 apoios – por baixo": "4-apoios-por-baixo",
+    "Gravata de frente (front headlock) – por cima": "gravata-de-frente-por-cima",
+    "Costas – atacando": "costas-atacando",
+    "Costas – defendendo": "costas-defendendo",
+    "Truck": "truck-por-cima",
+    "Crab ride": "crab-ride-por-cima",
+    "Gravata de frente – por baixo": "gravata-de-frente-por-baixo",
+    "Truck – defendendo": "truck-por-baixo",
+    "Single-leg X – por cima": "single-leg-x-por-cima"
+  },
+  "aprovado_em": "2026-12-16",
+  "origem": "inbox/organizacao/posicoes-rascunho.json"
+}

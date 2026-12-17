@@ -1,0 +1,56 @@
+{
+  "data": "2026-12-16",
+  "agente": "curador-posicoes",
+  "status": "pendente",
+  "pedido_origem": "2026-12-16-lacunas-posicoes",
+  "tipo": "nova_tecnica",
+  "nome": "Defesa do Estima lock",
+  "bloco": 14,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "tecnica_relacionada": null,
+  "permitida_por_faixa": "Defesa: sem restrição de faixa.",
+  "por_que_importa": "O PE09 não tem nenhuma defesa ligada. O Estima lock pega quem joga guarda aberta (single-leg X no material de Johnny Tama, Reverse De La Riva no exemplo de Victor Estima) e encosta o pé no quadril de quem passa. A BJJ Fanatics diz que a chave é rápida e dá pouco tempo de reação. As defesas citadas são tirar o pé antes de a pegada fechar e, se ela já fechou, rolar ou inverter para o lado do dedão, como no toe hold.",
+  "evidencias": [
+    "https://bjjfanatics.com/blogs/news/what-is-the-estima-lock",
+    "https://digitsu.com/v/guard-passing-single-leg-x-estima-tama-lock-johnny-tama",
+    "https://evolve-mma.com/blog/everything-you-need-to-know-about-the-estima-lock-in-bjj/"
+  ],
+  "posicao_partida": "Guarda aberta – por baixo",
+  "posicao_partida_id": "guarda-aberta-por-baixo",
+  "posicao_chegada": "Guarda aberta – por baixo",
+  "posicao_chegada_id": "guarda-aberta-por-baixo",
+  "nota_posicoes": "Quem defende é quem está por baixo, com o pé no quadril de quem passa (ver o ajuste 2026-12-16-ajuste-estima-lock-lado-de-cima.json). Usei \"Guarda aberta – por baixo\" porque a situação acontece da single-leg X e da Reverse De La Riva. Se o organizador preferir \"Single-leg X – por baixo\", o texto também já existe.",
+  "principios": [
+    { "id": "protecao", "principal": true },
+    { "id": "timing", "principal": false },
+    { "id": "quadril", "principal": false }
+  ],
+  "passos_sugeridos": [
+    "Perceber o sinal: ele abaixa, abraça o seu pé contra a barriga e começa a fechar a pegada",
+    "Tirar o pé (recolher o joelho) antes de a pegada fechar",
+    "Se a pegada já fechou, rolar ou inverter para o lado do dedão, aliviando a torção",
+    "Recompor a guarda com o pé longe da barriga dele"
+  ],
+  "erro_comum_sugerido": "Deixar o pé parado no quadril de quem passa baixo, sem perceber que ele está abraçando o pé",
+  "conexoes_sugeridas": ["PE09", "GM04", "PE10", "NC01", "RA08"],
+  "ligacoes_sugeridas": [
+    { "id": "PE09", "tipo": "defesa", "sentido": "declarar em PE09 (ataque) apontando para esta técnica" }
+  ],
+  "o_que_muda": null,
+  "videos": [
+    {
+      "youtube_id": "e2cpItCWRdQ",
+      "idioma": "en",
+      "fonte": "https://www.youtube.com/watch?v=e2cpItCWRdQ",
+      "url_fonte": "https://www.youtube.com/watch?v=e2cpItCWRdQ",
+      "titulo_oembed": "Estima Lock and Estima Lock Escape - Friday Night Nogi with Budo Jake",
+      "canal_oembed": "BudoVideos.com"
+    }
+  ],
+  "pendencias": [
+    "Só um vídeo, em inglês, que mostra a chave e o escape juntos. Não confirmei a faixa do professor nem o trecho do escape (sem inicio_seg).",
+    "Não achei aula em português de faixa preta sobre essa defesa.",
+    "O pedido pedia esta defesa \"por cima\" na single-leg X. Pelas fontes, quem sofre o Estima lock está por baixo; ver o ajuste do PE09."
+  ]
+}

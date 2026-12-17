@@ -1,0 +1,225 @@
+{
+  "id_tecnica": "FA13",
+  "nome": "Mir lock da guarda fechada",
+  "agente": "professor-quiz",
+  "data": "2026-12-16",
+  "status": "rascunho",
+  "origem": "inbox/posicoes/2026-12-16-mir-lock-guarda-fechada.json",
+  "fontes": [
+    "https://www.flograppling.com/articles/12792696-bear-traps-mir-locks-more-technical-trends-from-2024-adcc-worlds",
+    "https://www.youtube.com/watch?v=JOp-kzrRBw8",
+    "https://www.youtube.com/watch?v=RgfvoXZhzug"
+  ],
+  "tecnica": {
+    "id": "FA13",
+    "nome": "Mir lock da guarda fechada",
+    "bloco": 16,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Torcer o ombro prendendo o braço no overhook e levando o cotovelo dele para dentro",
+    "prerequisito": "Postura dele quebrada e overhook firme no braço",
+    "passos": [
+      "Quebrar a postura dele e prender o braço por cima (overhook)",
+      "Prender o punho e a mão dele no seu ombro",
+      "Travar as mãos, palma com palma, com o braço dele dentro do abraço",
+      "Com os antebraços, levar o cotovelo dele para dentro devagar, girando o ombro"
+    ],
+    "pontos_atencao": [
+      "Overhook firme antes de travar as mãos",
+      "Punho dele preso no seu ombro",
+      "Pressão lenta: a chave entra rápido"
+    ],
+    "erro_comum": "Overhook solto: ele puxa o braço antes de você travar as mãos",
+    "principios": [
+      { "id": "alavanca", "principal": true },
+      { "id": "pegadas", "principal": false },
+      { "id": "angulo", "principal": false }
+    ],
+    "reacao_parceiro": "Estica o braço para tirar o cotovelo da chave",
+    "continuacao": "G02",
+    "conexoes": ["G02", "G04", "G05", "G09", "G12", "G15", "NE02", "S23"],
+    "videos": [
+      { "youtube_id": "JOp-kzrRBw8", "idioma": "en" },
+      { "youtube_id": "RgfvoXZhzug", "idioma": "en" }
+    ],
+    "seguranca": "Chave de ombro que entra rápido e dá pouco aviso: aplique devagar e solte no primeiro tapa. A regra por faixa ainda não foi confirmada: não use em competição de faixa branca até o professor confirmar."
+  },
+  "ficha": {
+    "objetivo": "Finalizar torcendo o ombro a partir do overhook, levando o cotovelo dele para dentro.",
+    "prerequisito": "Postura dele quebrada e overhook firme.",
+    "passos": [
+      "Quebrar a postura e prender o braço no overhook",
+      "Prender o punho e a mão dele no seu ombro",
+      "Travar as mãos, palma com palma",
+      "Antebraços levam o cotovelo dele para dentro, devagar"
+    ],
+    "pontos_atencao": [
+      "Overhook firme antes de travar as mãos",
+      "Punho dele preso no seu ombro",
+      "Pressão lenta"
+    ],
+    "erro_comum": "Overhook solto: ele puxa o braço antes de você travar as mãos.",
+    "principio_principal": "alavanca",
+    "principios_secundarios": ["pegadas", "angulo"],
+    "continuacao": { "id": "G02", "nome": "Armlock da guarda fechada", "quando": "Se ele estica o braço para tirar o cotovelo da chave, o braço esticado vira armlock." },
+    "seguranca": "Chave de ombro que entra rápido: devagar e soltar no primeiro tapa. Regra por faixa a confirmar."
+  },
+  "perguntas": [
+    {
+      "id": "FA13-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Da guarda fechada, com o braço dele preso no overhook, qual é o objetivo do Mir lock?",
+      "alternativas": [
+        "Estrangular puxando a gola com a mão do overhook",
+        "Torcer o ombro dele levando o cotovelo para dentro",
+        "Hiperestender o cotovelo girando o quadril",
+        "Raspar e cair montado"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Isso é o estrangulamento com overhook (G12), outra saída da mesma pegada.",
+        "Certo: é uma chave de ombro que gira, parecida com a americana.",
+        "Hiperestender o cotovelo é o armlock (G02).",
+        "Raspar é outra família; o Mir lock é finalização."
+      ]
+    },
+    {
+      "id": "FA13-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "O que precisa estar pronto antes de montar o Mir lock?",
+      "alternativas": [
+        "Pé no quadril dele e guarda aberta",
+        "Pegada em figura 4 no punho dele",
+        "Postura dele quebrada e overhook firme no braço",
+        "Ele em pé dentro da sua guarda"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "O Mir lock parte da guarda fechada; abrir cedo dá espaço para ele tirar o braço.",
+        "Figura 4 no punho é a kimura (G04).",
+        "Certo: sem postura quebrada (G15) e overhook firme, o braço escapa.",
+        "Em pé ele tem postura e afasta o braço; você precisa dele perto."
+      ]
+    },
+    {
+      "id": "FA13-Q3",
+      "tipo": "principio",
+      "enunciado": "Mãos travadas e antebraços levando o cotovelo para dentro: qual é o princípio principal?",
+      "alternativas": [
+        "Alavanca",
+        "Base",
+        "Desequilíbrio (kuzushi)",
+        "Espaço e moldura (frames)"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: com o punho preso, os antebraços giram o ombro sem força bruta.",
+        "Base é para quem está em pé ou por cima.",
+        "Kuzushi é tirar a base para derrubar ou raspar.",
+        "Frames criam espaço; aqui você quer o braço dele colado."
+      ]
+    },
+    {
+      "id": "FA13-Q4",
+      "tipo": "erro",
+      "enunciado": "O que acontece se o overhook ficar solto antes de você travar as mãos?",
+      "alternativas": [
+        "Ele puxa o braço para fora e a chave some",
+        "A chave aperta mais rápido",
+        "Ele fica preso do mesmo jeito",
+        "Você passa direto para a montada"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: é o mesmo erro do G12; overhook solto deixa o braço escapar.",
+        "Sem o braço preso, não há o que torcer.",
+        "O braço só fica preso enquanto o overhook aperta.",
+        "Overhook solto não leva à montada; só dá espaço para ele."
+      ]
+    },
+    {
+      "id": "FA13-Q5",
+      "tipo": "continuacao",
+      "enunciado": "No Mir lock, ele estica o braço para tirar o cotovelo da chave. O que vem depois?",
+      "alternativas": [
+        "Armlock da guarda fechada",
+        "Kimura com figura 4 no punho",
+        "Soltar tudo e quebrar a postura de novo",
+        "Raspagem tesoura"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: braço esticado é o que o armlock (G02) precisa, como na americana para o armlock.",
+        "A kimura também precisa do braço dobrado; esticado, ela perde a alavanca.",
+        "Recomeçar joga fora o braço que ele acabou de entregar.",
+        "A tesoura (R01) não responde ao braço esticado; ela pede outra pegada e outro ângulo."
+      ],
+      "tecnica_relacionada": "G02"
+    },
+    {
+      "id": "FA13-Q6",
+      "tipo": "situacao",
+      "enunciado": "No treino, você encaixou o Mir lock e sente o ombro dele começar a girar. Como aperta?",
+      "alternativas": [
+        "Num tranco rápido, para ele não ter tempo de defender",
+        "Devagar, soltando no primeiro tapa",
+        "Só depois que ele bater duas vezes",
+        "Com toda a força, já que é treino"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Tranco em chave de ombro machuca antes de ele conseguir bater.",
+        "Certo: chave de ombro dá pouco aviso; pressão lenta e soltar no tapa.",
+        "Um tapa basta; esperar o segundo arrisca lesão.",
+        "Força total no treino é o jeito mais rápido de machucar o parceiro."
+      ],
+      "revisao_professor": true
+    },
+    {
+      "id": "FA13-Q7",
+      "tipo": "comparacao",
+      "enunciado": "Qual é a diferença entre o Mir lock e a kimura da guarda (G04)?",
+      "alternativas": [
+        "A kimura usa figura 4 no punho; o Mir lock parte do overhook com as mãos travadas",
+        "Os dois são estrangulamentos",
+        "O Mir lock ataca o cotovelo; a kimura, o punho",
+        "A kimura só funciona sem kimono"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: as duas torcem o ombro, mas a pegada e a entrada mudam.",
+        "Nenhuma das duas estrangula; as duas são chaves de ombro.",
+        "As duas atacam o ombro; chave de punho é a mão de vaca (G09).",
+        "A kimura funciona com e sem kimono."
+      ],
+      "tecnica_relacionada": "G04"
+    },
+    {
+      "id": "FA13-Q8",
+      "tipo": "situacao",
+      "enunciado": "Você tem o overhook, mas ele mantém a postura alta e afasta o tronco. O que faz antes do Mir lock?",
+      "alternativas": [
+        "Quebra a postura dele puxando com as pernas",
+        "Abre a guarda e empurra ele para longe",
+        "Solta o overhook para pegar a gola",
+        "Ataca o Mir lock mesmo com a postura alta"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: a quebra de postura (G15) traz o braço e o ombro dele para perto.",
+        "Abrir e empurrar dá espaço para ele tirar o braço.",
+        "Soltar o overhook desfaz a base da chave.",
+        "Com a postura alta, o braço dele tem espaço para escapar."
+      ],
+      "tecnica_relacionada": "G15"
+    }
+  ],
+  "ancora_memoria": "Overhook firme, mãos juntas, cotovelo para dentro.",
+  "dica_drill": "1 minuto em dupla: da guarda fechada, quebre a postura, pegue o overhook, prenda o punho dele no seu ombro e trave as mãos. Gire só até o parceiro sentir e solte. Alterne os lados.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Mecânica baseada no artigo da FloGrappling (gable grip, punho preso no ombro, antebraços levando o cotovelo para dentro, 'parecido com a americana') e nos títulos dos vídeos (oEmbed conferido em 2026-12-16: 'Mir Lock from Closed Guard Over Hook', Sticks and Stones BJJ; 'Overhook Americana from Closed Guard (Mir Lock)', Força Martial Arts & Fitness). Sem timestamps confirmados, sem pergunta de momento do vídeo. Continuação escolhida: G02 (braço esticado vira armlock, mesma lógica de M13 após a americana), no lugar de copiar o G12 -> G05. Nenhuma pergunta sobre regra por faixa: depende de confirmação do professor."
+}

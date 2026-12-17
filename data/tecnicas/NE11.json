@@ -1,0 +1,69 @@
+{
+  "id": "NE11",
+  "nome": "Queda batendo no joelho (knee tap)",
+  "bloco": 17,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Em pé",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "derrubar",
+  "objetivo": "Levar o peso dele para uma perna e travar esse joelho com a mão para derrubar",
+  "prerequisito": "Pegada na nuca e o peso dele na perna que vai ser bloqueada",
+  "passos": [
+    "Pegar a nuca (ou a gola) com uma mão",
+    "Puxar a cabeça dele para baixo e para o lado da perna que vai bloquear",
+    "Dar um passo para dentro e travar por fora o joelho dessa perna com a mão livre",
+    "Empurrar com o corpo na diagonal, por cima do joelho travado, e cair por cima"
+  ],
+  "pontos_atencao": [
+    "Peso dele na perna antes de tocar o joelho",
+    "A mão trava o joelho, não puxa a perna",
+    "Empurrar na direção da perna travada"
+  ],
+  "erro_comum": "Bater no joelho sem antes levar o peso dele para aquela perna",
+  "principios": [
+    {
+      "id": "kuzushi",
+      "principal": true
+    },
+    {
+      "id": "timing",
+      "principal": false
+    },
+    {
+      "id": "angulo",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Afasta o quadril e se curva para a frente",
+  "continuacao": "NE03",
+  "conexoes": [
+    "F07",
+    "F10",
+    "NE01",
+    "NE02",
+    "NE03",
+    "NE10",
+    "P17",
+    "Q06",
+    "Q07",
+    "Q18"
+  ],
+  "videos": [
+    {
+      "youtube_id": "uJLvjDXQ5NU",
+      "idioma": "en",
+      "fonte": "https://www.youtube.com/watch?v=uJLvjDXQ5NU"
+    }
+  ],
+  "seguranca": "O parceiro precisa dominar a queda lateral (F10). Trave o joelho com a mão aberta, sem bater nem empurrar o joelho para dentro. Caia ao lado dele, não com o peso em cima.",
+  "fontes": [
+    "https://thegrapplingconjecture.blogspot.com/2026/01/the-year-in-nogi-grappling-2025-pt2.html"
+  ],
+  "aprovado_em": "2026-12-16",
+  "origem": [
+    "inbox/posicoes/2026-12-16-knee-tap.json",
+    "inbox/quiz/NE11.json"
+  ]
+}

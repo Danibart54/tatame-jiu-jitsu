@@ -1,0 +1,50 @@
+{
+  "id": "P13",
+  "nome": "Passagem leg drag",
+  "bloco": 6,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda aberta – por cima",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "passar",
+  "objetivo": "Arrastar as pernas para o lado e passar",
+  "prerequisito": "Controle de uma perna na altura do joelho",
+  "passos": [
+    "Pegar a perna dele",
+    "Arrastar para o outro lado do corpo",
+    "Colar o quadril no quadril dele",
+    "Estabilizar"
+  ],
+  "pontos_atencao": [
+    "Perna arrastada para fora da linha",
+    "Quadril colado",
+    "Peso no peito"
+  ],
+  "erro_comum": "Soltar a perna e ele recompõe",
+  "principios": [
+    {
+      "id": "angulo",
+      "principal": true
+    },
+    {
+      "id": "quadril",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Recompõe a guarda",
+  "continuacao": "P03",
+  "conexoes": [
+    "P03",
+    "L18"
+  ],
+  "videos": [
+    {
+      "youtube_id": "Br_rPX6amrA",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+}

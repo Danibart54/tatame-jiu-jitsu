@@ -1,0 +1,49 @@
+{
+  "id": "M12",
+  "nome": "Triângulo da montada",
+  "bloco": 8,
+  "nivel": 3,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Montada – por cima",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Encaixar o triângulo de pernas por cima, a partir da montada alta",
+  "prerequisito": "Montada alta com um braço dele dentro",
+  "passos": [
+    "Subir a montada alta",
+    "Deixar um braço dele entre as pernas",
+    "Passar a perna por cima e fechar o triângulo",
+    "Ajustar o ângulo e apertar"
+  ],
+  "pontos_atencao": [
+    "Um braço dentro, outro fora",
+    "Ângulo antes de apertar",
+    "Apertar devagar"
+  ],
+  "erro_comum": "Fechar sem ângulo",
+  "principios": [
+    {
+      "id": "angulo",
+      "principal": true
+    },
+    {
+      "id": "posicao",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Gira para escapar",
+  "continuacao": "M07",
+  "conexoes": [
+    "M04",
+    "M07"
+  ],
+  "videos": [
+    {
+      "youtube_id": "womxuo-ARCU",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-07-08.mjs"
+}

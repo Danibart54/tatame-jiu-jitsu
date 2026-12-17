@@ -1,0 +1,50 @@
+{
+  "id": "S11",
+  "nome": "Saída da montada com pé no quadril",
+  "bloco": 3,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Montada – por baixo",
+  "posicao_chegada": "Guarda aberta – por baixo",
+  "objetivo_tipo": "sair",
+  "objetivo": "Repor a guarda quando ele senta alto na montada",
+  "prerequisito": "Pé de baixo no quadril do adversário",
+  "passos": [
+    "Ficar de lado",
+    "Encaixar o pé no quadril dele",
+    "Empurrar e recolocar a perna",
+    "Repor a guarda"
+  ],
+  "pontos_atencao": [
+    "Pé no quadril, não na barriga",
+    "Fugir o quadril junto",
+    "Usar quando ele sobe a montada"
+  ],
+  "erro_comum": "Tentar quando ele está com o peso colado",
+  "principios": [
+    {
+      "id": "quadril",
+      "principal": true
+    },
+    {
+      "id": "espaco",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Desce o peso",
+  "continuacao": "S02",
+  "conexoes": [
+    "S02",
+    "S14"
+  ],
+  "videos": [
+    {
+      "youtube_id": "ux8R6GGm4RU",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+}

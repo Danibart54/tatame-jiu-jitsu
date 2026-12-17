@@ -1,0 +1,171 @@
+import { carregarBase, base } from './dados.js';
+import * as E from './estado.js';
+import { criarArmazenamento, registrarErro } from './armazenamento.js';
+import { aplicarTema } from './tema.js';
+import { toast, pontaHtml } from './ui.js';
+import { renderHoje } from './telas/hoje.js';
+import { renderEstudar, renderTrilha, renderTecnica } from './telas/estudar.js';
+import { renderAnalise } from './telas/analise.js';
+import { renderCadeia } from './telas/cadeia.js';
+import { renderCalendario } from './telas/calendario.js';
+import { renderProgresso } from './telas/progresso.js';
+import { renderMobilidade } from './telas/mobilidade.js';
+import { renderLutas } from './telas/lutas.js';
+import { renderPosicoes, renderPosicao } from './telas/posicoes.js';
+import * as S from './sincronizacao.js';
+
+const main = document.getElementById('conteudo');
+
+// Registro de erros (item 23): todo erro não tratado fica nos últimos 30 deste aparelho
+// (Progresso → Ajustes → "Copiar relatório"). Nada é enviado a servidor.
+window.addEventListener('error', (e) => registrarErro(e.error ?? e.message, 'erro não tratado'));
+window.addEventListener('unhandledrejection', (e) => registrarErro(e.reason, 'promessa rejeitada'));
+
+function irPara(destino) {
+  if (destino === 'voltar') history.back();
+  else if (location.hash === destino) rotear();
+  else location.hash = destino;
+}
+
+function desenhar() {
+  const [rota, param] = (location.hash.replace(/^#\/?/, '').split('#')[0] || 'hoje').split('/');
+  const aba = { hoje: 'hoje', mobilidade: 'hoje', estudar: 'estudar', trilha: 'estudar', tecnica: 'estudar', analise: 'estudar', cadeia: 'estudar', lutas: 'estudar', posicoes: 'estudar', posicao: 'estudar', calendario: 'calendario', progresso: 'progresso' }[rota] ?? 'hoje';
+  document.querySelectorAll('.abas a').forEach((a) => (a.dataset.aba === aba ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+
+  const telas = {
+    hoje: () => renderHoje(main, irPara),
+    mobilidade: () => renderMobilidade(main, irPara),
+    estudar: () => renderEstudar(main, irPara),
+    trilha: () => renderTrilha(main, param, irPara),
+    tecnica: () => renderTecnica(main, param, irPara),
+    analise: () => renderAnalise(main, irPara),
+    cadeia: () => renderCadeia(main, irPara),
+    lutas: () => renderLutas(main, irPara),
+    posicoes: () => renderPosicoes(main, irPara),
+    posicao: () => renderPosicao(main, param, irPara),
+    calendario: () => renderCalendario(main, irPara),
+    progresso: () => renderProgresso(main, irPara),
+  };
+  (telas[rota] ?? telas.hoje)();
+  atualizarTopo();
+}
+
+function rotear() {
+  desenhar();
+  if (location.hash.includes('#ajustes')) document.getElementById('ajustes')?.scrollIntoView();
+  else window.scrollTo(0, 0);
+}
+
+function atualizarTopo() {
+  const s = E.resumoSemana();
+  document.getElementById('topo-info').textContent = `Semana: ${s.treinos}/${s.metaTreinos} treinos · ${s.estudos}/${s.metaEstudos} estudos${s.metaMobilidade ? ` · ${s.mobilidade}/${s.metaMobilidade} mob.` : ''}`;
+  // Sequência de dias: ponta da faixa com o grau de hoje cheio quando hoje já conta, vazado em amarelo quando ainda falta.
+  const of = E.sequenciaDias();
+  const a = document.getElementById('ofensiva');
+  a.dataset.feito = String(of.hojeFeito);
+  const graus = of.hojeFeito ? 3 : Math.min(2, of.atual);
+  a.innerHTML = `${pontaHtml({ graus, total: 3, hoje: !of.hojeFeito, tamanho: 'p' })}<span class="num">${of.atual}</span>`;
+  a.setAttribute('aria-label', `${of.atual} dia(s) seguidos${of.hojeFeito ? ', hoje já conta' : of.atual ? ', faça hoje para manter' : ''}`);
+}
+
+/** Botão do topo: "Entrar" quando não há login; a inicial do nome quando já entrou. */
+function atualizarConta() {
+  const b = document.getElementById('botao-conta');
+  if (!S.configurada()) { b.hidden = true; return; }
+  const u = S.usuarioAtual();
+  b.hidden = false;
+  if (u) {
+    b.dataset.logado = '';
+    b.textContent = (u.nome ?? u.email ?? '?').trim().charAt(0).toUpperCase();
+    b.setAttribute('aria-label', `Conta: ${u.nome ?? u.email}. Abrir ajustes da conta`);
+    b.title = u.email ?? '';
+  } else {
+    delete b.dataset.logado;
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Entrar</span>';
+    b.setAttribute('aria-label', 'Entrar com Google');
+    b.title = 'Entrar com Google para salvar o progresso na nuvem';
+  }
+}
+
+async function entrarComGoogle(botao) {
+  if (botao) botao.disabled = true;
+  try {
+    await S.entrar();
+  } catch (err) {
+    toast(err.message);
+  } finally {
+    if (botao) botao.disabled = false;
+  }
+}
+
+function mostrarSituacao(sit) {
+  const el = document.getElementById('sync-info');
+  el.dataset.estado = sit.estado;
+  el.textContent = sit.estado === 'desligado' || sit.estado === 'saiu' ? '' : S.textoSituacao(sit);
+  const ajustes = document.querySelector('[data-sync-texto]');
+  if (ajustes) ajustes.textContent = S.textoSituacao(sit);
+}
+
+async function iniciar() {
+  E.iniciar(S.comSincronizacao(criarArmazenamento()));
+  aplicarTema(E.obter().config.tema);
+  try {
+    await carregarBase();
+  } catch (e) {
+    registrarErro(e, 'carregar base');
+    main.innerHTML = '<div class="cartao"><p><strong>Não foi possível carregar a base de técnicas.</strong></p><p>Confira a conexão e recarregue a página.</p></div>';
+    return;
+  }
+  // Técnicas unidas/renomeadas: o progresso salvo passa para o id atual.
+  E.aplicarRedirecionamentos(base.redirecionados);
+  // Anos encerrados: as análises viram resumo (formato v2); o detalhe fica guardado neste aparelho.
+  try { E.fecharAnosEncerrados(); } catch (e) { registrarErro(e, 'fechar anos'); }
+  E.aoConquistar((c) => toast(`Conquista: ${c.nome}`));
+  window.addEventListener('hashchange', () => {
+    // #/progresso#ajustes chega como hash composto
+    rotear();
+  });
+  rotear();
+
+  // Progresso vindo de outro aparelho: redesenha a tela, a não ser no meio de uma
+  // análise, de uma sessão de mobilidade ou com um formulário aberto.
+  let ultimoUid;
+  S.aoMudarSituacao((sit) => {
+    mostrarSituacao(sit);
+    atualizarConta();
+    // Entrou ou saiu da conta: redesenha as telas que mostram o login.
+    const uid = S.usuarioAtual()?.uid ?? null;
+    if (uid !== ultimoUid) {
+      ultimoUid = uid;
+      const rota = location.hash.replace(/^#\/?/, '').split(/[#/]/)[0] || 'hoje';
+      if (rota === 'progresso' || rota === 'hoje') desenhar();
+    }
+  });
+  document.getElementById('botao-conta').addEventListener('click', (e) => {
+    if (S.usuarioAtual()) irPara('#/progresso#ajustes');
+    else entrarComGoogle(e.currentTarget);
+  });
+  atualizarConta();
+  // Comemora quando o dia de hoje passa a contar na sequência.
+  let hojeContava = E.sequenciaDias().hojeFeito;
+  E.aoSalvar(() => {
+    const of = E.sequenciaDias();
+    if (of.hojeFeito && !hojeContava) toast(`${of.atual} dia(s) seguidos! Hoje já conta.`);
+    hojeContava = of.hojeFeito;
+    atualizarTopo();
+  });
+  E.aoMudarDeFora(() => {
+    hojeContava = E.sequenciaDias().hojeFeito;
+    aplicarTema(E.obter().config.tema);
+    const ocupado = document.getElementById('folha')?.open || /analise|mobilidade|cadeia/.test(location.hash) || !!document.querySelector('dialog.modo-tatame[open]');
+    if (ocupado) atualizarTopo(); else desenhar();
+    toast('Progresso atualizado com o de outro aparelho.');
+  });
+  S.iniciarSincronizacao();
+
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    navigator.serviceWorker.register('sw.js').catch((e) => registrarErro(e, 'service worker'));
+  }
+}
+
+iniciar();

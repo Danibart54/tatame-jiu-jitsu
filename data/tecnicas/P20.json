@@ -1,0 +1,50 @@
+{
+  "id": "P20",
+  "nome": "Retenção com pés no quadril e bíceps",
+  "bloco": 6,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda aberta – por baixo",
+  "posicao_chegada": "Guarda aberta – por baixo",
+  "objetivo_tipo": "proteger",
+  "objetivo": "Manter a distância com os pés",
+  "prerequisito": "Pés ativos no quadril e nos bíceps",
+  "passos": [
+    "Pé no quadril",
+    "Outro pé no bíceps",
+    "Ajustar a distância",
+    "Recompor quando ele avançar"
+  ],
+  "pontos_atencao": [
+    "Pés sempre em contato",
+    "Distância controlada",
+    "Recompor rápido"
+  ],
+  "erro_comum": "Pés soltos sem pressão",
+  "principios": [
+    {
+      "id": "espaco",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Avança para cima",
+  "continuacao": "R18",
+  "conexoes": [
+    "P18",
+    "R18"
+  ],
+  "videos": [
+    {
+      "youtube_id": "h_xvTQ4hIlc",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+}

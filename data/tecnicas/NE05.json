@@ -1,0 +1,55 @@
+{
+  "id": "NE05",
+  "nome": "Arm drag em pé",
+  "bloco": 17,
+  "nivel": 2,
+  "modalidade": "nogi",
+  "obrigatoria": false,
+  "posicao_partida": "Em pé",
+  "posicao_chegada": "Costas – atacando",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Puxar o braço do adversário através do seu corpo para chegar às costas ou às pernas",
+  "prerequisito": "Controle de punho e pegada no tríceps",
+  "passos": [
+    "Controlar o punho dele com a mão cruzada",
+    "Segurar o tríceps com a outra mão",
+    "Puxar o braço através do seu corpo e dar um passo para o lado",
+    "Abraçar a cintura por trás ou atacar a perna"
+  ],
+  "pontos_atencao": [
+    "Puxar e mover os pés ao mesmo tempo",
+    "Cabeça perto das costas dele",
+    "Entrar logo, antes de ele virar"
+  ],
+  "erro_comum": "Puxar o braço parado no lugar",
+  "principios": [
+    {
+      "id": "angulo",
+      "principal": true
+    },
+    {
+      "id": "timing",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Gira para ficar de frente",
+  "continuacao": "NE10",
+  "conexoes": [
+    "RA11",
+    "Q07",
+    "NE01"
+  ],
+  "videos": [
+    {
+      "youtube_id": "rwq5g9RvPz8",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "HalaX_WHJ6c",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/nogi.mjs"
+}

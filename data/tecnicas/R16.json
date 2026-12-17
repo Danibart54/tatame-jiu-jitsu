@@ -1,0 +1,50 @@
+{
+  "id": "R16",
+  "nome": "Tesoura combinada com armlock",
+  "bloco": 4,
+  "nivel": 2,
+  "modalidade": "gi",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda fechada – por baixo",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Usar a resistência à tesoura para entrar no armlock",
+  "prerequisito": "Pegada de gola e manga da tesoura bem firme",
+  "passos": [
+    "Começar a tesoura com gola e manga",
+    "O adversário resiste empurrando o peso para trás",
+    "Girar o quadril para o lado da manga",
+    "Passar a perna pela frente do rosto e finalizar"
+  ],
+  "pontos_atencao": [
+    "A reação dele abre o braço",
+    "Manter a manga presa na troca",
+    "Quadril alto no armlock"
+  ],
+  "erro_comum": "Soltar a manga para mudar de técnica",
+  "principios": [
+    {
+      "id": "timing",
+      "principal": true
+    },
+    {
+      "id": "alavanca",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Empurra o peso para trás",
+  "continuacao": "G02",
+  "conexoes": [
+    "R01",
+    "G02"
+  ],
+  "videos": [
+    {
+      "youtube_id": "CEtbIrXUd24",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "D06",
+  "nome": "Abraço por trás por cima dos braços",
+  "bloco": 2,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Em pé – agarrado pelo agressor",
+  "posicao_chegada": "Em pé",
+  "objetivo_tipo": "sair",
+  "objetivo": "Abrir espaço e escapar do abraço que prende os braços",
+  "prerequisito": "Baixar a base e abrir os cotovelos",
+  "passos": [
+    "Baixar o quadril imediatamente",
+    "Abrir os cotovelos para afrouxar",
+    "Levar o quadril para o lado",
+    "Atacar a perna ou girar para frente"
+  ],
+  "pontos_atencao": [
+    "Base baixa evita ser levantado",
+    "Quadril para o lado antes de agir",
+    "Movimento rápido"
+  ],
+  "erro_comum": "Ficar ereto e ser levantado do chão",
+  "principios": [
+    {
+      "id": "base",
+      "principal": true
+    },
+    {
+      "id": "espaco",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Tenta levantar",
+  "continuacao": "D11",
+  "conexoes": [
+    "D11",
+    "Q14"
+  ],
+  "videos": [
+    {
+      "youtube_id": "eRBl6okJaGg",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+}

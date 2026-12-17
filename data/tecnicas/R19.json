@@ -1,0 +1,51 @@
+{
+  "id": "R19",
+  "nome": "Raspagem da guarda gola e manga",
+  "bloco": 4,
+  "nivel": 2,
+  "modalidade": "gi",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda aberta – por baixo",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "inverter",
+  "objetivo": "Derrubar o adversário em pé a partir da gola e manga",
+  "prerequisito": "Pé no bíceps e manga controlada",
+  "passos": [
+    "Pé no bíceps do lado da manga",
+    "Outra mão na gola",
+    "Gancho no joelho ou tornozelo dele",
+    "Puxar a gola e empurrar, derrubando"
+  ],
+  "pontos_atencao": [
+    "Pé no bíceps mantém a distância",
+    "Puxar a gola e empurrar ao mesmo tempo",
+    "Levantar logo após a queda"
+  ],
+  "erro_comum": "Perder a manga e o pé escorregar",
+  "principios": [
+    {
+      "id": "pegadas",
+      "principal": true
+    },
+    {
+      "id": "kuzushi",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Tira o pé do bíceps",
+  "continuacao": "G13",
+  "conexoes": [
+    "G13",
+    "G14",
+    "F09"
+  ],
+  "videos": [
+    {
+      "youtube_id": "h_xvTQ4hIlc",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+}

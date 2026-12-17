@@ -1,0 +1,56 @@
+{
+  "data": "2026-12-16",
+  "agente": "curador-posicoes",
+  "status": "pendente",
+  "pedido_origem": "2026-12-16-lacunas-posicoes",
+  "tipo": "nova_tecnica",
+  "nome": "Da K-guard para o ashi garami",
+  "bloco": 14,
+  "nivel": 5,
+  "modalidade": "ambos",
+  "tecnica_relacionada": null,
+  "permitida_por_faixa": "A entrada no ashi garami é posição e não tem restrição. As chaves que vêm depois seguem a `seguranca` de cada uma (PE02, PE03, PE04, PE06, PE07). O professor decide o que libera para cada faixa.",
+  "por_que_importa": "O GM10 leva à K-guard, mas o grafo para ali: a única saída é o crab ride (CA09), e a nota do catálogo chama a K-guard de \"entrada clássica para o ashi garami\". Lachlan Giles monta as entradas de perna dele pela K-guard. No ADCC 2019 (absoluto) ele finalizou Kaynan Duarte, Patrick Gaudio e Mahamed Aly, todos com chave de calcanhar, e levou o bronze. A academia dele publica uma aula só sobre essa entrada (\"K-Guard to inside Ashi\").",
+  "evidencias": [
+    "https://www.bjjee.com/articles/learn-the-k-guard-lachlan-giless-favorite-guard-for-leglocks/",
+    "https://flograppling.com/articles/6812215-crucial-details-from-the-best-k-guard-players-technique-showcase",
+    "https://www.youtube.com/watch?v=n_QHloDAbp0"
+  ],
+  "posicao_partida": "K-guard – por baixo",
+  "posicao_partida_id": "k-guard-por-baixo",
+  "posicao_chegada": "Ashi garami – atacando",
+  "posicao_chegada_id": "ashi-garami-atacando",
+  "principios": [
+    { "id": "pegadas", "principal": true },
+    { "id": "quadril", "principal": false },
+    { "id": "angulo", "principal": false }
+  ],
+  "passos_sugeridos": [
+    "Da K-guard, com a perna de dentro entre as pernas dele, abraçar a perna mais próxima com o braço de baixo",
+    "Fechar as mãos para ligar o seu tronco à perna dele",
+    "Girar o quadril por baixo dele e passar a perna para o lado de dentro",
+    "Fechar o ashi garami com o pé no quadril dele e o joelho preso (PE01)"
+  ],
+  "erro_comum_sugerido": "Entrar nas pernas sem ligar o tronco à perna dele: ele tira a perna e passa",
+  "conexoes_sugeridas": ["GM10", "PE01", "PE02", "PE08", "CA09", "PE10"],
+  "ligacoes_sugeridas": [
+    { "id": "GM10", "tipo": "continuacao", "sentido": "declarar em GM10 apontando para esta técnica (hoje GM10 só aponta para CA09)" }
+  ],
+  "o_que_muda": null,
+  "videos": [
+    {
+      "youtube_id": "n_QHloDAbp0",
+      "idioma": "en",
+      "fonte": "https://www.youtube.com/watch?v=n_QHloDAbp0",
+      "url_fonte": "https://www.youtube.com/watch?v=n_QHloDAbp0",
+      "titulo_oembed": "Troubleshooting: K-Guard to inside Ashi",
+      "canal_oembed": "Absolute MMA St Kilda - Melbourne"
+    }
+  ],
+  "pendencias": [
+    "\"Inside ashi\" pode ser o ashi garami reto (PE01) ou outra amarração de dentro. O professor confere no vídeo qual texto de chegada vale.",
+    "Os passos 1 e 2 vêm da descrição geral da K-guard achada na busca, e os passos 3 e 4 são rascunho. Não assisti ao vídeo.",
+    "Só um vídeo, em inglês. Não achei aula em português.",
+    "Sem inicio_seg/fim_seg."
+  ]
+}

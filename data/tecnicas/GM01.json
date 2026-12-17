@@ -1,0 +1,59 @@
+{
+  "id": "GM01",
+  "nome": "Guarda De La Riva",
+  "bloco": 11,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda aberta – por baixo",
+  "posicao_chegada": "De La Riva – por baixo",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Controlar a perna da frente com o gancho por fora para preparar raspagens e a ida às costas",
+  "prerequisito": "Gancho por fora da perna da frente e pegada no tornozelo do mesmo lado",
+  "passos": [
+    "Sentar de frente e pegar o tornozelo da perna da frente",
+    "Passar o gancho por fora e por trás da coxa dele",
+    "Colocar o pé livre no quadril ou no bíceps",
+    "Fazer a segunda pegada na manga ou na gola"
+  ],
+  "pontos_atencao": [
+    "Gancho fundo, com o pé encaixado na parte de dentro da coxa",
+    "Tornozelo dele preso no chão",
+    "Pé livre controla a distância"
+  ],
+  "erro_comum": "Deixar o tornozelo solto e o gancho raso: ele chuta o gancho e passa",
+  "principios": [
+    {
+      "id": "pegadas",
+      "principal": true
+    },
+    {
+      "id": "espaco",
+      "principal": false
+    },
+    {
+      "id": "kuzushi",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Ajoelha e tenta passar pelo lado de fora do gancho",
+  "continuacao": "RA01",
+  "conexoes": [
+    "R08",
+    "GM02",
+    "GM03"
+  ],
+  "videos": [
+    {
+      "youtube_id": "A9A3krtWWaA",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "81ZDjw0gZME",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

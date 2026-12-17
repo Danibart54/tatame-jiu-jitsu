@@ -1,0 +1,8 @@
+# Chaves de administrador do Firebase/Google Cloud: nunca versionar nem publicar.
+*-firebase-adminsdk-*.json
+service-account*.json
+.firebase/
+node_modules/
+
+# Configuração local do Claude Code (não versionar)
+.claude/settings.local.json

@@ -1,0 +1,226 @@
+{
+  "id_tecnica": "CA12",
+  "nome": "Costas pelo crab ride",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "origem": "inbox/posicoes/2026-12-16-costas-pelo-crab-ride.json",
+  "tecnica": {
+    "id": "CA12",
+    "nome": "Costas pelo crab ride",
+    "bloco": 15,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Crab ride",
+    "posicao_chegada": "Costas – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Sair do crab ride para as costas, estendendo o corpo dele e trocando os ganchos invertidos pelos normais",
+    "prerequisito": "Ganchos invertidos atrás dos joelhos dele e pegada na faixa ou no quadril",
+    "passos": [
+      "Do crab ride, manter os ganchos invertidos atrás dos joelhos dele e as mãos na faixa (com kimono) ou no quadril e nas coxas (sem kimono)",
+      "Levantar o quadril e estender o corpo dele para trás, expondo as costas",
+      "Subir pelas costas dele trocando a pegada para o cinto de segurança",
+      "Trocar os ganchos invertidos pelos ganchos normais e estabilizar (C05)"
+    ],
+    "pontos_atencao": [
+      "Ganchos presos até o tronco estar controlado",
+      "Quadril alto para estender o corpo dele",
+      "Cinto de segurança antes de trocar os ganchos"
+    ],
+    "erro_comum": "Soltar os ganchos antes de ter o tronco dele controlado: ele senta e vira de frente",
+    "principios": [
+      { "id": "quadril", "principal": true },
+      { "id": "pegadas", "principal": false },
+      { "id": "posicao", "principal": false }
+    ],
+    "reacao_parceiro": "Tenta descer o quadril e sentar no tatame para esconder as costas",
+    "continuacao": "C05",
+    "conexoes": ["CA09", "C05", "RA01", "RA02", "GM10", "C06"],
+    "videos": [
+      { "youtube_id": "U5cY6NFd_WI", "idioma": "en", "fonte": "https://www.youtube.com/watch?v=U5cY6NFd_WI" },
+      { "youtube_id": "-0xdWKfbbYE", "idioma": "en", "fonte": "https://www.youtube.com/watch?v=-0xdWKfbbYE" }
+    ],
+    "seguranca": "Os ganchos invertidos prendem os joelhos dele: ao estender o corpo, suba devagar e solte se ele avisar dor no joelho ou nas costas.",
+    "fontes": [
+      "https://www.bjjee.com/articles/the-crab-ride-for-bjj-gi-and-no-gi/",
+      "https://www.grapplearts.com/?p=20957",
+      "https://live.atosbjjondemand.com/back-takes/videos/crab-ride-to-back-take",
+      "https://bjjfanatics.com/blogs/news/crab-ride-back-take"
+    ],
+    "origem": ["inbox/posicoes/2026-12-16-costas-pelo-crab-ride.json"]
+  },
+  "ficha": {
+    "objetivo": "Terminar o caminho do crab ride: estender o corpo dele e chegar às costas com cinto e ganchos.",
+    "prerequisito": "Ganchos invertidos atrás dos joelhos e pegada na faixa ou no quadril.",
+    "passos": [
+      "Ganchos invertidos firmes e mãos na faixa ou no quadril",
+      "Quadril alto: estender o corpo dele para trás",
+      "Subir pelas costas e fechar o cinto de segurança",
+      "Trocar para os ganchos normais e estabilizar"
+    ],
+    "pontos_atencao": [
+      "Não soltar os ganchos cedo",
+      "Quadril alto",
+      "Cinto antes dos ganchos normais"
+    ],
+    "erro_comum": "Soltar os ganchos antes de controlar o tronco: ele senta e vira de frente.",
+    "principio_principal": "quadril",
+    "principios_secundarios": ["pegadas", "posicao"],
+    "continuacao": { "id": "C05", "nome": "Cinto de segurança e ganchos", "quando": "Chegou às costas e ele tenta descer o quadril para sentar: estabilize com o cinto e os ganchos." },
+    "seguranca": "Suba devagar; joelhos dele presos nos seus ganchos."
+  },
+  "perguntas": [
+    {
+      "id": "CA12-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Você está no crab ride, com os ganchos invertidos. Qual é o objetivo desta técnica?",
+      "alternativas": [
+        "Raspar e cair por cima no 100 kg",
+        "Estender o corpo dele e trocar para os ganchos normais nas costas",
+        "Estrangular na hora, sem chegar às costas",
+        "Soltar as pernas e levantar"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Cair no 100 kg é outro destino; aqui o crab ride serve de ponte para as costas.",
+        "Certo: o crab ride é a ponte; o fim é a pegada de costas.",
+        "Sem as costas, o estrangulamento não tem posição para entrar.",
+        "Soltar os ganchos joga fora o controle do quadril dele."
+      ]
+    },
+    {
+      "id": "CA12-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "O que precisa estar firme antes de subir pelas costas dele?",
+      "alternativas": [
+        "Ele sentado de frente para você",
+        "Os seus dois pés apoiados no chão",
+        "Uma pegada na gola dele pela frente",
+        "Ganchos invertidos atrás dos joelhos e pegada na faixa ou no quadril"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Se ele já sentou de frente, o crab ride foi perdido.",
+        "Com os pés no chão você não controla o quadril dele.",
+        "A pegada pela frente não ajuda a ir para trás dele.",
+        "Certo: os ganchos e a pegada prendem o quadril dele."
+      ]
+    },
+    {
+      "id": "CA12-Q3",
+      "tipo": "principio",
+      "enunciado": "Levantar o seu quadril para estender o corpo dele aplica qual princípio principal?",
+      "alternativas": [
+        "Quadril (movimento de quadril)",
+        "Base",
+        "Proteção",
+        "Espaço e moldura (frames)"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: o seu quadril é o motor que estende o corpo dele e abre as costas.",
+        "Base é ficar firme por cima; aqui você levanta o quadril de propósito.",
+        "Proteção é defesa; aqui você ataca.",
+        "Frames criam distância; aqui você precisa ficar colado nele."
+      ]
+    },
+    {
+      "id": "CA12-Q4",
+      "tipo": "erro",
+      "enunciado": "O que acontece se você soltar os ganchos invertidos antes de controlar o tronco dele?",
+      "alternativas": [
+        "Ele cai de barriga e entrega as costas",
+        "Você encaixa o mata-leão na hora",
+        "Ele senta e vira de frente",
+        "Nada muda"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Sem os ganchos, nada prende o quadril dele para baixo.",
+        "Sem as costas estabilizadas, não há mata-leão.",
+        "Certo: é o erro comum; sem os ganchos, o quadril dele fica livre.",
+        "Muda tudo: os ganchos eram o que segurava ele."
+      ]
+    },
+    {
+      "id": "CA12-Q5",
+      "tipo": "continuacao",
+      "enunciado": "Você chegou às costas, mas ele tenta descer o quadril e sentar. O que vem depois?",
+      "alternativas": [
+        "Soltar tudo e levantar",
+        "Cinto de segurança e ganchos (C05) para estabilizar",
+        "Voltar para a De La Riva",
+        "Puxar a cabeça dele para trás"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Soltar desperdiça as costas que você conquistou.",
+        "Certo: o cinto e os ganchos seguram as costas antes de ele sentar.",
+        "Voltar para a guarda troca as costas por uma posição pior.",
+        "Puxar a cabeça não segura o quadril que está escapando."
+      ],
+      "tecnica_relacionada": "C05"
+    },
+    {
+      "id": "CA12-Q6",
+      "tipo": "situacao",
+      "enunciado": "No crab ride, ele começa a sentar no seu quadril. O que faz?",
+      "alternativas": [
+        "Levanta o quadril e estende o corpo dele antes que ele sente",
+        "Solta os ganchos para se ajeitar",
+        "Espera ele parar de se mexer",
+        "Puxa a guarda fechada"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: o momento é antes de ele sentar; estender o corpo expõe as costas.",
+        "Soltar os ganchos é o erro comum.",
+        "Parado, ele senta e esconde as costas.",
+        "Ele está de costas para você; não há guarda fechada para puxar."
+      ]
+    },
+    {
+      "id": "CA12-Q7",
+      "tipo": "comparacao",
+      "enunciado": "Qual é a diferença entre o crab ride (CA09) e esta técnica?",
+      "alternativas": [
+        "As duas terminam no 100 kg",
+        "O CA09 é uma finalização",
+        "Esta técnica começa na guarda fechada",
+        "O CA09 chega ao crab ride; esta técnica sai dele para as costas"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "As duas são caminho para as costas, não para o 100 kg.",
+        "O CA09 é controle de quadril, não finalização.",
+        "Esta técnica começa no crab ride, já atrás dele.",
+        "Certo: uma chega à posição, a outra termina o trabalho."
+      ],
+      "tecnica_relacionada": "CA09"
+    },
+    {
+      "id": "CA12-Q8",
+      "tipo": "comparacao",
+      "enunciado": "Como o berimbolo (RA01) se liga a esta técnica?",
+      "alternativas": [
+        "São a mesma técnica com nomes diferentes",
+        "O berimbolo leva ao crab ride, e esta técnica termina o caminho nas costas",
+        "O berimbolo é a defesa do crab ride",
+        "Esta técnica vem antes do berimbolo"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "O berimbolo é uma inversão da De La Riva; esta técnica começa depois dela.",
+        "Certo: berimbolo, crab ride e costas formam uma sequência.",
+        "O berimbolo é ataque de quem está por baixo, não defesa.",
+        "A ordem é a contrária: o berimbolo vem antes."
+      ],
+      "tecnica_relacionada": "RA01"
+    }
+  ],
+  "ancora_memoria": "Ganchos presos, quadril alto, cinto antes dos ganchos.",
+  "dica_drill": "1 minuto em dupla: comece no crab ride com o parceiro de quatro. Levante o quadril, estenda o corpo dele, feche o cinto e troque os ganchos. Volte ao crab ride e repita, alternando os lados.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem timestamp: o vídeo de André Galvão começa na De La Riva e termina no estrangulamento relógio; o trecho crab ride → costas precisa de inicio_seg/fim_seg. Por isso não há pergunta de momento do vídeo. A continuação do CA09 hoje é C05; se esta técnica entrar, o organizador decide se passa a ser CA12."
+}

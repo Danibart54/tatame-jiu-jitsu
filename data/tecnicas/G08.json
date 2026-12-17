@@ -1,0 +1,49 @@
+{
+  "id": "G08",
+  "nome": "Estrangulamento de gola paralela",
+  "bloco": 5,
+  "nivel": 1,
+  "modalidade": "gi",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda fechada – por baixo",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Estrangular com as duas mãos na gola em paralelo",
+  "prerequisito": "Duas pegadas fundas",
+  "passos": [
+    "Duas pegadas fundas",
+    "Palmas na mesma direção",
+    "Puxar com as pernas",
+    "Abrir os cotovelos"
+  ],
+  "pontos_atencao": [
+    "Pegadas fundas",
+    "Puxar com as pernas",
+    "Cotovelos abertos"
+  ],
+  "erro_comum": "Pegadas rasas",
+  "principios": [
+    {
+      "id": "pegadas",
+      "principal": true
+    },
+    {
+      "id": "alavanca",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Levanta a postura",
+  "continuacao": "G01",
+  "conexoes": [
+    "G01",
+    "G19"
+  ],
+  "videos": [
+    {
+      "youtube_id": "mK1sufmo2l8",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+}

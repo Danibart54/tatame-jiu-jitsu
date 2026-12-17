@@ -1,0 +1,63 @@
+{
+  "data": "2026-12-16",
+  "agente": "curador-posicoes",
+  "status": "pendente",
+  "pedido_origem": "2026-12-16-lacunas-posicoes",
+  "tipo": "nova_tecnica",
+  "nome": "Costas pelo truck (rolamento do truck)",
+  "bloco": 15,
+  "nivel": 5,
+  "modalidade": "ambos",
+  "tecnica_relacionada": null,
+  "permitida_por_faixa": "Ida às costas: sem restrição de faixa. O twister, que também sai do truck, fica fora desta proposta; o professor confere a regra dele no regulamento.",
+  "por_que_importa": "O CA03 diz que o truck serve \"para chegar às costas ou atacar a perna\", mas a base só tem o ataque à perna (PE05). A BJJ Fanatics descreve o truck como \"uma forma pouco ortodoxa de controle das costas\" e lista a ida às costas, o twister, o calf slicer e o banana split como os ataques dali. Com a ida às costas, quem está no truck tem uma saída que não depende de chave de perna.",
+  "evidencias": [
+    "https://bjjfanatics.com/blogs/news/the-truck-don-t-be-a-victim",
+    "https://digitsu.com/t/truck-escape"
+  ],
+  "posicao_partida": "Truck",
+  "posicao_partida_id": "truck-por-cima",
+  "posicao_chegada": "Costas – atacando",
+  "posicao_chegada_id": "costas-atacando",
+  "principios": [
+    { "id": "posicao", "principal": true },
+    { "id": "quadril", "principal": false },
+    { "id": "pegadas", "principal": false }
+  ],
+  "passos_sugeridos": [
+    "Do truck, manter a perna dele presa no seu gancho tipo lockdown",
+    "Passar o braço por baixo do braço dele e pegar o tronco (cinto de segurança)",
+    "Rolar por cima do seu ombro, levando-o junto, até ficar atrás dele",
+    "Colocar o segundo gancho e estabilizar nas costas (C05)"
+  ],
+  "erro_comum_sugerido": "Rolar sem a pegada no tronco: ele senta e solta a perna",
+  "conexoes_sugeridas": ["CA03", "PE05", "C05", "C11", "C06"],
+  "ligacoes_sugeridas": [
+    { "id": "CA03", "tipo": "continuacao", "sentido": "declarar em CA03 apontando para esta técnica (hoje CA03 só aponta para PE05)" },
+    { "id": "PE05", "tipo": "vizinho", "sentido": "vizinho sem sentido: as duas saídas do truck" }
+  ],
+  "o_que_muda": null,
+  "videos": [
+    {
+      "youtube_id": "0EaMFfNuCVA",
+      "idioma": "en",
+      "fonte": "https://www.youtube.com/watch?v=0EaMFfNuCVA",
+      "url_fonte": "https://www.youtube.com/watch?v=0EaMFfNuCVA",
+      "titulo_oembed": "Chris Ulbricht Teaches Rolling \"Truck\" Backtake Against Turtle | BJJ Schools in Monmouth County NJ",
+      "canal_oembed": "Garden State Brazilian Jiu-Jitsu Academy"
+    },
+    {
+      "youtube_id": "hApWzZ_f_bA",
+      "idioma": "en",
+      "fonte": "https://www.youtube.com/watch?v=hApWzZ_f_bA",
+      "url_fonte": "https://www.youtube.com/watch?v=hApWzZ_f_bA",
+      "titulo_oembed": "Side Control Truck Roll Backtake - ZombieProofBJJ (Nogi)",
+      "canal_oembed": "ZombieProofBJJ"
+    }
+  ],
+  "pendencias": [
+    "Os passos são um rascunho a partir do nome da técnica (rolling truck backtake). Não assisti aos vídeos, e o professor confere a sequência.",
+    "O primeiro vídeo entra no truck pelo 4 apoios (como o CA03), e o segundo pelo 100 kg. O trecho truck → costas precisa de inicio_seg.",
+    "Não achei vídeo em português."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "D15",
+  "nome": "Defesa de pegada no punho",
+  "bloco": 2,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Em pé – agarrado pelo agressor",
+  "posicao_chegada": "Em pé",
+  "objetivo_tipo": "sair",
+  "objetivo": "Soltar o punho agarrado usando o ponto fraco da pegada",
+  "prerequisito": "Girar o punho na direção do polegar do agressor",
+  "passos": [
+    "Aproximar o cotovelo do corpo",
+    "Girar o punho em direção ao polegar dele",
+    "Puxar com o corpo",
+    "Afastar ou contra-atacar"
+  ],
+  "pontos_atencao": [
+    "Polegar é o ponto fraco",
+    "Usar o corpo inteiro",
+    "Movimento curto e rápido"
+  ],
+  "erro_comum": "Puxar o braço reto contra a força da mão",
+  "principios": [
+    {
+      "id": "alavanca",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Agarra com as duas mãos",
+  "continuacao": "D08",
+  "conexoes": [
+    "D08",
+    "F09"
+  ],
+  "videos": [
+    {
+      "youtube_id": "hop-kfA-tw4",
+      "idioma": "es",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+}

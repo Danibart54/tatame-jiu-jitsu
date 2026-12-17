@@ -1,0 +1,50 @@
+{
+  "id": "Q16",
+  "nome": "Sasae-tsurikomi-ashi",
+  "bloco": 10,
+  "nivel": 2,
+  "modalidade": "gi",
+  "obrigatoria": false,
+  "posicao_partida": "Em pé",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "derrubar",
+  "objetivo": "Bloquear o tornozelo do adversário e girá-lo por cima dele",
+  "prerequisito": "Desequilibrar para a frente e para o lado",
+  "passos": [
+    "Puxar a manga para desequilibrar",
+    "Apoiar a sola do pé no tornozelo da frente dele",
+    "Girar o tronco puxando a manga",
+    "Projetar por cima do pé bloqueado"
+  ],
+  "pontos_atencao": [
+    "O pé bloqueia, não varre",
+    "Giro do tronco faz a queda",
+    "Puxar a manga até o fim"
+  ],
+  "erro_comum": "Só bloquear sem girar o tronco",
+  "principios": [
+    {
+      "id": "kuzushi",
+      "principal": true
+    },
+    {
+      "id": "timing",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Pisa por cima do pé",
+  "continuacao": "Q17",
+  "conexoes": [
+    "Q17",
+    "Q18"
+  ],
+  "videos": [
+    {
+      "youtube_id": "X3UBJnjFqk8",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-09-10.mjs"
+}

@@ -1,0 +1,55 @@
+{
+  "id": "PE01",
+  "nome": "Ashi garami (controle da perna)",
+  "bloco": 14,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Single-leg X – por baixo",
+  "posicao_chegada": "Ashi garami – atacando",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Prender a perna do adversário com as suas pernas para controlar e preparar a chave de pé",
+  "prerequisito": "Perna dele entre as suas e o pé abraçado",
+  "passos": [
+    "Colocar a perna de dentro entre as pernas dele, com o pé no quadril",
+    "Colocar a perna de fora por trás do joelho dele",
+    "Abraçar o pé dele na axila",
+    "Esticar a perna dele"
+  ],
+  "pontos_atencao": [
+    "Joelhos juntos prendem a coxa",
+    "Pé no quadril empurra",
+    "Controle do pé o tempo todo"
+  ],
+  "erro_comum": "Joelhos abertos: ele tira a perna",
+  "principios": [
+    {
+      "id": "pegadas",
+      "principal": true
+    },
+    {
+      "id": "quadril",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Puxa a perna para recolher",
+  "continuacao": "PE02",
+  "conexoes": [
+    "GM04",
+    "G11",
+    "PE12"
+  ],
+  "videos": [
+    {
+      "youtube_id": "3IfVDY7CUbU",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "pXbfXNdaOkU",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

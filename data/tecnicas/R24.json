@@ -1,0 +1,50 @@
+{
+  "id": "R24",
+  "nome": "Raspagem da guarda sentada",
+  "bloco": 4,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda aberta – por baixo",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "inverter",
+  "objetivo": "Levantar com a levantada técnica e derrubar",
+  "prerequisito": "Pegada na gola ou manga e pé firme",
+  "passos": [
+    "Sentado, pegar a gola ou a manga",
+    "Apoiar uma mão atrás e um pé firme",
+    "Fazer a levantada técnica sem soltar a pegada",
+    "Derrubar puxando a perna"
+  ],
+  "pontos_atencao": [
+    "Nunca soltar a pegada ao levantar",
+    "Levantar já em base",
+    "Derrubar antes que ele recupere"
+  ],
+  "erro_comum": "Levantar sem pegada e ficar na frente dele",
+  "principios": [
+    {
+      "id": "base",
+      "principal": true
+    },
+    {
+      "id": "timing",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Recua",
+  "continuacao": "R22",
+  "conexoes": [
+    "F04",
+    "R22"
+  ],
+  "videos": [
+    {
+      "youtube_id": "YpPFP0CI0u8",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+}

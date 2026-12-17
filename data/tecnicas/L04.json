@@ -1,0 +1,54 @@
+{
+  "id": "L04",
+  "nome": "Katagatame (triângulo de mão)",
+  "bloco": 7,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "100 kg – por cima",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Estrangular com o próprio braço do adversário",
+  "prerequisito": "Braço do adversário preso junto ao pescoço",
+  "passos": [
+    "Empurrar o braço dele para cruzar o pescoço",
+    "Cabeça colada ao braço preso",
+    "Sair para o lado oposto",
+    "Fechar as mãos e apertar com o quadril no chão"
+  ],
+  "pontos_atencao": [
+    "Braço dele colado no próprio pescoço",
+    "Sair para o lado oposto",
+    "Cabeça baixa e quadril no chão"
+  ],
+  "erro_comum": "Ficar do mesmo lado do braço",
+  "principios": [
+    {
+      "id": "angulo",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Puxa o braço de volta",
+  "continuacao": "L03",
+  "conexoes": [
+    "L03",
+    "M09"
+  ],
+  "videos": [
+    {
+      "youtube_id": "RJY0JrwTN4U",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "CVyMWIu_zBE",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+}

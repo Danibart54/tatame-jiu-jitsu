@@ -1,0 +1,50 @@
+{
+  "id": "S19",
+  "nome": "Defesa da kimura",
+  "bloco": 3,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda fechada – por cima",
+  "posicao_chegada": "Guarda fechada – por cima",
+  "objetivo_tipo": "proteger",
+  "objetivo": "Impedir a rotação do ombro na kimura",
+  "prerequisito": "Agarrar a própria faixa ou gola",
+  "passos": [
+    "Segurar a própria faixa",
+    "Levar o cotovelo para baixo",
+    "Postura e peso para frente",
+    "Recuperar o braço"
+  ],
+  "pontos_atencao": [
+    "Mão travada na faixa",
+    "Cotovelo baixo",
+    "Não deixar ele girar"
+  ],
+  "erro_comum": "Deixar o braço esticado para trás",
+  "principios": [
+    {
+      "id": "protecao",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Muda para a raspagem",
+  "continuacao": "R13",
+  "conexoes": [
+    "G04",
+    "R13"
+  ],
+  "videos": [
+    {
+      "youtube_id": "k26bhbE2ScQ",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+}

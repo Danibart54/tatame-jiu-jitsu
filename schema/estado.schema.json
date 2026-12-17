@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "estado.schema.json",
+  "$comment": "RASCUNHO do arquiteto-projeto (11), 2026-12-16. Ainda não é formato oficial: depende da aprovação da proposta proposals/arquitetura/2026-12-16-schemas-e-migracao-do-estado.md.",
+  "title": "Estado salvo do aluno (localStorage 'tatame.progresso.v1', Firestore usuarios/{uid}.estado, backup exportado)",
+  "description": "Versão 1 (VERSAO_ESTADO em public/js/estado.js). Campos extras são permitidos: versões futuras do app não podem ter seus campos apagados por esta. Toda mudança neste schema exige nova versão, migração em estado.js e teste com fixture da versão anterior.",
+  "type": "object",
+  "required": ["versao", "config", "progresso", "analises", "sequencia", "treinos", "planos", "conquistas", "mobilidade", "excluidos"],
+  "$defs": {
+    "progresso_tecnica": {
+      "type": "object",
+      "required": ["tentativas", "aprovacoes", "acertos", "perguntas", "revisao", "dominada"],
+      "properties": {
+        "tentativas": { "type": "integer", "minimum": 0 },
+        "aprovacoes": { "type": "integer", "minimum": 0 },
+        "acertos": { "type": "integer", "minimum": 0 },
+        "perguntas": { "type": "integer", "minimum": 0 },
+        "ultima": { "$ref": "comum.schema.json#/$defs/data" },
+        "revisao": { "oneOf": [
+          { "type": "null" },
+          { "type": "object", "required": ["etapa", "proxima"], "properties": { "etapa": { "enum": [1, 2, 3] }, "proxima": { "$ref": "comum.schema.json#/$defs/data" } } }
+        ] },
+        "dominada": { "type": "boolean" },
+        "dominadaEm": { "oneOf": [{ "type": "null" }, { "$ref": "comum.schema.json#/$defs/data" }] }
+      }
+    },
+    "analise": {
+      "type": "object",
+      "required": ["id", "data", "tecnicaId", "acertos", "total", "aprovada"],
+      "properties": {
+        "id": { "type": "string" },
+        "data": { "$ref": "comum.schema.json#/$defs/data" },
+        "ts": { "type": "integer" },
+        "tecnicaId": { "$ref": "comum.schema.json#/$defs/id_tecnica" },
+        "acertos": { "type": "integer", "minimum": 0 },
+        "total": { "type": "integer", "minimum": 1 },
+        "aprovada": { "type": "boolean" },
+        "modo": { "type": "string" },
+        "revisao": { "type": "boolean" }
+      }
+    }
+  },
+  "properties": {
+    "versao": { "type": "integer", "minimum": 1 },
+    "criadoEm": { "type": "string" },
+    "atualizadoEm": { "type": ["string", "null"] },
+    "config": {
+      "type": "object",
+      "properties": {
+        "metaTreinos": { "type": "integer", "minimum": 0 },
+        "metaEstudos": { "type": "integer", "minimum": 0 },
+        "metaMobilidade": { "type": "integer", "minimum": 0 },
+        "mobilidadeDesde": { "$ref": "comum.schema.json#/$defs/data" },
+        "tema": { "enum": ["auto", "claro", "escuro"] },
+        "foco": { "enum": ["todas", "gi", "nogi"] }
+      }
+    },
+    "mobilidade": {
+      "type": "object", "required": ["nivel", "sessoes"],
+      "properties": {
+        "nivel": { "type": "integer", "minimum": 1 },
+        "sessoes": { "type": "array", "items": { "type": "object", "required": ["id", "data", "nivel"], "properties": {
+          "id": { "type": "string" }, "data": { "$ref": "comum.schema.json#/$defs/data" }, "nivel": { "type": "integer" },
+          "dificuldade": { "enum": ["facil", "ok", "dificil"] }, "minutos": { "type": ["number", "null"] }, "feitos": { "type": "integer" }, "total": { "type": "integer" } } } }
+      }
+    },
+    "excluidos": { "type": "object", "additionalProperties": { "type": "string" }, "description": "id -> data ISO da exclusão (lápide para a sincronização)." },
+    "progresso": { "type": "object", "additionalProperties": { "$ref": "#/$defs/progresso_tecnica" }, "description": "Chave = id da técnica." },
+    "analises": { "type": "array", "items": { "$ref": "#/$defs/analise" } },
+    "sequencia": {
+      "type": "object", "required": ["nivel", "progresso", "completasNoNivel", "totalCompletas"],
+      "properties": { "nivel": { "enum": [0, 1, 2] }, "progresso": { "type": "integer", "minimum": 0 }, "completasNoNivel": { "type": "integer", "minimum": 0 }, "totalCompletas": { "type": "integer", "minimum": 0 } }
+    },
+    "treinos": { "type": "array", "items": { "$ref": "treino.schema.json" } },
+    "planos": {
+      "type": "object", "description": "Chave = data (AAAA-MM-DD).",
+      "additionalProperties": { "type": "object", "properties": {
+        "metaAnalises": { "type": "integer" }, "metaQuiz": { "type": "integer", "description": "nome antigo de metaAnalises" },
+        "metaCumprida": { "type": "boolean" }, "tecnicaId": { "$ref": "comum.schema.json#/$defs/id_tecnica" } } }
+    },
+    "pesos": { "type": "array", "items": { "type": "object", "required": ["data", "kg"], "properties": { "data": { "$ref": "comum.schema.json#/$defs/data" }, "kg": { "type": "number" } } } },
+    "conquistas": { "type": "object", "additionalProperties": { "$ref": "comum.schema.json#/$defs/data" } },
+    "videosCustom": { "type": "object", "additionalProperties": { "type": "string" }, "description": "id da técnica -> youtube_id escolhido pelo aluno." },
+    "trilhaAtual": { "oneOf": [{ "type": "null" }, { "type": "object", "required": ["id", "indice"], "properties": { "id": { "type": "string" }, "indice": { "type": "integer", "minimum": 0 } } }] }
+  }
+}

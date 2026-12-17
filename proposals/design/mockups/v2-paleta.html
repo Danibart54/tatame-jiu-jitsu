@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup v2 – Paleta viva e ponta da faixa</title>
+<link rel="stylesheet" href="v2.css">
+<style>
+  body { margin: 0; background: #FFE6CC; display: flex; gap: 0; }
+  .col { flex: 1; min-width: 0; }
+  .col .tela { min-height: 0; padding: 20px 20px 28px; }
+  .amostras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0 4px; }
+  .am { border-radius: 6px; padding: 8px; min-height: 76px; font-size: .8125rem; line-height: 1.25; display: flex; flex-direction: column; justify-content: space-between; }
+  .am b { font: 700 1.05rem/1 var(--fonte-titulo); }
+  .am code { font-size: .75rem; }
+  .grade-pontas { display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; align-items: center; margin-top: 12px; }
+  .grade-pontas .apoio { margin: 0; }
+  .grade-pontas > .ponta, .grade-pontas > .linha { justify-self: start; }
+  .grade-pontas > .ponta:not(.p):not(.g7) { min-width: 110px; }
+  h2 { margin-top: 20px !important; }
+</style>
+</head>
+<body>
+<div class="col" data-tema="claro"><div class="tela" id="modelo">
+  <h1 class="t-tela">Paleta viva · <span class="tema-nome">claro</span></h1>
+  <p class="apoio" style="margin:4px 0 0">Cor viva nas superfícies, nos botões e nos estados. O texto fica escuro ou branco conforme o par.</p>
+
+  <h2 class="t-secao">Superfícies e ações</h2>
+  <div class="amostras">
+    <div class="am" style="background:var(--primaria);color:var(--sobre-primaria)"><b>Laranja vivo</b><code>#F25A0C</code>ação principal</div>
+    <div class="am" style="background:var(--fita);color:var(--sobre-fita)"><b>Fita vermelha</b><code>#C41F18</code>ponta, estudo</div>
+    <div class="am" style="background:var(--sol);color:var(--sobre-sol)"><b>Amarelo-sol</b><code>#FFC83D</code>faixa de dias, aba ativa</div>
+    <div class="am" style="background:var(--coral);color:var(--sobre-sol)"><b>Coral</b><code>#FF5A4E</code>só superfície</div>
+    <div class="am" style="background:var(--superficie-2);color:var(--texto)"><b>Pêssego</b><code class="v-s2"></code>ficha do plano</div>
+    <div class="am" style="background:var(--coral-suave);color:var(--texto)"><b>Coral suave</b><code class="v-cs"></code>revisões</div>
+    <div class="am" style="background:var(--sol-suave);color:var(--texto)"><b>Sol suave</b><code class="v-ss"></code>explicação do quiz</div>
+    <div class="am" style="background:var(--fundo);color:var(--texto);box-shadow:inset 0 0 0 1.5px var(--borda-campo)"><b>Fundo</b><code class="v-f"></code>sem textura</div>
+  </div>
+
+  <h2 class="t-secao">A ponta da faixa, agora vermelha</h2>
+  <div class="grade-pontas">
+    <span class="ponta g7" style="width:150px" role="img" aria-label="exemplo"><i class="g c"></i><i class="g c"></i><i class="g c"></i><i class="g c"></i><i class="g c"></i><i class="g c"></i><i class="g h"></i></span>
+    <p class="apoio">Dias seguidos: grau branco = o dia contou; amarelo = hoje, ainda falta.</p>
+    <span class="ponta"><i class="g c"></i><i class="g c"></i><i class="g"></i><i class="g"></i><i class="g"></i></span>
+    <p class="apoio">Sequência de 5: 2 aprovadas, faltam 3 (o tamanho da ponta é o nível 3 → 5 → 7).</p>
+    <span class="ponta"><i class="g c"></i><i class="g x"></i><i class="g c"></i><i class="g h"></i><i class="g"></i></span>
+    <p class="apoio">Quiz: acertou, errou (x), acertou, pergunta atual, falta.</p>
+    <span class="ponta p vazia"><i class="g"></i><i class="g"></i><i class="g"></i></span>
+    <p class="apoio">Técnica não estudada: só o contorno.</p>
+    <span class="ponta p"><i class="g c"></i><i class="g c"></i><i class="g"></i></span>
+    <p class="apoio">Técnica aprovada, revisão 2 de 3.</p>
+    <span class="ponta p ouro"><i class="g"></i><i class="g"></i><i class="g"></i></span>
+    <p class="apoio">Dominada: a ponta vira ouro (amarelo-sol) com graus escuros.</p>
+    <span class="linha" style="gap:6px;flex-wrap:nowrap">
+      <span class="nivel"><span class="faixa" style="--cor:var(--faixa-branca)"><b></b><i></i></span></span>
+      <span class="nivel"><span class="faixa" style="--cor:var(--faixa-azul)"><b></b><i></i></span></span>
+      <span class="nivel"><span class="faixa" style="--cor:var(--faixa-roxa)"><b></b><i></i></span></span>
+      <span class="nivel"><span class="faixa" style="--cor:var(--faixa-marrom)"><b></b><i></i></span></span>
+    </span>
+    <p class="apoio">Nível da técnica (1 a 5): a faixa de verdade, com a ponta preta. Único lugar com azul e roxo.</p>
+  </div>
+
+  <h2 class="t-secao">Botões</h2>
+  <div style="display:grid;gap:10px;margin-top:12px">
+    <button class="botao primario largo">Registrar treino de hoje</button>
+    <button class="botao fita largo">Quiz pré-aula · 2 posições</button>
+    <div class="linha" style="flex-wrap:nowrap"><button class="botao secundario" style="flex:1">Revisar agora</button><button class="botao discreto" style="flex:1">Ajustar</button></div>
+  </div>
+</div></div>
+<script>
+  const vals = { claro: { 's2':'#FFE6CC','cs':'#FFE0DA','ss':'#FFF0C2','f':'#FFF4E6' }, escuro: { 's2':'#5E1A0D','cs':'#6E1A12','ss':'#6A2E0C','f':'#2E0B07' } };
+  const c = document.querySelector('.col').cloneNode(true); c.dataset.tema = 'escuro'; document.body.append(c);
+  document.querySelectorAll('.col').forEach(col => { const t = col.dataset.tema; col.querySelector('.tema-nome').textContent = t;
+    for (const k in vals[t]) col.querySelector('.v-' + k).textContent = vals[t][k]; });
+</script>
+</body>
+</html>

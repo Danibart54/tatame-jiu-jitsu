@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-16-lutas-S01",
+  "para": "analista-lutas",
+  "de": "conselho item 14",
+  "criado_em": "2026-12-16",
+  "tipo": "luta para técnica do exame sem luta",
+  "tecnica": {
+    "id": "S01",
+    "nome": "Barrigada (upa)",
+    "bloco": 3,
+    "obrigatoria": true,
+    "posicao_partida": "Montada – por baixo",
+    "posicao_chegada": "Guarda fechada – por cima"
+  },
+  "o_que_procurar": "Atleta por baixo da montada que prende braço e perna do mesmo lado, faz a ponte por cima do ombro e inverte, terminando por cima na guarda do adversário.",
+  "lado_a_analisar": "quem está por baixo da montada (quem inverte); anotar também o erro de base de quem estava montado",
+  "modalidade": "gi",
+  "modalidade_alternativa": "nogi",
+  "onde_procurar": "Faixa preta ou marrom de Mundial, Pan ou Brasileiro com relato lance a lance que cite a inversão da montada (reversão pontuada).",
+  "prioridade": 2,
+  "prioridade_nivel": "alta (obrigatória do exame)",
+  "criterio_de_aceite": [
+    "Luta com fatos confirmados (evento, ano, atletas, resultado) e URL",
+    "Momento com tecnica_id S01 e descrição do lado de quem inverte",
+    "Vídeo oficial ou de canal legítimo, só embed"
+  ],
+  "fonte_da_fila": "public/data/tecnicas.json (versao 331df1b836) cruzado com os tecnica_id dos momentos de inbox/lutas/ em 2026-12-16",
+  "status": "aberto"
+}

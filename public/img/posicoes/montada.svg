@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" width="240" height="150" role="img" aria-labelledby="pz-montada-t pz-montada-d" data-voce="cima" data-posicao="montada" data-camera="lado" data-titulo-cima="Montada: você por cima" data-titulo-baixo="Montada: você por baixo">
+  <title id="pz-montada-t">Montada: você por cima</title>
+  <desc id="pz-montada-d">Vista de lado. Quem está por baixo deita de costas, joelhos dobrados e pés no chão. Quem está por cima senta na barriga dele, tronco ereto, com os joelhos no chão dos dois lados do quadril e da cintura de quem está por baixo (o joelho de trás fica escondido atrás do corpo) e os pés junto ao quadril dele. Quem está por baixo empurra o quadril de quem está por cima. Você em vermelho; o parceiro na cor do texto.</desc>
+  <!-- Desenho próprio do app (piloto de 16/12/2026). Cores pelas variáveis CSS
+       pz-cor-cima e pz-cor-baixo (quem está por cima e por baixo) pz-recorte (cor do fundo atrás do desenho) e pz-contorno-cima/baixo (fio da figura vermelha no escuro).
+       data-voce="cima" ou "baixo" troca qual figura é você (fita vermelha). -->
+  <style>
+    [data-voce="cima"]{--pz-cor-cima:var(--fita,#CC1A26);--pz-cor-baixo:currentColor;--pz-contorno-cima:var(--fita-contorno,transparent);--pz-contorno-baixo:transparent}
+    [data-voce="baixo"]{--pz-cor-cima:currentColor;--pz-cor-baixo:var(--fita,#CC1A26);--pz-contorno-cima:transparent;--pz-contorno-baixo:var(--fita-contorno,transparent)}
+  </style>
+  <g id="desenho" stroke-linecap="round" stroke-linejoin="round">
+    <path class="pz-tatame" d="M8 140H232" stroke-width="3" style="stroke:currentColor;opacity:.3"/>
+    <g class="pz-cima pz-recorte" style="stroke:var(--pz-recorte,var(--fundo,#FFFDF5));fill:var(--pz-recorte,var(--fundo,#FFFDF5))"><path fill="none" stroke-width="18" d="M110 104L100 126L146 128"/></g>
+    <g class="pz-cima pz-contorno" style="stroke:var(--pz-contorno-cima,transparent);fill:var(--pz-contorno-cima,transparent)"><path fill="none" stroke-width="15" d="M110 104L100 126L146 128"/></g>
+    <g class="pz-cima" style="color:var(--pz-cor-cima,currentColor);stroke:currentColor;fill:currentColor"><path fill="none" stroke-width="11" d="M110 104L100 126L146 128"/></g>
+    <g class="pz-baixo pz-recorte" style="stroke:var(--pz-recorte,var(--fundo,#FFFDF5));fill:var(--pz-recorte,var(--fundo,#FFFDF5))"><path fill="none" stroke-width="29" d="M46 129L124 129"/><path fill="none" stroke-width="18" d="M124 129L164 98L200 134"/><circle cx="27" cy="127" r="15.5" stroke="none"/></g>
+    <g class="pz-baixo pz-contorno" style="stroke:var(--pz-contorno-baixo,transparent);fill:var(--pz-contorno-baixo,transparent)"><path fill="none" stroke-width="26" d="M46 129L124 129"/><path fill="none" stroke-width="15" d="M124 129L164 98L200 134"/><circle cx="27" cy="127" r="14" stroke="none"/></g>
+    <g class="pz-baixo" style="color:var(--pz-cor-baixo,#CC1A26);stroke:currentColor;fill:currentColor"><path fill="none" stroke-width="22" d="M46 129L124 129"/><path fill="none" stroke-width="11" d="M124 129L164 98L200 134"/><circle cx="27" cy="127" r="12" stroke="none"/></g>
+    <g class="pz-cima pz-recorte" style="stroke:var(--pz-recorte,var(--fundo,#FFFDF5));fill:var(--pz-recorte,var(--fundo,#FFFDF5))"><path fill="none" stroke-width="29" d="M108 104L102 50"/><path fill="none" stroke-width="18" d="M108 106L92 133L140 134"/><circle cx="99" cy="30" r="15.5" stroke="none"/></g>
+    <g class="pz-cima pz-contorno" style="stroke:var(--pz-contorno-cima,transparent);fill:var(--pz-contorno-cima,transparent)"><path fill="none" stroke-width="26" d="M108 104L102 50"/><path fill="none" stroke-width="15" d="M108 106L92 133L140 134"/><circle cx="99" cy="30" r="14" stroke="none"/></g>
+    <g class="pz-cima" style="color:var(--pz-cor-cima,currentColor);stroke:currentColor;fill:currentColor"><path fill="none" stroke-width="22" d="M108 104L102 50"/><path fill="none" stroke-width="11" d="M108 106L92 133L140 134"/><circle cx="99" cy="30" r="12" stroke="none"/></g>
+    <g class="pz-baixo pz-recorte" style="stroke:var(--pz-recorte,var(--fundo,#FFFDF5));fill:var(--pz-recorte,var(--fundo,#FFFDF5))"><path fill="none" stroke-width="18" d="M58 123L82 108L98 122"/></g>
+    <g class="pz-baixo pz-contorno" style="stroke:var(--pz-contorno-baixo,transparent);fill:var(--pz-contorno-baixo,transparent)"><path fill="none" stroke-width="15" d="M58 123L82 108L98 122"/></g>
+    <g class="pz-baixo" style="color:var(--pz-cor-baixo,#CC1A26);stroke:currentColor;fill:currentColor"><path fill="none" stroke-width="11" d="M58 123L82 108L98 122"/></g>
+    <g class="pz-cima pz-recorte" style="stroke:var(--pz-recorte,var(--fundo,#FFFDF5));fill:var(--pz-recorte,var(--fundo,#FFFDF5))"><path fill="none" stroke-width="18" d="M100 56L76 76L60 112"/></g>
+    <g class="pz-cima pz-contorno" style="stroke:var(--pz-contorno-cima,transparent);fill:var(--pz-contorno-cima,transparent)"><path fill="none" stroke-width="15" d="M100 56L76 76L60 112"/></g>
+    <g class="pz-cima" style="color:var(--pz-cor-cima,currentColor);stroke:currentColor;fill:currentColor"><path fill="none" stroke-width="11" d="M100 56L76 76L60 112"/></g>
+  </g>
+</svg>

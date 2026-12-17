@@ -1,0 +1,56 @@
+{
+  "id": "PE02",
+  "nome": "Chave de pé reta do ashi garami",
+  "bloco": 14,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Ashi garami – atacando",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Hiperestender o tornozelo a partir do ashi garami",
+  "prerequisito": "Ashi garami firme e tornozelo preso na axila",
+  "passos": [
+    "Prender o pé dele na axila",
+    "Encaixar o antebraço no tendão",
+    "Fechar a pegada e arquear as costas",
+    "Empurrar o quadril dele com o pé"
+  ],
+  "pontos_atencao": [
+    "Antebraço no tendão, não no calcanhar",
+    "Joelhos fechados",
+    "Arquear devagar"
+  ],
+  "erro_comum": "Pegar alto, no calcanhar, sem alavanca",
+  "principios": [
+    {
+      "id": "alavanca",
+      "principal": true
+    },
+    {
+      "id": "posicao",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Senta e ataca a sua perna",
+  "continuacao": "PE09",
+  "conexoes": [
+    "PE01",
+    "G11",
+    "PE10"
+  ],
+  "videos": [
+    {
+      "youtube_id": "w_1G-8ojCmQ",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "jTXm7CH8VR0",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "seguranca": "O tornozelo lesiona rápido: aplique a pressão devagar e solte no primeiro tapinha. Confira o regulamento do seu evento; o professor decide.",
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

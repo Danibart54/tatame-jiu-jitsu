@@ -1,0 +1,56 @@
+{
+  "id": "FA06",
+  "nome": "Gogoplata",
+  "bloco": 16,
+  "nivel": 5,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda fechada – por baixo",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Estrangular com a canela atravessando a garganta do adversário",
+  "prerequisito": "Guarda alta, com a perna perto do pescoço dele",
+  "passos": [
+    "Da guarda alta, puxar a cabeça dele para baixo",
+    "Passar a canela por baixo do queixo, atravessando a garganta",
+    "Segurar a cabeça dele por trás com as duas mãos",
+    "Puxar a cabeça contra a canela devagar"
+  ],
+  "pontos_atencao": [
+    "Canela na garganta, não no queixo",
+    "Quadril alto",
+    "Puxar devagar"
+  ],
+  "erro_comum": "Canela no queixo, sem pressão no pescoço",
+  "principios": [
+    {
+      "id": "posicao",
+      "principal": true
+    },
+    {
+      "id": "alavanca",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Levanta a postura",
+  "continuacao": "G05",
+  "conexoes": [
+    "G05",
+    "G06",
+    "FA11"
+  ],
+  "videos": [
+    {
+      "youtube_id": "BOSwV2taN1E",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "uTKDmjU88Jc",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "seguranca": "Além de estrangular, esta técnica força a coluna cervical: aplique devagar, solte no primeiro tapinha e confira o regulamento, porque alguns eventos restringem a técnica para faixas coloridas. O professor decide.",
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

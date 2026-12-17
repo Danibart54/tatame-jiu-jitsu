@@ -1,0 +1,55 @@
+{
+  "id": "FA10",
+  "nome": "Tarikoplata",
+  "bloco": 16,
+  "nivel": 5,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "4 apoios – por cima",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Torcer o ombro prendendo o braço do adversário nas costas com a perna",
+  "prerequisito": "Pegada de kimura nos 4 apoios",
+  "passos": [
+    "Da kimura, levar o braço dele para as costas",
+    "Passar a perna por cima do braço e prender o cotovelo",
+    "Deitar ao lado dele",
+    "Girar o braço para cima devagar"
+  ],
+  "pontos_atencao": [
+    "Pegada de kimura firme",
+    "Cotovelo preso pela perna",
+    "Rotação lenta"
+  ],
+  "erro_comum": "Soltar a kimura antes de prender o cotovelo",
+  "principios": [
+    {
+      "id": "alavanca",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Rola para aliviar o ombro",
+  "continuacao": "CA04",
+  "conexoes": [
+    "CA04",
+    "CA05",
+    "G04"
+  ],
+  "videos": [
+    {
+      "youtube_id": "3jeat9KYSHc",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "ZrxFyuwgFfg",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

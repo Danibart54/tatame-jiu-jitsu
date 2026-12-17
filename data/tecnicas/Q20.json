@@ -1,0 +1,50 @@
+{
+  "id": "Q20",
+  "nome": "Hane-goshi",
+  "bloco": 10,
+  "nivel": 3,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Em pé",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "derrubar",
+  "objetivo": "Projetar levantando o adversário com a perna em mola",
+  "prerequisito": "Desequilíbrio para cima e para a frente",
+  "passos": [
+    "Desequilibrar para cima e para a frente",
+    "Entrar com o quadril",
+    "Perna dobrada levanta a coxa dele como uma mola",
+    "Girar e projetar"
+  ],
+  "pontos_atencao": [
+    "Perna de apoio firme",
+    "Perna em mola, dobrada",
+    "Girar o tronco junto"
+  ],
+  "erro_comum": "Perder a base na perna de apoio",
+  "principios": [
+    {
+      "id": "kuzushi",
+      "principal": true
+    },
+    {
+      "id": "base",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Trava o quadril",
+  "continuacao": "Q04",
+  "conexoes": [
+    "Q04",
+    "Q03"
+  ],
+  "videos": [
+    {
+      "youtube_id": "EOcaXTRI3bU",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-09-10.mjs"
+}

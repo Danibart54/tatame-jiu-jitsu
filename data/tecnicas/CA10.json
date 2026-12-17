@@ -1,0 +1,54 @@
+{
+  "id": "CA10",
+  "nome": "Saída do crucifixo",
+  "bloco": 15,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Crucifixo – por baixo",
+  "posicao_chegada": "4 apoios – por baixo",
+  "objetivo_tipo": "sair",
+  "objetivo": "Liberar o braço preso e virar antes de o adversário estrangular",
+  "prerequisito": "Pescoço protegido pela mão livre",
+  "passos": [
+    "Proteger o pescoço com a mão livre",
+    "Puxar o braço preso para dentro antes de ele fechar as pernas",
+    "Virar o corpo na direção dele",
+    "Voltar aos 4 apoios ou à guarda"
+  ],
+  "pontos_atencao": [
+    "Pescoço protegido o tempo todo",
+    "Puxar o braço logo no início",
+    "Virar para o lado dele, não para longe"
+  ],
+  "erro_comum": "Esperar os dois braços ficarem presos para reagir",
+  "principios": [
+    {
+      "id": "protecao",
+      "principal": true
+    },
+    {
+      "id": "timing",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Aperta o estrangulamento pela gola",
+  "continuacao": "S09",
+  "conexoes": [
+    "CA01",
+    "CA02"
+  ],
+  "videos": [
+    {
+      "youtube_id": "gUy0ycrx7mM",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "e0MW3VPYq4Y",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

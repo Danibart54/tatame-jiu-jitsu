@@ -1,0 +1,55 @@
+{
+  "id": "G05",
+  "nome": "Triângulo",
+  "bloco": 5,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda fechada – por baixo",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Estrangular com as pernas prendendo braço e pescoço",
+  "prerequisito": "Um braço dentro e um fora",
+  "passos": [
+    "Um braço dentro, outro fora",
+    "Ajustar o ângulo",
+    "Fechar as pernas atrás do joelho",
+    "Puxar a cabeça e subir o quadril"
+  ],
+  "pontos_atencao": [
+    "Ângulo antes de fechar",
+    "Travar atrás do joelho",
+    "Puxar a cabeça"
+  ],
+  "erro_comum": "Fechar sem ângulo",
+  "principios": [
+    {
+      "id": "angulo",
+      "principal": true
+    },
+    {
+      "id": "alavanca",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Levanta a postura",
+  "continuacao": "G06",
+  "conexoes": [
+    "G06",
+    "G21",
+    "S17"
+  ],
+  "videos": [
+    {
+      "youtube_id": "NSqMHNQkzEc",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "KISGv_r_OzI",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+}

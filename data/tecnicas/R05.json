@@ -1,0 +1,49 @@
+{
+  "id": "R05",
+  "nome": "Raspagem balão",
+  "bloco": 4,
+  "nivel": 1,
+  "modalidade": "gi",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda aberta – por baixo",
+  "posicao_chegada": "Montada – por cima",
+  "objetivo_tipo": "inverter",
+  "objetivo": "Jogar o adversário por cima com os dois pés no quadril",
+  "prerequisito": "Pegadas nas mangas e adversário em pé",
+  "passos": [
+    "Pegar as duas mangas ou golas",
+    "Pés no quadril dele",
+    "Puxar o adversário para cima de você",
+    "Levantar com as pernas e rolar por cima"
+  ],
+  "pontos_atencao": [
+    "Puxar antes de levantar",
+    "Pés firmes no quadril",
+    "Rolar junto"
+  ],
+  "erro_comum": "Tentar jogar sem trazer o peso dele para cima",
+  "principios": [
+    {
+      "id": "kuzushi",
+      "principal": true
+    },
+    {
+      "id": "alavanca",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Abaixa a base",
+  "continuacao": "R06",
+  "conexoes": [
+    "R06",
+    "G13"
+  ],
+  "videos": [
+    {
+      "youtube_id": "uQQcBTXj-88",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+}

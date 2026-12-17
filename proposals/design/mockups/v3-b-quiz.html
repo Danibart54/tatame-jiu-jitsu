@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup v3-B – Quiz (B · coral-framboesa + dourado)</title>
+<link rel="stylesheet" href="v2.css">
+<link rel="stylesheet" href="v3.css">
+<link rel="stylesheet" href="v3-b.css">
+<!-- Tema pelo endereço: v3-b-quiz.html#claro ou v3-b-quiz.html#escuro.
+     Pergunta real S01-Q4 (data/quiz/S01.json), sem alteração de conteúdo. A explicação aparece como o app mostra (analise.js tira o "Certo:" do começo). -->
+<script>document.documentElement.dataset.tema = location.hash.includes('escuro') ? 'escuro' : 'claro';</script>
+<style>:root { background: var(--fundo); } .tela { padding-bottom: 32px; }</style>
+</head>
+<body class="tema">
+<main class="tela">
+  <header class="cab-analise">
+    <a class="voltar" href="#" aria-label="Sair da análise"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+    <span class="apoio" style="font-weight:700">Análise · quiz</span>
+  </header>
+
+  <section class="placa-tecnica">
+    <h1>Barrigada (upa)</h1>
+    <div class="meta">
+      <span class="nivel"><span class="faixa" aria-hidden="true" style="--cor:var(--faixa-branca)"><b></b><i></i></span>Nível 1</span>
+      <span class="tag-obrig">Obrigatória do exame</span>
+    </div>
+    <div class="meta" style="margin-top:4px">Montada – por baixo → Guarda fechada – por cima</div>
+  </section>
+
+  <div class="progresso-quiz">
+    <span class="ponta" role="img" aria-label="Pergunta 3 de 5. Acertou 2, errou 1."><i class="g c"></i><i class="g x"></i><i class="g c nova"></i><i class="g"></i><i class="g"></i></span>
+    <span class="num" style="font-size:1.5rem">3<span class="de"> de 5</span></span>
+    <span class="espaco"></span>
+    <span class="apoio">aprova com 4</span>
+  </div>
+
+  <p class="pergunta" id="enunciado">Você faz uma ponte forte, mas sem prender o braço dele. O que acontece?</p>
+  <div role="group" aria-labelledby="enunciado">
+    <button class="alt apagada" disabled><span class="letra">A</span><span>Ele vira do mesmo jeito, só que mais devagar</span></button>
+    <button class="alt apagada" disabled><span class="letra">B</span><span>Ele cai para trás e você fica de pé</span></button>
+    <button class="alt apagada" disabled><span class="letra">C</span><span>Ele perde a montada e cai na sua guarda</span></button>
+    <button class="alt certa" disabled><span class="letra"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;stroke-width:3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Ele apoia a mão no chão e mantém a montada <span class="visual-oculto">(resposta certa, a sua)</span></span></button>
+  </div>
+
+  <div class="explicacao" role="status">
+    <div class="tit"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Certo</div>
+    Esse é o erro mais comum da barrigada.
+  </div>
+  <button class="botao primario largo alto" style="margin-top:14px">Próxima pergunta</button>
+</main>
+</body>
+</html>

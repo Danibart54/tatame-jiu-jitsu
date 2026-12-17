@@ -1,0 +1,49 @@
+{
+  "id": "G13",
+  "nome": "Armlock da guarda aberta (gola e manga)",
+  "bloco": 5,
+  "nivel": 2,
+  "modalidade": "gi",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda aberta – por baixo",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Finalizar o braço a partir da guarda gola e manga",
+  "prerequisito": "Pé no bíceps e controle da manga",
+  "passos": [
+    "Pé no bíceps",
+    "Controlar a manga",
+    "Girar o quadril",
+    "Passar a perna pela frente do rosto"
+  ],
+  "pontos_atencao": [
+    "Pé no bíceps",
+    "Manga controlada",
+    "Girar rápido"
+  ],
+  "erro_comum": "Perder a manga",
+  "principios": [
+    {
+      "id": "angulo",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Puxa o braço",
+  "continuacao": "G14",
+  "conexoes": [
+    "G14",
+    "R19"
+  ],
+  "videos": [
+    {
+      "youtube_id": "ZyhWzt4Yvls",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+}

@@ -1,0 +1,46 @@
+{
+  "data": "2026-12-16",
+  "agente": "curador-posicoes",
+  "status": "pendente",
+  "pedido_origem": "2026-12-16-lacunas-posicoes",
+  "tipo": "ajuste",
+  "nome": "Estima lock: quem aplica é quem está por cima, passando a guarda",
+  "bloco": 14,
+  "nivel": 5,
+  "modalidade": "ambos",
+  "tecnica_relacionada": "PE09",
+  "permitida_por_faixa": "Sem mudança: mantém a `seguranca` atual do PE09. O professor confirma a regra da faixa.",
+  "por_que_importa": "O pedido via o PE09 como finalização sofrida por quem está por cima na single-leg X. As fontes mostram o contrário: o Estima lock é aplicado por quem está por cima, passando a guarda, quando o pé de fora de quem está por baixo encosta no quadril dele. O próprio PE09 já descreve isso no prerequisito (\"com o pé dele encostado no seu quadril\"), mas a `posicao_partida` diz \"Single-leg X – por baixo\". Com a partida errada, o mapa põe a defesa do lado errado.",
+  "evidencias": [
+    "https://bjjfanatics.com/blogs/news/what-is-the-estima-lock",
+    "https://digitsu.com/v/guard-passing-single-leg-x-estima-tama-lock-johnny-tama",
+    "https://evolve-mma.com/blog/everything-you-need-to-know-about-the-estima-lock-in-bjj/"
+  ],
+  "posicao_partida": "Single-leg X – por cima",
+  "posicao_partida_id": "single-leg-x-por-cima",
+  "posicao_partida_texto_novo": true,
+  "posicao_partida_alternativa": "Guarda aberta – por cima",
+  "posicao_chegada": "Finalização",
+  "posicao_chegada_id": "finalizacao",
+  "nota_posicoes": "\"Single-leg X – por cima\" é o nome do catálogo, mas ainda não está em `textos`. Se o organizador preferir não criar o texto agora, a alternativa com texto que já existe é \"Guarda aberta – por cima\": na matéria da BJJ Fanatics, Victor Estima aplica a chave passando contra a Reverse De La Riva.",
+  "principios": [
+    { "id": "timing", "principal": true },
+    { "id": "alavanca", "principal": false }
+  ],
+  "conexoes_sugeridas": ["GM04", "PE02", "G11", "RA08"],
+  "ligacoes_sugeridas": [
+    { "id": "PE09", "tipo": "defesa", "sentido": "declarar em PE09 apontando para a nova \"Defesa do Estima lock\" (2026-12-16-defesa-estima-lock.json)" }
+  ],
+  "o_que_muda": [
+    "Antes: posicao_partida \"Single-leg X – por baixo\". Depois: \"Single-leg X – por cima\" (ou \"Guarda aberta – por cima\").",
+    "Antes: \"Prender o pé dele contra o seu quadril com a sua perna\". Depois: \"Prender o pé dele contra a sua barriga com o braço de fora, em meia pegada de mata-leão\".",
+    "Antes: a torção vem da ponta do pé para dentro. Depois: fechar a pegada, girar o quadril para dentro e levantar o calcanhar dele, comprimindo o pé e o tornozelo.",
+    "Novo ponto de atenção: a chave entra no instante em que o pé dele encosta no seu quadril; é rápida e de surpresa."
+  ],
+  "videos": [],
+  "pendencias": [
+    "Nenhum vídeo novo: os dois vídeos do PE09 (legado) continuam. Não conferi se eles mostram a chave por cima.",
+    "Se o ajuste entrar, o PE09 sai da lista de finalizações sofridas por `single-leg-x-por-cima` e passa a ser um ataque dessa posição. A defesa vai para quem está por baixo (ver 2026-12-16-defesa-estima-lock.json).",
+    "Os textos novos de passos são sugestão; o professor revisa antes do quiz."
+  ]
+}

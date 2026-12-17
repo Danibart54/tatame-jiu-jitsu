@@ -1,0 +1,230 @@
+{
+  "id_tecnica": "NE12",
+  "nome": "Queda com body lock pela frente",
+  "agente": "professor-quiz",
+  "data": "2026-12-16",
+  "status": "rascunho",
+  "origem": "inbox/posicoes/2026-12-16-queda-body-lock-pela-frente.json",
+  "fontes": [
+    "https://www.flograppling.com/articles/12792696-bear-traps-mir-locks-more-technical-trends-from-2024-adcc-worlds",
+    "https://thegrapplingconjecture.blogspot.com/2026/01/the-year-in-nogi-grappling-2025-pt2.html",
+    "https://www.youtube.com/watch?v=4jeDyQulyh0",
+    "https://www.youtube.com/watch?v=o3BuNFvrytw"
+  ],
+  "tecnica": {
+    "id": "NE12",
+    "nome": "Queda com body lock pela frente",
+    "bloco": 17,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "Meia guarda – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Travar as mãos atrás das costas dele, colar o quadril e cair peito com peito por cima",
+    "prerequisito": "Mãos travadas atrás das costas dele, baixas, e quadril colado",
+    "passos": [
+      "Do over-under ou dos dois underhooks, travar as mãos atrás das costas dele",
+      "Colar o quadril no dele e puxar a lombar dele para você",
+      "Dar um passo para o lado e prender a perna dele com a sua",
+      "Girar e cair junto, peito com peito, sem soltar o abraço",
+      "Chegar por cima na meia guarda e dominar antes de passar"
+    ],
+    "pontos_atencao": [
+      "Mãos travadas baixas, na lombar dele",
+      "Quadril colado no dele",
+      "Cabeça colada no peito ou no lado dele",
+      "Cair junto, sem levantar e bater no chão"
+    ],
+    "erro_comum": "Travar as mãos alto com o quadril longe, dando espaço para os frames dele",
+    "principios": [
+      { "id": "quadril", "principal": true },
+      { "id": "kuzushi", "principal": false },
+      { "id": "pegadas", "principal": false }
+    ],
+    "reacao_parceiro": "Gira de costas para escapar do abraço",
+    "continuacao": "NE07",
+    "conexoes": ["F07", "F10", "NE02", "NE07", "P08", "PA02", "Q06", "Q09", "Q14"],
+    "videos": [
+      { "youtube_id": "4jeDyQulyh0", "idioma": "en" },
+      { "youtube_id": "o3BuNFvrytw", "idioma": "en" }
+    ],
+    "seguranca": "Caia junto e com controle. Nunca levante o parceiro e bata com ele no chão (slam/bate-estaca): é proibido e perigoso. O parceiro precisa dominar a queda (ukemi). Prefira travar mão com mão a entrelaçar os dedos."
+  },
+  "ficha": {
+    "objetivo": "Derrubar travando o tronco dele e cair peito com peito, já por cima.",
+    "prerequisito": "Mãos travadas atrás das costas dele, baixas, e quadril colado.",
+    "passos": [
+      "Do over-under ou dos dois underhooks, travar as mãos atrás das costas dele",
+      "Colar o quadril e puxar a lombar dele para você",
+      "Passo para o lado e prender a perna dele com a sua",
+      "Girar e cair junto, peito com peito",
+      "Dominar a meia guarda antes de passar"
+    ],
+    "pontos_atencao": [
+      "Mãos baixas, na lombar dele",
+      "Quadril colado",
+      "Cabeça colada no peito ou no lado dele",
+      "Cair junto, sem slam"
+    ],
+    "erro_comum": "Travar as mãos alto com o quadril longe: ele põe os frames e escapa.",
+    "principio_principal": "quadril",
+    "principios_secundarios": ["kuzushi", "pegadas"],
+    "continuacao": { "id": "NE07", "nome": "Body lock por trás e volta ao chão (mat return)", "quando": "Se ele gira de costas para escapar, mantenha as mãos travadas e vá para trás." },
+    "seguranca": "Cair junto e com controle; slam é proibido. Parceiro precisa saber cair. Travar mão com mão, não entrelaçar os dedos."
+  },
+  "perguntas": [
+    {
+      "id": "NE12-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Por que o body lock pela frente é uma boa queda para quem gosta de jogar por cima?",
+      "alternativas": [
+        "Porque você cai peito com peito e já consegue prender ele no chão",
+        "Porque termina direto nas costas, sem passar por nada",
+        "Porque derruba sem precisar ficar perto dele",
+        "Porque obriga ele a puxar a guarda fechada"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: caindo colado, sobra pouco espaço para ele levantar ou repor a guarda.",
+        "As costas só aparecem se ele virar; aí é o body lock por trás (NE07).",
+        "É o contrário: o body lock depende de estar colado nele.",
+        "Ninguém é obrigado a puxar guarda; a queda termina com você por cima."
+      ]
+    },
+    {
+      "id": "NE12-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Antes de tentar a queda, o que precisa estar pronto?",
+      "alternativas": [
+        "Uma mão na nuca e a outra no punho dele",
+        "As duas mãos em uma perna dele",
+        "Mãos travadas atrás das costas dele, baixas, e o quadril colado",
+        "Pegada na gola e na manga com os braços esticados"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Nuca e punho preparam o snap down ou o knee tap, não o body lock.",
+        "Mãos numa perna são o single leg (Q07).",
+        "Certo: sem as mãos travadas e o quadril junto, não existe body lock.",
+        "Braço esticado mantém distância, o contrário do que essa queda pede."
+      ]
+    },
+    {
+      "id": "NE12-Q3",
+      "tipo": "principio",
+      "enunciado": "Qual princípio explica \"quadril colado no dele antes de derrubar\"?",
+      "alternativas": [
+        "Ângulo",
+        "Controle de quadril",
+        "Espaço e moldura (frames)",
+        "Proteção (pescoço e braços)"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Sair em ângulo ajuda no passo, mas a queda nasce do quadril colado.",
+        "Certo: quem controla o quadril controla a queda; é o princípio principal.",
+        "Frames criam espaço; aqui você quer tirar o espaço.",
+        "Proteção é para quem se defende; aqui você ataca."
+      ]
+    },
+    {
+      "id": "NE12-Q4",
+      "tipo": "erro",
+      "enunciado": "O que acontece se você travar as mãos alto, nas costelas, com o quadril longe?",
+      "alternativas": [
+        "Ele cai mais rápido, porque o abraço fica mais forte",
+        "Nada muda, o abraço é o que importa",
+        "Você ganha as costas dele na hora",
+        "Ele afasta o quadril, põe os braços no seu peito e escapa"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Abraço alto não tira a base; ele continua em pé.",
+        "Muda tudo: sem quadril colado, o abraço não derruba.",
+        "As costas só aparecem se ele virar; com o quadril longe, ele só se afasta.",
+        "Certo: esse é o erro comum; quadril longe dá espaço para os frames dele."
+      ]
+    },
+    {
+      "id": "NE12-Q5",
+      "tipo": "continuacao",
+      "enunciado": "Você travou o body lock pela frente e ele gira de costas para escapar. O que vem depois?",
+      "alternativas": [
+        "Soltar e recomeçar a luta de pegadas",
+        "Manter as mãos travadas, ir para trás e fazer o body lock por trás",
+        "Sentar e puxar a guarda",
+        "Trocar para o knee tap"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Soltar desperdiça o melhor presente que ele pode dar: as costas.",
+        "Certo: se ele vira, você segue o quadril dele e entra no NE07.",
+        "Puxar a guarda troca uma posição de ataque por uma por baixo.",
+        "O knee tap precisa dele de frente, com o peso numa perna."
+      ],
+      "tecnica_relacionada": "NE07"
+    },
+    {
+      "id": "NE12-Q6",
+      "tipo": "situacao",
+      "enunciado": "Vocês caem e você aterrissa por cima, na meia guarda dele, ainda abraçado. O que faz primeiro?",
+      "alternativas": [
+        "Solta o abraço e levanta para passar em pé",
+        "Parte direto para uma finalização de braço",
+        "Mantém o peito colado e domina a meia guarda antes de passar",
+        "Volta a ficar em pé para tentar outra queda"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Soltar e levantar dá o espaço que ele precisa para repor a guarda.",
+        "Atacar sem estabilizar fura a regra: posição antes da finalização.",
+        "Certo: domínio da meia guarda (P08) e depois a passagem body lock (PA02).",
+        "Você já está por cima; voltar em pé joga a queda fora."
+      ],
+      "tecnica_relacionada": "P08"
+    },
+    {
+      "id": "NE12-Q7",
+      "tipo": "comparacao",
+      "enunciado": "Qual é a diferença entre o body lock pela frente e a baiana (Q06)?",
+      "alternativas": [
+        "A baiana agarra as pernas; o body lock prende o tronco e cai peito com peito",
+        "Os dois agarram as duas pernas",
+        "O body lock exige kimono e a baiana não",
+        "A baiana termina nas costas; o body lock, na guarda"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: pegadas diferentes; peito com peito, ele tem menos chance de levantar.",
+        "Só a baiana vai nas pernas.",
+        "O body lock não usa a roupa; funciona com e sem kimono.",
+        "A baiana termina por cima, no 100 kg, não nas costas."
+      ],
+      "tecnica_relacionada": "Q06"
+    },
+    {
+      "id": "NE12-Q8",
+      "tipo": "situacao",
+      "enunciado": "No fim da queda, você tirou o parceiro do chão. Como termina a queda?",
+      "alternativas": [
+        "Solta ele lá de cima, para cair mais forte",
+        "Projeta ele de cabeça para garantir os pontos",
+        "Desce junto com ele, de lado, sem soltar o abraço",
+        "Larga o abraço e deixa ele cair sozinho"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Soltar de cima é perigoso; levantar e bater no chão (slam) é proibido.",
+        "Projetar de cabeça é proibido e pode lesionar o pescoço.",
+        "Certo: cair junto e com controle protege o parceiro e já deixa você por cima.",
+        "Sem o abraço, você perde o controle e ele cai sem proteção."
+      ],
+      "revisao_professor": true
+    }
+  ],
+  "ancora_memoria": "Mãos baixas, quadril colado, cai junto.",
+  "dica_drill": "1 minuto em dupla: do over-under, trave as mãos atrás das costas dele, cole o quadril e puxe a lombar dele para você, sem derrubar. Solte e repita, trocando o lado do underhook. Nas 2 últimas, complete a queda devagar e caia junto.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: não há como confirmar timestamps de 4jeDyQulyh0 ('Front Body Lock Take down from the Over Under Position', Joslin's MMA) e o3BuNFvrytw ('Gracie Jiu Jitsu: Bodylock Takedown - Steve Maxwell'), oEmbed conferido em 2026-12-16. A vantagem 'peito com peito, menos scramble' vem do artigo da FloGrappling. O passo 3 (prender a perna) está genérico de propósito: os vídeos podem mostrar trip por fora ou por dentro (ko-uchi, Q09); o professor confirma."
+}

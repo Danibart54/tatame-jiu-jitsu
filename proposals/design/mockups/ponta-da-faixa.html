@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup – Ponta da faixa (proposta 16/12/2026)</title>
+<link rel="stylesheet" href="mockup.css">
+</head>
+<body class="mock">
+<div class="legenda-mock">
+  <h1>Ponta da faixa</h1>
+  <p>Mockup estático da proposta <code>2026-12-16-ponta-da-faixa.md</code>. A mesma tela em 360 px, no tema claro e no escuro.</p>
+  <p>Os números são de exemplo. As regras (3 → 5 → 7, revisões em 1/3/7 dias, sequência de dias) não mudam.</p>
+</div>
+
+<div class="tela" data-tema="claro" id="modelo">
+  <header class="topo">
+    <span class="marca"><span class="faixa-mini" aria-hidden="true"><b></b><span class="ponta p"><i class="f c"></i><i class="f c"></i></span></span>Tatame</span>
+    <a class="contador" href="#" aria-label="12 dias seguidos, hoje ainda não conta">
+      <span class="faixa-mini" aria-hidden="true"><b></b><span class="ponta p"><i class="f c"></i><i class="f c"></i><i class="f h"></i></span></span><span class="num">12</span></a>
+    <button class="conta" aria-label="Conta">D</button>
+  </header>
+
+  <section class="secao">
+    <div class="linha" style="align-items:flex-end">
+      <span class="num num-g">12</span>
+      <div><strong>dias seguidos</strong><div class="apoio">Recorde: 19 · hoje ainda não conta</div></div>
+    </div>
+    <div style="margin-top:12px">
+      <span class="ponta g" role="img" aria-label="Últimos 7 dias: 6 contaram, hoje ainda não">
+        <i class="f c"></i><i class="f c"></i><i class="f c"></i><i class="f c"></i><i class="f c"></i><i class="f c"></i><i class="f h"></i></span>
+      <div class="ponta-dias-rotulos" aria-hidden="true"><span>qui</span><span>sex</span><span>sáb</span><span>dom</span><span>seg</span><span>ter</span><span class="hoje">hoje</span></div>
+    </div>
+    <p class="apoio" style="margin:8px 0 0">Registre uma aula ou faça 3 análises para colar a fita de hoje.</p>
+  </section>
+
+  <section class="secao">
+    <h2 class="t-secao">Sequência de análises</h2>
+    <div class="linha" style="margin-top:10px">
+      <span class="ponta" role="img" aria-label="Sequência de 5: 2 aprovadas, faltam 3"><i class="f c"></i><i class="f c nova"></i><i class="f"></i><i class="f"></i><i class="f"></i></span>
+      <span class="num num-m">2<span class="de"> de 5</span></span>
+    </div>
+    <p class="apoio" style="margin:8px 0 0">Sequências de 3 → <strong style="color:var(--texto)">5</strong> → 7. Complete mais 3 sequências de 5 para passar a 7.</p>
+    <div class="linha apoio" style="margin-top:12px;gap:16px">
+      <span class="linha" style="gap:6px"><span class="ponta p" aria-hidden="true"><i class="f c"></i><i class="f c"></i><i class="f c"></i></span>3</span>
+      <span class="linha" style="gap:6px"><span class="ponta p" aria-hidden="true"><i class="f c"></i><i class="f c"></i><i class="f"></i><i class="f"></i><i class="f"></i></span>5 (atual)</span>
+      <span class="linha" style="gap:6px"><span class="ponta p vazia" aria-hidden="true"></span>7</span>
+    </div>
+  </section>
+
+  <section class="secao">
+    <h2 class="t-secao">Guarda fechada: armlock → triângulo</h2>
+    <p class="apoio" style="margin:4px 0 8px">Os 4 graus = 1ª aprovação + 3 revisões. Ponta vermelha = dominada.</p>
+    <ul class="lista">
+      <li><a class="item" href="#"><span class="faixa-mini neutra"><b></b><span class="ponta p dominada" role="img" aria-label="dominada"><i class="f c"></i><i class="f c"></i><i class="f c"></i><i class="f c"></i></span></span>
+        <span class="corpo"><span class="nome">Armlock da guarda fechada</span><span class="apoio">Dominada</span></span></a></li>
+      <li><a class="item" href="#"><span class="faixa-mini neutra"><b></b><span class="ponta p" role="img" aria-label="aprovada, 2 de 3 revisões"><i class="f c"></i><i class="f c"></i><i class="f c"></i><i class="f"></i></span></span>
+        <span class="corpo"><span class="nome">Triângulo da guarda fechada</span><span class="apoio">Revisão 3 de 3 em 2 dias</span></span></a></li>
+      <li><a class="item" href="#"><span class="faixa-mini neutra"><b></b><span class="ponta p" role="img" aria-label="estudada, ainda não aprovada"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span></span>
+        <span class="corpo"><span class="nome">Omoplata</span><span class="apoio">Estudada, 3 de 5 no quiz</span></span></a></li>
+      <li><a class="item" href="#"><span class="faixa-mini neutra"><b></b><span class="ponta p vazia" role="img" aria-label="não estudada"></span></span>
+        <span class="corpo"><span class="nome">Raspagem de tesoura</span><span class="apoio">Não estudada</span></span></a></li>
+    </ul>
+  </section>
+
+  <section class="secao">
+    <h2 class="t-secao">Quiz · pergunta 3 de 5</h2>
+    <span class="ponta" style="margin-top:10px" role="img" aria-label="Pergunta 1 certa, 2 errada, 3 atual"><i class="f c"></i><i class="f x"></i><i class="f h"></i><i class="f"></i><i class="f"></i></span>
+    <div class="alt certa"><span class="letra">B</span><span style="flex:1">Controlar a postura antes de isolar o braço</span>
+      <svg class="icone" viewBox="0 0 24 24" aria-label="certa"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  </section>
+
+  <section class="secao">
+    <div class="linha"><h2 class="t-secao">Conquistas</h2><span class="espaco"></span><span class="apoio">14 de 39</span></div>
+    <div class="patches" style="margin-top:12px">
+      <div class="patch ganha"><span class="pn">Treinos</span>
+        <span class="ponta p" aria-label="2 de 4 graus: 10 e 50 treinos" role="img"><i class="f c"></i><i class="f c"></i><i class="f"></i><i class="f"></i></span>
+        <div class="apoio" style="margin-top:6px">50 treinos em 02/12. Próximo: 100</div></div>
+      <div class="patch"><span class="pn">Semanas cumpridas</span>
+        <span class="ponta p vazia" aria-hidden="true"></span>
+        <div class="apoio" style="margin-top:6px">Faltam 2 semanas para a 1ª fita</div></div>
+    </div>
+  </section>
+
+  <nav class="abas" aria-label="Seções">
+    <a href="#" class="ativa"><svg viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg>Hoje</a>
+    <a href="#"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg>Estudar</a>
+    <a href="#"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendário</a>
+    <a href="#"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progresso</a>
+  </nav>
+</div>
+<script>
+  // Duplica a tela no tema escuro (o mockup é o mesmo conteúdo).
+  const c = document.getElementById('modelo').cloneNode(true);
+  c.id = ''; c.dataset.tema = 'escuro'; document.body.append(c);
+</script>
+</body>
+</html>

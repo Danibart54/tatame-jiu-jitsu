@@ -1,0 +1,55 @@
+{
+  "id": "CA04",
+  "nome": "Kimura trap para as costas",
+  "bloco": 15,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "100 kg – por cima",
+  "posicao_chegada": "Costas – atacando",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Usar a pegada de kimura como alça para controlar o tronco e chegar às costas",
+  "prerequisito": "Pegada de kimura no braço dele, vinda do 100 kg, da guarda ou dos 4 apoios",
+  "passos": [
+    "Fazer a pegada de kimura e trazer o braço dele para as costas",
+    "Usar o braço como alça para controlar o tronco",
+    "Girar o quadril para o lado das costas",
+    "Trocar a kimura pelo cinto de segurança e colocar os ganchos"
+  ],
+  "pontos_atencao": [
+    "Pegada em figura quatro firme",
+    "Cotovelo dele colado ao seu peito",
+    "Trocar de pegada só com os ganchos prontos"
+  ],
+  "erro_comum": "Soltar a kimura antes de controlar as costas e ele girar de frente",
+  "principios": [
+    {
+      "id": "pegadas",
+      "principal": true
+    },
+    {
+      "id": "alavanca",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Gira o corpo para tirar o braço",
+  "continuacao": "C05",
+  "conexoes": [
+    "L02",
+    "G04",
+    "G22"
+  ],
+  "videos": [
+    {
+      "youtube_id": "uV5ux4VkQmc",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "M5ue9YTKbTw",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

@@ -1,0 +1,55 @@
+{
+  "id": "NC08",
+  "nome": "Estrangulamento Von Flue (contra a guilhotina)",
+  "bloco": 18,
+  "nivel": 3,
+  "modalidade": "nogi",
+  "obrigatoria": false,
+  "posicao_partida": "100 kg – por cima",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Estrangular com o ombro quando o adversário segura a guilhotina e você já passou para o 100 kg",
+  "prerequisito": "Ter passado para o lado contrário ao braço da guilhotina",
+  "passos": [
+    "Passar para o 100 kg do lado oposto ao braço dele",
+    "Manter a cabeça colada ao peito dele",
+    "Empurrar o ombro no pescoço dele",
+    "Pressionar com o peso, devagar"
+  ],
+  "pontos_atencao": [
+    "Passar para o lado certo",
+    "Ombro no pescoço",
+    "Peso do corpo, não força do braço"
+  ],
+  "erro_comum": "Ficar do lado do braço da guilhotina",
+  "principios": [
+    {
+      "id": "posicao",
+      "principal": true
+    },
+    {
+      "id": "timing",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Solta a guilhotina",
+  "continuacao": "L18",
+  "conexoes": [
+    "S20",
+    "G07",
+    "NC05"
+  ],
+  "videos": [
+    {
+      "youtube_id": "VQmn_23mWk8",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "ppfGLzKCNJo",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/nogi.mjs"
+}

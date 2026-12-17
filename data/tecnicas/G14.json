@@ -1,0 +1,49 @@
+{
+  "id": "G14",
+  "nome": "Omoplata da guarda gola e manga",
+  "bloco": 5,
+  "nivel": 2,
+  "modalidade": "gi",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda aberta – por baixo",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Entrar na omoplata a partir da guarda aberta",
+  "prerequisito": "Pé no bíceps empurrando o braço para dentro",
+  "passos": [
+    "Pé no bíceps",
+    "Girar o quadril",
+    "Perna por cima do ombro",
+    "Controlar a cintura"
+  ],
+  "pontos_atencao": [
+    "Empurrar o braço para dentro",
+    "Girar",
+    "Controlar a cintura"
+  ],
+  "erro_comum": "Não girar o quadril",
+  "principios": [
+    {
+      "id": "angulo",
+      "principal": true
+    },
+    {
+      "id": "quadril",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Rola para frente",
+  "continuacao": "R15",
+  "conexoes": [
+    "G06",
+    "G13"
+  ],
+  "videos": [
+    {
+      "youtube_id": "Ya7R0HReS-Y",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+}

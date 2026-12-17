@@ -1,0 +1,55 @@
+{
+  "id": "PA11",
+  "nome": "Headquarters (HQ)",
+  "bloco": 13,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda aberta – por cima",
+  "posicao_chegada": "Headquarters – por cima",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Entrar com um joelho entre as pernas do adversário para ter base contra várias guardas abertas",
+  "prerequisito": "Joelho por dentro da perna dele e mão no joelho",
+  "passos": [
+    "Colocar o joelho entre as pernas dele",
+    "Prender a perna de fora com o seu joelho",
+    "Mão no joelho e outra no quadril",
+    "Escolher o lado e passar"
+  ],
+  "pontos_atencao": [
+    "Joelho de dentro prende a perna dele",
+    "Postura reta",
+    "Base larga"
+  ],
+  "erro_comum": "Ficar parado no HQ e ser raspado",
+  "principios": [
+    {
+      "id": "base",
+      "principal": true
+    },
+    {
+      "id": "postura",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Tenta a De La Riva",
+  "continuacao": "PA12",
+  "conexoes": [
+    "PA05",
+    "PA03",
+    "P04"
+  ],
+  "videos": [
+    {
+      "youtube_id": "aVeb553vftQ",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "iLXmD9Us7vc",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

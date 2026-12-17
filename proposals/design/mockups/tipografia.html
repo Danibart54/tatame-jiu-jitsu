@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup – Tipografia de placa (proposta 16/12/2026)</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .par { padding: 16px 0; border-top: 1px dashed var(--costura); }
+  .par:first-of-type { border-top: 0; }
+  .fase { display: flex; align-items: center; gap: 10px; font: 600 1.125rem/1.2 var(--fonte-titulo); }
+  .fase::after { content: ""; flex: 1; border-top: 1px dashed var(--borda-campo); }
+  .placar-novo { display: flex; align-items: flex-end; gap: 12px; }
+  .placar-velho { text-align: center; font: 800 2.6rem/1.2 system-ui, sans-serif; }
+</style>
+</head>
+<body class="mock">
+<div class="legenda-mock">
+  <h1>Tipografia de placa</h1>
+  <p>Mockup estático da proposta <code>2026-12-16-tipografia-placa.md</code>. Em cada par, o <b>antes</b> (fonte do sistema, como está hoje) vem em cima do <b>depois</b> (Barlow Condensed nos títulos e números; o corpo continua na fonte do sistema).</p>
+  <p>A Barlow é carregada da web só neste mockup. Na produção ela fica no próprio app.</p>
+</div>
+
+<div class="tela" data-tema="claro" id="modelo" style="padding-top:16px">
+  <div class="par">
+    <div class="rotulo-ad">Antes · título de tela</div>
+    <div class="antigo-titulo">Estudar</div>
+    <div class="rotulo-ad" style="margin-top:12px">Depois</div>
+    <h1 class="t-tela">Estudar</h1>
+  </div>
+
+  <div class="par">
+    <div class="rotulo-ad">Antes · grupo de trilhas</div>
+    <div class="antigo-eyebrow">Exame de faixa</div>
+    <div class="rotulo-ad" style="margin-top:12px">Depois · sem caixa alta, com costura</div>
+    <div class="fase">Exame de faixa</div>
+  </div>
+
+  <div class="par">
+    <div class="rotulo-ad">Antes · placar do quiz</div>
+    <div class="placar-velho">4/5</div>
+    <p style="text-align:center;margin:0">Aprovada!</p>
+    <div class="rotulo-ad" style="margin-top:12px">Depois · número de competição, alinhado ao texto</div>
+    <div class="placar-novo">
+      <span class="num" style="font-size:4rem">4<span class="de">/5</span></span>
+      <div style="padding-bottom:6px"><strong>Aprovada</strong><div class="apoio">Fita colada na sequência: 3 de 5</div></div>
+    </div>
+  </div>
+
+  <div class="par">
+    <div class="rotulo-ad">Antes · métricas da semana</div>
+    <div style="display:flex;gap:16px"><div><div style="font:700 1.6rem/1.5 system-ui">2 de 3</div><div class="apoio">treinos</div></div><div><div style="font:700 1.6rem/1.5 system-ui">3 de 4</div><div class="apoio">dias de estudo</div></div></div>
+    <div class="rotulo-ad" style="margin-top:12px">Depois · tabular, com a meta mais leve</div>
+    <div style="display:flex;gap:24px"><div><span class="num num-m">2<span class="de"> de 3</span></span><div class="apoio">treinos</div></div><div><span class="num num-m">3<span class="de"> de 4</span></span><div class="apoio">dias de estudo</div></div></div>
+  </div>
+
+  <div class="par">
+    <div class="rotulo-ad">Depois · título de seção + corpo (16 px) + apoio (14 px)</div>
+    <h2 class="t-secao">Guarda fechada: armlock → triângulo → omoplata</h2>
+    <p style="margin:6px 0 4px">Encadeamento clássico conforme a defesa do parceiro.</p>
+    <p class="apoio" style="margin:0">6 posições · 2 aprovadas</p>
+  </div>
+</div>
+<script>
+  const c = document.getElementById('modelo').cloneNode(true);
+  c.id = ''; c.dataset.tema = 'escuro'; document.body.append(c);
+</script>
+</body>
+</html>

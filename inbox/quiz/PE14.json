@@ -1,0 +1,226 @@
+{
+  "id_tecnica": "PE14",
+  "nome": "Da K-guard para o ashi garami",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "origem": "inbox/posicoes/2026-12-16-k-guard-para-ashi-garami.json",
+  "tecnica": {
+    "id": "PE14",
+    "nome": "Da K-guard para o ashi garami",
+    "bloco": 14,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "K-guard – por baixo",
+    "posicao_chegada": "Ashi garami – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Ligar o seu tronco à perna dele a partir da K-guard e girar por baixo para fechar o ashi garami",
+    "prerequisito": "K-guard montada, com a perna de dentro entre as pernas dele e o braço de baixo livre",
+    "passos": [
+      "Da K-guard, com a perna de dentro entre as pernas dele, abraçar a perna mais próxima com o braço de baixo",
+      "Fechar as mãos para ligar o seu tronco à perna dele",
+      "Girar o quadril por baixo dele e passar a perna para o lado de dentro",
+      "Fechar o ashi garami com o pé no quadril dele e o joelho preso (PE01)"
+    ],
+    "pontos_atencao": [
+      "Braço abraça a perna antes de girar",
+      "Mãos fechadas ligam o seu tronco à perna dele",
+      "Joelhos juntos ao fechar o ashi garami"
+    ],
+    "erro_comum": "Entrar nas pernas sem ligar o tronco à perna dele: ele tira a perna e passa",
+    "principios": [
+      { "id": "pegadas", "principal": true },
+      { "id": "quadril", "principal": false },
+      { "id": "angulo", "principal": false }
+    ],
+    "reacao_parceiro": "Tenta tirar a perna e recuar",
+    "continuacao": "PE02",
+    "conexoes": ["GM10", "PE01", "PE02", "PE08", "CA09", "PE10"],
+    "videos": [
+      { "youtube_id": "n_QHloDAbp0", "idioma": "en", "fonte": "https://www.youtube.com/watch?v=n_QHloDAbp0" }
+    ],
+    "seguranca": "A entrada é posição, mas as chaves que vêm depois lesionam antes de doer: entre devagar e solte no primeiro tapa. Para cada chave, siga a segurança dela (PE02, PE03, PE04, PE06, PE07); o professor decide o que libera para cada faixa.",
+    "fontes": [
+      "https://www.bjjee.com/articles/learn-the-k-guard-lachlan-giless-favorite-guard-for-leglocks/",
+      "https://flograppling.com/articles/6812215-crucial-details-from-the-best-k-guard-players-technique-showcase",
+      "https://www.youtube.com/watch?v=n_QHloDAbp0"
+    ],
+    "origem": ["inbox/posicoes/2026-12-16-k-guard-para-ashi-garami.json"]
+  },
+  "ficha": {
+    "objetivo": "Transformar a K-guard em ashi garami, com o tronco ligado à perna dele.",
+    "prerequisito": "K-guard montada, perna de dentro entre as dele.",
+    "passos": [
+      "Braço de baixo abraça a perna mais próxima",
+      "Mãos fechadas: tronco ligado à perna",
+      "Quadril gira por baixo; perna passa para dentro",
+      "Fechar o ashi garami, joelhos juntos"
+    ],
+    "pontos_atencao": [
+      "Abraçar antes de girar",
+      "Mãos fechadas",
+      "Joelhos juntos"
+    ],
+    "erro_comum": "Girar sem ligar o tronco à perna: ele tira a perna e passa.",
+    "principio_principal": "pegadas",
+    "principios_secundarios": ["quadril", "angulo"],
+    "continuacao": { "id": "PE02", "nome": "Chave de pé reta do ashi garami", "quando": "Ele tenta tirar a perna e recuar: com o pé abraçado, a chave reta está pronta." },
+    "seguranca": "Entrada sem restrição; as chaves seguem a segurança de cada uma."
+  },
+  "perguntas": [
+    {
+      "id": "PE14-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Você está na K-guard. Qual é o objetivo desta técnica?",
+      "alternativas": [
+        "Pegar as costas pelo crab ride",
+        "Entrar no ashi garami, ligando o seu tronco à perna dele",
+        "Levantar e passar a guarda dele",
+        "Estrangular com as pernas"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "O crab ride (CA09) é a outra saída da K-guard; aqui o destino são as pernas.",
+        "Certo: a K-guard é a entrada clássica para o ashi garami.",
+        "Na K-guard você está por baixo; não há guarda dele para passar.",
+        "A K-guard leva às pernas ou às costas, não a estrangulamento com as pernas."
+      ]
+    },
+    {
+      "id": "PE14-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Da K-guard, qual é a primeira ação para entrar nas pernas dele?",
+      "alternativas": [
+        "Soltar a perna de dentro",
+        "Ficar de frente para ele",
+        "Agarrar a gola dele",
+        "Abraçar a perna mais próxima com o braço de baixo"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "A perna de dentro é o que segura a K-guard; soltar desfaz a posição.",
+        "De frente, você perde o ângulo e ele passa (erro da K-guard, GM10).",
+        "A gola não liga o seu tronco à perna dele.",
+        "Certo: o abraço na perna é a primeira ligação com ela."
+      ]
+    },
+    {
+      "id": "PE14-Q3",
+      "tipo": "principio",
+      "enunciado": "Fechar as mãos para ligar o seu tronco à perna dele aplica qual princípio principal?",
+      "alternativas": [
+        "Pegadas (controle)",
+        "Base",
+        "Postura",
+        "Espaço e moldura (frames)"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: a pegada fechada faz o seu corpo e a perna dele se mexerem juntos.",
+        "Base é de quem está em equilíbrio por cima.",
+        "Postura é manter a coluna alinhada; aqui você está sentado de lado, atacando.",
+        "Frames afastam; aqui você quer a perna dele colada em você."
+      ]
+    },
+    {
+      "id": "PE14-Q4",
+      "tipo": "erro",
+      "enunciado": "O que acontece se você girar por baixo sem ligar o tronco à perna dele?",
+      "alternativas": [
+        "Ele cai sentado na hora",
+        "Você chega ao saddle de graça",
+        "Ele tira a perna e passa",
+        "Ele bate"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Sem a perna presa, nada tira o equilíbrio dele.",
+        "Sem controle da perna, você não chega a posição nenhuma.",
+        "Certo: esse é o erro comum; a perna solta escapa.",
+        "Girar não é finalização; ele não tem por que bater."
+      ]
+    },
+    {
+      "id": "PE14-Q5",
+      "tipo": "continuacao",
+      "enunciado": "Você fechou o ashi garami com o pé dele abraçado, e ele tenta tirar a perna e recuar. O que vem depois?",
+      "alternativas": [
+        "Voltar para a guarda fechada",
+        "Chave de pé reta (PE02)",
+        "Soltar o pé para pegar a gola",
+        "Levantar e passar"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Voltar para a guarda fechada joga fora a perna dele.",
+        "Certo: com o pé abraçado no ashi garami, a chave reta é o próximo passo.",
+        "Soltar o pé deixa ele escapar.",
+        "Você está atacando a perna por baixo; levantar desfaz o ashi garami."
+      ],
+      "tecnica_relacionada": "PE02",
+      "revisao_professor": true
+    },
+    {
+      "id": "PE14-Q6",
+      "tipo": "situacao",
+      "enunciado": "Você abraçou a perna e fechou as mãos, mas ainda está sentado de frente para ele. O que faz?",
+      "alternativas": [
+        "Gira o quadril por baixo dele, mantendo o abraço",
+        "Solta a perna e recomeça",
+        "Levanta de frente para ele",
+        "Puxa ele para cima de você"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: o giro do quadril leva a perna dele para dentro das suas.",
+        "Soltar desperdiça a pegada que você já tem.",
+        "De frente e de pé, você sai da K-guard.",
+        "Puxar ele para cima de você é convite para ele passar."
+      ],
+      "revisao_professor": true
+    },
+    {
+      "id": "PE14-Q7",
+      "tipo": "comparacao",
+      "enunciado": "Qual é a diferença entre esta entrada e a entrada no ashi garami pela meia guarda (PE12)?",
+      "alternativas": [
+        "As duas terminam nas costas",
+        "A PE12 é uma finalização",
+        "Esta parte da K-guard; a PE12 parte da meia guarda por baixo",
+        "Esta só funciona com kimono"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "As duas terminam no ashi garami, não nas costas.",
+        "A PE12 é entrada de posição, como esta.",
+        "Certo: o destino é o mesmo; muda a guarda de onde você sai.",
+        "As duas funcionam com e sem kimono."
+      ],
+      "tecnica_relacionada": "PE12"
+    },
+    {
+      "id": "PE14-Q8",
+      "tipo": "situacao",
+      "enunciado": "No treino, você fechou o ashi garami e parte para a chave. Como aplica?",
+      "alternativas": [
+        "Num tranco, para ele não ter tempo",
+        "Só solta depois do segundo tapa",
+        "Com força máxima, já que é treino",
+        "Devagar, soltando no primeiro tapa"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Tranco em chave de perna lesiona antes de ele conseguir bater.",
+        "Um tapa basta; esperar o segundo arrisca lesão.",
+        "Força máxima no treino é o jeito mais rápido de machucar o parceiro.",
+        "Certo: chave de perna lesiona antes de doer; devagar e soltar no tapa."
+      ],
+      "revisao_professor": true
+    }
+  ],
+  "ancora_memoria": "Abraça a perna, fecha as mãos, gira por baixo.",
+  "dica_drill": "1 minuto em dupla: da K-guard, abrace a perna, feche as mãos, gire por baixo e feche o ashi garami, sem atacar o pé. Volte à K-guard e repita, alternando os lados.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Os passos 3 e 4 são rascunho do curador (ele não assistiu ao vídeo), por isso a Q6 está marcada. A chegada \"Ashi garami – atacando\" depende da dúvida \"o inside ashi é o PE01?\": se não for, a continuação PE02 e a Q5 podem mudar (Q5 marcada). Um vídeo, em inglês, sem timestamp."
+}

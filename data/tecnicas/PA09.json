@@ -1,0 +1,55 @@
+{
+  "id": "PA09",
+  "nome": "Passagem contra a meia guarda profunda",
+  "bloco": 13,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Meia guarda profunda – por cima",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "passar",
+  "objetivo": "Ganhar base e controlar a cabeça para sair da meia guarda profunda",
+  "prerequisito": "Base larga e mão no quadril dele",
+  "passos": [
+    "Abrir a base e sentar o quadril",
+    "Controlar a cabeça ou o braço dele",
+    "Trocar o quadril e soltar a perna",
+    "Passar para o 100 kg"
+  ],
+  "pontos_atencao": [
+    "Não deixar a perna livre ser levantada",
+    "Quadril baixo",
+    "Controlar a cabeça dele"
+  ],
+  "erro_comum": "Ficar alto e ser raspado pela raspagem garçom",
+  "principios": [
+    {
+      "id": "base",
+      "principal": true
+    },
+    {
+      "id": "quadril",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Tenta a raspagem garçom",
+  "continuacao": "L18",
+  "conexoes": [
+    "GM08",
+    "RA06",
+    "P10"
+  ],
+  "videos": [
+    {
+      "youtube_id": "J0Mq7oPff-Y",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "Yte5VFLQur8",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

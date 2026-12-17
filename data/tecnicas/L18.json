@@ -1,0 +1,50 @@
+{
+  "id": "L18",
+  "nome": "Controle do 100 kg",
+  "bloco": 7,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "100 kg – por cima",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Manter o adversário imobilizado no 100 kg",
+  "prerequisito": "Peso no peito e quadril baixo",
+  "passos": [
+    "Peito no peito",
+    "Braço controlando a cabeça",
+    "Outro braço bloqueando o quadril",
+    "Joelhos colados"
+  ],
+  "pontos_atencao": [
+    "Peso no peito",
+    "Bloquear o quadril",
+    "Joelhos colados ao corpo dele"
+  ],
+  "erro_comum": "Ficar alto e dar espaço",
+  "principios": [
+    {
+      "id": "posicao",
+      "principal": true
+    },
+    {
+      "id": "base",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Faz moldura e fuga de quadril",
+  "continuacao": "M01",
+  "conexoes": [
+    "M01",
+    "L19",
+    "L01"
+  ],
+  "videos": [
+    {
+      "youtube_id": "GiE9XBP22WY",
+      "idioma": "es",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+}

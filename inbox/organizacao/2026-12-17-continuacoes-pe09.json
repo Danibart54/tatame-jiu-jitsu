@@ -1,0 +1,48 @@
+{
+  "data": "2026-12-17",
+  "autor": "organizador-base",
+  "pedido": "Corrigir as continuações que apontam para o PE09 antigo (Estima lock agora parte de Single-leg X – por cima, continuacao P04).",
+  "ligacoes": {
+    "GM04": [
+      { "id": "PE09", "tipo": "vizinho" }
+    ],
+    "PE02": [
+      { "id": "PE04", "tipo": "continuacao" },
+      { "id": "PE09", "tipo": "vizinho" }
+    ],
+    "PE10": [
+      { "id": "GM04", "tipo": "continuacao" }
+    ],
+    "remover": [
+      { "de": "GM04", "para": "PE09", "tipo": "continuacao" },
+      { "de": "PE02", "para": "PE09", "tipo": "continuacao" },
+      { "de": "PE10", "para": "PE09", "tipo": "continuacao" }
+    ]
+  },
+  "ajustes": {
+    "PE02": {
+      "continuacao": "PE04",
+      "reacao_parceiro": "Senta para aliviar a pressão no tornozelo",
+      "motivo": "PE09 agora é aplicado por quem está por cima no single-leg X; não continua do ashi garami de quem ataca. Quando ele senta para aliviar a chave reta, o pé continua preso e o toe hold (PE04) entra do mesmo lado (Ashi garami – atacando). A reação antiga 'Senta e ataca a sua perna' levava ao Estima de baixo e ficava quase igual à do RA08."
+    },
+    "PE10": {
+      "continuacao": "GM04",
+      "reacao_parceiro": "Solta a perna e fica em pé para passar a guarda",
+      "motivo": "PE10 termina em Guarda aberta – por baixo, com o pé livre; o PE09 agora é de quem está por cima, então não serve como continuação de quem defendeu. Com ele em pé para passar, a perna dele fica entre as suas e o single-leg X (GM04) parte da mesma posição de chegada. A reação antiga 'Ajusta a pegada no tendão e arqueia' descrevia a defesa falhando e não levava a continuação nenhuma."
+    }
+  },
+  "explicacoes": {
+    "GM04-PE09": "Vira vizinho. Os dois são do single-leg X, só que em lados opostos: GM04 é de quem está por baixo; PE09 é o contra-ataque de quem está por cima. Não é continuação (quem age muda de lado) nem defesa (PE09 não defende GM04, ataca quem usa GM04). A ligação mantém o aviso útil para o guardeiro: no single-leg X, o pé no quadril dele expõe ao Estima lock. GM04 continua com RA08 e PE01 como continuações.",
+    "PE02-PE09": "Vira vizinho, como já são G11-PE09 e PE03-PE09: mesma família de chaves de tornozelo, posições diferentes. A conexão já existe pelo lado do PE09 (conexoes do ajuste), então não gera aviso.",
+    "PE02-continuacao": "PE04 (Toe hold), do mesmo lado e da mesma posição de partida (Ashi garami – atacando), e já está entre as continuações do PE01. Nível 4 para 5, sem salto. Atenção: toe hold no kimono só a partir da faixa marrom (IBJJF); a ficha do PE04 já traz esse aviso em 'seguranca'. Alternativa sem essa restrição não existe na base: PE03, PE06 e PE07 têm a mesma restrição ou maior.",
+    "PE10-PE09": "Ligação removida, sem substituto. Depois do ajuste, PE10 (ashi garami, defendendo) e PE09 (single-leg X, por cima) não compartilham posição nem lado. A conexão simétrica também some, porque as conexoes do PE09 no ajuste não incluem o PE10 e o PE10 não lista o PE09. O PE10 continua ligado ao grafo por PE02, G11, PE01 e pela nova continuação GM04.",
+    "PE10-continuacao": "GM04 (Single-leg X), que parte de Guarda aberta – por baixo, a posição de chegada do PE10. Quem defendeu continua do mesmo lado (por baixo) e volta para o ataque: GM04 → RA08 (raspagem) ou GM04 → PE01 (ashi garami). Mesmo nível (4).",
+    "conexoes": "O gerador já liga as duas pontas de toda continuacao, por isso PE02-PE04 e PE10-GM04 entram nas conexões sem mexer no campo 'conexoes'. Nenhuma ligação nova fica fora das conexões."
+  },
+  "observacoes": {
+    "trilha_evo-pernas": "Fora do formato pedido, só sugestão: em data/trilhas-sequencia.json, a trilha 'evo-pernas' tem a ordem GM12, GM04, PE01, PE02, PE10, PE09, PE04, que seguia o PE09 antigo (defesa → contra-ataque de baixo). Ordem sugerida: GM12, GM04, PE01, PE02, PE04, PE10, PE09, PE13. Ela segue as novas continuações (PE02 → PE04), coloca o PE10 depois dos ataques do ashi e fecha com o Estima de cima e a defesa dele (PE13, bloco 14, já existe). Níveis 4,4,4,4,5,4,5,4: nenhum salto de 2 ou mais.",
+    "quiz": "A pergunta de continuação é gerada a partir da reacao_parceiro e da continuacao, então PE02 e PE10 passam a perguntar sobre PE04 e GM04 depois que o ajuste for aprovado. data/quiz/PE09.json não foi revisado aqui.",
+    "verificacao": "node tools/gerar-dados.mjs --verificar rodado no estado atual: sem erros e sem avisos de organização envolvendo GM04, PE02, PE09 ou PE10. A proposta não foi aplicada a data/."
+  },
+  "revisao_professor": false
+}

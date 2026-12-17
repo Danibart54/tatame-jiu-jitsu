@@ -1,0 +1,50 @@
+{
+  "id": "P23",
+  "nome": "Retenção contra o corte de joelho",
+  "bloco": 6,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Meia guarda – por baixo",
+  "posicao_chegada": "Meia guarda – por baixo",
+  "objetivo_tipo": "proteger",
+  "objetivo": "Defender o corte de joelho na meia guarda",
+  "prerequisito": "Escudo de joelho",
+  "passos": [
+    "Montar o escudo de joelho",
+    "Pegar o underhook",
+    "Fugir o quadril",
+    "Recompor a guarda"
+  ],
+  "pontos_atencao": [
+    "Escudo firme",
+    "Underhook",
+    "Recompor"
+  ],
+  "erro_comum": "Escudo frouxo",
+  "principios": [
+    {
+      "id": "espaco",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Corta o joelho",
+  "continuacao": "R23",
+  "conexoes": [
+    "P04",
+    "R23"
+  ],
+  "videos": [
+    {
+      "youtube_id": "7HT5Y7loDcU",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+}

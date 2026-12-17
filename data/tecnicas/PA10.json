@@ -1,0 +1,54 @@
+{
+  "id": "PA10",
+  "nome": "Passagem amassando (smash pass)",
+  "bloco": 13,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Meia guarda – por cima",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "passar",
+  "objetivo": "Juntar as pernas do adversário para um lado e amassar para passar",
+  "prerequisito": "Pernas dele juntas e controle do quadril",
+  "passos": [
+    "Empurrar os joelhos dele para um lado",
+    "Colocar o peso em cima das pernas",
+    "Levar o peito para o peito dele",
+    "Passar e estabilizar"
+  ],
+  "pontos_atencao": [
+    "Peso nas pernas, depois no peito",
+    "Joelhos dele juntos",
+    "Ombro pressionando o quadril"
+  ],
+  "erro_comum": "Juntar as pernas sem colocar peso",
+  "principios": [
+    {
+      "id": "base",
+      "principal": true
+    },
+    {
+      "id": "espaco",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Coloca o escudo de joelho",
+  "continuacao": "L18",
+  "conexoes": [
+    "PA12",
+    "P11"
+  ],
+  "videos": [
+    {
+      "youtube_id": "VdH4vLLhmh4",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "-e_qRKn0vqw",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

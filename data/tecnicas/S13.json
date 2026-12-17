@@ -1,0 +1,49 @@
+{
+  "id": "S13",
+  "nome": "Saída do kesa-gatame",
+  "bloco": 3,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Kesa-gatame – por baixo",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "inverter",
+  "objetivo": "Inverter quem está no kesa-gatame",
+  "prerequisito": "Liberar a cabeça e encaixar o quadril por baixo",
+  "passos": [
+    "Proteger o pescoço",
+    "Fugir o quadril para perto dele",
+    "Ponte forte para o lado da cabeça dele",
+    "Virar e terminar por cima"
+  ],
+  "pontos_atencao": [
+    "Quadril embaixo dele",
+    "Ponte por cima do ombro",
+    "Cabeça protegida"
+  ],
+  "erro_comum": "Tentar fugir para longe dele",
+  "principios": [
+    {
+      "id": "quadril",
+      "principal": true
+    },
+    {
+      "id": "alavanca",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Abre a base",
+  "continuacao": "S03",
+  "conexoes": [
+    "D05",
+    "S03"
+  ],
+  "videos": [
+    {
+      "youtube_id": "ob_vcbUU92c",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+}

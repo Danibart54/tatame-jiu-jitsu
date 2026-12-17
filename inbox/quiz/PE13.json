@@ -1,0 +1,228 @@
+{
+  "id_tecnica": "PE13",
+  "nome": "Defesa do Estima lock",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "origem": "inbox/posicoes/2026-12-16-defesa-estima-lock.json",
+  "tecnica": {
+    "id": "PE13",
+    "nome": "Defesa do Estima lock",
+    "bloco": 14,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Single-leg X – por baixo",
+    "posicao_chegada": "Guarda aberta – por baixo",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Tirar o pé da barriga de quem passa antes de a pegada fechar e aliviar a torção se ela já fechou",
+    "prerequisito": "Perceber que ele abaixa e abraça o seu pé de fora contra a barriga dele",
+    "passos": [
+      "Perceber o sinal: ele abaixa, abraça o seu pé contra a barriga e começa a fechar a pegada",
+      "Tirar o pé (recolher o joelho) antes de a pegada fechar",
+      "Se a pegada já fechou, rolar ou inverter para o lado do dedão, aliviando a torção",
+      "Recompor a guarda com o pé longe da barriga dele"
+    ],
+    "pontos_atencao": [
+      "Pé longe da barriga dele quando ele abaixa",
+      "Recolher o joelho antes de a pegada fechar",
+      "Bater cedo se a pressão chegar"
+    ],
+    "erro_comum": "Deixar o pé parado no quadril de quem passa baixo, sem perceber que ele está abraçando o pé",
+    "principios": [
+      { "id": "protecao", "principal": true },
+      { "id": "timing", "principal": false },
+      { "id": "quadril", "principal": false }
+    ],
+    "reacao_parceiro": "Solta o pé e tenta passar pelo lado",
+    "continuacao": "P18",
+    "conexoes": ["PE09", "GM04", "PE10", "NC01", "RA08"],
+    "videos": [
+      { "youtube_id": "e2cpItCWRdQ", "idioma": "en", "fonte": "https://www.youtube.com/watch?v=e2cpItCWRdQ" }
+    ],
+    "seguranca": "Chave de pé lesiona antes de doer: quem ataca aplica devagar e quem defende bate cedo. Rolar para sair só no treino combinado. Confira o regulamento do seu evento; o professor decide.",
+    "fontes": [
+      "https://bjjfanatics.com/blogs/news/what-is-the-estima-lock",
+      "https://digitsu.com/v/guard-passing-single-leg-x-estima-tama-lock-johnny-tama",
+      "https://evolve-mma.com/blog/everything-you-need-to-know-about-the-estima-lock-in-bjj/"
+    ],
+    "origem": ["inbox/posicoes/2026-12-16-defesa-estima-lock.json"]
+  },
+  "ficha": {
+    "objetivo": "Não deixar o Estima lock fechar: o pé sai da barriga dele antes da pegada.",
+    "prerequisito": "Ler o sinal: ele abaixa e abraça o seu pé de fora.",
+    "passos": [
+      "Ler o sinal: ele abaixa e abraça o pé",
+      "Recolher o joelho e tirar o pé",
+      "Pegada fechada: rolar ou inverter para o lado do dedão",
+      "Recompor a guarda, pé longe da barriga dele"
+    ],
+    "pontos_atencao": [
+      "Pé longe da barriga dele",
+      "Tirar o pé cedo",
+      "Bater cedo"
+    ],
+    "erro_comum": "Deixar o pé parado no quadril de quem passa baixo.",
+    "principio_principal": "protecao",
+    "principios_secundarios": ["timing", "quadril"],
+    "continuacao": { "id": "P18", "nome": "Retenção de guarda com fuga de quadril", "quando": "Ele solta o pé e tenta passar pelo lado: fuja o quadril e recomponha a guarda." },
+    "seguranca": "Chave de pé: devagar e bater cedo. Regra a confirmar pelo professor."
+  },
+  "perguntas": [
+    {
+      "id": "PE13-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Na single-leg X, ele abaixa e abraça o seu pé de fora contra a barriga. Qual é o objetivo da defesa?",
+      "alternativas": [
+        "Empurrar ainda mais o pé no quadril dele",
+        "Segurar a cabeça dele com as duas mãos",
+        "Tirar o pé antes de a pegada dele fechar",
+        "Esticar a perna e esperar"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Empurrar o pé contra ele entrega o pé para a pegada.",
+        "A cabeça dele não é o problema; o problema é o seu pé preso.",
+        "Certo: sem o pé na barriga dele, não existe Estima lock.",
+        "Perna esticada e parada é exatamente o que ele quer."
+      ],
+      "revisao_professor": true
+    },
+    {
+      "id": "PE13-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Qual é o sinal de que o Estima lock está vindo?",
+      "alternativas": [
+        "Ele abaixa e abraça o seu pé contra a barriga dele",
+        "Ele levanta e se afasta",
+        "Ele segura a sua gola com as duas mãos",
+        "Ele senta no tatame"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: abaixar e abraçar o pé é o começo da pegada.",
+        "Se afastando, ele não alcança o seu pé.",
+        "Com as duas mãos na gola, ele não está abraçando o pé.",
+        "Sentado, ele sai da passagem e da posição da chave."
+      ]
+    },
+    {
+      "id": "PE13-Q3",
+      "tipo": "principio",
+      "enunciado": "Recolher o joelho e tirar o pé antes do aperto aplica qual princípio principal?",
+      "alternativas": [
+        "Alavanca",
+        "Base",
+        "Proteção",
+        "Posição antes da finalização"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Alavanca é o que ele usa para torcer o seu pé.",
+        "Base é de quem está em pé ou por cima; você está na guarda.",
+        "Certo: a defesa existe para proteger o pé antes da chave.",
+        "Esse princípio é de quem ataca, antes de finalizar."
+      ]
+    },
+    {
+      "id": "PE13-Q4",
+      "tipo": "erro",
+      "enunciado": "O que acontece se você deixar o pé parado no quadril dele enquanto ele passa baixo?",
+      "alternativas": [
+        "Ele perde a base e cai",
+        "Ele abraça o pé e encaixa o Estima lock",
+        "Ele é obrigado a recuar",
+        "Você ganha a raspagem na hora"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Passando baixo, ele está com a base firme.",
+        "Certo: esse é o erro comum; o pé parado vira alvo.",
+        "O pé parado não empurra ninguém; ele segue passando.",
+        "Para raspar, o pé precisa empurrar, não ficar parado."
+      ]
+    },
+    {
+      "id": "PE13-Q5",
+      "tipo": "continuacao",
+      "enunciado": "Você tirou o pé a tempo, e ele tenta passar pelo lado. O que vem depois?",
+      "alternativas": [
+        "Ficar deitado de costas e esperar",
+        "Devolver o pé para o quadril dele",
+        "Virar de barriga para baixo",
+        "Fugir o quadril e recompor a guarda (P18)"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Parado de costas, você deixa ele passar.",
+        "O pé de volta no quadril dele reabre a chave.",
+        "De barriga para baixo, você entrega as costas.",
+        "Certo: a fuga de quadril recompõe a guarda antes de ele passar."
+      ],
+      "tecnica_relacionada": "P18"
+    },
+    {
+      "id": "PE13-Q6",
+      "tipo": "situacao",
+      "enunciado": "No treino, a pegada dele já fechou e você sente o pé torcer. O que faz?",
+      "alternativas": [
+        "Puxa o pé com força",
+        "Aguenta para tentar raspar",
+        "Bate cedo",
+        "Espera ver se dói mais"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Puxar com força com o pé preso aumenta a torção.",
+        "Raspar com o pé torcendo arrisca lesão.",
+        "Certo: chave de pé lesiona antes de doer; com a pressão chegando, bata.",
+        "Quando doer mais, o pé pode já estar lesionado."
+      ],
+      "revisao_professor": true
+    },
+    {
+      "id": "PE13-Q7",
+      "tipo": "comparacao",
+      "enunciado": "Qual é a diferença entre esta defesa e a defesa da chave de pé reta (PE10)?",
+      "alternativas": [
+        "No Estima lock quem ataca está passando a sua guarda; na chave reta, ele prende a sua perna no ashi garami",
+        "As duas defendem chaves de joelho",
+        "Na PE10 você é quem está passando a guarda",
+        "O Estima lock só existe sem kimono"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: a ameaça vem de lugares diferentes, por isso a defesa muda.",
+        "As duas defendem chaves de pé, não de joelho.",
+        "Na PE10 você está preso no ashi garami, não passando.",
+        "O Estima lock aparece com e sem kimono."
+      ],
+      "tecnica_relacionada": "PE10",
+      "revisao_professor": true
+    },
+    {
+      "id": "PE13-Q8",
+      "tipo": "comparacao",
+      "enunciado": "Por que o Estima lock pega justamente quem joga single-leg X (GM04)?",
+      "alternativas": [
+        "Porque a single-leg X deixa o seu pescoço livre",
+        "Porque o seu pé de fora fica no quadril de quem passa",
+        "Porque na single-leg X você não pode mexer as pernas",
+        "Porque a single-leg X só funciona com kimono"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "O Estima lock é chave de pé; o pescoço não entra.",
+        "Certo: o pé no quadril dele é o ponto de entrada da chave.",
+        "Você pode e deve mexer as pernas; recolher o joelho é a defesa.",
+        "A single-leg X funciona com e sem kimono."
+      ],
+      "tecnica_relacionada": "GM04",
+      "revisao_professor": true
+    }
+  ],
+  "ancora_memoria": "Ele abaixou e abraçou? Joelho para dentro, pé para fora.",
+  "dica_drill": "1 minuto em dupla: você na single-leg X com o pé de fora no quadril dele. Ele abaixa devagar para abraçar o pé; você recolhe o joelho antes de a pegada fechar. Troquem a cada 5.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Partida \"Single-leg X – por baixo\" em vez de \"Guarda aberta – por baixo\" (proposta do curador): faz par com a nova partida do PE09 (\"Single-leg X – por cima\"), e o texto já existe. Se o professor quiser cobrir também a Reverse De La Riva, volte para \"Guarda aberta – por baixo\". O passo 3 (rolar ou inverter para o lado do dedão) depende da dúvida sobre o lado do Estima lock e não virou pergunta. Um único vídeo (chave e escape juntos), sem timestamp do escape."
+}

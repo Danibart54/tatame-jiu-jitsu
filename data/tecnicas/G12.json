@@ -1,0 +1,50 @@
+{
+  "id": "G12",
+  "nome": "Estrangulamento com overhook",
+  "bloco": 5,
+  "nivel": 2,
+  "modalidade": "gi",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda fechada – por baixo",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Estrangular prendendo o braço por cima",
+  "prerequisito": "Overhook firme",
+  "passos": [
+    "Prender o braço dele por cima (overhook)",
+    "Com essa mão, pegar a gola oposta",
+    "Outra mão empurra a cabeça para o lado",
+    "Apertar puxando a gola"
+  ],
+  "pontos_atencao": [
+    "Overhook firme",
+    "Pegada na gola",
+    "Empurrar a cabeça"
+  ],
+  "erro_comum": "Overhook solto",
+  "principios": [
+    {
+      "id": "pegadas",
+      "principal": true
+    },
+    {
+      "id": "alavanca",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Puxa o braço",
+  "continuacao": "G05",
+  "conexoes": [
+    "G05",
+    "G01"
+  ],
+  "videos": [
+    {
+      "youtube_id": "JZ5FzQTCEm0",
+      "idioma": "es",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+}

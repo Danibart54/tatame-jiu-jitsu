@@ -1,0 +1,54 @@
+{
+  "id": "R03",
+  "nome": "Raspagem de quadril (hip bump)",
+  "bloco": 4,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda fechada – por baixo",
+  "posicao_chegada": "Montada – por cima",
+  "objetivo_tipo": "inverter",
+  "objetivo": "Levantar o quadril sentado e derrubar quem tem postura",
+  "prerequisito": "Adversário com a postura alta e mãos longe",
+  "passos": [
+    "Sentar apoiando uma mão atrás",
+    "Abraçar o braço dele por cima do ombro",
+    "Empurrar o quadril para cima e para o lado",
+    "Terminar montado"
+  ],
+  "pontos_atencao": [
+    "Sentar rápido quando ele levanta a postura",
+    "Prender o braço do lado",
+    "Quadril alto"
+  ],
+  "erro_comum": "Tentar sentar quando ele já está com a postura baixa",
+  "principios": [
+    {
+      "id": "timing",
+      "principal": true
+    },
+    {
+      "id": "quadril",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Puxa o braço para trás",
+  "continuacao": "G04",
+  "conexoes": [
+    "G04",
+    "G07"
+  ],
+  "videos": [
+    {
+      "youtube_id": "MzVXezqVt5w",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "AuaZoFf_MIo",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+}

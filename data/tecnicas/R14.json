@@ -1,0 +1,50 @@
+{
+  "id": "R14",
+  "nome": "Raspagem quando defende o triângulo",
+  "bloco": 4,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda fechada – por baixo",
+  "posicao_chegada": "Montada – por cima",
+  "objetivo_tipo": "inverter",
+  "objetivo": "Usar o peso do adversário, que empilha para defender o triângulo, para virá-lo",
+  "prerequisito": "Perceber o adversário levantando e empilhando você",
+  "passos": [
+    "Com o triângulo montado, sentir o adversário empilhar",
+    "Soltar as pernas e agarrar a perna de base dele",
+    "Puxar a perna e empurrar o quadril para o lado",
+    "Virar junto e terminar montado"
+  ],
+  "pontos_atencao": [
+    "O peso dele vai para a frente: é ali que ele está sem base",
+    "Agarrar a perna do lado para onde vai virar",
+    "Virar no momento em que ele empilha, não depois"
+  ],
+  "erro_comum": "Insistir no triângulo sem ângulo até ser passado",
+  "principios": [
+    {
+      "id": "timing",
+      "principal": true
+    },
+    {
+      "id": "kuzushi",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Para de empilhar e recua",
+  "continuacao": "G05",
+  "conexoes": [
+    "G05",
+    "G23"
+  ],
+  "videos": [
+    {
+      "youtube_id": "o19rqcjGgeY",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+}

@@ -1,0 +1,65 @@
+{
+  "id": "PE13",
+  "nome": "Defesa do Estima lock",
+  "bloco": 14,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Single-leg X – por baixo",
+  "posicao_chegada": "Guarda aberta – por baixo",
+  "objetivo_tipo": "proteger",
+  "objetivo": "Tirar o pé da barriga de quem passa antes de a pegada fechar e aliviar a torção se ela já fechou",
+  "prerequisito": "Perceber que ele abaixa e abraça o seu pé de fora contra a barriga dele",
+  "passos": [
+    "Perceber o sinal: ele abaixa, abraça o seu pé contra a barriga e começa a fechar a pegada",
+    "Tirar o pé (recolher o joelho) antes de a pegada fechar",
+    "Se a pegada já fechou, rolar ou inverter para o lado do dedão, aliviando a torção",
+    "Recompor a guarda com o pé longe da barriga dele"
+  ],
+  "pontos_atencao": [
+    "Pé longe da barriga dele quando ele abaixa",
+    "Recolher o joelho antes de a pegada fechar",
+    "Bater cedo se a pressão chegar"
+  ],
+  "erro_comum": "Deixar o pé parado no quadril de quem passa baixo, sem perceber que ele está abraçando o pé",
+  "principios": [
+    {
+      "id": "protecao",
+      "principal": true
+    },
+    {
+      "id": "timing",
+      "principal": false
+    },
+    {
+      "id": "quadril",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Solta o pé e tenta passar pelo lado",
+  "continuacao": "P18",
+  "conexoes": [
+    "PE09",
+    "GM04",
+    "PE10",
+    "NC01",
+    "RA08"
+  ],
+  "videos": [
+    {
+      "youtube_id": "e2cpItCWRdQ",
+      "idioma": "en",
+      "fonte": "https://www.youtube.com/watch?v=e2cpItCWRdQ"
+    }
+  ],
+  "seguranca": "Chave de pé lesiona antes de doer: quem ataca aplica devagar e quem defende bate cedo. Rolar para sair só no treino combinado. Confira o regulamento do seu evento; o professor decide.",
+  "fontes": [
+    "https://bjjfanatics.com/blogs/news/what-is-the-estima-lock",
+    "https://digitsu.com/v/guard-passing-single-leg-x-estima-tama-lock-johnny-tama",
+    "https://evolve-mma.com/blog/everything-you-need-to-know-about-the-estima-lock-in-bjj/"
+  ],
+  "origem": [
+    "inbox/posicoes/2026-12-16-defesa-estima-lock.json"
+  ],
+  "aprovado_em": "2026-12-17"
+}

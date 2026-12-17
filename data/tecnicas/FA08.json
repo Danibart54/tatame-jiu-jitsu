@@ -1,0 +1,57 @@
+{
+  "id": "FA08",
+  "nome": "Gravata peruana (peruvian necktie)",
+  "bloco": 16,
+  "nivel": 5,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Gravata de frente (front headlock) – por cima",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Estrangular da gravata de frente com as pernas pressionando as costas e a nuca",
+  "prerequisito": "Gravata de frente com o braço dele dentro",
+  "passos": [
+    "Da gravata de frente, fechar a pegada como na D’Arce",
+    "Sentar ao lado dele",
+    "Colocar uma perna sobre as costas e a outra sobre a nuca",
+    "Pressionar com as pernas devagar"
+  ],
+  "pontos_atencao": [
+    "Braço fundo",
+    "Pernas pressionando as costas",
+    "Aplicar devagar"
+  ],
+  "erro_comum": "Pernas longe das costas: não há pressão",
+  "principios": [
+    {
+      "id": "posicao",
+      "principal": true
+    },
+    {
+      "id": "alavanca",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Levanta a cabeça",
+  "continuacao": "FA02",
+  "conexoes": [
+    "FA01",
+    "FA02",
+    "Q12",
+    "S20"
+  ],
+  "videos": [
+    {
+      "youtube_id": "kxCCrUACAwM",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "Xeb-RCFwmCQ",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "seguranca": "Além de estrangular, esta técnica força a coluna cervical: aplique devagar, solte no primeiro tapinha e confira o regulamento, porque alguns eventos restringem a técnica para faixas coloridas. O professor decide.",
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

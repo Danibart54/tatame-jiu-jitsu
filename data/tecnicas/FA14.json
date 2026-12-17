@@ -1,0 +1,72 @@
+{
+  "id": "FA14",
+  "nome": "Defesa do D'Arce e do anaconda",
+  "bloco": 16,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Gravata de frente – por baixo",
+  "posicao_chegada": "Guarda aberta – por baixo",
+  "objetivo_tipo": "proteger",
+  "objetivo": "Impedir que o laço de braço e cabeça feche, brigando pelo punho dele antes do aperto",
+  "prerequisito": "Perceber o braço dele passando por baixo da sua axila, antes de ele segurar o próprio bíceps",
+  "passos": [
+    "Ao sentir o braço dele passando por baixo da sua axila, segurar com as duas mãos o punho que estrangula",
+    "Colar no corpo o cotovelo do braço preso e não deixar a mão dele chegar ao próprio bíceps",
+    "Manter os joelhos sob o quadril, sem esticar o corpo nem baixar a cabeça",
+    "Rolar para o lado do braço preso, para tirar o ângulo de aperto, e recompor a guarda"
+  ],
+  "pontos_atencao": [
+    "Brigar pelo punho antes de a pegada fechar",
+    "Cotovelo do braço preso colado no corpo",
+    "Não esticar o corpo no sprawl dele",
+    "Bater cedo se o aperto já chegou"
+  ],
+  "erro_comum": "Brigar contra o aperto depois que a pegada fechou, em vez de brigar pelo punho antes",
+  "principios": [
+    {
+      "id": "protecao",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    },
+    {
+      "id": "timing",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Solta o laço e volta para a gravata de frente para buscar as costas",
+  "continuacao": "S09",
+  "conexoes": [
+    "FA01",
+    "FA02",
+    "NE03",
+    "NE04",
+    "S09",
+    "Q11"
+  ],
+  "videos": [
+    {
+      "youtube_id": "0RU9BQXwCYk",
+      "idioma": "en",
+      "fonte": "https://www.youtube.com/watch?v=0RU9BQXwCYk"
+    },
+    {
+      "youtube_id": "AuXIy3KHlM8",
+      "idioma": "en",
+      "fonte": "https://www.youtube.com/watch?v=AuXIy3KHlM8"
+    }
+  ],
+  "seguranca": "Estrangulamento encaixado faz apagar em segundos: bata cedo se o aperto já chegou. No treino, quem ataca aperta devagar e solta no primeiro tapa.",
+  "fontes": [
+    "https://digitsu.com/t/darce-defense",
+    "https://bjjmore.com/mexican-ground-karate-escapes-review-craig-jones/",
+    "https://en.wikipedia.com/wiki/Side_choke"
+  ],
+  "origem": [
+    "inbox/posicoes/2026-12-16-defesa-darce-anaconda.json"
+  ],
+  "aprovado_em": "2026-12-17"
+}

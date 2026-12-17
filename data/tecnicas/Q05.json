@@ -1,0 +1,54 @@
+{
+  "id": "Q05",
+  "nome": "Ippon-seoi-nage",
+  "bloco": 10,
+  "nivel": 2,
+  "modalidade": "gi",
+  "obrigatoria": false,
+  "posicao_partida": "Em pé",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "derrubar",
+  "objetivo": "Projetar por cima das costas com o braço preso",
+  "prerequisito": "Cotovelo encaixado na axila do parceiro",
+  "passos": [
+    "Puxar a manga",
+    "Cotovelo na axila dele",
+    "Joelhos flexionados, costas no peito dele",
+    "Puxar a manga para baixo e projetar"
+  ],
+  "pontos_atencao": [
+    "Cotovelo encaixado",
+    "Joelhos flexionados",
+    "Cuidado com o ombro do parceiro"
+  ],
+  "erro_comum": "Entrar alto, com as pernas esticadas",
+  "principios": [
+    {
+      "id": "kuzushi",
+      "principal": true
+    },
+    {
+      "id": "alavanca",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Baixa o quadril",
+  "continuacao": "Q13",
+  "conexoes": [
+    "Q01",
+    "Q13"
+  ],
+  "videos": [
+    {
+      "youtube_id": "fS6RavQRknM",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "2n6mXBZfhvY",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+}

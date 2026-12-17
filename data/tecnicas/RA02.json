@@ -1,0 +1,58 @@
+{
+  "id": "RA02",
+  "nome": "Beijo do dragão (kiss of the dragon)",
+  "bloco": 12,
+  "nivel": 5,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Reverse De La Riva – por baixo",
+  "posicao_chegada": "Costas – atacando",
+  "objetivo_tipo": "inverter",
+  "objetivo": "Passar por baixo das pernas do adversário vindo da Reverse De La Riva e sair nas costas",
+  "prerequisito": "Reverse De La Riva com a perna dele bem presa",
+  "passos": [
+    "Da Reverse De La Riva, levar a cabeça para baixo do quadril dele",
+    "Inverter, passando o corpo entre as pernas dele",
+    "Prender a perna de trás com o braço",
+    "Subir por trás e pegar as costas ou as pernas"
+  ],
+  "pontos_atencao": [
+    "Gancho firme durante a inversão",
+    "Passar rente ao chão, entre os tornozelos",
+    "Pegar a faixa ou a perna logo ao sair"
+  ],
+  "erro_comum": "Inverter longe dele e ficar preso entre as pernas",
+  "principios": [
+    {
+      "id": "angulo",
+      "principal": true
+    },
+    {
+      "id": "timing",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Fecha as pernas e senta",
+  "continuacao": "CA09",
+  "conexoes": [
+    "GM02",
+    "RA01",
+    "GM03",
+    "P23",
+    "F01"
+  ],
+  "videos": [
+    {
+      "youtube_id": "q_QLNhKTQYE",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "WlJIBp9reMM",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "seguranca": "Inversões forçam o pescoço: role sobre o ombro, nunca sobre a cabeça, e treine devagar até ter mobilidade. O professor decide quando incluir no treino.",
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

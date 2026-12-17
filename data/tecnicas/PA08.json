@@ -1,0 +1,55 @@
+{
+  "id": "PA08",
+  "nome": "Passagem contra a guarda laço",
+  "bloco": 13,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda laço – por cima",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "passar",
+  "objetivo": "Desfazer o laço e passar sem deixar o braço preso",
+  "prerequisito": "Postura e pressão na perna do laço",
+  "passos": [
+    "Baixar o quadril e pressionar a perna do laço",
+    "Girar o braço para soltar o laço",
+    "Prender a perna dele no chão",
+    "Passar pelo lado"
+  ],
+  "pontos_atencao": [
+    "Não puxar o braço para trás",
+    "Pressionar a perna do laço",
+    "Passar para o lado do laço"
+  ],
+  "erro_comum": "Puxar o braço preso e ser raspado",
+  "principios": [
+    {
+      "id": "base",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Recoloca o laço",
+  "continuacao": "L18",
+  "conexoes": [
+    "GM05",
+    "RA04",
+    "PA07"
+  ],
+  "videos": [
+    {
+      "youtube_id": "AVinnGGHi0I",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "Q2O_E1N-3_g",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

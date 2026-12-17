@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trilhas.schema.json",
+  "$comment": "RASCUNHO do arquiteto-projeto (11), 2026-12-16. Ainda não é formato oficial: depende da aprovação da proposta proposals/arquitetura/2026-12-16-schemas-e-migracao-do-estado.md.",
+  "title": "Trilhas publicadas (public/data/trilhas.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sequencia", "principio", "bloco"],
+  "$defs": {
+    "trilha": {
+      "type": "object",
+      "required": ["id", "nome", "descricao", "tipo", "ids"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^(seq|evo|nogi|pri|blo)-[a-z0-9-]+$" },
+        "nome": { "type": "string", "minLength": 3 },
+        "descricao": { "type": "string" },
+        "tipo": { "enum": ["sequencia", "principio", "bloco"] },
+        "fase": { "enum": ["exame", "evolucao", "nogi"] },
+        "ids": { "type": "array", "minItems": 2, "uniqueItems": true, "items": { "$ref": "comum.schema.json#/$defs/id_tecnica" } }
+      }
+    }
+  },
+  "properties": {
+    "sequencia": { "type": "array", "items": { "$ref": "#/$defs/trilha" } },
+    "principio": { "type": "array", "items": { "$ref": "#/$defs/trilha" } },
+    "bloco": { "type": "array", "items": { "$ref": "#/$defs/trilha" } }
+  }
+}

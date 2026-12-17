@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "video.schema.json",
+  "$comment": "RASCUNHO do arquiteto-projeto (11), 2026-12-16. Ainda não é formato oficial: depende da aprovação da proposta proposals/arquitetura/2026-12-16-schemas-e-migracao-do-estado.md.",
+  "title": "Vídeo do YouTube de uma técnica (só embed)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["youtube_id", "idioma"],
+  "properties": {
+    "youtube_id": { "$ref": "comum.schema.json#/$defs/youtube_id" },
+    "idioma": { "enum": ["pt", "es", "en"] },
+    "revisao": { "const": true, "description": "Vídeo que cobre várias técnicas (não é específico desta)." },
+    "inicio_seg": { "type": "integer", "minimum": 0 },
+    "fim_seg": { "type": "integer", "minimum": 1, "description": "inicio_seg < fim_seg é checado em código." },
+    "fonte": { "$ref": "comum.schema.json#/$defs/url", "description": "Obrigatório em data/ para vídeo novo (ADR 005). Não é publicado." },
+    "legado": { "const": true, "description": "Só em data/: vídeo vindo de tools/fonte-congelada, sem fonte registrada (ADR 005). Não é publicado." }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "G03",
+  "nome": "Armlock invertido",
+  "bloco": 5,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda fechada – por baixo",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Finalizar o braço com pressão de antebraço",
+  "prerequisito": "Braço preso no peito com o cotovelo para fora",
+  "passos": [
+    "Prender o braço no peito",
+    "Cotovelo dele para fora",
+    "Antebraço acima do cotovelo",
+    "Pressionar"
+  ],
+  "pontos_atencao": [
+    "Cotovelo para fora",
+    "Pressão acima do cotovelo",
+    "Controle total"
+  ],
+  "erro_comum": "Pressionar no cotovelo",
+  "principios": [
+    {
+      "id": "alavanca",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Puxa o braço",
+  "continuacao": "G02",
+  "conexoes": [
+    "G02",
+    "S15"
+  ],
+  "videos": [
+    {
+      "youtube_id": "l3aJVfJ3KR8",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+}

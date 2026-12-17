@@ -1,0 +1,50 @@
+{
+  "id": "G21",
+  "nome": "Armlock do triângulo",
+  "bloco": 5,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda fechada – por baixo",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Finalizar o braço quando o triângulo é defendido",
+  "prerequisito": "Triângulo encaixado",
+  "passos": [
+    "Montar o triângulo",
+    "Segurar o braço preso",
+    "Girar o quadril",
+    "Finalizar no armlock"
+  ],
+  "pontos_atencao": [
+    "Braço preso no peito",
+    "Girar o quadril",
+    "Quadril alto"
+  ],
+  "erro_comum": "Soltar o braço na transição",
+  "principios": [
+    {
+      "id": "posicao",
+      "principal": true
+    },
+    {
+      "id": "alavanca",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Puxa o braço",
+  "continuacao": "G05",
+  "conexoes": [
+    "G05",
+    "G20"
+  ],
+  "videos": [
+    {
+      "youtube_id": "HAZyWEEfQxE",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+}

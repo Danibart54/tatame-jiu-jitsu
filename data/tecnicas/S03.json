@@ -1,0 +1,55 @@
+{
+  "id": "S03",
+  "nome": "Reposição de guarda do 100 kg",
+  "bloco": 3,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "100 kg – por baixo",
+  "posicao_chegada": "Guarda aberta – por baixo",
+  "objetivo_tipo": "sair",
+  "objetivo": "Recuperar a guarda quando está embaixo do 100 kg",
+  "prerequisito": "Antebraço como moldura no pescoço ou quadril",
+  "passos": [
+    "Moldura no pescoço e no quadril",
+    "Fuga de quadril para o lado oposto",
+    "Joelho entra por dentro",
+    "Recolocar as pernas na frente"
+  ],
+  "pontos_atencao": [
+    "Fuga de quadril em vez de força",
+    "Joelho entra entre vocês",
+    "Moldura antes de se mexer"
+  ],
+  "erro_comum": "Empurrar com força sem mover o quadril",
+  "principios": [
+    {
+      "id": "espaco",
+      "principal": true
+    },
+    {
+      "id": "quadril",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Acompanha e pressiona de novo",
+  "continuacao": "S04",
+  "conexoes": [
+    "S04",
+    "S12",
+    "F12"
+  ],
+  "videos": [
+    {
+      "youtube_id": "1Iab1zMjeZo",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "r4EKEl0Z8R4",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+}

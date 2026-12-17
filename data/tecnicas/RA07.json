@@ -1,0 +1,55 @@
+{
+  "id": "RA07",
+  "nome": "Cadeira elétrica (electric chair)",
+  "bloco": 12,
+  "nivel": 4,
+  "modalidade": "nogi",
+  "obrigatoria": false,
+  "posicao_partida": "Lockdown (meia guarda travada) – por baixo",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "inverter",
+  "objetivo": "Do lockdown, entrar embaixo e abrir as pernas do adversário para raspar",
+  "prerequisito": "Lockdown firme e underhook",
+  "passos": [
+    "Do lockdown, pegar a perna livre dele por baixo",
+    "Passar o ombro embaixo da perna livre",
+    "Esticar o lockdown e levantar a perna livre",
+    "Raspar e subir por cima"
+  ],
+  "pontos_atencao": [
+    "Lockdown esticado o tempo todo",
+    "Ombro bem embaixo da perna livre",
+    "Subir por cima logo depois da raspagem"
+  ],
+  "erro_comum": "Forçar a abertura das pernas rápido demais, machucando o quadril dele",
+  "principios": [
+    {
+      "id": "kuzushi",
+      "principal": true
+    },
+    {
+      "id": "alavanca",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Cai para o lado para aliviar a pressão",
+  "continuacao": "L18",
+  "conexoes": [
+    "GM09",
+    "GM08"
+  ],
+  "videos": [
+    {
+      "youtube_id": "HKeP2D1hmmU",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "-2Uuvg3B-WI",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "seguranca": "A abertura das pernas pode lesionar a virilha e o quadril: abra devagar e solte no primeiro sinal. Confira o regulamento do seu evento; o professor decide.",
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

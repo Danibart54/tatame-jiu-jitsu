@@ -1,0 +1,50 @@
+{
+  "id": "R18",
+  "nome": "Raspagem da guarda aranha",
+  "bloco": 4,
+  "nivel": 2,
+  "modalidade": "gi",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda aberta – por baixo",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "inverter",
+  "objetivo": "Desequilibrar com os pés nos bíceps e virar",
+  "prerequisito": "Pegadas nas duas mangas e pés nos bíceps",
+  "passos": [
+    "Pegar as duas mangas",
+    "Colocar os pés nos bíceps",
+    "Puxar uma manga e estender a perna do outro lado",
+    "Girar o quadril e derrubar"
+  ],
+  "pontos_atencao": [
+    "Pegadas firmes nas mangas",
+    "Uma perna empurra enquanto a outra puxa",
+    "Girar o quadril no sentido da raspagem"
+  ],
+  "erro_comum": "Esticar as pernas sem puxar as mangas",
+  "principios": [
+    {
+      "id": "pegadas",
+      "principal": true
+    },
+    {
+      "id": "kuzushi",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Solta as mangas",
+  "continuacao": "G24",
+  "conexoes": [
+    "G24",
+    "P20"
+  ],
+  "videos": [
+    {
+      "youtube_id": "YpPFP0CI0u8",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+}

@@ -1,0 +1,55 @@
+{
+  "id": "PA02",
+  "nome": "Passagem body lock",
+  "bloco": 13,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Meia guarda – por cima",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "passar",
+  "objetivo": "Abraçar a cintura do adversário e usar o peso para passar a guarda",
+  "prerequisito": "Mãos travadas atrás da cintura dele e quadril colado",
+  "passos": [
+    "Travar as mãos na cintura dele",
+    "Pressionar o quadril dele no chão",
+    "Soltar uma perna e passar o joelho por cima",
+    "Ir para o 100 kg ou para a montada"
+  ],
+  "pontos_atencao": [
+    "Cabeça no peito dele",
+    "Quadril pesado",
+    "Liberar a perna com movimentos curtos"
+  ],
+  "erro_comum": "Ficar com a cabeça alta e ser raspado",
+  "principios": [
+    {
+      "id": "base",
+      "principal": true
+    },
+    {
+      "id": "quadril",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Coloca a meia guarda",
+  "continuacao": "L18",
+  "conexoes": [
+    "P14",
+    "P10",
+    "PA10"
+  ],
+  "videos": [
+    {
+      "youtube_id": "YEO21xIVZm4",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "PEE8G2ow3Uk",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

@@ -1,0 +1,55 @@
+{
+  "id": "PA05",
+  "nome": "Passagem contra a De La Riva",
+  "bloco": 13,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "De La Riva – por cima",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "passar",
+  "objetivo": "Neutralizar o gancho De La Riva e passar pelo lado",
+  "prerequisito": "Soltar a pegada dele no seu tornozelo",
+  "passos": [
+    "Soltar a pegada do tornozelo",
+    "Girar o joelho da perna enganchada para dentro",
+    "Segurar o joelho dele e baixar o quadril",
+    "Passar pelo lado e estabilizar"
+  ],
+  "pontos_atencao": [
+    "Quebrar as pegadas primeiro",
+    "Joelho para dentro desfaz o gancho",
+    "Baixar o quadril antes de passar"
+  ],
+  "erro_comum": "Ficar parado em pé com o gancho encaixado",
+  "principios": [
+    {
+      "id": "pegadas",
+      "principal": true
+    },
+    {
+      "id": "base",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Troca para a Reverse De La Riva",
+  "continuacao": "PA06",
+  "conexoes": [
+    "GM01",
+    "PA11",
+    "P13"
+  ],
+  "videos": [
+    {
+      "youtube_id": "LPK_hclm6WI",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "EQRSxAMug3s",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

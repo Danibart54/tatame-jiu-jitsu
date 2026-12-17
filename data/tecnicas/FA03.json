@@ -1,0 +1,54 @@
+{
+  "id": "FA03",
+  "nome": "Estrangulamento rodado (loop choke)",
+  "bloco": 16,
+  "nivel": 4,
+  "modalidade": "gi",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda aberta – por baixo",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Estrangular com a gola quando o adversário abaixa a cabeça para passar",
+  "prerequisito": "Pegada cruzada e funda na gola",
+  "passos": [
+    "Pegar a gola do lado oposto, com a mão por dentro",
+    "Esperar ele abaixar a cabeça para passar",
+    "Passar a cabeça dele por dentro do laço com o outro braço",
+    "Rolar por baixo e apertar"
+  ],
+  "pontos_atencao": [
+    "Gola funda, perto do pescoço",
+    "Fazer quando a cabeça desce",
+    "Rolar para fechar o laço"
+  ],
+  "erro_comum": "Pegar a gola rasa e o laço ficar largo",
+  "principios": [
+    {
+      "id": "timing",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Levanta a cabeça e tira do laço",
+  "continuacao": "G01",
+  "conexoes": [
+    "G08",
+    "FA04"
+  ],
+  "videos": [
+    {
+      "youtube_id": "GKKwc3hFCEc",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "7PvzoOFqVuE",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

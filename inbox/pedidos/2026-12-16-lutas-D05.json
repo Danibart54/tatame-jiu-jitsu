@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-16-lutas-D05",
+  "para": "analista-lutas",
+  "de": "conselho item 14",
+  "criado_em": "2026-12-16",
+  "tipo": "luta para técnica do exame sem luta",
+  "tecnica": {
+    "id": "D05",
+    "nome": "Saída de gravata lateral no chão",
+    "bloco": 2,
+    "obrigatoria": true,
+    "posicao_partida": "Kesa-gatame – por baixo",
+    "posicao_chegada": "Guarda aberta – por baixo"
+  },
+  "o_que_procurar": "Atleta preso por baixo do kesa-gatame (gravata lateral no chão, adversário sentado de lado com o braço em volta do pescoço) que protege o pescoço com a mão de dentro, fica de lado de frente para quem prende, faz fuga de quadril e repõe a guarda.",
+  "lado_a_analisar": "quem está por baixo (defesa e saída), não só quem prende",
+  "modalidade": "gi",
+  "modalidade_alternativa": "nogi",
+  "onde_procurar": "Lutas com kimono em que o kesa-gatame aparece com frequência (atletas com base de judô); a saída tem de estar descrita em fonte aberta ou visível no vídeo oficial.",
+  "observacao": "Posição menos comum no jiu-jitsu esportivo de alto nível. Se não houver luta documentada depois de uma busca honesta, registrar 'sem luta encontrada' no resumo e passar para o próximo pedido da fila (não inventar lance).",
+  "prioridade": 1,
+  "prioridade_nivel": "alta (obrigatória do exame)",
+  "criterio_de_aceite": [
+    "Luta com fatos confirmados (evento, ano, atletas, resultado) e URL",
+    "Momento com tecnica_id D05 e descrição do lado de quem sai",
+    "Vídeo oficial ou de canal legítimo, só embed"
+  ],
+  "fonte_da_fila": "public/data/tecnicas.json (versao 331df1b836) cruzado com os tecnica_id dos momentos de inbox/lutas/ em 2026-12-16",
+  "status": "aberto"
+}

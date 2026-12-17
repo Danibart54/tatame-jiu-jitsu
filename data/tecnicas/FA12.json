@@ -1,0 +1,55 @@
+{
+  "id": "FA12",
+  "nome": "Chave de punho (mão de vaca)",
+  "bloco": 16,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda fechada – por baixo",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Torcer o punho quando o adversário segura você para defender o estrangulamento",
+  "prerequisito": "Mão dele segurando você, presa contra o seu peito",
+  "passos": [
+    "Quando ele segura a sua gola ou o seu braço, prender a mão dele no seu peito",
+    "Dobrar o punho dele para dentro",
+    "Pressionar com o antebraço",
+    "Aplicar devagar"
+  ],
+  "pontos_atencao": [
+    "Mão dele presa no seu peito",
+    "Punho dobrado para dentro",
+    "Pressão lenta: o punho lesiona rápido"
+  ],
+  "erro_comum": "Tentar dobrar o punho com a mão dele solta",
+  "principios": [
+    {
+      "id": "alavanca",
+      "principal": true
+    },
+    {
+      "id": "timing",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Solta a pegada",
+  "continuacao": "G01",
+  "conexoes": [
+    "G01",
+    "G09",
+    "FA03"
+  ],
+  "videos": [
+    {
+      "youtube_id": "cDliFYMX1Zc",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "2ZOB9THQ3bs",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

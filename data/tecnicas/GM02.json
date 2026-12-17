@@ -1,0 +1,55 @@
+{
+  "id": "GM02",
+  "nome": "Reverse De La Riva",
+  "bloco": 11,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda aberta – por baixo",
+  "posicao_chegada": "Reverse De La Riva – por baixo",
+  "objetivo_tipo": "proteger",
+  "objetivo": "Bloquear o corte de joelho com o gancho por dentro e abrir caminho para inversões e costas",
+  "prerequisito": "Gancho por dentro da perna da frente e pegada na calça ou na manga do mesmo lado",
+  "passos": [
+    "Ao sentir o corte de joelho, girar o quadril para dentro",
+    "Passar o pé por dentro e enganchar a coxa por trás",
+    "Segurar a calça ou a manga do lado do gancho",
+    "Usar o outro pé no quadril ou na perna de trás dele"
+  ],
+  "pontos_atencao": [
+    "Joelho de dentro aponta para o chão, fechando o caminho do corte",
+    "Gancho fundo puxando a coxa para você",
+    "Ombros fora da linha da passagem"
+  ],
+  "erro_comum": "Ficar de costas retas no chão e deixar o passador amassar o peito",
+  "principios": [
+    {
+      "id": "espaco",
+      "principal": true
+    },
+    {
+      "id": "angulo",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Troca de lado e tenta o passo longo (long step)",
+  "continuacao": "RA02",
+  "conexoes": [
+    "GM01",
+    "P23",
+    "RA09"
+  ],
+  "videos": [
+    {
+      "youtube_id": "LKJ3MqFOj24",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "lj985a5UJl0",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

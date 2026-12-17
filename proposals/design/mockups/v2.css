@@ -1,0 +1,205 @@
+/* Mockup v2 "vivo" (16/12/2026). Não é código de produção.
+   Fonte de títulos: Barlow Condensed (SIL OFL 1.1), hospedada aqui em ./fonts, sem CDN.
+   Na produção ela iria para public/fonts/ (decisão do arquiteto). */
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: url("fonts/barlow-condensed-600.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url("fonts/barlow-condensed-700.woff2") format("woff2"); }
+
+/* ---------- Tokens v2 ---------- */
+.tela, .tema[data-tema] {
+  --fonte-titulo: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
+  --fonte-texto: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --e-1: 4px; --e-2: 8px; --e-3: 12px; --e-4: 16px; --e-5: 24px; --e-6: 32px;
+  --raio-faixa: 3px; --raio-controle: 10px; --raio-cartao: 16px;
+  --curva-pegada: cubic-bezier(.3, 1.4, .5, 1);
+  /* cores que não mudam com o tema */
+  --primaria: #F25A0C; --sobre-primaria: #2B1206; --primaria-borda: #B5300A;
+  --fita: #C41F18; --sobre-fita: #FFFFFF; --grau: #FFFFFF; --grau-hoje: #FFD23F;
+  --sol: #FFC83D; --sobre-sol: #2B1206; --sobre-sol-2: #7A3B17; --costura-sol: #E39B00;
+  --ambar: #FF9F1C; --coral: #FF5A4E;
+  --faixa-branca: #FFFFFF; --faixa-azul: #1D4ED8; --faixa-roxa: #7E22CE; --faixa-marrom: #78350F; --faixa-preta: #111111;
+}
+[data-tema="claro"] {
+  --fundo: #FFF4E6; --superficie: #FFFFFF; --superficie-2: #FFE6CC;
+  --texto: #2B1206; --texto-2: #7A3B17;
+  --primaria-texto: #B5300A; --primaria-linha: #D9480F;
+  --sol-suave: #FFF0C2; --coral-suave: #FFE0DA; --coral-texto: #B3261E;
+  --certo: #1E7B34; --certo-suave: #DDF5D3; --erro: #B3261E; --erro-suave: #FFE0DA;
+  --costura: #FFC9A0; --borda-campo: #C0612A; --foco: #2B1206;
+  --fita-contorno: transparent;
+  --sombra-2: 0 10px 28px rgb(122 59 23 / .22);
+  color-scheme: light;
+}
+[data-tema="escuro"] {
+  --fundo: #2E0B07; --superficie: #471309; --superficie-2: #5E1A0D;
+  --texto: #FFF1E2; --texto-2: #FFC9A8;
+  --primaria-texto: #FF9A5C; --primaria-linha: #FF7A2F;
+  --sol-suave: #6A2E0C; --coral-suave: #6E1A12; --coral-texto: #FF8A7A;
+  --certo: #8EE08A; --certo-suave: #173A1C; --erro: #FF8A7A; --erro-suave: #4D1512;
+  --costura: #7A2A18; --borda-campo: #D98A66; --foco: #FFC83D;
+  --fita-contorno: #FF8A7A;
+  --sombra-2: 0 10px 28px rgb(0 0 0 / .45);
+  color-scheme: dark;
+}
+
+/* ---------- Página do mockup ---------- */
+html, body { margin: 0; }
+body { background: var(--fundo); }
+.tela { width: 100%; max-width: 100%; min-height: 100vh; box-sizing: border-box; position: relative;
+  background: var(--fundo); color: var(--texto); font: 16px/1.5 var(--fonte-texto); padding: 0 var(--e-4) 88px; }
+.tela *, .tela *::before, .tela *::after { box-sizing: border-box; }
+
+/* ---------- Tipografia ---------- */
+.tela h1, .tela h2, .tela h3 { font-family: var(--fonte-titulo); margin: 0; }
+.t-tela { font-weight: 700; font-size: 2.25rem; line-height: 1; }
+.t-secao { font-weight: 700; font-size: 1.5rem; line-height: 1.05; }
+.t-sub { font-weight: 600; font-size: 1.125rem; line-height: 1.2; }
+.apoio { font-size: .875rem; line-height: 1.4; color: var(--texto-2); }
+.num { font-family: var(--fonte-titulo); font-variant-numeric: tabular-nums; font-weight: 700; line-height: .9; }
+.num-gg { font-size: 4rem; }
+.num-m { font-size: 2rem; }
+.num .de { font-size: .6em; font-weight: 600; color: var(--texto-2); }
+.visual-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.linha { display: flex; align-items: center; gap: var(--e-2); flex-wrap: wrap; }
+.espaco { flex: 1; }
+
+/* ---------- Topo ---------- */
+.topo { display: flex; align-items: center; gap: var(--e-2); height: 60px; }
+.marca { font: 700 1.625rem/1 var(--fonte-titulo); display: flex; align-items: center; gap: var(--e-2); letter-spacing: .01em; }
+.contador { margin-left: auto; display: inline-flex; align-items: center; gap: var(--e-2); min-height: 44px; padding: 0 var(--e-3);
+  background: var(--sol); color: var(--sobre-sol); border-radius: var(--raio-controle); text-decoration: none; }
+.contador .num { font-size: 1.5rem; }
+.conta { min-width: 44px; min-height: 44px; border-radius: 50%; border: 2px solid var(--borda-campo); background: var(--superficie); color: var(--texto); font: 700 1.1rem var(--fonte-titulo); }
+
+/* ---------- Faixa e ponta ---------- */
+/* A ponta é a fita vermelha da faixa. Graus brancos: cheio = feito, contorno = falta, amarelo = hoje. */
+.ponta { display: inline-flex; align-items: center; justify-content: space-evenly; gap: var(--e-1);
+  height: 22px; min-width: 30px; padding: 0 6px; background: var(--fita); border-radius: var(--raio-faixa);
+  box-shadow: 0 0 0 1px var(--fita-contorno); vertical-align: middle; position: relative; }
+.ponta .g { width: 6px; height: 68%; border-radius: 1px; box-shadow: inset 0 0 0 2px var(--grau); }
+.ponta .g.c { background: var(--grau); }
+.ponta .g.h { box-shadow: inset 0 0 0 3px var(--grau-hoje); }
+.ponta .g.x { box-shadow: none; width: 10px; position: relative; }
+.ponta .g.x::before, .ponta .g.x::after { content: ""; position: absolute; left: 4px; top: 0; height: 100%; width: 2.5px; background: var(--grau); transform: rotate(35deg); border-radius: 1px; }
+.ponta .g.x::after { transform: rotate(-35deg); }
+.ponta.p { height: 16px; min-width: 32px; padding: 0 4px; gap: 3px; }
+.ponta.p .g { width: 4px; box-shadow: inset 0 0 0 1.5px var(--grau); }
+.ponta.p .g.c { box-shadow: none; }
+.ponta.p .g.h { box-shadow: inset 0 0 0 2px var(--grau-hoje); }
+.ponta.g7 { display: flex; width: 100%; height: 36px; padding: 0 var(--e-3); }
+.ponta.g7 .g { width: 12px; height: 62%; box-shadow: inset 0 0 0 2.5px var(--grau); }
+.ponta.g7 .g.c { box-shadow: none; }
+.ponta.g7 .g.h { box-shadow: inset 0 0 0 3.5px var(--grau-hoje); }
+.ponta.ouro { background: var(--sol); box-shadow: 0 0 0 1px var(--costura-sol); }
+.ponta.ouro .g { background: var(--sobre-sol); box-shadow: none; }
+.ponta.vazia { background: transparent; box-shadow: inset 0 0 0 2px var(--borda-campo); }
+.ponta.vazia .g { box-shadow: inset 0 0 0 1.5px var(--borda-campo); }
+
+/* faixa mini: corpo colorido + ponta */
+.faixa-mini { display: inline-flex; align-items: stretch; flex: none; height: 16px; }
+.faixa-mini > b { width: 16px; background: var(--cor, var(--primaria)); border-radius: var(--raio-faixa) 0 0 var(--raio-faixa); }
+.faixa-mini > .ponta { border-radius: 0 var(--raio-faixa) var(--raio-faixa) 0; height: 16px; }
+
+/* nível da técnica: a faixa de verdade, com a ponta preta (como no tatame) */
+.nivel { display: inline-flex; align-items: center; gap: var(--e-2); font-size: .875rem; font-weight: 600; color: var(--texto-2); }
+.nivel .faixa { display: inline-flex; height: 12px; border-radius: 2px; overflow: hidden; box-shadow: 0 0 0 1.5px var(--borda-campo); }
+.nivel .faixa b { width: 26px; background: var(--cor); }
+.nivel .faixa i { width: 10px; background: var(--faixa-preta); }
+
+/* ---------- Faixa de dias: o bloco "vivo" do topo ---------- */
+.faixa-dias { margin: 0 calc(var(--e-4) * -1); padding: 16px var(--e-4) 14px; background: var(--sol); color: var(--sobre-sol); position: relative; }
+.faixa-dias::before, .faixa-dias::after { /* costuras da faixa */
+  content: ""; position: absolute; left: 0; right: 0; border-top: 2px dashed var(--costura-sol); }
+.faixa-dias::before { top: 6px; } .faixa-dias::after { bottom: 6px; }
+.faixa-dias .topo-dias { display: flex; align-items: flex-end; gap: var(--e-3); }
+.faixa-dias .num-gg { color: var(--sobre-sol); }
+.faixa-dias .rot { font: 700 1.375rem/1 var(--fonte-titulo); }
+.faixa-dias .apoio { color: var(--sobre-sol-2); }
+.dias-rotulos { display: grid; grid-template-columns: repeat(7, 1fr); padding: 0 var(--e-3); margin-top: 4px; text-align: center; font-size: .875rem; color: var(--sobre-sol-2); font-weight: 600; }
+.dias-rotulos .hoje { color: var(--sobre-sol); font-weight: 800; }
+
+/* ---------- Cartão do plano (a ficha) ---------- */
+.ficha { background: var(--superficie-2); border-radius: var(--raio-cartao); padding: var(--e-3) var(--e-4) var(--e-4); margin-top: var(--e-4); }
+.ficha .t-secao { font-size: 1.5rem; }
+.ficha .rota-txt { margin: 2px 0 var(--e-3); font-size: .9375rem; font-weight: 600; color: var(--texto); }
+.ficha .rota-txt .seta { color: var(--primaria-texto); font-weight: 800; }
+
+
+
+
+/* ---------- Botões ---------- */
+.botao { min-height: 48px; padding: 10px 18px; border-radius: var(--raio-controle); font: 700 1rem/1.2 var(--fonte-texto);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--e-2); cursor: pointer; text-decoration: none; border: 0; }
+.botao.primario { background: var(--primaria); color: var(--sobre-primaria); box-shadow: inset 0 -3px 0 var(--primaria-borda); }
+.botao.fita { background: var(--fita); color: var(--sobre-fita); box-shadow: inset 0 -3px 0 rgb(0 0 0 / .22); }
+.botao.secundario { background: var(--superficie); color: var(--primaria-texto); border: 2px solid var(--primaria-linha); }
+.botao.discreto { background: transparent; color: var(--texto); border: 1.5px solid var(--borda-campo); }
+.botao.texto { background: none; color: var(--primaria-texto); padding: 10px 4px; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; }
+.botao.largo { width: 100%; }
+.botao.alto { min-height: 60px; font-size: 1.125rem; }
+.botao svg, .icone { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* ---------- Seções direto no fundo ---------- */
+.secao { padding: var(--e-5) 0 0; }
+.secao + .secao { margin-top: var(--e-2); }
+.marco { display: flex; align-items: center; gap: var(--e-3); min-height: 48px; margin-top: var(--e-2); }
+.marco input { width: 26px; height: 26px; accent-color: var(--primaria); margin: 0; flex: none; }
+.marco .caixa { width: 26px; height: 26px; border: 2px solid var(--borda-campo); border-radius: 6px; background: var(--superficie); flex: none; }
+
+/* Revisões: painel coral */
+.painel-coral { background: var(--coral-suave); border-radius: var(--raio-cartao) var(--raio-cartao) var(--raio-cartao) 4px; padding: var(--e-4); }
+.painel-coral .num-m { color: var(--coral-texto); font-size: 2.5rem; }
+
+/* Semana */
+.metricas { display: flex; gap: var(--e-4); margin-top: var(--e-3); }
+.metricas > div { flex: 1; min-width: 0; }
+.metricas .rot { display: block; margin: 6px 0; font-size: .875rem; color: var(--texto-2); }
+.selo { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--raio-faixa); font-size: .875rem; font-weight: 700; background: var(--sol); color: var(--sobre-sol); }
+
+.rodape-login { display: flex; align-items: center; gap: var(--e-3); margin-top: var(--e-5); padding-top: var(--e-4); border-top: 2px dashed var(--costura); }
+
+/* ---------- Abas ---------- */
+.abas { position: fixed; left: 0; right: 0; bottom: 0; height: 68px; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--superficie); border-top: 2px solid var(--costura); z-index: 5; }
+.abas a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: .8125rem; font-weight: 700; color: var(--texto-2); text-decoration: none; }
+.abas a .ic { display: grid; place-items: center; width: 56px; height: 30px; border-radius: 999px; }
+.abas a.ativa { color: var(--texto); }
+.abas a.ativa .ic { background: var(--primaria); color: var(--sobre-primaria); }
+.abas svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Quiz ---------- */
+.cab-analise { display: flex; align-items: center; gap: var(--e-2); height: 64px; }
+.cab-analise .voltar { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--borda-campo); color: var(--texto); background: var(--superficie); }
+.placa-tecnica { background: var(--primaria); color: var(--sobre-primaria); margin: 0 calc(var(--e-4) * -1); padding: var(--e-4); box-shadow: inset 0 -4px 0 var(--primaria-borda); }
+.placa-tecnica h1 { font-size: 2rem; line-height: 1; }
+.placa-tecnica .meta { font-size: .875rem; font-weight: 600; margin-top: 6px; display: flex; gap: var(--e-3); flex-wrap: wrap; align-items: center; }
+.placa-tecnica .nivel { color: var(--sobre-primaria); }
+.placa-tecnica .nivel .faixa { box-shadow: 0 0 0 1.5px var(--sobre-primaria); }
+.tag-obrig { background: var(--sobre-primaria); color: var(--sol); padding: 1px 8px; border-radius: var(--raio-faixa); font-weight: 700; }
+.progresso-quiz { display: flex; align-items: center; gap: var(--e-3); margin: var(--e-4) 0 var(--e-2); }
+.progresso-quiz .ponta { height: 30px; min-width: 120px; padding: 0 10px; }
+.progresso-quiz .ponta .g { width: 9px; }
+.pergunta { font: 700 1.25rem/1.3 var(--fonte-texto); margin: var(--e-2) 0 var(--e-3); }
+.alt { display: flex; gap: var(--e-3); align-items: center; width: 100%; min-height: 56px; padding: 10px 12px; text-align: left;
+  border: 2px solid var(--borda-campo); border-radius: var(--raio-controle); background: var(--superficie); color: var(--texto); font: 500 1rem/1.35 var(--fonte-texto); margin-top: var(--e-2); }
+.alt .letra { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 6px; background: var(--superficie-2); font: 700 1.25rem/1 var(--fonte-titulo); color: var(--texto); }
+.alt.certa { border-color: var(--certo); background: var(--certo-suave); }
+.alt.certa .letra { background: var(--certo); color: var(--superficie); }
+.alt.apagada { opacity: 1; color: var(--texto-2); }
+.explicacao { margin-top: var(--e-3); padding: var(--e-3) var(--e-4); border-radius: var(--raio-controle); background: var(--sol-suave); color: var(--texto); }
+.explicacao .tit { display: flex; align-items: center; gap: var(--e-2); font: 700 1.25rem/1 var(--fonte-titulo); color: var(--certo); margin-bottom: 4px; }
+[data-tema="claro"] .explicacao .tit { color: var(--certo); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ponta .g.c.nova { animation: grau .18s var(--curva-pegada) both; }
+  .alt.certa { animation: assentar .18s var(--curva-pegada) both; }
+}
+@keyframes grau { from { transform: rotate(90deg) scaleY(.2); } to { transform: none; } }
+@keyframes assentar { from { transform: translateY(-2px); } to { transform: none; } }
+
+/* ---------- Desktop: Hoje em duas colunas ---------- */
+@media (min-width: 900px) {
+  .tela.hoje { max-width: 1040px; margin: 0 auto; padding: 0 var(--e-6) 96px; }
+  .tela.hoje .colunas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-6); align-items: start; }
+  .tela.hoje .faixa-dias { margin: 0; border-radius: var(--raio-faixa); }
+  .abas { max-width: 1040px; margin: 0 auto; }
+}

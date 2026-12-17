@@ -1,0 +1,1766 @@
+{
+  "base": "public/data/tecnicas.json versão 0ef7b6177b, 292 técnicas, 53 textos de posição",
+  "calculo": {
+    "exercicio-individual": {
+      "partem": 11,
+      "chegam": 6,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [
+          "F03",
+          "F05",
+          "F06",
+          "F14"
+        ],
+        "passar": [],
+        "raspar": [],
+        "controlar": [
+          "F07"
+        ],
+        "derrubar": [],
+        "proteger": [
+          "F01",
+          "F02",
+          "F04",
+          "F10",
+          "F11",
+          "F13"
+        ]
+      },
+      "saidas": [
+        "F01→em-pe",
+        "F02→em-pe",
+        "F04→em-pe",
+        "F07→em-pe",
+        "F14→guarda-aberta-por-baixo"
+      ],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "finalizacao": {
+      "partem": 0,
+      "chegam": 83,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "em-pe": {
+      "partem": 36,
+      "chegam": 23,
+      "por_objetivo": {
+        "atacar_finalizar": [
+          "Q12"
+        ],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [
+          "F09",
+          "D14",
+          "C14",
+          "NE01",
+          "NE02",
+          "NE05",
+          "NE09",
+          "GM13"
+        ],
+        "derrubar": [
+          "F15",
+          "Q01",
+          "Q02",
+          "Q03",
+          "Q04",
+          "Q05",
+          "Q06",
+          "Q07",
+          "Q08",
+          "Q09",
+          "Q10",
+          "Q13",
+          "Q14",
+          "Q15",
+          "Q16",
+          "Q17",
+          "Q18",
+          "Q19",
+          "Q20",
+          "NE03",
+          "NE07",
+          "NE10",
+          "NE11",
+          "NE12"
+        ],
+        "proteger": [
+          "D10",
+          "Q11",
+          "NE08"
+        ]
+      },
+      "saidas": [
+        "C14→costas-atacando",
+        "Q01→100kg-por-cima",
+        "Q02→100kg-por-cima",
+        "Q03→100kg-por-cima",
+        "Q04→100kg-por-cima",
+        "Q05→100kg-por-cima",
+        "Q06→100kg-por-cima",
+        "Q07→100kg-por-cima",
+        "Q08→100kg-por-cima",
+        "Q09→100kg-por-cima",
+        "Q10→100kg-por-cima",
+        "Q11→100kg-por-cima",
+        "Q13→100kg-por-cima",
+        "Q14→100kg-por-cima",
+        "Q15→100kg-por-cima",
+        "Q16→100kg-por-cima",
+        "Q17→100kg-por-cima",
+        "Q18→100kg-por-cima",
+        "Q19→100kg-por-cima",
+        "Q20→100kg-por-cima",
+        "NE03→gravata-de-frente-por-cima",
+        "NE05→costas-atacando",
+        "NE07→costas-atacando",
+        "NE09→costas-atacando",
+        "NE10→100kg-por-cima",
+        "GM13→guarda-aberta-por-baixo",
+        "NE11→100kg-por-cima",
+        "NE12→meia-guarda-por-cima"
+      ],
+      "defesas": [
+        "Q11 (contra Q06)",
+        "Q12 (contra Q06)",
+        "Q13 (contra Q05)",
+        "NE08 (contra Q07)"
+      ],
+      "sofridas_sem_defesa": []
+    },
+    "em-pe-agarrado": {
+      "partem": 12,
+      "chegam": 0,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [
+          "D03",
+          "D06",
+          "D07",
+          "D11",
+          "D12",
+          "D15"
+        ],
+        "passar": [],
+        "raspar": [],
+        "controlar": [
+          "D08"
+        ],
+        "derrubar": [],
+        "proteger": [
+          "D01",
+          "D02",
+          "D04",
+          "D09",
+          "D13"
+        ]
+      },
+      "saidas": [
+        "D01→em-pe",
+        "D02→em-pe",
+        "D03→em-pe",
+        "D04→em-pe",
+        "D06→em-pe",
+        "D07→em-pe",
+        "D08→em-pe",
+        "D09→em-pe",
+        "D11→em-pe",
+        "D12→em-pe",
+        "D13→em-pe",
+        "D15→em-pe"
+      ],
+      "defesas": [
+        "D09 (contra G07, Q12)"
+      ],
+      "sofridas_sem_defesa": []
+    },
+    "guarda-fechada-por-baixo": {
+      "partem": 36,
+      "chegam": 4,
+      "por_objetivo": {
+        "atacar_finalizar": [
+          "R16",
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G06",
+          "G07",
+          "G08",
+          "G09",
+          "G10",
+          "G12",
+          "G18",
+          "G19",
+          "G20",
+          "G21",
+          "G22",
+          "G23",
+          "FA06",
+          "FA11",
+          "FA12",
+          "NC05",
+          "NC06",
+          "NC09",
+          "FA13"
+        ],
+        "sair": [],
+        "passar": [],
+        "raspar": [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R13",
+          "R14",
+          "R15",
+          "R25"
+        ],
+        "controlar": [
+          "G15",
+          "G16",
+          "C02"
+        ],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "R01→montada-por-cima",
+        "R02→montada-por-cima",
+        "R03→montada-por-cima",
+        "R04→montada-por-cima",
+        "R13→montada-por-cima",
+        "R14→montada-por-cima",
+        "R15→100kg-por-cima",
+        "R25→montada-por-cima",
+        "C02→costas-atacando"
+      ],
+      "defesas": [
+        "R13 (contra S19)",
+        "R15 (contra S25)"
+      ],
+      "sofridas_sem_defesa": []
+    },
+    "guarda-fechada-por-cima": {
+      "partem": 11,
+      "chegam": 8,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [
+          "S18"
+        ],
+        "passar": [
+          "P06",
+          "P07",
+          "P16"
+        ],
+        "raspar": [],
+        "controlar": [
+          "P01",
+          "P02"
+        ],
+        "derrubar": [],
+        "proteger": [
+          "S15",
+          "S17",
+          "S19",
+          "S20",
+          "S25"
+        ]
+      },
+      "saidas": [
+        "S18→100kg-por-cima",
+        "S20→100kg-por-cima",
+        "P06→100kg-por-cima",
+        "P07→100kg-por-cima",
+        "P16→guarda-aberta-por-cima"
+      ],
+      "defesas": [
+        "S15 (contra G02, G03)",
+        "S17 (contra G05, FA11)",
+        "S18 (contra G05)",
+        "S19 (contra G04)",
+        "S20 (contra G07, NC05)",
+        "S25 (contra G06)",
+        "P01 (contra G15)"
+      ],
+      "sofridas_sem_defesa": [
+        "R16",
+        "G01",
+        "G08",
+        "G09",
+        "G10",
+        "G12",
+        "G18",
+        "G19",
+        "G20",
+        "G21",
+        "G22",
+        "G23",
+        "FA06",
+        "FA12",
+        "NC06",
+        "FA13"
+      ]
+    },
+    "guarda-aberta-por-baixo": {
+      "partem": 32,
+      "chegam": 17,
+      "por_objetivo": {
+        "atacar_finalizar": [
+          "G11",
+          "G13",
+          "G14",
+          "G24",
+          "G25",
+          "FA03"
+        ],
+        "sair": [],
+        "passar": [],
+        "raspar": [
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R10",
+          "R18",
+          "R19",
+          "R21",
+          "R22",
+          "R24",
+          "RA03"
+        ],
+        "controlar": [
+          "GM01",
+          "GM03",
+          "GM04",
+          "GM05",
+          "GM06",
+          "CA09"
+        ],
+        "derrubar": [],
+        "proteger": [
+          "P18",
+          "P19",
+          "P20",
+          "P21",
+          "P22",
+          "P24",
+          "GM02",
+          "GM11",
+          "NC01"
+        ]
+      },
+      "saidas": [
+        "R05→montada-por-cima",
+        "R06→100kg-por-cima",
+        "R07→100kg-por-cima",
+        "R08→100kg-por-cima",
+        "R10→100kg-por-cima",
+        "R18→100kg-por-cima",
+        "R19→100kg-por-cima",
+        "R21→100kg-por-cima",
+        "R22→100kg-por-cima",
+        "R24→100kg-por-cima",
+        "P24→guarda-fechada-por-baixo",
+        "GM01→de-la-riva-por-baixo",
+        "GM02→reverse-de-la-riva-por-baixo",
+        "GM03→guarda-x-por-baixo",
+        "GM04→single-leg-x-por-baixo",
+        "GM05→guarda-laco-por-baixo",
+        "GM06→50-50",
+        "GM11→guarda-invertida-por-baixo",
+        "RA03→100kg-por-cima",
+        "CA09→crab-ride-por-cima"
+      ],
+      "defesas": [
+        "P22 (contra P03)",
+        "NC01 (contra NC03)"
+      ],
+      "sofridas_sem_defesa": []
+    },
+    "guarda-aberta-por-cima": {
+      "partem": 13,
+      "chegam": 1,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [
+          "P03",
+          "P04",
+          "P05",
+          "P11",
+          "P12",
+          "P13",
+          "P14",
+          "P15",
+          "PA01",
+          "PA07",
+          "NC03"
+        ],
+        "raspar": [],
+        "controlar": [
+          "C04",
+          "PA11"
+        ],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "P03→100kg-por-cima",
+        "P04→100kg-por-cima",
+        "P05→100kg-por-cima",
+        "P11→100kg-por-cima",
+        "P12→100kg-por-cima",
+        "P13→100kg-por-cima",
+        "P14→100kg-por-cima",
+        "P15→100kg-por-cima",
+        "C04→costas-atacando",
+        "PA01→100kg-por-cima",
+        "PA07→100kg-por-cima",
+        "PA11→headquarters-por-cima",
+        "NC03→100kg-por-cima"
+      ],
+      "defesas": [
+        "P12 (contra R09)",
+        "PA07 (contra R18, G24)"
+      ],
+      "sofridas_sem_defesa": [
+        "G13",
+        "G14",
+        "G25",
+        "FA03"
+      ]
+    },
+    "guarda-borboleta-por-baixo": {
+      "partem": 3,
+      "chegam": 0,
+      "por_objetivo": {
+        "atacar_finalizar": [
+          "G17"
+        ],
+        "sair": [],
+        "passar": [],
+        "raspar": [
+          "R09",
+          "R20"
+        ],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "R09→100kg-por-cima",
+        "R20→100kg-por-cima"
+      ],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "guarda-borboleta-por-cima": {
+      "partem": 1,
+      "chegam": 0,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [
+          "PA03"
+        ],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "PA03→100kg-por-cima"
+      ],
+      "defesas": [],
+      "sofridas_sem_defesa": [
+        "G17"
+      ]
+    },
+    "guarda-sentada-por-baixo": {
+      "partem": 4,
+      "chegam": 0,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [
+          "NE06"
+        ],
+        "controlar": [
+          "GM10",
+          "GM12",
+          "RA11"
+        ],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "GM10→k-guard-por-baixo",
+        "GM12→single-leg-x-por-baixo",
+        "RA11→costas-atacando",
+        "NE06→100kg-por-cima"
+      ],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "guarda-sentada-por-cima": {
+      "partem": 0,
+      "chegam": 0,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "de-la-riva-por-baixo": {
+      "partem": 1,
+      "chegam": 1,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [
+          "RA01"
+        ],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "RA01→costas-atacando"
+      ],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "de-la-riva-por-cima": {
+      "partem": 1,
+      "chegam": 0,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [
+          "PA05"
+        ],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "PA05→100kg-por-cima"
+      ],
+      "defesas": [
+        "PA05 (contra GM01)"
+      ],
+      "sofridas_sem_defesa": []
+    },
+    "reverse-de-la-riva-por-baixo": {
+      "partem": 3,
+      "chegam": 1,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [
+          "RA02",
+          "RA09"
+        ],
+        "controlar": [
+          "GM07"
+        ],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "GM07→worm-guard-por-baixo",
+        "RA02→costas-atacando",
+        "RA09→100kg-por-cima"
+      ],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "reverse-de-la-riva-por-cima": {
+      "partem": 1,
+      "chegam": 0,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [
+          "PA06"
+        ],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "PA06→100kg-por-cima"
+      ],
+      "defesas": [
+        "PA06 (contra GM02, RA02)"
+      ],
+      "sofridas_sem_defesa": []
+    },
+    "guarda-laco-por-baixo": {
+      "partem": 1,
+      "chegam": 1,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [
+          "RA04"
+        ],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "RA04→100kg-por-cima"
+      ],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "guarda-laco-por-cima": {
+      "partem": 1,
+      "chegam": 0,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [
+          "PA08"
+        ],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "PA08→100kg-por-cima"
+      ],
+      "defesas": [
+        "PA08 (contra GM05, RA04)"
+      ],
+      "sofridas_sem_defesa": []
+    },
+    "worm-guard-por-baixo": {
+      "partem": 1,
+      "chegam": 1,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [
+          "RA05"
+        ],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "RA05→100kg-por-cima"
+      ],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "worm-guard-por-cima": {
+      "partem": 0,
+      "chegam": 0,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "guarda-x-por-baixo": {
+      "partem": 0,
+      "chegam": 1,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "guarda-x-por-cima": {
+      "partem": 0,
+      "chegam": 0,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "k-guard-por-baixo": {
+      "partem": 0,
+      "chegam": 1,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "k-guard-por-cima": {
+      "partem": 0,
+      "chegam": 0,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "single-leg-x-por-baixo": {
+      "partem": 3,
+      "chegam": 2,
+      "por_objetivo": {
+        "atacar_finalizar": [
+          "PE09"
+        ],
+        "sair": [],
+        "passar": [],
+        "raspar": [
+          "RA08"
+        ],
+        "controlar": [
+          "PE01"
+        ],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "RA08→100kg-por-cima",
+        "PE01→ashi-garami-atacando"
+      ],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "single-leg-x-por-cima": {
+      "partem": 0,
+      "chegam": 0,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [],
+      "defesas": [],
+      "sofridas_sem_defesa": [
+        "PE09"
+      ]
+    },
+    "guarda-invertida-por-baixo": {
+      "partem": 0,
+      "chegam": 1,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "guarda-invertida-por-cima": {
+      "partem": 0,
+      "chegam": 0,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "meia-guarda-por-baixo": {
+      "partem": 9,
+      "chegam": 3,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [
+          "R11",
+          "R12",
+          "R17",
+          "R23"
+        ],
+        "controlar": [
+          "C03",
+          "PE12"
+        ],
+        "derrubar": [],
+        "proteger": [
+          "P23",
+          "GM08",
+          "GM09"
+        ]
+      },
+      "saidas": [
+        "R11→100kg-por-cima",
+        "R12→100kg-por-cima",
+        "R17→100kg-por-cima",
+        "R23→100kg-por-cima",
+        "C03→costas-atacando",
+        "GM08→meia-guarda-profunda-por-baixo",
+        "GM09→lockdown-por-baixo",
+        "PE12→ashi-garami-atacando"
+      ],
+      "defesas": [
+        "P23 (contra P04)"
+      ],
+      "sofridas_sem_defesa": [
+        "NC10"
+      ]
+    },
+    "meia-guarda-por-cima": {
+      "partem": 9,
+      "chegam": 2,
+      "por_objetivo": {
+        "atacar_finalizar": [
+          "NC10"
+        ],
+        "sair": [],
+        "passar": [
+          "P09",
+          "P10",
+          "P25",
+          "PA02",
+          "PA04",
+          "PA10",
+          "NC02"
+        ],
+        "raspar": [],
+        "controlar": [
+          "P08"
+        ],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "P09→100kg-por-cima",
+        "P10→100kg-por-cima",
+        "P25→100kg-por-cima",
+        "PA02→100kg-por-cima",
+        "PA04→100kg-por-cima",
+        "PA10→100kg-por-cima",
+        "NC02→100kg-por-cima"
+      ],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "meia-guarda-profunda-por-baixo": {
+      "partem": 2,
+      "chegam": 1,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [
+          "RA06"
+        ],
+        "controlar": [
+          "RA12"
+        ],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "RA06→100kg-por-cima",
+        "RA12→costas-atacando"
+      ],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "meia-guarda-profunda-por-cima": {
+      "partem": 1,
+      "chegam": 0,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [
+          "PA09"
+        ],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "PA09→100kg-por-cima"
+      ],
+      "defesas": [
+        "PA09 (contra GM08, RA06)"
+      ],
+      "sofridas_sem_defesa": []
+    },
+    "lockdown-por-baixo": {
+      "partem": 1,
+      "chegam": 1,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [
+          "RA07"
+        ],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "RA07→100kg-por-cima"
+      ],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "lockdown-por-cima": {
+      "partem": 0,
+      "chegam": 0,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "headquarters-por-cima": {
+      "partem": 1,
+      "chegam": 1,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [
+          "PA12"
+        ],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "PA12→100kg-por-cima"
+      ],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "headquarters-por-baixo": {
+      "partem": 0,
+      "chegam": 0,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "leg-drag-por-cima": {
+      "partem": 1,
+      "chegam": 0,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [
+          "CA06"
+        ],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "CA06→costas-atacando"
+      ],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "leg-drag-por-baixo": {
+      "partem": 0,
+      "chegam": 0,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "ashi-garami-atacando": {
+      "partem": 5,
+      "chegam": 2,
+      "por_objetivo": {
+        "atacar_finalizar": [
+          "PE02",
+          "PE03",
+          "PE04",
+          "PE06"
+        ],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [
+          "PE08"
+        ],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "PE08→saddle-atacando"
+      ],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "ashi-garami-defendendo": {
+      "partem": 1,
+      "chegam": 0,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": [
+          "PE10"
+        ]
+      },
+      "saidas": [
+        "PE10→guarda-aberta-por-baixo"
+      ],
+      "defesas": [
+        "PE10 (contra G11, PE01, PE02)"
+      ],
+      "sofridas_sem_defesa": [
+        "PE03",
+        "PE04"
+      ]
+    },
+    "saddle-atacando": {
+      "partem": 1,
+      "chegam": 1,
+      "por_objetivo": {
+        "atacar_finalizar": [
+          "PE07"
+        ],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "saddle-defendendo": {
+      "partem": 1,
+      "chegam": 0,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": [
+          "PE11"
+        ]
+      },
+      "saidas": [
+        "PE11→guarda-aberta-por-baixo"
+      ],
+      "defesas": [
+        "PE11 (contra PE06, PE07, PE08)"
+      ],
+      "sofridas_sem_defesa": []
+    },
+    "50-50": {
+      "partem": 1,
+      "chegam": 1,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [
+          "RA10"
+        ],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "RA10→100kg-por-cima"
+      ],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "100kg-por-cima": {
+      "partem": 21,
+      "chegam": 78,
+      "por_objetivo": {
+        "atacar_finalizar": [
+          "L01",
+          "L02",
+          "L03",
+          "L04",
+          "L05",
+          "L06",
+          "L07",
+          "L08",
+          "L09",
+          "L10",
+          "L11",
+          "L12",
+          "L14",
+          "FA05",
+          "NC08"
+        ],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [
+          "P17",
+          "L18",
+          "L19",
+          "L20",
+          "M01",
+          "CA04"
+        ],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "L19→joelho-na-barriga-por-cima",
+        "L20→norte-sul-por-cima",
+        "M01→montada-por-cima",
+        "CA04→costas-atacando"
+      ],
+      "defesas": [
+        "NC08 (contra G07, NC05, NC09)"
+      ],
+      "sofridas_sem_defesa": [
+        "FA09"
+      ]
+    },
+    "100kg-por-baixo": {
+      "partem": 7,
+      "chegam": 2,
+      "por_objetivo": {
+        "atacar_finalizar": [
+          "FA09"
+        ],
+        "sair": [
+          "F12",
+          "S03",
+          "S04",
+          "S05",
+          "S12"
+        ],
+        "passar": [],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": [
+          "S23"
+        ]
+      },
+      "saidas": [
+        "S03→guarda-aberta-por-baixo",
+        "S04→4-apoios-por-baixo",
+        "S05→4-apoios-por-baixo",
+        "S12→meia-guarda-por-baixo"
+      ],
+      "defesas": [
+        "S23 (contra L01)",
+        "FA09 (contra L18)"
+      ],
+      "sofridas_sem_defesa": [
+        "L02",
+        "L03",
+        "L04",
+        "L05",
+        "L06",
+        "L07",
+        "L08",
+        "L09",
+        "L10",
+        "L11",
+        "L12",
+        "L14",
+        "FA05",
+        "NC08"
+      ]
+    },
+    "montada-por-cima": {
+      "partem": 14,
+      "chegam": 16,
+      "por_objetivo": {
+        "atacar_finalizar": [
+          "M05",
+          "M06",
+          "M07",
+          "M08",
+          "M09",
+          "M12",
+          "M13",
+          "M14"
+        ],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [
+          "M03",
+          "M04",
+          "M10",
+          "M11",
+          "M15",
+          "CA08"
+        ],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "M11→costas-atacando"
+      ],
+      "defesas": [
+        "M15 (contra S01)"
+      ],
+      "sofridas_sem_defesa": []
+    },
+    "montada-por-baixo": {
+      "partem": 6,
+      "chegam": 1,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [
+          "S02",
+          "S11",
+          "S14"
+        ],
+        "passar": [],
+        "raspar": [
+          "S01"
+        ],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": [
+          "S16",
+          "S22"
+        ]
+      },
+      "saidas": [
+        "S01→guarda-fechada-por-cima",
+        "S02→guarda-aberta-por-baixo",
+        "S11→guarda-aberta-por-baixo",
+        "S14→meia-guarda-por-baixo",
+        "S16→guarda-fechada-por-cima"
+      ],
+      "defesas": [
+        "S16 (contra M07)",
+        "S22 (contra M05)"
+      ],
+      "sofridas_sem_defesa": [
+        "M06",
+        "M08",
+        "M09",
+        "M12",
+        "M13",
+        "M14"
+      ]
+    },
+    "joelho-na-barriga-por-cima": {
+      "partem": 4,
+      "chegam": 1,
+      "por_objetivo": {
+        "atacar_finalizar": [
+          "L15",
+          "L16",
+          "L17"
+        ],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [
+          "M02"
+        ],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "M02→montada-por-cima"
+      ],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "joelho-na-barriga-por-baixo": {
+      "partem": 1,
+      "chegam": 0,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [
+          "S07"
+        ],
+        "passar": [],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "S07→guarda-aberta-por-baixo"
+      ],
+      "defesas": [
+        "S07 (contra L15)"
+      ],
+      "sofridas_sem_defesa": [
+        "L16",
+        "L17"
+      ]
+    },
+    "norte-sul-por-cima": {
+      "partem": 1,
+      "chegam": 1,
+      "por_objetivo": {
+        "atacar_finalizar": [
+          "L13"
+        ],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "norte-sul-por-baixo": {
+      "partem": 1,
+      "chegam": 0,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [
+          "S06"
+        ],
+        "passar": [],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "S06→guarda-aberta-por-baixo"
+      ],
+      "defesas": [
+        "S06 (contra L13)"
+      ],
+      "sofridas_sem_defesa": []
+    },
+    "kesa-gatame-por-cima": {
+      "partem": 0,
+      "chegam": 0,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "kesa-gatame-por-baixo": {
+      "partem": 2,
+      "chegam": 0,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [
+          "D05"
+        ],
+        "passar": [],
+        "raspar": [
+          "S13"
+        ],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "D05→guarda-aberta-por-baixo",
+        "S13→100kg-por-cima"
+      ],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "crucifixo-por-cima": {
+      "partem": 2,
+      "chegam": 1,
+      "por_objetivo": {
+        "atacar_finalizar": [
+          "CA02",
+          "CA05"
+        ],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "crucifixo-por-baixo": {
+      "partem": 1,
+      "chegam": 0,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [
+          "CA10"
+        ],
+        "passar": [],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "CA10→4-apoios-por-baixo"
+      ],
+      "defesas": [
+        "CA10 (contra CA01, CA02)"
+      ],
+      "sofridas_sem_defesa": [
+        "CA05"
+      ]
+    },
+    "4-apoios-por-cima": {
+      "partem": 6,
+      "chegam": 0,
+      "por_objetivo": {
+        "atacar_finalizar": [
+          "FA04",
+          "FA10"
+        ],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [
+          "C01",
+          "C15",
+          "CA01",
+          "CA03"
+        ],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "C01→costas-atacando",
+        "C15→costas-atacando",
+        "CA01→crucifixo-por-cima",
+        "CA03→truck-por-cima"
+      ],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "4-apoios-por-baixo": {
+      "partem": 2,
+      "chegam": 3,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [
+          "S10"
+        ],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": [
+          "S09"
+        ]
+      },
+      "saidas": [
+        "S09→guarda-aberta-por-baixo",
+        "S10→100kg-por-cima"
+      ],
+      "defesas": [
+        "S09 (contra C01, CA01)"
+      ],
+      "sofridas_sem_defesa": [
+        "FA04",
+        "FA10"
+      ]
+    },
+    "gravata-de-frente-por-cima": {
+      "partem": 6,
+      "chegam": 1,
+      "por_objetivo": {
+        "atacar_finalizar": [
+          "FA01",
+          "FA02",
+          "FA07",
+          "FA08",
+          "NC07"
+        ],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [
+          "NE04"
+        ],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "NE04→costas-atacando"
+      ],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "gravata-de-frente-por-baixo": {
+      "partem": 0,
+      "chegam": 0,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [],
+      "defesas": [],
+      "sofridas_sem_defesa": [
+        "FA01",
+        "FA02",
+        "FA07",
+        "FA08",
+        "NC07"
+      ]
+    },
+    "costas-atacando": {
+      "partem": 10,
+      "chegam": 21,
+      "por_objetivo": {
+        "atacar_finalizar": [
+          "C06",
+          "C07",
+          "C08",
+          "C09",
+          "CA07"
+        ],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [
+          "C05",
+          "C11",
+          "C12",
+          "C13",
+          "NC04"
+        ],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [
+        "C13→montada-por-cima"
+      ],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "costas-defendendo": {
+      "partem": 3,
+      "chegam": 2,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [
+          "S08"
+        ],
+        "passar": [],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": [
+          "S21",
+          "S24"
+        ]
+      },
+      "saidas": [
+        "S08→guarda-fechada-por-baixo"
+      ],
+      "defesas": [
+        "S08 (contra C06, C12)",
+        "S21 (contra C06)",
+        "S24 (contra C08)"
+      ],
+      "sofridas_sem_defesa": [
+        "C07",
+        "C09",
+        "CA07"
+      ]
+    },
+    "truck-por-cima": {
+      "partem": 1,
+      "chegam": 1,
+      "por_objetivo": {
+        "atacar_finalizar": [
+          "PE05"
+        ],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "truck-por-baixo": {
+      "partem": 0,
+      "chegam": 0,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [],
+      "defesas": [],
+      "sofridas_sem_defesa": [
+        "PE05"
+      ]
+    },
+    "crab-ride-por-cima": {
+      "partem": 0,
+      "chegam": 1,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    },
+    "crab-ride-por-baixo": {
+      "partem": 0,
+      "chegam": 0,
+      "por_objetivo": {
+        "atacar_finalizar": [],
+        "sair": [],
+        "passar": [],
+        "raspar": [],
+        "controlar": [],
+        "derrubar": [],
+        "proteger": []
+      },
+      "saidas": [],
+      "defesas": [],
+      "sofridas_sem_defesa": []
+    }
+  }
+}

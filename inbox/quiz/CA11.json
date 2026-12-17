@@ -1,0 +1,228 @@
+{
+  "id_tecnica": "CA11",
+  "nome": "Saída do truck e defesa do esmaga-panturrilha",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "origem": "inbox/posicoes/2026-12-16-saida-do-truck-esmaga-panturrilha.json",
+  "tecnica": {
+    "id": "CA11",
+    "nome": "Saída do truck e defesa do esmaga-panturrilha",
+    "bloco": 15,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Truck – defendendo",
+    "posicao_chegada": "Meia guarda – por baixo",
+    "objetivo_tipo": "sair",
+    "objetivo": "Proteger o pescoço e a panturrilha no truck, soltar a perna presa e recompor a meia guarda",
+    "prerequisito": "Pescoço protegido e perna presa esticada, antes de ele dobrá-la sobre a canela",
+    "passos": [
+      "Proteger o pescoço primeiro: duas mãos no braço que busca o cinto de segurança e queixo para baixo",
+      "Manter a perna presa esticada, para ele não dobrá-la sobre a canela",
+      "Segurar o joelho da perna que faz o gancho e empurrá-lo para baixo, para abrir folga",
+      "Girar o quadril de frente para ele (sem puxar a perna para fora), soltar a perna e recompor a meia guarda"
+    ],
+    "pontos_atencao": [
+      "Pescoço primeiro, perna depois",
+      "Perna presa esticada",
+      "Girar o quadril para dentro, sem puxar a perna para fora",
+      "Bater cedo se a panturrilha apertar"
+    ],
+    "erro_comum": "Puxar a perna presa reto para fora: o gancho aperta e a panturrilha fica exposta",
+    "principios": [
+      { "id": "protecao", "principal": true },
+      { "id": "quadril", "principal": false },
+      { "id": "timing", "principal": false }
+    ],
+    "reacao_parceiro": "Amassa por cima com o peso no seu peito para passar a meia guarda",
+    "continuacao": "GM08",
+    "conexoes": ["PE05", "CA03", "S12", "S09", "C05"],
+    "videos": [
+      { "youtube_id": "nb_CL25cJTQ", "idioma": "en", "fonte": "https://www.youtube.com/watch?v=nb_CL25cJTQ" },
+      { "youtube_id": "9l-XOzg5DCA", "idioma": "en", "fonte": "https://www.youtube.com/watch?v=9l-XOzg5DCA" }
+    ],
+    "seguranca": "Chave de perna lesiona antes de doer: no treino, quem ataca entra devagar e quem defende bate cedo. O calf slicer só é permitido a partir da faixa marrom pela IBJJF; confira o regulamento do seu evento.",
+    "fontes": [
+      "https://digitsu.com/t/truck-escape",
+      "https://bjjfanatics.com/blogs/news/the-truck-don-t-be-a-victim",
+      "https://bjjfanatics.com/blogs/news/the-wonderful-world-of-calf-slicers"
+    ],
+    "origem": ["inbox/posicoes/2026-12-16-saida-do-truck-esmaga-panturrilha.json"]
+  },
+  "ficha": {
+    "objetivo": "Sair do truck sem entregar o pescoço nem a panturrilha e voltar para a meia guarda.",
+    "prerequisito": "Pescoço protegido e perna presa esticada.",
+    "passos": [
+      "Duas mãos no braço do cinto, queixo para baixo",
+      "Perna presa esticada",
+      "Empurrar para baixo o joelho do gancho dele",
+      "Girar o quadril de frente para ele, soltar a perna e recompor a meia guarda"
+    ],
+    "pontos_atencao": [
+      "Pescoço primeiro",
+      "Perna esticada",
+      "Nunca puxar a perna reto para fora",
+      "Bater cedo"
+    ],
+    "erro_comum": "Puxar a perna presa reto para fora.",
+    "principio_principal": "protecao",
+    "principios_secundarios": ["quadril", "timing"],
+    "continuacao": { "id": "GM08", "nome": "Meia guarda profunda (deep half)", "quando": "De volta à meia guarda, ele amassa por cima com o peso no seu peito: entre por baixo na meia guarda profunda." },
+    "seguranca": "Calf slicer lesiona antes de doer; só a partir da faixa marrom (IBJJF)."
+  },
+  "perguntas": [
+    {
+      "id": "CA11-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Ele te prendeu no truck. Qual é a ideia desta saída?",
+      "alternativas": [
+        "Puxar a perna presa com força, reto para fora",
+        "Proteger o pescoço, soltar a perna presa e voltar para a meia guarda",
+        "Virar de barriga para baixo e esperar",
+        "Atacar o pé dele com uma chave reta"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Puxar reto para fora aperta o gancho e expõe a panturrilha.",
+        "Certo: pescoço, perna, quadril e meia guarda, nessa ordem.",
+        "De barriga para baixo você entrega as costas.",
+        "Atacar o pé sem soltar a sua perna deixa o calf slicer livre para ele."
+      ]
+    },
+    {
+      "id": "CA11-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "No truck, ele pode ir às suas costas ou à sua perna. O que você protege primeiro?",
+      "alternativas": [
+        "A perna, puxando-a para fora",
+        "O braço, escondendo-o na barriga",
+        "Nada: espera ele escolher o ataque",
+        "O pescoço: duas mãos no braço dele e queixo para baixo"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Puxar a perna para fora é o erro comum desta posição.",
+        "Esconder o braço não impede o cinto de segurança no pescoço.",
+        "Esperar deixa ele escolher entre as costas e a panturrilha.",
+        "Certo: o truck também leva às costas; o pescoço vem primeiro."
+      ]
+    },
+    {
+      "id": "CA11-Q3",
+      "tipo": "principio",
+      "enunciado": "Manter a perna presa esticada, para ela não dobrar sobre a canela dele, aplica qual princípio principal?",
+      "alternativas": [
+        "Proteção",
+        "Desequilíbrio (kuzushi)",
+        "Base",
+        "Posição antes da finalização"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: perna esticada não vira cunha para o calf slicer dele.",
+        "Kuzushi é tirar a base dele; aqui você se defende.",
+        "Base vale para quem está em equilíbrio por cima; você está preso.",
+        "Esse princípio é de quem ataca, antes de finalizar."
+      ]
+    },
+    {
+      "id": "CA11-Q4",
+      "tipo": "erro",
+      "enunciado": "O que acontece se você puxar a perna presa reto para fora?",
+      "alternativas": [
+        "A perna sai e você fica livre",
+        "Ele perde o controle das costas",
+        "O gancho dele aperta e a panturrilha fica exposta",
+        "Ele é obrigado a soltar o seu tronco"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "O gancho segura a perna; puxar reto só aperta.",
+        "Puxar a perna não mexe no controle das costas.",
+        "Certo: esse é o erro comum; a perna puxada aperta o gancho.",
+        "Tronco e perna são controles separados; ele mantém os dois."
+      ],
+      "tecnica_relacionada": "PE05"
+    },
+    {
+      "id": "CA11-Q5",
+      "tipo": "continuacao",
+      "enunciado": "Você recompôs a meia guarda, mas ele amassa por cima com o peso no seu peito. O que vem depois?",
+      "alternativas": [
+        "Entrar por baixo na meia guarda profunda (GM08)",
+        "Soltar a meia guarda e virar de quatro",
+        "Esticar os braços e empurrar o peito dele",
+        "Ficar parado esperando ele subir"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: com o peso dele em cima, ir por baixo dele é o caminho.",
+        "Virar de quatro sem controle devolve o truck ou as costas.",
+        "Braços esticados contra o peso dele ficam expostos a chaves.",
+        "Parado, ele passa a meia guarda com calma."
+      ],
+      "tecnica_relacionada": "GM08"
+    },
+    {
+      "id": "CA11-Q6",
+      "tipo": "situacao",
+      "enunciado": "Você empurrou para baixo o joelho do gancho dele e abriu folga. Como tira a perna?",
+      "alternativas": [
+        "Puxa a perna reto para trás",
+        "Fica parado esperando ele soltar",
+        "Gira o quadril de frente para ele e recolhe a perna",
+        "Rola para longe, de costas para ele"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Puxar reto aperta o gancho de novo.",
+        "Parado, ele refaz o gancho.",
+        "Certo: virando o quadril para dentro, a perna sai sem apertar o gancho.",
+        "Dar as costas entrega o que ele queria no truck."
+      ]
+    },
+    {
+      "id": "CA11-Q7",
+      "tipo": "comparacao",
+      "enunciado": "Qual é a diferença entre esta saída e a defesa de quatro apoios (S09)?",
+      "alternativas": [
+        "Na S09 ele já está com o calf slicer encaixado",
+        "No truck uma perna está presa no gancho dele; na S09 as pernas estão livres",
+        "A S09 só funciona sem kimono",
+        "Esta saída termina nas costas dele"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "O calf slicer sai do truck (PE05), não do quatro apoios simples.",
+        "Certo: no truck, soltar a perna presa vem antes de recompor a guarda.",
+        "A S09 funciona com e sem kimono.",
+        "Esta saída termina na meia guarda, por baixo."
+      ],
+      "tecnica_relacionada": "S09"
+    },
+    {
+      "id": "CA11-Q8",
+      "tipo": "situacao",
+      "enunciado": "No treino, ele dobrou a sua perna sobre a canela e a panturrilha começa a apertar. O que faz?",
+      "alternativas": [
+        "Aguenta e tenta girar",
+        "Bate cedo",
+        "Puxa a perna com força",
+        "Espera para ver se dói mais"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Girar com o joelho preso pode lesionar o joelho.",
+        "Certo: chave de perna lesiona antes de doer; com o aperto chegando, bata.",
+        "Puxar com a canela dele encaixada aumenta a pressão.",
+        "Quando doer mais, o joelho pode já estar lesionado."
+      ],
+      "revisao_professor": true
+    }
+  ],
+  "ancora_memoria": "Pescoço primeiro, perna esticada, quadril para dentro.",
+  "dica_drill": "1 minuto em dupla: o parceiro monta o truck sem atacar. Você segura o braço do cinto, estica a perna presa, empurra o joelho do gancho e gira o quadril até a meia guarda. Troquem a cada 2 saídas.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem timestamp conferido: sem pergunta de momento do vídeo. Chegada \"Meia guarda – por baixo\" (digitsu), embora o primeiro vídeo, pela busca do curador, termine no calf slicer de quem defende ou nas costas; o professor confere. A regra por faixa do calf slicer não virou pergunta (o dono não aprovou a regra por faixa como item do app); ela fica só no campo seguranca, como no PE05."
+}

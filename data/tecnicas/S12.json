@@ -1,0 +1,51 @@
+{
+  "id": "S12",
+  "nome": "Saída do 100 kg para a meia guarda",
+  "bloco": 3,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "100 kg – por baixo",
+  "posicao_chegada": "Meia guarda – por baixo",
+  "objetivo_tipo": "sair",
+  "objetivo": "Prender uma perna e chegar à meia guarda",
+  "prerequisito": "Joelho entrando entre você e o adversário",
+  "passos": [
+    "Moldura no quadril",
+    "Fuga de quadril",
+    "Passar o joelho por baixo",
+    "Prender a perna dele"
+  ],
+  "pontos_atencao": [
+    "Joelho por dentro",
+    "Prender a perna com os dois pés",
+    "Ficar de lado"
+  ],
+  "erro_comum": "Prender a perna ficando de costas",
+  "principios": [
+    {
+      "id": "quadril",
+      "principal": true
+    },
+    {
+      "id": "espaco",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Pressiona com o ombro",
+  "continuacao": "R17",
+  "conexoes": [
+    "S03",
+    "R17",
+    "P23"
+  ],
+  "videos": [
+    {
+      "youtube_id": "1Iab1zMjeZo",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+}

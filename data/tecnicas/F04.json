@@ -1,0 +1,54 @@
+{
+  "id": "F04",
+  "nome": "Levantada técnica",
+  "bloco": 1,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Exercício individual",
+  "posicao_chegada": "Em pé",
+  "objetivo_tipo": "proteger",
+  "objetivo": "Levantar do chão sem se expor, já em base de combate",
+  "prerequisito": "Mão de apoio atrás e braço da frente protegendo o rosto",
+  "passos": [
+    "Sentado, apoiar a mão atrás e o pé do mesmo lado à frente",
+    "Braço livre na frente do rosto",
+    "Erguer o quadril e passar a perna por baixo e para longe",
+    "Levantar já em base"
+  ],
+  "pontos_atencao": [
+    "Perna passa por baixo e para trás, não para a frente",
+    "Olhar sempre para o adversário",
+    "Terminar em base, sem ficar de costas"
+  ],
+  "erro_comum": "Levantar de frente para o adversário apoiando as duas mãos",
+  "principios": [
+    {
+      "id": "protecao",
+      "principal": true
+    },
+    {
+      "id": "base",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "",
+  "continuacao": "F07",
+  "conexoes": [
+    "F01",
+    "R24"
+  ],
+  "videos": [
+    {
+      "youtube_id": "0JY2bjFnpqY",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "exFCH-38EoI",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+}

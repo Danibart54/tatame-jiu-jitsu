@@ -1,0 +1,50 @@
+{
+  "id": "S15",
+  "nome": "Defesa do armlock da guarda",
+  "bloco": 3,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda fechada – por cima",
+  "posicao_chegada": "Guarda fechada – por cima",
+  "objetivo_tipo": "proteger",
+  "objetivo": "Defender o armlock e manter a postura na guarda",
+  "prerequisito": "Juntar as mãos e esconder o cotovelo",
+  "passos": [
+    "Juntar as mãos",
+    "Empilhar o adversário com o peso",
+    "Virar o polegar para baixo",
+    "Tirar o braço e recuperar a postura"
+  ],
+  "pontos_atencao": [
+    "Cotovelo para dentro",
+    "Empilhar com o peso",
+    "Polegar para baixo"
+  ],
+  "erro_comum": "Puxar o braço reto para trás",
+  "principios": [
+    {
+      "id": "protecao",
+      "principal": true
+    },
+    {
+      "id": "postura",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Muda para o triângulo",
+  "continuacao": "S17",
+  "conexoes": [
+    "G02",
+    "S17"
+  ],
+  "videos": [
+    {
+      "youtube_id": "NSqMHNQkzEc",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+}

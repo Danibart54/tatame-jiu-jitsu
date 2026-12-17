@@ -1,0 +1,155 @@
+{
+  "id_tecnica": "S01",
+  "aprovado_em": "2026-12-16",
+  "origem": "inbox/quiz/S01.json",
+  "perguntas": [
+    {
+      "id": "S01-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Você está por baixo da montada. Onde a barrigada deve te deixar no final?",
+      "alternativas": [
+        "Por baixo, com a guarda reposta",
+        "Em pé, longe dele",
+        "Por cima, dentro da guarda dele",
+        "Nas costas dele"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Repor a guarda por baixo é o resultado da saída de cotovelo (S02).",
+        "A barrigada vira a posição no chão; não é uma saída para ficar em pé.",
+        "Certo: você inverte e termina por cima, na guarda dele.",
+        "Ao virar, você cai de frente para ele, não nas costas."
+      ]
+    },
+    {
+      "id": "S01-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Antes de fazer a ponte, o que precisa estar preso?",
+      "alternativas": [
+        "Braço e perna dele do mesmo lado",
+        "Os dois braços dele",
+        "Braço de um lado e perna do outro",
+        "Nada: uma ponte forte basta"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: assim ele fica sem apoio daquele lado e cai para lá.",
+        "Prender os dois braços é difícil e ainda deixa as pernas dele livres para apoiar.",
+        "Em lados opostos, ele ainda tem um apoio inteiro do lado para onde você vira.",
+        "Sem prender, ele apoia a mão e a ponte não vira ninguém."
+      ]
+    },
+    {
+      "id": "S01-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que prender braço e perna do mesmo lado faz alguém mais pesado virar?",
+      "alternativas": [
+        "Porque ele fica mais leve na sua barriga",
+        "Porque tira os apoios daquele lado: ele não tem onde colocar base",
+        "Porque impede que ele ataque seu pescoço",
+        "Porque deixa seu quadril chapado e firme no chão"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "O peso dele não muda; o que muda é onde ele consegue se apoiar.",
+        "Certo: sem apoio daquele lado, seu quadril vira ele como uma alavanca.",
+        "Proteger o pescoço é outra coisa; aqui o objetivo é derrubar a base.",
+        "O quadril precisa subir na ponte, não ficar chapado."
+      ]
+    },
+    {
+      "id": "S01-Q4",
+      "tipo": "erro",
+      "enunciado": "Você faz uma ponte forte, mas sem prender o braço dele. O que acontece?",
+      "alternativas": [
+        "Ele vira do mesmo jeito, só que mais devagar",
+        "Ele cai para trás e você fica de pé",
+        "Ele perde a montada e cai na sua guarda",
+        "Ele apoia a mão no chão e mantém a montada"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Com a mão livre ele recupera a base; a força sozinha não vira.",
+        "A ponte joga ele para frente e para o lado, não para trás.",
+        "Sem prender o braço ele não perde a montada.",
+        "Certo: esse é o erro mais comum da barrigada."
+      ]
+    },
+    {
+      "id": "S01-Q5",
+      "tipo": "principio",
+      "enunciado": "Braço e pé presos. Para onde vai a ponte?",
+      "alternativas": [
+        "Para cima e por cima do ombro, do lado preso",
+        "Reto para cima, sem direção",
+        "Para o lado do braço livre dele",
+        "Para o lado, rente ao chão, sem subir o quadril"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: a diagonal por cima do ombro leva ele para o lado sem apoio.",
+        "Reto para cima ele só sobe e desce, e continua montado.",
+        "Do lado livre ele tem mão e perna para apoiar.",
+        "Sem subir o quadril não há força para tirar ele de cima."
+      ]
+    },
+    {
+      "id": "S01-Q6",
+      "tipo": "continuacao",
+      "enunciado": "Você prendeu o braço, mas ele abre a perna para apoiar a base. Qual é a melhor saída?",
+      "alternativas": [
+        "Insistir na mesma ponte com mais força",
+        "Soltar o braço e empurrar o peito dele",
+        "Usar o espaço da perna aberta para a saída de cotovelo",
+        "Virar de costas para fugir da montada"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Com a perna aberta ele tem base; mais força não resolve.",
+        "Empurrar o peito com braço esticado é o erro comum da saída de cotovelo.",
+        "Certo: a perna aberta deixa espaço para a fuga de quadril (S02).",
+        "Virar de costas entrega as costas para ele."
+      ],
+      "tecnica_relacionada": "S02"
+    },
+    {
+      "id": "S01-Q7",
+      "tipo": "comparacao",
+      "enunciado": "Quem está montado quer não ser invertido (M15). O que ele precisa evitar?",
+      "alternativas": [
+        "Manter a base larga",
+        "Ficar com as mãos livres",
+        "Deixar braço e perna presos do mesmo lado",
+        "Ficar com os joelhos apoiados no chão"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Base larga é a defesa dele, não um erro.",
+        "Mãos livres permitem que ele apoie e segure a ponte.",
+        "Certo: é exatamente o que a barrigada precisa, então ele evita.",
+        "Joelhos apoiados dão base a ele contra a ponte."
+      ],
+      "tecnica_relacionada": "M15"
+    },
+    {
+      "id": "S01-Q8",
+      "tipo": "situacao",
+      "enunciado": "A barrigada deu certo e você caiu dentro da guarda dele. O que fazer primeiro?",
+      "alternativas": [
+        "Deitar no peito dele para descansar",
+        "Firmar a postura: coluna reta e cabeça alta",
+        "Soltar tudo e ficar de pé de costas para ele",
+        "Sair correndo para o lado sem controlar nada"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Deitado na guarda, você fica exposto a ataques e raspagens.",
+        "Certo: terminar com postura na guarda é ponto de atenção da técnica.",
+        "Dar as costas joga fora a posição que você acabou de ganhar.",
+        "Sem controle, ele recupera a posição ou ataca."
+      ]
+    }
+  ],
+  "ancora_memoria": "Prende braço e pé do mesmo lado; ponte por cima do ombro.",
+  "dica_drill": "1 minuto em dupla: o parceiro fica montado com as mãos no chão e deixa virar. Prenda braço e pé do mesmo lado, ponte por cima do ombro e termine com postura na guarda. 30 s para cada lado."
+}

@@ -1,0 +1,71 @@
+{
+  "id": "CA11",
+  "nome": "Saída do truck e defesa do esmaga-panturrilha",
+  "bloco": 15,
+  "nivel": 5,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Truck – defendendo",
+  "posicao_chegada": "Meia guarda – por baixo",
+  "objetivo_tipo": "sair",
+  "objetivo": "Proteger o pescoço e a panturrilha no truck, soltar a perna presa e recompor a meia guarda",
+  "prerequisito": "Pescoço protegido e perna presa esticada, antes de ele dobrá-la sobre a canela",
+  "passos": [
+    "Proteger o pescoço primeiro: duas mãos no braço que busca o cinto de segurança e queixo para baixo",
+    "Manter a perna presa esticada, para ele não dobrá-la sobre a canela",
+    "Segurar o joelho da perna que faz o gancho e empurrá-lo para baixo, para abrir folga",
+    "Girar o quadril de frente para ele (sem puxar a perna para fora), soltar a perna e recompor a meia guarda"
+  ],
+  "pontos_atencao": [
+    "Pescoço primeiro, perna depois",
+    "Perna presa esticada",
+    "Girar o quadril para dentro, sem puxar a perna para fora",
+    "Bater cedo se a panturrilha apertar"
+  ],
+  "erro_comum": "Puxar a perna presa reto para fora: o gancho aperta e a panturrilha fica exposta",
+  "principios": [
+    {
+      "id": "protecao",
+      "principal": true
+    },
+    {
+      "id": "quadril",
+      "principal": false
+    },
+    {
+      "id": "timing",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Amassa por cima com o peso no seu peito para passar a meia guarda",
+  "continuacao": "GM08",
+  "conexoes": [
+    "PE05",
+    "CA03",
+    "S12",
+    "S09",
+    "C05"
+  ],
+  "videos": [
+    {
+      "youtube_id": "nb_CL25cJTQ",
+      "idioma": "en",
+      "fonte": "https://www.youtube.com/watch?v=nb_CL25cJTQ"
+    },
+    {
+      "youtube_id": "9l-XOzg5DCA",
+      "idioma": "en",
+      "fonte": "https://www.youtube.com/watch?v=9l-XOzg5DCA"
+    }
+  ],
+  "seguranca": "Chave de perna lesiona antes de doer: no treino, quem ataca entra devagar e quem defende bate cedo. O calf slicer só é permitido a partir da faixa marrom pela IBJJF; confira o regulamento do seu evento.",
+  "fontes": [
+    "https://digitsu.com/t/truck-escape",
+    "https://bjjfanatics.com/blogs/news/the-truck-don-t-be-a-victim",
+    "https://bjjfanatics.com/blogs/news/the-wonderful-world-of-calf-slicers"
+  ],
+  "origem": [
+    "inbox/posicoes/2026-12-16-saida-do-truck-esmaga-panturrilha.json"
+  ],
+  "aprovado_em": "2026-12-17"
+}

@@ -1,0 +1,55 @@
+{
+  "id": "Q09",
+  "nome": "Ko-uchi-gari",
+  "bloco": 10,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Em pé",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "derrubar",
+  "objetivo": "Ceifar o calcanhar do adversário por dentro",
+  "prerequisito": "Empurrar o tronco na direção da perna ceifada",
+  "passos": [
+    "Puxar o adversário para que ele apoie o peso na perna",
+    "Ceifar o calcanhar por dentro, de trás para a frente",
+    "Empurrar o tronco na direção da perna ceifada",
+    "Acompanhar a queda"
+  ],
+  "pontos_atencao": [
+    "Ceifar baixo, no calcanhar",
+    "Empurrar junto com a ceifada",
+    "Queda de baixo risco para o jiu-jitsu"
+  ],
+  "erro_comum": "Ceifar sem empurrar o tronco",
+  "principios": [
+    {
+      "id": "kuzushi",
+      "principal": true
+    },
+    {
+      "id": "timing",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Recua a perna",
+  "continuacao": "Q10",
+  "conexoes": [
+    "Q10",
+    "Q06"
+  ],
+  "videos": [
+    {
+      "youtube_id": "p855be6jaJw",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "EOcaXTRI3bU",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-09-10.mjs"
+}

@@ -1,0 +1,54 @@
+{
+  "id": "CA08",
+  "nome": "Montada em S",
+  "bloco": 15,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Montada – por cima",
+  "posicao_chegada": "Montada em S",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Isolar o braço do adversário com a montada em S para encaixar o armlock",
+  "prerequisito": "Montada alta com um braço dele afastado do corpo",
+  "passos": [
+    "Da montada alta, subir um joelho para perto da cabeça dele",
+    "Passar o outro pé para perto do quadril, formando um S",
+    "Prender o braço dele no seu peito",
+    "Girar e encaixar o armlock"
+  ],
+  "pontos_atencao": [
+    "Peso nos joelhos, colado no tronco dele",
+    "Braço dele preso no seu peito",
+    "Cotovelo dele apontado para cima"
+  ],
+  "erro_comum": "Subir sem peso e ele fugir com a ponte",
+  "principios": [
+    {
+      "id": "posicao",
+      "principal": true
+    },
+    {
+      "id": "base",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Puxa o cotovelo para junto do corpo",
+  "continuacao": "M07",
+  "conexoes": [
+    "M04",
+    "C13"
+  ],
+  "videos": [
+    {
+      "youtube_id": "c8eCbqAyyuw",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "zppT9Oqd06w",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

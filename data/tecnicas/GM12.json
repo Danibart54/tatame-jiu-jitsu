@@ -1,0 +1,55 @@
+{
+  "id": "GM12",
+  "nome": "Guarda canela na canela (shin-to-shin)",
+  "bloco": 11,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda sentada – por baixo",
+  "posicao_chegada": "Single-leg X – por baixo",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Colar a canela na canela do adversário em pé para entrar no single-leg X ou derrubar",
+  "prerequisito": "Sentado, com pegada na manga ou no punho do mesmo lado",
+  "passos": [
+    "Sentar e colar sua canela na canela da frente dele",
+    "Pegar a manga ou o punho do mesmo lado",
+    "Puxar e levantar a perna dele com a canela",
+    "Entrar embaixo para o single-leg X ou derrubar"
+  ],
+  "pontos_atencao": [
+    "Canela colada do joelho para baixo",
+    "Puxar a manga enquanto levanta",
+    "Quadril perto do pé dele"
+  ],
+  "erro_comum": "Ficar longe: a canela não levanta nada e ele passa",
+  "principios": [
+    {
+      "id": "kuzushi",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Recua a perna da frente",
+  "continuacao": "GM04",
+  "conexoes": [
+    "R24",
+    "GM04",
+    "PE12"
+  ],
+  "videos": [
+    {
+      "youtube_id": "0sNTqLyvAnE",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "sBlXjK5tH0E",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

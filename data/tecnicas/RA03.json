@@ -1,0 +1,56 @@
+{
+  "id": "RA03",
+  "nome": "Raspagem tornado",
+  "bloco": 12,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda aberta – por baixo",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "inverter",
+  "objetivo": "Girar por baixo segurando a perna para jogar o adversário por cima e cair no 100 kg",
+  "prerequisito": "Pegada na perna ou na calça e o peso dele à frente",
+  "passos": [
+    "Pegar a perna do lado da raspagem",
+    "Levantar o quadril e girar sobre os ombros",
+    "Varrer a perna dele por cima com a perna livre",
+    "Terminar por cima no 100 kg"
+  ],
+  "pontos_atencao": [
+    "Peso dele à frente antes de girar",
+    "Ombro como eixo do giro",
+    "Pegada não solta durante o giro"
+  ],
+  "erro_comum": "Girar sem ele estar desequilibrado",
+  "principios": [
+    {
+      "id": "kuzushi",
+      "principal": true
+    },
+    {
+      "id": "timing",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Abre a base para o lado do giro",
+  "continuacao": "L18",
+  "conexoes": [
+    "R05",
+    "GM11",
+    "L18"
+  ],
+  "videos": [
+    {
+      "youtube_id": "MOn1BkqeiAM",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "3Kp_kCQG8kE",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "seguranca": "Inversões forçam o pescoço: role sobre o ombro, nunca sobre a cabeça, e treine devagar até ter mobilidade. O professor decide quando incluir no treino.",
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

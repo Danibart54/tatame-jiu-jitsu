@@ -1,0 +1,55 @@
+{
+  "id": "F03",
+  "nome": "Fuga de quadril",
+  "bloco": 1,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Exercício individual",
+  "posicao_chegada": "Exercício individual",
+  "objetivo_tipo": "sair",
+  "objetivo": "Criar espaço entre você e o adversário movendo o quadril",
+  "prerequisito": "Estar de lado, nunca chapado de costas",
+  "passos": [
+    "Deitado, apoiar um pé no chão perto do quadril",
+    "Virar de lado e empurrar com o pé",
+    "Levar o quadril para trás",
+    "Mãos fazendo moldura à frente"
+  ],
+  "pontos_atencao": [
+    "Ficar de lado durante todo o movimento",
+    "Empurrar com o pé, não com as mãos",
+    "Mãos em moldura, cotovelos fechados"
+  ],
+  "erro_comum": "Ficar de costas no chão e tentar empurrar o adversário com os braços",
+  "principios": [
+    {
+      "id": "quadril",
+      "principal": true
+    },
+    {
+      "id": "espaco",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "",
+  "continuacao": "F06",
+  "conexoes": [
+    "S02",
+    "S03",
+    "F14"
+  ],
+  "videos": [
+    {
+      "youtube_id": "v_mU9OldFbU",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "_E7jS3hvk6o",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "L07",
+  "nome": "Gola cruzada passando a perna",
+  "bloco": 7,
+  "nivel": 2,
+  "modalidade": "gi",
+  "obrigatoria": false,
+  "posicao_partida": "100 kg – por cima",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Estrangular passando a perna por cima da cabeça do adversário",
+  "prerequisito": "Pegada na gola antes de passar a perna",
+  "passos": [
+    "Pegar a gola",
+    "Passar a perna por cima da cabeça dele",
+    "Sentar e colocar peso para baixo",
+    "Apertar"
+  ],
+  "pontos_atencao": [
+    "Pegada antes de passar a perna",
+    "Peso para baixo",
+    "Não perder o controle do quadril"
+  ],
+  "erro_comum": "Passar a perna sem pegada",
+  "principios": [
+    {
+      "id": "pegadas",
+      "principal": true
+    },
+    {
+      "id": "posicao",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Vira de lado",
+  "continuacao": "L03",
+  "conexoes": [
+    "L06",
+    "L03"
+  ],
+  "videos": [
+    {
+      "youtube_id": "OKnwf3R-474",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+}

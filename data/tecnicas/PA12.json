@@ -1,0 +1,54 @@
+{
+  "id": "PA12",
+  "nome": "Passagem leg weave",
+  "bloco": 13,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Headquarters – por cima",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "passar",
+  "objetivo": "Prender uma perna com o braço por baixo e a outra com o ombro para passar",
+  "prerequisito": "Joelho dele dentro e espaço para passar o braço",
+  "passos": [
+    "Passar o braço por baixo da perna de baixo",
+    "Pressionar a perna de cima com o ombro",
+    "Girar o quadril e passar o joelho por cima",
+    "Fechar o 100 kg"
+  ],
+  "pontos_atencao": [
+    "Braço fundo",
+    "Ombro pesado",
+    "Trocar de lado se ele empurrar a cabeça"
+  ],
+  "erro_comum": "Deixar a cabeça ser empurrada e perder a passagem",
+  "principios": [
+    {
+      "id": "alavanca",
+      "principal": true
+    },
+    {
+      "id": "base",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Empurra a sua cabeça",
+  "continuacao": "PA10",
+  "conexoes": [
+    "PA11",
+    "P11"
+  ],
+  "videos": [
+    {
+      "youtube_id": "3g1mRVQfRCk",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "5WXeqEuOBaQ",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "G16",
+  "nome": "Controle de manga cruzada",
+  "bloco": 5,
+  "nivel": 2,
+  "modalidade": "gi",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda fechada – por baixo",
+  "posicao_chegada": "Guarda fechada – por baixo",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Controlar um braço do adversário para preparar ataques",
+  "prerequisito": "Pegada cruzada na manga",
+  "passos": [
+    "Pegar a manga do braço oposto",
+    "Puxar o braço para o centro do corpo",
+    "Fugir o quadril e criar ângulo",
+    "Escolher o ataque (kimura, costas, armlock)"
+  ],
+  "pontos_atencao": [
+    "Braço dele no centro do seu corpo",
+    "Pegada firme no punho",
+    "Ângulo antes de atacar"
+  ],
+  "erro_comum": "Pegada solta que ele desfaz fácil",
+  "principios": [
+    {
+      "id": "pegadas",
+      "principal": true
+    },
+    {
+      "id": "angulo",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Puxa o braço de volta",
+  "continuacao": "G04",
+  "conexoes": [
+    "G04",
+    "G15",
+    "C02"
+  ],
+  "videos": [
+    {
+      "youtube_id": "hphK6O05pQY",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+}

@@ -1,0 +1,54 @@
+{
+  "id": "P05",
+  "nome": "Passagem emborcando",
+  "bloco": 6,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda aberta – por cima",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "passar",
+  "objetivo": "Passar pressionando as pernas para cima",
+  "prerequisito": "Abraçar as pernas com o quadril dele levantado",
+  "passos": [
+    "Abraçar as pernas",
+    "Pressionar com o ombro",
+    "Circular para o lado",
+    "Estabilizar"
+  ],
+  "pontos_atencao": [
+    "Quadril dele levantado",
+    "Ombro pressionando",
+    "Circular"
+  ],
+  "erro_comum": "Ficar sem pressão",
+  "principios": [
+    {
+      "id": "quadril",
+      "principal": true
+    },
+    {
+      "id": "base",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Vira de lado",
+  "continuacao": "C04",
+  "conexoes": [
+    "C04",
+    "P14"
+  ],
+  "videos": [
+    {
+      "youtube_id": "WL-ZiAjhGKY",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "0rlSn97AQMk",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+}

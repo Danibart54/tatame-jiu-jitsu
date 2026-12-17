@@ -1,0 +1,54 @@
+{
+  "id": "FA04",
+  "nome": "Estrangulamento relógio (clock choke)",
+  "bloco": 16,
+  "nivel": 4,
+  "modalidade": "gi",
+  "obrigatoria": false,
+  "posicao_partida": "4 apoios – por cima",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Estrangular o adversário nos 4 apoios andando em volta dele como o ponteiro de um relógio",
+  "prerequisito": "Gola funda nos 4 apoios",
+  "passos": [
+    "Por cima dos 4 apoios, passar a mão por baixo do pescoço e pegar a gola funda",
+    "Prender o braço dele com a outra mão ou com a perna",
+    "Deitar o peso nas costas dele",
+    "Andar com as pernas em volta da cabeça para apertar"
+  ],
+  "pontos_atencao": [
+    "Gola funda",
+    "Peso nas costas",
+    "Andar devagar, em círculo"
+  ],
+  "erro_comum": "Ficar parado puxando só com o braço",
+  "principios": [
+    {
+      "id": "posicao",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Levanta a cabeça e tenta virar",
+  "continuacao": "C01",
+  "conexoes": [
+    "C01",
+    "L14"
+  ],
+  "videos": [
+    {
+      "youtube_id": "JEHTAR1gFVo",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "s8b6z50uvek",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

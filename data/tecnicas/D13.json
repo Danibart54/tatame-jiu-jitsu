@@ -1,0 +1,49 @@
+{
+  "id": "D13",
+  "nome": "Defesa de mata-leão em pé",
+  "bloco": 2,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Em pé – agarrado pelo agressor",
+  "posicao_chegada": "Em pé",
+  "objetivo_tipo": "proteger",
+  "objetivo": "Defender o mata-leão aplicado em pé",
+  "prerequisito": "Duas mãos puxando o braço que estrangula",
+  "passos": [
+    "Puxar o antebraço com as duas mãos",
+    "Queixo para baixo",
+    "Baixar a base",
+    "Girar para dentro ou derrubar"
+  ],
+  "pontos_atencao": [
+    "Pescoço protegido primeiro",
+    "Base baixa para não ser arrastado",
+    "Girar em direção ao cotovelo dele"
+  ],
+  "erro_comum": "Tentar sair sem puxar o braço",
+  "principios": [
+    {
+      "id": "protecao",
+      "principal": true
+    },
+    {
+      "id": "base",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Pula nas costas",
+  "continuacao": "S21",
+  "conexoes": [
+    "D01",
+    "S21"
+  ],
+  "videos": [
+    {
+      "youtube_id": "ukMzxt5ZlUM",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+}

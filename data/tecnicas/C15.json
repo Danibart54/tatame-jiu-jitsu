@@ -1,0 +1,49 @@
+{
+  "id": "C15",
+  "nome": "Segundo gancho no 4 apoios",
+  "bloco": 9,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "4 apoios – por cima",
+  "posicao_chegada": "Costas – atacando",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Colocar o segundo gancho no adversário que está nos 4 apoios",
+  "prerequisito": "Primeiro gancho e cinto de segurança firmes",
+  "passos": [
+    "Com o primeiro gancho, fazer o cinto de segurança",
+    "Colocar o peso em cima das costas",
+    "Rolar para o lado do braço de baixo",
+    "Encaixar o segundo gancho com o pé para fora"
+  ],
+  "pontos_atencao": [
+    "Cinto firme antes de rolar",
+    "Rolar para o lado certo",
+    "Pés para fora, sem cruzar"
+  ],
+  "erro_comum": "Tentar o segundo gancho cedo demais e ser derrubado",
+  "principios": [
+    {
+      "id": "posicao",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Fecha os cotovelos nos joelhos",
+  "continuacao": "C05",
+  "conexoes": [
+    "C01",
+    "C05"
+  ],
+  "videos": [
+    {
+      "youtube_id": "DrzqUm6652s",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-09-10.mjs"
+}

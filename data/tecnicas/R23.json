@@ -1,0 +1,50 @@
+{
+  "id": "R23",
+  "nome": "Raspagem com escudo de joelho",
+  "bloco": 4,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Meia guarda – por baixo",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "inverter",
+  "objetivo": "Usar o escudo de joelho para criar espaço e raspar",
+  "prerequisito": "Joelho como escudo no peito do adversário",
+  "passos": [
+    "Montar o escudo de joelho no peito dele",
+    "Pegar a manga do lado do escudo",
+    "Puxar a manga e chutar o escudo para o lado",
+    "Virar por cima"
+  ],
+  "pontos_atencao": [
+    "Escudo firme mantém o peso longe",
+    "Manga controlada",
+    "Virar no sentido da manga presa"
+  ],
+  "erro_comum": "Deixar o escudo frouxo e ser amassado",
+  "principios": [
+    {
+      "id": "espaco",
+      "principal": true
+    },
+    {
+      "id": "kuzushi",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Amassa o escudo",
+  "continuacao": "R17",
+  "conexoes": [
+    "P23",
+    "R17"
+  ],
+  "videos": [
+    {
+      "youtube_id": "h7taARSY3Bo",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+}

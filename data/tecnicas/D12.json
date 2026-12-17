@@ -1,0 +1,50 @@
+{
+  "id": "D12",
+  "nome": "Abraço pela frente por baixo dos braços",
+  "bloco": 2,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Em pé – agarrado pelo agressor",
+  "posicao_chegada": "Em pé",
+  "objetivo_tipo": "sair",
+  "objetivo": "Criar espaço e reverter o abraço frontal por baixo dos braços",
+  "prerequisito": "Empurrar o rosto/queixo do agressor",
+  "passos": [
+    "Mão no queixo dele empurrando para trás",
+    "Quadril para trás",
+    "Baixar a base",
+    "Derrubar ou fugir"
+  ],
+  "pontos_atencao": [
+    "Cabeça dele para trás quebra a postura",
+    "Quadril afastado",
+    "Movimento contínuo"
+  ],
+  "erro_comum": "Abraçar de volta e ficar parado",
+  "principios": [
+    {
+      "id": "alavanca",
+      "principal": true
+    },
+    {
+      "id": "postura",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Aperta e tenta erguer",
+  "continuacao": "D07",
+  "conexoes": [
+    "D07",
+    "Q08"
+  ],
+  "videos": [
+    {
+      "youtube_id": "hop-kfA-tw4",
+      "idioma": "es",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+}

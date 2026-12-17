@@ -1,0 +1,50 @@
+{
+  "id": "M14",
+  "nome": "Estrangulamento de lapela da montada",
+  "bloco": 8,
+  "nivel": 2,
+  "modalidade": "gi",
+  "obrigatoria": false,
+  "posicao_partida": "Montada – por cima",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Estrangular com as duas mãos na gola em paralelo",
+  "prerequisito": "Duas pegadas fundas na gola",
+  "passos": [
+    "Primeira pegada funda",
+    "Segunda pegada do mesmo jeito, palmas na mesma direção",
+    "Descer o peito",
+    "Abrir os cotovelos e apertar"
+  ],
+  "pontos_atencao": [
+    "Pegadas fundas",
+    "Peito para baixo",
+    "Cotovelos abertos"
+  ],
+  "erro_comum": "Pegadas rasas",
+  "principios": [
+    {
+      "id": "pegadas",
+      "principal": true
+    },
+    {
+      "id": "alavanca",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Protege o pescoço",
+  "continuacao": "M05",
+  "conexoes": [
+    "M05",
+    "G08"
+  ],
+  "videos": [
+    {
+      "youtube_id": "mK1sufmo2l8",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-07-08.mjs"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "P16",
+  "nome": "Abertura da guarda com joelho no cóccix",
+  "bloco": 6,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda fechada – por cima",
+  "posicao_chegada": "Guarda aberta – por cima",
+  "objetivo_tipo": "passar",
+  "objetivo": "Abrir a guarda fechada com pressão no cóccix",
+  "prerequisito": "Postura sólida antes de abrir",
+  "passos": [
+    "Postura com as mãos no quadril",
+    "Joelho no cóccix dele",
+    "Abrir a outra perna para trás",
+    "Pressionar a coxa para baixo e abrir"
+  ],
+  "pontos_atencao": [
+    "Postura antes de abrir",
+    "Pressão no cóccix",
+    "Cotovelos fechados"
+  ],
+  "erro_comum": "Abrir sem postura e ser puxado",
+  "principios": [
+    {
+      "id": "postura",
+      "principal": true
+    },
+    {
+      "id": "alavanca",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Fecha a guarda de novo",
+  "continuacao": "P06",
+  "conexoes": [
+    "P01",
+    "P06"
+  ],
+  "videos": [
+    {
+      "youtube_id": "82dK9C5rtP0",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+}

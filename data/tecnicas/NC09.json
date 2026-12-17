@@ -1,0 +1,56 @@
+{
+  "id": "NC09",
+  "nome": "Raspagem de quadril para guilhotina",
+  "bloco": 18,
+  "nivel": 2,
+  "modalidade": "nogi",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda fechada – por baixo",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Usar a raspagem de quadril e, se o adversário apoiar a mão, encaixar a guilhotina",
+  "prerequisito": "Adversário com postura alta e raspagem de quadril armada",
+  "passos": [
+    "Sentar e tentar a raspagem de quadril",
+    "Quando ele apoiar a mão, envolver o pescoço",
+    "Fechar a guarda ou prender o quadril",
+    "Puxar a guilhotina devagar"
+  ],
+  "pontos_atencao": [
+    "Sentar rápido",
+    "Envolver o pescoço quando ele apoia",
+    "Combinar as duas ameaças"
+  ],
+  "erro_comum": "Insistir na raspagem quando ele já apoiou a mão",
+  "principios": [
+    {
+      "id": "timing",
+      "principal": true
+    },
+    {
+      "id": "posicao",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Apoia a mão no chão para segurar a raspagem",
+  "continuacao": "NC05",
+  "conexoes": [
+    "R03",
+    "G07",
+    "NC05"
+  ],
+  "videos": [
+    {
+      "youtube_id": "TDnbsXpkKQU",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "1Tlv4uhZT-g",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "seguranca": "A guilhotina também força a coluna cervical: aperte devagar, solte no primeiro tapinha e nunca dê tranco puxando o pescoço. O professor decide.",
+  "origem": "tools/fonte-congelada/nogi.mjs"
+}

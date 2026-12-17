@@ -1,0 +1,182 @@
+{
+  "id_tecnica": "S08",
+  "nome": "Saída das costas",
+  "agente": "professor-quiz",
+  "data": "2026-12-16",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Escapar das costas defendendo o pescoço e repor a guarda.",
+    "prerequisito": "Mãos defendendo o pescoço (na gola ou no braço que estrangula).",
+    "passos": [
+      "Mãos defendem a gola/braço que estrangula",
+      "Escorregar para o lado do braço de baixo",
+      "Ombros no chão",
+      "Virar para dentro e repor a guarda"
+    ],
+    "pontos_atencao": [
+      "Pescoço primeiro",
+      "Escapar para o lado do braço de baixo",
+      "Ombros no chão antes de virar"
+    ],
+    "erro_comum": "Tentar tirar os ganchos antes de proteger o pescoço.",
+    "principio_principal": "protecao",
+    "principios_secundarios": ["quadril"],
+    "continuacao": { "id": "S21", "nome": "Defesa do mata-leão no chão", "quando": "Se ele trocar o braço de lado e atacar o pescoço, voltar às duas mãos no braço que estrangula." },
+    "seguranca": "Estrangulamento: bater cedo no treino; o parceiro solta ao primeiro tapa."
+  },
+  "perguntas": [
+    {
+      "id": "S08-Q1",
+      "tipo": "prerequisito",
+      "enunciado": "Ele pegou suas costas com os ganchos e procura sua gola. O que você faz primeiro?",
+      "alternativas": [
+        "Tira os ganchos com as mãos",
+        "Vira de barriga para baixo",
+        "Tenta se levantar para sair em pé",
+        "Defende o pescoço com as mãos na gola ou no braço dele"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Esse é o erro comum: as mãos saem do pescoço.",
+        "De barriga para baixo ele fica com as costas e o pescoço ainda mais fáceis.",
+        "Com os ganchos dentro, levantar não tira ele das costas e o pescoço continua livre.",
+        "Certo: pescoço primeiro, depois a saída."
+      ]
+    },
+    {
+      "id": "S08-Q2",
+      "tipo": "erro",
+      "enunciado": "Por que tirar os ganchos antes de proteger o pescoço é um erro?",
+      "alternativas": [
+        "Porque os ganchos não saem com as mãos",
+        "Porque com as mãos nos pés, o pescoço fica livre para o estrangulamento",
+        "Porque tirar os ganchos é contra a regra",
+        "Porque ele ganha pontos quando você mexe nos ganchos"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Às vezes saem; o problema é o que você deixa aberto enquanto tenta.",
+        "Certo: ele troca os ganchos pelo estrangulamento, que termina a luta.",
+        "Não é questão de regra, é de prioridade: o pescoço finaliza, o gancho não.",
+        "O risco não é ponto, é ser finalizado."
+      ]
+    },
+    {
+      "id": "S08-Q3",
+      "tipo": "principio",
+      "enunciado": "Pescoço protegido. Segundo a técnica ensinada, para que lado você escorrega?",
+      "alternativas": [
+        "Para o lado do braço de baixo dele",
+        "Para o lado do braço de cima dele",
+        "Para frente, saindo de cabeça",
+        "Para nenhum lado: fica parado defendendo"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: é a direção da ficha desta técnica; confirme o detalhe com o professor.",
+        "Do lado do braço de cima ele mantém o braço que estrangula por cima do seu ombro.",
+        "Sair para frente com ganchos dentro não tira ele das costas.",
+        "Parado, ele tem tempo para trocar de pegada e atacar de novo."
+      ],
+      "revisao_professor": true
+    },
+    {
+      "id": "S08-Q4",
+      "tipo": "principio",
+      "enunciado": "Por que colocar os ombros no chão antes de virar?",
+      "alternativas": [
+        "Para descansar antes do giro",
+        "Para ele não ver para onde você vai",
+        "Com as costas no chão, ele perde o controle das suas costas daquele lado",
+        "Para ficar de barriga para baixo"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Não é descanso; é o passo que neutraliza o controle dele.",
+        "Ele sente seu movimento; não é questão de visão.",
+        "Certo: sem suas costas para controlar, ele perde o gancho e você pode virar.",
+        "Ombros no chão é ficar de costas no chão, não de barriga."
+      ]
+    },
+    {
+      "id": "S08-Q5",
+      "tipo": "continuacao",
+      "enunciado": "No meio da saída, ele muda o braço de lado e volta a atacar o pescoço. O que você faz?",
+      "alternativas": [
+        "Continua escorregando para o mesmo lado, sem olhar o braço",
+        "Solta as mãos para tirar os ganchos",
+        "Volta a defender o pescoço com as duas mãos no braço que estrangula",
+        "Fica parado e espera ele cansar"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Se o braço mudou, a direção certa também mudou; seguir no automático expõe o pescoço.",
+        "Soltar as mãos é o erro comum desta técnica.",
+        "Certo: é a defesa do mata-leão no chão (S21), depois você recomeça a saída.",
+        "Parado, ele ajusta o estrangulamento."
+      ],
+      "tecnica_relacionada": "S21"
+    },
+    {
+      "id": "S08-Q6",
+      "tipo": "situacao",
+      "enunciado": "Você escorregou e os ombros estão no chão. Como termina a saída?",
+      "alternativas": [
+        "Vira para fora, de costas para ele",
+        "Vira para dentro dele e repõe a guarda",
+        "Fica nos 4 apoios de costas para ele",
+        "Deita por cima dele e espera"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Virar para fora devolve as costas para ele.",
+        "Certo: de frente para ele, com as pernas entre vocês.",
+        "Nos 4 apoios de costas, ele pega as costas de novo.",
+        "Parado em cima dele, você ainda está nas costas dele, sem guarda."
+      ]
+    },
+    {
+      "id": "S08-Q7",
+      "tipo": "comparacao",
+      "enunciado": "Nas costas, ele segura sua gola e puxa sua perna (arco e flecha). O que muda na defesa?",
+      "alternativas": [
+        "Nada: basta escorregar como sempre",
+        "Você esquece o pescoço e só protege a perna",
+        "Você estica a perna para ele não alcançar",
+        "Além da gola, você protege a perna que ele puxa"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Com a perna puxada, a saída comum não funciona até você recuperá-la.",
+        "O pescoço continua sendo prioridade; a perna é um cuidado a mais.",
+        "Esticar a perna é o erro comum do arco e flecha.",
+        "Certo: é a defesa do arco e flecha (S24)."
+      ],
+      "tecnica_relacionada": "S24"
+    },
+    {
+      "id": "S08-Q8",
+      "tipo": "situacao",
+      "enunciado": "Você escorregou, mas ele mantém o cinto de segurança e troca de lado. O que você faz?",
+      "alternativas": [
+        "Mantém as mãos no pescoço e recomeça a saída para o novo lado",
+        "Solta o pescoço para empurrar o braço dele",
+        "Desiste e vira de barriga para baixo",
+        "Tenta tirar os ganchos enquanto ele troca"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: ele trocou de lado (C12), então a direção da saída também muda.",
+        "Soltar o pescoço abre o estrangulamento.",
+        "De barriga para baixo, ele consolida as costas.",
+        "Mexer nos ganchos tira as mãos do pescoço, o erro comum."
+      ],
+      "tecnica_relacionada": "C12",
+      "revisao_professor": true
+    }
+  ],
+  "ancora_memoria": "Primeiro o pescoço, depois o quadril.",
+  "dica_drill": "1 minuto em dupla: o parceiro pega as costas com ganchos, sem apertar. Mãos no pescoço, escorregue para o lado do braço de baixo, ombros no chão, vire para dentro e reponha a guarda. A cada repetição ele troca o braço de lado.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo. A direção da saída ('lado do braço de baixo') varia entre escolas; S08-Q3 e S08-Q8 dependem dela e estão marcadas para revisão."
+}

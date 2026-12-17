@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desenhos de posição: piloto</title>
+<!-- Abrir por servidor local a partir da raiz do projeto (python -m http.server), ex.:
+     /proposals/design/mockups/desenhos-piloto.html?tema=escuro&tam=120
+     Cada desenho entra pelo jeito recomendado para o app: <svg><use href=".../arquivo.svg#desenho"/></svg>,
+     com data-voce no <svg> de fora e as cores vindo das variáveis do tema. -->
+<style>
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url(fonts/barlow-condensed-700.woff2) format("woff2"); }
+[data-tema="claro"] { --fundo:#FFFDF5; --superficie:#FFFFFF; --texto:#24130F; --texto-2:#5F4640; --fita:#CC1A26; --costura:#F1D3CF; --fita-contorno:transparent; }
+[data-tema="escuro"] { --fundo:#2A0F14; --superficie:#401720; --texto:#FFF3F1; --texto-2:#FFC9CE; --fita:#CC1A26; --costura:#6B2A35; --fita-contorno:#FF8F98; }
+/* As duas regras que o app precisa (vão para app.css na integração) */
+[data-voce="cima"]  { --pz-cor-cima: var(--fita); --pz-cor-baixo: currentColor; --pz-contorno-cima: var(--fita-contorno); --pz-contorno-baixo: transparent; }
+[data-voce="baixo"] { --pz-cor-cima: currentColor; --pz-cor-baixo: var(--fita); --pz-contorno-cima: transparent; --pz-contorno-baixo: var(--fita-contorno); }
+.posicao { display:block; width:100%; height:auto; aspect-ratio: 240 / 150; color: var(--texto); }
+.cartao .posicao { --pz-recorte: var(--superficie); }
+
+* { box-sizing:border-box; }
+body { margin:0; background:var(--fundo); color:var(--texto); font:16px/1.4 system-ui, "Segoe UI", Roboto, Arial, sans-serif; padding:16px; }
+h1 { font:700 26px/1.1 "Barlow Condensed", "Arial Narrow", sans-serif; margin:0 0 4px; }
+p.apoio { color:var(--texto-2); margin:0 0 16px; font-size:14px; }
+.linha { display:grid; gap:12px; margin-bottom:16px; }
+figure { margin:0; }
+figcaption { font-size:14px; color:var(--texto-2); margin-top:4px; }
+.cartao { background:var(--superficie); border:1px solid var(--costura); border-radius:10px; padding:8px; }
+h2 { font:700 20px/1.1 "Barlow Condensed", "Arial Narrow", sans-serif; margin:0 0 8px; }
+</style>
+</head>
+<body>
+<h1>Desenhos de posição: piloto</h1>
+<p class="apoio" id="info"></p>
+<div id="lista"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const tema = q.get('tema') || 'claro';
+const tam = Number(q.get('tam') || 120);
+document.documentElement.dataset.tema = tema;
+document.getElementById('info').textContent = `Tema ${tema}, ${tam} px. Vermelho: você.`;
+const base = '../../../public/img/posicoes/';
+const pos = [['guarda-fechada','Guarda fechada'],['cem-kg','100 kg'],['montada','Montada']];
+const lista = document.getElementById('lista');
+for (const [arq, nome] of pos) {
+  const h = document.createElement('h2'); h.textContent = nome; lista.append(h);
+  const linha = document.createElement('div'); linha.className = 'linha';
+  linha.style.gridTemplateColumns = `repeat(2, ${tam}px)`;
+  for (const [lado, sup] of [['cima', false], ['baixo', true]]) {
+    const fig = document.createElement('figure');
+    const titulo = `${nome}: você por ${lado}`;
+    const svg = `<svg class="posicao" viewBox="0 0 240 150" role="img" aria-label="${titulo}" data-voce="${lado}"><use href="${base}${arq}.svg#desenho"/></svg>`;
+    fig.innerHTML = (sup ? `<div class="cartao">${svg}</div>` : svg) + `<figcaption>Você por ${lado}${sup ? ' (em cartão)' : ''}</figcaption>`;
+    linha.append(fig);
+  }
+  lista.append(linha);
+}
+</script>
+</body>
+</html>

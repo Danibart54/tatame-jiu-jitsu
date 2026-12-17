@@ -1,0 +1,55 @@
+{
+  "id": "S01",
+  "nome": "Barrigada (upa)",
+  "bloco": 3,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": true,
+  "posicao_partida": "Montada – por baixo",
+  "posicao_chegada": "Guarda fechada – por cima",
+  "objetivo_tipo": "inverter",
+  "objetivo": "Inverter a montada e terminar por cima",
+  "prerequisito": "Prender braço e perna do mesmo lado",
+  "passos": [
+    "Prender o braço dele e travar o pé do mesmo lado",
+    "Trazer os pés perto do quadril",
+    "Ponte para cima e por cima do ombro",
+    "Virar e terminar na guarda dele com postura"
+  ],
+  "pontos_atencao": [
+    "Braço e perna presos do mesmo lado",
+    "Ponte por cima do ombro, não só para o lado",
+    "Terminar com postura na guarda"
+  ],
+  "erro_comum": "Fazer a ponte sem prender o braço, e ele apoia a mão",
+  "principios": [
+    {
+      "id": "quadril",
+      "principal": true
+    },
+    {
+      "id": "alavanca",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Abre a perna para apoiar a base",
+  "continuacao": "S02",
+  "conexoes": [
+    "S02",
+    "F05",
+    "M15"
+  ],
+  "videos": [
+    {
+      "youtube_id": "ohzQaWFNb7Y",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "FmvDMTfiJR4",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+}

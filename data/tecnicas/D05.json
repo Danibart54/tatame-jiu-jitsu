@@ -1,0 +1,55 @@
+{
+  "id": "D05",
+  "nome": "Saída de gravata lateral no chão",
+  "bloco": 2,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": true,
+  "posicao_partida": "Kesa-gatame – por baixo",
+  "posicao_chegada": "Guarda aberta – por baixo",
+  "objetivo_tipo": "sair",
+  "objetivo": "Escapar da gravata no chão e repor a guarda",
+  "prerequisito": "Proteger o pescoço com a mão de dentro",
+  "passos": [
+    "Mão de dentro protege o pescoço",
+    "Ficar de lado, de frente para o agressor",
+    "Criar espaço com fuga de quadril",
+    "Recolocar a perna e repor a guarda"
+  ],
+  "pontos_atencao": [
+    "Ficar de lado, nunca chapado",
+    "Fuga de quadril antes de virar",
+    "Pescoço sempre protegido"
+  ],
+  "erro_comum": "Tentar empurrar a cabeça dele de costas no chão",
+  "principios": [
+    {
+      "id": "protecao",
+      "principal": true
+    },
+    {
+      "id": "quadril",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Aperta mais a gravata",
+  "continuacao": "S13",
+  "conexoes": [
+    "D03",
+    "S13",
+    "F03"
+  ],
+  "videos": [
+    {
+      "youtube_id": "iaIrYyTf78o",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "ob_vcbUU92c",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+}

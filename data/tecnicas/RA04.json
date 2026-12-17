@@ -1,0 +1,55 @@
+{
+  "id": "RA04",
+  "nome": "Raspagem da guarda laço",
+  "bloco": 12,
+  "nivel": 4,
+  "modalidade": "gi",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda laço – por baixo",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "inverter",
+  "objetivo": "Usar o laço e o pé no quadril para tirar a base e inverter",
+  "prerequisito": "Laço profundo e pegada no tornozelo ou na calça do outro lado",
+  "passos": [
+    "Manter o laço e pegar a calça do outro lado",
+    "Empurrar o quadril com o pé",
+    "Puxar o braço preso para cima e para o lado com o laço",
+    "Virar por cima e estabilizar"
+  ],
+  "pontos_atencao": [
+    "Laço e pé trabalham juntos",
+    "Puxar a perna de base dele",
+    "Subir junto com a raspagem"
+  ],
+  "erro_comum": "Soltar o laço antes de terminar a raspagem",
+  "principios": [
+    {
+      "id": "kuzushi",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Abaixa e coloca peso no laço",
+  "continuacao": "L18",
+  "conexoes": [
+    "GM05",
+    "R18",
+    "PA08"
+  ],
+  "videos": [
+    {
+      "youtube_id": "8rqbEgLNTGY",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "guJNcwj3GSg",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "GM11",
+  "nome": "Guarda invertida (inversão)",
+  "bloco": 11,
+  "nivel": 5,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda aberta – por baixo",
+  "posicao_chegada": "Guarda invertida (de cabeça para baixo)",
+  "objetivo_tipo": "proteger",
+  "objetivo": "Rolar sobre os ombros para recolocar as pernas na frente quando o passador já contornou",
+  "prerequisito": "Pescoço solto e rolamento pelo ombro, nunca pela cabeça",
+  "passos": [
+    "Erguer o quadril e apoiar nos ombros",
+    "Girar o corpo para o lado do passador",
+    "Recolocar a perna de dentro como gancho",
+    "Voltar de frente com a guarda montada"
+  ],
+  "pontos_atencao": [
+    "Rolar sobre o ombro e olhar para o lado",
+    "Joelhos perto do peito",
+    "Gancho volta antes de ele estabilizar"
+  ],
+  "erro_comum": "Rolar em cima do pescoço, o que machuca e deixa a cabeça presa",
+  "principios": [
+    {
+      "id": "espaco",
+      "principal": true
+    },
+    {
+      "id": "protecao",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Persegue o lado e tenta prender o quadril",
+  "continuacao": "GM10",
+  "conexoes": [
+    "P21",
+    "F01",
+    "GM10"
+  ],
+  "videos": [
+    {
+      "youtube_id": "xZz4Bu4ZgjE",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "Br1Rphge6rw",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "seguranca": "Inversões forçam o pescoço: role sobre o ombro, nunca sobre a cabeça, e treine devagar até ter mobilidade. O professor decide quando incluir no treino.",
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

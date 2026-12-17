@@ -1,0 +1,49 @@
+{
+  "id": "F06",
+  "nome": "Fuga de quadril sentado",
+  "bloco": 1,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Exercício individual",
+  "posicao_chegada": "Exercício individual",
+  "objetivo_tipo": "sair",
+  "objetivo": "Recuar sentado para recuperar a distância e a guarda",
+  "prerequisito": "Mão de apoio atrás e um pé firme no chão",
+  "passos": [
+    "Sentado, apoiar uma mão atrás",
+    "Pé do mesmo lado firme no chão",
+    "Empurrar e deslizar o quadril para trás",
+    "Recolocar as pernas à frente"
+  ],
+  "pontos_atencao": [
+    "Quadril sai do chão por um instante",
+    "Manter um pé e uma mão à frente para defender",
+    "Movimento curto e repetido"
+  ],
+  "erro_comum": "Arrastar o quadril no chão sem apoio da mão",
+  "principios": [
+    {
+      "id": "quadril",
+      "principal": true
+    },
+    {
+      "id": "espaco",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "",
+  "continuacao": "P18",
+  "conexoes": [
+    "F03",
+    "F04"
+  ],
+  "videos": [
+    {
+      "youtube_id": "v_mU9OldFbU",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+}

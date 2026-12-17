@@ -1,0 +1,50 @@
+{
+  "id": "C13",
+  "nome": "Das costas para a montada",
+  "bloco": 9,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Costas – atacando",
+  "posicao_chegada": "Montada – por cima",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Subir para a montada quando o adversário escapa das costas para o lado",
+  "prerequisito": "Perceber a fuga do adversário para o lado",
+  "passos": [
+    "Sentir o adversário escorregar para o lado e encostar as costas no chão",
+    "Soltar o gancho de baixo",
+    "Passar a perna por cima do quadril dele",
+    "Estabilizar na montada"
+  ],
+  "pontos_atencao": [
+    "Reagir no começo da fuga",
+    "Peso em cima dele durante a troca",
+    "Estabilizar antes de atacar"
+  ],
+  "erro_comum": "Atrasar a troca e ele repor a guarda",
+  "principios": [
+    {
+      "id": "timing",
+      "principal": true
+    },
+    {
+      "id": "posicao",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Vira de frente para você",
+  "continuacao": "M03",
+  "conexoes": [
+    "C12",
+    "M10"
+  ],
+  "videos": [
+    {
+      "youtube_id": "nHwgyNykZj8",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-09-10.mjs"
+}

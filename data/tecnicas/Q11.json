@@ -1,0 +1,50 @@
+{
+  "id": "Q11",
+  "nome": "Sprawl contra a baiana",
+  "bloco": 10,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Em pé",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "proteger",
+  "objetivo": "Defender a baiana jogando o quadril no chão",
+  "prerequisito": "Base e atenção à mudança de nível",
+  "passos": [
+    "Jogar as pernas para trás",
+    "Quadril no chão",
+    "Afastar a cabeça dele",
+    "Girar para as costas ou 100 kg"
+  ],
+  "pontos_atencao": [
+    "Pernas para trás",
+    "Quadril pesado",
+    "Girar logo"
+  ],
+  "erro_comum": "Ajoelhar em vez de jogar as pernas",
+  "principios": [
+    {
+      "id": "base",
+      "principal": true
+    },
+    {
+      "id": "timing",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Insiste na perna",
+  "continuacao": "C14",
+  "conexoes": [
+    "F13",
+    "C14",
+    "Q12"
+  ],
+  "videos": [
+    {
+      "youtube_id": "3CFY47UsWvA",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+}

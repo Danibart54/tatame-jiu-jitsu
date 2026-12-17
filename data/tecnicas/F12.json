@@ -1,0 +1,51 @@
+{
+  "id": "F12",
+  "nome": "Moldura (frames) por baixo",
+  "bloco": 1,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "100 kg – por baixo",
+  "posicao_chegada": "100 kg – por baixo",
+  "objetivo_tipo": "sair",
+  "objetivo": "Bloquear o peso do adversário para criar e manter espaço",
+  "prerequisito": "Antebraços entre você e o adversário antes de ele estabilizar",
+  "passos": [
+    "Antebraço de dentro no pescoço ou ombro dele",
+    "Outra mão no quadril",
+    "Braços travados formando uma estrutura",
+    "Usar o espaço para a fuga de quadril"
+  ],
+  "pontos_atencao": [
+    "Estrutura de ossos, não força de músculo",
+    "Cotovelos dobrados e travados",
+    "Moldura vem antes da fuga de quadril"
+  ],
+  "erro_comum": "Empurrar com os braços esticados",
+  "principios": [
+    {
+      "id": "espaco",
+      "principal": true
+    },
+    {
+      "id": "alavanca",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Coloca mais peso no peito",
+  "continuacao": "S03",
+  "conexoes": [
+    "S03",
+    "S02",
+    "F03"
+  ],
+  "videos": [
+    {
+      "youtube_id": "pqbIMwr6Xe0",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+}

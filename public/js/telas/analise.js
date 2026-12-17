@@ -1,0 +1,352 @@
+// Análise de uma posição: vídeo + ficha (recolhida) → 5 perguntas → resultado.
+import { base, tecnica, nomeBloco, nomePrincipio, tecnicasDaFase, serveNoFoco, NOMES_FOCO } from '../dados.js';
+import * as E from '../estado.js';
+import { esc, nivelHtml, modalidadeHtml, toast, embaralhar, pontaHtml, ICONES, desenhoPosicaoHtml } from '../ui.js';
+import { posicaoDoTexto } from '../dados.js';
+import { montarVideo, montarTrechoIframe, formatarTempo } from '../video.js';
+import { lutasHtml } from './lutas.js';
+
+// ---------- sessão de estudo (fica na memória enquanto o app está aberto) ----------
+let sessao = null;
+export const sessaoAtual = () => sessao;
+
+const MODOS = {
+  trilha: 'Trilha',
+  'revisao-aleatoria': 'Aleatório – revisão',
+  desafio: 'Aleatório – desafio',
+  'desafio-evolucao': 'Desafio de evolução',
+  revisoes: 'Revisões pendentes',
+  'pre-aula': 'Quiz pré-aula',
+  avulsa: 'Análise',
+};
+
+/** Começa uma sessão e devolve a primeira técnica (ou null se não houver). */
+export function iniciarSessao(modo, opcoes = {}) {
+  sessao = { modo, feitas: [], ...opcoes };
+  if (modo === 'trilha') {
+    const tr = base.trilhaPorId.get(opcoes.trilhaId);
+    sessao.indice = opcoes.indice ?? 0;
+    sessao.atual = tr.ids[sessao.indice];
+    E.definirTrilhaAtual(tr.id, sessao.indice);
+  } else {
+    sessao.atual = opcoes.tecnicaId ?? sortear();
+  }
+  return sessao.atual;
+}
+
+function sortear() {
+  const s = sessao;
+  const fora = new Set([...s.feitas, s.atual]);
+  let pool = [];
+  if (s.modo === 'revisao-aleatoria') pool = base.tecnicas.filter((t) => E.estudada(t.id)).map((t) => t.id);
+  else if (s.modo === 'desafio') pool = base.tecnicas.map((t) => t.id);
+  else if (s.modo === 'desafio-evolucao') pool = tecnicasDaFase('evolucao').map((t) => t.id);
+  else if (s.modo === 'revisoes') return E.revisoesPendentes().find((id) => !fora.has(id)) ?? null;
+  else if (s.modo === 'pre-aula') return s.fila.find((id) => !fora.has(id)) ?? null;
+  else return null;
+  // Modos aleatórios respeitam o foco escolhido (kimono, sem kimono ou tudo).
+  const foco = E.obter().config.foco;
+  pool = pool.filter((id) => serveNoFoco(tecnica(id), foco));
+  const livres = pool.filter((id) => !fora.has(id));
+  const lista = livres.length ? livres : pool.filter((id) => id !== s.atual);
+  return lista.length ? lista[Math.floor(Math.random() * lista.length)] : null;
+}
+
+function avancar() {
+  sessao.feitas.push(sessao.atual);
+  if (sessao.modo === 'trilha') {
+    const tr = base.trilhaPorId.get(sessao.trilhaId);
+    sessao.indice += 1;
+    sessao.atual = tr.ids[sessao.indice] ?? null;
+    if (sessao.atual) E.definirTrilhaAtual(tr.id, sessao.indice);
+  } else {
+    sessao.atual = sortear();
+  }
+  return sessao.atual;
+}
+
+// ---------- tela ----------
+let fase = 'estudo';
+let quiz = null;
+let registrado = null;
+let desmontarVideo = null;
+
+export function renderAnalise(el, irPara) {
+  desmontarVideo?.();
+  desmontarVideo = null;
+  if (!sessao?.atual) {
+    if (sessao) return renderFimSessao(el, irPara);
+    irPara('#/estudar');
+    return;
+  }
+  const t = tecnica(sessao.atual);
+  if (fase === 'estudo') return renderEstudo(el, t, irPara);
+  if (fase === 'quiz') return renderPergunta(el, t, irPara);
+  return renderResultado(el, t, irPara);
+}
+
+function cabecalho(t) {
+  const s = sessao;
+  let onde = MODOS[s.modo];
+  const foco = E.obter().config.foco;
+  if (foco && foco !== 'todas' && /aleatoria|desafio/.test(s.modo)) onde += ` · foco: ${NOMES_FOCO[foco]}`;
+  if (s.modo === 'trilha') {
+    const tr = base.trilhaPorId.get(s.trilhaId);
+    onde = `Trilha: ${tr.nome} · ${s.indice + 1} de ${tr.ids.length}`;
+  } else if (s.modo === 'pre-aula') {
+    onde = `Quiz pré-aula · ${s.feitas.length + 1} de ${s.fila.length}`;
+  }
+  const seq = E.obter().sequencia;
+  const tam = E.tamanhoSequencia();
+  return `
+    <header class="cab-analise">
+      <button type="button" class="voltar" data-sair>${ICONES.voltar}Sair</button>
+      <span class="apoio onde">${esc(onde)}</span>
+      ${pontaHtml({ graus: seq.progresso, total: tam, tamanho: 'p', rotulo: `Sequência: ${seq.progresso} de ${tam} análises aprovadas` })}
+    </header>
+    <section class="placa-tecnica">
+      <h2>${esc(t.nome)}</h2>
+      <div class="meta">
+        ${nivelHtml(t.nivel)}<span class="selo">${esc(nomeBloco(t.bloco))}</span>${modalidadeHtml(t)}
+        ${t.obrigatoria ? '<span class="selo obrigatoria">Obrigatória do exame</span>' : ''}
+        ${E.dominada(t.id) ? '<span class="selo certo">Dominada</span>' : ''}
+      </div>
+      <div class="meta">${esc(t.posicao_partida)} <span aria-label="leva a">→</span> ${esc(t.posicao_chegada)}</div>
+    </section>`;
+}
+
+/** Partida → chegada; com `links`, cada posição leva ao mapa (#/posicao/<id>) e mostra o desenho quando houver. */
+function posicoesFichaHtml(t, links) {
+  if (!links) return `${esc(t.posicao_partida)} → ${esc(t.posicao_chegada)}`;
+  const uma = (texto, papel) => {
+    const p = posicaoDoTexto(texto);
+    const nome = p && !p.especial ? `<a href="#/posicao/${esc(p.id)}">${esc(texto)}</a>` : esc(texto);
+    return `<div class="rota-pos"><span class="sutil pequeno">${papel}</span>${p ? desenhoPosicaoHtml(p.id) : ''}<span class="rota-nome">${nome}</span></div>`;
+  };
+  return `<div class="rota-posicoes">${uma(t.posicao_partida, 'Parte de')}${uma(t.posicao_chegada, 'Chega em')}</div>`;
+}
+
+export function fichaHtml(t, aberta = false, { links = false } = {}) {
+  const cont = tecnica(t.continuacao);
+  const conexoes = t.conexoes.map((id) => tecnica(id)).filter(Boolean);
+  return `
+    <details class="ficha"${aberta ? ' open' : ''}>
+      <summary>Ficha da técnica ${aberta ? '' : '(toque para abrir — tente responder antes)'}</summary>
+      <dl>
+        <dt>Posição</dt><dd>${posicoesFichaHtml(t, links)}</dd>
+        <dt>Objetivo</dt><dd>${esc(t.objetivo)}</dd>
+        <dt>Pré-requisito</dt><dd>${esc(t.prerequisito)}</dd>
+        <dt>Passos</dt><dd><ol>${t.passos.map((p) => `<li>${esc(p)}</li>`).join('')}</ol></dd>
+        <dt>Pontos de atenção</dt><dd><ul>${t.pontos_atencao.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></dd>
+        <dt>Erro comum</dt><dd>${esc(t.erro_comum)}</dd>
+        <dt>Princípios</dt><dd>${t.principios.map((p) => `${esc(nomePrincipio(p.id))}${p.principal ? ' (principal)' : ''}`).join(' · ')}</dd>
+        ${t.reacao_parceiro ? `<dt>Se o parceiro…</dt><dd>${esc(t.reacao_parceiro)} → <strong>${esc(cont?.nome ?? '')}</strong></dd>` : cont ? `<dt>Continuação</dt><dd>${esc(cont.nome)}</dd>` : ''}
+        ${t.seguranca ? `<dt>Segurança</dt><dd>${esc(t.seguranca)}</dd>` : ''}
+        ${t.ancora_memoria ? `<dt>Para lembrar</dt><dd><strong>${esc(t.ancora_memoria)}</strong></dd>` : ''}
+        ${t.dica_drill ? `<dt>Drill de 1 minuto</dt><dd>${esc(t.dica_drill)}</dd>` : ''}
+        <dt>Técnicas conectadas</dt><dd>${conexoes.map((c) => esc(c.nome)).join(' · ')}</dd>
+      </dl>
+      ${lutasHtml(t)}
+    </details>`;
+}
+
+function ligarSair(el, irPara) {
+  el.querySelector('[data-sair]')?.addEventListener('click', () => {
+    sessao = null;
+    fase = 'estudo';
+    irPara(history.length > 1 ? 'voltar' : '#/estudar');
+  });
+}
+
+function renderEstudo(el, t, irPara) {
+  const nErradas = new Set(E.erradasDaUltima(t.id).filter((c) => t.perguntas.some((_, i) => E.chavePergunta(t, i) === c))).size;
+  const final = E.ehRevisaoFinal(t.id);
+  const somaHoje = E.primeiraDoDia(t.id);
+  const avisos = [
+    nErradas ? `Começa pela${nErradas > 1 ? 's' : ''} ${nErradas} pergunta${nErradas > 1 ? 's' : ''} que você errou da última vez.` : '',
+    final ? 'Revisão de 7 dias: 1 das 5 perguntas é de uma técnica vizinha e conta para aprovar.' : '',
+    somaHoje ? '' : 'Você já analisou esta posição hoje: esta tentativa é treino e não soma na sequência de análises.',
+    E.tecnicaSemVideo(t) ? 'Nenhum vídeo desta técnica está tocando: a pergunta sobre o vídeo fica de fora.' : '',
+  ].filter(Boolean);
+  el.innerHTML = `
+    ${cabecalho(t)}
+    <div data-video></div>
+    ${fichaHtml(t)}
+    <section class="secao">
+      <p>Assista ao vídeo e responda <strong>5 perguntas sobre os fundamentos</strong>. Aprova com 4 acertos.</p>
+      ${avisos.map((a) => `<p class="apoio aviso-quiz">${esc(a)}</p>`).join('')}
+      <button type="button" class="botao largo alto" data-comecar>Já assisti — responder</button>
+    </section>`;
+  ligarSair(el, irPara);
+  desmontarVideo = montarVideo(el.querySelector('[data-video]'), t);
+  el.querySelector('[data-comecar]').addEventListener('click', () => {
+    // 5 perguntas: as erradas da última vez primeiro; na revisão de 7 dias, 1 de técnica vizinha.
+    // As alternativas são embaralhadas a cada tentativa.
+    const escolhidas = E.montarQuiz(t).map((p) => {
+      // `original` guarda o índice da alternativa para achar a explicação dela depois de embaralhar.
+      const ordem = embaralhar(p.alternativas.map((texto, i) => ({ texto, certa: i === p.correta, original: i })));
+      return { ...p, ordem };
+    });
+    quiz = { perguntas: escolhidas, i: 0, respostas: [] };
+    registrado = null;
+    fase = 'quiz';
+    renderAnalise(el, irPara);
+  });
+}
+
+/** Perguntas novas explicam cada alternativa: mostra por que a escolhida errou e por que a certa acerta. */
+function explicacaoHtml(p, acertou) {
+  const titulo = acertou ? `<div class="tit">${ICONES.check}Certo</div>` : `<div class="tit">${ICONES.x}Não foi dessa vez</div>`;
+  if (!p.explicacoes) return `${titulo}${esc(p.explicacao)}`;
+  const limpa = (s) => { const x = s.replace(/^Certo[:!.]?\s*/i, ''); return x.charAt(0).toUpperCase() + x.slice(1); };
+  const certa = p.explicacoes[p.correta];
+  if (acertou) return `${titulo}${esc(limpa(certa))}`;
+  const escolhida = p.ordem[quiz.escolha];
+  return `${titulo}${esc(p.explicacoes[escolhida.original])}
+    <br><strong>A certa:</strong> ${esc(p.alternativas[p.correta])}. ${esc(limpa(certa))}`;
+}
+
+function renderPergunta(el, t, irPara) {
+  const p = quiz.perguntas[quiz.i];
+  const resp = quiz.respostas[quiz.i];
+  // Ponta de 5 graus: cheio = acertou, x = errou, contorno amarelo = pergunta atual.
+  const estados = quiz.perguntas.map((_, i) => {
+    const r = quiz.respostas[i];
+    return r == null ? (i === quiz.i ? 'h' : '') : r ? 'c' : 'x';
+  });
+  const acertos = quiz.respostas.filter(Boolean).length;
+  const erros = quiz.respostas.filter((r) => r === false).length;
+  const rotulo = `Pergunta ${quiz.i + 1} de 5. Acertou ${acertos}, errou ${erros}.`;
+  // Errou? Se a pergunta tem segundo marcado (ou a técnica tem trecho), o vídeo abre ali mesmo.
+  const trecho = resp === false ? E.trechoDaPergunta(p, t) : null;
+  el.innerHTML = `
+    ${cabecalho(t)}
+    <div class="progresso-quiz">
+      ${pontaHtml({ estados, tamanho: 'quiz', rotulo, nova: resp ? quiz.i : -1 })}
+      <span class="num" aria-hidden="true">${quiz.i + 1}<span class="de"> de 5</span></span>
+      <span class="espaco"></span>
+      <span class="apoio">aprova com 4</span>
+    </div>
+    ${p.vizinha ? `<p class="selo vizinha">Técnica vizinha: ${esc(tecnica(p.vizinha)?.nome ?? '')}</p>` : ''}
+    <p class="pergunta" id="enunciado">${esc(p.enunciado)}</p>
+    <div class="alternativas${resp != null ? ' respondida' : ''}" role="group" aria-labelledby="enunciado">
+      ${p.ordem.map((a, i) => {
+        const estado = resp == null ? '' : a.certa ? 'certa' : quiz.escolha === i ? 'errada' : '';
+        const letra = estado === 'certa' ? ICONES.check : estado === 'errada' ? ICONES.x : 'ABCD'[i];
+        return `<button type="button" class="alternativa" data-alt="${i}" ${resp != null ? 'disabled' : ''} data-estado="${estado}">
+          <span class="letra">${letra}</span><span>${esc(a.texto)}${estado === 'certa' ? ' <span class="visual-oculto">(resposta certa)</span>' : estado === 'errada' ? ' <span class="visual-oculto">(sua resposta, errada)</span>' : ''}</span></button>`;
+      }).join('')}
+    </div>
+    ${resp != null ? `
+      <div class="explicacao ${resp ? '' : 'errou'}" role="status">
+        ${explicacaoHtml(p, resp)}
+      </div>
+      ${trecho ? `<button type="button" class="botao secundario largo mt-3" data-ver-trecho>Ver o trecho no vídeo (${formatarTempo(trecho.inicio_seg)})</button>
+      <div class="trecho-alvo" data-trecho-quiz></div>` : ''}
+      <button type="button" class="botao largo alto" data-proxima>${quiz.i < 4 ? 'Próxima pergunta' : 'Ver resultado'}</button>` : ''}
+    <details class="ficha"><summary>Rever o vídeo</summary><div data-video class="video-rever"></div></details>`;
+  ligarSair(el, irPara);
+  const det = el.querySelector('details.ficha');
+  det.addEventListener('toggle', () => { if (det.open && !det.dataset.montado) { det.dataset.montado = '1'; desmontarVideo = montarVideo(det.querySelector('[data-video]'), t); } }, { once: false });
+
+  el.querySelectorAll('[data-alt]').forEach((b) => b.addEventListener('click', () => {
+    const i = Number(b.dataset.alt);
+    quiz.escolha = i;
+    quiz.respostas[quiz.i] = p.ordem[i].certa;
+    renderAnalise(el, irPara);
+    el.querySelector('[data-proxima]')?.focus();
+  }));
+  el.querySelector('[data-ver-trecho]')?.addEventListener('click', (e) => {
+    const alvoT = (p.vizinha && tecnica(p.vizinha)) || t;
+    montarTrechoIframe(el.querySelector('[data-trecho-quiz]'), { ...trecho, titulo: `Trecho: ${alvoT.nome}` });
+    e.currentTarget.hidden = true;
+  });
+  el.querySelector('[data-proxima]')?.addEventListener('click', () => {
+    quiz.escolha = null;
+    if (quiz.i < 4) quiz.i += 1; else fase = 'resultado';
+    renderAnalise(el, irPara);
+    el.querySelector('.pergunta, .resultado')?.scrollIntoView({ block: 'start' });
+  });
+}
+
+function renderResultado(el, t, irPara) {
+  const acertos = quiz.respostas.filter(Boolean).length;
+  if (!registrado) {
+    registrado = E.registrarAnalise({
+      tecnicaId: t.id, acertos, total: 5, modo: sessao.modo,
+      perguntas: quiz.perguntas.map((p) => p.chave),
+      erradas: quiz.perguntas.filter((_, i) => !quiz.respostas[i]).map((p) => p.chave),
+    });
+    registrado.eventos.filter((e) => e.tipo !== 'revisao').forEach((e) => toast(e.texto));
+  }
+  const { aprovada, eventos, contaSequencia } = registrado;
+  const erradas = quiz.perguntas.filter((_, i) => !quiz.respostas[i]);
+  const proximoTexto = sessao.modo === 'trilha' ? 'Próxima posição da trilha' : sessao.modo === 'pre-aula' ? 'Próxima posição' : 'Próxima posição';
+  el.innerHTML = `
+    ${cabecalho(t)}
+    <section class="resultado" aria-label="Resultado">
+      <div class="placar">${acertos}<span class="de">/5</span></div>
+      <div class="frase">
+        <p><strong>${aprovada ? 'Aprovado!' : 'Quase lá — precisa de 4 acertos.'}</strong></p>
+        ${pontaHtml({ estados: quiz.respostas.map((r) => (r ? 'c' : 'x')), tamanho: 'quiz', rotulo: `${acertos} acertos em 5` })}
+      </div>
+      ${eventos.filter((e) => e.tipo === 'revisao').map((e) => `<p class="sutil sem-margem">${esc(e.texto)}</p>`).join('')}
+      ${contaSequencia ? '' : `<p class="sutil sem-margem">Treino: esta tentativa não soma na sequência de análises. Só a 1ª análise do dia de cada posição soma${aprovada ? '' : '; amanhã ela volta na revisão e aí conta'}.</p>`}
+      <div class="grade-2">
+        <button type="button" class="botao empilhado ${aprovada ? 'discreto' : ''}" data-refazer>Refazer para treinar<span class="apoio-botao">não soma na sequência</span></button>
+        <button type="button" class="botao ${aprovada ? '' : 'discreto'}" data-seguir>${aprovada ? proximoTexto : 'Pular para a próxima'}</button>
+      </div>
+    </section>
+    ${erradas.length ? `<div class="cartao mt-4"><h3>Revise o que errou</h3>${erradas.map((p) => `
+      <p>${p.vizinha ? `<span class="apoio">De ${esc(tecnica(p.vizinha)?.nome ?? '')}</span><br>` : ''}<strong>${esc(p.enunciado)}</strong><br>Resposta certa: ${esc(p.alternativas[p.correta])}<br><span class="sutil">${esc(p.explicacao)}</span></p>`).join('')}</div>` : ''}
+    ${fichaHtml(t, !aprovada)}`;
+  ligarSair(el, irPara);
+  el.querySelector('[data-refazer]').addEventListener('click', () => {
+    fase = 'estudo';
+    renderAnalise(el, irPara);
+    window.scrollTo(0, 0);
+  });
+  el.querySelector('[data-seguir]').addEventListener('click', () => {
+    avancar();
+    fase = 'estudo';
+    renderAnalise(el, irPara);
+    window.scrollTo(0, 0);
+  });
+}
+
+function renderFimSessao(el, irPara) {
+  const s = sessao;
+  const feitas = s.feitas.map((id) => tecnica(id)).filter(Boolean);
+  const preAula = s.modo === 'pre-aula';
+  const titulo = s.modo === 'trilha' ? 'Trilha concluída!' : preAula ? 'Quiz pré-aula concluído' : 'Nada mais por aqui';
+  el.innerHTML = `
+    <h2 class="titulo-tela">${titulo}</h2>
+    <div class="cartao">
+      ${preAula ? `<p>Qual vai ser a <strong>técnica do dia</strong>?</p>
+        <div class="chips">${feitas.map((t) => `<button type="button" class="chip tecnica" data-plano="${t.id}">${esc(t.nome)}</button>`).join('')}</div>`
+        : `<p>${feitas.length ? `Você analisou ${feitas.length} posição(ões) nesta sessão.` : 'Não há posições disponíveis neste modo agora.'}</p>`}
+      <div class="linha mt-4">
+        <a class="botao" href="#/hoje">Ir para Hoje</a>
+        <a class="botao discreto" href="#/estudar">Estudar mais</a>
+      </div>
+    </div>`;
+  el.querySelectorAll('[data-plano]').forEach((b) => b.addEventListener('click', () => {
+    E.definirPlano(s.data, { tecnicaId: b.dataset.plano });
+    sessao = null;
+    toast('Técnica do dia definida.');
+    irPara('#/hoje');
+  }));
+  if (!preAula) sessao = null;
+}
+
+/** Atalho usado pelas outras telas. */
+export function estudar(modo, opcoes, irPara) {
+  fase = 'estudo';
+  const id = iniciarSessao(modo, opcoes);
+  if (!id && modo !== 'pre-aula') {
+    toast(modo === 'revisao-aleatoria' ? 'Estude algumas posições primeiro para usar a revisão.' : 'Nenhuma posição disponível neste modo.');
+    sessao = null;
+    return;
+  }
+  irPara('#/analise');
+}

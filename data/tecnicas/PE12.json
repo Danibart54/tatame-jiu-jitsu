@@ -1,0 +1,54 @@
+{
+  "id": "PE12",
+  "nome": "Entrada no ashi garami pela meia guarda",
+  "bloco": 14,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Meia guarda – por baixo",
+  "posicao_chegada": "Ashi garami – atacando",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Sair da meia guarda por baixo passando as pernas para o ashi garami",
+  "prerequisito": "Meia guarda com underhook e a perna dele leve",
+  "passos": [
+    "Da meia guarda, sentar de lado com o underhook",
+    "Passar a perna de dentro entre as pernas dele",
+    "Colocar a perna de fora por trás do joelho dele",
+    "Abraçar o pé e esticar a perna"
+  ],
+  "pontos_atencao": [
+    "Sentar antes de passar as pernas",
+    "Joelhos juntos prendendo a coxa",
+    "Controle do pé logo ao entrar"
+  ],
+  "erro_comum": "Ficar deitado e ser amassado na meia guarda",
+  "principios": [
+    {
+      "id": "angulo",
+      "principal": true
+    },
+    {
+      "id": "quadril",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Pisa forte e tenta passar",
+  "continuacao": "PE01",
+  "conexoes": [
+    "R17",
+    "GM12"
+  ],
+  "videos": [
+    {
+      "youtube_id": "omw1xNd4TI4",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "BX1Fg4YHtUI",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

@@ -1,0 +1,66 @@
+{
+  "data": "2026-12-16",
+  "agente": "curador-posicoes",
+  "status": "pendente",
+  "pedido_origem": "2026-12-16-lacunas-posicoes",
+  "tipo": "nova_tecnica",
+  "nome": "Passagem da single-leg X (tirar o pé do quadril)",
+  "bloco": 13,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "tecnica_relacionada": null,
+  "permitida_por_faixa": "Sem restrição de faixa.",
+  "por_que_importa": "A base tem quatro técnicas que partem da single-leg X por baixo (GM04, RA08, PE01, PE09) e nenhuma passagem para quem está por cima. A BJJ Fanatics mostra Lachlan Giles (sem kimono) e Lucas Lepri (com kimono) passando a posição. Os dois começam igual: baixar o centro de gravidade, segurar o pé pela ponta e projetar o quadril para frente para tirar o pé do quadril. Depois passam a linha do joelho. Giles termina pela meia borboleta e avisa que o backstep dali dá raspagem, e Lepri faz um corte de joelho com pegada na gola.",
+  "evidencias": [
+    "https://bjjfanatics.com/blogs/news/shut-down-the-single-leg-x-guard-with-lachlan-giles-and-lucas-lepri",
+    "https://bjjfanatics.com/blogs/news/how-to-shut-down-single-leg-x",
+    "https://www.grapplearts.com/slx"
+  ],
+  "posicao_partida": "Single-leg X – por cima",
+  "posicao_partida_id": "single-leg-x-por-cima",
+  "posicao_partida_texto_novo": true,
+  "posicao_chegada": "100 kg – por cima",
+  "posicao_chegada_id": "100kg-por-cima",
+  "nota_posicoes": "\"Single-leg X – por cima\" é o nome do catálogo, mas ainda não está em `textos` (o organizador acrescenta). Na versão de Lepri, se ele bloqueia o corte de joelho, a passagem termina na montada (\"Montada – por cima\").",
+  "principios": [
+    { "id": "base", "principal": true },
+    { "id": "pegadas", "principal": false },
+    { "id": "quadril", "principal": false }
+  ],
+  "passos_sugeridos": [
+    "Baixar o centro de gravidade e empurrar a perna presa na direção da barriga dele, para ganhar equilíbrio",
+    "Segurar o pé dele pela ponta, projetar o quadril para frente e abaixar para tirar o pé do seu quadril",
+    "Levar o peito e a axila para além da linha do joelho dele",
+    "Cortar o joelho (com kimono: pegada na manga e na gola) e estabilizar no 100 kg"
+  ],
+  "erro_comum_sugerido": "Ficar alto, com o pé dele ainda no seu quadril: ele levanta a sua perna e raspa",
+  "conexoes_sugeridas": ["GM04", "RA08", "PE01", "PE09", "P04", "PA04", "P17"],
+  "ligacoes_sugeridas": [
+    { "id": "RA08", "tipo": "defesa", "sentido": "declarar em RA08 (raspagem da single-leg X) apontando para esta passagem; revisao_professor: true, porque a passagem responde à posição, mais do que à raspagem" }
+  ],
+  "o_que_muda": null,
+  "videos": [
+    {
+      "youtube_id": "NZFyBsVtJjY",
+      "idioma": "en",
+      "fonte": "https://www.youtube.com/watch?v=NZFyBsVtJjY",
+      "url_fonte": "https://www.youtube.com/watch?v=NZFyBsVtJjY",
+      "titulo_oembed": "DPS Film Study - Single Leg X Guard Pass + Stabilization",
+      "canal_oembed": "DPS Breakdowns"
+    },
+    {
+      "youtube_id": "BDAAdAZzLVM",
+      "idioma": "en",
+      "fonte": "https://www.youtube.com/watch?v=BDAAdAZzLVM",
+      "url_fonte": "https://www.youtube.com/watch?v=BDAAdAZzLVM",
+      "titulo_oembed": "Take Mount from Single Leg X",
+      "canal_oembed": "Absolute MMA St Kilda - Melbourne"
+    }
+  ],
+  "pendencias": [
+    "Não achei vídeo em português. O segundo vídeo é da academia de Lachlan Giles (a busca o descreve como passagem \"com Lachlan Giles\"), mas termina na montada, não no 100 kg.",
+    "O primeiro vídeo é análise de luta (film study), não aula. O professor decide se fica.",
+    "Sem inicio_seg/fim_seg.",
+    "P04 (cruzando o joelho), PA04 (backstep) e P17 (estabilização) são vizinhos sugeridos; o organizador confirma."
+  ]
+}

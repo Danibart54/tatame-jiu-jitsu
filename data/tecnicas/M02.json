@@ -1,0 +1,50 @@
+{
+  "id": "M02",
+  "nome": "Montar do joelho na barriga",
+  "bloco": 8,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Joelho na barriga – por cima",
+  "posicao_chegada": "Montada – por cima",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Deslizar a perna e chegar à montada",
+  "prerequisito": "Joelho na barriga estável",
+  "passos": [
+    "Joelho na barriga",
+    "Deslizar o joelho para o outro lado",
+    "Pé de trás passa por cima",
+    "Estabilizar"
+  ],
+  "pontos_atencao": [
+    "Movimento curto",
+    "Peso sempre em cima",
+    "Estabilizar 3 segundos"
+  ],
+  "erro_comum": "Pular para a montada sem controle",
+  "principios": [
+    {
+      "id": "posicao",
+      "principal": true
+    },
+    {
+      "id": "base",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Gira para o lado",
+  "continuacao": "M03",
+  "conexoes": [
+    "L19",
+    "M01"
+  ],
+  "videos": [
+    {
+      "youtube_id": "xQKExHVpFeY",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+}

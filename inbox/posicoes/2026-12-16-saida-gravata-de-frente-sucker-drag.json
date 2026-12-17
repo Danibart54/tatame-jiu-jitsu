@@ -1,0 +1,68 @@
+{
+  "data": "2026-12-16",
+  "agente": "curador-posicoes",
+  "status": "pendente",
+  "pedido_origem": "2026-12-16-lacunas-posicoes",
+  "tipo": "nova_tecnica",
+  "nome": "Saída da gravata de frente para as costas (sucker drag)",
+  "bloco": 17,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "tecnica_relacionada": null,
+  "permitida_por_faixa": "Sem restrição de faixa.",
+  "por_que_importa": "Segundo a BJJ Fanatics, da gravata de frente quem está por cima ataca guilhotina, anaconda e D'Arce, e o snap down para o 4 apoios abre as entradas nas costas. Por isso a saída precisa vir antes de qualquer pegada fechar: levantar a postura, tirar a cabeça e passar por trás. O sucker drag (puxar o braço dele por cima da cabeça e girar para trás) é apresentado como resposta à gravata de frente que também serve contra guilhotinas e outros estrangulamentos. Assim a base ganha uma saída para quem está por baixo contra FA07, FA08 e NC07.",
+  "evidencias": [
+    "https://bjjfanatics.com/blogs/news/the-standing-front-headlock",
+    "https://www.youtube.com/watch?v=Etm-WTuI_g0",
+    "https://bjjmore.com/mexican-ground-karate-escapes-review-craig-jones/"
+  ],
+  "posicao_partida": "Gravata de frente – por baixo",
+  "posicao_partida_id": "gravata-de-frente-por-baixo",
+  "posicao_partida_texto_novo": true,
+  "posicao_chegada": "Costas – atacando",
+  "posicao_chegada_id": "costas-atacando",
+  "nota_posicoes": "A partida é o nome do catálogo, mas ainda não está em `textos` (o organizador acrescenta). Bloco 17, junto do NE03 (snap down) e do NE04 (go-behind), que é o mesmo momento da luta visto do outro lado.",
+  "principios": [
+    { "id": "postura", "principal": true },
+    { "id": "protecao", "principal": false },
+    { "id": "angulo", "principal": false }
+  ],
+  "passos_sugeridos": [
+    "Proteger o pescoço: queixo para baixo e mão no punho do braço que abraça a cabeça",
+    "Levantar a postura, com os quadris sob os ombros, sem ficar de quatro com o corpo esticado",
+    "Puxar o braço dele por cima da sua cabeça e girar a cabeça para fora",
+    "Passar para o lado e por trás e pegar as costas (cinto de segurança)"
+  ],
+  "erro_comum_sugerido": "Ficar parado de quatro com a cabeça baixa, esperando a pegada dele fechar",
+  "conexoes_sugeridas": ["NE03", "NE04", "FA07", "FA08", "NC07", "C05", "S09"],
+  "ligacoes_sugeridas": [
+    { "id": "FA07", "tipo": "defesa", "sentido": "declarar em FA07 (ataque) apontando para esta técnica" },
+    { "id": "FA08", "tipo": "defesa", "sentido": "declarar em FA08 (ataque) apontando para esta técnica" },
+    { "id": "NC07", "tipo": "defesa", "sentido": "declarar em NC07 (ataque) apontando para esta técnica" }
+  ],
+  "o_que_muda": null,
+  "videos": [
+    {
+      "youtube_id": "Etm-WTuI_g0",
+      "idioma": "en",
+      "fonte": "https://www.youtube.com/watch?v=Etm-WTuI_g0",
+      "url_fonte": "https://www.youtube.com/watch?v=Etm-WTuI_g0",
+      "titulo_oembed": "“Sucker Drag”: Escape the Front Headlock and Take the BACK (BJJ/Jiu-Jitsu/MMA)",
+      "canal_oembed": "Brian Glick"
+    },
+    {
+      "youtube_id": "6xEaLFIjlQ8",
+      "idioma": "en",
+      "fonte": "https://www.youtube.com/watch?v=6xEaLFIjlQ8",
+      "url_fonte": "https://www.youtube.com/watch?v=6xEaLFIjlQ8",
+      "titulo_oembed": "Pablo Popovitch - Front Headlock Escape",
+      "canal_oembed": "JiuJitsuMania"
+    }
+  ],
+  "pendencias": [
+    "Não achei aula em português de faixa preta sobre essa saída; os vídeos são em inglês.",
+    "Não confirmei que o vídeo do Pablo Popovitch termina nas costas; ele é a segunda opção. Se terminar em outra posição, o professor troca ou tira.",
+    "Contra a gravata peruana e a japonesa já encaixadas, essa saída é preventiva (vale antes de a pegada fechar). Professor confirma se as ligações de defesa com FA07 e FA08 ficam ou se essas duas pedem uma defesa própria.",
+    "Sem inicio_seg/fim_seg."
+  ]
+}

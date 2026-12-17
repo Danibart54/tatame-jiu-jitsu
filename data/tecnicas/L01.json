@@ -1,0 +1,50 @@
+{
+  "id": "L01",
+  "nome": "Americana do 100 kg",
+  "bloco": 7,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "100 kg – por cima",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Torcer o ombro com o punho do adversário colado no chão",
+  "prerequisito": "Estabilizar o 100 kg com peso no peito",
+  "passos": [
+    "Prender o punho dele no chão",
+    "Fazer a figura 4 por baixo do braço",
+    "Cotovelo dele perto do corpo",
+    "Levantar o cotovelo arrastando o punho no chão"
+  ],
+  "pontos_atencao": [
+    "Punho colado no chão",
+    "Cotovelo dele perto do corpo",
+    "Arrastar o punho, não levantar"
+  ],
+  "erro_comum": "Deixar o braço dele esticado",
+  "principios": [
+    {
+      "id": "alavanca",
+      "principal": true
+    },
+    {
+      "id": "posicao",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Estica o braço para fugir",
+  "continuacao": "L03",
+  "conexoes": [
+    "L02",
+    "L03",
+    "S23"
+  ],
+  "videos": [
+    {
+      "youtube_id": "NOAfLBV-oDM",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+}

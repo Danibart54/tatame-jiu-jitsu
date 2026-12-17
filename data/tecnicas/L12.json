@@ -1,0 +1,49 @@
+{
+  "id": "L12",
+  "nome": "Finalização com a faixa",
+  "bloco": 7,
+  "nivel": 3,
+  "modalidade": "gi",
+  "obrigatoria": false,
+  "posicao_partida": "100 kg – por cima",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Estrangular usando a faixa",
+  "prerequisito": "Conhecer a regra do uso da faixa",
+  "passos": [
+    "Soltar a faixa com controle",
+    "Passar pelo pescoço",
+    "Manter o quadril controlado",
+    "Apertar"
+  ],
+  "pontos_atencao": [
+    "Respeitar a regra",
+    "Controle do quadril",
+    "Apertar devagar"
+  ],
+  "erro_comum": "Perder a posição ao soltar a faixa",
+  "principios": [
+    {
+      "id": "posicao",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Escapa ao perder o controle",
+  "continuacao": "L13",
+  "conexoes": [
+    "L05",
+    "L13"
+  ],
+  "videos": [
+    {
+      "youtube_id": "v-cqeOO7Ruo",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "PE04",
+  "nome": "Toe hold (americana no pé)",
+  "bloco": 14,
+  "nivel": 5,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Ashi garami – atacando",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Torcer o pé para dentro com a pegada em figura quatro",
+  "prerequisito": "Perna dele controlada e figura quatro no pé",
+  "passos": [
+    "Segurar o pé pela parte de fora, perto dos dedos",
+    "Passar o outro braço por trás do calcanhar",
+    "Fechar a figura quatro no seu punho",
+    "Girar o pé para dentro devagar"
+  ],
+  "pontos_atencao": [
+    "Mão perto dos dedos",
+    "Joelho dele preso",
+    "Girar devagar"
+  ],
+  "erro_comum": "Segurar no meio do pé e ficar sem alavanca",
+  "principios": [
+    {
+      "id": "alavanca",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Gira o corpo junto com o pé",
+  "continuacao": "PE03",
+  "conexoes": [
+    "PE01",
+    "PE09",
+    "G11"
+  ],
+  "videos": [
+    {
+      "youtube_id": "Q3JP46Ld7-8",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "7wVbUS0jCts",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "seguranca": "Chaves de perna lesionam antes de doer: entre devagar, solte no primeiro tapinha e nunca gire com o joelho preso. Pelas regras da IBJJF, chave de joelho, toe hold e calf slicer só são permitidas a partir da faixa marrom, e heel hook só para marrom e preta sem kimono. Confira o regulamento do seu evento; o professor decide.",
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

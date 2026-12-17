@@ -1,0 +1,49 @@
+{
+  "id": "R11",
+  "nome": "Raspagem do pezinho",
+  "bloco": 4,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Meia guarda – por baixo",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "inverter",
+  "objetivo": "Raspar da meia guarda prendendo o pé do adversário",
+  "prerequisito": "Ficar de lado com o braço por baixo (underhook)",
+  "passos": [
+    "Underhook e cabeça baixa",
+    "Pegar o pé dele",
+    "Empurrar com o ombro",
+    "Virar e passar"
+  ],
+  "pontos_atencao": [
+    "Vencer o underhook",
+    "Prender o pé",
+    "Empurrar na diagonal"
+  ],
+  "erro_comum": "Ficar de costas na meia guarda",
+  "principios": [
+    {
+      "id": "pegadas",
+      "principal": true
+    },
+    {
+      "id": "quadril",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Tira o pé",
+  "continuacao": "R12",
+  "conexoes": [
+    "R12",
+    "R17"
+  ],
+  "videos": [
+    {
+      "youtube_id": "rfs2BK2BSXk",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+}

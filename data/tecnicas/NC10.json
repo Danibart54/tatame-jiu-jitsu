@@ -1,0 +1,55 @@
+{
+  "id": "NC10",
+  "nome": "Triângulo de braço da meia guarda por cima",
+  "bloco": 18,
+  "nivel": 3,
+  "modalidade": "nogi",
+  "obrigatoria": false,
+  "posicao_partida": "Meia guarda – por cima",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Estrangular com a cabeça e o braço do adversário presos, ainda na meia guarda",
+  "prerequisito": "Braço dele levantado e cabeça presa",
+  "passos": [
+    "Empurrar o braço dele para cima da cabeça",
+    "Passar o braço por trás do pescoço e fechar a pegada",
+    "Passar a perna para fora da meia guarda",
+    "Cair de lado e apertar"
+  ],
+  "pontos_atencao": [
+    "Braço dele levantado",
+    "Pegada fechada",
+    "Passar a perna antes de apertar"
+  ],
+  "erro_comum": "Apertar ainda preso na meia guarda",
+  "principios": [
+    {
+      "id": "posicao",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Abaixa o braço e se defende",
+  "continuacao": "L04",
+  "conexoes": [
+    "L04",
+    "P10",
+    "NC02"
+  ],
+  "videos": [
+    {
+      "youtube_id": "Jfxq7bqE7uU",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "2DU9lo3WnCM",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/nogi.mjs"
+}

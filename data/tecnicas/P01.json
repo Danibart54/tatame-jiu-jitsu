@@ -1,0 +1,50 @@
+{
+  "id": "P01",
+  "nome": "Postura de joelhos na guarda fechada",
+  "bloco": 6,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda fechada – por cima",
+  "posicao_chegada": "Guarda fechada – por cima",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Manter postura sólida antes de abrir a guarda",
+  "prerequisito": "Coluna reta e cotovelos fechados",
+  "passos": [
+    "Joelhos afastados",
+    "Coluna reta",
+    "Mãos no quadril",
+    "Cotovelos fechados"
+  ],
+  "pontos_atencao": [
+    "Coluna reta",
+    "Cotovelos fechados",
+    "Mãos firmes"
+  ],
+  "erro_comum": "Inclinar para frente",
+  "principios": [
+    {
+      "id": "postura",
+      "principal": true
+    },
+    {
+      "id": "base",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Puxa com as pernas",
+  "continuacao": "P06",
+  "conexoes": [
+    "P06",
+    "P02",
+    "G15"
+  ],
+  "videos": [
+    {
+      "youtube_id": "wbgNVFqFTTo",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+}

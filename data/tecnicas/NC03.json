@@ -1,0 +1,55 @@
+{
+  "id": "NC03",
+  "nome": "Passagem toreando sem kimono",
+  "bloco": 18,
+  "nivel": 2,
+  "modalidade": "nogi",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda aberta – por cima",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "passar",
+  "objetivo": "Jogar as pernas do adversário para o lado segurando nos joelhos ou canelas",
+  "prerequisito": "Mãos nos joelhos ou nas canelas e postura em pé",
+  "passos": [
+    "Segurar os joelhos dele por fora",
+    "Empurrar as pernas para um lado e correr para o outro",
+    "Prender o quadril com a mão",
+    "Cair no 100 kg ou no joelho na barriga"
+  ],
+  "pontos_atencao": [
+    "Empurrar para baixo e para o lado",
+    "Correr em ângulo, não em linha reta",
+    "Prender o quadril antes de ele girar"
+  ],
+  "erro_comum": "Esperar parado e ele recolocar os pés",
+  "principios": [
+    {
+      "id": "angulo",
+      "principal": true
+    },
+    {
+      "id": "timing",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Gira e recoloca os pés",
+  "continuacao": "NC02",
+  "conexoes": [
+    "P03",
+    "PA05",
+    "NC01"
+  ],
+  "videos": [
+    {
+      "youtube_id": "8_gyx-T86jU",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "1_qN_Qnkn0k",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/nogi.mjs"
+}

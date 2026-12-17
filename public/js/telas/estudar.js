@@ -1,0 +1,194 @@
+import { base, tecnica, nomeBloco, buscar, faseDe, baseDoExame, serveNoFoco, NOMES_FOCO, NOMES_MODALIDADE } from '../dados.js';
+import * as E from '../estado.js';
+import { esc, nivelHtml, modalidadeHtml, pontaHtml, pontaTecnicaHtml, ICONES, montarDesenhos } from '../ui.js';
+import { estudar, fichaHtml } from './analise.js';
+import { montarVideo } from '../video.js';
+import { abrirModoTatame } from './tatame.js';
+
+let abaTrilhas = 'sequencia';
+
+/** Ponta da técnica: 1 grau pela aprovação, +1 por revisão concluída, ouro = dominada. */
+const estadoIcone = (id, atual = false) => pontaTecnicaHtml(E.progresso(id), { atual });
+
+const progressoTrilha = (tr) => tr.ids.filter((id) => E.progresso(id).aprovacoes > 0).length;
+
+export function renderEstudar(el, irPara) {
+  const pend = E.revisoesPendentes().length;
+  const estudadas = base.tecnicas.filter((t) => E.estudada(t.id)).length;
+  const atual = E.obter().trilhaAtual;
+  const trAtual = atual && base.trilhaPorId.get(atual.id);
+  const seq = E.obter().sequencia;
+  const foco = E.obter().config.foco ?? 'todas';
+  const serve = (id) => serveNoFoco(tecnica(id), foco);
+  // Trilha aparece se pelo menos metade das técnicas serve para o foco.
+  const trilhas = base.trilhas[abaTrilhas].filter((tr) => foco === 'todas' || tr.ids.filter(serve).length * 2 >= tr.ids.length);
+  const noFoco = base.tecnicas.filter((t) => serveNoFoco(t, foco)).length;
+  const evo = E.resumoEvolucao();
+  const pr = E.prontidaoExame();
+  const baseExame = pr.estudadas / pr.total;
+
+  el.innerHTML = `
+    <h2 class="titulo-tela">Estudar</h2>
+    <div class="chips rotulado" role="group" aria-label="Foco do estudo">
+      <span class="sutil">Foco:</span>
+      ${Object.entries(NOMES_FOCO).map(([k, r]) => `<button type="button" class="chip" data-foco="${k}" aria-pressed="${foco === k}">${r}</button>`).join('')}
+    </div>
+    <div class="cartao">
+      <div class="cartao-cabeca"><h3>Sequência de análises</h3><span class="sutil">${E.tamanhoSequencia()} por sequência</span></div>
+      <div class="linha sem-quebra">${pontaHtml({ graus: seq.progresso, total: E.tamanhoSequencia(), rotulo: `${seq.progresso} de ${E.tamanhoSequencia()} análises aprovadas` })}
+        <span class="num num-m" aria-hidden="true">${seq.progresso}<span class="de"> de ${E.tamanhoSequencia()}</span></span></div>
+      <p class="sutil pequeno mt-2 sem-margem">${seq.progresso} de ${E.tamanhoSequencia()} análises aprovadas · ${seq.completasNoNivel} de ${E.SEQUENCIAS_PARA_SUBIR} sequências para subir de nível${seq.nivel === 2 ? ' (nível máximo)' : ''}</p>
+    </div>
+
+    ${base.posicoes.length ? `<div class="cartao">
+      <h3>Estou em…</h3>
+      <p class="sutil">Ficou preso numa posição no rola? Escolha onde você está e veja como atacar, sair, passar, raspar ou se defender dali.</p>
+      <a class="botao discreto largo" href="#/posicoes">Abrir o mapa de posições</a>
+    </div>` : ''}
+
+    ${trAtual ? `<div class="cartao">
+      <h3>Continuar trilha</h3>
+      <p class="sutil">${esc(trAtual.nome)} · ${Math.min(atual.indice + 1, trAtual.ids.length)} de ${trAtual.ids.length}</p>
+      <button type="button" class="botao fita largo" data-continuar>${atual.indice < trAtual.ids.length ? `Continuar: ${esc(tecnica(trAtual.ids[atual.indice])?.nome ?? '')}` : 'Recomeçar trilha'}</button>
+    </div>` : ''}
+
+    <div class="grade-2">
+      <button type="button" class="botao discreto" data-modo="revisoes" ${pend ? '' : 'disabled'}>Revisões pendentes (${pend})</button>
+      <button type="button" class="botao discreto" data-modo="revisao-aleatoria" ${estudadas ? '' : 'disabled'}>Aleatório – revisão</button>
+      <button type="button" class="botao discreto" data-modo="desafio">Aleatório – desafio</button>
+      <a class="botao discreto" href="#/hoje">Quiz pré-aula</a>
+    </div>
+    <p class="sutil pequeno mt-2">Revisão sorteia entre as ${estudadas} posições já estudadas; desafio sorteia entre ${foco === 'todas' ? `todas as ${noFoco}` : `as ${noFoco} que servem para ${NOMES_FOCO[foco].toLowerCase()}`}.</p>
+
+    <div class="cartao mt-4">
+      <div class="cartao-cabeca"><h3>Desafio: cadeia do parceiro</h3><span class="sutil">recorde ${E.recordeCadeia()} de ${E.ELOS_CADEIA}</span></div>
+      <p class="sutil">O app narra a reação do parceiro e você escolhe a continuação. Até ${E.ELOS_CADEIA} elos. É treino livre: não conta para a meta do dia nem para a sequência.</p>
+      <a class="botao fita largo" href="#/cadeia">${ICONES.elos}Jogar a cadeia</a>
+    </div>
+
+    <div class="cartao mt-4">
+      <div class="cartao-cabeca"><h3>Fase de evolução</h3><span class="nivel" data-n="5">${evo.estudadas} de ${evo.total}</span></div>
+      <p class="sutil">${evo.total} técnicas além do exame: guardas modernas, berimbolo, passagens avançadas, chaves de perna, crucifixo e finalizações avançadas. Cada uma mostra a técnica do exame que ela pressupõe.</p>
+      <div class="barra" aria-hidden="true"><span style="width:${(evo.estudadas / evo.total) * 100}%"></span></div>
+      <p class="sutil pequeno mt-2">${evo.estudadas} estudadas · ${evo.dominadas} dominadas${baseExame < 0.3 ? ' · dica: avance antes na base do exame, as técnicas de evolução se apoiam nela' : ''}</p>
+      <div class="grade-2">
+        <button type="button" class="botao discreto" data-trilhas-evo>Ver trilhas de evolução</button>
+        <button type="button" class="botao discreto" data-modo="desafio-evolucao">Desafio de evolução</button>
+      </div>
+    </div>
+
+    ${base.lutas?.length ? `<div class="cartao mt-4">
+      <div class="cartao-cabeca"><h3>Lutas de verdade</h3><span class="sutil">${base.lutas.length} analisada(s)</span></div>
+      <p class="sutil">Lutas de campeonato lance a lance, ligadas às técnicas da base, com as lições de cada uma.</p>
+      <a class="botao discreto largo" href="#/lutas">Ver as lutas</a>
+    </div>` : ''}
+
+    <div class="cartao mt-4" id="trilhas">
+      <h3>Trilhas</h3>
+      <div class="chips rotulado" role="group" aria-label="Tipo de trilha">
+        ${[['sequencia', 'Por sequência'], ['principio', 'Por princípio'], ['bloco', 'Por bloco']].map(([k, r]) => `<button type="button" class="chip" data-aba-trilha="${k}" aria-pressed="${abaTrilhas === k}">${r}</button>`).join('')}
+      </div>
+      <ul class="lista">
+        ${trilhas.map((tr, i) => {
+          const feitas = progressoTrilha(tr);
+          const titulo = tr.fase && (i === 0 || trilhas[i - 1].fase !== tr.fase)
+            ? `<li><h4 class="fase-titulo" ${tr.fase === 'evolucao' ? 'id="trilhas-evo"' : tr.fase === 'nogi' ? 'id="trilhas-nogi"' : ''}>${esc(base.fases.find((f) => f.id === tr.fase)?.nome ?? '')}</h4></li>` : '';
+          return `${titulo}<li><a class="item" href="#/trilha/${tr.id}"><span class="corpo"><span class="nome">${esc(tr.nome)}</span><br><span class="meta">${esc(tr.descricao)}</span>
+            <span class="barra" aria-hidden="true"><span style="width:${(feitas / tr.ids.length) * 100}%"></span></span></span>
+            <span class="sutil pequeno">${feitas}/${tr.ids.length}</span></a></li>`;
+        }).join('')}
+      </ul>
+    </div>
+
+    <div class="cartao">
+      <h3>Biblioteca de técnicas</h3>
+      <label class="visual-oculto" for="busca-bib">Buscar técnica</label>
+      <input id="busca-bib" type="search" placeholder="Buscar entre as ${noFoco} técnicas…" autocomplete="off">
+      <ul class="lista" data-bib></ul>
+    </div>`;
+
+  el.querySelector('[data-continuar]')?.addEventListener('click', () => {
+    const idx = atual.indice < trAtual.ids.length ? atual.indice : 0;
+    estudar('trilha', { trilhaId: trAtual.id, indice: idx }, irPara);
+  });
+  el.querySelectorAll('[data-modo]').forEach((b) => b.addEventListener('click', () => estudar(b.dataset.modo, {}, irPara)));
+  el.querySelectorAll('[data-foco]').forEach((b) => b.addEventListener('click', () => {
+    E.definirConfig({ foco: b.dataset.foco });
+    renderEstudar(el, irPara);
+    el.querySelector(`[data-foco="${b.dataset.foco}"]`).focus();
+  }));
+  el.querySelector('[data-trilhas-evo]').addEventListener('click', () => {
+    if (abaTrilhas === 'principio') { abaTrilhas = 'sequencia'; renderEstudar(el, irPara); }
+    const alvo = el.querySelector('#trilhas-evo');
+    alvo?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  });
+  el.querySelectorAll('[data-aba-trilha]').forEach((b) => b.addEventListener('click', () => { abaTrilhas = b.dataset.abaTrilha; renderEstudar(el, irPara); el.querySelector(`[data-aba-trilha="${abaTrilhas}"]`).focus(); }));
+
+  const input = el.querySelector('#busca-bib');
+  const lista = el.querySelector('[data-bib]');
+  const desenhar = () => {
+    const r = input.value.trim() ? buscar(input.value, 400).filter((t) => serveNoFoco(t, foco)).slice(0, 30) : [];
+    lista.innerHTML = r.map((t) => `<li><a class="item" href="#/tecnica/${t.id}">${estadoIcone(t.id)}<span class="corpo"><span class="nome">${esc(t.nome)}</span><br><span class="meta">${esc(nomeBloco(t.bloco))} · ${esc(NOMES_MODALIDADE[t.modalidade])}</span></span></a></li>`).join('')
+      || (input.value.trim() ? '<li class="vazio">Nenhuma técnica encontrada.</li>' : '');
+  };
+  input.addEventListener('input', desenhar);
+}
+
+export function renderTrilha(el, id, irPara) {
+  const tr = base.trilhaPorId.get(id);
+  if (!tr) return irPara('#/estudar');
+  const atual = E.obter().trilhaAtual;
+  const idxAtual = atual?.id === id ? atual.indice : -1;
+  const primeiraPendente = tr.ids.findIndex((x) => !E.progresso(x).aprovacoes);
+  const inicio = idxAtual >= 0 && idxAtual < tr.ids.length ? idxAtual : Math.max(0, primeiraPendente);
+  el.innerHTML = `
+    <a class="voltar" href="#/estudar">${ICONES.voltar}Estudar</a>
+    <h2 class="titulo-tela">${esc(tr.nome)}</h2>
+    <p class="sutil">${esc(tr.descricao)} As posições seguem a ordem da trilha, ligadas entre si — nunca são sorteadas.</p>
+    <button type="button" class="botao fita largo" data-iniciar>${idxAtual > 0 ? 'Continuar' : 'Começar'} pela ${inicio + 1}ª: ${esc(tecnica(tr.ids[inicio]).nome)}</button>
+    <div class="cartao mt-4"><ol class="lista">
+      ${tr.ids.map((tid, i) => {
+        const t = tecnica(tid);
+        return `<li><button type="button" class="item" data-i="${i}">${estadoIcone(tid, i === inicio)}<span class="corpo"><span class="nome">${i + 1}. ${esc(t.nome)}</span><br><span class="meta">${esc(t.posicao_partida)} → ${esc(t.posicao_chegada)}</span></span>${nivelHtml(t.nivel)}</button></li>`;
+      }).join('')}
+    </ol></div>`;
+  el.querySelector('[data-iniciar]').addEventListener('click', () => estudar('trilha', { trilhaId: id, indice: inicio }, irPara));
+  el.querySelectorAll('[data-i]').forEach((b) => b.addEventListener('click', () => estudar('trilha', { trilhaId: id, indice: Number(b.dataset.i) }, irPara)));
+}
+
+/** Para técnicas da fase de evolução: as técnicas do exame em que ela se apoia. */
+function baseHtml(t) {
+  if (faseDe(t) === 'exame') return '';
+  const bases = baseDoExame(t);
+  const prontas = bases.filter((b) => E.progresso(b.id).aprovacoes > 0).length;
+  return `<div class="cartao mt-4">
+    <div class="cartao-cabeca"><h3>Base do exame para esta técnica</h3><span class="sutil pequeno">${prontas} de ${bases.length} aprovadas</span></div>
+    <p class="sutil pequeno">${prontas === bases.length ? 'Você já passou na base. Bom momento para evoluir.' : 'Vale estudar antes a base que ainda falta: a técnica avançada parte dela.'}</p>
+    <ul class="lista">${bases.map((b) => `<li><a class="item" href="#/tecnica/${b.id}">${estadoIcone(b.id)}<span class="corpo"><span class="nome">${esc(b.nome)}</span><br><span class="meta">${esc(nomeBloco(b.bloco))}</span></span>${nivelHtml(b.nivel)}</a></li>`).join('')}</ul>
+  </div>`;
+}
+
+let desmontar = null;
+export function renderTecnica(el, id, irPara) {
+  desmontar?.();
+  const t = tecnica(id);
+  if (!t) return irPara('#/estudar');
+  const p = E.progresso(id);
+  el.innerHTML = `
+    <button type="button" class="voltar" data-voltar>${ICONES.voltar}Voltar</button>
+    <h2 class="titulo-tela junto">${esc(t.nome)}</h2>
+    <div class="linha mt-2">${nivelHtml(t.nivel)}<span class="selo">${esc(nomeBloco(t.bloco))}</span>${modalidadeHtml(t)}
+      ${t.obrigatoria ? '<span class="selo obrigatoria">Obrigatória do exame</span>' : ''}${p.dominada ? '<span class="selo certo">Dominada</span>' : ''}</div>
+    <div data-video></div>
+    <div class="linha sem-quebra mt-3">${pontaTecnicaHtml(p, { tamanho: 'm' })}<p class="sutil pequeno sem-margem">${p.tentativas ? `${p.tentativas} análise(s), ${p.perguntas ? Math.round((p.acertos / p.perguntas) * 100) : 0}% de acerto.` : 'Ainda não estudada.'}
+      ${p.revisao ? ` Próxima revisão: ${p.revisao.proxima.split('-').reverse().join('/')} (${p.revisao.etapa}ª de 3).` : ''}</p></div>
+    <button type="button" class="botao fita largo mt-3" data-analisar>Analisar esta posição (5 perguntas)</button>
+    <button type="button" class="botao secundario largo mt-2" data-na-aula>${ICONES.expandir}Na aula: passo a passo</button>
+    ${baseHtml(t)}
+    ${fichaHtml(t, true, { links: true })}`;
+  el.querySelector('[data-voltar]').addEventListener('click', () => irPara('voltar'));
+  desmontar = montarVideo(el.querySelector('[data-video]'), t);
+  el.querySelector('[data-analisar]').addEventListener('click', () => estudar('avulsa', { tecnicaId: id }, irPara));
+  el.querySelector('[data-na-aula]').addEventListener('click', () => abrirModoTatame(t));
+  montarDesenhos(el);
+}

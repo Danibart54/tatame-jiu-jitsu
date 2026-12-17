@@ -1,0 +1,56 @@
+{
+  "id": "Q01",
+  "nome": "O-goshi",
+  "bloco": 10,
+  "nivel": 1,
+  "modalidade": "gi",
+  "obrigatoria": false,
+  "posicao_partida": "Em pé",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "derrubar",
+  "objetivo": "Projetar o adversário por cima do quadril",
+  "prerequisito": "Desequilibrar o adversário para a frente",
+  "passos": [
+    "Puxar a manga e desequilibrar para a frente",
+    "Abraçar a cintura",
+    "Entrar com o quadril abaixo e além do dele",
+    "Levantar com as pernas e projetar"
+  ],
+  "pontos_atencao": [
+    "Desequilíbrio antes de entrar",
+    "Quadril além do dele",
+    "Joelhos flexionados"
+  ],
+  "erro_comum": "Entrar com as pernas esticadas",
+  "principios": [
+    {
+      "id": "kuzushi",
+      "principal": true
+    },
+    {
+      "id": "quadril",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Trava o quadril para trás",
+  "continuacao": "Q09",
+  "conexoes": [
+    "Q02",
+    "Q03",
+    "F15"
+  ],
+  "videos": [
+    {
+      "youtube_id": "QWK2dilEapc",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "X3UBJnjFqk8",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+}

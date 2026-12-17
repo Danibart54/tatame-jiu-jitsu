@@ -1,0 +1,57 @@
+{
+  "id": "PE03",
+  "nome": "Chave de joelho (kneebar)",
+  "bloco": 14,
+  "nivel": 5,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Ashi garami – atacando",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Hiperestender o joelho prendendo a perna do adversário junto ao corpo",
+  "prerequisito": "Coxa dele presa entre as suas e seu quadril acima do joelho dele",
+  "passos": [
+    "Abraçar a perna dele junto ao peito",
+    "Prender a coxa dele entre as suas pernas",
+    "Colocar o quadril acima do joelho",
+    "Arquear devagar com o pé dele no ombro"
+  ],
+  "pontos_atencao": [
+    "Quadril passa do joelho",
+    "Joelhos fechados",
+    "Arquear devagar"
+  ],
+  "erro_comum": "Quadril abaixo do joelho, sem alavanca",
+  "principios": [
+    {
+      "id": "alavanca",
+      "principal": true
+    },
+    {
+      "id": "posicao",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Gira e tenta tirar o joelho",
+  "continuacao": "PE04",
+  "conexoes": [
+    "PE01",
+    "PE09",
+    "PA04",
+    "G11"
+  ],
+  "videos": [
+    {
+      "youtube_id": "cnW-smCZ6tw",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "oBlMI4iKm3c",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "seguranca": "Chaves de perna lesionam antes de doer: entre devagar, solte no primeiro tapinha e nunca gire com o joelho preso. Pelas regras da IBJJF, chave de joelho, toe hold e calf slicer só são permitidas a partir da faixa marrom, e heel hook só para marrom e preta sem kimono. Confira o regulamento do seu evento; o professor decide.",
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

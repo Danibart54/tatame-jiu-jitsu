@@ -1,0 +1,222 @@
+{
+  "id_tecnica": "NE11",
+  "nome": "Queda batendo no joelho (knee tap)",
+  "agente": "professor-quiz",
+  "data": "2026-12-16",
+  "status": "rascunho",
+  "origem": "inbox/posicoes/2026-12-16-knee-tap.json",
+  "fontes": [
+    "https://thegrapplingconjecture.blogspot.com/2026/01/the-year-in-nogi-grappling-2025-pt2.html",
+    "https://www.youtube.com/watch?v=uJLvjDXQ5NU"
+  ],
+  "tecnica": {
+    "id": "NE11",
+    "nome": "Queda batendo no joelho (knee tap)",
+    "bloco": 17,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Levar o peso dele para uma perna e travar esse joelho com a mão para derrubar",
+    "prerequisito": "Pegada na nuca e o peso dele na perna que vai ser bloqueada",
+    "passos": [
+      "Pegar a nuca (ou a gola) com uma mão",
+      "Puxar a cabeça dele para baixo e para o lado da perna que vai bloquear",
+      "Dar um passo para dentro e travar por fora o joelho dessa perna com a mão livre",
+      "Empurrar com o corpo na diagonal, por cima do joelho travado, e cair por cima"
+    ],
+    "pontos_atencao": [
+      "Peso dele na perna antes de tocar o joelho",
+      "A mão trava o joelho, não puxa a perna",
+      "Empurrar na direção da perna travada"
+    ],
+    "erro_comum": "Bater no joelho sem antes levar o peso dele para aquela perna",
+    "principios": [
+      { "id": "kuzushi", "principal": true },
+      { "id": "timing", "principal": false },
+      { "id": "angulo", "principal": false }
+    ],
+    "reacao_parceiro": "Afasta o quadril e se curva para a frente",
+    "continuacao": "NE03",
+    "conexoes": ["F07", "F10", "NE01", "NE02", "NE03", "NE10", "P17", "Q06", "Q07", "Q18"],
+    "videos": [
+      { "youtube_id": "uJLvjDXQ5NU", "idioma": "en" }
+    ],
+    "seguranca": "O parceiro precisa dominar a queda lateral (F10). Trave o joelho com a mão aberta, sem bater nem empurrar o joelho para dentro. Caia ao lado dele, não com o peso em cima."
+  },
+  "ficha": {
+    "objetivo": "Derrubar levando o peso dele para uma perna e travando esse joelho com a mão.",
+    "prerequisito": "Pegada na nuca e o peso dele na perna que vai ser bloqueada.",
+    "passos": [
+      "Pegar a nuca (ou a gola) com uma mão",
+      "Puxar a cabeça para baixo e para o lado da perna que vai bloquear",
+      "Passo para dentro e mão livre travando o joelho dessa perna por fora",
+      "Empurrar na diagonal, por cima do joelho travado, e cair por cima"
+    ],
+    "pontos_atencao": [
+      "Peso dele na perna antes de tocar o joelho",
+      "A mão trava o joelho, não puxa a perna",
+      "Empurrar na direção da perna travada"
+    ],
+    "erro_comum": "Bater no joelho sem antes levar o peso dele para aquela perna.",
+    "principio_principal": "kuzushi",
+    "principios_secundarios": ["timing", "angulo"],
+    "continuacao": { "id": "NE03", "nome": "Snap down para a gravata de frente", "quando": "Se ele afasta o quadril e se curva, a cabeça baixa é a deixa do snap down." },
+    "seguranca": "O parceiro precisa dominar a queda lateral (F10). Trave o joelho com a mão aberta, sem bater nem empurrar para dentro. Caia ao lado dele."
+  },
+  "perguntas": [
+    {
+      "id": "NE11-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Você está em pé com a mão na nuca dele. Qual é a ideia do knee tap?",
+      "alternativas": [
+        "Agarrar as duas pernas e tirar ele do chão",
+        "Levar o peso dele para uma perna e travar esse joelho com a mão",
+        "Varrer o pé dele com a sola do seu pé",
+        "Puxar a cabeça até ele cair de joelhos"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Agarrar as duas pernas é a baiana (Q06), que exige entrar fundo nas pernas.",
+        "Certo: com o peso na perna e o joelho travado, ele não dá o passo para se salvar.",
+        "Varrer o pé com a sola é rasteira (de-ashi-barai, Q17), outra técnica.",
+        "Só puxar a cabeça leva ao snap down (NE03), não derruba de lado."
+      ]
+    },
+    {
+      "id": "NE11-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Antes de levar a mão ao joelho dele, o que precisa acontecer?",
+      "alternativas": [
+        "Ele estar com o peso na perna que você vai travar",
+        "Você estar ajoelhado no tatame",
+        "Ele estar com as duas mãos na sua cintura",
+        "Você soltar a pegada da nuca"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: perna com peso não sai do lugar; é isso que o toque no joelho aproveita.",
+        "Ajoelhar não é preciso: o knee tap é uma queda curta, quase sem mudar de nível.",
+        "As mãos dele na sua cintura não preparam a queda; o que importa é onde está o peso.",
+        "A pegada da nuca é o que leva o peso para a perna; soltar desfaz o preparo."
+      ]
+    },
+    {
+      "id": "NE11-Q3",
+      "tipo": "principio",
+      "enunciado": "Puxar a cabeça dele para o lado antes de travar o joelho aplica qual princípio?",
+      "alternativas": [
+        "Proteção (pescoço e braços)",
+        "Espaço e moldura (frames)",
+        "Desequilíbrio (kuzushi)",
+        "Posição antes da finalização"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Proteção é cuidar do seu pescoço e braços; aqui você está atacando.",
+        "Frames criam distância; o knee tap precisa de você perto.",
+        "Certo: o puxão tira a base e prende o peso numa perna; é o princípio principal.",
+        "Esse princípio vale no chão, para estabilizar antes de finalizar."
+      ]
+    },
+    {
+      "id": "NE11-Q4",
+      "tipo": "erro",
+      "enunciado": "O que acontece se você tocar o joelho sem antes puxar a cabeça dele?",
+      "alternativas": [
+        "Ele cai do mesmo jeito, só mais devagar",
+        "Ele tira a perna leve do lugar e você fica abaixado, sem queda",
+        "Você chega direto às costas dele",
+        "Ele é obrigado a sentar na guarda"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Sem peso na perna, o toque não derruba: ele só dá um passo.",
+        "Certo: esse é o erro comum; a perna sem peso escapa e você fica exposto.",
+        "O toque no joelho não leva às costas; isso pede o duck under (NE09) ou o body lock.",
+        "Ele não tem motivo para sentar; continua em pé e em base."
+      ]
+    },
+    {
+      "id": "NE11-Q5",
+      "tipo": "continuacao",
+      "enunciado": "Você puxou a cabeça, mas ele afasta o quadril e se curva para a frente. O que vem depois?",
+      "alternativas": [
+        "Insistir no toque no mesmo joelho",
+        "Soltar tudo e voltar para a base",
+        "Sentar e puxar a guarda",
+        "Snap down para a gravata de frente"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Com o quadril longe, o joelho dele fica fora do seu alcance.",
+        "Soltar desperdiça a cabeça baixa dele, que é uma oportunidade.",
+        "Puxar a guarda troca uma posição de ataque por uma por baixo, sem usar a reação dele.",
+        "Certo: cabeça baixa e quadril para trás são a deixa do snap down (NE03)."
+      ],
+      "tecnica_relacionada": "NE03"
+    },
+    {
+      "id": "NE11-Q6",
+      "tipo": "situacao",
+      "enunciado": "Ele avança e põe o peso na perna da frente. Você está com a nuca dele. O que faz?",
+      "alternativas": [
+        "Puxa a cabeça para o lado dessa perna e trava o joelho dela",
+        "Espera ele recuar para atacar a outra perna",
+        "Solta a nuca e recua para recomeçar as pegadas",
+        "Puxa ele para cima e para trás"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: ele mesmo carregou a perna; você só completa o desequilíbrio (timing).",
+        "Esperar desperdiça o momento em que o peso já está onde você quer.",
+        "Recomeçar joga fora a pegada e o peso dele, que já estão prontos.",
+        "Puxar para trás tira o peso da perna da frente, o contrário do que você quer."
+      ]
+    },
+    {
+      "id": "NE11-Q7",
+      "tipo": "comparacao",
+      "enunciado": "Qual é a diferença entre o knee tap e o hiza-guruma (Q18)?",
+      "alternativas": [
+        "No knee tap você trava o joelho com a mão; no hiza-guruma, com o pé",
+        "Os dois agarram o tornozelo e puxam",
+        "O knee tap só funciona com kimono",
+        "O hiza-guruma leva às costas; o knee tap, à guarda"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: a ideia de travar o joelho é a mesma; a ferramenta muda.",
+        "Agarrar o tornozelo é o ankle pick (NE10).",
+        "O knee tap funciona com e sem kimono; sem kimono, a pegada é na nuca.",
+        "Os dois terminam com você por cima, no 100 kg."
+      ],
+      "tecnica_relacionada": "Q18"
+    },
+    {
+      "id": "NE11-Q8",
+      "tipo": "comparacao",
+      "enunciado": "Por que o knee tap é uma boa queda para quem ainda tem medo da baiana (Q06)?",
+      "alternativas": [
+        "Porque não precisa entrar fundo nas pernas dele",
+        "Porque termina sempre em finalização",
+        "Porque derruba sem precisar de pegada",
+        "Porque dispensa o parceiro saber cair"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: é uma queda curta; você fica mais alto e não põe a cabeça embaixo dele.",
+        "Termina por cima, no 100 kg; a finalização é outra etapa.",
+        "Precisa sim: a pegada da nuca é o que leva o peso para a perna.",
+        "Toda queda exige que o parceiro saiba cair."
+      ],
+      "tecnica_relacionada": "Q06"
+    }
+  ],
+  "ancora_memoria": "Cabeça para o lado, mão no joelho, empurra na diagonal.",
+  "dica_drill": "1 minuto em dupla: com a pegada na nuca, puxe a cabeça para um lado e toque o joelho daquele lado, sem derrubar. Alterne os lados. Nas 3 últimas, complete a queda devagar, com o parceiro caindo em ukemi lateral (F10).",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: não há como confirmar timestamps do vídeo uJLvjDXQ5NU (oEmbed conferido em 2026-12-16: 'Knee Tap Trip by Jay Rodriguez', BJJ Fanatics). Nome segue o padrão do bloco 17 (como NE10 'Queda pegando o tornozelo (ankle pick)'); o glossário deixou 'Knee tap' x 'Queda batendo no joelho' para o professor. Modalidade 'ambos' mantida da proposta do curador, embora as demais NE sejam 'nogi'."
+}

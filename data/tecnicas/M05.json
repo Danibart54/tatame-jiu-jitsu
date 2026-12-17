@@ -1,0 +1,54 @@
+{
+  "id": "M05",
+  "nome": "Gola cruzada da montada",
+  "bloco": 8,
+  "nivel": 1,
+  "modalidade": "gi",
+  "obrigatoria": false,
+  "posicao_partida": "Montada – por cima",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Estrangular com a gola cruzada por cima",
+  "prerequisito": "Primeira mão funda na gola",
+  "passos": [
+    "Primeira mão funda",
+    "Segunda mão na gola oposta",
+    "Cotovelos para fora",
+    "Peito para baixo"
+  ],
+  "pontos_atencao": [
+    "Primeira mão funda",
+    "Peito para baixo",
+    "Cotovelos abertos"
+  ],
+  "erro_comum": "Primeira pegada rasa",
+  "principios": [
+    {
+      "id": "pegadas",
+      "principal": true
+    },
+    {
+      "id": "alavanca",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Empurra os cotovelos",
+  "continuacao": "M07",
+  "conexoes": [
+    "M07",
+    "M06"
+  ],
+  "videos": [
+    {
+      "youtube_id": "mSClF0N-cco",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "LiJjKHly97w",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+}

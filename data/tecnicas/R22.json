@@ -1,0 +1,50 @@
+{
+  "id": "R22",
+  "nome": "Raspagem de calcanhar",
+  "bloco": 4,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda aberta – por baixo",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "inverter",
+  "objetivo": "Puxar os calcanhares de quem está em pé e subir por cima",
+  "prerequisito": "Sentado bem perto dos pés do adversário",
+  "passos": [
+    "Sentar perto dos pés dele",
+    "Agarrar os dois calcanhares",
+    "Empurrar com o ombro na altura do joelho",
+    "Subir por cima e passar"
+  ],
+  "pontos_atencao": [
+    "Puxar e empurrar ao mesmo tempo",
+    "Ficar perto, nunca longe",
+    "Subir assim que ele cair"
+  ],
+  "erro_comum": "Ficar longe e só puxar",
+  "principios": [
+    {
+      "id": "kuzushi",
+      "principal": true
+    },
+    {
+      "id": "timing",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Recua os pés",
+  "continuacao": "R04",
+  "conexoes": [
+    "R04",
+    "R06"
+  ],
+  "videos": [
+    {
+      "youtube_id": "YpPFP0CI0u8",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+}

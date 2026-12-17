@@ -1,0 +1,55 @@
+{
+  "id": "RA08",
+  "nome": "Raspagem do single-leg X",
+  "bloco": 12,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Single-leg X – por baixo",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "inverter",
+  "objetivo": "Derrubar quem está em pé empurrando o quadril e prendendo o tornozelo, e levantar por cima",
+  "prerequisito": "Single-leg X com o tornozelo preso",
+  "passos": [
+    "Empurrar o quadril dele para trás com o pé",
+    "Levantar por trás do joelho com a perna de dentro",
+    "Deixar ele cair sentado",
+    "Levantar com a levantada técnica segurando a perna e passar"
+  ],
+  "pontos_atencao": [
+    "Empurrar na diagonal, para trás e para fora",
+    "Segurar o tornozelo até estar em pé",
+    "Levantar com a levantada técnica"
+  ],
+  "erro_comum": "Soltar a perna para levantar e perder a vantagem",
+  "principios": [
+    {
+      "id": "kuzushi",
+      "principal": true
+    },
+    {
+      "id": "timing",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Senta e tenta atacar a sua perna",
+  "continuacao": "PE02",
+  "conexoes": [
+    "GM04",
+    "F04",
+    "RA09"
+  ],
+  "videos": [
+    {
+      "youtube_id": "LkYyKq0JG24",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "8E1STK25h_4",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

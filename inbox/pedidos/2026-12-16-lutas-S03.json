@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-16-lutas-S03",
+  "para": "analista-lutas",
+  "de": "conselho item 14",
+  "criado_em": "2026-12-16",
+  "tipo": "luta para técnica do exame sem luta",
+  "tecnica": {
+    "id": "S03",
+    "nome": "Reposição de guarda do 100 kg",
+    "bloco": 3,
+    "obrigatoria": false,
+    "posicao_partida": "100 kg – por baixo",
+    "posicao_chegada": "Guarda aberta – por baixo"
+  },
+  "o_que_procurar": "Atleta por baixo do 100 kg que monta moldura no pescoço e no quadril, faz fuga de quadril para o lado oposto, coloca o joelho por dentro e recoloca as pernas na frente, voltando para a guarda.",
+  "lado_a_analisar": "quem está por baixo do 100 kg (quem repõe); boa chance de vir junto com um passador por cima, então dá para mostrar os dois lados",
+  "modalidade": "gi",
+  "modalidade_alternativa": "nogi",
+  "onde_procurar": "Lutas com kimono entre guardeiro e passador em que a passagem foi pontuada e o guardeiro repôs a guarda logo depois (relato lance a lance que cite a reposição).",
+  "prioridade": 7,
+  "prioridade_nivel": "média (saída do bloco 3)",
+  "criterio_de_aceite": [
+    "Luta com fatos confirmados (evento, ano, atletas, resultado) e URL",
+    "Momento com tecnica_id S03 e descrição do lado de quem repõe",
+    "Vídeo oficial ou de canal legítimo, só embed"
+  ],
+  "fonte_da_fila": "public/data/tecnicas.json (versao 331df1b836) cruzado com os tecnica_id dos momentos de inbox/lutas/ em 2026-12-16",
+  "status": "aberto"
+}

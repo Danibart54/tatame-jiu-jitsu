@@ -1,0 +1,50 @@
+{
+  "id": "C11",
+  "nome": "Triângulo de corpo (body triangle)",
+  "bloco": 9,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Costas – atacando",
+  "posicao_chegada": "Costas – atacando",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Travar o tronco do adversário com as pernas em triângulo",
+  "prerequisito": "Costas controladas",
+  "passos": [
+    "Com os ganchos, passar uma perna em volta do tronco",
+    "Cruzar o pé por baixo da outra perna",
+    "Travar atrás do joelho",
+    "Apertar o tronco e manter o cinto"
+  ],
+  "pontos_atencao": [
+    "Travar atrás do joelho",
+    "Apertar o tronco",
+    "Manter o cinto"
+  ],
+  "erro_comum": "Cruzar os pés pela frente",
+  "principios": [
+    {
+      "id": "posicao",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Tenta virar",
+  "continuacao": "C06",
+  "conexoes": [
+    "C05",
+    "C06"
+  ],
+  "videos": [
+    {
+      "youtube_id": "nHwgyNykZj8",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "L11",
+  "nome": "Kimura para triângulo",
+  "bloco": 7,
+  "nivel": 3,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "100 kg – por cima",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Encadear a kimura defendida com o triângulo",
+  "prerequisito": "Pegada da kimura mantida",
+  "passos": [
+    "Atacar a kimura",
+    "Ele defende segurando a faixa",
+    "Manter a pegada e passar as pernas",
+    "Fechar o triângulo"
+  ],
+  "pontos_atencao": [
+    "Não soltar o braço",
+    "Passar as pernas com calma",
+    "Apertar no final"
+  ],
+  "erro_comum": "Soltar a kimura para trocar",
+  "principios": [
+    {
+      "id": "timing",
+      "principal": true
+    },
+    {
+      "id": "posicao",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Segura a faixa",
+  "continuacao": "L10",
+  "conexoes": [
+    "L02",
+    "L10"
+  ],
+  "videos": [
+    {
+      "youtube_id": "eUJ3PpfND18",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+}

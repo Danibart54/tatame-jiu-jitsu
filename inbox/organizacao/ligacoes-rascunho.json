@@ -1,0 +1,1266 @@
+{
+  "F01": [
+    {"id":"F04","tipo":"continuacao"},
+    {"id":"F02","tipo":"vizinho"},
+    {"id":"GM11","tipo":"vizinho"},
+    {"id":"RA01","tipo":"vizinho"},
+    {"id":"RA02","tipo":"vizinho"}
+  ],
+  "F02": [
+    {"id":"F10","tipo":"continuacao"},
+    {"id":"F04","tipo":"vizinho"},
+    {"id":"F11","tipo":"vizinho"}
+  ],
+  "F03": [
+    {"id":"F06","tipo":"continuacao"},
+    {"id":"F04","tipo":"vizinho"},
+    {"id":"F05","tipo":"vizinho"},
+    {"id":"F12","tipo":"vizinho"},
+    {"id":"F14","tipo":"vizinho"},
+    {"id":"D05","tipo":"vizinho"},
+    {"id":"S02","tipo":"vizinho"},
+    {"id":"S03","tipo":"vizinho"},
+    {"id":"P18","tipo":"vizinho"},
+    {"id":"NC01","tipo":"vizinho"}
+  ],
+  "F04": [
+    {"id":"F07","tipo":"continuacao"},
+    {"id":"F06","tipo":"vizinho"},
+    {"id":"F10","tipo":"vizinho"},
+    {"id":"R24","tipo":"vizinho"},
+    {"id":"RA08","tipo":"vizinho"},
+    {"id":"NE06","tipo":"vizinho"}
+  ],
+  "F05": [
+    {"id":"S01","tipo":"continuacao"},
+    {"id":"F06","tipo":"vizinho"}
+  ],
+  "F06": [
+    {"id":"P18","tipo":"continuacao"},
+    {"id":"GM13","tipo":"vizinho"}
+  ],
+  "F07": [
+    {"id":"Q06","tipo":"continuacao"},
+    {"id":"F13","tipo":"vizinho"},
+    {"id":"D14","tipo":"vizinho"},
+    {"id":"Q07","tipo":"vizinho"},
+    {"id":"NE02","tipo":"vizinho"},
+    {"id":"GM13","tipo":"vizinho"},
+    {"id":"NE11","tipo":"vizinho"},
+    {"id":"NE12","tipo":"vizinho"}
+  ],
+  "F09": [
+    {"id":"R19","tipo":"continuacao"},
+    {"id":"D08","tipo":"vizinho"},
+    {"id":"D15","tipo":"vizinho"},
+    {"id":"Q01","tipo":"vizinho"},
+    {"id":"RA11","tipo":"vizinho"},
+    {"id":"NE01","tipo":"vizinho"},
+    {"id":"GM13","tipo":"vizinho"}
+  ],
+  "F10": [
+    {"id":"Q08","tipo":"continuacao"},
+    {"id":"F11","tipo":"vizinho"},
+    {"id":"NE11","tipo":"vizinho"},
+    {"id":"NE12","tipo":"vizinho"}
+  ],
+  "F11": [
+    {"id":"F01","tipo":"continuacao"},
+    {"id":"Q08","tipo":"vizinho"},
+    {"id":"GM13","tipo":"vizinho"}
+  ],
+  "F12": [
+    {"id":"S03","tipo":"continuacao"},
+    {"id":"S02","tipo":"vizinho"},
+    {"id":"P19","tipo":"vizinho"}
+  ],
+  "F13": [
+    {"id":"NE08","tipo":"vizinho"}
+  ],
+  "F14": [
+    {"id":"S03","tipo":"continuacao"},
+    {"id":"P18","tipo":"continuacao"}
+  ],
+  "F15": [
+    {"id":"Q01","tipo":"continuacao"},
+    {"id":"Q05","tipo":"vizinho"}
+  ],
+  "D01": [
+    {"id":"D02","tipo":"variacao"},
+    {"id":"D13","tipo":"vizinho"}
+  ],
+  "D02": [
+    {"id":"D13","tipo":"continuacao"}
+  ],
+  "D03": [
+    {"id":"D05","tipo":"continuacao"},
+    {"id":"D04","tipo":"variacao"}
+  ],
+  "D04": [
+    {"id":"D05","tipo":"vizinho"}
+  ],
+  "D05": [
+    {"id":"S13","tipo":"continuacao"}
+  ],
+  "D06": [
+    {"id":"D11","tipo":"variacao"},
+    {"id":"Q14","tipo":"vizinho"},
+    {"id":"NE09","tipo":"vizinho"}
+  ],
+  "D07": [
+    {"id":"D12","tipo":"variacao"},
+    {"id":"Q01","tipo":"vizinho"}
+  ],
+  "D08": [
+    {"id":"D15","tipo":"vizinho","revisao_professor":true}
+  ],
+  "D09": [
+    {"id":"S20","tipo":"continuacao"}
+  ],
+  "D10": [
+    {"id":"D07","tipo":"continuacao"},
+    {"id":"Q01","tipo":"vizinho"}
+  ],
+  "D11": [
+    {"id":"Q15","tipo":"vizinho"},
+    {"id":"NE07","tipo":"vizinho"}
+  ],
+  "D12": [
+    {"id":"Q08","tipo":"vizinho"}
+  ],
+  "D13": [
+    {"id":"S21","tipo":"continuacao"}
+  ],
+  "D14": [
+    {"id":"D10","tipo":"continuacao"}
+  ],
+  "D15": [
+
+  ],
+  "S01": [
+    {"id":"S02","tipo":"continuacao"},
+    {"id":"M15","tipo":"defesa"},
+    {"id":"S22","tipo":"vizinho"}
+  ],
+  "S02": [
+    {"id":"S01","tipo":"continuacao"},
+    {"id":"S11","tipo":"variacao","revisao_professor":true},
+    {"id":"S14","tipo":"vizinho"}
+  ],
+  "S03": [
+    {"id":"S04","tipo":"continuacao"},
+    {"id":"S12","tipo":"vizinho"},
+    {"id":"S23","tipo":"vizinho"},
+    {"id":"FA09","tipo":"vizinho"}
+  ],
+  "S04": [
+    {"id":"S09","tipo":"continuacao"},
+    {"id":"S05","tipo":"variacao"}
+  ],
+  "S05": [
+    {"id":"S09","tipo":"continuacao"}
+  ],
+  "S06": [
+    {"id":"S19","tipo":"continuacao","revisao_professor":true}
+  ],
+  "S07": [
+    {"id":"S02","tipo":"continuacao"}
+  ],
+  "S08": [
+    {"id":"S21","tipo":"continuacao"}
+  ],
+  "S09": [
+    {"id":"S10","tipo":"continuacao"}
+  ],
+  "S10": [
+    {"id":"L18","tipo":"continuacao"}
+  ],
+  "S11": [
+    {"id":"S14","tipo":"vizinho"}
+  ],
+  "S12": [
+    {"id":"R17","tipo":"continuacao"},
+    {"id":"P23","tipo":"continuacao"},
+    {"id":"GM08","tipo":"continuacao"},
+    {"id":"GM09","tipo":"continuacao"}
+  ],
+  "S13": [
+    {"id":"S03","tipo":"continuacao"}
+  ],
+  "S14": [
+    {"id":"S08","tipo":"continuacao"}
+  ],
+  "S15": [
+    {"id":"S17","tipo":"continuacao"},
+    {"id":"PE11","tipo":"vizinho"}
+  ],
+  "S16": [
+    {"id":"S01","tipo":"continuacao"}
+  ],
+  "S17": [
+    {"id":"S18","tipo":"continuacao"}
+  ],
+  "S18": [
+    {"id":"S15","tipo":"continuacao"}
+  ],
+  "S19": [
+    {"id":"R13","tipo":"defesa","revisao_professor":true}
+  ],
+  "S20": [
+    {"id":"L18","tipo":"continuacao"},
+    {"id":"NC08","tipo":"continuacao"},
+    {"id":"FA08","tipo":"vizinho"}
+  ],
+  "S21": [
+    {"id":"S08","tipo":"continuacao"}
+  ],
+  "S22": [
+    {"id":"S16","tipo":"continuacao"}
+  ],
+  "S23": [
+    {"id":"S19","tipo":"continuacao","revisao_professor":true},
+    {"id":"FA13","tipo":"vizinho"}
+  ],
+  "S24": [
+    {"id":"S08","tipo":"continuacao"}
+  ],
+  "S25": [
+    {"id":"R15","tipo":"defesa","revisao_professor":true}
+  ],
+  "R01": [
+    {"id":"R16","tipo":"continuacao"},
+    {"id":"R02","tipo":"vizinho"},
+    {"id":"R04","tipo":"vizinho"},
+    {"id":"G02","tipo":"vizinho"},
+    {"id":"GM13","tipo":"vizinho"}
+  ],
+  "R02": [
+    {"id":"G02","tipo":"continuacao"}
+  ],
+  "R03": [
+    {"id":"G04","tipo":"continuacao"},
+    {"id":"G07","tipo":"vizinho"},
+    {"id":"NC09","tipo":"vizinho"}
+  ],
+  "R04": [
+    {"id":"R22","tipo":"continuacao"},
+    {"id":"R25","tipo":"vizinho"}
+  ],
+  "R05": [
+    {"id":"R06","tipo":"continuacao"},
+    {"id":"G13","tipo":"vizinho"},
+    {"id":"RA03","tipo":"vizinho"}
+  ],
+  "R06": [
+    {"id":"R07","tipo":"continuacao"},
+    {"id":"R22","tipo":"vizinho"}
+  ],
+  "R07": [
+    {"id":"R08","tipo":"continuacao"}
+  ],
+  "R08": [
+    {"id":"R21","tipo":"continuacao"},
+    {"id":"GM01","tipo":"vizinho"},
+    {"id":"RA01","tipo":"vizinho"}
+  ],
+  "R09": [
+    {"id":"P12","tipo":"defesa"},
+    {"id":"R20","tipo":"variacao"},
+    {"id":"GM03","tipo":"vizinho"}
+  ],
+  "R10": [
+    {"id":"R09","tipo":"continuacao"},
+    {"id":"P12","tipo":"vizinho"}
+  ],
+  "R11": [
+    {"id":"R12","tipo":"continuacao"},
+    {"id":"R17","tipo":"vizinho"}
+  ],
+  "R12": [
+    {"id":"R11","tipo":"continuacao"},
+    {"id":"R17","tipo":"vizinho"},
+    {"id":"R21","tipo":"vizinho"},
+    {"id":"GM08","tipo":"vizinho"},
+    {"id":"RA06","tipo":"vizinho"}
+  ],
+  "R13": [
+    {"id":"M06","tipo":"continuacao"}
+  ],
+  "R14": [
+    {"id":"G05","tipo":"continuacao"},
+    {"id":"G23","tipo":"vizinho"}
+  ],
+  "R15": [
+    {"id":"L18","tipo":"continuacao"}
+  ],
+  "R16": [
+
+  ],
+  "R17": [
+    {"id":"C03","tipo":"continuacao"},
+    {"id":"GM09","tipo":"vizinho"},
+    {"id":"PE12","tipo":"vizinho"}
+  ],
+  "R18": [
+    {"id":"G24","tipo":"continuacao"},
+    {"id":"PA07","tipo":"defesa"},
+    {"id":"GM05","tipo":"vizinho"},
+    {"id":"RA04","tipo":"vizinho"}
+  ],
+  "R19": [
+    {"id":"G13","tipo":"continuacao"},
+    {"id":"G14","tipo":"vizinho"}
+  ],
+  "R20": [
+
+  ],
+  "R21": [
+    {"id":"R08","tipo":"continuacao"}
+  ],
+  "R22": [
+    {"id":"R04","tipo":"continuacao"},
+    {"id":"G11","tipo":"vizinho"}
+  ],
+  "R23": [
+    {"id":"R17","tipo":"continuacao"}
+  ],
+  "R24": [
+    {"id":"R22","tipo":"continuacao"},
+    {"id":"NE06","tipo":"variacao"},
+    {"id":"GM10","tipo":"vizinho"},
+    {"id":"GM12","tipo":"vizinho"}
+  ],
+  "R25": [
+    {"id":"R01","tipo":"continuacao"},
+    {"id":"GM04","tipo":"vizinho"}
+  ],
+  "G01": [
+    {"id":"G02","tipo":"continuacao"},
+    {"id":"G05","tipo":"vizinho"},
+    {"id":"G12","tipo":"vizinho"},
+    {"id":"G19","tipo":"vizinho"}
+  ],
+  "G02": [
+    {"id":"G05","tipo":"continuacao"},
+    {"id":"S15","tipo":"defesa"},
+    {"id":"R16","tipo":"variacao"},
+    {"id":"G18","tipo":"variacao"},
+    {"id":"G23","tipo":"variacao","revisao_professor":true},
+    {"id":"G15","tipo":"vizinho"}
+  ],
+  "G03": [
+    {"id":"G02","tipo":"continuacao"},
+    {"id":"S15","tipo":"defesa"},
+    {"id":"G09","tipo":"vizinho"}
+  ],
+  "G04": [
+    {"id":"R13","tipo":"continuacao"},
+    {"id":"S19","tipo":"defesa"},
+    {"id":"CA04","tipo":"vizinho"},
+    {"id":"FA10","tipo":"vizinho"},
+    {"id":"FA13","tipo":"vizinho"}
+  ],
+  "G05": [
+    {"id":"G06","tipo":"continuacao"},
+    {"id":"G21","tipo":"continuacao"},
+    {"id":"S17","tipo":"defesa"},
+    {"id":"S18","tipo":"defesa"},
+    {"id":"G17","tipo":"variacao"},
+    {"id":"G23","tipo":"variacao","revisao_professor":true},
+    {"id":"G25","tipo":"variacao"},
+    {"id":"G20","tipo":"vizinho"},
+    {"id":"FA13","tipo":"vizinho"}
+  ],
+  "G06": [
+    {"id":"R15","tipo":"continuacao"},
+    {"id":"S25","tipo":"defesa"},
+    {"id":"G14","tipo":"variacao"},
+    {"id":"G23","tipo":"variacao","revisao_professor":true},
+    {"id":"FA06","tipo":"vizinho"},
+    {"id":"FA11","tipo":"vizinho"}
+  ],
+  "G07": [
+    {"id":"G22","tipo":"continuacao"},
+    {"id":"D09","tipo":"defesa","revisao_professor":true},
+    {"id":"S20","tipo":"defesa"},
+    {"id":"NC08","tipo":"defesa"},
+    {"id":"NC05","tipo":"variacao"},
+    {"id":"NC06","tipo":"variacao"},
+    {"id":"NC07","tipo":"variacao"},
+    {"id":"NC09","tipo":"variacao"}
+  ],
+  "G08": [
+    {"id":"G01","tipo":"continuacao"},
+    {"id":"M14","tipo":"variacao"},
+    {"id":"FA03","tipo":"vizinho"}
+  ],
+  "G09": [
+    {"id":"G04","tipo":"continuacao"},
+    {"id":"FA12","tipo":"variacao","revisao_professor":true},
+    {"id":"FA13","tipo":"vizinho"}
+  ],
+  "G10": [
+    {"id":"G01","tipo":"continuacao"},
+    {"id":"L09","tipo":"variacao"}
+  ],
+  "G11": [
+    {"id":"R06","tipo":"continuacao"},
+    {"id":"PE10","tipo":"defesa"},
+    {"id":"PE02","tipo":"variacao"},
+    {"id":"GM06","tipo":"vizinho"},
+    {"id":"PE01","tipo":"vizinho"},
+    {"id":"PE03","tipo":"vizinho"},
+    {"id":"PE04","tipo":"vizinho"},
+    {"id":"PE06","tipo":"vizinho"},
+    {"id":"PE07","tipo":"vizinho"},
+    {"id":"PE08","tipo":"vizinho"},
+    {"id":"PE09","tipo":"vizinho"}
+  ],
+  "G12": [
+    {"id":"G05","tipo":"continuacao"},
+    {"id":"FA13","tipo":"vizinho"}
+  ],
+  "G13": [
+    {"id":"G14","tipo":"continuacao"},
+    {"id":"G24","tipo":"variacao"},
+    {"id":"G25","tipo":"vizinho"}
+  ],
+  "G14": [
+    {"id":"R15","tipo":"continuacao"}
+  ],
+  "G15": [
+    {"id":"G01","tipo":"continuacao"},
+    {"id":"P01","tipo":"defesa"},
+    {"id":"G16","tipo":"vizinho"},
+    {"id":"FA13","tipo":"vizinho"}
+  ],
+  "G16": [
+    {"id":"G04","tipo":"continuacao"},
+    {"id":"C02","tipo":"vizinho"}
+  ],
+  "G17": [
+    {"id":"R20","tipo":"continuacao"}
+  ],
+  "G18": [
+    {"id":"G05","tipo":"continuacao"}
+  ],
+  "G19": [
+    {"id":"G08","tipo":"continuacao"},
+    {"id":"GM07","tipo":"vizinho"},
+    {"id":"RA05","tipo":"vizinho"}
+  ],
+  "G20": [
+    {"id":"G21","tipo":"continuacao"}
+  ],
+  "G21": [
+
+  ],
+  "G22": [
+    {"id":"G04","tipo":"variacao"},
+    {"id":"CA04","tipo":"vizinho"}
+  ],
+  "G23": [
+
+  ],
+  "G24": [
+    {"id":"PA07","tipo":"defesa"},
+    {"id":"GM05","tipo":"vizinho"}
+  ],
+  "G25": [
+
+  ],
+  "P01": [
+    {"id":"P06","tipo":"continuacao"},
+    {"id":"P02","tipo":"vizinho"},
+    {"id":"P16","tipo":"vizinho"},
+    {"id":"GM13","tipo":"vizinho"}
+  ],
+  "P02": [
+    {"id":"P07","tipo":"continuacao"},
+    {"id":"GM13","tipo":"vizinho"}
+  ],
+  "P03": [
+    {"id":"P04","tipo":"continuacao"},
+    {"id":"P17","tipo":"continuacao"},
+    {"id":"P22","tipo":"defesa"},
+    {"id":"NC03","tipo":"variacao"}
+  ],
+  "P04": [
+    {"id":"P23","tipo":"defesa"},
+    {"id":"P10","tipo":"variacao"},
+    {"id":"NC02","tipo":"variacao"},
+    {"id":"P15","tipo":"vizinho"},
+    {"id":"PA01","tipo":"vizinho"},
+    {"id":"PA11","tipo":"vizinho"}
+  ],
+  "P05": [
+    {"id":"C04","tipo":"continuacao"}
+  ],
+  "P06": [
+    {"id":"P14","tipo":"continuacao"},
+    {"id":"P17","tipo":"continuacao"}
+  ],
+  "P07": [
+    {"id":"P03","tipo":"continuacao"}
+  ],
+  "P08": [
+    {"id":"P09","tipo":"continuacao"},
+    {"id":"P10","tipo":"vizinho"},
+    {"id":"P25","tipo":"vizinho"}
+  ],
+  "P09": [
+    {"id":"P10","tipo":"continuacao"}
+  ],
+  "P10": [
+    {"id":"L18","tipo":"continuacao"},
+    {"id":"NC02","tipo":"variacao"},
+    {"id":"PA02","tipo":"vizinho"},
+    {"id":"PA09","tipo":"vizinho"},
+    {"id":"NC10","tipo":"vizinho"}
+  ],
+  "P11": [
+    {"id":"P05","tipo":"continuacao"},
+    {"id":"P14","tipo":"vizinho"},
+    {"id":"PA10","tipo":"vizinho"},
+    {"id":"PA12","tipo":"vizinho"}
+  ],
+  "P12": [
+    {"id":"P04","tipo":"continuacao"},
+    {"id":"PA03","tipo":"vizinho"}
+  ],
+  "P13": [
+    {"id":"P03","tipo":"continuacao"},
+    {"id":"L18","tipo":"continuacao"},
+    {"id":"PA05","tipo":"vizinho"},
+    {"id":"PA06","tipo":"vizinho"},
+    {"id":"CA06","tipo":"vizinho"}
+  ],
+  "P14": [
+    {"id":"P05","tipo":"continuacao"},
+    {"id":"PA02","tipo":"vizinho"}
+  ],
+  "P15": [
+    {"id":"P03","tipo":"continuacao"}
+  ],
+  "P16": [
+    {"id":"P06","tipo":"continuacao"}
+  ],
+  "P17": [
+    {"id":"L18","tipo":"continuacao"}
+  ],
+  "P18": [
+    {"id":"P19","tipo":"continuacao"},
+    {"id":"P20","tipo":"vizinho"},
+    {"id":"P24","tipo":"vizinho"},
+    {"id":"NC01","tipo":"vizinho"}
+  ],
+  "P19": [
+    {"id":"P20","tipo":"continuacao"},
+    {"id":"NC01","tipo":"vizinho"}
+  ],
+  "P20": [
+    {"id":"R18","tipo":"continuacao"}
+  ],
+  "P21": [
+    {"id":"P18","tipo":"continuacao"},
+    {"id":"P22","tipo":"vizinho"},
+    {"id":"GM11","tipo":"vizinho"}
+  ],
+  "P22": [
+    {"id":"P18","tipo":"continuacao"}
+  ],
+  "P23": [
+    {"id":"R23","tipo":"continuacao"},
+    {"id":"GM02","tipo":"vizinho"},
+    {"id":"RA02","tipo":"vizinho"},
+    {"id":"RA09","tipo":"vizinho"}
+  ],
+  "P24": [
+    {"id":"G15","tipo":"continuacao"}
+  ],
+  "P25": [
+    {"id":"P17","tipo":"continuacao"},
+    {"id":"PA04","tipo":"vizinho"}
+  ],
+  "L01": [
+    {"id":"L03","tipo":"continuacao"},
+    {"id":"S23","tipo":"defesa"},
+    {"id":"M06","tipo":"variacao"},
+    {"id":"L02","tipo":"vizinho"},
+    {"id":"L18","tipo":"vizinho"}
+  ],
+  "L02": [
+    {"id":"L11","tipo":"continuacao"},
+    {"id":"CA05","tipo":"variacao"},
+    {"id":"L10","tipo":"vizinho"},
+    {"id":"CA04","tipo":"vizinho"}
+  ],
+  "L03": [
+    {"id":"L04","tipo":"continuacao"}
+  ],
+  "L04": [
+    {"id":"L03","tipo":"continuacao"},
+    {"id":"M09","tipo":"variacao"},
+    {"id":"NC10","tipo":"variacao"}
+  ],
+  "L05": [
+    {"id":"L13","tipo":"continuacao"},
+    {"id":"L06","tipo":"vizinho"},
+    {"id":"L12","tipo":"vizinho"},
+    {"id":"L14","tipo":"vizinho"}
+  ],
+  "L06": [
+    {"id":"L08","tipo":"continuacao"},
+    {"id":"L14","tipo":"variacao","revisao_professor":true},
+    {"id":"L07","tipo":"vizinho"}
+  ],
+  "L07": [
+    {"id":"L03","tipo":"continuacao"}
+  ],
+  "L08": [
+    {"id":"L09","tipo":"continuacao"}
+  ],
+  "L09": [
+    {"id":"M08","tipo":"variacao"}
+  ],
+  "L10": [
+    {"id":"L11","tipo":"continuacao"}
+  ],
+  "L11": [
+    {"id":"L10","tipo":"continuacao"}
+  ],
+  "L12": [
+    {"id":"L13","tipo":"continuacao"}
+  ],
+  "L13": [
+    {"id":"L02","tipo":"continuacao"},
+    {"id":"S06","tipo":"defesa"}
+  ],
+  "L14": [
+    {"id":"FA04","tipo":"vizinho"},
+    {"id":"FA05","tipo":"vizinho"}
+  ],
+  "L15": [
+    {"id":"L16","tipo":"continuacao"},
+    {"id":"S07","tipo":"defesa"}
+  ],
+  "L16": [
+    {"id":"L15","tipo":"continuacao"},
+    {"id":"L17","tipo":"vizinho"}
+  ],
+  "L17": [
+    {"id":"L15","tipo":"continuacao"}
+  ],
+  "L18": [
+    {"id":"M01","tipo":"continuacao"},
+    {"id":"FA09","tipo":"defesa"},
+    {"id":"L19","tipo":"vizinho"},
+    {"id":"L20","tipo":"vizinho"},
+    {"id":"FA05","tipo":"vizinho"}
+  ],
+  "L19": [
+    {"id":"L15","tipo":"continuacao"},
+    {"id":"L16","tipo":"continuacao"},
+    {"id":"M02","tipo":"continuacao"}
+  ],
+  "L20": [
+    {"id":"L13","tipo":"continuacao"}
+  ],
+  "M01": [
+    {"id":"M03","tipo":"continuacao"},
+    {"id":"M02","tipo":"vizinho"}
+  ],
+  "M02": [
+    {"id":"M03","tipo":"continuacao"}
+  ],
+  "M03": [
+    {"id":"M04","tipo":"continuacao"}
+  ],
+  "M04": [
+    {"id":"M05","tipo":"continuacao"},
+    {"id":"M07","tipo":"vizinho"},
+    {"id":"M12","tipo":"vizinho"},
+    {"id":"CA08","tipo":"vizinho"}
+  ],
+  "M05": [
+    {"id":"M07","tipo":"continuacao"},
+    {"id":"S22","tipo":"defesa"},
+    {"id":"M06","tipo":"vizinho"}
+  ],
+  "M06": [
+    {"id":"M13","tipo":"continuacao"}
+  ],
+  "M07": [
+    {"id":"M09","tipo":"continuacao"},
+    {"id":"S16","tipo":"defesa"},
+    {"id":"M13","tipo":"variacao"},
+    {"id":"M10","tipo":"vizinho"}
+  ],
+  "M08": [
+    {"id":"M05","tipo":"continuacao"}
+  ],
+  "M09": [
+
+  ],
+  "M10": [
+    {"id":"M11","tipo":"continuacao"}
+  ],
+  "M11": [
+    {"id":"C05","tipo":"continuacao"},
+    {"id":"C06","tipo":"continuacao"}
+  ],
+  "M12": [
+    {"id":"M07","tipo":"continuacao"}
+  ],
+  "M13": [
+
+  ],
+  "M14": [
+    {"id":"M05","tipo":"continuacao"}
+  ],
+  "M15": [
+    {"id":"M03","tipo":"continuacao"}
+  ],
+  "C01": [
+    {"id":"C05","tipo":"continuacao"},
+    {"id":"C15","tipo":"continuacao"},
+    {"id":"S09","tipo":"defesa"},
+    {"id":"PE05","tipo":"vizinho"},
+    {"id":"CA01","tipo":"vizinho"},
+    {"id":"FA02","tipo":"vizinho"},
+    {"id":"NE04","tipo":"vizinho"}
+  ],
+  "C02": [
+    {"id":"C05","tipo":"continuacao"}
+  ],
+  "C03": [
+    {"id":"C05","tipo":"continuacao"},
+    {"id":"RA12","tipo":"vizinho"}
+  ],
+  "C04": [
+    {"id":"C05","tipo":"continuacao"}
+  ],
+  "C05": [
+    {"id":"C06","tipo":"continuacao"},
+    {"id":"C11","tipo":"vizinho"},
+    {"id":"C12","tipo":"vizinho"},
+    {"id":"CA03","tipo":"vizinho"},
+    {"id":"CA07","tipo":"vizinho"},
+    {"id":"NC04","tipo":"vizinho"}
+  ],
+  "C06": [
+    {"id":"C07","tipo":"continuacao"},
+    {"id":"S08","tipo":"defesa"},
+    {"id":"S21","tipo":"defesa"},
+    {"id":"CA07","tipo":"variacao"},
+    {"id":"C08","tipo":"vizinho"},
+    {"id":"C10","tipo":"vizinho"}
+  ],
+  "C07": [
+    {"id":"C08","tipo":"continuacao"},
+    {"id":"CA02","tipo":"vizinho"}
+  ],
+  "C08": [
+    {"id":"C09","tipo":"continuacao"},
+    {"id":"S24","tipo":"defesa"}
+  ],
+  "C09": [
+    {"id":"C06","tipo":"continuacao"},
+    {"id":"C12","tipo":"vizinho"}
+  ],
+  "C10": [
+    {"id":"C07","tipo":"continuacao"}
+  ],
+  "C11": [
+    {"id":"C06","tipo":"continuacao"}
+  ],
+  "C12": [
+    {"id":"C13","tipo":"continuacao"},
+    {"id":"S08","tipo":"defesa"}
+  ],
+  "C13": [
+    {"id":"M03","tipo":"continuacao"},
+    {"id":"M10","tipo":"continuacao"},
+    {"id":"CA08","tipo":"continuacao"}
+  ],
+  "C14": [
+    {"id":"C01","tipo":"continuacao"},
+    {"id":"RA11","tipo":"vizinho"},
+    {"id":"NE04","tipo":"vizinho"},
+    {"id":"NE07","tipo":"vizinho"}
+  ],
+  "C15": [
+    {"id":"C05","tipo":"continuacao"}
+  ],
+  "Q01": [
+    {"id":"Q09","tipo":"continuacao"},
+    {"id":"Q03","tipo":"vizinho"},
+    {"id":"Q05","tipo":"vizinho"},
+    {"id":"NE02","tipo":"vizinho"}
+  ],
+  "Q02": [
+    {"id":"Q01","tipo":"continuacao"},
+    {"id":"Q19","tipo":"vizinho"}
+  ],
+  "Q03": [
+    {"id":"Q04","tipo":"continuacao"},
+    {"id":"Q20","tipo":"vizinho"}
+  ],
+  "Q04": [
+    {"id":"Q03","tipo":"continuacao"}
+  ],
+  "Q05": [
+    {"id":"Q13","tipo":"defesa"}
+  ],
+  "Q06": [
+    {"id":"Q07","tipo":"continuacao"},
+    {"id":"Q11","tipo":"defesa"},
+    {"id":"Q12","tipo":"defesa"},
+    {"id":"Q09","tipo":"vizinho"},
+    {"id":"NE03","tipo":"vizinho"},
+    {"id":"NE06","tipo":"vizinho"},
+    {"id":"NE09","tipo":"vizinho"},
+    {"id":"NE11","tipo":"vizinho"},
+    {"id":"NE12","tipo":"vizinho"}
+  ],
+  "Q07": [
+    {"id":"Q06","tipo":"continuacao"},
+    {"id":"NE08","tipo":"defesa"},
+    {"id":"Q13","tipo":"vizinho"},
+    {"id":"Q14","tipo":"vizinho"},
+    {"id":"NE05","tipo":"vizinho"},
+    {"id":"NE10","tipo":"vizinho"},
+    {"id":"NE11","tipo":"vizinho"}
+  ],
+  "Q08": [
+    {"id":"Q10","tipo":"continuacao"}
+  ],
+  "Q09": [
+    {"id":"Q10","tipo":"continuacao"},
+    {"id":"Q17","tipo":"vizinho"},
+    {"id":"NE12","tipo":"vizinho"}
+  ],
+  "Q10": [
+    {"id":"Q08","tipo":"continuacao"}
+  ],
+  "Q11": [
+    {"id":"C14","tipo":"continuacao"},
+    {"id":"F13","tipo":"variacao"},
+    {"id":"Q12","tipo":"vizinho"},
+    {"id":"NE03","tipo":"vizinho"},
+    {"id":"NE08","tipo":"vizinho"}
+  ],
+  "Q12": [
+    {"id":"G07","tipo":"continuacao","revisao_professor":true},
+    {"id":"D09","tipo":"defesa"},
+    {"id":"NC07","tipo":"variacao"},
+    {"id":"FA01","tipo":"vizinho"},
+    {"id":"FA07","tipo":"vizinho"},
+    {"id":"FA08","tipo":"vizinho"},
+    {"id":"NE03","tipo":"vizinho"}
+  ],
+  "Q13": [
+    {"id":"Q15","tipo":"continuacao"},
+    {"id":"Q14","tipo":"vizinho"}
+  ],
+  "Q14": [
+    {"id":"Q15","tipo":"continuacao"},
+    {"id":"NE12","tipo":"vizinho"}
+  ],
+  "Q15": [
+    {"id":"Q13","tipo":"continuacao"},
+    {"id":"NE07","tipo":"vizinho"}
+  ],
+  "Q16": [
+    {"id":"Q17","tipo":"continuacao"}
+  ],
+  "Q17": [
+    {"id":"Q16","tipo":"continuacao"},
+    {"id":"Q18","tipo":"vizinho"}
+  ],
+  "Q18": [
+    {"id":"Q16","tipo":"continuacao"},
+    {"id":"NE11","tipo":"vizinho"}
+  ],
+  "Q19": [
+    {"id":"Q01","tipo":"continuacao"}
+  ],
+  "Q20": [
+    {"id":"Q04","tipo":"continuacao"}
+  ],
+  "GM01": [
+    {"id":"RA01","tipo":"continuacao"},
+    {"id":"PA05","tipo":"defesa"},
+    {"id":"GM02","tipo":"vizinho"},
+    {"id":"GM03","tipo":"vizinho"}
+  ],
+  "GM02": [
+    {"id":"GM07","tipo":"continuacao"},
+    {"id":"RA02","tipo":"continuacao"},
+    {"id":"RA09","tipo":"continuacao"},
+    {"id":"PA06","tipo":"defesa"},
+    {"id":"GM06","tipo":"vizinho"}
+  ],
+  "GM03": [
+    {"id":"R21","tipo":"continuacao"},
+    {"id":"GM04","tipo":"vizinho"},
+    {"id":"RA02","tipo":"vizinho"}
+  ],
+  "GM04": [
+    {"id":"RA08","tipo":"continuacao"},
+    {"id":"PE01","tipo":"continuacao"},
+    {"id":"PE09","tipo":"continuacao"},
+    {"id":"GM06","tipo":"vizinho"},
+    {"id":"GM10","tipo":"vizinho"}
+  ],
+  "GM05": [
+    {"id":"RA04","tipo":"continuacao"},
+    {"id":"PA08","tipo":"defesa"}
+  ],
+  "GM06": [
+    {"id":"RA10","tipo":"continuacao"},
+    {"id":"PE06","tipo":"vizinho"}
+  ],
+  "GM07": [
+    {"id":"RA05","tipo":"continuacao"}
+  ],
+  "GM08": [
+    {"id":"RA06","tipo":"continuacao"},
+    {"id":"RA12","tipo":"continuacao"},
+    {"id":"PA09","tipo":"defesa"},
+    {"id":"GM09","tipo":"vizinho"},
+    {"id":"RA07","tipo":"vizinho"}
+  ],
+  "GM09": [
+    {"id":"RA07","tipo":"continuacao"}
+  ],
+  "GM10": [
+    {"id":"CA09","tipo":"continuacao"},
+    {"id":"PE08","tipo":"vizinho"}
+  ],
+  "GM11": [
+    {"id":"GM10","tipo":"continuacao"},
+    {"id":"RA01","tipo":"vizinho"},
+    {"id":"RA03","tipo":"vizinho"}
+  ],
+  "GM12": [
+    {"id":"GM04","tipo":"continuacao"},
+    {"id":"PE12","tipo":"vizinho"},
+    {"id":"NE10","tipo":"vizinho"}
+  ],
+  "RA01": [
+    {"id":"C05","tipo":"continuacao"},
+    {"id":"CA09","tipo":"continuacao"},
+    {"id":"RA02","tipo":"vizinho"}
+  ],
+  "RA02": [
+    {"id":"CA09","tipo":"continuacao"},
+    {"id":"PA06","tipo":"defesa"},
+    {"id":"RA09","tipo":"vizinho"}
+  ],
+  "RA03": [
+    {"id":"L18","tipo":"continuacao"},
+    {"id":"PE05","tipo":"vizinho"}
+  ],
+  "RA04": [
+    {"id":"L18","tipo":"continuacao"},
+    {"id":"PA08","tipo":"defesa"}
+  ],
+  "RA05": [
+    {"id":"L18","tipo":"continuacao"},
+    {"id":"RA09","tipo":"vizinho"}
+  ],
+  "RA06": [
+    {"id":"RA12","tipo":"continuacao"},
+    {"id":"PA09","tipo":"defesa"}
+  ],
+  "RA07": [
+    {"id":"L18","tipo":"continuacao"}
+  ],
+  "RA08": [
+    {"id":"PE02","tipo":"continuacao"},
+    {"id":"RA09","tipo":"vizinho"}
+  ],
+  "RA09": [
+    {"id":"GM06","tipo":"continuacao"}
+  ],
+  "RA10": [
+    {"id":"P13","tipo":"continuacao"},
+    {"id":"PE06","tipo":"vizinho"},
+    {"id":"CA06","tipo":"vizinho"}
+  ],
+  "RA11": [
+    {"id":"C05","tipo":"continuacao"},
+    {"id":"NE01","tipo":"vizinho"},
+    {"id":"NE05","tipo":"vizinho"}
+  ],
+  "RA12": [
+    {"id":"C05","tipo":"continuacao"}
+  ],
+  "PA01": [
+    {"id":"L18","tipo":"continuacao"},
+    {"id":"PA04","tipo":"vizinho"}
+  ],
+  "PA02": [
+    {"id":"L18","tipo":"continuacao"},
+    {"id":"PA10","tipo":"vizinho"}
+  ],
+  "PA03": [
+    {"id":"L18","tipo":"continuacao"},
+    {"id":"PA11","tipo":"vizinho"}
+  ],
+  "PA04": [
+    {"id":"L18","tipo":"continuacao"},
+    {"id":"PE03","tipo":"vizinho"},
+    {"id":"PE08","tipo":"vizinho"}
+  ],
+  "PA05": [
+    {"id":"PA06","tipo":"continuacao"},
+    {"id":"PA11","tipo":"vizinho"},
+    {"id":"NC03","tipo":"vizinho"}
+  ],
+  "PA06": [
+    {"id":"PA01","tipo":"continuacao"}
+  ],
+  "PA07": [
+    {"id":"PA08","tipo":"continuacao"}
+  ],
+  "PA08": [
+    {"id":"L18","tipo":"continuacao"}
+  ],
+  "PA09": [
+    {"id":"L18","tipo":"continuacao"}
+  ],
+  "PA10": [
+    {"id":"L18","tipo":"continuacao"},
+    {"id":"NC02","tipo":"vizinho"}
+  ],
+  "PA11": [
+    {"id":"PA12","tipo":"continuacao"}
+  ],
+  "PA12": [
+    {"id":"PA10","tipo":"continuacao"}
+  ],
+  "PE01": [
+    {"id":"PE02","tipo":"continuacao"},
+    {"id":"PE03","tipo":"continuacao"},
+    {"id":"PE04","tipo":"continuacao"},
+    {"id":"PE06","tipo":"continuacao"},
+    {"id":"PE10","tipo":"defesa"}
+  ],
+  "PE02": [
+    {"id":"PE09","tipo":"continuacao"},
+    {"id":"PE10","tipo":"defesa"}
+  ],
+  "PE03": [
+    {"id":"PE04","tipo":"continuacao"},
+    {"id":"PE09","tipo":"vizinho"}
+  ],
+  "PE04": [
+    {"id":"PE03","tipo":"continuacao"}
+  ],
+  "PE05": [
+    {"id":"PE03","tipo":"continuacao"}
+  ],
+  "PE06": [
+    {"id":"PE07","tipo":"continuacao"},
+    {"id":"PE11","tipo":"defesa"}
+  ],
+  "PE07": [
+    {"id":"PE03","tipo":"continuacao"},
+    {"id":"PE11","tipo":"defesa"}
+  ],
+  "PE08": [
+    {"id":"PE07","tipo":"continuacao"},
+    {"id":"PE11","tipo":"defesa"}
+  ],
+  "PE09": [
+    {"id":"PE04","tipo":"continuacao"}
+  ],
+  "PE10": [
+    {"id":"PE09","tipo":"continuacao"}
+  ],
+  "PE11": [
+    {"id":"GM06","tipo":"continuacao"}
+  ],
+  "PE12": [
+    {"id":"PE01","tipo":"continuacao"}
+  ],
+  "CA01": [
+    {"id":"CA02","tipo":"continuacao"},
+    {"id":"CA05","tipo":"continuacao"},
+    {"id":"S09","tipo":"defesa"},
+    {"id":"CA10","tipo":"defesa"},
+    {"id":"CA03","tipo":"vizinho"}
+  ],
+  "CA02": [
+    {"id":"CA05","tipo":"continuacao"},
+    {"id":"CA10","tipo":"defesa"}
+  ],
+  "CA03": [
+    {"id":"PE05","tipo":"continuacao"}
+  ],
+  "CA04": [
+    {"id":"C05","tipo":"continuacao"}
+  ],
+  "CA05": [
+    {"id":"FA10","tipo":"continuacao"}
+  ],
+  "CA06": [
+    {"id":"C05","tipo":"continuacao"}
+  ],
+  "CA07": [
+    {"id":"C08","tipo":"continuacao"},
+    {"id":"NC04","tipo":"vizinho"}
+  ],
+  "CA08": [
+    {"id":"M07","tipo":"continuacao"}
+  ],
+  "CA09": [
+    {"id":"C05","tipo":"continuacao"}
+  ],
+  "CA10": [
+    {"id":"S09","tipo":"continuacao"}
+  ],
+  "FA01": [
+    {"id":"FA02","tipo":"continuacao"},
+    {"id":"FA08","tipo":"vizinho"},
+    {"id":"NC06","tipo":"vizinho"}
+  ],
+  "FA02": [
+    {"id":"FA01","tipo":"continuacao"}
+  ],
+  "FA03": [
+    {"id":"G01","tipo":"continuacao"},
+    {"id":"FA04","tipo":"vizinho"},
+    {"id":"FA12","tipo":"vizinho"}
+  ],
+  "FA04": [
+    {"id":"C01","tipo":"continuacao"},
+    {"id":"FA05","tipo":"vizinho"}
+  ],
+  "FA05": [
+    {"id":"M01","tipo":"continuacao"}
+  ],
+  "FA06": [
+    {"id":"G05","tipo":"continuacao"},
+    {"id":"FA11","tipo":"vizinho"},
+    {"id":"FA12","tipo":"vizinho"}
+  ],
+  "FA07": [
+    {"id":"FA01","tipo":"continuacao"},
+    {"id":"FA08","tipo":"vizinho"}
+  ],
+  "FA08": [
+    {"id":"FA02","tipo":"continuacao"}
+  ],
+  "FA09": [
+    {"id":"S12","tipo":"continuacao"}
+  ],
+  "FA10": [
+    {"id":"CA04","tipo":"continuacao"}
+  ],
+  "FA11": [
+    {"id":"G05","tipo":"continuacao"},
+    {"id":"S17","tipo":"defesa","revisao_professor":true}
+  ],
+  "FA12": [
+    {"id":"G01","tipo":"continuacao"}
+  ],
+  "NE01": [
+    {"id":"NE05","tipo":"continuacao"},
+    {"id":"NE02","tipo":"vizinho"},
+    {"id":"NE11","tipo":"vizinho"}
+  ],
+  "NE02": [
+    {"id":"NE10","tipo":"continuacao"},
+    {"id":"NE09","tipo":"vizinho"},
+    {"id":"FA13","tipo":"vizinho"},
+    {"id":"NE11","tipo":"vizinho"},
+    {"id":"NE12","tipo":"vizinho"}
+  ],
+  "NE03": [
+    {"id":"FA01","tipo":"continuacao"},
+    {"id":"NE04","tipo":"continuacao"},
+    {"id":"NC07","tipo":"continuacao"},
+    {"id":"NE10","tipo":"vizinho"}
+  ],
+  "NE04": [
+    {"id":"C05","tipo":"continuacao"}
+  ],
+  "NE05": [
+    {"id":"NE10","tipo":"continuacao"},
+    {"id":"NE09","tipo":"vizinho"}
+  ],
+  "NE06": [
+    {"id":"Q07","tipo":"continuacao"},
+    {"id":"NC03","tipo":"vizinho"}
+  ],
+  "NE07": [
+    {"id":"C05","tipo":"continuacao"}
+  ],
+  "NE08": [
+    {"id":"NE03","tipo":"continuacao"},
+    {"id":"NE10","tipo":"vizinho"}
+  ],
+  "NE09": [
+    {"id":"NE07","tipo":"continuacao"}
+  ],
+  "NE10": [
+    {"id":"L18","tipo":"continuacao"},
+    {"id":"NE11","tipo":"vizinho"}
+  ],
+  "NC01": [
+    {"id":"NE06","tipo":"continuacao"}
+  ],
+  "NC02": [
+    {"id":"L18","tipo":"continuacao"},
+    {"id":"NC10","tipo":"vizinho"}
+  ],
+  "NC03": [
+    {"id":"NC02","tipo":"continuacao"},
+    {"id":"NC01","tipo":"defesa"}
+  ],
+  "NC04": [
+    {"id":"C06","tipo":"continuacao"}
+  ],
+  "NC05": [
+    {"id":"S20","tipo":"defesa"},
+    {"id":"NC08","tipo":"defesa"},
+    {"id":"NC06","tipo":"variacao","revisao_professor":true},
+    {"id":"NC09","tipo":"variacao"}
+  ],
+  "NC06": [
+    {"id":"NC07","tipo":"variacao"}
+  ],
+  "NC07": [
+    {"id":"FA01","tipo":"continuacao"}
+  ],
+  "NC08": [
+    {"id":"L18","tipo":"continuacao"}
+  ],
+  "NC09": [
+    {"id":"NC08","tipo":"defesa"}
+  ],
+  "NC10": [
+
+  ],
+  "FA13": [
+    {"id":"G02","tipo":"continuacao"}
+  ],
+  "GM13": [
+    {"id":"R19","tipo":"continuacao"},
+    {"id":"R24","tipo":"continuacao"},
+    {"id":"P24","tipo":"continuacao"},
+    {"id":"GM01","tipo":"continuacao"}
+  ],
+  "NE11": [
+    {"id":"P17","tipo":"continuacao"},
+    {"id":"NE03","tipo":"continuacao"}
+  ],
+  "NE12": [
+    {"id":"P08","tipo":"continuacao"},
+    {"id":"PA02","tipo":"continuacao"},
+    {"id":"NE07","tipo":"continuacao"}
+  ]
+}

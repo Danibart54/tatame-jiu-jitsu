@@ -1,0 +1,54 @@
+{
+  "id": "R09",
+  "nome": "Raspagem borboleta",
+  "bloco": 4,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda borboleta – por baixo",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "inverter",
+  "objetivo": "Raspar com o gancho de borboleta",
+  "prerequisito": "Ter um gancho por baixo (underhook) e controlar um braço",
+  "passos": [
+    "Underhook de um lado",
+    "Controlar o braço do outro",
+    "Sentar para o lado do braço preso",
+    "Levantar com o gancho"
+  ],
+  "pontos_atencao": [
+    "Postura sentada",
+    "Sentar para o lado do braço preso",
+    "Gancho levanta junto"
+  ],
+  "erro_comum": "Deitar de costas na borboleta",
+  "principios": [
+    {
+      "id": "kuzushi",
+      "principal": true
+    },
+    {
+      "id": "angulo",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Abre a base",
+  "continuacao": "R20",
+  "conexoes": [
+    "R10",
+    "R20"
+  ],
+  "videos": [
+    {
+      "youtube_id": "LMx6vz0twSQ",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "iVG1-cBtjI8",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+}

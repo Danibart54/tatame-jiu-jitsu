@@ -1,0 +1,56 @@
+{
+  "id": "NC06",
+  "nome": "Guilhotina com braço dentro (arm-in)",
+  "bloco": 18,
+  "nivel": 3,
+  "modalidade": "nogi",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda fechada – por baixo",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Estrangular prendendo a cabeça e um braço do adversário juntos",
+  "prerequisito": "Braço dele dentro da sua guilhotina",
+  "passos": [
+    "Envolver o pescoço e o braço dele juntos",
+    "Fechar as mãos (palma com palma)",
+    "Fechar a guarda ou prender o quadril",
+    "Puxar e apertar com os cotovelos"
+  ],
+  "pontos_atencao": [
+    "Braço dele bem encaixado",
+    "Pegada perto do pescoço",
+    "Apertar com os cotovelos, não com as mãos"
+  ],
+  "erro_comum": "Pegada longe do pescoço, deixando espaço",
+  "principios": [
+    {
+      "id": "posicao",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Tira o braço para fora",
+  "continuacao": "NC05",
+  "conexoes": [
+    "G07",
+    "FA01",
+    "NC07"
+  ],
+  "videos": [
+    {
+      "youtube_id": "p-GCzBN4tH8",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "thTqY3H3rF0",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "seguranca": "A guilhotina também força a coluna cervical: aperte devagar, solte no primeiro tapinha e nunca dê tranco puxando o pescoço. O professor decide.",
+  "origem": "tools/fonte-congelada/nogi.mjs"
+}

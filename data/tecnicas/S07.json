@@ -1,0 +1,54 @@
+{
+  "id": "S07",
+  "nome": "Saída do joelho na barriga",
+  "bloco": 3,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Joelho na barriga – por baixo",
+  "posicao_chegada": "Guarda aberta – por baixo",
+  "objetivo_tipo": "sair",
+  "objetivo": "Tirar o joelho da barriga e repor a guarda",
+  "prerequisito": "Mãos no joelho que pressiona",
+  "passos": [
+    "Empurrar o joelho para baixo e para o lado",
+    "Fuga de quadril para o lado oposto",
+    "Recolocar o joelho por dentro",
+    "Repor a guarda"
+  ],
+  "pontos_atencao": [
+    "Nunca virar de costas",
+    "Empurrar o joelho, não o peito",
+    "Fugir o quadril para longe"
+  ],
+  "erro_comum": "Virar de costas para fugir da pressão",
+  "principios": [
+    {
+      "id": "quadril",
+      "principal": true
+    },
+    {
+      "id": "espaco",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Muda para a montada",
+  "continuacao": "S02",
+  "conexoes": [
+    "S02",
+    "L15"
+  ],
+  "videos": [
+    {
+      "youtube_id": "IvFj_Iu7t_4",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "01ymqs8zSCA",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+}

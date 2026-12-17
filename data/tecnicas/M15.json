@@ -1,0 +1,50 @@
+{
+  "id": "M15",
+  "nome": "Manter a montada contra a barrigada",
+  "bloco": 8,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Montada – por cima",
+  "posicao_chegada": "Montada – por cima",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Não ser invertido pela barrigada",
+  "prerequisito": "Base larga e mãos livres",
+  "passos": [
+    "Sentir o adversário prender o braço",
+    "Soltar o braço ou abrir a mão no chão",
+    "Abrir a base para o lado da ponte",
+    "Recuperar a montada"
+  ],
+  "pontos_atencao": [
+    "Mão livre para apoiar",
+    "Base larga",
+    "Peso no quadril"
+  ],
+  "erro_comum": "Deixar o braço e a perna presos do mesmo lado",
+  "principios": [
+    {
+      "id": "base",
+      "principal": true
+    },
+    {
+      "id": "timing",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Faz a ponte",
+  "continuacao": "M03",
+  "conexoes": [
+    "S01",
+    "M03"
+  ],
+  "videos": [
+    {
+      "youtube_id": "ohzQaWFNb7Y",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-07-08.mjs"
+}

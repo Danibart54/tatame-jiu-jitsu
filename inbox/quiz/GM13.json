@@ -1,0 +1,232 @@
+{
+  "id_tecnica": "GM13",
+  "nome": "Puxar a guarda sentando",
+  "agente": "professor-quiz",
+  "data": "2026-12-16",
+  "status": "rascunho",
+  "origem": [
+    "inbox/posicoes/2026-12-16-puxar-guarda-sentando.json",
+    "inbox/lutas/2009-mundial-ibjjf-roger-gracie-x-romulo-barral.json (momento 1, unido pelo organizador em inbox/organizacao/2026-12-16.md, item 2.1)"
+  ],
+  "fontes": [
+    "https://ibjjf.com/rule-changes-2027",
+    "https://gymdesk.com/blog/ibjjf-rule-changes-2027",
+    "https://ibjjf.com/news/world-championship-rewind-roger-wins-double-gold-submitt",
+    "https://www.youtube.com/watch?v=QJgkJa58gVs",
+    "https://www.youtube.com/watch?v=5Kl4rBjOCwk"
+  ],
+  "tecnica": {
+    "id": "GM13",
+    "nome": "Puxar a guarda sentando",
+    "bloco": 11,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "Guarda aberta – por baixo",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Levar a luta para o chão sentando perto dele, já com as pegadas e os pés na guarda",
+    "prerequisito": "Pegadas firmes antes de sentar (gola e manga; sem kimono, punho e nuca)",
+    "passos": [
+      "Fazer as pegadas com ele em pé (gola e manga)",
+      "Puxar ele para você e sentar perto do pé dele, sem pular",
+      "Ao tocar o chão, pôr um pé no quadril ou no bíceps dele",
+      "Manter as pegadas e fechar a guarda ou montar a guarda aberta"
+    ],
+    "pontos_atencao": [
+      "Pegada antes de sentar",
+      "Sentar perto, com o quadril embaixo dele",
+      "Pés entre você e ele logo ao tocar o chão",
+      "Queixo no peito ao sentar"
+    ],
+    "erro_comum": "Sentar longe e sem pegadas: ele passa antes de a guarda existir",
+    "principios": [
+      { "id": "pegadas", "principal": true },
+      { "id": "protecao", "principal": false },
+      { "id": "base", "principal": false }
+    ],
+    "reacao_parceiro": "Abaixa de joelhos perto do seu quadril",
+    "continuacao": "P24",
+    "conexoes": ["F06", "F07", "F09", "F11", "GM01", "P01", "P02", "P24", "R01", "R19", "R24"],
+    "videos": [
+      { "youtube_id": "QJgkJa58gVs", "idioma": "pt" },
+      { "youtube_id": "5Kl4rBjOCwk", "idioma": "pt" }
+    ],
+    "seguranca": "Sente com controle e queixo no peito, sem cair batendo as costas. Não pule na guarda: na IBJJF, a partir de 01/01/2027, pular na guarda fechada é falta grave para faixa branca e categorias até 15 anos."
+  },
+  "ficha": {
+    "objetivo": "Levar a luta para o chão escolhendo ficar por baixo, já com pegadas e pés trabalhando.",
+    "prerequisito": "Pegadas firmes antes de sentar.",
+    "passos": [
+      "Pegadas com ele em pé (gola e manga)",
+      "Puxar e sentar perto do pé dele, sem pular",
+      "Pé no quadril ou no bíceps ao tocar o chão",
+      "Fechar a guarda ou montar a guarda aberta"
+    ],
+    "pontos_atencao": [
+      "Pegada antes de sentar",
+      "Sentar perto",
+      "Pés entre você e ele",
+      "Queixo no peito"
+    ],
+    "erro_comum": "Sentar longe e sem pegadas: ele passa antes de a guarda existir.",
+    "principio_principal": "pegadas",
+    "principios_secundarios": ["protecao", "base"],
+    "continuacao": { "id": "P24", "nome": "Repor a guarda fechada", "quando": "Se ele se abaixa perto do seu quadril, feche as pernas na cintura dele." },
+    "seguranca": "Sentar com controle, sem pular. Regra IBJJF 2027 para faixa branca."
+  },
+  "perguntas": [
+    {
+      "id": "GM13-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Qual é o objetivo de puxar a guarda sentando?",
+      "alternativas": [
+        "Derrubar o parceiro e cair por cima dele",
+        "Levar a luta para o chão já com a guarda e as pegadas trabalhando",
+        "Fugir da luta em pé sentando longe dele",
+        "Pular e fechar as pernas na cintura dele"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Derrubar e ficar por cima é queda; aqui você escolhe ficar por baixo.",
+        "Certo: o guardeiro escolhe começar onde está o melhor jogo dele, já organizado.",
+        "Sentar longe não é guarda; ele passa antes de você se organizar.",
+        "Pular na guarda é outra técnica; aqui você senta com controle."
+      ]
+    },
+    {
+      "id": "GM13-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "O que você precisa ter antes de sentar?",
+      "alternativas": [
+        "Pegadas firmes, como gola e manga",
+        "Os dois pés dele juntos",
+        "Ele de joelhos no tatame",
+        "As duas mãos no chão para apoiar"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: as pegadas puxam ele junto e seguram a distância enquanto você senta.",
+        "A posição dos pés dele não decide; as suas pegadas decidem.",
+        "Puxar a guarda parte com ele em pé.",
+        "Mãos no chão significam sem pegadas; ele fica livre para passar."
+      ]
+    },
+    {
+      "id": "GM13-Q3",
+      "tipo": "principio",
+      "enunciado": "Qual princípio explica \"pegar primeiro, sentar depois\"?",
+      "alternativas": [
+        "Base",
+        "Pegadas",
+        "Desequilíbrio (kuzushi)",
+        "Posição antes da finalização"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Base é ficar estável; aqui você escolhe ir ao chão.",
+        "Certo: saber qual pegada vem primeiro é o princípio principal.",
+        "Você não está tentando derrubar ele.",
+        "Ainda não há finalização em jogo."
+      ]
+    },
+    {
+      "id": "GM13-Q4",
+      "tipo": "erro",
+      "enunciado": "O que acontece se você sentar longe dele e sem pegadas?",
+      "alternativas": [
+        "Ele cai dentro da sua guarda fechada",
+        "Você ganha pontos de queda",
+        "Ele passa a guarda antes de os seus pés chegarem",
+        "Ele é obrigado a sentar também"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Longe e sem pegadas, nada traz ele para a sua guarda.",
+        "Sentar não vale pontos para quem puxa.",
+        "Certo: esse é o erro comum; distância e mãos livres dão a passagem para ele.",
+        "Ele fica em pé e escolhe como passar."
+      ]
+    },
+    {
+      "id": "GM13-Q5",
+      "tipo": "continuacao",
+      "enunciado": "Você sentou com as pegadas e ele se abaixa de joelhos, perto do seu quadril. O que vem depois?",
+      "alternativas": [
+        "Repor a guarda fechada",
+        "Levantar e tentar uma queda",
+        "Soltar as pegadas e fugir o quadril para longe",
+        "Virar de quatro apoios"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: quadril perto e ele de joelhos; feche as pernas na cintura dele (P24).",
+        "Você acabou de escolher o chão; levantar desperdiça a posição.",
+        "Fugir para longe abre a distância que ele precisa para passar.",
+        "De quatro apoios você entrega as costas."
+      ],
+      "tecnica_relacionada": "P24"
+    },
+    {
+      "id": "GM13-Q6",
+      "tipo": "situacao",
+      "enunciado": "Você puxou a guarda, mas ele ficou em pé e longe do seu quadril. Você tem gola e manga. O que faz?",
+      "alternativas": [
+        "Pé no bíceps, segura a manga e trabalha a raspagem gola e manga",
+        "Tenta fechar a guarda mesmo de longe",
+        "Solta tudo e deita de costas",
+        "Levanta de costas para ele"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: com ele em pé, a raspagem gola e manga (R19) usa exatamente essas pegadas.",
+        "Longe, as pernas não alcançam a cintura dele.",
+        "Deitado e sem pegadas, ele passa fácil.",
+        "Dar as costas é o pior cenário possível."
+      ],
+      "tecnica_relacionada": "R19"
+    },
+    {
+      "id": "GM13-Q7",
+      "tipo": "comparacao",
+      "enunciado": "Qual é a diferença entre puxar a guarda sentando e a raspagem da guarda sentada (R24)?",
+      "alternativas": [
+        "Puxar a guarda leva você ao chão; a R24 usa a guarda sentada para levantar e derrubar",
+        "As duas terminam com você por baixo",
+        "A R24 parte de pé; puxar a guarda parte do chão",
+        "São a mesma técnica com nomes diferentes"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: uma é a entrada no chão; a outra é a saída do chão para cima dele.",
+        "A R24 termina com você por cima, no 100 kg.",
+        "É o contrário.",
+        "Os objetivos são opostos: ir ao chão e voltar por cima."
+      ],
+      "tecnica_relacionada": "R24"
+    },
+    {
+      "id": "GM13-Q8",
+      "tipo": "situacao",
+      "enunciado": "Na IBJJF, a partir de 2027, por que a faixa branca deve sentar em vez de pular na guarda?",
+      "alternativas": [
+        "Porque sentar vale pontos e pular não",
+        "Porque pular na guarda fechada passou a ser falta grave para faixa branca",
+        "Porque sentar obriga o parceiro a cair junto",
+        "Porque pular só é proibido para faixa preta"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Nenhuma das duas formas vale pontos para quem puxa.",
+        "Certo: a regra de 2027 desclassifica a faixa branca que pula na guarda fechada.",
+        "Sentar não obriga nada; ele pode continuar em pé.",
+        "A regra citada vale para faixa branca e categorias até 15 anos."
+      ],
+      "revisao_professor": true
+    }
+  ],
+  "ancora_memoria": "Pega primeiro, senta perto, pé nele.",
+  "dica_drill": "1 minuto em dupla: pegue gola e manga, sente perto do pé do parceiro com o queixo no peito e ponha um pé no quadril dele. Levante com a levantada técnica (F04) e repita, alternando o pé que vai no quadril.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Unida com 'Puxar para a guarda fechada' da luta Roger x Barral (2009), conforme o organizador. As perguntas_sugeridas da luta tratam de passagem, montada e gola cruzada, e nenhuma serve para esta técnica; da luta foi usado só o 'por_que' do momento 1 (o guardeiro começa por baixo, onde está o melhor jogo dele), na explicação de GM13-Q1, sem citar atletas, porque a fonte não diz se Barral sentou ou pulou. Vídeos conferidos por oEmbed em 2026-12-16 ('JIU JITSU - PUXADA PARA GUARDA - COMEÇAR UMA LUTA', Jiu-Jitsu Com Alma; 'JIU-JITSU. Pare de puxar errado pra guarda!', SOLONBJJ); sem timestamps. Modalidade 'ambos' (sugestão do organizador; o curador tinha 'gi'). F08 ficou fora das conexões porque o organizador propõe redirecioná-lo para P01, que está incluído."
+}

@@ -1,0 +1,50 @@
+{
+  "id": "S23",
+  "nome": "Defesa da americana",
+  "bloco": 3,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "100 kg – por baixo",
+  "posicao_chegada": "100 kg – por baixo",
+  "objetivo_tipo": "proteger",
+  "objetivo": "Impedir a americana no 100 kg",
+  "prerequisito": "Manter o cotovelo junto ao corpo",
+  "passos": [
+    "Levar o cotovelo para o corpo",
+    "Virar para o adversário",
+    "Esticar o braço para baixo",
+    "Fugir o quadril"
+  ],
+  "pontos_atencao": [
+    "Cotovelo colado",
+    "Virar em direção a ele",
+    "Não deixar o punho no chão"
+  ],
+  "erro_comum": "Deixar o braço dobrado no alto",
+  "principios": [
+    {
+      "id": "protecao",
+      "principal": true
+    },
+    {
+      "id": "quadril",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Ataca a kimura",
+  "continuacao": "S19",
+  "conexoes": [
+    "L01",
+    "S03"
+  ],
+  "videos": [
+    {
+      "youtube_id": "NOAfLBV-oDM",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+}

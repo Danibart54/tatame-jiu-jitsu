@@ -1,0 +1,50 @@
+{
+  "id": "S22",
+  "nome": "Defesa da gola cruzada na montada",
+  "bloco": 3,
+  "nivel": 2,
+  "modalidade": "gi",
+  "obrigatoria": false,
+  "posicao_partida": "Montada – por baixo",
+  "posicao_chegada": "Montada – por baixo",
+  "objetivo_tipo": "proteger",
+  "objetivo": "Defender o estrangulamento de gola por baixo",
+  "prerequisito": "Mão protegendo o pescoço antes da segunda pegada",
+  "passos": [
+    "Bloquear a segunda pegada",
+    "Empurrar o cotovelo dele",
+    "Ponte para desequilibrar",
+    "Sair da montada"
+  ],
+  "pontos_atencao": [
+    "Bloquear a segunda mão",
+    "Cotovelo dele para cima",
+    "Ponte junto"
+  ],
+  "erro_comum": "Deixar a segunda pegada entrar",
+  "principios": [
+    {
+      "id": "protecao",
+      "principal": true
+    },
+    {
+      "id": "timing",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Muda para o armlock",
+  "continuacao": "S16",
+  "conexoes": [
+    "M05",
+    "S01"
+  ],
+  "videos": [
+    {
+      "youtube_id": "mSClF0N-cco",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+}

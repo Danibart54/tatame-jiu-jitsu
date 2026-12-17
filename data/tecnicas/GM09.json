@@ -1,0 +1,55 @@
+{
+  "id": "GM09",
+  "nome": "Lockdown (meia guarda travada)",
+  "bloco": 11,
+  "nivel": 4,
+  "modalidade": "nogi",
+  "obrigatoria": false,
+  "posicao_partida": "Meia guarda – por baixo",
+  "posicao_chegada": "Lockdown (meia guarda travada) – por baixo",
+  "objetivo_tipo": "proteger",
+  "objetivo": "Travar a perna do adversário na meia guarda para parar a passagem e preparar a raspagem",
+  "prerequisito": "Perna dele entre as suas na meia guarda",
+  "passos": [
+    "Enrolar a perna de fora na perna dele por cima",
+    "Passar a perna de dentro por baixo e enganchar o pé da de fora",
+    "Esticar as pernas para trás, esticando a perna dele",
+    "Pegar o underhook e levar a cabeça para baixo"
+  ],
+  "pontos_atencao": [
+    "Esticar o lockdown quando ele pressiona",
+    "Underhook antes de tudo",
+    "Não ficar de costas no chão"
+  ],
+  "erro_comum": "Travar a perna mas deixar ele fazer cross-face e amassar o peito",
+  "principios": [
+    {
+      "id": "espaco",
+      "principal": true
+    },
+    {
+      "id": "quadril",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Pressiona com cross-face e tenta tirar a perna",
+  "continuacao": "RA07",
+  "conexoes": [
+    "S12",
+    "R17",
+    "GM08"
+  ],
+  "videos": [
+    {
+      "youtube_id": "ygySbdIpfrA",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "GXg9wtpMlUw",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

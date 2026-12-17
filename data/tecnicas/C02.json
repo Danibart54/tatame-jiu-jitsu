@@ -1,0 +1,54 @@
+{
+  "id": "C02",
+  "nome": "Pegada de costas da guarda fechada",
+  "bloco": 9,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda fechada – por baixo",
+  "posicao_chegada": "Costas – atacando",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Arrastar o braço e subir pelas costas a partir da guarda",
+  "prerequisito": "Controle do braço do adversário",
+  "passos": [
+    "Puxar o braço dele para o outro lado do corpo",
+    "Fugir o quadril para o lado",
+    "Subir pelas costas abraçando",
+    "Soltar a guarda e colocar os ganchos"
+  ],
+  "pontos_atencao": [
+    "Controlar o braço antes de sair",
+    "Abraçar antes de soltar a guarda",
+    "Peito colado"
+  ],
+  "erro_comum": "Soltar a guarda antes de abraçar",
+  "principios": [
+    {
+      "id": "angulo",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Puxa o braço de volta",
+  "continuacao": "C05",
+  "conexoes": [
+    "G16",
+    "C05"
+  ],
+  "videos": [
+    {
+      "youtube_id": "m722mKpUgGM",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "pepGMEnwg5U",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+}

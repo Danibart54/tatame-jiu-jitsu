@@ -1,0 +1,50 @@
+{
+  "id": "C05",
+  "nome": "Cinto de segurança e ganchos",
+  "bloco": 9,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Costas – atacando",
+  "posicao_chegada": "Costas – atacando",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Controlar as costas com cinto de segurança e ganchos",
+  "prerequisito": "Peito colado nas costas",
+  "passos": [
+    "Uma mão por cima do ombro, outra por baixo do braço",
+    "Mãos fechadas no peito dele",
+    "Ganchos com os pés para fora",
+    "Peito colado"
+  ],
+  "pontos_atencao": [
+    "Cinto de segurança firme",
+    "Pés para fora, sem cruzar",
+    "Peito colado nas costas"
+  ],
+  "erro_comum": "Cruzar os pés e ficar exposto à chave de pé",
+  "principios": [
+    {
+      "id": "posicao",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Escorrega para o lado",
+  "continuacao": "C06",
+  "conexoes": [
+    "C06",
+    "C11",
+    "C12"
+  ],
+  "videos": [
+    {
+      "youtube_id": "nHwgyNykZj8",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+}

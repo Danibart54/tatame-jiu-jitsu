@@ -1,0 +1,50 @@
+{
+  "id": "R21",
+  "nome": "Raspagem da X-guard",
+  "bloco": 4,
+  "nivel": 3,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda aberta – por baixo",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "inverter",
+  "objetivo": "Tirar a base de quem está em pé com os ganchos em X",
+  "prerequisito": "Corpo embaixo do adversário e ganchos em X numa perna",
+  "passos": [
+    "Entrar por baixo do adversário",
+    "Encaixar os ganchos em X na perna dele",
+    "Esticar as pernas para abrir a base",
+    "Levantar por trás e derrubar"
+  ],
+  "pontos_atencao": [
+    "Ficar embaixo do centro dele",
+    "Abraçar a perna",
+    "Esticar e levantar no mesmo movimento"
+  ],
+  "erro_comum": "Ficar longe da perna e os ganchos escaparem",
+  "principios": [
+    {
+      "id": "kuzushi",
+      "principal": true
+    },
+    {
+      "id": "alavanca",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Pisa para trás",
+  "continuacao": "R08",
+  "conexoes": [
+    "R08",
+    "R12"
+  ],
+  "videos": [
+    {
+      "youtube_id": "YpPFP0CI0u8",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+}

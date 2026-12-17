@@ -1,0 +1,55 @@
+{
+  "id": "S09",
+  "nome": "Defesa de quatro apoios",
+  "bloco": 3,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": true,
+  "posicao_partida": "4 apoios – por baixo",
+  "posicao_chegada": "Guarda aberta – por baixo",
+  "objetivo_tipo": "proteger",
+  "objetivo": "Não deixar o adversário pegar as costas nos 4 apoios",
+  "prerequisito": "Cotovelos colados aos joelhos",
+  "passos": [
+    "Cotovelos nos joelhos, cabeça alta",
+    "Fechar o espaço para os ganchos",
+    "Controlar o braço dele",
+    "Repor a guarda ou inverter"
+  ],
+  "pontos_atencao": [
+    "Sem espaço entre cotovelo e joelho",
+    "Cabeça alta",
+    "Não ficar parado"
+  ],
+  "erro_comum": "Abrir os cotovelos e deixar entrar o gancho",
+  "principios": [
+    {
+      "id": "protecao",
+      "principal": true
+    },
+    {
+      "id": "base",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Tenta colocar o gancho",
+  "continuacao": "S10",
+  "conexoes": [
+    "S04",
+    "S10",
+    "C01"
+  ],
+  "videos": [
+    {
+      "youtube_id": "piQcgqa_-yw",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "XjQ68XevJSw",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+}

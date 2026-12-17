@@ -1,0 +1,49 @@
+{
+  "id": "R06",
+  "nome": "Raspagem tripé",
+  "bloco": 4,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda aberta – por baixo",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "inverter",
+  "objetivo": "Derrubar o adversário em pé usando três pontos de apoio",
+  "prerequisito": "Pegada no calcanhar e pé no quadril",
+  "passos": [
+    "Segurar o calcanhar",
+    "Pé no quadril",
+    "Outro pé atrás do joelho",
+    "Empurrar e levantar"
+  ],
+  "pontos_atencao": [
+    "Calcanhar travado",
+    "Empurrar o quadril para trás",
+    "Levantar rápido"
+  ],
+  "erro_comum": "Não controlar o calcanhar",
+  "principios": [
+    {
+      "id": "kuzushi",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Pisa para trás",
+  "continuacao": "R07",
+  "conexoes": [
+    "R05",
+    "R07"
+  ],
+  "videos": [
+    {
+      "youtube_id": "rcUXqqQe-4k",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+}

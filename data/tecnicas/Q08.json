@@ -1,0 +1,55 @@
+{
+  "id": "Q08",
+  "nome": "O-soto-gari",
+  "bloco": 10,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Em pé",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "derrubar",
+  "objetivo": "Ceifar a perna de apoio por fora",
+  "prerequisito": "Peito com peito",
+  "passos": [
+    "Peito com peito",
+    "Jogar o peso dele para trás",
+    "Varrer com a perna estendida",
+    "Projetar"
+  ],
+  "pontos_atencao": [
+    "Peso para trás",
+    "Varrer com a perna esticada",
+    "Parceiro sabe cair"
+  ],
+  "erro_comum": "Varrer sem desequilibrar",
+  "principios": [
+    {
+      "id": "kuzushi",
+      "principal": true
+    },
+    {
+      "id": "base",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Trava a perna",
+  "continuacao": "Q10",
+  "conexoes": [
+    "Q10",
+    "F11"
+  ],
+  "videos": [
+    {
+      "youtube_id": "jBLaURWB5P0",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "X3UBJnjFqk8",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+}

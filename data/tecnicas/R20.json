@@ -1,0 +1,49 @@
+{
+  "id": "R20",
+  "nome": "Raspagem borboleta com braço por cima",
+  "bloco": 4,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda borboleta – por baixo",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "inverter",
+  "objetivo": "Raspar prendendo o braço do adversário por cima (overhook)",
+  "prerequisito": "Overhook firme e um gancho de borboleta",
+  "passos": [
+    "Prender o braço dele por cima",
+    "Gancho de borboleta do lado oposto",
+    "Sentar para o lado do braço preso",
+    "Levantar com o gancho e virar"
+  ],
+  "pontos_atencao": [
+    "O braço preso impede a base dele",
+    "Sentar para o lado do overhook",
+    "Gancho alto na coxa"
+  ],
+  "erro_comum": "Soltar o braço antes de virar",
+  "principios": [
+    {
+      "id": "pegadas",
+      "principal": true
+    },
+    {
+      "id": "kuzushi",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Tira o braço",
+  "continuacao": "R09",
+  "conexoes": [
+    "R09",
+    "G17"
+  ],
+  "videos": [
+    {
+      "youtube_id": "iVG1-cBtjI8",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+}

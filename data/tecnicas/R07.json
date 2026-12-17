@@ -1,0 +1,50 @@
+{
+  "id": "R07",
+  "nome": "Raspagem tesoura com adversário em pé",
+  "bloco": 4,
+  "nivel": 2,
+  "modalidade": "gi",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda aberta – por baixo",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "inverter",
+  "objetivo": "Cortar a base de quem está em pé",
+  "prerequisito": "Pegada na manga e no tornozelo",
+  "passos": [
+    "Controlar manga e tornozelo",
+    "Canela no quadril",
+    "Perna de baixo atrás do joelho",
+    "Cortar e subir"
+  ],
+  "pontos_atencao": [
+    "Puxar a manga para baixo",
+    "Cortar atrás do joelho",
+    "Levantar na hora"
+  ],
+  "erro_comum": "Cortar sem puxar a manga",
+  "principios": [
+    {
+      "id": "kuzushi",
+      "principal": true
+    },
+    {
+      "id": "angulo",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Desfaz a pegada",
+  "continuacao": "R08",
+  "conexoes": [
+    "R06",
+    "R08"
+  ],
+  "videos": [
+    {
+      "youtube_id": "YpPFP0CI0u8",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+}

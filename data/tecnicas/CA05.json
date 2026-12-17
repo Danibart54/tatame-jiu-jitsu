@@ -1,0 +1,55 @@
+{
+  "id": "CA05",
+  "nome": "Kimura do crucifixo",
+  "bloco": 15,
+  "nivel": 5,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Crucifixo – por cima",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Do crucifixo, prender o braço livre do adversário em kimura",
+  "prerequisito": "Crucifixo com um braço preso pelas pernas",
+  "passos": [
+    "Manter o braço de perto preso com as pernas",
+    "Pegar o punho do outro braço",
+    "Passar o braço por cima e fechar a figura quatro",
+    "Girar o braço dele para as costas devagar"
+  ],
+  "pontos_atencao": [
+    "Pernas não soltam o braço preso",
+    "Punho dele puxado para trás",
+    "Rotação lenta do ombro"
+  ],
+  "erro_comum": "Soltar as pernas para ajudar na pegada",
+  "principios": [
+    {
+      "id": "posicao",
+      "principal": true
+    },
+    {
+      "id": "alavanca",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Tenta virar de frente",
+  "continuacao": "FA10",
+  "conexoes": [
+    "CA01",
+    "CA02",
+    "L02"
+  ],
+  "videos": [
+    {
+      "youtube_id": "XaSb_xRZFVQ",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "Ok6NvL79NNk",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

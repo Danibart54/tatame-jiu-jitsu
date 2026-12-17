@@ -1,0 +1,55 @@
+{
+  "id": "S05",
+  "nome": "Virada de quatro para fora",
+  "bloco": 3,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "100 kg – por baixo",
+  "posicao_chegada": "4 apoios – por baixo",
+  "objetivo_tipo": "sair",
+  "objetivo": "Sair do 100 kg virando para fora quando ele sobe o quadril",
+  "prerequisito": "Perceber o quadril alto do adversário",
+  "passos": [
+    "Esperar o quadril dele subir",
+    "Virar para o lado oposto a ele",
+    "Ir rápido para os 4 apoios",
+    "Levantar ou repor a guarda"
+  ],
+  "pontos_atencao": [
+    "Rapidez para não dar as costas",
+    "Timing com o quadril alto",
+    "Proteger o pescoço"
+  ],
+  "erro_comum": "Virar devagar e deixar o espaço para o gancho",
+  "principios": [
+    {
+      "id": "timing",
+      "principal": true
+    },
+    {
+      "id": "protecao",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Segue para as costas",
+  "continuacao": "S09",
+  "conexoes": [
+    "S04",
+    "S09"
+  ],
+  "videos": [
+    {
+      "youtube_id": "3iGZfhLy4UU",
+      "idioma": "es",
+      "revisao": true,
+      "legado": true
+    },
+    {
+      "youtube_id": "WrrQ3iSU_pU",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+}

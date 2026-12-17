@@ -1,0 +1,67 @@
+{
+  "data": "2026-12-16",
+  "agente": "curador-posicoes",
+  "status": "pendente",
+  "pedido_origem": "2026-12-16-lacunas-posicoes",
+  "tipo": "nova_tecnica",
+  "nome": "Defesa do D'Arce e do anaconda",
+  "bloco": 16,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "tecnica_relacionada": null,
+  "permitida_por_faixa": "Defesa: sem restrição de faixa.",
+  "por_que_importa": "Hoje a base ensina 5 finalizações da gravata de frente (FA01, FA02, FA07, FA08, NC07) e nenhuma resposta de quem está por baixo. O D'Arce e o anaconda são o mesmo laço de braço e cabeça, e a defesa é a mesma: brigar pelo punho de quem estrangula antes de a pegada fechar, manter o cotovelo do lado preso colado e rolar para o lado do braço preso, que tira o ângulo de aperto. Na revisão do instrucional de Craig Jones sobre escapes da gravata de frente, o autor diz que a defesa da gravata de frente é pouco desenvolvida no jiu-jitsu e que o D'Arce é fraco contra escapes por inversão.",
+  "evidencias": [
+    "https://digitsu.com/t/darce-defense",
+    "https://bjjmore.com/mexican-ground-karate-escapes-review-craig-jones/",
+    "https://en.wikipedia.com/wiki/Side_choke"
+  ],
+  "posicao_partida": "Gravata de frente – por baixo",
+  "posicao_partida_id": "gravata-de-frente-por-baixo",
+  "posicao_partida_texto_novo": true,
+  "posicao_chegada": "Guarda aberta – por baixo",
+  "posicao_chegada_id": "guarda-aberta-por-baixo",
+  "nota_posicoes": "\"Gravata de frente – por baixo\" é o nome da posição no catálogo, mas ainda não existe em `textos` (a posição está vazia). O organizador precisa acrescentar o texto. A chegada não foi confirmada no vídeo: conforme o caso, o escape termina na guarda ou por cima, no 100 kg. O professor decide qual vai na ficha.",
+  "principios": [
+    { "id": "protecao", "principal": true },
+    { "id": "pegadas", "principal": false },
+    { "id": "timing", "principal": false }
+  ],
+  "passos_sugeridos": [
+    "Ao sentir o braço dele passando por baixo da sua axila, segurar o punho que estrangula com as duas mãos",
+    "Colar o cotovelo do braço preso no corpo e não deixar a mão dele chegar ao próprio bíceps",
+    "Não esticar o corpo nem baixar a cabeça no sprawl",
+    "Rolar para o lado do braço preso, para tirar o ângulo de aperto, e recompor a guarda"
+  ],
+  "erro_comum_sugerido": "Brigar contra o aperto depois que a pegada fechou, em vez de brigar pelo punho antes",
+  "conexoes_sugeridas": ["FA01", "FA02", "NE03", "S09", "Q11", "NE04"],
+  "ligacoes_sugeridas": [
+    { "id": "FA01", "tipo": "defesa", "sentido": "declarar em FA01 (ataque) apontando para esta técnica" },
+    { "id": "FA02", "tipo": "defesa", "sentido": "declarar em FA02 (ataque) apontando para esta técnica" }
+  ],
+  "o_que_muda": null,
+  "videos": [
+    {
+      "youtube_id": "0RU9BQXwCYk",
+      "idioma": "en",
+      "fonte": "https://www.youtube.com/watch?v=0RU9BQXwCYk",
+      "url_fonte": "https://www.youtube.com/watch?v=0RU9BQXwCYk",
+      "titulo_oembed": "Jean Jacques Machado's D'arce Choke Escape",
+      "canal_oembed": "Patrick Donabedian BJJ"
+    },
+    {
+      "youtube_id": "AuXIy3KHlM8",
+      "idioma": "en",
+      "fonte": "https://www.youtube.com/watch?v=AuXIy3KHlM8",
+      "url_fonte": "https://www.youtube.com/watch?v=AuXIy3KHlM8",
+      "titulo_oembed": "Defending the D'Arce Choke with Keith Owen",
+      "canal_oembed": "Submissions101"
+    }
+  ],
+  "pendencias": [
+    "Não achei aula em português sobre a defesa do D'Arce/anaconda; os dois vídeos são em inglês.",
+    "Os vídeos tratam do D'Arce; nenhum confirmado mostra o anaconda. O texto do digitsu cobre os dois.",
+    "Sem inicio_seg/fim_seg: não consegui conferir o trecho exato.",
+    "Atletas e outros detalhes dos vídeos: só o que está no título do oEmbed."
+  ]
+}

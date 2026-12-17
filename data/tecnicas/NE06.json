@@ -1,0 +1,55 @@
+{
+  "id": "NE06",
+  "nome": "Levantar da guarda sentada (wrestle-up)",
+  "bloco": 17,
+  "nivel": 2,
+  "modalidade": "nogi",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda sentada – por baixo",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "inverter",
+  "objetivo": "Da guarda sentada, levantar agarrando a perna do adversário e derrubar",
+  "prerequisito": "Controle de um braço ou underhook e apoio de uma mão no chão",
+  "passos": [
+    "Da guarda sentada, pegar o underhook ou o controle do braço",
+    "Apoiar a mão de trás e tirar o quadril do chão",
+    "Agarrar a perna dele e subir de joelhos",
+    "Terminar com a queda de uma perna ou duas"
+  ],
+  "pontos_atencao": [
+    "Tirar o quadril do chão antes de agarrar",
+    "Cabeça do lado de fora",
+    "Subir junto com a pegada"
+  ],
+  "erro_comum": "Ficar sentado tentando puxar só com os braços",
+  "principios": [
+    {
+      "id": "quadril",
+      "principal": true
+    },
+    {
+      "id": "timing",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Empurra a cabeça e tenta guilhotina",
+  "continuacao": "Q07",
+  "conexoes": [
+    "R24",
+    "F04",
+    "Q06"
+  ],
+  "videos": [
+    {
+      "youtube_id": "TUnCBOrU_Ew",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "NtVCL6fHkbU",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/nogi.mjs"
+}

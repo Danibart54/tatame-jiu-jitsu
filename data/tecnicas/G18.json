@@ -1,0 +1,49 @@
+{
+  "id": "G18",
+  "nome": "Armlock com giro completo",
+  "bloco": 5,
+  "nivel": 3,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda fechada – por baixo",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Finalizar o braço quando o adversário empilha",
+  "prerequisito": "Perceber o adversário empilhando",
+  "passos": [
+    "Atacar o armlock",
+    "Ele empilha para defender",
+    "Girar o corpo por baixo dele",
+    "Passar a perna e finalizar"
+  ],
+  "pontos_atencao": [
+    "Usar o peso dele a seu favor",
+    "Girar sem soltar o braço",
+    "Quadril alto ao finalizar"
+  ],
+  "erro_comum": "Insistir reto contra o empilhamento",
+  "principios": [
+    {
+      "id": "timing",
+      "principal": true
+    },
+    {
+      "id": "angulo",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Puxa o braço",
+  "continuacao": "G05",
+  "conexoes": [
+    "G02",
+    "G05"
+  ],
+  "videos": [
+    {
+      "youtube_id": "X5DsW1N-S28",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+}

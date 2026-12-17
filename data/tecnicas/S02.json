@@ -1,0 +1,55 @@
+{
+  "id": "S02",
+  "nome": "Saída de cotovelo",
+  "bloco": 3,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": true,
+  "posicao_partida": "Montada – por baixo",
+  "posicao_chegada": "Guarda aberta – por baixo",
+  "objetivo_tipo": "sair",
+  "objetivo": "Sair da montada e repor a guarda",
+  "prerequisito": "Cotovelos colados no corpo",
+  "passos": [
+    "Ficar de lado com os cotovelos fechados",
+    "Cotovelo encostado no joelho dele",
+    "Fuga de quadril para tirar a perna",
+    "Recolocar a perna e repor a guarda"
+  ],
+  "pontos_atencao": [
+    "Cotovelos nunca abertos",
+    "Fuga de quadril, não empurrão",
+    "Recuperar uma perna de cada vez"
+  ],
+  "erro_comum": "Empurrar o peito dele com os braços esticados",
+  "principios": [
+    {
+      "id": "quadril",
+      "principal": true
+    },
+    {
+      "id": "espaco",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Abaixa o peso e trava a perna",
+  "continuacao": "S01",
+  "conexoes": [
+    "S01",
+    "S11",
+    "F03"
+  ],
+  "videos": [
+    {
+      "youtube_id": "GwESdD73WMg",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "ux8R6GGm4RU",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+}

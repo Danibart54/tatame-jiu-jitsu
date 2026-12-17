@@ -1,0 +1,54 @@
+{
+  "id": "L17",
+  "nome": "Ataque surpresa do joelho na barriga",
+  "bloco": 7,
+  "nivel": 3,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Joelho na barriga – por cima",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Finalizar o braço próximo numa transição rápida",
+  "prerequisito": "Base sólida no joelho na barriga",
+  "passos": [
+    "Manter o joelho na barriga com o pé de trás afastado",
+    "Perceber o braço próximo exposto",
+    "Girar rápido em volta da cabeça",
+    "Sentar e finalizar"
+  ],
+  "pontos_atencao": [
+    "Base sólida antes de atacar",
+    "Transição curta e rápida",
+    "Controle do braço o tempo todo"
+  ],
+  "erro_comum": "Perder a base e cair para trás",
+  "principios": [
+    {
+      "id": "timing",
+      "principal": true
+    },
+    {
+      "id": "base",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Recolhe o braço",
+  "continuacao": "L15",
+  "conexoes": [
+    "L15",
+    "L16"
+  ],
+  "videos": [
+    {
+      "youtube_id": "n72RzEBv3rU",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "6RXfJxRkXAQ",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-07-08.mjs"
+}

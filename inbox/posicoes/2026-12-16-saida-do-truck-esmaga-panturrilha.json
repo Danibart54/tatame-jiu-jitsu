@@ -1,0 +1,66 @@
+{
+  "data": "2026-12-16",
+  "agente": "curador-posicoes",
+  "status": "pendente",
+  "pedido_origem": "2026-12-16-lacunas-posicoes",
+  "tipo": "nova_tecnica",
+  "nome": "Saída do truck e defesa do esmaga-panturrilha",
+  "bloco": 15,
+  "nivel": 5,
+  "modalidade": "ambos",
+  "tecnica_relacionada": null,
+  "permitida_por_faixa": "Defesa: sem restrição. O ataque que ela responde (calf slicer, PE05) só vale a partir da faixa marrom pela IBJJF, como já diz a `seguranca` do PE05. Treinar devagar.",
+  "por_que_importa": "O truck (CA03) leva ao esmaga-panturrilha (PE05), às costas e ao twister, e hoje a base não tem nenhuma resposta de quem está preso. As fontes concordam no essencial: proteger o pescoço primeiro, manter a perna presa esticada para ela não virar cunha do calf slicer, soltar o gancho dele pelo joelho e girar o quadril para dentro, nunca puxando a perna para fora. O digitsu aponta como erro comum puxar a perna presa reto para fora, o que aperta o gancho e expõe a panturrilha.",
+  "evidencias": [
+    "https://digitsu.com/t/truck-escape",
+    "https://bjjfanatics.com/blogs/news/the-truck-don-t-be-a-victim",
+    "https://bjjfanatics.com/blogs/news/the-wonderful-world-of-calf-slicers"
+  ],
+  "posicao_partida": "Truck – defendendo",
+  "posicao_partida_id": "truck-por-baixo",
+  "posicao_partida_texto_novo": true,
+  "posicao_chegada": "Meia guarda – por baixo",
+  "posicao_chegada_id": "meia-guarda-por-baixo",
+  "nota_posicoes": "\"Truck – defendendo\" é o nome da posição no catálogo, mas ainda não existe em `textos` (a base só usa \"Truck\" para quem ataca). O organizador escolhe o texto. A chegada segue o digitsu, que diz para recompor a meia guarda ou a guarda fechada.",
+  "principios": [
+    { "id": "protecao", "principal": true },
+    { "id": "quadril", "principal": false },
+    { "id": "timing", "principal": false }
+  ],
+  "passos_sugeridos": [
+    "Proteger o pescoço primeiro: duas mãos no braço que busca o cinto de segurança e queixo para baixo",
+    "Manter a perna presa esticada, para ele não dobrá-la sobre a canela",
+    "Segurar o joelho da perna que faz o gancho e empurrá-lo para baixo, para abrir folga",
+    "Girar o quadril de frente para ele (sem puxar a perna para fora), soltar a perna e recompor a meia guarda"
+  ],
+  "erro_comum_sugerido": "Puxar a perna presa reto para fora: o gancho aperta e a panturrilha fica exposta",
+  "seguranca_sugerida": "Chave de perna lesiona antes de doer: no treino, quem ataca entra devagar e quem defende bate cedo. O calf slicer só é permitido a partir da faixa marrom pela IBJJF; confira o regulamento do seu evento.",
+  "conexoes_sugeridas": ["PE05", "CA03", "S12", "S09", "C05"],
+  "ligacoes_sugeridas": [
+    { "id": "PE05", "tipo": "defesa", "sentido": "declarar em PE05 (ataque) apontando para esta técnica" }
+  ],
+  "o_que_muda": null,
+  "videos": [
+    {
+      "youtube_id": "nb_CL25cJTQ",
+      "idioma": "en",
+      "fonte": "https://www.youtube.com/watch?v=nb_CL25cJTQ",
+      "url_fonte": "https://www.youtube.com/watch?v=nb_CL25cJTQ",
+      "titulo_oembed": "Truck Calf Slicer Escape - ZombieProofBJJ (NoGi)",
+      "canal_oembed": "ZombieProofBJJ"
+    },
+    {
+      "youtube_id": "9l-XOzg5DCA",
+      "idioma": "en",
+      "fonte": "https://www.youtube.com/watch?v=9l-XOzg5DCA",
+      "url_fonte": "https://www.youtube.com/watch?v=9l-XOzg5DCA",
+      "titulo_oembed": "Calf Slicer Defense Part 2 - Late Defense",
+      "canal_oembed": "RVV BJJ"
+    }
+  ],
+  "pendencias": [
+    "Não achei vídeo em português; os dois são em inglês, e não confirmei a faixa dos professores.",
+    "Pela busca, o primeiro vídeo termina no seu próprio calf slicer ou nas costas, e não na meia guarda. O professor escolhe a chegada que vai na ficha.",
+    "Sem inicio_seg/fim_seg."
+  ]
+}

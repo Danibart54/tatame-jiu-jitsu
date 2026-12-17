@@ -1,0 +1,56 @@
+{
+  "id": "GM10",
+  "nome": "K-guard",
+  "bloco": 11,
+  "nivel": 5,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda sentada – por baixo",
+  "posicao_chegada": "K-guard – por baixo",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Sentar de lado com uma perna entre as dele e a outra por fora para chegar às costas ou às pernas",
+  "prerequisito": "Sentar em ângulo, com a perna de dentro entre as pernas dele",
+  "passos": [
+    "Sentar de lado, perpendicular a ele",
+    "Colocar a perna de dentro entre as pernas dele, com o pé atrás da coxa",
+    "Colocar a perna de fora no quadril ou no joelho",
+    "Pegar o tornozelo e girar por baixo dele"
+  ],
+  "pontos_atencao": [
+    "Ângulo de 90 graus, não de frente",
+    "Controle do tornozelo",
+    "Girar por baixo com o ombro como eixo"
+  ],
+  "erro_comum": "Ficar de frente e deixar ele passar por cima das pernas",
+  "principios": [
+    {
+      "id": "angulo",
+      "principal": true
+    },
+    {
+      "id": "quadril",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Afasta a perna de trás para desfazer o K",
+  "continuacao": "CA09",
+  "conexoes": [
+    "GM11",
+    "GM04",
+    "PE08",
+    "R24"
+  ],
+  "videos": [
+    {
+      "youtube_id": "hndebcTxgtM",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "rwvWLk_wgkw",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

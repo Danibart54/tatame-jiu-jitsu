@@ -1,0 +1,50 @@
+{
+  "id": "Q17",
+  "nome": "De-ashi-barai",
+  "bloco": 10,
+  "nivel": 2,
+  "modalidade": "gi",
+  "obrigatoria": false,
+  "posicao_partida": "Em pé",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "derrubar",
+  "objetivo": "Varrer o pé que avança no exato momento do passo",
+  "prerequisito": "Sentir o ritmo dos passos do adversário",
+  "passos": [
+    "Acompanhar os passos do adversário",
+    "Quando ele avança o pé, varrer na altura do tornozelo",
+    "Puxar a manga para baixo",
+    "Derrubar de lado"
+  ],
+  "pontos_atencao": [
+    "O tempo é tudo: varrer antes do peso cair no pé",
+    "Varrer baixo, com a sola",
+    "Puxar a manga junto"
+  ],
+  "erro_comum": "Varrer atrasado, com o peso já no pé",
+  "principios": [
+    {
+      "id": "timing",
+      "principal": true
+    },
+    {
+      "id": "kuzushi",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Recua o pé",
+  "continuacao": "Q16",
+  "conexoes": [
+    "Q16",
+    "Q09"
+  ],
+  "videos": [
+    {
+      "youtube_id": "EOcaXTRI3bU",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-09-10.mjs"
+}

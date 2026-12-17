@@ -1,0 +1,55 @@
+{
+  "id": "NC04",
+  "nome": "Luta de mãos nas costas (hand fighting)",
+  "bloco": 18,
+  "nivel": 3,
+  "modalidade": "nogi",
+  "obrigatoria": false,
+  "posicao_partida": "Costas – atacando",
+  "posicao_chegada": "Costas – atacando",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Tirar as mãos do adversário do caminho para encaixar o mata-leão",
+  "prerequisito": "Costas com ganchos e cinto de segurança",
+  "passos": [
+    "Prender o punho da mão que defende o pescoço",
+    "Puxar a mão dele para baixo, para o quadril",
+    "Passar o braço do estrangulamento por baixo do queixo",
+    "Fechar o mata-leão"
+  ],
+  "pontos_atencao": [
+    "Controlar o punho, não os dedos",
+    "Uma mão de cada vez",
+    "Cabeça colada atrás da dele"
+  ],
+  "erro_comum": "Forçar o braço contra as duas mãos dele",
+  "principios": [
+    {
+      "id": "pegadas",
+      "principal": true
+    },
+    {
+      "id": "timing",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Troca as mãos para defender",
+  "continuacao": "C06",
+  "conexoes": [
+    "C05",
+    "C06",
+    "CA07"
+  ],
+  "videos": [
+    {
+      "youtube_id": "Jg4llGHY7xs",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "kTgxP47RPV4",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/nogi.mjs"
+}

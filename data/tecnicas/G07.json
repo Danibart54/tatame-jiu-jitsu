@@ -1,0 +1,51 @@
+{
+  "id": "G07",
+  "nome": "Guilhotina da guarda",
+  "bloco": 5,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda fechada – por baixo",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Estrangular com o antebraço sob o queixo",
+  "prerequisito": "Antebraço por baixo do queixo",
+  "passos": [
+    "Antebraço sob o queixo",
+    "Mão travada",
+    "Quadril para trás",
+    "Esticar o adversário com a guarda"
+  ],
+  "pontos_atencao": [
+    "Antebraço fundo",
+    "Quadril para trás",
+    "Esticar o adversário"
+  ],
+  "erro_comum": "Puxar para cima sem esticar",
+  "principios": [
+    {
+      "id": "alavanca",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Passa para o lado",
+  "continuacao": "G22",
+  "conexoes": [
+    "G22",
+    "R03",
+    "D09"
+  ],
+  "videos": [
+    {
+      "youtube_id": "JZ5FzQTCEm0",
+      "idioma": "es",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+}

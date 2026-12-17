@@ -1,0 +1,50 @@
+{
+  "id": "P14",
+  "nome": "Passagem de duplo underhook",
+  "bloco": 6,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda aberta – por cima",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "passar",
+  "objetivo": "Empilhar com os dois braços por baixo das pernas",
+  "prerequisito": "Dois braços por baixo das pernas dele",
+  "passos": [
+    "Passar os dois braços por baixo das pernas",
+    "Empilhar o adversário sobre os ombros",
+    "Ir para o lado",
+    "Estabilizar"
+  ],
+  "pontos_atencao": [
+    "Empilhar bem alto",
+    "Cabeça protegida do triângulo",
+    "Ir para o lado"
+  ],
+  "erro_comum": "Deixar ele triangular",
+  "principios": [
+    {
+      "id": "quadril",
+      "principal": true
+    },
+    {
+      "id": "postura",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Ataca o triângulo",
+  "continuacao": "P05",
+  "conexoes": [
+    "P05",
+    "P06"
+  ],
+  "videos": [
+    {
+      "youtube_id": "J_68TRvXO7Y",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+}

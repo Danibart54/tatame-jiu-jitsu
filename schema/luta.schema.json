@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "luta.schema.json",
+  "$comment": "RASCUNHO do arquiteto-projeto (11), 2026-12-16. Ainda não é formato oficial: depende da aprovação da proposta proposals/arquitetura/2026-12-16-schemas-e-migracao-do-estado.md.",
+  "title": "Luta analisada pelo analista-lutas (2): inbox/lutas/<id>.json e data/lutas/<id>.json",
+  "description": "Escrito a partir das 2 análises de 2026-12-16. Para a luta aprovada (data/lutas/) recomenda-se exigir: video.idioma só pt|es|en, video.capitulos sempre lista, momentos com inicio_seg confirmado ou tempo_a_confirmar=true, e momentos[].tecnica_id existente ou tecnica_proposta preenchida.",
+  "type": "object",
+  "required": ["id_proposto", "evento", "ano", "modalidade", "atletas", "resultado", "fontes", "video", "momentos"],
+  "properties": {
+    "id_proposto": { "type": "string", "pattern": "^[0-9]{4}-[a-z0-9-]+$" },
+    "evento": { "type": "string", "minLength": 3 },
+    "ano": { "type": "integer", "minimum": 1980 },
+    "data_local": { "type": "object", "required": ["valor", "fontes"], "properties": { "valor": { "type": "string" }, "fontes": { "type": "array", "minItems": 1, "items": { "$ref": "comum.schema.json#/$defs/url" } } } },
+    "modalidade": { "enum": ["gi", "nogi"] },
+    "atletas": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": { "type": "object", "required": ["nome"], "properties": { "nome": { "type": "string", "minLength": 3 }, "equipe": { "type": ["string", "null"] }, "papel": { "type": "string" } } }
+    },
+    "resultado": {
+      "type": "object", "required": ["vencedor", "metodo", "fontes"],
+      "properties": { "vencedor": { "type": "string" }, "metodo": { "type": "string" }, "observacao": { "type": "string" }, "fontes": { "type": "array", "minItems": 1, "items": { "$ref": "comum.schema.json#/$defs/url" } } }
+    },
+    "fontes": { "type": "array", "minItems": 1, "items": { "$ref": "comum.schema.json#/$defs/url" } },
+    "video": {
+      "type": "object", "required": ["youtube_id", "verificacao"],
+      "properties": {
+        "youtube_id": { "$ref": "comum.schema.json#/$defs/youtube_id" },
+        "idioma": { "type": "string" },
+        "canal": { "type": "string" },
+        "titulo_oembed": { "type": "string" },
+        "duracao_seg": { "type": "integer", "minimum": 1 },
+        "verificacao": { "type": "string" },
+        "capitulos": { "oneOf": [
+          { "type": "string" },
+          { "type": "array", "items": { "type": "object", "required": ["inicio_seg", "titulo"], "properties": { "inicio_seg": { "type": "integer", "minimum": 0 }, "titulo": { "type": "string" } } } }
+        ] }
+      }
+    },
+    "momentos": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["ordem", "descricao", "fonte"],
+        "properties": {
+          "ordem": { "type": "integer", "minimum": 1 },
+          "inicio_seg": { "type": "integer", "minimum": 0 },
+          "fim_seg": { "type": "integer", "minimum": 1 },
+          "tempo_a_confirmar": { "type": "boolean" },
+          "tecnica_id": { "oneOf": [{ "$ref": "comum.schema.json#/$defs/id_tecnica" }, { "type": "null" }] },
+          "tecnica_proposta": { "type": ["string", "null"] },
+          "tecnicas_relacionadas": { "type": "array", "items": { "$ref": "comum.schema.json#/$defs/id_tecnica" } },
+          "principio": { "$ref": "comum.schema.json#/$defs/id_principio" },
+          "descricao": { "type": "string", "minLength": 10 },
+          "por_que": { "type": "string" },
+          "fonte": { "$ref": "comum.schema.json#/$defs/url" }
+        }
+      }
+    },
+    "cadeias": { "type": "array", "items": { "type": "object", "required": ["ids"], "properties": { "descricao": { "type": "string" }, "ids": { "type": "array", "items": { "$ref": "comum.schema.json#/$defs/id_tecnica" } }, "comparacao_trilhas": { "type": "string" } } } },
+    "licoes": { "type": "array", "items": { "type": "string" } },
+    "nivel_recomendado": { "type": "string" },
+    "perguntas_sugeridas": { "type": "array", "items": { "type": "string" } },
+    "pendencias": { "type": "array", "items": { "type": "string" } },
+    "coletado_por": { "type": "string" },
+    "coletado_em": { "$ref": "comum.schema.json#/$defs/data" }
+  }
+}

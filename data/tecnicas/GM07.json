@@ -1,0 +1,54 @@
+{
+  "id": "GM07",
+  "nome": "Worm guard (guarda de lapela)",
+  "bloco": 11,
+  "nivel": 5,
+  "modalidade": "gi",
+  "obrigatoria": false,
+  "posicao_partida": "Reverse De La Riva – por baixo",
+  "posicao_chegada": "Worm guard – por baixo",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Usar a lapela do adversário enrolada na perna dele para prender a perna e tirar a base",
+  "prerequisito": "Lapela dele puxada para fora da faixa e perna dele dentro da Reverse De La Riva",
+  "passos": [
+    "Puxar a lapela dele para fora da faixa",
+    "Passar a lapela por trás da perna dele e entregar para a outra mão",
+    "Prender a perna com a lapela e com o seu pé",
+    "Ajustar o quadril de lado"
+  ],
+  "pontos_atencao": [
+    "Lapela esticada e curta",
+    "Quadril de lado, quase embaixo dele",
+    "Pé no quadril controla a distância"
+  ],
+  "erro_comum": "Deixar a lapela frouxa: ele recolhe a perna e sai",
+  "principios": [
+    {
+      "id": "pegadas",
+      "principal": true
+    },
+    {
+      "id": "kuzushi",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Tenta tirar a lapela com a mão ou girar a perna",
+  "continuacao": "RA05",
+  "conexoes": [
+    "GM02",
+    "G19"
+  ],
+  "videos": [
+    {
+      "youtube_id": "wsqvp8j9H6c",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "S2ixarrRyIM",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

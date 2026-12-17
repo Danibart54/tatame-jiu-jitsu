@@ -1,0 +1,56 @@
+{
+  "id": "PE09",
+  "nome": "Estima lock",
+  "bloco": 14,
+  "nivel": 5,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Single-leg X – por baixo",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Torcer o pé do adversário quando ele prende a sua perna, usando o seu próprio pé como alavanca",
+  "prerequisito": "Ele atacando a sua perna, com o pé dele encostado no seu quadril ou na sua coxa",
+  "passos": [
+    "Prender o pé dele contra o seu quadril com a sua perna",
+    "Segurar a ponta do pé dele com as duas mãos",
+    "Puxar a ponta do pé para dentro, girando o tornozelo",
+    "Aplicar devagar até o tapinha"
+  ],
+  "pontos_atencao": [
+    "Pé dele preso contra o seu corpo",
+    "A torção vem da ponta do pé para dentro",
+    "Ir devagar: a lesão vem antes da dor"
+  ],
+  "erro_comum": "Aplicar de uma vez, no susto",
+  "principios": [
+    {
+      "id": "timing",
+      "principal": true
+    },
+    {
+      "id": "alavanca",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Solta o seu pé e recolhe a perna",
+  "continuacao": "PE04",
+  "conexoes": [
+    "PE02",
+    "GM04",
+    "G11"
+  ],
+  "videos": [
+    {
+      "youtube_id": "1qKbJGP0asY",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "EkTTL3FN0yA",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "seguranca": "Chaves de perna lesionam antes de doer: entre devagar, solte no primeiro tapinha e nunca gire com o joelho preso. Pelas regras da IBJJF, chave de joelho, toe hold e calf slicer só são permitidas a partir da faixa marrom, e heel hook só para marrom e preta sem kimono. Confira o regulamento do seu evento; o professor decide.",
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

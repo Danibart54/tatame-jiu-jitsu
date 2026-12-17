@@ -1,0 +1,64 @@
+{
+  "data": "2026-12-16",
+  "agente": "curador-posicoes",
+  "status": "pendente",
+  "pedido_origem": "2026-12-16-lacunas-posicoes",
+  "tipo": "nova_tecnica",
+  "nome": "Costas pelo crab ride",
+  "bloco": 15,
+  "nivel": 5,
+  "modalidade": "ambos",
+  "tecnica_relacionada": null,
+  "permitida_por_faixa": "Sem restrição de faixa.",
+  "por_que_importa": "O CA09 (crab ride) chega à posição, mas a base não tem a técnica que termina o trabalho: hoje o grafo para no crab ride, e o CA09 aponta direto para o C05. Segundo a Grapplearts, o crab ride de jiu-jitsu foi desenvolvido por Rafa Mendes no começo dos anos 2010. A Atos tem uma série de aulas de \"Crab ride to back take\" com André Galvão e outros faixas pretas, e a BJJ Fanatics publica a versão de PJ Barch (10th Planet). O fim é o mesmo: com os ganchos invertidos atrás dos joelhos dele, levantar o quadril, estender as costas dele e trocar para os ganchos e o cinto de segurança.",
+  "evidencias": [
+    "https://www.bjjee.com/articles/the-crab-ride-for-bjj-gi-and-no-gi/",
+    "https://www.grapplearts.com/?p=20957",
+    "https://live.atosbjjondemand.com/back-takes/videos/crab-ride-to-back-take",
+    "https://bjjfanatics.com/blogs/news/crab-ride-back-take"
+  ],
+  "posicao_partida": "Crab ride",
+  "posicao_partida_id": "crab-ride-por-cima",
+  "posicao_chegada": "Costas – atacando",
+  "posicao_chegada_id": "costas-atacando",
+  "principios": [
+    { "id": "quadril", "principal": true },
+    { "id": "pegadas", "principal": false },
+    { "id": "posicao", "principal": false }
+  ],
+  "passos_sugeridos": [
+    "Do crab ride, manter os ganchos invertidos atrás dos joelhos dele e as mãos na faixa (com kimono) ou no quadril e nas coxas (sem kimono)",
+    "Levantar o quadril e estender o corpo dele para trás, expondo as costas",
+    "Subir pelas costas dele trocando a pegada para o cinto de segurança",
+    "Trocar os ganchos invertidos pelos ganchos normais e estabilizar (C05)"
+  ],
+  "erro_comum_sugerido": "Soltar os ganchos antes de ter o tronco dele controlado: ele senta e vira de frente",
+  "conexoes_sugeridas": ["CA09", "C05", "RA01", "RA02", "GM10", "C06"],
+  "ligacoes_sugeridas": [
+    { "id": "CA09", "tipo": "continuacao", "sentido": "declarar em CA09 apontando para esta técnica (não é ligação de defesa: o lado do crab ride não tem finalização sofrida)" }
+  ],
+  "o_que_muda": null,
+  "videos": [
+    {
+      "youtube_id": "U5cY6NFd_WI",
+      "idioma": "en",
+      "fonte": "https://www.youtube.com/watch?v=U5cY6NFd_WI",
+      "url_fonte": "https://www.youtube.com/watch?v=U5cY6NFd_WI",
+      "titulo_oembed": "Basic DLR guard to crab ride back take and clock chock - Andre Galvao",
+      "canal_oembed": "Atos Jiu-Jitsu HQ | World's Best BJJ Academy - Home Page"
+    },
+    {
+      "youtube_id": "-0xdWKfbbYE",
+      "idioma": "en",
+      "fonte": "https://www.youtube.com/watch?v=-0xdWKfbbYE",
+      "url_fonte": "https://www.youtube.com/watch?v=-0xdWKfbbYE",
+      "titulo_oembed": "Crab Ride Back Take - BJJ Move by PJ Barch",
+      "canal_oembed": "BJJ Fanatics"
+    }
+  ],
+  "pendencias": [
+    "O vídeo de André Galvão começa na De La Riva e termina num estrangulamento relógio. O trecho \"crab ride → costas\" precisa de inicio_seg/fim_seg, que não consegui conferir.",
+    "Não confirmei o idioma falado no vídeo da Atos (o título é em inglês). Não achei aula em português.",
+    "O CA09 hoje tem continuacao C05. Se esta técnica entrar, o organizador decide se a continuação do CA09 passa a ser ela."
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "G11",
+  "nome": "Chave de pé reta",
+  "bloco": 5,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda aberta – por baixo",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Finalizar o tornozelo com o antebraço",
+  "prerequisito": "Pé do adversário preso na axila",
+  "passos": [
+    "Pé na axila",
+    "Antebraço no tendão",
+    "Não cruzar as pernas por dentro",
+    "Arquear"
+  ],
+  "pontos_atencao": [
+    "Antebraço no tendão",
+    "Respeitar a regra da faixa",
+    "Arquear devagar"
+  ],
+  "erro_comum": "Cruzar as pernas por dentro",
+  "principios": [
+    {
+      "id": "alavanca",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Puxa o pé",
+  "continuacao": "R06",
+  "conexoes": [
+    "R06",
+    "R22"
+  ],
+  "videos": [
+    {
+      "youtube_id": "gXcJItaU-rA",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "cQF7a2oWhgA",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+}

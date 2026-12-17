@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "treino.schema.json",
+  "$comment": "RASCUNHO do arquiteto-projeto (11), 2026-12-16. Ainda não é formato oficial: depende da aprovação da proposta proposals/arquitetura/2026-12-16-schemas-e-migracao-do-estado.md.",
+  "title": "Treino do diário do aluno (estado.treinos[]), formato depois de normalizarTreino()",
+  "description": "Descreve o que public/js/telas/treino.js grava hoje. Campos extras são permitidos para não perder dados de versões futuras do app. Treinos antigos com tecnicaId/tipo são convertidos por normalizarTreino (estado.js).",
+  "type": "object",
+  "required": ["id", "data", "tecnicaIds", "tipos"],
+  "properties": {
+    "id": { "type": "string", "minLength": 4 },
+    "data": { "$ref": "comum.schema.json#/$defs/data" },
+    "editadoEm": { "type": "string", "description": "ISO 8601; vence na mesclagem." },
+    "tecnicaIds": { "type": "array", "items": { "$ref": "comum.schema.json#/$defs/id_tecnica" } },
+    "tipos": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["aula", "rola", "drill"] } },
+    "kimono": { "enum": ["gi", "nogi"] },
+    "intensidade": { "type": "string" },
+    "duracaoMin": { "type": ["string", "number"], "description": "Hoje gravado como texto ('60'); as regras usam Number(duracaoMin)." },
+    "dor": { "enum": ["sim", "nao"] },
+    "dorLocal": { "type": "string" },
+    "funcionou": { "type": "string" },
+    "funcionouRola": { "type": "string" },
+    "naoFuncionou": { "type": "string" },
+    "naoFuncionouIds": { "type": "array", "items": { "$ref": "comum.schema.json#/$defs/id_tecnica" } },
+    "duvidas": { "type": "string" },
+    "plano": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "object", "required": ["tecnicaId"], "properties": {
+          "tecnicaId": { "$ref": "comum.schema.json#/$defs/id_tecnica" }, "tentou": { "type": "string" }, "funcionou": { "type": "string" } } }
+      ]
+    }
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "pedido_origem": "2026-12-16-videos-substitutos",
+  "data": "2026-12-16",
+  "autor": "curador-posicoes",
+  "verificacao": "Todos os ids em 'entra' saíram de resultados de busca (WebSearch restrito a youtube.com) e foram checados no endpoint https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=<id>&format=json em 2026-12-16. Neste ambiente não havia shell (curl), então a checagem foi feita via WebFetch: todos devolveram o JSON do oEmbed (title/author_name), o que só acontece com 200; vídeo removido ou com embed bloqueado devolve 401/403/404 sem JSON. Recomenda-se repetir o curl antes de aplicar. Nenhum vídeo foi assistido: a escolha se baseia no título do oEmbed e na descrição da busca.",
+  "substituicoes": [
+    {
+      "tecnica_id": "S23",
+      "nome": "Defesa da americana",
+      "sai": ["NOAfLBV-oDM"],
+      "entra": {
+        "youtube_id": "zWSncdvIBoc",
+        "idioma": "en",
+        "titulo_oembed": "DEFENDING the AMERICANA - Lachlan Giles",
+        "canal": "BJJ Fanatics",
+        "url_fonte": "https://www.youtube.com/watch?v=zWSncdvIBoc"
+      },
+      "motivo_se_null": null,
+      "observacao": "Lachlan Giles é faixa preta. Não achei aula em português que tratasse só da defesa da americana com título claro (o 'Defesa de finalizações básicas... (Parte 2)', mm8jas7W1i4, do Manual do Jiu-Jitsu, passou no oEmbed mas o título não cita a americana). Não confirmei se a defesa mostrada parte do 100 kg ou da montada."
+    },
+    {
+      "tecnica_id": "P15",
+      "nome": "Passagem X (passo ao lado)",
+      "sai": ["uD_Eo2ysZB4"],
+      "entra": {
+        "youtube_id": "TwTkFeOi7DE",
+        "idioma": "en",
+        "titulo_oembed": "How to do the X-Pass/Brazilian Jiu-Jitsu Fundamental Technique",
+        "canal": "BALANCE JIU JITSU",
+        "url_fonte": "https://www.youtube.com/watch?v=TwTkFeOi7DE"
+      },
+      "motivo_se_null": null,
+      "observacao": "Não achei aula de passagem X em português (os resultados em pt eram de passagem DA guarda X, outra técnica). Não confirmei a faixa do instrutor. Alternativa que também passou no oEmbed: AEHkbGIjcw8 ('How to X Pass in BJJ (Easy Guard Pass for White Belts)', canal Porrada in Arms)."
+    },
+    {
+      "tecnica_id": "L01",
+      "nome": "Americana do 100 kg",
+      "sai": ["NOAfLBV-oDM"],
+      "entra": {
+        "youtube_id": "wcBX6f8IDms",
+        "idioma": "pt",
+        "titulo_oembed": "Golpe de Jiu-Jitsu ArmLock Americano dos 100Kg - Vagner Curió",
+        "canal": "VideosSaudeJa",
+        "url_fonte": "https://www.youtube.com/watch?v=wcBX6f8IDms"
+      },
+      "motivo_se_null": null,
+      "observacao": "Título bate exatamente com a técnica. Não confirmei a faixa de Vagner Curió nem a qualidade do canal (nome genérico). Alternativa em pt que passou no oEmbed: -EDylgsfJCs ('FINALIZAÇÕES PARTINDO DO 100 KG I Americana De Braço, Kimura E Violino', canal BASICAMENTE JIU JITSU), mas mistura três finalizações."
+    },
+    {
+      "tecnica_id": "C10",
+      "nome": "Estrangulamento de gola com mão na nuca",
+      "sai": ["fhUB9Bg0oNY"],
+      "entra": null,
+      "motivo_se_null": "Não achei vídeo cujo título ou descrição confirme a variação com a segunda mão atrás da nuca empurrando a cabeça. Os resultados (pt e en) mostram a gola cruzada das costas clássica (segunda mão na lapela oposta) ou o arco e flecha, que são outras técnicas (C07 e afins). Uma fonte escrita da busca cita que a mão livre pode 'segurar a parte de trás da cabeça' no acabamento, mas sem vídeo associado. Sugestão: o dono do app indicar um vídeo que conheça, ou avaliar se C10 deve virar detalhe de acabamento de C07."
+    },
+    {
+      "tecnica_id": "RA04",
+      "nome": "Raspagem da guarda laço",
+      "sai": ["8rqbEgLNTGY", "guJNcwj3GSg"],
+      "entra": {
+        "youtube_id": "s3B18G6QiLA",
+        "idioma": "pt",
+        "titulo_oembed": "5 RASPADAS NA GUARDA LAÇO",
+        "canal": "CIENTISTAS DO JIU JITSU",
+        "url_fonte": "https://www.youtube.com/watch?v=s3B18G6QiLA"
+      },
+      "motivo_se_null": null,
+      "observacao": "São 5 raspagens; não confirmei qual delas corresponde exatamente aos passos de RA04 (laço + calça do outro lado + pé no quadril) nem a faixa do professor. Alternativa em pt: 0ljXBDN59iM ('Domine a Raspagem com Gancho Interno da Guarda Laço – Erick Raposo Ensina (Parte 3)', canal Felipe Costa), mas é raspagem de gancho interno, variação diferente."
+    },
+    {
+      "tecnica_id": "F01",
+      "nome": "Rolamento de costas",
+      "sai": ["c7KI_us-J1o"],
+      "entra": {
+        "youtube_id": "ofRn_1RHCcg",
+        "idioma": "pt",
+        "titulo_oembed": "Rolamento de Costas - Protocolo de Iniciantes | EJB Escola de Jiu-Jitsu Brasileiro",
+        "canal": "EJB Escola de Jiu-Jitsu Brasileiro",
+        "url_fonte": "https://www.youtube.com/watch?v=ofRn_1RHCcg"
+      },
+      "motivo_se_null": null
+    },
+    {
+      "tecnica_id": "S17",
+      "nome": "Defesa do triângulo",
+      "sai": ["TyhSK6X75Zc"],
+      "entra": {
+        "youtube_id": "8_PosuUCnqs",
+        "idioma": "pt",
+        "titulo_oembed": "🆕 Defesa do Triângulo com Thiago Silva 🏼 👉 Jiu Jitsu - BJJCLUB",
+        "canal": "BJJCLUB",
+        "url_fonte": "https://www.youtube.com/watch?v=8_PosuUCnqs"
+      },
+      "motivo_se_null": null,
+      "observacao": "A descrição na busca apresenta Thiago Silva como faixa preta e cita defesa seguida de finalização."
+    },
+    {
+      "tecnica_id": "G01",
+      "nome": "Estrangulamento de gola cruzada",
+      "sai": ["iijeaSXKuxY"],
+      "entra": {
+        "youtube_id": "ylSN3Ww8MTQ",
+        "idioma": "pt",
+        "titulo_oembed": "Jiu-Jitsu - Estrangulamento da Guarda Fechada - Frederico de Almeida - BJJCLUB",
+        "canal": "BJJCLUB",
+        "url_fonte": "https://www.youtube.com/watch?v=ylSN3Ww8MTQ"
+      },
+      "motivo_se_null": null,
+      "observacao": "O título diz 'estrangulamento da guarda fechada', não cita 'gola cruzada'; conferir ao assistir."
+    },
+    {
+      "tecnica_id": "G05",
+      "nome": "Triângulo",
+      "sai": ["KISGv_r_OzI"],
+      "entra": {
+        "youtube_id": "J6MhROF2lIo",
+        "idioma": "pt",
+        "titulo_oembed": "Triângulo da Guarda Fechada Com Nicholas Meregali",
+        "canal": "BJJ Fanatics Brasil",
+        "url_fonte": "https://www.youtube.com/watch?v=J6MhROF2lIo"
+      },
+      "motivo_se_null": null,
+      "observacao": "Nicholas Meregali é faixa preta e campeão mundial."
+    },
+    {
+      "tecnica_id": "P03",
+      "nome": "Passagem toreando",
+      "sai": ["uD_Eo2ysZB4"],
+      "entra": {
+        "youtube_id": "8xOdhueARPE",
+        "idioma": "pt",
+        "titulo_oembed": "Roberto Cyborg e a sua \"PASSAGEM TOREANDO\"",
+        "canal": "Raphael Abi-Rihan",
+        "url_fonte": "https://www.youtube.com/watch?v=8xOdhueARPE"
+      },
+      "motivo_se_null": null,
+      "observacao": "Roberto 'Cyborg' Abreu é faixa preta; a descrição na busca cita aula de 2019 no A-R Dojo."
+    },
+    {
+      "tecnica_id": "L02",
+      "nome": "Kimura do 100 kg",
+      "sai": ["NOAfLBV-oDM"],
+      "entra": {
+        "youtube_id": "4G5OqWUkdbk",
+        "idioma": "pt",
+        "titulo_oembed": "Como aplicar a Kimura no 100Kgs de forma simples e eficiente",
+        "canal": "Manual do Jiu-Jitsu",
+        "url_fonte": "https://www.youtube.com/watch?v=4G5OqWUkdbk"
+      },
+      "motivo_se_null": null
+    },
+    {
+      "tecnica_id": "L05",
+      "nome": "Estrangulamento baseball",
+      "sai": ["iW0GQEd95ck"],
+      "entra": {
+        "youtube_id": "4ortckHEyKU",
+        "idioma": "en",
+        "titulo_oembed": "Brazilian Jiu Jitsu - Baseball Choke From Side Control",
+        "canal": "MMA ACADEMY. HOME OF THE TEAM PEREIRA EQUIPE JUCAO",
+        "url_fonte": "https://www.youtube.com/watch?v=4ortckHEyKU"
+      },
+      "motivo_se_null": null,
+      "observacao": "Escolhido por partir do 100 kg, igual a L05. Não achei versão em pt partindo do 100 kg. Alternativas que passaram no oEmbed: YUcw3VoIV94 (Bernardo Faria, faixa preta, mas parte do joelho na barriga) e KffFmJvUFEY (pt, Felipe Siqueira Jiu Jitsu, 'Armadilha para Baseball Choke', posição de partida não confirmada)."
+    },
+    {
+      "tecnica_id": "C07",
+      "nome": "Lapela cruzada das costas",
+      "sai": ["fhUB9Bg0oNY"],
+      "entra": {
+        "youtube_id": "okqrGs8VMpg",
+        "idioma": "en",
+        "titulo_oembed": "Collar choke from the back - Andre Galvao",
+        "canal": "Atos Jiu-Jitsu HQ | World's Best BJJ Academy - Home Page",
+        "url_fonte": "https://www.youtube.com/watch?v=okqrGs8VMpg"
+      },
+      "motivo_se_null": null,
+      "observacao": "André Galvão é faixa preta. Os vídeos em pt sobre gola das costas que apareceram eram o próprio fhUB9Bg0oNY (quebrado), o XThBm4jaJFE (já em uso) ou compilações."
+    },
+    {
+      "tecnica_id": "GM01",
+      "nome": "Guarda De La Riva",
+      "sai": ["81ZDjw0gZME"],
+      "entra": {
+        "youtube_id": "-3PhM1RELp0",
+        "idioma": "pt",
+        "titulo_oembed": "Jiu-Jitsu - Gancho De La Riva - Fundamentos, Controle, Raspagens e mais.",
+        "canal": "Flavius Virginio",
+        "url_fonte": "https://www.youtube.com/watch?v=-3PhM1RELp0"
+      },
+      "motivo_se_null": null,
+      "observacao": "Segundo a descrição na busca, a aula é dada pelo próprio Ricardo De La Riva; não confirmei assistindo. Canal não é oficial dele."
+    },
+    {
+      "tecnica_id": "PA12",
+      "nome": "Passagem leg weave",
+      "sai": ["3g1mRVQfRCk"],
+      "entra": {
+        "youtube_id": "rBBJV97hXwQ",
+        "idioma": "en",
+        "titulo_oembed": "Open Guard Leg Weave Pass",
+        "canal": "Combatbasene",
+        "url_fonte": "https://www.youtube.com/watch?v=rBBJV97hXwQ"
+      },
+      "motivo_se_null": null,
+      "observacao": "A descrição cita o leg weave (leg rope pass) e uma variação da guarda aberta; PA12 parte do headquarters/escudo de joelho. Faixa do instrutor não confirmada. Alternativa: Y_XKDlvlMJA (Travis Stevens, faixa preta, BJJ Fanatics), mas termina passando pelas costas, finalização diferente do 100 kg de PA12."
+    },
+    {
+      "tecnica_id": "CA05",
+      "nome": "Kimura do crucifixo",
+      "sai": ["Ok6NvL79NNk"],
+      "entra": {
+        "youtube_id": "Nqu0ONVNy6w",
+        "idioma": "en",
+        "titulo_oembed": "Kimura From Crucifix When Opponent Tries To Free The Head by Felipe Pena",
+        "canal": "BJJ Fanatics",
+        "url_fonte": "https://www.youtube.com/watch?v=Nqu0ONVNy6w"
+      },
+      "motivo_se_null": null,
+      "observacao": "Felipe Pena é faixa preta. É a kimura do crucifixo a partir de uma reação específica (adversário tenta soltar a cabeça); não achei versão em pt."
+    }
+  ]
+}

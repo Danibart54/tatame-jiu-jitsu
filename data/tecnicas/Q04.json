@@ -1,0 +1,49 @@
+{
+  "id": "Q04",
+  "nome": "Uchi-mata",
+  "bloco": 10,
+  "nivel": 3,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Em pé",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "derrubar",
+  "objetivo": "Varrer por dentro das pernas do adversário",
+  "prerequisito": "Desequilíbrio para a frente",
+  "passos": [
+    "Desequilibrar",
+    "Entrada como o O-goshi",
+    "Perna varre por dentro",
+    "Tronco inclinando para a frente"
+  ],
+  "pontos_atencao": [
+    "Perna por dentro",
+    "Tronco para a frente",
+    "Desequilíbrio"
+  ],
+  "erro_comum": "Varrer por fora",
+  "principios": [
+    {
+      "id": "kuzushi",
+      "principal": true
+    },
+    {
+      "id": "timing",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Recua",
+  "continuacao": "Q03",
+  "conexoes": [
+    "Q03",
+    "Q20"
+  ],
+  "videos": [
+    {
+      "youtube_id": "Ov_PbK2Izqg",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+}

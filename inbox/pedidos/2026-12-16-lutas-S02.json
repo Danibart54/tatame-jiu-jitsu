@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-16-lutas-S02",
+  "para": "analista-lutas",
+  "de": "conselho item 14",
+  "criado_em": "2026-12-16",
+  "tipo": "luta para técnica do exame sem luta",
+  "tecnica": {
+    "id": "S02",
+    "nome": "Saída de cotovelo",
+    "bloco": 3,
+    "obrigatoria": true,
+    "posicao_partida": "Montada – por baixo",
+    "posicao_chegada": "Guarda aberta – por baixo"
+  },
+  "o_que_procurar": "Atleta por baixo da montada que fica de lado com os cotovelos fechados, encosta o cotovelo no joelho de quem monta, faz fuga de quadril, tira a perna e repõe a guarda (ou meia guarda).",
+  "lado_a_analisar": "quem está por baixo da montada (quem sai)",
+  "modalidade": "nogi",
+  "modalidade_alternativa": "gi",
+  "onde_procurar": "Lutas sem kimono (ADCC, eventos de submission) ou com kimono em que a saída da montada para a guarda esteja descrita em fonte aberta.",
+  "prioridade": 3,
+  "prioridade_nivel": "alta (obrigatória do exame)",
+  "criterio_de_aceite": [
+    "Luta com fatos confirmados (evento, ano, atletas, resultado) e URL",
+    "Momento com tecnica_id S02 e descrição do lado de quem sai",
+    "Vídeo oficial ou de canal legítimo, só embed"
+  ],
+  "fonte_da_fila": "public/data/tecnicas.json (versao 331df1b836) cruzado com os tecnica_id dos momentos de inbox/lutas/ em 2026-12-16",
+  "status": "aberto"
+}

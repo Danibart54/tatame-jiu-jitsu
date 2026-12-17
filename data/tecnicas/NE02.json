@@ -1,0 +1,55 @@
+{
+  "id": "NE02",
+  "nome": "Underhook e overhook (luta de braços)",
+  "bloco": 17,
+  "nivel": 1,
+  "modalidade": "nogi",
+  "obrigatoria": false,
+  "posicao_partida": "Em pé",
+  "posicao_chegada": "Em pé",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Ganhar o braço por baixo (underhook) para controlar a postura e o quadril do adversário",
+  "prerequisito": "Postura baixa e cabeça encostada na dele",
+  "passos": [
+    "Encostar a testa na têmpora dele",
+    "Passar o braço por dentro e por baixo da axila dele",
+    "Levantar o cotovelo para tirar a base",
+    "Se ele ganhar o seu braço, girar o seu braço por dentro de novo (pummel)"
+  ],
+  "pontos_atencao": [
+    "Cabeça do lado do underhook",
+    "Cotovelo alto, mão nas costas dele",
+    "Pummel rápido, sem parar"
+  ],
+  "erro_comum": "Ficar com a cabeça longe e deixar ele ganhar os dois braços por baixo",
+  "principios": [
+    {
+      "id": "base",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Passa o braço por dentro para recuperar o underhook",
+  "continuacao": "NE10",
+  "conexoes": [
+    "F07",
+    "Q01",
+    "NE01"
+  ],
+  "videos": [
+    {
+      "youtube_id": "H0XpUFwtlaI",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "a_w8F7XGVbw",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/nogi.mjs"
+}

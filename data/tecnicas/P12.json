@@ -1,0 +1,50 @@
+{
+  "id": "P12",
+  "nome": "Passagem sobre a borboleta",
+  "bloco": 6,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda aberta – por cima",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "passar",
+  "objetivo": "Neutralizar os ganchos de borboleta e passar",
+  "prerequisito": "Base baixa e quadril pesado",
+  "passos": [
+    "Baixar o quadril",
+    "Afastar um gancho com a mão",
+    "Passar para o lado do gancho neutralizado",
+    "Estabilizar"
+  ],
+  "pontos_atencao": [
+    "Quadril baixo tira a força do gancho",
+    "Afastar o gancho antes de mover",
+    "Ir para o lado"
+  ],
+  "erro_comum": "Ficar alto e ser levantado",
+  "principios": [
+    {
+      "id": "base",
+      "principal": true
+    },
+    {
+      "id": "angulo",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Levanta o gancho",
+  "continuacao": "P04",
+  "conexoes": [
+    "R09",
+    "P04"
+  ],
+  "videos": [
+    {
+      "youtube_id": "J_68TRvXO7Y",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+}

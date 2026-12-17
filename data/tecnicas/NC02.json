@@ -1,0 +1,55 @@
+{
+  "id": "NC02",
+  "nome": "Passagem cortando o joelho sem kimono",
+  "bloco": 18,
+  "nivel": 2,
+  "modalidade": "nogi",
+  "obrigatoria": false,
+  "posicao_partida": "Meia guarda – por cima",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "passar",
+  "objetivo": "Cortar o joelho por cima da coxa do adversário com controle de cabeça e underhook",
+  "prerequisito": "Underhook do lado oposto e cabeça controlada (crossface)",
+  "passos": [
+    "Fazer o underhook do lado de longe",
+    "Controlar a cabeça com o crossface",
+    "Deslizar o joelho por cima da coxa dele",
+    "Soltar a perna de trás e fechar o 100 kg"
+  ],
+  "pontos_atencao": [
+    "Cabeça dele virada para longe",
+    "Quadril baixo durante o corte",
+    "Underhook impede ele de virar de lado"
+  ],
+  "erro_comum": "Cortar o joelho alto, sem controle da parte de cima",
+  "principios": [
+    {
+      "id": "angulo",
+      "principal": true
+    },
+    {
+      "id": "base",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Faz o underhook e vira de lado",
+  "continuacao": "L18",
+  "conexoes": [
+    "P04",
+    "P10",
+    "PA10"
+  ],
+  "videos": [
+    {
+      "youtube_id": "Bfou2H_G4ow",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "aYLxwUZ7mis",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/nogi.mjs"
+}

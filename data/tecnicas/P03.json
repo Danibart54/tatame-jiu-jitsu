@@ -1,0 +1,55 @@
+{
+  "id": "P03",
+  "nome": "Passagem toreando",
+  "bloco": 6,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda aberta – por cima",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "passar",
+  "objetivo": "Passar a guarda aberta contornando as pernas",
+  "prerequisito": "Controlar as calças na altura do joelho",
+  "passos": [
+    "Pegar as calças",
+    "Empurrar as pernas para o lado",
+    "Dar a volta rápido",
+    "Terminar no 100 kg"
+  ],
+  "pontos_atencao": [
+    "Pegada nas calças",
+    "Volta rápida",
+    "Estabilizar"
+  ],
+  "erro_comum": "Ficar parado na frente",
+  "principios": [
+    {
+      "id": "angulo",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Recompõe a guarda",
+  "continuacao": "P04",
+  "conexoes": [
+    "P04",
+    "P13",
+    "P15"
+  ],
+  "videos": [
+    {
+      "youtube_id": "Br_rPX6amrA",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "uD_Eo2ysZB4",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+}

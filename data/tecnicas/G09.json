@@ -1,0 +1,49 @@
+{
+  "id": "G09",
+  "nome": "Mão de vaca / americana da guarda",
+  "bloco": 5,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda fechada – por baixo",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Torcer o punho preso no peito",
+  "prerequisito": "Prender o punho no peito",
+  "passos": [
+    "Prender o punho dele no peito com as duas mãos",
+    "Fugir o quadril para criar ângulo",
+    "Torcer o punho girando o quadril",
+    "Finalizar devagar"
+  ],
+  "pontos_atencao": [
+    "Punho preso contra o peito",
+    "Torcer com o quadril, não só com os braços",
+    "Ângulo antes de torcer"
+  ],
+  "erro_comum": "Torcer só com os braços",
+  "principios": [
+    {
+      "id": "alavanca",
+      "principal": true
+    },
+    {
+      "id": "angulo",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Puxa o braço",
+  "continuacao": "G04",
+  "conexoes": [
+    "G04",
+    "G03"
+  ],
+  "videos": [
+    {
+      "youtube_id": "OUAsRYtU05c",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+}

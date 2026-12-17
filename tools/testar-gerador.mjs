@@ -1,0 +1,205 @@
+// Testa as travas do gerador (tools/gerar-dados.mjs) sem tocar em data/ nem em public/data:
+// cada caso copia o gerador e data/ para uma pasta temporária, muda uma coisa e roda --verificar.
+// Uso: node tools/testar-gerador.mjs
+import { cpSync, mkdtempSync, readFileSync, writeFileSync, rmSync, mkdirSync, existsSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import assert from 'node:assert/strict';
+
+const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
+const ok = (msg) => console.log('  ✓ ' + msg);
+
+/** Copia gerador + data/ para uma pasta nova, aplica `mudar(dir)` e roda o gerador. */
+function rodar(mudar = () => {}, args = ['--verificar']) {
+  const dir = mkdtempSync(join(tmpdir(), 'gerador-'));
+  try {
+    mkdirSync(join(dir, 'tools'));
+    cpSync(join(raiz, 'tools', 'gerar-dados.mjs'), join(dir, 'tools', 'gerar-dados.mjs'));
+    cpSync(join(raiz, 'data'), join(dir, 'data'), { recursive: true });
+    mudar(dir);
+    const r = spawnSync(process.execPath, [join(dir, 'tools', 'gerar-dados.mjs'), ...args], { encoding: 'utf8' });
+    const pub = (arq) => (existsSync(join(dir, 'public', 'data', arq)) ? JSON.parse(readFileSync(join(dir, 'public', 'data', arq), 'utf8')) : null);
+    return { codigo: r.status, saida: r.stdout + r.stderr, publicado: pub('tecnicas.json'), lutas: pub('lutas.json'), novidades: pub('novidades.json') };
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+const lerJ = (dir, p) => JSON.parse(readFileSync(join(dir, 'data', p), 'utf8'));
+const gravarJ = (dir, p, o) => writeFileSync(join(dir, 'data', p), JSON.stringify(o, null, 2));
+const editar = (p, f) => (dir) => { const o = lerJ(dir, p); f(o, dir); gravarJ(dir, p, o); };
+const falhaCom = (r, trecho) => {
+  assert.equal(r.codigo, 1, `devia falhar (${trecho}):\n${r.saida}`);
+  assert.ok(r.saida.includes(trecho), `mensagem esperada: "${trecho}"\n${r.saida}`);
+};
+
+console.log('Gerador: uma só fonte (ADR 005)');
+{
+  const codigo = readFileSync(join(raiz, 'tools', 'gerar-dados.mjs'), 'utf8');
+  assert.ok(!/from\s+['"][^'"]*fonte/.test(codigo) && !/import\([^)]*fonte/.test(codigo), 'o gerador voltou a importar tools/fonte');
+  ok('o gerador não importa nada de tools/fonte nem de tools/fonte-congelada');
+  const r = rodar();
+  assert.equal(r.codigo, 0, r.saida);
+  const versaoPublicada = JSON.parse(readFileSync(join(raiz, 'public', 'data', 'tecnicas.json'), 'utf8')).versao;
+  assert.ok(r.saida.includes(`versão ${versaoPublicada}`), `data/ e public/data estão diferentes (rode node tools/gerar-dados.mjs):\n${r.saida.split('\n').at(-2)}`);
+  ok(`data/ gera exatamente a base publicada (versão ${versaoPublicada})`);
+}
+
+console.log('Ids e redirecionamentos (erros)');
+falhaCom(rodar(editar('tecnicas/P01.json', (t, dir) => gravarJ(dir, 'tecnicas/F08.json', { ...t, id: 'F08' }))), 'id reaproveitado');
+ok('técnica nova com id redirecionado (F08) é recusada');
+falhaCom(rodar(editar('tecnicas/P01.json', (t, dir) => gravarJ(dir, 'tecnicas/P99.json', t))), 'o nome do arquivo tem de ser o id');
+ok('arquivo com nome diferente do id é recusado');
+falhaCom(rodar(editar('ids_redirecionados.json', (r) => r.push({ id_antigo: 'P02', id_atual: 'F08', motivo: 'teste', data: '2026-12-16' }))), 'redirecionamento em cadeia');
+ok('redirecionamento em cadeia (P02 → F08 → P01) é recusado');
+falhaCom(rodar(editar('ids_redirecionados.json', (r) => r.push({ id_antigo: 'ZZ01', id_atual: 'ZZ99', motivo: 'teste', data: '2026-12-16' }))), 'redirecionamento quebrado');
+ok('redirecionamento para id inexistente é recusado');
+falhaCom(rodar(editar('tecnicas/P02.json', (t) => { t.continuacao = 'P02'; })), 'continuação para a própria técnica');
+ok('continuação para a própria técnica é recusada');
+falhaCom(rodar(editar('tecnicas/P02.json', (t) => { t.continuacao = 'F08'; })), 'continuação para o id redirecionado F08');
+ok('continuação para id redirecionado é recusada');
+falhaCom(rodar(editar('ajustes.json', (a) => { a.F08 = { nome: 'x' }; })), 'data/ajustes.json: F08 é id redirecionado');
+ok('ajuste em id redirecionado é recusado');
+
+console.log('Fonte dos vídeos (erros)');
+falhaCom(rodar(editar('ajustes.json', (a) => { delete a.S23.videos_adicionar[0].fonte; })), 'vídeo novo zWSncdvIBoc sem "fonte"');
+ok('vídeo novo em ajustes.json sem fonte é recusado');
+falhaCom(rodar(editar('tecnicas/GM13.json', (t) => { delete t.videos[0].fonte; })), 'vídeo novo QJgkJa58gVs sem "fonte"');
+ok('vídeo de técnica nova sem fonte é recusado');
+falhaCom(rodar(editar('tecnicas/GM13.json', (t) => { t.videos[0] = { youtube_id: t.videos[0].youtube_id, idioma: 'pt', legado: true }; })), 'marcado "legado"');
+ok('técnica nova não pode marcar vídeo como legado');
+{
+  const r = rodar(editar('tecnicas/F01.json', (t) => { t.videos = t.videos.map(({ legado, ...v }) => v); }));
+  falhaCom(r, 'data/tecnicas/F01.json: vídeo novo');
+  ok('vídeo sem "legado" numa técnica antiga também precisa de fonte');
+}
+
+console.log('Ligações com tipo (data/ligacoes.json)');
+{
+  const sem = rodar((dir) => rmSync(join(dir, 'data', 'ligacoes.json'), { force: true }), []);
+  assert.ok(sem.publicado.tecnicas.every((t) => !('ligacoes' in t)), 'sem data/ligacoes.json não deveria publicar "ligacoes"');
+  ok('sem data/ligacoes.json, nada muda (campo "ligacoes" não aparece)');
+  const com = rodar((dir) => gravarJ(dir, 'ligacoes.json', {
+    G05: [{ id: 'R14', tipo: 'continuacao' }, { id: 'G06', tipo: 'variacao', revisao_professor: true }],
+    G02: [{ id: 'S19', tipo: 'defesa' }, { id: 'G05', tipo: 'vizinho' }],
+  }), []);
+  assert.equal(com.codigo, 0, com.saida);
+  const lig = (id) => com.publicado.tecnicas.find((t) => t.id === id).ligacoes;
+  assert.deepEqual(lig('G05'), [{ id: 'R14', tipo: 'continuacao' }, { id: 'G06', tipo: 'variacao' }, { id: 'G02', tipo: 'vizinho' }]);
+  assert.deepEqual(lig('R14'), [{ id: 'G05', tipo: 'vem_antes' }]);
+  assert.deepEqual(lig('G06'), [{ id: 'G05', tipo: 'familia' }]);
+  assert.deepEqual(lig('S19'), [{ id: 'G02', tipo: 'ataque' }]);
+  assert.deepEqual(lig('F01'), []);
+  assert.ok(!JSON.stringify(com.publicado).includes('revisao_professor'), 'revisao_professor não pode ser publicado');
+  assert.deepEqual(com.publicado.tecnicas.map((t) => t.conexoes), sem.publicado.tecnicas.map((t) => t.conexoes));
+  ok('ligações direcionais publicadas com o inverso (vem_antes, ataque, familia; vizinho simétrico), sem revisao_professor e com "conexoes" igual');
+  const dupla = rodar((dir) => gravarJ(dir, 'ligacoes.json', { S01: [{ id: 'S02', tipo: 'continuacao' }], S02: [{ id: 'S01', tipo: 'continuacao' }] }));
+  assert.equal(dupla.codigo, 0, dupla.saida);
+  assert.match(dupla.saida, /ligação S01–S02 declarada dos dois lados/);
+  ok('par declarado dos dois lados sai como aviso de organização');
+  falhaCom(rodar((dir) => gravarJ(dir, 'ligacoes.json', { G05: [{ id: 'R14', tipo: 'familia' }] })), 'tipo inválido "familia"');
+  falhaCom(rodar((dir) => gravarJ(dir, 'ligacoes.json', { G05: [{ id: 'ZZ01', tipo: 'defesa' }] })), 'G05 → ZZ01: id inexistente');
+  falhaCom(rodar((dir) => gravarJ(dir, 'ligacoes.json', { ZZ01: [{ id: 'G05', tipo: 'defesa' }] })), 'técnica inexistente ZZ01');
+  falhaCom(rodar((dir) => gravarJ(dir, 'ligacoes.json', { G05: [{ id: 'G05', tipo: 'defesa' }] })), 'G05 ligado a si mesmo');
+  falhaCom(rodar((dir) => gravarJ(dir, 'ligacoes.json', { G05: [{ id: 'F08', tipo: 'defesa' }] })), 'redirecionado para P01');
+  ok('tipo inválido, id inexistente, id redirecionado e ligação para si mesma são recusados');
+}
+
+const LUTA_ROGER = 'lutas/2009-mundial-ibjjf-roger-gracie-x-romulo-barral.json';
+const LUTA_GORDON = 'lutas/2024-adcc-gordon-ryan-x-yuri-simoes.json';
+const lerPublicado = (arq) => JSON.parse(readFileSync(join(raiz, 'public', 'data', arq), 'utf8'));
+
+console.log('Lutas (data/lutas, item 13)');
+{
+  const r = rodar(() => {}, []);
+  assert.equal(r.codigo, 0, r.saida);
+  assert.deepEqual(r.lutas, lerPublicado('lutas.json'), 'data/lutas e public/data/lutas.json diferentes (rode node tools/gerar-dados.mjs)');
+  assert.deepEqual(r.novidades, lerPublicado('novidades.json'), 'novidades.json diferente do que data/ gera (rode node tools/gerar-dados.mjs)');
+  ok('data/ gera exatamente lutas.json e novidades.json publicados');
+  const txt = JSON.stringify(r.lutas);
+  for (const campo of ['"fontes"', '"origem"', '"fonte"', '"aprovado_em"', '"comparacao_trilhas"', '"pendencias"', '"perguntas_sugeridas"']) assert.ok(!txt.includes(campo), `lutas.json não pode publicar ${campo}`);
+  ok('lutas.json sai sem fontes, origem, aprovado_em nem notas de análise');
+  const tec = (id) => r.publicado.tecnicas.find((t) => t.id === id);
+  assert.deepEqual(tec('M05').lutas, [{ luta: '2009-mundial-ibjjf-roger-gracie-x-romulo-barral', momento: 5 }]);
+  assert.ok(!('lutas' in tec('F01')), 'técnica sem luta não ganha o campo "lutas"');
+  const roger = r.lutas.find((l) => l.id === '2009-mundial-ibjjf-roger-gracie-x-romulo-barral');
+  assert.deepEqual(roger.momentos[0].tecnica_id, null);
+  assert.equal(roger.momentos[0].tecnica_proposta, 'Puxar para a guarda fechada');
+  assert.ok(r.publicado.tecnicas.every((t) => !(t.lutas ?? []).some((x) => x.luta === roger.id && x.momento === 1)), 'momento só com tecnica_proposta não entra no índice');
+  const gordon = r.lutas.find((l) => l.id === '2024-adcc-gordon-ryan-x-yuri-simoes');
+  assert.deepEqual(gordon.momentos[2], { ordem: 3, inicio_seg: 370, fim_seg: 753, tempo_a_confirmar: true, tecnica_id: 'PA10', principio: 'base', descricao: gordon.momentos[2].descricao });
+  ok('índice reverso "lutas" só nas técnicas citadas; tecnica_proposta sai só como texto; janela de capítulo continua "a confirmar"');
+  const sem = rodar((dir) => rmSync(join(dir, 'data', 'lutas'), { recursive: true, force: true }), []);
+  assert.equal(sem.codigo, 0, sem.saida);
+  assert.deepEqual(sem.lutas, []);
+  assert.ok(sem.publicado.tecnicas.every((t) => !('lutas' in t)), 'sem data/lutas não deveria publicar "lutas"');
+  const semCampo = (x) => x.publicado.tecnicas.map(({ lutas, ...t }) => t);
+  assert.deepEqual(semCampo(r), semCampo(sem), 'as lutas só podem acrescentar o campo "lutas" nas técnicas');
+  ok('sem data/lutas, nada muda nas técnicas; com lutas, só aparece o campo "lutas"');
+  const red = rodar(editar(LUTA_ROGER, (l) => { l.momentos[4].tecnica_id = 'C10'; }), []);
+  assert.equal(red.codigo, 0, red.saida);
+  assert.match(red.saida, /momento 5: C10 foi redirecionado; publicado como C07/);
+  assert.equal(red.lutas[0].momentos[4].tecnica_id, 'C07');
+  assert.deepEqual(red.publicado.tecnicas.find((t) => t.id === 'C07').lutas, [{ luta: '2009-mundial-ibjjf-roger-gracie-x-romulo-barral', momento: 5 }]);
+  ok('tecnica_id redirecionado vira o id atual, com aviso');
+  falhaCom(rodar(editar(LUTA_ROGER, (l) => { l.momentos[4].tecnica_id = 'ZZ01'; })), 'momento 5: técnica inexistente ZZ01');
+  falhaCom(rodar(editar(LUTA_ROGER, (l) => { l.cadeias[0].ids.push('ZZ02'); })), 'cadeia 1: técnica inexistente ZZ02');
+  falhaCom(rodar(editar(LUTA_ROGER, (l) => { l.video.youtube_id = 'HJ0x1w-XWu'; })), 'youtube_id inválido');
+  falhaCom(rodar(editar(LUTA_GORDON, (l) => { l.momentos[2].fim_seg = 370; })), 'momento 3: inicio_seg tem de ser menor que fim_seg');
+  falhaCom(rodar(editar(LUTA_GORDON, (l) => { l.momentos[2].fim_seg = 5000; })), 'fim_seg depois do fim do vídeo');
+  falhaCom(rodar(editar(LUTA_ROGER, (l) => { delete l.momentos[1].tempo_a_confirmar; })), 'nunca inventar tempo');
+  falhaCom(rodar(editar(LUTA_ROGER, (l) => { delete l.fontes; })), 'luta sem "fontes"');
+  falhaCom(rodar(editar(LUTA_ROGER, (l) => { l.fontes = []; })), 'luta sem "fontes"');
+  falhaCom(rodar(editar(LUTA_ROGER, (l) => { delete l.aprovado_em; })), 'sem "aprovado_em"');
+  falhaCom(rodar(editar(LUTA_ROGER, (l) => { l.momentos[0].principio = 'forca'; })), 'princípio desconhecido forca');
+  falhaCom(rodar(editar(LUTA_ROGER, (l) => { l.momentos[0].tecnica_proposta = null; })), 'sem tecnica_id e sem tecnica_proposta');
+  ok('técnica inexistente, youtube_id inválido, inicio_seg >= fim_seg, tempo inventado, luta sem fontes ou sem aprovado_em são recusados');
+}
+
+console.log('Novidades (item 15)');
+{
+  const r = rodar(() => {}, []);
+  const datas = r.novidades.map((n) => n.data);
+  assert.deepEqual(datas, [...datas].sort().reverse(), 'novidades fora de ordem (mais recente primeiro)');
+  assert.ok(r.novidades.every((n) => ['ajuste', 'variacao', 'nova', 'uniao'].includes(n.tipo) && n.resumo && r.publicado.tecnicas.some((t) => t.id === n.tecnica_id)));
+  assert.ok(r.novidades.some((n) => n.tipo === 'uniao' && n.tecnica_id === 'C07'), 'união C10 → C07 aparece na técnica que fica');
+  assert.ok(!r.novidades.some((n) => n.tecnica_id === 'FA13' && n.tipo === 'ajuste'), 'quiz de técnica nova no mesmo dia não repete');
+  assert.ok(r.novidades.some((n) => n.tecnica_id === 'S01' && n.tipo === 'ajuste'), 'quiz aprovado vira novidade');
+  assert.equal(r.publicado.tecnicas.find((t) => t.id === 'G09').nome, 'Mão de vaca da guarda');
+  assert.ok(r.publicado.tecnicas.every((t) => !('resumo' in t) && !('aprovado_em' in t) && !('tipo_novidade' in t)), 'resumo/aprovado_em/tipo_novidade não entram na ficha');
+  ok('novidades em ordem, com tipo válido, união na técnica que fica, quiz aprovado e sem campos novos na ficha');
+  const padrao = rodar(editar('ajustes.json', (a) => { delete a.G09.resumo; delete a.S23.resumo; }), []);
+  assert.equal(padrao.codigo, 0, padrao.saida);
+  assert.equal(padrao.novidades.find((n) => n.tecnica_id === 'G09').resumo, 'Os passos são da mão de vaca, não da americana.');
+  assert.equal(padrao.novidades.find((n) => n.tecnica_id === 'S23').resumo, 'Vídeo fora do ar ou com embed bloqueado.');
+  ok('sem "resumo", o padrão vem do motivo');
+  // Datas relativas à novidade mais recente (a base cresce; não fixe datas).
+  const diasAntes = (n) => { const d = new Date(r.novidades[0].data + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - n); return d.toISOString().slice(0, 10); };
+  const janela = rodar(editar('ajustes.json', (a) => { a.G09.aprovado_em = diasAntes(59); a.M14.aprovado_em = diasAntes(60); }), []);
+  assert.equal(janela.codigo, 0, janela.saida);
+  assert.ok(janela.novidades.some((n) => n.tecnica_id === 'G09'), 'o 60º dia (contando o da mais recente) ainda entra');
+  assert.ok(!janela.novidades.some((n) => n.tecnica_id === 'M14'), 'mais de 60 dias fica de fora');
+  assert.equal(janela.novidades.at(-1).tecnica_id, 'G09');
+  ok('só os últimos 60 dias (contados da novidade mais recente), a mais antiga no fim');
+  falhaCom(rodar(editar('ajustes.json', (a) => { delete a.G09.aprovado_em; })), 'data/ajustes.json: G09: data de aprovação ausente');
+  falhaCom(rodar(editar('ajustes.json', (a) => { a.G09.tipo_novidade = 'moda'; })), 'tipo_novidade inválido "moda"');
+  falhaCom(rodar(editar('ajustes.json', (a) => { a.G09.resumo = 'x'.repeat(161); })), 'resumo com 161 caracteres');
+  falhaCom(rodar(editar('ids_redirecionados.json', (r) => { r[0].data = '16/12/2026'; })), 'ids_redirecionados.json: F08: data de aprovação ausente ou inválida');
+  ok('ajuste sem aprovado_em, data inválida, tipo inválido e resumo longo são recusados');
+}
+
+console.log('Organização (avisos, não bloqueiam)');
+{
+  const r = rodar();
+  assert.equal(r.codigo, 0);
+  assert.match(r.saida, /Organização – avisos \(\d+\)/);
+  assert.match(r.saida, /possível duplicata: .*mesmo vídeo/);
+  assert.match(r.saida, /texto idêntico em G08\.objetivo, M14\.objetivo/);
+  const t = rodar(editar('trilhas.json', (tr) => { tr['seq-fundamentos'] = ['F01', 'F02', 'F11', 'F10', 'F04', 'F03', 'F06', 'F05', 'S24']; }));
+  assert.equal(t.codigo, 0, t.saida);
+  assert.match(t.saida, /trilha seq-fundamentos: salto de nível F05 \(1\) → S24 \(3\)/);
+  ok('duplicata provável, texto idêntico e salto de nível saem como aviso de organização');
+}
+
+console.log('\nTodos os testes do gerador passaram.');

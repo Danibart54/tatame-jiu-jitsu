@@ -1,0 +1,54 @@
+{
+  "id": "F01",
+  "nome": "Rolamento de costas",
+  "bloco": 1,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Exercício individual",
+  "posicao_chegada": "Em pé",
+  "objetivo_tipo": "proteger",
+  "objetivo": "Cair para trás com segurança e voltar em base",
+  "prerequisito": "Queixo no peito antes de começar a cair",
+  "passos": [
+    "Agachar e sentar perto dos calcanhares",
+    "Rolar sobre um ombro com o queixo no peito",
+    "Passar as pernas por cima do ombro",
+    "Terminar em base com as mãos protegendo o rosto"
+  ],
+  "pontos_atencao": [
+    "Rolar pelo ombro, nunca sobre o pescoço",
+    "Cabeça virada para o lado oposto ao ombro de passagem",
+    "Terminar já em base"
+  ],
+  "erro_comum": "Rolar reto sobre a nuca, forçando o pescoço",
+  "principios": [
+    {
+      "id": "protecao",
+      "principal": true
+    },
+    {
+      "id": "base",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "",
+  "continuacao": "F04",
+  "conexoes": [
+    "F11",
+    "F02"
+  ],
+  "videos": [
+    {
+      "youtube_id": "I30j5WPkC4Q",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "c7KI_us-J1o",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+}

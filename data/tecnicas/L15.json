@@ -1,0 +1,50 @@
+{
+  "id": "L15",
+  "nome": "Armlock do joelho na barriga (braço distante)",
+  "bloco": 7,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Joelho na barriga – por cima",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Finalizar o braço que empurra o joelho",
+  "prerequisito": "Joelho na barriga estável",
+  "passos": [
+    "Ele empurra o joelho",
+    "Prender o braço",
+    "Girar por cima da cabeça",
+    "Finalizar"
+  ],
+  "pontos_atencao": [
+    "Usar o empurrão dele",
+    "Girar sem soltar o braço",
+    "Sentar perto"
+  ],
+  "erro_comum": "Soltar o braço no giro",
+  "principios": [
+    {
+      "id": "timing",
+      "principal": true
+    },
+    {
+      "id": "alavanca",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Puxa o braço",
+  "continuacao": "L16",
+  "conexoes": [
+    "L16",
+    "L17",
+    "S07"
+  ],
+  "videos": [
+    {
+      "youtube_id": "dn1mfIKjQ34",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+}

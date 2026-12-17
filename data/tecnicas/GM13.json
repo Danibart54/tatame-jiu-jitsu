@@ -1,0 +1,78 @@
+{
+  "id": "GM13",
+  "nome": "Puxar a guarda sentando",
+  "bloco": 11,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Em pé",
+  "posicao_chegada": "Guarda aberta – por baixo",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Levar a luta para o chão sentando perto dele, já com as pegadas e os pés na guarda",
+  "prerequisito": "Pegadas firmes antes de sentar (gola e manga; sem kimono, punho e nuca)",
+  "passos": [
+    "Fazer as pegadas com ele em pé (gola e manga)",
+    "Puxar ele para você e sentar perto do pé dele, sem pular",
+    "Ao tocar o chão, pôr um pé no quadril ou no bíceps dele",
+    "Manter as pegadas e fechar a guarda ou montar a guarda aberta"
+  ],
+  "pontos_atencao": [
+    "Pegada antes de sentar",
+    "Sentar perto, com o quadril embaixo dele",
+    "Pés entre você e ele logo ao tocar o chão",
+    "Queixo no peito ao sentar"
+  ],
+  "erro_comum": "Sentar longe e sem pegadas: ele passa antes de a guarda existir",
+  "principios": [
+    {
+      "id": "pegadas",
+      "principal": true
+    },
+    {
+      "id": "protecao",
+      "principal": false
+    },
+    {
+      "id": "base",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Abaixa de joelhos perto do seu quadril",
+  "continuacao": "P24",
+  "conexoes": [
+    "F06",
+    "F07",
+    "F09",
+    "F11",
+    "GM01",
+    "P01",
+    "P02",
+    "P24",
+    "R01",
+    "R19",
+    "R24"
+  ],
+  "videos": [
+    {
+      "youtube_id": "QJgkJa58gVs",
+      "idioma": "pt",
+      "fonte": "https://www.youtube.com/watch?v=QJgkJa58gVs"
+    },
+    {
+      "youtube_id": "5Kl4rBjOCwk",
+      "idioma": "pt",
+      "fonte": "https://www.youtube.com/watch?v=5Kl4rBjOCwk"
+    }
+  ],
+  "seguranca": "Sente com controle e queixo no peito, sem cair batendo as costas. Não pule na guarda: na IBJJF, a partir de 01/01/2027, pular na guarda fechada é falta grave para faixa branca e categorias até 15 anos.",
+  "fontes": [
+    "https://ibjjf.com/rule-changes-2027",
+    "https://gymdesk.com/blog/ibjjf-rule-changes-2027"
+  ],
+  "aprovado_em": "2026-12-16",
+  "origem": [
+    "inbox/posicoes/2026-12-16-puxar-guarda-sentando.json",
+    "inbox/lutas/2009-mundial-ibjjf-roger-gracie-x-romulo-barral.json (momento 1, unido pelo organizador em inbox/organizacao/2026-12-16.md, item 2.1)",
+    "inbox/quiz/GM13.json"
+  ]
+}

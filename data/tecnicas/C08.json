@@ -1,0 +1,54 @@
+{
+  "id": "C08",
+  "nome": "Arco e flecha",
+  "bloco": 9,
+  "nivel": 2,
+  "modalidade": "gi",
+  "obrigatoria": false,
+  "posicao_partida": "Costas – atacando",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Estrangular puxando gola e calça como um arco",
+  "prerequisito": "Gola funda com uma mão",
+  "passos": [
+    "Gola funda com uma mão",
+    "Outra mão na calça ou joelho",
+    "Sair de lado e passar a perna por cima",
+    "Esticar o corpo como um arco"
+  ],
+  "pontos_atencao": [
+    "Gola funda",
+    "Sair de lado",
+    "Esticar o corpo"
+  ],
+  "erro_comum": "Ficar atrás sem sair de lado",
+  "principios": [
+    {
+      "id": "alavanca",
+      "principal": true
+    },
+    {
+      "id": "angulo",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Protege a gola",
+  "continuacao": "C09",
+  "conexoes": [
+    "C07",
+    "C09"
+  ],
+  "videos": [
+    {
+      "youtube_id": "ZXbBlOR4Uv0",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "SYnJx5_E8II",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+}

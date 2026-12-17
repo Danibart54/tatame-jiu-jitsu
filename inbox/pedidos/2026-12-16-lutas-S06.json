@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-16-lutas-S06",
+  "para": "analista-lutas",
+  "de": "conselho item 14",
+  "criado_em": "2026-12-16",
+  "tipo": "luta para técnica do exame sem luta",
+  "tecnica": {
+    "id": "S06",
+    "nome": "Saída do norte-sul",
+    "bloco": 3,
+    "obrigatoria": false,
+    "posicao_partida": "Norte-sul – por baixo",
+    "posicao_chegada": "Guarda aberta – por baixo"
+  },
+  "o_que_procurar": "Atleta por baixo do norte-sul que mantém os cotovelos colados (sem deixar o braço esticar para kimura ou estrangulamento), empurra o quadril de quem está por cima e gira o corpo até ficar de frente e repor a guarda.",
+  "lado_a_analisar": "quem está por baixo do norte-sul (quem sai); anotar o ataque que ele evitou",
+  "modalidade": "gi",
+  "modalidade_alternativa": "nogi",
+  "onde_procurar": "Lutas em que o atacante usa o norte-sul para kimura ou estrangulamento e o adversário escapa; relato lance a lance que cite a fuga.",
+  "observacao": "Saída menos documentada que as outras. Se não houver luta com o lance confirmado, registrar 'sem luta encontrada' e passar ao próximo da fila.",
+  "prioridade": 9,
+  "prioridade_nivel": "média (saída do bloco 3)",
+  "criterio_de_aceite": [
+    "Luta com fatos confirmados (evento, ano, atletas, resultado) e URL",
+    "Momento com tecnica_id S06 e descrição do lado de quem sai",
+    "Vídeo oficial ou de canal legítimo, só embed"
+  ],
+  "fonte_da_fila": "public/data/tecnicas.json (versao 331df1b836) cruzado com os tecnica_id dos momentos de inbox/lutas/ em 2026-12-16",
+  "status": "aberto"
+}

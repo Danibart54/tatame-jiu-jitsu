@@ -1,0 +1,50 @@
+# Tatame – app de evolução no jiu-jitsu
+
+PWA em português do Brasil, JavaScript puro (módulos ES, sem build), publicado no Firebase Hosting
+(`https://jiu-jitsu-machine.web.app`, só a pasta `public/` vai para o ar). Os agentes estão em
+`.claude/agents/` e as regras comuns deles no `README.md`.
+
+## Onde as coisas estão de verdade (vale sobre os caminhos do README)
+
+| O README fala em | Neste projeto é |
+| --- | --- |
+| `data/tecnicas/<bloco>.json` (base aprovada) | `data/tecnicas/<id>.json` (um arquivo por técnica) é a **única fonte** (ADR 005) → `node tools/gerar-dados.mjs` gera `public/data/tecnicas.json` (o app lê este). `tools/fonte-congelada/` é só histórico |
+| trilhas | `data/trilhas-sequencia.json` (+ ajustes em `data/trilhas.json`) → `public/data/trilhas.json` |
+| `data/` (conteúdo aprovado) | Existe: `data/quiz/`, `data/tecnicas/`, `data/ajustes.json`, `data/trilhas.json`, `data/ids_redirecionados.json` (ver `data/README.md`). Inclui `ligacoes.json` (conexões com tipo); só a sessão principal escreve aqui, depois da aprovação do dono |
+| `data/glossario.json` | Ainda não aprovado; a proposta está em `inbox/organizacao/glossario-proposto.json` |
+| `schema/` | Rascunho do arquiteto (16/12/2026): 10 JSON Schema + `schema/README.md`; ainda não é o formato oficial nem está ligado ao gerador ou aos testes |
+| testes automatizados | `node tools/testar-regras.mjs` (regras do app), `node tools/testar-gerador.mjs` (travas do gerador), `node tools/gerar-dados.mjs --verificar` (valida a base sem escrever) e `node reports/integridade/verificar.mjs [--videos]` |
+| `data/lutas/` (lutas aprovadas) | Ainda nenhuma aprovada; as análises estão em `inbox/lutas/` (o analista de jogo só cita lutas aprovadas) |
+| dados do aluno (analista de jogo) | Backup JSON exportado em Progresso → Ajustes (`estado`: treinos, analises, progresso, planos, mobilidade). Há um só aluno: o dono do app |
+| código e interface (arquiteto, designer visual) | `public/js/` (regras em `estado.js`, telas em `public/js/telas/`), estilos em `public/css/app.css`, sincronização em `sincronizacao.js` |
+| branch própria | O projeto ainda não é um repositório git; até ser, o arquiteto e o designer só propõem, e quem aplica é a sessão principal |
+
+Nenhum agente escreve em `data/` nem em `public/`: tudo entra por `inbox/` ou `proposals/`
+e só vai para a base com aprovação humana (o dono do app). Quem aplica na base é a sessão principal.
+
+## Base atual
+- 292 técnicas (F08 → P01 e C10 → C07 unidas), ids como `F01`, `S01`, `G05`, `GM11`, `NE01`. Fases: `exame` (blocos 1-10, níveis 1-3),
+  `evolucao` (blocos 11-16, níveis 4-5), `nogi` (blocos 17-18).
+- Modalidade por técnica: `gi`, `nogi` ou `ambos`.
+- 6 obrigatórias do exame: D05, S01, S02, S04, S08, S09.
+- Cada técnica: nome, bloco, nivel, modalidade, obrigatoria, posicao_partida/chegada, objetivo, prerequisito,
+  passos, pontos_atencao, erro_comum, principios [{id, principal}], reacao_parceiro, continuacao, conexoes,
+  videos [{youtube_id, idioma}], seguranca, perguntas [{tipo, enunciado, alternativas[4], correta, explicacao}].
+
+## Regras do produto atuais (valem para todos os agentes; registro em `decisions/regras-do-dono.md`)
+- Quiz: 5 perguntas sorteadas, aprova com 4/5; revisão espaçada em 1, 3 e 7 dias; acertar as 3 revisões = dominada.
+- Sequência de análises: 3 → 5 → 7 (máximo).
+- **Meta do dia** = tamanho da sequência (3, 5 ou 7) análises de posições diferentes, em qualquer modo
+  (quiz pré-aula, aleatório, trilha, revisão ou escolhida). O quiz pré-aula tem o tamanho do que falta da meta.
+- **Sequência de dias (estilo Duolingo)**: o dia conta quando há uma aula/treino registrado **ou** a meta de análises
+  do dia foi cumprida. Se hoje ainda não contou, a sequência de ontem vale até o fim do dia. Sem escudo/protetor.
+  Treino registrado depois do dia não conta na sequência de dias.
+- Meta semanal: treinos + dias de estudo + mobilidade (1-2x por semana), conta semanas cumpridas.
+- Técnica nova fica fora dos blocos 1-10 (roteiro fechado do exame); o roteiro do exame só muda por decisão explícita do dono.
+- Visual **v3-A "fita vermelha + amarelo-sol"** (`design/tokens.md`): fita vermelha `#CC1A26` + amarelo-sol `#FFC72E`,
+  tema claro branco quente e tema escuro carmim-noite. **Sem laranja nem pêssego** (única exceção: `--faixa-marrom`, só no nível da técnica).
+- Progresso salvo no navegador e sincronizado no Firestore (`usuarios/{uid}`) com login Google.
+
+## Segurança
+- Nunca usar nem copiar a chave de conta de serviço (`*-firebase-adminsdk-*.json`).
+- Nunca inventar ids de vídeo do YouTube, atletas, datas ou resultados.

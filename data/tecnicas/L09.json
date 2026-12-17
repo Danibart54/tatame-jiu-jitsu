@@ -1,0 +1,49 @@
+{
+  "id": "L09",
+  "nome": "Ezequiel por cima",
+  "bloco": 7,
+  "nivel": 2,
+  "modalidade": "gi",
+  "obrigatoria": false,
+  "posicao_partida": "100 kg – por cima",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Estrangular com a mão dentro da própria manga",
+  "prerequisito": "Mão dentro da própria manga",
+  "passos": [
+    "Colocar a mão dentro da própria manga",
+    "Antebraço passa pela frente do pescoço",
+    "Fechar os cotovelos",
+    "Apertar"
+  ],
+  "pontos_atencao": [
+    "Mão bem dentro da manga",
+    "Antebraço fino no pescoço",
+    "Fechar os cotovelos"
+  ],
+  "erro_comum": "Abrir os cotovelos",
+  "principios": [
+    {
+      "id": "pegadas",
+      "principal": true
+    },
+    {
+      "id": "alavanca",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Afasta a cabeça",
+  "continuacao": "M08",
+  "conexoes": [
+    "G10",
+    "M08"
+  ],
+  "videos": [
+    {
+      "youtube_id": "s3RN7dyNUU0",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+}

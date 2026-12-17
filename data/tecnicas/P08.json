@@ -1,0 +1,54 @@
+{
+  "id": "P08",
+  "nome": "Domínio da meia guarda",
+  "bloco": 6,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Meia guarda – por cima",
+  "posicao_chegada": "Meia guarda – por cima",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Dominar a meia guarda antes de passar",
+  "prerequisito": "Underhook e peso no peito",
+  "passos": [
+    "Conquistar o underhook do lado da perna presa",
+    "Colocar o peso no peito dele",
+    "Cabeça do lado oposto ao underhook dele",
+    "Estabilizar antes de soltar a perna"
+  ],
+  "pontos_atencao": [
+    "Vencer a disputa do underhook",
+    "Cabeça baixa, do lado certo",
+    "Peso no peito, quadril baixo"
+  ],
+  "erro_comum": "Deixar ele pegar o underhook",
+  "principios": [
+    {
+      "id": "pegadas",
+      "principal": true
+    },
+    {
+      "id": "posicao",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Pega o underhook",
+  "continuacao": "P09",
+  "conexoes": [
+    "P09",
+    "P10"
+  ],
+  "videos": [
+    {
+      "youtube_id": "a9o0yv9S5eo",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "gcU61ADD5XA",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+}

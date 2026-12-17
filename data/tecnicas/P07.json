@@ -1,0 +1,54 @@
+{
+  "id": "P07",
+  "nome": "Passagem da guarda fechada em pé",
+  "bloco": 6,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda fechada – por cima",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "passar",
+  "objetivo": "Abrir e passar a guarda em pé",
+  "prerequisito": "Postura em pé sólida",
+  "passos": [
+    "Ficar em pé com postura e pegadas",
+    "Abrir a guarda empurrando os joelhos",
+    "Controlar os joelhos dele com as mãos",
+    "Passar para o lado e estabilizar"
+  ],
+  "pontos_atencao": [
+    "Postura reta em pé",
+    "Controlar os joelhos o tempo todo",
+    "Não deixar um braço dentro e outro fora (triângulo)"
+  ],
+  "erro_comum": "Abrir sem controlar os joelhos",
+  "principios": [
+    {
+      "id": "postura",
+      "principal": true
+    },
+    {
+      "id": "base",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Ataca o triângulo",
+  "continuacao": "P03",
+  "conexoes": [
+    "P02",
+    "P03"
+  ],
+  "videos": [
+    {
+      "youtube_id": "7Ftkwo7Mh5U",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "82dK9C5rtP0",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+}

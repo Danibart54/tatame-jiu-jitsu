@@ -1,0 +1,54 @@
+{
+  "id": "S06",
+  "nome": "Saída do norte-sul",
+  "bloco": 3,
+  "nivel": 2,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Norte-sul – por baixo",
+  "posicao_chegada": "Guarda aberta – por baixo",
+  "objetivo_tipo": "sair",
+  "objetivo": "Escapar do norte-sul sem expor os braços",
+  "prerequisito": "Braços protegidos junto ao corpo",
+  "passos": [
+    "Cotovelos colados no corpo",
+    "Empurrar o quadril dele com as mãos",
+    "Girar o corpo para ficar de frente",
+    "Repor a guarda"
+  ],
+  "pontos_atencao": [
+    "Nunca deixar o braço esticar",
+    "Girar, não empurrar reto",
+    "Moldura no quadril dele"
+  ],
+  "erro_comum": "Estender o braço e cair na kimura",
+  "principios": [
+    {
+      "id": "protecao",
+      "principal": true
+    },
+    {
+      "id": "quadril",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Ataca a kimura",
+  "continuacao": "S19",
+  "conexoes": [
+    "S19",
+    "L13"
+  ],
+  "videos": [
+    {
+      "youtube_id": "N6MRoGRZSnM",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "pifAehHgvPg",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+}

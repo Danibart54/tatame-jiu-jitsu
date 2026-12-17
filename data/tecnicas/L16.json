@@ -1,0 +1,49 @@
+{
+  "id": "L16",
+  "nome": "Estrangulamento do joelho na barriga",
+  "bloco": 7,
+  "nivel": 2,
+  "modalidade": "gi",
+  "obrigatoria": false,
+  "posicao_partida": "Joelho na barriga – por cima",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Estrangular na gola mantendo o joelho na barriga",
+  "prerequisito": "Pegada funda na gola com o joelho estável",
+  "passos": [
+    "Do joelho na barriga, abrir a gola com uma mão",
+    "Pegada funda com a outra",
+    "Girar o corpo em direção ao norte-sul",
+    "Apertar no giro"
+  ],
+  "pontos_atencao": [
+    "Pegada funda antes de girar",
+    "Controle do quadril dele no giro",
+    "Manter o peso no joelho"
+  ],
+  "erro_comum": "Perder o joelho na barriga ao pegar a gola",
+  "principios": [
+    {
+      "id": "pegadas",
+      "principal": true
+    },
+    {
+      "id": "posicao",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Protege o pescoço com as mãos",
+  "continuacao": "L15",
+  "conexoes": [
+    "L15",
+    "L19"
+  ],
+  "videos": [
+    {
+      "youtube_id": "MzbV7pfT2jI",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-07-08.mjs"
+}

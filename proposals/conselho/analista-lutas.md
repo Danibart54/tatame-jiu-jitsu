@@ -1,0 +1,29 @@
+# Conselho – analista de lutas (agente 2)
+
+Ponto de vista: lutas como material de estudo. Hoje há 2 análises em `inbox/lutas/` (Roger Gracie x Romulo Barral, Mundial 2009; Gordon Ryan x Yuri Simões, ADCC 2024), nenhuma aprovada em `data/lutas/` e nenhuma tela do app mostra lutas.
+
+### 1. Marcador de trechos: o dono marca o segundo exato enquanto assiste
+- **Problema:** eu não assisto vídeo, e fonte aberta quase nunca traz minutagem. Resultado: na luta do Roger, 0 de 5 momentos têm `inicio_seg`; na do Gordon, 0 de 9 têm o segundo exato, e só 4 têm uma janela aproximada de capítulo automático do YouTube, de 147 a 383 s. É o mesmo buraco do relatório de integridade (I-5): nenhum dos 440 vídeos de técnica tem `inicio_seg`/`fim_seg`, então as 290 perguntas "No vídeo, observe..." não apontam trecho. As `perguntas_sugeridas` de "momento do vídeo" que mando para o quiz também ficam sem âncora.
+- **Ideia:** um modo "marcar trechos" (atrás de um botão em Ajustes ou numa página local fora de `public/`) que abre o vídeo no player que já existe (`public/js/video.js` já aceita `start`/`end`) e mostra a lista de momentos de uma análise do `inbox/` ou os vídeos de uma técnica. Enquanto assiste, o dono toca "começa aqui" e "termina aqui" (lê `getCurrentTime()` do player) e, no fim, exporta um JSON pequeno (`{ arquivo, ordem, inicio_seg, fim_seg, marcado_por: "dono", em: data }`) para a sessão principal aplicar. Em cada momento dá para conferir também o que só a imagem mostra ("P01 ou P02?", "qual passagem?"), que hoje está nas `pendencias`.
+- **Por que ajuda:** fecha a regra "nunca inventar tempo" sem travar o conteúdo: o tempo passa a ter uma fonte real (o dono assistindo). Uma luta leva uns 15 min para marcar e destrava ao mesmo tempo a luta no app (ideia 2), as perguntas de momento do vídeo e, aos poucos, o I-5 das técnicas.
+- **Esforço:** M.   **Risco:** depende do tempo do dono (se ninguém marcar, nada muda); marcação feita no celular pode errar 1-2 s (folga de 2 s no `inicio_seg` resolve).
+- **Precisa do dono:** aceitar ser a "fonte" das minutagens (campo `marcado_por: "dono"` conta como fonte válida) e dizer quanto tempo por semana quer gastar nisso.
+
+### 2. "Na luta de verdade" dentro da ficha da técnica
+- **Problema:** as 2 análises ligam 12 momentos a técnicas da base (PA07, P17, M01, M05, NE02, P08, PA10, M11, CA01, NC01, NE06, PE02), mas o aluno nunca vê isso: o app não tem tela de luta, e a técnica estudada no quiz parece isolada do jogo real. Uma tela "Lutas" separada concorreria com a meta do dia e seria pouco aberta.
+- **Ideia:** na ficha de cada técnica, um bloco curto "Na luta de verdade": "Roger Gracie usa isto na final do Mundial 2009 para chegar à montada", com o player abrindo no trecho (`inicio_seg`/`fim_seg`) e a cadeia do momento (o que veio antes e depois, com link para as fichas). O gerador monta um índice invertido `tecnica_id → momentos` a partir de `data/lutas/`. Momento sem tempo confirmado aparece só como texto ("trecho a localizar"), sem player.
+- **Por que ajuda:** liga a técnica ao porquê ela funciona contra alguém resistindo (posição antes da finalização, prender o braço antes de avançar), que é a lição mais difícil de passar só com a ficha. Não cria tela nova nem mexe nas regras de meta/sequência.
+- **Esforço:** M (índice no `tools/gerar-dados.mjs` + bloco na ficha + schema mínimo de luta no gerador).   **Risco:** poucas lutas no começo, então só cerca de 12 técnicas ganham o bloco; ligação errada de técnica num momento passa a aparecer para o aluno (por isso só entra luta aprovada).
+- **Precisa do dono:** aprovar (ou pedir correção) das 2 análises em `inbox/lutas/` para que entrem em `data/lutas/`, e aceitar mostrar momentos ainda sem minutagem como texto.
+
+### 3. Pedir lutas pelo que o aluno está estudando, e não por fama
+- **Problema:** meu critério hoje é "luta histórica de alto nível", e o resultado mostra o custo: Gordon x Simões é recomendada para "azul a roxa" e sem kimono, enquanto o foco do app é o exame (199 técnicas, 6 obrigatórias D05, S01, S02, S04, S08, S09). Nenhuma das 2 lutas tem momento ligado a uma obrigatória. As obrigatórias são todas saídas e defesas (barrigada, saída de cotovelo, virada de quatro, saída das costas, defesa de quatro apoios, saída de gravata lateral), e as duas análises contam a luta pelo lado de quem ataca: a fuga de Simões das costas no ADCC, por exemplo, ficou sem id e sem análise da técnica. Nas duas, a fonte só descreve os lances em resumo.
+- **Ideia:** a cada execução, 1 das 3 lutas sai de uma "lista de buracos" gerada pelo app: técnicas do exame que o aluno está revisando (ou errou no quiz) sem nenhuma luta ligada, começando pelas 6 obrigatórias. Para essas, procuro lutas onde a técnica é decisiva e bem documentada, mesmo que menos famosas (faixa marrom/preta de Pan, Brasileiro, eventos com narração lance a lance), e analiso também o lado de quem defende. As outras 2 continuam no critério histórico. O analista de jogo passa a incluir essa lista nos pedidos em `inbox/pedidos/`.
+- **Por que ajuda:** a luta chega quando a técnica está fresca na cabeça do aluno, e o acervo cresce onde o aluno precisa (fundamentos de faixa branca e azul, sobretudo saídas), não onde a internet fala mais.
+- **Esforço:** P (ajuste no meu prompt e no do analista de jogo, via supervisor/diretor; a lista pode começar manual).   **Risco:** lutas menos famosas têm menos fonte aberta para confirmar resultado; nesse caso a luta não entra, como manda a regra 2.
+- **Precisa do dono:** concordar com a mudança de critério (1 de cada 3 lutas guiada pelo estudo) e dizer se o foco agora é o exame com kimono ou também o sem kimono.
+
+---
+1. Marcador de trechos: o dono marca o segundo exato enquanto assiste – esforço M
+2. "Na luta de verdade" dentro da ficha da técnica – esforço M
+3. Pedir lutas pelo que o aluno está estudando, e não por fama – esforço P

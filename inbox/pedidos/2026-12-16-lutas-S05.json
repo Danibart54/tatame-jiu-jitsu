@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-16-lutas-S05",
+  "para": "analista-lutas",
+  "de": "conselho item 14",
+  "criado_em": "2026-12-16",
+  "tipo": "luta para técnica do exame sem luta",
+  "tecnica": {
+    "id": "S05",
+    "nome": "Virada de quatro para fora",
+    "bloco": 3,
+    "obrigatoria": false,
+    "posicao_partida": "100 kg – por baixo",
+    "posicao_chegada": "4 apoios – por baixo"
+  },
+  "o_que_procurar": "Atleta por baixo do 100 kg que espera o quadril de quem está por cima subir (por exemplo, quando ele tenta montar ou ir para o joelho na barriga) e vira rápido para o lado oposto, chegando aos 4 apoios e depois levantando ou repondo a guarda.",
+  "lado_a_analisar": "quem está por baixo (quem vira); destacar o timing: o que o adversário fez que abriu o espaço",
+  "modalidade": "nogi",
+  "modalidade_alternativa": "gi",
+  "onde_procurar": "Lutas sem kimono com atletas de base de wrestling; a virada no momento da transição de quem está por cima tem de estar descrita em fonte aberta ou visível no vídeo oficial.",
+  "prioridade": 8,
+  "prioridade_nivel": "média (saída do bloco 3)",
+  "criterio_de_aceite": [
+    "Luta com fatos confirmados (evento, ano, atletas, resultado) e URL",
+    "Momento com tecnica_id S05 e descrição do lado de quem vira",
+    "Vídeo oficial ou de canal legítimo, só embed"
+  ],
+  "fonte_da_fila": "public/data/tecnicas.json (versao 331df1b836) cruzado com os tecnica_id dos momentos de inbox/lutas/ em 2026-12-16",
+  "status": "aberto"
+}

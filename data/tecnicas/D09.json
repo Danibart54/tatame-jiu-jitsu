@@ -1,0 +1,55 @@
+{
+  "id": "D09",
+  "nome": "Defesa de gravata técnica (guilhotina em pé)",
+  "bloco": 2,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Em pé – agarrado pelo agressor",
+  "posicao_chegada": "Em pé",
+  "objetivo_tipo": "proteger",
+  "objetivo": "Aliviar a guilhotina em pé e sair",
+  "prerequisito": "Puxar o braço do agressor para aliviar o pescoço",
+  "passos": [
+    "Puxar o antebraço dele para baixo",
+    "Queixo protegido",
+    "Passar o ombro por cima do braço que estrangula",
+    "Ir para o lado das costas dele"
+  ],
+  "pontos_atencao": [
+    "Aliviar antes de sair",
+    "Ombro por cima",
+    "Não empurrar para trás"
+  ],
+  "erro_comum": "Puxar a cabeça para trás com força",
+  "principios": [
+    {
+      "id": "protecao",
+      "principal": true
+    },
+    {
+      "id": "angulo",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Puxa a guarda com a guilhotina",
+  "continuacao": "S20",
+  "conexoes": [
+    "S20",
+    "G07",
+    "Q12"
+  ],
+  "videos": [
+    {
+      "youtube_id": "ls8SYuKIdPQ",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "53LSi_dlg5c",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+}

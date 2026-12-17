@@ -1,0 +1,126 @@
+# Agentes do projeto de jiu-jitsu
+
+Onze agentes para escalar o app: base de técnicas, lutas, quiz, gamificação, organização, integridade, supervisão, direção, jogo do aluno, design visual e arquitetura.
+Os arquivos em `.claude/agents/` seguem o formato de subagente do Claude Code; o texto abaixo do cabeçalho também funciona como prompt em qualquer outra ferramenta.
+
+| Nº | Agente | Arquivo | Papel |
+| --- | --- | --- | --- |
+| 1 | Curador de posições | `curador-posicoes.md` | Técnicas em alta e ajustes que mudam uma posição |
+| 2 | Analista de lutas | `analista-lutas.md` | Lutas históricas de alto nível, analisadas momento a momento |
+| 3 | Professor de quiz | `professor-quiz.md` | Fichas de entendimento e perguntas que fixam o fundamento |
+| 4 | Designer de gamificação | `designer-gamificacao.md` | Propõe mecânicas novas (só implementa com aprovação) |
+| 5 | Verificador de integridade | `verificador-integridade.md` | Valida dados, vídeos, grafo, perguntas e regras do app; bloqueia erros |
+| 6 | Supervisor dos agentes | `supervisor-agentes.md` | Avalia os agentes e propõe ajustes nos prompts |
+| 7 | Organizador da base | `organizador-base.md` | Nomes padronizados, duplicatas, grafo e trilhas coerentes |
+| 8 | Diretor dos agentes | `diretor-agentes.md` | Aprova ou rejeita as propostas do supervisor, aplica as aprovadas e avalia o supervisor |
+| 9 | Analista de jogo | `analista-jogo.md` | Perfil do jogo do aluno (guardeiro, passador, quedista, misto), o que encaixa e o que complica; faz pedidos aos agentes 1, 2 e 7 |
+| 10 | Designer visual | `designer-visual.md` | Identidade visual e interface com cara de tatame, sem cara de IA; propõe e implementa depois de aprovado |
+| 11 | Arquiteto do projeto | `arquiteto-projeto.md` | Estrutura do código, schemas, testes, CI e fluxo de desenvolvimento; ADRs e refatorações aprovadas |
+
+## Fluxo entre os agentes
+
+```
+ [1 Curador de posições]   [2 Analista de lutas]
+            \                    /
+             v                  v
+          inbox/ (propostas, nunca direto na base)
+                     |
+                     v
+          [7 Organizador da base] ── une duplicatas, padroniza nomes, liga ao grafo
+                     |
+                     v
+          [3 Professor de quiz] ── cria fichas + perguntas
+                     |
+                     v
+          [5 Verificador de integridade] ── valida schema, vídeos, grafo, perguntas
+                     |
+                     v
+          Revisão humana (professor) ── aprova o conteúdo e move para data/
+                     |
+                     v
+                  App publicado
+
+ [9 Analista de jogo] ── lê os dados do aluno + base aprovada ──> reports/perfil/
+          |  falta técnica, luta ou conexão?
+          v
+     inbox/pedidos/ ──> [1 Curador] [2 Analista de lutas] [7 Organizador] (atendem primeiro os pedidos)
+
+ [4 Designer de gamificação] ── propõe mecânicas em proposals/gamificacao/
+ [10 Designer visual] ── design system em design/, propostas em proposals/design/
+ [11 Arquiteto] ── ADRs em docs/adr/, refatorações em proposals/arquitetura/, schemas em schema/
+
+ [6 Supervisor] ── avalia todos ──> proposals/supervisao/
+                                          |
+                                          v
+                 [8 Diretor] ── aprova/rejeita, aplica nos prompts, avalia o supervisor
+                                          |
+                                          v
+                 decisions/ (e escala para uma pessoa quando a mudança é estrutural)
+```
+
+## Estrutura de pastas esperada
+
+```
+data/
+  tecnicas/<bloco>.json      # base aprovada (fonte da verdade do app)
+  lutas/<id>.json            # lutas analisadas aprovadas
+  quiz/<id_tecnica>.json     # perguntas aprovadas
+  glossario.json             # nomes oficiais + sinônimos (agente 7)
+  ids_redirecionados.json    # ids unidos/removidos -> id atual (agente 7)
+inbox/
+  posicoes/                  # propostas do agente 1
+  lutas/                     # propostas do agente 2
+  organizacao/               # propostas do agente 7
+  quiz/                      # rascunhos do agente 3
+  pedidos/                   # pedidos do agente 9 para os agentes 1, 2 e 7
+proposals/
+  gamificacao/               # propostas do agente 4
+  supervisao/                # propostas do agente 6 para o diretor
+  design/                    # propostas do agente 10
+  arquitetura/               # propostas do agente 11
+reports/
+  integridade/               # relatórios do agente 5
+  supervisao/                # relatórios do agente 6
+  perfil/                    # perfis de jogo do agente 9
+decisions/                   # decisões do agente 8
+design/                      # design system (tokens, componentes) do agente 10
+docs/adr/                    # decisões de arquitetura do agente 11
+schema/                      # JSON Schema de técnica, luta e pergunta (agente 11)
+```
+
+## Regras comuns a todos os agentes
+
+1. **Nunca escrever direto em `data/`.** Tudo entra por `inbox/` ou `proposals/` e só vai para a base depois da validação (agente 5) e da aprovação humana do professor.
+2. **Nunca inventar links, IDs de vídeo, datas, resultados ou nomes de atletas.** Só usar o que foi encontrado em fonte aberta e citar a fonte (URL) em cada item. Sem fonte, o item não entra.
+3. **Vídeos:** apenas incorporar (embed) do YouTube; nunca baixar, recortar ou re-hospedar. Usar `inicio_seg`/`fim_seg` para apontar o trecho.
+4. **Português do Brasil**, com os nomes do `data/glossario.json` (nome em inglês/japonês entre parênteses quando ajudar).
+5. Seguir o modelo de dados do prompt do app (campos da técnica, princípios fundamentais, conexões do grafo).
+6. Usar a skill `jiu-jitsu-tecnicas` (ficha da técnica, princípios, tipos de pergunta) quando ela estiver disponível.
+7. **Mudanças nos prompts dos agentes** passam pelo supervisor (propõe) e pelo diretor (decide e aplica). O diretor escala para uma pessoa quando a mudança afeta regras do produto, as regras comuns, a aprovação humana do conteúdo, o próprio prompt do diretor, ou cria/desliga um agente.
+8. Cada execução termina com um resumo curto: o que foi feito, quantos itens, o que ficou pendente e dúvidas para o professor.
+9. **Correção antes de crescer.** Enquanto o último relatório em `reports/integridade/` tiver erro bloqueante aberto, o curador (1) e o analista de lutas (2) só atendem pedidos de correção (ex.: vídeo substituto, ficha errada) e não propõem técnica nem luta nova. A regra deixa de valer quando o verificador passar um ciclo sem bloqueante.
+
+## Ordem de criação
+
+1. **Fase 1 – melhorar o que já existe (200 técnicas):** agente 3 (professor de quiz), agente 5 (verificador) e agente 7 (organizador).
+2. **Fase 2 – crescer a base:** agente 1 (curador) e agente 2 (analista de lutas).
+3. **Fase 3 – otimizar com dados de uso:** agente 4 (gamificação), agente 6 (supervisor), agente 8 (diretor) e agente 9 (analista de jogo, precisa de pelo menos 8 treinos registrados para um perfil confiável).
+4. **Em paralelo, quando houver mudança de código ou de visual:** agente 11 (arquiteto) antes, agente 10 (designer visual) depois.
+
+## Ritmo sugerido
+
+| Agente | Frequência | Volume por execução |
+| --- | --- | --- |
+| 1 Curador | semanal | até 10 propostas; com bloqueante aberto, só pedidos de correção |
+| 2 Analista de lutas | semanal | até 3 lutas; com bloqueante aberto, só pedidos de correção |
+| 7 Organizador | semanal, depois do 1 e do 2 | toda a fila nova |
+| 3 Professor de quiz | sob demanda (cada técnica nova ou reprovada) | — |
+| 5 Verificador | antes de cada publicação + semanal | toda a base |
+| 4 Gamificação | mensal | até 5 propostas |
+| 6 Supervisor | quinzenal ou mensal | amostra de 5 itens por agente |
+| 8 Diretor | logo depois de cada relatório do supervisor | todas as propostas do ciclo |
+| 9 Analista de jogo | mensal ou a pedido do aluno | 1 perfil por aluno |
+| 10 Designer visual | sob demanda | até 3 propostas |
+| 11 Arquiteto | antes de mudança estrutural + mensal | até 3 ADRs/propostas |
+
+Ajuste o ritmo à capacidade de revisão do professor: se a fila de aprovação humana passar de uma semana de trabalho, diminua a frequência dos agentes 1 e 2.

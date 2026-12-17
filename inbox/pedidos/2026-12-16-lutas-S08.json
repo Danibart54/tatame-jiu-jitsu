@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-16-lutas-S08",
+  "para": "analista-lutas",
+  "de": "conselho item 14",
+  "criado_em": "2026-12-16",
+  "tipo": "luta para técnica do exame sem luta",
+  "tecnica": {
+    "id": "S08",
+    "nome": "Saída das costas",
+    "bloco": 3,
+    "obrigatoria": true,
+    "posicao_partida": "Costas – defendendo",
+    "posicao_chegada": "Guarda fechada – por baixo"
+  },
+  "o_que_procurar": "Atleta com as costas pegas que defende primeiro o pescoço (mãos na gola ou no braço que estrangula), escorrega para o lado do braço de baixo, coloca os ombros no chão e vira para dentro até repor a guarda.",
+  "lado_a_analisar": "quem defende as costas (quem sai)",
+  "modalidade": "nogi",
+  "modalidade_alternativa": "gi",
+  "primeiro_verificar": "A análise inbox/lutas/2024-adcc-gordon-ryan-x-yuri-simoes.json já registra Simões escapando das costas e do crucifixo (momentos 5 a 7), mas sem id e sem o lado de quem sai. Antes de buscar luta nova, confirmar em fonte aberta ou no vídeo se a fuga segue o caminho da S08. Se seguir, acrescentar o momento àquela análise e isso conta como atendimento deste pedido. Se a fuga for outra (ex.: saída do crucifixo), não forçar o id S08.",
+  "onde_procurar": "Se a luta acima não servir: faixa preta de Mundial/Pan com ou sem kimono em que a fuga das costas esteja descrita em fonte aberta.",
+  "prioridade": 5,
+  "prioridade_nivel": "alta (obrigatória do exame)",
+  "criterio_de_aceite": [
+    "Luta com fatos confirmados (evento, ano, atletas, resultado) e URL",
+    "Momento com tecnica_id S08 e descrição do lado de quem sai",
+    "Vídeo oficial ou de canal legítimo, só embed"
+  ],
+  "fonte_da_fila": "public/data/tecnicas.json (versao 331df1b836) cruzado com os tecnica_id dos momentos de inbox/lutas/ em 2026-12-16",
+  "status": "aberto"
+}

@@ -1,0 +1,106 @@
+// "Estou em…": mapa de posições em faixas (item 17) e o que fazer a partir de cada posição.
+import { base, posicao, posicaoDoTexto, posicoesPorFaixa, tecnicasPartindo, tecnicasDaPosicao, defesasContra, GRUPOS_POSICAO, FAIXAS_MAPA } from '../dados.js';
+import * as E from '../estado.js';
+import { esc, pontaTecnicaHtml, ICONES, desenhoPosicaoHtml, montarDesenhos } from '../ui.js';
+
+const aprovada = (id) => E.progresso(id).aprovacoes > 0;
+let faixaAberta = null; // a faixa aberta no mapa (uma por vez)
+
+/** Quantas técnicas que partem da posição o aluno já aprovou. */
+export function contagemPosicao(id) {
+  const ts = tecnicasPartindo(id);
+  return { aprovadas: ts.filter((t) => aprovada(t.id)).length, total: ts.length };
+}
+
+/** Link para a posição de um texto de posicao_partida/chegada (texto puro se não houver no catálogo). */
+export function linkPosicaoHtml(texto) {
+  const p = posicaoDoTexto(texto);
+  return p && !p.especial ? `<a href="#/posicao/${esc(p.id)}">${esc(texto)}</a>` : esc(texto);
+}
+
+export function renderPosicoes(el, irPara) {
+  if (!base.posicoes.length) {
+    el.innerHTML = `<a class="voltar" href="#/estudar">${ICONES.voltar}Estudar</a>
+      <h2 class="titulo-tela">Estou em…</h2>
+      <div class="cartao"><p class="sem-margem">O mapa de posições não carregou. Confira a conexão e tente de novo.</p></div>`;
+    return;
+  }
+  const faixas = posicoesPorFaixa();
+  faixaAberta ??= 'guarda';
+  el.innerHTML = `
+    <a class="voltar" href="#/estudar">${ICONES.voltar}Estudar</a>
+    <h2 class="titulo-tela">Estou em…</h2>
+    <p class="sutil">Escolha onde você está (ou onde ficou preso no rola) para ver o que fazer dali. As faixas seguem a luta: em pé, guarda, passagem, controle e costas. O número é quantas técnicas daquela posição você já aprovou; posição vazada ainda não tem nenhuma.</p>
+    ${faixas.map((f) => {
+      const comAprovada = f.posicoes.filter((p) => contagemPosicao(p.id).aprovadas > 0).length;
+      return `<details class="faixa-mapa" name="faixa-mapa" data-faixa="${f.id}"${f.id === faixaAberta ? ' open' : ''}>
+        <summary><span class="faixa-nome">${esc(f.nome)}</span><span class="sutil pequeno">${comAprovada} de ${f.posicoes.length} posições com técnica aprovada</span></summary>
+        <ul class="mapa-chips">
+          ${f.posicoes.map((p) => {
+            const c = contagemPosicao(p.id);
+            const rot = `${p.nome}: ${c.aprovadas} de ${c.total} técnicas aprovadas`;
+            return `<li><a class="pos-chip${c.aprovadas ? '' : ' vazada'}" href="#/posicao/${esc(p.id)}" aria-label="${esc(rot)}">
+              <span class="pos-nome">${esc(p.nome)}</span><span class="pos-conta" aria-hidden="true">${c.aprovadas}<span class="de">/${c.total}</span></span></a></li>`;
+          }).join('')}
+        </ul>
+      </details>`;
+    }).join('')}`;
+  el.querySelectorAll('details.faixa-mapa').forEach((d) => d.addEventListener('toggle', () => {
+    if (!d.open) return;
+    faixaAberta = d.dataset.faixa;
+    // Uma faixa por vez também onde `name` em <details> não existe.
+    el.querySelectorAll('details.faixa-mapa[open]').forEach((o) => { if (o !== d) o.open = false; });
+  }));
+}
+
+const itemTecnica = (t, meta) => `<li><a class="item" href="#/tecnica/${esc(t.id)}">${pontaTecnicaHtml(E.progresso(t.id))}<span class="corpo"><span class="nome">${esc(t.nome)}</span><br><span class="meta">${meta}</span></span>${ICONES.seta.replace('class="icone"', 'class="icone seta"')}</a></li>`;
+
+function defesaHtml(p) {
+  if (!p.par) return '';
+  const lista = defesasContra(p.id);
+  const titulo = '<h3>Se ele te atacar daqui: como defender</h3>';
+  if (!lista.length) return `<div class="cartao">${titulo}<p class="sutil sem-margem">A base ainda não tem ataques do outro lado desta posição.</p></div>`;
+  const porDefesa = new Map(); // defesa → nomes dos ataques que ela responde
+  const lacunas = [];
+  for (const { ataque, defesas } of lista) {
+    if (!defesas.length) lacunas.push(ataque);
+    for (const d of defesas) {
+      if (!porDefesa.has(d.id)) porDefesa.set(d.id, { d, contra: [] });
+      porDefesa.get(d.id).contra.push(ataque.nome);
+    }
+  }
+  return `<div class="cartao">${titulo}
+    <ul class="lista">
+      ${[...porDefesa.values()].map(({ d, contra }) => itemTecnica(d, `contra ${esc(contra.join(', '))}`)).join('')}
+      ${lacunas.map((a) => `<li class="lacuna"><span class="corpo"><span class="nome">Contra ${esc(a.nome)}</span><br><span class="meta">Defesa em breve na base</span></span></li>`).join('')}
+    </ul></div>`;
+}
+
+export function renderPosicao(el, id, irPara) {
+  const p = posicao(id);
+  if (!p || p.especial) return irPara('#/posicoes');
+  faixaAberta = p.faixa_mapa;
+  const grupos = tecnicasDaPosicao(id);
+  const outro = p.par && p.par !== p.id ? posicao(p.par) : null;
+  const faixa = FAIXAS_MAPA.find((f) => f.id === p.faixa_mapa)?.nome ?? '';
+  const c = contagemPosicao(id);
+  const chegada = (t) => {
+    const destino = posicaoDoTexto(t.posicao_chegada);
+    return destino?.id === id ? 'continua aqui' : `leva a ${esc(t.posicao_chegada)}`;
+  };
+  const cheios = GRUPOS_POSICAO.filter((g) => grupos[g.id].length);
+  el.innerHTML = `
+    <a class="voltar" href="#/posicoes">${ICONES.voltar}Mapa de posições</a>
+    <h2 class="titulo-tela junto">${esc(p.nome)}</h2>
+    <div class="linha mt-2"><span class="selo">${esc(faixa)}</span><span class="sutil pequeno">${c.aprovadas} de ${c.total} técnicas daqui aprovadas</span></div>
+    ${desenhoPosicaoHtml(p.id, 'mt-3')}
+    ${outro ? `<a class="botao secundario largo mt-3" href="#/posicao/${esc(outro.id)}">Ver o outro lado: ${esc(outro.nome)}</a>` : ''}
+    <div class="mt-4">
+      ${cheios.length ? cheios.map((g) => `<div class="cartao">
+        <div class="cartao-cabeca"><h3>${g.nome}</h3><span class="sutil pequeno">${grupos[g.id].filter((t) => aprovada(t.id)).length} de ${grupos[g.id].length} aprovadas</span></div>
+        <ul class="lista">${grupos[g.id].map((t) => itemTecnica(t, chegada(t))).join('')}</ul>
+      </div>`).join('') : `<div class="cartao"><p class="sem-margem"><strong>Daqui ainda não parte nenhuma técnica.</strong></p><p class="sutil sem-margem">Em breve na base.</p></div>`}
+      ${defesaHtml(p)}
+    </div>`;
+  montarDesenhos(el);
+}

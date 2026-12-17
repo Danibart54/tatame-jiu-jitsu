@@ -1,0 +1,237 @@
+import { base, tecnica, nomeBloco, nomePrincipio, principal, serveNoFoco } from '../dados.js';
+import * as E from '../estado.js';
+import { hoje, dataLonga, dataCurta } from '../datas.js';
+import { esc, escolherTecnica, toast, embaralhar, pontaHtml, nivelHtml, ICONES } from '../ui.js';
+import { estudar } from './analise.js';
+import { abrirTreino } from './treino.js';
+import { abrirModoTatame } from './tatame.js';
+import * as S from '../sincronizacao.js';
+
+/** Sugestões coerentes com a técnica planejada. */
+export function sugestoes(planoId) {
+  const lista = [];
+  const add = (id, motivo) => { if (id && id !== planoId && !lista.some((s) => s.id === id) && tecnica(id)) lista.push({ id, motivo }); };
+  const pend = E.revisoesPendentes();
+  if (planoId) {
+    const p = tecnica(planoId);
+    add(p.continuacao, 'Continuação se o parceiro defender');
+    p.conexoes.slice(0, 2).forEach((id) => add(id, 'Conectada na mesma trilha'));
+    const pri = principal(p);
+    const mesmoPrincipio = base.tecnicas.find((t) => t.id !== planoId && principal(t) === pri && t.bloco === p.bloco && !p.conexoes.includes(t.id));
+    add(mesmoPrincipio?.id, `Mesmo princípio: ${nomePrincipio(pri)}`);
+    add(pend.find((id) => tecnica(id).bloco === p.bloco), 'Revisão pendente do mesmo bloco');
+  } else {
+    const tr = E.obter().trilhaAtual;
+    const trilha = tr && base.trilhaPorId.get(tr.id);
+    if (trilha) add(trilha.ids[tr.indice], `Próxima da trilha “${trilha.nome}”`);
+    pend.slice(0, 2).forEach((id) => add(id, 'Revisão pendente'));
+    if (!lista.length) add(base.trilhas.sequencia[0].ids[0], 'Comece pelos fundamentos');
+  }
+  return lista.slice(0, 4);
+}
+
+/** Fila do quiz pré-aula: sempre do tamanho da meta do dia (3, 5 ou 7 posições). */
+export function filaPreAula(planoId, tamanho = E.tamanhoSequencia()) {
+  const fila = [];
+  const foco = E.obter().config.foco;
+  const add = (id) => { if (fila.length < tamanho && id && !fila.includes(id) && tecnica(id)) fila.push(id); };
+  if (planoId) {
+    const p = tecnica(planoId);
+    add(planoId);
+    add(p.continuacao);
+    p.conexoes.forEach(add);
+  }
+  sugestoes(planoId).forEach((s) => add(s.id));
+  E.revisoesPendentes().forEach(add);
+  // Completa com posições do mesmo bloco (ou da trilha atual) e, por fim, sorteio no foco escolhido.
+  const ref = planoId ? tecnica(planoId) : tecnica(fila[0]);
+  const candidatas = base.tecnicas.filter((t) => serveNoFoco(t, foco));
+  if (ref) embaralhar(candidatas.filter((t) => t.bloco === ref.bloco)).forEach((t) => add(t.id));
+  embaralhar(candidatas.filter((t) => E.estudada(t.id))).forEach((t) => add(t.id));
+  embaralhar(candidatas).forEach((t) => add(t.id));
+  return fila;
+}
+
+const TIPOS_NOVIDADE = { nova: 'Técnica nova', ajuste: 'Ajuste', variacao: 'Variação', uniao: 'União' };
+
+/**
+ * "Mudou no tatame": até 2 novidades dos últimos 60 dias, primeiro as das técnicas que você já estudou.
+ * Técnica dominada continua dominada; o cartão só sugere revisar.
+ */
+function novidadesHtml(itens) {
+  if (!itens.length) return '';
+  return `<section class="secao" aria-labelledby="t-mudou">
+    <div class="cartao mudou">
+      <h3 id="t-mudou">Mudou no tatame</h3>
+      <ul class="lista-mudou">${itens.map((n) => {
+        const t = tecnica(n.tecnica_id);
+        return `<li>
+          <p class="apoio sem-margem">${esc(TIPOS_NOVIDADE[n.tipo] ?? 'Mudança')} · ${esc(dataCurta(n.data))}${n.dominada ? ' · você já dominou' : n.estudada ? ' · você já estudou' : ''}</p>
+          <p class="nome-mudou"><a href="#/tecnica/${esc(t.id)}">${esc(t.nome)}</a></p>
+          <p class="sem-margem">${esc(n.resumo)}</p>
+          ${n.dominada ? '<p class="apoio sem-margem mt-1">Continua dominada. Uma revisão rápida ajuda a pegar a mudança.</p>' : ''}
+          ${n.estudada ? `<button type="button" class="botao secundario mt-2" data-revisar-novidade="${esc(t.id)}">Revisar</button>` : ''}
+        </li>`;
+      }).join('')}</ul>
+      <button type="button" class="botao discreto largo mt-3" data-novidades-vistas>ok, visto</button>
+    </div>
+  </section>`;
+}
+
+export function renderHoje(el, irPara) {
+  const data = hoje();
+  const plano = E.plano(data) ?? {};
+  const planejada = plano.tecnicaId && tecnica(plano.tecnicaId);
+  const pend = E.revisoesPendentes();
+  const semana = E.resumoSemana();
+  const seqSem = E.sequenciaSemanas();
+  const treinouHoje = E.treinosDoDia(data);
+  const seq = E.obter().sequencia;
+  // Uma meta só de análises: vale quiz pré-aula, aleatório, trilha, revisão ou posição escolhida.
+  const metaAnalises = E.metaAnalisesDoDia(data);
+  const feitasHoje = E.analisesFeitasNoDia(data);
+  const faltam = Math.max(0, metaAnalises - feitasHoje);
+  // O quiz pré-aula completa o que falta; com a meta cumprida, sorteia um quiz inteiro.
+  const tamanhoQuiz = faltam || metaAnalises;
+
+  const of = E.sequenciaDias();
+  const DIAS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+  const ofensivaTexto = of.hojeFeito
+    ? 'Hoje já conta. Volte amanhã para continuar.'
+    : of.atual
+      ? `Falta hoje! Registre uma aula ou faça ${faltam} análise(s) para manter.`
+      : `Comece hoje: registre uma aula ou faça ${metaAnalises} análises.`;
+  const contaram = of.semana.filter((d) => d.feito).length;
+  const rotuloDias = `Últimos 7 dias: ${contaram} contaram${of.hojeFeito ? ', hoje já conta' : ', hoje ainda não'}`;
+  const estadosDias = of.semana.map((d, i) => (d.feito ? 'c' : i === 6 ? 'h' : ''));
+
+  // Só o marco manual fica na tela: as análises aparecem na ponta da meta e o treino no botão de registrar.
+  const marcos = planejada ? [{ id: 'tentar3', texto: `Tentar ${planejada.nome} 3 vezes no rola`, feito: !!plano.tentar3 }] : [];
+  const tamSeq = E.tamanhoSequencia();
+  const kimonoPadrao = E.obter().config.foco === 'nogi' ? 'sem kimono' : 'com kimono';
+  const pos = (n) => (n === 1 ? '1 posição' : `${n} posições`);
+  const metrica = (feito, meta, rotulo) => `<div><span class="num num-m">${feito}<span class="de"> de ${meta}</span></span><span class="rot">${rotulo}</span>
+      ${pontaHtml({ graus: Math.min(feito, meta), total: meta, tamanho: 'p' })}</div>`;
+  const login = S.configurada() && !S.usuarioAtual();
+  const novidades = E.novidadesParaHoje({ data });
+
+  el.innerHTML = `
+    <div class="cabeca-tela"><h2 class="titulo-tela">Hoje</h2><span class="apoio">${esc(dataLonga(data))}</span></div>
+
+    <section class="faixa-dias" aria-labelledby="t-ofensiva">
+      <h3 id="t-ofensiva" class="visual-oculto">Sequência de dias</h3>
+      <div class="topo-dias">
+        <span class="num num-gg">${of.atual}</span>
+        <div><div class="rot">${of.atual === 1 ? 'dia seguido' : 'dias seguidos'}</div>
+          <p class="apoio">${esc(ofensivaTexto)} Recorde: ${of.recorde} dia(s).</p></div>
+      </div>
+      ${pontaHtml({ estados: estadosDias, tamanho: 'g', rotulo: rotuloDias })}
+      <div class="dias-rotulos" aria-hidden="true">${of.semana.map((d, i) => (i === 6 ? '<span class="hoje">hoje</span>' : `<span>${DIAS[new Date(d.data + 'T12:00').getDay()]}</span>`)).join('')}</div>
+    </section>
+
+    <div class="hoje-colunas">
+    <div>
+      <section class="ficha-plano" aria-labelledby="t-plano">
+        <h3 id="t-plano" class="visual-oculto">Plano do dia</h3>
+        ${planejada ? `
+        <div class="linha sem-quebra"><span class="apoio rotulo">Antes da aula</span>${nivelHtml(planejada.nivel)}
+          <span class="espaco"></span><button type="button" class="botao texto" data-trocar-plano>Trocar</button></div>
+        <h4 class="nome-plano"><a href="#/tecnica/${planejada.id}">${esc(planejada.nome)}</a></h4>
+        <p class="rota">${esc(planejada.posicao_partida)} <span class="seta" aria-label="leva a">→</span> ${esc(planejada.posicao_chegada)}</p>
+        ${planejada.ancora_memoria || planejada.dica_drill ? `<div class="leve-treino">
+          ${planejada.ancora_memoria ? `<p class="rot-leve">Para lembrar no treino</p><p class="ancora">${esc(planejada.ancora_memoria)}</p>` : ''}
+          ${planejada.dica_drill ? `<details class="drill"><summary>Drill de 1 minuto</summary><p>${esc(planejada.dica_drill)}</p></details>` : ''}
+        </div>` : ''}
+        <button type="button" class="botao fita largo" data-pre-aula>${ICONES.pergunta}Quiz pré-aula · ${pos(tamanhoQuiz)}</button>
+        <button type="button" class="botao secundario largo mt-2" data-na-aula>${ICONES.expandir}Na aula: passo a passo</button>`
+        : `<p class="apoio rotulo sem-margem">Antes da aula</p>
+        <p class="mt-1">Escolha a técnica que vai treinar, ou faça o quiz pré-aula para relembrar e decidir.</p>
+        <div class="grade-2"><button type="button" class="botao secundario" data-escolher-plano>Escolher técnica</button><button type="button" class="botao fita" data-pre-aula>Quiz pré-aula · ${pos(tamanhoQuiz)}</button></div>`}
+      </section>
+
+      <section class="registrar" aria-labelledby="t-treino">
+        <h3 id="t-treino" class="visual-oculto">Depois do treino</h3>
+        <button type="button" class="botao ${treinouHoje.length ? 'discreto' : ''} largo alto" data-treino>${ICONES.mais}${treinouHoje.length ? 'Registrar outro treino' : 'Registrar treino de hoje'}</button>
+        <p class="apoio">${treinouHoje.length ? 'Treino de hoje registrado. Hoje já conta na sequência.' : `Aula + rola, ${kimonoPadrao}, média, 1 h já vêm marcados.`}</p>
+      </section>
+    </div>
+
+    <div>
+      <section class="secao" aria-labelledby="t-meta">
+        <div class="secao-cabeca"><h3 id="t-meta">Meta do dia</h3><span class="espaco"></span>
+          ${pontaHtml({ graus: Math.min(feitasHoje, metaAnalises), total: metaAnalises, rotulo: `${Math.min(feitasHoje, metaAnalises)} de ${metaAnalises} análises` })}
+          <span class="num num-m" aria-hidden="true">${Math.min(feitasHoje, metaAnalises)}<span class="de"> de ${metaAnalises}</span></span></div>
+        <p class="apoio mt-2 sem-margem">Análises de posições diferentes: quiz, aleatório, trilha ou revisão. Sequência de análises: ${seq.progresso} de ${tamSeq} aprovadas.</p>
+        ${marcos.map((m) => `
+        <label class="marco ${m.feito ? 'feito' : ''}">
+          <input type="checkbox" ${m.feito ? 'checked' : ''} data-marco="${m.id}">
+          <span class="texto">${esc(m.texto)}</span>
+        </label>`).join('')}
+      </section>
+
+      ${pend.length ? `<section class="secao" aria-labelledby="t-rev">
+        <div class="painel-coral">
+          <div class="secao-cabeca"><h3 id="t-rev">Revisões</h3><span class="espaco"></span><span class="num num-m">${pend.length}</span></div>
+          <p class="apoio">Posições com erro ou que não funcionaram no treino voltam após 1, 3 e 7 dias.</p>
+          <button type="button" class="botao secundario largo" data-revisar>Revisar agora</button>
+        </div>
+      </section>` : ''}
+
+      ${novidadesHtml(novidades)}
+
+      <section class="secao" aria-labelledby="t-semana">
+        <div class="linha"><h3 id="t-semana">Semana</h3><span class="espaco"></span><span class="selo sol">${seqSem} semana(s) seguida(s)</span></div>
+        <div class="metricas">
+          ${metrica(semana.treinos, semana.metaTreinos, 'treinos')}
+          ${metrica(semana.estudos, semana.metaEstudos, 'dias de estudo')}
+          ${semana.metaMobilidade ? metrica(semana.mobilidade, semana.metaMobilidade, 'mobilidade') : ''}
+        </div>
+        <p class="apoio mt-3 sem-margem">${semana.cumprida ? 'Meta cumprida nesta semana!' : 'A sequência conta semanas cumpridas, não dias seguidos.'}
+          ${E.mobilidadeDoDia(data).length ? 'Mobilidade de hoje feita.' : 'Mobilidade: 1 a 2 sessões por semana, 15 a 30 minutos.'}</p>
+        <div class="linha mt-2"><a class="botao discreto" href="#/mobilidade">${E.mobilidadeDoDia(data).length ? 'Ver a rotina' : 'Mobilidade'} · nível ${E.nivelMobilidade()}</a><a class="botao texto" href="#/progresso#ajustes">Ajustar meta</a></div>
+      </section>
+
+      ${sugestoes(plano.tecnicaId).length ? `<section class="secao" aria-labelledby="t-sug">
+        <h3 id="t-sug">${planejada ? 'Sugestões ligadas ao plano' : 'Sugestões'}</h3>
+        <ul class="lista">${sugestoes(plano.tecnicaId).map((s) => `<li><a class="item" href="#/tecnica/${s.id}"><span class="corpo"><span class="nome">${esc(tecnica(s.id).nome)}</span><br><span class="meta">${esc(s.motivo)}</span></span><span class="seta">${ICONES.seta}</span></a></li>`).join('')}</ul>
+      </section>` : ''}
+
+      ${login ? `<div class="rodape-login">
+        <p class="apoio">O progresso está só neste aparelho. Entre com sua conta Google para ter o mesmo progresso no celular e no computador.</p>
+        <button type="button" class="botao discreto" data-entrar-google>Entrar com Google</button>
+      </div>` : ''}
+    </div>
+    </div>`;
+
+  const escolherPlano = () => escolherTecnica('Técnica que vou treinar', (id) => { E.definirPlano(data, { tecnicaId: id }); toast('Plano do dia definido.'); renderHoje(el, irPara); });
+  el.querySelector('[data-escolher-plano]')?.addEventListener('click', escolherPlano);
+  el.querySelector('[data-trocar-plano]')?.addEventListener('click', escolherPlano);
+  el.querySelector('[data-pre-aula]').addEventListener('click', () => {
+    // Não repete posições já analisadas hoje (em qualquer modo).
+    const jaFeitas = new Set(E.analisesDoDia(data).map((a) => a.tecnicaId));
+    const fila = filaPreAula(plano.tecnicaId, tamanhoQuiz + jaFeitas.size).filter((id) => !jaFeitas.has(id)).slice(0, tamanhoQuiz);
+    estudar('pre-aula', { fila, data, tecnicaId: fila[0] }, irPara);
+  });
+  el.querySelector('[data-na-aula]')?.addEventListener('click', () => abrirModoTatame(planejada, { aoSalvarTreino: () => renderHoje(el, irPara) }));
+  el.querySelectorAll('[data-treino]').forEach((b) => b.addEventListener('click', () => abrirTreino(data, null, () => renderHoje(el, irPara))));
+  el.querySelector('[data-entrar-google]')?.addEventListener('click', async (e) => {
+    const b = e.currentTarget;
+    b.disabled = true;
+    b.textContent = 'Entrando…';
+    try {
+      await S.entrar();
+    } catch (err) {
+      toast(err.message);
+      b.disabled = false;
+      b.textContent = 'Entrar com Google';
+    }
+  });
+  el.querySelector('[data-revisar]')?.addEventListener('click', () => estudar('revisoes', {}, irPara));
+  // "Revisar" só abre a análise da técnica: nada é agendado sozinho.
+  el.querySelectorAll('[data-revisar-novidade]').forEach((b) => b.addEventListener('click', () => estudar('avulsa', { tecnicaId: b.dataset.revisarNovidade }, irPara)));
+  el.querySelector('[data-novidades-vistas]')?.addEventListener('click', () => {
+    E.marcarNovidadesVistas(novidades.map((n) => n.chave));
+    renderHoje(el, irPara);
+  });
+  el.querySelectorAll('[data-marco]').forEach((c) => c.addEventListener('change', () => { E.definirPlano(data, { [c.dataset.marco]: c.checked }); renderHoje(el, irPara); }));
+}

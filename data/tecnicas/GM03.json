@@ -1,0 +1,55 @@
+{
+  "id": "GM03",
+  "nome": "Guarda X",
+  "bloco": 11,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda aberta – por baixo",
+  "posicao_chegada": "Guarda X – por baixo",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Ficar embaixo do centro do adversário em pé, com as duas pernas controlando uma perna dele",
+  "prerequisito": "Estar por baixo do quadril dele com uma pegada na perna, vindo da borboleta, da aranha ou do single-leg X",
+  "passos": [
+    "Abraçar a perna dele por fora com um braço",
+    "Colocar o pé de baixo atrás do joelho dele",
+    "Colocar o pé de cima no quadril do lado oposto",
+    "Cruzar as pernas em X e segurar a manga ou a calça com a mão livre"
+  ],
+  "pontos_atencao": [
+    "Ombro embaixo do quadril dele",
+    "Pernas em X empurram em direções opostas",
+    "Cabeça colada na perna presa"
+  ],
+  "erro_comum": "Ficar longe da perna: ele senta no seu quadril e amassa o X",
+  "principios": [
+    {
+      "id": "kuzushi",
+      "principal": true
+    },
+    {
+      "id": "quadril",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Abaixa a base e tenta pisar no seu quadril",
+  "continuacao": "R21",
+  "conexoes": [
+    "R21",
+    "GM04",
+    "R09"
+  ],
+  "videos": [
+    {
+      "youtube_id": "cEdnyG5L2DQ",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "fnzuVl52wis",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

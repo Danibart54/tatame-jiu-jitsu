@@ -1,0 +1,55 @@
+{
+  "id": "FA01",
+  "nome": "Estrangulamento D'Arce (brabo)",
+  "bloco": 16,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Gravata de frente (front headlock) – por cima",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Estrangular passando o braço por baixo da axila e do pescoço do adversário",
+  "prerequisito": "Gravata de frente com o braço dele dentro da sua gravata",
+  "passos": [
+    "Da gravata de frente, passar o braço por baixo da axila e do pescoço dele",
+    "Segurar o próprio bíceps com a mão",
+    "Fechar a outra mão atrás da cabeça dele",
+    "Cair de lado e apertar espremendo os cotovelos"
+  ],
+  "pontos_atencao": [
+    "Braço entra fundo, até o ombro",
+    "Ombro dele colado no pescoço",
+    "Apertar espremendo, não puxando"
+  ],
+  "erro_comum": "Braço raso, na altura do queixo: ele esconde o pescoço",
+  "principios": [
+    {
+      "id": "posicao",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Esconde o braço e levanta a cabeça",
+  "continuacao": "FA02",
+  "conexoes": [
+    "Q12",
+    "FA07",
+    "FA08"
+  ],
+  "videos": [
+    {
+      "youtube_id": "i45k6JccjQY",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "VOliFfkp5Ik",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

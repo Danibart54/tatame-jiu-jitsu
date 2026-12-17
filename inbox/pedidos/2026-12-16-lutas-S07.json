@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-16-lutas-S07",
+  "para": "analista-lutas",
+  "de": "conselho item 14",
+  "criado_em": "2026-12-16",
+  "tipo": "luta para técnica do exame sem luta",
+  "tecnica": {
+    "id": "S07",
+    "nome": "Saída do joelho na barriga",
+    "bloco": 3,
+    "obrigatoria": false,
+    "posicao_partida": "Joelho na barriga – por baixo",
+    "posicao_chegada": "Guarda aberta – por baixo"
+  },
+  "o_que_procurar": "Atleta por baixo do joelho na barriga que empurra o joelho (não o peito) para baixo e para o lado, faz fuga de quadril para o lado oposto, coloca o joelho por dentro e repõe a guarda sem virar de costas.",
+  "lado_a_analisar": "quem está por baixo (quem sai)",
+  "modalidade": "nogi",
+  "modalidade_alternativa": "gi",
+  "onde_procurar": "Lutas em que o joelho na barriga foi pontuado e o adversário saiu logo depois (o placar de 2 pontos ajuda a achar o lance no relato lance a lance).",
+  "prioridade": 10,
+  "prioridade_nivel": "média (saída do bloco 3)",
+  "criterio_de_aceite": [
+    "Luta com fatos confirmados (evento, ano, atletas, resultado) e URL",
+    "Momento com tecnica_id S07 e descrição do lado de quem sai",
+    "Vídeo oficial ou de canal legítimo, só embed"
+  ],
+  "fonte_da_fila": "public/data/tecnicas.json (versao 331df1b836) cruzado com os tecnica_id dos momentos de inbox/lutas/ em 2026-12-16",
+  "status": "aberto"
+}

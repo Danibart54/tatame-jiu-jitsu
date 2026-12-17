@@ -1,0 +1,271 @@
+// Player embutido do YouTube (youtube-nocookie), tocando dentro da página.
+// Se o vídeo não puder ser exibido, passa sozinho para o próximo da técnica e guarda a falha
+// (E.videosFalhos); se nenhum tocar, mostra um aviso e deixa colar outro link.
+// Com trecho marcado pelo dono (E.trechos), o vídeo abre no ponto certo; "Marcar trecho" lê o segundo do player.
+import { obter, trocarVideo, videosDaTecnica, videoFalhando, registrarFalhaVideo, registrarVideoTocou, ERROS_EMBED, trechosDoVideo, marcarTrecho, excluirTrecho } from './estado.js';
+import { esc, toast } from './ui.js';
+
+let apiPromessa = null;
+function carregarApi() {
+  if (window.YT?.Player) return Promise.resolve(window.YT);
+  if (!apiPromessa) {
+    apiPromessa = new Promise((ok, falha) => {
+      const anterior = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => { anterior?.(); ok(window.YT); };
+      const s = document.createElement('script');
+      s.src = 'https://www.youtube.com/iframe_api';
+      s.onerror = falha;
+      document.head.append(s);
+      setTimeout(() => falha(new Error('tempo esgotado')), 6000);
+    }).catch((e) => { apiPromessa = null; throw e; });
+  }
+  return apiPromessa;
+}
+
+/** Extrai o ID de 11 caracteres de um link do YouTube (watch, youtu.be, shorts, embed) ou do próprio ID. */
+export function extrairId(texto) {
+  const s = (texto || '').trim();
+  if (/^[\w-]{11}$/.test(s)) return s;
+  const m = s.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/);
+  return m ? m[1] : null;
+}
+
+const IDIOMAS = { pt: 'português', es: 'espanhol', en: 'inglês' };
+
+/** 75 → "1:15"; 3725 → "1:02:05". */
+export function formatarTempo(seg) {
+  if (seg == null || !Number.isFinite(Number(seg))) return '';
+  const s = Math.max(0, Math.floor(Number(seg)));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const r = String(s % 60).padStart(2, '0');
+  return h ? `${h}:${String(m).padStart(2, '0')}:${r}` : `${m}:${r}`;
+}
+
+/** "1:15", "1:02:05" ou "75" → segundos; vazio → null; inválido → NaN. */
+export function lerTempo(texto) {
+  const s = String(texto ?? '').trim();
+  if (!s) return null;
+  if (!/^\d+(:\d{1,2}){0,2}$/.test(s)) return NaN;
+  return s.split(':').reduce((acc, p) => acc * 60 + Number(p), 0);
+}
+
+/** Texto de um trecho: "0:42 a 1:10" ou "a partir de 0:42". */
+export const textoTrecho = (x) => (x.fim_seg != null ? `${formatarTempo(x.inicio_seg)} a ${formatarTempo(x.fim_seg)}` : `a partir de ${formatarTempo(x.inicio_seg)}`);
+
+export function urlEmbed({ youtube_id, inicio_seg, fim_seg }) {
+  const p = new URLSearchParams({ playsinline: '1', rel: '0', modestbranding: '1' });
+  if (inicio_seg != null) p.set('start', String(inicio_seg));
+  if (fim_seg != null) p.set('end', String(fim_seg));
+  return `https://www.youtube-nocookie.com/embed/${youtube_id}?${p}`;
+}
+
+/**
+ * Player leve para um trecho (luta, "ver o trecho" no quiz): iframe simples, só criado quando chamado.
+ * Abre no início do trecho e para no fim (quando houver).
+ */
+export function montarTrechoIframe(el, { youtube_id, inicio_seg = null, fim_seg = null, titulo = 'Vídeo' }) {
+  el.innerHTML = navigator.onLine === false
+    ? '<p class="video-troca" role="status">Sem internet: o vídeo não pode carregar agora.</p>'
+    : `<div class="video-caixa"><iframe src="${urlEmbed({ youtube_id, inicio_seg, fim_seg })}&amp;autoplay=1" title="${esc(titulo)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+}
+
+/** Monta a área de vídeo da técnica dentro do elemento. */
+export function montarVideo(el, t) {
+  const custom = obter().videosCustom[t.id];
+  const videos = videosDaTecnica(t);
+  let atual = 0;
+  let player = null;
+  let inteiro = false; // "ver vídeo inteiro": ignora o trecho marcado
+  let marcando = false;
+  const falharamAgora = new Set(); // índices que falharam nesta tela (não tenta de novo em círculo)
+  // Trecho marcado da técnica neste vídeo (o mais recente).
+  const trechoDe = (v) => (v ? trechosDoVideo(v.youtube_id, t.id)[0] ?? null : null);
+
+  el.innerHTML = `
+    <div class="video-caixa"><div id="player-${t.id}"></div></div>
+    <div class="video-barra">
+      ${videos.length > 1 ? videos.map((_, i) => `<button type="button" class="chip" data-video="${i}" aria-pressed="${i === 0}">Vídeo ${i + 1}</button>`).join('') : ''}
+      <span class="sutil pequeno" data-legenda></span>
+      <span class="espaco"></span>
+      <button type="button" class="botao discreto" data-trocar>Vídeo com problema?</button>
+    </div>
+    <div class="video-trecho" data-trecho hidden></div>
+    <div data-marcar-area></div>
+    <div data-aviso></div>`;
+
+  const legenda = el.querySelector('[data-legenda]');
+  const aviso = el.querySelector('[data-aviso]');
+  const faixaTrecho = el.querySelector('[data-trecho]');
+  const areaMarcar = el.querySelector('[data-marcar-area]');
+
+  /** Linha do trecho: "Trecho marcado: 0:42 a 1:10" + "Ver vídeo inteiro" / "Ver só o trecho" + "Marcar trecho". */
+  function desenharTrecho() {
+    const v = videos[atual];
+    const x = trechoDe(v);
+    faixaTrecho.hidden = !v;
+    if (!v) return;
+    faixaTrecho.innerHTML = `
+      ${x ? `<p class="apoio sem-margem">${inteiro ? 'Vídeo inteiro. ' : 'Abrindo no '}trecho marcado: <strong>${esc(textoTrecho(x))}</strong>${x.nota ? ` · ${esc(x.nota)}` : ''}</p>` : ''}
+      <div class="linha">
+        ${x ? `<button type="button" class="botao discreto" data-inteiro>${inteiro ? 'Ver só o trecho' : 'Ver vídeo inteiro'}</button>` : ''}
+        <button type="button" class="botao texto" data-marcar aria-expanded="${marcando}">${marcando ? 'Fechar marcação' : x ? 'Corrigir trecho' : 'Marcar trecho'}</button>
+      </div>`;
+    faixaTrecho.querySelector('[data-inteiro]')?.addEventListener('click', () => { inteiro = !inteiro; tocar(atual); });
+    faixaTrecho.querySelector('[data-marcar]').addEventListener('click', () => {
+      marcando = !marcando;
+      desenharTrecho();
+      desenharMarcacao();
+      areaMarcar.querySelector('[data-aqui="ini"]')?.focus();
+    });
+  }
+
+  function fecharMarcacao() { marcando = false; desenharTrecho(); desenharMarcacao(); }
+
+  /** Modo "Marcar trecho": "Começa aqui" e "Termina aqui" leem o segundo do player; dá para corrigir digitando. */
+  function desenharMarcacao() {
+    if (!marcando) { areaMarcar.innerHTML = ''; return; }
+    const v = videos[atual];
+    const x = trechoDe(v);
+    const pid = `${t.id}-${atual}`;
+    areaMarcar.innerHTML = `
+      <form class="marcar-trecho" data-form-trecho aria-label="Marcar trecho do vídeo">
+        <p class="apoio sem-margem">Toque o vídeo e marque onde a técnica começa e termina. O vídeo desta técnica passa a abrir nesse trecho.</p>
+        <div class="marcar-grade">
+          <div>
+            <label class="campo" for="ini-${pid}">Começa em</label>
+            <input id="ini-${pid}" type="text" inputmode="numeric" placeholder="0:00" autocomplete="off" value="${x ? formatarTempo(x.inicio_seg) : ''}" data-ini>
+            <button type="button" class="botao secundario largo mt-2" data-aqui="ini">Começa aqui</button>
+          </div>
+          <div>
+            <label class="campo" for="fim-${pid}">Termina em</label>
+            <input id="fim-${pid}" type="text" inputmode="numeric" placeholder="0:00" autocomplete="off" value="${x?.fim_seg != null ? formatarTempo(x.fim_seg) : ''}" data-fim>
+            <button type="button" class="botao secundario largo mt-2" data-aqui="fim">Termina aqui</button>
+          </div>
+        </div>
+        <label class="campo" for="nota-${pid}">Nota (opcional)</label>
+        <input id="nota-${pid}" type="text" maxlength="200" placeholder="Ex.: olhe o joelho dele" value="${esc(x?.nota ?? '')}" data-nota>
+        <p class="apoio erro-trecho" data-erro-trecho role="status"></p>
+        <div class="grade-2">
+          <button type="submit" class="botao">Salvar trecho</button>
+          ${x ? '<button type="button" class="botao perigo" data-apagar-trecho>Apagar trecho</button>' : '<button type="button" class="botao discreto" data-cancelar>Cancelar</button>'}
+        </div>
+      </form>`;
+    const form = areaMarcar.querySelector('[data-form-trecho]');
+    const erro = form.querySelector('[data-erro-trecho]');
+    form.querySelectorAll('[data-aqui]').forEach((b) => b.addEventListener('click', () => {
+      let seg = NaN;
+      try { seg = player?.getCurrentTime?.(); } catch { /* player ainda carregando */ }
+      if (!Number.isFinite(seg)) { erro.textContent = 'O player ainda não respondeu. Toque o vídeo ou digite o tempo (ex.: 1:15).'; return; }
+      erro.textContent = '';
+      form.querySelector(b.dataset.aqui === 'ini' ? '[data-ini]' : '[data-fim]').value = formatarTempo(seg);
+    }));
+    form.querySelector('[data-cancelar]')?.addEventListener('click', fecharMarcacao);
+    form.querySelector('[data-apagar-trecho]')?.addEventListener('click', () => {
+      excluirTrecho(v.youtube_id, x.id);
+      inteiro = false;
+      toast('Trecho apagado.');
+      fecharMarcacao();
+    });
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const ini = lerTempo(form.querySelector('[data-ini]').value);
+      const fim = lerTempo(form.querySelector('[data-fim]').value);
+      if (ini == null || Number.isNaN(ini) || Number.isNaN(fim)) { erro.textContent = 'Use minutos e segundos, como 1:15, ou só os segundos.'; return; }
+      try {
+        marcarTrecho({ youtubeId: v.youtube_id, tecnicaId: t.id, inicio_seg: ini, fim_seg: fim, nota: form.querySelector('[data-nota]').value });
+      } catch (err) { erro.textContent = err.message; return; }
+      toast('Trecho salvo. O vídeo passa a abrir nele.');
+      fecharMarcacao();
+    };
+  }
+
+  function mostrarAviso(motivo) {
+    aviso.innerHTML = `
+      <div class="video-aviso" role="alert">
+        <p><strong>${esc(motivo)}</strong></p>
+        <p class="pequeno">Cole o link ou o ID de outro vídeo do YouTube para usar no lugar deste. Ele fica salvo só neste aparelho.</p>
+        <form class="linha" data-form>
+          <label class="visual-oculto" for="novo-video-${t.id}">Link ou ID do vídeo</label>
+          <input id="novo-video-${t.id}" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" style="flex:1;min-width:200px">
+          <button class="botao" type="submit">Usar este vídeo</button>
+          ${custom ? '<button class="botao discreto" type="button" data-restaurar>Voltar ao original</button>' : ''}
+        </form>
+        <p class="pequeno" data-erro></p>
+      </div>`;
+    aviso.querySelector('[data-form]').onsubmit = (e) => {
+      e.preventDefault();
+      const id = extrairId(aviso.querySelector('input').value);
+      if (!id) { aviso.querySelector('[data-erro]').textContent = 'Não reconheci um link do YouTube. Confira e tente de novo.'; return; }
+      trocarVideo(t.id, id);
+      montarVideo(el, t);
+    };
+    aviso.querySelector('[data-restaurar]')?.addEventListener('click', () => { trocarVideo(t.id, null); montarVideo(el, t); });
+  }
+
+  function iframeSimples(v) {
+    const alvo = el.querySelector('.video-caixa');
+    alvo.innerHTML = `<iframe src="${urlEmbed(v)}" title="Vídeo: ${esc(t.nome)}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  }
+
+  function falhou(i, codigo) {
+    falharamAgora.add(i);
+    const deEmbed = ERROS_EMBED.includes(codigo);
+    if (deEmbed) registrarFalhaVideo(videos[i].youtube_id, t.id, codigo);
+    const prox = [...videos.keys()].map((k) => (i + k) % videos.length).find((k) => !falharamAgora.has(k));
+    if (prox == null) {
+      const fora = deEmbed ? ' A pergunta sobre o vídeo fica de fora da análise.' : '';
+      mostrarAviso(`${videos.length > 1 ? 'Nenhum vídeo desta técnica tocou aqui.' : 'Este vídeo não tocou aqui.'}${fora}`);
+      return;
+    }
+    tocar(prox);
+    avisoTroca(`Vídeo ${i + 1} indisponível; mostrando o vídeo ${prox + 1}.`);
+  }
+
+  function avisoTroca(texto) {
+    aviso.innerHTML = `<p class="video-troca" role="status">${esc(texto)}</p>`;
+  }
+
+  function tocar(i) {
+    if (atual !== i) { inteiro = false; marcando = false; }
+    atual = i;
+    aviso.innerHTML = '';
+    const tr = trechoDe(videos[i]);
+    // Com trecho marcado, o vídeo abre no ponto certo (e para no fim), a não ser em "ver vídeo inteiro".
+    const v = tr && !inteiro ? { ...videos[i], inicio_seg: tr.inicio_seg, fim_seg: tr.fim_seg ?? undefined } : videos[i];
+    desenharTrecho();
+    desenharMarcacao();
+    el.querySelectorAll('[data-video]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.video) === i)));
+    const partes = [];
+    if (v.custom) partes.push('vídeo escolhido por você');
+    if (v.revisao) partes.push('vídeo de revisão: mostra várias técnicas do bloco');
+    if (v.idioma && v.idioma !== 'pt') partes.push(`em ${IDIOMAS[v.idioma] ?? v.idioma}`);
+    legenda.textContent = partes.join(' · ');
+
+    if (!navigator.onLine) { mostrarAviso('Sem internet: o vídeo não pode carregar agora.'); return; }
+    el.querySelector('.video-caixa').innerHTML = `<div id="player-${t.id}"></div>`;
+    carregarApi()
+      .then((YT) => {
+        player?.destroy?.();
+        player = new YT.Player(`player-${t.id}`, {
+          host: 'https://www.youtube-nocookie.com',
+          videoId: v.youtube_id,
+          playerVars: { playsinline: 1, rel: 0, modestbranding: 1, ...(v.inicio_seg != null && { start: v.inicio_seg }), ...(v.fim_seg != null && { end: v.fim_seg }) },
+          events: {
+            onError: (e) => { if (atual === i) falhou(i, e.data); },
+            onStateChange: (e) => { if (e.data === 1) registrarVideoTocou(v.youtube_id); }, // 1 = tocando
+          },
+        });
+      })
+      .catch(() => { player = null; iframeSimples(v); });
+  }
+
+  el.querySelectorAll('[data-video]').forEach((b) => b.addEventListener('click', () => tocar(Number(b.dataset.video))));
+  el.querySelector('[data-trocar]').addEventListener('click', () => mostrarAviso('Trocar o vídeo desta técnica'));
+  // Começa pelo vídeo com trecho marcado (se ele toca) ou pelo primeiro que não está marcado como quebrado.
+  const comTrecho = videos.findIndex((v) => trechoDe(v) && !videoFalhando(v.youtube_id));
+  const inicial = comTrecho >= 0 ? comTrecho : videos.findIndex((v) => !videoFalhando(v.youtube_id));
+  if (videos.length) tocar(inicial >= 0 ? inicial : 0);
+  else mostrarAviso('Esta técnica ainda não tem vídeo.');
+  return () => player?.destroy?.();
+}

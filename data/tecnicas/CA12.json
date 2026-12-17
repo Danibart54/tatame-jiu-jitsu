@@ -1,0 +1,72 @@
+{
+  "id": "CA12",
+  "nome": "Costas pelo crab ride",
+  "bloco": 15,
+  "nivel": 5,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Crab ride",
+  "posicao_chegada": "Costas – atacando",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Sair do crab ride para as costas, estendendo o corpo dele e trocando os ganchos invertidos pelos normais",
+  "prerequisito": "Ganchos invertidos atrás dos joelhos dele e pegada na faixa ou no quadril",
+  "passos": [
+    "Do crab ride, manter os ganchos invertidos atrás dos joelhos dele e as mãos na faixa (com kimono) ou no quadril e nas coxas (sem kimono)",
+    "Levantar o quadril e estender o corpo dele para trás, expondo as costas",
+    "Subir pelas costas dele trocando a pegada para o cinto de segurança",
+    "Trocar os ganchos invertidos pelos ganchos normais e estabilizar (C05)"
+  ],
+  "pontos_atencao": [
+    "Ganchos presos até o tronco estar controlado",
+    "Quadril alto para estender o corpo dele",
+    "Cinto de segurança antes de trocar os ganchos"
+  ],
+  "erro_comum": "Soltar os ganchos antes de ter o tronco dele controlado: ele senta e vira de frente",
+  "principios": [
+    {
+      "id": "quadril",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    },
+    {
+      "id": "posicao",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Tenta descer o quadril e sentar no tatame para esconder as costas",
+  "continuacao": "C05",
+  "conexoes": [
+    "CA09",
+    "C05",
+    "RA01",
+    "RA02",
+    "GM10",
+    "C06"
+  ],
+  "videos": [
+    {
+      "youtube_id": "U5cY6NFd_WI",
+      "idioma": "en",
+      "fonte": "https://www.youtube.com/watch?v=U5cY6NFd_WI"
+    },
+    {
+      "youtube_id": "-0xdWKfbbYE",
+      "idioma": "en",
+      "fonte": "https://www.youtube.com/watch?v=-0xdWKfbbYE"
+    }
+  ],
+  "seguranca": "Os ganchos invertidos prendem os joelhos dele: ao estender o corpo, suba devagar e solte se ele avisar dor no joelho ou nas costas.",
+  "fontes": [
+    "https://www.bjjee.com/articles/the-crab-ride-for-bjj-gi-and-no-gi/",
+    "https://www.grapplearts.com/?p=20957",
+    "https://live.atosbjjondemand.com/back-takes/videos/crab-ride-to-back-take",
+    "https://bjjfanatics.com/blogs/news/crab-ride-back-take"
+  ],
+  "origem": [
+    "inbox/posicoes/2026-12-16-costas-pelo-crab-ride.json"
+  ],
+  "aprovado_em": "2026-12-17"
+}

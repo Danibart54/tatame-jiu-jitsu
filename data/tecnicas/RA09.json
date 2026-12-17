@@ -1,0 +1,55 @@
+{
+  "id": "RA09",
+  "nome": "Raspagem da Reverse De La Riva",
+  "bloco": 12,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Reverse De La Riva – por baixo",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "inverter",
+  "objetivo": "Desequilibrar com o gancho da Reverse De La Riva e subir por cima ou entrar na 50/50",
+  "prerequisito": "Reverse De La Riva e pegada na calça da perna de trás",
+  "passos": [
+    "Manter o gancho por dentro e pegar a calça de trás",
+    "Puxar a perna de trás com a mão",
+    "Empurrar a perna da frente com o gancho",
+    "Subir por cima ou entrar na 50/50"
+  ],
+  "pontos_atencao": [
+    "Gancho fundo",
+    "Puxar a base de trás antes de empurrar",
+    "Seguir rápido para não ficar embaixo"
+  ],
+  "erro_comum": "Raspar sem puxar a perna de trás",
+  "principios": [
+    {
+      "id": "kuzushi",
+      "principal": true
+    },
+    {
+      "id": "angulo",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Pisa à frente e recupera a base",
+  "continuacao": "GM06",
+  "conexoes": [
+    "GM02",
+    "RA02",
+    "P23"
+  ],
+  "videos": [
+    {
+      "youtube_id": "xVCOgqpEU4s",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "0v5anYg57nE",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

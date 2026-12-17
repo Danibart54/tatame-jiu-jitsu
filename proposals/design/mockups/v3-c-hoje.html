@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup v3-C – Hoje (C · azul-royal + fita vermelha + amarelo)</title>
+<link rel="stylesheet" href="v2.css">
+<link rel="stylesheet" href="v3.css">
+<link rel="stylesheet" href="v3-c.css">
+<!-- Tema pelo endereço: v3-c-hoje.html#claro ou v3-c-hoje.html#escuro -->
+<script>document.documentElement.dataset.tema = location.hash.includes('escuro') ? 'escuro' : 'claro';</script>
+<style>:root { background: var(--fundo); }</style>
+</head>
+<body class="tema">
+<main class="tela hoje" id="tela">
+  <header class="topo">
+    <span class="marca"><span class="faixa-mini" aria-hidden="true"><b></b><span class="ponta p"><i class="g c"></i><i class="g c"></i></span></span>Tatame</span>
+    <a class="contador" href="#" aria-label="12 dias seguidos. Hoje ainda não conta.">
+      <span class="ponta p" aria-hidden="true"><i class="g c"></i><i class="g c"></i><i class="g h"></i></span><span class="num">12</span></a>
+    <button class="conta" aria-label="Conta">D</button>
+  </header>
+
+  <div class="linha" style="align-items:baseline;margin:0 0 10px">
+    <h1 class="t-tela">Hoje</h1><span class="apoio">quarta, 16 de dezembro</span>
+  </div>
+
+  <!-- A faixa: dias seguidos -->
+  <section class="faixa-dias" aria-labelledby="t-dias">
+    <h2 id="t-dias" class="visual-oculto">Dias seguidos</h2>
+    <div class="topo-dias">
+      <span class="num num-gg">12</span>
+      <div style="padding-bottom:6px">
+        <div class="rot">dias seguidos</div>
+        <div class="apoio">Falta o grau de hoje: registre o treino ou faça 3 análises.</div>
+      </div>
+    </div>
+    <div style="margin-top:8px">
+      <span class="ponta g7" role="img" aria-label="Últimos 7 dias: 6 contaram, hoje ainda não"><i class="g c"></i><i class="g c"></i><i class="g c"></i><i class="g c"></i><i class="g c"></i><i class="g c"></i><i class="g h"></i></span>
+      <div class="dias-rotulos" aria-hidden="true"><span>qui</span><span>sex</span><span>sáb</span><span>dom</span><span>seg</span><span>ter</span><span class="hoje">hoje</span></div>
+    </div>
+  </section>
+
+  <div class="colunas">
+  <div>
+    <!-- A ficha: plano do dia -->
+    <section class="ficha" aria-labelledby="t-plano">
+      <div class="linha" style="flex-wrap:nowrap"><span class="apoio" style="font-weight:700">Antes da aula</span>
+        <span class="nivel"><span class="faixa" aria-hidden="true" style="--cor:var(--faixa-azul)"><b></b><i></i></span>Nível 2</span>
+        <span class="espaco"></span><a class="botao texto" href="#" style="padding:0 4px">Trocar</a></div>
+      <h2 id="t-plano" class="t-secao">Raspagem de gancho (De La Riva)</h2>
+      <p class="rota-txt">Guarda aberta – por baixo <span class="seta" aria-label="leva a">→</span> 100 kg – por cima</p>
+      <button class="botao fita largo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>Quiz pré-aula · 2 posições</button>
+    </section>
+
+    <!-- Depois do treino -->
+    <section class="secao" style="padding-top:16px" aria-labelledby="t-depois">
+      <h2 id="t-depois" class="visual-oculto">Depois do treino</h2>
+      <button class="botao primario largo alto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Registrar treino de hoje</button>
+      <p class="apoio" style="margin:8px 0 0">Aula + rola, com kimono, média, 1 h já vêm marcados.</p>
+    </section>
+  </div>
+
+  <div>
+    <section class="secao" aria-labelledby="t-meta">
+      <div class="linha" style="flex-wrap:nowrap"><h2 id="t-meta" class="t-secao">Meta do dia</h2><span class="espaco"></span>
+        <span class="ponta" role="img" aria-label="1 de 3 análises"><i class="g c"></i><i class="g"></i><i class="g"></i></span>
+        <span class="num num-m">1<span class="de"> de 3</span></span></div>
+      <p class="apoio" style="margin:6px 0 0">Análises de posições diferentes: quiz, aleatório, trilha ou revisão. Sequência atual: 3.</p>
+      <label class="marco"><span class="caixa" aria-hidden="true"></span><span>Tentar a raspagem de gancho 3 vezes no rola</span></label>
+    </section>
+
+    <section class="secao" aria-labelledby="t-rev">
+      <div class="painel-coral">
+        <div class="linha" style="flex-wrap:nowrap;align-items:flex-end"><h2 id="t-rev" class="t-secao">Revisões</h2><span class="espaco"></span><span class="num num-m">4</span></div>
+        <p class="apoio" style="margin:4px 0 12px">Erros e o que não funcionou no treino voltam em 1, 3 e 7 dias.</p>
+        <button class="botao secundario largo">Revisar agora</button>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="t-semana">
+      <div class="linha"><h2 id="t-semana" class="t-secao">Semana</h2><span class="espaco"></span><span class="selo">5 semanas cumpridas</span></div>
+      <div class="metricas">
+        <div><span class="num num-m">2<span class="de"> de 3</span></span><span class="rot">treinos</span>
+          <span class="ponta p" aria-hidden="true"><i class="g c"></i><i class="g c"></i><i class="g"></i></span></div>
+        <div><span class="num num-m">3<span class="de"> de 4</span></span><span class="rot">dias de estudo</span>
+          <span class="ponta p" aria-hidden="true"><i class="g c"></i><i class="g c"></i><i class="g c"></i><i class="g"></i></span></div>
+        <div><span class="num num-m">0<span class="de"> de 1</span></span><span class="rot">mobilidade</span>
+          <span class="ponta p" aria-hidden="true"><i class="g"></i></span></div>
+      </div>
+      <div class="linha" style="margin-top:14px"><a class="botao discreto" href="#">Mobilidade · nível 1</a><a class="botao texto" href="#">Ajustar meta</a></div>
+    </section>
+
+    <div class="rodape-login">
+      <p class="apoio" style="margin:0;flex:1">O progresso está só neste aparelho.</p>
+      <button class="botao discreto">Entrar com Google</button>
+    </div>
+  </div>
+  </div>
+
+  <nav class="abas" aria-label="Seções">
+    <a href="#" class="ativa" aria-current="page"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg></span>Hoje</a>
+    <a href="#"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg></span>Estudar</a>
+    <a href="#"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Calendário</a>
+    <a href="#"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Progresso</a>
+  </nav>
+</main>
+</body>
+</html>

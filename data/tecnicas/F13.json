@@ -1,0 +1,49 @@
+{
+  "id": "F13",
+  "nome": "Sprawl (movimento individual)",
+  "bloco": 1,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Exercício individual",
+  "posicao_chegada": "Exercício individual",
+  "objetivo_tipo": "proteger",
+  "objetivo": "Defender ataques às pernas jogando o quadril no chão",
+  "prerequisito": "Estar em base e atento à mudança de nível",
+  "passos": [
+    "Em base, perceber a entrada nas pernas",
+    "Jogar as pernas para trás",
+    "Quadril desce pesado no chão",
+    "Voltar à base"
+  ],
+  "pontos_atencao": [
+    "Pernas afastadas e esticadas para trás",
+    "Peso no quadril, não nos joelhos",
+    "Cabeça alta"
+  ],
+  "erro_comum": "Ajoelhar em vez de jogar as pernas para trás",
+  "principios": [
+    {
+      "id": "base",
+      "principal": true
+    },
+    {
+      "id": "timing",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "",
+  "continuacao": "Q11",
+  "conexoes": [
+    "F07",
+    "Q11"
+  ],
+  "videos": [
+    {
+      "youtube_id": "3CFY47UsWvA",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-01-03.mjs"
+}

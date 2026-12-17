@@ -1,0 +1,50 @@
+{
+  "id": "G22",
+  "nome": "Kimura a partir da guilhotina defendida",
+  "bloco": 5,
+  "nivel": 3,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda fechada – por baixo",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Usar a defesa da guilhotina para entrar na kimura",
+  "prerequisito": "Guilhotina defendida com o braço dele exposto",
+  "passos": [
+    "Atacar a guilhotina",
+    "Ele defende puxando o braço",
+    "Pegar o punho dele e fazer a figura 4",
+    "Girar o quadril e finalizar"
+  ],
+  "pontos_atencao": [
+    "A defesa dele deixa o braço livre",
+    "Figura 4 firme",
+    "Girar o quadril"
+  ],
+  "erro_comum": "Insistir na guilhotina sem pressão",
+  "principios": [
+    {
+      "id": "timing",
+      "principal": true
+    },
+    {
+      "id": "alavanca",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Puxa o braço",
+  "continuacao": "G04",
+  "conexoes": [
+    "G07",
+    "G04"
+  ],
+  "videos": [
+    {
+      "youtube_id": "JZ5FzQTCEm0",
+      "idioma": "es",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+}

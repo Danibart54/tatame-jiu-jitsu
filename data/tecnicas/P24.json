@@ -1,0 +1,50 @@
+{
+  "id": "P24",
+  "nome": "Repor a guarda fechada",
+  "bloco": 6,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda aberta – por baixo",
+  "posicao_chegada": "Guarda fechada – por baixo",
+  "objetivo_tipo": "proteger",
+  "objetivo": "Voltar à guarda fechada a partir da guarda aberta",
+  "prerequisito": "Quadril perto do adversário",
+  "passos": [
+    "Fugir o quadril para perto",
+    "Trazer as pernas em volta da cintura",
+    "Fechar os pés",
+    "Puxar com as pernas"
+  ],
+  "pontos_atencao": [
+    "Quadril perto",
+    "Fechar baixo, na cintura",
+    "Puxar com as pernas"
+  ],
+  "erro_comum": "Fechar alto no peito",
+  "principios": [
+    {
+      "id": "quadril",
+      "principal": true
+    },
+    {
+      "id": "posicao",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Abre a guarda",
+  "continuacao": "G15",
+  "conexoes": [
+    "P18",
+    "G15"
+  ],
+  "videos": [
+    {
+      "youtube_id": "e2gWZR16XMA",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+}

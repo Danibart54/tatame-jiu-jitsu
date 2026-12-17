@@ -1,0 +1,55 @@
+{
+  "id": "NE09",
+  "nome": "Passar por baixo do braço (duck under)",
+  "bloco": 17,
+  "nivel": 2,
+  "modalidade": "nogi",
+  "obrigatoria": false,
+  "posicao_partida": "Em pé",
+  "posicao_chegada": "Costas – atacando",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Passar a cabeça por baixo do braço do adversário para chegar às costas",
+  "prerequisito": "Controle da nuca ou do braço e ele empurrando você",
+  "passos": [
+    "Levantar o cotovelo dele com a mão",
+    "Abaixar e passar a cabeça por baixo do braço",
+    "Dar o passo para o lado de trás",
+    "Travar a cintura e levar ao chão"
+  ],
+  "pontos_atencao": [
+    "Abaixar com as pernas, não com as costas",
+    "Passo profundo para trás dele",
+    "Travar a cintura logo"
+  ],
+  "erro_comum": "Abaixar a cabeça na frente dele e tomar guilhotina",
+  "principios": [
+    {
+      "id": "angulo",
+      "principal": true
+    },
+    {
+      "id": "timing",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Abaixa o braço e fecha o espaço",
+  "continuacao": "NE07",
+  "conexoes": [
+    "Q06",
+    "D06",
+    "NE02"
+  ],
+  "videos": [
+    {
+      "youtube_id": "LfjM-ot3sBg",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "BRXaBhuJLsE",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/nogi.mjs"
+}

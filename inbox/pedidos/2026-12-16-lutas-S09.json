@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-16-lutas-S09",
+  "para": "analista-lutas",
+  "de": "conselho item 14",
+  "criado_em": "2026-12-16",
+  "tipo": "luta para técnica do exame sem luta",
+  "tecnica": {
+    "id": "S09",
+    "nome": "Defesa de quatro apoios",
+    "bloco": 3,
+    "obrigatoria": true,
+    "posicao_partida": "4 apoios – por baixo",
+    "posicao_chegada": "Guarda aberta – por baixo"
+  },
+  "o_que_procurar": "Atleta nos 4 apoios que mantém cotovelos colados aos joelhos e cabeça alta, não deixa entrar os ganchos, controla o braço de quem ataca e repõe a guarda ou inverte, sem entregar as costas.",
+  "lado_a_analisar": "quem está nos 4 apoios (quem defende); anotar o que o atacante tentou (ganchos, pegada na gola)",
+  "modalidade": "gi",
+  "modalidade_alternativa": "nogi",
+  "onde_procurar": "Lutas com kimono em que a defesa dos 4 apoios aparece e é descrita (ex.: atleta que vira para os 4 apoios para evitar a passagem e repõe a guarda).",
+  "prioridade": 6,
+  "prioridade_nivel": "alta (obrigatória do exame)",
+  "criterio_de_aceite": [
+    "Luta com fatos confirmados (evento, ano, atletas, resultado) e URL",
+    "Momento com tecnica_id S09 e descrição do lado de quem defende",
+    "Vídeo oficial ou de canal legítimo, só embed"
+  ],
+  "fonte_da_fila": "public/data/tecnicas.json (versao 331df1b836) cruzado com os tecnica_id dos momentos de inbox/lutas/ em 2026-12-16",
+  "status": "aberto"
+}

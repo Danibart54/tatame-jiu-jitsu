@@ -1,0 +1,56 @@
+{
+  "id": "GM04",
+  "nome": "Single-leg X",
+  "bloco": 11,
+  "nivel": 4,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda aberta – por baixo",
+  "posicao_chegada": "Single-leg X – por baixo",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Controlar uma perna entre as suas para raspar ou entrar nas chaves de pé",
+  "prerequisito": "Perna dele entre as suas e tornozelo abraçado junto à axila",
+  "passos": [
+    "Abraçar o tornozelo dele junto à axila",
+    "Colocar a perna de fora com o pé no quadril dele",
+    "Passar a perna de dentro entre as pernas dele, com o joelho para fora",
+    "Empurrar o quadril e puxar a perna para tirar o equilíbrio"
+  ],
+  "pontos_atencao": [
+    "Tornozelo preso na axila",
+    "Pé no quadril empurra na diagonal",
+    "Joelho de dentro impede ele de virar para dentro"
+  ],
+  "erro_comum": "Soltar o tornozelo e deixar ele dar o passo para passar por fora",
+  "principios": [
+    {
+      "id": "kuzushi",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Dá um passo à frente e tenta ficar firme em pé",
+  "continuacao": "RA08",
+  "conexoes": [
+    "GM03",
+    "GM12",
+    "PE01",
+    "R25"
+  ],
+  "videos": [
+    {
+      "youtube_id": "TAH1mIorp-4",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "9GozCTazh8w",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

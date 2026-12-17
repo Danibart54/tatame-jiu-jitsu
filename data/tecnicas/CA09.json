@@ -1,0 +1,54 @@
+{
+  "id": "CA09",
+  "nome": "Crab ride",
+  "bloco": 15,
+  "nivel": 5,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda aberta – por baixo",
+  "posicao_chegada": "Crab ride",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Controlar o quadril do adversário por trás com ganchos invertidos para chegar às costas",
+  "prerequisito": "Ganchos por dentro das coxas dele, vindo do berimbolo, da K-guard ou da passagem",
+  "passos": [
+    "Por trás, colocar os ganchos por dentro das coxas dele",
+    "Prender o quadril com as pernas",
+    "Segurar a faixa ou a cintura",
+    "Puxar para baixo e subir para as costas"
+  ],
+  "pontos_atencao": [
+    "Ganchos firmes por dentro",
+    "Quadril dele preso",
+    "Chegar às costas antes de ele sentar"
+  ],
+  "erro_comum": "Ganchos rasos e ele sentar no seu quadril",
+  "principios": [
+    {
+      "id": "quadril",
+      "principal": true
+    },
+    {
+      "id": "pegadas",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Senta para esconder as costas",
+  "continuacao": "C05",
+  "conexoes": [
+    "RA01",
+    "GM10"
+  ],
+  "videos": [
+    {
+      "youtube_id": "gQV5nIuNwIU",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "EWZ7DW7ZM7I",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/evolucao.mjs"
+}

@@ -1,0 +1,55 @@
+{
+  "id": "NE04",
+  "nome": "Giro para as costas da gravata de frente (go-behind)",
+  "bloco": 17,
+  "nivel": 2,
+  "modalidade": "nogi",
+  "obrigatoria": false,
+  "posicao_partida": "Gravata de frente (front headlock) – por cima",
+  "posicao_chegada": "Costas – atacando",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Contornar o adversário que está de 4 apoios a partir da gravata de frente e chegar às costas",
+  "prerequisito": "Gravata de frente com peso no peito e controle de um braço",
+  "passos": [
+    "Prender a cabeça e um braço dele",
+    "Bloquear o ombro com o peito e girar para o lado do braço preso",
+    "Passar o joelho por trás do ombro dele",
+    "Chegar às costas e segurar a cintura ou o cinto de segurança"
+  ],
+  "pontos_atencao": [
+    "Peso no ombro dele durante o giro",
+    "Girar curto e perto",
+    "Controlar o quadril ao chegar"
+  ],
+  "erro_comum": "Girar longe e ele sentar de frente",
+  "principios": [
+    {
+      "id": "quadril",
+      "principal": true
+    },
+    {
+      "id": "angulo",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Senta e tenta virar de frente",
+  "continuacao": "C05",
+  "conexoes": [
+    "C01",
+    "C14",
+    "NE03"
+  ],
+  "videos": [
+    {
+      "youtube_id": "NgTGWMA-c_k",
+      "idioma": "en",
+      "legado": true
+    },
+    {
+      "youtube_id": "6wakzXnNVcc",
+      "idioma": "en",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/nogi.mjs"
+}

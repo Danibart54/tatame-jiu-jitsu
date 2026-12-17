@@ -1,0 +1,51 @@
+{
+  "id": "M03",
+  "nome": "Estabilização da montada",
+  "bloco": 8,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Montada – por cima",
+  "posicao_chegada": "Montada – por cima",
+  "objetivo_tipo": "controlar",
+  "objetivo": "Manter a montada sem ser invertido",
+  "prerequisito": "Joelhos baixos e base larga",
+  "passos": [
+    "Joelhos colados no corpo",
+    "Pés por baixo das pernas dele",
+    "Mãos ou braços ajustando a base",
+    "Peso no quadril"
+  ],
+  "pontos_atencao": [
+    "Base larga",
+    "Peso no quadril",
+    "Reagir à ponte abrindo a mão"
+  ],
+  "erro_comum": "Ficar de joelhos altos e sem base",
+  "principios": [
+    {
+      "id": "base",
+      "principal": true
+    },
+    {
+      "id": "posicao",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Faz a ponte",
+  "continuacao": "M04",
+  "conexoes": [
+    "M01",
+    "M15",
+    "M04"
+  ],
+  "videos": [
+    {
+      "youtube_id": "LiJjKHly97w",
+      "idioma": "pt",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+}

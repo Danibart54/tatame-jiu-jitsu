@@ -1,0 +1,50 @@
+{
+  "id": "P21",
+  "nome": "Retenção com inversão",
+  "bloco": 6,
+  "nivel": 3,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda aberta – por baixo",
+  "posicao_chegada": "Guarda aberta – por baixo",
+  "objetivo_tipo": "proteger",
+  "objetivo": "Girar sobre os ombros para recompor a guarda",
+  "prerequisito": "Mobilidade e pescoço protegido",
+  "passos": [
+    "Perceber o passador ganhando o lado",
+    "Girar sobre os ombros, nunca sobre o pescoço",
+    "Trazer as pernas de volta",
+    "Recompor a guarda"
+  ],
+  "pontos_atencao": [
+    "Girar sobre os ombros",
+    "Cabeça de lado",
+    "Recompor rápido"
+  ],
+  "erro_comum": "Girar sobre o pescoço",
+  "principios": [
+    {
+      "id": "quadril",
+      "principal": true
+    },
+    {
+      "id": "protecao",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Tenta passar",
+  "continuacao": "P18",
+  "conexoes": [
+    "P18",
+    "P22"
+  ],
+  "videos": [
+    {
+      "youtube_id": "n9yI1hx7jCY",
+      "idioma": "en",
+      "revisao": true,
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+}

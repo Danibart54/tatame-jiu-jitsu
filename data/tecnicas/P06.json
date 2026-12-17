@@ -1,0 +1,54 @@
+{
+  "id": "P06",
+  "nome": "Passagem da guarda fechada de joelhos",
+  "bloco": 6,
+  "nivel": 1,
+  "modalidade": "ambos",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda fechada – por cima",
+  "posicao_chegada": "100 kg – por cima",
+  "objetivo_tipo": "passar",
+  "objetivo": "Abrir e passar a guarda de joelhos",
+  "prerequisito": "Joelho no cóccix e postura",
+  "passos": [
+    "Com postura, colocar o joelho no cóccix dele",
+    "Abrir a guarda pressionando a coxa",
+    "Passar um braço por baixo da perna",
+    "Empilhar o adversário e ir para o lado"
+  ],
+  "pontos_atencao": [
+    "Postura sólida antes de abrir",
+    "Empilhar bem alto antes de passar",
+    "Nunca deixar um braço sozinho dentro da guarda"
+  ],
+  "erro_comum": "Braço solto no meio",
+  "principios": [
+    {
+      "id": "postura",
+      "principal": true
+    },
+    {
+      "id": "base",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Fecha a guarda",
+  "continuacao": "P14",
+  "conexoes": [
+    "P01",
+    "P14"
+  ],
+  "videos": [
+    {
+      "youtube_id": "hMy0t4Bxw04",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "J_68TRvXO7Y",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+}

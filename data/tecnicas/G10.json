@@ -1,0 +1,54 @@
+{
+  "id": "G10",
+  "nome": "Ezequiel da guarda",
+  "bloco": 5,
+  "nivel": 2,
+  "modalidade": "gi",
+  "obrigatoria": false,
+  "posicao_partida": "Guarda fechada – por baixo",
+  "posicao_chegada": "Finalização",
+  "objetivo_tipo": "finalizar",
+  "objetivo": "Estrangular usando a própria manga",
+  "prerequisito": "Mão dentro da própria manga",
+  "passos": [
+    "Mão dentro da manga",
+    "Braço oposto pela frente do pescoço",
+    "Fechar os cotovelos",
+    "Apertar"
+  ],
+  "pontos_atencao": [
+    "Mão bem dentro da própria manga",
+    "Cotovelos fechando como uma tesoura",
+    "Puxar o adversário para baixo com as pernas"
+  ],
+  "erro_comum": "Pegada solta",
+  "principios": [
+    {
+      "id": "pegadas",
+      "principal": true
+    },
+    {
+      "id": "alavanca",
+      "principal": false
+    }
+  ],
+  "reacao_parceiro": "Afasta a cabeça",
+  "continuacao": "G01",
+  "conexoes": [
+    "G01",
+    "L09"
+  ],
+  "videos": [
+    {
+      "youtube_id": "EvjjJwE0joY",
+      "idioma": "pt",
+      "legado": true
+    },
+    {
+      "youtube_id": "ehP4OU4uH0w",
+      "idioma": "pt",
+      "legado": true
+    }
+  ],
+  "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+}
