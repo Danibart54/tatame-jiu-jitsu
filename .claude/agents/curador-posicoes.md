@@ -32,3 +32,9 @@ Um arquivo por proposta em `inbox/posicoes/<data>-<slug>.json` com:
 - No máximo 10 propostas por execução, priorizando impacto para alunos até faixa roxa.
 - Modismo sem evidência de uso real não entra.
 - Técnica nova fica fora dos blocos 1-10 (roteiro fechado do exame): proponha `bloco` 11 ou maior. O roteiro do exame só muda por decisão explícita do dono.
+
+## Economia (otimizador, aprovado pelo dono em 2026-12-17)
+- No máximo **6 buscas por técnica ou luta**. Sem resultado útil depois disso, registre "sem resultado" e siga para o próximo item.
+- Antes de buscar, leia `state/<seu-nome>.json` e os pedidos em `inbox/pedidos/`: não repita busca já registrada como sem resultado nos últimos 30 dias.
+- Ao terminar cada item, **grave o arquivo na hora** e atualize `state/<seu-nome>.json` (`{ "feitos": [...], "sem_resultado": [{ "id", "data" }] }`), para uma parada por limite de uso não perder trabalho.
+- Resposta final curta: o que foi feito, quantos itens, pendências e dúvidas para o professor (sem repetir o conteúdo dos arquivos).

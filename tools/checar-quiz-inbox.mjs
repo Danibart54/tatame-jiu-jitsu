@@ -1,27 +1,97 @@
-// Confere rascunhos de quiz em inbox/quiz/ antes da aprovação: node tools/checar-quiz-inbox.mjs ID1 ID2 ...
+// Confere rascunhos de quiz em inbox/quiz/ antes da aprovação (v2, proposta de eficiência 2026-12-17).
+// Uso: node tools/checar-quiz-inbox.mjs ID1 ID2 ...
+//      node tools/checar-quiz-inbox.mjs --lote      (todos os rascunhos de inbox/quiz/ que ainda não estão em data/quiz/)
+// ERRO = precisa corrigir (sai com código 1). AVISO = corrigir ou justificar em "observacoes" (não bloqueia).
 import fs from 'node:fs';
+
 const base = JSON.parse(fs.readFileSync('public/data/tecnicas.json', 'utf8'));
-const ids = new Set(base.tecnicas.map((t) => t.id));
-let ruins = 0;
-for (const id of process.argv.slice(2)) {
-  const erros = [];
-  let q;
-  try { q = JSON.parse(fs.readFileSync(`inbox/quiz/${id}.json`, 'utf8')); } catch (e) { console.log(`${id}: JSON inválido ou ausente (${e.message.slice(0, 80)})`); ruins++; continue; }
-  if (q.id_tecnica !== id) erros.push(`id_tecnica ${q.id_tecnica}`);
-  if (q.tecnica) erros.push('tem bloco "tecnica" (não deveria neste lote)');
-  const ps = q.perguntas ?? [];
-  if (ps.length !== 8) erros.push(`${ps.length} perguntas`);
-  const pos = [0, 0, 0, 0];
-  ps.forEach((p, i) => {
-    if (p.alternativas?.length !== 4 || new Set(p.alternativas.map((a) => a.trim().toLowerCase())).size !== 4) erros.push(`Q${i + 1}: alternativas`);
-    if (p.explicacoes?.length !== 4) erros.push(`Q${i + 1}: explicacoes`);
-    if (!(p.correta >= 0 && p.correta <= 3)) erros.push(`Q${i + 1}: correta`); else pos[p.correta]++;
-    if (!p.enunciado || p.timestamp_seg != null) erros.push(`Q${i + 1}: enunciado/timestamp`);
-    for (const m of JSON.stringify(p).matchAll(/\b([A-Z]{1,2}\d{2})\b/g)) if (!ids.has(m[1]) && /^(F|D|S|R|G|P|L|M|C|Q|GM|RA|PA|PE|CA|FA|NE|NC)\d{2}$/.test(m[1])) erros.push(`Q${i + 1}: id inexistente ${m[1]}`);
-  });
-  if (!q.ancora_memoria || !q.dica_drill) erros.push('sem âncora/drill');
-  const rev = ps.filter((p) => p.revisao_professor).length;
-  console.log(`${id}: ${erros.length ? 'ERRO ' + [...new Set(erros)].join('; ') : 'ok'} | certas por índice ${pos.join('/')} | revisão ${rev}`);
-  if (erros.length) ruins++;
+const porId = new Map(base.tecnicas.map((t) => [t.id, t]));
+const doExame = (id) => (porId.get(id)?.bloco ?? 99) <= 10;
+const PADRAO_ID = /^(F|D|S|R|G|P|L|M|C|Q|GM|RA|PA|PE|CA|FA|NE|NC)\d{2}$/;
+const FRACAS = /descans|confort|juiz|placar|vale pontos|ganha pontos|a regra (exige|proíbe)|é proibido|para ele não (ver|perceber)|impressionar|por acaso|tanto faz/i;
+const ABSOLUTAS = /\b(sempre|nunca|nenhum|nenhuma|todas as|todos os)\b/i;
+const palavras = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').match(/[a-z0-9]+/g) ?? [];
+const parecido = (a, b) => {
+  const A = new Set(palavras(a)), B = new Set(palavras(b));
+  const inter = [...A].filter((x) => B.has(x)).length;
+  return inter / Math.max(1, new Set([...A, ...B]).size);
+};
+
+let ids = process.argv.slice(2);
+if (ids[0] === '--lote') {
+  const publicados = new Set(fs.readdirSync('data/quiz').map((f) => f.replace(/\.json$/, '')));
+  ids = fs.readdirSync('inbox/quiz').filter((f) => /^[A-Z]{1,2}\d{2}\.json$/.test(f)).map((f) => f.replace(/\.json$/, '')).filter((id) => !publicados.has(id));
 }
-process.exit(ruins ? 1 : 0);
+
+let nOk = 0, nAviso = 0, nErro = 0;
+for (const id of ids) {
+  const erros = [], avisos = [];
+  let q;
+  try { q = JSON.parse(fs.readFileSync(`inbox/quiz/${id}.json`, 'utf8')); } catch (e) { console.log(`${id}: ERRO JSON inválido ou ausente (${e.message.slice(0, 80)})`); nErro++; continue; }
+
+  // ---- estrutura ----
+  if (q.id_tecnica !== id) erros.push(`id_tecnica "${q.id_tecnica}" diferente do arquivo`);
+  if (!Array.isArray(q.perguntas)) erros.push('"perguntas" ausente no nível de cima (formato aninhado?)');
+  const chavesId = Object.keys(q).filter((k) => PADRAO_ID.test(k));
+  if (chavesId.length) erros.push(`chave com nome de técnica no nível de cima (${chavesId.join(', ')}): formato aninhado`);
+  if (q.tecnica) {
+    if (porId.has(id) && !fs.existsSync(`data/tecnicas/${id}.json`)) avisos.push('bloco "tecnica" num quiz de técnica que já existe (a ficha publicada não muda por aqui)');
+    else {
+      const t = q.tecnica;
+      if (t.id !== id) erros.push(`tecnica.id "${t.id}" diferente do arquivo`);
+      const ligadas = [...(t.conexoes ?? []), t.continuacao].filter(Boolean);
+      for (const c of ligadas) if (!porId.has(c)) erros.push(`tecnica liga a id inexistente ${c}`);
+      if ((t.bloco ?? 0) > 10 && !ligadas.some(doExame)) erros.push(`${id} não está ligada a nenhuma técnica do exame (blocos 1-10)`);
+      if ((t.bloco ?? 0) >= 1 && (t.bloco ?? 0) <= 10) erros.push(`técnica nova no bloco ${t.bloco}: técnica nova fica no bloco 11 ou maior (regra do dono)`);
+      if ((t.principios ?? []).filter((p) => p.principal).length !== 1) erros.push('tecnica.principios precisa de exatamente um principal');
+      for (const v of t.videos ?? []) if (!v.fonte) erros.push(`vídeo ${v.youtube_id} sem "fonte"`);
+    }
+  } else if (!porId.has(id)) erros.push('técnica nova sem bloco "tecnica"');
+
+  // ---- perguntas ----
+  const ps = Array.isArray(q.perguntas) ? q.perguntas : [];
+  if (ps.length !== 8) erros.push(`${ps.length} perguntas (precisa de 8)`);
+  const pos = [0, 0, 0, 0];
+  let certaMaisLonga = 0, absolutas = 0;
+  const contagemDistrator = new Map();
+  ps.forEach((p, i) => {
+    const n = `Q${i + 1}`;
+    if (!p.enunciado) erros.push(`${n}: sem enunciado`);
+    else if (palavras(p.enunciado).length > 25) avisos.push(`${n}: enunciado com mais de 25 palavras`);
+    if (p.timestamp_seg != null) erros.push(`${n}: timestamp_seg sem conferência`);
+    if (p.alternativas?.length !== 4) { erros.push(`${n}: ${p.alternativas?.length ?? 0} alternativas`); return; }
+    if (new Set(p.alternativas.map((a) => a.trim().toLowerCase())).size !== 4) erros.push(`${n}: alternativas repetidas`);
+    if (p.explicacoes?.length !== 4) erros.push(`${n}: explicacoes precisa de 4`);
+    if (!(p.correta >= 0 && p.correta <= 3)) { erros.push(`${n}: correta inválida`); return; }
+    pos[p.correta]++;
+    if (/todas as anteriores|nenhuma das anteriores/i.test(p.alternativas.join(' '))) erros.push(`${n}: "todas/nenhuma das anteriores"`);
+    const certa = p.alternativas[p.correta];
+    const erradas = p.alternativas.filter((_, j) => j !== p.correta);
+    const media = erradas.reduce((s, a) => s + a.length, 0) / 3;
+    if (erradas.every((a) => a.length < certa.length)) certaMaisLonga++;
+    if (certa.length > media * 1.6) avisos.push(`${n}: certa bem mais longa que as erradas (${certa.length} x média ${Math.round(media)} letras)`);
+    erradas.forEach((a) => {
+      if (FRACAS.test(a)) avisos.push(`${n}: alternativa fraca ("${a.slice(0, 50)}")`);
+      if (ABSOLUTAS.test(a)) absolutas++;
+      const k = a.trim().toLowerCase();
+      contagemDistrator.set(k, (contagemDistrator.get(k) ?? 0) + 1);
+    });
+    for (let a = 0; a < 3; a++) for (let b = a + 1; b < 3; b++) if (parecido(erradas[a], erradas[b]) > 0.8) avisos.push(`${n}: duas erradas quase iguais`);
+    p.explicacoes?.forEach((e, j) => { if (j !== p.correta && palavras(e ?? '').length < 6) avisos.push(`${n}: explicação da alternativa ${'ABCD'[j]} curta demais`); });
+    for (const m of JSON.stringify(p).matchAll(/\b([A-Z]{1,2}\d{2})\b/g)) if (PADRAO_ID.test(m[1]) && !porId.has(m[1]) && m[1] !== id) erros.push(`${n}: id inexistente ${m[1]}`);
+  });
+  if (ps.length && Math.max(...pos) > 3) avisos.push(`resposta certa concentrada (${pos.join('/')})`);
+  // Pelo acaso, a certa seria a mais longa em ~2 de 8. Acima de 3, chutar a mais longa passa no quiz: é erro.
+  if (certaMaisLonga > 3) erros.push(`a certa é a mais longa em ${certaMaisLonga} de 8 perguntas (máximo 3): iguale o tamanho das alternativas`);
+  if (absolutas >= 3) avisos.push(`${absolutas} alternativas erradas com palavra absoluta (sempre, nunca…)`);
+  for (const [d, n] of contagemDistrator) if (n >= 3) avisos.push(`alternativa repetida em ${n} perguntas ("${d.slice(0, 40)}")`);
+  if (!q.ancora_memoria || !q.dica_drill) erros.push('sem ancora_memoria ou dica_drill');
+
+  const rev = ps.filter((p) => p.revisao_professor).length;
+  const status = erros.length ? 'ERRO' : avisos.length ? 'AVISO' : 'ok';
+  if (erros.length) nErro++; else if (avisos.length) nAviso++; else nOk++;
+  const det = [...new Set([...erros.map((e) => 'erro: ' + e), ...avisos.map((a) => 'aviso: ' + a)])].join('; ');
+  console.log(`${id}: ${status}${det ? ' | ' + det : ''} | certas ${pos.join('/')} | revisão ${rev}`);
+}
+console.log(`RESUMO: ${nOk} ok, ${nAviso} com aviso, ${nErro} com erro`);
+process.exit(nErro ? 1 : 0);

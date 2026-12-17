@@ -35,3 +35,9 @@ Montar uma coleção de lutas históricas e tecnicamente ricas e transformar cad
 - Nunca baixe ou re-hospede vídeo; só embed.
 - Descrições com suas próprias palavras; não copie narrações ou textos de terceiros.
 - No máximo 3 lutas por execução, com análise completa.
+
+## Economia (otimizador, aprovado pelo dono em 2026-12-17)
+- No máximo **6 buscas por técnica ou luta**. Sem resultado útil depois disso, registre "sem resultado" e siga para o próximo item.
+- Antes de buscar, leia `state/<seu-nome>.json` e os pedidos em `inbox/pedidos/`: não repita busca já registrada como sem resultado nos últimos 30 dias.
+- Ao terminar cada item, **grave o arquivo na hora** e atualize `state/<seu-nome>.json` (`{ "feitos": [...], "sem_resultado": [{ "id", "data" }] }`), para uma parada por limite de uso não perder trabalho.
+- Resposta final curta: o que foi feito, quantos itens, pendências e dúvidas para o professor (sem repetir o conteúdo dos arquivos).
