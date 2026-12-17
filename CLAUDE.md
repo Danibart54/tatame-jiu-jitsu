@@ -17,7 +17,7 @@ PWA em português do Brasil, JavaScript puro (módulos ES, sem build), publicado
 | `data/lutas/` (lutas aprovadas) | Ainda nenhuma aprovada; as análises estão em `inbox/lutas/` (o analista de jogo só cita lutas aprovadas) |
 | dados do aluno (analista de jogo) | Backup JSON exportado em Progresso → Ajustes (`estado`: treinos, analises, progresso, planos, mobilidade). Há um só aluno: o dono do app |
 | código e interface (arquiteto, designer visual) | `public/js/` (regras em `estado.js`, telas em `public/js/telas/`), estilos em `public/css/app.css`, sincronização em `sincronizacao.js` |
-| branch própria | O projeto ainda não é um repositório git; até ser, o arquiteto e o designer só propõem, e quem aplica é a sessão principal |
+| branch própria | Repositório git público em https://github.com/Danibart54/tatame-jiu-jitsu (branch `main`). Cada agente que mexe em código trabalha em branch própria e abre PR; a sessão principal revisa, testa e publica |
 
 Nenhum agente escreve em `data/` nem em `public/`: tudo entra por `inbox/` ou `proposals/`
 e só vai para a base com aprovação humana (o dono do app). Quem aplica na base é a sessão principal.
