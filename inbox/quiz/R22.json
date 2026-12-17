@@ -1,0 +1,179 @@
+{
+  "id_tecnica": "R22",
+  "nome": "Raspagem de calcanhar",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Puxar os calcanhares de quem está em pé e subir por cima.",
+    "prerequisito": "Sentado bem perto dos pés do adversário.",
+    "passos": [
+      "Sentar perto dos pés dele",
+      "Agarrar os dois calcanhares",
+      "Empurrar com o ombro na altura do joelho",
+      "Subir por cima e passar"
+    ],
+    "pontos_atencao": [
+      "Puxar e empurrar ao mesmo tempo",
+      "Ficar perto, não longe",
+      "Subir assim que ele cair"
+    ],
+    "erro_comum": "Ficar longe e só puxar.",
+    "principio_principal": "kuzushi",
+    "principios_secundarios": ["timing"],
+    "continuacao": { "id": "R04", "nome": "Galeio", "quando": "Ele recua os pés" },
+    "seguranca": null
+  },
+  "perguntas": [
+    {
+      "id": "R22-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Ele está em pé e você sentado bem perto dos pés dele. O que essa raspagem busca?",
+      "alternativas": [
+        "Puxar ele para dentro da sua guarda fechada",
+        "Derrubar ele pelos calcanhares e subir por cima",
+        "Prender o pé dele na axila para a chave reta",
+        "Levantar na frente dele, sem derrubar ninguém"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Fechar a guarda não inverte; a raspagem quer você por cima.",
+        "Certo: puxar os calcanhares e subir por cima é o objetivo.",
+        "A chave de pé reta (G11) é técnica vizinha, uma finalização.",
+        "Levantar sem derrubar é o erro da guarda sentada (R24)."
+      ]
+    },
+    {
+      "id": "R22-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Antes de agarrar os calcanhares, onde você precisa estar?",
+      "alternativas": [
+        "Deitado longe, com os pés no quadril dele",
+        "Por baixo dele, com os ganchos em X",
+        "Sentado, com um pé no bíceps dele",
+        "Sentado, bem perto dos pés dele"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Longe, as mãos não chegam aos calcanhares.",
+        "Ganchos em X é a raspagem da X-guard (R21).",
+        "Pé no bíceps é a guarda gola e manga (R19).",
+        "Certo: sentado perto dos pés é o pré-requisito."
+      ]
+    },
+    {
+      "id": "R22-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que puxar os calcanhares e empurrar o joelho ao mesmo tempo?",
+      "alternativas": [
+        "Assim ele senta e você fecha a guarda",
+        "Assim o pé dele fica pronto para a chave",
+        "Assim ele não consegue dar o passo para trás",
+        "Puxar já basta; o empurrão ajuda só depois"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "A meta é subir por cima, não fechar a guarda.",
+        "A chave de pé (G11) é outro ataque; aqui você derruba.",
+        "Certo: pés presos e peso empurrado para trás tiram a base (kuzushi).",
+        "Só puxar é o erro comum; ele mantém a base."
+      ]
+    },
+    {
+      "id": "R22-Q4",
+      "tipo": "erro",
+      "enunciado": "Você agarra os calcanhares, mas fica longe e só puxa. O que acontece?",
+      "alternativas": [
+        "Ele cai para trás do mesmo jeito",
+        "Ele perde os dois pés e senta",
+        "Ele mantém a base e não cai",
+        "Você fica pronto para a chave"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Sem o ombro no joelho, nada empurra o peso dele para trás.",
+        "Puxando de longe, ele só inclina o tronco e segura a base.",
+        "Certo: ficar longe e só puxar é o erro comum.",
+        "Longe, você nem controla o pé para uma chave."
+      ]
+    },
+    {
+      "id": "R22-Q5",
+      "tipo": "continuacao",
+      "enunciado": "Ele recua os pés, mas você segura a calça perto do calcanhar. Qual raspagem segue?",
+      "alternativas": [
+        "Galeio: puxar a perna de base e virar ele",
+        "Guarda aranha: pegar as mangas e os bíceps",
+        "Guarda X: entrar por baixo com os ganchos",
+        "Insistir no calcanhar, puxando de longe"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: a continuação publicada é o galeio (R04), com a pegada na calça.",
+        "A aranha (R18) larga a calça e recomeça as pegadas do zero.",
+        "Com ele recuado, você não chega embaixo para a X (R21).",
+        "Puxar de longe é o erro comum desta raspagem."
+      ],
+      "tecnica_relacionada": "R04"
+    },
+    {
+      "id": "R22-Q6",
+      "tipo": "comparacao",
+      "enunciado": "Na raspagem tripé (R06) você segura um calcanhar e põe o pé no quadril. E nesta?",
+      "alternativas": [
+        "Um calcanhar e um pé no bíceps dele",
+        "Os dois calcanhares e o ombro no joelho",
+        "Os dois calcanhares e os pés no quadril",
+        "Uma manga e o gancho atrás do tornozelo"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Pé no bíceps é da gola e manga (R19), não desta raspagem.",
+        "Certo: aqui as duas mãos puxam e o ombro empurra o joelho.",
+        "Pés no quadril te deixam longe; aqui você fica colado.",
+        "Manga e gancho no tornozelo é a raspagem de gancho no tornozelo (R25)."
+      ],
+      "tecnica_relacionada": "R06"
+    },
+    {
+      "id": "R22-Q7",
+      "tipo": "situacao",
+      "enunciado": "Ele caiu sentado na sua frente. O que fazer na hora?",
+      "alternativas": [
+        "Segurar os calcanhares e ficar sentado",
+        "Soltar os pés e puxar ele para a guarda",
+        "Subir por cima dele e passar a guarda",
+        "Ficar de joelhos na frente das pernas"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Sentado e parado, ele recompõe a guarda.",
+        "Puxar para a guarda devolve a posição de cima a ele.",
+        "Certo: subir assim que ele cair é ponto de atenção.",
+        "De joelhos na frente das pernas, você está dentro da guarda dele."
+      ]
+    },
+    {
+      "id": "R22-Q8",
+      "tipo": "principio",
+      "enunciado": "Qual é o melhor momento para agarrar os calcanhares?",
+      "alternativas": [
+        "Quando ele recua e fica mais longe",
+        "Quando ele já está de joelhos",
+        "Quando ele se aproxima e deixa os pés perto",
+        "Quando ele senta na sua frente"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Longe, você não alcança e acaba só puxando.",
+        "De joelhos é para a raspagem empurrando o joelho (R10).",
+        "Certo: timing é o princípio secundário; pés perto, você ataca.",
+        "Se ele já sentou, não há base para derrubar; é hora de subir."
+      ]
+    }
+  ],
+  "ancora_memoria": "Perto dos pés: puxa os calcanhares, ombro no joelho, sobe.",
+  "dica_drill": "1 minuto em dupla: parceiro em pé, você sentado colado nos pés. Agarre os dois calcanhares, empurre o joelho com o ombro e suba por cima. Repita sem pausa.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem momento do vídeo: timestamp não conferido (vídeo compartilhado com R18/R21/R24, em revisão). A continuação publicada R04 (galeio) tem partida 'Guarda fechada – por baixo'; Q5 usa a pegada na calça para ligar as duas; vale o professor conferir."
+}

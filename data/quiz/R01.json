@@ -1,0 +1,155 @@
+{
+  "id_tecnica": "R01",
+  "aprovado_em": "2026-12-17",
+  "origem": "inbox/quiz/R01.json",
+  "perguntas": [
+    {
+      "id": "R01-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Da guarda fechada, você faz a raspagem tesoura. Onde ela deve te deixar?",
+      "alternativas": [
+        "Montado, depois de cortar a base dele",
+        "No 100 kg, ao lado do corpo dele",
+        "Nas costas dele, com os dois ganchos",
+        "Na guarda fechada, mais firme que antes"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: a tesoura inverte e você termina montado.",
+        "Terminar no 100 kg é o fim das raspagens de pé, como a tripé (R06).",
+        "A tesoura vira ele de costas no chão; ir às costas é outro caminho.",
+        "Voltar a fechar a guarda é desistir da raspagem, não terminar ela."
+      ]
+    },
+    {
+      "id": "R01-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "O que você precisa ter antes de pôr a canela na barriga dele?",
+      "alternativas": [
+        "A calça dele presa na altura do calcanhar",
+        "Seu braço passado por baixo da perna dele",
+        "A guarda bem fechada e ele de postura baixa",
+        "Gola e manga presas e o corpo de lado"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Pegar a calça no calcanhar é a pegada do galeio (R04), técnica vizinha.",
+        "Braço por baixo da perna é a montagem do pêndulo (R02), não da tesoura.",
+        "Com a guarda fechada a canela não entra; é preciso abrir e ficar de lado.",
+        "Certo: a gola puxa o peso e a manga tira o apoio daquele lado."
+      ]
+    },
+    {
+      "id": "R01-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que puxar o peso dele para cima da canela antes de cortar?",
+      "alternativas": [
+        "Para encaixar um estrangulamento com a gola",
+        "Sem peso nos joelhos, a base não segura o corte",
+        "Para ele firmar os joelhos com força no chão",
+        "Para esticar o braço dele e finalizar logo"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Aqui a gola serve para puxar o peso; estrangular é outra técnica.",
+        "Certo: tirar o peso da base (kuzushi) é o que faz ele cair.",
+        "Joelhos firmes no chão são justamente o que impede a raspagem.",
+        "O armlock entra só se ele resistir (R16); o puxão é para tirar a base."
+      ]
+    },
+    {
+      "id": "R01-Q4",
+      "tipo": "erro",
+      "enunciado": "Você corta com as pernas, mas ele segue firme sobre os joelhos. O que faltou?",
+      "alternativas": [
+        "Empurrar ele para longe com a canela",
+        "Trazer o peso dele para cima da sua canela",
+        "Soltar a manga e puxar a gola com as duas mãos",
+        "Fechar a guarda de novo antes de cortar"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Empurrar afasta o peso, que é o contrário do que a tesoura precisa.",
+        "Certo: esse é o erro comum; sem peso na canela, o corte não vira.",
+        "Sem a manga ele apoia a mão do lado da queda e segura.",
+        "Com a guarda fechada não há como cruzar as pernas em tesoura."
+      ]
+    },
+    {
+      "id": "R01-Q5",
+      "tipo": "erro",
+      "enunciado": "No meio da tesoura, você solta a manga. O que ele faz?",
+      "alternativas": [
+        "Cai mais rápido, pois perdeu o equilíbrio",
+        "Cai de lado e você termina nas costas dele",
+        "Senta para trás e fecha a guarda em você",
+        "Apoia a mão no chão e segura a queda"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Soltar a manga devolve o apoio a ele; não acelera a queda.",
+        "Sem a manga ele não cai; e a tesoura não leva às costas.",
+        "Quem está por cima não fecha guarda; ele só apoia e segura.",
+        "Certo: é a reação típica; por isso controle a manga até o fim."
+      ]
+    },
+    {
+      "id": "R01-Q6",
+      "tipo": "continuacao",
+      "enunciado": "Você arma a tesoura, mas ele joga o peso para trás e resiste. Qual é a continuação?",
+      "alternativas": [
+        "Girar para o lado da manga e entrar no armlock",
+        "Cortar de novo com mais força, sem mudar nada",
+        "Soltar a manga e trocar para outra raspagem",
+        "Fechar a guarda e puxar ele pela gola"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: a resistência para trás abre a tesoura com armlock (R16).",
+        "Com o peso para trás não há carga na canela; força não resolve.",
+        "Soltar a manga é o erro comum da R16 e perde o braço dele.",
+        "Fechar a guarda desmonta o ataque que já estava armado no braço."
+      ],
+      "tecnica_relacionada": "R16"
+    },
+    {
+      "id": "R01-Q7",
+      "tipo": "comparacao",
+      "enunciado": "Tesoura e pêndulo (R02) começam na guarda fechada. O que só a tesoura usa?",
+      "alternativas": [
+        "Seu braço por baixo da perna dele",
+        "O balanço amplo da perna livre",
+        "A canela atravessada na barriga dele",
+        "A pegada na calça perto do calcanhar"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "O braço por baixo da perna é do pêndulo (R02), não da tesoura.",
+        "O balanço como pêndulo dá nome à R02; a tesoura corta, não balança.",
+        "Certo: a canela na barriga é a marca da tesoura.",
+        "A calça no calcanhar é do galeio (R04); nenhuma das duas a usa."
+      ],
+      "tecnica_relacionada": "R02"
+    },
+    {
+      "id": "R01-Q8",
+      "tipo": "situacao",
+      "enunciado": "Ele está de joelhos, com o peso já em cima da sua canela. Onde vai a sua perna de baixo?",
+      "alternativas": [
+        "Na barriga dele, junto com a outra",
+        "Em volta da cintura, fechando a guarda",
+        "No joelho dele, varrendo para o lado",
+        "No quadril dele, empurrando para trás"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Os dois pés no corpo dele lembram o balão (R05), não a tesoura.",
+        "Fechar a guarda trava suas pernas e tira o corte.",
+        "Certo: a perna de baixo varre o joelho enquanto a de cima corta.",
+        "Pé no quadril empurrando é do galeio (R04); aqui a perna varre."
+      ]
+    }
+  ],
+  "ancora_memoria": "Puxa o peso para a canela; depois corta.",
+  "dica_drill": "1 minuto em dupla: gola e manga, abra a guarda e fique de lado. Canela na barriga, puxe o parceiro para cima dela e corte em tesoura, sem soltar a manga. Alterne os lados."
+}

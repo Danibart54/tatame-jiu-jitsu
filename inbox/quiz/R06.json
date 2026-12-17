@@ -1,0 +1,188 @@
+{
+  "id_tecnica": "R06",
+  "nome": "Raspagem tripé",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Derrubar o adversário em pé usando três pontos de apoio",
+    "prerequisito": "Pegada no calcanhar e pé no quadril",
+    "passos": [
+      "Segurar o calcanhar",
+      "Pé no quadril",
+      "Outro pé atrás do joelho",
+      "Empurrar e levantar"
+    ],
+    "pontos_atencao": [
+      "Calcanhar travado",
+      "Empurrar o quadril para trás",
+      "Levantar rápido"
+    ],
+    "erro_comum": "Não controlar o calcanhar",
+    "principio_principal": "kuzushi",
+    "principios_secundarios": [
+      "pegadas"
+    ],
+    "continuacao": {
+      "id": "R07",
+      "nome": "Raspagem tesoura com adversário em pé",
+      "quando": "Quando ele pisa para trás e você segue com manga e tornozelo"
+    },
+    "seguranca": null
+  },
+  "perguntas": [
+    {
+      "id": "R06-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Para que serve a raspagem tripé?",
+      "alternativas": [
+        "Derrubar quem está em pé, para trás",
+        "Jogar ele por cima com os dois pés",
+        "Cortar a base dele em tesoura",
+        "Puxar os dois calcanhares e subir"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: três apoios empurram ele para trás.",
+        "Jogar por cima é o balão (R05).",
+        "O corte em tesoura é a tesoura em pé (R07).",
+        "Puxar os dois calcanhares é a raspagem de calcanhar (R22)."
+      ]
+    },
+    {
+      "id": "R06-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "O que precisa estar preso antes de empurrar?",
+      "alternativas": [
+        "As duas mangas presas, com ele bem em pé",
+        "A gola e a manga do mesmo lado",
+        "O calcanhar dele, com o pé no quadril",
+        "A perna dele com ganchos em X"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Duas mangas é a pegada do balão (R05).",
+        "Gola e manga é a tesoura de joelhos (R01).",
+        "Certo: é o pré-requisito da tripé.",
+        "Ganchos em X são da X-guard (R21)."
+      ]
+    },
+    {
+      "id": "R06-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que travar o calcanhar dele?",
+      "alternativas": [
+        "Para torcer o pé dele e já finalizar ali",
+        "Para puxar ele para cima de você",
+        "Ele não consegue dar um passo para trás",
+        "Para levantar usando a perna dele"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Torcer o pé é a chave de pé reta (G11), outra técnica.",
+        "Trazer ele por cima é o balão (R05).",
+        "Certo: sem o passo atrás, o empurrão derruba.",
+        "Você levanta depois, com ele já caído."
+      ]
+    },
+    {
+      "id": "R06-Q4",
+      "tipo": "erro",
+      "enunciado": "Você empurra o quadril, mas o calcanhar está solto. O que acontece?",
+      "alternativas": [
+        "Ele pisa para trás e recupera a base",
+        "Ele cai para trás do mesmo jeito",
+        "Ele cai por cima de você e você monta",
+        "Ele senta na sua guarda fechada"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: não controlar o calcanhar é o erro comum.",
+        "Com o pé livre ele dá o passo e não cai.",
+        "Empurrado para trás, ele não vem por cima.",
+        "Ele recua em pé; não senta na guarda."
+      ]
+    },
+    {
+      "id": "R06-Q5",
+      "tipo": "situacao",
+      "enunciado": "Ele caiu sentado na tripé. O que fazer na hora?",
+      "alternativas": [
+        "Ficar deitado segurando o calcanhar",
+        "Puxar ele de volta para a sua guarda",
+        "Soltar tudo e recuar em pé",
+        "Levantar rápido e chegar no 100 kg"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Deitado, você deixa ele levantar de novo.",
+        "Puxar de volta desfaz a raspagem.",
+        "Recuar perde o contato e a posição.",
+        "Certo: subir rápido garante a posição por cima."
+      ]
+    },
+    {
+      "id": "R06-Q6",
+      "tipo": "continuacao",
+      "enunciado": "Você arma a tripé e ele pisa para trás. Qual é a continuação?",
+      "alternativas": [
+        "Insistir em empurrar o quadril com força",
+        "Canela no quadril e cortar atrás do joelho",
+        "Soltar o calcanhar e puxar para a guarda",
+        "Jogar ele por cima com os dois pés"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Ele já deu o passo; empurrar mais não derruba.",
+        "Certo: é a tesoura com adversário em pé (R07).",
+        "Soltar tira o controle da perna.",
+        "O balão (R05) pede ele vindo para frente."
+      ],
+      "tecnica_relacionada": "R07"
+    },
+    {
+      "id": "R06-Q7",
+      "tipo": "comparacao",
+      "enunciado": "Tripé e raspagem de calcanhar (R22) derrubam quem está em pé. O que a tripé usa?",
+      "alternativas": [
+        "O ombro empurrando na altura do joelho",
+        "Um pé no quadril empurrando para trás",
+        "As duas mãos puxando os calcanhares",
+        "Os dois pés no quadril, levantando ele"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "O ombro no joelho é da raspagem de calcanhar (R22).",
+        "Certo: o pé no quadril é a marca da tripé.",
+        "Puxar os dois calcanhares é a R22.",
+        "Dois pés levantando é o balão (R05)."
+      ],
+      "tecnica_relacionada": "R22"
+    },
+    {
+      "id": "R06-Q8",
+      "tipo": "principio",
+      "enunciado": "No balão (R05) ele abaixou a base e pesou para trás. Por que a tripé encaixa?",
+      "alternativas": [
+        "O peso para trás ajuda a jogar ele por cima",
+        "Ele fica de joelhos e você fecha a guarda",
+        "O peso sai do pé e libera um gancho em X",
+        "O peso dele já vai para a direção da tripé"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Por cima é o balão; pesando para trás, ele não vai.",
+        "Ele segue em pé; fechar a guarda não entra.",
+        "Ganchos em X são da X-guard (R21), outra raspagem.",
+        "Certo: você soma o seu empurrão ao peso dele."
+      ],
+      "tecnica_relacionada": "R05"
+    }
+  ],
+  "ancora_memoria": "Calcanhar preso, quadril empurrado, sobe rápido.",
+  "dica_drill": "1 minuto em dupla: o parceiro em pé. Segure o calcanhar, pé no quadril e o outro atrás do joelho. Empurre o quadril para trás e levante rápido. Alterne os lados.",
+  "tipos_ausentes": [
+    "momento_video"
+  ],
+  "observacoes": "Sem pergunta de momento do vídeo: timestamp não conferido (o checador barra timestamp_seg sem conferência). Sem perguntas_sugeridas do analista para esta técnica."
+}

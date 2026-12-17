@@ -172,7 +172,7 @@ console.log('Novidades (item 15)');
   const padrao = rodar(editar('ajustes.json', (a) => { delete a.G09.resumo; delete a.L01.resumo; }), []);
   assert.equal(padrao.codigo, 0, padrao.saida);
   assert.equal(padrao.novidades.find((n) => n.tecnica_id === 'G09').resumo, 'Os passos são da mão de vaca, não da americana.');
-  assert.equal(padrao.novidades.find((n) => n.tecnica_id === 'L01').resumo, 'Vídeo fora do ar ou com embed bloqueado.');
+  assert.ok(padrao.novidades.some((n) => n.tecnica_id === 'L01' && n.resumo === 'Vídeo fora do ar ou com embed bloqueado.'), 'sem resumo, o padrão vem do motivo');
   ok('sem "resumo", o padrão vem do motivo');
   // Datas relativas à novidade mais recente (a base cresce; não fixe datas).
   const diasAntes = (n) => { const d = new Date(r.novidades[0].data + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - n); return d.toISOString().slice(0, 10); };

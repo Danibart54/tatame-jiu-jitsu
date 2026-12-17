@@ -1,0 +1,181 @@
+{
+  "id_tecnica": "R09",
+  "nome": "Raspagem borboleta",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Raspar com o gancho de borboleta e terminar por cima, no 100 kg.",
+    "prerequisito": "Underhook de um lado e o braço do outro lado preso.",
+    "passos": [
+      "Sentar com postura e encaixar os ganchos",
+      "Underhook de um lado",
+      "Prender o braço do outro lado",
+      "Sentar para o lado do braço preso",
+      "Levantar a coxa dele com o gancho e subir por cima"
+    ],
+    "pontos_atencao": [
+      "Postura sentada",
+      "Sentar para o lado do braço preso",
+      "Gancho levanta junto"
+    ],
+    "erro_comum": "Deitar de costas na borboleta.",
+    "principio_principal": "kuzushi",
+    "principios_secundarios": ["angulo"],
+    "continuacao": { "id": "R20", "nome": "Raspagem borboleta com braço por cima", "quando": "Ele abre a base e tira o seu underhook" },
+    "seguranca": null
+  },
+  "perguntas": [
+    {
+      "id": "R09-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Você está sentado na borboleta, ele de joelhos na sua frente. Onde essa raspagem te deixa?",
+      "alternativas": [
+        "Por baixo, com a guarda fechada nele",
+        "Por cima, no 100 kg ao lado dele",
+        "Nas costas dele, com os dois ganchos",
+        "Em pé, de frente para ele, sem pegada"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Fechar a guarda é recompor; a borboleta busca inverter a posição.",
+        "Certo: o gancho levanta ele e você termina por cima, no 100 kg.",
+        "Pegar as costas é outro caminho da borboleta, não esta raspagem.",
+        "Ficar em pé sem controle não é raspar; você precisa terminar por cima."
+      ]
+    },
+    {
+      "id": "R09-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Antes de sentar para o lado e levantar o gancho, o que você precisa ter?",
+      "alternativas": [
+        "Underhook de um lado e o outro braço dele preso",
+        "Os dois ganchos fundos e as costas no chão",
+        "Pegada na manga e o pé no joelho dele",
+        "Os dois braços dele por baixo, sem gancho"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: o underhook puxa e o braço preso tira o apoio daquele lado.",
+        "Costas no chão é o erro comum: deitado, o gancho perde força.",
+        "Manga e pé no joelho é o pré-requisito da raspagem empurrando o joelho (R10).",
+        "Sem gancho não há nada para levantar a perna dele."
+      ]
+    },
+    {
+      "id": "R09-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que você senta para o lado do braço que prendeu?",
+      "alternativas": [
+        "Porque ele fica sem mão para apoiar daquele lado",
+        "Porque assim seu gancho fica mais longe dele",
+        "Porque tira o peso dele de cima do seu peito",
+        "Porque protege seu pescoço contra a guilhotina dele"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: sem a mão daquele lado, ele perde a base e cai (kuzushi).",
+        "O gancho precisa ficar perto, encaixado na coxa, para levantar.",
+        "O peso não é o problema; o que importa é tirar o apoio dele.",
+        "Sentar de lado não é defesa de guilhotina; é para tirar a base."
+      ]
+    },
+    {
+      "id": "R09-Q4",
+      "tipo": "erro",
+      "enunciado": "Você deita de costas na borboleta para puxar ele. O que acontece?",
+      "alternativas": [
+        "Ele cai por cima e você raspa mais fácil",
+        "Ele amassa seus ganchos e passa",
+        "Ele perde a base e vai para o lado",
+        "Seu gancho levanta ele com menos força"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Deitado você perde o ângulo; ele cai em cima, mas não vira.",
+        "Certo: é o erro comum, e ele faz a passagem sobre a borboleta (P12).",
+        "Sem postura sentada você não tira a base dele.",
+        "Deitado o gancho perde a alavanca; não fica mais fácil levantar."
+      ],
+      "tecnica_relacionada": "P12"
+    },
+    {
+      "id": "R09-Q5",
+      "tipo": "continuacao",
+      "enunciado": "Ele abre a base e tira o seu underhook, mas você prende o braço dele por cima. O que vem?",
+      "alternativas": [
+        "Raspagem borboleta com o braço por cima",
+        "Passagem sobre a borboleta, por cima dele",
+        "Raspagem empurrando o joelho com a manga",
+        "Deitar e puxar ele para a guarda fechada"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: com o braço por cima (overhook), siga para a variação R20.",
+        "A passagem sobre a borboleta (P12) é dele, não uma opção sua por baixo.",
+        "A raspagem do joelho (R10) pede manga e pé no joelho, não overhook.",
+        "Deitar é o erro comum da borboleta e entrega a passagem."
+      ],
+      "tecnica_relacionada": "R20"
+    },
+    {
+      "id": "R09-Q6",
+      "tipo": "comparacao",
+      "enunciado": "Comparada à raspagem empurrando o joelho (R10), o que muda na borboleta?",
+      "alternativas": [
+        "Quem levanta ele é o gancho, não o pé no joelho",
+        "Na borboleta você precisa estar deitado de costas",
+        "Na borboleta a pegada principal é a manga dele",
+        "Na borboleta ele precisa estar em pé, não de joelhos"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: na R10 o pé empurra o joelho; aqui o gancho ergue a coxa.",
+        "Deitar é o erro comum; a borboleta pede postura sentada.",
+        "Manga é a pegada da R10; aqui é underhook e braço preso.",
+        "Com ele em pé, o caminho vizinho é a guarda X (GM03), não a borboleta."
+      ],
+      "tecnica_relacionada": "R10"
+    },
+    {
+      "id": "R09-Q7",
+      "tipo": "principio",
+      "enunciado": "Você senta para o lado do braço preso, mas deixa o gancho parado. Por que ele não vira?",
+      "alternativas": [
+        "Porque o gancho precisa erguer a coxa dele junto",
+        "Porque faltou puxar a manga antes de sentar",
+        "Porque faltou prender as duas pernas dele",
+        "Porque você precisava estar deitado de costas"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: o gancho levanta junto; sem isso a perna dele segura a base.",
+        "Puxar a manga é detalhe da raspagem empurrando o joelho (R10).",
+        "Não precisa prender as duas; o gancho levanta uma perna só.",
+        "Deitar de costas é o erro comum e tira sua força."
+      ]
+    },
+    {
+      "id": "R09-Q8",
+      "tipo": "situacao",
+      "enunciado": "A raspagem deu certo e você caiu ao lado dele. O que fazer primeiro?",
+      "alternativas": [
+        "Estabilizar no 100 kg antes de atacar",
+        "Soltar o underhook e ficar em pé longe",
+        "Partir direto para a finalização, sem controle",
+        "Voltar a sentar e montar a borboleta de novo"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: primeiro segure a posição por cima, depois ataque.",
+        "Longe e sem pegada, ele recompõe a guarda.",
+        "Sem controle, ele escapa ou repõe a guarda no meio do ataque.",
+        "Voltar a sentar joga fora a posição que você acabou de ganhar."
+      ]
+    }
+  ],
+  "ancora_memoria": "Sentado, underhook e braço preso: cai para o lado preso e o gancho sobe junto.",
+  "dica_drill": "1 minuto em dupla: parceiro de joelhos na sua borboleta. Underhook, prenda o outro braço, sente para o lado preso e levante com o gancho. Alterne os lados.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: nenhum timestamp foi conferido (o checador barra timestamp_seg sem conferência). Certa concentrada no índice 0 (6/2/0/0): o app embaralha as alternativas."
+}

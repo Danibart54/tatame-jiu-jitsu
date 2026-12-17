@@ -1,0 +1,179 @@
+{
+  "id_tecnica": "R11",
+  "nome": "Raspagem do pezinho",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Raspar da meia guarda prendendo o pé do adversário.",
+    "prerequisito": "Ficar de lado com o braço por baixo (underhook).",
+    "passos": [
+      "Vencer o underhook e baixar a cabeça",
+      "Pegar o pé dele",
+      "Empurrar com o ombro na diagonal",
+      "Virar e passar por cima"
+    ],
+    "pontos_atencao": [
+      "Vencer o underhook",
+      "Prender o pé",
+      "Empurrar na diagonal"
+    ],
+    "erro_comum": "Ficar de costas na meia guarda.",
+    "principio_principal": "pegadas",
+    "principios_secundarios": ["quadril"],
+    "continuacao": { "id": "R12", "nome": "Raspagem da meia guarda funda", "quando": "Ele tira o pé" },
+    "seguranca": null
+  },
+  "perguntas": [
+    {
+      "id": "R11-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Você está na meia guarda por baixo, de lado, com underhook. O que essa raspagem busca?",
+      "alternativas": [
+        "Fechar a guarda completa e puxar a postura",
+        "Prender o pé dele e virar ele de lado",
+        "Pegar as costas dele pelo underhook",
+        "Entrar fundo por baixo do quadril dele"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Fechar a guarda é recompor; o pezinho busca inverter a posição.",
+        "Certo: sem o pé para dar o passo, ele cai e você sobe.",
+        "Subir nas costas é outra saída do underhook, não o pezinho.",
+        "Entrar fundo embaixo do quadril é a meia guarda funda (R12)."
+      ]
+    },
+    {
+      "id": "R11-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Antes de buscar o pé dele, o que você precisa vencer?",
+      "alternativas": [
+        "A pegada na gola dele com as duas mãos",
+        "A disputa do underhook, ficando de lado",
+        "O espaço para fechar a guarda completa",
+        "As costas no chão, para empurrar com força"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Gola com as duas mãos não te deixa de lado nem perto do pé.",
+        "Certo: de lado e com underhook você alcança o pé e tem força.",
+        "Fechar a guarda não é o caminho para chegar ao pé.",
+        "De costas é o erro comum: ele amassa você e passa."
+      ]
+    },
+    {
+      "id": "R11-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que a pegada no pé dele é tão importante?",
+      "alternativas": [
+        "Porque deixa o pé dele pronto para uma chave",
+        "Porque impede ele de pegar seu underhook",
+        "Porque tira o passo que ele usaria para se apoiar",
+        "Porque assim você consegue fechar a guarda"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Chave de pé é outro ataque; aqui o pé preso serve para raspar.",
+        "Quem segura o underhook é o seu braço, não a pegada no pé.",
+        "Certo: pegadas são o princípio principal; pé preso, ele não dá o passo.",
+        "Pegar o pé leva para a raspagem, não para fechar a guarda."
+      ]
+    },
+    {
+      "id": "R11-Q4",
+      "tipo": "erro",
+      "enunciado": "Você perde o underhook e fica de costas na meia guarda. O que acontece?",
+      "alternativas": [
+        "Ele perde a base e cai para trás",
+        "Você fica mais perto do pé dele",
+        "Ele precisa abrir a perna e você raspa",
+        "Ele amassa você com o peito e passa"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "De costas você não empurra nada; ele mantém a base.",
+        "De costas o pé dele fica mais longe, não mais perto.",
+        "De costas quem ganha espaço é ele, não você.",
+        "Certo: é o erro comum; de costas você é amassado."
+      ]
+    },
+    {
+      "id": "R11-Q5",
+      "tipo": "principio",
+      "enunciado": "Com o pé dele preso, para onde você empurra com o ombro?",
+      "alternativas": [
+        "Na diagonal, para o lado do pé preso",
+        "Reto para cima, levantando ele do chão",
+        "Para o lado do pé que está livre",
+        "Para trás, puxando ele para cima de você"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: na diagonal ele cai para o lado onde não pode dar o passo.",
+        "Levantar com as pernas é a meia guarda funda (R12), não o pezinho.",
+        "Do lado livre ele dá o passo e segura a base.",
+        "Puxar ele para cima de você te deixa de costas e amassado."
+      ]
+    },
+    {
+      "id": "R11-Q6",
+      "tipo": "continuacao",
+      "enunciado": "Você busca o pé, mas ele tira o pé para trás. Qual raspagem encadeia?",
+      "alternativas": [
+        "Entrar por baixo dele na meia guarda funda",
+        "Deitar de costas e puxar ele para a sua guarda",
+        "Soltar o underhook e fechar a guarda",
+        "Insistir no pé com as duas mãos"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: ele tirou o pé, então entre fundo e siga para a R12.",
+        "De costas é o erro comum: ele amassa e passa.",
+        "Soltar o underhook entrega a disputa que você venceu.",
+        "O pé já saiu; insistir com as duas mãos solta o underhook."
+      ],
+      "tecnica_relacionada": "R12"
+    },
+    {
+      "id": "R11-Q7",
+      "tipo": "comparacao",
+      "enunciado": "Comparado à meia guarda funda (R12), onde fica o seu corpo no pezinho?",
+      "alternativas": [
+        "Inteiro por baixo do quadril dele",
+        "De lado, com underhook e cabeça baixa",
+        "De costas, chapado no chão",
+        "Sentado de frente, com dois ganchos"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Corpo inteiro embaixo do quadril é a meia guarda funda (R12).",
+        "Certo: de lado, underhook e cabeça baixa é o primeiro passo.",
+        "De costas é o erro comum das duas técnicas.",
+        "Sentado de frente com dois ganchos é a borboleta (R09)."
+      ],
+      "tecnica_relacionada": "R12"
+    },
+    {
+      "id": "R11-Q8",
+      "tipo": "situacao",
+      "enunciado": "Ele começa a cair de lado, mas você continua no chão. O que falta fazer?",
+      "alternativas": [
+        "Soltar o pé para ele cair mais rápido",
+        "Puxar ele de volta para sua meia guarda",
+        "Esperar ele cair todo para depois agir",
+        "Subir junto e passar por cima dele"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Soltando o pé ele dá o passo e segura a base.",
+        "Voltar para a meia guarda desperdiça a raspagem.",
+        "Esperando, ele recompõe e você continua por baixo.",
+        "Certo: o último passo é virar e passar por cima."
+      ]
+    }
+  ],
+  "ancora_memoria": "De lado com underhook, prende o pé e empurra na diagonal.",
+  "dica_drill": "1 minuto em dupla: na meia guarda por baixo, vença o underhook, pegue o pé, empurre na diagonal e suba. Parceiro dá 50% de resistência. Troque os lados.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: nenhum timestamp foi conferido. R17 (vizinho) não foi usado como distrator na continuação porque também poderia servir quando ele tira o pé."
+}

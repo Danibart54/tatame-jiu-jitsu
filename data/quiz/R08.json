@@ -1,0 +1,155 @@
+{
+  "id_tecnica": "R08",
+  "aprovado_em": "2026-12-17",
+  "origem": "inbox/quiz/R08.json",
+  "perguntas": [
+    {
+      "id": "R08-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Para que serve a raspagem de gancho De La Riva?",
+      "alternativas": [
+        "Girar por baixo e pegar as costas",
+        "Prender a perna para a chave de pé",
+        "Desequilibrar com o gancho e derrubar",
+        "Cortar a base com a canela no quadril"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Girar para as costas é o berimbolo (RA01), vizinho.",
+        "A chave de pé (G11) é finalização, não raspagem.",
+        "Certo: o gancho tira a base e você sobe por cima.",
+        "Canela no quadril é a tesoura em pé (R07)."
+      ]
+    },
+    {
+      "id": "R08-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "O que precisa estar encaixado antes de girar?",
+      "alternativas": [
+        "Gancho por fora e mão no tornozelo",
+        "Ganchos em X por dentro da perna",
+        "Os dois pés no quadril dele",
+        "Calcanhar preso e pé no quadril"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: é o pré-requisito da raspagem.",
+        "Ganchos em X são da X-guard (R21).",
+        "Os dois pés no quadril é o balão (R05).",
+        "Calcanhar e pé no quadril é a tripé (R06)."
+      ]
+    },
+    {
+      "id": "R08-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que puxar a manga junto com o gancho?",
+      "alternativas": [
+        "Para trazer ele por cima do seu peito",
+        "Para esticar o braço para o armlock",
+        "Para afastar ele e abrir distância",
+        "Ele perde o apoio de cima e de baixo juntos"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Trazer por cima é o balão (R05).",
+        "O armlock é outra técnica; aqui a manga desequilibra.",
+        "Abrir distância deixa o gancho raso e ele escapa.",
+        "Certo: gancho e manga juntos tiram toda a base."
+      ]
+    },
+    {
+      "id": "R08-Q4",
+      "tipo": "erro",
+      "enunciado": "Seu gancho está raso, só com a ponta do pé. O que acontece?",
+      "alternativas": [
+        "Ele cai para trás com mais facilidade",
+        "Ele tira o gancho e escapa",
+        "Ele fica preso e não consegue recuar",
+        "Ele cai por cima e você monta"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Raso, o gancho não segura a perna.",
+        "Certo: o gancho raso é o erro comum.",
+        "O gancho raso deixa a perna dele solta.",
+        "Sem controle da perna, ele não cai."
+      ]
+    },
+    {
+      "id": "R08-Q5",
+      "tipo": "principio",
+      "enunciado": "Onde fica o seu quadril na raspagem De La Riva?",
+      "alternativas": [
+        "Longe dele, com as pernas esticadas",
+        "Perto do pé dele, embaixo dele",
+        "Virado para longe da perna dele",
+        "Afastado, com os pés no peito dele"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Longe, o gancho fica raso e escapa.",
+        "Certo: quadril perto do pé é ponto de atenção.",
+        "Virado para longe, você perde o gancho.",
+        "Pés no peito afastam; a De La Riva quer perto."
+      ]
+    },
+    {
+      "id": "R08-Q6",
+      "tipo": "continuacao",
+      "enunciado": "Ele resiste na De La Riva. Você entra por baixo e cruza as pernas na perna dele. Qual raspagem?",
+      "alternativas": [
+        "Balão, com os dois pés no quadril",
+        "Tripé, empurrando o quadril com o pé",
+        "Berimbolo, girando para as costas",
+        "X-guard, esticando as pernas"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "O balão (R05) não usa ganchos cruzados.",
+        "A tripé (R06) segura o calcanhar, sem ganchos em X.",
+        "O berimbolo (RA01) gira para as costas, sem ganchos em X.",
+        "Certo: a continuação é a raspagem da X-guard (R21)."
+      ],
+      "tecnica_relacionada": "R21"
+    },
+    {
+      "id": "R08-Q7",
+      "tipo": "comparacao",
+      "enunciado": "Vindo da tesoura em pé (R07), o que a De La Riva acrescenta?",
+      "alternativas": [
+        "Um gancho por fora da perna da frente",
+        "Uma canela no quadril dele",
+        "Uma pegada na manga dele",
+        "Os dois pés no quadril dele"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: o gancho por fora é o que a R07 não tem.",
+        "A canela no quadril já é da tesoura em pé (R07).",
+        "A pegada na manga já existe na tesoura em pé (R07).",
+        "Os dois pés no quadril é o balão (R05)."
+      ],
+      "tecnica_relacionada": "R07"
+    },
+    {
+      "id": "R08-Q8",
+      "tipo": "situacao",
+      "enunciado": "Ele tenta tirar o seu gancho chutando a perna para fora. O que segura o gancho?",
+      "alternativas": [
+        "Esticar a perna e afastar o quadril",
+        "Soltar a manga e segurar sua perna",
+        "Gancho fundo e a mão no tornozelo",
+        "Pôr os dois pés no quadril dele"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Afastar o quadril deixa o gancho raso.",
+        "Soltar a manga devolve a base de cima para ele.",
+        "Certo: gancho profundo e tornozelo preso seguram a perna.",
+        "Pés no quadril é o balão (R05), e solta o gancho."
+      ]
+    }
+  ],
+  "ancora_memoria": "Gancho fundo, manga puxada, quadril no pé dele.",
+  "dica_drill": "1 minuto em dupla: o parceiro em pé. Gancho De La Riva fundo, mão no tornozelo e na manga. Quadril perto do pé dele, gire e derrube. Alterne os lados."
+}

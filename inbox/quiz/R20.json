@@ -1,0 +1,179 @@
+{
+  "id_tecnica": "R20",
+  "nome": "Raspagem borboleta com braço por cima",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Raspar da borboleta prendendo o braço dele por cima (overhook).",
+    "prerequisito": "Overhook firme e um gancho de borboleta.",
+    "passos": [
+      "Prender o braço dele por cima",
+      "Gancho de borboleta do lado oposto",
+      "Sentar para o lado do braço preso",
+      "Levantar com o gancho e virar"
+    ],
+    "pontos_atencao": [
+      "O braço preso impede a base dele",
+      "Sentar para o lado do overhook",
+      "Gancho alto na coxa"
+    ],
+    "erro_comum": "Soltar o braço antes de virar.",
+    "principio_principal": "pegadas",
+    "principios_secundarios": ["kuzushi"],
+    "continuacao": { "id": "R09", "nome": "Raspagem borboleta", "quando": "Ele tira o braço" },
+    "seguranca": null
+  },
+  "perguntas": [
+    {
+      "id": "R20-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Na borboleta, você prende o braço dele por cima. O que essa raspagem busca?",
+      "alternativas": [
+        "Finalizar o braço preso com uma chave",
+        "Tirar a base desse lado e virar ele",
+        "Puxar ele para o triângulo da borboleta",
+        "Segurar ele até repor a guarda fechada"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "O overhook aqui serve para raspar, não para finalizar o braço.",
+        "Certo: sem a mão daquele lado, ele cai quando você levanta o gancho.",
+        "O triângulo da borboleta (G17) vem antes no grafo; é finalização, não raspagem.",
+        "Segurar parado não inverte a posição; a meta é ficar por cima."
+      ]
+    },
+    {
+      "id": "R20-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "O que precisa estar pronto antes de você sentar para o lado?",
+      "alternativas": [
+        "Underhook firme e o braço do outro lado",
+        "Overhook firme e um gancho de borboleta",
+        "Os dois ganchos e as duas mangas presas",
+        "Pé no bíceps dele e pegada na gola"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Underhook com controle do braço é a raspagem borboleta clássica (R09).",
+        "Certo: braço preso por cima e um gancho de borboleta.",
+        "As duas mangas não deixam braço livre para o overhook.",
+        "Pé no bíceps e gola é a guarda gola e manga (R19)."
+      ]
+    },
+    {
+      "id": "R20-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que prender o braço dele por cima ajuda a raspar?",
+      "alternativas": [
+        "O braço preso deixa ele mais leve no gancho",
+        "Assim você nem precisa do gancho para levantar",
+        "Ele fica sem a mão para apoiar daquele lado",
+        "Assim ele cai para o lado do braço livre"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "O peso dele não muda; muda onde ele consegue se apoiar.",
+        "O gancho é o que levanta; o overhook só tira o apoio.",
+        "Certo: o braço preso impede a base dele; é ponto de atenção.",
+        "Do lado do braço livre ele tem a mão para apoiar."
+      ]
+    },
+    {
+      "id": "R20-Q4",
+      "tipo": "erro",
+      "enunciado": "Você sentou para o lado, mas soltou o braço antes de virar. O que acontece?",
+      "alternativas": [
+        "Ele cai mais rápido, sem resistência",
+        "Ele perde o equilíbrio para trás",
+        "Seu gancho levanta ele sozinho",
+        "Ele apoia a mão e segura a base"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Sem o braço preso, ele ganha um apoio e resiste mais.",
+        "Você puxa para o lado; nada leva ele para trás.",
+        "O gancho sozinho não vira quem tem a mão livre para apoiar.",
+        "Certo: soltar o braço antes de virar é o erro comum."
+      ]
+    },
+    {
+      "id": "R20-Q5",
+      "tipo": "principio",
+      "enunciado": "Com o overhook firme, para qual lado você senta?",
+      "alternativas": [
+        "Para o lado do braço livre dele",
+        "Para trás, deitando de costas",
+        "Para a frente, empurrando ele",
+        "Para o lado do braço preso"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Do lado do braço livre ele apoia a mão e não cai.",
+        "Deitar de costas é o erro da borboleta; tira sua força de levantar.",
+        "Empurrando para a frente você afasta e perde o overhook.",
+        "Certo: sentar para o lado do overhook é ponto de atenção."
+      ]
+    },
+    {
+      "id": "R20-Q6",
+      "tipo": "continuacao",
+      "enunciado": "Ele tira o braço do overhook, mas você segue na borboleta. Qual raspagem segue?",
+      "alternativas": [
+        "Raspagem borboleta clássica, com underhook",
+        "Insistir no overhook, puxando o braço de volta",
+        "Raspagem da meia guarda com underhook",
+        "Raspagem de calcanhar, agarrando os pés"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: a continuação é a raspagem borboleta (R09), da mesma família.",
+        "Correr atrás do braço que saiu dá tempo para ele firmar a base.",
+        "A meia guarda com underhook (R17) parte de outra posição, a meia guarda.",
+        "A raspagem de calcanhar (R22) é contra quem está em pé."
+      ],
+      "tecnica_relacionada": "R09"
+    },
+    {
+      "id": "R20-Q7",
+      "tipo": "comparacao",
+      "enunciado": "Na raspagem borboleta (R09) você usa underhook. O que muda nesta?",
+      "alternativas": [
+        "Aqui você prende o braço por cima, não por baixo",
+        "Aqui você não usa gancho de borboleta",
+        "Aqui você senta para o lado do braço livre",
+        "Aqui você deita de costas para levantar"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: a diferença é a pegada, overhook em vez de underhook.",
+        "As duas usam o gancho de borboleta para levantar.",
+        "Aqui você senta para o lado do braço preso.",
+        "Deitar de costas é erro nas duas raspagens."
+      ],
+      "tecnica_relacionada": "R09"
+    },
+    {
+      "id": "R20-Q8",
+      "tipo": "situacao",
+      "enunciado": "Overhook firme, você sentou, mas ele não sobe: o gancho está na canela. O que ajustar?",
+      "alternativas": [
+        "Soltar o overhook e usar as duas mãos",
+        "Deitar de costas para ganhar força",
+        "Subir o gancho alto, na coxa dele",
+        "Puxar o pescoço dele para a frente"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Soltar o overhook é o erro comum; ele ganha a mão de apoio.",
+        "Deitado, o gancho perde altura e força.",
+        "Certo: gancho alto na coxa é ponto de atenção da técnica.",
+        "Puxar o pescoço não resolve o gancho baixo."
+      ]
+    }
+  ],
+  "ancora_memoria": "Braço preso por cima, senta para ele, gancho alto.",
+  "dica_drill": "1 minuto em dupla: parceiro de joelhos, você na borboleta. Prenda o braço por cima, sente para esse lado e levante com o gancho alto na coxa. Alterne os lados.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: timestamp não conferido."
+}

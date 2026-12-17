@@ -1,0 +1,179 @@
+{
+  "id_tecnica": "R13",
+  "nome": "Raspagem da kimura",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Raspar quando o adversário defende a kimura segurando a faixa.",
+    "prerequisito": "Kimura encaixada e adversário segurando a faixa.",
+    "passos": [
+      "Manter a pegada da kimura",
+      "Sentar",
+      "Empurrar o quadril para o lado",
+      "Virar junto e terminar montado"
+    ],
+    "pontos_atencao": [
+      "Não soltar a kimura",
+      "Quadril alto",
+      "Virar junto"
+    ],
+    "erro_comum": "Soltar a pegada para raspar.",
+    "principio_principal": "timing",
+    "principios_secundarios": ["alavanca"],
+    "continuacao": { "id": "M06", "nome": "Americana da montada", "quando": "Ele coloca a mão no chão para apoiar" },
+    "seguranca": null
+  },
+  "perguntas": [
+    {
+      "id": "R13-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Você tem a kimura, mas ele segura a própria faixa. O que essa raspagem faz?",
+      "alternativas": [
+        "Força o braço dele até soltar a faixa",
+        "Troca para o triângulo pelo braço preso",
+        "Usa a kimura como alavanca para montar",
+        "Larga o braço e fecha a guarda de novo"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Forçar contra a faixa gasta energia e não resolve a defesa.",
+        "Triângulo (G05) é outro ataque; esta raspagem usa a própria kimura.",
+        "Certo: a pegada da kimura vira alavanca e você termina montado.",
+        "Largar o braço é o erro comum: perde a alavanca da raspagem."
+      ]
+    },
+    {
+      "id": "R13-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Qual cenário pede a raspagem da kimura?",
+      "alternativas": [
+        "Ele empilhando você no triângulo",
+        "Ele rolando para a frente na omoplata",
+        "Kimura encaixada e ele segurando a faixa",
+        "Ele resistindo à tesoura com o peso para trás"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Empilhar no triângulo pede a raspagem do triângulo (R14).",
+        "Rolar na omoplata pede a raspagem da omoplata (R15).",
+        "Certo: a defesa na faixa é o gatilho desta raspagem.",
+        "Peso para trás na tesoura pede a combinação com armlock (R16)."
+      ]
+    },
+    {
+      "id": "R13-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que a raspagem funciona justamente quando ele segura a faixa?",
+      "alternativas": [
+        "Porque ele cansa o braço e solta sozinho",
+        "Porque com a mão na faixa ele não apoia no chão",
+        "Porque a faixa deixa o braço dele mais esticado",
+        "Porque assim o ombro dele fica mais exposto"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Esperar ele soltar não é plano; a raspagem usa a defesa agora.",
+        "Certo: timing; a defesa dele tira a mão de apoio daquele lado.",
+        "Segurando a faixa o braço fica dobrado, não esticado.",
+        "A faixa protege o ombro; por isso você troca para raspar."
+      ]
+    },
+    {
+      "id": "R13-Q4",
+      "tipo": "erro",
+      "enunciado": "Você solta a pegada da kimura para sentar e empurrar. O que acontece?",
+      "alternativas": [
+        "Ele recupera o braço e a postura, e não vira",
+        "Ele cai mais leve, sem o braço preso",
+        "Você monta mais rápido, com as mãos livres",
+        "Ele solta a faixa e você finaliza"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: é o erro comum; sem a pegada não há alavanca.",
+        "Sem o braço preso ele tem apoio e não cai.",
+        "Mãos livres não substituem a alavanca da kimura.",
+        "Sem a pegada, não há kimura para finalizar."
+      ]
+    },
+    {
+      "id": "R13-Q5",
+      "tipo": "principio",
+      "enunciado": "Na hora de virar ele, onde precisa estar o seu quadril?",
+      "alternativas": [
+        "Chapado no chão, puxando o braço dele",
+        "Alto, empurrando o quadril dele para o lado",
+        "Embaixo do quadril dele, como na meia guarda funda",
+        "Longe dele, para abrir espaço"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Quadril chapado não tem força para virar ninguém.",
+        "Certo: quadril alto é ponto de atenção e empurra ele para o lado.",
+        "Entrar embaixo do quadril é a meia guarda funda (R12), não esta.",
+        "Afastar o quadril solta a pressão e ele recupera a postura."
+      ]
+    },
+    {
+      "id": "R13-Q6",
+      "tipo": "continuacao",
+      "enunciado": "Você montou mantendo a kimura, e ele põe a mão no chão para se apoiar. O que vem?",
+      "alternativas": [
+        "Voltar para a guarda e refazer a kimura",
+        "Americana da montada, com o braço no chão",
+        "Soltar o braço e sair da montada",
+        "Raspagem tesoura para virar de novo"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Voltar para a guarda joga fora a montada que você ganhou.",
+        "Certo: braço apoiado no chão abre a americana da montada (M06).",
+        "Sair da montada desperdiça a melhor posição.",
+        "Você já está por cima; raspagem é para quem está por baixo."
+      ],
+      "tecnica_relacionada": "M06"
+    },
+    {
+      "id": "R13-Q7",
+      "tipo": "comparacao",
+      "enunciado": "Na kimura da guarda (G04), você finaliza. Quando trocar para a raspagem?",
+      "alternativas": [
+        "Quando ele apoia a mão no chão, longe do corpo",
+        "Quando ele segura a faixa e o braço não sai",
+        "Quando ele levanta e empilha você na guarda",
+        "Quando ele recua o quadril e fica de pé"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Mão apoiada longe facilita a própria kimura (G04); não precisa trocar.",
+        "Certo: a defesa na faixa trava a finalização e abre a raspagem.",
+        "Empilhar é a reação contra o triângulo, caso da R14.",
+        "De pé ele sai da guarda; o problema passa a ser outro."
+      ],
+      "tecnica_relacionada": "G04"
+    },
+    {
+      "id": "R13-Q8",
+      "tipo": "situacao",
+      "enunciado": "Você está no meio do giro e ele tenta frear. O que você precisa manter?",
+      "alternativas": [
+        "A pegada da kimura e virar junto com ele",
+        "Uma mão apoiada no chão para firmar o giro",
+        "O quadril no chão para ter mais base",
+        "Os pés cruzados, como na guarda fechada"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: não soltar a kimura e virar junto são os pontos de atenção.",
+        "Soltar uma mão para apoiar é soltar a pegada da kimura.",
+        "Quadril no chão trava o giro; ele precisa estar alto.",
+        "Pés cruzados prendem você embaixo e impedem o giro."
+      ]
+    }
+  ],
+  "ancora_memoria": "Ele segurou a faixa? Não solta a kimura: senta, quadril alto e monta.",
+  "dica_drill": "1 minuto em dupla: da guarda fechada, encaixe a kimura; o parceiro segura a faixa. Sente, quadril alto, empurre para o lado e termine montado sem soltar a pegada.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: o vídeo está marcado para revisão e nenhum timestamp foi conferido."
+}
