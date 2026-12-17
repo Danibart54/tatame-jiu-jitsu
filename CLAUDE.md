@@ -17,6 +17,7 @@ PWA em português do Brasil, JavaScript puro (módulos ES, sem build), publicado
 | `data/lutas/` (lutas aprovadas) | Ainda nenhuma aprovada; as análises estão em `inbox/lutas/` (o analista de jogo só cita lutas aprovadas) |
 | dados do aluno (analista de jogo) | Backup JSON exportado em Progresso → Ajustes (`estado`: treinos, analises, progresso, planos, mobilidade). Há um só aluno: o dono do app |
 | código e interface (arquiteto, designer visual) | `public/js/` (regras em `estado.js`, telas em `public/js/telas/`), estilos em `public/css/app.css`, sincronização em `sincronizacao.js` |
+| scripts de vídeo (analista de vídeo) | `scripts/transcrever.py` e `scripts/extrair_fotos.py`. Rode com o Python do ambiente curto `%USERPROFILE%\.jj\venv\Scripts\python.exe` (já tem yt-dlp e faster-whisper; o Python da Microsoft Store não instala o Whisper por causa do limite de caminho do Windows). ffmpeg instalado pelo winget. Saída em `videos/` e `reports/videos/`, fora do git. **Só vídeos do dono ou autorizados** |
 | branch própria | Repositório git público em https://github.com/Danibart54/tatame-jiu-jitsu (branch `main`). Cada agente que mexe em código trabalha em branch própria e abre PR; a sessão principal revisa, testa e publica |
 
 Nenhum agente escreve em `data/` nem em `public/`: tudo entra por `inbox/` ou `proposals/`

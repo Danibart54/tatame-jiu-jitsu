@@ -1,6 +1,6 @@
 # Agentes do projeto de jiu-jitsu
 
-Onze agentes para escalar o app: base de técnicas, lutas, quiz, gamificação, organização, integridade, supervisão, direção, jogo do aluno, design visual e arquitetura.
+Doze agentes para escalar o app: base de técnicas, lutas, quiz, gamificação, organização, integridade, supervisão, direção, jogo do aluno, design visual, arquitetura e vídeo.
 Os arquivos em `.claude/agents/` seguem o formato de subagente do Claude Code; o texto abaixo do cabeçalho também funciona como prompt em qualquer outra ferramenta.
 
 | Nº | Agente | Arquivo | Papel |
@@ -16,6 +16,7 @@ Os arquivos em `.claude/agents/` seguem o formato de subagente do Claude Code; o
 | 9 | Analista de jogo | `analista-jogo.md` | Perfil do jogo do aluno (guardeiro, passador, quedista, misto), o que encaixa e o que complica; faz pedidos aos agentes 1, 2 e 7 |
 | 10 | Designer visual | `designer-visual.md` | Identidade visual e interface com cara de tatame, sem cara de IA; propõe e implementa depois de aprovado |
 | 11 | Arquiteto do projeto | `arquiteto-projeto.md` | Estrutura do código, schemas, testes, CI e fluxo de desenvolvimento; ADRs e refatorações aprovadas |
+| 12 | Analista de vídeo | `analista-video.md` | Transforma vídeos (seus ou autorizados) em fotos + legenda com os scripts e monta a linha do tempo das posições |
 
 ## Fluxo entre os agentes
 
@@ -92,7 +93,7 @@ schema/                      # JSON Schema de técnica, luta e pergunta (agente 
 
 1. **Nunca escrever direto em `data/`.** Tudo entra por `inbox/` ou `proposals/` e só vai para a base depois da validação (agente 5) e da aprovação humana do professor.
 2. **Nunca inventar links, IDs de vídeo, datas, resultados ou nomes de atletas.** Só usar o que foi encontrado em fonte aberta e citar a fonte (URL) em cada item. Sem fonte, o item não entra.
-3. **Vídeos:** apenas incorporar (embed) do YouTube; nunca baixar, recortar ou re-hospedar. Usar `inicio_seg`/`fim_seg` para apontar o trecho.
+3. **Vídeos:** no app, apenas incorporar (embed) do YouTube; nunca re-hospedar. Usar `inicio_seg`/`fim_seg` para apontar o trecho. A única exceção é o analista de vídeo (12), que baixa temporariamente (e apaga) **só vídeos do próprio dono do app ou com autorização/licença do autor**, para tirar fotos e legenda; os Termos do YouTube não permitem baixar sem autorização. Vídeos de terceiros sem autorização: só página e descrição. Fotos e legendas ficam em `videos/` e `reports/videos/`, fora do repositório público.
 4. **Português do Brasil**, com os nomes do `data/glossario.json` (nome em inglês/japonês entre parênteses quando ajudar).
 5. Seguir o modelo de dados do prompt do app (campos da técnica, princípios fundamentais, conexões do grafo).
 6. Usar a skill `jiu-jitsu-tecnicas` (ficha da técnica, princípios, tipos de pergunta) quando ela estiver disponível.
@@ -122,5 +123,15 @@ schema/                      # JSON Schema de técnica, luta e pergunta (agente 
 | 9 Analista de jogo | mensal ou a pedido do aluno | 1 perfil por aluno |
 | 10 Designer visual | sob demanda | até 3 propostas |
 | 11 Arquiteto | antes de mudança estrutural + mensal | até 3 ADRs/propostas |
+| 12 Analista de vídeo | sob demanda (rola do dono, vídeo autorizado) | até ~10 min de vídeo por vez |
 
 Ajuste o ritmo à capacidade de revisão do professor: se a fila de aprovação humana passar de uma semana de trabalho, diminua a frequência dos agentes 1 e 2.
+
+## Scripts de vídeo (usados pelo analista de vídeo)
+
+| Script | O que faz |
+| --- | --- |
+| `scripts/transcrever.py <link>` | Gera `videos/<id>/legenda.srt` e `.json`: usa a legenda do YouTube em português; se não houver, baixa só o áudio e transcreve com o Whisper |
+| `scripts/extrair_fotos.py <link> --legenda videos/<id>/legenda.srt` | Gera `videos/<id>/fotos/` (1-2 fotos por segundo, nomeadas pelo tempo) e `index.json` com a fala de cada momento |
+
+Instalação: `ffmpeg` + `pip install yt-dlp faster-whisper`. Opções úteis: `--inicio 1:20 --fim 3:05`, `--fps 2`, `--modelo medium`. O vídeo e o áudio baixados são apagados no fim. Só use com vídeos seus ou autorizados.
