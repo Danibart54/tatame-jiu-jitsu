@@ -15,7 +15,7 @@ const avancarDias = (n) => { agora += n * 86400000; };
 let salvo = null;
 const arm = { carregar: () => salvo, salvar: (e) => { salvo = JSON.parse(JSON.stringify(e)); return true; } };
 
-const { base } = await import('../public/js/dados.js');
+const { base, buscar } = await import('../public/js/dados.js');
 const t = JSON.parse(readFileSync(new URL('../public/data/tecnicas.json', import.meta.url)));
 const tr = JSON.parse(readFileSync(new URL('../public/data/trilhas.json', import.meta.url)));
 Object.assign(base, t, { porId: new Map(t.tecnicas.map((x) => [x.id, x])), trilhas: tr, trilhaPorId: new Map([...tr.sequencia, ...tr.principio, ...tr.bloco].map((x) => [x.id, x])) });
@@ -26,6 +26,24 @@ const conquistas = [];
 E.aoConquistar((c) => conquistas.push(c.id));
 const ok = (msg) => console.log('  ✓ ' + msg);
 
+assert.equal(buscar(' p01 ')[0].id, 'P01');
+assert.ok(buscar('joelhos guarda').some(t => t.id === 'P01'));
+const videoId = base.tecnicas[0].videos[0].youtube_id;
+const relacionadas = base.tecnicas.filter(t => t.videos.some(v => v.youtube_id === videoId));
+for (const termo of [videoId, 'https://youtu.be/' + videoId + '?t=10', 'https://www.youtube.com/watch?v=' + videoId]) {
+  assert.deepEqual(buscar(termo), relacionadas);
+}
+ok('busca por ID, palavras e vídeo');
+{
+  const pessoal = 'abcdefghijk';
+  const [a, b] = base.tecnicas;
+  const videosCustom = { [a.id]: pessoal, [b.id]: pessoal };
+  assert.deepEqual(buscar('https://youtu.be/' + pessoal, 30, videosCustom), [a, b]);
+  assert.deepEqual(buscar(pessoal, 1, videosCustom), [a]);
+  assert.deepEqual(buscar(pessoal), []);
+  assert.deepEqual(buscar(videoId, 30, { [a.id]: videoId }), relacionadas);
+  ok('link pessoal só aparece com o mapa local, respeita o limite e não duplica a ficha');
+}
 console.log('Revisão espaçada');
 let r = E.registrarAnalise({ tecnicaId: 'S01', acertos: 3, total: 5, modo: 'trilha' });
 assert.equal(r.aprovada, false);
@@ -296,6 +314,27 @@ console.log('Item 1: revisão volta no que você errou');
   avancarDias(7);
   assert.equal(E.ehRevisaoFinal('S01'), true);
   const q7 = E.montarQuiz(tS);
+  // A vizinha não foi exibida, mesmo quando compartilha o vídeo da técnica principal.
+  const original = base.porId.get('P01');
+  try {
+    const ligada = { tecnica_relacionada: 'S01' };
+    base.porId.set('P01', { ...original, perguntas: [
+      { ...ligada, youtube_id: tS.videos[0].youtube_id }, { ...ligada, tipo: 'video' }, { tipo: 'objetivo' },
+    ] });
+    const ficha = { ...tS, perguntas: tS.perguntas.map(p => ({ ...p, tecnica_relacionada: 'P01' })) };
+    for (const youtubeId of [null, tS.videos[0].youtube_id]) {
+      const sorteio = E.montarQuiz(ficha, { youtubeId });
+      assert.equal(sorteio.length, 5);
+      assert.equal(sorteio.find(p => p.vizinha)?.chave, 'P01#2');
+    }
+    base.porId.get('P01').perguntas.pop();
+    const semVizinha = E.montarQuiz(ficha);
+    assert.equal(semVizinha.length, 5);
+    assert.ok(semVizinha.every(p => !p.vizinha));
+  } finally {
+    base.porId.set('P01', original);
+  }
+  ok('revisão de 7 dias usa pergunta geral da vizinha ou completa com a própria técnica');
   assert.equal(q7.length, 5);
   const viz = q7.filter((p) => p.vizinha);
   assert.equal(viz.length, 1);
@@ -541,6 +580,46 @@ console.log('Item 10: revisão pela defesa');
   const b = { ...JSON.parse(JSON.stringify(E.obter())), defesasFaltando: { G01: 1, G08: 4 }, atualizadoEm: '2099-01-01T00:00:00.000Z' };
   assert.deepEqual(E.mesclar(a, b).defesasFaltando, { G01: 2, G08: 4 });
   ok('defesasFaltando: juntar aparelhos fica com o maior contador por técnica');
+}
+
+console.log('Quiz por vídeo');
+{
+  salvo = null; E.iniciar(arm);
+  const t = base.porId.get('G05');
+  const [a, b] = t.videos.map(v => v.youtube_id);
+  const gerais = Array.from({ length: 5 }, () => ({ tipo: 'objetivo' }));
+  const ficha = { ...t, perguntas: [
+    { tipo: 'video', youtube_id: a }, { tipo: 'erro', youtube_id: b }, { tipo: 'video' }, ...gerais, { tipo: 'momento_video' },
+  ] };
+  const chave = i => `${t.id}#${i}`;
+  const um = E.montarQuiz(ficha, { youtubeId: a });
+  assert.equal(um[0].chave, chave(0));
+  assert.ok(!um.some(p => p.youtube_id === b));
+  E.registrarAnalise({ tecnicaId: t.id, acertos: 3, total: 5, modo: 'avulsa', perguntas: um.map(p => p.chave), erradas: [chave(0), chave(7)] });
+  const dois = E.montarQuiz(ficha, { youtubeId: b });
+  assert.equal(dois.length, 5);
+  assert.deepEqual(dois.slice(0, 2).map(p => p.chave), [chave(7), chave(1)]);
+  assert.ok(!dois.some(p => p.youtube_id === a));
+  assert.deepEqual(E.erradasDaUltima(t.id), [chave(0), chave(7)]);
+  E.registrarFalhaVideo(a, t.id, 101);
+  assert.ok(E.montarQuiz(ficha).some(p => p.youtube_id === b));
+  const pessoal = 'abcdefghijk';
+  E.trocarVideo(t.id, pessoal);
+  for (const opcoes of [{ youtubeId: a }, { youtubeId: b, semVideo: true }, { youtubeId: null }, { youtubeId: pessoal }, {}]) {
+    assert.deepEqual(E.montarQuiz(ficha, opcoes).map(p => p.chave).sort(), [3, 4, 5, 6, 7].map(chave));
+  }
+  ok('troca do vídeo respeita erros, chaves, falhas e perguntas gerais sem vídeo ou com link pessoal');
+
+  E.marcarTrecho({ youtubeId: a, tecnicaId: t.id, inicio_seg: 10 });
+  const exclusiva = ficha.perguntas[1];
+  assert.equal(E.trechoDaPergunta({}, ficha, b), null);
+  assert.equal(E.trechoDaPergunta({}, ficha, null), null);
+  assert.deepEqual(E.trechoDaPergunta(exclusiva, ficha), { youtube_id: b, inicio_seg: 0, fim_seg: null, tecnicaId: t.id });
+  E.marcarTrecho({ youtubeId: b, tecnicaId: t.id, inicio_seg: 20, fim_seg: 50 });
+  assert.equal(E.trechoDaPergunta({}, ficha, b).inicio_seg, 20);
+  assert.equal(E.trechoDaPergunta(exclusiva, ficha).inicio_seg, 20);
+  assert.deepEqual(E.trechoDaPergunta({ ...exclusiva, timestamp_seg: 30 }, ficha), { youtube_id: b, inicio_seg: 30, fim_seg: null, tecnicaId: t.id });
+  ok('revisão respeita o vídeo ativo, a marcação daquele vídeo e o tempo da pergunta');
 }
 
 console.log('Item 12: vídeo que não toca');

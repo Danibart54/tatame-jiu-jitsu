@@ -1,0 +1,771 @@
+[
+  {
+    "id": "M01",
+    "nome": "Montar do 100 kg",
+    "bloco": 8,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "100 kg – por cima",
+    "posicao_chegada": "Montada – por cima",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Chegar à montada passando o joelho sobre a barriga",
+    "prerequisito": "Bloquear o quadril do adversário",
+    "passos": [
+      "Bloquear o quadril com a mão ou cotovelo",
+      "Passar o joelho por cima da barriga",
+      "Colocar o joelho no chão do outro lado",
+      "Estabilizar a montada"
+    ],
+    "pontos_atencao": [
+      "Bloquear o quadril antes de passar",
+      "Joelhos baixos e colados",
+      "Não montar alto de início"
+    ],
+    "erro_comum": "Passar o joelho sem bloquear o quadril",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Coloca o joelho na frente",
+    "continuacao": "M03",
+    "conexoes": [
+      "L18",
+      "M03",
+      "M02"
+    ],
+    "videos": [
+      {
+        "youtube_id": "_K3gAEFQ2mo",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "xQKExHVpFeY",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+  },
+  {
+    "id": "M02",
+    "nome": "Montar do joelho na barriga",
+    "bloco": 8,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Joelho na barriga – por cima",
+    "posicao_chegada": "Montada – por cima",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Deslizar a perna e chegar à montada",
+    "prerequisito": "Joelho na barriga estável",
+    "passos": [
+      "Joelho na barriga",
+      "Deslizar o joelho para o outro lado",
+      "Pé de trás passa por cima",
+      "Estabilizar"
+    ],
+    "pontos_atencao": [
+      "Movimento curto",
+      "Peso sempre em cima",
+      "Estabilizar 3 segundos"
+    ],
+    "erro_comum": "Pular para a montada sem controle",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Gira para o lado",
+    "continuacao": "M03",
+    "conexoes": [
+      "L19",
+      "M01"
+    ],
+    "videos": [
+      {
+        "youtube_id": "xQKExHVpFeY",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+  },
+  {
+    "id": "M03",
+    "nome": "Estabilização da montada",
+    "bloco": 8,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Montada – por cima",
+    "posicao_chegada": "Montada – por cima",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Manter a montada sem ser invertido",
+    "prerequisito": "Joelhos baixos e base larga",
+    "passos": [
+      "Joelhos colados no corpo",
+      "Pés por baixo das pernas dele",
+      "Mãos ou braços ajustando a base",
+      "Peso no quadril"
+    ],
+    "pontos_atencao": [
+      "Base larga",
+      "Peso no quadril",
+      "Reagir à ponte abrindo a mão"
+    ],
+    "erro_comum": "Ficar de joelhos altos e sem base",
+    "principios": [
+      {
+        "id": "base",
+        "principal": true
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Faz a ponte",
+    "continuacao": "M04",
+    "conexoes": [
+      "M01",
+      "M15",
+      "M04"
+    ],
+    "videos": [
+      {
+        "youtube_id": "LiJjKHly97w",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+  },
+  {
+    "id": "M04",
+    "nome": "Subir a montada (montada alta)",
+    "bloco": 8,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Montada – por cima",
+    "posicao_chegada": "Montada – por cima",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Subir os joelhos para as axilas e preparar ataques",
+    "prerequisito": "Montada estabilizada",
+    "passos": [
+      "Estabilizar",
+      "Subir um joelho de cada vez",
+      "Joelhos nas axilas",
+      "Preparar o ataque"
+    ],
+    "pontos_atencao": [
+      "Um joelho de cada vez",
+      "Braços dele no alto",
+      "Peso para frente"
+    ],
+    "erro_comum": "Subir rápido e perder a base",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Empurra os joelhos",
+    "continuacao": "M05",
+    "conexoes": [
+      "M03",
+      "M05",
+      "M07"
+    ],
+    "videos": [
+      {
+        "youtube_id": "LiJjKHly97w",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+  },
+  {
+    "id": "M05",
+    "nome": "Gola cruzada da montada",
+    "bloco": 8,
+    "nivel": 1,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Montada – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular com a gola cruzada por cima",
+    "prerequisito": "Primeira mão funda na gola",
+    "passos": [
+      "Primeira mão funda",
+      "Segunda mão na gola oposta",
+      "Cotovelos para fora",
+      "Peito para baixo"
+    ],
+    "pontos_atencao": [
+      "Primeira mão funda",
+      "Peito para baixo",
+      "Cotovelos abertos"
+    ],
+    "erro_comum": "Primeira pegada rasa",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Empurra os cotovelos",
+    "continuacao": "M07",
+    "conexoes": [
+      "M07",
+      "M06"
+    ],
+    "videos": [
+      {
+        "youtube_id": "mSClF0N-cco",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "LiJjKHly97w",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+  },
+  {
+    "id": "M06",
+    "nome": "Americana da montada",
+    "bloco": 8,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Montada – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Torcer o ombro com o punho colado no chão",
+    "prerequisito": "Braço do adversário dobrado no chão",
+    "passos": [
+      "Prender o punho dele no chão",
+      "Fazer a figura 4 por baixo do braço",
+      "Arrastar o punho em direção ao quadril",
+      "Levantar o cotovelo dele"
+    ],
+    "pontos_atencao": [
+      "Punho no chão",
+      "Cotovelo perto do corpo",
+      "Arrastar"
+    ],
+    "erro_comum": "Braço esticado",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Estica o braço",
+    "continuacao": "M13",
+    "conexoes": [
+      "M13",
+      "L01"
+    ],
+    "videos": [
+      {
+        "youtube_id": "LiJjKHly97w",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+  },
+  {
+    "id": "M07",
+    "nome": "Armlock da montada",
+    "bloco": 8,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Montada – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Finalizar o braço girando da montada",
+    "prerequisito": "Montada alta com o braço dele isolado",
+    "passos": [
+      "Subir a montada",
+      "Isolar o braço",
+      "Girar sem soltar o braço",
+      "Sentar, apertar os joelhos e finalizar"
+    ],
+    "pontos_atencao": [
+      "Girar sem soltar o braço",
+      "Joelhos apertados",
+      "Polegar para cima"
+    ],
+    "erro_comum": "Soltar o braço no giro",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Junta as mãos",
+    "continuacao": "M09",
+    "conexoes": [
+      "M05",
+      "M09",
+      "S16"
+    ],
+    "videos": [
+      {
+        "youtube_id": "Hh5oO3qjmYE",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "QhztYxvI35Y",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+  },
+  {
+    "id": "M08",
+    "nome": "Ezequiel da montada",
+    "bloco": 8,
+    "nivel": 2,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Montada – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular com a manga da montada",
+    "prerequisito": "Mão dentro da própria manga",
+    "passos": [
+      "Mão dentro da própria manga",
+      "Antebraço passa pela frente do pescoço",
+      "Outra mão atrás da cabeça dele",
+      "Fechar os cotovelos e apertar"
+    ],
+    "pontos_atencao": [
+      "Mão bem dentro da manga",
+      "Cotovelos fechando",
+      "Peso do peito para baixo"
+    ],
+    "erro_comum": "Pegada solta",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Afasta a cabeça",
+    "continuacao": "M05",
+    "conexoes": [
+      "L09",
+      "M05"
+    ],
+    "videos": [
+      {
+        "youtube_id": "LiJjKHly97w",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      },
+      {
+        "youtube_id": "s3RN7dyNUU0",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+  },
+  {
+    "id": "M09",
+    "nome": "Katagatame da montada",
+    "bloco": 8,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Montada – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Prender o braço junto ao pescoço e estrangular",
+    "prerequisito": "Braço dele cruzando o pescoço",
+    "passos": [
+      "Empurrar o braço dele para cruzar o pescoço",
+      "Colar a cabeça no braço preso",
+      "Descer da montada para o lado oposto",
+      "Fechar as mãos e apertar"
+    ],
+    "pontos_atencao": [
+      "Braço dele colado no próprio pescoço",
+      "Descer para o lado oposto ao braço",
+      "Quadril baixo ao apertar"
+    ],
+    "erro_comum": "Ficar em cima da montada tentando apertar",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Puxa o braço",
+    "continuacao": "L04",
+    "conexoes": [
+      "L04",
+      "M07"
+    ],
+    "videos": [
+      {
+        "youtube_id": "LiJjKHly97w",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-07-08.mjs"
+  },
+  {
+    "id": "M10",
+    "nome": "Montada técnica",
+    "bloco": 8,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Montada – por cima",
+    "posicao_chegada": "Montada – por cima",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Acompanhar o adversário quando ele vira de lado na montada",
+    "prerequisito": "Montada com o adversário virando de lado",
+    "passos": [
+      "Perceber o adversário virando de lado",
+      "Ajustar um joelho perto da cabeça dele",
+      "Outro joelho atrás das costas",
+      "Preparar a pegada das costas ou o armlock"
+    ],
+    "pontos_atencao": [
+      "Acompanhar o giro sem resistir",
+      "Joelho de trás bloqueia o giro",
+      "Próximo passo: costas ou armlock"
+    ],
+    "erro_comum": "Ficar parado e ele escapar pela lateral",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Continua virando de costas",
+    "continuacao": "M11",
+    "conexoes": [
+      "M11",
+      "C13"
+    ],
+    "videos": [
+      {
+        "youtube_id": "LiJjKHly97w",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-07-08.mjs"
+  },
+  {
+    "id": "M11",
+    "nome": "Pegar as costas da montada",
+    "bloco": 8,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Montada – por cima",
+    "posicao_chegada": "Costas – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Pegar as costas quando o adversário vira de bruços",
+    "prerequisito": "Montada com o adversário virando",
+    "passos": [
+      "Deixar o adversário virar",
+      "Fazer o cinto de segurança",
+      "Colocar os ganchos",
+      "Estabilizar com o peito colado"
+    ],
+    "pontos_atencao": [
+      "Cinto de segurança antes dos ganchos",
+      "Peito colado nas costas",
+      "Pés para fora"
+    ],
+    "erro_comum": "Ficar alto e perder o controle",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Tenta virar de volta",
+    "continuacao": "C06",
+    "conexoes": [
+      "M10",
+      "C05",
+      "C06"
+    ],
+    "videos": [
+      {
+        "youtube_id": "nHwgyNykZj8",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-07-08.mjs"
+  },
+  {
+    "id": "M12",
+    "nome": "Triângulo da montada",
+    "bloco": 8,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Montada – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Encaixar o triângulo de pernas por cima, a partir da montada alta",
+    "prerequisito": "Montada alta com um braço dele dentro",
+    "passos": [
+      "Subir a montada alta",
+      "Deixar um braço dele entre as pernas",
+      "Passar a perna por cima e fechar o triângulo",
+      "Ajustar o ângulo e apertar"
+    ],
+    "pontos_atencao": [
+      "Um braço dentro, outro fora",
+      "Ângulo antes de apertar",
+      "Apertar devagar"
+    ],
+    "erro_comum": "Fechar sem ângulo",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Gira para escapar",
+    "continuacao": "M07",
+    "conexoes": [
+      "M04",
+      "M07"
+    ],
+    "videos": [
+      {
+        "youtube_id": "womxuo-ARCU",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-07-08.mjs"
+  },
+  {
+    "id": "M13",
+    "nome": "Armlock após americana defendida",
+    "bloco": 8,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Montada – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Usar o braço esticado da defesa da americana para o armlock",
+    "prerequisito": "Americana defendida com o braço estendido",
+    "passos": [
+      "Atacar a americana",
+      "O adversário estica o braço para defender",
+      "Isolar o braço e girar",
+      "Sentar e finalizar"
+    ],
+    "pontos_atencao": [
+      "Usar a reação dele",
+      "Girar sem soltar o braço",
+      "Joelhos apertados"
+    ],
+    "erro_comum": "Insistir na americana com o braço esticado",
+    "principios": [
+      {
+        "id": "timing",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Estica o braço",
+    "continuacao": "M07",
+    "conexoes": [
+      "M06",
+      "M07"
+    ],
+    "videos": [
+      {
+        "youtube_id": "Hh5oO3qjmYE",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-07-08.mjs"
+  },
+  {
+    "id": "M14",
+    "nome": "Estrangulamento de lapela da montada",
+    "bloco": 8,
+    "nivel": 2,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Montada – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular com as duas mãos na gola em paralelo",
+    "prerequisito": "Duas pegadas fundas na gola",
+    "passos": [
+      "Primeira pegada funda",
+      "Segunda pegada do mesmo jeito, palmas na mesma direção",
+      "Descer o peito",
+      "Abrir os cotovelos e apertar"
+    ],
+    "pontos_atencao": [
+      "Pegadas fundas",
+      "Peito para baixo",
+      "Cotovelos abertos"
+    ],
+    "erro_comum": "Pegadas rasas",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Protege o pescoço",
+    "continuacao": "M05",
+    "conexoes": [
+      "M05",
+      "G08"
+    ],
+    "videos": [
+      {
+        "youtube_id": "mK1sufmo2l8",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-07-08.mjs"
+  },
+  {
+    "id": "M15",
+    "nome": "Manter a montada contra a barrigada",
+    "bloco": 8,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Montada – por cima",
+    "posicao_chegada": "Montada – por cima",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Não ser invertido pela barrigada",
+    "prerequisito": "Base larga e mãos livres",
+    "passos": [
+      "Sentir o adversário prender o braço",
+      "Soltar o braço ou abrir a mão no chão",
+      "Abrir a base para o lado da ponte",
+      "Recuperar a montada"
+    ],
+    "pontos_atencao": [
+      "Mão livre para apoiar",
+      "Base larga",
+      "Peso no quadril"
+    ],
+    "erro_comum": "Deixar o braço e a perna presos do mesmo lado",
+    "principios": [
+      {
+        "id": "base",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Faz a ponte",
+    "continuacao": "M03",
+    "conexoes": [
+      "S01",
+      "M03"
+    ],
+    "videos": [
+      {
+        "youtube_id": "ohzQaWFNb7Y",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-07-08.mjs"
+  }
+]

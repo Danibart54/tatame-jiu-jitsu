@@ -1,7 +1,7 @@
-import { base, tecnica, nomeBloco, nomePrincipio, principal, serveNoFoco } from '../dados.js';
+import { base, tecnica, nomeBloco, nomePrincipio, principal, serveNoFoco, posicaoDoTexto } from '../dados.js';
 import * as E from '../estado.js';
 import { hoje, dataLonga, dataCurta } from '../datas.js';
-import { esc, escolherTecnica, toast, embaralhar, pontaHtml, nivelHtml, ICONES } from '../ui.js';
+import { esc, escolherTecnica, toast, embaralhar, pontaHtml, ICONES, desenhoPosicaoHtml, montarDesenhos } from '../ui.js';
 import { estudar } from './analise.js';
 import { abrirTreino } from './treino.js';
 import { abrirModoTatame } from './tatame.js';
@@ -94,16 +94,14 @@ export function renderHoje(el, irPara) {
   // O quiz pré-aula completa o que falta; com a meta cumprida, sorteia um quiz inteiro.
   const tamanhoQuiz = faltam || metaAnalises;
 
-  const of = E.sequenciaDias();
-  const DIAS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
-  const ofensivaTexto = of.hojeFeito
-    ? 'Hoje já conta. Volte amanhã para continuar.'
-    : of.atual
-      ? `Falta hoje! Registre uma aula ou faça ${faltam} análise(s) para manter.`
-      : `Comece hoje: registre uma aula ou faça ${metaAnalises} análises.`;
-  const contaram = of.semana.filter((d) => d.feito).length;
-  const rotuloDias = `Últimos 7 dias: ${contaram} contaram${of.hojeFeito ? ', hoje já conta' : ', hoje ainda não'}`;
-  const estadosDias = of.semana.map((d, i) => (d.feito ? 'c' : i === 6 ? 'h' : ''));
+  const feitas = new Set(E.analisesDoDia(data).map(a => a.tecnicaId));
+  const foco = E.obter().config.foco;
+  const candidata = t => t && !feitas.has(t.id) && serveNoFoco(t, foco);
+  const trilha = E.obter().trilhaAtual;
+  const proxima = trilha && base.trilhaPorId.get(trilha.id)?.ids[trilha.indice];
+  const destaque = planejada || [...pend, proxima, 'M01'].filter(Boolean).map(id => tecnica(id)).find(candidata)
+    || base.tecnicas.find(candidata) || base.tecnicas[0];
+  const desenho = texto => desenhoPosicaoHtml(posicaoDoTexto(texto)?.id, 'arte-plano');
 
   // Só o marco manual fica na tela: as análises aparecem na ponta da meta e o treino no botão de registrar.
   const marcos = planejada ? [{ id: 'tentar3', texto: `Tentar ${planejada.nome} 3 vezes no rola`, feito: !!plano.tentar3 }] : [];
@@ -118,45 +116,26 @@ export function renderHoje(el, irPara) {
   el.innerHTML = `
     <div class="cabeca-tela"><h2 class="titulo-tela">Hoje</h2><span class="apoio">${esc(dataLonga(data))}</span></div>
 
-    <section class="faixa-dias" aria-labelledby="t-ofensiva">
-      <h3 id="t-ofensiva" class="visual-oculto">Sequência de dias</h3>
-      <div class="topo-dias">
-        <span class="num num-gg">${of.atual}</span>
-        <div><div class="rot">${of.atual === 1 ? 'dia seguido' : 'dias seguidos'}</div>
-          <p class="apoio">${esc(ofensivaTexto)} Recorde: ${of.recorde} dia(s).</p></div>
-      </div>
-      ${pontaHtml({ estados: estadosDias, tamanho: 'g', rotulo: rotuloDias })}
-      <div class="dias-rotulos" aria-hidden="true">${of.semana.map((d, i) => (i === 6 ? '<span class="hoje">hoje</span>' : `<span>${DIAS[new Date(d.data + 'T12:00').getDay()]}</span>`)).join('')}</div>
-    </section>
-
     <div class="hoje-colunas">
     <div>
       <section class="ficha-plano" aria-labelledby="t-plano">
-        <h3 id="t-plano" class="visual-oculto">Plano do dia</h3>
+        <div class="linha sem-quebra">
+          <h3 id="t-plano">${planejada ? 'Plano do dia' : 'Sugestão do dia'}</h3>
+          <span class="espaco"></span>
+          <button type="button" class="botao texto" data-escolher-plano>${planejada ? 'Trocar' : 'Escolher técnica'}</button>
+        </div>
+        <h4 class="nome-plano"><a href="#/tecnica/${destaque.id}">${esc(destaque.nome)}</a></h4>
+        ${desenho(destaque.posicao_chegada) || desenho(destaque.posicao_partida)}
+        <p class="rota">${esc(destaque.posicao_partida)} <span class="seta" aria-label="leva a">→</span> ${esc(destaque.posicao_chegada)}</p>
+        <button type="button" class="botao fita largo alto" data-quiz-dia>Iniciar quiz · 5 perguntas ${ICONES.seta}</button>
         ${planejada ? `
-        <div class="linha sem-quebra"><span class="apoio rotulo">Antes da aula</span>${nivelHtml(planejada.nivel)}
-          <span class="espaco"></span><button type="button" class="botao texto" data-trocar-plano>Trocar</button></div>
-        <h4 class="nome-plano"><a href="#/tecnica/${planejada.id}">${esc(planejada.nome)}</a></h4>
-        <p class="rota">${esc(planejada.posicao_partida)} <span class="seta" aria-label="leva a">→</span> ${esc(planejada.posicao_chegada)}</p>
         ${planejada.ancora_memoria || planejada.dica_drill ? `<div class="leve-treino">
           ${planejada.ancora_memoria ? `<p class="rot-leve">Para lembrar no treino</p><p class="ancora">${esc(planejada.ancora_memoria)}</p>` : ''}
           ${planejada.dica_drill ? `<details class="drill"><summary>Drill de 1 minuto</summary><p>${esc(planejada.dica_drill)}</p></details>` : ''}
         </div>` : ''}
-        <button type="button" class="botao fita largo" data-pre-aula>${ICONES.pergunta}Quiz pré-aula · ${pos(tamanhoQuiz)}</button>
-        <button type="button" class="botao secundario largo mt-2" data-na-aula>${ICONES.expandir}Na aula: passo a passo</button>`
-        : `<p class="apoio rotulo sem-margem">Antes da aula</p>
-        <p class="mt-1">Escolha a técnica que vai treinar, ou faça o quiz pré-aula para relembrar e decidir.</p>
-        <div class="grade-2"><button type="button" class="botao secundario" data-escolher-plano>Escolher técnica</button><button type="button" class="botao fita" data-pre-aula>Quiz pré-aula · ${pos(tamanhoQuiz)}</button></div>`}
+        <button type="button" class="botao secundario largo mt-2" data-na-aula>${ICONES.expandir}Na aula: passo a passo</button>` : ''}
       </section>
 
-      <section class="registrar" aria-labelledby="t-treino">
-        <h3 id="t-treino" class="visual-oculto">Depois do treino</h3>
-        <button type="button" class="botao ${treinouHoje.length ? 'discreto' : ''} largo alto" data-treino>${ICONES.mais}${treinouHoje.length ? 'Registrar outro treino' : 'Registrar treino de hoje'}</button>
-        <p class="apoio">${treinouHoje.length ? 'Treino de hoje registrado. Hoje já conta na sequência.' : `Aula + rola, ${kimonoPadrao}, média, 1 h já vêm marcados.`}</p>
-      </section>
-    </div>
-
-    <div>
       <section class="secao" aria-labelledby="t-meta">
         <div class="secao-cabeca"><h3 id="t-meta">Meta do dia</h3><span class="espaco"></span>
           ${pontaHtml({ graus: Math.min(feitasHoje, metaAnalises), total: metaAnalises, rotulo: `${Math.min(feitasHoje, metaAnalises)} de ${metaAnalises} análises` })}
@@ -168,6 +147,15 @@ export function renderHoje(el, irPara) {
           <span class="texto">${esc(m.texto)}</span>
         </label>`).join('')}
       </section>
+      <section class="registrar" aria-labelledby="t-treino">
+        <h3 id="t-treino" class="visual-oculto">Depois do treino</h3>
+        <button type="button" class="botao ${treinouHoje.length ? 'discreto' : ''} largo alto" data-treino>${ICONES.mais}${treinouHoje.length ? 'Registrar outro treino' : 'Registrar treino de hoje'}</button>
+        <p class="apoio">${treinouHoje.length ? 'Treino de hoje registrado. Hoje já conta na sequência.' : `Aula + rola, ${kimonoPadrao}, média, 1 h já vêm marcados.`}</p>
+      </section>
+    </div>
+
+    <div>
+      <button type="button" class="botao secundario largo mt-3" data-pre-aula>${ICONES.pergunta}Quiz pré-aula · ${pos(tamanhoQuiz)}</button>
 
       ${pend.length ? `<section class="secao" aria-labelledby="t-rev">
         <div class="painel-coral">
@@ -203,9 +191,10 @@ export function renderHoje(el, irPara) {
     </div>
     </div>`;
 
+  montarDesenhos(el);
+  el.querySelector('[data-quiz-dia]').addEventListener('click', () => estudar('avulsa', { tecnicaId: destaque.id }, irPara));
   const escolherPlano = () => escolherTecnica('Técnica que vou treinar', (id) => { E.definirPlano(data, { tecnicaId: id }); toast('Plano do dia definido.'); renderHoje(el, irPara); });
   el.querySelector('[data-escolher-plano]')?.addEventListener('click', escolherPlano);
-  el.querySelector('[data-trocar-plano]')?.addEventListener('click', escolherPlano);
   el.querySelector('[data-pre-aula]').addEventListener('click', () => {
     // Não repete posições já analisadas hoje (em qualquer modo).
     const jaFeitas = new Set(E.analisesDoDia(data).map((a) => a.tecnicaId));

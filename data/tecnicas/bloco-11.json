@@ -1,0 +1,905 @@
+[
+  {
+    "id": "GM01",
+    "nome": "Guarda De La Riva",
+    "bloco": 11,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por baixo",
+    "posicao_chegada": "De La Riva – por baixo",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Controlar a perna da frente com o gancho por fora para preparar raspagens e a ida às costas",
+    "prerequisito": "Gancho por fora da perna da frente e pegada no tornozelo do mesmo lado",
+    "passos": [
+      "Sentar de frente e pegar o tornozelo da perna da frente",
+      "Passar o gancho por fora e por trás da coxa dele",
+      "Colocar o pé livre no quadril ou no bíceps",
+      "Fazer a segunda pegada na manga ou na gola"
+    ],
+    "pontos_atencao": [
+      "Gancho fundo, com o pé encaixado na parte de dentro da coxa",
+      "Tornozelo dele preso no chão",
+      "Pé livre controla a distância"
+    ],
+    "erro_comum": "Deixar o tornozelo solto e o gancho raso: ele chuta o gancho e passa",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "espaco",
+        "principal": false
+      },
+      {
+        "id": "kuzushi",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Ajoelha e tenta passar pelo lado de fora do gancho",
+    "continuacao": "RA01",
+    "conexoes": [
+      "R08",
+      "GM02",
+      "GM03"
+    ],
+    "videos": [
+      {
+        "youtube_id": "A9A3krtWWaA",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "81ZDjw0gZME",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "GM02",
+    "nome": "Reverse De La Riva",
+    "bloco": 11,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por baixo",
+    "posicao_chegada": "Reverse De La Riva – por baixo",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Bloquear o corte de joelho com o gancho por dentro e abrir caminho para inversões e costas",
+    "prerequisito": "Gancho por dentro da perna da frente e pegada na calça ou na manga do mesmo lado",
+    "passos": [
+      "Ao sentir o corte de joelho, girar o quadril para dentro",
+      "Passar o pé por dentro e enganchar a coxa por trás",
+      "Segurar a calça ou a manga do lado do gancho",
+      "Usar o outro pé no quadril ou na perna de trás dele"
+    ],
+    "pontos_atencao": [
+      "Joelho de dentro aponta para o chão, fechando o caminho do corte",
+      "Gancho fundo puxando a coxa para você",
+      "Ombros fora da linha da passagem"
+    ],
+    "erro_comum": "Ficar de costas retas no chão e deixar o passador amassar o peito",
+    "principios": [
+      {
+        "id": "espaco",
+        "principal": true
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Troca de lado e tenta o passo longo (long step)",
+    "continuacao": "RA02",
+    "conexoes": [
+      "GM01",
+      "P23",
+      "RA09"
+    ],
+    "videos": [
+      {
+        "youtube_id": "LKJ3MqFOj24",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "lj985a5UJl0",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "GM03",
+    "nome": "Guarda X",
+    "bloco": 11,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por baixo",
+    "posicao_chegada": "Guarda X – por baixo",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Ficar embaixo do centro do adversário em pé, com as duas pernas controlando uma perna dele",
+    "prerequisito": "Estar por baixo do quadril dele com uma pegada na perna, vindo da borboleta, da aranha ou do single-leg X",
+    "passos": [
+      "Abraçar a perna dele por fora com um braço",
+      "Colocar o pé de baixo atrás do joelho dele",
+      "Colocar o pé de cima no quadril do lado oposto",
+      "Cruzar as pernas em X e segurar a manga ou a calça com a mão livre"
+    ],
+    "pontos_atencao": [
+      "Ombro embaixo do quadril dele",
+      "Pernas em X empurram em direções opostas",
+      "Cabeça colada na perna presa"
+    ],
+    "erro_comum": "Ficar longe da perna: ele senta no seu quadril e amassa o X",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Abaixa a base e tenta pisar no seu quadril",
+    "continuacao": "R21",
+    "conexoes": [
+      "R21",
+      "GM04",
+      "R09"
+    ],
+    "videos": [
+      {
+        "youtube_id": "cEdnyG5L2DQ",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "fnzuVl52wis",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "GM04",
+    "nome": "Single-leg X",
+    "bloco": 11,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por baixo",
+    "posicao_chegada": "Single-leg X – por baixo",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Controlar uma perna entre as suas para raspar ou entrar nas chaves de pé",
+    "prerequisito": "Perna dele entre as suas e tornozelo abraçado junto à axila",
+    "passos": [
+      "Abraçar o tornozelo dele junto à axila",
+      "Colocar a perna de fora com o pé no quadril dele",
+      "Passar a perna de dentro entre as pernas dele, com o joelho para fora",
+      "Empurrar o quadril e puxar a perna para tirar o equilíbrio"
+    ],
+    "pontos_atencao": [
+      "Tornozelo preso na axila",
+      "Pé no quadril empurra na diagonal",
+      "Joelho de dentro impede ele de virar para dentro"
+    ],
+    "erro_comum": "Soltar o tornozelo e deixar ele dar o passo para passar por fora",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Dá um passo à frente e tenta ficar firme em pé",
+    "continuacao": "RA08",
+    "conexoes": [
+      "GM03",
+      "GM12",
+      "PE01",
+      "R25"
+    ],
+    "videos": [
+      {
+        "youtube_id": "TAH1mIorp-4",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "9GozCTazh8w",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "GM05",
+    "nome": "Guarda laço",
+    "bloco": 11,
+    "nivel": 4,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por baixo",
+    "posicao_chegada": "Guarda laço – por baixo",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Prender o braço do adversário com a perna enrolada para travar a postura e a passagem",
+    "prerequisito": "Pegada firme na manga do lado do laço",
+    "passos": [
+      "Pegar a manga",
+      "Passar a perna por fora do braço e enrolar até o pé ficar no quadril ou embaixo da axila",
+      "Fazer a outra pegada na gola, na manga ou na calça",
+      "Puxar a manga para o laço ficar fundo"
+    ],
+    "pontos_atencao": [
+      "Laço profundo, com a canela atravessando o braço",
+      "Manga presa o tempo todo",
+      "Ângulo de lado, não de frente"
+    ],
+    "erro_comum": "Laço raso: ele puxa o braço e escapa",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "espaco",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Abaixa a base e tenta desfazer o laço com a mão livre",
+    "continuacao": "RA04",
+    "conexoes": [
+      "R18",
+      "G24",
+      "RA04"
+    ],
+    "videos": [
+      {
+        "youtube_id": "NKhHz-bjFok",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "rkyCF6QwXwM",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "GM06",
+    "nome": "Guarda 50/50",
+    "bloco": 11,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por baixo",
+    "posicao_chegada": "50/50",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Entrelaçar as pernas de forma simétrica para controlar uma perna e buscar raspagem ou ataque",
+    "prerequisito": "Perna dele entre as suas e quadril colado ao dele",
+    "passos": [
+      "Puxar a perna dele para o centro",
+      "Passar a perna por fora e travar o pé atrás do joelho dele",
+      "Fechar as pernas em triângulo",
+      "Segurar o pé ou a calça dele"
+    ],
+    "pontos_atencao": [
+      "Joelho dele preso entre as coxas",
+      "Esconder o próprio calcanhar",
+      "Ficar sentado, não deitado"
+    ],
+    "erro_comum": "Ficar deitado esperando: a posição vira empate e trava a luta",
+    "principios": [
+      {
+        "id": "quadril",
+        "principal": true
+      },
+      {
+        "id": "protecao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Senta e tenta puxar a sua perna",
+    "continuacao": "RA10",
+    "conexoes": [
+      "GM04",
+      "GM02",
+      "PE06",
+      "G11"
+    ],
+    "videos": [
+      {
+        "youtube_id": "YdwwfuRCPP8",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "GzhUCYmAp9U",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "GM07",
+    "nome": "Worm guard (guarda de lapela)",
+    "bloco": 11,
+    "nivel": 5,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Reverse De La Riva – por baixo",
+    "posicao_chegada": "Worm guard – por baixo",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Usar a lapela do adversário enrolada na perna dele para prender a perna e tirar a base",
+    "prerequisito": "Lapela dele puxada para fora da faixa e perna dele dentro da Reverse De La Riva",
+    "passos": [
+      "Puxar a lapela dele para fora da faixa",
+      "Passar a lapela por trás da perna dele e entregar para a outra mão",
+      "Prender a perna com a lapela e com o seu pé",
+      "Ajustar o quadril de lado"
+    ],
+    "pontos_atencao": [
+      "Lapela esticada e curta",
+      "Quadril de lado, quase embaixo dele",
+      "Pé no quadril controla a distância"
+    ],
+    "erro_comum": "Deixar a lapela frouxa: ele recolhe a perna e sai",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "kuzushi",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Tenta tirar a lapela com a mão ou girar a perna",
+    "continuacao": "RA05",
+    "conexoes": [
+      "GM02",
+      "G19"
+    ],
+    "videos": [
+      {
+        "youtube_id": "wsqvp8j9H6c",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "S2ixarrRyIM",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "GM08",
+    "nome": "Meia guarda profunda (deep half)",
+    "bloco": 11,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Meia guarda – por baixo",
+    "posicao_chegada": "Meia guarda profunda – por baixo",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Entrar embaixo do adversário abraçando a perna dele para ficar seguro e preparar raspagens",
+    "prerequisito": "Underhook na perna dele e cabeça para dentro, longe do cross-face",
+    "passos": [
+      "Da meia guarda, levar a cabeça para baixo do quadril dele",
+      "Abraçar a perna de trás dele com os dois braços",
+      "Prender a perna dele com as suas pernas",
+      "Deslizar o corpo para baixo dele"
+    ],
+    "pontos_atencao": [
+      "Cabeça colada na perna dele",
+      "Ombros embaixo do quadril",
+      "Pernas prendem a perna dele com força"
+    ],
+    "erro_comum": "Deixar a cabeça de fora e tomar guilhotina ou cross-face",
+    "principios": [
+      {
+        "id": "quadril",
+        "principal": true
+      },
+      {
+        "id": "protecao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Afasta a perna livre para ganhar base",
+    "continuacao": "RA06",
+    "conexoes": [
+      "R12",
+      "GM09",
+      "S12"
+    ],
+    "videos": [
+      {
+        "youtube_id": "lPh42LOYJl4",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "Jivp-mOvQEY",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "GM09",
+    "nome": "Lockdown (meia guarda travada)",
+    "bloco": 11,
+    "nivel": 4,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "Meia guarda – por baixo",
+    "posicao_chegada": "Lockdown (meia guarda travada) – por baixo",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Travar a perna do adversário na meia guarda para parar a passagem e preparar a raspagem",
+    "prerequisito": "Perna dele entre as suas na meia guarda",
+    "passos": [
+      "Enrolar a perna de fora na perna dele por cima",
+      "Passar a perna de dentro por baixo e enganchar o pé da de fora",
+      "Esticar as pernas para trás, esticando a perna dele",
+      "Pegar o underhook e levar a cabeça para baixo"
+    ],
+    "pontos_atencao": [
+      "Esticar o lockdown quando ele pressiona",
+      "Underhook antes de tudo",
+      "Não ficar de costas no chão"
+    ],
+    "erro_comum": "Travar a perna mas deixar ele fazer cross-face e amassar o peito",
+    "principios": [
+      {
+        "id": "espaco",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Pressiona com cross-face e tenta tirar a perna",
+    "continuacao": "RA07",
+    "conexoes": [
+      "S12",
+      "R17",
+      "GM08"
+    ],
+    "videos": [
+      {
+        "youtube_id": "ygySbdIpfrA",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "GXg9wtpMlUw",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "GM10",
+    "nome": "K-guard",
+    "bloco": 11,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda sentada – por baixo",
+    "posicao_chegada": "K-guard – por baixo",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Sentar de lado com uma perna entre as dele e a outra por fora para chegar às costas ou às pernas",
+    "prerequisito": "Sentar em ângulo, com a perna de dentro entre as pernas dele",
+    "passos": [
+      "Sentar de lado, perpendicular a ele",
+      "Colocar a perna de dentro entre as pernas dele, com o pé atrás da coxa",
+      "Colocar a perna de fora no quadril ou no joelho",
+      "Pegar o tornozelo e girar por baixo dele"
+    ],
+    "pontos_atencao": [
+      "Ângulo de 90 graus, não de frente",
+      "Controle do tornozelo",
+      "Girar por baixo com o ombro como eixo"
+    ],
+    "erro_comum": "Ficar de frente e deixar ele passar por cima das pernas",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Afasta a perna de trás para desfazer o K",
+    "continuacao": "CA09",
+    "conexoes": [
+      "GM11",
+      "GM04",
+      "PE08",
+      "R24"
+    ],
+    "videos": [
+      {
+        "youtube_id": "hndebcTxgtM",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "rwvWLk_wgkw",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "GM11",
+    "nome": "Guarda invertida (inversão)",
+    "bloco": 11,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda aberta – por baixo",
+    "posicao_chegada": "Guarda invertida (de cabeça para baixo)",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Rolar sobre os ombros para recolocar as pernas na frente quando o passador já contornou",
+    "prerequisito": "Pescoço solto e rolamento pelo ombro, nunca pela cabeça",
+    "passos": [
+      "Erguer o quadril e apoiar nos ombros",
+      "Girar o corpo para o lado do passador",
+      "Recolocar a perna de dentro como gancho",
+      "Voltar de frente com a guarda montada"
+    ],
+    "pontos_atencao": [
+      "Rolar sobre o ombro e olhar para o lado",
+      "Joelhos perto do peito",
+      "Gancho volta antes de ele estabilizar"
+    ],
+    "erro_comum": "Rolar em cima do pescoço, o que machuca e deixa a cabeça presa",
+    "principios": [
+      {
+        "id": "espaco",
+        "principal": true
+      },
+      {
+        "id": "protecao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Persegue o lado e tenta prender o quadril",
+    "continuacao": "GM10",
+    "conexoes": [
+      "P21",
+      "F01",
+      "GM10"
+    ],
+    "videos": [
+      {
+        "youtube_id": "xZz4Bu4ZgjE",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "Br1Rphge6rw",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "seguranca": "Inversões forçam o pescoço: role sobre o ombro, nunca sobre a cabeça, e treine devagar até ter mobilidade. O professor decide quando incluir no treino.",
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "GM12",
+    "nome": "Guarda canela na canela (shin-to-shin)",
+    "bloco": 11,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda sentada – por baixo",
+    "posicao_chegada": "Single-leg X – por baixo",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Colar a canela na canela do adversário em pé para entrar no single-leg X ou derrubar",
+    "prerequisito": "Sentado, com pegada na manga ou no punho do mesmo lado",
+    "passos": [
+      "Sentar e colar sua canela na canela da frente dele",
+      "Pegar a manga ou o punho do mesmo lado",
+      "Puxar e levantar a perna dele com a canela",
+      "Entrar embaixo para o single-leg X ou derrubar"
+    ],
+    "pontos_atencao": [
+      "Canela colada do joelho para baixo",
+      "Puxar a manga enquanto levanta",
+      "Quadril perto do pé dele"
+    ],
+    "erro_comum": "Ficar longe: a canela não levanta nada e ele passa",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Recua a perna da frente",
+    "continuacao": "GM04",
+    "conexoes": [
+      "R24",
+      "GM04",
+      "PE12"
+    ],
+    "videos": [
+      {
+        "youtube_id": "0sNTqLyvAnE",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "sBlXjK5tH0E",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "GM13",
+    "nome": "Puxar a guarda sentando",
+    "bloco": 11,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "Guarda aberta – por baixo",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Levar a luta para o chão sentando perto dele, já com as pegadas e os pés na guarda",
+    "prerequisito": "Pegadas firmes antes de sentar (gola e manga; sem kimono, punho e nuca)",
+    "passos": [
+      "Fazer as pegadas com ele em pé (gola e manga)",
+      "Puxar ele para você e sentar perto do pé dele, sem pular",
+      "Ao tocar o chão, pôr um pé no quadril ou no bíceps dele",
+      "Manter as pegadas e fechar a guarda ou montar a guarda aberta"
+    ],
+    "pontos_atencao": [
+      "Pegada antes de sentar",
+      "Sentar perto, com o quadril embaixo dele",
+      "Pés entre você e ele logo ao tocar o chão",
+      "Queixo no peito ao sentar"
+    ],
+    "erro_comum": "Sentar longe e sem pegadas: ele passa antes de a guarda existir",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "protecao",
+        "principal": false
+      },
+      {
+        "id": "base",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Abaixa de joelhos perto do seu quadril",
+    "continuacao": "P24",
+    "conexoes": [
+      "F06",
+      "F07",
+      "F09",
+      "F11",
+      "GM01",
+      "P01",
+      "P02",
+      "P24",
+      "R01",
+      "R19",
+      "R24"
+    ],
+    "videos": [
+      {
+        "youtube_id": "QJgkJa58gVs",
+        "idioma": "pt",
+        "fonte": "https://www.youtube.com/watch?v=QJgkJa58gVs"
+      },
+      {
+        "youtube_id": "5Kl4rBjOCwk",
+        "idioma": "pt",
+        "fonte": "https://www.youtube.com/watch?v=5Kl4rBjOCwk"
+      }
+    ],
+    "seguranca": "Sente com controle e queixo no peito, sem cair batendo as costas. Não pule na guarda: na IBJJF, a partir de 01/01/2027, pular na guarda fechada é falta grave para faixa branca e categorias até 15 anos.",
+    "fontes": [
+      "https://ibjjf.com/rule-changes-2027",
+      "https://gymdesk.com/blog/ibjjf-rule-changes-2027"
+    ],
+    "aprovado_em": "2026-12-16",
+    "origem": [
+      "inbox/posicoes/2026-12-16-puxar-guarda-sentando.json",
+      "inbox/lutas/2009-mundial-ibjjf-roger-gracie-x-romulo-barral.json (momento 1, unido pelo organizador em inbox/organizacao/2026-12-16.md, item 2.1)",
+      "inbox/quiz/GM13.json"
+    ],
+    "quiz": {
+      "id_tecnica": "GM13",
+      "aprovado_em": "2026-12-16",
+      "origem": "inbox/quiz/GM13.json",
+      "perguntas": [
+        {
+          "id": "GM13-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Qual é o objetivo de puxar a guarda sentando?",
+          "alternativas": [
+            "Derrubar o parceiro e cair por cima dele no 100 kg",
+            "Levar a luta ao chão já com a guarda e as pegadas prontas",
+            "Fugir da luta em pé, sentando longe do alcance dele",
+            "Pular e fechar as duas pernas na cintura dele de uma vez"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Derrubar e ficar por cima é queda; aqui você escolhe ficar por baixo.",
+            "Certo: o guardeiro escolhe começar onde está o melhor jogo dele, já organizado.",
+            "Sentar longe não é guarda; ele passa antes de você se organizar.",
+            "Pular na guarda é outra técnica; aqui você senta com controle."
+          ]
+        },
+        {
+          "id": "GM13-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "O que você precisa ter antes de sentar?",
+          "alternativas": [
+            "Pegadas firmes, como gola e manga",
+            "Os dois pés dele juntos",
+            "Ele de joelhos no tatame",
+            "As duas mãos no chão para apoiar a descida"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: as pegadas puxam ele junto e seguram a distância enquanto você senta.",
+            "A posição dos pés dele não decide; as suas pegadas decidem.",
+            "Puxar a guarda parte com ele em pé.",
+            "Mãos no chão significam sem pegadas; ele fica livre para passar."
+          ]
+        },
+        {
+          "id": "GM13-Q3",
+          "tipo": "principio",
+          "enunciado": "Qual princípio explica \"pegar primeiro, sentar depois\"?",
+          "alternativas": [
+            "Base",
+            "Pegadas",
+            "Desequilíbrio (kuzushi)",
+            "Posição antes da finalização"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Base é ficar estável; aqui você escolhe ir ao chão.",
+            "Certo: saber qual pegada vem primeiro é o princípio principal.",
+            "Você não está tentando derrubar ele.",
+            "Ainda não há finalização em jogo."
+          ]
+        },
+        {
+          "id": "GM13-Q4",
+          "tipo": "erro",
+          "enunciado": "O que acontece se você sentar longe dele e sem pegadas?",
+          "alternativas": [
+            "Ele cai dentro da sua guarda fechada e fica preso",
+            "Ele perde a base e cai sentado junto com você",
+            "Ele passa a guarda antes de os seus pés chegarem nele",
+            "Ele é obrigado a sentar também"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Longe e sem pegadas, nada traz ele para a sua guarda.",
+            "Longe e sem pegadas, nada puxa ele; ele fica em pé e em base.",
+            "Certo: esse é o erro comum; distância e mãos livres dão a passagem para ele.",
+            "Ele fica em pé e escolhe como passar."
+          ]
+        },
+        {
+          "id": "GM13-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você sentou com as pegadas e ele se abaixa de joelhos, perto do seu quadril. O que vem depois?",
+          "alternativas": [
+            "Repor a guarda fechada",
+            "Levantar e tentar uma queda",
+            "Soltar as pegadas e fugir o quadril para longe",
+            "Virar de quatro apoios"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: quadril perto e ele de joelhos; feche as pernas na cintura dele (P24).",
+            "Você acabou de escolher o chão; levantar desperdiça a posição.",
+            "Fugir para longe abre a distância que ele precisa para passar.",
+            "De quatro apoios você entrega as costas."
+          ],
+          "tecnica_relacionada": "P24"
+        },
+        {
+          "id": "GM13-Q6",
+          "tipo": "situacao",
+          "enunciado": "Você puxou a guarda, mas ele ficou em pé e longe do seu quadril. Você tem gola e manga. O que faz?",
+          "alternativas": [
+            "Pé no bíceps e raspagem gola e manga (R19)",
+            "Tenta fechar a guarda mesmo com ele longe do quadril",
+            "Solta as pegadas e deita de costas esperando",
+            "Levanta de costas para ele para recomeçar"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: com ele em pé, a raspagem gola e manga (R19) usa exatamente essas pegadas.",
+            "Longe, as pernas não alcançam a cintura dele.",
+            "Deitado e sem pegadas, ele passa fácil.",
+            "Dar as costas é o pior cenário possível."
+          ],
+          "tecnica_relacionada": "R19"
+        },
+        {
+          "id": "GM13-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Qual é a diferença entre puxar a guarda sentando e a raspagem da guarda sentada (R24)?",
+          "alternativas": [
+            "Puxar a guarda leva ao chão; a R24 sai do chão e derruba",
+            "As duas terminam com você por baixo, segurando a guarda",
+            "A R24 parte de pé; puxar a guarda parte do chão, sentado",
+            "São a mesma técnica, com nomes diferentes em cada fase"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: uma é a entrada no chão; a outra é a saída do chão para cima dele.",
+            "A R24 termina com você por cima, no 100 kg.",
+            "É o contrário: puxar a guarda parte de pé e a R24 parte do chão.",
+            "Os objetivos são opostos: ir ao chão e voltar por cima."
+          ],
+          "tecnica_relacionada": "R24"
+        },
+        {
+          "id": "GM13-Q8",
+          "tipo": "situacao",
+          "enunciado": "Na IBJJF, a partir de 2027, por que a faixa branca deve sentar em vez de pular na guarda?",
+          "alternativas": [
+            "Porque sentar conta como queda e pular na guarda não conta",
+            "Porque pular na guarda fechada passou a ser falta grave",
+            "Porque sentar obriga o parceiro a cair junto com você",
+            "Porque pular só passou a ser falta para faixa preta"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Nenhuma das duas formas conta como queda para quem puxa.",
+            "Certo: a regra de 2027 desclassifica a faixa branca que pula na guarda fechada.",
+            "Sentar não obriga nada; ele pode continuar em pé.",
+            "A regra citada vale para faixa branca e categorias até 15 anos."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Pega primeiro, senta perto, pé nele.",
+      "dica_drill": "1 minuto em dupla: pegue gola e manga, sente perto do pé do parceiro com o queixo no peito e ponha um pé no quadril dele. Levante com a levantada técnica (F04) e repita, alternando o pé que vai no quadril.",
+      "reequilibrado_em": "2026-12-17"
+    }
+  }
+]

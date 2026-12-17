@@ -1,7 +1,7 @@
 import { base, tecnica, nomeBloco, buscar, faseDe, baseDoExame, serveNoFoco, NOMES_FOCO, NOMES_MODALIDADE } from '../dados.js';
 import * as E from '../estado.js';
 import { esc, nivelHtml, modalidadeHtml, pontaHtml, pontaTecnicaHtml, ICONES, montarDesenhos } from '../ui.js';
-import { estudar, fichaHtml } from './analise.js';
+import { estudar, fichaHtml, posicoesFichaHtml } from './analise.js';
 import { montarVideo } from '../video.js';
 import { abrirModoTatame } from './tatame.js';
 
@@ -25,6 +25,9 @@ export function renderEstudar(el, irPara) {
   const noFoco = base.tecnicas.filter((t) => serveNoFoco(t, foco)).length;
   const evo = E.resumoEvolucao();
   const pr = E.prontidaoExame();
+  const plano = E.plano()?.tecnicaId;
+  const mapa = [plano, trAtual?.ids[atual.indice], 'M01'].filter(id => id && tecnica(id)).map(id => tecnica(id))
+    .find(t => serve(t.id)) ?? base.tecnicas.find(t => serve(t.id));
   const baseExame = pr.estudadas / pr.total;
 
   el.innerHTML = `
@@ -33,18 +36,20 @@ export function renderEstudar(el, irPara) {
       <span class="sutil">Foco:</span>
       ${Object.entries(NOMES_FOCO).map(([k, r]) => `<button type="button" class="chip" data-foco="${k}" aria-pressed="${foco === k}">${r}</button>`).join('')}
     </div>
+    ${mapa && base.posicoes.length ? `<section class="cartao mapa-estudo">
+      <div class="cartao-cabeca"><h3>Mapa de posições</h3><span class="sutil">${esc(mapa.id)}</span></div>
+      <h4 class="mapa-titulo">${esc(mapa.nome)}</h4>
+      <div class="mapa-transicao">${posicoesFichaHtml(mapa, true)}</div>
+      <ol class="mapa-passos">${mapa.passos.map(p => `<li>${esc(p)}</li>`).join('')}</ol>
+      <a class="botao fita largo" href="#/tecnica/${mapa.id}">Ver vídeo e estudar ${ICONES.seta}</a>
+      <a class="botao discreto largo mt-2" href="#/posicoes">Explorar todas as posições</a>
+    </section>` : ''}
     <div class="cartao">
       <div class="cartao-cabeca"><h3>Sequência de análises</h3><span class="sutil">${E.tamanhoSequencia()} por sequência</span></div>
       <div class="linha sem-quebra">${pontaHtml({ graus: seq.progresso, total: E.tamanhoSequencia(), rotulo: `${seq.progresso} de ${E.tamanhoSequencia()} análises aprovadas` })}
         <span class="num num-m" aria-hidden="true">${seq.progresso}<span class="de"> de ${E.tamanhoSequencia()}</span></span></div>
       <p class="sutil pequeno mt-2 sem-margem">${seq.progresso} de ${E.tamanhoSequencia()} análises aprovadas · ${seq.completasNoNivel} de ${E.SEQUENCIAS_PARA_SUBIR} sequências para subir de nível${seq.nivel === 2 ? ' (nível máximo)' : ''}</p>
     </div>
-
-    ${base.posicoes.length ? `<div class="cartao">
-      <h3>Estou em…</h3>
-      <p class="sutil">Ficou preso numa posição no rola? Escolha onde você está e veja como atacar, sair, passar, raspar ou se defender dali.</p>
-      <a class="botao discreto largo" href="#/posicoes">Abrir o mapa de posições</a>
-    </div>` : ''}
 
     ${trAtual ? `<div class="cartao">
       <h3>Continuar trilha</h3>
@@ -103,10 +108,11 @@ export function renderEstudar(el, irPara) {
     <div class="cartao">
       <h3>Biblioteca de técnicas</h3>
       <label class="visual-oculto" for="busca-bib">Buscar técnica</label>
-      <input id="busca-bib" type="search" placeholder="Buscar entre as ${noFoco} técnicas…" autocomplete="off">
+      <input id="busca-bib" type="search" placeholder="Nome, ID, posição ou link do YouTube…" autocomplete="off">
       <ul class="lista" data-bib></ul>
     </div>`;
 
+  montarDesenhos(el);
   el.querySelector('[data-continuar]')?.addEventListener('click', () => {
     const idx = atual.indice < trAtual.ids.length ? atual.indice : 0;
     estudar('trilha', { trilhaId: trAtual.id, indice: idx }, irPara);
@@ -127,8 +133,8 @@ export function renderEstudar(el, irPara) {
   const input = el.querySelector('#busca-bib');
   const lista = el.querySelector('[data-bib]');
   const desenhar = () => {
-    const r = input.value.trim() ? buscar(input.value, 400).filter((t) => serveNoFoco(t, foco)).slice(0, 30) : [];
-    lista.innerHTML = r.map((t) => `<li><a class="item" href="#/tecnica/${t.id}">${estadoIcone(t.id)}<span class="corpo"><span class="nome">${esc(t.nome)}</span><br><span class="meta">${esc(nomeBloco(t.bloco))} · ${esc(NOMES_MODALIDADE[t.modalidade])}</span></span></a></li>`).join('')
+    const r = input.value.trim() ? buscar(input.value, base.tecnicas.length, E.obter().videosCustom).filter((t) => serveNoFoco(t, foco)).slice(0, 30) : [];
+    lista.innerHTML = r.map((t) => `<li><a class="item" href="#/tecnica/${t.id}">${estadoIcone(t.id)}<span class="corpo"><span class="nome">${esc(t.nome)}</span><br><span class="meta">${esc(t.id)} · ${esc(nomeBloco(t.bloco))} · ${esc(NOMES_MODALIDADE[t.modalidade])}</span></span></a></li>`).join('')
       || (input.value.trim() ? '<li class="vazio">Nenhuma técnica encontrada.</li>' : '');
   };
   input.addEventListener('input', desenhar);
@@ -187,8 +193,9 @@ export function renderTecnica(el, id, irPara) {
     ${baseHtml(t)}
     ${fichaHtml(t, true, { links: true })}`;
   el.querySelector('[data-voltar]').addEventListener('click', () => irPara('voltar'));
-  desmontar = montarVideo(el.querySelector('[data-video]'), t);
-  el.querySelector('[data-analisar]').addEventListener('click', () => estudar('avulsa', { tecnicaId: id }, irPara));
+  let youtubeId = null;
+  desmontar = montarVideo(el.querySelector('[data-video]'), t, { aoSelecionar: id => { youtubeId = id; } });
+  el.querySelector('[data-analisar]').addEventListener('click', () => estudar('avulsa', { tecnicaId: id, youtubeId }, irPara));
   el.querySelector('[data-na-aula]').addEventListener('click', () => abrirModoTatame(t));
   montarDesenhos(el);
 }

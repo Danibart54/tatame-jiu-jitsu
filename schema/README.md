@@ -11,7 +11,7 @@ ainda não é o formato oficial nem está ligado ao gerador ou aos testes. Ver
 | `pergunta.schema.json` | pergunta publicada (aceita `id` e `explicacoes[4]` opcionais) |
 | `video.schema.json` | vídeo de técnica |
 | `trilhas.schema.json` | `public/data/trilhas.json` |
-| `quiz.schema.json` | quiz do professor (3): `inbox/quiz/`, `data/quiz/` |
+| `quiz.schema.json` | quiz do professor (3): `inbox/quiz/`, campo `quiz` de `data/tecnicas/bloco-NN.json` |
 | `proposta-posicao.schema.json` | proposta do curador (1): `inbox/posicoes/` |
 | `luta.schema.json` | luta do analista (2): `inbox/lutas/`, `data/lutas/` |
 | `treino.schema.json` | treino do diário do aluno |

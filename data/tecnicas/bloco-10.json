@@ -1,0 +1,1019 @@
+[
+  {
+    "id": "Q01",
+    "nome": "O-goshi",
+    "bloco": 10,
+    "nivel": 1,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Projetar o adversário por cima do quadril",
+    "prerequisito": "Desequilibrar o adversário para a frente",
+    "passos": [
+      "Puxar a manga e desequilibrar para a frente",
+      "Abraçar a cintura",
+      "Entrar com o quadril abaixo e além do dele",
+      "Levantar com as pernas e projetar"
+    ],
+    "pontos_atencao": [
+      "Desequilíbrio antes de entrar",
+      "Quadril além do dele",
+      "Joelhos flexionados"
+    ],
+    "erro_comum": "Entrar com as pernas esticadas",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Trava o quadril para trás",
+    "continuacao": "Q09",
+    "conexoes": [
+      "Q02",
+      "Q03",
+      "F15"
+    ],
+    "videos": [
+      {
+        "youtube_id": "QWK2dilEapc",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "X3UBJnjFqk8",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+  },
+  {
+    "id": "Q02",
+    "nome": "Koshi-guruma",
+    "bloco": 10,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Projetar com o braço envolvendo o pescoço",
+    "prerequisito": "Braço envolvendo o pescoço",
+    "passos": [
+      "Desequilibrar para a frente",
+      "Braço em volta do pescoço",
+      "Quadril atravessado",
+      "Girar a cabeça e projetar"
+    ],
+    "pontos_atencao": [
+      "Quadril bem atravessado",
+      "Controlar a cabeça sem estrangular",
+      "Girar a cabeça para o lado da projeção"
+    ],
+    "erro_comum": "Estrangular em vez de controlar",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Abaixa o quadril",
+    "continuacao": "Q01",
+    "conexoes": [
+      "Q01",
+      "Q19"
+    ],
+    "videos": [
+      {
+        "youtube_id": "FZpArZ0zmXM",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "X3UBJnjFqk8",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+  },
+  {
+    "id": "Q03",
+    "nome": "Harai-goshi",
+    "bloco": 10,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Varrer a coxa do adversário após a entrada de quadril",
+    "prerequisito": "Puxar para cima e para a frente",
+    "passos": [
+      "Desequilibrar para cima e para a frente",
+      "Entrar com o quadril",
+      "Varrer a coxa com a perna estendida",
+      "Projetar"
+    ],
+    "pontos_atencao": [
+      "Perna de apoio firme",
+      "Varrer com a perna esticada",
+      "Tronco junto"
+    ],
+    "erro_comum": "Perder o equilíbrio na perna de apoio",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Trava",
+    "continuacao": "Q04",
+    "conexoes": [
+      "Q01",
+      "Q04"
+    ],
+    "videos": [
+      {
+        "youtube_id": "MyuF_XzAVls",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+  },
+  {
+    "id": "Q04",
+    "nome": "Uchi-mata",
+    "bloco": 10,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Varrer por dentro das pernas do adversário",
+    "prerequisito": "Desequilíbrio para a frente",
+    "passos": [
+      "Desequilibrar",
+      "Entrada como o O-goshi",
+      "Perna varre por dentro",
+      "Tronco inclinando para a frente"
+    ],
+    "pontos_atencao": [
+      "Perna por dentro",
+      "Tronco para a frente",
+      "Desequilíbrio"
+    ],
+    "erro_comum": "Varrer por fora",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Recua",
+    "continuacao": "Q03",
+    "conexoes": [
+      "Q03",
+      "Q20"
+    ],
+    "videos": [
+      {
+        "youtube_id": "Ov_PbK2Izqg",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+  },
+  {
+    "id": "Q05",
+    "nome": "Ippon-seoi-nage",
+    "bloco": 10,
+    "nivel": 2,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Projetar por cima das costas com o braço preso",
+    "prerequisito": "Cotovelo encaixado na axila do parceiro",
+    "passos": [
+      "Puxar a manga",
+      "Cotovelo na axila dele",
+      "Joelhos flexionados, costas no peito dele",
+      "Puxar a manga para baixo e projetar"
+    ],
+    "pontos_atencao": [
+      "Cotovelo encaixado",
+      "Joelhos flexionados",
+      "Cuidado com o ombro do parceiro"
+    ],
+    "erro_comum": "Entrar alto, com as pernas esticadas",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Baixa o quadril",
+    "continuacao": "Q13",
+    "conexoes": [
+      "Q01",
+      "Q13"
+    ],
+    "videos": [
+      {
+        "youtube_id": "fS6RavQRknM",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "2n6mXBZfhvY",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+  },
+  {
+    "id": "Q06",
+    "nome": "Baiana (double leg)",
+    "bloco": 10,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Derrubar agarrando as duas pernas",
+    "prerequisito": "Mudar de nível antes de entrar",
+    "passos": [
+      "Abaixar o corpo (mudar o nível)",
+      "Entrar com o joelho",
+      "Abraçar as pernas, cabeça para fora",
+      "Empurrar com o ombro e puxar as pernas"
+    ],
+    "pontos_atencao": [
+      "Mudar de nível",
+      "Cabeça para fora",
+      "Coluna reta"
+    ],
+    "erro_comum": "Entrar com a cabeça baixa, para dentro",
+    "principios": [
+      {
+        "id": "timing",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Faz o sprawl",
+    "continuacao": "Q07",
+    "conexoes": [
+      "Q07",
+      "Q11",
+      "Q12"
+    ],
+    "videos": [
+      {
+        "youtube_id": "K7nxRfjJpAQ",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+  },
+  {
+    "id": "Q07",
+    "nome": "Single leg",
+    "bloco": 10,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Derrubar agarrando uma perna",
+    "prerequisito": "Cabeça colada ao corpo do adversário",
+    "passos": [
+      "Pegar uma perna",
+      "Cabeça colada",
+      "Levantar a perna",
+      "Tirar a base da outra"
+    ],
+    "pontos_atencao": [
+      "Cabeça colada",
+      "Não ficar parado",
+      "Tirar a base"
+    ],
+    "erro_comum": "Ficar parado segurando a perna",
+    "principios": [
+      {
+        "id": "timing",
+        "principal": true
+      },
+      {
+        "id": "kuzushi",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Ataca a guilhotina",
+    "continuacao": "Q06",
+    "conexoes": [
+      "Q06",
+      "Q14"
+    ],
+    "videos": [
+      {
+        "youtube_id": "O3wV-GUYTlQ",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+  },
+  {
+    "id": "Q08",
+    "nome": "O-soto-gari",
+    "bloco": 10,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Ceifar a perna de apoio por fora",
+    "prerequisito": "Peito com peito",
+    "passos": [
+      "Peito com peito",
+      "Jogar o peso dele para trás",
+      "Varrer com a perna estendida",
+      "Projetar"
+    ],
+    "pontos_atencao": [
+      "Peso para trás",
+      "Varrer com a perna esticada",
+      "Parceiro sabe cair"
+    ],
+    "erro_comum": "Varrer sem desequilibrar",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Trava a perna",
+    "continuacao": "Q10",
+    "conexoes": [
+      "Q10",
+      "F11"
+    ],
+    "videos": [
+      {
+        "youtube_id": "jBLaURWB5P0",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "X3UBJnjFqk8",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+  },
+  {
+    "id": "Q09",
+    "nome": "Ko-uchi-gari",
+    "bloco": 10,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Ceifar o calcanhar do adversário por dentro",
+    "prerequisito": "Empurrar o tronco na direção da perna ceifada",
+    "passos": [
+      "Puxar o adversário para que ele apoie o peso na perna",
+      "Ceifar o calcanhar por dentro, de trás para a frente",
+      "Empurrar o tronco na direção da perna ceifada",
+      "Acompanhar a queda"
+    ],
+    "pontos_atencao": [
+      "Ceifar baixo, no calcanhar",
+      "Empurrar junto com a ceifada",
+      "Queda de baixo risco para o jiu-jitsu"
+    ],
+    "erro_comum": "Ceifar sem empurrar o tronco",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Recua a perna",
+    "continuacao": "Q10",
+    "conexoes": [
+      "Q10",
+      "Q06"
+    ],
+    "videos": [
+      {
+        "youtube_id": "p855be6jaJw",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "EOcaXTRI3bU",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-09-10.mjs"
+  },
+  {
+    "id": "Q10",
+    "nome": "O-uchi-gari",
+    "bloco": 10,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Ceifar a perna de trás por dentro",
+    "prerequisito": "Perna entre as pernas do parceiro",
+    "passos": [
+      "Perna entre as pernas dele",
+      "Ceifar a perna de trás",
+      "Empurrar na diagonal",
+      "Derrubar"
+    ],
+    "pontos_atencao": [
+      "Ceifar por dentro",
+      "Empurrar na diagonal",
+      "Peito junto"
+    ],
+    "erro_comum": "Não empurrar",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Abre a base",
+    "continuacao": "Q08",
+    "conexoes": [
+      "Q08",
+      "Q09"
+    ],
+    "videos": [
+      {
+        "youtube_id": "vvRH1cy__k8",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+  },
+  {
+    "id": "Q11",
+    "nome": "Sprawl contra a baiana",
+    "bloco": 10,
+    "nivel": 1,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Defender a baiana jogando o quadril no chão",
+    "prerequisito": "Base e atenção à mudança de nível",
+    "passos": [
+      "Jogar as pernas para trás",
+      "Quadril no chão",
+      "Afastar a cabeça dele",
+      "Girar para as costas ou 100 kg"
+    ],
+    "pontos_atencao": [
+      "Pernas para trás",
+      "Quadril pesado",
+      "Girar logo"
+    ],
+    "erro_comum": "Ajoelhar em vez de jogar as pernas",
+    "principios": [
+      {
+        "id": "base",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Insiste na perna",
+    "continuacao": "C14",
+    "conexoes": [
+      "F13",
+      "C14",
+      "Q12"
+    ],
+    "videos": [
+      {
+        "youtube_id": "3CFY47UsWvA",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+  },
+  {
+    "id": "Q12",
+    "nome": "Guilhotina contra a baiana",
+    "bloco": 10,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Aproveitar a cabeça do adversário para a guilhotina",
+    "prerequisito": "Cabeça do adversário do lado de fora",
+    "passos": [
+      "Perceber a cabeça do lado de fora",
+      "Antebraço por baixo do queixo",
+      "Quadril para trás",
+      "Puxar a guarda ou apertar em pé"
+    ],
+    "pontos_atencao": [
+      "Antebraço fundo",
+      "Quadril para trás",
+      "Cuidado com o pescoço do parceiro"
+    ],
+    "erro_comum": "Puxar a guarda sem a pegada",
+    "principios": [
+      {
+        "id": "timing",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Levanta a cabeça",
+    "continuacao": "G07",
+    "conexoes": [
+      "Q06",
+      "G07"
+    ],
+    "videos": [
+      {
+        "youtube_id": "3lKQrJIGgFI",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+  },
+  {
+    "id": "Q13",
+    "nome": "Tani-otoshi contra o seoi-nage",
+    "bloco": 10,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Contra-atacar a entrada de quadril derrubando para trás",
+    "prerequisito": "Baixar o quadril assim que ele gira",
+    "passos": [
+      "Baixar o quadril",
+      "Passar a perna atrás das pernas dele",
+      "Cair junto, para o lado",
+      "Estabilizar"
+    ],
+    "pontos_atencao": [
+      "Timing na entrada dele",
+      "Perna atrás",
+      "Cair para o lado"
+    ],
+    "erro_comum": "Reagir tarde",
+    "principios": [
+      {
+        "id": "timing",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Volta para trás",
+    "continuacao": "Q15",
+    "conexoes": [
+      "Q05",
+      "Q15"
+    ],
+    "videos": [
+      {
+        "youtube_id": "4zSA0Xw4Yro",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+  },
+  {
+    "id": "Q14",
+    "nome": "Ura-nage",
+    "bloco": 10,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Projetar para trás abraçando a cintura",
+    "prerequisito": "Abraçar a cintura por trás",
+    "passos": [
+      "Abraçar a cintura do adversário",
+      "Baixar o quadril por baixo do dele",
+      "Levantar com o quadril e projetar para trás",
+      "Controlar a queda e estabilizar"
+    ],
+    "pontos_atencao": [
+      "Levantar com o quadril, não com as costas",
+      "O parceiro precisa saber cair",
+      "Controlar a queda até o chão"
+    ],
+    "erro_comum": "Levantar com as costas",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Abaixa o quadril",
+    "continuacao": "Q15",
+    "conexoes": [
+      "Q07",
+      "Q15"
+    ],
+    "videos": [
+      {
+        "youtube_id": "Jik5FUiqa4g",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+  },
+  {
+    "id": "Q15",
+    "nome": "Ushiro-goshi contra a entrada de quadril",
+    "bloco": 10,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Bloquear a entrada de quadril e projetar o atacante",
+    "prerequisito": "Baixar o centro de gravidade quando ele entra",
+    "passos": [
+      "Baixar o quadril quando ele girar para a entrada",
+      "Abraçar a cintura dele por trás",
+      "Levantar com o próprio quadril",
+      "Derrubar para baixo, controlando a queda"
+    ],
+    "pontos_atencao": [
+      "Bloquear antes que ele complete a entrada",
+      "Levantar com o quadril, não com as costas",
+      "Controlar a queda do parceiro"
+    ],
+    "erro_comum": "Não bloquear e ser projetado",
+    "principios": [
+      {
+        "id": "base",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Insiste na entrada",
+    "continuacao": "Q13",
+    "conexoes": [
+      "Q13",
+      "Q14"
+    ],
+    "videos": [
+      {
+        "youtube_id": "7Vxx37niqio",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-09-10.mjs"
+  },
+  {
+    "id": "Q16",
+    "nome": "Sasae-tsurikomi-ashi",
+    "bloco": 10,
+    "nivel": 2,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Bloquear o tornozelo do adversário e girá-lo por cima dele",
+    "prerequisito": "Desequilibrar para a frente e para o lado",
+    "passos": [
+      "Puxar a manga para desequilibrar",
+      "Apoiar a sola do pé no tornozelo da frente dele",
+      "Girar o tronco puxando a manga",
+      "Projetar por cima do pé bloqueado"
+    ],
+    "pontos_atencao": [
+      "O pé bloqueia, não varre",
+      "Giro do tronco faz a queda",
+      "Puxar a manga até o fim"
+    ],
+    "erro_comum": "Só bloquear sem girar o tronco",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Pisa por cima do pé",
+    "continuacao": "Q17",
+    "conexoes": [
+      "Q17",
+      "Q18"
+    ],
+    "videos": [
+      {
+        "youtube_id": "X3UBJnjFqk8",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-09-10.mjs"
+  },
+  {
+    "id": "Q17",
+    "nome": "De-ashi-barai",
+    "bloco": 10,
+    "nivel": 2,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Varrer o pé que avança no exato momento do passo",
+    "prerequisito": "Sentir o ritmo dos passos do adversário",
+    "passos": [
+      "Acompanhar os passos do adversário",
+      "Quando ele avança o pé, varrer na altura do tornozelo",
+      "Puxar a manga para baixo",
+      "Derrubar de lado"
+    ],
+    "pontos_atencao": [
+      "O tempo é tudo: varrer antes do peso cair no pé",
+      "Varrer baixo, com a sola",
+      "Puxar a manga junto"
+    ],
+    "erro_comum": "Varrer atrasado, com o peso já no pé",
+    "principios": [
+      {
+        "id": "timing",
+        "principal": true
+      },
+      {
+        "id": "kuzushi",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Recua o pé",
+    "continuacao": "Q16",
+    "conexoes": [
+      "Q16",
+      "Q09"
+    ],
+    "videos": [
+      {
+        "youtube_id": "EOcaXTRI3bU",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-09-10.mjs"
+  },
+  {
+    "id": "Q18",
+    "nome": "Hiza-guruma",
+    "bloco": 10,
+    "nivel": 2,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Bloquear o joelho e girar o adversário por cima",
+    "prerequisito": "Desequilibrar para a frente",
+    "passos": [
+      "Puxar para desequilibrar",
+      "Apoiar a sola do pé no joelho dele",
+      "Girar o tronco puxando a manga",
+      "Projetar por cima do joelho bloqueado"
+    ],
+    "pontos_atencao": [
+      "Pé no joelho, não na canela",
+      "Giro do tronco",
+      "Desequilíbrio antes do bloqueio"
+    ],
+    "erro_comum": "Bloquear o joelho sem girar",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Pisa para a frente",
+    "continuacao": "Q16",
+    "conexoes": [
+      "Q16",
+      "Q17"
+    ],
+    "videos": [
+      {
+        "youtube_id": "EOcaXTRI3bU",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-09-10.mjs"
+  },
+  {
+    "id": "Q19",
+    "nome": "Tsuri-goshi",
+    "bloco": 10,
+    "nivel": 2,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Projetar pelo quadril com a pegada na faixa",
+    "prerequisito": "Pegada na faixa do adversário",
+    "passos": [
+      "Pegar a faixa por cima ou por baixo do braço",
+      "Puxar e desequilibrar",
+      "Entrar com o quadril abaixo do dele",
+      "Levantar e projetar"
+    ],
+    "pontos_atencao": [
+      "Pegada firme na faixa",
+      "Quadril abaixo e além do dele",
+      "Levantar com as pernas"
+    ],
+    "erro_comum": "Entrar sem o quadril e puxar só com o braço",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Trava o quadril",
+    "continuacao": "Q01",
+    "conexoes": [
+      "Q01",
+      "Q02"
+    ],
+    "videos": [
+      {
+        "youtube_id": "EOcaXTRI3bU",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-09-10.mjs"
+  },
+  {
+    "id": "Q20",
+    "nome": "Hane-goshi",
+    "bloco": 10,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Projetar levantando o adversário com a perna em mola",
+    "prerequisito": "Desequilíbrio para cima e para a frente",
+    "passos": [
+      "Desequilibrar para cima e para a frente",
+      "Entrar com o quadril",
+      "Perna dobrada levanta a coxa dele como uma mola",
+      "Girar e projetar"
+    ],
+    "pontos_atencao": [
+      "Perna de apoio firme",
+      "Perna em mola, dobrada",
+      "Girar o tronco junto"
+    ],
+    "erro_comum": "Perder a base na perna de apoio",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Trava o quadril",
+    "continuacao": "Q04",
+    "conexoes": [
+      "Q04",
+      "Q03"
+    ],
+    "videos": [
+      {
+        "youtube_id": "EOcaXTRI3bU",
+        "idioma": "pt",
+        "revisao": true,
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/revisoes-09-10.mjs"
+  }
+]

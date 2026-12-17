@@ -76,8 +76,12 @@ const REDIRECIONADOS = Object.fromEntries(LISTA_REDIRECIONADOS.map((r) => [r.id_
 const AJUSTES = lerJson('ajustes.json', {});
 const TRILHAS_FONTE = lerJson('trilhas-sequencia.json', []);
 const TRILHAS_AJUSTADAS = lerJson('trilhas.json', {});
-const QUIZ_APROVADO = new Map(lerPasta('quiz').map(({ dados: q }) => [q.id_tecnica, q]));
-const ARQUIVOS_TECNICAS = lerPasta('tecnicas');
+import { lerCatalogo } from './catalogo.mjs';
+const QUIZ_APROVADO = new Map();
+const ARQUIVOS_TECNICAS = lerCatalogo().map(({ quiz, ...dados }) => {
+  if (quiz) QUIZ_APROVADO.set(dados.id, quiz);
+  return { dados, arquivo: `bloco-${String(dados.bloco).padStart(2, '0')}.json (${dados.id})` };
+});
 const LIGACOES = lerJson('ligacoes.json', null); // opcional (item 16 do conselho): sem o arquivo, nada muda
 const ARQUIVOS_LUTAS = lerPasta('lutas'); // item 13 do conselho: lutas aprovadas
 const RE_DATA = /^\d{4}-\d{2}-\d{2}$/;
@@ -96,7 +100,6 @@ const ordemPublicacao = (a, b) => (ehLegado(b) - ehLegado(a)) || (ehLegado(a) ? 
 
 const tecnicas = [];
 for (const { arquivo, dados: n } of [...ARQUIVOS_TECNICAS].sort((a, b) => ordemPublicacao(a.dados, b.dados))) {
-  if (arquivo !== `${n.id}.json`) { erros.push(`data/tecnicas/${arquivo}: o nome do arquivo tem de ser o id (${n.id}.json)`); continue; }
   // Ids nunca são reaproveitados: técnica com id antigo (unido/renomeado) não pode voltar a existir.
   if (REDIRECIONADOS[n.id]) { erros.push(`data/tecnicas/${arquivo}: id reaproveitado; ${n.id} já foi redirecionado para ${REDIRECIONADOS[n.id]}. Escolha um id novo.`); continue; }
   // Aceita ["base", ...] ou [{ id, principal }]: o principal vai para o início.
@@ -129,11 +132,11 @@ const mapa = new Map(tecnicas.map((t) => [t.id, t]));
     exigir(mapa.has(r.id_atual), `ids_redirecionados.json: ${r.id_antigo} → ${r.id_atual}, que não existe (redirecionamento quebrado)`);
   }
   // Id antigo usado de novo em outro arquivo de data/ (data/tecnicas já é barrado na leitura).
-  for (const id of QUIZ_APROVADO.keys()) exigir(!REDIRECIONADOS[id], `data/quiz/${id}.json: id reaproveitado (${id} foi redirecionado para ${REDIRECIONADOS[id]})`);
+  for (const id of QUIZ_APROVADO.keys()) exigir(!REDIRECIONADOS[id], `quiz de ${id}: id reaproveitado (${id} foi redirecionado para ${REDIRECIONADOS[id]})`);
   for (const id of Object.keys(AJUSTES)) exigir(!REDIRECIONADOS[id], `data/ajustes.json: ${id} é id redirecionado (use ${REDIRECIONADOS[id]})`);
   if (LIGACOES) for (const id of Object.keys(LIGACOES)) exigir(!REDIRECIONADOS[id], `data/ligacoes.json: ${id} é id redirecionado (use ${REDIRECIONADOS[id]})`);
   // Continuação como está escrita em data/ (antes de trocar ids antigos).
-  for (const { dados: n } of ARQUIVOS_TECNICAS) {
+  for (const { arquivo, dados: n } of ARQUIVOS_TECNICAS) {
     const aj = AJUSTES[n.id] ?? {};
     const c = 'continuacao' in aj ? aj.continuacao : n.continuacao;
     if (!c) continue;
@@ -146,10 +149,10 @@ const mapa = new Map(tecnicas.map((t) => [t.id, t]));
 // Vídeo novo só entra com fonte (url). Os que vieram de tools/fonte-congelada estão marcados "legado": true.
 {
   const RE_URL = /^https?:\/\/\S+$/;
-  for (const { dados: n } of ARQUIVOS_TECNICAS) {
+  for (const { arquivo, dados: n } of ARQUIVOS_TECNICAS) {
     for (const v of n.videos ?? []) {
-      if (v.legado) exigir(ehLegado(n), `data/tecnicas/${n.id}.json: vídeo ${v.youtube_id} marcado "legado", mas a técnica não veio da fonte original; vídeo novo precisa de "fonte"`);
-      else exigir(RE_URL.test(v.fonte ?? ''), `data/tecnicas/${n.id}.json: vídeo novo ${v.youtube_id} sem "fonte" (url)`);
+      if (v.legado) exigir(ehLegado(n), `data/tecnicas/${arquivo}: vídeo ${v.youtube_id} marcado "legado", mas a técnica não veio da fonte original; vídeo novo precisa de "fonte"`);
+      else exigir(RE_URL.test(v.fonte ?? ''), `data/tecnicas/${arquivo}: vídeo novo ${v.youtube_id} sem "fonte" (url)`);
     }
   }
   for (const [id, a] of Object.entries(AJUSTES)) {
@@ -197,7 +200,17 @@ if (LIGACOES) {
 }
 
 // Todo id de vídeo do YouTube tem 11 caracteres [A-Za-z0-9_-] (pega sujeira como "ID!").
-for (const t of tecnicas) for (const v of t.videos) exigir(/^[\w-]{11}$/.test(v.youtube_id), `${t.id}: youtube_id inválido "${v.youtube_id}"`);
+const localFicha = (t) => `data/tecnicas/bloco-${String(t.bloco).padStart(2, '0')}.json (${t.id})`;
+for (const t of tecnicas) {
+  // O limite vale para a lista oficial depois de aplicar data/ajustes.json.
+  exigir(t.videos.length <= 2, `${localFicha(t)}: máximo de 2 vídeos após ajustes, encontrados ${t.videos.length}`);
+  const vistos = new Set();
+  for (const { youtube_id } of t.videos) {
+    exigir(typeof youtube_id === 'string' && /^[\w-]{11}$/.test(youtube_id), `${localFicha(t)}: youtube_id inválido "${youtube_id}"`);
+    exigir(!vistos.has(youtube_id), `${localFicha(t)}: vídeo repetido ${youtube_id}`);
+    vistos.add(youtube_id);
+  }
+}
 
 // Conexões simétricas: conexões declaradas + continuação + vizinhos nas trilhas.
 const conexoes = new Map(tecnicas.map((t) => [t.id, new Set()]));
@@ -394,7 +407,7 @@ function gerarPerguntas(t) {
   const evitarPontos = (o) => (t.pontos_atencao.some((p) => parecido(p, o.pontos_atencao[0])) ? null : o.pontos_atencao[0]);
   lista.push(montarPergunta('video', `No vídeo${trecho}, observe a execução: qual destes é um detalhe decisivo de “${t.nome}”?`, ponto,
     distratores(t, evitarPontos, ponto, nada, r),
-    `Detalhe decisivo: ${semPonto(ponto).toLowerCase()}.`, r, v?.inicio_seg != null ? { inicio_seg: v.inicio_seg } : {}));
+    `Detalhe decisivo: ${semPonto(ponto).toLowerCase()}.`, r, v?.inicio_seg != null ? { youtube_id: v.youtube_id, timestamp_seg: v.inicio_seg } : {}));
 
   return lista.filter(Boolean);
 }
@@ -480,11 +493,14 @@ for (const { arquivo, dados: l } of [...ARQUIVOS_LUTAS].sort((a, b) => (a.arquiv
 }
 
 // ---------- saída ----------
-/** Quiz aprovado (data/quiz): substitui as perguntas geradas por template. */
+/** Quiz aprovado da ficha: substitui as perguntas geradas por template. */
 function perguntasAprovadas(q) {
   return q.perguntas.map((p) => {
     exigir(p.alternativas?.length === 4 && p.explicacoes?.length === 4 && p.correta >= 0 && p.correta < 4, `${q.id_tecnica}: pergunta ${p.id} fora do formato`);
-    return { id: p.id, tipo: p.tipo, enunciado: p.enunciado, alternativas: p.alternativas, correta: p.correta, explicacao: p.explicacoes[p.correta], explicacoes: p.explicacoes, ...(p.timestamp_seg != null ? { timestamp_seg: p.timestamp_seg } : {}) };
+    return { id: p.id, tipo: p.tipo, enunciado: p.enunciado, alternativas: p.alternativas, correta: p.correta, explicacao: p.explicacoes[p.correta], explicacoes: p.explicacoes,
+      ...('youtube_id' in p ? { youtube_id: p.youtube_id } : {}),
+      ...('timestamp_seg' in p ? { timestamp_seg: p.timestamp_seg } : {}),
+    };
   });
 }
 
@@ -512,7 +528,7 @@ const saidaTecnicas = tecnicas.map((t) => {
     conexoes: [...conexoes.get(t.id)].sort(),
     ...(LIGACOES ? { ligacoes: ligacoesPublicadas.get(t.id) } : {}),
     // fonte e legado são rastreio de data/ e não vão para o app (ADR 005).
-    videos: t.videos.slice(0, 2).map(({ fonte, legado, ...v }) => v),
+    videos: t.videos.map(({ fonte, legado, ...v }) => v),
     ...(lutasPorTecnica.has(t.id) ? { lutas: lutasPorTecnica.get(t.id) } : {}),
     seguranca: t.seguranca ?? SEGURANCA[t.objetivo_tipo] ?? null,
     ...(quiz?.ancora_memoria ? { ancora_memoria: quiz.ancora_memoria } : {}),
@@ -532,7 +548,18 @@ const saidaTecnicas = tecnicas.map((t) => {
   t.principios.forEach((p) => exigir(pnome(p), `${t.id}: princípio desconhecido ${p}`));
   exigir(t.videos.length >= 1, `${t.id}: sem vídeo`);
   exigir(registro.conexoes.length >= 1, `${t.id}: sem conexão`);
-  exigir(perguntas.length >= 5, `${t.id}: só ${perguntas.length} perguntas`);
+  for (const [i, p] of perguntas.entries()) {
+    const onde = `${localFicha(t)}: pergunta ${p.id ?? i + 1}`;
+    if ('youtube_id' in p) {
+      exigir(t.videos.some(v => v.youtube_id === p.youtube_id), `${onde}: vídeo ${p.youtube_id} fora da ficha após ajustes`);
+    }
+    if ('timestamp_seg' in p) {
+      exigir(!!p.youtube_id, `${onde}: timestamp_seg exige youtube_id`);
+      exigir(Number.isSafeInteger(p.timestamp_seg) && p.timestamp_seg >= 0, `${onde}: timestamp_seg inválido`);
+    }
+  }
+  const gerais = perguntas.filter(p => !p.youtube_id && !['video', 'momento_video'].includes(p.tipo));
+  exigir(gerais.length >= 5, `${localFicha(t)}: precisa de 5 perguntas independentes de vídeo, encontradas ${gerais.length}`);
   exigir(!t.continuacao || mapa.has(t.continuacao), `${t.id}: continuação inexistente ${t.continuacao}`);
   for (const s of [...t.passos, ...t.pontos_atencao, t.erro_comum, t.prerequisito, t.objetivo]) {
     if (s.length < 8) avisos.push(`${t.id}: texto curto “${s}”`);
@@ -563,15 +590,15 @@ const novidades = [];
     exigir(!resumo || resumo.length <= MAX_RESUMO, `${onde}: resumo com ${resumo?.length} caracteres (máximo ${MAX_RESUMO})`);
     if (mapa.has(tecnica_id)) novidades.push({ data, tecnica_id, tipo, resumo });
   };
-  for (const { dados: n } of ARQUIVOS_TECNICAS) {
-    if (n.aprovado_em && mapa.has(n.id)) nova(`data/tecnicas/${n.id}.json`, n.aprovado_em, n.id, n.tipo_novidade ?? 'nova', n.resumo ?? `Técnica nova na base: ${mapa.get(n.id).nome}.`);
+  for (const { arquivo, dados: n } of ARQUIVOS_TECNICAS) {
+    if (n.aprovado_em && mapa.has(n.id)) nova(`data/tecnicas/${arquivo}`, n.aprovado_em, n.id, n.tipo_novidade ?? 'nova', n.resumo ?? `Técnica nova na base: ${mapa.get(n.id).nome}.`);
   }
   for (const [id, a] of Object.entries(AJUSTES)) nova(`data/ajustes.json: ${id}`, a.aprovado_em, id, a.tipo_novidade ?? 'ajuste', a.resumo ?? resumoPadrao(a.motivo));
   for (const r of LISTA_REDIRECIONADOS) nova(`ids_redirecionados.json: ${r.id_antigo}`, r.data, r.id_atual, 'uniao', r.resumo ?? resumoPadrao(r.motivo));
   const novasNoDia = new Set(novidades.filter((x) => x.tipo === 'nova').map((x) => `${x.data}|${x.tecnica_id}`));
   for (const [id, q] of QUIZ_APROVADO) {
     if (!q.aprovado_em || novasNoDia.has(`${q.aprovado_em}|${id}`)) continue;
-    nova(`data/quiz/${id}.json`, q.aprovado_em, id, 'ajuste', q.resumo ?? 'Quiz novo, revisado pelo professor, com a explicação de cada alternativa.');
+    nova(`quiz de ${id}`, q.aprovado_em, id, 'ajuste', q.resumo ?? 'Quiz novo, revisado pelo professor, com a explicação de cada alternativa.');
   }
 }
 const ORDEM_TIPO_NOVIDADE = { nova: 0, variacao: 1, uniao: 2, ajuste: 3 };

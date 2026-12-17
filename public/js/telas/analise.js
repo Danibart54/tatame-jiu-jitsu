@@ -1,7 +1,7 @@
 // Análise de uma posição: vídeo + ficha (recolhida) → 5 perguntas → resultado.
 import { base, tecnica, nomeBloco, nomePrincipio, tecnicasDaFase, serveNoFoco, NOMES_FOCO } from '../dados.js';
 import * as E from '../estado.js';
-import { esc, nivelHtml, modalidadeHtml, toast, embaralhar, pontaHtml, ICONES, desenhoPosicaoHtml } from '../ui.js';
+import { esc, nivelHtml, modalidadeHtml, toast, embaralhar, pontaHtml, ICONES, montarDesenhos, desenhoPosicaoHtml } from '../ui.js';
 import { posicaoDoTexto } from '../dados.js';
 import { montarVideo, montarTrechoIframe, formatarTempo } from '../video.js';
 import { lutasHtml } from './lutas.js';
@@ -54,6 +54,7 @@ function sortear() {
 
 function avancar() {
   sessao.feitas.push(sessao.atual);
+  sessao.youtubeId = null;
   if (sessao.modo === 'trilha') {
     const tr = base.trilhaPorId.get(sessao.trilhaId);
     sessao.indice += 1;
@@ -116,11 +117,11 @@ function cabecalho(t) {
 }
 
 /** Partida → chegada; com `links`, cada posição leva ao mapa (#/posicao/<id>) e mostra o desenho quando houver. */
-function posicoesFichaHtml(t, links) {
+export function posicoesFichaHtml(t, links, navegar = true) {
   if (!links) return `${esc(t.posicao_partida)} → ${esc(t.posicao_chegada)}`;
   const uma = (texto, papel) => {
     const p = posicaoDoTexto(texto);
-    const nome = p && !p.especial ? `<a href="#/posicao/${esc(p.id)}">${esc(texto)}</a>` : esc(texto);
+    const nome = navegar && p && !p.especial ? `<a href="#/posicao/${esc(p.id)}">${esc(texto)}</a>` : esc(texto);
     return `<div class="rota-pos"><span class="sutil pequeno">${papel}</span>${p ? desenhoPosicaoHtml(p.id) : ''}<span class="rota-nome">${nome}</span></div>`;
   };
   return `<div class="rota-posicoes">${uma(t.posicao_partida, 'Parte de')}${uma(t.posicao_chegada, 'Chega em')}</div>`;
@@ -159,35 +160,54 @@ function ligarSair(el, irPara) {
 }
 
 function renderEstudo(el, t, irPara) {
-  const nErradas = new Set(E.erradasDaUltima(t.id).filter((c) => t.perguntas.some((_, i) => E.chavePergunta(t, i) === c))).size;
+  const houveErros = E.erradasDaUltima(t.id).length > 0;
   const final = E.ehRevisaoFinal(t.id);
   const somaHoje = E.primeiraDoDia(t.id);
   const avisos = [
-    nErradas ? `Começa pela${nErradas > 1 ? 's' : ''} ${nErradas} pergunta${nErradas > 1 ? 's' : ''} que você errou da última vez.` : '',
+    houveErros ? 'O quiz prioriza as perguntas que você errou e que se aplicam a esta análise.' : '',
     final ? 'Revisão de 7 dias: 1 das 5 perguntas é de uma técnica vizinha e conta para aprovar.' : '',
     somaHoje ? '' : 'Você já analisou esta posição hoje: esta tentativa é treino e não soma na sequência de análises.',
-    E.tecnicaSemVideo(t) ? 'Nenhum vídeo desta técnica está tocando: a pergunta sobre o vídeo fica de fora.' : '',
   ].filter(Boolean);
   el.innerHTML = `
     ${cabecalho(t)}
     <div data-video></div>
     ${fichaHtml(t)}
     <section class="secao">
-      <p>Assista ao vídeo e responda <strong>5 perguntas sobre os fundamentos</strong>. Aprova com 4 acertos.</p>
+      <p>Responda <strong>5 perguntas sobre os fundamentos</strong>. Aprova com 4 acertos.</p>
+      <p class="apoio aviso-quiz" data-aviso-video role="status"></p>
       ${avisos.map((a) => `<p class="apoio aviso-quiz">${esc(a)}</p>`).join('')}
       <button type="button" class="botao largo alto" data-comecar>Já assisti — responder</button>
     </section>`;
   ligarSair(el, irPara);
-  desmontarVideo = montarVideo(el.querySelector('[data-video]'), t);
-  el.querySelector('[data-comecar]').addEventListener('click', () => {
+  const comecar = el.querySelector('[data-comecar]');
+  const aviso = el.querySelector('[data-aviso-video]');
+  const estudo = sessao;
+  desmontarVideo = montarVideo(el.querySelector('[data-video]'), t, {
+    youtubeId: estudo.youtubeId,
+    aoSelecionar(id) {
+      estudo.youtubeId = id;
+      const oficial = t.videos.some(v => v.youtube_id === id);
+      aviso.hidden = oficial;
+      aviso.textContent = oficial ? '' : id
+        ? 'Com seu vídeo pessoal, o quiz usa perguntas gerais da técnica.'
+        : 'Sem vídeo disponível, o quiz usa perguntas gerais da técnica.';
+      comecar.textContent = id ? 'Já assisti — responder' : 'Responder sem vídeo';
+    },
+  });
+  comecar.addEventListener('click', () => {
+    const youtubeId = navigator.onLine ? estudo.youtubeId : null;
     // 5 perguntas: as erradas da última vez primeiro; na revisão de 7 dias, 1 de técnica vizinha.
     // As alternativas são embaralhadas a cada tentativa.
-    const escolhidas = E.montarQuiz(t).map((p) => {
+    const escolhidas = E.montarQuiz(t, { youtubeId, semVideo: !youtubeId }).map((p) => {
       // `original` guarda o índice da alternativa para achar a explicação dela depois de embaralhar.
       const ordem = embaralhar(p.alternativas.map((texto, i) => ({ texto, certa: i === p.correta, original: i })));
       return { ...p, ordem };
     });
-    quiz = { perguntas: escolhidas, i: 0, respostas: [] };
+    if (escolhidas.length !== 5) {
+      toast('Faltam perguntas para esta análise. Tente outro vídeo.');
+      return;
+    }
+    quiz = { perguntas: escolhidas, i: 0, respostas: [], youtubeId };
     registrado = null;
     fase = 'quiz';
     renderAnalise(el, irPara);
@@ -218,7 +238,7 @@ function renderPergunta(el, t, irPara) {
   const erros = quiz.respostas.filter((r) => r === false).length;
   const rotulo = `Pergunta ${quiz.i + 1} de 5. Acertou ${acertos}, errou ${erros}.`;
   // Errou? Se a pergunta tem segundo marcado (ou a técnica tem trecho), o vídeo abre ali mesmo.
-  const trecho = resp === false ? E.trechoDaPergunta(p, t) : null;
+  const trecho = resp === false ? E.trechoDaPergunta(p, t, quiz.youtubeId) : null;
   el.innerHTML = `
     ${cabecalho(t)}
     <div class="progresso-quiz">
@@ -241,13 +261,21 @@ function renderPergunta(el, t, irPara) {
       <div class="explicacao ${resp ? '' : 'errou'}" role="status">
         ${explicacaoHtml(p, resp)}
       </div>
+      ${resp === false ? `<div class="mapa-transicao">${posicoesFichaHtml((p.vizinha && tecnica(p.vizinha)) || t, true, false)}</div>` : ''}
       ${trecho ? `<button type="button" class="botao secundario largo mt-3" data-ver-trecho>Ver o trecho no vídeo (${formatarTempo(trecho.inicio_seg)})</button>
       <div class="trecho-alvo" data-trecho-quiz></div>` : ''}
       <button type="button" class="botao largo alto" data-proxima>${quiz.i < 4 ? 'Próxima pergunta' : 'Ver resultado'}</button>` : ''}
     <details class="ficha"><summary>Rever o vídeo</summary><div data-video class="video-rever"></div></details>`;
   ligarSair(el, irPara);
+  if (resp === false) montarDesenhos(el);
   const det = el.querySelector('details.ficha');
-  det.addEventListener('toggle', () => { if (det.open && !det.dataset.montado) { det.dataset.montado = '1'; desmontarVideo = montarVideo(det.querySelector('[data-video]'), t); } }, { once: false });
+  det.addEventListener('toggle', () => {
+    if (!det.open || !det.isConnected || det.dataset.montado) return;
+    det.dataset.montado = '1';
+    const alvo = (p.vizinha && tecnica(p.vizinha)) || t;
+    const youtubeId = p.youtube_id ?? (p.vizinha ? null : quiz.youtubeId);
+    desmontarVideo = montarVideo(det.querySelector('[data-video]'), alvo, { youtubeId });
+  });
 
   el.querySelectorAll('[data-alt]').forEach((b) => b.addEventListener('click', () => {
     const i = Number(b.dataset.alt);

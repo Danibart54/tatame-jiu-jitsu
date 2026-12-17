@@ -17,6 +17,7 @@ function rodar(mudar = () => {}, args = ['--verificar']) {
   try {
     mkdirSync(join(dir, 'tools'));
     cpSync(join(raiz, 'tools', 'gerar-dados.mjs'), join(dir, 'tools', 'gerar-dados.mjs'));
+    cpSync(join(raiz, 'tools', 'catalogo.mjs'), join(dir, 'tools', 'catalogo.mjs'));
     cpSync(join(raiz, 'data'), join(dir, 'data'), { recursive: true });
     mudar(dir);
     const r = spawnSync(process.execPath, [join(dir, 'tools', 'gerar-dados.mjs'), ...args], { encoding: 'utf8' });
@@ -47,17 +48,23 @@ console.log('Gerador: uma só fonte (ADR 005)');
 }
 
 console.log('Ids e redirecionamentos (erros)');
-falhaCom(rodar(editar('tecnicas/P01.json', (t, dir) => gravarJ(dir, 'tecnicas/F08.json', { ...t, id: 'F08' }))), 'id reaproveitado');
-ok('técnica nova com id redirecionado (F08) é recusada');
-falhaCom(rodar(editar('tecnicas/P01.json', (t, dir) => gravarJ(dir, 'tecnicas/P99.json', t))), 'o nome do arquivo tem de ser o id');
-ok('arquivo com nome diferente do id é recusado');
+const editarFicha = (bloco, id, alterar) => editar(`tecnicas/bloco-${bloco}.json`, lista => {
+  const ficha = lista.find(t => t.id === id);
+  assert.ok(ficha, id);
+  alterar(ficha, lista);
+});
+falhaCom(rodar(editarFicha('06', 'P01', (t, lista) => lista.push({ ...t, id: 'F08' }))), 'id reaproveitado');
+falhaCom(rodar(editarFicha('06', 'P01', (t, lista) => lista.push(t))), 'id duplicado');
+falhaCom(rodar(editarFicha('06', 'P01', t => { t.bloco = 7; })), 'bloco incorreto');
+falhaCom(rodar(editarFicha('15', 'CA11', t => { t.quiz.id_tecnica = 'P01'; })), 'quiz inválido');
+ok('recusa id reaproveitado, duplicata, bloco errado e quiz trocado');
 falhaCom(rodar(editar('ids_redirecionados.json', (r) => r.push({ id_antigo: 'P02', id_atual: 'F08', motivo: 'teste', data: '2026-12-16' }))), 'redirecionamento em cadeia');
 ok('redirecionamento em cadeia (P02 → F08 → P01) é recusado');
 falhaCom(rodar(editar('ids_redirecionados.json', (r) => r.push({ id_antigo: 'ZZ01', id_atual: 'ZZ99', motivo: 'teste', data: '2026-12-16' }))), 'redirecionamento quebrado');
 ok('redirecionamento para id inexistente é recusado');
-falhaCom(rodar(editar('tecnicas/P02.json', (t) => { t.continuacao = 'P02'; })), 'continuação para a própria técnica');
+falhaCom(rodar(editarFicha('06', 'P02', (t) => { t.continuacao = 'P02'; })), 'continuação para a própria técnica');
 ok('continuação para a própria técnica é recusada');
-falhaCom(rodar(editar('tecnicas/P02.json', (t) => { t.continuacao = 'F08'; })), 'continuação para o id redirecionado F08');
+falhaCom(rodar(editarFicha('06', 'P02', (t) => { t.continuacao = 'F08'; })), 'continuação para o id redirecionado F08');
 ok('continuação para id redirecionado é recusada');
 falhaCom(rodar(editar('ajustes.json', (a) => { a.F08 = { nome: 'x' }; })), 'data/ajustes.json: F08 é id redirecionado');
 ok('ajuste em id redirecionado é recusado');
@@ -65,14 +72,47 @@ ok('ajuste em id redirecionado é recusado');
 console.log('Fonte dos vídeos (erros)');
 falhaCom(rodar(editar('ajustes.json', (a) => { delete a.S23.videos_adicionar[0].fonte; })), 'vídeo novo zWSncdvIBoc sem "fonte"');
 ok('vídeo novo em ajustes.json sem fonte é recusado');
-falhaCom(rodar(editar('tecnicas/GM13.json', (t) => { delete t.videos[0].fonte; })), 'vídeo novo QJgkJa58gVs sem "fonte"');
+falhaCom(rodar(editarFicha('11', 'GM13', (t) => { delete t.videos[0].fonte; })), 'vídeo novo QJgkJa58gVs sem "fonte"');
 ok('vídeo de técnica nova sem fonte é recusado');
-falhaCom(rodar(editar('tecnicas/GM13.json', (t) => { t.videos[0] = { youtube_id: t.videos[0].youtube_id, idioma: 'pt', legado: true }; })), 'marcado "legado"');
+falhaCom(rodar(editarFicha('11', 'GM13', (t) => { t.videos[0] = { youtube_id: t.videos[0].youtube_id, idioma: 'pt', legado: true }; })), 'marcado "legado"');
 ok('técnica nova não pode marcar vídeo como legado');
 {
-  const r = rodar(editar('tecnicas/F01.json', (t) => { t.videos = t.videos.map(({ legado, ...v }) => v); }));
-  falhaCom(r, 'data/tecnicas/F01.json: vídeo novo');
+  const r = rodar(editarFicha('01', 'F01', (t) => { t.videos = t.videos.map(({ legado, ...v }) => v); }));
+  falhaCom(r, 'data/tecnicas/bloco-01.json (F01): vídeo novo');
   ok('vídeo sem "legado" numa técnica antiga também precisa de fonte');
+}
+
+console.log('Vínculos entre perguntas e vídeos (ADR 007)');
+{
+  // A F01 entra com dois vídeos. O ajuste substitui um deles e muda a ordem.
+  const ajustar = f => editar('ajustes.json', a => f(a.F01));
+  falhaCom(rodar(ajustar(a => { a.videos_remover = []; })), 'bloco-01.json (F01): máximo de 2 vídeos');
+  falhaCom(rodar(ajustar(a => { a.videos_adicionar.push(a.videos_adicionar[0]); })), 'vídeo repetido');
+  ok('recusa terceiro vídeo e duplicatas na mesma técnica após os ajustes');
+
+  const ficha = f => editarFicha('01', 'F01', f);
+  const vincular = campos => ficha(t => Object.assign(t.quiz.perguntas[0], campos));
+  const youtube_id = 'I30j5WPkC4Q';
+  const r = rodar(vincular({ youtube_id, timestamp_seg: 0 }), []);
+  assert.equal(r.codigo, 0, r.saida);
+  const t = r.publicado.tecnicas.find(t => t.id === 'F01');
+  assert.equal(t.videos[1].youtube_id, youtube_id);
+  assert.equal(t.perguntas[0].youtube_id, youtube_id);
+  assert.equal(t.perguntas[0].timestamp_seg, 0);
+  assert.ok(!('youtube_id' in t.perguntas[1]));
+  ok('publica vínculo com o segundo vídeo e tempo zero sem alterar perguntas comuns');
+
+  falhaCom(rodar(vincular({ youtube_id: 'c7KI_us-J1o' })), 'fora da ficha após ajustes');
+  falhaCom(rodar(vincular({ timestamp_seg: 12 })), 'timestamp_seg exige youtube_id');
+  for (const timestamp_seg of [-1, 1.5, '2']) {
+    falhaCom(rodar(vincular({ youtube_id, timestamp_seg })), 'timestamp_seg inválido');
+  }
+  ok('recusa vídeo removido, tempo sem referência e tempos inválidos');
+
+  falhaCom(rodar(ficha(t => {
+    for (const p of t.quiz.perguntas.slice(4)) p.youtube_id = youtube_id;
+  })), 'precisa de 5 perguntas independentes de vídeo');
+  ok('exige cinco perguntas utilizáveis sem vídeo');
 }
 
 console.log('Ligações com tipo (data/ligacoes.json)');

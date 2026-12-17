@@ -1,0 +1,1281 @@
+[
+  {
+    "id": "PE01",
+    "nome": "Ashi garami (controle da perna)",
+    "bloco": 14,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Single-leg X – por baixo",
+    "posicao_chegada": "Ashi garami – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Prender a perna do adversário com as suas pernas para controlar e preparar a chave de pé",
+    "prerequisito": "Perna dele entre as suas e o pé abraçado",
+    "passos": [
+      "Colocar a perna de dentro entre as pernas dele, com o pé no quadril",
+      "Colocar a perna de fora por trás do joelho dele",
+      "Abraçar o pé dele na axila",
+      "Esticar a perna dele"
+    ],
+    "pontos_atencao": [
+      "Joelhos juntos prendem a coxa",
+      "Pé no quadril empurra",
+      "Controle do pé o tempo todo"
+    ],
+    "erro_comum": "Joelhos abertos: ele tira a perna",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Puxa a perna para recolher",
+    "continuacao": "PE02",
+    "conexoes": [
+      "GM04",
+      "G11",
+      "PE12"
+    ],
+    "videos": [
+      {
+        "youtube_id": "3IfVDY7CUbU",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "pXbfXNdaOkU",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "PE02",
+    "nome": "Chave de pé reta do ashi garami",
+    "bloco": 14,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Ashi garami – atacando",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Hiperestender o tornozelo a partir do ashi garami",
+    "prerequisito": "Ashi garami firme e tornozelo preso na axila",
+    "passos": [
+      "Prender o pé dele na axila",
+      "Encaixar o antebraço no tendão",
+      "Fechar a pegada e arquear as costas",
+      "Empurrar o quadril dele com o pé"
+    ],
+    "pontos_atencao": [
+      "Antebraço no tendão, não no calcanhar",
+      "Joelhos fechados",
+      "Arquear devagar"
+    ],
+    "erro_comum": "Pegar alto, no calcanhar, sem alavanca",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Senta e ataca a sua perna",
+    "continuacao": "PE09",
+    "conexoes": [
+      "PE01",
+      "G11",
+      "PE10"
+    ],
+    "videos": [
+      {
+        "youtube_id": "w_1G-8ojCmQ",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "jTXm7CH8VR0",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "seguranca": "O tornozelo lesiona rápido: aplique a pressão devagar e solte no primeiro tapinha. Confira o regulamento do seu evento; o professor decide.",
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "PE03",
+    "nome": "Chave de joelho (kneebar)",
+    "bloco": 14,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Ashi garami – atacando",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Hiperestender o joelho prendendo a perna do adversário junto ao corpo",
+    "prerequisito": "Coxa dele presa entre as suas e seu quadril acima do joelho dele",
+    "passos": [
+      "Abraçar a perna dele junto ao peito",
+      "Prender a coxa dele entre as suas pernas",
+      "Colocar o quadril acima do joelho",
+      "Arquear devagar com o pé dele no ombro"
+    ],
+    "pontos_atencao": [
+      "Quadril passa do joelho",
+      "Joelhos fechados",
+      "Arquear devagar"
+    ],
+    "erro_comum": "Quadril abaixo do joelho, sem alavanca",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Gira e tenta tirar o joelho",
+    "continuacao": "PE04",
+    "conexoes": [
+      "PE01",
+      "PE09",
+      "PA04",
+      "G11"
+    ],
+    "videos": [
+      {
+        "youtube_id": "cnW-smCZ6tw",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "oBlMI4iKm3c",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "seguranca": "Chaves de perna lesionam antes de doer: entre devagar, solte no primeiro tapinha e nunca gire com o joelho preso. Pelas regras da IBJJF, chave de joelho, toe hold e calf slicer só são permitidas a partir da faixa marrom, e heel hook só para marrom e preta sem kimono. Confira o regulamento do seu evento; o professor decide.",
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "PE04",
+    "nome": "Toe hold (americana no pé)",
+    "bloco": 14,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Ashi garami – atacando",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Torcer o pé para dentro com a pegada em figura quatro",
+    "prerequisito": "Perna dele controlada e figura quatro no pé",
+    "passos": [
+      "Segurar o pé pela parte de fora, perto dos dedos",
+      "Passar o outro braço por trás do calcanhar",
+      "Fechar a figura quatro no seu punho",
+      "Girar o pé para dentro devagar"
+    ],
+    "pontos_atencao": [
+      "Mão perto dos dedos",
+      "Joelho dele preso",
+      "Girar devagar"
+    ],
+    "erro_comum": "Segurar no meio do pé e ficar sem alavanca",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Gira o corpo junto com o pé",
+    "continuacao": "PE03",
+    "conexoes": [
+      "PE01",
+      "PE09",
+      "G11"
+    ],
+    "videos": [
+      {
+        "youtube_id": "Q3JP46Ld7-8",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "7wVbUS0jCts",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "seguranca": "Chaves de perna lesionam antes de doer: entre devagar, solte no primeiro tapinha e nunca gire com o joelho preso. Pelas regras da IBJJF, chave de joelho, toe hold e calf slicer só são permitidas a partir da faixa marrom, e heel hook só para marrom e preta sem kimono. Confira o regulamento do seu evento; o professor decide.",
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "PE05",
+    "nome": "Esmaga-panturrilha (calf slicer)",
+    "bloco": 14,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Truck",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Esmagar a panturrilha usando a canela como cunha atrás do joelho",
+    "prerequisito": "Canela atrás do joelho dele e controle do tornozelo",
+    "passos": [
+      "Colocar a canela na dobra do joelho dele",
+      "Prender o tornozelo",
+      "Dobrar a perna dele sobre a sua canela",
+      "Puxar devagar"
+    ],
+    "pontos_atencao": [
+      "Canela funda na dobra do joelho",
+      "Controle do tornozelo",
+      "Aplicar devagar"
+    ],
+    "erro_comum": "Canela rasa, sem alavanca",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Estica a perna para fugir",
+    "continuacao": "PE03",
+    "conexoes": [
+      "CA03",
+      "RA03",
+      "C01"
+    ],
+    "videos": [
+      {
+        "youtube_id": "nfBMuQenXbs",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "KqvzIGamGSg",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "seguranca": "Chaves de perna lesionam antes de doer: entre devagar, solte no primeiro tapinha e nunca gire com o joelho preso. Pelas regras da IBJJF, chave de joelho, toe hold e calf slicer só são permitidas a partir da faixa marrom, e heel hook só para marrom e preta sem kimono. Confira o regulamento do seu evento; o professor decide.",
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "PE06",
+    "nome": "Chave de calcanhar externa (outside heel hook)",
+    "bloco": 14,
+    "nivel": 5,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "Ashi garami – atacando",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Girar o calcanhar para fora a partir do ashi garami",
+    "prerequisito": "Ashi garami com o joelho dele preso e o calcanhar exposto",
+    "passos": [
+      "Prender a perna com as suas pernas",
+      "Encaixar o calcanhar na dobra do cotovelo",
+      "Fechar as mãos",
+      "Girar o tronco devagar"
+    ],
+    "pontos_atencao": [
+      "Joelho dele preso",
+      "Calcanhar na dobra do cotovelo",
+      "Rotação lenta"
+    ],
+    "erro_comum": "Girar só com os braços e soltar o joelho",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Gira o corpo para aliviar",
+    "continuacao": "PE07",
+    "conexoes": [
+      "PE01",
+      "GM06",
+      "PE11",
+      "G11"
+    ],
+    "videos": [
+      {
+        "youtube_id": "K1dfkSNkL7U",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "kcJPNRkJJnE",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "seguranca": "Chaves de perna lesionam antes de doer: entre devagar, solte no primeiro tapinha e nunca gire com o joelho preso. Pelas regras da IBJJF, chave de joelho, toe hold e calf slicer só são permitidas a partir da faixa marrom, e heel hook só para marrom e preta sem kimono. Confira o regulamento do seu evento; o professor decide.",
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "PE07",
+    "nome": "Chave de calcanhar interna (inside heel hook)",
+    "bloco": 14,
+    "nivel": 5,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "Saddle (inside sankaku) – atacando",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Girar o calcanhar para dentro a partir do saddle",
+    "prerequisito": "Saddle fechado e calcanhar exposto",
+    "passos": [
+      "Entrar no saddle",
+      "Encaixar o calcanhar na dobra do cotovelo",
+      "Fechar as mãos",
+      "Girar o tronco devagar"
+    ],
+    "pontos_atencao": [
+      "Saddle fechado",
+      "Joelhos juntos",
+      "Rotação lenta"
+    ],
+    "erro_comum": "Aplicar com ele girando e soltar o controle do joelho",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Tenta girar de barriga para baixo",
+    "continuacao": "PE03",
+    "conexoes": [
+      "PE08",
+      "PE06",
+      "PE11",
+      "G11"
+    ],
+    "videos": [
+      {
+        "youtube_id": "2FM5t0hQVOU",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "seguranca": "Chaves de perna lesionam antes de doer: entre devagar, solte no primeiro tapinha e nunca gire com o joelho preso. Pelas regras da IBJJF, chave de joelho, toe hold e calf slicer só são permitidas a partir da faixa marrom, e heel hook só para marrom e preta sem kimono. Confira o regulamento do seu evento; o professor decide.",
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "PE08",
+    "nome": "Saddle (inside sankaku)",
+    "bloco": 14,
+    "nivel": 5,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "Ashi garami – atacando",
+    "posicao_chegada": "Saddle (inside sankaku) – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Prender a perna com um triângulo de pernas por dentro para controlar o joelho",
+    "prerequisito": "Entrada pelo backstep ou pelo ashi garami",
+    "passos": [
+      "Passar a perna por dentro da perna dele",
+      "Fechar o triângulo das pernas",
+      "Controlar o pé",
+      "Prender a outra perna dele"
+    ],
+    "pontos_atencao": [
+      "Joelhos juntos",
+      "Controle do pé",
+      "Corpo em ângulo"
+    ],
+    "erro_comum": "Triângulo aberto: ele tira o joelho",
+    "principios": [
+      {
+        "id": "quadril",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Tenta girar de barriga para baixo",
+    "continuacao": "PE07",
+    "conexoes": [
+      "GM10",
+      "PA04",
+      "G11"
+    ],
+    "videos": [
+      {
+        "youtube_id": "RbuQjr3-F2I",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "8VH8ArDB6-M",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "PE09",
+    "nome": "Estima lock",
+    "bloco": 14,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Single-leg X – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Torcer o pé do adversário quando ele prende a sua perna, usando o seu próprio pé como alavanca",
+    "prerequisito": "Ele atacando a sua perna, com o pé dele encostado no seu quadril ou na sua coxa",
+    "passos": [
+      "Prender o pé dele contra o seu quadril com a sua perna",
+      "Segurar a ponta do pé dele com as duas mãos",
+      "Puxar a ponta do pé para dentro, girando o tornozelo",
+      "Aplicar devagar até o tapinha"
+    ],
+    "pontos_atencao": [
+      "Pé dele preso contra o seu corpo",
+      "A torção vem da ponta do pé para dentro",
+      "Ir devagar: a lesão vem antes da dor"
+    ],
+    "erro_comum": "Aplicar de uma vez, no susto",
+    "principios": [
+      {
+        "id": "timing",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Solta o seu pé e recolhe a perna",
+    "continuacao": "PE04",
+    "conexoes": [
+      "PE02",
+      "GM04",
+      "G11"
+    ],
+    "videos": [
+      {
+        "youtube_id": "1qKbJGP0asY",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "EkTTL3FN0yA",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "seguranca": "Chaves de perna lesionam antes de doer: entre devagar, solte no primeiro tapinha e nunca gire com o joelho preso. Pelas regras da IBJJF, chave de joelho, toe hold e calf slicer só são permitidas a partir da faixa marrom, e heel hook só para marrom e preta sem kimono. Confira o regulamento do seu evento; o professor decide.",
+    "origem": "tools/fonte-congelada/evolucao.mjs",
+    "quiz": {
+      "id_tecnica": "PE09",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/PE09.json",
+      "perguntas": [
+        {
+          "id": "PE09-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Você está passando a guarda e o pé de fora dele encosta no seu quadril. Qual é a ideia do Estima lock?",
+          "alternativas": [
+            "Torcer o joelho dele para fora com o calcanhar",
+            "Prender o pé na sua barriga e comprimir",
+            "Subir para as costas dele pela lateral",
+            "Estrangular com a gola enquanto passa"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Torcer o joelho é a família do heel hook (PE06, PE07), não o Estima lock.",
+            "Certo: o pé preso na sua barriga vira o ponto de apoio da compressão.",
+            "Com o pé dele no seu quadril, você está nas pernas, longe das costas.",
+            "Estrangulamento não tem relação com o pé no seu quadril."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "PE09-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Qual momento abre o Estima lock?",
+          "alternativas": [
+            "Ele de quatro, se defendendo",
+            "Você montado nele, peito colado",
+            "O pé dele encostando no seu quadril",
+            "Ele te prendendo no ashi garami"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "De quatro, o pé dele não está no seu quadril.",
+            "Montado, você já passou; o pé dele está longe.",
+            "Certo: o pé encostado é a deixa da chave.",
+            "No ashi garami quem ataca a perna é ele; as suas chaves vêm de outro lugar."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "PE09-Q3",
+          "tipo": "principio",
+          "enunciado": "Entrar no instante em que o pé dele encosta no seu quadril aplica qual princípio principal?",
+          "alternativas": [
+            "Timing",
+            "Base",
+            "Espaço e moldura (frames)",
+            "Proteção"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o pé encosta por pouco tempo; a chave é rápida e de surpresa.",
+            "Base é ficar firme; aqui o que decide é o momento.",
+            "Frames criam distância; você quer o pé dele colado em você.",
+            "Proteção é defesa; aqui você ataca."
+          ]
+        },
+        {
+          "id": "PE09-Q4",
+          "tipo": "erro",
+          "enunciado": "O que acontece se você aplicar o Estima lock de uma vez, no susto?",
+          "alternativas": [
+            "Ele escapa com mais facilidade da pegada",
+            "Pode lesionar o pé antes de ele bater",
+            "Nada: é uma chave segura de qualquer jeito",
+            "Você perde a passagem que estava fazendo"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O tranco não ajuda ele a escapar; o problema é a lesão.",
+            "Certo: chave de pé lesiona antes de doer; entrada rápida, pressão lenta.",
+            "Nenhuma chave de pé é segura aplicada de uma vez.",
+            "O risco do tranco é a lesão, não a passagem."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "PE09-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Ele recolhe o joelho e tira o pé antes de a sua pegada fechar. O que vem depois?",
+          "alternativas": [
+            "Sentar e puxar para a sua guarda",
+            "Recuar e recomeçar a passagem em pé",
+            "Insistir na pegada do pé que já saiu",
+            "Passar cruzando o joelho (P04)"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Puxar a guarda joga fora a passagem que você estava fazendo.",
+            "Recuar devolve o espaço para ele recompor a guarda.",
+            "O pé já saiu; insistir só faz você perder tempo.",
+            "Certo: sem o pé no seu quadril, o caminho da passagem abriu."
+          ],
+          "tecnica_relacionada": "P04"
+        },
+        {
+          "id": "PE09-Q6",
+          "tipo": "situacao",
+          "enunciado": "Você prendeu o pé dele contra a barriga e fechou a pegada. Qual é o próximo movimento?",
+          "alternativas": [
+            "Girar o quadril para dentro e subir o calcanhar",
+            "Soltar a pegada e segurar a ponta do pé",
+            "Afastar o pé do seu corpo para ganhar ângulo",
+            "Cair para trás e entrar no ashi garami"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o giro do quadril e o calcanhar levantado fazem a compressão.",
+            "Soltar a pegada desfaz o que prende o pé.",
+            "Longe do corpo, o pé perde o ponto de apoio.",
+            "Cair no ashi garami troca a chave por outra posição."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "PE09-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Qual é a diferença entre o Estima lock e a chave de pé reta (PE02)?",
+          "alternativas": [
+            "As duas atacam o joelho, e não o tornozelo",
+            "A chave reta é aplicada em pé, passando a guarda dele",
+            "O Estima sai da passagem; a reta, do ashi garami",
+            "O Estima lock só existe na luta sem kimono"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "As duas são chaves de pé.",
+            "A chave reta é aplicada do ashi garami, sentado.",
+            "Certo: muda de onde a chave sai, e por isso muda quem está por cima.",
+            "O Estima lock aparece com e sem kimono."
+          ],
+          "tecnica_relacionada": "PE02",
+          "revisao_professor": true
+        },
+        {
+          "id": "PE09-Q8",
+          "tipo": "situacao",
+          "enunciado": "No treino, o parceiro bate no meio da compressão. O que você faz?",
+          "alternativas": [
+            "Termina o movimento e depois solta",
+            "Solta só depois de levantar o calcanhar",
+            "Pergunta se ele está bem antes de soltar",
+            "Solta na hora"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Terminar o movimento depois do tapa pode lesionar o pé.",
+            "Qualquer pressão depois do tapa é desnecessária.",
+            "Pergunte se ele está bem só depois; primeiro solte o pé.",
+            "Certo: o tapa encerra a chave na hora."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Pé no quadril? Abraça na barriga, gira e levanta o calcanhar.",
+      "dica_drill": "1 minuto em dupla: o parceiro joga single-leg X e encosta o pé de fora no seu quadril. Abrace o pé contra a barriga e feche a pegada, sem comprimir. Solte, passe e repita.",
+      "reequilibrado_em": "2026-12-17"
+    }
+  },
+  {
+    "id": "PE10",
+    "nome": "Defesa da chave de pé reta",
+    "bloco": 14,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Ashi garami – defendendo",
+    "posicao_chegada": "Guarda aberta – por baixo",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Livrar o pé da chave reta antes de a pressão chegar ao tendão",
+    "prerequisito": "Perceber a pegada cedo e apontar o pé",
+    "passos": [
+      "Apontar os dedos do pé para cima, encostando na axila dele",
+      "Sentar e segurar a gola ou o braço dele",
+      "Pisar no quadril dele com o pé livre",
+      "Puxar o pé para fora e recompor a guarda"
+    ],
+    "pontos_atencao": [
+      "Pé apontado para cima, nunca esticado",
+      "Sentar rápido, antes de ele arquear",
+      "Bater cedo se a pressão vier"
+    ],
+    "erro_comum": "Girar para fora e expor o joelho a outra chave",
+    "principios": [
+      {
+        "id": "protecao",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Ajusta a pegada no tendão e arqueia",
+    "continuacao": "PE09",
+    "conexoes": [
+      "PE02",
+      "G11",
+      "PE01"
+    ],
+    "videos": [
+      {
+        "youtube_id": "6oxb-d-9ssk",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "JcJP3ZnHlpY",
+        "idioma": "pt",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "PE11",
+    "nome": "Defesa da chave de calcanhar",
+    "bloco": 14,
+    "nivel": 5,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "Saddle (inside sankaku) – defendendo",
+    "posicao_chegada": "Guarda aberta – por baixo",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Esconder o calcanhar e soltar o joelho antes de o adversário girar",
+    "prerequisito": "Reconhecer a ameaça cedo e não girar contra a chave",
+    "passos": [
+      "Esconder o calcanhar, encostando o pé na coxa dele",
+      "Tirar a pegada dele com as mãos",
+      "Liberar o joelho da linha das pernas dele",
+      "Tirar a perna para fora e virar de frente"
+    ],
+    "pontos_atencao": [
+      "Bater cedo: o joelho lesiona sem dor",
+      "Nunca girar forte com o joelho preso",
+      "Soltar o joelho antes de virar"
+    ],
+    "erro_comum": "Girar forte com o joelho preso tentando escapar",
+    "principios": [
+      {
+        "id": "protecao",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Ajusta o calcanhar na dobra do cotovelo",
+    "continuacao": "GM06",
+    "conexoes": [
+      "PE06",
+      "PE07",
+      "PE08",
+      "S15"
+    ],
+    "videos": [
+      {
+        "youtube_id": "hH3hKgSWw7s",
+        "idioma": "pt",
+        "legado": true
+      },
+      {
+        "youtube_id": "FxC01dfZmgc",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "PE12",
+    "nome": "Entrada no ashi garami pela meia guarda",
+    "bloco": 14,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Meia guarda – por baixo",
+    "posicao_chegada": "Ashi garami – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Sair da meia guarda por baixo passando as pernas para o ashi garami",
+    "prerequisito": "Meia guarda com underhook e a perna dele leve",
+    "passos": [
+      "Da meia guarda, sentar de lado com o underhook",
+      "Passar a perna de dentro entre as pernas dele",
+      "Colocar a perna de fora por trás do joelho dele",
+      "Abraçar o pé e esticar a perna"
+    ],
+    "pontos_atencao": [
+      "Sentar antes de passar as pernas",
+      "Joelhos juntos prendendo a coxa",
+      "Controle do pé logo ao entrar"
+    ],
+    "erro_comum": "Ficar deitado e ser amassado na meia guarda",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Pisa forte e tenta passar",
+    "continuacao": "PE01",
+    "conexoes": [
+      "R17",
+      "GM12"
+    ],
+    "videos": [
+      {
+        "youtube_id": "omw1xNd4TI4",
+        "idioma": "en",
+        "legado": true
+      },
+      {
+        "youtube_id": "BX1Fg4YHtUI",
+        "idioma": "en",
+        "legado": true
+      }
+    ],
+    "origem": "tools/fonte-congelada/evolucao.mjs"
+  },
+  {
+    "id": "PE13",
+    "nome": "Defesa do Estima lock",
+    "bloco": 14,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Single-leg X – por baixo",
+    "posicao_chegada": "Guarda aberta – por baixo",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Tirar o pé da barriga de quem passa antes de a pegada fechar e aliviar a torção se ela já fechou",
+    "prerequisito": "Perceber que ele abaixa e abraça o seu pé de fora contra a barriga dele",
+    "passos": [
+      "Perceber o sinal: ele abaixa, abraça o seu pé contra a barriga e começa a fechar a pegada",
+      "Tirar o pé (recolher o joelho) antes de a pegada fechar",
+      "Se a pegada já fechou, rolar ou inverter para o lado do dedão, aliviando a torção",
+      "Recompor a guarda com o pé longe da barriga dele"
+    ],
+    "pontos_atencao": [
+      "Pé longe da barriga dele quando ele abaixa",
+      "Recolher o joelho antes de a pegada fechar",
+      "Bater cedo se a pressão chegar"
+    ],
+    "erro_comum": "Deixar o pé parado no quadril de quem passa baixo, sem perceber que ele está abraçando o pé",
+    "principios": [
+      {
+        "id": "protecao",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Solta o pé e tenta passar pelo lado",
+    "continuacao": "P18",
+    "conexoes": [
+      "PE09",
+      "GM04",
+      "PE10",
+      "NC01",
+      "RA08"
+    ],
+    "videos": [
+      {
+        "youtube_id": "e2cpItCWRdQ",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=e2cpItCWRdQ"
+      }
+    ],
+    "seguranca": "Chave de pé lesiona antes de doer: quem ataca aplica devagar e quem defende bate cedo. Rolar para sair só no treino combinado. Confira o regulamento do seu evento; o professor decide.",
+    "fontes": [
+      "https://bjjfanatics.com/blogs/news/what-is-the-estima-lock",
+      "https://digitsu.com/v/guard-passing-single-leg-x-estima-tama-lock-johnny-tama",
+      "https://evolve-mma.com/blog/everything-you-need-to-know-about-the-estima-lock-in-bjj/"
+    ],
+    "origem": [
+      "inbox/posicoes/2026-12-16-defesa-estima-lock.json"
+    ],
+    "aprovado_em": "2026-12-17",
+    "quiz": {
+      "id_tecnica": "PE13",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/PE13.json",
+      "perguntas": [
+        {
+          "id": "PE13-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Na single-leg X, ele abaixa e abraça o seu pé de fora contra a barriga. Qual é o objetivo da defesa?",
+          "alternativas": [
+            "Empurrar ainda mais o pé no quadril dele",
+            "Segurar a cabeça dele com as duas mãos",
+            "Tirar o pé antes de a pegada dele fechar",
+            "Esticar a perna e esperar"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Empurrar o pé contra ele entrega o pé para a pegada.",
+            "A cabeça dele não é o problema; o problema é o seu pé preso.",
+            "Certo: sem o pé na barriga dele, não existe Estima lock.",
+            "Perna esticada e parada é exatamente o que ele quer."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "PE13-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Qual é o sinal de que o Estima lock está vindo?",
+          "alternativas": [
+            "Ele abaixa e abraça o seu pé",
+            "Ele levanta e dá um passo para trás",
+            "Ele segura a sua gola com as duas mãos",
+            "Ele senta no tatame e puxa a guarda"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: abaixar e abraçar o pé é o começo da pegada.",
+            "Se afastando, ele não alcança o seu pé.",
+            "Com as duas mãos na gola, ele não está abraçando o pé.",
+            "Sentado, ele sai da passagem e da posição da chave."
+          ]
+        },
+        {
+          "id": "PE13-Q3",
+          "tipo": "principio",
+          "enunciado": "Recolher o joelho e tirar o pé antes do aperto aplica qual princípio principal?",
+          "alternativas": [
+            "Alavanca",
+            "Base",
+            "Proteção",
+            "Posição antes da finalização"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Alavanca é o que ele usa para torcer o seu pé.",
+            "Base é de quem está em pé ou por cima; você está na guarda.",
+            "Certo: a defesa existe para proteger o pé antes da chave.",
+            "Esse princípio é de quem ataca, antes de finalizar."
+          ]
+        },
+        {
+          "id": "PE13-Q4",
+          "tipo": "erro",
+          "enunciado": "O que acontece se você deixar o pé parado no quadril dele enquanto ele passa baixo?",
+          "alternativas": [
+            "Ele perde a base e cai sentado para trás",
+            "Ele abraça o pé e encaixa o Estima lock",
+            "Ele é obrigado a recuar e recomeçar",
+            "Você ganha a raspagem na hora"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Passando baixo, ele está com a base firme.",
+            "Certo: esse é o erro comum; o pé parado vira alvo.",
+            "O pé parado não empurra ninguém; ele segue passando.",
+            "Para raspar, o pé precisa empurrar, não ficar parado."
+          ]
+        },
+        {
+          "id": "PE13-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você tirou o pé a tempo, e ele tenta passar pelo lado. O que vem depois?",
+          "alternativas": [
+            "Ficar deitado de costas e esperar",
+            "Devolver o pé de fora para o quadril dele",
+            "Virar de barriga para baixo",
+            "Fugir o quadril e recompor (P18)"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Parado de costas, você deixa ele passar.",
+            "O pé de volta no quadril dele reabre a chave.",
+            "De barriga para baixo, você entrega as costas.",
+            "Certo: a fuga de quadril recompõe a guarda antes de ele passar."
+          ],
+          "tecnica_relacionada": "P18"
+        },
+        {
+          "id": "PE13-Q6",
+          "tipo": "situacao",
+          "enunciado": "No treino, a pegada dele já fechou e você sente o pé torcer. O que faz?",
+          "alternativas": [
+            "Puxa o pé com força",
+            "Aguenta para tentar raspar",
+            "Bate cedo",
+            "Espera ver se dói mais"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Puxar com força com o pé preso aumenta a torção.",
+            "Raspar com o pé torcendo arrisca lesão.",
+            "Certo: chave de pé lesiona antes de doer; com a pressão chegando, bata.",
+            "Quando doer mais, o pé pode já estar lesionado."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "PE13-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Qual é a diferença entre esta defesa e a defesa da chave de pé reta (PE10)?",
+          "alternativas": [
+            "O Estima vem na passagem; a PE10, do ashi garami",
+            "As duas defendem chaves de joelho, e não de pé",
+            "Na PE10 é você quem está passando a guarda dele",
+            "O Estima lock só existe na luta sem kimono"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: a ameaça vem de lugares diferentes, por isso a defesa muda.",
+            "As duas defendem chaves de pé, não de joelho.",
+            "Na PE10 você está preso no ashi garami, não passando.",
+            "O Estima lock aparece com e sem kimono."
+          ],
+          "tecnica_relacionada": "PE10",
+          "revisao_professor": true
+        },
+        {
+          "id": "PE13-Q8",
+          "tipo": "comparacao",
+          "enunciado": "Por que o Estima lock pega justamente quem joga single-leg X (GM04)?",
+          "alternativas": [
+            "Porque a single-leg X deixa o seu pescoço livre",
+            "Porque o seu pé fica no quadril de quem passa",
+            "Porque na single-leg X você não pode mexer as pernas",
+            "Porque a single-leg X só funciona com kimono"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O Estima lock é chave de pé; o pescoço não entra.",
+            "Certo: o pé no quadril dele é o ponto de entrada da chave.",
+            "Você pode e deve mexer as pernas; recolher o joelho é a defesa.",
+            "A single-leg X funciona com e sem kimono."
+          ],
+          "tecnica_relacionada": "GM04",
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Ele abaixou e abraçou? Joelho para dentro, pé para fora.",
+      "dica_drill": "1 minuto em dupla: você na single-leg X com o pé de fora no quadril dele. Ele abaixa devagar para abraçar o pé; você recolhe o joelho antes de a pegada fechar. Troquem a cada 5.",
+      "reequilibrado_em": "2026-12-17"
+    }
+  },
+  {
+    "id": "PE14",
+    "nome": "Da K-guard para o ashi garami",
+    "bloco": 14,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "K-guard – por baixo",
+    "posicao_chegada": "Ashi garami – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Ligar o seu tronco à perna dele a partir da K-guard e girar por baixo para fechar o ashi garami",
+    "prerequisito": "K-guard montada, com a perna de dentro entre as pernas dele e o braço de baixo livre",
+    "passos": [
+      "Da K-guard, com a perna de dentro entre as pernas dele, abraçar a perna mais próxima com o braço de baixo",
+      "Fechar as mãos para ligar o seu tronco à perna dele",
+      "Girar o quadril por baixo dele e passar a perna para o lado de dentro",
+      "Fechar o ashi garami com o pé no quadril dele e o joelho preso (PE01)"
+    ],
+    "pontos_atencao": [
+      "Braço abraça a perna antes de girar",
+      "Mãos fechadas ligam o seu tronco à perna dele",
+      "Joelhos juntos ao fechar o ashi garami"
+    ],
+    "erro_comum": "Entrar nas pernas sem ligar o tronco à perna dele: ele tira a perna e passa",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Tenta tirar a perna e recuar",
+    "continuacao": "PE02",
+    "conexoes": [
+      "GM10",
+      "PE01",
+      "PE02",
+      "PE08",
+      "CA09",
+      "PE10",
+      "G11"
+    ],
+    "videos": [
+      {
+        "youtube_id": "n_QHloDAbp0",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=n_QHloDAbp0"
+      }
+    ],
+    "seguranca": "A entrada é posição, mas as chaves que vêm depois lesionam antes de doer: entre devagar e solte no primeiro tapa. Para cada chave, siga a segurança dela (PE02, PE03, PE04, PE06, PE07); o professor decide o que libera para cada faixa.",
+    "fontes": [
+      "https://www.bjjee.com/articles/learn-the-k-guard-lachlan-giless-favorite-guard-for-leglocks/",
+      "https://flograppling.com/articles/6812215-crucial-details-from-the-best-k-guard-players-technique-showcase",
+      "https://www.youtube.com/watch?v=n_QHloDAbp0"
+    ],
+    "origem": [
+      "inbox/posicoes/2026-12-16-k-guard-para-ashi-garami.json"
+    ],
+    "aprovado_em": "2026-12-17",
+    "quiz": {
+      "id_tecnica": "PE14",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/PE14.json",
+      "perguntas": [
+        {
+          "id": "PE14-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Você está na K-guard. Qual é o objetivo desta técnica?",
+          "alternativas": [
+            "Pegar as costas dele pelo crab ride",
+            "Entrar no ashi garami colado à perna dele",
+            "Levantar e passar a guarda dele",
+            "Estrangular o pescoço dele com as pernas"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O crab ride (CA09) é a outra saída da K-guard; aqui o destino são as pernas.",
+            "Certo: a K-guard é a entrada clássica para o ashi garami.",
+            "Na K-guard você está por baixo; não há guarda dele para passar.",
+            "A K-guard leva às pernas ou às costas, não a estrangulamento com as pernas."
+          ]
+        },
+        {
+          "id": "PE14-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Da K-guard, qual é a primeira ação para entrar nas pernas dele?",
+          "alternativas": [
+            "Soltar a perna de dentro",
+            "Ficar de frente para ele",
+            "Agarrar a gola dele com as duas mãos",
+            "Abraçar a perna mais próxima"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "A perna de dentro é o que segura a K-guard; soltar desfaz a posição.",
+            "De frente, você perde o ângulo e ele passa (erro da K-guard, GM10).",
+            "A gola não liga o seu tronco à perna dele.",
+            "Certo: o abraço na perna é a primeira ligação com ela."
+          ]
+        },
+        {
+          "id": "PE14-Q3",
+          "tipo": "principio",
+          "enunciado": "Fechar as mãos para ligar o seu tronco à perna dele aplica qual princípio principal?",
+          "alternativas": [
+            "Pegadas (controle)",
+            "Base",
+            "Postura",
+            "Espaço e moldura (frames)"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: a pegada fechada faz o seu corpo e a perna dele se mexerem juntos.",
+            "Base é de quem está em equilíbrio por cima.",
+            "Postura é manter a coluna alinhada; aqui você está sentado de lado, atacando.",
+            "Frames afastam; aqui você quer a perna dele colada em você."
+          ]
+        },
+        {
+          "id": "PE14-Q4",
+          "tipo": "erro",
+          "enunciado": "O que acontece se você girar por baixo sem ligar o tronco à perna dele?",
+          "alternativas": [
+            "Ele cai sentado na hora",
+            "Você chega ao saddle de graça",
+            "Ele tira a perna e passa",
+            "Ele bate"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Sem a perna presa, nada tira o equilíbrio dele.",
+            "Sem controle da perna, você não chega a posição nenhuma.",
+            "Certo: esse é o erro comum; a perna solta escapa.",
+            "Girar não é finalização; ele não tem por que bater."
+          ]
+        },
+        {
+          "id": "PE14-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você fechou o ashi garami com o pé dele abraçado, e ele tenta tirar a perna e recuar. O que vem depois?",
+          "alternativas": [
+            "Voltar para a guarda fechada",
+            "Chave de pé reta (PE02)",
+            "Soltar o pé para pegar a gola",
+            "Levantar e passar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Voltar para a guarda fechada joga fora a perna dele.",
+            "Certo: com o pé abraçado no ashi garami, a chave reta é o próximo passo.",
+            "Soltar o pé deixa ele escapar.",
+            "Você está atacando a perna por baixo; levantar desfaz o ashi garami."
+          ],
+          "tecnica_relacionada": "PE02",
+          "revisao_professor": true
+        },
+        {
+          "id": "PE14-Q6",
+          "tipo": "situacao",
+          "enunciado": "Você abraçou a perna e fechou as mãos, mas ainda está sentado de frente para ele. O que faz?",
+          "alternativas": [
+            "Gira o quadril por baixo dele",
+            "Solta a perna e recomeça a entrada",
+            "Levanta e fica de frente para ele",
+            "Puxa ele para cima do seu peito"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o giro do quadril leva a perna dele para dentro das suas.",
+            "Soltar desperdiça a pegada que você já tem.",
+            "De frente e de pé, você sai da K-guard.",
+            "Puxar ele para cima de você é convite para ele passar."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "PE14-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Qual é a diferença entre esta entrada e a entrada no ashi garami pela meia guarda (PE12)?",
+          "alternativas": [
+            "As duas terminam nas costas dele",
+            "A PE12 é uma finalização, não entrada",
+            "Esta sai da K-guard; a PE12, da meia guarda",
+            "Esta entrada só funciona quando há kimono"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "As duas terminam no ashi garami, não nas costas.",
+            "A PE12 é entrada de posição, como esta.",
+            "Certo: o destino é o mesmo; muda a guarda de onde você sai.",
+            "As duas funcionam com e sem kimono."
+          ],
+          "tecnica_relacionada": "PE12"
+        },
+        {
+          "id": "PE14-Q8",
+          "tipo": "situacao",
+          "enunciado": "No treino, você fechou o ashi garami e parte para a chave. Como aplica?",
+          "alternativas": [
+            "Num tranco, para ele não ter tempo",
+            "Só solta depois do segundo tapa",
+            "Com força máxima, já que é treino",
+            "Devagar, soltando no primeiro tapa"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Tranco em chave de perna lesiona antes de ele conseguir bater.",
+            "Um tapa basta; esperar o segundo arrisca lesão.",
+            "Força máxima no treino é o jeito mais rápido de machucar o parceiro.",
+            "Certo: chave de perna lesiona antes de doer; devagar e soltar no tapa."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Abraça a perna, fecha as mãos, gira por baixo.",
+      "dica_drill": "1 minuto em dupla: da K-guard, abrace a perna, feche as mãos, gire por baixo e feche o ashi garami, sem atacar o pé. Volte à K-guard e repita, alternando os lados.",
+      "reequilibrado_em": "2026-12-17"
+    }
+  }
+]
