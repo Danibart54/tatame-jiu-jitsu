@@ -1,0 +1,155 @@
+{
+  "id_tecnica": "S11",
+  "aprovado_em": "2026-12-17",
+  "origem": "inbox/quiz/S11.json",
+  "perguntas": [
+    {
+      "id": "S11-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Ele subiu a montada e está sentado alto, perto do seu peito. O que esta saída busca?",
+      "alternativas": [
+        "Inverter e terminar por cima",
+        "Pegar as costas dele",
+        "Chegar aos 4 apoios",
+        "Encaixar o pé no quadril dele e repor a guarda"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Inverter é a barrigada (S01), outra saída da montada.",
+        "Embaixo da montada, as costas dele não estão ao alcance.",
+        "Os 4 apoios vêm da virada de quatro, que sai do 100 kg.",
+        "Certo: o espaço abaixo do quadril dele deixa o pé entrar."
+      ]
+    },
+    {
+      "id": "S11-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Você está de lado, embaixo da montada alta. O que precisa encaixar?",
+      "alternativas": [
+        "O joelho na barriga dele",
+        "O pé de baixo no quadril dele",
+        "As duas mãos na gola dele",
+        "O pé na barriga dele"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "O joelho fica longe; quem alcança o quadril dele é o pé.",
+        "Certo: o pé no quadril segura ele enquanto sua perna volta.",
+        "Pegar a gola não cria o espaço para as pernas.",
+        "Na barriga o pé escorrega; o quadril é o ponto firme."
+      ]
+    },
+    {
+      "id": "S11-Q3",
+      "tipo": "erro",
+      "enunciado": "Ele está com o peso colado no seu peito e você tenta pôr o pé no quadril. O que acontece?",
+      "alternativas": [
+        "Não há espaço: o pé não chega no quadril dele",
+        "Ele sai de cima na hora",
+        "Ele cai para trás",
+        "Você consegue as costas dele"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: é o erro comum; esta saída é para a montada alta.",
+        "Colado, ele não tem motivo para sair.",
+        "Seu pé nem chega para empurrar.",
+        "Nada nesta técnica leva às costas dele."
+      ]
+    },
+    {
+      "id": "S11-Q4",
+      "tipo": "principio",
+      "enunciado": "O pé está no quadril dele. Por que fugir o quadril junto com o empurrão?",
+      "alternativas": [
+        "Para ficar chapado e empurrar com as duas pernas",
+        "Para pôr o quadril embaixo dele e fazer a ponte",
+        "Porque o empurrão sozinho não abre espaço para a perna passar",
+        "Para ficar de barriga para baixo"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Chapado, o pé de baixo perde o quadril dele; a técnica pede ficar de lado.",
+        "Quadril embaixo dele é a lógica da barrigada (S01); aqui o quadril sai para longe.",
+        "Certo: o pé segura e o quadril sai, como em toda fuga de quadril.",
+        "De barriga para baixo você entrega as costas."
+      ]
+    },
+    {
+      "id": "S11-Q5",
+      "tipo": "continuacao",
+      "enunciado": "Com seu pé no quadril, ele desce o peso e cola de novo. Qual saída você usa?",
+      "alternativas": [
+        "Cotovelos fechados e fuga de quadril: saída de cotovelo",
+        "Insistir no pé até ele sair",
+        "Esticar os braços no peito dele",
+        "Virar de costas para escapar"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: com o peso colado, a saída de cotovelo (S02) é a continuação.",
+        "Colado, o pé não tem espaço; insistir é o erro comum.",
+        "Braço esticado na montada é convite ao armlock.",
+        "Virar de costas entrega as costas."
+      ],
+      "tecnica_relacionada": "S02"
+    },
+    {
+      "id": "S11-Q6",
+      "tipo": "comparacao",
+      "enunciado": "Quando usar o pé no quadril em vez da saída de cotovelo?",
+      "alternativas": [
+        "Quando ele está colado e pesado",
+        "Sempre: é a mais fácil",
+        "Quando ele sobe a montada e senta alto",
+        "Quando ele já pegou as costas"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Colado, quem funciona é a saída de cotovelo (S02).",
+        "Cada saída serve para uma reação dele; nenhuma é sempre a melhor.",
+        "Certo: a montada alta (M04) abre espaço embaixo do quadril dele.",
+        "Com as costas tomadas, a saída é a das costas (S08)."
+      ],
+      "tecnica_relacionada": "M04"
+    },
+    {
+      "id": "S11-Q7",
+      "tipo": "situacao",
+      "enunciado": "Antes de encaixar o pé, como fica seu corpo embaixo da montada alta?",
+      "alternativas": [
+        "Chapado, de costas no chão",
+        "De barriga para baixo",
+        "Com os braços esticados para cima",
+        "De lado, virado para ele"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Chapado, o pé de baixo não alcança o quadril dele.",
+        "De barriga para baixo, ele pega suas costas.",
+        "Braço esticado fica exposto ao armlock da montada (M07).",
+        "Certo: ficar de lado é o primeiro passo da técnica."
+      ]
+    },
+    {
+      "id": "S11-Q8",
+      "tipo": "situacao",
+      "enunciado": "O pé no quadril funcionou e sua perna passou. O que vem depois?",
+      "alternativas": [
+        "Soltar o pé e ficar parado",
+        "Trazer a outra perna e repor a guarda",
+        "Ficar de costas para ele",
+        "Abraçar o pescoço dele e puxar"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Soltar o pé devolve o espaço para ele.",
+        "Certo: guarda reposta é o fim da técnica.",
+        "De costas, ele pega suas costas.",
+        "Puxar o pescoço traz o peso dele de volta para cima de você."
+      ]
+    }
+  ],
+  "ancora_memoria": "Montada alta: de lado, pé no quadril, quadril para fora.",
+  "dica_drill": "1 minuto em dupla: o parceiro alterna montada alta e colada. Na alta, fique de lado, pé no quadril, fuja o quadril e reponha a guarda. Na colada, faça a saída de cotovelo."
+}

@@ -169,10 +169,10 @@ console.log('Novidades (item 15)');
   assert.equal(r.publicado.tecnicas.find((t) => t.id === 'G09').nome, 'Mão de vaca da guarda');
   assert.ok(r.publicado.tecnicas.every((t) => !('resumo' in t) && !('aprovado_em' in t) && !('tipo_novidade' in t)), 'resumo/aprovado_em/tipo_novidade não entram na ficha');
   ok('novidades em ordem, com tipo válido, união na técnica que fica, quiz aprovado e sem campos novos na ficha');
-  const padrao = rodar(editar('ajustes.json', (a) => { delete a.G09.resumo; delete a.S23.resumo; }), []);
+  const padrao = rodar(editar('ajustes.json', (a) => { delete a.G09.resumo; delete a.L01.resumo; }), []);
   assert.equal(padrao.codigo, 0, padrao.saida);
   assert.equal(padrao.novidades.find((n) => n.tecnica_id === 'G09').resumo, 'Os passos são da mão de vaca, não da americana.');
-  assert.equal(padrao.novidades.find((n) => n.tecnica_id === 'S23').resumo, 'Vídeo fora do ar ou com embed bloqueado.');
+  assert.equal(padrao.novidades.find((n) => n.tecnica_id === 'L01').resumo, 'Vídeo fora do ar ou com embed bloqueado.');
   ok('sem "resumo", o padrão vem do motivo');
   // Datas relativas à novidade mais recente (a base cresce; não fixe datas).
   const diasAntes = (n) => { const d = new Date(r.novidades[0].data + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - n); return d.toISOString().slice(0, 10); };

@@ -269,15 +269,15 @@ console.log('Item 1: revisão volta no que você errou');
 {
   salvo = null; E.iniciar(arm);
   // Técnica de template (sem id nas perguntas): a chave é o índice.
-  const tF = base.porId.get('F01');
+  const tF = base.porId.get('R01');
   assert.equal(tF.perguntas[0].id, undefined);
-  assert.equal(E.chavePergunta(tF, 3), 'F01#3');
-  E.registrarAnalise({ tecnicaId: 'F01', acertos: 3, total: 5, modo: 'avulsa', perguntas: ['F01#0', 'F01#2', 'F01#3', 'F01#4', 'F01#5'], erradas: ['F01#2', 'F01#5'] });
+  assert.equal(E.chavePergunta(tF, 3), 'R01#3');
+  E.registrarAnalise({ tecnicaId: 'R01', acertos: 3, total: 5, modo: 'avulsa', perguntas: ['R01#0', 'R01#2', 'R01#3', 'R01#4', 'R01#5'], erradas: ['R01#2', 'R01#5'] });
   for (let n = 0; n < 20; n++) {
     const q = E.montarQuiz(tF);
     assert.equal(q.length, 5);
-    assert.deepEqual(q.slice(0, 2).map((p) => p.chave).sort(), ['F01#2', 'F01#5']);
-    assert.equal(q.some((p) => p.chave === 'F01#1'), true); // a que ainda não apareceu vem antes das já vistas
+    assert.deepEqual(q.slice(0, 2).map((p) => p.chave).sort(), ['R01#2', 'R01#5']);
+    assert.equal(q.some((p) => p.chave === 'R01#1'), true); // a que ainda não apareceu vem antes das já vistas
   }
   ok('template: a próxima tentativa começa pelas 2 erradas (índice) e depois pelas que não apareceram');
   // Técnica com id nas perguntas

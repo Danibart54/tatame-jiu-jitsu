@@ -1,6 +1,6 @@
 # Agentes do projeto de jiu-jitsu
 
-Doze agentes para escalar o app: base de técnicas, lutas, quiz, gamificação, organização, integridade, supervisão, direção, jogo do aluno, design visual, arquitetura e vídeo.
+Treze agentes para escalar o app: base de técnicas, lutas, quiz, gamificação, organização, integridade, supervisão, direção, jogo do aluno, design visual, arquitetura, vídeo e eficiência.
 Os arquivos em `.claude/agents/` seguem o formato de subagente do Claude Code; o texto abaixo do cabeçalho também funciona como prompt em qualquer outra ferramenta.
 
 | Nº | Agente | Arquivo | Papel |
@@ -17,6 +17,7 @@ Os arquivos em `.claude/agents/` seguem o formato de subagente do Claude Code; o
 | 10 | Designer visual | `designer-visual.md` | Identidade visual e interface com cara de tatame, sem cara de IA; propõe e implementa depois de aprovado |
 | 11 | Arquiteto do projeto | `arquiteto-projeto.md` | Estrutura do código, schemas, testes, CI e fluxo de desenvolvimento; ADRs e refatorações aprovadas |
 | 12 | Analista de vídeo | `analista-video.md` | Transforma vídeos (seus ou autorizados) em fotos + legenda com os scripts e monta a linha do tempo das posições |
+| 13 | Otimizador de eficiência | `otimizador-eficiencia.md` | Mede custo x resultado de cada agente e propõe cortes de desperdício ao diretor |
 
 ## Fluxo entre os agentes
 
@@ -79,14 +80,18 @@ proposals/
   supervisao/                # propostas do agente 6 para o diretor
   design/                    # propostas do agente 10
   arquitetura/               # propostas do agente 11
+  eficiencia/                # propostas do agente 13 para o diretor
 reports/
   integridade/               # relatórios do agente 5
   supervisao/                # relatórios do agente 6
   perfil/                    # perfis de jogo do agente 9
+  uso/                       # execucoes.csv: uma linha por execução de agente (regra 11)
+  eficiencia/                # relatórios do agente 13
 decisions/                   # decisões do agente 8
 design/                      # design system (tokens, componentes) do agente 10
 docs/adr/                    # decisões de arquitetura do agente 11
 schema/                      # JSON Schema de técnica, luta e pergunta (agente 11)
+state/                       # ponto onde cada agente parou (regra 12)
 ```
 
 ## Regras comuns a todos os agentes
@@ -100,6 +105,9 @@ schema/                      # JSON Schema de técnica, luta e pergunta (agente 
 7. **Mudanças nos prompts dos agentes** passam pelo supervisor (propõe) e pelo diretor (decide e aplica). O diretor escala para uma pessoa quando a mudança afeta regras do produto, as regras comuns, a aprovação humana do conteúdo, o próprio prompt do diretor, ou cria/desliga um agente.
 8. Cada execução termina com um resumo curto: o que foi feito, quantos itens, o que ficou pendente e dúvidas para o professor.
 9. **Correção antes de crescer.** Enquanto o último relatório em `reports/integridade/` tiver erro bloqueante aberto, o curador (1) e o analista de lutas (2) só atendem pedidos de correção (ex.: vídeo substituto, ficha errada) e não propõem técnica nem luta nova. A regra deixa de valer quando o verificador passar um ciclo sem bloqueante.
+10. **Código:** todo agente que altera código trabalha em branch própria e abre PR no GitHub (https://github.com/Danibart54/tatame-jiu-jitsu), segue a estrutura do arquiteto (11) e os tokens do design system (10), e só é publicado depois de passar pelo verificador (5).
+11. **Registro de uso:** ao terminar, cada agente adiciona uma linha em `reports/uso/execucoes.csv` com `data,agente,acoes,tokens,itens_produzidos,observacao` (tokens quando a ferramenta informar; senão deixe vazio). O otimizador de eficiência (13) usa esse registro.
+12. **Economia:** buscar antes de abrir arquivos, não reler o mesmo arquivo, processar só o que é novo desde a última execução (`state/<agente>.json`) e deixar trabalho mecânico para scripts (ex.: `tools/checar-quiz-inbox.mjs`, `tools/gerar-dados.mjs --verificar`).
 
 ## Ordem de criação
 
@@ -124,6 +132,7 @@ schema/                      # JSON Schema de técnica, luta e pergunta (agente 
 | 10 Designer visual | sob demanda | até 3 propostas |
 | 11 Arquiteto | antes de mudança estrutural + mensal | até 3 ADRs/propostas |
 | 12 Analista de vídeo | sob demanda (rola do dono, vídeo autorizado) | até ~10 min de vídeo por vez |
+| 13 Otimizador de eficiência | mensal, antes do supervisor | até 3 propostas |
 
 Ajuste o ritmo à capacidade de revisão do professor: se a fila de aprovação humana passar de uma semana de trabalho, diminua a frequência dos agentes 1 e 2.
 
