@@ -1,0 +1,181 @@
+{
+  "id_tecnica": "S22",
+  "nome": "Defesa da gola cruzada na montada",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Defender a gola cruzada por baixo da montada e começar a sair.",
+    "prerequisito": "Mão protegendo o pescoço antes da segunda pegada.",
+    "passos": [
+      "Bloquear a segunda pegada",
+      "Empurrar o cotovelo dele para cima",
+      "Ponte junto, para desequilibrar",
+      "Sair da montada"
+    ],
+    "pontos_atencao": [
+      "Bloquear a segunda mão",
+      "Cotovelo dele para cima",
+      "Ponte junto"
+    ],
+    "erro_comum": "Deixar a segunda pegada entrar: com as duas mãos, a gola fecha.",
+    "principio_principal": "protecao",
+    "principios_secundarios": ["timing"],
+    "continuacao": { "id": "S16", "nome": "Defesa do armlock da montada", "quando": "Se ele desiste da gola e muda para o armlock." },
+    "seguranca": null
+  },
+  "perguntas": [
+    {
+      "id": "S22-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Por baixo da montada, ele enfiou uma mão funda na sua gola. Qual é sua meta?",
+      "alternativas": [
+        "Impedir a segunda pegada e depois sair da montada",
+        "Arrancar a primeira mão puxando com força",
+        "Virar de costas para esconder o pescoço",
+        "Esperar a segunda mão para defender as duas juntas"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: sem a segunda mão, a gola cruzada não fecha.",
+        "A mão funda é difícil de arrancar e você gasta energia à toa.",
+        "Dar as costas na montada entrega as costas e outros estrangulamentos.",
+        "Esperar a segunda mão é o erro comum da técnica."
+      ]
+    },
+    {
+      "id": "S22-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "A primeira mão dele já está na gola. O que fazer antes da segunda entrar?",
+      "alternativas": [
+        "Empurrar o peito dele com os braços esticados",
+        "Fazer uma ponte reta, sem bloquear nada",
+        "Segurar só o punho da primeira mão",
+        "Pôr a mão no pescoço, no caminho da segunda pegada"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Braço esticado no peito abre o armlock da montada.",
+        "Ponte sem bloqueio deixa a segunda mão entrar.",
+        "Cuidar só da primeira mão deixa o caminho livre para a segunda.",
+        "Certo: proteger o pescoço antes da segunda pegada é o pré-requisito."
+      ]
+    },
+    {
+      "id": "S22-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que a segunda pegada é o ponto-chave da defesa?",
+      "alternativas": [
+        "Porque a primeira mão sozinha já estrangula",
+        "Porque com uma mão só a gola cruzada não fecha",
+        "Porque a segunda mão dá base para ele",
+        "Porque a segunda mão serve para segurar seu braço"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "A primeira mão sozinha prepara, mas não fecha o estrangulamento.",
+        "Certo: o estrangulamento precisa das duas mãos cruzadas.",
+        "A base dele vem das pernas, não da segunda mão.",
+        "A segunda mão vai na gola oposta, não no seu braço."
+      ],
+      "tecnica_relacionada": "M05"
+    },
+    {
+      "id": "S22-Q4",
+      "tipo": "erro",
+      "enunciado": "Você se preocupa só com a primeira mão e a segunda entra. O que acontece?",
+      "alternativas": [
+        "Ele perde a base da montada",
+        "Nada muda, porque a primeira mão é a perigosa",
+        "Ele cruza as duas mãos e fecha o estrangulamento",
+        "Ele solta a gola e vai para o 100 kg"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Colocar as mãos na gola não tira a base dele.",
+        "O perigo vem da segunda mão, que fecha o estrangulamento.",
+        "Certo: esse é o erro comum da técnica.",
+        "Com as duas mãos na gola, ele não tem motivo para sair da montada."
+      ]
+    },
+    {
+      "id": "S22-Q5",
+      "tipo": "principio",
+      "enunciado": "Por que fazer a ponte junto com o empurrão no cotovelo dele?",
+      "alternativas": [
+        "Para esticar o braço dele e fazer uma chave",
+        "Para ganhar força e empurrar o peito dele com os braços esticados",
+        "Para pegar as costas dele",
+        "Para ele perder a base e o ângulo ao mesmo tempo"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "O objetivo é sair da montada, não finalizar daqui.",
+        "Braço esticado no peito abre o armlock da montada; a ponte tira base e ângulo.",
+        "Por baixo da montada, o caminho é sair, não pegar as costas.",
+        "Certo: timing é o princípio secundário; juntos, os dois movimentos tiram ele do lugar."
+      ]
+    },
+    {
+      "id": "S22-Q6",
+      "tipo": "continuacao",
+      "enunciado": "Você bloqueou a gola. Ele desiste e isola seu braço para o armlock. O que fazer?",
+      "alternativas": [
+        "Juntar as mãos e girar na direção do polegar",
+        "Esticar o braço e puxar para trás",
+        "Seguir com as duas mãos no pescoço",
+        "Fazer uma ponte reta com força"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: é a defesa do armlock da montada (S16).",
+        "Braço esticado é o que o armlock precisa.",
+        "As mãos no pescoço deixam o braço sozinho na chave.",
+        "Ponte sem proteger o braço ajuda ele a esticar."
+      ],
+      "tecnica_relacionada": "S16"
+    },
+    {
+      "id": "S22-Q7",
+      "tipo": "comparacao",
+      "enunciado": "Na barrigada (S01), a ponte vira ele. Na defesa da gola cruzada, qual é a função da ponte?",
+      "alternativas": [
+        "Inverter direto, sem bloquear nada",
+        "Desequilibrar ele junto com o empurrão no cotovelo",
+        "Ficar de pé e fugir",
+        "Atrapalhar a respiração dele"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Sem bloquear a gola, a ponte não salva o pescoço.",
+        "Certo: aqui a ponte desequilibra e ajuda a tirar a pegada.",
+        "A ponte não serve para ficar de pé na montada.",
+        "A ponte mexe na base dele, não na respiração."
+      ],
+      "tecnica_relacionada": "S01"
+    },
+    {
+      "id": "S22-Q8",
+      "tipo": "situacao",
+      "enunciado": "No treino, as duas mãos dele entraram fundas e a gola está apertando. O que fazer?",
+      "alternativas": [
+        "Aguentar até o fim para não perder",
+        "Fazer uma ponte reta com toda a força",
+        "Bater e recomeçar",
+        "Virar de costas para aliviar"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Aguentar estrangulamento pode fazer você apagar.",
+        "Com a gola fechada, a ponte não alivia a pressão.",
+        "Certo: bater cedo é segurança; no treino você recomeça.",
+        "Virar de costas não solta a gola e entrega as costas."
+      ],
+      "revisao_professor": true
+    }
+  ],
+  "ancora_memoria": "A primeira mão prepara; a segunda é que fecha. Bloqueie a segunda.",
+  "dica_drill": "1 minuto em dupla: o parceiro montado põe a primeira mão na gola e tenta a segunda. Bloqueie a segunda, empurre o cotovelo para cima e faça a ponte junto. Troque a cada 30 s.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem momento do vídeo: timestamps não conferidos (mSClF0N-cco, marcado revisao). Técnica só de gi. Q8 de segurança: revisao_professor. Ficha publicada com seguranca null, apesar de ser defesa de estrangulamento."
+}

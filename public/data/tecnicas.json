@@ -1,5 +1,5 @@
 {
- "versao": "3ec5022f3f",
+ "versao": "26e39a0ca1",
  "blocos": [
   {
    "id": 1,
@@ -4558,7 +4558,7 @@
      "enunciado": "Você faz uma ponte forte, mas sem prender o braço dele. O que acontece?",
      "alternativas": [
       "Ele vira do mesmo jeito, só que mais devagar",
-      "Ele cai para trás e você fica de pé",
+      "Ele cai para o lado do braço livre",
       "Ele perde a montada e cai na sua guarda",
       "Ele apoia a mão no chão e mantém a montada"
      ],
@@ -4566,7 +4566,7 @@
      "explicacao": "Certo: esse é o erro mais comum da barrigada.",
      "explicacoes": [
       "Com a mão livre ele recupera a base; a força sozinha não vira.",
-      "A ponte joga ele para frente e para o lado, não para trás.",
+      "Do lado do braço livre ele tem a mão para apoiar; não cai.",
       "Sem prender o braço ele não perde a montada.",
       "Certo: esse é o erro mais comum da barrigada."
      ]
@@ -4633,18 +4633,18 @@
      "tipo": "situacao",
      "enunciado": "A barrigada deu certo e você caiu dentro da guarda dele. O que fazer primeiro?",
      "alternativas": [
-      "Deitar no peito dele para descansar",
+      "Apoiar as mãos no chão, afastadas do corpo",
       "Firmar a postura: coluna reta e cabeça alta",
-      "Soltar tudo e ficar de pé de costas para ele",
-      "Sair correndo para o lado sem controlar nada"
+      "Passar a guarda na hora, ainda desequilibrado",
+      "Abraçar o tronco dele com a cabeça baixa"
      ],
      "correta": 1,
      "explicacao": "Certo: terminar com postura na guarda é ponto de atenção da técnica.",
      "explicacoes": [
-      "Deitado na guarda, você fica exposto a ataques e raspagens.",
+      "Mãos espalhadas no chão viram alvo de kimura e armlock da guarda.",
       "Certo: terminar com postura na guarda é ponto de atenção da técnica.",
-      "Dar as costas joga fora a posição que você acabou de ganhar.",
-      "Sem controle, ele recupera a posição ou ataca."
+      "Sem postura, a pressa dá a ele a chance de raspar.",
+      "Cabeça baixa e coluna curvada te expõem a triângulo e raspagem."
      ]
     }
    ]
@@ -4805,7 +4805,7 @@
      "tipo": "erro",
      "enunciado": "O que costuma acontecer se você empurrar o peito dele com os braços esticados?",
      "alternativas": [
-      "Ele sai da montada sozinho",
+      "Ele se cansa e alivia a pressão",
       "Você cria espaço e repõe a guarda mais rápido",
       "Ele sobe a montada ou pega seu braço esticado",
       "Ele perde a base e você inverte"
@@ -4813,7 +4813,7 @@
      "correta": 2,
      "explicacao": "Certo: braço esticado vira alvo do armlock da montada (S16 é a defesa).",
      "explicacoes": [
-      "Empurrar não tira o peso dele de cima do seu quadril.",
+      "Quem cansa com o braço esticado é você; o peso dele segue no seu quadril.",
       "Sem fuga de quadril, o espaço aberto pelos braços não serve para a perna.",
       "Certo: braço esticado vira alvo do armlock da montada (S16 é a defesa).",
       "Empurrar não tira os apoios dele; para inverter é a barrigada."
@@ -4846,7 +4846,7 @@
       "No joelho dele, bloqueando enquanto o quadril foge",
       "No chão, longe do corpo",
       "No peito dele, empurrando",
-      "No pescoço dele"
+      "No seu próprio peito, longe da perna dele"
      ],
      "correta": 0,
      "explicacao": "Certo: o cotovelo no joelho segura a perna dele enquanto seu quadril sai.",
@@ -4854,7 +4854,7 @@
       "Certo: o cotovelo no joelho segura a perna dele enquanto seu quadril sai.",
       "Longe do corpo, o cotovelo não bloqueia nada e o braço fica exposto.",
       "No peito, vira empurrão de braço, que não move ele.",
-      "No pescoço, você abre o braço e não bloqueia a perna."
+      "Recolhido no peito, o cotovelo não bloqueia a perna que você precisa tirar."
      ]
     },
     {
@@ -5197,7 +5197,7 @@
      "alternativas": [
       "Volta para a montada",
       "Solta e se afasta",
-      "Ataca a kimura no seu braço de baixo",
+      "Passa para o joelho na barriga",
       "Pega suas costas e coloca os ganchos"
      ],
      "correta": 3,
@@ -5205,7 +5205,7 @@
      "explicacoes": [
       "Com suas costas viradas, a opção mais fácil dele é pegar as costas, não montar.",
       "Ele não tem motivo para soltar com as costas oferecidas.",
-      "Possível em outras situações, mas o risco principal aqui são as costas.",
+      "Com suas costas viradas, ele não precisa do joelho na barriga; vai direto nas costas.",
       "Certo: é o erro comum e leva direto à pegada de costas (C01)."
      ]
     },
@@ -5273,7 +5273,7 @@
      "alternativas": [
       "Porque o giro deixa suas costas expostas por um instante",
       "Porque a mão no pescoço ajuda a girar mais rápido",
-      "Porque o juiz exige",
+      "Porque a mão no pescoço te dá base para terminar nos 4 apoios",
       "Porque assim ele solta o 100 kg"
      ],
      "correta": 0,
@@ -5281,7 +5281,7 @@
      "explicacoes": [
       "Certo: nesse instante ele pode buscar o pescoço; proteção é o princípio principal.",
       "A proteção não acelera o giro; ela evita o estrangulamento.",
-      "Não é regra de competição; é segurança técnica.",
+      "A base vem de joelhos e cotovelos; a mão no pescoço evita o estrangulamento.",
       "Quem tira você do 100 kg é o quadril, não a mão no pescoço."
      ]
     }
@@ -5811,16 +5811,16 @@
      "alternativas": [
       "Porque os ganchos não saem com as mãos",
       "Porque com as mãos nos pés, o pescoço fica livre para o estrangulamento",
-      "Porque tirar os ganchos é contra a regra",
-      "Porque ele ganha pontos quando você mexe nos ganchos"
+      "Porque, mexendo nos ganchos, você abre espaço para ele montar",
+      "Porque mexer nos pés tira a sua base para a ponte"
      ],
      "correta": 1,
      "explicacao": "Certo: ele troca os ganchos pelo estrangulamento, que termina a luta.",
      "explicacoes": [
       "Às vezes saem; o problema é o que você deixa aberto enquanto tenta.",
       "Certo: ele troca os ganchos pelo estrangulamento, que termina a luta.",
-      "Não é questão de regra, é de prioridade: o pescoço finaliza, o gancho não.",
-      "O risco não é ponto, é ser finalizado."
+      "O risco não é a montada; é o pescoço livre para o estrangulamento.",
+      "O risco não é a ponte; é o pescoço livre para o estrangulamento."
      ]
     },
     {
@@ -5847,16 +5847,16 @@
      "tipo": "principio",
      "enunciado": "Por que colocar os ombros no chão antes de virar?",
      "alternativas": [
-      "Para descansar antes do giro",
-      "Para ele não ver para onde você vai",
+      "Para fazer a ponte e virar por cima dele",
+      "Para deixar as mãos livres e tirar os ganchos",
       "Com as costas no chão, ele perde o controle das suas costas daquele lado",
       "Para ficar de barriga para baixo"
      ],
      "correta": 2,
      "explicacao": "Certo: sem suas costas para controlar, ele perde o gancho e você pode virar.",
      "explicacoes": [
-      "Não é descanso; é o passo que neutraliza o controle dele.",
-      "Ele sente seu movimento; não é questão de visão.",
+      "Não há ponte aqui; ombros no chão tiram suas costas do controle dele.",
+      "Mexer nos ganchos é o erro comum; as mãos seguem no pescoço.",
       "Certo: sem suas costas para controlar, ele perde o gancho e você pode virar.",
       "Ombros no chão é ficar de costas no chão, não de barriga."
      ]
@@ -6094,16 +6094,16 @@
      "tipo": "principio",
      "enunciado": "Por que manter a cabeça alta nos 4 apoios?",
      "alternativas": [
-      "Para enxergar o placar",
-      "Para respirar melhor durante a luta",
+      "Para ficar mais alto e ele não alcançar suas costas",
+      "Para empurrar ele para trás com a nuca",
       "Para manter a postura e dificultar que ele te achate ou ataque o pescoço",
       "Para que ele não alcance sua faixa"
      ],
      "correta": 2,
      "explicacao": "Certo: cabeça baixa deixa o pescoço exposto e você cai de cara.",
      "explicacoes": [
-      "O placar não muda a técnica.",
-      "Até ajuda, mas o motivo técnico é a postura e o pescoço.",
+      "A altura da cabeça não tira suas costas do alcance; os cotovelos colados é que fecham o gancho.",
+      "A nuca não empurra ninguém; a cabeça alta mantém a postura e protege o pescoço.",
       "Certo: cabeça baixa deixa o pescoço exposto e você cai de cara.",
       "A faixa continua alcançável; não é isso que a cabeça protege."
      ]
@@ -6115,16 +6115,16 @@
      "alternativas": [
       "Nenhum: com cotovelos fechados você está seguro para sempre",
       "Ele tem tempo para ajustar o controle e encaixar os ganchos",
-      "O juiz encerra a luta",
-      "Você cansa menos que ele"
+      "Ele desiste das costas e volta para a sua frente",
+      "Ele muda para uma chave no seu pé"
      ],
      "correta": 1,
      "explicacao": "Certo: \"não ficar parado\" é ponto de atenção da técnica.",
      "explicacoes": [
       "Proteger compra tempo, mas não resolve a posição.",
       "Certo: \"não ficar parado\" é ponto de atenção da técnica.",
-      "A técnica não depende de regra de juiz; o risco é técnico.",
-      "Parado sob o peso dele, quem cansa é você."
+      "Com você parado, ele não tem motivo para desistir das costas.",
+      "Atrás de você, o caminho natural dele são as costas, não o pé."
      ]
     },
     {

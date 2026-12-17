@@ -1,0 +1,180 @@
+{
+  "id_tecnica": "S17",
+  "nome": "Defesa do triângulo",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Impedir que ele encaixe o triângulo quando você está na guarda fechada dele.",
+    "prerequisito": "Postura reta e os dois cotovelos para dentro.",
+    "passos": [
+      "Firmar a postura: coluna reta e cabeça alta",
+      "Fechar os dois cotovelos para dentro",
+      "Ombro para frente, empurrando o joelho dele",
+      "Passar a guarda"
+    ],
+    "pontos_atencao": [
+      "Nunca um braço dentro e outro fora",
+      "Postura antes de tudo",
+      "Ombro para frente"
+    ],
+    "erro_comum": "Puxar a cabeça para fora com o braço dentro: o laço só aperta.",
+    "principio_principal": "postura",
+    "principios_secundarios": ["protecao"],
+    "continuacao": { "id": "S18", "nome": "Saída do triângulo empilhando", "quando": "Se ele ajusta o ângulo e o triângulo fecha, ficar de pé e empilhar." },
+    "seguranca": null
+  },
+  "perguntas": [
+    {
+      "id": "S17-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Você está na guarda fechada dele e ele começa a subir as pernas no seu tronco. Qual é sua meta?",
+      "alternativas": [
+        "Puxar a cabeça para trás rapidamente",
+        "Abrir os braços para ter mais base",
+        "Deitar no peito dele para travar o quadril",
+        "Não deixar o triângulo encaixar e seguir para passar"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Puxar a cabeça com o braço dentro é o erro comum e aperta o laço.",
+        "Braços abertos deixam um braço entrar e outro sair, o encaixe do triângulo.",
+        "Sem postura, ele controla sua cabeça e sobe as pernas com facilidade.",
+        "Certo: impedir o encaixe e depois passar a guarda."
+      ]
+    },
+    {
+      "id": "S17-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Na guarda dele, o que deixa o triângulo difícil de encaixar?",
+      "alternativas": [
+        "Postura reta e os dois cotovelos para dentro",
+        "Um braço dentro e o outro fora das pernas dele",
+        "Mãos apoiadas no chão, longe do corpo",
+        "Cabeça baixa, colada no peito dele"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: com postura e cotovelos fechados, a perna dele não acha o pescoço.",
+        "Esse é justamente o encaixe que o triângulo (G05) precisa.",
+        "Mãos longe do corpo abrem espaço para a perna dele entrar.",
+        "Cabeça baixa entrega a postura e aproxima o pescoço das pernas dele."
+      ]
+    },
+    {
+      "id": "S17-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que nunca deixar um braço dentro e outro fora das pernas dele?",
+      "alternativas": [
+        "Porque com um braço fora você perde a base e cai para frente",
+        "Porque ele consegue pegar sua manga",
+        "Porque é o encaixe exato que o triângulo precisa",
+        "Porque isso impede você de ficar de pé"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "A base não é o problema; o risco é o laço fechar no pescoço.",
+        "Pegar a manga é detalhe; o perigo é a perna passar pelo pescoço.",
+        "Certo: um braço dentro e o pescoço no meio fecham o triângulo.",
+        "Ficar de pé continua possível; o problema é o encaixe do triângulo."
+      ],
+      "tecnica_relacionada": "G05"
+    },
+    {
+      "id": "S17-Q4",
+      "tipo": "erro",
+      "enunciado": "Ele fechou as pernas com seu braço dentro. Você puxa a cabeça para trás com força. O que acontece?",
+      "alternativas": [
+        "O laço aperta e o triângulo fica mais justo",
+        "A cabeça sai e você passa a guarda",
+        "Ele perde a pegada e abre as pernas",
+        "Você ganha postura e fica seguro"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: esse é o erro comum; puxar para trás ajuda o laço a fechar.",
+        "Com o braço dentro, a cabeça não passa pelo laço.",
+        "Puxar para trás não abre as pernas dele.",
+        "A postura vem antes do laço fechar; depois disso, puxar não salva."
+      ]
+    },
+    {
+      "id": "S17-Q5",
+      "tipo": "principio",
+      "enunciado": "Para que serve levar o ombro para frente, contra o joelho dele?",
+      "alternativas": [
+        "Para colar o peito nele e tirar o espaço das pernas",
+        "Para a perna dele não passar por cima do seu ombro",
+        "Para alcançar a faixa dele",
+        "Para criar espaço e tirar a cabeça para trás"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Colar o peito é perder a postura; o ombro só trava o joelho dele.",
+        "Certo: o ombro trava o joelho e a perna não fecha no pescoço.",
+        "A faixa não é o objetivo aqui; o alvo é bloquear a perna.",
+        "Tirar a cabeça para trás é o movimento do erro comum."
+      ]
+    },
+    {
+      "id": "S17-Q6",
+      "tipo": "continuacao",
+      "enunciado": "Mesmo com a defesa, ele ajusta o ângulo e o triângulo fecha. O que fazer?",
+      "alternativas": [
+        "Puxar a cabeça para trás com força",
+        "Deitar e esperar ele soltar",
+        "Ficar de pé, empilhar ele nos ombros e tirar o braço",
+        "Abrir os braços para fazer base"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Esse é o erro que aperta o laço.",
+        "Parado, ele ajusta o ângulo e finaliza.",
+        "Certo: é a saída do triângulo empilhando (S18).",
+        "Abrir os braços não solta as pernas e expõe o braço."
+      ],
+      "tecnica_relacionada": "S18"
+    },
+    {
+      "id": "S17-Q7",
+      "tipo": "comparacao",
+      "enunciado": "Você defendeu o armlock da guarda (S15) e ele muda para o triângulo. Qual é a prioridade agora?",
+      "alternativas": [
+        "Seguir com as mãos juntas, polegar para baixo",
+        "Empilhar ele com o peso, como no armlock",
+        "Puxar o braço reto para trás",
+        "Postura reta e os dois cotovelos para dentro"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Mãos juntas salvam o braço, mas não fecham o caminho para o pescoço.",
+        "Empilhar antes de o triângulo fechar não resolve; primeiro a postura.",
+        "Puxar reto é o erro comum do armlock e deixa o braço dentro.",
+        "Certo: no triângulo, postura e cotovelos fechados vêm antes de tudo."
+      ],
+      "tecnica_relacionada": "S15"
+    },
+    {
+      "id": "S17-Q8",
+      "tipo": "situacao",
+      "enunciado": "Você está com postura e cotovelos fechados, e ele não consegue encaixar. Qual é o próximo passo?",
+      "alternativas": [
+        "Ficar parado só defendendo",
+        "Ombro no joelho dele e passar a guarda",
+        "Soltar a postura e deitar no peito dele",
+        "Enfiar um braço entre as pernas dele"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Parado, ele tenta de novo e muda de ataque.",
+        "Certo: o último passo da técnica é passar a guarda.",
+        "Sem postura, você volta para o começo do problema.",
+        "Um braço dentro e outro fora é o encaixe do triângulo."
+      ]
+    }
+  ],
+  "ancora_memoria": "Postura alta, dois cotovelos dentro: nunca um dentro e um fora.",
+  "dica_drill": "1 minuto em dupla: na guarda fechada do parceiro, ele tenta subir a perna para o triângulo. Mantenha postura, cotovelos dentro e ombro no joelho dele. Troque a cada 30 s.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem momento do vídeo: timestamps não conferidos (8_PosuUCnqs, PlO7LBRDgEI). Q7 compara com S15 (vem_antes; a continuação publicada de S15 é S17). A baratoplata (FA11, ligacao ataque) é do bloco 16 e ficou fora para não cobrar técnica de nível 5."
+}

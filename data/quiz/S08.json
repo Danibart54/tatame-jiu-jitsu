@@ -1,7 +1,10 @@
 {
   "id_tecnica": "S08",
   "aprovado_em": "2026-12-16",
-  "origem": "inbox/quiz/S08.json",
+  "origem": [
+    "inbox/quiz/S08.json",
+    "inbox/quiz/S08.json (alternativas fracas trocadas)"
+  ],
   "perguntas": [
     {
       "id": "S08-Q1",
@@ -28,15 +31,15 @@
       "alternativas": [
         "Porque os ganchos não saem com as mãos",
         "Porque com as mãos nos pés, o pescoço fica livre para o estrangulamento",
-        "Porque tirar os ganchos é contra a regra",
-        "Porque ele ganha pontos quando você mexe nos ganchos"
+        "Porque, mexendo nos ganchos, você abre espaço para ele montar",
+        "Porque mexer nos pés tira a sua base para a ponte"
       ],
       "correta": 1,
       "explicacoes": [
         "Às vezes saem; o problema é o que você deixa aberto enquanto tenta.",
         "Certo: ele troca os ganchos pelo estrangulamento, que termina a luta.",
-        "Não é questão de regra, é de prioridade: o pescoço finaliza, o gancho não.",
-        "O risco não é ponto, é ser finalizado."
+        "O risco não é a montada; é o pescoço livre para o estrangulamento.",
+        "O risco não é a ponte; é o pescoço livre para o estrangulamento."
       ]
     },
     {
@@ -63,15 +66,15 @@
       "tipo": "principio",
       "enunciado": "Por que colocar os ombros no chão antes de virar?",
       "alternativas": [
-        "Para descansar antes do giro",
-        "Para ele não ver para onde você vai",
+        "Para fazer a ponte e virar por cima dele",
+        "Para deixar as mãos livres e tirar os ganchos",
         "Com as costas no chão, ele perde o controle das suas costas daquele lado",
         "Para ficar de barriga para baixo"
       ],
       "correta": 2,
       "explicacoes": [
-        "Não é descanso; é o passo que neutraliza o controle dele.",
-        "Ele sente seu movimento; não é questão de visão.",
+        "Não há ponte aqui; ombros no chão tiram suas costas do controle dele.",
+        "Mexer nos ganchos é o erro comum; as mãos seguem no pescoço.",
         "Certo: sem suas costas para controlar, ele perde o gancho e você pode virar.",
         "Ombros no chão é ficar de costas no chão, não de barriga."
       ]
@@ -154,5 +157,6 @@
     }
   ],
   "ancora_memoria": "Primeiro o pescoço, depois o quadril.",
-  "dica_drill": "1 minuto em dupla: o parceiro pega as costas com ganchos, sem apertar. Mãos no pescoço, escorregue para o lado do braço de baixo, ombros no chão, vire para dentro e reponha a guarda. A cada repetição ele troca o braço de lado."
+  "dica_drill": "1 minuto em dupla: o parceiro pega as costas com ganchos, sem apertar. Mãos no pescoço, escorregue para o lado do braço de baixo, ombros no chão, vire para dentro e reponha a guarda. A cada repetição ele troca o braço de lado.",
+  "revisado_em": "2026-12-17"
 }

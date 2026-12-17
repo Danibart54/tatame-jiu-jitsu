@@ -1,0 +1,180 @@
+{
+  "id_tecnica": "S18",
+  "nome": "Saída do triângulo empilhando",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Escapar do triângulo já fechado empilhando ele e terminar no 100 kg.",
+    "prerequisito": "Postura e ombro no joelho dele.",
+    "passos": [
+      "Ficar de pé com a postura",
+      "Levar o peso para frente e empilhar ele sobre os ombros",
+      "Tirar o braço preso por baixo",
+      "Passar para o 100 kg"
+    ],
+    "pontos_atencao": [
+      "Peso para frente",
+      "Braço preso sai por baixo",
+      "Cabeça alta"
+    ],
+    "erro_comum": "Puxar a cabeça para trás com força: o laço aperta.",
+    "principio_principal": "postura",
+    "principios_secundarios": ["alavanca"],
+    "continuacao": { "id": "S15", "nome": "Defesa do armlock da guarda", "quando": "Se ele gira o quadril para o armlock no braço preso." },
+    "seguranca": null
+  },
+  "perguntas": [
+    {
+      "id": "S18-Q1",
+      "tipo": "objetivo",
+      "enunciado": "O triângulo dele já fechou no seu pescoço e braço. Onde essa saída deve te deixar?",
+      "alternativas": [
+        "Por cima, no 100 kg dele",
+        "Por baixo, na guarda dele",
+        "De pé, longe dele, sem passar a guarda",
+        "Nas costas dele"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: você empilha, tira o braço e termina no 100 kg.",
+        "Você começa por cima, na guarda dele; a saída não te põe por baixo.",
+        "Ficar só de pé, sem passar, deixa ele refazer a guarda.",
+        "Empilhando, você fica de frente para ele, não nas costas."
+      ]
+    },
+    {
+      "id": "S18-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Antes de levantar para empilhar, o que precisa estar firme?",
+      "alternativas": [
+        "As mãos puxando a cabeça para fora",
+        "O braço preso esticado para longe",
+        "Os joelhos no chão e o peso para trás",
+        "A postura e o ombro no joelho dele"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Puxar a cabeça é o erro comum e aperta o laço.",
+        "Braço esticado dá a ele o armlock.",
+        "Peso para trás afrouxa o empilhamento e ajuda ele a ajustar o ângulo.",
+        "Certo: postura e ombro no joelho seguram o laço enquanto você levanta."
+      ]
+    },
+    {
+      "id": "S18-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que levar o peso para frente ao empilhar?",
+      "alternativas": [
+        "Para puxar a cabeça com mais força",
+        "Para dobrar ele sobre os ombros e tirar o ângulo do triângulo",
+        "Para cair para trás com segurança",
+        "Para ficar alto e puxar o braço preso por cima da perna dele"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "O peso vai para frente; puxar a cabeça é o erro comum.",
+        "Certo: dobrado, ele perde o ângulo e o laço afrouxa.",
+        "Cair para trás deixa o triângulo apertar.",
+        "O peso para frente dobra ele; o braço preso sai por baixo, não por cima."
+      ]
+    },
+    {
+      "id": "S18-Q4",
+      "tipo": "erro",
+      "enunciado": "Você tenta sair puxando a cabeça para trás com força. O que acontece?",
+      "alternativas": [
+        "A cabeça sai e você passa a guarda",
+        "Ele solta para não se machucar",
+        "O laço aperta e ele ajusta o ângulo",
+        "Você ganha postura e fica seguro"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Com o braço dentro, a cabeça não passa pelo laço.",
+        "Puxar para trás não machuca ele; ajuda a finalizar.",
+        "Certo: esse é o erro comum da técnica.",
+        "Postura puxando para trás, com o laço fechado, só aperta mais."
+      ]
+    },
+    {
+      "id": "S18-Q5",
+      "tipo": "principio",
+      "enunciado": "Você empilhou e o laço afrouxou. Por onde o braço preso deve sair?",
+      "alternativas": [
+        "Por cima da perna dele, puxando reto",
+        "Não precisa sair; basta tirar a cabeça",
+        "Fica onde está até ele soltar sozinho",
+        "Por baixo da perna dele"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Puxar reto por cima estica o braço e abre o armlock.",
+        "Com o braço dentro, a cabeça segue presa no laço.",
+        "Parado, ele recupera o ângulo e fecha de novo.",
+        "Certo: o braço preso sai por baixo, ponto de atenção da técnica."
+      ]
+    },
+    {
+      "id": "S18-Q6",
+      "tipo": "continuacao",
+      "enunciado": "Você empilhou, mas ele gira o quadril para atacar o armlock no braço preso. O que fazer?",
+      "alternativas": [
+        "Juntar as mãos, empilhar e virar o polegar para baixo",
+        "Puxar o braço reto para trás",
+        "Soltar a postura e deitar nele",
+        "Esticar o braço para afastar ele"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: é a defesa do armlock da guarda (S15).",
+        "Puxar reto é o erro comum da defesa do armlock.",
+        "Sem postura, ele finaliza o braço ou volta ao triângulo.",
+        "Braço esticado é o que o armlock precisa."
+      ],
+      "tecnica_relacionada": "S15"
+    },
+    {
+      "id": "S18-Q7",
+      "tipo": "comparacao",
+      "enunciado": "Qual é a diferença entre a defesa do triângulo (S17) e esta saída?",
+      "alternativas": [
+        "Nenhuma: nas duas você puxa a cabeça",
+        "Na S17 você impede o encaixe; aqui o triângulo já fechou",
+        "Na S17 você está por baixo; aqui você está por cima",
+        "A S17 termina no 100 kg; esta termina na guarda dele"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Puxar a cabeça é erro nas duas.",
+        "Certo: a S17 vem antes e evita; a S18 resolve depois que fechou.",
+        "Nas duas você está por cima, na guarda fechada dele.",
+        "É o contrário: esta saída é que termina no 100 kg."
+      ],
+      "tecnica_relacionada": "S17"
+    },
+    {
+      "id": "S18-Q8",
+      "tipo": "situacao",
+      "enunciado": "No treino, você empilhou e o pescoço do parceiro ficou dobrado sob o seu peso. Como agir?",
+      "alternativas": [
+        "Jogar todo o peso de uma vez",
+        "Pular em cima para ele soltar rápido",
+        "Pressionar devagar e soltar se ele bater",
+        "Ficar parado com o peso até ele desistir"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Peso de uma vez sobre o pescoço dobrado pode lesionar o parceiro.",
+        "Pular em cima é perigoso para a coluna dele.",
+        "Certo: pressão controlada, e soltar no primeiro toque.",
+        "Manter o peso sem soltar coloca o pescoço dele em risco."
+      ],
+      "revisao_professor": true
+    }
+  ],
+  "ancora_memoria": "Fica de pé, peso pra frente, braço sai por baixo.",
+  "dica_drill": "1 minuto em dupla: o parceiro fecha o triângulo sem apertar. Fique de pé, empilhe devagar, tire o braço por baixo e passe para o 100 kg. Troque a cada repetição.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem momento do vídeo: timestamps não conferidos (PlO7LBRDgEI). Q8 é de segurança (pressão no pescoço do parceiro ao empilhar): revisao_professor. A ficha publicada tem seguranca null; sugerir aviso sobre empilhar devagar no treino."
+}

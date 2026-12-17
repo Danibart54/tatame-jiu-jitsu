@@ -1,0 +1,182 @@
+{
+  "id_tecnica": "F13",
+  "nome": "Sprawl (movimento individual)",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "origem": "public/data/tecnicas.json (ficha publicada); refaz o quiz de template, lote 1D",
+  "ficha": {
+    "objetivo": "Defender ataques às pernas tirando as pernas do alcance e pesando o quadril no chão.",
+    "prerequisito": "Estar em base e atento à mudança de nível.",
+    "passos": [
+      "Em base, perceber a entrada nas pernas",
+      "Jogar as pernas para trás",
+      "Quadril desce pesado no chão",
+      "Voltar à base"
+    ],
+    "pontos_atencao": [
+      "Pernas afastadas e esticadas para trás",
+      "Peso no quadril, não nos joelhos",
+      "Cabeça alta"
+    ],
+    "erro_comum": "Ajoelhar em vez de jogar as pernas para trás.",
+    "principio_principal": "base",
+    "principios_secundarios": ["timing"],
+    "continuacao": { "id": "Q11", "nome": "Sprawl contra a baiana", "quando": "Com parceiro: ele entra na baiana, você sprawla e pesa em cima dele." },
+    "seguranca": null
+  },
+  "perguntas": [
+    {
+      "id": "F13-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Ele abaixa e mergulha nas suas pernas. Para que serve o sprawl?",
+      "alternativas": [
+        "Tirar as pernas do alcance e pesar o quadril em cima dele",
+        "Puxar ele para a sua guarda",
+        "Pular por cima dele",
+        "Cair para trás com segurança"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: sem as pernas na mão dele, a queda não acontece.",
+        "Puxar para a guarda é outra escolha; o sprawl é para ficar de pé e por cima.",
+        "Pular deixa você sem base e sem controle.",
+        "Cair para trás é o quebra-queda (F11); aqui você não quer cair."
+      ]
+    },
+    {
+      "id": "F13-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "O que te dá tempo de fazer o sprawl?",
+      "alternativas": [
+        "Pés juntos e pernas esticadas",
+        "Olhar para o chão",
+        "Estar em base e perceber ele abaixando",
+        "Já estar de joelhos no chão"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Pés juntos e pernas esticadas tiram a sua base.",
+        "Olhando para o chão você vê a entrada tarde.",
+        "Certo: quem percebe a mudança de nível reage a tempo.",
+        "De joelhos você já está onde ele quer."
+      ]
+    },
+    {
+      "id": "F13-Q3",
+      "tipo": "principio",
+      "enunciado": "No sprawl, por que o peso vai no quadril e não nos joelhos?",
+      "alternativas": [
+        "Porque o joelho no chão dá mais base que o quadril",
+        "Quadril pesado em cima dele trava a entrada; de joelhos ele segue empurrando",
+        "Porque assim você rola para trás",
+        "Porque deixa suas pernas mais perto dele"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "De joelhos as pernas ficam no alcance; o joelho no chão vira alvo.",
+        "Certo: o peso do quadril esmaga a entrada dele.",
+        "O sprawl vai para a frente, em cima dele, não para trás.",
+        "A ideia é o contrário: pernas longe dele."
+      ]
+    },
+    {
+      "id": "F13-Q4",
+      "tipo": "erro",
+      "enunciado": "Você ajoelha em vez de jogar as pernas para trás. O que acontece?",
+      "alternativas": [
+        "Ele desiste da queda",
+        "Você fica por cima no 100 kg",
+        "Seu quadril fica mais pesado nele",
+        "Suas pernas continuam no alcance e ele completa a queda"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Com as pernas ali, ele não tem motivo para desistir.",
+        "Ajoelhado você não controla ele por cima.",
+        "Ajoelhar tira o peso do quadril e põe nos joelhos.",
+        "Certo: esse é o erro comum do sprawl."
+      ]
+    },
+    {
+      "id": "F13-Q5",
+      "tipo": "continuacao",
+      "enunciado": "Onde o sprawl vira técnica de luta no bloco de quedas?",
+      "alternativas": [
+        "Rolamento de frente (F02)",
+        "Moldura por baixo (F12)",
+        "Entrada de quadril (F15)",
+        "Sprawl contra a baiana (Q11)"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "O rolamento de frente é uma forma de cair, não de defender as pernas.",
+        "A moldura é feita por baixo do 100 kg, já no chão.",
+        "A entrada de quadril é para derrubar, não para defender.",
+        "Certo: é o mesmo movimento contra um parceiro de verdade."
+      ],
+      "tecnica_relacionada": "Q11"
+    },
+    {
+      "id": "F13-Q6",
+      "tipo": "comparacao",
+      "enunciado": "Qual é a diferença entre o sprawl individual e o sprawl contra a baiana (Q11)?",
+      "alternativas": [
+        "No Q11 você ajoelha para segurar",
+        "No Q11 há parceiro: você pesa nele e termina por cima, no 100 kg",
+        "No individual as pernas ficam juntas",
+        "No Q11 o quadril fica alto"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Ajoelhar é o erro nos dois.",
+        "Certo: o movimento é o mesmo; no Q11 ele vira posição por cima.",
+        "Nos dois as pernas ficam afastadas e para trás.",
+        "Nos dois o quadril desce pesado."
+      ],
+      "tecnica_relacionada": "Q11"
+    },
+    {
+      "id": "F13-Q7",
+      "tipo": "situacao",
+      "enunciado": "Sem kimono, ele pega uma perna sua. Com o whizzer (NE08), o que o sprawl acrescenta?",
+      "alternativas": [
+        "Puxar a guarda",
+        "Pular para trás com os dois pés",
+        "Quadril para baixo e para a frente, pesando nele",
+        "Agarrar a perna dele de volta"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Puxar a guarda abandona a defesa em pé.",
+        "Com a perna presa, pular não solta a perna.",
+        "Certo: o whizzer prende o braço e o quadril pesado tira a força dele.",
+        "Agarrar a perna dele deixa o seu quadril alto e leve."
+      ],
+      "tecnica_relacionada": "NE08"
+    },
+    {
+      "id": "F13-Q8",
+      "tipo": "prerequisito",
+      "enunciado": "Por que a base em pé (F07) vem antes do sprawl?",
+      "alternativas": [
+        "Quadril baixo e joelhos dobrados deixam você pronto para jogar as pernas",
+        "Porque na base os pés ficam juntos",
+        "Porque na base as pernas ficam esticadas",
+        "Porque com base boa o sprawl nunca é preciso"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: de uma base boa o sprawl sai rápido.",
+        "Na base os pés ficam afastados, na largura dos ombros.",
+        "Na base os joelhos ficam dobrados.",
+        "A base ajuda, mas contra uma boa entrada o sprawl ainda é preciso."
+      ],
+      "tecnica_relacionada": "F07"
+    }
+  ],
+  "ancora_memoria": "Ele abaixou? Pernas para trás, quadril no chão, cabeça alta.",
+  "dica_drill": "1 minuto sozinho: em base, ao sinal (palma ou parceiro abaixando), jogue as pernas para trás, quadril no chão, e volte à base. Cabeça alta em todas.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Q7 usa NE08 (bloco 17, sem kimono) porque está nas ligações e mostra o sprawl fora do kimono; troque se o professor preferir só técnicas do exame. A cabeça alta (ponto de atenção) não virou pergunta: a consequência exata de baixar a cabeça varia na explicação de cada professor. Nenhuma pergunta de segurança."
+}

@@ -1,0 +1,181 @@
+{
+  "id_tecnica": "F15",
+  "nome": "Entrada de quadril (uchi-komi)",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "origem": "public/data/tecnicas.json (ficha publicada); refaz o quiz de template, lote 1D",
+  "ficha": {
+    "objetivo": "Repetir a entrada de quadril até ela sair rápida e certa nas quedas.",
+    "prerequisito": "Desequilibrar o parceiro para a frente.",
+    "passos": [
+      "Puxar manga e gola para desequilibrar",
+      "Girar os pés para dentro",
+      "Quadril abaixo e além do quadril dele",
+      "Voltar e repetir"
+    ],
+    "pontos_atencao": [
+      "Joelhos dobrados na entrada",
+      "Quadril passa além do quadril dele",
+      "Desequilíbrio antes de girar"
+    ],
+    "erro_comum": "Entrar com as pernas esticadas e o quadril alto.",
+    "principio_principal": "kuzushi",
+    "principios_secundarios": ["base"],
+    "continuacao": { "id": "Q01", "nome": "O-goshi", "quando": "Quando a entrada sai limpa, ela vira a queda completa por cima do quadril." },
+    "seguranca": "O parceiro precisa dominar o rolamento e a queda (ukemi). Controle a projeção e não caia por cima dele."
+  },
+  "perguntas": [
+    {
+      "id": "F15-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Para que serve repetir a entrada de quadril sem derrubar o parceiro?",
+      "alternativas": [
+        "Ganhar força nos braços para puxar",
+        "Treinar a queda de costas",
+        "Automatizar a entrada, para a queda sair rápida e certa",
+        "Defender a baiana"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "A força vem do quadril e do desequilíbrio, não dos braços.",
+        "Queda de costas é o quebra-queda para trás (F11), de quem cai.",
+        "Certo: na luta não há tempo de pensar a entrada passo a passo.",
+        "Defender a baiana é o sprawl (Q11)."
+      ]
+    },
+    {
+      "id": "F15-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "O que vem antes de girar para dentro?",
+      "alternativas": [
+        "Desequilibrar ele para a frente com manga e gola",
+        "Girar sem pegada nenhuma",
+        "Esticar as pernas para ficar alto",
+        "Abaixar a cabeça e olhar o chão"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: com ele na ponta dos pés, a entrada encaixa.",
+        "Sem pegada você não desequilibra nem controla ele.",
+        "Pernas esticadas deixam seu quadril alto, que é o erro comum.",
+        "Olhando para baixo você se curva e perde a base."
+      ]
+    },
+    {
+      "id": "F15-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que desequilibrar antes de girar?",
+      "alternativas": [
+        "Para ele soltar as pegadas e você girar livre",
+        "Para você poder girar puxando só com os braços",
+        "Porque o giro só funciona com ele parado e firme",
+        "Com o peso dele para a frente, o quadril levanta ele sem esforço"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "O desequilíbrio não solta as pegadas; você precisa delas para levar ele junto no giro.",
+        "O desequilíbrio prepara o quadril, não o substitui; só com os braços a queda falha.",
+        "Firme e parado é como ele trava o quadril e não sai do chão.",
+        "Certo: primeiro tira a base (kuzushi), depois entra."
+      ]
+    },
+    {
+      "id": "F15-Q4",
+      "tipo": "erro",
+      "enunciado": "Você entra com as pernas esticadas e o quadril alto. O que acontece?",
+      "alternativas": [
+        "Ele sai voando mais fácil",
+        "Seu quadril fica acima do dele e não consegue levantá-lo",
+        "Você ganha mais base",
+        "Ele cai para trás"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Quadril alto não levanta ninguém; ele fica em cima de você.",
+        "Certo: esse é o erro comum; o quadril precisa ficar abaixo do dele.",
+        "Pernas esticadas tiram a sua base.",
+        "A entrada de quadril leva ele para a frente, não para trás."
+      ]
+    },
+    {
+      "id": "F15-Q5",
+      "tipo": "comparacao",
+      "enunciado": "No ippon-seoi-nage (Q05), o que muda em relação a esta entrada?",
+      "alternativas": [
+        "Não precisa desequilibrar antes",
+        "Você ceifa a perna dele por fora",
+        "O cotovelo entra na axila dele e o braço preso guia a projeção",
+        "Você entra com as pernas esticadas"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "O desequilíbrio para a frente vale nas duas.",
+        "Ceifar a perna por fora é o o-soto-gari (Q08).",
+        "Certo: o giro é parecido, mas o encaixe é pelo braço, nas costas.",
+        "Pernas esticadas são erro nas duas."
+      ],
+      "tecnica_relacionada": "Q05"
+    },
+    {
+      "id": "F15-Q6",
+      "tipo": "situacao",
+      "enunciado": "No uchi-komi, o parceiro trava o quadril e não sai do chão. O que faltou?",
+      "alternativas": [
+        "Desequilíbrio: ele estava com a base firme quando você girou",
+        "Força nos braços para puxar mais",
+        "Girar mais rápido com as pernas esticadas",
+        "Olhar nos olhos dele"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: sem kuzushi, ele trava o quadril e a entrada para.",
+        "Puxar mais forte sem desequilibrar só gasta energia.",
+        "Pernas esticadas deixam o seu quadril alto e pioram.",
+        "Para onde você olha não tira a base dele."
+      ]
+    },
+    {
+      "id": "F15-Q7",
+      "tipo": "continuacao",
+      "enunciado": "Qual queda do exame usa esta entrada de quadril quase igual?",
+      "alternativas": [
+        "Sprawl contra a baiana (Q11)",
+        "O-goshi (Q01)",
+        "O-soto-gari (Q08)",
+        "Fuga de quadril (F03)"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "O sprawl é defesa contra ataque às pernas.",
+        "Certo: o o-goshi projeta por cima do quadril depois desta entrada.",
+        "O o-soto-gari ceifa a perna por fora, sem girar o quadril para dentro.",
+        "A fuga de quadril é feita deitado, para criar espaço."
+      ],
+      "tecnica_relacionada": "Q01"
+    },
+    {
+      "id": "F15-Q8",
+      "tipo": "situacao",
+      "enunciado": "Você vai passar do uchi-komi para a queda completa. O que garante a segurança do parceiro?",
+      "alternativas": [
+        "Cair com todo o peso por cima dele",
+        "Soltar a manga no meio da projeção",
+        "Projetar rápido, sem olhar o parceiro",
+        "Ele saber o ukemi e você controlar a queda até o fim"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Cair por cima dele soma o seu peso ao impacto.",
+        "Sem a manga, ele perde o controle da queda e cai mal.",
+        "Sem controle, a projeção vira pancada.",
+        "Certo: é a regra de segurança da ficha."
+      ],
+      "revisao_professor": true
+    }
+  ],
+  "ancora_memoria": "Primeiro tira a base, depois o quadril entra baixo.",
+  "dica_drill": "1 minuto em dupla: puxe manga e gola, gire os pés, quadril abaixo e além do dele, e volte. Sem derrubar. 10 entradas rápidas e troque.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "A ficha liga a reação 'trava o quadril e não sai do chão' à continuação O-goshi; o Q6 trata a reação como sinal de falta de desequilíbrio, que é o ponto de atenção da própria ficha. Se o professor quiser outra leitura, revise o Q6. Q8 (segurança) depende de o professor ensinar a manter a manga; conferir."
+}

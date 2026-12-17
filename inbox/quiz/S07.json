@@ -1,0 +1,180 @@
+{
+  "id_tecnica": "S07",
+  "nome": "Saída do joelho na barriga",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Tirar o joelho da barriga e repor a guarda.",
+    "prerequisito": "Mãos no joelho que pressiona.",
+    "passos": [
+      "Empurrar o joelho para baixo e para o lado",
+      "Fuga de quadril para o lado oposto",
+      "Recolocar o joelho por dentro",
+      "Repor a guarda"
+    ],
+    "pontos_atencao": [
+      "Nunca virar de costas",
+      "Empurrar o joelho, não o peito",
+      "Fugir o quadril para longe"
+    ],
+    "erro_comum": "Virar de costas para fugir da pressão.",
+    "principio_principal": "quadril",
+    "principios_secundarios": ["espaco"],
+    "continuacao": { "id": "S02", "nome": "Saída de cotovelo", "quando": "Se ele muda para a montada, fazer a saída de cotovelo." },
+    "seguranca": null
+  },
+  "perguntas": [
+    {
+      "id": "S07-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Ele colocou o joelho na sua barriga. Onde esta saída deve te deixar?",
+      "alternativas": [
+        "Por baixo, com a guarda reposta",
+        "Por cima, montado nele",
+        "Nos 4 apoios, de costas para ele",
+        "Em pé, de costas para ele"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: tirar o joelho e repor a guarda.",
+        "Esta é uma saída; você não inverte para a montada.",
+        "Ficar de costas é o erro comum e entrega as costas.",
+        "Dar as costas para levantar deixa você exposto."
+      ]
+    },
+    {
+      "id": "S07-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "O joelho dele afunda na sua barriga. Onde vão suas mãos primeiro?",
+      "alternativas": [
+        "Na gola dele, puxando para baixo",
+        "No peito dele, com os braços esticados",
+        "No joelho que pressiona",
+        "No chão, para fazer ponte"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Puxar a gola traz mais peso para o joelho.",
+        "Braço esticado no peito pode virar armlock (L15).",
+        "Certo: com as mãos no joelho você controla a pressão.",
+        "Ponte sem tirar o joelho não alivia a pressão."
+      ]
+    },
+    {
+      "id": "S07-Q3",
+      "tipo": "principio",
+      "enunciado": "Você empurrou o joelho para baixo e para o lado. O que o seu quadril faz?",
+      "alternativas": [
+        "Fica parado no lugar",
+        "Foge para o lado oposto, abrindo espaço",
+        "Sobe numa ponte reta",
+        "Vai para perto do joelho dele"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Parado, ele recoloca o joelho.",
+        "Certo: o quadril se afasta e abre espaço para o seu joelho entrar.",
+        "Ponte reta empurra sua barriga contra o joelho dele.",
+        "Perto do joelho você volta para baixo da pressão."
+      ]
+    },
+    {
+      "id": "S07-Q4",
+      "tipo": "erro",
+      "enunciado": "A pressão incomoda e você vira de costas para fugir. O que ele ganha?",
+      "alternativas": [
+        "Nada: você saiu da pressão",
+        "Ele perde o equilíbrio e cai",
+        "Ele precisa recomeçar a passagem",
+        "Suas costas, com espaço para os ganchos"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Você saiu da pressão, mas entregou algo pior.",
+        "Virar de costas não desequilibra ele.",
+        "Ele não recomeça; você deu uma posição melhor para ele.",
+        "Certo: é o erro comum desta técnica."
+      ]
+    },
+    {
+      "id": "S07-Q5",
+      "tipo": "continuacao",
+      "enunciado": "Você empurra o joelho e ele passa para a montada. Qual saída você usa agora?",
+      "alternativas": [
+        "Girar para dentro até os 4 apoios",
+        "Cotovelos nos joelhos e cabeça alta",
+        "Cotovelos fechados e fuga de quadril: saída de cotovelo",
+        "Ficar parado esperando ele subir"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "A virada de quatro (S04) sai do 100 kg, não da montada.",
+        "Essa é a defesa de quatro apoios (S09); você está embaixo da montada.",
+        "Certo: é a saída de cotovelo (S02), continuação desta técnica.",
+        "Parado, ele estabiliza a montada e ataca."
+      ],
+      "tecnica_relacionada": "S02"
+    },
+    {
+      "id": "S07-Q6",
+      "tipo": "situacao",
+      "enunciado": "Para tirar o joelho, você empurra o peito dele com o braço esticado. Qual é o risco?",
+      "alternativas": [
+        "Ele pega o braço esticado para o armlock",
+        "Nenhum: o peito é o melhor lugar para empurrar",
+        "Ele perde a base e cai",
+        "Ele solta o joelho e volta para a sua guarda"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: braço esticado é a porta do armlock do joelho na barriga (L15).",
+        "Empurrar o peito não tira o joelho e expõe o braço.",
+        "O peito dele é forte; empurrar ali não tira a base.",
+        "Ele não tem motivo para soltar com seu braço oferecido."
+      ],
+      "tecnica_relacionada": "L15"
+    },
+    {
+      "id": "S07-Q7",
+      "tipo": "comparacao",
+      "enunciado": "Embaixo da montada você faz a saída de cotovelo. No joelho na barriga, o que você empurra?",
+      "alternativas": [
+        "O peito dele",
+        "A cabeça dele",
+        "A faixa dele, puxando para você",
+        "O joelho dele, para baixo e para o lado"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Empurrar o peito não tira o joelho e expõe o braço.",
+        "A cabeça não controla o joelho na sua barriga.",
+        "Puxar a faixa traz ele para mais perto.",
+        "Certo: empurrar o joelho, não o peito, é ponto de atenção."
+      ],
+      "tecnica_relacionada": "S02"
+    },
+    {
+      "id": "S07-Q8",
+      "tipo": "situacao",
+      "enunciado": "O joelho saiu da barriga e há espaço. O que você coloca entre vocês?",
+      "alternativas": [
+        "Os braços esticados",
+        "Seu joelho por dentro, e depois a guarda",
+        "Sua cabeça, encostada nele",
+        "Nada: você se levanta de costas"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Braço esticado não segura a distância e pode ser atacado.",
+        "Certo: joelho por dentro primeiro, depois as pernas na frente.",
+        "Cabeça colada não segura espaço.",
+        "De costas, ele pega suas costas."
+      ]
+    }
+  ],
+  "ancora_memoria": "Mão no joelho, quadril para longe, nunca de costas.",
+  "dica_drill": "1 minuto em dupla: o parceiro põe o joelho na barriga com pressão leve. Mãos no joelho, empurre para baixo e para o lado, fuja o quadril e reponha a guarda. Alternem os lados.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: ninguém conferiu os tempos dos vídeos IvFj_Iu7t_4 e 01ymqs8zSCA."
+}

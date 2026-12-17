@@ -1,7 +1,10 @@
 {
   "id_tecnica": "S02",
   "aprovado_em": "2026-12-16",
-  "origem": "inbox/quiz/S02.json",
+  "origem": [
+    "inbox/quiz/S02.json",
+    "inbox/quiz/S02.json (alternativas fracas trocadas)"
+  ],
   "perguntas": [
     {
       "id": "S02-Q1",
@@ -62,14 +65,14 @@
       "tipo": "erro",
       "enunciado": "O que costuma acontecer se você empurrar o peito dele com os braços esticados?",
       "alternativas": [
-        "Ele sai da montada sozinho",
+        "Ele se cansa e alivia a pressão",
         "Você cria espaço e repõe a guarda mais rápido",
         "Ele sobe a montada ou pega seu braço esticado",
         "Ele perde a base e você inverte"
       ],
       "correta": 2,
       "explicacoes": [
-        "Empurrar não tira o peso dele de cima do seu quadril.",
+        "Quem cansa com o braço esticado é você; o peso dele segue no seu quadril.",
         "Sem fuga de quadril, o espaço aberto pelos braços não serve para a perna.",
         "Certo: braço esticado vira alvo do armlock da montada (S16 é a defesa).",
         "Empurrar não tira os apoios dele; para inverter é a barrigada."
@@ -103,14 +106,14 @@
         "No joelho dele, bloqueando enquanto o quadril foge",
         "No chão, longe do corpo",
         "No peito dele, empurrando",
-        "No pescoço dele"
+        "No seu próprio peito, longe da perna dele"
       ],
       "correta": 0,
       "explicacoes": [
         "Certo: o cotovelo no joelho segura a perna dele enquanto seu quadril sai.",
         "Longe do corpo, o cotovelo não bloqueia nada e o braço fica exposto.",
         "No peito, vira empurrão de braço, que não move ele.",
-        "No pescoço, você abre o braço e não bloqueia a perna."
+        "Recolhido no peito, o cotovelo não bloqueia a perna que você precisa tirar."
       ]
     },
     {
@@ -152,5 +155,6 @@
     }
   ],
   "ancora_memoria": "Cotovelo fechado, quadril que foge, uma perna de cada vez.",
-  "dica_drill": "1 minuto em dupla: o parceiro fica montado parado. Cotovelo no joelho dele, fuga de quadril, recupere uma perna e depois a outra. Alterne o lado a cada repetição."
+  "dica_drill": "1 minuto em dupla: o parceiro fica montado parado. Cotovelo no joelho dele, fuga de quadril, recupere uma perna e depois a outra. Alterne o lado a cada repetição.",
+  "revisado_em": "2026-12-17"
 }

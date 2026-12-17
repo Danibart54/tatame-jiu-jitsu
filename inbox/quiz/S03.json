@@ -1,0 +1,180 @@
+{
+  "id_tecnica": "S03",
+  "nome": "Reposição de guarda do 100 kg",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Sair de baixo do 100 kg e voltar para a guarda.",
+    "prerequisito": "Antebraço como moldura no pescoço ou no quadril dele.",
+    "passos": [
+      "Moldura no pescoço e no quadril",
+      "Fuga de quadril para o lado oposto",
+      "Joelho entra por dentro",
+      "Recolocar as pernas na frente"
+    ],
+    "pontos_atencao": [
+      "Fuga de quadril em vez de força",
+      "Joelho entra entre vocês",
+      "Moldura antes de se mexer"
+    ],
+    "erro_comum": "Empurrar com força sem mover o quadril: ele mantém o peso e pressiona de novo.",
+    "principio_principal": "espaco",
+    "principios_secundarios": ["quadril"],
+    "continuacao": { "id": "S04", "nome": "Virada de quatro", "quando": "Se ele acompanha a fuga de quadril e pressiona de novo, girar para dentro até os 4 apoios." },
+    "seguranca": null
+  },
+  "perguntas": [
+    {
+      "id": "S03-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Você está embaixo do 100 kg, com a moldura montada. Onde esta saída deve te deixar?",
+      "alternativas": [
+        "Por cima, no 100 kg dele",
+        "Nos 4 apoios, de frente para ele",
+        "Por baixo, com as pernas na frente dele, na guarda",
+        "Montado em cima dele"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Inverter não é esta técnica; aqui você recupera a guarda.",
+        "Chegar aos 4 apoios é a virada de quatro (S04), outra saída.",
+        "Certo: o joelho entra e as pernas voltam para a frente dele.",
+        "Montar não é saída do 100 kg; você nem controla o quadril dele."
+      ]
+    },
+    {
+      "id": "S03-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Ele acabou de estabilizar o 100 kg. O que você monta antes de se mexer?",
+      "alternativas": [
+        "Moldura com o antebraço no pescoço ou no quadril dele",
+        "Abraço nas costas dele para puxar",
+        "Braços esticados empurrando o peito dele",
+        "Uma ponte reta, sem moldura"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: a moldura segura a distância para o quadril poder sair.",
+        "Abraçar cola ele em você e fecha o espaço.",
+        "Braço esticado cansa e fica exposto a armlock ou americana.",
+        "Ponte sem moldura cria um espaço que ele ocupa de novo."
+      ]
+    },
+    {
+      "id": "S03-Q3",
+      "tipo": "principio",
+      "enunciado": "A moldura está firme. Por que mover o quadril em vez de empurrar mais forte?",
+      "alternativas": [
+        "Porque a moldura sozinha já tira ele de cima",
+        "Porque moldura e quadril empurram juntos, com mais força",
+        "Porque assim você consegue fazer a ponte por cima dele",
+        "Porque a moldura segura e o quadril se afasta, criando o espaço"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "A moldura só segura a distância; quem cria o espaço é o quadril.",
+        "A moldura fica parada e o quadril se afasta; empurrar junto é o erro comum.",
+        "Inverter não é esta técnica; o quadril abre espaço para o joelho entrar.",
+        "Certo: moldura parada, quadril em movimento. É o princípio do espaço."
+      ]
+    },
+    {
+      "id": "S03-Q4",
+      "tipo": "erro",
+      "enunciado": "Você empurra com toda força, sem mover o quadril. O que costuma acontecer?",
+      "alternativas": [
+        "Ele sai de cima e você repõe a guarda",
+        "Você cansa, ele mantém o peso e volta a pressionar",
+        "Ele cai para trás e você monta",
+        "Ele desiste do 100 kg e fica de pé"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Contra alguém pesado, só força raramente tira ele de cima.",
+        "Certo: é o erro comum; o espaço só aparece quando o quadril sai.",
+        "Empurrar reto não inverte ninguém.",
+        "Ele não tem motivo para sair: você está se cansando sozinho."
+      ]
+    },
+    {
+      "id": "S03-Q5",
+      "tipo": "situacao",
+      "enunciado": "Você fugiu o quadril e abriu espaço. O que entra primeiro entre vocês?",
+      "alternativas": [
+        "Seu joelho, por dentro",
+        "Sua cabeça, empurrando ele",
+        "Seu cotovelo, apoiado no chão",
+        "Nada: você vira de costas para sair"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: o joelho entre vocês segura o espaço e traz as pernas para a frente.",
+        "A cabeça não segura distância e fica exposta.",
+        "O cotovelo no chão não fica entre vocês e não segura a distância.",
+        "Virar de costas entrega as costas para ele."
+      ]
+    },
+    {
+      "id": "S03-Q6",
+      "tipo": "continuacao",
+      "enunciado": "Você fugiu o quadril, mas ele acompanha e pressiona de novo. O joelho não entra. E agora?",
+      "alternativas": [
+        "Empurrar mais forte até ele sair",
+        "Fazer a barrigada prendendo braço e perna",
+        "Girar para dentro dele e chegar aos 4 apoios",
+        "Virar de costas para fugir da pressão"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Força sem quadril é o erro comum desta saída.",
+        "A barrigada (S01) é saída da montada, não do 100 kg.",
+        "Certo: é a virada de quatro (S04), a continuação desta técnica.",
+        "De costas para ele, você entrega as costas."
+      ],
+      "tecnica_relacionada": "S04"
+    },
+    {
+      "id": "S03-Q7",
+      "tipo": "comparacao",
+      "enunciado": "O joelho entrou, mas só dá para prender uma perna dele. Qual saída vizinha você usa?",
+      "alternativas": [
+        "Insistir na guarda inteira e soltar a perna dele",
+        "Prender a perna com os dois pés e ficar na meia guarda",
+        "Fazer a barrigada",
+        "Ficar parado esperando mais espaço"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Soltar a perna devolve o 100 kg para ele.",
+        "Certo: é a saída para a meia guarda (S12), vizinha desta técnica.",
+        "A barrigada (S01) parte da montada.",
+        "Parado, ele ajusta o peso e fecha o espaço de novo."
+      ],
+      "tecnica_relacionada": "S12"
+    },
+    {
+      "id": "S03-Q8",
+      "tipo": "principio",
+      "enunciado": "Com a moldura pronta, para onde você leva o quadril na fuga?",
+      "alternativas": [
+        "Para perto dele, colando",
+        "Para cima, numa ponte reta",
+        "Fica parado; só os braços trabalham",
+        "Para longe dele, para o lado oposto"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Colar o quadril nele fecha o espaço que você quer criar.",
+        "Ponte reta sobe e desce, mas não cria distância.",
+        "Só com os braços você não move alguém pesado.",
+        "Certo: o quadril se afasta e abre espaço para o joelho entrar (F03)."
+      ],
+      "tecnica_relacionada": "F03"
+    }
+  ],
+  "ancora_memoria": "Moldura parada, quadril sai, joelho entra.",
+  "dica_drill": "1 minuto em dupla: o parceiro faz 100 kg com pressão leve. Moldura, fuga de quadril, joelho por dentro e pernas na frente. Ele volta ao 100 kg e você repete, alternando os lados.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: ninguém conferiu os tempos dos vídeos 1Iab1zMjeZo e r4EKEl0Z8R4."
+}

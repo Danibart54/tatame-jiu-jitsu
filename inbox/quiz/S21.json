@@ -1,0 +1,179 @@
+{
+  "id_tecnica": "S21",
+  "nome": "Defesa do mata-leão no chão",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Impedir o estrangulamento quando ele está nas suas costas.",
+    "prerequisito": "Duas mãos no braço que estrangula.",
+    "passos": [
+      "Puxar o braço dele com as duas mãos",
+      "Queixo baixo",
+      "Escorregar para o lado do braço de baixo",
+      "Começar a saída das costas"
+    ],
+    "pontos_atencao": [
+      "Queixo protegido",
+      "Mão dupla no braço",
+      "Não tentar tirar os ganchos primeiro"
+    ],
+    "erro_comum": "Puxar o braço de cima com uma só mão: ele mantém o braço e estrangula.",
+    "principio_principal": "protecao",
+    "principios_secundarios": ["pegadas"],
+    "continuacao": { "id": "S08", "nome": "Saída das costas", "quando": "Se ele troca para a gola, seguir protegendo o pescoço e fazer a saída das costas." },
+    "seguranca": null
+  },
+  "perguntas": [
+    {
+      "id": "S21-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Ele está nas suas costas com ganchos e passa o braço no seu pescoço. Qual é sua meta agora?",
+      "alternativas": [
+        "Tirar os ganchos antes de tudo",
+        "Virar de frente para ele na hora",
+        "Ficar parado com o queixo alto",
+        "Impedir o estrangulamento e depois começar a saída"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Tirar os ganchos primeiro deixa o pescoço livre para ele.",
+        "Virar sem proteger o pescoço ajuda ele a encaixar o braço.",
+        "Queixo alto abre espaço para o braço entrar.",
+        "Certo: pescoço protegido primeiro, saída depois."
+      ]
+    },
+    {
+      "id": "S21-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "O braço dele entrou no seu pescoço. Onde vão as suas mãos?",
+      "alternativas": [
+        "As duas no braço que estrangula",
+        "Uma no braço e outra tirando o gancho",
+        "As duas nos pés dele",
+        "Uma no chão para ter base"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: mão dupla no braço é o pré-requisito da defesa.",
+        "Dividir as mãos deixa o braço dele mais forte que o seu.",
+        "Mexer nos pés não protege o pescoço.",
+        "Mão no chão sobra; o pescoço fica com uma mão só."
+      ]
+    },
+    {
+      "id": "S21-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que usar as duas mãos no mesmo braço dele?",
+      "alternativas": [
+        "Para segurar a gola dele",
+        "Para uma mão segurar o braço e a outra tirar os ganchos",
+        "Porque seus dois braços vencem o braço que estrangula",
+        "Para ficar de frente para ele mais rápido"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "As mãos vão no braço dele, não na gola dele.",
+        "Dividir as mãos deixa o braço dele mais forte; ganchos ficam para depois.",
+        "Certo: dois contra um, você tira a pressão do pescoço.",
+        "Virar de frente vem depois, na saída."
+      ]
+    },
+    {
+      "id": "S21-Q4",
+      "tipo": "erro",
+      "enunciado": "Você puxa o braço de cima com uma mão só. O que acontece?",
+      "alternativas": [
+        "Ele mantém o braço e fecha o estrangulamento",
+        "Ele solta, porque uma mão já basta",
+        "Você escorrega e sai pelo lado",
+        "Ele troca para o armlock"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: esse é o erro comum da técnica.",
+        "Uma mão perde para o braço dele, que ainda conta com o outro.",
+        "Sem aliviar o pescoço, a saída não começa.",
+        "Com o estrangulamento quase pronto, ele não troca de ataque."
+      ]
+    },
+    {
+      "id": "S21-Q5",
+      "tipo": "principio",
+      "enunciado": "Para que serve manter o queixo baixo?",
+      "alternativas": [
+        "Para enxergar os pés dele",
+        "Para o braço dele não entrar embaixo do queixo",
+        "Para conseguir fazer a ponte",
+        "Para conseguir puxar o braço dele com uma mão só"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Enxergar os pés não é o motivo.",
+        "Certo: queixo protegido é ponto de atenção da técnica.",
+        "A ponte não depende do queixo.",
+        "Queixo baixo não substitui a mão dupla; com uma mão só, ele estrangula."
+      ]
+    },
+    {
+      "id": "S21-Q6",
+      "tipo": "continuacao",
+      "enunciado": "Você defendeu o braço e ele troca para a sua gola. O que vem agora?",
+      "alternativas": [
+        "Soltar as mãos e tirar os ganchos",
+        "Ficar parado só com o queixo baixo",
+        "Proteger a gola e escorregar para o lado do braço de baixo",
+        "Puxar a mão dele com uma mão só"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Soltar as mãos deixa a gola livre para ele.",
+        "Parado, ele aprofunda a gola e finaliza.",
+        "Certo: é a saída das costas (S08).",
+        "Uma mão só é o erro comum também contra a gola."
+      ],
+      "tecnica_relacionada": "S08"
+    },
+    {
+      "id": "S21-Q7",
+      "tipo": "comparacao",
+      "enunciado": "Contra o mata-leão em pé (D13) e no chão, o que é igual?",
+      "alternativas": [
+        "Tirar os ganchos primeiro",
+        "Virar de frente antes de defender",
+        "Puxar com uma mão só para ser rápido",
+        "Duas mãos no braço e queixo protegido"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Em pé não há ganchos; e no chão eles não vêm primeiro.",
+        "Virar sem proteger o pescoço falha nas duas.",
+        "Uma mão só é o erro comum nas duas.",
+        "Certo: a defesa do pescoço é a mesma em pé e no chão."
+      ],
+      "tecnica_relacionada": "D13"
+    },
+    {
+      "id": "S21-Q8",
+      "tipo": "situacao",
+      "enunciado": "Você protegeu o pescoço e sente vontade de tirar o gancho dele. O que fazer?",
+      "alternativas": [
+        "Tirar os dois ganchos antes de tudo",
+        "Manter as mãos no braço e escorregar para o lado do braço de baixo",
+        "Soltar uma mão para empurrar o pé dele",
+        "Deitar sobre ele e ficar parado"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Não tentar tirar os ganchos primeiro é ponto de atenção da técnica.",
+        "Certo: a defesa do pescoço continua enquanto você começa a sair.",
+        "Soltar uma mão devolve o estrangulamento para ele.",
+        "Parado, ele ajusta o braço e finaliza."
+      ]
+    }
+  ],
+  "ancora_memoria": "Duas mãos no braço, queixo no peito, ganchos depois.",
+  "dica_drill": "1 minuto em dupla: o parceiro nas suas costas tenta passar o braço no pescoço, devagar. Duas mãos no braço, queixo baixo, escorregue para o lado do braço de baixo. Troque a cada 30 s.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem momento do vídeo: timestamps não conferidos (ukMzxt5ZlUM, 02lfKGoskds). Em ligacoes, S08 aparece duas vezes (continuacao e vem_antes); a Q6 usa a continuação publicada. Ficha publicada com seguranca null, apesar de ser defesa de estrangulamento."
+}

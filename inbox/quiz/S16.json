@@ -1,0 +1,181 @@
+{
+  "id_tecnica": "S16",
+  "nome": "Defesa do armlock da montada",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Salvar o braço do armlock da montada e virar até terminar por cima.",
+    "prerequisito": "Juntar as mãos assim que ele isolar o braço.",
+    "passos": [
+      "Juntar as mãos, uma segurando a outra",
+      "Girar para o lado do braço atacado, na direção do polegar",
+      "Sentar e empilhar o peso nele",
+      "Tirar o braço e terminar na guarda dele com postura"
+    ],
+    "pontos_atencao": [
+      "Mãos juntas o tempo todo",
+      "Virar para o polegar",
+      "Não deixar o quadril subir"
+    ],
+    "erro_comum": "Esticar o braço tentando puxar: o braço reto é o que ele precisa para a chave.",
+    "principio_principal": "protecao",
+    "principios_secundarios": ["timing"],
+    "continuacao": { "id": "S01", "nome": "Barrigada (upa)", "quando": "Se ele desiste do armlock e abre as pernas, mas segue montado, use o braço preso para a barrigada." },
+    "seguranca": null
+  },
+  "perguntas": [
+    {
+      "id": "S16-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Você está por baixo da montada e ele isolou seu braço para o armlock. Qual é sua meta?",
+      "alternativas": [
+        "Repor a guarda com fuga de quadril, ignorando o braço",
+        "Salvar o braço e virar até terminar por cima",
+        "Puxar o braço reto para fora com força",
+        "Fazer uma ponte reta para derrubar ele"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Com o braço isolado, fugir o quadril antes de salvá-lo entrega a chave.",
+        "Certo: primeiro protege o braço, depois vira e termina por cima, na guarda dele.",
+        "Puxar reto estica o braço, e braço esticado é o que ele quer.",
+        "Ponte sem proteger o braço ajuda ele a esticar e finalizar."
+      ]
+    },
+    {
+      "id": "S16-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Ele agarrou seu braço e começa a girar para o armlock. Qual é sua primeira ação?",
+      "alternativas": [
+        "Esticar o braço e puxar para trás",
+        "Virar de costas para ele",
+        "Juntar as mãos, uma segurando a outra",
+        "Soltar o braço preso para empurrar o quadril dele"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Esse é o erro comum: braço reto facilita a chave.",
+        "Virar de costas na montada entrega as costas e não salva o braço.",
+        "Certo: com as mãos juntas, os dois braços fazem força contra um só dele.",
+        "Soltar as mãos deixa o braço sozinho contra o corpo inteiro dele."
+      ]
+    },
+    {
+      "id": "S16-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que girar na direção do polegar do braço atacado?",
+      "alternativas": [
+        "Para ficar de costas e fugir pela lateral",
+        "Para ele perder a pegada da sua gola",
+        "Para esticar o braço e puxá-lo para fora mais rápido",
+        "Para tirar o cotovelo da linha da chave e ela perder força"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "O giro é para o braço, não para dar as costas.",
+        "A gola não é o alvo do armlock; o alvo é o cotovelo.",
+        "Esticar e puxar é o erro comum: braço reto é o que a chave precisa.",
+        "Certo: com o cotovelo fora da linha, o quadril dele não consegue esticar o braço."
+      ],
+      "revisao_professor": true
+    },
+    {
+      "id": "S16-Q4",
+      "tipo": "erro",
+      "enunciado": "Você tenta salvar o braço esticando-o e puxando para trás. O que acontece?",
+      "alternativas": [
+        "O braço sai, porque puxar reto é mais forte",
+        "O braço fica reto, do jeito que ele precisa para finalizar",
+        "Ele perde a montada e cai para o lado",
+        "Nada muda, a chave continua igual"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Puxar reto é a sua força contra o corpo dele: quase nunca sai.",
+        "Certo: esse é o erro comum da técnica.",
+        "Puxar o braço não tira a base dele na montada.",
+        "Muda, e para pior: você mesmo estica o braço."
+      ]
+    },
+    {
+      "id": "S16-Q5",
+      "tipo": "principio",
+      "enunciado": "Qual é o melhor momento para começar a defesa?",
+      "alternativas": [
+        "Assim que ele isola o braço, antes de cair para trás",
+        "Quando o braço já está esticado",
+        "Depois de ele travar as pernas no seu peito",
+        "Só quando sentir dor no cotovelo"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: timing é o princípio secundário; cedo, a defesa é fácil.",
+        "Com o braço esticado, a chave já está pronta.",
+        "Com as pernas travadas, sobram poucas opções além de bater.",
+        "Esperar a dor é tarde e arrisca o cotovelo."
+      ]
+    },
+    {
+      "id": "S16-Q6",
+      "tipo": "continuacao",
+      "enunciado": "Ele desiste do armlock e abre as pernas, mas segue montado. Suas mãos ainda prendem o braço dele. O que aproveita isso?",
+      "alternativas": [
+        "Soltar o braço dele e empurrar o peito",
+        "Virar de costas e sair engatinhando",
+        "Soltar o braço e fazer a saída de cotovelo",
+        "Prender o pé do mesmo lado e fazer a barrigada"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Empurrar o peito com braço esticado é erro e devolve o armlock.",
+        "Dar as costas na montada piora a posição.",
+        "É uma saída possível, mas joga fora o braço que você já prendeu.",
+        "Certo: braço preso mais pé do mesmo lado é a barrigada (S01)."
+      ],
+      "tecnica_relacionada": "S01"
+    },
+    {
+      "id": "S16-Q7",
+      "tipo": "comparacao",
+      "enunciado": "Ele tentou a gola cruzada (S22) e trocou para o armlock. O que muda na sua defesa?",
+      "alternativas": [
+        "Nada: continuo com as duas mãos na gola",
+        "Paro de proteger e faço ponte reta",
+        "Agora protejo o braço: mãos juntas e giro para o polegar",
+        "Estico o braço para afastar ele"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Mãos na gola protegem o pescoço, mas deixam o braço solto para a chave.",
+        "Sem proteção, a ponte ajuda ele a esticar seu braço.",
+        "Certo: o alvo mudou do pescoço para o braço, e a defesa acompanha.",
+        "Braço esticado é exatamente o que o armlock precisa."
+      ],
+      "tecnica_relacionada": "S22"
+    },
+    {
+      "id": "S16-Q8",
+      "tipo": "situacao",
+      "enunciado": "Ele caiu para trás no armlock, mas suas mãos seguem juntas. O que fazer?",
+      "alternativas": [
+        "Girar para o polegar, sentar e empilhar o peso nele",
+        "Soltar as mãos para empurrar a perna dele",
+        "Ficar parado esperando ele cansar",
+        "Puxar o braço reto com toda a força"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: girar, sentar e empilhar tira a força da chave e te leva para cima.",
+        "Soltar as mãos é perder a única proteção do braço.",
+        "Parado, ele ajusta o quadril e quebra a pegada.",
+        "Puxar reto é o erro comum e estica o braço."
+      ],
+      "revisao_professor": true
+    }
+  ],
+  "ancora_memoria": "Mãos juntas, gira pro polegar, senta e empilha.",
+  "dica_drill": "1 minuto em dupla: o parceiro montado isola seu braço devagar. Junte as mãos, gire para o polegar e sente empilhando. Troque o braço a cada repetição.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem momento do vídeo: timestamps não conferidos (Hh5oO3qjmYE, marcado revisao). Q3 e Q8 com revisao_professor: biomecânica do giro para o polegar e o passo 'sentar e empilhar' saindo da montada pedem confirmação. O ponto 'não deixar o quadril subir' é ambíguo (quadril de quem?) e ficou fora das perguntas. Ficha publicada tem seguranca null, apesar de ser defesa de chave de braço; sugerir 'bater cedo se o braço esticar'."
+}

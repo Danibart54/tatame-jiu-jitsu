@@ -1,0 +1,179 @@
+{
+  "id_tecnica": "S14",
+  "nome": "Saída da montada técnica",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Sair da montada técnica antes que ela vire costas.",
+    "prerequisito": "Cotovelo de baixo fechado no corpo.",
+    "passos": [
+      "Fechar o cotovelo",
+      "Ficar de frente para ele",
+      "Prender a perna de baixo",
+      "Recuperar a meia guarda"
+    ],
+    "pontos_atencao": [
+      "Não deixar o braço preso no alto",
+      "Girar para dentro",
+      "Recuperar uma perna"
+    ],
+    "erro_comum": "Virar de costas e entregar as costas.",
+    "principio_principal": "protecao",
+    "principios_secundarios": ["quadril"],
+    "continuacao": { "id": "S08", "nome": "Saída das costas", "quando": "Se ele pega as costas, defender o pescoço primeiro e fazer a saída das costas." },
+    "seguranca": null
+  },
+  "perguntas": [
+    {
+      "id": "S14-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Ele está montado de lado, com um joelho atrás das suas costas. Qual é o objetivo agora?",
+      "alternativas": [
+        "Ficar de frente e recuperar a meia guarda antes que ele pegue as costas",
+        "Virar de barriga para baixo para fugir",
+        "Pegar as costas dele",
+        "Ficar parado com os braços para cima"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: a montada técnica é a porta das costas; você sai antes.",
+        "De barriga para baixo, você entrega as costas.",
+        "Ele está em cima; as costas dele não estão ao alcance.",
+        "Braço no alto pode ficar preso e abrir o caminho das costas."
+      ]
+    },
+    {
+      "id": "S14-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Na montada técnica, o que você fecha primeiro?",
+      "alternativas": [
+        "Os dois braços em volta do pescoço dele",
+        "As pernas, cruzadas",
+        "O cotovelo de baixo, colado no corpo",
+        "A mão na faixa dele"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Abraçar o pescoço dele abre seus cotovelos e as costas.",
+        "Cruzar as pernas não impede ele de passar o gancho.",
+        "Certo: cotovelo fechado bloqueia o caminho para as costas.",
+        "Segurar a faixa não protege seu lado de baixo."
+      ]
+    },
+    {
+      "id": "S14-Q3",
+      "tipo": "erro",
+      "enunciado": "Para fugir do peso, você vira para fora, de costas para ele. O que acontece?",
+      "alternativas": [
+        "Você sai da montada e fica livre",
+        "Ele perde o equilíbrio",
+        "Ele volta para a montada normal",
+        "Ele encaixa os ganchos e pega suas costas"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Você sai do peso, mas cai numa posição pior.",
+        "Ele já está de lado, pronto para seguir você.",
+        "Com suas costas oferecidas, ele prefere as costas.",
+        "Certo: é o erro comum desta técnica."
+      ]
+    },
+    {
+      "id": "S14-Q4",
+      "tipo": "principio",
+      "enunciado": "Por que girar para dentro, de frente para ele?",
+      "alternativas": [
+        "Porque de frente você pode abrir o cotovelo e empurrar ele",
+        "Porque de frente você esconde as costas e alcança a perna dele",
+        "Porque de frente você ataca o pescoço dele",
+        "Porque de frente ele perde a montada técnica sozinho"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "O cotovelo segue fechado; aberto, ele abre o caminho para as costas.",
+        "Certo: de frente, você protege as costas e prende a perna de baixo.",
+        "O foco aqui é sair, não finalizar.",
+        "Ele não sai sozinho; você ainda precisa prender a perna de baixo dele."
+      ]
+    },
+    {
+      "id": "S14-Q5",
+      "tipo": "continuacao",
+      "enunciado": "Você demorou, ele encaixou o gancho e pegou suas costas. O que você faz primeiro?",
+      "alternativas": [
+        "Tira o gancho com as mãos",
+        "Defende o pescoço com as mãos e depois faz a saída das costas",
+        "Vira de barriga para baixo",
+        "Tenta levantar com ele nas costas"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Tirar o gancho antes do pescoço é o erro comum da S08.",
+        "Certo: é a saída das costas (S08), continuação desta técnica.",
+        "De barriga para baixo, ele achata você e ataca o pescoço.",
+        "Levantar com os ganchos dentro não tira ele e deixa o pescoço livre."
+      ],
+      "tecnica_relacionada": "S08"
+    },
+    {
+      "id": "S14-Q6",
+      "tipo": "comparacao",
+      "enunciado": "Na montada centrada você faz a saída de cotovelo. Na montada técnica, o que muda?",
+      "alternativas": [
+        "Na técnica não há risco nenhum",
+        "Na técnica você empurra o peito dele",
+        "Na técnica você faz uma ponte reta",
+        "Na técnica o perigo maior são as costas, então você fica de frente"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "É o contrário: ela é a porta das costas.",
+        "Empurrar o peito com braço esticado expõe o braço.",
+        "Ponte reta não fecha o caminho das costas.",
+        "Certo: a prioridade passa de criar espaço (S02) para proteger as costas."
+      ],
+      "tecnica_relacionada": "S02"
+    },
+    {
+      "id": "S14-Q7",
+      "tipo": "situacao",
+      "enunciado": "Seu braço de baixo ficou preso no alto, perto da cabeça. O que você faz?",
+      "alternativas": [
+        "Puxa o cotovelo de volta para o corpo antes de girar",
+        "Deixa o braço lá e gira assim mesmo",
+        "Estica o outro braço também",
+        "Vira de costas para soltar o braço"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: não deixar o braço preso no alto é ponto de atenção.",
+        "Braço no alto abre o caminho das costas e do armlock.",
+        "Dois braços esticados deixam você ainda mais exposto.",
+        "Virar de costas é o erro comum."
+      ]
+    },
+    {
+      "id": "S14-Q8",
+      "tipo": "situacao",
+      "enunciado": "Você ficou de frente para ele. Qual perna dele você tenta prender?",
+      "alternativas": [
+        "A perna de cima, por cima do seu corpo",
+        "Nenhuma: você só tenta se levantar",
+        "A perna de baixo, para recuperar a meia guarda",
+        "As duas, abraçando com os braços"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "A perna de cima fica fora do alcance das suas pernas.",
+        "Levantar com ele em cima não é possível nesta posição.",
+        "Certo: prender a perna de baixo leva à meia guarda.",
+        "Abraçar com os braços abre os cotovelos e tira a proteção."
+      ]
+    }
+  ],
+  "ancora_memoria": "Cotovelo fechado, gira para dentro, prende a perna de baixo.",
+  "dica_drill": "1 minuto em dupla: o parceiro passa da montada para a montada técnica, devagar. Feche o cotovelo de baixo, gire de frente e prenda a perna de baixo dele. Alterne os lados a cada repetição.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: ninguém conferiu os tempos do vídeo GwESdD73WMg (marcado com revisão). A Q8 segue a ficha ('prender a perna de baixo'); vale o professor confirmar qual perna é ensinada."
+}
