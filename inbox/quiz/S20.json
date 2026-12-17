@@ -1,29 +1,7 @@
 {
   "id_tecnica": "S20",
-  "nome": "Defesa da guilhotina no chão",
-  "agente": "professor-quiz",
-  "data": "2026-12-17",
-  "status": "rascunho",
-  "ficha": {
-    "objetivo": "Aliviar a guilhotina e passar para o 100 kg.",
-    "prerequisito": "Puxar para baixo o antebraço que estrangula.",
-    "passos": [
-      "Puxar o antebraço dele para aliviar o pescoço",
-      "Ombro contra o pescoço dele",
-      "Passar a guarda para o lado indicado pelo professor",
-      "Pressionar no 100 kg"
-    ],
-    "pontos_atencao": [
-      "Aliviar antes de mover",
-      "Ir para o lado do braço",
-      "Ombro contra o pescoço"
-    ],
-    "erro_comum": "Empurrar para trás com força: o pescoço estica e a guilhotina aperta.",
-    "principio_principal": "protecao",
-    "principios_secundarios": ["angulo"],
-    "continuacao": { "id": "L18", "nome": "Controle do 100 kg", "quando": "Se ele mantém a pegada depois da passagem, estabilizar o 100 kg com peso no peito." },
-    "seguranca": null
-  },
+  "aprovado_em": "2026-12-17",
+  "origem": "inbox/quiz/S20.json",
   "perguntas": [
     {
       "id": "S20-Q1",
@@ -87,7 +65,7 @@
         "A cabeça sai e você ganha postura",
         "O pescoço estica e a guilhotina aperta",
         "Ele perde a guarda e você passa",
-        "Ele solta e muda para o triângulo"
+        "Ele solta o pescoço e muda para o triângulo"
       ],
       "correta": 1,
       "explicacoes": [
@@ -102,9 +80,9 @@
       "tipo": "principio",
       "enunciado": "Depois de aliviar, para que serve levar o ombro contra o pescoço dele?",
       "alternativas": [
-        "Tirar o ângulo dele e manter seu pescoço aliviado na passagem",
-        "Levantar ele do chão apoiado no seu ombro",
-        "Pegar as costas dele",
+        "Tirar o ângulo dele e manter o pescoço aliviado",
+        "Levantar ele do chão, apoiado em cima do seu ombro",
+        "Pegar as costas dele quando ele virar",
         "Abrir espaço para puxar a cabeça para trás"
       ],
       "correta": 0,
@@ -120,8 +98,8 @@
       "tipo": "continuacao",
       "enunciado": "Você passou para o 100 kg, mas ele segue segurando a guilhotina. O que fazer?",
       "alternativas": [
-        "Voltar para dentro da guarda dele",
-        "Puxar a cabeça para trás com força",
+        "Voltar para dentro da guarda dele para se proteger",
+        "Puxar a cabeça para trás com força para tirar",
         "Levantar e sair correndo da posição",
         "Peito no peito e peso no 100 kg, sem dar espaço"
       ],
@@ -139,10 +117,10 @@
       "tipo": "comparacao",
       "enunciado": "Contra a guilhotina em pé (D09) e no chão, qual é o primeiro passo comum?",
       "alternativas": [
-        "Levantar ele do chão",
-        "Empurrar o corpo para trás",
+        "Levantar ele do chão para soltar a pegada",
+        "Empurrar o corpo para trás para tirar a cabeça",
         "Puxar o antebraço dele para aliviar o pescoço",
-        "Virar de costas para ele"
+        "Virar de costas para ele e girar a cabeça"
       ],
       "correta": 2,
       "explicacoes": [
@@ -174,7 +152,5 @@
     }
   ],
   "ancora_memoria": "Primeiro alivia o pescoço, depois passa.",
-  "dica_drill": "1 minuto em dupla: na guarda fechada, o parceiro encaixa a guilhotina sem apertar. Puxe o antebraço, ombro no pescoço dele, passe e pressione no 100 kg. Troque a cada repetição.",
-  "tipos_ausentes": ["momento_video"],
-  "observacoes": "Sem momento do vídeo: timestamps não conferidos (53LSi_dlg5c). Nenhuma pergunta cobra o lado da passagem: a ficha diz 'lado do braço', mas a NC08 (continuacao) diz 'lado oposto ao braço dele'. Ponto ambíguo: o professor precisa esclarecer, e o passo 3 da ficha curta ficou neutro. NC08 (no-gi, bloco 18) não foi usada. Q8 de segurança: revisao_professor. Ficha publicada com seguranca null."
+  "dica_drill": "1 minuto em dupla: na guarda fechada, o parceiro encaixa a guilhotina sem apertar. Puxe o antebraço, ombro no pescoço dele, passe e pressione no 100 kg. Troque a cada repetição."
 }

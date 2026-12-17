@@ -1,29 +1,7 @@
 {
   "id_tecnica": "S19",
-  "nome": "Defesa da kimura",
-  "agente": "professor-quiz",
-  "data": "2026-12-17",
-  "status": "rascunho",
-  "ficha": {
-    "objetivo": "Impedir que ele gire seu ombro na kimura e recuperar o braço.",
-    "prerequisito": "Agarrar a própria faixa ou gola assim que a kimura começa.",
-    "passos": [
-      "Segurar a própria faixa",
-      "Levar o cotovelo para baixo, colado no corpo",
-      "Postura e peso para frente",
-      "Recuperar o braço"
-    ],
-    "pontos_atencao": [
-      "Mão travada na faixa",
-      "Cotovelo baixo",
-      "Não deixar ele girar"
-    ],
-    "erro_comum": "Deixar o braço ir esticado para trás: ele gira o ombro.",
-    "principio_principal": "protecao",
-    "principios_secundarios": ["pegadas"],
-    "continuacao": { "id": "R13", "nome": "Raspagem da kimura", "quando": "Se ele não consegue girar o ombro, ele usa a mesma pegada para raspar: mantenha a base." },
-    "seguranca": null
-  },
+  "aprovado_em": "2026-12-17",
+  "origem": "inbox/quiz/S19.json",
   "perguntas": [
     {
       "id": "S19-Q1",
@@ -140,9 +118,9 @@
       "enunciado": "Na defesa da americana (S23), você evita o braço dobrado no alto. Na kimura, que posição você evita?",
       "alternativas": [
         "O braço indo para trás das costas",
-        "O braço colado ao corpo",
+        "O braço colado ao lado do seu corpo",
         "A mão segurando a própria faixa",
-        "O cotovelo baixo"
+        "O cotovelo baixo, perto do quadril"
       ],
       "correta": 0,
       "explicacoes": [
@@ -158,9 +136,9 @@
       "tipo": "situacao",
       "enunciado": "Ele ataca a kimura e você não alcança sua faixa. O que fazer?",
       "alternativas": [
-        "Apoiar a mão aberta no chão",
-        "Segurar a gola dele com a mão livre",
-        "Puxar o braço preso com toda a força",
+        "Apoiar a mão aberta no chão para ter base",
+        "Segurar a gola dele com a mão livre e puxar",
+        "Puxar o braço preso para frente com toda a força",
         "Segurar a própria gola e colar o braço no corpo"
       ],
       "correta": 3,
@@ -173,7 +151,5 @@
     }
   ],
   "ancora_memoria": "Mão na faixa, cotovelo baixo: o ombro não gira.",
-  "dica_drill": "1 minuto em dupla: na guarda fechada, o parceiro pega a figura 4 devagar. Trave a mão na faixa, cotovelo baixo e peso para frente. Troque o braço a cada repetição.",
-  "tipos_ausentes": ["momento_video"],
-  "observacoes": "Sem momento do vídeo: timestamps não conferidos (k26bhbE2ScQ, marcado revisao). A continuação publicada (R13) é uma técnica dele, não sua: a Q6 pergunta o que ele busca. Em ligacoes, R13 tem tipo 'defesa' e não 'continuacao'; vale o organizador conferir o tipo."
+  "dica_drill": "1 minuto em dupla: na guarda fechada, o parceiro pega a figura 4 devagar. Trave a mão na faixa, cotovelo baixo e peso para frente. Troque o braço a cada repetição."
 }

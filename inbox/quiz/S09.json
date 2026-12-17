@@ -1,39 +1,20 @@
 {
   "id_tecnica": "S09",
-  "nome": "Defesa de quatro apoios",
-  "agente": "professor-quiz",
-  "data": "2026-12-16",
-  "status": "rascunho",
-  "ficha": {
-    "objetivo": "Não deixar o adversário pegar as costas nos 4 apoios; depois repor a guarda ou inverter.",
-    "prerequisito": "Cotovelos colados aos joelhos.",
-    "passos": [
-      "Cotovelos nos joelhos, cabeça alta",
-      "Fechar o espaço para os ganchos",
-      "Controlar o braço dele",
-      "Repor a guarda ou inverter"
-    ],
-    "pontos_atencao": [
-      "Sem espaço entre cotovelo e joelho",
-      "Cabeça alta",
-      "Não ficar parado"
-    ],
-    "erro_comum": "Abrir os cotovelos e deixar entrar o gancho.",
-    "principio_principal": "protecao",
-    "principios_secundarios": ["base"],
-    "continuacao": { "id": "S10", "nome": "Inversão dos 4 apoios", "quando": "Com o braço dele preso, rolar e terminar por cima." },
-    "seguranca": null
-  },
+  "aprovado_em": "2026-12-16",
+  "origem": [
+    "inbox/quiz/S09.json",
+    "inbox/quiz/S09.json (alternativas fracas trocadas)"
+  ],
   "perguntas": [
     {
       "id": "S09-Q1",
       "tipo": "objetivo",
       "enunciado": "Você está nos 4 apoios e ele está por cima, atrás de você. Qual é sua meta imediata?",
       "alternativas": [
-        "Esticar os braços para ter mais base",
+        "Esticar os braços para ter mais base e não cair",
         "Impedir que ele pegue as costas e depois sair",
-        "Ficar parado até ele desistir",
-        "Atacar a perna dele com uma chave"
+        "Ficar parado e fechado até ele desistir",
+        "Atacar a perna dele com uma chave de pé"
       ],
       "correta": 1,
       "explicacoes": [
@@ -66,10 +47,10 @@
       "tipo": "erro",
       "enunciado": "Você abre os cotovelos para ter mais base. O que ele faz?",
       "alternativas": [
-        "Coloca o gancho no espaço entre cotovelo e joelho",
-        "Solta e volta para a guarda",
-        "Tenta te montar pela frente",
-        "Nada, porque sua base ficou melhor"
+        "Põe o gancho no espaço entre cotovelo e joelho",
+        "Solta suas costas e volta para a guarda",
+        "Tenta te montar pela frente, por cima da sua cabeça",
+        "Nada, porque sua base ficou mais firme"
       ],
       "correta": 0,
       "explicacoes": [
@@ -85,9 +66,9 @@
       "enunciado": "Por que manter a cabeça alta nos 4 apoios?",
       "alternativas": [
         "Para ficar mais alto e ele não alcançar suas costas",
-        "Para empurrar ele para trás com a nuca",
-        "Para manter a postura e dificultar que ele te achate ou ataque o pescoço",
-        "Para que ele não alcance sua faixa"
+        "Para empurrar ele para trás com a nuca e sair",
+        "Para manter a postura, sem ser achatado, e proteger o pescoço",
+        "Para que ele não alcance sua faixa por cima"
       ],
       "correta": 2,
       "explicacoes": [
@@ -105,7 +86,7 @@
         "Nenhum: com cotovelos fechados você está seguro para sempre",
         "Ele tem tempo para ajustar o controle e encaixar os ganchos",
         "Ele desiste das costas e volta para a sua frente",
-        "Ele muda para uma chave no seu pé"
+        "Ele muda o ataque para uma chave no seu pé"
       ],
       "correta": 1,
       "explicacoes": [
@@ -120,9 +101,9 @@
       "tipo": "continuacao",
       "enunciado": "Você prendeu o braço dele contra o seu corpo. Qual técnica continua para terminar por cima?",
       "alternativas": [
-        "Virada de quatro",
-        "Saída das costas",
-        "Saída de cotovelo",
+        "Virada de quatro: girar para dentro com moldura",
+        "Saída das costas: escorregar com as mãos no pescoço",
+        "Saída de cotovelo: cotovelos fechados e fuga de quadril",
         "Inversão dos 4 apoios: rolar com o braço dele preso"
       ],
       "correta": 3,
@@ -158,10 +139,10 @@
       "tipo": "situacao",
       "enunciado": "Nos 4 apoios, ele prende um dos seus braços entre as pernas (crucifixo). O que fazer?",
       "alternativas": [
-        "Esperar ele prender o outro braço para reagir",
-        "Esticar o braço preso para puxá-lo com força",
+        "Esperar ele prender o outro braço para só então reagir",
+        "Esticar o braço preso e puxá-lo para fora com toda a força",
         "Proteger o pescoço com a mão livre e liberar o braço já",
-        "Deitar de barriga e ficar parado"
+        "Deitar de barriga para baixo e ficar parado, fechado"
       ],
       "correta": 2,
       "explicacoes": [
@@ -176,6 +157,5 @@
   ],
   "ancora_memoria": "Cotovelo no joelho, cabeça alta, nunca parado.",
   "dica_drill": "1 minuto em dupla: você nos 4 apoios, o parceiro tenta encaixar ganchos com calma. Feche o espaço cotovelo-joelho a cada tentativa e, quando der, prenda o braço dele. Troque a cada 30 s.",
-  "tipos_ausentes": ["momento_video"],
-  "observacoes": "Sem pergunta de momento do vídeo. S09-Q8 usa o crucifixo (CA01/CA10, bloco 15, fase evolução); marcada para o professor decidir se cabe no exame."
+  "revisado_em": "2026-12-17"
 }

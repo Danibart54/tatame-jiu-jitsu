@@ -8,10 +8,10 @@
       "tipo": "objetivo",
       "enunciado": "Você está na guarda fechada dele e ele ataca o armlock. Qual é a sua meta?",
       "alternativas": [
-        "Finalizar ele com um estrangulamento",
-        "Abrir a guarda dele e passar já",
-        "Ficar parado esperando ele soltar",
-        "Salvar o braço e voltar a ter postura na guarda"
+        "Finalizar ele com um estrangulamento pela gola",
+        "Abrir a guarda dele e passar já, sem esperar",
+        "Ficar parado esperando ele soltar o seu braço preso",
+        "Salvar o braço e recuperar a postura na guarda"
       ],
       "correta": 3,
       "explicacoes": [
@@ -27,8 +27,8 @@
       "enunciado": "Ele sobe a perna pelo seu ombro, buscando o armlock. O que você faz primeiro?",
       "alternativas": [
         "Junta as mãos e esconde o cotovelo",
-        "Estica o braço para tirá-lo",
-        "Abre os braços para ter base",
+        "Estica o braço para tirá-lo depressa",
+        "Abre os braços para ter mais base",
         "Levanta a cabeça e olha para cima"
       ],
       "correta": 0,
@@ -44,15 +44,15 @@
       "tipo": "erro",
       "enunciado": "O braço está quase esticado e você puxa reto para trás com força. Qual é o risco?",
       "alternativas": [
-        "Nenhum: puxar reto sempre solta",
-        "Ele perde a guarda",
+        "Nenhum: puxar reto e forte sempre solta o braço",
+        "Ele perde a guarda e você passa por cima",
         "Você ajuda a esticar o braço e ele termina o armlock",
-        "Ele muda para a kimura"
+        "Ele solta e muda para a kimura no mesmo braço"
       ],
       "correta": 2,
       "explicacoes": [
         "Puxar reto é o erro comum, não a saída.",
-        "Ele não perde a guarda por isso.",
+        "Ele não perde a guarda por isso; o braço segue preso.",
         "Certo: puxar reto alinha o seu cotovelo com o quadril dele.",
         "O risco imediato é o armlock, não a kimura."
       ]
@@ -62,15 +62,15 @@
       "tipo": "principio",
       "enunciado": "Por que empilhar ele com o seu peso ajuda a defender?",
       "alternativas": [
-        "Porque deixa ele sem ar",
-        "Porque, com o quadril dele dobrado, ele perde força para esticar seu braço",
+        "Porque o seu peso deixa ele sem ar e cansado",
+        "Porque o quadril dele dobrado perde força para esticar",
         "Porque assim seu braço fica esticado, longe do quadril dele",
-        "Porque assim você fica de pé"
+        "Porque assim você consegue ficar de pé e sair"
       ],
       "correta": 1,
       "explicacoes": [
         "O objetivo não é sufocar; é tirar a força do quadril dele.",
-        "Certo: o armlock depende do quadril dele subir; empilhado, ele não sobe.",
+        "Certo: o armlock depende do quadril dele subir; empilhado, ele não estica seu braço.",
         "O braço não deve esticar; empilhar tira a força do quadril dele.",
         "Empilhar é peso para frente, não ficar de pé."
       ]
@@ -81,9 +81,9 @@
       "enunciado": "Você salvou o braço, mas ele muda e busca o triângulo. O que você faz?",
       "alternativas": [
         "Deixa um braço dentro e outro fora das pernas dele",
-        "Puxa a cabeça para fora com o braço dentro",
-        "Postura reta, cotovelos para dentro e ombro no joelho dele",
-        "Junta as mãos de novo, como na defesa do armlock"
+        "Puxa a cabeça para fora, mesmo com o braço preso dentro",
+        "Postura reta, cotovelos dentro e ombro no joelho dele",
+        "Junta as mãos de novo, como fez na defesa do armlock"
       ],
       "correta": 2,
       "explicacoes": [
@@ -100,8 +100,8 @@
       "enunciado": "Aqui e na saída do triângulo empilhando (S18) você empilha. O que as duas têm em comum?",
       "alternativas": [
         "Usar o peso para frente e dobrar o quadril dele",
-        "Puxar o braço reto para trás",
-        "Ficar de pé, longe dele",
+        "Puxar o braço reto para trás, com força",
+        "Ficar de pé, afastado do quadril dele",
         "Soltar a postura e deitar no peito dele"
       ],
       "correta": 0,
@@ -118,8 +118,8 @@
       "tipo": "situacao",
       "enunciado": "O armlock encaixou e o cotovelo começou a doer. O que fazer?",
       "alternativas": [
-        "Aguentar para não perder no treino",
-        "Puxar o braço com força",
+        "Aguentar firme para não perder no treino",
+        "Puxar o braço para fora com força",
         "Girar o corpo de qualquer jeito",
         "Bater na hora, no parceiro ou no chão"
       ],
@@ -137,10 +137,10 @@
       "tipo": "situacao",
       "enunciado": "Você salvou o braço. Como termina a defesa?",
       "alternativas": [
-        "Fica empilhado nele, parado",
+        "Fica empilhado nele, parado, segurando",
         "Tira o braço e recupera a postura na guarda",
-        "Solta as mãos e deita no peito dele",
-        "Estica o braço para mostrar que saiu"
+        "Solta as mãos e deita no peito dele, colado",
+        "Estica o braço para mostrar que já saiu"
       ],
       "correta": 1,
       "explicacoes": [
@@ -152,5 +152,6 @@
     }
   ],
   "ancora_memoria": "Mãos juntas, cotovelo escondido, peso para frente.",
-  "dica_drill": "1 minuto em dupla: na guarda fechada, o parceiro ataca o armlock devagar. Junte as mãos, empilhe com o peso, tire o braço e volte à postura. Ele alterna com o triângulo; defenda os dois."
+  "dica_drill": "1 minuto em dupla: na guarda fechada, o parceiro ataca o armlock devagar. Junte as mãos, empilhe com o peso, tire o braço e volte à postura. Ele alterna com o triângulo; defenda os dois.",
+  "reequilibrado_em": "2026-12-17"
 }

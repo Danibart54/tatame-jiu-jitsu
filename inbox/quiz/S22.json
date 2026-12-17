@@ -1,29 +1,7 @@
 {
   "id_tecnica": "S22",
-  "nome": "Defesa da gola cruzada na montada",
-  "agente": "professor-quiz",
-  "data": "2026-12-17",
-  "status": "rascunho",
-  "ficha": {
-    "objetivo": "Defender a gola cruzada por baixo da montada e começar a sair.",
-    "prerequisito": "Mão protegendo o pescoço antes da segunda pegada.",
-    "passos": [
-      "Bloquear a segunda pegada",
-      "Empurrar o cotovelo dele para cima",
-      "Ponte junto, para desequilibrar",
-      "Sair da montada"
-    ],
-    "pontos_atencao": [
-      "Bloquear a segunda mão",
-      "Cotovelo dele para cima",
-      "Ponte junto"
-    ],
-    "erro_comum": "Deixar a segunda pegada entrar: com as duas mãos, a gola fecha.",
-    "principio_principal": "protecao",
-    "principios_secundarios": ["timing"],
-    "continuacao": { "id": "S16", "nome": "Defesa do armlock da montada", "quando": "Se ele desiste da gola e muda para o armlock." },
-    "seguranca": null
-  },
+  "aprovado_em": "2026-12-17",
+  "origem": "inbox/quiz/S22.json",
   "perguntas": [
     {
       "id": "S22-Q1",
@@ -88,7 +66,7 @@
         "Ele perde a base da montada",
         "Nada muda, porque a primeira mão é a perigosa",
         "Ele cruza as duas mãos e fecha o estrangulamento",
-        "Ele solta a gola e vai para o 100 kg"
+        "Ele solta a gola e vai para o 100 kg para controlar"
       ],
       "correta": 2,
       "explicacoes": [
@@ -140,10 +118,10 @@
       "tipo": "comparacao",
       "enunciado": "Na barrigada (S01), a ponte vira ele. Na defesa da gola cruzada, qual é a função da ponte?",
       "alternativas": [
-        "Inverter direto, sem bloquear nada",
+        "Inverter ele direto, como na barrigada, sem bloquear a gola",
         "Desequilibrar ele junto com o empurrão no cotovelo",
-        "Ficar de pé e fugir",
-        "Atrapalhar a respiração dele"
+        "Ficar de pé e fugir pelo lado da montada",
+        "Atrapalhar a respiração dele com o quadril"
       ],
       "correta": 1,
       "explicacoes": [
@@ -175,7 +153,5 @@
     }
   ],
   "ancora_memoria": "A primeira mão prepara; a segunda é que fecha. Bloqueie a segunda.",
-  "dica_drill": "1 minuto em dupla: o parceiro montado põe a primeira mão na gola e tenta a segunda. Bloqueie a segunda, empurre o cotovelo para cima e faça a ponte junto. Troque a cada 30 s.",
-  "tipos_ausentes": ["momento_video"],
-  "observacoes": "Sem momento do vídeo: timestamps não conferidos (mSClF0N-cco, marcado revisao). Técnica só de gi. Q8 de segurança: revisao_professor. Ficha publicada com seguranca null, apesar de ser defesa de estrangulamento."
+  "dica_drill": "1 minuto em dupla: o parceiro montado põe a primeira mão na gola e tenta a segunda. Bloqueie a segunda, empurre o cotovelo para cima e faça a ponte junto. Troque a cada 30 s."
 }

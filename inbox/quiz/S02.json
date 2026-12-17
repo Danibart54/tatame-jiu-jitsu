@@ -1,29 +1,10 @@
 {
   "id_tecnica": "S02",
-  "nome": "Saída de cotovelo",
-  "agente": "professor-quiz",
-  "data": "2026-12-16",
-  "status": "rascunho",
-  "ficha": {
-    "objetivo": "Sair da montada e repor a guarda, ficando por baixo.",
-    "prerequisito": "Cotovelos colados no corpo.",
-    "passos": [
-      "Ficar de lado com os cotovelos fechados",
-      "Cotovelo encostado no joelho dele",
-      "Fuga de quadril para tirar a perna",
-      "Recolocar a perna e repor a guarda"
-    ],
-    "pontos_atencao": [
-      "Cotovelos nunca abertos",
-      "Fuga de quadril, não empurrão",
-      "Recuperar uma perna de cada vez"
-    ],
-    "erro_comum": "Empurrar o peito dele com os braços esticados.",
-    "principio_principal": "quadril",
-    "principios_secundarios": ["espaco"],
-    "continuacao": { "id": "S01", "nome": "Barrigada (upa)", "quando": "Se ele abaixar o peso e travar a perna, prender braço e pé do mesmo lado e inverter." },
-    "seguranca": null
-  },
+  "aprovado_em": "2026-12-16",
+  "origem": [
+    "inbox/quiz/S02.json",
+    "inbox/quiz/S02.json (alternativas fracas trocadas)"
+  ],
   "perguntas": [
     {
       "id": "S02-Q1",
@@ -85,7 +66,7 @@
       "enunciado": "O que costuma acontecer se você empurrar o peito dele com os braços esticados?",
       "alternativas": [
         "Ele se cansa e alivia a pressão",
-        "Você cria espaço e repõe a guarda mais rápido",
+        "Você cria espaço e repõe a guarda",
         "Ele sobe a montada ou pega seu braço esticado",
         "Ele perde a base e você inverte"
       ],
@@ -106,7 +87,7 @@
         "Empurrar mais forte com os braços",
         "Virar de costas para escapar",
         "Pé no quadril dele para repor a guarda",
-        "Barrigada: prender braço e pé do mesmo lado e inverter"
+        "Inverter com a barrigada (S01)"
       ],
       "correta": 3,
       "explicacoes": [
@@ -122,9 +103,9 @@
       "tipo": "prerequisito",
       "enunciado": "Você está de lado. Onde o cotovelo deve encostar?",
       "alternativas": [
-        "No joelho dele, bloqueando enquanto o quadril foge",
-        "No chão, longe do corpo",
-        "No peito dele, empurrando",
+        "No joelho dele, bloqueando a perna",
+        "No chão, longe do corpo, para ter base",
+        "No peito dele, empurrando para longe",
         "No seu próprio peito, longe da perna dele"
       ],
       "correta": 0,
@@ -143,7 +124,7 @@
         "Puxar as duas pernas de uma vez com força",
         "Voltar a ficar chapado e recomeçar",
         "Soltar os cotovelos para empurrar o quadril dele",
-        "Fazer nova fuga de quadril para o outro lado e recuperar a segunda perna"
+        "Nova fuga de quadril para o outro lado"
       ],
       "correta": 3,
       "explicacoes": [
@@ -158,15 +139,15 @@
       "tipo": "comparacao",
       "enunciado": "Qual é a diferença entre a saída de cotovelo e a barrigada?",
       "alternativas": [
-        "A saída de cotovelo repõe a guarda por baixo; a barrigada inverte e termina por cima",
-        "A barrigada repõe a guarda; a saída de cotovelo termina por cima",
+        "A de cotovelo repõe a guarda; a barrigada inverte",
+        "A barrigada repõe a guarda; a de cotovelo inverte",
         "As duas terminam por cima, só muda o lado",
-        "A saída de cotovelo usa ponte; a barrigada usa só fuga de quadril"
+        "A de cotovelo usa ponte; a barrigada, fuga de quadril"
       ],
       "correta": 0,
       "explicacoes": [
         "Certo: uma recupera a guarda, a outra troca de posição com ele.",
-        "Está invertido.",
+        "Está invertido: a barrigada inverte e a de cotovelo repõe a guarda.",
         "Só a barrigada termina por cima.",
         "É o contrário: a barrigada depende da ponte; a saída de cotovelo, da fuga de quadril."
       ],
@@ -175,6 +156,5 @@
   ],
   "ancora_memoria": "Cotovelo fechado, quadril que foge, uma perna de cada vez.",
   "dica_drill": "1 minuto em dupla: o parceiro fica montado parado. Cotovelo no joelho dele, fuga de quadril, recupere uma perna e depois a outra. Alterne o lado a cada repetição.",
-  "tipos_ausentes": ["momento_video"],
-  "observacoes": "Sem pergunta de momento do vídeo: não há como confirmar timestamps dos vídeos GwESdD73WMg e ux8R6GGm4RU."
+  "revisado_em": "2026-12-17"
 }

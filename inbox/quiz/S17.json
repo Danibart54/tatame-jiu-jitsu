@@ -1,29 +1,7 @@
 {
   "id_tecnica": "S17",
-  "nome": "Defesa do triângulo",
-  "agente": "professor-quiz",
-  "data": "2026-12-17",
-  "status": "rascunho",
-  "ficha": {
-    "objetivo": "Impedir que ele encaixe o triângulo quando você está na guarda fechada dele.",
-    "prerequisito": "Postura reta e os dois cotovelos para dentro.",
-    "passos": [
-      "Firmar a postura: coluna reta e cabeça alta",
-      "Fechar os dois cotovelos para dentro",
-      "Ombro para frente, empurrando o joelho dele",
-      "Passar a guarda"
-    ],
-    "pontos_atencao": [
-      "Nunca um braço dentro e outro fora",
-      "Postura antes de tudo",
-      "Ombro para frente"
-    ],
-    "erro_comum": "Puxar a cabeça para fora com o braço dentro: o laço só aperta.",
-    "principio_principal": "postura",
-    "principios_secundarios": ["protecao"],
-    "continuacao": { "id": "S18", "nome": "Saída do triângulo empilhando", "quando": "Se ele ajusta o ângulo e o triângulo fecha, ficar de pé e empilhar." },
-    "seguranca": null
-  },
+  "aprovado_em": "2026-12-17",
+  "origem": "inbox/quiz/S17.json",
   "perguntas": [
     {
       "id": "S17-Q1",
@@ -121,10 +99,10 @@
       "tipo": "continuacao",
       "enunciado": "Mesmo com a defesa, ele ajusta o ângulo e o triângulo fecha. O que fazer?",
       "alternativas": [
-        "Puxar a cabeça para trás com força",
-        "Deitar e esperar ele soltar",
-        "Ficar de pé, empilhar ele nos ombros e tirar o braço",
-        "Abrir os braços para fazer base"
+        "Puxar a cabeça para trás com força para sair",
+        "Deitar no peito dele e esperar ele soltar",
+        "De pé, empilhar ele nos ombros e tirar o braço",
+        "Abrir os dois braços para fazer base e se firmar"
       ],
       "correta": 2,
       "explicacoes": [
@@ -174,7 +152,5 @@
     }
   ],
   "ancora_memoria": "Postura alta, dois cotovelos dentro: nunca um dentro e um fora.",
-  "dica_drill": "1 minuto em dupla: na guarda fechada do parceiro, ele tenta subir a perna para o triângulo. Mantenha postura, cotovelos dentro e ombro no joelho dele. Troque a cada 30 s.",
-  "tipos_ausentes": ["momento_video"],
-  "observacoes": "Sem momento do vídeo: timestamps não conferidos (8_PosuUCnqs, PlO7LBRDgEI). Q7 compara com S15 (vem_antes; a continuação publicada de S15 é S17). A baratoplata (FA11, ligacao ataque) é do bloco 16 e ficou fora para não cobrar técnica de nível 5."
+  "dica_drill": "1 minuto em dupla: na guarda fechada do parceiro, ele tenta subir a perna para o triângulo. Mantenha postura, cotovelos dentro e ombro no joelho dele. Troque a cada 30 s."
 }

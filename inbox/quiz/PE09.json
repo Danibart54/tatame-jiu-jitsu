@@ -1,46 +1,17 @@
 {
   "id_tecnica": "PE09",
-  "nome": "Estima lock",
-  "agente": "professor-quiz",
-  "data": "2026-12-17",
-  "status": "rascunho",
-  "origem": "inbox/posicoes/2026-12-16-ajuste-estima-lock-lado-de-cima.json",
-  "depende_de": "inbox/quiz/PE09-ajuste.json (só vale com o ajuste aplicado)",
-  "fontes": [
-    "https://bjjfanatics.com/blogs/news/what-is-the-estima-lock",
-    "https://digitsu.com/v/guard-passing-single-leg-x-estima-tama-lock-johnny-tama",
-    "https://evolve-mma.com/blog/everything-you-need-to-know-about-the-estima-lock-in-bjj/"
-  ],
-  "ficha": {
-    "objetivo": "Prender o pé de quem está por baixo contra a sua barriga e comprimir pé e tornozelo, enquanto passa a guarda.",
-    "prerequisito": "Passando a guarda, pé de fora dele encostado no seu quadril.",
-    "passos": [
-      "Sentir o pé dele encostar no seu quadril",
-      "Braço de fora prende o pé contra a barriga (meia pegada de mata-leão)",
-      "Fechar a pegada, girar o quadril para dentro e levantar o calcanhar",
-      "Comprimir devagar até o tapinha"
-    ],
-    "pontos_atencao": [
-      "Entra quando o pé encosta",
-      "Pé preso na barriga",
-      "Entrada rápida, pressão lenta"
-    ],
-    "erro_comum": "Aplicar de uma vez, no susto.",
-    "principio_principal": "timing",
-    "principios_secundarios": ["alavanca"],
-    "continuacao": { "id": "P04", "nome": "Passagem cruzando o joelho", "quando": "Ele recolhe o joelho e tira o pé antes de a pegada fechar: siga passando." },
-    "seguranca": "Chave de pé lesiona antes de doer: devagar e soltar no primeiro tapa."
-  },
+  "aprovado_em": "2026-12-17",
+  "origem": "inbox/quiz/PE09.json",
   "perguntas": [
     {
       "id": "PE09-Q1",
       "tipo": "objetivo",
       "enunciado": "Você está passando a guarda e o pé de fora dele encosta no seu quadril. Qual é a ideia do Estima lock?",
       "alternativas": [
-        "Torcer o joelho dele para fora",
-        "Prender o pé contra a sua barriga e comprimir pé e tornozelo",
-        "Pegar as costas dele",
-        "Estrangular com a gola"
+        "Torcer o joelho dele para fora com o calcanhar",
+        "Prender o pé na sua barriga e comprimir",
+        "Subir para as costas dele pela lateral",
+        "Estrangular com a gola enquanto passa"
       ],
       "correta": 1,
       "explicacoes": [
@@ -56,9 +27,9 @@
       "tipo": "prerequisito",
       "enunciado": "Qual momento abre o Estima lock?",
       "alternativas": [
-        "Ele de quatro no tatame",
-        "Você montado nele",
-        "O pé de fora dele encostando no seu quadril enquanto você passa",
+        "Ele de quatro, se defendendo",
+        "Você montado nele, peito colado",
+        "O pé dele encostando no seu quadril",
         "Ele te prendendo no ashi garami"
       ],
       "correta": 2,
@@ -93,10 +64,10 @@
       "tipo": "erro",
       "enunciado": "O que acontece se você aplicar o Estima lock de uma vez, no susto?",
       "alternativas": [
-        "Ele escapa com mais facilidade",
-        "Pode lesionar o pé dele antes de ele bater",
-        "Nada: é uma chave segura",
-        "Você perde a passagem"
+        "Ele escapa com mais facilidade da pegada",
+        "Pode lesionar o pé antes de ele bater",
+        "Nada: é uma chave segura de qualquer jeito",
+        "Você perde a passagem que estava fazendo"
       ],
       "correta": 1,
       "explicacoes": [
@@ -112,10 +83,10 @@
       "tipo": "continuacao",
       "enunciado": "Ele recolhe o joelho e tira o pé antes de a sua pegada fechar. O que vem depois?",
       "alternativas": [
-        "Sentar e puxar a guarda",
-        "Recuar e recomeçar em pé",
+        "Sentar e puxar para a sua guarda",
+        "Recuar e recomeçar a passagem em pé",
         "Insistir na pegada do pé que já saiu",
-        "Seguir passando, cruzando o joelho (P04)"
+        "Passar cruzando o joelho (P04)"
       ],
       "correta": 3,
       "explicacoes": [
@@ -131,10 +102,10 @@
       "tipo": "situacao",
       "enunciado": "Você prendeu o pé dele contra a barriga e fechou a pegada. Qual é o próximo movimento?",
       "alternativas": [
-        "Girar o quadril para dentro e levantar o calcanhar dele",
-        "Soltar a pegada e segurar a ponta do pé com as mãos",
-        "Afastar o pé do seu corpo",
-        "Cair para trás no ashi garami"
+        "Girar o quadril para dentro e subir o calcanhar",
+        "Soltar a pegada e segurar a ponta do pé",
+        "Afastar o pé do seu corpo para ganhar ângulo",
+        "Cair para trás e entrar no ashi garami"
       ],
       "correta": 0,
       "explicacoes": [
@@ -150,10 +121,10 @@
       "tipo": "comparacao",
       "enunciado": "Qual é a diferença entre o Estima lock e a chave de pé reta (PE02)?",
       "alternativas": [
-        "As duas atacam o joelho",
-        "A chave reta é aplicada em pé, passando",
-        "O Estima lock entra enquanto você passa a guarda; a chave reta sai do ashi garami",
-        "O Estima lock só existe sem kimono"
+        "As duas atacam o joelho, e não o tornozelo",
+        "A chave reta é aplicada em pé, passando a guarda dele",
+        "O Estima sai da passagem; a reta, do ashi garami",
+        "O Estima lock só existe na luta sem kimono"
       ],
       "correta": 2,
       "explicacoes": [
@@ -179,14 +150,12 @@
       "explicacoes": [
         "Terminar o movimento depois do tapa pode lesionar o pé.",
         "Qualquer pressão depois do tapa é desnecessária.",
-        "Pergunte depois; primeiro solte.",
+        "Pergunte se ele está bem só depois; primeiro solte o pé.",
         "Certo: o tapa encerra a chave na hora."
       ],
       "revisao_professor": true
     }
   ],
   "ancora_memoria": "Pé no quadril? Abraça na barriga, gira e levanta o calcanhar.",
-  "dica_drill": "1 minuto em dupla: o parceiro joga single-leg X e encosta o pé de fora no seu quadril. Abrace o pé contra a barriga e feche a pegada, sem comprimir. Solte, passe e repita.",
-  "tipos_ausentes": ["momento_video"],
-  "observacoes": "Substitui o quiz de template do PE09 (não há quiz aprovado). Todas as perguntas que dependem do lado da chave estão marcadas (dúvida do professor: o lado do Estima lock). Os vídeos legado do PE09 não foram conferidos para saber se mostram a chave por cima; sem timestamp."
+  "dica_drill": "1 minuto em dupla: o parceiro joga single-leg X e encosta o pé de fora no seu quadril. Abrace o pé contra a barriga e feche a pegada, sem comprimir. Solte, passe e repita."
 }

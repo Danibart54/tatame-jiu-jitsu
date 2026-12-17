@@ -1,81 +1,15 @@
 {
   "id_tecnica": "FA13",
-  "nome": "Mir lock da guarda fechada",
-  "agente": "professor-quiz",
-  "data": "2026-12-16",
-  "status": "rascunho",
-  "origem": "inbox/posicoes/2026-12-16-mir-lock-guarda-fechada.json",
-  "fontes": [
-    "https://www.flograppling.com/articles/12792696-bear-traps-mir-locks-more-technical-trends-from-2024-adcc-worlds",
-    "https://www.youtube.com/watch?v=JOp-kzrRBw8",
-    "https://www.youtube.com/watch?v=RgfvoXZhzug"
-  ],
-  "tecnica": {
-    "id": "FA13",
-    "nome": "Mir lock da guarda fechada",
-    "bloco": 16,
-    "nivel": 4,
-    "modalidade": "ambos",
-    "obrigatoria": false,
-    "posicao_partida": "Guarda fechada – por baixo",
-    "posicao_chegada": "Finalização",
-    "objetivo_tipo": "finalizar",
-    "objetivo": "Torcer o ombro prendendo o braço no overhook e levando o cotovelo dele para dentro",
-    "prerequisito": "Postura dele quebrada e overhook firme no braço",
-    "passos": [
-      "Quebrar a postura dele e prender o braço por cima (overhook)",
-      "Prender o punho e a mão dele no seu ombro",
-      "Travar as mãos, palma com palma, com o braço dele dentro do abraço",
-      "Com os antebraços, levar o cotovelo dele para dentro devagar, girando o ombro"
-    ],
-    "pontos_atencao": [
-      "Overhook firme antes de travar as mãos",
-      "Punho dele preso no seu ombro",
-      "Pressão lenta: a chave entra rápido"
-    ],
-    "erro_comum": "Overhook solto: ele puxa o braço antes de você travar as mãos",
-    "principios": [
-      { "id": "alavanca", "principal": true },
-      { "id": "pegadas", "principal": false },
-      { "id": "angulo", "principal": false }
-    ],
-    "reacao_parceiro": "Estica o braço para tirar o cotovelo da chave",
-    "continuacao": "G02",
-    "conexoes": ["G02", "G04", "G05", "G09", "G12", "G15", "NE02", "S23"],
-    "videos": [
-      { "youtube_id": "JOp-kzrRBw8", "idioma": "en" },
-      { "youtube_id": "RgfvoXZhzug", "idioma": "en" }
-    ],
-    "seguranca": "Chave de ombro que entra rápido e dá pouco aviso: aplique devagar e solte no primeiro tapa. A regra por faixa ainda não foi confirmada: não use em competição de faixa branca até o professor confirmar."
-  },
-  "ficha": {
-    "objetivo": "Finalizar torcendo o ombro a partir do overhook, levando o cotovelo dele para dentro.",
-    "prerequisito": "Postura dele quebrada e overhook firme.",
-    "passos": [
-      "Quebrar a postura e prender o braço no overhook",
-      "Prender o punho e a mão dele no seu ombro",
-      "Travar as mãos, palma com palma",
-      "Antebraços levam o cotovelo dele para dentro, devagar"
-    ],
-    "pontos_atencao": [
-      "Overhook firme antes de travar as mãos",
-      "Punho dele preso no seu ombro",
-      "Pressão lenta"
-    ],
-    "erro_comum": "Overhook solto: ele puxa o braço antes de você travar as mãos.",
-    "principio_principal": "alavanca",
-    "principios_secundarios": ["pegadas", "angulo"],
-    "continuacao": { "id": "G02", "nome": "Armlock da guarda fechada", "quando": "Se ele estica o braço para tirar o cotovelo da chave, o braço esticado vira armlock." },
-    "seguranca": "Chave de ombro que entra rápido: devagar e soltar no primeiro tapa. Regra por faixa a confirmar."
-  },
+  "aprovado_em": "2026-12-16",
+  "origem": "inbox/quiz/FA13.json",
   "perguntas": [
     {
       "id": "FA13-Q1",
       "tipo": "objetivo",
       "enunciado": "Da guarda fechada, com o braço dele preso no overhook, qual é o objetivo do Mir lock?",
       "alternativas": [
-        "Estrangular puxando a gola com a mão do overhook",
-        "Torcer o ombro dele levando o cotovelo para dentro",
+        "Estrangular puxando a gola dele com a mão do overhook",
+        "Torcer o ombro dele levando o cotovelo dele para dentro",
         "Hiperestender o cotovelo girando o quadril",
         "Raspar e cair montado"
       ],
@@ -92,7 +26,7 @@
       "tipo": "prerequisito",
       "enunciado": "O que precisa estar pronto antes de montar o Mir lock?",
       "alternativas": [
-        "Pé no quadril dele e guarda aberta",
+        "Pé no quadril dele e guarda aberta para ganhar ângulo",
         "Pegada em figura 4 no punho dele",
         "Postura dele quebrada e overhook firme no braço",
         "Ele em pé dentro da sua guarda"
@@ -129,7 +63,7 @@
       "enunciado": "O que acontece se o overhook ficar solto antes de você travar as mãos?",
       "alternativas": [
         "Ele puxa o braço para fora e a chave some",
-        "A chave aperta mais rápido",
+        "A chave aperta mais rápido, porque o braço fica mais livre",
         "Ele fica preso do mesmo jeito",
         "Você passa direto para a montada"
       ],
@@ -184,10 +118,10 @@
       "tipo": "comparacao",
       "enunciado": "Qual é a diferença entre o Mir lock e a kimura da guarda (G04)?",
       "alternativas": [
-        "A kimura usa figura 4 no punho; o Mir lock parte do overhook com as mãos travadas",
-        "Os dois são estrangulamentos",
-        "O Mir lock ataca o cotovelo; a kimura, o punho",
-        "A kimura só funciona sem kimono"
+        "Kimura: figura 4 no punho; Mir lock: overhook e mãos travadas",
+        "Os dois são estrangulamentos, só muda a mão que puxa a gola",
+        "O Mir lock ataca o cotovelo dele; a kimura ataca o punho dele",
+        "A kimura só funciona sem kimono; o Mir lock usa a roupa"
       ],
       "correta": 0,
       "explicacoes": [
@@ -203,8 +137,8 @@
       "tipo": "situacao",
       "enunciado": "Você tem o overhook, mas ele mantém a postura alta e afasta o tronco. O que faz antes do Mir lock?",
       "alternativas": [
-        "Quebra a postura dele puxando com as pernas",
-        "Abre a guarda e empurra ele para longe",
+        "Quebra a postura dele puxando com as pernas para perto",
+        "Abre a guarda e empurra ele para longe com os pés",
         "Solta o overhook para pegar a gola",
         "Ataca o Mir lock mesmo com a postura alta"
       ],
@@ -220,6 +154,5 @@
   ],
   "ancora_memoria": "Overhook firme, mãos juntas, cotovelo para dentro.",
   "dica_drill": "1 minuto em dupla: da guarda fechada, quebre a postura, pegue o overhook, prenda o punho dele no seu ombro e trave as mãos. Gire só até o parceiro sentir e solte. Alterne os lados.",
-  "tipos_ausentes": ["momento_video"],
-  "observacoes": "Mecânica baseada no artigo da FloGrappling (gable grip, punho preso no ombro, antebraços levando o cotovelo para dentro, 'parecido com a americana') e nos títulos dos vídeos (oEmbed conferido em 2026-12-16: 'Mir Lock from Closed Guard Over Hook', Sticks and Stones BJJ; 'Overhook Americana from Closed Guard (Mir Lock)', Força Martial Arts & Fitness). Sem timestamps confirmados, sem pergunta de momento do vídeo. Continuação escolhida: G02 (braço esticado vira armlock, mesma lógica de M13 após a americana), no lugar de copiar o G12 -> G05. Nenhuma pergunta sobre regra por faixa: depende de confirmação do professor."
+  "observacoes": "Certa concentrada (5/2/1/0): o índice correta não pode mudar neste reequilíbrio (ordem dada pelo dono); fica para o próximo ciclo de revisão."
 }

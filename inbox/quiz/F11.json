@@ -1,30 +1,7 @@
 {
   "id_tecnica": "F11",
-  "nome": "Quebra-queda para trás (ushiro ukemi)",
-  "agente": "professor-quiz",
-  "data": "2026-12-17",
-  "status": "rascunho",
-  "origem": "public/data/tecnicas.json (ficha publicada); refaz o quiz de template, lote 1D",
-  "ficha": {
-    "objetivo": "Cair de costas com segurança, sem bater cabeça e coluna.",
-    "prerequisito": "Queixo no peito durante toda a queda.",
-    "passos": [
-      "Agachar e sentar perto dos calcanhares",
-      "Rolar para trás com a coluna arredondada",
-      "Bater os dois braços no chão",
-      "Voltar sentado"
-    ],
-    "pontos_atencao": [
-      "Coluna redonda como uma bola",
-      "Braços batem a cerca de 45°",
-      "Cabeça nunca encosta no chão"
-    ],
-    "erro_comum": "Cair com as costas retas e a cabeça para trás.",
-    "principio_principal": "protecao",
-    "principios_secundarios": [],
-    "continuacao": { "id": "F01", "nome": "Rolamento de costas", "quando": "Quando a queda tem força para seguir: passe por cima do ombro e volte em base." },
-    "seguranca": "Começar sentado perto dos calcanhares; só depois cair de pé ou receber queda."
-  },
+  "aprovado_em": "2026-12-17",
+  "origem": "inbox/quiz/F11.json",
   "perguntas": [
     {
       "id": "F11-Q1",
@@ -70,7 +47,7 @@
         "Para cair mais rápido",
         "Para empurrar o parceiro com as pernas",
         "Para ficar chapado e parar a queda de uma vez",
-        "Para rolar e espalhar o impacto, sem uma pancada só"
+        "Para rolar e espalhar o impacto"
       ],
       "correta": 3,
       "explicacoes": [
@@ -86,7 +63,7 @@
       "enunciado": "Você cai com as costas retas e a cabeça para trás. O que acontece?",
       "alternativas": [
         "Você levanta mais rápido",
-        "Nuca e lombar levam a pancada, com risco de lesão",
+        "Nuca e lombar levam a pancada",
         "Os braços ficam mais livres para bater",
         "Nada, se o tatame for macio"
       ],
@@ -105,9 +82,9 @@
       "enunciado": "Ao puxar a guarda sentando (GM13), o que do quebra-queda para trás você aproveita?",
       "alternativas": [
         "Pular e cair sentado com força",
-        "Sentar perto do calcanhar com queixo no peito, sem cair chapado",
+        "Sentar perto do calcanhar, queixo no peito",
         "Cair de costas retas para ganhar força",
-        "Soltar as pegadas antes de sentar"
+        "Soltar as pegadas dele antes de sentar no chão"
       ],
       "correta": 1,
       "explicacoes": [
@@ -123,10 +100,10 @@
       "tipo": "continuacao",
       "enunciado": "Você caiu para trás e a queda ainda tem força para seguir. Para onde ela evolui?",
       "alternativas": [
-        "Fuga de quadril (F03)",
-        "Moldura por baixo (F12)",
-        "Entrada de quadril (F15)",
-        "Rolamento de costas (F01): passar por cima do ombro e voltar em base"
+        "Fuga de quadril (F03): afasta o quadril",
+        "Moldura por baixo (F12): trava quem vem por cima",
+        "Entrada de quadril (F15): gira e derruba",
+        "Rolamento de costas (F01): volta em base"
       ],
       "correta": 3,
       "explicacoes": [
@@ -142,9 +119,9 @@
       "tipo": "comparacao",
       "enunciado": "Qual é a diferença entre o quebra-queda para trás e o rolamento de costas (F01)?",
       "alternativas": [
-        "Aqui você bate os braços e volta sentado; no F01 passa por cima do ombro",
+        "Aqui bate os braços; no F01 rola pelo ombro",
         "No F01 a cabeça pode apoiar no chão",
-        "Aqui o queixo fica longe do peito",
+        "Aqui o queixo fica longe do peito o tempo todo",
         "Os dois terminam em pé em base"
       ],
       "correta": 0,
@@ -178,7 +155,5 @@
     }
   ],
   "ancora_memoria": "Queixo no peito, costas de bola, os dois braços batem.",
-  "dica_drill": "1 minuto sozinho: agache, sente perto dos calcanhares, role para trás com as costas redondas e bata os dois braços. Volte sentado e repita.",
-  "tipos_ausentes": ["momento_video"],
-  "observacoes": "A ficha não tem erro de braço (apoiar a mão atrás); ele aparece só como distrator de segurança no Q8. GM13 é do bloco 11, mas está nas ligações e mostra onde a queda para trás aparece na luta; se o professor preferir não citar técnica fora do exame, troque o Q5. Q4 e Q8 são de segurança."
+  "dica_drill": "1 minuto sozinho: agache, sente perto dos calcanhares, role para trás com as costas redondas e bata os dois braços. Volte sentado e repita."
 }

@@ -1,83 +1,17 @@
 {
   "id_tecnica": "CA13",
-  "nome": "Costas pelo truck (rolamento do truck)",
-  "agente": "professor-quiz",
-  "data": "2026-12-17",
-  "status": "rascunho",
-  "origem": "inbox/posicoes/2026-12-16-costas-pelo-truck.json",
-  "tecnica": {
-    "id": "CA13",
-    "nome": "Costas pelo truck (rolamento do truck)",
-    "bloco": 15,
-    "nivel": 5,
-    "modalidade": "ambos",
-    "obrigatoria": false,
-    "posicao_partida": "Truck",
-    "posicao_chegada": "Costas – atacando",
-    "objetivo_tipo": "controlar",
-    "objetivo": "Usar a perna presa no truck como âncora e rolar com o cinto de segurança até as costas dele",
-    "prerequisito": "Perna dele presa no seu gancho tipo lockdown e braço por baixo do braço dele",
-    "passos": [
-      "Do truck, manter a perna dele presa no seu gancho tipo lockdown",
-      "Passar o braço por baixo do braço dele e pegar o tronco (cinto de segurança)",
-      "Rolar por cima do seu ombro, levando-o junto, até ficar atrás dele",
-      "Colocar o segundo gancho e estabilizar nas costas (C05)"
-    ],
-    "pontos_atencao": [
-      "Gancho da perna firme o tempo todo",
-      "Cinto de segurança fechado antes de rolar",
-      "Segundo gancho só depois de estar atrás dele"
-    ],
-    "erro_comum": "Rolar sem a pegada no tronco: ele senta e solta a perna",
-    "principios": [
-      { "id": "posicao", "principal": true },
-      { "id": "quadril", "principal": false },
-      { "id": "pegadas", "principal": false }
-    ],
-    "reacao_parceiro": "Ataca com as mãos o seu segundo gancho para tirá-lo",
-    "continuacao": "C11",
-    "conexoes": ["CA03", "PE05", "C05", "C11", "C06"],
-    "videos": [
-      { "youtube_id": "0EaMFfNuCVA", "idioma": "en", "fonte": "https://www.youtube.com/watch?v=0EaMFfNuCVA" },
-      { "youtube_id": "hApWzZ_f_bA", "idioma": "en", "fonte": "https://www.youtube.com/watch?v=hApWzZ_f_bA" }
-    ],
-    "seguranca": "No rolamento, a perna dele fica presa no seu gancho: role devagar e solte se ele avisar dor no joelho ou na virilha. O twister, que também sai do truck, não faz parte desta técnica.",
-    "fontes": [
-      "https://bjjfanatics.com/blogs/news/the-truck-don-t-be-a-victim",
-      "https://digitsu.com/t/truck-escape"
-    ],
-    "origem": ["inbox/posicoes/2026-12-16-costas-pelo-truck.json"]
-  },
-  "ficha": {
-    "objetivo": "Do truck, chegar às costas sem depender de chave de perna.",
-    "prerequisito": "Gancho na perna dele e braço por baixo do braço dele.",
-    "passos": [
-      "Gancho tipo lockdown firme",
-      "Cinto de segurança no tronco",
-      "Rolar por cima do ombro, levando ele junto",
-      "Segundo gancho e estabilizar"
-    ],
-    "pontos_atencao": [
-      "Gancho firme",
-      "Cinto antes de rolar",
-      "Segundo gancho por último"
-    ],
-    "erro_comum": "Rolar sem o cinto: ele senta e solta a perna.",
-    "principio_principal": "posicao",
-    "principios_secundarios": ["quadril", "pegadas"],
-    "continuacao": { "id": "C11", "nome": "Triângulo de corpo (body triangle)", "quando": "Nas costas, ele luta com as mãos contra o seu segundo gancho: feche o triângulo de corpo." },
-    "seguranca": "Role devagar; perna dele presa no gancho."
-  },
+  "aprovado_em": "2026-12-17",
+  "origem": "inbox/quiz/CA13.json",
   "perguntas": [
     {
       "id": "CA13-Q1",
       "tipo": "objetivo",
       "enunciado": "Você está no truck. Qual é o objetivo desta técnica?",
       "alternativas": [
-        "Finalizar com o esmaga-panturrilha",
-        "Soltar a perna dele e levantar",
-        "Chegar às costas dele sem depender de chave de perna",
-        "Voltar para o 4 apoios por cima"
+        "Finalizar com o esmaga-panturrilha na perna presa",
+        "Soltar a perna dele e levantar para recomeçar em pé",
+        "Chegar às costas sem depender de chave de perna",
+        "Voltar para o 4 apoios por cima, de frente para ele"
       ],
       "correta": 2,
       "explicacoes": [
@@ -92,10 +26,10 @@
       "tipo": "prerequisito",
       "enunciado": "Antes de rolar, o que precisa estar firme?",
       "alternativas": [
-        "Gancho na perna dele e cinto de segurança no tronco",
-        "Só a pegada na faixa dele",
-        "As duas pernas dele soltas",
-        "Ele virado de frente para você"
+        "Gancho na perna dele e cinto no tronco",
+        "Só a pegada na faixa dele, com as duas mãos",
+        "As duas pernas dele soltas e esticadas",
+        "Ele virado de frente para você, de joelhos"
       ],
       "correta": 0,
       "explicacoes": [
@@ -110,10 +44,10 @@
       "tipo": "principio",
       "enunciado": "Ir às costas pelo truck, em vez de arriscar a perna dele, aplica qual princípio principal?",
       "alternativas": [
-        "Base",
+        "Base (equilíbrio por cima)",
         "Posição antes da finalização",
-        "Espaço e moldura (frames)",
-        "Proteção"
+        "Espaço e moldura (com frames)",
+        "Proteção (pescoço e braços)"
       ],
       "correta": 1,
       "explicacoes": [
@@ -165,9 +99,9 @@
       "tipo": "situacao",
       "enunciado": "No truck, você não alcança a perna dele, mas tem o braço por baixo do braço dele. O que faz?",
       "alternativas": [
-        "Solta o gancho para buscar a perna",
-        "Espera ele se mexer",
-        "Fecha o cinto de segurança e rola para as costas",
+        "Solta o gancho para ir buscar a perna dele",
+        "Espera ele se mexer para ver o que faz",
+        "Fecha o cinto e rola para as costas",
         "Abraça a cabeça dele pela frente"
       ],
       "correta": 2,
@@ -183,16 +117,16 @@
       "tipo": "comparacao",
       "enunciado": "Qual é a diferença entre esta técnica e o esmaga-panturrilha (PE05)?",
       "alternativas": [
-        "As duas saem do truck: esta vai às costas; o PE05 ataca a panturrilha",
-        "As duas são chaves de perna",
-        "O PE05 começa nas costas",
-        "Esta técnica é a defesa do PE05"
+        "Esta vai às costas; o PE05 ataca a panturrilha",
+        "As duas são chaves de perna que saem do truck",
+        "O PE05 começa nas costas; esta, no truck",
+        "Esta técnica é a defesa de quem sofre o PE05"
       ],
       "correta": 0,
       "explicacoes": [
         "Certo: são as duas saídas de quem está no truck.",
         "Esta técnica é ida às costas, não chave de perna.",
-        "O PE05 começa no truck.",
+        "O PE05 também começa no truck, igual a esta técnica.",
         "As duas são de quem ataca; a defesa do truck é outra técnica."
       ],
       "tecnica_relacionada": "PE05"
@@ -218,7 +152,5 @@
     }
   ],
   "ancora_memoria": "Perna presa, cinto fechado, rola junto.",
-  "dica_drill": "1 minuto em dupla: do truck, feche o cinto de segurança e role devagar até as costas, sem soltar o gancho. Coloque o segundo gancho, volte ao truck e repita.",
-  "tipos_ausentes": ["momento_video"],
-  "observacoes": "Os passos são rascunho do curador a partir do nome da técnica (ele não assistiu aos vídeos). O professor confere a sequência, principalmente o lado do rolamento (passo 3), que não virou pergunta. O primeiro vídeo entra no truck pelo 4 apoios e o segundo pelo 100 kg; sem timestamp do trecho truck → costas."
+  "dica_drill": "1 minuto em dupla: do truck, feche o cinto de segurança e role devagar até as costas, sem soltar o gancho. Coloque o segundo gancho, volte ao truck e repita."
 }

@@ -1,29 +1,7 @@
 {
   "id_tecnica": "F04",
-  "nome": "Levantada técnica",
-  "agente": "professor-quiz",
-  "data": "2026-12-17",
-  "status": "rascunho",
-  "ficha": {
-    "objetivo": "Levantar do chão sem se expor, já em base de combate.",
-    "prerequisito": "Mão de apoio atrás e braço da frente protegendo o rosto.",
-    "passos": [
-      "Sentado, apoiar uma mão atrás e firmar um pé à frente",
-      "Braço livre na frente do rosto",
-      "Erguer o quadril e passar a perna por baixo e para trás",
-      "Levantar já em base"
-    ],
-    "pontos_atencao": [
-      "Perna passa por baixo e para trás, não para a frente",
-      "Olhar sempre para o parceiro",
-      "Terminar em base, sem ficar de costas"
-    ],
-    "erro_comum": "Levantar de frente para o parceiro apoiando as duas mãos.",
-    "principio_principal": "protecao",
-    "principios_secundarios": ["base"],
-    "continuacao": { "id": "F07", "nome": "Base em pé (postura de combate)", "quando": "Assim que os dois pés tocam o chão, você já está na base em pé." },
-    "seguranca": null
-  },
+  "aprovado_em": "2026-12-17",
+  "origem": "inbox/quiz/F04.json",
   "perguntas": [
     {
       "id": "F04-Q1",
@@ -49,7 +27,7 @@
       "enunciado": "Antes de erguer o quadril, o que precisa estar pronto?",
       "alternativas": [
         "As duas mãos apoiadas à frente do corpo",
-        "Uma mão apoiada atrás e o outro braço protegendo o rosto",
+        "Uma mão atrás e o outro braço protegendo o rosto",
         "As duas pernas esticadas e juntas",
         "O queixo no peito e os dois braços prontos para bater"
       ],
@@ -66,9 +44,9 @@
       "tipo": "erro",
       "enunciado": "Você levanta de frente para ele, com as duas mãos no chão. O que acontece?",
       "alternativas": [
-        "Sua cabeça fica baixa e exposta, fácil de empurrar ou atacar",
-        "Você sobe mais rápido e mais seguro",
-        "Nada muda: o importante é ficar em pé",
+        "Sua cabeça fica baixa e exposta a ataques",
+        "Você sobe mais rápido e com mais segurança",
+        "Nada muda: o importante é só ficar em pé",
         "Você fica mais longe dele ao terminar"
       ],
       "correta": 0,
@@ -85,8 +63,8 @@
       "enunciado": "Por que a perna passa por baixo e para trás, não para a frente?",
       "alternativas": [
         "Para chutar o parceiro durante a subida",
-        "Para ficar de joelhos mais rápido",
-        "Para abrir distância e chegar em base, longe dele",
+        "Para ficar de joelhos mais rápido e firme",
+        "Para abrir distância e já chegar em base",
         "Para cair de costas com segurança se errar"
       ],
       "correta": 2,
@@ -102,16 +80,16 @@
       "tipo": "continuacao",
       "enunciado": "Você terminou a levantada. Como deve estar o seu corpo?",
       "alternativas": [
-        "Pernas esticadas e pés juntos",
+        "Pernas esticadas e pés juntos, bem retos",
         "De costas para ele, ajustando o kimono",
-        "Em base: pés afastados, joelhos dobrados e mãos à frente",
+        "Em base: pés afastados, joelhos dobrados",
         "Inclinado para a frente, com as mãos nos joelhos"
       ],
       "correta": 2,
       "explicacoes": [
         "Pés juntos e pernas esticadas é o erro comum da base em pé.",
         "De costas você não vê o próximo ataque.",
-        "Certo: a levantada termina na base em pé (F07).",
+        "Certo: a levantada termina na base em pé (F07), com as mãos à frente.",
         "Inclinado, a cabeça fica baixa e um empurrão te derruba."
       ],
       "tecnica_relacionada": "F07"
@@ -140,7 +118,7 @@
       "tipo": "comparacao",
       "enunciado": "Sentado, quando a fuga de quadril sentado (F06) é melhor que a levantada técnica?",
       "alternativas": [
-        "Quando você quer continuar no chão e repor a guarda",
+        "Quando quer ficar no chão e repor a guarda",
         "Quando você quer ficar em pé, em base",
         "Quando você está por baixo da montada",
         "Quando você caiu de frente e precisa rolar"
@@ -174,7 +152,5 @@
     }
   ],
   "ancora_memoria": "Mão atrás, braço na frente, perna por baixo: sobe olhando para ele.",
-  "dica_drill": "1 minuto sozinho: sente, levante com a levantada técnica, volte a sentar. Alterne o lado a cada repetição e mantenha os olhos num ponto fixo à frente.",
-  "tipos_ausentes": ["momento_video"],
-  "observacoes": "Sem pergunta de momento do vídeo: não há como confirmar timestamps de 0JY2bjFnpqY e exFCH-38EoI. Dúvida para o professor: a ficha publicada diz 'apoiar a mão atrás e o pé do mesmo lado à frente'. Na forma mais ensinada, o pé firme fica do lado oposto à mão de apoio. Na ficha curta escrevi 'firmar um pé à frente' e nenhuma pergunta depende disso. Nenhuma pergunta de segurança."
+  "dica_drill": "1 minuto sozinho: sente, levante com a levantada técnica, volte a sentar. Alterne o lado a cada repetição e mantenha os olhos num ponto fixo à frente."
 }

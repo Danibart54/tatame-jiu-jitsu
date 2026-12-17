@@ -1,30 +1,7 @@
 {
   "id_tecnica": "F12",
-  "nome": "Moldura (frames) por baixo",
-  "agente": "professor-quiz",
-  "data": "2026-12-17",
-  "status": "rascunho",
-  "origem": "public/data/tecnicas.json (ficha publicada); refaz o quiz de template, lote 1D",
-  "ficha": {
-    "objetivo": "Bloquear o peso de quem está por cima para criar e manter espaço.",
-    "prerequisito": "Antebraços entre vocês antes de ele estabilizar.",
-    "passos": [
-      "Antebraço de dentro no pescoço ou ombro dele",
-      "Outra mão no quadril dele",
-      "Braços travados formando uma estrutura",
-      "Usar o espaço para a fuga de quadril"
-    ],
-    "pontos_atencao": [
-      "Estrutura de ossos, não força de músculo",
-      "Cotovelos dobrados e travados",
-      "Moldura antes da fuga de quadril"
-    ],
-    "erro_comum": "Empurrar com os braços esticados.",
-    "principio_principal": "espaco",
-    "principios_secundarios": ["alavanca"],
-    "continuacao": { "id": "S03", "nome": "Reposição de guarda do 100 kg", "quando": "A moldura segurou o peso: fuja o quadril e traga o joelho para dentro." },
-    "seguranca": null
-  },
+  "aprovado_em": "2026-12-17",
+  "origem": "inbox/quiz/F12.json",
   "perguntas": [
     {
       "id": "F12-Q1",
@@ -34,7 +11,7 @@
         "Finalizar ele por baixo",
         "Empurrar ele para longe com força",
         "Abraçar as costas dele e ficar colado",
-        "Bloquear o peso e criar espaço para o quadril sair"
+        "Bloquear o peso e abrir espaço"
       ],
       "correta": 3,
       "explicacoes": [
@@ -50,7 +27,7 @@
       "enunciado": "Qual é o momento certo de montar a moldura?",
       "alternativas": [
         "Depois que ele ajustar o peso e estabilizar",
-        "Antes de ele estabilizar, com os antebraços entre vocês",
+        "Antes de ele estabilizar o peso",
         "Só quando ele tentar subir para a montada",
         "Quando você já estiver cansado de fugir"
       ],
@@ -67,7 +44,7 @@
       "tipo": "principio",
       "enunciado": "Por que a moldura usa estrutura de ossos, e não força de músculo?",
       "alternativas": [
-        "Osso travado segura o peso sem cansar; músculo cansa logo",
+        "Osso travado não cansa; músculo cansa",
         "Porque deixa os braços esticados e longos",
         "Porque o osso empurra ele para longe",
         "Porque assim você finaliza mais rápido"
@@ -85,9 +62,9 @@
       "tipo": "erro",
       "enunciado": "Você empurra o peito dele com os braços esticados. O que acontece?",
       "alternativas": [
-        "Ele sai de cima na hora",
+        "Ele sai de cima na hora, sem reagir",
         "Você cria espaço e repõe a guarda",
-        "Ele pesa, seus braços cedem e ficam expostos a ataques",
+        "Seus braços cedem e ficam expostos",
         "Ele perde a base e cai para o lado"
       ],
       "correta": 2,
@@ -103,10 +80,10 @@
       "tipo": "continuacao",
       "enunciado": "A moldura segurou o peso e abriu espaço. Qual é o próximo movimento?",
       "alternativas": [
-        "Fugir o quadril e trazer o joelho para repor a guarda (S03)",
-        "Soltar a moldura e abraçar ele",
+        "Fugir o quadril e repor a guarda (S03)",
+        "Soltar a moldura e abraçar o tronco dele",
         "Ficar parado segurando a moldura",
-        "Virar de costas para ele"
+        "Virar de costas para ele e engatinhar"
       ],
       "correta": 0,
       "explicacoes": [
@@ -141,7 +118,7 @@
       "enunciado": "A mesma moldura aparece na retenção de guarda com frames (P19). O que muda lá?",
       "alternativas": [
         "Lá você está por cima",
-        "Lá ele ainda não passou: a moldura impede a passagem",
+        "Lá a moldura impede a passagem",
         "Lá a moldura é feita com os braços esticados",
         "Lá a moldura vai nas pernas dele"
       ],
@@ -162,7 +139,7 @@
         "Empurrar o peito dele com os braços esticados",
         "Abraçar o pescoço dele",
         "Ficar chapado de costas",
-        "Cotovelos dobrados e fechados, abrindo espaço para o quadril"
+        "Cotovelos fechados e espaço para o quadril"
       ],
       "correta": 3,
       "explicacoes": [
@@ -175,7 +152,5 @@
     }
   ],
   "ancora_memoria": "Osso trava, quadril foge.",
-  "dica_drill": "1 minuto em dupla: o parceiro no 100 kg pesa devagar. Monte a moldura no pescoço e no quadril, fuja o quadril e traga o joelho. Troquem de lado a cada 3.",
-  "tipos_ausentes": ["momento_video"],
-  "observacoes": "Única técnica deste lote que parte de posição com parceiro (100 kg – por baixo); por isso a dica de drill é em dupla. Vídeo (pqbIMwr6Xe0) marcado com revisão; sem timestamp. Q6 usa a reacao_parceiro da ficha. Nenhuma pergunta de segurança."
+  "dica_drill": "1 minuto em dupla: o parceiro no 100 kg pesa devagar. Monte a moldura no pescoço e no quadril, fuja o quadril e traga o joelho. Troquem de lado a cada 3."
 }

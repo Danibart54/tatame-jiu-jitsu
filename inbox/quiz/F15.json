@@ -1,40 +1,17 @@
 {
   "id_tecnica": "F15",
-  "nome": "Entrada de quadril (uchi-komi)",
-  "agente": "professor-quiz",
-  "data": "2026-12-17",
-  "status": "rascunho",
-  "origem": "public/data/tecnicas.json (ficha publicada); refaz o quiz de template, lote 1D",
-  "ficha": {
-    "objetivo": "Repetir a entrada de quadril até ela sair rápida e certa nas quedas.",
-    "prerequisito": "Desequilibrar o parceiro para a frente.",
-    "passos": [
-      "Puxar manga e gola para desequilibrar",
-      "Girar os pés para dentro",
-      "Quadril abaixo e além do quadril dele",
-      "Voltar e repetir"
-    ],
-    "pontos_atencao": [
-      "Joelhos dobrados na entrada",
-      "Quadril passa além do quadril dele",
-      "Desequilíbrio antes de girar"
-    ],
-    "erro_comum": "Entrar com as pernas esticadas e o quadril alto.",
-    "principio_principal": "kuzushi",
-    "principios_secundarios": ["base"],
-    "continuacao": { "id": "Q01", "nome": "O-goshi", "quando": "Quando a entrada sai limpa, ela vira a queda completa por cima do quadril." },
-    "seguranca": "O parceiro precisa dominar o rolamento e a queda (ukemi). Controle a projeção e não caia por cima dele."
-  },
+  "aprovado_em": "2026-12-17",
+  "origem": "inbox/quiz/F15.json",
   "perguntas": [
     {
       "id": "F15-Q1",
       "tipo": "objetivo",
       "enunciado": "Para que serve repetir a entrada de quadril sem derrubar o parceiro?",
       "alternativas": [
-        "Ganhar força nos braços para puxar",
-        "Treinar a queda de costas",
-        "Automatizar a entrada, para a queda sair rápida e certa",
-        "Defender a baiana"
+        "Ganhar força nos braços para puxar o parceiro para dentro",
+        "Treinar a queda de costas de quem vai ser projetado",
+        "Automatizar a entrada, para a queda sair rápida e certa na luta",
+        "Defender a baiana, abaixando o quadril na hora certa"
       ],
       "correta": 2,
       "explicacoes": [
@@ -49,10 +26,10 @@
       "tipo": "prerequisito",
       "enunciado": "O que vem antes de girar para dentro?",
       "alternativas": [
-        "Desequilibrar ele para a frente com manga e gola",
-        "Girar sem pegada nenhuma",
-        "Esticar as pernas para ficar alto",
-        "Abaixar a cabeça e olhar o chão"
+        "Desequilibrar ele para a frente, puxando manga e gola",
+        "Girar sem pegada nenhuma, para entrar mais rápido",
+        "Esticar as pernas para ficar mais alto que ele",
+        "Abaixar a cabeça e olhar o chão para ver os pés"
       ],
       "correta": 0,
       "explicacoes": [
@@ -67,10 +44,10 @@
       "tipo": "principio",
       "enunciado": "Por que desequilibrar antes de girar?",
       "alternativas": [
-        "Para ele soltar as pegadas e você girar livre",
+        "Para ele soltar as pegadas e você girar livre por baixo",
         "Para você poder girar puxando só com os braços",
         "Porque o giro só funciona com ele parado e firme",
-        "Com o peso dele para a frente, o quadril levanta ele sem esforço"
+        "Com o peso dele à frente, o quadril o levanta fácil"
       ],
       "correta": 3,
       "explicacoes": [
@@ -85,10 +62,10 @@
       "tipo": "erro",
       "enunciado": "Você entra com as pernas esticadas e o quadril alto. O que acontece?",
       "alternativas": [
-        "Ele sai voando mais fácil",
-        "Seu quadril fica acima do dele e não consegue levantá-lo",
-        "Você ganha mais base",
-        "Ele cai para trás"
+        "Ele sai voando mais fácil, porque você fica mais alto",
+        "Seu quadril fica acima do dele e não o levanta",
+        "Você ganha mais base e segura melhor o peso dele",
+        "Ele cai para trás, por cima das suas pernas esticadas"
       ],
       "correta": 1,
       "explicacoes": [
@@ -103,10 +80,10 @@
       "tipo": "comparacao",
       "enunciado": "No ippon-seoi-nage (Q05), o que muda em relação a esta entrada?",
       "alternativas": [
-        "Não precisa desequilibrar antes",
-        "Você ceifa a perna dele por fora",
-        "O cotovelo entra na axila dele e o braço preso guia a projeção",
-        "Você entra com as pernas esticadas"
+        "Não precisa desequilibrar antes, porque o braço puxa sozinho",
+        "Você ceifa a perna dele por fora, sem girar de costas",
+        "O cotovelo entra na axila dele e o braço guia a queda",
+        "Você entra com as pernas esticadas para ficar mais alto"
       ],
       "correta": 2,
       "explicacoes": [
@@ -122,10 +99,10 @@
       "tipo": "situacao",
       "enunciado": "No uchi-komi, o parceiro trava o quadril e não sai do chão. O que faltou?",
       "alternativas": [
-        "Desequilíbrio: ele estava com a base firme quando você girou",
-        "Força nos braços para puxar mais",
-        "Girar mais rápido com as pernas esticadas",
-        "Olhar nos olhos dele"
+        "Desequilíbrio: a base dele estava firme quando você girou",
+        "Força nos braços para puxar mais forte na hora do giro",
+        "Girar mais rápido, com as pernas esticadas para ganhar altura",
+        "Olhar nos olhos dele para saber a hora de entrar"
       ],
       "correta": 0,
       "explicacoes": [
@@ -159,8 +136,8 @@
       "tipo": "situacao",
       "enunciado": "Você vai passar do uchi-komi para a queda completa. O que garante a segurança do parceiro?",
       "alternativas": [
-        "Cair com todo o peso por cima dele",
-        "Soltar a manga no meio da projeção",
+        "Cair com todo o peso por cima dele, para segurar ele no chão",
+        "Soltar a manga no meio da projeção, para ele cair livre",
         "Projetar rápido, sem olhar o parceiro",
         "Ele saber o ukemi e você controlar a queda até o fim"
       ],
@@ -175,7 +152,5 @@
     }
   ],
   "ancora_memoria": "Primeiro tira a base, depois o quadril entra baixo.",
-  "dica_drill": "1 minuto em dupla: puxe manga e gola, gire os pés, quadril abaixo e além do dele, e volte. Sem derrubar. 10 entradas rápidas e troque.",
-  "tipos_ausentes": ["momento_video"],
-  "observacoes": "A ficha liga a reação 'trava o quadril e não sai do chão' à continuação O-goshi; o Q6 trata a reação como sinal de falta de desequilíbrio, que é o ponto de atenção da própria ficha. Se o professor quiser outra leitura, revise o Q6. Q8 (segurança) depende de o professor ensinar a manter a manga; conferir."
+  "dica_drill": "1 minuto em dupla: puxe manga e gola, gire os pés, quadril abaixo e além do dele, e volte. Sem derrubar. 10 entradas rápidas e troque."
 }

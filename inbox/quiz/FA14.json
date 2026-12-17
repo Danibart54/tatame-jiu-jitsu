@@ -1,75 +1,7 @@
 {
   "id_tecnica": "FA14",
-  "nome": "Defesa do D'Arce e do anaconda",
-  "agente": "professor-quiz",
-  "data": "2026-12-17",
-  "status": "rascunho",
-  "origem": "inbox/posicoes/2026-12-16-defesa-darce-anaconda.json",
-  "tecnica": {
-    "id": "FA14",
-    "nome": "Defesa do D'Arce e do anaconda",
-    "bloco": 16,
-    "nivel": 4,
-    "modalidade": "ambos",
-    "obrigatoria": false,
-    "posicao_partida": "Gravata de frente – por baixo",
-    "posicao_chegada": "Guarda aberta – por baixo",
-    "objetivo_tipo": "proteger",
-    "objetivo": "Impedir que o laço de braço e cabeça feche, brigando pelo punho dele antes do aperto",
-    "prerequisito": "Perceber o braço dele passando por baixo da sua axila, antes de ele segurar o próprio bíceps",
-    "passos": [
-      "Ao sentir o braço dele passando por baixo da sua axila, segurar com as duas mãos o punho que estrangula",
-      "Colar no corpo o cotovelo do braço preso e não deixar a mão dele chegar ao próprio bíceps",
-      "Manter os joelhos sob o quadril, sem esticar o corpo nem baixar a cabeça",
-      "Rolar para o lado do braço preso, para tirar o ângulo de aperto, e recompor a guarda"
-    ],
-    "pontos_atencao": [
-      "Brigar pelo punho antes de a pegada fechar",
-      "Cotovelo do braço preso colado no corpo",
-      "Não esticar o corpo no sprawl dele",
-      "Bater cedo se o aperto já chegou"
-    ],
-    "erro_comum": "Brigar contra o aperto depois que a pegada fechou, em vez de brigar pelo punho antes",
-    "principios": [
-      { "id": "protecao", "principal": true },
-      { "id": "pegadas", "principal": false },
-      { "id": "timing", "principal": false }
-    ],
-    "reacao_parceiro": "Solta o laço e volta para a gravata de frente para buscar as costas",
-    "continuacao": "S09",
-    "conexoes": ["FA01", "FA02", "NE03", "NE04", "S09", "Q11"],
-    "videos": [
-      { "youtube_id": "0RU9BQXwCYk", "idioma": "en", "fonte": "https://www.youtube.com/watch?v=0RU9BQXwCYk" },
-      { "youtube_id": "AuXIy3KHlM8", "idioma": "en", "fonte": "https://www.youtube.com/watch?v=AuXIy3KHlM8" }
-    ],
-    "seguranca": "Estrangulamento encaixado faz apagar em segundos: bata cedo se o aperto já chegou. No treino, quem ataca aperta devagar e solta no primeiro tapa.",
-    "fontes": [
-      "https://digitsu.com/t/darce-defense",
-      "https://bjjmore.com/mexican-ground-karate-escapes-review-craig-jones/",
-      "https://en.wikipedia.com/wiki/Side_choke"
-    ],
-    "origem": ["inbox/posicoes/2026-12-16-defesa-darce-anaconda.json"]
-  },
-  "ficha": {
-    "objetivo": "Não deixar o laço do D'Arce ou do anaconda fechar: a briga é pelo punho, antes do aperto.",
-    "prerequisito": "Perceber cedo o braço dele entrando sob a sua axila.",
-    "passos": [
-      "Duas mãos no punho que estrangula",
-      "Cotovelo do braço preso colado; mão dele longe do bíceps",
-      "Joelhos sob o quadril, sem esticar o corpo nem baixar a cabeça",
-      "Rolar para o lado do braço preso e recompor a guarda"
-    ],
-    "pontos_atencao": [
-      "Punho antes do bíceps",
-      "Cotovelo colado",
-      "Bater cedo se o aperto chegou"
-    ],
-    "erro_comum": "Brigar contra o aperto depois que a pegada fechou.",
-    "principio_principal": "protecao",
-    "principios_secundarios": ["pegadas", "timing"],
-    "continuacao": { "id": "S09", "nome": "Defesa de quatro apoios", "quando": "Se ele solta o laço e volta à gravata de frente para buscar as costas, você está de quatro: defenda e recomponha a guarda." },
-    "seguranca": "Estrangulamento encaixado apaga em segundos: bata cedo."
-  },
+  "aprovado_em": "2026-12-17",
+  "origem": "inbox/quiz/FA14.json",
   "perguntas": [
     {
       "id": "FA14-Q1",
@@ -150,7 +82,7 @@
       "alternativas": [
         "Deitar de barriga para baixo e esperar",
         "Puxar o braço preso para trás com força",
-        "Levantar só a cabeça e empurrar o peito dele",
+        "Levantar só a cabeça e empurrar o peito dele com as mãos",
         "Defesa de quatro apoios (S09) para voltar à guarda"
       ],
       "correta": 3,
@@ -167,10 +99,10 @@
       "tipo": "situacao",
       "enunciado": "Ele deu sprawl e você ficou de quatro, com o corpo esticado. Ele começa a passar o braço. O que faz?",
       "alternativas": [
-        "Traz os joelhos para baixo do quadril e briga pelo punho",
-        "Estica mais o corpo para fugir do braço",
-        "Encosta a cabeça no tatame",
-        "Abraça a perna dele e fica parado"
+        "Traz os joelhos sob o quadril e briga pelo punho",
+        "Estica mais o corpo para fugir do braço dele",
+        "Encosta a cabeça no tatame para esconder o pescoço",
+        "Abraça a perna dele e fica parado esperando"
       ],
       "correta": 0,
       "explicacoes": [
@@ -186,9 +118,9 @@
       "tipo": "comparacao",
       "enunciado": "Por que a mesma defesa serve para o D'Arce (FA01) e para o anaconda (FA02)?",
       "alternativas": [
-        "Os dois são chaves de braço",
-        "Os dois só funcionam com kimono",
-        "Os dois são o mesmo laço de braço e cabeça, com entradas diferentes",
+        "Os dois são chaves de braço que torcem o seu ombro preso",
+        "Os dois só funcionam com kimono, puxando a gola",
+        "São o mesmo laço de braço e cabeça; muda a entrada",
         "Os dois prendem só o pescoço, sem o braço dentro"
       ],
       "correta": 2,
@@ -221,7 +153,5 @@
     }
   ],
   "ancora_memoria": "Punho antes do bíceps, cotovelo colado.",
-  "dica_drill": "1 minuto em dupla: de quatro, o parceiro passa o braço do D'Arce devagar, sem apertar. Você briga pelo punho com as duas mãos e cola o cotovelo. Troquem a cada 3 entradas.",
-  "tipos_ausentes": ["momento_video"],
-  "observacoes": "Sem timestamp conferido nos vídeos (pendência do curador): sem pergunta de momento do vídeo. Nenhuma pergunta depende da direção do rolamento nem de onde termina a defesa (dúvida do professor); a chegada ficou em \"Guarda aberta – por baixo\", como na proposta, e o professor pode trocar para \"100 kg – por cima\". Os vídeos tratam do D'Arce; o anaconda entra pelo texto do digitsu."
+  "dica_drill": "1 minuto em dupla: de quatro, o parceiro passa o braço do D'Arce devagar, sem apertar. Você briga pelo punho com as duas mãos e cola o cotovelo. Troquem a cada 3 entradas."
 }

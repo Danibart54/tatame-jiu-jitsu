@@ -1,30 +1,7 @@
 {
   "id_tecnica": "F10",
-  "nome": "Queda lateral (ukemi lateral)",
-  "agente": "professor-quiz",
-  "data": "2026-12-17",
-  "status": "rascunho",
-  "origem": "public/data/tecnicas.json (ficha publicada); refaz o quiz de template, lote 1D",
-  "ficha": {
-    "objetivo": "Cair de lado sem lesão, espalhando o impacto pelo braço e pelo lado do corpo.",
-    "prerequisito": "Queixo no peito e braço pronto para bater.",
-    "passos": [
-      "Abaixar o corpo e levar uma perna à frente",
-      "Cair de lado com o queixo no peito",
-      "Bater o braço inteiro no chão, a cerca de 45°",
-      "Pernas afastadas, sem cruzar"
-    ],
-    "pontos_atencao": [
-      "Braço inteiro bate, não só a mão",
-      "Cabeça nunca toca o chão",
-      "Pernas não se cruzam"
-    ],
-    "erro_comum": "Apoiar a mão esticada no chão para amortecer.",
-    "principio_principal": "protecao",
-    "principios_secundarios": ["base"],
-    "continuacao": { "id": "Q08", "nome": "O-soto-gari", "quando": "No treino de quedas, quem é derrubado usa a queda lateral para cair com segurança." },
-    "seguranca": "Treinar primeiro agachado e perto do chão; só depois receber quedas do parceiro."
-  },
+  "aprovado_em": "2026-12-17",
+  "origem": "inbox/quiz/F10.json",
   "perguntas": [
     {
       "id": "F10-Q1",
@@ -32,7 +9,7 @@
       "enunciado": "No treino de quedas, o parceiro te derruba de lado. Para que serve a queda lateral?",
       "alternativas": [
         "Impedir que ele complete a queda",
-        "Espalhar o impacto e proteger cabeça e articulações",
+        "Espalhar o impacto e proteger o corpo",
         "Rolar por cima do ombro e já levantar",
         "Agarrar ele para cair junto por cima"
       ],
@@ -52,7 +29,7 @@
         "Mão aberta e braço esticado para apoiar",
         "Olhar para o teto",
         "Pernas juntas e cruzadas",
-        "Queixo no peito e braço pronto para bater"
+        "Queixo no peito e braço pronto"
       ],
       "correta": 3,
       "explicacoes": [
@@ -67,7 +44,7 @@
       "tipo": "principio",
       "enunciado": "Por que se bate o braço inteiro no chão, e não só a mão?",
       "alternativas": [
-        "A área maior recebe o impacto e o punho não leva tudo sozinho",
+        "Para dividir o impacto e poupar o punho",
         "Para ganhar impulso e rolar para trás",
         "Para empurrar o chão e levantar mais rápido",
         "Para segurar a faixa do parceiro na queda"
@@ -87,7 +64,7 @@
       "alternativas": [
         "Nada: a mão esticada amortece bem",
         "Você levanta mais rápido já em base",
-        "O impacto vai todo para punho, cotovelo e ombro",
+        "O impacto vai todo para o braço",
         "Ele perde a base e cai junto com você"
       ],
       "correta": 2,
@@ -104,9 +81,9 @@
       "tipo": "erro",
       "enunciado": "Você cai de lado com as pernas cruzadas. O que dá errado?",
       "alternativas": [
-        "Você perde a pegada da manga",
+        "Você perde a pegada que tinha na manga",
         "A cabeça fica mais protegida",
-        "Pernas e tornozelos batem um no outro e podem torcer",
+        "Os tornozelos batem e podem torcer",
         "Você cai mais longe do parceiro"
       ],
       "correta": 2,
@@ -123,10 +100,10 @@
       "tipo": "continuacao",
       "enunciado": "Em qual destas técnicas você precisa da queda lateral quando é o derrubado?",
       "alternativas": [
-        "O-soto-gari (Q08): ele ceifa sua perna e você cai",
-        "Fuga de quadril (F03)",
-        "Base em pé (F07)",
-        "Moldura por baixo (F12)"
+        "O-soto-gari (Q08): ele ceifa sua perna",
+        "Fuga de quadril (F03): você escapa deitado",
+        "Base em pé (F07): você fica firme sem cair",
+        "Moldura por baixo (F12): você trava o peso dele"
       ],
       "correta": 0,
       "explicacoes": [
@@ -142,10 +119,10 @@
       "tipo": "comparacao",
       "enunciado": "Qual é a diferença entre a queda lateral e o quebra-queda para trás (F11)?",
       "alternativas": [
-        "Na lateral a cabeça pode tocar o chão",
-        "Na F11 não se bate o braço",
-        "Na lateral as pernas ficam cruzadas",
-        "Na lateral você cai de lado e bate um braço; na F11 cai de costas e bate os dois"
+        "Na lateral a cabeça pode tocar o chão no impacto",
+        "Na F11 você cai de costas sem bater o braço",
+        "Na lateral as pernas ficam cruzadas para proteger",
+        "De lado com um braço; de costas com os dois"
       ],
       "correta": 3,
       "explicacoes": [
@@ -177,7 +154,5 @@
     }
   ],
   "ancora_memoria": "Queixo no peito, braço inteiro no chão, pernas sem cruzar.",
-  "dica_drill": "1 minuto sozinho: agachado, caia de lado batendo o braço inteiro a 45°, queixo no peito e pernas afastadas. Alterne os lados a cada queda.",
-  "tipos_ausentes": ["momento_video"],
-  "observacoes": "Fundamento individual: perguntas focadas em para que serve, o que dá errado e onde aparece (Q08, F11, F04). As ligações NE11 e NE12 (quedas sem kimono) não viraram pergunta para não puxar o bloco 17 para o bloco 1. O vídeo (Gg2zhrsPAkM) está marcado com revisão na ficha; sem timestamp. Q4 e Q5 são de segurança."
+  "dica_drill": "1 minuto sozinho: agachado, caia de lado batendo o braço inteiro a 45°, queixo no peito e pernas afastadas. Alterne os lados a cada queda."
 }

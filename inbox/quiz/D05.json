@@ -1,29 +1,7 @@
 {
   "id_tecnica": "D05",
-  "nome": "Saída de gravata lateral no chão",
-  "agente": "professor-quiz",
-  "data": "2026-12-16",
-  "status": "rascunho",
-  "ficha": {
-    "objetivo": "Escapar da gravata lateral no chão (agressor no kesa-gatame) e repor a guarda.",
-    "prerequisito": "Mão de dentro protegendo o pescoço antes de qualquer movimento.",
-    "passos": [
-      "Mão de dentro protege o pescoço",
-      "Ficar de lado, de frente para o agressor",
-      "Criar espaço com fuga de quadril",
-      "Recolocar a perna e repor a guarda"
-    ],
-    "pontos_atencao": [
-      "Ficar de lado, nunca chapado",
-      "Fuga de quadril antes de virar",
-      "Pescoço sempre protegido"
-    ],
-    "erro_comum": "Ficar de costas no chão e tentar empurrar a cabeça dele.",
-    "principio_principal": "protecao",
-    "principios_secundarios": ["quadril"],
-    "continuacao": { "id": "S13", "nome": "Saída do kesa-gatame", "quando": "Se não abrir espaço para repor a guarda, encaixar o quadril por baixo e inverter." },
-    "seguranca": "Treinar a gravata sem apertar o pescoço; o parceiro solta ao primeiro tapa."
-  },
+  "aprovado_em": "2026-12-16",
+  "origem": "inbox/quiz/D05.json",
   "perguntas": [
     {
       "id": "D05-Q1",
@@ -84,10 +62,10 @@
       "tipo": "erro",
       "enunciado": "O que acontece se você ficar chapado de costas e empurrar a cabeça dele?",
       "alternativas": [
-        "Ele perde a base e você inverte",
-        "Você cria espaço para repor a guarda",
-        "Nada muda, a saída só fica mais lenta",
-        "Você cansa os braços e ele mantém ou aperta a gravata"
+        "Ele perde a base e você inverte por cima dele",
+        "Você cria espaço com os braços e repõe a guarda",
+        "Nada muda; a saída só fica mais lenta e cansativa",
+        "Seus braços cansam e ele mantém ou aperta a gravata"
       ],
       "correta": 3,
       "explicacoes": [
@@ -102,10 +80,10 @@
       "tipo": "continuacao",
       "enunciado": "Você protegeu o pescoço, mas ele está colado e não sai espaço para a guarda. Qual técnica continua daqui?",
       "alternativas": [
-        "Saída de gravata lateral em pé",
+        "Saída de gravata lateral em pé, mantendo a base",
         "Saída do kesa-gatame: quadril por baixo e inverter",
-        "Virada de quatro",
-        "Saída de cotovelo"
+        "Virada de quatro: girar de bruços e subir nos joelhos",
+        "Saída de cotovelo: cotovelo no joelho e repor a guarda"
       ],
       "correta": 1,
       "explicacoes": [
@@ -123,8 +101,8 @@
       "alternativas": [
         "Solta a mão para empurrar o rosto dele com as duas",
         "Vira de costas para ele para fugir do aperto",
-        "Mantém a mão, fica de lado e segue a fuga de quadril",
-        "Fica parado esperando ele cansar"
+        "Mantém a mão, fica de lado e foge o quadril",
+        "Fica parado esperando ele cansar de apertar"
       ],
       "correta": 2,
       "explicacoes": [
@@ -140,7 +118,7 @@
       "tipo": "comparacao",
       "enunciado": "Qual é a principal diferença entre sair da gravata lateral em pé (D03) e no chão (D05)?",
       "alternativas": [
-        "Em pé, o foco é não ser derrubado; no chão, proteger o pescoço e usar o quadril",
+        "Em pé, evitar a queda; no chão, proteger pescoço e usar quadril",
         "Em pé se usa fuga de quadril; no chão, só a força dos braços",
         "No chão não precisa proteger o pescoço, porque o peso dele alivia",
         "As duas são iguais, só muda o lado da gravata"
@@ -161,20 +139,18 @@
       "alternativas": [
         "Para ficar de costas para ele e proteger o rosto",
         "Para empurrar a cabeça dele com os braços esticados",
-        "Para ele soltar a gravata por desconforto",
-        "Porque de lado o quadril se move e cria espaço; chapado, o peso dele prende"
+        "Para levantar direto, mesmo com a cabeça ainda presa",
+        "Porque de lado o quadril se move e abre espaço"
       ],
       "correta": 3,
       "explicacoes": [
         "De frente para ele, não de costas; de costas você entrega o pescoço.",
         "Braço esticado é o erro comum; ficar de lado serve para usar o quadril.",
-        "Ele não solta por desconforto; a saída depende do seu movimento.",
-        "Certo: controle de quadril só funciona de lado."
+        "Ficar de lado não serve para levantar; com a cabeça presa, o pescoço fica sob o peso dele.",
+        "Certo: controle de quadril só funciona de lado; chapado, o peso dele prende."
       ]
     }
   ],
   "ancora_memoria": "Mão no pescoço, de lado, quadril para fora.",
-  "dica_drill": "1 minuto em dupla: o parceiro monta a gravata lateral no chão sem apertar; você põe a mão no pescoço, vira de lado, faz 2-3 fugas de quadril e repõe a guarda. Alterne os lados a cada repetição.",
-  "tipos_ausentes": ["momento_video"],
-  "observacoes": "Sem pergunta de momento do vídeo: não há como confirmar timestamps dos vídeos iaIrYyTf78o e ob_vcbUU92c."
+  "dica_drill": "1 minuto em dupla: o parceiro monta a gravata lateral no chão sem apertar; você põe a mão no pescoço, vira de lado, faz 2-3 fugas de quadril e repõe a guarda. Alterne os lados a cada repetição."
 }

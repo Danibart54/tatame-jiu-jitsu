@@ -1,82 +1,15 @@
 {
   "id_tecnica": "NE13",
-  "nome": "Saída da gravata de frente para as costas (sucker drag)",
-  "agente": "professor-quiz",
-  "data": "2026-12-17",
-  "status": "rascunho",
-  "origem": "inbox/posicoes/2026-12-16-saida-gravata-de-frente-sucker-drag.json",
-  "tecnica": {
-    "id": "NE13",
-    "nome": "Saída da gravata de frente para as costas (sucker drag)",
-    "bloco": 17,
-    "nivel": 3,
-    "modalidade": "ambos",
-    "obrigatoria": false,
-    "posicao_partida": "Gravata de frente – por baixo",
-    "posicao_chegada": "Costas – atacando",
-    "objetivo_tipo": "sair",
-    "objetivo": "Sair da gravata de frente puxando o braço dele por cima da sua cabeça e passando para as costas",
-    "prerequisito": "Pescoço protegido e postura levantada, antes de qualquer pegada dele fechar",
-    "passos": [
-      "Proteger o pescoço: queixo para baixo e mão no punho do braço que abraça a cabeça",
-      "Levantar a postura, com os quadris sob os ombros, sem ficar de quatro com o corpo esticado",
-      "Puxar o braço dele por cima da sua cabeça e girar a cabeça para fora",
-      "Passar para o lado e por trás e pegar as costas (cinto de segurança)"
-    ],
-    "pontos_atencao": [
-      "Queixo para baixo e mão no punho dele",
-      "Quadril sob os ombros, sem corpo esticado",
-      "Sair antes de a pegada dele fechar"
-    ],
-    "erro_comum": "Ficar parado de quatro com a cabeça baixa, esperando a pegada dele fechar",
-    "principios": [
-      { "id": "postura", "principal": true },
-      { "id": "protecao", "principal": false },
-      { "id": "angulo", "principal": false }
-    ],
-    "reacao_parceiro": "Abaixa o quadril e tenta virar de frente para esconder as costas",
-    "continuacao": "C05",
-    "conexoes": ["NE03", "NE04", "FA07", "FA08", "NC07", "C05", "S09"],
-    "videos": [
-      { "youtube_id": "Etm-WTuI_g0", "idioma": "en", "fonte": "https://www.youtube.com/watch?v=Etm-WTuI_g0" },
-      { "youtube_id": "6xEaLFIjlQ8", "idioma": "en", "fonte": "https://www.youtube.com/watch?v=6xEaLFIjlQ8" }
-    ],
-    "seguranca": "Esta saída vale antes de a pegada fechar. Se a guilhotina ou a gravata já encaixou e o aperto chegou, bata. No drill, quem está por cima segura a cabeça sem apertar.",
-    "fontes": [
-      "https://bjjfanatics.com/blogs/news/the-standing-front-headlock",
-      "https://www.youtube.com/watch?v=Etm-WTuI_g0",
-      "https://bjjmore.com/mexican-ground-karate-escapes-review-craig-jones/"
-    ],
-    "origem": ["inbox/posicoes/2026-12-16-saida-gravata-de-frente-sucker-drag.json"]
-  },
-  "ficha": {
-    "objetivo": "Sair da gravata de frente e chegar às costas dele, antes de qualquer pegada fechar.",
-    "prerequisito": "Pescoço protegido e postura alta.",
-    "passos": [
-      "Queixo para baixo e mão no punho dele",
-      "Quadril sob os ombros, postura alta",
-      "Braço dele por cima da sua cabeça; cabeça gira para fora",
-      "Passar por trás e fechar o cinto de segurança"
-    ],
-    "pontos_atencao": [
-      "Pescoço primeiro",
-      "Postura alta",
-      "Sair cedo"
-    ],
-    "erro_comum": "Ficar parado de quatro, cabeça baixa, esperando a pegada dele.",
-    "principio_principal": "postura",
-    "principios_secundarios": ["protecao", "angulo"],
-    "continuacao": { "id": "C05", "nome": "Cinto de segurança e ganchos", "quando": "Chegou às costas e ele abaixa o quadril para virar de frente: feche o cinto e coloque os ganchos." },
-    "seguranca": "Com o aperto já encaixado, bata. A saída é preventiva."
-  },
+  "aprovado_em": "2026-12-17",
+  "origem": "inbox/quiz/NE13.json",
   "perguntas": [
     {
       "id": "NE13-Q1",
       "tipo": "objetivo",
       "enunciado": "Ele segura a sua cabeça na gravata de frente. Qual é a ideia do sucker drag?",
       "alternativas": [
-        "Agarrar as duas pernas dele e derrubar",
-        "Puxar o braço dele por cima da sua cabeça e passar para as costas dele",
+        "Agarrar as duas pernas dele e derrubar mesmo com a cabeça presa",
+        "Puxar o braço dele por cima da sua cabeça e ir às costas",
         "Deitar de costas e puxar a guarda",
         "Empurrar a cabeça dele para trás com as mãos"
       ],
@@ -93,10 +26,10 @@
       "tipo": "prerequisito",
       "enunciado": "Ele acabou de pegar a sua cabeça na gravata de frente. Qual é a primeira coisa a fazer?",
       "alternativas": [
-        "Girar a cabeça para fora logo de cara",
+        "Girar a cabeça para fora logo de cara, antes de tudo",
         "Ficar de quatro e esperar",
-        "Proteger o pescoço: queixo para baixo e mão no punho dele",
-        "Levar as duas mãos às pernas dele"
+        "Proteger o pescoço: queixo baixo e mão no punho dele",
+        "Levar as duas mãos às pernas dele para tentar a queda"
       ],
       "correta": 2,
       "explicacoes": [
@@ -129,9 +62,9 @@
       "tipo": "erro",
       "enunciado": "O que acontece se você ficar de quatro, esticado e com a cabeça baixa?",
       "alternativas": [
-        "Ele perde o equilíbrio e cai",
-        "Você ganha tempo para respirar",
-        "Ele é obrigado a soltar a sua cabeça",
+        "Ele perde o equilíbrio por cima e cai para o lado",
+        "Você ganha tempo para respirar e se organizar embaixo",
+        "Ele é obrigado a soltar a sua cabeça para não cair junto de você",
         "Ele fecha a pegada e escolhe guilhotina, D'Arce ou anaconda"
       ],
       "correta": 3,
@@ -147,10 +80,10 @@
       "tipo": "continuacao",
       "enunciado": "Você passou por trás e chegou às costas. Ele abaixa o quadril para virar de frente. O que vem depois?",
       "alternativas": [
-        "Soltar tudo e levantar",
+        "Soltar tudo e levantar para recomeçar em pé",
         "Cinto de segurança e ganchos (C05)",
-        "Voltar para a frente dele",
-        "Puxar a guarda"
+        "Voltar para a frente dele e brigar pela cabeça",
+        "Puxar a guarda com ele virando de frente"
       ],
       "correta": 1,
       "explicacoes": [
@@ -166,10 +99,10 @@
       "tipo": "situacao",
       "enunciado": "Você levantou a postura, mas ele ainda abraça a sua cabeça com um braço. Qual é o próximo passo?",
       "alternativas": [
-        "Puxar o braço dele por cima da sua cabeça e girar a cabeça para fora",
-        "Abaixar de novo a cabeça",
-        "Soltar o punho dele para empurrar o quadril",
-        "Pular para a guarda fechada"
+        "Puxar o braço dele por cima e girar a cabeça para fora",
+        "Abaixar de novo a cabeça para proteger o pescoço",
+        "Soltar o punho dele para empurrar o quadril com as mãos",
+        "Pular para a guarda fechada com a cabeça presa"
       ],
       "correta": 0,
       "explicacoes": [
@@ -184,15 +117,15 @@
       "tipo": "comparacao",
       "enunciado": "Qual é a diferença entre o sucker drag e o go-behind (NE04)?",
       "alternativas": [
-        "Os dois são feitos por quem está por cima",
-        "O go-behind é uma finalização",
-        "No go-behind quem prende a cabeça vai às costas; no sucker drag, quem está preso",
-        "O sucker drag termina na guarda"
+        "Os dois são feitos por quem está por cima, prendendo a cabeça dele",
+        "O go-behind é uma finalização de braço; o sucker drag, uma passagem",
+        "Go-behind é de quem prende a cabeça; sucker drag, de quem está preso",
+        "O sucker drag termina na guarda; o go-behind, nas costas"
       ],
       "correta": 2,
       "explicacoes": [
         "O sucker drag é de quem está com a cabeça presa.",
-        "O go-behind é um giro para as costas, não uma finalização.",
+        "O go-behind é um giro para as costas, não uma finalização de braço.",
         "Certo: é o mesmo momento da luta, visto de cada lado.",
         "O sucker drag termina nas costas dele."
       ],
@@ -220,7 +153,5 @@
     }
   ],
   "ancora_memoria": "Pescoço, postura, braço por cima, costas.",
-  "dica_drill": "1 minuto em dupla: o parceiro segura a gravata de frente sem apertar. Proteja o pescoço, levante a postura, puxe o braço dele por cima da cabeça e passe às costas. Alterne os lados.",
-  "tipos_ausentes": ["momento_video"],
-  "observacoes": "Nível 3 (o curador sugeriu 4, mas o bloco 17 aceita só de 1 a 3). Sem timestamp conferido: sem pergunta de momento do vídeo. A dúvida \"o sucker drag resolve a gravata já encaixada?\" não virou pergunta com resposta; a Q8 trata só da segurança (bater) e está marcada para o professor. O vídeo do Pablo Popovitch não foi confirmado terminando nas costas (pendência do curador)."
+  "dica_drill": "1 minuto em dupla: o parceiro segura a gravata de frente sem apertar. Proteja o pescoço, levante a postura, puxe o braço dele por cima da cabeça e passe às costas. Alterne os lados."
 }

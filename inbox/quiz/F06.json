@@ -1,29 +1,7 @@
 {
   "id_tecnica": "F06",
-  "nome": "Fuga de quadril sentado",
-  "agente": "professor-quiz",
-  "data": "2026-12-17",
-  "status": "rascunho",
-  "ficha": {
-    "objetivo": "Recuar sentado para recuperar a distância e a guarda.",
-    "prerequisito": "Mão de apoio atrás e um pé firme no chão.",
-    "passos": [
-      "Sentado, apoiar uma mão atrás",
-      "Pé do mesmo lado firme no chão",
-      "Empurrar e deslizar o quadril para trás",
-      "Recolocar as pernas à frente"
-    ],
-    "pontos_atencao": [
-      "Quadril sai do chão por um instante",
-      "Manter um pé e uma mão à frente para defender",
-      "Movimento curto e repetido"
-    ],
-    "erro_comum": "Arrastar o quadril no chão sem apoio da mão.",
-    "principio_principal": "quadril",
-    "principios_secundarios": ["espaco"],
-    "continuacao": { "id": "P18", "nome": "Retenção de guarda com fuga de quadril", "quando": "Quando o passador tenta contornar suas pernas na guarda aberta." },
-    "seguranca": null
-  },
+  "aprovado_em": "2026-12-17",
+  "origem": "inbox/quiz/F06.json",
   "perguntas": [
     {
       "id": "F06-Q1",
@@ -32,7 +10,7 @@
       "alternativas": [
         "Ficar em pé sem dar as costas",
         "Virar o parceiro com um impulso do quadril",
-        "Recuar e recuperar a distância para montar a guarda",
+        "Recuar e recuperar a distância da guarda",
         "Cair para trás com segurança"
       ],
       "correta": 2,
@@ -66,10 +44,10 @@
       "tipo": "erro",
       "enunciado": "Você tenta recuar arrastando o quadril, sem apoiar a mão. O que acontece?",
       "alternativas": [
-        "Você recua mais rápido",
-        "Você fica em pé sem querer",
-        "Nada muda: a mão é opcional",
-        "O quadril fica pesado no chão e você quase não sai do lugar"
+        "Você recua mais rápido, porque o quadril desliza",
+        "Você acaba ficando em pé sem querer",
+        "Nada muda: a mão de apoio é opcional",
+        "O quadril arrasta e você quase não sai"
       ],
       "correta": 3,
       "explicacoes": [
@@ -84,8 +62,8 @@
       "tipo": "principio",
       "enunciado": "Por que o quadril sai do chão por um instante?",
       "alternativas": [
-        "Para ficar de pé no final",
-        "Para deslizar para trás sem atrito, rápido",
+        "Para ficar de pé no final do movimento",
+        "Para ir para trás sem arrastar",
         "Para pular por cima das pernas dele",
         "Para cair sentado com mais força"
       ],
@@ -103,7 +81,7 @@
       "enunciado": "Enquanto você recua sentado, o parceiro avança. O que fica na frente do seu corpo?",
       "alternativas": [
         "Nada: todo o corpo vai para trás",
-        "Um pé e uma mão, prontos para defender",
+        "Um pé e uma mão, para defender",
         "A cabeça, para olhar mais perto",
         "As duas mãos no chão, para apoiar"
       ],
@@ -123,7 +101,7 @@
         "Você deita chapado e espera ele parar",
         "Você vira de costas para ele",
         "Você empurra ele com os braços esticados",
-        "Você afasta o quadril e o joelho volta para a frente dele"
+        "Você afasta o quadril e repõe o joelho"
       ],
       "correta": 3,
       "explicacoes": [
@@ -141,7 +119,7 @@
       "alternativas": [
         "Na deitada, a força vem dos braços",
         "Na sentada, o quadril fica sempre no chão",
-        "Deitada, você fica de lado; sentada, apoia uma mão atrás",
+        "Deitada, fica de lado; sentada, mão atrás",
         "Na sentada, você empurra o parceiro com as duas mãos"
       ],
       "correta": 2,
@@ -158,8 +136,8 @@
       "tipo": "comparacao",
       "enunciado": "Quando a fuga sentado é melhor que a levantada técnica (F04)?",
       "alternativas": [
-        "Quando você quer continuar no chão e repor a guarda",
-        "Quando você quer ficar em pé, em base",
+        "Quando quer ficar no chão e repor a guarda",
+        "Quando você quer ficar em pé e em base de luta",
         "Quando você está por baixo da montada",
         "Quando você caiu de frente e precisa rolar"
       ],
@@ -174,7 +152,5 @@
     }
   ],
   "ancora_memoria": "Mão atrás, pé firme, quadril voa para trás.",
-  "dica_drill": "1 minuto sozinho: atravesse o tatame de costas com fugas sentadas curtas, trocando o lado a cada duas. Mantenha sempre um pé e uma mão à frente.",
-  "tipos_ausentes": ["momento_video"],
-  "observacoes": "Sem pergunta de momento do vídeo: não há como confirmar timestamp de v_mU9OldFbU (mesmo vídeo de F03). F06-Q8 é a mesma comparação de F04-Q7, vista do outro lado; numa revisão do bloco pode sair as duas, o que reforça a diferença. Nenhuma pergunta de segurança."
+  "dica_drill": "1 minuto sozinho: atravesse o tatame de costas com fugas sentadas curtas, trocando o lado a cada duas. Mantenha sempre um pé e uma mão à frente."
 }

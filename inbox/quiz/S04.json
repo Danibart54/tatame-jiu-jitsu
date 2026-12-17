@@ -1,29 +1,10 @@
 {
   "id_tecnica": "S04",
-  "nome": "Virada de quatro",
-  "agente": "professor-quiz",
-  "data": "2026-12-16",
-  "status": "rascunho",
-  "ficha": {
-    "objetivo": "Sair do 100 kg virando para os 4 apoios, com pescoço protegido.",
-    "prerequisito": "Criar espaço com moldura e fuga de quadril.",
-    "passos": [
-      "Moldura e fuga de quadril",
-      "Virar por baixo, para dentro do adversário",
-      "Proteger o pescoço durante o giro",
-      "Terminar em base com cabeça alta e cotovelos fechados"
-    ],
-    "pontos_atencao": [
-      "Virar para dentro dele",
-      "Pescoço protegido",
-      "Terminar com cotovelos nos joelhos"
-    ],
-    "erro_comum": "Virar de costas sem proteção e entregar as costas.",
-    "principio_principal": "protecao",
-    "principios_secundarios": ["espaco"],
-    "continuacao": { "id": "S09", "nome": "Defesa de quatro apoios", "quando": "Ao chegar nos 4 apoios, ele vai tentar pegar as costas." },
-    "seguranca": null
-  },
+  "aprovado_em": "2026-12-16",
+  "origem": [
+    "inbox/quiz/S04.json",
+    "inbox/quiz/S04.json (alternativas fracas trocadas)"
+  ],
   "perguntas": [
     {
       "id": "S04-Q1",
@@ -32,7 +13,7 @@
       "alternativas": [
         "Inverter e terminar por cima no 100 kg",
         "Prender uma perna e chegar à meia guarda",
-        "Sair do 100 kg para os 4 apoios, protegido",
+        "Ir para os 4 apoios, protegido",
         "Finalizar o braço dele de baixo"
       ],
       "correta": 2,
@@ -48,10 +29,10 @@
       "tipo": "prerequisito",
       "enunciado": "O que precisa acontecer antes de você girar?",
       "alternativas": [
-        "Criar espaço com moldura e fuga de quadril",
-        "Girar logo, colado nele",
+        "Criar espaço: moldura e fuga de quadril",
+        "Girar logo, mesmo com ele colado em você",
         "Soltar a moldura para girar mais rápido",
-        "Ficar chapado e fazer uma ponte reta"
+        "Ficar chapado e fazer uma ponte reta e alta"
       ],
       "correta": 0,
       "explicacoes": [
@@ -84,9 +65,9 @@
       "tipo": "erro",
       "enunciado": "Você gira de costas para ele, sem proteger o pescoço. O que ele faz?",
       "alternativas": [
-        "Volta para a montada",
-        "Solta e se afasta",
-        "Passa para o joelho na barriga",
+        "Passa por cima e volta à montada",
+        "Solta a pegada e se afasta de você",
+        "Passa direto ao joelho na barriga",
         "Pega suas costas e coloca os ganchos"
       ],
       "correta": 3,
@@ -141,8 +122,8 @@
       "enunciado": "Quando faz mais sentido virar para fora (S05) em vez de para dentro (S04)?",
       "alternativas": [
         "Quando ele está colado e pesado",
-        "Quando ele já colocou um gancho",
-        "Sempre: para fora é mais seguro",
+        "Quando ele já colocou um gancho em você",
+        "Sempre: virar para fora é mais seguro",
         "Quando ele sobe o quadril e abre espaço"
       ],
       "correta": 3,
@@ -176,6 +157,5 @@
   ],
   "ancora_memoria": "Moldura, quadril, gira para dentro, termina de cabeça alta.",
   "dica_drill": "1 minuto em dupla: o parceiro faz 100 kg com pressão leve. Moldura, fuga de quadril, gire para dentro até os 4 apoios com cotovelos nos joelhos. Volte e repita, alternando os lados.",
-  "tipos_ausentes": ["momento_video"],
-  "observacoes": "Sem pergunta de momento do vídeo. O segundo vídeo da técnica tem id \"3iGZfhLy4UU!\" na base (com '!' no fim), provavelmente lixo no id; não foi usado e deve ser checado pelo verificador."
+  "revisado_em": "2026-12-17"
 }

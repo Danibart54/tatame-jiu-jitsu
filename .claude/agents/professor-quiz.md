@@ -41,8 +41,8 @@ Para cada pergunta, antes de gravar, confira:
 - **Distratores:** cada alternativa errada é um erro real de aluno ou uma técnica vizinha do mesmo bloco (diga qual na explicação). Nenhuma errada pode ser absurda (descanso, juiz, regra, pontos, "para ele não ver") nem muito mais curta ou mais longa que as outras a ponto de entregar a certa.
 - **Ambiguidade:** pergunte "um faixa-preta poderia defender outra alternativa como certa?". Se sim, reescreva o enunciado ou troque o distrator.
 - **Obrigatórias** (S01–S09 e outras marcadas): distratores plausíveis e 4 alternativas de tamanho parecido.
-- **Posição da certa:** varia de 0 a 3 no lote; nunca mais de 3 de 8 no mesmo índice.
-- **Tamanho das alternativas:** as 4 com tamanho parecido. A certa **não** pode ser a mais longa em mais de 3 das 8 perguntas (senão chutar a mais longa passa no quiz). Encurte a certa ou dê às erradas o mesmo nível de detalhe.
+- **Posição da certa:** não importa (o app embaralha as alternativas).
+- **Tamanho das alternativas:** as 4 com tamanho parecido. A certa deve ser a mais longa em **1 a 3** das 8 perguntas, como seria por acaso: mais que isso, chutar a mais longa passa no quiz; nunca, e "evite a mais longa" vira pista. Encurte a certa ou dê às erradas o mesmo nível de detalhe.
 
 Depois de gravar o lote, rode `node tools/checar-quiz-inbox.mjs ID1 ID2 ...` (use o Bash só para isso). Corrija todo **ERRO** antes de responder; cada **AVISO** você corrige ou justifica em uma linha no campo `observacoes`. Não responda "não consegui validar".
 

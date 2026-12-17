@@ -1,29 +1,7 @@
 {
   "id_tecnica": "S07",
-  "nome": "Saída do joelho na barriga",
-  "agente": "professor-quiz",
-  "data": "2026-12-17",
-  "status": "rascunho",
-  "ficha": {
-    "objetivo": "Tirar o joelho da barriga e repor a guarda.",
-    "prerequisito": "Mãos no joelho que pressiona.",
-    "passos": [
-      "Empurrar o joelho para baixo e para o lado",
-      "Fuga de quadril para o lado oposto",
-      "Recolocar o joelho por dentro",
-      "Repor a guarda"
-    ],
-    "pontos_atencao": [
-      "Nunca virar de costas",
-      "Empurrar o joelho, não o peito",
-      "Fugir o quadril para longe"
-    ],
-    "erro_comum": "Virar de costas para fugir da pressão.",
-    "principio_principal": "quadril",
-    "principios_secundarios": ["espaco"],
-    "continuacao": { "id": "S02", "nome": "Saída de cotovelo", "quando": "Se ele muda para a montada, fazer a saída de cotovelo." },
-    "seguranca": null
-  },
+  "aprovado_em": "2026-12-17",
+  "origem": "inbox/quiz/S07.json",
   "perguntas": [
     {
       "id": "S07-Q1",
@@ -66,14 +44,14 @@
       "tipo": "principio",
       "enunciado": "Você empurrou o joelho para baixo e para o lado. O que o seu quadril faz?",
       "alternativas": [
-        "Fica parado no lugar",
+        "Fica parado no lugar, chapado de costas no chão",
         "Foge para o lado oposto, abrindo espaço",
-        "Sobe numa ponte reta",
+        "Sobe numa ponte reta para tirar o joelho",
         "Vai para perto do joelho dele"
       ],
       "correta": 1,
       "explicacoes": [
-        "Parado, ele recoloca o joelho.",
+        "Parado, ele recoloca o joelho e mantém a pressão.",
         "Certo: o quadril se afasta e abre espaço para o seu joelho entrar.",
         "Ponte reta empurra sua barriga contra o joelho dele.",
         "Perto do joelho você volta para baixo da pressão."
@@ -102,8 +80,8 @@
       "tipo": "continuacao",
       "enunciado": "Você empurra o joelho e ele passa para a montada. Qual saída você usa agora?",
       "alternativas": [
-        "Girar para dentro até os 4 apoios",
-        "Cotovelos nos joelhos e cabeça alta",
+        "Girar para dentro até os 4 apoios, com moldura no quadril",
+        "Cotovelos nos joelhos e cabeça alta, defendendo as costas",
         "Cotovelos fechados e fuga de quadril: saída de cotovelo",
         "Ficar parado esperando ele subir"
       ],
@@ -140,9 +118,9 @@
       "tipo": "comparacao",
       "enunciado": "Embaixo da montada você faz a saída de cotovelo. No joelho na barriga, o que você empurra?",
       "alternativas": [
-        "O peito dele",
-        "A cabeça dele",
-        "A faixa dele, puxando para você",
+        "O peito dele, com os braços esticados",
+        "A cabeça dele, para afastar o tronco",
+        "A faixa dele, puxando ele para perto de você",
         "O joelho dele, para baixo e para o lado"
       ],
       "correta": 3,
@@ -159,7 +137,7 @@
       "tipo": "situacao",
       "enunciado": "O joelho saiu da barriga e há espaço. O que você coloca entre vocês?",
       "alternativas": [
-        "Os braços esticados",
+        "Os braços esticados no peito dele",
         "Seu joelho por dentro, e depois a guarda",
         "Sua cabeça, encostada nele",
         "Nada: você se levanta de costas"
@@ -168,13 +146,11 @@
       "explicacoes": [
         "Braço esticado não segura a distância e pode ser atacado.",
         "Certo: joelho por dentro primeiro, depois as pernas na frente.",
-        "Cabeça colada não segura espaço.",
+        "Cabeça colada não segura espaço e expõe o pescoço.",
         "De costas, ele pega suas costas."
       ]
     }
   ],
   "ancora_memoria": "Mão no joelho, quadril para longe, nunca de costas.",
-  "dica_drill": "1 minuto em dupla: o parceiro põe o joelho na barriga com pressão leve. Mãos no joelho, empurre para baixo e para o lado, fuja o quadril e reponha a guarda. Alternem os lados.",
-  "tipos_ausentes": ["momento_video"],
-  "observacoes": "Sem pergunta de momento do vídeo: ninguém conferiu os tempos dos vídeos IvFj_Iu7t_4 e 01ymqs8zSCA."
+  "dica_drill": "1 minuto em dupla: o parceiro põe o joelho na barriga com pressão leve. Mãos no joelho, empurre para baixo e para o lado, fuja o quadril e reponha a guarda. Alternem os lados."
 }

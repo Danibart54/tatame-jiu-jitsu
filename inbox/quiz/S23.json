@@ -1,29 +1,7 @@
 {
   "id_tecnica": "S23",
-  "nome": "Defesa da americana",
-  "agente": "professor-quiz",
-  "data": "2026-12-17",
-  "status": "rascunho",
-  "ficha": {
-    "objetivo": "Impedir a americana quando você está por baixo do 100 kg.",
-    "prerequisito": "Manter o cotovelo junto ao corpo.",
-    "passos": [
-      "Levar o cotovelo para o corpo",
-      "Virar em direção a ele",
-      "Esticar o braço para baixo",
-      "Fugir o quadril"
-    ],
-    "pontos_atencao": [
-      "Cotovelo colado",
-      "Virar em direção a ele",
-      "Não deixar o punho no chão"
-    ],
-    "erro_comum": "Deixar o braço dobrado no alto: ele prende o punho e encaixa a americana.",
-    "principio_principal": "protecao",
-    "principios_secundarios": ["quadril"],
-    "continuacao": { "id": "S19", "nome": "Defesa da kimura", "quando": "Se ele troca para a kimura, segurar a própria faixa e manter o cotovelo baixo." },
-    "seguranca": null
-  },
+  "aprovado_em": "2026-12-17",
+  "origem": "inbox/quiz/S23.json",
   "perguntas": [
     {
       "id": "S23-Q1",
@@ -103,10 +81,10 @@
       "tipo": "principio",
       "enunciado": "Por que virar em direção a ele ao defender?",
       "alternativas": [
-        "Para dar as costas e fugir",
-        "Para empurrar ele com a cabeça",
-        "Para trazer o cotovelo para o corpo e tirar o ângulo da chave",
-        "Para fazer uma ponte para o outro lado"
+        "Para dar as costas e fugir pelo outro lado",
+        "Para empurrar ele com a cabeça e abrir espaço no peito",
+        "Para colar o cotovelo e tirar o ângulo da chave",
+        "Para fazer uma ponte e girar para o outro lado"
       ],
       "correta": 2,
       "explicacoes": [
@@ -121,10 +99,10 @@
       "tipo": "continuacao",
       "enunciado": "Você tirou o braço da americana. Ele gira seu braço para trás, buscando a kimura. O que fazer?",
       "alternativas": [
-        "Esticar o braço para trás",
+        "Esticar o braço para trás para tirar ele da pegada",
         "Segurar a própria faixa e manter o cotovelo baixo",
-        "Abrir a mão e apoiar no chão",
-        "Dobrar o braço no alto de novo"
+        "Abrir a mão e apoiar no chão para fazer força",
+        "Dobrar o braço no alto de novo, perto da cabeça"
       ],
       "correta": 1,
       "explicacoes": [
@@ -176,7 +154,5 @@
     }
   ],
   "ancora_memoria": "Cotovelo colado, punho fora do chão.",
-  "dica_drill": "1 minuto em dupla: o parceiro no 100 kg tenta prender seu punho no chão, devagar. Cole o cotovelo, vire para ele e estique o braço para baixo. Troque a cada 30 s.",
-  "tipos_ausentes": ["momento_video"],
-  "observacoes": "Sem momento do vídeo: timestamps não conferidos (zWSncdvIBoc, em inglês). A continuação S19 parte da guarda fechada, mas a Q6 usa só o princípio (faixa e cotovelo baixo), que deve valer também por baixo do 100 kg (Q6 com revisao_professor para confirmar). FA13 (vizinho, bloco 16) não foi usada. Q8 de segurança: revisao_professor."
+  "dica_drill": "1 minuto em dupla: o parceiro no 100 kg tenta prender seu punho no chão, devagar. Cole o cotovelo, vire para ele e estique o braço para baixo. Troque a cada 30 s."
 }

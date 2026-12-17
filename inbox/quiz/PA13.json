@@ -1,84 +1,17 @@
 {
   "id_tecnica": "PA13",
-  "nome": "Passagem da single-leg X (tirar o pé do quadril)",
-  "agente": "professor-quiz",
-  "data": "2026-12-17",
-  "status": "rascunho",
-  "origem": "inbox/posicoes/2026-12-16-passagem-single-leg-x.json",
-  "tecnica": {
-    "id": "PA13",
-    "nome": "Passagem da single-leg X (tirar o pé do quadril)",
-    "bloco": 13,
-    "nivel": 4,
-    "modalidade": "ambos",
-    "obrigatoria": false,
-    "posicao_partida": "Single-leg X – por cima",
-    "posicao_chegada": "100 kg – por cima",
-    "objetivo_tipo": "passar",
-    "objetivo": "Tirar o pé dele do seu quadril, passar a linha do joelho e estabilizar no 100 kg",
-    "prerequisito": "Centro de gravidade baixo e equilíbrio na perna presa",
-    "passos": [
-      "Baixar o centro de gravidade e empurrar a perna presa na direção da barriga dele, para ganhar equilíbrio",
-      "Segurar o pé dele pela ponta, projetar o quadril para frente e abaixar para tirar o pé do seu quadril",
-      "Levar o peito e a axila para além da linha do joelho dele",
-      "Cortar o joelho (com kimono: pegada na manga e na gola) e estabilizar no 100 kg"
-    ],
-    "pontos_atencao": [
-      "Baixar o quadril antes de mexer no pé dele",
-      "Pé dele fora do seu quadril antes de passar",
-      "Peito além da linha do joelho dele"
-    ],
-    "erro_comum": "Ficar alto, com o pé dele ainda no seu quadril: ele levanta a sua perna e raspa",
-    "principios": [
-      { "id": "base", "principal": true },
-      { "id": "pegadas", "principal": false },
-      { "id": "quadril", "principal": false }
-    ],
-    "reacao_parceiro": "Gira para o lado e tenta recompor a guarda",
-    "continuacao": "P17",
-    "conexoes": ["GM04", "RA08", "PE01", "PE09", "P04", "PA04", "P17"],
-    "videos": [
-      { "youtube_id": "NZFyBsVtJjY", "idioma": "en", "fonte": "https://www.youtube.com/watch?v=NZFyBsVtJjY" },
-      { "youtube_id": "BDAAdAZzLVM", "idioma": "en", "fonte": "https://www.youtube.com/watch?v=BDAAdAZzLVM" }
-    ],
-    "seguranca": "Com a perna presa entre as dele, não gire o joelho para fora: se ele entrar no ashi garami, defenda com a PE10 e bata cedo se a pressão chegar.",
-    "fontes": [
-      "https://bjjfanatics.com/blogs/news/shut-down-the-single-leg-x-guard-with-lachlan-giles-and-lucas-lepri",
-      "https://bjjfanatics.com/blogs/news/how-to-shut-down-single-leg-x",
-      "https://www.grapplearts.com/slx"
-    ],
-    "origem": ["inbox/posicoes/2026-12-16-passagem-single-leg-x.json"]
-  },
-  "ficha": {
-    "objetivo": "Passar a single-leg X: pé fora do quadril, peito além do joelho, 100 kg.",
-    "prerequisito": "Quadril baixo e equilíbrio na perna presa.",
-    "passos": [
-      "Baixar o quadril e empurrar a perna presa para a barriga dele",
-      "Pé dele pela ponta; quadril para frente e para baixo",
-      "Peito e axila além da linha do joelho",
-      "Cortar o joelho e estabilizar no 100 kg"
-    ],
-    "pontos_atencao": [
-      "Baixo antes de mexer no pé",
-      "Pé fora do quadril",
-      "Peito além do joelho"
-    ],
-    "erro_comum": "Ficar alto com o pé dele no seu quadril.",
-    "principio_principal": "base",
-    "principios_secundarios": ["pegadas", "quadril"],
-    "continuacao": { "id": "P17", "nome": "Estabilização após a passagem", "quando": "Chegou ao 100 kg e ele gira para recompor a guarda: estabilize antes de atacar." },
-    "seguranca": "Não gire o joelho para fora com a perna presa."
-  },
+  "aprovado_em": "2026-12-17",
+  "origem": "inbox/quiz/PA13.json",
   "perguntas": [
     {
       "id": "PA13-Q1",
       "tipo": "objetivo",
       "enunciado": "Ele te pegou na single-leg X e você está em pé. Qual é o objetivo desta passagem?",
       "alternativas": [
-        "Tirar o pé dele do seu quadril e passar a linha do joelho",
-        "Sentar e atacar a perna dele",
-        "Puxar a perna presa para trás com força",
-        "Ficar alto e esperar ele cansar"
+        "Tirar o pé do quadril e passar o joelho",
+        "Sentar no chão e atacar a perna dele",
+        "Puxar a perna presa com força",
+        "Ficar alto esperando ele cansar"
       ],
       "correta": 0,
       "explicacoes": [
@@ -93,8 +26,8 @@
       "tipo": "prerequisito",
       "enunciado": "Qual é a primeira coisa a fazer quando ele fecha a single-leg X na sua perna?",
       "alternativas": [
-        "Levantar a perna presa",
-        "Baixar o centro de gravidade para ganhar equilíbrio",
+        "Levantar a perna presa no ar",
+        "Baixar o centro de gravidade",
         "Dar um passo para trás com a perna livre",
         "Pular por cima das pernas dele"
       ],
@@ -151,14 +84,14 @@
         "Levantar e recomeçar a passagem",
         "Atacar uma finalização na hora",
         "Estabilização após a passagem (P17)",
-        "Soltar o controle para descansar"
+        "Afrouxar o peito para ajustar a pegada"
       ],
       "correta": 2,
       "explicacoes": [
         "Levantar devolve o espaço para ele recompor a guarda.",
         "Finalizar antes de estabilizar dá a ele a chance de recompor.",
         "Certo: primeiro estabiliza o 100 kg, depois ataca.",
-        "Soltar o controle é exatamente o espaço que ele procura."
+        "Afrouxar o peito é exatamente o espaço que ele procura."
       ],
       "tecnica_relacionada": "P17"
     },
@@ -169,7 +102,7 @@
       "alternativas": [
         "Puxa o pé para cima com força",
         "Projeta o quadril para frente e abaixa",
-        "Gira o joelho da perna presa para fora",
+        "Gira o joelho preso para fora",
         "Dá um passo para trás"
       ],
       "correta": 1,
@@ -185,10 +118,10 @@
       "tipo": "comparacao",
       "enunciado": "Qual é a diferença entre esta passagem e a raspagem da single-leg X (RA08)?",
       "alternativas": [
-        "A RA08 é de quem está por baixo; esta é a resposta de quem está por cima",
-        "As duas são feitas por baixo",
-        "A RA08 termina na guarda fechada",
-        "Esta passagem começa nas costas"
+        "A RA08 é o jogo de baixo; esta, o de cima",
+        "As duas são feitas por quem está por baixo",
+        "A RA08 termina com os dois na guarda fechada",
+        "Esta passagem começa com você nas costas dele"
       ],
       "correta": 0,
       "explicacoes": [
@@ -204,10 +137,10 @@
       "tipo": "situacao",
       "enunciado": "Você está passando e o pé de fora dele encosta no seu quadril. O que essa situação abre para você?",
       "alternativas": [
-        "Agarrar a cabeça dele para o mata-leão",
-        "Soltar o pé e recuar",
-        "Sentar na guarda fechada dele",
-        "Abraçar o pé contra a barriga para o Estima lock (PE09)"
+        "Agarrar a cabeça dele para encaixar o mata-leão",
+        "Soltar o pé e recuar para recomeçar a passagem",
+        "Sentar na guarda fechada dele para trabalhar",
+        "Abraçar o pé para o Estima lock (PE09)"
       ],
       "correta": 3,
       "explicacoes": [
@@ -221,7 +154,5 @@
     }
   ],
   "ancora_memoria": "Baixo primeiro, pé para fora, peito além do joelho.",
-  "dica_drill": "1 minuto em dupla: o parceiro fecha a single-leg X. Baixe o quadril, segure o pé pela ponta, projete o quadril para frente e tire o pé. Passe o peito além do joelho e volte. Alterne os lados.",
-  "tipos_ausentes": ["momento_video"],
-  "observacoes": "A Q8 depende do ajuste do PE09 (Estima lock aplicado por quem está por cima): marcada. O primeiro vídeo é análise de luta (film study), não aula; o segundo termina na montada, não no 100 kg (pendências do curador). Sem timestamp."
+  "dica_drill": "1 minuto em dupla: o parceiro fecha a single-leg X. Baixe o quadril, segure o pé pela ponta, projete o quadril para frente e tire o pé. Passe o peito além do joelho e volte. Alterne os lados."
 }

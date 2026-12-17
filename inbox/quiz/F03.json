@@ -1,38 +1,16 @@
 {
   "id_tecnica": "F03",
-  "nome": "Fuga de quadril",
-  "agente": "professor-quiz",
-  "data": "2026-12-17",
-  "status": "rascunho",
-  "ficha": {
-    "objetivo": "Criar espaço entre você e o parceiro movendo o seu quadril, não empurrando ele.",
-    "prerequisito": "Estar de lado, nunca chapado de costas.",
-    "passos": [
-      "Deitado, apoiar um pé no chão perto do quadril",
-      "Virar de lado e empurrar com o pé",
-      "Levar o quadril para trás",
-      "Mãos fazendo moldura à frente"
-    ],
-    "pontos_atencao": [
-      "Ficar de lado durante todo o movimento",
-      "Empurrar com o pé, não com as mãos",
-      "Mãos em moldura, cotovelos fechados"
-    ],
-    "erro_comum": "Ficar de costas no chão e tentar empurrar o parceiro com os braços.",
-    "principio_principal": "quadril",
-    "principios_secundarios": ["espaco"],
-    "continuacao": { "id": "F06", "nome": "Fuga de quadril sentado", "quando": "Quando você está sentado e precisa recuar para recuperar a distância." },
-    "seguranca": null
-  },
+  "aprovado_em": "2026-12-17",
+  "origem": "inbox/quiz/F03.json",
   "perguntas": [
     {
       "id": "F03-Q1",
       "tipo": "objetivo",
       "enunciado": "Por baixo, o parceiro está colado no seu corpo. Para que serve a fuga de quadril?",
       "alternativas": [
-        "Criar espaço tirando o seu quadril, não empurrando ele",
+        "Criar espaço tirando o quadril, sem empurrá-lo",
         "Virar o parceiro por cima do seu ombro",
-        "Ficar em pé sem dar as costas",
+        "Ficar em pé sem dar as costas ao parceiro",
         "Bloquear o peso dele só com os braços"
       ],
       "correta": 0,
@@ -67,9 +45,9 @@
       "enunciado": "Você fica de costas e empurra o parceiro com os braços esticados. O que acontece?",
       "alternativas": [
         "Ele sai de cima rápido, porque braço esticado é mais forte",
-        "Seus braços cansam, ele continua colado e pode pegar seu braço",
+        "Você cansa, ele segue colado e pode pegar seu braço",
         "Nada muda: é só outro jeito de fazer a fuga",
-        "Você vira para cima dele sem esforço"
+        "Você vira por cima dele usando a força dos braços"
       ],
       "correta": 1,
       "explicacoes": [
@@ -84,10 +62,10 @@
       "tipo": "principio",
       "enunciado": "De onde vem a força da fuga de quadril?",
       "alternativas": [
-        "Dos braços empurrando o parceiro",
-        "Do pescoço apoiado no chão",
-        "Das costas arqueadas para cima",
-        "Do pé no chão empurrando o seu quadril para trás"
+        "Dos braços esticados empurrando o parceiro",
+        "Do pescoço apoiado no chão para girar",
+        "Das costas arqueadas para cima, em ponte",
+        "Do pé empurrando o quadril para trás"
       ],
       "correta": 3,
       "explicacoes": [
@@ -102,10 +80,10 @@
       "tipo": "situacao",
       "enunciado": "Por baixo da montada, com o cotovelo no joelho dele (S02). O que a fuga de quadril faz?",
       "alternativas": [
-        "Joga ele por cima do seu ombro",
-        "Faz você ficar em pé",
-        "Deixa você de costas para ele",
-        "Abre espaço para trazer o joelho para dentro e repor a guarda"
+        "Joga ele por cima do seu ombro com uma ponte forte",
+        "Faz você ficar em pé, longe da montada dele",
+        "Deixa você de costas para ele, longe do peso",
+        "Abre espaço para o joelho entrar e repor a guarda"
       ],
       "correta": 3,
       "explicacoes": [
@@ -123,8 +101,8 @@
       "alternativas": [
         "Fugir o quadril e colocar o joelho por dentro",
         "Soltar a moldura e empurrar com as mãos",
-        "Virar de costas para ele",
-        "Fazer ponte reta sem mover o quadril"
+        "Virar de costas para ele para sair por baixo",
+        "Fazer ponte reta, sem mover o quadril para trás"
       ],
       "correta": 0,
       "explicacoes": [
@@ -142,7 +120,7 @@
       "alternativas": [
         "Deitar chapado de costas e empurrar com os braços",
         "Levantar de frente com as duas mãos no chão",
-        "Apoiar uma mão atrás, firmar um pé e deslizar o quadril para trás",
+        "Mão atrás, um pé firme e deslizar o quadril",
         "Arrastar o quadril no chão sem apoiar a mão"
       ],
       "correta": 2,
@@ -159,8 +137,8 @@
       "tipo": "comparacao",
       "enunciado": "Ponte (F05) ou fuga de quadril: quando a fuga é a escolha certa?",
       "alternativas": [
-        "Quando você quer jogar o parceiro por cima do ombro",
-        "Quando você precisa de espaço para afastar o quadril e repor a guarda",
+        "Quando você quer jogar ele por cima do ombro",
+        "Quando você precisa de espaço para repor a guarda",
         "Quando você está em pé, de frente para ele",
         "Nunca: a ponte resolve todas as situações"
       ],
@@ -175,7 +153,5 @@
     }
   ],
   "ancora_memoria": "Quem sai é o seu quadril, não o peso dele.",
-  "dica_drill": "1 minuto sozinho: fugas de quadril pelo tatame, alternando o lado. Em cada uma, fique de lado, empurre com o pé e mantenha as mãos em moldura à frente.",
-  "tipos_ausentes": ["momento_video"],
-  "observacoes": "Sem pergunta de momento do vídeo: não há como confirmar timestamps de v_mU9OldFbU e _E7jS3hvk6o. Nenhuma pergunta de segurança. Q3 cita o risco de chave no braço esticado como consequência, não como regra."
+  "dica_drill": "1 minuto sozinho: fugas de quadril pelo tatame, alternando o lado. Em cada uma, fique de lado, empurre com o pé e mantenha as mãos em moldura à frente."
 }

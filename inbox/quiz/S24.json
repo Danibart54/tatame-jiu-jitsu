@@ -1,38 +1,16 @@
 {
   "id_tecnica": "S24",
-  "nome": "Defesa do arco e flecha",
-  "agente": "professor-quiz",
-  "data": "2026-12-17",
-  "status": "rascunho",
-  "ficha": {
-    "objetivo": "Defender o arco e flecha quando ele está nas suas costas.",
-    "prerequisito": "Proteger a gola e a perna que ele puxa.",
-    "passos": [
-      "Mão protegendo a gola",
-      "Desfazer a pegada da calça",
-      "Girar para o lado dele",
-      "Começar a saída das costas"
-    ],
-    "pontos_atencao": [
-      "Gola protegida",
-      "Joelho dobrado",
-      "Girar para o adversário"
-    ],
-    "erro_comum": "Esticar a perna e deixar ele puxar: o arco estica e a gola aperta.",
-    "principio_principal": "protecao",
-    "principios_secundarios": ["pegadas"],
-    "continuacao": { "id": "S08", "nome": "Saída das costas", "quando": "Se ele fortalece a pegada, manter a gola protegida e fazer a saída das costas." },
-    "seguranca": null
-  },
+  "aprovado_em": "2026-12-17",
+  "origem": "inbox/quiz/S24.json",
   "perguntas": [
     {
       "id": "S24-Q1",
       "tipo": "objetivo",
       "enunciado": "Ele está nas suas costas, com uma mão funda na gola e a outra na sua calça. Qual é sua meta?",
       "alternativas": [
-        "Tirar os ganchos antes de tudo",
-        "Proteger a gola, soltar a pegada da calça e começar a sair",
-        "Esticar a perna para afastar ele",
+        "Tirar os ganchos antes de cuidar da gola",
+        "Proteger a gola, soltar a calça e começar a sair",
+        "Esticar a perna para afastar ele de você",
         "Deitar de barriga no chão e ficar parado"
       ],
       "correta": 1,
@@ -66,10 +44,10 @@
       "tipo": "principio",
       "enunciado": "Por que manter o joelho dobrado durante a defesa?",
       "alternativas": [
-        "Para ter base e ficar de pé",
-        "Para chutar o quadril dele",
+        "Para ter base e conseguir ficar de pé",
+        "Para chutar o quadril dele e afastar",
         "Para proteger o joelho de uma chave de perna",
-        "Para ele não conseguir puxar e esticar você como um arco"
+        "Para ele não puxar a perna e esticar o arco"
       ],
       "correta": 3,
       "explicacoes": [
@@ -120,16 +98,16 @@
       "tipo": "continuacao",
       "enunciado": "Você protegeu a gola, mas ele fortalece a pegada e não solta. O que vem agora?",
       "alternativas": [
-        "Soltar a gola para tirar a mão da calça",
-        "Esticar a perna para afastar ele",
-        "Ficar parado até ele cansar",
+        "Soltar a gola com as duas mãos para tirar a mão da calça",
+        "Esticar a perna para afastar ele e soltar a calça",
+        "Ficar parado com a gola presa até ele cansar",
         "Manter a gola protegida e fazer a saída das costas"
       ],
       "correta": 3,
       "explicacoes": [
         "Soltar a gola devolve o estrangulamento.",
         "Perna esticada é o erro comum.",
-        "Parado, ele aperta mais.",
+        "Parado, ele aperta mais a gola e finaliza.",
         "Certo: é a saída das costas (S08)."
       ],
       "tecnica_relacionada": "S08"
@@ -174,7 +152,5 @@
     }
   ],
   "ancora_memoria": "Gola na mão, joelho dobrado, gira para ele.",
-  "dica_drill": "1 minuto em dupla: o parceiro nas suas costas pega gola e calça, sem apertar. Proteja a gola, dobre o joelho, solte a calça e gire para ele. Troque a cada 30 s.",
-  "tipos_ausentes": ["momento_video"],
-  "observacoes": "Sem momento do vídeo: timestamps não conferidos (ZXbBlOR4Uv0, marcado revisao). Técnica só de gi. Q7 usa S21, vizinha do mesmo bloco (não está em ligacoes). Q8 de segurança: revisao_professor. Ficha publicada com seguranca null."
+  "dica_drill": "1 minuto em dupla: o parceiro nas suas costas pega gola e calça, sem apertar. Proteja a gola, dobre o joelho, solte a calça e gire para ele. Troque a cada 30 s."
 }

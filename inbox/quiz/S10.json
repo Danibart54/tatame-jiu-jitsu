@@ -1,29 +1,7 @@
 {
   "id_tecnica": "S10",
-  "nome": "Inversão dos 4 apoios",
-  "agente": "professor-quiz",
-  "data": "2026-12-17",
-  "status": "rascunho",
-  "ficha": {
-    "objetivo": "Rolar a partir dos 4 apoios e terminar por cima, no 100 kg.",
-    "prerequisito": "Braço dele preso junto ao seu corpo antes de rolar.",
-    "passos": [
-      "Prender o braço dele junto ao corpo",
-      "Rolar pelo ombro para o lado do braço preso",
-      "Levar o adversário junto",
-      "Terminar por cima no 100 kg"
-    ],
-    "pontos_atencao": [
-      "Braço preso antes do rolamento",
-      "Rolar pelo ombro",
-      "Terminar estabilizado"
-    ],
-    "erro_comum": "Rolar sem prender o braço: ele sobra nas suas costas.",
-    "principio_principal": "timing",
-    "principios_secundarios": ["alavanca"],
-    "continuacao": { "id": "L18", "nome": "Controle do 100 kg", "quando": "Ao cair por cima, se ele solta o braço, estabilizar o 100 kg com peso no peito." },
-    "seguranca": null
-  },
+  "aprovado_em": "2026-12-17",
+  "origem": "inbox/quiz/S10.json",
   "perguntas": [
     {
       "id": "S10-Q1",
@@ -31,14 +9,14 @@
       "enunciado": "Você está nos 4 apoios e ele está ao seu lado, por cima. O que a inversão busca?",
       "alternativas": [
         "Repor a guarda puxando ele para dentro",
-        "Ficar de pé e se afastar",
+        "Ficar de pé e se afastar dele antes que pegue as costas",
         "Rolar levando ele junto e terminar por cima no 100 kg",
-        "Pegar a perna dele para uma chave"
+        "Pegar a perna dele para uma chave de calcanhar"
       ],
       "correta": 2,
       "explicacoes": [
         "Repor a guarda é outra saída; aqui você inverte.",
-        "A técnica não termina em pé.",
+        "A técnica não termina em pé, termina por cima.",
         "Certo: você troca de lugar com ele e termina por cima.",
         "Não há chave de perna nesta técnica."
       ]
@@ -84,17 +62,17 @@
       "tipo": "principio",
       "enunciado": "Por que prender o braço faz ele rolar junto com você?",
       "alternativas": [
-        "Porque ele fica mais leve",
-        "Porque, sem a mão para apoiar daquele lado, ele não segura o giro",
-        "Porque ele desiste da posição",
-        "Porque dói e ele pula por cima"
+        "Porque ele fica mais leve com o braço preso",
+        "Porque sem a mão de apoio daquele lado ele não segura o giro",
+        "Porque ele desiste da posição e solta as costas",
+        "Porque dói no ombro e ele pula por cima de você"
       ],
       "correta": 1,
       "explicacoes": [
         "O peso dele não muda; muda o apoio.",
         "Certo: o braço preso funciona como alavanca e tira o apoio dele.",
         "Ele não desiste; ele é levado pelo braço.",
-        "Não é dor; é perda de apoio."
+        "Não é dor; é perda de apoio daquele lado."
       ]
     },
     {
@@ -121,10 +99,10 @@
       "tipo": "continuacao",
       "enunciado": "Você rolou e caiu por cima no 100 kg. Ele solta o braço e faz moldura. O que você faz?",
       "alternativas": [
-        "Fica alto para ver o que ele faz",
-        "Solta e se levanta",
-        "Volta para os 4 apoios",
-        "Peito no peito, quadril baixo, controlando cabeça e quadril dele"
+        "Fica alto, com os braços esticados, para ver o que ele vai fazer",
+        "Solta o braço e se levanta para recomeçar a passagem",
+        "Volta para os 4 apoios e tenta rolar de novo",
+        "Peito no peito, quadril baixo, controle de cabeça e quadril"
       ],
       "correta": 3,
       "explicacoes": [
@@ -140,7 +118,7 @@
       "tipo": "comparacao",
       "enunciado": "Nos 4 apoios, quando você passa de só defender (S09) para inverter?",
       "alternativas": [
-        "Logo no início, antes de fechar os cotovelos",
+        "Logo no início, antes mesmo de fechar os cotovelos",
         "Quando ele já colocou os dois ganchos",
         "Quando você prendeu o braço dele junto ao corpo",
         "Nunca: dos 4 apoios só dá para defender"
@@ -174,7 +152,5 @@
     }
   ],
   "ancora_memoria": "Prende o braço, rola pelo ombro, chega pesado.",
-  "dica_drill": "1 minuto em dupla: você nos 4 apoios, o parceiro ao lado com o braço sobre suas costas. Prenda o braço, role pelo ombro para o lado preso e estabilize o 100 kg. Troque a cada 30 s.",
-  "tipos_ausentes": ["momento_video"],
-  "observacoes": "Sem pergunta de momento do vídeo: ninguém conferiu os tempos do vídeo xsQi8ajPD9s. A ficha publicada tem seguranca null; a Q5 (rolar pelo ombro, não pela cabeça) pede revisão do professor."
+  "dica_drill": "1 minuto em dupla: você nos 4 apoios, o parceiro ao lado com o braço sobre suas costas. Prenda o braço, role pelo ombro para o lado preso e estabilize o 100 kg. Troque a cada 30 s."
 }

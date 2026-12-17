@@ -8,10 +8,10 @@
       "tipo": "objetivo",
       "enunciado": "Ele te prendeu no truck. Qual é a ideia desta saída?",
       "alternativas": [
-        "Puxar a perna presa com força, reto para fora",
-        "Proteger o pescoço, soltar a perna presa e voltar para a meia guarda",
-        "Virar de barriga para baixo e esperar",
-        "Atacar o pé dele com uma chave reta"
+        "Puxar a perna presa com força, reto para fora, antes de tudo",
+        "Proteger o pescoço, soltar a perna e voltar à meia guarda",
+        "Virar de barriga para baixo e esperar ele soltar",
+        "Atacar o pé dele com uma chave reta, sem soltar a sua perna"
       ],
       "correta": 1,
       "explicacoes": [
@@ -26,10 +26,10 @@
       "tipo": "prerequisito",
       "enunciado": "No truck, ele pode ir às suas costas ou à sua perna. O que você protege primeiro?",
       "alternativas": [
-        "A perna, puxando-a para fora",
-        "O braço, escondendo-o na barriga",
-        "Nada: espera ele escolher o ataque",
-        "O pescoço: duas mãos no braço dele e queixo para baixo"
+        "A perna, puxando-a para fora antes que ele aperte",
+        "O braço de baixo, escondendo-o colado na barriga",
+        "Nada: espera ele escolher o ataque e reage",
+        "O pescoço: duas mãos no braço dele, queixo baixo"
       ],
       "correta": 3,
       "explicacoes": [
@@ -62,10 +62,10 @@
       "tipo": "erro",
       "enunciado": "O que acontece se você puxar a perna presa reto para fora?",
       "alternativas": [
-        "A perna sai e você fica livre",
-        "Ele perde o controle das costas",
+        "A perna sai do gancho e você fica livre para levantar",
+        "Ele perde o controle das costas e precisa recomeçar",
         "O gancho dele aperta e a panturrilha fica exposta",
-        "Ele é obrigado a soltar o seu tronco"
+        "Ele precisa soltar o seu tronco para segurar a perna"
       ],
       "correta": 2,
       "explicacoes": [
@@ -82,9 +82,9 @@
       "enunciado": "Você recompôs a meia guarda, mas ele amassa por cima com o peso no seu peito. O que vem depois?",
       "alternativas": [
         "Entrar por baixo na meia guarda profunda (GM08)",
-        "Soltar a meia guarda e virar de quatro",
-        "Esticar os braços e empurrar o peito dele",
-        "Ficar parado esperando ele subir"
+        "Soltar a meia guarda e virar de quatro para levantar",
+        "Esticar os braços e empurrar o peito dele para longe",
+        "Ficar parado na meia guarda esperando ele subir"
       ],
       "correta": 0,
       "explicacoes": [
@@ -100,15 +100,15 @@
       "tipo": "situacao",
       "enunciado": "Você empurrou para baixo o joelho do gancho dele e abriu folga. Como tira a perna?",
       "alternativas": [
-        "Puxa a perna reto para trás",
-        "Fica parado esperando ele soltar",
-        "Gira o quadril de frente para ele e recolhe a perna",
-        "Rola para longe, de costas para ele"
+        "Puxa a perna reto para trás, com força",
+        "Fica parado esperando ele soltar o gancho",
+        "Vira o quadril para dentro e recolhe a perna",
+        "Rola para longe dele, ficando de costas"
       ],
       "correta": 2,
       "explicacoes": [
         "Puxar reto aperta o gancho de novo.",
-        "Parado, ele refaz o gancho.",
+        "Parado, você dá tempo para ele refazer o gancho.",
         "Certo: virando o quadril para dentro, a perna sai sem apertar o gancho.",
         "Dar as costas entrega o que ele queria no truck."
       ]
@@ -118,10 +118,10 @@
       "tipo": "comparacao",
       "enunciado": "Qual é a diferença entre esta saída e a defesa de quatro apoios (S09)?",
       "alternativas": [
-        "Na S09 ele já está com o calf slicer encaixado",
-        "No truck uma perna está presa no gancho dele; na S09 as pernas estão livres",
-        "A S09 só funciona sem kimono",
-        "Esta saída termina nas costas dele"
+        "Na S09 ele já está com o calf slicer encaixado na perna",
+        "Aqui uma perna está presa no gancho; na S09 estão livres",
+        "A S09 só funciona sem kimono; esta funciona com e sem",
+        "Esta saída termina nas costas dele, não na meia guarda"
       ],
       "correta": 1,
       "explicacoes": [
@@ -138,7 +138,7 @@
       "enunciado": "No treino, ele dobrou a sua perna sobre a canela e a panturrilha começa a apertar. O que faz?",
       "alternativas": [
         "Aguenta e tenta girar",
-        "Bate cedo",
+        "Bate cedo, logo no aperto",
         "Puxa a perna com força",
         "Espera para ver se dói mais"
       ],
@@ -153,5 +153,6 @@
     }
   ],
   "ancora_memoria": "Pescoço primeiro, perna esticada, quadril para dentro.",
-  "dica_drill": "1 minuto em dupla: o parceiro monta o truck sem atacar. Você segura o braço do cinto, estica a perna presa, empurra o joelho do gancho e gira o quadril até a meia guarda. Troquem a cada 2 saídas."
+  "dica_drill": "1 minuto em dupla: o parceiro monta o truck sem atacar. Você segura o braço do cinto, estica a perna presa, empurra o joelho do gancho e gira o quadril até a meia guarda. Troquem a cada 2 saídas.",
+  "reequilibrado_em": "2026-12-17"
 }

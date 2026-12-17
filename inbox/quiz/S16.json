@@ -1,29 +1,7 @@
 {
   "id_tecnica": "S16",
-  "nome": "Defesa do armlock da montada",
-  "agente": "professor-quiz",
-  "data": "2026-12-17",
-  "status": "rascunho",
-  "ficha": {
-    "objetivo": "Salvar o braço do armlock da montada e virar até terminar por cima.",
-    "prerequisito": "Juntar as mãos assim que ele isolar o braço.",
-    "passos": [
-      "Juntar as mãos, uma segurando a outra",
-      "Girar para o lado do braço atacado, na direção do polegar",
-      "Sentar e empilhar o peso nele",
-      "Tirar o braço e terminar na guarda dele com postura"
-    ],
-    "pontos_atencao": [
-      "Mãos juntas o tempo todo",
-      "Virar para o polegar",
-      "Não deixar o quadril subir"
-    ],
-    "erro_comum": "Esticar o braço tentando puxar: o braço reto é o que ele precisa para a chave.",
-    "principio_principal": "protecao",
-    "principios_secundarios": ["timing"],
-    "continuacao": { "id": "S01", "nome": "Barrigada (upa)", "quando": "Se ele desiste do armlock e abre as pernas, mas segue montado, use o braço preso para a barrigada." },
-    "seguranca": null
-  },
+  "aprovado_em": "2026-12-17",
+  "origem": "inbox/quiz/S16.json",
   "perguntas": [
     {
       "id": "S16-Q1",
@@ -85,8 +63,8 @@
       "tipo": "erro",
       "enunciado": "Você tenta salvar o braço esticando-o e puxando para trás. O que acontece?",
       "alternativas": [
-        "O braço sai, porque puxar reto é mais forte",
-        "O braço fica reto, do jeito que ele precisa para finalizar",
+        "O braço sai, porque puxar reto é mais forte que a chave",
+        "O braço fica reto, como ele precisa para finalizar",
         "Ele perde a montada e cai para o lado",
         "Nada muda, a chave continua igual"
       ],
@@ -103,10 +81,10 @@
       "tipo": "principio",
       "enunciado": "Qual é o melhor momento para começar a defesa?",
       "alternativas": [
-        "Assim que ele isola o braço, antes de cair para trás",
-        "Quando o braço já está esticado",
-        "Depois de ele travar as pernas no seu peito",
-        "Só quando sentir dor no cotovelo"
+        "Quando ele isola o braço, antes de cair para trás",
+        "Quando o braço já está esticado na chave dele",
+        "Depois de ele cair e travar as pernas no seu peito",
+        "Só quando começar a sentir dor no cotovelo preso"
       ],
       "correta": 0,
       "explicacoes": [
@@ -140,10 +118,10 @@
       "tipo": "comparacao",
       "enunciado": "Ele tentou a gola cruzada (S22) e trocou para o armlock. O que muda na sua defesa?",
       "alternativas": [
-        "Nada: continuo com as duas mãos na gola",
-        "Paro de proteger e faço ponte reta",
-        "Agora protejo o braço: mãos juntas e giro para o polegar",
-        "Estico o braço para afastar ele"
+        "Nada: sigo com as duas mãos na gola, protegendo o pescoço",
+        "Paro de proteger o braço e faço uma ponte reta",
+        "Protejo o braço: mãos juntas e giro para o polegar",
+        "Estico o braço preso para afastar ele de mim"
       ],
       "correta": 2,
       "explicacoes": [
@@ -160,9 +138,9 @@
       "enunciado": "Ele caiu para trás no armlock, mas suas mãos seguem juntas. O que fazer?",
       "alternativas": [
         "Girar para o polegar, sentar e empilhar o peso nele",
-        "Soltar as mãos para empurrar a perna dele",
-        "Ficar parado esperando ele cansar",
-        "Puxar o braço reto com toda a força"
+        "Soltar as mãos para empurrar a perna dele para longe",
+        "Ficar parado, com as mãos juntas, esperando ele cansar",
+        "Puxar o braço reto para trás com toda a força"
       ],
       "correta": 0,
       "explicacoes": [
@@ -175,7 +153,5 @@
     }
   ],
   "ancora_memoria": "Mãos juntas, gira pro polegar, senta e empilha.",
-  "dica_drill": "1 minuto em dupla: o parceiro montado isola seu braço devagar. Junte as mãos, gire para o polegar e sente empilhando. Troque o braço a cada repetição.",
-  "tipos_ausentes": ["momento_video"],
-  "observacoes": "Sem momento do vídeo: timestamps não conferidos (Hh5oO3qjmYE, marcado revisao). Q3 e Q8 com revisao_professor: biomecânica do giro para o polegar e o passo 'sentar e empilhar' saindo da montada pedem confirmação. O ponto 'não deixar o quadril subir' é ambíguo (quadril de quem?) e ficou fora das perguntas. Ficha publicada tem seguranca null, apesar de ser defesa de chave de braço; sugerir 'bater cedo se o braço esticar'."
+  "dica_drill": "1 minuto em dupla: o parceiro montado isola seu braço devagar. Junte as mãos, gire para o polegar e sente empilhando. Troque o braço a cada repetição."
 }

@@ -1,39 +1,17 @@
 {
   "id_tecnica": "S21",
-  "nome": "Defesa do mata-leão no chão",
-  "agente": "professor-quiz",
-  "data": "2026-12-17",
-  "status": "rascunho",
-  "ficha": {
-    "objetivo": "Impedir o estrangulamento quando ele está nas suas costas.",
-    "prerequisito": "Duas mãos no braço que estrangula.",
-    "passos": [
-      "Puxar o braço dele com as duas mãos",
-      "Queixo baixo",
-      "Escorregar para o lado do braço de baixo",
-      "Começar a saída das costas"
-    ],
-    "pontos_atencao": [
-      "Queixo protegido",
-      "Mão dupla no braço",
-      "Não tentar tirar os ganchos primeiro"
-    ],
-    "erro_comum": "Puxar o braço de cima com uma só mão: ele mantém o braço e estrangula.",
-    "principio_principal": "protecao",
-    "principios_secundarios": ["pegadas"],
-    "continuacao": { "id": "S08", "nome": "Saída das costas", "quando": "Se ele troca para a gola, seguir protegendo o pescoço e fazer a saída das costas." },
-    "seguranca": null
-  },
+  "aprovado_em": "2026-12-17",
+  "origem": "inbox/quiz/S21.json",
   "perguntas": [
     {
       "id": "S21-Q1",
       "tipo": "objetivo",
       "enunciado": "Ele está nas suas costas com ganchos e passa o braço no seu pescoço. Qual é sua meta agora?",
       "alternativas": [
-        "Tirar os ganchos antes de tudo",
+        "Tirar os ganchos antes de cuidar do pescoço",
         "Virar de frente para ele na hora",
         "Ficar parado com o queixo alto",
-        "Impedir o estrangulamento e depois começar a saída"
+        "Impedir o estrangulamento e depois sair"
       ],
       "correta": 3,
       "explicacoes": [
@@ -86,7 +64,7 @@
       "alternativas": [
         "Ele mantém o braço e fecha o estrangulamento",
         "Ele solta, porque uma mão já basta",
-        "Você escorrega e sai pelo lado",
+        "Você escorrega e sai pelo lado do braço de baixo",
         "Ele troca para o armlock"
       ],
       "correta": 0,
@@ -120,8 +98,8 @@
       "tipo": "continuacao",
       "enunciado": "Você defendeu o braço e ele troca para a sua gola. O que vem agora?",
       "alternativas": [
-        "Soltar as mãos e tirar os ganchos",
-        "Ficar parado só com o queixo baixo",
+        "Soltar as mãos do braço dele e tentar tirar os ganchos",
+        "Ficar parado só com o queixo baixo, esperando",
         "Proteger a gola e escorregar para o lado do braço de baixo",
         "Puxar a mão dele com uma mão só"
       ],
@@ -158,10 +136,10 @@
       "tipo": "situacao",
       "enunciado": "Você protegeu o pescoço e sente vontade de tirar o gancho dele. O que fazer?",
       "alternativas": [
-        "Tirar os dois ganchos antes de tudo",
-        "Manter as mãos no braço e escorregar para o lado do braço de baixo",
-        "Soltar uma mão para empurrar o pé dele",
-        "Deitar sobre ele e ficar parado"
+        "Tirar os dois ganchos dele antes de qualquer outra coisa",
+        "Manter as mãos no braço e sair pelo lado do braço de baixo",
+        "Soltar uma mão do braço para empurrar o pé dele",
+        "Deitar sobre ele e ficar parado esperando ele cansar"
       ],
       "correta": 1,
       "explicacoes": [
@@ -173,7 +151,5 @@
     }
   ],
   "ancora_memoria": "Duas mãos no braço, queixo no peito, ganchos depois.",
-  "dica_drill": "1 minuto em dupla: o parceiro nas suas costas tenta passar o braço no pescoço, devagar. Duas mãos no braço, queixo baixo, escorregue para o lado do braço de baixo. Troque a cada 30 s.",
-  "tipos_ausentes": ["momento_video"],
-  "observacoes": "Sem momento do vídeo: timestamps não conferidos (ukMzxt5ZlUM, 02lfKGoskds). Em ligacoes, S08 aparece duas vezes (continuacao e vem_antes); a Q6 usa a continuação publicada. Ficha publicada com seguranca null, apesar de ser defesa de estrangulamento."
+  "dica_drill": "1 minuto em dupla: o parceiro nas suas costas tenta passar o braço no pescoço, devagar. Duas mãos no braço, queixo baixo, escorregue para o lado do braço de baixo. Troque a cada 30 s."
 }

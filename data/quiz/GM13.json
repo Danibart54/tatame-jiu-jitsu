@@ -8,10 +8,10 @@
       "tipo": "objetivo",
       "enunciado": "Qual é o objetivo de puxar a guarda sentando?",
       "alternativas": [
-        "Derrubar o parceiro e cair por cima dele",
-        "Levar a luta para o chão já com a guarda e as pegadas trabalhando",
-        "Fugir da luta em pé sentando longe dele",
-        "Pular e fechar as pernas na cintura dele"
+        "Derrubar o parceiro e cair por cima dele no 100 kg",
+        "Levar a luta ao chão já com a guarda e as pegadas prontas",
+        "Fugir da luta em pé, sentando longe do alcance dele",
+        "Pular e fechar as duas pernas na cintura dele de uma vez"
       ],
       "correta": 1,
       "explicacoes": [
@@ -29,7 +29,7 @@
         "Pegadas firmes, como gola e manga",
         "Os dois pés dele juntos",
         "Ele de joelhos no tatame",
-        "As duas mãos no chão para apoiar"
+        "As duas mãos no chão para apoiar a descida"
       ],
       "correta": 0,
       "explicacoes": [
@@ -62,15 +62,15 @@
       "tipo": "erro",
       "enunciado": "O que acontece se você sentar longe dele e sem pegadas?",
       "alternativas": [
-        "Ele cai dentro da sua guarda fechada",
-        "Você ganha pontos de queda",
-        "Ele passa a guarda antes de os seus pés chegarem",
+        "Ele cai dentro da sua guarda fechada e fica preso",
+        "Ele perde a base e cai sentado junto com você",
+        "Ele passa a guarda antes de os seus pés chegarem nele",
         "Ele é obrigado a sentar também"
       ],
       "correta": 2,
       "explicacoes": [
         "Longe e sem pegadas, nada traz ele para a sua guarda.",
-        "Sentar não vale pontos para quem puxa.",
+        "Longe e sem pegadas, nada puxa ele; ele fica em pé e em base.",
         "Certo: esse é o erro comum; distância e mãos livres dão a passagem para ele.",
         "Ele fica em pé e escolhe como passar."
       ]
@@ -99,10 +99,10 @@
       "tipo": "situacao",
       "enunciado": "Você puxou a guarda, mas ele ficou em pé e longe do seu quadril. Você tem gola e manga. O que faz?",
       "alternativas": [
-        "Pé no bíceps, segura a manga e trabalha a raspagem gola e manga",
-        "Tenta fechar a guarda mesmo de longe",
-        "Solta tudo e deita de costas",
-        "Levanta de costas para ele"
+        "Pé no bíceps e raspagem gola e manga (R19)",
+        "Tenta fechar a guarda mesmo com ele longe do quadril",
+        "Solta as pegadas e deita de costas esperando",
+        "Levanta de costas para ele para recomeçar"
       ],
       "correta": 0,
       "explicacoes": [
@@ -118,16 +118,16 @@
       "tipo": "comparacao",
       "enunciado": "Qual é a diferença entre puxar a guarda sentando e a raspagem da guarda sentada (R24)?",
       "alternativas": [
-        "Puxar a guarda leva você ao chão; a R24 usa a guarda sentada para levantar e derrubar",
-        "As duas terminam com você por baixo",
-        "A R24 parte de pé; puxar a guarda parte do chão",
-        "São a mesma técnica com nomes diferentes"
+        "Puxar a guarda leva ao chão; a R24 sai do chão e derruba",
+        "As duas terminam com você por baixo, segurando a guarda",
+        "A R24 parte de pé; puxar a guarda parte do chão, sentado",
+        "São a mesma técnica, com nomes diferentes em cada fase"
       ],
       "correta": 0,
       "explicacoes": [
         "Certo: uma é a entrada no chão; a outra é a saída do chão para cima dele.",
         "A R24 termina com você por cima, no 100 kg.",
-        "É o contrário.",
+        "É o contrário: puxar a guarda parte de pé e a R24 parte do chão.",
         "Os objetivos são opostos: ir ao chão e voltar por cima."
       ],
       "tecnica_relacionada": "R24"
@@ -137,14 +137,14 @@
       "tipo": "situacao",
       "enunciado": "Na IBJJF, a partir de 2027, por que a faixa branca deve sentar em vez de pular na guarda?",
       "alternativas": [
-        "Porque sentar vale pontos e pular não",
-        "Porque pular na guarda fechada passou a ser falta grave para faixa branca",
-        "Porque sentar obriga o parceiro a cair junto",
-        "Porque pular só é proibido para faixa preta"
+        "Porque sentar conta como queda e pular na guarda não conta",
+        "Porque pular na guarda fechada passou a ser falta grave",
+        "Porque sentar obriga o parceiro a cair junto com você",
+        "Porque pular só passou a ser falta para faixa preta"
       ],
       "correta": 1,
       "explicacoes": [
-        "Nenhuma das duas formas vale pontos para quem puxa.",
+        "Nenhuma das duas formas conta como queda para quem puxa.",
         "Certo: a regra de 2027 desclassifica a faixa branca que pula na guarda fechada.",
         "Sentar não obriga nada; ele pode continuar em pé.",
         "A regra citada vale para faixa branca e categorias até 15 anos."
@@ -153,5 +153,6 @@
     }
   ],
   "ancora_memoria": "Pega primeiro, senta perto, pé nele.",
-  "dica_drill": "1 minuto em dupla: pegue gola e manga, sente perto do pé do parceiro com o queixo no peito e ponha um pé no quadril dele. Levante com a levantada técnica (F04) e repita, alternando o pé que vai no quadril."
+  "dica_drill": "1 minuto em dupla: pegue gola e manga, sente perto do pé do parceiro com o queixo no peito e ponha um pé no quadril dele. Levante com a levantada técnica (F04) e repita, alternando o pé que vai no quadril.",
+  "reequilibrado_em": "2026-12-17"
 }

@@ -1,29 +1,7 @@
 {
   "id_tecnica": "F05",
-  "nome": "Ponte (upa sozinho)",
-  "agente": "professor-quiz",
-  "data": "2026-12-17",
-  "status": "rascunho",
-  "ficha": {
-    "objetivo": "Elevar o quadril com força para desequilibrar quem está por cima.",
-    "prerequisito": "Pés próximos do quadril.",
-    "passos": [
-      "Deitado, trazer os calcanhares perto do quadril",
-      "Empurrar com os pés e elevar o quadril",
-      "Subir para cima e por cima de um ombro",
-      "Voltar controlando"
-    ],
-    "pontos_atencao": [
-      "Pés perto do quadril, não esticados",
-      "Subir para cima e por cima do ombro",
-      "Usar o quadril, não as costas"
-    ],
-    "erro_comum": "Fazer a ponte com os pés longe e só levantar a barriga.",
-    "principio_principal": "quadril",
-    "principios_secundarios": ["alavanca"],
-    "continuacao": { "id": "S01", "nome": "Barrigada (upa)", "quando": "Por baixo da montada, com braço e perna dele presos do mesmo lado." },
-    "seguranca": "O peso vai para os pés e o ombro, não para o alto da cabeça."
-  },
+  "aprovado_em": "2026-12-17",
+  "origem": "inbox/quiz/F05.json",
   "perguntas": [
     {
       "id": "F05-Q1",
@@ -31,7 +9,7 @@
       "enunciado": "Alguém está montado em você. Para que serve a ponte?",
       "alternativas": [
         "Ficar em pé sem dar as costas",
-        "Tirar a base dele com um impulso forte do quadril",
+        "Tirar a base dele com impulso do quadril",
         "Criar espaço arrastando o quadril para o lado",
         "Segurar o peso dele com os braços esticados"
       ],
@@ -48,10 +26,10 @@
       "tipo": "prerequisito",
       "enunciado": "Antes de subir o quadril, onde ficam os seus pés?",
       "alternativas": [
-        "Esticados, o mais longe possível",
-        "Cruzados um sobre o outro",
-        "Levantados do chão",
-        "Perto do quadril, calcanhares quase encostando"
+        "Esticados, o mais longe possível do quadril",
+        "Cruzados, um tornozelo sobre o outro",
+        "Levantados do chão, joelhos no peito",
+        "Calcanhares quase encostando no quadril"
       ],
       "correta": 3,
       "explicacoes": [
@@ -120,8 +98,8 @@
       "tipo": "continuacao",
       "enunciado": "Ponte forte, mas o parceiro montado apoia a mão no chão e não cai. O que faltou?",
       "alternativas": [
-        "Mais força na ponte",
-        "Prender braço e perna dele do mesmo lado antes da ponte",
+        "Subir a ponte com mais força e mais rápido",
+        "Prender braço e perna dele do mesmo lado",
         "Fazer a ponte com os pés mais longe",
         "Empurrar o peito dele com as duas mãos"
       ],
@@ -174,7 +152,5 @@
     }
   ],
   "ancora_memoria": "Calcanhar no quadril, quadril no céu, por cima do ombro.",
-  "dica_drill": "1 minuto sozinho: pontes alternando o ombro (direito, esquerdo), com os calcanhares perto do quadril. Suba explosivo, desça controlando.",
-  "tipos_ausentes": ["momento_video", "comparacao"],
-  "observacoes": "Sem pergunta de momento do vídeo: não há como confirmar timestamp de sxdS4IYdPQo (vídeo marcado com revisao na base). Sem comparação dedicada: as ligações (S01, F03) aparecem como continuação e situação. Q8 trata de pescoço: revisão do professor (há escolas que treinam ponte de pescoço como fortalecimento, fora deste exercício)."
+  "dica_drill": "1 minuto sozinho: pontes alternando o ombro (direito, esquerdo), com os calcanhares perto do quadril. Suba explosivo, desça controlando."
 }

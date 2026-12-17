@@ -80,9 +80,10 @@ for (const id of ids) {
     p.explicacoes?.forEach((e, j) => { if (j !== p.correta && palavras(e ?? '').length < 6) avisos.push(`${n}: explicação da alternativa ${'ABCD'[j]} curta demais`); });
     for (const m of JSON.stringify(p).matchAll(/\b([A-Z]{1,2}\d{2})\b/g)) if (PADRAO_ID.test(m[1]) && !porId.has(m[1]) && m[1] !== id) erros.push(`${n}: id inexistente ${m[1]}`);
   });
-  if (ps.length && Math.max(...pos) > 3) avisos.push(`resposta certa concentrada (${pos.join('/')})`);
+  // A posição não importa: o app embaralha as alternativas a cada tentativa.
   // Pelo acaso, a certa seria a mais longa em ~2 de 8. Acima de 3, chutar a mais longa passa no quiz: é erro.
   if (certaMaisLonga > 3) erros.push(`a certa é a mais longa em ${certaMaisLonga} de 8 perguntas (máximo 3): iguale o tamanho das alternativas`);
+  if (ps.length === 8 && certaMaisLonga === 0) avisos.push('a certa nunca é a mais longa: "evite a mais longa" vira pista; deixe ela ser a mais longa em 1 a 3 perguntas');
   if (absolutas >= 3) avisos.push(`${absolutas} alternativas erradas com palavra absoluta (sempre, nunca…)`);
   for (const [d, n] of contagemDistrator) if (n >= 3) avisos.push(`alternativa repetida em ${n} perguntas ("${d.slice(0, 40)}")`);
   if (!q.ancora_memoria || !q.dica_drill) erros.push('sem ancora_memoria ou dica_drill');

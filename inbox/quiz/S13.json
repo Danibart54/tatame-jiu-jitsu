@@ -1,39 +1,17 @@
 {
   "id_tecnica": "S13",
-  "nome": "Saída do kesa-gatame",
-  "agente": "professor-quiz",
-  "data": "2026-12-17",
-  "status": "rascunho",
-  "ficha": {
-    "objetivo": "Inverter quem está no kesa-gatame e terminar por cima.",
-    "prerequisito": "Liberar a cabeça e encaixar o quadril por baixo dele.",
-    "passos": [
-      "Proteger o pescoço",
-      "Fugir o quadril para perto dele",
-      "Ponte forte para o lado da cabeça dele",
-      "Virar e terminar por cima"
-    ],
-    "pontos_atencao": [
-      "Quadril embaixo dele",
-      "Ponte por cima do ombro",
-      "Cabeça protegida"
-    ],
-    "erro_comum": "Tentar fugir para longe dele.",
-    "principio_principal": "quadril",
-    "principios_secundarios": ["alavanca"],
-    "continuacao": { "id": "S03", "nome": "Reposição de guarda do 100 kg", "quando": "Se ele abre a base e a ponte não vira, usar moldura e fuga de quadril para repor a guarda." },
-    "seguranca": null
-  },
+  "aprovado_em": "2026-12-17",
+  "origem": "inbox/quiz/S13.json",
   "perguntas": [
     {
       "id": "S13-Q1",
       "tipo": "objetivo",
       "enunciado": "Ele está no kesa-gatame, abraçando sua cabeça. Onde esta saída te deixa?",
       "alternativas": [
-        "Na guarda, por baixo",
-        "Nos 4 apoios",
+        "Na guarda, por baixo dele",
+        "Nos 4 apoios, de frente a ele",
         "Por cima dele, no 100 kg",
-        "Em pé, longe dele"
+        "Em pé, afastado dele"
       ],
       "correta": 2,
       "explicacoes": [
@@ -50,8 +28,8 @@
       "alternativas": [
         "Cabeça protegida e quadril encaixado por baixo dele",
         "Braços esticados empurrando a cabeça dele",
-        "Quadril longe dele, para ter espaço",
-        "Pernas fechadas em volta dele"
+        "Quadril longe dele, para ganhar espaço",
+        "Pernas fechadas em volta do tronco dele"
       ],
       "correta": 0,
       "explicacoes": [
@@ -66,16 +44,16 @@
       "tipo": "erro",
       "enunciado": "Você quer inverter, mas foge o quadril para longe dele. O que acontece?",
       "alternativas": [
-        "Ele perde o equilíbrio e cai",
-        "Ele acompanha e você perde a alavanca para virar",
-        "Ele solta sua cabeça",
+        "Ele perde o equilíbrio e cai para o lado",
+        "Ele acompanha e você perde a alavanca",
+        "Ele solta sua cabeça para se firmar",
         "Você vira ele por cima do mesmo jeito"
       ],
       "correta": 1,
       "explicacoes": [
         "Longe dele, você nem chega ao centro de peso dele.",
-        "Certo: é o erro comum; para inverter, o quadril vai para perto dele.",
-        "Ele aperta mais, não solta.",
+        "Certo: é o erro comum; sem alavanca não vira, o quadril vai para perto dele.",
+        "Com você longe, ele aperta mais a sua cabeça, não solta.",
         "Longe dele, a ponte não passa por baixo do peso dele."
       ]
     },
@@ -84,9 +62,9 @@
       "tipo": "principio",
       "enunciado": "Por que o quadril precisa ficar embaixo dele para a ponte?",
       "alternativas": [
-        "Para tirar o peso dele do seu peito e respirar melhor",
-        "Para proteger o pescoço do abraço dele",
-        "Para empurrar ele para longe",
+        "Para tirar o peso dele do seu peito e conseguir respirar",
+        "Para proteger o seu pescoço do abraço apertado dele",
+        "Para empurrar ele para longe e ganhar espaço",
         "Para levantar o peso dele e virar por cima do seu corpo"
       ],
       "correta": 3,
@@ -102,9 +80,9 @@
       "tipo": "continuacao",
       "enunciado": "Você faz a ponte, mas ele abre a base e não vira. O que você faz?",
       "alternativas": [
-        "Insiste na mesma ponte até cansar",
-        "Para e espera ele soltar",
-        "Vira de costas para sair",
+        "Insiste na mesma ponte, com mais força, até cansar",
+        "Para, segura firme a posição e espera ele soltar o pescoço",
+        "Vira de costas para ele e tenta sair pelo outro lado",
         "Usa o espaço: moldura, fuga de quadril e repõe a guarda"
       ],
       "correta": 3,
@@ -121,10 +99,10 @@
       "tipo": "comparacao",
       "enunciado": "Na gravata lateral (D05), você foge o quadril para repor a guarda. Aqui, o que muda?",
       "alternativas": [
-        "Aqui o quadril vai para perto e por baixo dele, para inverter",
-        "Aqui você não protege o pescoço",
+        "Aqui o quadril vai perto e por baixo dele, para inverter",
+        "Aqui você não precisa proteger o seu pescoço antes da ponte",
         "Aqui você empurra a cabeça dele de costas no chão",
-        "Não muda nada"
+        "Nada muda: o quadril foge para longe do mesmo jeito"
       ],
       "correta": 0,
       "explicacoes": [
@@ -140,10 +118,10 @@
       "tipo": "principio",
       "enunciado": "Quadril embaixo dele. Para onde vai a ponte?",
       "alternativas": [
-        "Para o lado dos pés dele",
+        "Para o lado dos pés dele, por cima do quadril",
         "Por cima do seu ombro, para o lado da cabeça dele",
-        "Reto para cima, sem direção",
-        "Para longe dele"
+        "Reto para cima, sem escolher um lado",
+        "Para longe dele, empurrando com o quadril"
       ],
       "correta": 1,
       "explicacoes": [
@@ -158,10 +136,10 @@
       "tipo": "situacao",
       "enunciado": "Ele aperta a sua cabeça e o pescoço dói. O que vem antes de qualquer ponte?",
       "alternativas": [
-        "Ponte imediata, com força",
-        "Fugir o quadril para longe",
+        "Ponte imediata, com toda a força do quadril",
+        "Fugir o quadril para longe dele",
         "Proteger o pescoço e liberar a cabeça",
-        "Ficar parado e aguentar"
+        "Ficar parado e aguentar a pressão"
       ],
       "correta": 2,
       "explicacoes": [
@@ -174,7 +152,5 @@
     }
   ],
   "ancora_memoria": "Pescoço seguro, quadril embaixo, ponte por cima.",
-  "dica_drill": "1 minuto em dupla: o parceiro faz kesa-gatame sem apertar o pescoço. Proteja o pescoço, encaixe o quadril embaixo dele e faça a ponte por cima do ombro. Quando ele abrir a base, reponha a guarda.",
-  "tipos_ausentes": ["momento_video"],
-  "observacoes": "Sem pergunta de momento do vídeo: ninguém conferiu os tempos do vídeo ob_vcbUU92c. A Q8 (pescoço sob pressão) é de segurança e pede revisão do professor."
+  "dica_drill": "1 minuto em dupla: o parceiro faz kesa-gatame sem apertar o pescoço. Proteja o pescoço, encaixe o quadril embaixo dele e faça a ponte por cima do ombro. Quando ele abrir a base, reponha a guarda."
 }

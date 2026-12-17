@@ -1,39 +1,17 @@
 {
   "id_tecnica": "S25",
-  "nome": "Defesa da omoplata (rolamento)",
-  "agente": "professor-quiz",
-  "data": "2026-12-17",
-  "status": "rascunho",
-  "ficha": {
-    "objetivo": "Rolar para frente antes que ele trave seu ombro e sua cintura na omoplata.",
-    "prerequisito": "Perceber a perna dele passando pelo seu ombro.",
-    "passos": [
-      "Perceber o giro do quadril dele",
-      "Rolar por cima do ombro preso, com a cabeça protegida",
-      "Terminar sentado",
-      "Recuperar a postura"
-    ],
-    "pontos_atencao": [
-      "Rolar antes de ele travar a cintura",
-      "Rolar pelo ombro",
-      "Cabeça protegida"
-    ],
-    "erro_comum": "Ficar parado com o ombro preso: ele trava a cintura e torce o ombro.",
-    "principio_principal": "timing",
-    "principios_secundarios": ["protecao"],
-    "continuacao": { "id": "R15", "nome": "Raspagem da omoplata", "quando": "Se ele controla a cintura, ele acompanha o rolamento para raspar e terminar por cima." },
-    "seguranca": null
-  },
+  "aprovado_em": "2026-12-17",
+  "origem": "inbox/quiz/S25.json",
   "perguntas": [
     {
       "id": "S25-Q1",
       "tipo": "objetivo",
       "enunciado": "Na guarda dele, ele gira o quadril e passa a perna por cima do seu ombro. Qual é sua meta?",
       "alternativas": [
-        "Puxar o braço reto para fora",
-        "Deitar de barriga e esperar",
+        "Puxar o braço reto para fora da guarda",
+        "Deitar de barriga e esperar ele soltar",
         "Ficar de pé e levantar ele do chão",
-        "Rolar para frente antes que ele trave o ombro e a cintura"
+        "Rolar para frente antes de ele travar a cintura"
       ],
       "correta": 3,
       "explicacoes": [
@@ -174,7 +152,5 @@
     }
   ],
   "ancora_memoria": "Sentiu a perna no ombro? Rola antes da cintura.",
-  "dica_drill": "1 minuto em dupla: o parceiro na guarda passa a perna pelo seu ombro, devagar. Role pelo ombro preso, cabeça de lado, e termine sentado com postura. Troque o lado a cada repetição.",
-  "tipos_ausentes": ["momento_video"],
-  "observacoes": "Sem momento do vídeo: timestamps não conferidos (zvGv7gYjBFU, marcado revisao). A continuação publicada (R15) é técnica dele: a Q6 pergunta o que ele busca. Em ligacoes, R15 tem tipo 'defesa', não 'continuacao'; vale o organizador conferir. Q5 trata de segurança do pescoço no rolamento: revisao_professor."
+  "dica_drill": "1 minuto em dupla: o parceiro na guarda passa a perna pelo seu ombro, devagar. Role pelo ombro preso, cabeça de lado, e termine sentado com postura. Troque o lado a cada repetição."
 }
