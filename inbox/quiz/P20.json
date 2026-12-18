@@ -1,0 +1,178 @@
+{
+  "id_tecnica": "P20",
+  "nome": "Retenção com pés no quadril e bíceps",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Manter a distância com os pés.",
+    "prerequisito": "Pés ativos no quadril e nos bíceps.",
+    "passos": [
+      "Pé no quadril",
+      "Outro pé no bíceps",
+      "Ajustar a distância",
+      "Recompor quando ele avançar"
+    ],
+    "pontos_atencao": [
+      "Pés sempre em contato",
+      "Distância controlada",
+      "Recompor rápido"
+    ],
+    "erro_comum": "Pés soltos, sem pressão.",
+    "principio_principal": "espaco",
+    "principios_secundarios": ["pegadas"],
+    "continuacao": { "id": "R18", "nome": "Raspagem da guarda aranha", "quando": "Os pés chegam aos dois bíceps e as mangas estão presas" }
+  },
+  "perguntas": [
+    {
+      "id": "P20-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Na guarda aberta, você põe um pé no quadril e outro no bíceps dele. Para quê?",
+      "alternativas": [
+        "Puxar ele para fechar a guarda",
+        "Controlar a distância com os pés",
+        "Raspar ele para trás na mesma hora",
+        "Prender a perna dele na meia guarda"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Fechar a guarda (P24) pede ele perto, não afastado pelos pés.",
+        "Certo: os pés seguram a distância e freiam o avanço.",
+        "Raspar é a continuação (R18), depois de controlar as mangas.",
+        "Prender a perna é meia guarda, outra posição (P23)."
+      ]
+    },
+    {
+      "id": "P20-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "O que precisa estar ativo para esta retenção funcionar?",
+      "alternativas": [
+        "Antebraço no pescoço e mão no quadril",
+        "Quadril colado ao dele, pés cruzados",
+        "Pés no quadril e no bíceps, com pressão",
+        "Escudo de joelho e underhook firmes"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Antebraço e mão no quadril são a retenção com frames (P19).",
+        "Quadril colado e pés cruzados são a guarda fechada (P24).",
+        "Certo: pés ativos, com pressão, são o pré-requisito.",
+        "Escudo e underhook são da retenção na meia guarda (P23)."
+      ]
+    },
+    {
+      "id": "P20-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que os pés ficam o tempo todo em contato com ele?",
+      "alternativas": [
+        "Para sentir e frear cada avanço dele",
+        "Para empurrar e conseguir levantar em pé",
+        "Para tirar o peso dele de cima do chão",
+        "Para guardar força para a raspagem"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: princípio do espaço; o contato mede e controla a distância.",
+        "Levantar em pé é outra saída, não o objetivo dos pés aqui.",
+        "Tirar o peso dele do chão é parte de raspagem, não da retenção.",
+        "Pés parados para poupar força viram pés soltos: o erro comum."
+      ]
+    },
+    {
+      "id": "P20-Q4",
+      "tipo": "erro",
+      "enunciado": "Seus pés estão no quadril e no bíceps, mas soltos, sem pressão. O que acontece?",
+      "alternativas": [
+        "Ele fica preso na distância certa, sem avançar",
+        "Ele perde a base e cai de lado",
+        "Você recompõe a guarda mais rápido",
+        "Ele afasta os pés e avança para passar"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Sem pressão, nada prende ele na distância.",
+        "Pé solto não tira a base de ninguém.",
+        "Pé solto atrasa a reação; recompor fica mais difícil.",
+        "Certo: pés soltos são o erro comum e ele passa por eles."
+      ]
+    },
+    {
+      "id": "P20-Q5",
+      "tipo": "situacao",
+      "enunciado": "Ele avança para cima e dobra o joelho do seu pé no quadril. O que fazer?",
+      "alternativas": [
+        "Soltar os pés e segurar a gola com as mãos",
+        "Recompor a guarda antes que ele passe",
+        "Ficar parado esperando ele recuar",
+        "Virar de lado e mostrar as costas"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Soltar os pés tira toda a barreira entre vocês.",
+        "Certo: o último passo é recompor quando ele avançar.",
+        "Ficar parado deixa ele terminar a passagem.",
+        "Virar de lado entrega as costas para ele."
+      ]
+    },
+    {
+      "id": "P20-Q6",
+      "tipo": "continuacao",
+      "enunciado": "Os pés seguraram e você levou os dois pés aos bíceps, com as mangas presas. Que ataque vem?",
+      "alternativas": [
+        "Raspagem com escudo de joelho",
+        "Repor a guarda fechada",
+        "Raspagem da guarda aranha",
+        "Quebra de postura"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "O escudo de joelho (R23) é ataque da meia guarda.",
+        "Fechar a guarda (P24) não é ataque e pede ele perto.",
+        "Certo: pés nos bíceps e mangas presas levam à raspagem da aranha (R18).",
+        "A quebra de postura (G15) é da guarda fechada."
+      ],
+      "tecnica_relacionada": "R18"
+    },
+    {
+      "id": "P20-Q7",
+      "tipo": "comparacao",
+      "enunciado": "Na retenção com frames (P19), você usa os braços. Quando os pés desta retenção são a escolha?",
+      "alternativas": [
+        "Quando o peito dele já está no seu",
+        "Quando ele ainda está longe, avançando",
+        "Quando ele está na sua meia guarda",
+        "Quando ele já firmou o 100 kg"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Peito no seu já é distância curta: é hora das molduras (P19).",
+        "Certo: com distância, os pés controlam melhor que os braços.",
+        "Na meia guarda, a defesa é o escudo e o underhook (P23).",
+        "Com o 100 kg firmado, a saída é a moldura por baixo (F12)."
+      ],
+      "tecnica_relacionada": "P19"
+    },
+    {
+      "id": "P20-Q8",
+      "tipo": "situacao",
+      "enunciado": "Numa luta, um passador de pressão ignora seus pés e anda para cima de você. Quando reagir?",
+      "alternativas": [
+        "Depois que ele firmar o 100 kg",
+        "Só quando ele soltar as suas mangas",
+        "Quando ele ficar em pé de novo",
+        "Antes que ele chegue ao seu peito"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Com o 100 kg firmado, a guarda já foi; é bem mais difícil voltar.",
+        "Esperar ele soltar as mangas é ficar parado sob pressão.",
+        "O passador de pressão não precisa ficar em pé para passar.",
+        "Certo: a retenção tem de acontecer antes do peito chegar."
+      ]
+    }
+  ],
+  "ancora_memoria": "Pé no quadril, pé no braço, sempre empurrando.",
+  "dica_drill": "1 minuto em dupla: o parceiro anda para frente e para os lados; mantenha um pé no quadril e outro no bíceps, com pressão, ajustando a distância. Troque os pés.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: o vídeo está marcado para revisão e nenhum timestamp foi conferido. Q8 vem da lição de luta aprovada (retenção antes do peito chegar), sem citar atletas nem tempos."
+}

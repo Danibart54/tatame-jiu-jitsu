@@ -1,0 +1,179 @@
+{
+  "id_tecnica": "P12",
+  "nome": "Passagem sobre a borboleta",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Neutralizar os ganchos de borboleta e passar.",
+    "prerequisito": "Base baixa e quadril pesado.",
+    "passos": [
+      "Baixar o quadril",
+      "Afastar um gancho com a mão",
+      "Passar para o lado do gancho neutralizado",
+      "Estabilizar"
+    ],
+    "pontos_atencao": [
+      "Quadril baixo tira a força do gancho",
+      "Afastar o gancho antes de mover",
+      "Ir para o lado"
+    ],
+    "erro_comum": "Ficar alto e ser levantado.",
+    "principio_principal": "base",
+    "principios_secundarios": ["angulo"],
+    "continuacao": { "id": "P04", "nome": "Passagem cruzando o joelho", "quando": "Ele levanta o gancho de novo e a coxa fica exposta" }
+  },
+  "perguntas": [
+    {
+      "id": "P12-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Ele está sentado na borboleta, com os dois ganchos. O que esta passagem busca?",
+      "alternativas": [
+        "Neutralizar os ganchos e passar para o lado",
+        "Empilhar ele com os dois braços por baixo",
+        "Ficar na frente e disputar as pegadas",
+        "Amassar as duas pernas juntas para baixo"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: sem a força dos ganchos, você passa para o lado.",
+        "Empilhar com os braços por baixo é o duplo underhook (P14).",
+        "Ficar parado na frente é o erro comum do toreando (P03).",
+        "Amassar as pernas juntas é a passagem por pressão (P11)."
+      ]
+    },
+    {
+      "id": "P12-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "O que precisa estar certo antes de afastar o gancho?",
+      "alternativas": [
+        "Base baixa e quadril pesado",
+        "Ficar em pé, alto, longe dos ganchos",
+        "Os dois braços por baixo das pernas",
+        "Joelhos juntos e o tronco bem reto"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: base baixa é o que tira a força dos ganchos.",
+        "Alto, você fica leve e os ganchos levantam você (R09).",
+        "Os braços por baixo das pernas são do duplo underhook (P14).",
+        "Joelhos juntos estreitam a base e facilitam a raspagem dele."
+      ]
+    },
+    {
+      "id": "P12-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que o quadril baixo tira a força do gancho dele?",
+      "alternativas": [
+        "O gancho fica sem espaço para levantar você",
+        "Assim ele cansa as pernas antes de levantar",
+        "Assim você fica longe das mãos dele",
+        "Assim você não precisa afastar o gancho"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: base; com o quadril pesado, o gancho não acha espaço para erguer.",
+        "Não é o cansaço; é a falta de espaço que anula o gancho.",
+        "Quadril baixo deixa você perto dele, não longe das mãos.",
+        "Mesmo com quadril baixo, você afasta um gancho antes de mover."
+      ]
+    },
+    {
+      "id": "P12-Q4",
+      "tipo": "erro",
+      "enunciado": "Você fica alto, com o quadril longe do chão. O que acontece?",
+      "alternativas": [
+        "Os ganchos levantam você e ele raspa",
+        "Os ganchos perdem força e você passa",
+        "Ele fica preso e precisa recompor",
+        "Ele perde as pegadas e deita de costas"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: é o erro comum; alto, você vira alvo da raspagem borboleta (R09).",
+        "É o contrário: com você alto, o gancho ganha força.",
+        "Ele segue firme na borboleta; quem fica exposto é você.",
+        "Deitar de costas é o erro de quem está por baixo na R09."
+      ],
+      "tecnica_relacionada": "R09"
+    },
+    {
+      "id": "P12-Q5",
+      "tipo": "principio",
+      "enunciado": "Depois de afastar um gancho com a mão, para que lado você passa?",
+      "alternativas": [
+        "Para o lado do gancho que você afastou",
+        "Para o lado do gancho que segue ativo",
+        "Reto, passando pelo meio das pernas dele",
+        "Para trás, saindo da guarda dele"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: ângulo; o lado sem gancho é o caminho livre.",
+        "O gancho ativo levanta você se você passar por cima dele.",
+        "Pelo meio, os dois ganchos continuam embaixo de você.",
+        "Sair para trás desfaz a passagem e ele recompõe."
+      ]
+    },
+    {
+      "id": "P12-Q6",
+      "tipo": "continuacao",
+      "enunciado": "Ele levanta o gancho de novo, mas a coxa dele fica na sua frente. Qual passagem encadear?",
+      "alternativas": [
+        "Passagem cruzando o joelho",
+        "Passagem de meia guarda tirando a perna",
+        "Abertura da guarda com joelho no cóccix",
+        "Passagem de duplo underhook"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: o joelho corta sobre a coxa exposta e você chega ao 100 kg (P04).",
+        "Tirar a perna (P09) é para quando ele prende a sua perna na meia guarda.",
+        "O joelho no cóccix (P16) é para abrir a guarda fechada.",
+        "No duplo underhook (P14), os braços vão por baixo das duas pernas."
+      ],
+      "tecnica_relacionada": "P04"
+    },
+    {
+      "id": "P12-Q7",
+      "tipo": "situacao",
+      "enunciado": "Ele segura as suas mangas e firma os dois ganchos. Qual é a ordem certa?",
+      "alternativas": [
+        "Baixar o quadril, afastar um gancho, ir ao lado",
+        "Ir ao lado primeiro, depois afastar o gancho",
+        "Afastar o gancho com o quadril ainda alto",
+        "Levantar, afastar os dois ganchos e pular"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: base, depois a mão no gancho, depois o ângulo.",
+        "Mover antes de afastar o gancho deixa ele levantar você.",
+        "Com o quadril alto, o gancho tem força para raspar.",
+        "Levantar é ficar alto, o erro comum; e não precisa pular."
+      ]
+    },
+    {
+      "id": "P12-Q8",
+      "tipo": "comparacao",
+      "enunciado": "Na raspagem borboleta (R09), o de baixo ergue você com o gancho. Que detalhe desta passagem anula isso?",
+      "alternativas": [
+        "Quadril baixo e pesado sobre os ganchos",
+        "Peso para trás, longe do peito dele",
+        "Mãos no chão, com os braços esticados",
+        "Joelhos juntos, de frente para ele"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: o gancho da R09 precisa de espaço; o quadril pesado tira esse espaço.",
+        "Peso para trás deixa ele puxar e levantar você.",
+        "Braços esticados no chão dão a ele a manga para raspar.",
+        "Joelhos juntos estreitam a base e ajudam a raspagem."
+      ],
+      "tecnica_relacionada": "R09"
+    }
+  ],
+  "ancora_memoria": "Quadril pesado mata o gancho: afasta um e passa pelo lado livre.",
+  "dica_drill": "1 minuto em dupla: o parceiro senta na borboleta e tenta levantar você. Baixe o quadril, afaste um gancho com a mão e passe para aquele lado. Alterne os lados.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: o vídeo está em revisão e nenhum timestamp foi conferido."
+}

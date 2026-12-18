@@ -1,0 +1,155 @@
+{
+  "id_tecnica": "P03",
+  "perguntas": [
+    {
+      "id": "P03-Q1",
+      "tipo": "objetivo",
+      "enunciado": "No toreando, como você passa a guarda aberta?",
+      "alternativas": [
+        "Cortando o joelho por cima da coxa dele",
+        "Empurrando as pernas de lado e contornando",
+        "Abraçando as pernas e empilhando o quadril",
+        "Arrastando as pernas dele pelo seu quadril"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Cortar sobre a coxa é a passagem cruzando o joelho (P04).",
+        "Certo: o toreando contorna as pernas pelo lado.",
+        "Abraçar e empilhar é a passagem emborcando (P05).",
+        "Arrastar as pernas pelo seu quadril é o leg drag (P13)."
+      ]
+    },
+    {
+      "id": "P03-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Qual pegada você precisa antes de começar o toreando?",
+      "alternativas": [
+        "A gola dele e um underhook do lado",
+        "Os dois braços por baixo das pernas",
+        "As calças dele, na altura do joelho",
+        "As mangas dele, controlando os braços"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Gola e underhook preparam o corte de joelho (P04).",
+        "Braços por baixo das pernas são do duplo underhook (P14).",
+        "Certo: controlar as calças no joelho é o pré-requisito.",
+        "Controlar as mangas não move as pernas dele para o lado."
+      ]
+    },
+    {
+      "id": "P03-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que a volta precisa ser rápida e para o lado?",
+      "alternativas": [
+        "Para empurrar as pernas dele contra o peito",
+        "Para ficar de frente e manter a base",
+        "Sair da frente das pernas antes de ele repor",
+        "Para levantar o quadril dele do chão"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Pernas contra o peito é a pressão da P11, não o toreando.",
+        "Ficar de frente é o erro comum; as pernas dele voltam.",
+        "Certo: o ângulo tira você do alcance dos pés dele.",
+        "Levantar o quadril dele é a base da passagem emborcando (P05)."
+      ]
+    },
+    {
+      "id": "P03-Q4",
+      "tipo": "erro",
+      "enunciado": "Você pega as calças, mas fica parado na frente dele. O que acontece?",
+      "alternativas": [
+        "Ele fica preso e você passa com pressão",
+        "Ele perde a pegada e precisa virar de lado",
+        "Você ganha ângulo para cortar o joelho",
+        "Ele usa os pés e recompõe a guarda"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Parado na frente não há pressão; as pernas dele ficam livres.",
+        "Ficar parado não tira nenhuma pegada dele.",
+        "Ângulo vem de sair da frente, não de ficar parado.",
+        "Certo: ficar parado é o erro comum e ele repõe a guarda."
+      ]
+    },
+    {
+      "id": "P03-Q5",
+      "tipo": "continuacao",
+      "enunciado": "Ele traz o joelho para dentro e recompõe a guarda. Qual passagem encaixa?",
+      "alternativas": [
+        "Cruzando o joelho, cortando sobre a coxa",
+        "Toreando de novo, para o mesmo lado",
+        "Domínio da meia guarda com underhook",
+        "Emborcando, abraçando as pernas"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: o joelho dele para dentro abre o corte de joelho (P04).",
+        "Repetir para o mesmo lado esbarra na defesa que ele já fez (P22).",
+        "O domínio de meia guarda (P08) pede uma perna presa.",
+        "Emborcar (P05) pede o quadril dele levantado, que não há aqui."
+      ],
+      "tecnica_relacionada": "P04"
+    },
+    {
+      "id": "P03-Q6",
+      "tipo": "comparacao",
+      "enunciado": "No leg drag (P13) você arrasta as pernas pelo seu quadril. E no toreando?",
+      "alternativas": [
+        "Corta o joelho por cima da coxa dele",
+        "Empurra as pernas de lado e dá a volta",
+        "Dá um passo ao lado sem pegar as calças",
+        "Pressiona as pernas para cima com o ombro"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Cortar por cima da coxa é a passagem cruzando o joelho (P04).",
+        "Certo: o toreando empurra as pernas e contorna.",
+        "Passo ao lado sem as calças é a passagem X (P15).",
+        "Ombro pressionando as pernas para cima é o emborcando (P05)."
+      ],
+      "tecnica_relacionada": "P13"
+    },
+    {
+      "id": "P03-Q7",
+      "tipo": "situacao",
+      "enunciado": "Você completou a volta e chegou ao lado dele. O que fazer agora?",
+      "alternativas": [
+        "Atacar o pescoço logo, antes de firmar",
+        "Estabilizar no 100 kg antes de atacar",
+        "Voltar para a frente das pernas dele",
+        "Ficar em pé e buscar outra passagem"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Atacar antes de firmar dá espaço para ele repor a guarda.",
+        "Certo: posição antes da finalização; estabilize (P17).",
+        "Voltar para a frente devolve a guarda que você já passou.",
+        "Ficar em pé solta o controle que acabou de conquistar."
+      ],
+      "tecnica_relacionada": "P17"
+    },
+    {
+      "id": "P03-Q8",
+      "tipo": "situacao",
+      "enunciado": "Sua pegada nas calças ficou no tornozelo dele. O que ajustar?",
+      "alternativas": [
+        "Manter no tornozelo e girar mais rápido",
+        "Largar a calça e pegar a gola dele",
+        "Trocar por uma pegada nas mangas dele",
+        "Subir a pegada para a altura do joelho"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "No tornozelo, o joelho dele fica livre para recompor a guarda.",
+        "A gola é pegada do corte de joelho (P04), outra passagem.",
+        "Mangas controlam os braços, não as pernas que você vai passar.",
+        "Certo: calça na altura do joelho controla a perna inteira."
+      ]
+    }
+  ],
+  "ancora_memoria": "Calça no joelho, empurra de lado, volta rápido.",
+  "dica_drill": "1 minuto em dupla com guarda aberta: pegue as calças no joelho, empurre as pernas para um lado, contorne e toque o 100 kg. Volte e repita para o outro lado.",
+  "observacoes": "Sem pergunta de momento do vídeo: timestamp não conferido. Continuação publicada: P04 (Q5); P17 usada na Q7. Nenhuma pergunta sugerida pelo analista de lutas serve à P03."
+}

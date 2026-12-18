@@ -1,0 +1,180 @@
+{
+  "id_tecnica": "P16",
+  "nome": "Abertura da guarda com joelho no cóccix",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Abrir a guarda fechada com pressão no cóccix.",
+    "prerequisito": "Postura sólida antes de abrir (P01).",
+    "passos": [
+      "Postura com as mãos no quadril",
+      "Joelho no cóccix dele",
+      "Abrir a outra perna para trás",
+      "Pressionar a coxa para baixo e abrir"
+    ],
+    "pontos_atencao": [
+      "Postura antes de abrir",
+      "Pressão no cóccix",
+      "Cotovelos fechados"
+    ],
+    "erro_comum": "Abrir sem postura e ser puxado.",
+    "principio_principal": "postura",
+    "principios_secundarios": ["alavanca"],
+    "continuacao": { "id": "P06", "nome": "Passagem da guarda fechada de joelhos", "quando": "A guarda abriu e você segue de joelhos" },
+    "seguranca": "O joelho no cóccix é apoio, não golpe: pressione aos poucos no treino. Em dúvida, o professor decide."
+  },
+  "perguntas": [
+    {
+      "id": "P16-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Na guarda fechada por cima, o que busca esta técnica?",
+      "alternativas": [
+        "Abrir a guarda com pressão no cóccix dele",
+        "Ficar em pé dentro da guarda, com pegadas",
+        "Empilhar ele com os braços sob as pernas",
+        "Manter a postura, sem tentar abrir"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: o joelho no cóccix e a coxa empurrada abrem a guarda.",
+        "Ficar em pé dentro da guarda é a postura em pé (P02).",
+        "Empilhar com os braços sob as pernas é o duplo underhook (P14).",
+        "Só manter a postura é a P01, o passo antes desta abertura."
+      ]
+    },
+    {
+      "id": "P16-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "O que precisa estar pronto antes de abrir a guarda?",
+      "alternativas": [
+        "Postura sólida, com as mãos no quadril dele",
+        "Um braço dentro da guarda e o outro fora",
+        "O tronco inclinado para frente, perto dele",
+        "Os dois braços por baixo das pernas dele"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: postura primeiro (P01); sem ela, ele puxa você.",
+        "Um braço dentro e outro fora abre a porta do triângulo.",
+        "Inclinar para frente é o erro comum da postura (P01).",
+        "Com a guarda fechada, não dá para passar os braços sob as pernas (P14)."
+      ]
+    },
+    {
+      "id": "P16-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que colocar o joelho no cóccix dele?",
+      "alternativas": [
+        "Serve de apoio para a coxa dele ceder e abrir",
+        "Para ele sentir dor e soltar a guarda",
+        "Para você conseguir inclinar o tronco à frente",
+        "Para levantar o quadril dele e empilhar"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: alavanca; o joelho é o apoio e a coxa dele abre sobre ele.",
+        "A pressão abre a guarda pela alavanca; machucar não é o objetivo.",
+        "Inclinar à frente é o erro comum: ele puxa você para baixo.",
+        "Empilhar o quadril é do duplo underhook (P14), depois de abrir."
+      ],
+      "revisao_professor": true
+    },
+    {
+      "id": "P16-Q4",
+      "tipo": "erro",
+      "enunciado": "Você tenta abrir inclinado, sem postura. O que acontece?",
+      "alternativas": [
+        "Ele puxa você para baixo e fecha de novo",
+        "A guarda abre mais fácil pelo seu peso",
+        "Ele perde as pegadas e você passa",
+        "O joelho no cóccix fica mais firme"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: é o erro comum; sem postura, ele quebra você e ataca.",
+        "Inclinado, o seu peso vai para frente e ajuda ele a puxar.",
+        "Sem postura, quem ganha as pegadas é ele.",
+        "Inclinado, o joelho perde o apoio e a alavanca some."
+      ]
+    },
+    {
+      "id": "P16-Q5",
+      "tipo": "situacao",
+      "enunciado": "A guarda abriu, mas ele cruza os pés e fecha de novo. O que fazer?",
+      "alternativas": [
+        "Voltar à postura e repetir o joelho no cóccix",
+        "Inclinar e puxar a gola dele com força",
+        "Forçar as pernas dele com os dois braços",
+        "Deixar um braço dentro e empurrar a coxa"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: postura de novo, joelho no cóccix e nova abertura.",
+        "Inclinar é perder a postura; ele puxa e ataca.",
+        "Abrir só com os braços cansa e afasta os cotovelos do corpo.",
+        "Um braço dentro e outro fora dá o triângulo para ele."
+      ]
+    },
+    {
+      "id": "P16-Q6",
+      "tipo": "continuacao",
+      "enunciado": "A guarda abriu e você segue de joelhos. Qual técnica continua daqui?",
+      "alternativas": [
+        "Passagem da guarda fechada de joelhos",
+        "Postura em pé na guarda fechada",
+        "Passagem de meia guarda tirando a perna",
+        "Passagem de meia guarda cortando o joelho"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: aberta a guarda, um braço passa sob a perna e você empilha (P06).",
+        "A postura em pé (P02) é outro caminho, antes de abrir a guarda.",
+        "Tirar a perna (P09) começa com a sua perna presa na meia guarda.",
+        "O corte da P10 também começa na meia guarda, não aqui."
+      ],
+      "tecnica_relacionada": "P06"
+    },
+    {
+      "id": "P16-Q7",
+      "tipo": "principio",
+      "enunciado": "Enquanto abre a guarda, ele tenta pegar o seu braço. Como ficam os cotovelos?",
+      "alternativas": [
+        "Fechados, colados ao corpo",
+        "Abertos, para empurrar com mais força",
+        "Esticados, com as mãos no peito dele",
+        "Um dentro da guarda, longe do corpo"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: cotovelos fechados não dão braço para ele atacar.",
+        "Cotovelos abertos dão espaço para ele pegar o braço.",
+        "Braço esticado no peito é alvo de armlock.",
+        "Um braço dentro da guarda abre o triângulo."
+      ]
+    },
+    {
+      "id": "P16-Q8",
+      "tipo": "comparacao",
+      "enunciado": "Comparada à passagem da guarda fechada em pé (P07), o que muda nesta abertura?",
+      "alternativas": [
+        "Você abre de joelhos, com o joelho no cóccix",
+        "Aqui a postura não importa para abrir",
+        "Aqui a abertura usa os dois braços sob as pernas",
+        "Aqui a chegada é o 100 kg direto"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: na P07 você abre em pé; aqui, de joelhos, o joelho é o apoio.",
+        "Nas duas, a postura vem antes de abrir.",
+        "Os braços sob as pernas vêm depois, na passagem (P06, P14).",
+        "Aqui a técnica termina na guarda aberta; a P07 vai até o 100 kg."
+      ],
+      "tecnica_relacionada": "P07"
+    }
+  ],
+  "ancora_memoria": "Postura primeiro, joelho no cóccix, cotovelos fechados: a coxa cede e a guarda abre.",
+  "dica_drill": "1 minuto em dupla: o parceiro fecha a guarda. Faça a postura, ponha o joelho no cóccix, abra a outra perna, empurre a coxa e abra. Ele fecha de novo e você repete.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: nenhum timestamp foi conferido. Q3 toca na pressão no cóccix (ponto de segurança): revisao_professor."
+}

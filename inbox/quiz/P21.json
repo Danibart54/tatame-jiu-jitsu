@@ -1,0 +1,181 @@
+{
+  "id_tecnica": "P21",
+  "nome": "Retenção com inversão",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Girar sobre os ombros para recompor a guarda.",
+    "prerequisito": "Mobilidade e pescoço protegido.",
+    "passos": [
+      "Perceber o passador ganhando o lado",
+      "Girar sobre os ombros, nunca sobre o pescoço",
+      "Trazer as pernas de volta",
+      "Recompor a guarda"
+    ],
+    "pontos_atencao": [
+      "Girar sobre os ombros",
+      "Cabeça de lado",
+      "Recompor rápido"
+    ],
+    "erro_comum": "Girar sobre o pescoço.",
+    "principio_principal": "quadril",
+    "principios_secundarios": ["protecao"],
+    "continuacao": { "id": "P18", "nome": "Retenção de guarda com fuga de quadril", "quando": "A guarda voltou, mas ele segue ganhando o lado" },
+    "seguranca": "Nunca gire com o peso no pescoço; cabeça de lado e peso nos ombros. Treine devagar. Em dúvida, o professor decide."
+  },
+  "perguntas": [
+    {
+      "id": "P21-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Ele ganhou o seu lado e a fuga de quadril não bastou. O que a inversão busca?",
+      "alternativas": [
+        "Rolar para trás e ficar de quatro apoios",
+        "Girar nos ombros e recompor a guarda",
+        "Girar sobre a cabeça e ficar em pé",
+        "Fugir o quadril de novo, para mais longe"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Ficar de quatro apoios expõe as costas; não recompõe a guarda.",
+        "Certo: o giro nos ombros traz as pernas de volta para a frente.",
+        "Girar sobre a cabeça põe peso no pescoço: o erro comum.",
+        "A fuga é a P18; aqui ela já não bastou e entra o giro."
+      ]
+    },
+    {
+      "id": "P21-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Antes de tentar inverter, o que você precisa ter?",
+      "alternativas": [
+        "Escudo de joelho e underhook firmes",
+        "Mobilidade e pescoço protegido",
+        "Pés nos bíceps, com pressão",
+        "Peso firme no peito dele"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Escudo e underhook são da retenção na meia guarda (P23).",
+        "Certo: sem mobilidade e pescoço protegido, a inversão é risco.",
+        "Pés nos bíceps são da retenção com pés (P20).",
+        "Peso no peito é de quem está por cima, como na P17."
+      ]
+    },
+    {
+      "id": "P21-Q3",
+      "tipo": "principio",
+      "enunciado": "Durante a inversão, onde fica o peso do seu corpo?",
+      "alternativas": [
+        "No pescoço, com o queixo para cima",
+        "Na cabeça, reta contra o tatame",
+        "Nos ombros, com a cabeça de lado",
+        "Nas mãos, empurrando o chão"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Peso no pescoço é o erro comum e pode lesionar.",
+        "Cabeça reta no tatame carrega a coluna do pescoço.",
+        "Certo: ombros apoiados e cabeça de lado protegem o pescoço.",
+        "As mãos ajudam, mas não sustentam o giro do corpo."
+      ],
+      "revisao_professor": true
+    },
+    {
+      "id": "P21-Q4",
+      "tipo": "erro",
+      "enunciado": "Você inverte girando sobre o pescoço, com a cabeça reta. O que acontece?",
+      "alternativas": [
+        "Você gira mais rápido e recompõe a guarda",
+        "Ele perde o controle e você raspa",
+        "O giro fica mais baixo e seguro",
+        "O pescoço carrega o peso e pode lesionar"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Girar no pescoço não acelera; só aumenta o risco.",
+        "O giro não tira a base dele; a inversão é retenção.",
+        "Peso no pescoço é o oposto de seguro.",
+        "Certo: é o erro comum; gire nos ombros, cabeça de lado."
+      ],
+      "revisao_professor": true
+    },
+    {
+      "id": "P21-Q5",
+      "tipo": "situacao",
+      "enunciado": "Você inverteu e trouxe as pernas de volta, mas ele ainda está perto do seu lado. O que fazer?",
+      "alternativas": [
+        "Recompor a guarda rápido, joelho por dentro",
+        "Ficar invertido, esperando ele se mexer primeiro",
+        "Rolar de novo para o outro lado",
+        "Soltar as pernas e sentar de frente"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: recompor rápido é ponto de atenção da inversão.",
+        "Parado invertido, ele empilha você e passa.",
+        "Rolar de novo sem recompor gasta o giro que deu certo.",
+        "Soltar as pernas tira a barreira que você acabou de trazer."
+      ]
+    },
+    {
+      "id": "P21-Q6",
+      "tipo": "continuacao",
+      "enunciado": "A inversão recompôs a guarda, mas ele volta a ganhar o lado. Qual retenção básica vem?",
+      "alternativas": [
+        "Retenção contra o corte de joelho",
+        "Repor a guarda fechada",
+        "Retenção de guarda com fuga de quadril",
+        "Estabilização após a passagem"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "O corte de joelho (P23) é defesa da meia guarda.",
+        "Fechar a guarda (P24) pede ele de frente e perto do quadril.",
+        "Certo: a fuga de quadril (P18) é a resposta ao lado sendo ganho.",
+        "A estabilização (P17) é de quem passou, por cima."
+      ],
+      "tecnica_relacionada": "P18"
+    },
+    {
+      "id": "P21-Q7",
+      "tipo": "comparacao",
+      "enunciado": "Na P22, a perna entra por dentro na volta do toreando. O que a inversão faz de diferente?",
+      "alternativas": [
+        "Usa os braços em moldura no pescoço",
+        "Gira o corpo nos ombros e traz as pernas",
+        "Fecha a guarda em volta da cintura",
+        "Põe os pés no quadril e no bíceps"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Moldura no pescoço é a retenção com frames (P19).",
+        "Certo: o corpo todo gira sobre os ombros para recompor.",
+        "Fechar na cintura é repor a guarda fechada (P24).",
+        "Pés no quadril e bíceps são a retenção com pés (P20)."
+      ],
+      "tecnica_relacionada": "P22"
+    },
+    {
+      "id": "P21-Q8",
+      "tipo": "principio",
+      "enunciado": "Na inversão, o que de fato recoloca a guarda na frente dele?",
+      "alternativas": [
+        "A força dos braços empurrando ele",
+        "A cabeça apoiada servindo de eixo",
+        "As mãos segurando a calça dele",
+        "O giro do quadril sobre os ombros"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Empurrar com os braços não leva as pernas para a frente.",
+        "Cabeça como eixo é o erro de girar sobre o pescoço.",
+        "Segurar a calça ajuda, mas não traz suas pernas de volta.",
+        "Certo: princípio do quadril; ele gira e as pernas voltam."
+      ]
+    }
+  ],
+  "ancora_memoria": "Gira no ombro, nunca no pescoço.",
+  "dica_drill": "1 minuto sozinho: deitado, gire sobre um ombro com a cabeça de lado, traga as pernas e volte de frente. Devagar, alternando os lados.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: o vídeo está marcado para revisão e nenhum timestamp foi conferido. Q3 e Q4 tratam da segurança do pescoço: revisao_professor."
+}

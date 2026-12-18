@@ -1,0 +1,179 @@
+{
+  "id_tecnica": "P22",
+  "nome": "Retenção contra o toreando",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Defender o toreando trazendo a perna para dentro.",
+    "prerequisito": "Perna pronta para entrar por dentro.",
+    "passos": [
+      "Perceber a volta do passador",
+      "Trazer a perna para dentro",
+      "Fugir o quadril",
+      "Recompor a guarda"
+    ],
+    "pontos_atencao": [
+      "Perna entra entre vocês",
+      "Fuga junto",
+      "Recompor"
+    ],
+    "erro_comum": "Ficar parado enquanto ele contorna as pernas.",
+    "principio_principal": "quadril",
+    "principios_secundarios": ["espaco"],
+    "continuacao": { "id": "P18", "nome": "Retenção de guarda com fuga de quadril", "quando": "Ele segue pressionando para ganhar o lado" }
+  },
+  "perguntas": [
+    {
+      "id": "P22-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Ele controla seus joelhos e dá a volta nas suas pernas. O que esta retenção busca?",
+      "alternativas": [
+        "Montar o escudo e segurar o corte",
+        "Virar de quatro apoios, para longe dele",
+        "Trazer a perna para dentro e recompor",
+        "Puxar ele para a guarda fechada"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Escudo contra o corte é a retenção da meia guarda (P23).",
+        "Virar de quatro expõe as costas e não recompõe a guarda.",
+        "Certo: a perna entra entre vocês e a guarda volta.",
+        "Na volta do toreando ele está longe; fechar a guarda (P24) pede perto."
+      ]
+    },
+    {
+      "id": "P22-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Nesta retenção, qual é a primeira ação quando ele começa a volta do toreando?",
+      "alternativas": [
+        "Trazer a perna para dentro, entre vocês",
+        "Segurar as mangas e esperar ele parar de vir",
+        "Esticar as pernas e empurrar ele",
+        "Cruzar os pés atrás das costas dele"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: a perna por dentro corta o caminho da volta.",
+        "Segurar e esperar é ficar parado, o erro comum.",
+        "Pernas esticadas são fáceis de afastar para o lado.",
+        "Cruzar os pés é a guarda fechada (P24), sem alcance aqui."
+      ]
+    },
+    {
+      "id": "P22-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que fugir o quadril junto com a perna que entra?",
+      "alternativas": [
+        "Para levantar e sair em pé",
+        "Para encostar as costas no chão",
+        "Para ficar de frente e esperar ele vir",
+        "Para o quadril acompanhar a perna"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Levantar é outra saída; aqui o objetivo é recompor a guarda.",
+        "Costas chapadas no chão deixam ele chegar ao 100 kg.",
+        "Esperar parado é o erro comum desta retenção.",
+        "Certo: princípio do quadril; sem ele, a perna fica sozinha e cede."
+      ]
+    },
+    {
+      "id": "P22-Q4",
+      "tipo": "erro",
+      "enunciado": "Ele dá a volta nas suas pernas e você fica parado. O que acontece?",
+      "alternativas": [
+        "Ele se embola nas pernas e cai",
+        "Ele desiste da volta e retorna para a frente",
+        "Ele contorna as pernas e chega ao lado",
+        "Ele fica preso na sua meia guarda"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Parado, você não oferece nada para ele se embolar.",
+        "Com o caminho livre, ele não tem por que voltar.",
+        "Certo: ficar parado é o erro comum e o toreando passa.",
+        "Sem perna por dentro, não há meia guarda para prender."
+      ]
+    },
+    {
+      "id": "P22-Q5",
+      "tipo": "comparacao",
+      "enunciado": "A P18 também tem o erro de ficar parado. O que é próprio desta retenção?",
+      "alternativas": [
+        "A moldura segura o peito que pressiona",
+        "A perna entra contra a volta do toreando",
+        "O escudo protege a meia guarda",
+        "O giro sobre os ombros traz a guarda"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Moldura contra o peito é a retenção com frames (P19).",
+        "Certo: a P22 responde à volta pelas pernas; a P18, ao lado ganho.",
+        "Escudo na meia guarda é a retenção contra o corte (P23).",
+        "Giro sobre os ombros é a inversão (P21)."
+      ],
+      "tecnica_relacionada": "P18"
+    },
+    {
+      "id": "P22-Q6",
+      "tipo": "continuacao",
+      "enunciado": "Você trouxe a perna para dentro, mas ele segue pressionando para ganhar o lado. Qual retenção vem?",
+      "alternativas": [
+        "Retenção contra o corte de joelho",
+        "Retenção de guarda com fuga de quadril",
+        "Repor a guarda fechada",
+        "Retenção com pés no quadril e bíceps"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "O corte de joelho (P23) é defesa da meia guarda.",
+        "Certo: com ele ganhando o lado, entra a fuga de quadril (P18).",
+        "Fechar a guarda (P24) pede ele de frente e perto.",
+        "Os pés (P20) pedem distância, que ele já está fechando."
+      ],
+      "tecnica_relacionada": "P18"
+    },
+    {
+      "id": "P22-Q7",
+      "tipo": "situacao",
+      "enunciado": "Você bloqueou a volta, mas ele troca e contorna pelo outro lado. O que fazer?",
+      "alternativas": [
+        "Manter a mesma perna e esperar",
+        "Soltar as pernas e virar de costas",
+        "Trazer a outra perna para dentro",
+        "Fechar a guarda alta, no peito dele"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "A perna antiga ficou do lado errado; esperar é ficar parado.",
+        "Virar de costas entrega a posição para ele.",
+        "Certo: do novo lado, a outra perna entra entre vocês.",
+        "Fechar alto no peito é o erro de repor a guarda fechada (P24)."
+      ]
+    },
+    {
+      "id": "P22-Q8",
+      "tipo": "prerequisito",
+      "enunciado": "Contra a passagem toreando (P03), o que esta retenção pede antes de tudo?",
+      "alternativas": [
+        "Pés cruzados nas costas dele",
+        "Uma perna pronta para entrar",
+        "Peso firme no peito dele",
+        "Pescoço protegido para girar"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Pés cruzados são a guarda fechada (P24), não esta retenção.",
+        "Certo: perna por dentro é o pré-requisito contra o toreando.",
+        "Peso no peito é de quem está por cima (P17).",
+        "Pescoço protegido é pré-requisito da inversão (P21)."
+      ],
+      "tecnica_relacionada": "P03"
+    }
+  ],
+  "ancora_memoria": "Ele dá a volta, a perna entra.",
+  "dica_drill": "1 minuto em dupla: o parceiro faz o toreando devagar, alternando os lados; a cada volta, traga a perna daquele lado para dentro e fuja o quadril junto.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: o vídeo está marcado para revisão e nenhum timestamp foi conferido. Q5 separa a P22 da P18 (mesmo erro comum) pela posição: volta do toreando x lado sendo ganho."
+}

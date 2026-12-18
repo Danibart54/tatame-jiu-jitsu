@@ -1,0 +1,179 @@
+{
+  "id_tecnica": "P09",
+  "nome": "Passagem de meia guarda tirando a perna",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Soltar a perna presa na meia guarda e chegar ao 100 kg.",
+    "prerequisito": "Domínio da meia guarda: underhook e peso no peito (P08).",
+    "passos": [
+      "Dominar a meia guarda com underhook e peso",
+      "Apoiar o pé livre na coxa dele",
+      "Empurrar a coxa e tirar a perna presa",
+      "Estabilizar no 100 kg"
+    ],
+    "pontos_atencao": [
+      "Domínio antes de tentar soltar a perna",
+      "Pé na coxa empurra, não chuta",
+      "Estabilizar assim que a perna sair"
+    ],
+    "erro_comum": "Tirar a perna sem domínio.",
+    "principio_principal": "posicao",
+    "principios_secundarios": ["alavanca"],
+    "continuacao": { "id": "P10", "nome": "Passagem de meia guarda cortando o joelho", "quando": "Ele prende a perna de novo" }
+  },
+  "perguntas": [
+    {
+      "id": "P09-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Você está por cima na meia guarda, com underhook e peso. O que esta passagem busca?",
+      "alternativas": [
+        "Soltar a perna presa e chegar ao 100 kg",
+        "Cortar o joelho na diagonal sobre a coxa",
+        "Manter a meia guarda e segurar o underhook",
+        "Empilhar as pernas dele sobre os ombros"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: o pé empurra a coxa, a perna sai e você chega ao 100 kg.",
+        "Cortar o joelho na diagonal é a passagem vizinha (P10).",
+        "Manter e segurar é o domínio (P08), o passo antes desta passagem.",
+        "Empilhar sobre os ombros é a passagem de duplo underhook (P14)."
+      ]
+    },
+    {
+      "id": "P09-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Antes de tentar tirar a perna presa, o que você precisa ter?",
+      "alternativas": [
+        "Underhook e peso no peito dele",
+        "Pé livre chutando a coxa dele",
+        "Os dois braços sob as pernas dele",
+        "Cabeça alta, olhando para frente"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: é o domínio da meia guarda (P08), a base desta passagem.",
+        "O pé na coxa empurra; chutar é erro comum e abre espaço para ele.",
+        "Os dois braços sob as pernas são do duplo underhook (P14).",
+        "Cabeça alta deixa ele pegar o underhook e ir para as costas."
+      ]
+    },
+    {
+      "id": "P09-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que dominar a meia guarda antes de soltar a perna?",
+      "alternativas": [
+        "Sem domínio, ele usa o espaço e recompõe",
+        "Para soltar o underhook antes de tirar",
+        "Para tirar a perna sem o pé na coxa dele",
+        "Para ele cansar e soltar a perna sozinho"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: posição antes de passar; o domínio tira o espaço dele.",
+        "Soltar o underhook entrega a disputa que o domínio (P08) ganhou.",
+        "O pé na coxa é a alavanca que solta a perna; sem ele, fica no braço.",
+        "Esperar ele cansar dá tempo para ele buscar o underhook."
+      ]
+    },
+    {
+      "id": "P09-Q4",
+      "tipo": "erro",
+      "enunciado": "Você tenta tirar a perna sem underhook e sem peso. O que tende a acontecer?",
+      "alternativas": [
+        "Ele ganha espaço e recompõe a guarda",
+        "A perna sai mais fácil, sem resistência",
+        "Você cai direto no 100 kg já estável",
+        "Ele perde o underhook e fica achatado"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: é o erro comum; sem domínio, ele usa o espaço para recompor.",
+        "Sem peso, ele tem força e espaço para prender a perna de novo.",
+        "Mesmo com domínio, o 100 kg só fica estável depois de estabilizar.",
+        "Achatado ele fica com o seu peso no peito, não sem ele."
+      ]
+    },
+    {
+      "id": "P09-Q5",
+      "tipo": "principio",
+      "enunciado": "Para que serve o pé livre apoiado na coxa dele?",
+      "alternativas": [
+        "Empurrar a coxa e abrir espaço para a perna sair",
+        "Chutar forte a coxa até ele soltar a sua perna",
+        "Ficar em pé e dar um passo largo para o lado",
+        "Arrastar a perna dele para fora da linha"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: alavanca; o pé empurra a coxa e a perna presa escorrega.",
+        "Chutar é erro comum: perde o peso e ele prende de novo.",
+        "O passo largo ao lado é a passagem X (P15), da guarda aberta.",
+        "Arrastar a perna para fora da linha é o leg drag (P13)."
+      ]
+    },
+    {
+      "id": "P09-Q6",
+      "tipo": "continuacao",
+      "enunciado": "Você empurra a coxa, mas ele prende a perna de novo. O que encadear?",
+      "alternativas": [
+        "Passagem de meia guarda cortando o joelho",
+        "Passagem de duplo underhook",
+        "Passagem contra a meia guarda profunda",
+        "Passagem sobre a borboleta"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: se a perna volta a prender, o joelho corta sobre a coxa (P10).",
+        "O duplo underhook (P14) parte da guarda aberta, não da meia guarda.",
+        "A PA09 é para quando ele entra fundo por baixo de você, não aqui.",
+        "A passagem sobre a borboleta (P12) é contra ganchos, não meia guarda."
+      ],
+      "tecnica_relacionada": "P10"
+    },
+    {
+      "id": "P09-Q7",
+      "tipo": "situacao",
+      "enunciado": "A perna saiu agora. Qual é a sua primeira ação?",
+      "alternativas": [
+        "Estabilizar no 100 kg com peso no peito",
+        "Atacar a finalização antes de ele reagir",
+        "Levantar o quadril para ver a posição",
+        "Soltar o underhook e ajustar a gola"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: estabilizar assim que a perna sai (L18, P17).",
+        "Atacar antes de estabilizar é o erro comum da estabilização (P17).",
+        "Quadril alto dá espaço; é o erro comum do controle do 100 kg (L18).",
+        "Soltar o underhook nessa hora dá a ele o caminho para repor."
+      ],
+      "tecnica_relacionada": "L18"
+    },
+    {
+      "id": "P09-Q8",
+      "tipo": "comparacao",
+      "enunciado": "Comparada à passagem cortando o joelho (P10), o que muda nesta?",
+      "alternativas": [
+        "A perna sai empurrada pelo pé, sem cortar",
+        "Aqui não é preciso ter o underhook",
+        "Aqui você passa em pé, longe dele",
+        "Aqui a chegada é a montada, não o 100 kg"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: aqui o pé empurra a coxa; na P10 o joelho corta por cima.",
+        "As duas dependem do underhook; sem ele, ele pega as costas.",
+        "As duas são feitas colado, com peso no peito dele.",
+        "As duas terminam no 100 kg."
+      ],
+      "tecnica_relacionada": "P10"
+    }
+  ],
+  "ancora_memoria": "Primeiro domina, depois o pé empurra: a perna sai e o peso fica.",
+  "dica_drill": "1 minuto em dupla: na meia guarda por cima, ganhe o underhook, apoie o pé na coxa, tire a perna e segure 3 segundos no 100 kg. Volte e repita dos dois lados.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: nenhum timestamp foi conferido pelo dono."
+}

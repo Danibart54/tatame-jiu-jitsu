@@ -1,0 +1,181 @@
+{
+  "id_tecnica": "P14",
+  "nome": "Passagem de duplo underhook",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Empilhar o adversário com os dois braços por baixo das pernas e passar.",
+    "prerequisito": "Dois braços por baixo das pernas dele.",
+    "passos": [
+      "Passar os dois braços por baixo das pernas",
+      "Empilhar o adversário sobre os ombros",
+      "Ir para o lado",
+      "Estabilizar"
+    ],
+    "pontos_atencao": [
+      "Empilhar bem alto",
+      "Cabeça protegida do triângulo",
+      "Ir para o lado"
+    ],
+    "erro_comum": "Deixar ele triangular.",
+    "principio_principal": "quadril",
+    "principios_secundarios": ["postura"],
+    "continuacao": { "id": "P05", "nome": "Passagem emborcando", "quando": "As pernas dele já estão empilhadas e o quadril no alto" },
+    "seguranca": "No treino, empilhar pesa no pescoço do parceiro: suba e vá para o lado com controle. Em dúvida, o professor decide."
+  },
+  "perguntas": [
+    {
+      "id": "P14-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Na guarda aberta por cima, o que busca o duplo underhook?",
+      "alternativas": [
+        "Empilhar ele com os braços sob as pernas e passar",
+        "Amassar as duas pernas juntas para um lado",
+        "Arrastar uma perna dele para fora da linha",
+        "Contornar as pernas pegando as duas calças"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: os dois braços por baixo levantam o quadril e você passa.",
+        "Amassar as pernas para um lado é a passagem por pressão (P11).",
+        "Arrastar uma perna para fora da linha é o leg drag (P13).",
+        "Contornar as pernas pelas calças é o toreando (P03)."
+      ]
+    },
+    {
+      "id": "P14-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Antes de empilhar, onde precisam estar os seus braços?",
+      "alternativas": [
+        "Os dois por baixo das pernas dele",
+        "Um sob a perna e o outro dentro da guarda",
+        "Os dois segurando as calças por fora",
+        "Um no underhook do braço, outro na cabeça"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: os dois braços por baixo prendem as duas pernas juntas.",
+        "Um braço dentro e outro fora abre a porta do triângulo.",
+        "Segurar as calças por fora é a pegada do toreando (P03).",
+        "Underhook e cabeça são o controle da meia guarda (P08, P10)."
+      ]
+    },
+    {
+      "id": "P14-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que empilhar o quadril dele bem alto?",
+      "alternativas": [
+        "Quadril no alto tira a força das pernas dele",
+        "Para você não precisar ir para o lado",
+        "Para ele cair sentado e recompor de frente",
+        "Para soltar um braço e pegar a gola"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: quadril; com o quadril dele no alto, as pernas perdem força.",
+        "Empilhar prepara a passagem; ainda é preciso ir para o lado.",
+        "Se ele cai sentado, ele recompõe; empilhar é para evitar isso.",
+        "Soltar um braço deixa um dentro e outro fora: risco de triângulo."
+      ]
+    },
+    {
+      "id": "P14-Q4",
+      "tipo": "erro",
+      "enunciado": "Empilhado, ele sobe a perna por cima do seu ombro. O que está em risco?",
+      "alternativas": [
+        "Ele fechar o triângulo no seu pescoço",
+        "Ele pegar o seu braço numa kimura",
+        "Ele raspar você com o gancho de borboleta",
+        "Ele travar você na meia guarda profunda"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: é o erro comum; perna no ombro com cabeça solta vira triângulo (G05).",
+        "A kimura pede o braço dele no seu punho, não a perna no ombro.",
+        "O gancho de borboleta (R09) precisa dele sentado, não empilhado.",
+        "A meia guarda profunda (PA09) parte de baixo, entre as suas pernas."
+      ],
+      "tecnica_relacionada": "G05"
+    },
+    {
+      "id": "P14-Q5",
+      "tipo": "principio",
+      "enunciado": "Durante o empilhamento, como fica a sua cabeça?",
+      "alternativas": [
+        "Firme e colada, sem espaço para o triângulo",
+        "Alta, olhando para o rosto dele",
+        "Entre as pernas dele, no meio",
+        "Solta, para você ganhar mobilidade e ir ao lado"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: postura; cabeça protegida tira a chance do triângulo.",
+        "Cabeça alta abre espaço para a perna dele passar por cima.",
+        "No meio das pernas, a cabeça fica dentro do triângulo.",
+        "Cabeça solta é a porta do triângulo, erro comum da passagem."
+      ]
+    },
+    {
+      "id": "P14-Q6",
+      "tipo": "continuacao",
+      "enunciado": "As pernas dele estão empilhadas e o quadril no alto. Qual passagem continua essa pressão?",
+      "alternativas": [
+        "Passagem emborcando",
+        "Passagem toreando",
+        "Passagem X (passo ao lado)",
+        "Passagem de meia guarda tirando a perna"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: o emborcando pressiona as pernas para cima e circula (P05).",
+        "O toreando (P03) contorna as pernas de longe, sem empilhar.",
+        "A passagem X (P15) é um passo ao lado, sem pressão nas pernas.",
+        "Tirar a perna (P09) é para a meia guarda, não para quem está empilhado."
+      ],
+      "tecnica_relacionada": "P05"
+    },
+    {
+      "id": "P14-Q7",
+      "tipo": "situacao",
+      "enunciado": "No treino, ele está bem empilhado e reclama do pescoço. O que fazer?",
+      "alternativas": [
+        "Aliviar o peso e ir para o lado com controle",
+        "Empilhar mais forte até ele bater",
+        "Ficar parado ali até ele desistir",
+        "Jogar o peso à frente para passar rápido"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: o pescoço dele é a parte frágil; alivie e termine com controle.",
+        "Forçar o pescoço até ele bater é risco de lesão no treino.",
+        "Parado ali, o peso segue sobre o pescoço dele.",
+        "Jogar o peso à frente aumenta a carga no pescoço."
+      ],
+      "revisao_professor": true
+    },
+    {
+      "id": "P14-Q8",
+      "tipo": "comparacao",
+      "enunciado": "A passagem da guarda fechada de joelhos (P06) usa um braço por baixo. O que muda no duplo underhook?",
+      "alternativas": [
+        "Aqui os dois braços vão por baixo das pernas",
+        "Aqui um braço fica por dentro da guarda dele",
+        "Aqui não é preciso empilhar ele",
+        "Aqui a chegada é a meia guarda"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: dois braços por baixo prendem as duas pernas e empilham.",
+        "Um braço dentro é o erro que as duas evitam: dá o triângulo.",
+        "As duas empilham o adversário antes de ir para o lado.",
+        "As duas terminam no 100 kg."
+      ],
+      "tecnica_relacionada": "P06"
+    }
+  ],
+  "ancora_memoria": "Dois braços por baixo, quadril dele no alto, cabeça colada: depois, para o lado.",
+  "dica_drill": "1 minuto em dupla: o parceiro de guarda aberta. Passe os dois braços sob as pernas, empilhe devagar, vá para o lado e segure 3 segundos. Alterne os lados.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: o vídeo está em revisão e nenhum timestamp foi conferido. Q7 é de segurança (pescoço do parceiro): revisao_professor."
+}
