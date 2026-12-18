@@ -27,6 +27,7 @@ test('piloto de ponta a ponta sem cota, sem repetir análises e sem aprovar auto
       const trechos = JSON.parse(partes[1].text).tecnicas.map(({id})=>({
         tecnica_id:id,inicio_seg:0,fim_seg:12,evidencia:'Simulação',confianca:'alta'
       }));
+      if (partes[0].fileData.fileUri.endsWith('ofRn_1RHCcg')) trechos.push({...trechos[0],fim_seg:130});
       return Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify({trechos})}]}}]});
     };
   `);
@@ -40,11 +41,15 @@ test('piloto de ponta a ponta sem cota, sem repetir análises e sem aprovar auto
   const b=curadoria(dir);
   const lote=b.listar().filter(v=>piloto.includes(v.youtube_id));
   assert.equal(lote.length,10);
-  assert.ok(lote.every(v=>v.status==='analisado' && v.tecnicas.length===v.trechos.length));
-  const v=lote[0];
+  assert.ok(lote.every(v=>v.tecnicas.length===v.trechos.length));
+  assert.equal(lote.filter(v=>v.status==='analisado').length,9);
+  const v=lote.find(x=>x.youtube_id==='ofRn_1RHCcg');
+  assert.equal(v.status,'revisao');
+  assert.match(v.avisos[0],/fim_seg/);
+  assert.equal(b.exportar(),0);
   b.revisar({...v,status:'aprovado',confirmado:true});
   rodar('exportar');
   const publicados=ler(join(dir,'data/videos/analises.json'));
   assert.equal(publicados[v.youtube_id].status,'aprovado');
-  assert.ok(lote.slice(1).every(x=>!publicados[x.youtube_id]));
+  assert.ok(lote.filter(x=>x!==v).every(x=>!publicados[x.youtube_id]));
 });

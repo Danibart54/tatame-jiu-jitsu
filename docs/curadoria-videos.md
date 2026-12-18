@@ -42,6 +42,8 @@ node tools/videos.mjs painel
 
 A análise é sequencial, salva cada sucesso e para no primeiro erro do serviço. Cada execução aceita no máximo dez IDs distintos. Rodar de novo pula os vídeos já analisados, em revisão, aprovados, rejeitados ou indisponíveis. O resumo mostra os tokens informados na última análise, sem prometer uma estimativa de fatura. Verificar --todos consulta metadados em lotes de até 50. Não há análise paga automática para todo o acervo.
 
+Se o Gemini devolver um trecho inválido, o sistema informa o número e os campos com problema no terminal e no painel. Os demais trechos são preservados e o vídeo segue para revisão, mesmo quando nenhum trecho é válido. Corrija manualmente no painel. Falhas de conexão, cota ou resposta ilegível ainda interrompem o lote para evitar cobranças repetidas.
+
 Compare os tempos sugeridos com a reprodução. Confira a variação da técnica, a posição inicial, as pegadas e o resultado. Use o botão de rever para cada intervalo. Corrija ou remova o que estiver errado. Uma fala ou o título sozinho não comprova o movimento. Em caso de dúvida, salve para revisão. Confirme a reprodução e aprove apenas os trechos assistidos. Um vídeo sem trechos ou com baixa confiança exige revisão. Rejeitar descarta os trechos da fila local. Para avaliar o piloto, registre quantos vídeos tocaram, quantos trechos precisaram de correção, quantas técnicas foram demonstradas e o consumo observado.
 
 ## Propor um vídeo antes de alterar uma ficha

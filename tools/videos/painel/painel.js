@@ -121,7 +121,7 @@ function abrir(v) {
   carregar.onclick = () => tocar();
   $('player').append(carregar);
   const editavel = v.disponivel && v.duracao_seg > 0 && !['candidato', 'indisponivel'].includes(v.status);
-  $('motivo').textContent = v.motivo || (editavel ? '' : 'Verifique a disponibilidade antes de revisar este vídeo.');
+  $('motivo').textContent = v.motivo || (v.status === 'revisao' && v.avisos?.join(' ')) || (editavel ? '' : 'Verifique a disponibilidade antes de revisar este vídeo.');
   $('edicao').hidden = !editavel;
   $('trechos').replaceChildren();
   $('conferi').checked = false;

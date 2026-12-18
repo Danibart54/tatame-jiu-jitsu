@@ -120,8 +120,9 @@ export function curadoria(raiz) {
     elegivel(v);
     exigir(v.status === 'disponivel','Já existe uma análise ou decisão.');
     const trechos = validar(v,resultado.trechos);
-    return salvar(v,{trechos,modelo:resultado.modelo,uso:resultado.uso,
-      status:trechos.length && trechos.every(t => t.confianca === 'alta') ? 'analisado' : 'revisao'});
+    const avisos = resultado.avisos ?? [];
+    return salvar(v,{trechos,avisos,modelo:resultado.modelo,uso:resultado.uso,
+      status:!avisos.length && trechos.length && trechos.every(t => t.confianca === 'alta') ? 'analisado' : 'revisao'});
   }
   function revisar({youtube_id,versao,status,trechos,confirmado}) {
     const v = obter(youtube_id);
