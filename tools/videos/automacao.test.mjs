@@ -62,3 +62,12 @@ test('transferência cifrada, reserva durável, retomada e consulta sem duplicar
   assert.equal(banco.obter(id).status,'revisao');
   assert.ok(!readFileSync(env.GITHUB_STEP_SUMMARY,'utf8').includes(id));
 });
+
+test('preparação distingue segredo ausente ou curto sem imprimir o valor',()=>{
+  for(const [segredo,motivo] of [['',/ausente/],['exemplo-teste',/curta/]]) {
+    assert.throws(()=>execFileSync(process.execPath,['tools/videos/automacao.mjs','publica'],{
+      cwd:new URL('../../',import.meta.url),stdio:'pipe',
+      env:{GITHUB_ACTIONS:'true',CURADORIA_CHAVE:segredo}
+    }),e=>e.status===1 && motivo.test(e.stderr.toString()) && !e.stderr.toString().includes('exemplo-teste'));
+  }
+});
