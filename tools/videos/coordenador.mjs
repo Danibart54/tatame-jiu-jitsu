@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 import {analisarVideo,consultarVideos} from './apis.mjs';
 import {alvos,pesquisar} from './pesquisador.mjs';
+import {especialidades,eficiencia} from './desempenho.mjs';
 import {auditar} from './auditoria.mjs';
 import {gravarEstado,lerEstado,modeloAtual} from './cota.mjs';
 
@@ -11,7 +12,7 @@ const versao=1;
 export const responsaveis=Object.freeze({
   planejar:'supervisor-agentes', pesquisar:'pesquisador-videos', verificar:'verificador-videos',
   analisar:'analista-video', avaliar:'curador-posicoes', auditar:'professor-quiz',
-  conferir:'verificador-integridade', encaminhar:'diretor-agentes'
+  conferir:'verificador-integridade', encaminhar:'diretor-agentes',...especialidades
 });
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const contar=itens=>Object.fromEntries(Object.entries(Object.groupBy(itens,x=>x.status)).map(([k,g])=>[k,g.length]));
@@ -67,14 +68,22 @@ export function coordenador({dir,tecnicas,conectores={}}) {
     }
     return t;
   }
+  const inicio=new WeakMap();
   function abrir(t) {
+    inicio.set(t,performance.now());
+    delete t.fim;
     alterado=true;
     t.inicio=Date.now();
     t.estado='executando';
     t.tentativas++;
     delete t.erro;
   }
+  function medir(t) {
+    t.duracaoMs=(t.duracaoMs??0)+(performance.now()-inicio.get(t));
+    inicio.delete(t);
+  }
   function concluir(t,resultado,proxima) {
+    medir(t);
     alterado=true;
     Object.assign(t,{estado:'concluida',resultado,proxima,fim:Date.now()});
   }
@@ -108,6 +117,7 @@ export function coordenador({dir,tecnicas,conectores={}}) {
       t.estado=e.ate?'pausada':'falha';
       t.erro=e.status?'HTTP '+e.status:e.ate?'Aguardar cota':e.respostaInvalida?'Resposta inválida':'Falha de processamento';
       t.proxima=e.respostaInvalida?'Revisão manual':'Retomar pela fila';
+      medir(t);
       t.fim=Date.now();
       throw e;
     }
@@ -158,5 +168,28 @@ export function coordenador({dir,tecnicas,conectores={}}) {
     }
     return relatorios;
   }
-  return {tarefas,salvar,verificar,buscar,analisar,revisar};
+  // O relatório de CI traz apenas verificações do projeto e o cenário fictício.
+  // A assinatura não inclui relógio, duração nem dados de autenticação.
+  function registrarProjeto(relatorio) {
+    const esperadas=new Set(Object.keys(especialidades).filter(k=>k!=='otimizar'));
+    if(!Array.isArray(relatorio) || relatorio.length!==esperadas.size)
+      throw Error('Relatório de projeto incompleto.');
+    for(const r of relatorio) {
+      if(!esperadas.delete(r.etapa) || r.agente!==responsaveis[r.etapa] ||
+        !r.assinatura || !r.resultado || !r.entrada || !r.proxima ||
+        !Number.isFinite(r.duracaoMs) || r.duracaoMs<0) throw Error('Relatório de projeto inválido.');
+    }
+    for(const {etapa,entrada,assinatura,duracaoMs,resultado,proxima} of relatorio) {
+      const t=iniciar(etapa,entrada,assinatura);
+      if(t.estado==='concluida') continue;
+      abrir(t);
+      concluir(t,resultado,proxima);
+      t.duracaoMs=duracaoMs;
+    }
+  }
+  function otimizar(historico,lista) {
+    const dados=eficiencia(historico,lista,tarefas);
+    return local('otimizar',{escopo:'curadoria'},dados,'Revisar consumo com o diretor',()=>dados);
+  }
+  return {tarefas,salvar,verificar,buscar,analisar,revisar,registrarProjeto,otimizar};
 }

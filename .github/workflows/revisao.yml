@@ -1,0 +1,36 @@
+name: Revisão do Tatame
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: revisao-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  revisao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Revisar arquitetura, interface, base e simulação de treino
+        run: node tools/videos/desenvolvimento.mjs --ci
+      - name: Conferir aplicação e dados gerados
+        run: |
+          node tools/checar-app.mjs
+          node tools/gerar-dados.mjs --verificar
+      - name: Testar regras e coordenação
+        run: |
+          node tools/testar-regras.mjs
+          node --test tools/videos/*.test.mjs

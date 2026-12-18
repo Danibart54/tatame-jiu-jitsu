@@ -153,7 +153,7 @@ O painel local apresenta a cópia consultada por último. Para atualizar, execut
 <a id="coordenador"></a>
 ## Coordenação de vídeo e quiz
 
-O piloto roda no mesmo workflow e mantém a fila, a cota, a trava de execução e os dados anteriores. O diretório de perfis fornece os quinze nomes e descrições. Oito perfis têm funções executáveis neste fluxo. O coordenador passa resultados estruturados entre módulos JavaScript. As instruções dos perfis servem de referência para a equipe. O único modelo remoto de análise continua sendo o Gemini.
+O piloto roda no mesmo workflow e mantém a fila, a cota, a trava de execução e os dados anteriores. O diretório de perfis fornece os quinze nomes e descrições. Oito perfis tratam a curadoria. Os demais cobrem projeto, orientação do aluno e eficiência. O coordenador passa resultados estruturados entre módulos JavaScript. As instruções dos perfis servem de referência para a equipe. O único modelo remoto de análise continua sendo o Gemini.
 
 | Responsável | Trabalho executado |
 |---|---|
@@ -173,3 +173,33 @@ Na instalação de origem, execute `node tools/videos/automacao.mjs consultar` p
 O histórico é salvo em `videos/agentes.json` na execução e dentro do mesmo pacote cifrado na transferência. O coordenador reaproveita resultados locais por etapa, versão e conteúdo. Ao alterar as regras de um especialista, atualize a versão no coordenador. Uma reserva interrompida sem resultado recuperável exige revisão manual. Não apague a reserva nem reinicie a cota. Erros de serviço com resposta e pausas de cota continuam sob a política de espera da fila.
 
 `node tools/videos.mjs piloto-agentes` compara as duas formas de triagem local sobre a mesma amostra disponível, sem gravar decisões nem fazer chamadas externas. A duração cobre somente processamento local. Ausência de decisões humanas aparece como valor nulo. Para decidir sobre a expansão, acompanhe também tokens e tentativas nas tarefas reais, aprovação e correções do professor.
+
+<a id="projeto-e-aluno"></a>
+## Projeto, orientação e eficiência
+
+### Revisão de mudanças
+
+O workflow Revisão do Tatame roda na main, em pull requests para a main e sob demanda, com leitura do repositório e sem chaves do Gemini ou do YouTube. Ele executa a revisão do projeto, a simulação de treino, os testes de coordenação e de regras, a conferência do cache e a validação da base. Um erro bloqueante encerra a verificação com falha. O workflow não publica no Firebase nem aprova conteúdo.
+
+| Perfil | O que verifica |
+|---|---|
+| Arquiteto do projeto | Pasta pública do Hosting, recursos offline, imports e dependências entre camadas |
+| Designer visual | Idioma, ampliação, foco visível, movimento reduzido e descrições de mídia no código |
+| Organizador da base | Identificadores, técnicas repetidas, vínculos e trilhas |
+
+A inspeção de interface é estática. Teste as principais telas em um navegador após mudanças visuais. Rode `node tools/videos/desenvolvimento.mjs --ci` para obter as verificações no terminal. O workflow Curadoria gratuita repete a inspeção e o cenário sintético em uma etapa sem chaves de API. O coordenador incorpora os resultados à memória cifrada quando a assinatura muda. O tempo de execução não altera a assinatura.
+
+### Missão de defesa
+
+O analista de jogo seleciona a finalização identificada mais sofrida nos últimos 30 dias, com desempate pela ocorrência mais recente. O app dá preferência a defesas já iniciadas pelo aluno e considera revisões pendentes e aproveitamento. O analista de lutas exige um lance publicado ligado à mesma técnica. O designer de gamificação propõe duas ações após a última ocorrência do golpe.
+
+1. Passar no quiz da defesa. Uma nova revisão vencida reabre essa etapa.
+2. Testar a defesa com orientação e registrar Saiu ou Quase com a técnica no plano do treino.
+
+A recomendação não altera o plano por conta própria nem concede pontos adicionais. Sem golpe identificado, a missão fica oculta. Sem defesa cadastrada, o aluno recebe orientação para consultar o professor. A análise roda no aparelho e não envia treinos ao GitHub ou ao Gemini. A sincronização normal do app continua independente.
+
+### Indicadores dos quinze perfis
+
+Abra Agentes na central privada ou use `node tools/videos.mjs indicadores` após atualizar a cópia. Uma tarefa tem uma chave por entrada e versão. O painel separa tentativas, repetições, estados atuais, alertas, tempo por tarefa e última execução. Os tempos das tarefas antigas usam os horários disponíveis. Tarefas encadeadas podem incluir o tempo da etapa seguinte. Os totais por perfil não representam a duração do workflow.
+
+O otimizador de eficiência atribui o histórico do Gemini apenas ao analista de vídeo, inclusive pedidos anteriores à coordenação. A média de tokens por vídeo aprovado divide os tokens de todos os pedidos por vídeos distintos aprovados com pedido registrado. Ela fica indisponível se faltar medição ou aprovação. Perfis sem tarefa têm contagem zero. Os três perfis de aluno aparecem na área Simulação local, que mede somente uma execução com treino fictício. Os dados pessoais não alimentam esses indicadores.

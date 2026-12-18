@@ -709,3 +709,8 @@ details.placar[open] { padding-bottom: 12px; }
 .mapa-saber [data-faixa=forte] .barra span { background: var(--certo); }
 .mapa-saber [data-faixa=curso] .barra span { background: var(--costura-sol); }
 .mapa-saber [data-faixa=reforcar] .barra span { background: var(--erro); }
+
+.missao-defesa { border-inline-start: 4px solid var(--fita); overflow-wrap: anywhere; }
+.missao-defesa ol { padding-inline-start: 1.3em; }
+.missao-defesa li + li { margin-top: var(--e-2); }
+.missao-defesa summary { min-height: 44px; padding-block: var(--e-3); font-weight: 600; cursor: pointer; }

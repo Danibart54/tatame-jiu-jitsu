@@ -1,3 +1,4 @@
+import { orientar } from '../evolucao.js';
 import { base, tecnica, nomeBloco, nomePrincipio, principal, serveNoFoco, posicaoDoTexto } from '../dados.js';
 import * as E from '../estado.js';
 import { hoje, dataLonga, dataCurta } from '../datas.js';
@@ -78,6 +79,37 @@ function novidadesHtml(itens) {
   </section>`;
 }
 
+function defesaHtml({ jogo, luta, missao }, planejada) {
+  if (!jogo) return '';
+  const ataque = tecnica(jogo.ataqueId);
+  const defesa = tecnica(jogo.defesaId);
+  const exemplo = luta && base.lutaPorId.get(luta.lutaId);
+  const feito = n => n ? 'Feito' : 'A fazer';
+  return `<section class="cartao secao missao-defesa" aria-labelledby="t-defesa">
+    <div class="secao-cabeca">
+      <h3 id="t-defesa">Missão de defesa</h3>
+      ${missao ? `<span class="selo sol">${missao.concluida ? 'Concluída' : (Number(missao.quiz) + Number(missao.pratica)) + ' de 2'}</span>` : ''}
+    </div>
+    <p>Você sofreu <strong>${esc(ataque.nome)}</strong> ${jogo.vezes} ${jogo.vezes === 1 ? 'vez' : 'vezes'} nos últimos 30 dias.</p>
+    ${defesa ? `
+      <p class="sem-margem"><a href="#/tecnica/${esc(defesa.id)}"><strong>${esc(defesa.nome)}</strong></a></p>
+      <ol>
+        <li><strong>${feito(missao.quiz)}</strong> · Acerte pelo menos 4 de 5 perguntas sobre a defesa.</li>
+        <li><strong>${feito(missao.pratica)}</strong> · Com a defesa no plano do dia, teste com orientação e registre “Saiu” ou “Quase” no treino.</li>
+      </ol>
+      ${!missao.quiz ? '<button type="button" class="botao secundario largo" data-quiz-defesa>Revisar a defesa</button>' : ''}
+      ${!missao.pratica && !planejada ? '<button type="button" class="botao discreto largo mt-2" data-plano-defesa>Usar no plano de hoje</button>' : ''}
+      ${!missao.pratica && planejada && planejada.id !== defesa.id ? '<p class="apoio">Você já escolheu outra técnica. Para mudar, toque em “Trocar” no plano do dia.</p>' : ''}
+      <p class="apoio">A missão considera o que você fez desde o último registro desse golpe. Uma nova revisão vencida reabre a etapa do quiz.</p>
+    ` : '<p>Esse golpe ainda não tem uma defesa vinculada. Peça ao professor que mostre como se proteger.</p>'}
+    ${exemplo ? `<details><summary>Exemplo de ${luta.tecnicaId === jogo.defesaId ? 'defesa' : 'ataque'} em luta</summary>
+      <p>${esc(exemplo.atletas.map(a => a.nome).join(' × '))} · ${esc(exemplo.ano)}</p>
+      <p>${esc(exemplo.momentos.find(m => m.ordem === luta.ordem).descricao)}</p>
+      <a class="botao texto" href="#/tecnica/${esc(luta.tecnicaId)}">Ver ficha com a luta</a>
+    </details>` : ''}
+  </section>`;
+}
+
 export function renderHoje(el, irPara) {
   const data = hoje();
   const plano = E.plano(data) ?? {};
@@ -86,6 +118,8 @@ export function renderHoje(el, irPara) {
   const semana = E.resumoSemana();
   const seqSem = E.sequenciaSemanas();
   const treinouHoje = E.treinosDoDia(data);
+  const { treinos, analises, progresso } = E.obter();
+  const orientacao = orientar({ treinos, analises, progresso, tecnicas: base.tecnicas, lutas: base.lutas, data });
   const seq = E.obter().sequencia;
   // Uma meta só de análises: vale quiz pré-aula, aleatório, trilha, revisão ou posição escolhida.
   const metaAnalises = E.metaAnalisesDoDia(data);
@@ -165,6 +199,7 @@ export function renderHoje(el, irPara) {
         </div>
       </section>` : ''}
 
+      ${defesaHtml(orientacao, planejada)}
       ${novidadesHtml(novidades)}
 
       <section class="secao" aria-labelledby="t-semana">
@@ -193,6 +228,16 @@ export function renderHoje(el, irPara) {
 
   montarDesenhos(el);
   el.querySelector('[data-quiz-dia]').addEventListener('click', () => estudar('avulsa', { tecnicaId: destaque.id }, irPara));
+  el.querySelector('[data-quiz-defesa]')?.addEventListener('click', () =>
+    estudar('avulsa', { tecnicaId: orientacao.jogo.defesaId }, irPara));
+  el.querySelector('[data-plano-defesa]')?.addEventListener('click', () => {
+    if (!E.plano(data)?.tecnicaId) {
+      E.definirPlano(data, { tecnicaId: orientacao.jogo.defesaId });
+      toast('Defesa adicionada ao plano de hoje.');
+    }
+    renderHoje(el, irPara);
+    el.querySelector('[data-quiz-dia]').focus();
+  });
   const escolherPlano = () => escolherTecnica('Técnica que vou treinar', (id) => { E.definirPlano(data, { tecnicaId: id }); toast('Plano do dia definido.'); renderHoje(el, irPara); });
   el.querySelector('[data-escolher-plano]')?.addEventListener('click', escolherPlano);
   el.querySelector('[data-pre-aula]').addEventListener('click', () => {

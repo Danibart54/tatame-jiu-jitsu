@@ -1202,4 +1202,47 @@ console.log('Mapa de conhecimento');
   ok('cobre a base e pondera quiz, revisões, tempo e prática sem duplicar treinos nem mudar o exame');
 }
 
+console.log('Orientação privada após o rola');
+{
+  const { orientar } = await import('../public/js/evolucao.js');
+  const lutas = JSON.parse(readFileSync(new URL('../public/data/lutas.json', import.meta.url)));
+  const data = '2026-12-18';
+  const golpe = tecnicaId => ({ resultado: 'finalizacao', tecnicaId });
+  const treino = (dia, ...ids) => ({ data: dia, placar: { sofri: ids.map(golpe) } });
+  const dados = { data, lutas, tecnicas: base.tecnicas, treinos: [
+    treino('2026-12-17', 'G06', 'G06', 'inexistente'), treino(data, 'G05'),
+    treino('2026-11-18', 'G05', 'G05'), treino('2026-12-19', 'G05', 'G05'),
+    { data, placar: { eu: [golpe('G05'), golpe('G05')], sofri: [{ resultado: 'passagem', tecnicaId: 'G05' }] } },
+  ] };
+  const antes = JSON.stringify(dados);
+  const plano = orientar(dados);
+  assert.equal(plano.jogo.ataqueId, 'G06');
+  assert.equal(plano.jogo.vezes, 2);
+  assert.equal(plano.jogo.defesaId, 'S25');
+  assert.equal(plano.luta.tecnicaId, 'G06');
+  assert.equal(orientar({ ...dados, lutas: [] }).luta, null);
+  assert.equal(orientar({ ...dados, lutas: lutas.map(l => ({ ...l, status: 'rascunho' })) }).luta, null);
+  assert.deepEqual(plano.tarefas.map(t => t.agente), ['analista-jogo', 'analista-lutas', 'designer-gamificacao']);
+  assert.equal(JSON.stringify(dados), antes);
+  assert.deepEqual(orientar(dados), plano);
+  ok('três especialistas locais usam só finalizações sofridas nos últimos 30 dias e lances publicados');
+
+  const pratica = { data, plano: { tecnicaId: 'S25', testou: 'quase' } };
+  const completo = { ...dados, treinos: [...dados.treinos, pratica],
+    analises: [{ data, tecnicaId: 'S25', aprovada: true }] };
+  assert.equal(orientar(completo).missao.concluida, true);
+  assert.equal(orientar({ ...completo, analises: [] }).missao.concluida, false);
+  assert.equal(orientar({ ...completo, treinos: dados.treinos }).missao.concluida, false);
+  assert.equal(orientar({ ...completo, data: '2026-12-23', progresso: { S25: { revisao: { proxima: '2026-12-21' } } } }).missao.quiz, false);
+  const novamente = { ...completo, treinos: [...completo.treinos, treino(data, 'G06')] };
+  assert.deepEqual(orientar(novamente).missao, { quiz: false, pratica: false, concluida: false });
+  const duasDefesas = { ...dados, treinos: [treino('2026-12-17', 'G05')],
+    analises: [{ data, tecnicaId: 'S17', aprovada: true }],
+    progresso: { S17: { acertos: 5, perguntas: 5 }, S18: { revisao: { proxima: data } } } };
+  assert.equal(orientar(duasDefesas).jogo.defesaId, 'S17');
+  assert.equal(orientar({ ...dados, treinos: [] }).jogo, null);
+  assert.equal(orientar({ ...dados, treinos: [treino(data, 'G08')] }).missao, null);
+  ok('missão exige quiz e prática após o golpe, reabre para revisão e respeita ausência de defesa');
+}
+
 console.log('\nTodos os testes passaram.');

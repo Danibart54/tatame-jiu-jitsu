@@ -364,20 +364,106 @@ function historico() {
 }
 $('busca-historico').oninput = historico;
 
+const dataTarefa = ms => Number.isFinite(ms) && Number.isFinite(new Date(ms).getTime())
+  ? new Date(ms).toLocaleString('pt-BR') : '—';
+const duracaoTarefa = ms => !Number.isFinite(ms) ? '—' : ms < 1000
+  ? numero(ms)+' ms' : numero(ms/1000)+' s';
+
+function irTarefas(agente) {
+  $('responsavel').value=agente;
+  $('buscar-tarefa').value='';
+  limiteTarefas=12;
+  mostrarTarefas();
+  $('titulo-tarefas').focus();
+  $('titulo-tarefas').scrollIntoView({block:'start'});
+}
+
+function mostrarEficiencia(e) {
+  const painel=$('eficiencia');
+  painel.replaceChildren();
+  if (!e) return;
+  const el=artigo(painel,'Eficiência da curadoria',
+    numero(e.pedidos)+' pedidos · '+numero(e.tokens)+' tokens informados · '+numero(e.semMedicao)+' pedidos sem medição',
+    numero(e.aprovados)+' vídeos aprovados',
+    Number.isFinite(e.tokensPorAprovado) ? numero(e.tokensPorAprovado)+' tokens por vídeo aprovado' :
+      'A média por aprovação requer um vídeo aprovado e a medição de todos os pedidos.',
+    ...(Array.isArray(e.alertas)?e.alertas:[]));
+  el.append(criar('small','Perfil responsável · otimizador-eficiencia'));
+}
+
+function mostrarIndicadores() {
+  const indicadores=new Map((central.indicadores??[]).map(i=>[i.agente,i]));
+  const area=$('escopo-agente').value, filtro=$('atividade-agente').value;
+  const equipe=$('equipe');
+  equipe.replaceChildren();
+  for(const a of central.agentes??[]) {
+    const m=indicadores.get(a.nome);
+    if (area && m?.escopo!==area) continue;
+    const atencao=m && (m.falhas>0 || m.incertas>0 || m.alertas>0);
+    if (filtro==='atencao' && !atencao || filtro==='pausa' && !m?.pausadas ||
+        filtro==='execucao' && !m?.total || filtro==='vazio' && m?.total!==0) continue;
+
+    const el=artigo(equipe,a.nome,[m?.escopo,a.ativo?'Habilitado':'Sob demanda'].filter(Boolean).join(' · '));
+    if (m?.escopo==='Simulação local') el.classList.add('simulado');
+    if (atencao) el.classList.add('atencao');
+    const detalhes=criar('details');
+    detalhes.append(criar('summary','Métricas e atribuições'),criar('p',a.descricao));
+    if (m?.total>0) {
+      const resumo=criar('div');
+      resumo.className='resumo-agente';
+      resumo.append(criar('strong',numero(m.concluidas)+' / '+numero(m.total)), ' tarefas concluídas');
+      const barra=criar('progress');
+      barra.max=m.total;
+      barra.value=m.concluidas;
+      barra.setAttribute('aria-label','Tarefas concluídas de '+a.nome);
+      resumo.append(barra);
+      el.append(resumo);
+      const avisos=[['Falhas',m.falhas],['Incertas',m.incertas],['Pausadas',m.pausadas],['Alertas',m.alertas]];
+      el.append(criar('p',avisos.filter(([,n])=>n>0).map(([nome,n])=>nome+' '+numero(n)).join(' · ') ||
+        (m.concluidas===m.total?'Sem pendências':'Em andamento')));
+      const lista=criar('dl');
+      for(const [nome,valor] of [...avisos.map(([k,n])=>[k,numero(n)]),
+        ['Execuções',numero(m.execucoes)],['Repetições',numero(m.repeticoes)],
+        ['Tempo acumulado',duracaoTarefa(m.duracaoMs)],['Tempo médio',duracaoTarefa(m.mediaMs)],
+        ['Tokens informados',numero(m.tokens)],['Sem medição de tokens',numero(m.semMedicao)],
+        ['Última atividade',dataTarefa(m.ultima)]]) {
+        lista.append(criar('dt',nome),criar('dd',valor));
+      }
+      detalhes.append(lista);
+    } else el.append(criar('p',m?.total===0?'Sem tarefas registradas.':'Indicadores indisponíveis.'));
+    if(m?.agente==='analista-video' && !m.total) {
+      detalhes.append(criar('p',numero(m.tokens)+' tokens informados · '+numero(m.semMedicao)+' pedidos sem medição'));
+    }
+    el.append(detalhes);
+    if (m?.total>0) {
+      const ver=criar('button','Ver tarefas');
+      ver.type='button';
+      ver.setAttribute('aria-label','Ver tarefas de '+a.nome);
+      ver.onclick=()=>irTarefas(a.nome);
+      el.append(ver);
+    }
+  }
+  const n=equipe.childElementCount;
+  $('total-perfis').textContent=n ? numero(n)+(n===1?' perfil':' perfis')+' · Acumulado do histórico disponível.' : 'Nenhum perfil encontrado.';
+}
+$('ir-tarefas').onclick=()=>irTarefas('');
+$('escopo-agente').onchange=$('atividade-agente').onchange=mostrarIndicadores;
+
 let limiteTarefas=12;
 function mostrarTarefas() {
   const termo=normalizar($('buscar-tarefa').value.trim()), perfil=$('responsavel').value;
   const registros=(central.tarefas??[]).filter(t=>(!perfil || t.agente===perfil) &&
-    normalizar(JSON.stringify(t.entrada)).includes(termo)).sort((a,b)=>b.inicio-a.inicio);
+    normalizar(JSON.stringify(t.entrada??{})).includes(termo)).sort((a,b)=>b.inicio-a.inicio);
   $('tarefas').replaceChildren();
   $('total-tarefas').textContent=numero(registros.length)+' tarefas encontradas';
   $('mais-tarefas').hidden=registros.length<=limiteTarefas;
   for(const t of registros.slice(0,limiteTarefas)) {
-    const {video,videos,tecnica,tecnicas,janela}=t.entrada;
+    const {video,videos,tecnica,tecnicas,janela,arquivo}=t.entrada??{};
+    const simulado=central.indicadores?.some(m=>m.agente===t.agente && m.escopo==='Simulação local');
     const el=artigo($('tarefas'),t.agente+' · '+t.etapa,
-      [tecnica,...(tecnicas??[]),video,videos?.length && videos.length+' vídeos',janela && tempo(janela.inicio)+' – '+tempo(janela.fim)].filter(Boolean).join(' · '),
-      [t.estado==='concluida'?'Concluída':t.estado,t.erro,new Date(t.inicio).toLocaleString('pt-BR')].filter(Boolean).join(' · '),
-      ...(t.resultado?.alertas??[]),'Próxima ação · '+t.proxima);
+      [simulado && 'Simulação local · dados fictícios',arquivo,tecnica,...(Array.isArray(tecnicas)?tecnicas:[]),video,videos?.length && videos.length+' vídeos',janela && tempo(janela.inicio)+' – '+tempo(janela.fim)].filter(Boolean).join(' · '),
+      [t.estado==='concluida'?'Concluída':t.estado,t.erro,dataTarefa(t.inicio)].filter(Boolean).join(' · '),
+      ...(Array.isArray(t.resultado?.alertas)?t.resultado.alertas:[]),t.proxima && 'Próxima ação · '+t.proxima);
     const detalhes=criar('details');
     detalhes.append(criar('summary','Registro da tarefa'),criar('p',JSON.stringify(t)));
     el.append(detalhes);
@@ -388,7 +474,7 @@ $('buscar-tarefa').oninput=$('responsavel').onchange=()=>{limiteTarefas=12;mostr
 $('mais-tarefas').onclick=()=>{limiteTarefas+=12;mostrarTarefas();};
 
 function preencher() {
-  const {progresso:p,integridade:i,quizzes,agentes,memoria,historico:dias,propostas} = central;
+  const {progresso:p,integridade:i,quizzes,agentes=[],memoria,historico:dias,propostas} = central;
   $('modo').textContent = central.somenteLeitura ? 'Cópia da fila remota · somente leitura' : 'Curadoria local · revisão habilitada';
   for (const id of ['numeros','equipe','dias','propostas','revisar','fontes']) $(id).replaceChildren();
   for (const [nome,n,alerta] of [
@@ -411,14 +497,18 @@ function preencher() {
   }
   $('status-quiz').value = status;
   listarQuiz(pagina);
-  $('resumo-equipe').textContent=agentes.filter(a=>a.ativo).length+' de '+agentes.length+' perfis habilitados neste piloto.';
+  $('resumo-equipe').textContent=agentes.filter(a=>a.ativo).length+' de '+agentes.length+' perfis habilitados.';
+  const area=$('escopo-agente').value, perfil=$('responsavel').value;
+  $('escopo-agente').replaceChildren(new Option('Todas as áreas',''));
+  const areasAtuais=new Set((central.indicadores??[]).map(m=>m.escopo).filter(Boolean));
+  for(const escopo of areasAtuais) $('escopo-agente').add(new Option(escopo,escopo));
+  if (areasAtuais.has(area)) $('escopo-agente').value=area;
   $('responsavel').replaceChildren(new Option('Toda a equipe',''));
-  for(const a of agentes) {
-    artigo($('equipe'),a.nome,a.ativo?'Habilitado no piloto':'Sob demanda',a.descricao);
-    if(a.ativo) $('responsavel').add(new Option(a.nome,a.nome));
-  }
+  for(const a of agentes) $('responsavel').add(new Option(a.nome,a.nome));
+  if (agentes.some(a=>a.nome===perfil)) $('responsavel').value=perfil;
+  mostrarEficiencia(central.eficiencia);
+  mostrarIndicadores();
   mostrarTarefas();
-  if (!agentes.length) $('equipe').append('Nenhum perfil de agente disponível.');
   for (const d of dias) {
     const linha = criar('tr');
     const dia = criar('th',d.dia);
