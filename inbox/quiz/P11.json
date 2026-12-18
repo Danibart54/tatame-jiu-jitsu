@@ -1,0 +1,179 @@
+{
+  "id_tecnica": "P11",
+  "nome": "Passagem por cima das pernas (pressão)",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Passar a guarda aberta amassando as pernas do adversário.",
+    "prerequisito": "Controlar as duas pernas juntas.",
+    "passos": [
+      "Juntar as pernas dele para um lado",
+      "Colocar o peso em cima delas",
+      "Passar o joelho por cima",
+      "Estabilizar no 100 kg"
+    ],
+    "pontos_atencao": [
+      "Pressão contínua",
+      "Pernas dele juntas e presas",
+      "Estabilizar antes de soltar"
+    ],
+    "erro_comum": "Pressão fraca que deixa ele recompor.",
+    "principio_principal": "base",
+    "principios_secundarios": ["quadril"],
+    "continuacao": { "id": "P05", "nome": "Passagem emborcando", "quando": "Ele gira para recompor e o quadril dele sobe" }
+  },
+  "perguntas": [
+    {
+      "id": "P11-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Na guarda aberta por cima, o que busca a passagem por pressão?",
+      "alternativas": [
+        "Amassar as pernas juntas e passar por cima",
+        "Contornar as pernas sem encostar o peito",
+        "Dar um passo largo para o lado e descer",
+        "Empilhar ele com os braços sob as pernas"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: as pernas ficam juntas, presas pelo peso, e o joelho passa.",
+        "Contornar as pernas de longe é o toreando (P03).",
+        "O passo largo ao lado é a passagem X (P15).",
+        "Empilhar com os braços sob as pernas é o duplo underhook (P14)."
+      ]
+    },
+    {
+      "id": "P11-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Qual é o primeiro passo, antes de colocar o peso?",
+      "alternativas": [
+        "Juntar as duas pernas dele para um lado",
+        "Passar os dois braços por baixo das pernas",
+        "Pegar uma perna e arrastar para o outro lado",
+        "Afastar um gancho de borboleta com a mão"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: pernas juntas viram um bloco só, fácil de amassar.",
+        "Os dois braços por baixo são do duplo underhook (P14).",
+        "Arrastar uma perna só é o leg drag (P13).",
+        "Afastar o gancho é a passagem sobre a borboleta (P12)."
+      ]
+    },
+    {
+      "id": "P11-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que a pressão precisa ser contínua até passar?",
+      "alternativas": [
+        "Se o peso alivia, ele ganha espaço e recompõe",
+        "Para cansar ele, mesmo sem passar o joelho",
+        "Para você poder ficar alto, longe das pernas",
+        "Porque o peso substitui o controle das pernas"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: base; a pressão sem pausa tira o espaço para ele girar.",
+        "A pressão serve para passar; cansar sem passar dá tempo a ele.",
+        "Ficar alto tira a pressão e é o erro comum desta passagem.",
+        "Sem as pernas juntas e presas, o peso cai no vazio (PA10)."
+      ]
+    },
+    {
+      "id": "P11-Q4",
+      "tipo": "erro",
+      "enunciado": "Você junta as pernas dele, mas não coloca peso. O que acontece?",
+      "alternativas": [
+        "Ele gira o quadril e recompõe a guarda",
+        "As pernas ficam presas pelo seu braço",
+        "Ele fica achatado e você passa fácil",
+        "Você chega ao 100 kg já estabilizado"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: é o erro comum; sem pressão, ele gira e recompõe.",
+        "Só o braço não segura as pernas; quem prende é o peso.",
+        "Achatado ele só fica com o seu peso em cima dele.",
+        "Sem peso não há passagem, e o 100 kg ainda precisa estabilizar."
+      ]
+    },
+    {
+      "id": "P11-Q5",
+      "tipo": "principio",
+      "enunciado": "Onde fica o seu quadril enquanto o joelho passa por cima?",
+      "alternativas": [
+        "Baixo e pesado sobre as pernas dele",
+        "Alto, para o joelho passar mais livre",
+        "Longe dele, para não ser puxado",
+        "Sentado no chão, de frente para ele"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: quadril baixo mantém o peso nas pernas durante a passagem.",
+        "Quadril alto alivia a pressão e ele recompõe a guarda.",
+        "Longe dele não há pressão; é o que o toreando (P03) faz.",
+        "Sentado de frente você fica na guarda dele, sem pressão."
+      ]
+    },
+    {
+      "id": "P11-Q6",
+      "tipo": "continuacao",
+      "enunciado": "Ele gira para recompor e o quadril dele sobe. Qual passagem mantém a pressão?",
+      "alternativas": [
+        "Passagem emborcando",
+        "Abertura da guarda com joelho no cóccix",
+        "Passagem sobre a borboleta",
+        "Passagem toreando"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: com o quadril dele no alto, você pressiona as pernas para cima (P05).",
+        "O joelho no cóccix (P16) é para abrir a guarda fechada.",
+        "A passagem sobre a borboleta (P12) é contra ganchos.",
+        "O toreando (P03) contorna as pernas sem pressão."
+      ],
+      "tecnica_relacionada": "P05"
+    },
+    {
+      "id": "P11-Q7",
+      "tipo": "situacao",
+      "enunciado": "Você passou o joelho por cima das pernas dele. E agora?",
+      "alternativas": [
+        "Estabilizar no 100 kg antes de soltar",
+        "Soltar as pernas dele e atacar o braço",
+        "Levantar o quadril para olhar a posição",
+        "Voltar para a frente das pernas dele"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: estabilizar antes de soltar (P17, L18).",
+        "Atacar antes de estabilizar é o erro comum da P17.",
+        "Quadril alto é o erro comum do 100 kg (L18).",
+        "Voltar para a frente desfaz a passagem que você acabou de fazer."
+      ],
+      "tecnica_relacionada": "P17"
+    },
+    {
+      "id": "P11-Q8",
+      "tipo": "comparacao",
+      "enunciado": "Comparada ao duplo underhook (P14), o que muda nesta passagem?",
+      "alternativas": [
+        "As pernas são amassadas para baixo, não empilhadas",
+        "Aqui não se usa o peso do corpo",
+        "Aqui a chegada é a meia guarda",
+        "Aqui você fica em pé e longe dele"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: aqui o peso amassa as pernas; na P14 elas sobem nos ombros.",
+        "As duas dependem do peso; aqui ele vai em cima das pernas.",
+        "As duas terminam no 100 kg.",
+        "As duas são passagens coladas, com pressão."
+      ],
+      "tecnica_relacionada": "P14"
+    }
+  ],
+  "ancora_memoria": "Junta, amassa e não alivia: o peso só sai depois de estabilizar.",
+  "dica_drill": "1 minuto em dupla: o parceiro deita com a guarda aberta. Junte as pernas dele para um lado, coloque o peso, passe o joelho e segure 3 segundos. Alterne os lados.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: o vídeo está em revisão e nenhum timestamp foi conferido."
+}

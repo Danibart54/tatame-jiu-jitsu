@@ -47,7 +47,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs",
+    "quiz": {
+      "id_tecnica": "P01",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/P01.json",
+      "perguntas": [
+        {
+          "id": "P01-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Você está de joelhos dentro da guarda fechada. Qual é a meta antes de tentar abrir?",
+          "alternativas": [
+            "Manter a postura firme para não ser puxado",
+            "Abrir logo a guarda com o joelho no cóccix",
+            "Ficar em pé de uma vez para passar mais rápido",
+            "Abraçar o tronco dele para segurar a pressão"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: a postura vem antes de qualquer tentativa de abrir.",
+            "O joelho no cóccix (P16) só funciona depois da postura montada.",
+            "Subir sem postura e pegadas é o erro da postura em pé (P02).",
+            "Abraçar o tronco é inclinar para frente, o erro comum desta posição."
+          ]
+        },
+        {
+          "id": "P01-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Ao entrar de joelhos na guarda fechada, o que você arruma primeiro?",
+          "alternativas": [
+            "Mãos na gola dele, puxando para baixo",
+            "Joelhos juntos, para ficar mais compacto",
+            "Coluna reta e cotovelos fechados no corpo",
+            "Um pé no chão, pronto para levantar"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Puxar a gola para baixo inclina você e entrega a postura.",
+            "Joelhos juntos tiram a base; eles ficam afastados.",
+            "Certo: é o pré-requisito da postura de joelhos.",
+            "Pôr o pé no chão já é a transição para a postura em pé (P02)."
+          ]
+        },
+        {
+          "id": "P01-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que manter os cotovelos fechados junto ao corpo?",
+          "alternativas": [
+            "Para alcançar a gola dele com mais força",
+            "Para empurrar o peito dele e abrir espaço",
+            "Para apoiar as mãos no chão ao lado dele",
+            "Ele não consegue isolar seu braço para atacar"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Pegar a gola leva o tronco para frente e quebra sua postura.",
+            "Braço esticado no peito dele é a entrada do armlock da guarda (G02).",
+            "Mão no chão deixa o braço solto para kimura ou raspagem.",
+            "Certo: cotovelo colado protege o braço e mantém a postura."
+          ]
+        },
+        {
+          "id": "P01-Q4",
+          "tipo": "erro",
+          "enunciado": "Você se inclina para frente dentro da guarda fechada. O que acontece?",
+          "alternativas": [
+            "Seu peso abre a guarda dele mais rápido",
+            "Ele quebra sua postura e começa a atacar",
+            "Você ganha base para ficar em pé com calma",
+            "Ele perde as pegadas e precisa soltar os pés"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Inclinar não abre a guarda; só aproxima você das mãos dele.",
+            "Certo: inclinar é o erro comum e facilita a quebra de postura (G15).",
+            "Para levantar (P02) você precisa de coluna reta, não inclinada.",
+            "Inclinado, você facilita as pegadas dele em vez de tirá-las."
+          ],
+          "tecnica_relacionada": "G15"
+        },
+        {
+          "id": "P01-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Postura firme e mãos no quadril dele. Qual é o próximo passo do plano?",
+          "alternativas": [
+            "Toreando, segurando as calças dele",
+            "Levantar sem pegada para passar em pé",
+            "Passar a guarda fechada de joelhos",
+            "Buscar o underhook da meia guarda"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O toreando (P03) é para guarda aberta; a dele ainda está fechada.",
+            "Levantar sem pegada é o erro comum da postura em pé (P02).",
+            "Certo: com postura, você segue para a passagem de joelhos (P06).",
+            "O underhook de meia guarda (P08) é de outra posição."
+          ],
+          "tecnica_relacionada": "P06"
+        },
+        {
+          "id": "P01-Q6",
+          "tipo": "comparacao",
+          "enunciado": "O que marca a postura de joelhos, comparada à postura em pé (P02)?",
+          "alternativas": [
+            "Base larga com os pés e subir um de cada vez",
+            "Joelhos afastados no chão e mãos no quadril dele",
+            "Cabeça encostada no peito dele para se proteger",
+            "Mãos na gola e cotovelos abertos para puxar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Base com os pés e subir um de cada vez é a postura em pé (P02).",
+            "Certo: são os passos da postura de joelhos.",
+            "Cabeça no peito dele é inclinar, o erro comum.",
+            "Cotovelos abertos deixam seus braços expostos aos ataques dele."
+          ],
+          "tecnica_relacionada": "P02"
+        },
+        {
+          "id": "P01-Q7",
+          "tipo": "situacao",
+          "enunciado": "Ele puxa você com as pernas para quebrar a postura. O que fazer?",
+          "alternativas": [
+            "Abraçar o pescoço dele para se segurar",
+            "Empurrar o peito dele com os braços esticados",
+            "Mãos firmes no quadril e coluna reta",
+            "Apoiar as mãos no chão ao lado dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Abraçar o pescoço deixa você colado e sem postura.",
+            "Braço esticado no peito dele expõe o armlock da guarda (G02).",
+            "Certo: o quadril dele preso nas mãos segura o puxão das pernas.",
+            "Mão no chão deixa o braço solto para kimura ou raspagem."
+          ]
+        },
+        {
+          "id": "P01-Q8",
+          "tipo": "situacao",
+          "enunciado": "Ele segura sua gola e puxa sua cabeça para baixo. O que fazer?",
+          "alternativas": [
+            "Puxar a gola dele de volta para empatar",
+            "Deixar a cabeça descer e segurar a faixa dele",
+            "Levantar logo, sem pegada, para fugir do puxão",
+            "Tirar a pegada dele e voltar a coluna reta"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Puxar a gola dele leva seu tronco ainda mais para frente.",
+            "Cabeça baixa é exatamente a quebra de postura que ele quer (G15).",
+            "Subir sem pegada é o erro comum da postura em pé (P02).",
+            "Certo: sem a pegada dele, a coluna reta volta a valer."
+          ]
+        }
+      ],
+      "ancora_memoria": "Coluna reta, cotovelos fechados, mãos no quadril.",
+      "dica_drill": "1 minuto em dupla: ele, na guarda fechada, alterna puxões com as pernas e com a gola. Você mantém joelhos afastados, coluna reta e mãos no quadril, tirando cada pegada."
+    }
   },
   {
     "id": "P02",
@@ -96,7 +252,162 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs",
+    "quiz": {
+      "id_tecnica": "P02",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/P02.json",
+      "perguntas": [
+        {
+          "id": "P02-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Ao subir em pé dentro da guarda fechada, o que você precisa preservar?",
+          "alternativas": [
+            "O joelho no cóccix dele, como de joelhos",
+            "A postura reta e as pegadas que já tinha",
+            "O peito colado ao dele para não cair",
+            "Os pés juntos para subir mais rápido"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O joelho no cóccix é da passagem de joelhos (P06), não em pé.",
+            "Certo: o objetivo é ficar em pé sem perder a postura.",
+            "Peito colado é perder a postura; ele quebra você para baixo.",
+            "Pés juntos tiram a base; ele derruba você com facilidade."
+          ]
+        },
+        {
+          "id": "P02-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Antes de tirar o primeiro joelho do chão, o que precisa estar pronto?",
+          "alternativas": [
+            "Os dois pés prontos para subir juntos",
+            "O joelho cravado no cóccix para abrir",
+            "Pegadas firmes para não cair no puxão",
+            "Mãos soltas para equilibrar com os braços"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Subir com os dois pés juntos tira a base; é um pé de cada vez.",
+            "Joelho no cóccix é para abrir de joelhos (P06), não para levantar.",
+            "Certo: pegada firme antes de levantar é o pré-requisito.",
+            "Levantar sem pegada é o erro comum desta posição."
+          ]
+        },
+        {
+          "id": "P02-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que subir um pé de cada vez?",
+          "alternativas": [
+            "Para subir rápido, antes de ele reagir",
+            "Mantém um apoio firme enquanto o outro sobe",
+            "Para já abrir a guarda dele com o joelho",
+            "Para terminar com os pés juntos e alto"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Velocidade sem base deixa ele puxar sua perna e derrubar você.",
+            "Certo: base é o princípio; sempre há um apoio no chão.",
+            "Abrir com o joelho é da passagem de joelhos (P06).",
+            "Pés juntos tiram a base larga, ponto de atenção da posição."
+          ]
+        },
+        {
+          "id": "P02-Q4",
+          "tipo": "erro",
+          "enunciado": "Você levanta sem pegada nenhuma. O que ele pode fazer?",
+          "alternativas": [
+            "Puxar sua perna e derrubar você",
+            "Soltar a guarda e entregar a passagem",
+            "Ficar sem ataques, pois você está longe",
+            "Atacar o triângulo no seu braço de fora"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: puxar a perna é a reação dele quando você sobe sem pegada.",
+            "Sem pegada, a vantagem é dele; ele não precisa soltar nada.",
+            "Distância sem pegada não protege; ele ainda puxa suas pernas.",
+            "O triângulo vem de um braço dentro e outro fora, risco da P07."
+          ]
+        },
+        {
+          "id": "P02-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Em pé, base larga e postura reta. Qual técnica segue no plano?",
+          "alternativas": [
+            "Toreando, com a guarda dele ainda fechada",
+            "Sentar e puxar a guarda para trocar de lado",
+            "Abrir empurrando os joelhos e passar em pé",
+            "Buscar o underhook como na meia guarda"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O toreando (P03) pede guarda aberta; primeiro é preciso abrir.",
+            "Puxar a guarda sentando (GM13) joga você por baixo à toa.",
+            "Certo: a postura em pé prepara a passagem em pé (P07).",
+            "O underhook de meia guarda (P08) é de outra posição."
+          ],
+          "tecnica_relacionada": "P07"
+        },
+        {
+          "id": "P02-Q6",
+          "tipo": "comparacao",
+          "enunciado": "O que a postura em pé tem que a de joelhos (P01) não tem?",
+          "alternativas": [
+            "Joelho no cóccix para abrir a guarda",
+            "Mãos no quadril e joelhos afastados",
+            "Base larga dos pés, subindo um por vez",
+            "Peito baixo para ficar mais pesado"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Joelho no cóccix é da passagem de joelhos (P06).",
+            "Mãos no quadril e joelhos afastados são a postura de joelhos (P01).",
+            "Certo: base com os pés e subir um por vez são próprios da P02.",
+            "Peito baixo é perder a postura, nas duas posições."
+          ],
+          "tecnica_relacionada": "P01"
+        },
+        {
+          "id": "P02-Q7",
+          "tipo": "situacao",
+          "enunciado": "Você está subindo e ele agarra seu tornozelo para puxar. O que faz?",
+          "alternativas": [
+            "Soltar as pegadas para tirar o pé com as mãos",
+            "Juntar os pés para ganhar equilíbrio",
+            "Inclinar o tronco para frente, sobre ele",
+            "Abrir a base e manter as pegadas firmes"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Soltar as pegadas é perder o que segura você em pé.",
+            "Pés juntos facilitam o puxão; a base precisa ser larga.",
+            "Inclinar é perder a postura e cair de volta na guarda.",
+            "Certo: base larga e pegada firme seguram o puxão da perna."
+          ]
+        },
+        {
+          "id": "P02-Q8",
+          "tipo": "situacao",
+          "enunciado": "Já em pé, ele puxa sua gola para baixo. O que fazer?",
+          "alternativas": [
+            "Postura reta e quadril à frente, sem soltar a pegada",
+            "Curvar o tronco e acompanhar o puxão dele",
+            "Juntar os pés para fazer mais força para trás",
+            "Pôr as mãos no peito dele com os braços esticados"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: postura reta e pegada firme anulam o puxão.",
+            "Curvar o tronco entrega a quebra de postura (G15).",
+            "Pés juntos tiram a base; um puxão lateral derruba você.",
+            "Braço esticado no peito dele expõe o armlock da guarda (G02)."
+          ]
+        }
+      ],
+      "ancora_memoria": "Pegada primeiro, um pé de cada vez, base larga.",
+      "dica_drill": "1 minuto em dupla na guarda fechada: com pegadas firmes, suba um pé de cada vez e volte a ajoelhar. O parceiro tenta puxar o tornozelo a cada subida."
+    }
   },
   {
     "id": "P03",
@@ -151,7 +462,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs",
+    "quiz": {
+      "id_tecnica": "P03",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/P03.json",
+      "perguntas": [
+        {
+          "id": "P03-Q1",
+          "tipo": "objetivo",
+          "enunciado": "No toreando, como você passa a guarda aberta?",
+          "alternativas": [
+            "Cortando o joelho por cima da coxa dele",
+            "Empurrando as pernas de lado e contornando",
+            "Abraçando as pernas e empilhando o quadril",
+            "Arrastando as pernas dele pelo seu quadril"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Cortar sobre a coxa é a passagem cruzando o joelho (P04).",
+            "Certo: o toreando contorna as pernas pelo lado.",
+            "Abraçar e empilhar é a passagem emborcando (P05).",
+            "Arrastar as pernas pelo seu quadril é o leg drag (P13)."
+          ]
+        },
+        {
+          "id": "P03-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Qual pegada você precisa antes de começar o toreando?",
+          "alternativas": [
+            "A gola dele e um underhook do lado",
+            "Os dois braços por baixo das pernas",
+            "As calças dele, na altura do joelho",
+            "As mangas dele, controlando os braços"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Gola e underhook preparam o corte de joelho (P04).",
+            "Braços por baixo das pernas são do duplo underhook (P14).",
+            "Certo: controlar as calças no joelho é o pré-requisito.",
+            "Controlar as mangas não move as pernas dele para o lado."
+          ]
+        },
+        {
+          "id": "P03-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que a volta precisa ser rápida e para o lado?",
+          "alternativas": [
+            "Para empurrar as pernas dele contra o peito",
+            "Para ficar de frente e manter a base",
+            "Sair da frente das pernas antes de ele repor",
+            "Para levantar o quadril dele do chão"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Pernas contra o peito é a pressão da P11, não o toreando.",
+            "Ficar de frente é o erro comum; as pernas dele voltam.",
+            "Certo: o ângulo tira você do alcance dos pés dele.",
+            "Levantar o quadril dele é a base da passagem emborcando (P05)."
+          ]
+        },
+        {
+          "id": "P03-Q4",
+          "tipo": "erro",
+          "enunciado": "Você pega as calças, mas fica parado na frente dele. O que acontece?",
+          "alternativas": [
+            "Ele fica preso e você passa com pressão",
+            "Ele perde a pegada e precisa virar de lado",
+            "Você ganha ângulo para cortar o joelho",
+            "Ele usa os pés e recompõe a guarda"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Parado na frente não há pressão; as pernas dele ficam livres.",
+            "Ficar parado não tira nenhuma pegada dele.",
+            "Ângulo vem de sair da frente, não de ficar parado.",
+            "Certo: ficar parado é o erro comum e ele repõe a guarda."
+          ]
+        },
+        {
+          "id": "P03-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Ele traz o joelho para dentro e recompõe a guarda. Qual passagem encaixa?",
+          "alternativas": [
+            "Cruzando o joelho, cortando sobre a coxa",
+            "Toreando de novo, para o mesmo lado",
+            "Domínio da meia guarda com underhook",
+            "Emborcando, abraçando as pernas"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o joelho dele para dentro abre o corte de joelho (P04).",
+            "Repetir para o mesmo lado esbarra na defesa que ele já fez (P22).",
+            "O domínio de meia guarda (P08) pede uma perna presa.",
+            "Emborcar (P05) pede o quadril dele levantado, que não há aqui."
+          ],
+          "tecnica_relacionada": "P04"
+        },
+        {
+          "id": "P03-Q6",
+          "tipo": "comparacao",
+          "enunciado": "No leg drag (P13) você arrasta as pernas pelo seu quadril. E no toreando?",
+          "alternativas": [
+            "Corta o joelho por cima da coxa dele",
+            "Empurra as pernas de lado e dá a volta",
+            "Dá um passo ao lado sem pegar as calças",
+            "Pressiona as pernas para cima com o ombro"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Cortar por cima da coxa é a passagem cruzando o joelho (P04).",
+            "Certo: o toreando empurra as pernas e contorna.",
+            "Passo ao lado sem as calças é a passagem X (P15).",
+            "Ombro pressionando as pernas para cima é o emborcando (P05)."
+          ],
+          "tecnica_relacionada": "P13"
+        },
+        {
+          "id": "P03-Q7",
+          "tipo": "situacao",
+          "enunciado": "Você completou a volta e chegou ao lado dele. O que fazer agora?",
+          "alternativas": [
+            "Atacar o pescoço logo, antes de firmar",
+            "Estabilizar no 100 kg antes de atacar",
+            "Voltar para a frente das pernas dele",
+            "Ficar em pé e buscar outra passagem"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Atacar antes de firmar dá espaço para ele repor a guarda.",
+            "Certo: posição antes da finalização; estabilize (P17).",
+            "Voltar para a frente devolve a guarda que você já passou.",
+            "Ficar em pé solta o controle que acabou de conquistar."
+          ],
+          "tecnica_relacionada": "P17"
+        },
+        {
+          "id": "P03-Q8",
+          "tipo": "situacao",
+          "enunciado": "Sua pegada nas calças ficou no tornozelo dele. O que ajustar?",
+          "alternativas": [
+            "Manter no tornozelo e girar mais rápido",
+            "Largar a calça e pegar a gola dele",
+            "Trocar por uma pegada nas mangas dele",
+            "Subir a pegada para a altura do joelho"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "No tornozelo, o joelho dele fica livre para recompor a guarda.",
+            "A gola é pegada do corte de joelho (P04), outra passagem.",
+            "Mangas controlam os braços, não as pernas que você vai passar.",
+            "Certo: calça na altura do joelho controla a perna inteira."
+          ]
+        }
+      ],
+      "ancora_memoria": "Calça no joelho, empurra de lado, volta rápido.",
+      "dica_drill": "1 minuto em dupla com guarda aberta: pegue as calças no joelho, empurre as pernas para um lado, contorne e toque o 100 kg. Volte e repita para o outro lado."
+    }
   },
   {
     "id": "P04",
@@ -205,7 +672,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs",
+    "quiz": {
+      "id_tecnica": "P04",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/P04.json",
+      "perguntas": [
+        {
+          "id": "P04-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Na passagem cruzando o joelho, por onde seu joelho passa?",
+          "alternativas": [
+            "Por baixo das pernas, levantando o quadril",
+            "Ao lado das pernas, sem tocar na coxa",
+            "Por cima da coxa dele, cortando até o chão",
+            "Por entre as pernas, até o cóccix dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Levantar o quadril por baixo é o emborcando (P05).",
+            "Passar ao lado sem tocar na coxa é a passagem X (P15).",
+            "Certo: o joelho corta sobre a coxa e chega ao 100 kg.",
+            "Joelho no cóccix é a abertura da guarda fechada (P16)."
+          ]
+        },
+        {
+          "id": "P04-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "O que você precisa controlar antes de cortar o joelho?",
+          "alternativas": [
+            "As duas calças, na altura do joelho",
+            "As duas pernas dele, abraçadas juntas",
+            "Gola ou underhook, e a calça dele",
+            "As duas mangas, longe do seu corpo"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "As duas calças no joelho são a pegada do toreando (P03).",
+            "Abraçar as duas pernas é a entrada do emborcando (P05).",
+            "Certo: controle do tronco e da perna é o pré-requisito.",
+            "Mangas não seguram o tronco; ele vira e pega suas costas."
+          ]
+        },
+        {
+          "id": "P04-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que o joelho corta na diagonal sobre a coxa dele?",
+          "alternativas": [
+            "Cria ângulo para sair da frente das pernas",
+            "Para empilhar o quadril dele para cima",
+            "Para ficar de frente e pressionar o peito",
+            "Para prender a perna dele entre as suas"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o ângulo é o princípio principal desta passagem.",
+            "Empilhar o quadril é o princípio do emborcando (P05).",
+            "Ficar de frente deixa você na guarda, sem ângulo.",
+            "Perna presa entre as suas é meia guarda, de onde se passa com a P10."
+          ]
+        },
+        {
+          "id": "P04-Q4",
+          "tipo": "erro",
+          "enunciado": "Você corta o joelho com a cabeça alta. O que acontece?",
+          "alternativas": [
+            "Você enxerga melhor e chega mais rápido ao 100 kg",
+            "Ele pega o underhook e vai para suas costas",
+            "Ele fica preso embaixo e não consegue girar",
+            "Ele perde a pegada que tinha na sua gola"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Cabeça alta não acelera; deixa espaço embaixo do seu braço.",
+            "Certo: cabeça alta é o erro comum e entrega as costas.",
+            "Com a cabeça alta sobra espaço; ele gira para fora.",
+            "A altura da cabeça não tira a pegada dele."
+          ]
+        },
+        {
+          "id": "P04-Q5",
+          "tipo": "continuacao",
+          "enunciado": "No corte, ele trava sua perna e você cai na meia guarda. Qual o próximo passo?",
+          "alternativas": [
+            "Voltar ao toreando, segurando as calças",
+            "Cortar o joelho da meia guarda, soltando a perna",
+            "Abraçar as duas pernas e emborcar",
+            "Ficar em pé e passar como na guarda fechada"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O toreando (P03) pede guarda aberta, não perna presa.",
+            "Certo: o corte de joelho na meia guarda (P10) segue daqui.",
+            "Com uma perna presa, não há como abraçar as duas (P05).",
+            "A passagem em pé (P07) é da guarda fechada."
+          ],
+          "tecnica_relacionada": "P10"
+        },
+        {
+          "id": "P04-Q6",
+          "tipo": "comparacao",
+          "enunciado": "Em relação ao toreando (P03), o que muda no corte de joelho?",
+          "alternativas": [
+            "Você pega as duas calças na altura do joelho",
+            "Você passa por cima da coxa, sem contornar",
+            "Você abraça as pernas por baixo e empilha",
+            "Você dá um passo ao lado sem tocar na coxa"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "As duas calças no joelho são justamente a pegada do toreando.",
+            "Certo: o toreando contorna; o corte atravessa a coxa.",
+            "Abraçar e empilhar é o emborcando (P05) ou o duplo underhook (P14).",
+            "Passo ao lado sem tocar na coxa é a passagem X (P15)."
+          ],
+          "tecnica_relacionada": "P03"
+        },
+        {
+          "id": "P04-Q7",
+          "tipo": "situacao",
+          "enunciado": "Durante o corte, ele busca o underhook do seu lado. O que fazer?",
+          "alternativas": [
+            "Levantar o tronco para afastar o braço dele",
+            "Voltar para a frente das pernas dele",
+            "Baixar a cabeça e ganhar o underhook antes",
+            "Soltar a calça e empurrar a cabeça dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Levantar o tronco é a cabeça alta, o erro comum.",
+            "Voltar para a frente entrega a guarda de novo.",
+            "Certo: cabeça baixa e underhook seu cortam a reação dele.",
+            "Soltar a calça libera a perna dele para recompor a guarda."
+          ]
+        },
+        {
+          "id": "P04-Q8",
+          "tipo": "situacao",
+          "enunciado": "Seu joelho passou a coxa e tocou o chão do outro lado. E agora?",
+          "alternativas": [
+            "Soltar o underhook e atacar o pescoço dele",
+            "Tirar a perna de trás e estabilizar no 100 kg",
+            "Levantar e voltar ao toreando para garantir",
+            "Manter o joelho ali e esperar ele se mexer"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Atacar antes de estabilizar dá espaço para ele girar.",
+            "Certo: posição antes da finalização; estabilize (P17).",
+            "Levantar devolve a guarda que você já tinha passado.",
+            "Parado no meio, ele trava sua perna e faz meia guarda."
+          ],
+          "tecnica_relacionada": "P17"
+        }
+      ],
+      "ancora_memoria": "Joelho corta, cabeça baixa, underhook é seu.",
+      "dica_drill": "1 minuto em dupla com guarda aberta: gola e calça, corte o joelho sobre a coxa com a cabeça baixa até o 100 kg. Volte e repita pelo outro lado."
+    }
   },
   {
     "id": "P05",
@@ -259,7 +882,164 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs",
+    "quiz": {
+      "id_tecnica": "P05",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/P05.json",
+      "perguntas": [
+        {
+          "id": "P05-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Na passagem emborcando, o que você faz com as pernas dele?",
+          "alternativas": [
+            "Empurra para o lado e contorna correndo",
+            "Abraça e pressiona para cima, sobre ele",
+            "Corta o joelho por cima da coxa dele",
+            "Amassa as pernas dele contra o chão"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Empurrar de lado e contornar é o toreando (P03).",
+            "Certo: o emborcando passa pressionando as pernas para cima.",
+            "Cortar sobre a coxa é a passagem cruzando o joelho (P04).",
+            "Amassar as pernas no chão é a passagem por pressão (P11)."
+          ]
+        },
+        {
+          "id": "P05-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Qual condição precisa existir antes de emborcar?",
+          "alternativas": [
+            "Pegada nas calças, na altura do joelho",
+            "Pernas abraçadas e o quadril dele no ar",
+            "Gola e underhook do mesmo lado",
+            "Ele sentado, com os dois pés no chão"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Calças no joelho são a pegada do toreando (P03).",
+            "Certo: é o pré-requisito para pressionar com o ombro.",
+            "Gola e underhook preparam o corte de joelho (P04).",
+            "Sentado e com pés no chão, o quadril dele não sobe."
+          ]
+        },
+        {
+          "id": "P05-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que o quadril dele no ar é a chave desta passagem?",
+          "alternativas": [
+            "Deixa as costas dele firmes no chão",
+            "Afasta as pernas dele do seu corpo",
+            "Sem apoio no quadril, ele não recompõe",
+            "Libera você para ficar em pé longe"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Com o quadril no ar, o peso vai para os ombros, não para as costas.",
+            "No emborcando as pernas ficam abraçadas, coladas em você.",
+            "Certo: quadril é o princípio; sem base no quadril, ele não reage.",
+            "Ficar longe tira a pressão do ombro, que é o que faz passar."
+          ]
+        },
+        {
+          "id": "P05-Q4",
+          "tipo": "erro",
+          "enunciado": "Você abraça as pernas, mas fica sem pressão. O que acontece?",
+          "alternativas": [
+            "Ele baixa o quadril e recompõe a guarda",
+            "Ele fica empilhado e você passa mais fácil",
+            "Você ganha espaço para cortar o joelho",
+            "Ele perde as pegadas e solta suas mangas"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: ficar sem pressão é o erro comum desta passagem.",
+            "Sem pressão não há empilhamento; o quadril dele desce.",
+            "Com as pernas abraçadas, o corte de joelho (P04) não encaixa.",
+            "Sem pressão, nada obriga ele a soltar as pegadas."
+          ]
+        },
+        {
+          "id": "P05-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Sob a pressão, ele vira de lado para fugir. Qual a sequência?",
+          "alternativas": [
+            "Soltar as pernas e voltar ao toreando",
+            "Puxar para a meia guarda com underhook",
+            "Acompanhar o giro e pegar as costas",
+            "Parar e empilhar de novo para o mesmo lado"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Voltar ao toreando (P03) solta o controle que você já tinha.",
+            "Meia guarda (P08) pede uma perna presa, que não é o caso.",
+            "Certo: o giro dele abre a pegada de costas da emborcada (C04).",
+            "Parar dá tempo para ele terminar o giro e recompor."
+          ],
+          "tecnica_relacionada": "C04"
+        },
+        {
+          "id": "P05-Q6",
+          "tipo": "comparacao",
+          "enunciado": "Na passagem por pressão (P11) você amassa as pernas para baixo. E no emborcando?",
+          "alternativas": [
+            "Leva as pernas para o lado e contorna",
+            "Corta o joelho por cima da coxa dele",
+            "Arrasta as pernas pelo seu quadril",
+            "Leva as pernas para cima, sobre o tronco dele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Levar as pernas de lado e contornar é o toreando (P03).",
+            "Cortar sobre a coxa é a passagem cruzando o joelho (P04).",
+            "Arrastar as pernas pelo seu quadril é o leg drag (P13).",
+            "Certo: o emborcando dobra o adversário com as pernas para cima."
+          ],
+          "tecnica_relacionada": "P11"
+        },
+        {
+          "id": "P05-Q7",
+          "tipo": "situacao",
+          "enunciado": "Ao empilhar, o pescoço dele dobra e ele reclama. O que fazer?",
+          "alternativas": [
+            "Aumentar o peso até ele bater",
+            "Empilhar mais alto para passar rápido",
+            "Aliviar o peso e circular para o lado",
+            "Ficar parado ali até ele desistir"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Passagem não é finalização; peso no pescoço machuca o parceiro.",
+            "Empilhar mais alto dobra ainda mais o pescoço dele.",
+            "Certo: segurança primeiro, e circular já é o passo da passagem.",
+            "Ficar parado mantém a carga no pescoço e não passa."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "P05-Q8",
+          "tipo": "situacao",
+          "enunciado": "Quadril dele no ar e seu ombro pressionando. Para onde você vai?",
+          "alternativas": [
+            "Ficar na frente, pressionando até ele cansar",
+            "Soltar as pernas e ficar em pé para passar",
+            "Circular para o lado e estabilizar no 100 kg",
+            "Passar por cima das pernas, pelo meio dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Ficar na frente só segura; sem circular não há passagem.",
+            "Soltar as pernas tira a pressão e ele baixa o quadril.",
+            "Certo: circular e estabilizar terminam a passagem (P17).",
+            "Pelo meio você bate nos joelhos dele; o caminho é pelo lado."
+          ],
+          "tecnica_relacionada": "P17"
+        }
+      ],
+      "ancora_memoria": "Pernas no ar, ombro pesa, circula.",
+      "dica_drill": "1 minuto em dupla: abrace as pernas, levante o quadril dele com o ombro, circule para um lado até o 100 kg e volte. Peso controlado, sem dobrar o pescoço."
+    }
   },
   {
     "id": "P06",
@@ -313,7 +1093,164 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs",
+    "quiz": {
+      "id_tecnica": "P06",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/P06.json",
+      "perguntas": [
+        {
+          "id": "P06-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Qual é o objetivo da passagem da guarda fechada de joelhos?",
+          "alternativas": [
+            "Ficar em pé e abrir empurrando os joelhos",
+            "Manter a postura e esperar ele abrir",
+            "Abrir a guarda e passar sem sair dos joelhos",
+            "Ir para a meia guarda e buscar o underhook"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Abrir em pé empurrando os joelhos é a passagem em pé (P07).",
+            "Só manter a postura é a P01; aqui você abre e passa.",
+            "Certo: abrir e passar de joelhos é o objetivo.",
+            "O domínio da meia guarda (P08) é outra posição de partida."
+          ]
+        },
+        {
+          "id": "P06-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "O que precisa estar pronto antes de abrir a guarda dele?",
+          "alternativas": [
+            "Pegadas firmes e um pé de cada vez",
+            "Cabeça baixa encostada no peito dele",
+            "Um braço seu entre as pernas dele",
+            "Postura e joelho no cóccix dele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Pegadas e um pé de cada vez são para ficar em pé (P02).",
+            "Cabeça baixa é perder a postura; ele quebra você para baixo.",
+            "Braço solto no meio é o erro comum desta passagem.",
+            "Certo: é o pré-requisito da abertura de joelhos."
+          ]
+        },
+        {
+          "id": "P06-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que colocar o joelho no cóccix dele antes de abrir?",
+          "alternativas": [
+            "Para ficar alto e levantar com facilidade",
+            "Cria a cunha que ajuda a soltar os pés dele",
+            "Para empilhar ele direto sobre o pescoço",
+            "Para fechar a distância e colar o peito"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Levantar é a postura em pé (P02), outro caminho.",
+            "Certo: o joelho no cóccix (P16) prepara a pressão da coxa.",
+            "Empilhar vem depois, com os braços por baixo (P14).",
+            "Colar o peito é inclinar e perder a postura."
+          ],
+          "tecnica_relacionada": "P16"
+        },
+        {
+          "id": "P06-Q4",
+          "tipo": "erro",
+          "enunciado": "Ao passar, um braço seu fica solto no meio das pernas. O que acontece?",
+          "alternativas": [
+            "Você ganha apoio para empilhar mais alto",
+            "Ele perde a postura e você passa direto",
+            "Ele fecha a guarda ou ataca o triângulo",
+            "Ele precisa soltar a gola para se defender"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Braço no meio não empilha; empilhar é com braço por baixo da perna.",
+            "Quem está embaixo não tem postura a perder; a vantagem é dele.",
+            "Certo: braço solto no meio é o erro comum e dá a guarda a ele.",
+            "Com seu braço solto, ele ganha ataques; não precisa soltar nada."
+          ]
+        },
+        {
+          "id": "P06-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você abriu e passou um braço por baixo da perna dele. Qual passagem segue?",
+          "alternativas": [
+            "Passar o outro braço e empilhar com os dois",
+            "Soltar a perna e voltar à postura de joelhos",
+            "Ficar em pé e empurrar os joelhos dele",
+            "Deixar o outro braço dentro e esperar"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: os dois braços por baixo formam o duplo underhook (P14).",
+            "Voltar à postura (P01) desperdiça a guarda já aberta.",
+            "Ficar em pé (P07) é outra passagem, para a guarda fechada.",
+            "Um braço dentro e outro fora arma o triângulo dele."
+          ],
+          "tecnica_relacionada": "P14"
+        },
+        {
+          "id": "P06-Q6",
+          "tipo": "comparacao",
+          "enunciado": "Na passagem em pé (P07) você empurra os joelhos com as mãos. Como abre de joelhos?",
+          "alternativas": [
+            "Joelho no cóccix e a coxa pressionando",
+            "Puxando as calças até ele soltar os pés",
+            "Dando um passo ao lado sem tocar nas pernas",
+            "Cortando o joelho por cima da coxa dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o joelho no cóccix e a coxa abrem a guarda.",
+            "Puxar as calças é pegada do toreando (P03), para guarda aberta.",
+            "Passo ao lado é a passagem X (P15), também de guarda aberta.",
+            "Cortar sobre a coxa é a passagem cruzando o joelho (P04)."
+          ],
+          "tecnica_relacionada": "P07"
+        },
+        {
+          "id": "P06-Q7",
+          "tipo": "situacao",
+          "enunciado": "Você abriu, mas ele cruza os pés e fecha a guarda de novo. O que fazer?",
+          "alternativas": [
+            "Inclinar sobre ele para segurar as pernas",
+            "Levantar de uma vez, mesmo sem pegadas",
+            "Refazer a postura e recolocar o joelho",
+            "Enfiar os dois braços dentro da guarda"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Inclinar entrega a postura e a quebra que ele quer (G15).",
+            "Subir sem pegada é o erro comum da postura em pé (P02).",
+            "Certo: postura (P01) e joelho no cóccix recomeçam a abertura.",
+            "Braços dentro da guarda ficam expostos a armlock e triângulo."
+          ]
+        },
+        {
+          "id": "P06-Q8",
+          "tipo": "situacao",
+          "enunciado": "Você empilhou alto e ele está com as pernas para cima. E agora?",
+          "alternativas": [
+            "Soltar as pernas para atacar o pescoço",
+            "Ficar na frente, pesando no pescoço dele",
+            "Voltar ao chão e fechar os cotovelos",
+            "Ir para o lado e estabilizar no 100 kg"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Soltar as pernas antes de passar devolve a guarda a ele.",
+            "Peso parado no pescoço não passa e pode machucar o parceiro.",
+            "Fechar os cotovelos é a postura (P01), que já ficou para trás.",
+            "Certo: ir para o lado e estabilizar termina a passagem (P17)."
+          ],
+          "tecnica_relacionada": "P17"
+        }
+      ],
+      "ancora_memoria": "Postura, joelho no cóccix, braço por baixo, empilha.",
+      "dica_drill": "1 minuto em dupla na guarda fechada: postura, joelho no cóccix, abra com a coxa e passe um braço por baixo da perna. Volte à postura e repita."
+    }
   },
   {
     "id": "P07",
@@ -367,7 +1304,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs",
+    "quiz": {
+      "id_tecnica": "P07",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/P07.json",
+      "perguntas": [
+        {
+          "id": "P07-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Qual é o objetivo da passagem da guarda fechada em pé?",
+          "alternativas": [
+            "Ficar em pé só para não ser raspado",
+            "Abrir com o joelho no cóccix dele",
+            "Abrir e passar a guarda em pé",
+            "Sentar e puxar a guarda para trocar"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Só ficar em pé é a postura (P02); aqui você abre e passa.",
+            "Joelho no cóccix é a abertura de joelhos (P16).",
+            "Certo: é o objetivo da passagem em pé.",
+            "Puxar a guarda sentando (GM13) troca você para baixo."
+          ]
+        },
+        {
+          "id": "P07-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "O que precisa existir antes de abrir a guarda em pé?",
+          "alternativas": [
+            "Joelho no cóccix e coluna reta",
+            "Um braço por baixo da perna dele",
+            "Calças pegas na altura do joelho",
+            "Postura em pé firme e base larga"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Joelho no cóccix é da passagem de joelhos (P06).",
+            "Braço por baixo da perna é passo da passagem de joelhos (P06).",
+            "Calças no joelho são do toreando (P03), que vem depois.",
+            "Certo: a postura em pé (P02) é o pré-requisito."
+          ],
+          "tecnica_relacionada": "P02"
+        },
+        {
+          "id": "P07-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que manter a coluna reta ao abrir a guarda em pé?",
+          "alternativas": [
+            "Ele não consegue puxar e quebrar sua postura",
+            "Deixa você colar o peito e pressionar",
+            "Ajuda a empurrar os joelhos com o quadril",
+            "Abre espaço para enfiar um braço só"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: postura é o princípio principal desta passagem.",
+            "Peito colado é perder a postura; a coluna reta afasta você.",
+            "Os joelhos dele são empurrados com as mãos, não com o quadril.",
+            "Um braço só dentro arma o triângulo dele."
+          ]
+        },
+        {
+          "id": "P07-Q4",
+          "tipo": "erro",
+          "enunciado": "Você abre a guarda, mas solta os joelhos dele. O que acontece?",
+          "alternativas": [
+            "Ele perde a base e você monta direto",
+            "Ele põe os pés e recompõe a guarda",
+            "Ele fica sem defesa e você passa fácil",
+            "Você ganha tempo para ajeitar as pegadas"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Ele está deitado; não há base a perder nem montada direta.",
+            "Certo: abrir sem controlar os joelhos é o erro comum.",
+            "Joelhos soltos são a defesa dele, não a falta dela.",
+            "Sem controle, quem ganha tempo é ele, para recompor."
+          ]
+        },
+        {
+          "id": "P07-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Guarda aberta, você controla os joelhos dele em pé. Qual passagem segue?",
+          "alternativas": [
+            "Voltar à guarda fechada e ajoelhar",
+            "Toreando: calças no joelho e volta rápida",
+            "Domínio da meia guarda com underhook",
+            "Emborcar sem levantar o quadril dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Ajoelhar de novo (P01) joga fora a guarda já aberta.",
+            "Certo: em pé e com os joelhos controlados, segue o toreando (P03).",
+            "A meia guarda (P08) pede uma perna presa, que não há aqui.",
+            "Emborcar (P05) exige o quadril dele no ar."
+          ],
+          "tecnica_relacionada": "P03"
+        },
+        {
+          "id": "P07-Q6",
+          "tipo": "comparacao",
+          "enunciado": "Na passagem de joelhos (P06) o joelho vai no cóccix. Em pé, como você abre?",
+          "alternativas": [
+            "Cortando com o joelho por cima da coxa",
+            "Abraçando as pernas e empilhando alto",
+            "Empurrando os joelhos dele com as mãos",
+            "Com o quadril baixo e o peito colado"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Cortar sobre a coxa é a passagem cruzando o joelho (P04).",
+            "Abraçar e empilhar é o emborcando (P05) ou o duplo underhook (P14).",
+            "Certo: em pé, as mãos abrem e controlam os joelhos.",
+            "Peito colado é perder a postura, o oposto do que se busca."
+          ],
+          "tecnica_relacionada": "P06"
+        },
+        {
+          "id": "P07-Q7",
+          "tipo": "situacao",
+          "enunciado": "Ao abrir, uma mão sua fica dentro e outra fora das pernas. Qual o risco?",
+          "alternativas": [
+            "Ele puxa seu tornozelo e raspa você",
+            "Ele fecha o triângulo em você",
+            "Ele pega o underhook e vai para as costas",
+            "Ele prende suas duas mãos numa kimura"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Puxar o tornozelo é o risco de subir sem pegada (P02).",
+            "Certo: um braço dentro e outro fora é a entrada do triângulo.",
+            "Underhook e costas são o risco do corte de joelho (P04).",
+            "A kimura pega um braço só e não depende das pernas abertas."
+          ]
+        },
+        {
+          "id": "P07-Q8",
+          "tipo": "situacao",
+          "enunciado": "Você está em pé e ele cruza os pés de novo. O que fazer?",
+          "alternativas": [
+            "Inclinar para frente e abraçar o tronco",
+            "Juntar os pés e empurrar com o quadril",
+            "Sentar e puxar a guarda para trocar",
+            "Firmar a base e empurrar os joelhos de novo"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Inclinar é perder a postura e dar a quebra a ele.",
+            "Pés juntos tiram a base; ele puxa e derruba você.",
+            "Puxar a guarda sentando (GM13) troca você para baixo.",
+            "Certo: base e postura recomeçam a abertura com as mãos."
+          ]
+        }
+      ],
+      "ancora_memoria": "Em pé e reto, mãos nos joelhos, os dois braços do mesmo lado.",
+      "dica_drill": "1 minuto em dupla: em pé na guarda fechada, empurre os joelhos com as mãos até abrir, controle os joelhos e volte à postura. O parceiro tenta prender um braço dentro."
+    }
   },
   {
     "id": "P08",
@@ -421,7 +1514,162 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs",
+    "quiz": {
+      "id_tecnica": "P08",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/P08.json",
+      "perguntas": [
+        {
+          "id": "P08-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Por cima na meia guarda, o que você busca antes de passar?",
+          "alternativas": [
+            "Soltar a perna presa o mais rápido possível",
+            "Ficar em pé para sair da meia guarda",
+            "Dominar com underhook e peso no peito",
+            "Cortar o joelho sem controlar o tronco"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Soltar a perna antes de dominar dá espaço para ele reagir.",
+            "Ficar em pé tira o peso do peito e devolve espaço a ele.",
+            "Certo: o domínio vem antes de qualquer passagem.",
+            "O corte de joelho (P10) sem controle do tronco entrega as costas."
+          ]
+        },
+        {
+          "id": "P08-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Qual é a primeira disputa ao cair na meia guarda por cima?",
+          "alternativas": [
+            "A pegada nas calças dele",
+            "O underhook do lado da perna presa",
+            "O joelho no cóccix dele",
+            "A perna presa, puxando para fora"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Calças são pegada do toreando (P03), para guarda aberta.",
+            "Certo: vencer o underhook é o primeiro passo.",
+            "Joelho no cóccix é para abrir a guarda fechada (P16).",
+            "Tirar a perna é a passagem (P09), que vem depois do domínio."
+          ]
+        },
+        {
+          "id": "P08-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que o underhook decide quem manda na meia guarda?",
+          "alternativas": [
+            "Ele solta sozinho a perna que está presa",
+            "Controla o tronco e o giro dele",
+            "Deixa sua cabeça alta para ver a passagem",
+            "Impede ele de usar as duas pernas"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "A perna presa só sai depois, com a passagem (P09).",
+            "Certo: pegadas é o princípio; o underhook domina o tronco.",
+            "Cabeça alta é erro; com ela, ele sobe no seu braço.",
+            "O underhook controla o tronco; as pernas dele seguem livres."
+          ]
+        },
+        {
+          "id": "P08-Q4",
+          "tipo": "erro",
+          "enunciado": "Ele pega o underhook primeiro. O que acontece?",
+          "alternativas": [
+            "Você passa mais rápido pelo outro lado",
+            "Ele fica preso e só pode se defender",
+            "Você ganha peso no peito dele",
+            "Ele sai de baixo e ameaça suas costas"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Trocar de lado (P25) é uma resposta, não um efeito do erro.",
+            "Com o underhook, quem ataca é ele, não você.",
+            "O underhook dele levanta o tronco e tira seu peso do peito.",
+            "Certo: deixar ele pegar o underhook é o erro comum."
+          ]
+        },
+        {
+          "id": "P08-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Underhook seu, peso no peito, ele estável embaixo. Qual o próximo passo?",
+          "alternativas": [
+            "Soltar o underhook e ficar em pé",
+            "Pegar as calças e dar a volta nas pernas",
+            "Abraçar as pernas e emborcar",
+            "Tirar a perna presa e passar"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Soltar o underhook joga fora o domínio que você conquistou.",
+            "Dar a volta é o toreando (P03), para guarda aberta.",
+            "Com uma perna presa, não há como abraçar as duas (P05).",
+            "Certo: dominado, você tira a perna e passa (P09)."
+          ],
+          "tecnica_relacionada": "P09"
+        },
+        {
+          "id": "P08-Q6",
+          "tipo": "comparacao",
+          "enunciado": "Qual é a diferença entre o domínio (P08) e o corte de joelho na meia guarda (P10)?",
+          "alternativas": [
+            "O domínio dispensa o underhook; o corte usa",
+            "O domínio é feito por baixo; o corte, por cima",
+            "O domínio estabiliza; o corte já passa",
+            "O domínio solta a perna; o corte a mantém presa"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O underhook é justamente a base do domínio.",
+            "Os dois são por cima; quem está embaixo é o adversário.",
+            "Certo: o P08 controla; o P10 é uma passagem.",
+            "Soltar a perna é tarefa da passagem, não do domínio."
+          ],
+          "tecnica_relacionada": "P10"
+        },
+        {
+          "id": "P08-Q7",
+          "tipo": "situacao",
+          "enunciado": "Você tem o underhook, mas seu quadril está alto. O que ajustar?",
+          "alternativas": [
+            "Levantar mais para soltar a perna presa",
+            "Baixar o quadril e pôr o peso no peito dele",
+            "Ficar de joelhos com a coluna bem reta",
+            "Soltar o underhook para apoiar a mão"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Quadril mais alto dá espaço para ele girar e repor a guarda.",
+            "Certo: peso no peito e quadril baixo são pontos de atenção.",
+            "Coluna reta de joelhos é a postura na guarda fechada (P01).",
+            "Soltar o underhook entrega a disputa que decide a posição."
+          ]
+        },
+        {
+          "id": "P08-Q8",
+          "tipo": "situacao",
+          "enunciado": "Ele vira de lado, de frente para você, buscando espaço. O que fazer?",
+          "alternativas": [
+            "Ficar em pé e tirar o peso de cima",
+            "Atacar o pé dele com as duas mãos",
+            "Cortar o joelho antes de controlar",
+            "Colar o peito e ganhar o underhook"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Tirar o peso dá exatamente o espaço que ele procura.",
+            "Mãos no pé soltam o tronco dele para o underhook.",
+            "Cortar sem controle (P10) deixa ele subir nas suas costas.",
+            "Certo: peito colado e underhook fecham o espaço dele."
+          ]
+        }
+      ],
+      "ancora_memoria": "Underhook primeiro, peso no peito, depois a perna.",
+      "dica_drill": "1 minuto em dupla na meia guarda: os dois disputam o underhook. Ao ganhar, baixe o quadril e pese no peito por 3 segundos. Solte e recomece."
+    }
   },
   {
     "id": "P09",
@@ -475,7 +1723,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-04-06.mjs"
+    "origem": "tools/fonte-congelada/bloco-04-06.mjs",
+    "quiz": {
+      "id_tecnica": "P09",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/P09.json",
+      "perguntas": [
+        {
+          "id": "P09-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Você está por cima na meia guarda, com underhook e peso. O que esta passagem busca?",
+          "alternativas": [
+            "Soltar a perna presa e chegar ao 100 kg",
+            "Cortar o joelho na diagonal sobre a coxa",
+            "Manter a meia guarda e segurar o underhook",
+            "Empilhar as pernas dele sobre os ombros"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o pé empurra a coxa, a perna sai e você chega ao 100 kg.",
+            "Cortar o joelho na diagonal é a passagem vizinha (P10).",
+            "Manter e segurar é o domínio (P08), o passo antes desta passagem.",
+            "Empilhar sobre os ombros é a passagem de duplo underhook (P14)."
+          ]
+        },
+        {
+          "id": "P09-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Antes de tentar tirar a perna presa, o que você precisa ter?",
+          "alternativas": [
+            "Underhook e peso no peito dele",
+            "Pé livre chutando a coxa dele",
+            "Os dois braços sob as pernas dele",
+            "Cabeça alta, olhando para frente"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é o domínio da meia guarda (P08), a base desta passagem.",
+            "O pé na coxa empurra; chutar é erro comum e abre espaço para ele.",
+            "Os dois braços sob as pernas são do duplo underhook (P14).",
+            "Cabeça alta deixa ele pegar o underhook e ir para as costas."
+          ]
+        },
+        {
+          "id": "P09-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que dominar a meia guarda antes de soltar a perna?",
+          "alternativas": [
+            "Sem domínio, ele usa o espaço e recompõe",
+            "Para soltar o underhook antes de tirar",
+            "Para tirar a perna sem o pé na coxa dele",
+            "Para ele cansar e soltar a perna sozinho"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: posição antes de passar; o domínio tira o espaço dele.",
+            "Soltar o underhook entrega a disputa que o domínio (P08) ganhou.",
+            "O pé na coxa é a alavanca que solta a perna; sem ele, fica no braço.",
+            "Esperar ele cansar dá tempo para ele buscar o underhook."
+          ]
+        },
+        {
+          "id": "P09-Q4",
+          "tipo": "erro",
+          "enunciado": "Você tenta tirar a perna sem underhook e sem peso. O que tende a acontecer?",
+          "alternativas": [
+            "Ele ganha espaço e recompõe a guarda",
+            "A perna sai mais fácil, sem resistência",
+            "Você cai direto no 100 kg já estável",
+            "Ele perde o underhook e fica achatado"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é o erro comum; sem domínio, ele usa o espaço para recompor.",
+            "Sem peso, ele tem força e espaço para prender a perna de novo.",
+            "Mesmo com domínio, o 100 kg só fica estável depois de estabilizar.",
+            "Achatado ele fica com o seu peso no peito, não sem ele."
+          ]
+        },
+        {
+          "id": "P09-Q5",
+          "tipo": "principio",
+          "enunciado": "Para que serve o pé livre apoiado na coxa dele?",
+          "alternativas": [
+            "Empurrar a coxa e abrir espaço para a perna sair",
+            "Chutar forte a coxa até ele soltar a sua perna",
+            "Ficar em pé e dar um passo largo para o lado",
+            "Arrastar a perna dele para fora da linha"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: alavanca; o pé empurra a coxa e a perna presa escorrega.",
+            "Chutar é erro comum: perde o peso e ele prende de novo.",
+            "O passo largo ao lado é a passagem X (P15), da guarda aberta.",
+            "Arrastar a perna para fora da linha é o leg drag (P13)."
+          ]
+        },
+        {
+          "id": "P09-Q6",
+          "tipo": "continuacao",
+          "enunciado": "Você empurra a coxa, mas ele prende a perna de novo. O que encadear?",
+          "alternativas": [
+            "Passagem de meia guarda cortando o joelho",
+            "Passagem de duplo underhook",
+            "Passagem contra a meia guarda profunda",
+            "Passagem sobre a borboleta"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: se a perna volta a prender, o joelho corta sobre a coxa (P10).",
+            "O duplo underhook (P14) parte da guarda aberta, não da meia guarda.",
+            "A PA09 é para quando ele entra fundo por baixo de você, não aqui.",
+            "A passagem sobre a borboleta (P12) é contra ganchos, não meia guarda."
+          ],
+          "tecnica_relacionada": "P10"
+        },
+        {
+          "id": "P09-Q7",
+          "tipo": "situacao",
+          "enunciado": "A perna saiu agora. Qual é a sua primeira ação?",
+          "alternativas": [
+            "Estabilizar no 100 kg com peso no peito",
+            "Atacar a finalização antes de ele reagir",
+            "Levantar o quadril para ver a posição",
+            "Soltar o underhook e ajustar a gola"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: estabilizar assim que a perna sai (L18, P17).",
+            "Atacar antes de estabilizar é o erro comum da estabilização (P17).",
+            "Quadril alto dá espaço; é o erro comum do controle do 100 kg (L18).",
+            "Soltar o underhook nessa hora dá a ele o caminho para repor."
+          ],
+          "tecnica_relacionada": "L18"
+        },
+        {
+          "id": "P09-Q8",
+          "tipo": "comparacao",
+          "enunciado": "Comparada à passagem cortando o joelho (P10), o que muda nesta?",
+          "alternativas": [
+            "A perna sai empurrada pelo pé, sem cortar",
+            "Aqui não é preciso ter o underhook",
+            "Aqui você passa em pé, longe dele",
+            "Aqui a chegada é a montada, não o 100 kg"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: aqui o pé empurra a coxa; na P10 o joelho corta por cima.",
+            "As duas dependem do underhook; sem ele, ele pega as costas.",
+            "As duas são feitas colado, com peso no peito dele.",
+            "As duas terminam no 100 kg."
+          ],
+          "tecnica_relacionada": "P10"
+        }
+      ],
+      "ancora_memoria": "Primeiro domina, depois o pé empurra: a perna sai e o peso fica.",
+      "dica_drill": "1 minuto em dupla: na meia guarda por cima, ganhe o underhook, apoie o pé na coxa, tire a perna e segure 3 segundos no 100 kg. Volte e repita dos dois lados."
+    }
   },
   {
     "id": "P10",
@@ -525,7 +1929,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs",
+    "quiz": {
+      "id_tecnica": "P10",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/P10.json",
+      "perguntas": [
+        {
+          "id": "P10-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Na meia guarda por cima, o que busca o corte com o joelho?",
+          "alternativas": [
+            "Cortar sobre a coxa e soltar a perna presa",
+            "Empurrar a coxa com o pé e tirar a perna",
+            "Juntar as duas pernas dele e amassar",
+            "Arrastar a perna dele para fora da linha"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o joelho corta na diagonal e a perna presa se solta.",
+            "Empurrar a coxa com o pé é a passagem tirando a perna (P09).",
+            "Juntar e amassar as pernas é a passagem por pressão (P11).",
+            "Arrastar a perna para fora da linha é o leg drag (P13)."
+          ]
+        },
+        {
+          "id": "P10-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Antes de cortar o joelho, o que você precisa controlar?",
+          "alternativas": [
+            "O underhook e a cabeça dele",
+            "As duas calças na altura do joelho",
+            "As duas pernas, com braços por baixo",
+            "Só a calça da perna que está presa"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: underhook e cabeça seguram a parte de cima durante o corte.",
+            "Pegar as duas calças é o controle do toreando (P03).",
+            "Braços por baixo das duas pernas é o duplo underhook (P14).",
+            "Só a calça deixa a parte de cima livre; é o erro da NC02."
+          ]
+        },
+        {
+          "id": "P10-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que o joelho corta na diagonal, e não reto?",
+          "alternativas": [
+            "O ângulo tira você da linha das pernas",
+            "Reto dá mais força para soltar a coxa",
+            "Na diagonal, o underhook deixa de importar",
+            "Para ficar de frente e manter a meia guarda"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o ângulo leva o joelho por cima da coxa e para fora.",
+            "Reto, o joelho bate na coxa dele e fica preso na meia guarda.",
+            "O underhook segue essencial; sem ele, ele vai para as costas.",
+            "Ficar de frente mantém você preso; o corte serve para sair."
+          ]
+        },
+        {
+          "id": "P10-Q4",
+          "tipo": "erro",
+          "enunciado": "Você corta com a cabeça alta, longe da dele. O que acontece?",
+          "alternativas": [
+            "Ele ganha o underhook e pega as costas",
+            "O corte fica mais rápido e mais seguro",
+            "Ele fica esmagado e não consegue mexer",
+            "Ele perde a meia guarda e você passa"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é o erro comum; com espaço, ele entra por baixo.",
+            "Cabeça alta tira o peso do peito e deixa o corte instável.",
+            "Esmagado ele fica com a sua cabeça baixa e o peso no peito.",
+            "Com cabeça alta, ele ganha espaço em vez de perder a guarda."
+          ]
+        },
+        {
+          "id": "P10-Q5",
+          "tipo": "situacao",
+          "enunciado": "Ele busca o underhook do seu lado. O que fazer antes de cortar?",
+          "alternativas": [
+            "Vencer a disputa e ficar com o underhook",
+            "Cortar mesmo assim, o mais rápido possível",
+            "Levantar a cabeça para ver o braço dele",
+            "Soltar a cabeça dele e segurar a calça"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: pegadas primeiro; o underhook é seu antes do corte (P08).",
+            "Cortar sem underhook deixa ele entrar por baixo e pegar as costas.",
+            "Cabeça alta é o erro comum que entrega o underhook a ele.",
+            "Soltar a cabeça libera a parte de cima, erro comum da NC02."
+          ],
+          "tecnica_relacionada": "P08"
+        },
+        {
+          "id": "P10-Q6",
+          "tipo": "continuacao",
+          "enunciado": "A perna saiu no corte. O que vem depois?",
+          "alternativas": [
+            "Controle do 100 kg",
+            "Passagem de meia guarda tirando a perna",
+            "Passagem emborcando",
+            "Domínio da meia guarda"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: a passagem termina no controle do 100 kg (L18).",
+            "Tirar a perna com o pé (P09) vem antes, quando ainda está presa.",
+            "O emborcando (P05) é passagem de guarda aberta com pressão.",
+            "O domínio (P08) é o começo; aqui a perna já saiu."
+          ],
+          "tecnica_relacionada": "L18"
+        },
+        {
+          "id": "P10-Q7",
+          "tipo": "situacao",
+          "enunciado": "No meio do corte, ele empurra o seu quadril para recompor. O que segura a passagem?",
+          "alternativas": [
+            "Peso no peito e cabeça baixa junto à dele",
+            "Levantar o tronco para ter mais força",
+            "Tirar o joelho e voltar a puxar a calça",
+            "Soltar o underhook para afastar o quadril"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: peso no peito e cabeça baixa tiram a força do empurrão.",
+            "Tronco alto tira o peso e é o erro comum da cabeça alta.",
+            "Voltar para a calça é recomeçar e dá tempo para ele repor.",
+            "Soltar o underhook dá o braço para ele entrar por baixo."
+          ]
+        },
+        {
+          "id": "P10-Q8",
+          "tipo": "comparacao",
+          "enunciado": "Comparada à passagem cruzando o joelho (P04), o que muda aqui?",
+          "alternativas": [
+            "O início: aqui você já está na meia guarda",
+            "O erro: aqui a cabeça alta não é problema",
+            "A chegada: aqui o fim é a montada",
+            "O apoio: aqui não se usa o underhook"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o corte é o mesmo; a P04 começa na guarda aberta.",
+            "Nas duas, cabeça alta deixa ele pegar as costas.",
+            "As duas terminam no 100 kg.",
+            "As duas usam underhook para segurar a parte de cima."
+          ],
+          "tecnica_relacionada": "P04"
+        }
+      ],
+      "ancora_memoria": "Underhook e cabeça baixa: o joelho corta na diagonal e o peso fica no peito.",
+      "dica_drill": "1 minuto em dupla: na meia guarda por cima, ganhe o underhook, encoste a cabeça, corte o joelho na diagonal e segure 3 segundos no 100 kg. Troque de lado."
+    }
   },
   {
     "id": "P11",
@@ -575,7 +2135,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs",
+    "quiz": {
+      "id_tecnica": "P11",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/P11.json",
+      "perguntas": [
+        {
+          "id": "P11-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Na guarda aberta por cima, o que busca a passagem por pressão?",
+          "alternativas": [
+            "Amassar as pernas juntas e passar por cima",
+            "Contornar as pernas sem encostar o peito",
+            "Dar um passo largo para o lado e descer",
+            "Empilhar ele com os braços sob as pernas"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: as pernas ficam juntas, presas pelo peso, e o joelho passa.",
+            "Contornar as pernas de longe é o toreando (P03).",
+            "O passo largo ao lado é a passagem X (P15).",
+            "Empilhar com os braços sob as pernas é o duplo underhook (P14)."
+          ]
+        },
+        {
+          "id": "P11-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Qual é o primeiro passo, antes de colocar o peso?",
+          "alternativas": [
+            "Juntar as duas pernas dele para um lado",
+            "Passar os dois braços por baixo das pernas",
+            "Pegar uma perna e arrastar para o outro lado",
+            "Afastar um gancho de borboleta com a mão"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: pernas juntas viram um bloco só, fácil de amassar.",
+            "Os dois braços por baixo são do duplo underhook (P14).",
+            "Arrastar uma perna só é o leg drag (P13).",
+            "Afastar o gancho é a passagem sobre a borboleta (P12)."
+          ]
+        },
+        {
+          "id": "P11-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que a pressão precisa ser contínua até passar?",
+          "alternativas": [
+            "Se o peso alivia, ele ganha espaço e recompõe",
+            "Para cansar ele, mesmo sem passar o joelho",
+            "Para você poder ficar alto, longe das pernas",
+            "Porque o peso substitui o controle das pernas"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: base; a pressão sem pausa tira o espaço para ele girar.",
+            "A pressão serve para passar; cansar sem passar dá tempo a ele.",
+            "Ficar alto tira a pressão e é o erro comum desta passagem.",
+            "Sem as pernas juntas e presas, o peso cai no vazio (PA10)."
+          ]
+        },
+        {
+          "id": "P11-Q4",
+          "tipo": "erro",
+          "enunciado": "Você junta as pernas dele, mas não coloca peso. O que acontece?",
+          "alternativas": [
+            "Ele gira o quadril e recompõe a guarda",
+            "As pernas ficam presas pelo seu braço",
+            "Ele fica achatado e você passa fácil",
+            "Você chega ao 100 kg já estabilizado"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é o erro comum; sem pressão, ele gira e recompõe.",
+            "Só o braço não segura as pernas; quem prende é o peso.",
+            "Achatado ele só fica com o seu peso em cima dele.",
+            "Sem peso não há passagem, e o 100 kg ainda precisa estabilizar."
+          ]
+        },
+        {
+          "id": "P11-Q5",
+          "tipo": "principio",
+          "enunciado": "Onde fica o seu quadril enquanto o joelho passa por cima?",
+          "alternativas": [
+            "Baixo e pesado sobre as pernas dele",
+            "Alto, para o joelho passar mais livre",
+            "Longe dele, para não ser puxado",
+            "Sentado no chão, de frente para ele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: quadril baixo mantém o peso nas pernas durante a passagem.",
+            "Quadril alto alivia a pressão e ele recompõe a guarda.",
+            "Longe dele não há pressão; é o que o toreando (P03) faz.",
+            "Sentado de frente você fica na guarda dele, sem pressão."
+          ]
+        },
+        {
+          "id": "P11-Q6",
+          "tipo": "continuacao",
+          "enunciado": "Ele gira para recompor e o quadril dele sobe. Qual passagem mantém a pressão?",
+          "alternativas": [
+            "Passagem emborcando",
+            "Abertura da guarda com joelho no cóccix",
+            "Passagem sobre a borboleta",
+            "Passagem toreando"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: com o quadril dele no alto, você pressiona as pernas para cima (P05).",
+            "O joelho no cóccix (P16) é para abrir a guarda fechada.",
+            "A passagem sobre a borboleta (P12) é contra ganchos.",
+            "O toreando (P03) contorna as pernas sem pressão."
+          ],
+          "tecnica_relacionada": "P05"
+        },
+        {
+          "id": "P11-Q7",
+          "tipo": "situacao",
+          "enunciado": "Você passou o joelho por cima das pernas dele. E agora?",
+          "alternativas": [
+            "Estabilizar no 100 kg antes de soltar",
+            "Soltar as pernas dele e atacar o braço",
+            "Levantar o quadril para olhar a posição",
+            "Voltar para a frente das pernas dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: estabilizar antes de soltar (P17, L18).",
+            "Atacar antes de estabilizar é o erro comum da P17.",
+            "Quadril alto é o erro comum do 100 kg (L18).",
+            "Voltar para a frente desfaz a passagem que você acabou de fazer."
+          ],
+          "tecnica_relacionada": "P17"
+        },
+        {
+          "id": "P11-Q8",
+          "tipo": "comparacao",
+          "enunciado": "Comparada ao duplo underhook (P14), o que muda nesta passagem?",
+          "alternativas": [
+            "As pernas são amassadas para baixo, não empilhadas",
+            "Aqui não se usa o peso do corpo",
+            "Aqui a chegada é a meia guarda",
+            "Aqui você fica em pé e longe dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: aqui o peso amassa as pernas; na P14 elas sobem nos ombros.",
+            "As duas dependem do peso; aqui ele vai em cima das pernas.",
+            "As duas terminam no 100 kg.",
+            "As duas são passagens coladas, com pressão."
+          ],
+          "tecnica_relacionada": "P14"
+        }
+      ],
+      "ancora_memoria": "Junta, amassa e não alivia: o peso só sai depois de estabilizar.",
+      "dica_drill": "1 minuto em dupla: o parceiro deita com a guarda aberta. Junte as pernas dele para um lado, coloque o peso, passe o joelho e segure 3 segundos. Alterne os lados."
+    }
   },
   {
     "id": "P12",
@@ -625,7 +2341,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs",
+    "quiz": {
+      "id_tecnica": "P12",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/P12.json",
+      "perguntas": [
+        {
+          "id": "P12-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Ele está sentado na borboleta, com os dois ganchos. O que esta passagem busca?",
+          "alternativas": [
+            "Neutralizar os ganchos e passar para o lado",
+            "Empilhar ele com os dois braços por baixo",
+            "Ficar na frente e disputar as pegadas",
+            "Amassar as duas pernas juntas para baixo"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: sem a força dos ganchos, você passa para o lado.",
+            "Empilhar com os braços por baixo é o duplo underhook (P14).",
+            "Ficar parado na frente é o erro comum do toreando (P03).",
+            "Amassar as pernas juntas é a passagem por pressão (P11)."
+          ]
+        },
+        {
+          "id": "P12-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "O que precisa estar certo antes de afastar o gancho?",
+          "alternativas": [
+            "Base baixa e quadril pesado",
+            "Ficar em pé, alto, longe dos ganchos",
+            "Os dois braços por baixo das pernas",
+            "Joelhos juntos e o tronco bem reto"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: base baixa é o que tira a força dos ganchos.",
+            "Alto, você fica leve e os ganchos levantam você (R09).",
+            "Os braços por baixo das pernas são do duplo underhook (P14).",
+            "Joelhos juntos estreitam a base e facilitam a raspagem dele."
+          ]
+        },
+        {
+          "id": "P12-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que o quadril baixo tira a força do gancho dele?",
+          "alternativas": [
+            "O gancho fica sem espaço para levantar você",
+            "Assim ele cansa as pernas antes de levantar",
+            "Assim você fica longe das mãos dele",
+            "Assim você não precisa afastar o gancho"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: base; com o quadril pesado, o gancho não acha espaço para erguer.",
+            "Não é o cansaço; é a falta de espaço que anula o gancho.",
+            "Quadril baixo deixa você perto dele, não longe das mãos.",
+            "Mesmo com quadril baixo, você afasta um gancho antes de mover."
+          ]
+        },
+        {
+          "id": "P12-Q4",
+          "tipo": "erro",
+          "enunciado": "Você fica alto, com o quadril longe do chão. O que acontece?",
+          "alternativas": [
+            "Os ganchos levantam você e ele raspa",
+            "Os ganchos perdem força e você passa",
+            "Ele fica preso e precisa recompor",
+            "Ele perde as pegadas e deita de costas"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é o erro comum; alto, você vira alvo da raspagem borboleta (R09).",
+            "É o contrário: com você alto, o gancho ganha força.",
+            "Ele segue firme na borboleta; quem fica exposto é você.",
+            "Deitar de costas é o erro de quem está por baixo na R09."
+          ],
+          "tecnica_relacionada": "R09"
+        },
+        {
+          "id": "P12-Q5",
+          "tipo": "principio",
+          "enunciado": "Depois de afastar um gancho com a mão, para que lado você passa?",
+          "alternativas": [
+            "Para o lado do gancho que você afastou",
+            "Para o lado do gancho que segue ativo",
+            "Reto, passando pelo meio das pernas dele",
+            "Para trás, saindo da guarda dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: ângulo; o lado sem gancho é o caminho livre.",
+            "O gancho ativo levanta você se você passar por cima dele.",
+            "Pelo meio, os dois ganchos continuam embaixo de você.",
+            "Sair para trás desfaz a passagem e ele recompõe."
+          ]
+        },
+        {
+          "id": "P12-Q6",
+          "tipo": "continuacao",
+          "enunciado": "Ele levanta o gancho de novo, mas a coxa dele fica na sua frente. Qual passagem encadear?",
+          "alternativas": [
+            "Passagem cruzando o joelho",
+            "Passagem de meia guarda tirando a perna",
+            "Abertura da guarda com joelho no cóccix",
+            "Passagem de duplo underhook"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o joelho corta sobre a coxa exposta e você chega ao 100 kg (P04).",
+            "Tirar a perna (P09) é para quando ele prende a sua perna na meia guarda.",
+            "O joelho no cóccix (P16) é para abrir a guarda fechada.",
+            "No duplo underhook (P14), os braços vão por baixo das duas pernas."
+          ],
+          "tecnica_relacionada": "P04"
+        },
+        {
+          "id": "P12-Q7",
+          "tipo": "situacao",
+          "enunciado": "Ele segura as suas mangas e firma os dois ganchos. Qual é a ordem certa?",
+          "alternativas": [
+            "Baixar o quadril, afastar um gancho, ir ao lado",
+            "Ir ao lado primeiro, depois afastar o gancho",
+            "Afastar o gancho com o quadril ainda alto",
+            "Levantar, afastar os dois ganchos e pular"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: base, depois a mão no gancho, depois o ângulo.",
+            "Mover antes de afastar o gancho deixa ele levantar você.",
+            "Com o quadril alto, o gancho tem força para raspar.",
+            "Levantar é ficar alto, o erro comum; e não precisa pular."
+          ]
+        },
+        {
+          "id": "P12-Q8",
+          "tipo": "comparacao",
+          "enunciado": "Na raspagem borboleta (R09), o de baixo ergue você com o gancho. Que detalhe desta passagem anula isso?",
+          "alternativas": [
+            "Quadril baixo e pesado sobre os ganchos",
+            "Peso para trás, longe do peito dele",
+            "Mãos no chão, com os braços esticados",
+            "Joelhos juntos, de frente para ele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o gancho da R09 precisa de espaço; o quadril pesado tira esse espaço.",
+            "Peso para trás deixa ele puxar e levantar você.",
+            "Braços esticados no chão dão a ele a manga para raspar.",
+            "Joelhos juntos estreitam a base e ajudam a raspagem."
+          ],
+          "tecnica_relacionada": "R09"
+        }
+      ],
+      "ancora_memoria": "Quadril pesado mata o gancho: afasta um e passa pelo lado livre.",
+      "dica_drill": "1 minuto em dupla: o parceiro senta na borboleta e tenta levantar você. Baixe o quadril, afaste um gancho com a mão e passe para aquele lado. Alterne os lados."
+    }
   },
   {
     "id": "P13",
@@ -675,7 +2547,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs",
+    "quiz": {
+      "id_tecnica": "P13",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/P13.json",
+      "perguntas": [
+        {
+          "id": "P13-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Na guarda aberta por cima, o que busca o leg drag?",
+          "alternativas": [
+            "Arrastar a perna dele para o outro lado e passar",
+            "Contornar as pernas pegando as duas calças",
+            "Empilhar ele com os dois braços por baixo",
+            "Cortar o joelho por cima da coxa dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: a perna sai da linha e você passa pelo lado aberto.",
+            "Contornar as pernas pelas calças é o toreando (P03).",
+            "Empilhar com os braços por baixo é o duplo underhook (P14).",
+            "Cortar o joelho sobre a coxa é a passagem cruzando o joelho (P04)."
+          ]
+        },
+        {
+          "id": "P13-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Antes de arrastar, o que você precisa controlar?",
+          "alternativas": [
+            "Uma perna dele, na altura do joelho",
+            "As duas pernas, empilhadas nos ombros",
+            "O underhook e a cabeça, na meia guarda",
+            "Os dois ganchos de borboleta, afastados"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: com o joelho controlado, você leva a perna para o outro lado.",
+            "Empilhar as duas pernas é o duplo underhook (P14).",
+            "Underhook e cabeça na meia guarda preparam o corte (P10).",
+            "Afastar os ganchos é a passagem sobre a borboleta (P12)."
+          ]
+        },
+        {
+          "id": "P13-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que levar a perna dele para fora da linha do corpo?",
+          "alternativas": [
+            "Fora da linha, as pernas dele não bloqueiam você",
+            "Para ele perder a pegada na sua gola",
+            "Para você ficar de frente para ele",
+            "Para poder soltar a perna e passar livre pelo lado"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: ângulo; com as pernas de lado, o caminho até o peito abre.",
+            "A pegada dele não é o alvo; o alvo é tirar as pernas do caminho.",
+            "De frente, as pernas dele seguem entre vocês; o drag tira você dali.",
+            "Soltar a perna é o erro comum: ele traz a perna de volta."
+          ]
+        },
+        {
+          "id": "P13-Q4",
+          "tipo": "erro",
+          "enunciado": "Você arrasta a perna e logo solta. O que acontece?",
+          "alternativas": [
+            "Ele traz a perna de volta e recompõe",
+            "Ele fica de lado e você estabiliza",
+            "A perna dele fica presa no lugar",
+            "Você ganha tempo para colar o quadril"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é o erro comum; a perna solta volta para a frente.",
+            "Estabilizar exige a perna presa e o quadril colado.",
+            "Sem a sua mão ou o seu quadril, nada prende a perna dele.",
+            "Soltar dá tempo a ele, não a você."
+          ]
+        },
+        {
+          "id": "P13-Q5",
+          "tipo": "principio",
+          "enunciado": "A perna dele foi arrastada para o lado. Onde fica o seu quadril?",
+          "alternativas": [
+            "Colado no quadril dele, com peso no peito",
+            "Afastado, para ele não puxar você",
+            "Alto, para olhar as pernas dele",
+            "Sentado no chão, entre as pernas dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: quadril colado prende a perna arrastada no lugar.",
+            "Afastado, sobra espaço para ele recompor a guarda.",
+            "Quadril alto é o erro comum do 100 kg (L18).",
+            "Entre as pernas dele você volta para dentro da guarda."
+          ]
+        },
+        {
+          "id": "P13-Q6",
+          "tipo": "continuacao",
+          "enunciado": "Ele recompõe e as pernas voltam para a sua frente, soltas. Qual passagem encadear?",
+          "alternativas": [
+            "Passagem toreando",
+            "Passagem de meia guarda tirando a perna",
+            "Abertura da guarda com joelho no cóccix",
+            "Passagem de meia guarda cortando o joelho"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: com as pernas na frente, você pega as calças e contorna (P03).",
+            "Tirar a perna (P09) é para quando ele prende a sua perna na meia guarda.",
+            "O joelho no cóccix (P16) abre a guarda fechada, não a aberta.",
+            "O corte da P10 começa com a sua perna presa na meia guarda."
+          ],
+          "tecnica_relacionada": "P03"
+        },
+        {
+          "id": "P13-Q7",
+          "tipo": "situacao",
+          "enunciado": "No leg drag, ele vira de costas para fugir da passagem. O que você faz?",
+          "alternativas": [
+            "Pegar as costas controlando o quadril dele",
+            "Soltar a perna e voltar para o toreando",
+            "Esperar ele virar de frente para estabilizar",
+            "Puxar ele de volta à força para o 100 kg"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o giro dele abre as costas; controle o quadril (CA06).",
+            "Soltar a perna desfaz o leg drag e ele recompõe.",
+            "Esperar dá tempo para ele voltar à guarda.",
+            "Puxar à força gasta energia e perde a chance das costas."
+          ],
+          "tecnica_relacionada": "CA06"
+        },
+        {
+          "id": "P13-Q8",
+          "tipo": "comparacao",
+          "enunciado": "Comparado ao toreando (P03), o que muda no leg drag?",
+          "alternativas": [
+            "A perna é arrastada e o quadril cola no dele",
+            "Aqui você passa sem pegar as pernas dele",
+            "Aqui a chegada é a montada, não o 100 kg",
+            "Aqui você fica parado na frente dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: no toreando você contorna de longe; aqui cola o quadril.",
+            "As duas controlam as pernas; aqui a mão segura uma perna no joelho.",
+            "As duas terminam no 100 kg.",
+            "Ficar parado na frente é o erro comum do toreando, não uma diferença."
+          ],
+          "tecnica_relacionada": "P03"
+        }
+      ],
+      "ancora_memoria": "Arrasta para fora da linha e cola o quadril: a perna só volta se você soltar.",
+      "dica_drill": "1 minuto em dupla: o parceiro de guarda aberta. Pegue uma perna no joelho, arraste para o outro lado, cole o quadril e segure 3 segundos. Alterne os lados."
+    }
   },
   {
     "id": "P14",
@@ -725,7 +2753,164 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs",
+    "quiz": {
+      "id_tecnica": "P14",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/P14.json",
+      "perguntas": [
+        {
+          "id": "P14-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Na guarda aberta por cima, o que busca o duplo underhook?",
+          "alternativas": [
+            "Empilhar ele com os braços sob as pernas e passar",
+            "Amassar as duas pernas juntas para um lado",
+            "Arrastar uma perna dele para fora da linha",
+            "Contornar as pernas pegando as duas calças"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: os dois braços por baixo levantam o quadril e você passa.",
+            "Amassar as pernas para um lado é a passagem por pressão (P11).",
+            "Arrastar uma perna para fora da linha é o leg drag (P13).",
+            "Contornar as pernas pelas calças é o toreando (P03)."
+          ]
+        },
+        {
+          "id": "P14-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Antes de empilhar, onde precisam estar os seus braços?",
+          "alternativas": [
+            "Os dois por baixo das pernas dele",
+            "Um sob a perna e o outro dentro da guarda",
+            "Os dois segurando as calças por fora",
+            "Um no underhook do braço, outro na cabeça"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: os dois braços por baixo prendem as duas pernas juntas.",
+            "Um braço dentro e outro fora abre a porta do triângulo.",
+            "Segurar as calças por fora é a pegada do toreando (P03).",
+            "Underhook e cabeça são o controle da meia guarda (P08, P10)."
+          ]
+        },
+        {
+          "id": "P14-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que empilhar o quadril dele bem alto?",
+          "alternativas": [
+            "Quadril no alto tira a força das pernas dele",
+            "Para você não precisar ir para o lado",
+            "Para ele cair sentado e recompor de frente",
+            "Para soltar um braço e pegar a gola"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: quadril; com o quadril dele no alto, as pernas perdem força.",
+            "Empilhar prepara a passagem; ainda é preciso ir para o lado.",
+            "Se ele cai sentado, ele recompõe; empilhar é para evitar isso.",
+            "Soltar um braço deixa um dentro e outro fora: risco de triângulo."
+          ]
+        },
+        {
+          "id": "P14-Q4",
+          "tipo": "erro",
+          "enunciado": "Empilhado, ele sobe a perna por cima do seu ombro. O que está em risco?",
+          "alternativas": [
+            "Ele fechar o triângulo no seu pescoço",
+            "Ele pegar o seu braço numa kimura",
+            "Ele raspar você com o gancho de borboleta",
+            "Ele travar você na meia guarda profunda"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é o erro comum; perna no ombro com cabeça solta vira triângulo (G05).",
+            "A kimura pede o braço dele no seu punho, não a perna no ombro.",
+            "O gancho de borboleta (R09) precisa dele sentado, não empilhado.",
+            "A meia guarda profunda (PA09) parte de baixo, entre as suas pernas."
+          ],
+          "tecnica_relacionada": "G05"
+        },
+        {
+          "id": "P14-Q5",
+          "tipo": "principio",
+          "enunciado": "Durante o empilhamento, como fica a sua cabeça?",
+          "alternativas": [
+            "Firme e colada, sem espaço para o triângulo",
+            "Alta, olhando para o rosto dele",
+            "Entre as pernas dele, no meio",
+            "Solta, para você ganhar mobilidade e ir ao lado"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: postura; cabeça protegida tira a chance do triângulo.",
+            "Cabeça alta abre espaço para a perna dele passar por cima.",
+            "No meio das pernas, a cabeça fica dentro do triângulo.",
+            "Cabeça solta é a porta do triângulo, erro comum da passagem."
+          ]
+        },
+        {
+          "id": "P14-Q6",
+          "tipo": "continuacao",
+          "enunciado": "As pernas dele estão empilhadas e o quadril no alto. Qual passagem continua essa pressão?",
+          "alternativas": [
+            "Passagem emborcando",
+            "Passagem toreando",
+            "Passagem X (passo ao lado)",
+            "Passagem de meia guarda tirando a perna"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o emborcando pressiona as pernas para cima e circula (P05).",
+            "O toreando (P03) contorna as pernas de longe, sem empilhar.",
+            "A passagem X (P15) é um passo ao lado, sem pressão nas pernas.",
+            "Tirar a perna (P09) é para a meia guarda, não para quem está empilhado."
+          ],
+          "tecnica_relacionada": "P05"
+        },
+        {
+          "id": "P14-Q7",
+          "tipo": "situacao",
+          "enunciado": "No treino, ele está bem empilhado e reclama do pescoço. O que fazer?",
+          "alternativas": [
+            "Aliviar o peso e ir para o lado com controle",
+            "Empilhar mais forte até ele bater",
+            "Ficar parado ali até ele desistir",
+            "Jogar o peso à frente para passar rápido"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o pescoço dele é a parte frágil; alivie e termine com controle.",
+            "Forçar o pescoço até ele bater é risco de lesão no treino.",
+            "Parado ali, o peso segue sobre o pescoço dele.",
+            "Jogar o peso à frente aumenta a carga no pescoço."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "P14-Q8",
+          "tipo": "comparacao",
+          "enunciado": "A passagem da guarda fechada de joelhos (P06) usa um braço por baixo. O que muda no duplo underhook?",
+          "alternativas": [
+            "Aqui os dois braços vão por baixo das pernas",
+            "Aqui um braço fica por dentro da guarda dele",
+            "Aqui não é preciso empilhar ele",
+            "Aqui a chegada é a meia guarda"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: dois braços por baixo prendem as duas pernas e empilham.",
+            "Um braço dentro é o erro que as duas evitam: dá o triângulo.",
+            "As duas empilham o adversário antes de ir para o lado.",
+            "As duas terminam no 100 kg."
+          ],
+          "tecnica_relacionada": "P06"
+        }
+      ],
+      "ancora_memoria": "Dois braços por baixo, quadril dele no alto, cabeça colada: depois, para o lado.",
+      "dica_drill": "1 minuto em dupla: o parceiro de guarda aberta. Passe os dois braços sob as pernas, empilhe devagar, vá para o lado e segure 3 segundos. Alterne os lados."
+    }
   },
   {
     "id": "P15",
@@ -775,7 +2960,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs",
+    "quiz": {
+      "id_tecnica": "P15",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/P15.json",
+      "perguntas": [
+        {
+          "id": "P15-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Na guarda aberta por cima, o que busca a passagem X?",
+          "alternativas": [
+            "Dar um passo largo ao lado e passar",
+            "Arrastar a perna dele para o outro lado",
+            "Cortar o joelho por cima da coxa dele",
+            "Amassar as pernas juntas e passar por cima"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o passo largo tira você da linha das pernas dele.",
+            "Arrastar a perna para o outro lado é o leg drag (P13).",
+            "Cortar o joelho sobre a coxa é a passagem cruzando o joelho (P04).",
+            "Amassar as pernas juntas é a passagem por pressão (P11)."
+          ]
+        },
+        {
+          "id": "P15-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Qual é a primeira ação, antes de dar o passo?",
+          "alternativas": [
+            "Controlar os joelhos dele",
+            "Passar os braços por baixo das pernas",
+            "Colocar o joelho no cóccix dele",
+            "Baixar o quadril sobre os ganchos"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: com os joelhos controlados, as pernas não seguem o seu passo.",
+            "Os braços por baixo das pernas são do duplo underhook (P14).",
+            "O joelho no cóccix (P16) é para abrir a guarda fechada.",
+            "Baixar o quadril sobre os ganchos é a passagem na borboleta (P12)."
+          ]
+        },
+        {
+          "id": "P15-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que o passo ao lado precisa ser largo?",
+          "alternativas": [
+            "Para sair da linha das pernas dele",
+            "Para ficar de frente para o quadril dele",
+            "Para ganhar força e empurrar os joelhos",
+            "Para não precisar descer o corpo depois"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: ângulo; o passo largo leva você para fora das pernas.",
+            "De frente para o quadril, as pernas dele ainda bloqueiam você.",
+            "Os joelhos já estão controlados; o passo serve para mudar o ângulo.",
+            "Depois do passo, descer rápido é o que fecha a passagem."
+          ]
+        },
+        {
+          "id": "P15-Q4",
+          "tipo": "erro",
+          "enunciado": "Você dá um passo curto ao lado. O que acontece?",
+          "alternativas": [
+            "Você não sai da linha e ele recompõe",
+            "Você chega mais rápido ao 100 kg",
+            "Ele perde as pegadas nas suas mangas",
+            "Ele fica sem base e cai de lado"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é o erro comum; ainda na linha, as pernas dele voltam.",
+            "Passo curto não passa; você segue na frente das pernas.",
+            "O tamanho do passo não mexe nas pegadas dele.",
+            "Ele está deitado; o passo curto não tira a base dele."
+          ]
+        },
+        {
+          "id": "P15-Q5",
+          "tipo": "principio",
+          "enunciado": "Você deu o passo largo. Quando descer o corpo?",
+          "alternativas": [
+            "Logo em seguida, antes de ele recompor",
+            "Depois de soltar os joelhos dele",
+            "Só quando ele parar de se mexer",
+            "Depois de dar mais dois passos"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: timing; descer rápido fecha a janela que o passo abriu.",
+            "Soltar os joelhos antes de descer deixa as pernas voltarem.",
+            "Esperar ele parar dá tempo para ele recompor a guarda.",
+            "Mais passos atrasam a descida e ele vira de frente para você."
+          ]
+        },
+        {
+          "id": "P15-Q6",
+          "tipo": "continuacao",
+          "enunciado": "Você deu o passo, mas ele gira e põe as pernas de novo na sua frente. Qual passagem encadear?",
+          "alternativas": [
+            "Passagem toreando",
+            "Passagem de meia guarda tirando a perna",
+            "Abertura da guarda com joelho no cóccix",
+            "Passagem de meia guarda cortando o joelho"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: com as pernas na frente, você pega as calças e contorna (P03).",
+            "Tirar a perna (P09) é para quando ele prende a sua perna na meia guarda.",
+            "O joelho no cóccix (P16) abre a guarda fechada, não a aberta.",
+            "O corte da P10 começa com a sua perna presa na meia guarda."
+          ],
+          "tecnica_relacionada": "P03"
+        },
+        {
+          "id": "P15-Q7",
+          "tipo": "situacao",
+          "enunciado": "Você desceu o corpo ao lado dele. Qual é o próximo passo?",
+          "alternativas": [
+            "Estabilizar no 100 kg com peso no peito",
+            "Atacar o braço antes de estabilizar",
+            "Ficar alto para olhar a guarda dele",
+            "Soltar os joelhos e dar outro passo"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o último passo da passagem é estabilizar (P17, L18).",
+            "Atacar antes de estabilizar é o erro comum da P17.",
+            "Ficar alto é o erro comum do 100 kg (L18).",
+            "Outro passo tira você do lado dele e ele recompõe."
+          ],
+          "tecnica_relacionada": "P17"
+        },
+        {
+          "id": "P15-Q8",
+          "tipo": "comparacao",
+          "enunciado": "Comparada à passagem cruzando o joelho (P04), o que muda na passagem X?",
+          "alternativas": [
+            "Você passa com um passo ao lado, sem cortar a coxa",
+            "Aqui é preciso estar na meia guarda primeiro",
+            "Aqui a chegada é a montada, não o 100 kg",
+            "Aqui você passa sem controlar as pernas"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: na P04 o joelho corta a coxa; aqui o passo muda o ângulo.",
+            "As duas começam na guarda aberta; meia guarda é a P10.",
+            "As duas terminam no 100 kg.",
+            "Aqui você controla os joelhos antes do passo."
+          ],
+          "tecnica_relacionada": "P04"
+        }
+      ],
+      "ancora_memoria": "Prende os joelhos, passo largo e desce rápido: fora da linha, a guarda acaba.",
+      "dica_drill": "1 minuto em dupla: o parceiro de guarda aberta. Controle os joelhos, dê um passo largo para um lado, desça e segure 3 segundos. Alterne os lados."
+    }
   },
   {
     "id": "P16",
@@ -824,7 +3165,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs",
+    "quiz": {
+      "id_tecnica": "P16",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/P16.json",
+      "perguntas": [
+        {
+          "id": "P16-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Na guarda fechada por cima, o que busca esta técnica?",
+          "alternativas": [
+            "Abrir a guarda com pressão no cóccix dele",
+            "Ficar em pé dentro da guarda, com pegadas",
+            "Empilhar ele com os braços sob as pernas",
+            "Manter a postura, sem tentar abrir"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o joelho no cóccix e a coxa empurrada abrem a guarda.",
+            "Ficar em pé dentro da guarda é a postura em pé (P02).",
+            "Empilhar com os braços sob as pernas é o duplo underhook (P14).",
+            "Só manter a postura é a P01, o passo antes desta abertura."
+          ]
+        },
+        {
+          "id": "P16-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "O que precisa estar pronto antes de abrir a guarda?",
+          "alternativas": [
+            "Postura sólida, com as mãos no quadril dele",
+            "Um braço dentro da guarda e o outro fora",
+            "O tronco inclinado para frente, perto dele",
+            "Os dois braços por baixo das pernas dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: postura primeiro (P01); sem ela, ele puxa você.",
+            "Um braço dentro e outro fora abre a porta do triângulo.",
+            "Inclinar para frente é o erro comum da postura (P01).",
+            "Com a guarda fechada, não dá para passar os braços sob as pernas (P14)."
+          ]
+        },
+        {
+          "id": "P16-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que colocar o joelho no cóccix dele?",
+          "alternativas": [
+            "Serve de apoio para a coxa dele ceder e abrir",
+            "Para ele sentir dor e soltar a guarda",
+            "Para você conseguir inclinar o tronco à frente",
+            "Para levantar o quadril dele e empilhar"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: alavanca; o joelho é o apoio e a coxa dele abre sobre ele.",
+            "A pressão abre a guarda pela alavanca; machucar não é o objetivo.",
+            "Inclinar à frente é o erro comum: ele puxa você para baixo.",
+            "Empilhar o quadril é do duplo underhook (P14), depois de abrir."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "P16-Q4",
+          "tipo": "erro",
+          "enunciado": "Você tenta abrir inclinado, sem postura. O que acontece?",
+          "alternativas": [
+            "Ele puxa você para baixo e fecha de novo",
+            "A guarda abre mais fácil pelo seu peso",
+            "Ele perde as pegadas e você passa",
+            "O joelho no cóccix fica mais firme"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é o erro comum; sem postura, ele quebra você e ataca.",
+            "Inclinado, o seu peso vai para frente e ajuda ele a puxar.",
+            "Sem postura, quem ganha as pegadas é ele.",
+            "Inclinado, o joelho perde o apoio e a alavanca some."
+          ]
+        },
+        {
+          "id": "P16-Q5",
+          "tipo": "situacao",
+          "enunciado": "A guarda abriu, mas ele cruza os pés e fecha de novo. O que fazer?",
+          "alternativas": [
+            "Voltar à postura e repetir o joelho no cóccix",
+            "Inclinar e puxar a gola dele com força",
+            "Forçar as pernas dele com os dois braços",
+            "Deixar um braço dentro e empurrar a coxa"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: postura de novo, joelho no cóccix e nova abertura.",
+            "Inclinar é perder a postura; ele puxa e ataca.",
+            "Abrir só com os braços cansa e afasta os cotovelos do corpo.",
+            "Um braço dentro e outro fora dá o triângulo para ele."
+          ]
+        },
+        {
+          "id": "P16-Q6",
+          "tipo": "continuacao",
+          "enunciado": "A guarda abriu e você segue de joelhos. Qual técnica continua daqui?",
+          "alternativas": [
+            "Passagem da guarda fechada de joelhos",
+            "Postura em pé na guarda fechada",
+            "Passagem de meia guarda tirando a perna",
+            "Passagem de meia guarda cortando o joelho"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: aberta a guarda, um braço passa sob a perna e você empilha (P06).",
+            "A postura em pé (P02) é outro caminho, antes de abrir a guarda.",
+            "Tirar a perna (P09) começa com a sua perna presa na meia guarda.",
+            "O corte da P10 também começa na meia guarda, não aqui."
+          ],
+          "tecnica_relacionada": "P06"
+        },
+        {
+          "id": "P16-Q7",
+          "tipo": "principio",
+          "enunciado": "Enquanto abre a guarda, ele tenta pegar o seu braço. Como ficam os cotovelos?",
+          "alternativas": [
+            "Fechados, colados ao corpo",
+            "Abertos, para empurrar com mais força",
+            "Esticados, com as mãos no peito dele",
+            "Um dentro da guarda, longe do corpo"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: cotovelos fechados não dão braço para ele atacar.",
+            "Cotovelos abertos dão espaço para ele pegar o braço.",
+            "Braço esticado no peito é alvo de armlock.",
+            "Um braço dentro da guarda abre o triângulo."
+          ]
+        },
+        {
+          "id": "P16-Q8",
+          "tipo": "comparacao",
+          "enunciado": "Comparada à passagem da guarda fechada em pé (P07), o que muda nesta abertura?",
+          "alternativas": [
+            "Você abre de joelhos, com o joelho no cóccix",
+            "Aqui a postura não importa para abrir",
+            "Aqui a abertura usa os dois braços sob as pernas",
+            "Aqui a chegada é o 100 kg direto"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: na P07 você abre em pé; aqui, de joelhos, o joelho é o apoio.",
+            "Nas duas, a postura vem antes de abrir.",
+            "Os braços sob as pernas vêm depois, na passagem (P06, P14).",
+            "Aqui a técnica termina na guarda aberta; a P07 vai até o 100 kg."
+          ],
+          "tecnica_relacionada": "P07"
+        }
+      ],
+      "ancora_memoria": "Postura primeiro, joelho no cóccix, cotovelos fechados: a coxa cede e a guarda abre.",
+      "dica_drill": "1 minuto em dupla: o parceiro fecha a guarda. Faça a postura, ponha o joelho no cóccix, abra a outra perna, empurre a coxa e abra. Ele fecha de novo e você repete."
+    }
   },
   {
     "id": "P17",
@@ -874,7 +3371,162 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs",
+    "quiz": {
+      "id_tecnica": "P17",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/P17.json",
+      "perguntas": [
+        {
+          "id": "P17-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Você acabou de passar a guarda e chegou ao 100 kg. Qual é a sua primeira meta?",
+          "alternativas": [
+            "Firmar o 100 kg por três segundos",
+            "Atacar o pescoço antes que ele reaja",
+            "Subir direto para a montada no embalo",
+            "Levantar o tronco para olhar a saída"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: primeiro firmar a posição, depois pensar no ataque.",
+            "Atacar antes de estabilizar é o erro comum desta técnica.",
+            "Subir no embalo, sem firmar, pula etapa e ele repõe a guarda.",
+            "Tronco alto dá espaço; é o erro do controle do 100 kg (L18)."
+          ]
+        },
+        {
+          "id": "P17-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Qual é a primeira coisa a acertar quando você chega ao lado dele?",
+          "alternativas": [
+            "Peso no peito dele, quadril baixo",
+            "Joelho na barriga, tronco alto",
+            "Pegada na gola para estrangular",
+            "Joelhos longe do corpo, base aberta"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o peso no peito é o pré-requisito da estabilização.",
+            "Joelho na barriga é a transição L19, que vem depois de firmar.",
+            "Pegar a gola agora é atacar antes de estabilizar (L14 vem depois).",
+            "Joelhos afastados deixam espaço para o joelho dele entrar."
+          ]
+        },
+        {
+          "id": "P17-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que contar três segundos antes de atacar, logo depois de passar?",
+          "alternativas": [
+            "A posição firme vem antes da finalização",
+            "Para ele cansar e parar de se mexer",
+            "Para soltar a pressão e ver a reação dele",
+            "Para trocar logo para o joelho na barriga"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: princípio da posição; sem controle, o ataque escapa.",
+            "Cansar não é o objetivo; o objetivo é tirar o espaço dele agora.",
+            "Soltar a pressão abre espaço para ele repor a guarda (P18).",
+            "O joelho na barriga (L19) é transição, não o motivo da contagem."
+          ]
+        },
+        {
+          "id": "P17-Q4",
+          "tipo": "erro",
+          "enunciado": "Você passou e foi direto no braço dele, sem firmar. O que costuma acontecer?",
+          "alternativas": [
+            "Ele recupera espaço e repõe a guarda",
+            "O braço sai fácil, pois ele foi surpreendido",
+            "Seu peso fica mais firme no peito dele",
+            "Os joelhos dele ficam presos embaixo de você"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: atacar antes de estabilizar devolve o espaço para ele.",
+            "Sem controle, ele defende o braço e ainda recompõe a guarda.",
+            "Atacar tira peso do peito; a pressão diminui, não aumenta.",
+            "Sem o quadril bloqueado, os joelhos dele entram entre vocês."
+          ]
+        },
+        {
+          "id": "P17-Q5",
+          "tipo": "situacao",
+          "enunciado": "Numa luta, o adversário repõe a guarda logo depois de cada passagem sua. O que falta?",
+          "alternativas": [
+            "Firmar peso, cabeça e quadril antes de atacar",
+            "Passar mais rápido para chegar antes dele",
+            "Trocar de passagem a cada nova tentativa",
+            "Puxar a gola dele assim que passar"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: a passagem só vale se você estabiliza do outro lado.",
+            "Velocidade sem controle no final é o que deixa ele repor.",
+            "Trocar a passagem não resolve: o problema está depois de passar.",
+            "Puxar a gola logo após passar é atacar antes de estabilizar."
+          ]
+        },
+        {
+          "id": "P17-Q6",
+          "tipo": "continuacao",
+          "enunciado": "Você firmou os três segundos e quer manter ele imobilizado no 100 kg. Qual técnica trabalha isso?",
+          "alternativas": [
+            "Controle do 100 kg",
+            "Passagem toreando",
+            "Domínio da meia guarda",
+            "Retenção de guarda com frames"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o controle do 100 kg (L18) continua a estabilização.",
+            "O toreando (P03) é uma passagem, que vem antes desta etapa.",
+            "O domínio da meia guarda (P08) é antes de passar, não depois.",
+            "Os frames (P19) são a defesa de quem está por baixo."
+          ],
+          "tecnica_relacionada": "L18"
+        },
+        {
+          "id": "P17-Q7",
+          "tipo": "comparacao",
+          "enunciado": "A estabilização e o controle do 100 kg (L18) usam peso no peito. O que é próprio da estabilização?",
+          "alternativas": [
+            "É logo após passar, antes de atacar",
+            "É feita por baixo, para sair do 100 kg",
+            "Usa o joelho na barriga em vez do peito",
+            "Serve para abrir a guarda fechada dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é o primeiro momento do outro lado; o L18 mantém depois.",
+            "Sair do 100 kg por baixo é a moldura (F12) com fuga de quadril.",
+            "Joelho na barriga é a transição L19, não a estabilização.",
+            "Abrir a guarda fechada é a P16, bem antes de passar."
+          ],
+          "tecnica_relacionada": "L18"
+        },
+        {
+          "id": "P17-Q8",
+          "tipo": "situacao",
+          "enunciado": "Você acabou de passar e ele tenta colocar o joelho entre vocês. O que você bloqueia?",
+          "alternativas": [
+            "O quadril dele, com o braço ou o joelho",
+            "Os punhos dele, segurando as mangas",
+            "A cabeça dele, só com o peso do ombro",
+            "As pernas dele, ficando em pé por cima"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: bloquear o quadril impede o joelho de entrar.",
+            "Segurar as mangas deixa o quadril livre para o joelho entrar.",
+            "Só a cabeça não basta: o joelho entra pelo quadril.",
+            "Ficar em pé alto dá espaço; é o erro do controle do 100 kg."
+          ]
+        }
+      ],
+      "ancora_memoria": "Passou? Pesa, trava e conta três.",
+      "dica_drill": "1 minuto em dupla: passe a guarda, chegue ao 100 kg e conte três segundos com peso no peito e quadril bloqueado. O parceiro tenta repor; troque o lado."
+    }
   },
   {
     "id": "P18",
@@ -928,7 +3580,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs",
+    "quiz": {
+      "id_tecnica": "P18",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/P18.json",
+      "perguntas": [
+        {
+          "id": "P18-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Por baixo, na guarda aberta, o passador começa a ganhar o seu lado. O que esta retenção busca?",
+          "alternativas": [
+            "Virar de quatro apoios para não ser passado",
+            "Fugir o quadril e repor a guarda",
+            "Fechar a guarda alta, no peito dele",
+            "Empurrar o rosto dele com os braços esticados"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Virar de quatro é outra saída e deixa as costas expostas.",
+            "Certo: o quadril sai, o joelho entra e a guarda volta.",
+            "Fechar alto no peito é o erro comum de repor a guarda fechada (P24).",
+            "Braços esticados cedem ao peso; é o erro da retenção com frames (P19)."
+          ]
+        },
+        {
+          "id": "P18-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Nesta retenção, qual é a primeira ação quando você percebe que ele está ganhando o lado?",
+          "alternativas": [
+            "Segurar as mangas e esperar ele parar",
+            "Puxar ele para perto do seu quadril",
+            "Fugir o quadril para longe dele",
+            "Girar sobre os ombros por baixo dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Segurar e esperar é ficar parado, o erro comum desta retenção.",
+            "Puxar para perto entrega o lado que ele já está ganhando.",
+            "Certo: a fuga de quadril cria o espaço para o joelho entrar.",
+            "Girar sobre os ombros é a inversão (P21), retenção mais avançada."
+          ]
+        },
+        {
+          "id": "P18-Q3",
+          "tipo": "principio",
+          "enunciado": "Depois da fuga de quadril, por que o joelho entra por dentro?",
+          "alternativas": [
+            "Para chutar ele para longe de você",
+            "Para ocupar o espaço criado entre vocês",
+            "Para prender a perna na meia guarda",
+            "Para apoiar o pé e levantar em pé"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Chutar gasta o espaço; o joelho precisa ficar ocupando ele.",
+            "Certo: espaço criado pelo quadril e ocupado pelo joelho.",
+            "Prender a perna é meia guarda, outra posição (P23).",
+            "Levantar é outra saída; aqui o objetivo é recompor a guarda."
+          ]
+        },
+        {
+          "id": "P18-Q4",
+          "tipo": "erro",
+          "enunciado": "Ele está ganhando o seu lado e você fica parado, só segurando. O que acontece?",
+          "alternativas": [
+            "Ele perde a base e você raspa",
+            "Ele chega ao 100 kg e estabiliza",
+            "Ele cansa e volta para a sua frente",
+            "Sua guarda se recompõe quando ele parar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Parado, você não tira a base dele; ele segue andando para o lado.",
+            "Certo: ficar parado é o erro comum e ele completa a passagem.",
+            "Ele não precisa voltar: o lado já está aberto para ele.",
+            "A guarda não volta sozinha; precisa da fuga de quadril."
+          ]
+        },
+        {
+          "id": "P18-Q5",
+          "tipo": "situacao",
+          "enunciado": "Você fugiu o quadril e abriu espaço, mas ele continua vindo para o lado. O que entra no espaço?",
+          "alternativas": [
+            "O braço esticado, empurrando o rosto",
+            "Os pés, cruzados atrás das costas dele",
+            "O ombro, virando de barriga para baixo",
+            "O joelho, por dentro, entre vocês"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Braço esticado cede ao peso; é o erro da retenção com frames (P19).",
+            "Cruzar os pés pede quadril perto e de frente, como na P24.",
+            "Virar de barriga para baixo expõe as costas para ele.",
+            "Certo: o joelho por dentro ocupa o espaço e prepara a guarda."
+          ]
+        },
+        {
+          "id": "P18-Q6",
+          "tipo": "continuacao",
+          "enunciado": "Você fugiu o quadril, mas ele encosta o peito e pressiona. Qual retenção vem em seguida?",
+          "alternativas": [
+            "Retenção contra o toreando",
+            "Retenção de guarda com frames",
+            "Repor a guarda fechada",
+            "Retenção com pés no quadril e bíceps"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "A retenção contra o toreando (P22) responde à volta pelas pernas.",
+            "Certo: contra o peito, as molduras (P19) seguram o peso.",
+            "Fechar a guarda (P24) pede ele de frente, não no seu lado.",
+            "Os pés no quadril e bíceps (P20) pedem distância, que já sumiu."
+          ],
+          "tecnica_relacionada": "P19"
+        },
+        {
+          "id": "P18-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Ficar parado é erro comum da P18 e da P22. Quando a resposta certa é a P22?",
+          "alternativas": [
+            "Quando ele corta o joelho na meia guarda",
+            "Quando ele encosta o peito e pressiona",
+            "Quando ele contorna as pernas no toreando",
+            "Quando ele fica longe e avança aos poucos"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O corte de joelho na meia guarda pede a retenção P23.",
+            "Peito encostado pede as molduras da retenção com frames (P19).",
+            "Certo: na volta do toreando, a perna entra por dentro (P22).",
+            "Com ele longe, os pés no quadril e no bíceps (P20) seguram."
+          ],
+          "tecnica_relacionada": "P22"
+        },
+        {
+          "id": "P18-Q8",
+          "tipo": "prerequisito",
+          "enunciado": "Qual movimento básico precisa estar bem treinado para esta retenção funcionar?",
+          "alternativas": [
+            "A inversão sobre os ombros",
+            "O escudo de joelho firme",
+            "A fuga de quadril",
+            "A quebra de postura"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "A inversão (P21) é outra retenção, de nível mais alto.",
+            "O escudo de joelho é base da retenção na meia guarda (P23).",
+            "Certo: a fuga de quadril (F03) é o pré-requisito.",
+            "A quebra de postura (G15) é da guarda fechada, não da retenção."
+          ],
+          "tecnica_relacionada": "F03"
+        }
+      ],
+      "ancora_memoria": "Ele ganha o lado, o quadril sai, o joelho entra.",
+      "dica_drill": "1 minuto em dupla: o parceiro anda devagar para o seu lado; a cada passo, fuja o quadril, entre com o joelho por dentro e recomponha a guarda. Troque o lado."
+    }
   },
   {
     "id": "P19",
@@ -978,7 +3786,162 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs",
+    "quiz": {
+      "id_tecnica": "P19",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/P19.json",
+      "perguntas": [
+        {
+          "id": "P19-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Na guarda aberta, ele encosta o peito para passar. O que a retenção com frames busca?",
+          "alternativas": [
+            "Sair do 100 kg depois que ele já firmou",
+            "Empurrar ele longe para ficar em pé",
+            "Travar pescoço e quadril e recompor",
+            "Abraçar o pescoço e fechar a guarda"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Sair do 100 kg já firmado é a moldura por baixo (F12).",
+            "Empurrar longe com força é o erro dos braços esticados.",
+            "Certo: as molduras seguram o peso e a guarda volta.",
+            "Fechar a guarda (P24) pede quadril perto e de frente, não peito no seu."
+          ]
+        },
+        {
+          "id": "P19-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Ele pressiona com o peito. Qual é a primeira coisa a pôr no lugar?",
+          "alternativas": [
+            "Antebraço no pescoço ou ombro dele",
+            "Pé no quadril e outro pé no bíceps",
+            "Underhook do lado da perna presa",
+            "Perna para dentro, contra a volta dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: a moldura no pescoço ou ombro vem primeiro.",
+            "Os pés (P20) pedem distância; com o peito encostado, não cabem.",
+            "Underhook com perna presa é da meia guarda (P23).",
+            "Perna para dentro responde à volta do toreando (P22)."
+          ]
+        },
+        {
+          "id": "P19-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que a moldura vem antes da fuga de quadril?",
+          "alternativas": [
+            "Ela empurra ele longe sem precisar fugir",
+            "Ela tira o equilíbrio dele para raspar",
+            "Ela prende a cabeça dele para finalizar",
+            "Ela segura o peso e cria espaço"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "A moldura não empurra; ela trava e a fuga faz o resto.",
+            "Moldura não tira a base; raspar é outro objetivo.",
+            "A moldura no pescoço não finaliza; só segura a distância.",
+            "Certo: estrutura de ossos segura o peso, e o quadril usa o espaço."
+          ]
+        },
+        {
+          "id": "P19-Q4",
+          "tipo": "erro",
+          "enunciado": "Você empurra o passador com os braços esticados. O que acontece?",
+          "alternativas": [
+            "Ele fica longe e desiste de passar",
+            "Seus braços cedem e ele passa",
+            "Você ganha espaço sem gastar força",
+            "Ele perde a base e cai para o lado"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Braço esticado não segura o peso; ele não desiste.",
+            "Certo: é o erro comum; o músculo cansa e o peso dele vence.",
+            "Esticar e empurrar é justamente o que gasta força.",
+            "Empurrar não tira a base de quem está pesando por cima."
+          ]
+        },
+        {
+          "id": "P19-Q5",
+          "tipo": "comparacao",
+          "enunciado": "A moldura por baixo (F12) tem o mesmo erro comum desta retenção. O que muda na P19?",
+          "alternativas": [
+            "Você já está no 100 kg e quer sair",
+            "Você ainda tem a guarda e quer mantê-la",
+            "Você está por cima e quer passar",
+            "Você está na meia guarda, com escudo"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Já estar no 100 kg por baixo é a situação da F12.",
+            "Certo: a P19 é antes da passagem, para não perder a guarda.",
+            "Quem está por cima passando usa as técnicas de passagem.",
+            "Meia guarda com escudo é a retenção contra o corte (P23)."
+          ],
+          "tecnica_relacionada": "F12"
+        },
+        {
+          "id": "P19-Q6",
+          "tipo": "continuacao",
+          "enunciado": "As molduras seguraram e você recriou distância. Para manter ele longe com os pés, qual técnica vem?",
+          "alternativas": [
+            "Retenção com inversão",
+            "Repor a guarda fechada",
+            "Retenção contra o corte de joelho",
+            "Retenção com pés no quadril e bíceps"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "A inversão (P21) gira sobre os ombros, sem usar os pés como trava.",
+            "A guarda fechada (P24) pede quadril perto, não distância.",
+            "O corte de joelho (P23) é defesa da meia guarda.",
+            "Certo: pés no quadril e no bíceps (P20) mantêm a distância."
+          ],
+          "tecnica_relacionada": "P20"
+        },
+        {
+          "id": "P19-Q7",
+          "tipo": "situacao",
+          "enunciado": "Ele está quase com o peito no seu e seus cotovelos estão esticados. O que ajustar?",
+          "alternativas": [
+            "Dobrar e travar os cotovelos na moldura",
+            "Esticar mais e empurrar com força",
+            "Soltar os braços e fugir só o quadril",
+            "Abraçar o pescoço e puxar ele para baixo"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: cotovelos dobrados formam estrutura que aguenta o peso.",
+            "Empurrar com força é o erro comum e cansa os braços.",
+            "Sem a moldura, a fuga não tem espaço para acontecer.",
+            "Puxar para baixo traz o peito dele de vez para cima de você."
+          ]
+        },
+        {
+          "id": "P19-Q8",
+          "tipo": "erro",
+          "enunciado": "Você fez a moldura e fugiu o quadril, mas demorou a recompor. O que acontece?",
+          "alternativas": [
+            "A moldura segura ele pelo tempo necessário",
+            "Ele cansa de empurrar e recua",
+            "Você sobe para o 100 kg por cima",
+            "Ele ajusta a pressão e volta a passar"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "A moldura segura por pouco tempo; o espaço precisa ser usado.",
+            "Ele não precisa recuar: o espaço vazio é dele de novo.",
+            "Recompor é voltar à guarda, não chegar por cima.",
+            "Certo: recompor rápido é ponto de atenção desta retenção."
+          ]
+        }
+      ],
+      "ancora_memoria": "Osso trava, quadril foge, guarda volta.",
+      "dica_drill": "1 minuto em dupla: o parceiro pressiona com o peito; monte a moldura com cotovelos dobrados, fuja o quadril e recomponha a guarda. Ele repete do outro lado."
+    }
   },
   {
     "id": "P20",
@@ -1028,7 +3991,162 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs",
+    "quiz": {
+      "id_tecnica": "P20",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/P20.json",
+      "perguntas": [
+        {
+          "id": "P20-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Na guarda aberta, você põe um pé no quadril e outro no bíceps dele. Para quê?",
+          "alternativas": [
+            "Puxar ele para fechar a guarda",
+            "Controlar a distância com os pés",
+            "Raspar ele para trás na mesma hora",
+            "Prender a perna dele na meia guarda"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Fechar a guarda (P24) pede ele perto, não afastado pelos pés.",
+            "Certo: os pés seguram a distância e freiam o avanço.",
+            "Raspar é a continuação (R18), depois de controlar as mangas.",
+            "Prender a perna é meia guarda, outra posição (P23)."
+          ]
+        },
+        {
+          "id": "P20-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "O que precisa estar ativo para esta retenção funcionar?",
+          "alternativas": [
+            "Antebraço no pescoço e mão no quadril",
+            "Quadril colado ao dele, pés cruzados",
+            "Pés no quadril e no bíceps, com pressão",
+            "Escudo de joelho e underhook firmes"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Antebraço e mão no quadril são a retenção com frames (P19).",
+            "Quadril colado e pés cruzados são a guarda fechada (P24).",
+            "Certo: pés ativos, com pressão, são o pré-requisito.",
+            "Escudo e underhook são da retenção na meia guarda (P23)."
+          ]
+        },
+        {
+          "id": "P20-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que os pés ficam o tempo todo em contato com ele?",
+          "alternativas": [
+            "Para sentir e frear cada avanço dele",
+            "Para empurrar e conseguir levantar em pé",
+            "Para tirar o peso dele de cima do chão",
+            "Para guardar força para a raspagem"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: princípio do espaço; o contato mede e controla a distância.",
+            "Levantar em pé é outra saída, não o objetivo dos pés aqui.",
+            "Tirar o peso dele do chão é parte de raspagem, não da retenção.",
+            "Pés parados para poupar força viram pés soltos: o erro comum."
+          ]
+        },
+        {
+          "id": "P20-Q4",
+          "tipo": "erro",
+          "enunciado": "Seus pés estão no quadril e no bíceps, mas soltos, sem pressão. O que acontece?",
+          "alternativas": [
+            "Ele fica preso na distância certa, sem avançar",
+            "Ele perde a base e cai de lado",
+            "Você recompõe a guarda mais rápido",
+            "Ele afasta os pés e avança para passar"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Sem pressão, nada prende ele na distância.",
+            "Pé solto não tira a base de ninguém.",
+            "Pé solto atrasa a reação; recompor fica mais difícil.",
+            "Certo: pés soltos são o erro comum e ele passa por eles."
+          ]
+        },
+        {
+          "id": "P20-Q5",
+          "tipo": "situacao",
+          "enunciado": "Ele avança para cima e dobra o joelho do seu pé no quadril. O que fazer?",
+          "alternativas": [
+            "Soltar os pés e segurar a gola com as mãos",
+            "Recompor a guarda antes que ele passe",
+            "Ficar parado esperando ele recuar",
+            "Virar de lado e mostrar as costas"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Soltar os pés tira toda a barreira entre vocês.",
+            "Certo: o último passo é recompor quando ele avançar.",
+            "Ficar parado deixa ele terminar a passagem.",
+            "Virar de lado entrega as costas para ele."
+          ]
+        },
+        {
+          "id": "P20-Q6",
+          "tipo": "continuacao",
+          "enunciado": "Os pés seguraram e você levou os dois pés aos bíceps, com as mangas presas. Que ataque vem?",
+          "alternativas": [
+            "Raspagem com escudo de joelho",
+            "Repor a guarda fechada",
+            "Raspagem da guarda aranha",
+            "Quebra de postura"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O escudo de joelho (R23) é ataque da meia guarda.",
+            "Fechar a guarda (P24) não é ataque e pede ele perto.",
+            "Certo: pés nos bíceps e mangas presas levam à raspagem da aranha (R18).",
+            "A quebra de postura (G15) é da guarda fechada."
+          ],
+          "tecnica_relacionada": "R18"
+        },
+        {
+          "id": "P20-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Na retenção com frames (P19), você usa os braços. Quando os pés desta retenção são a escolha?",
+          "alternativas": [
+            "Quando o peito dele já está no seu",
+            "Quando ele ainda está longe, avançando",
+            "Quando ele está na sua meia guarda",
+            "Quando ele já firmou o 100 kg"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Peito no seu já é distância curta: é hora das molduras (P19).",
+            "Certo: com distância, os pés controlam melhor que os braços.",
+            "Na meia guarda, a defesa é o escudo e o underhook (P23).",
+            "Com o 100 kg firmado, a saída é a moldura por baixo (F12)."
+          ],
+          "tecnica_relacionada": "P19"
+        },
+        {
+          "id": "P20-Q8",
+          "tipo": "situacao",
+          "enunciado": "Numa luta, um passador de pressão ignora seus pés e anda para cima de você. Quando reagir?",
+          "alternativas": [
+            "Depois que ele firmar o 100 kg",
+            "Só quando ele soltar as suas mangas",
+            "Quando ele ficar em pé de novo",
+            "Antes que ele chegue ao seu peito"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Com o 100 kg firmado, a guarda já foi; é bem mais difícil voltar.",
+            "Esperar ele soltar as mangas é ficar parado sob pressão.",
+            "O passador de pressão não precisa ficar em pé para passar.",
+            "Certo: a retenção tem de acontecer antes do peito chegar."
+          ]
+        }
+      ],
+      "ancora_memoria": "Pé no quadril, pé no braço, sempre empurrando.",
+      "dica_drill": "1 minuto em dupla: o parceiro anda para frente e para os lados; mantenha um pé no quadril e outro no bíceps, com pressão, ajustando a distância. Troque os pés."
+    }
   },
   {
     "id": "P21",
@@ -1078,7 +4196,164 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs",
+    "quiz": {
+      "id_tecnica": "P21",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/P21.json",
+      "perguntas": [
+        {
+          "id": "P21-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Ele ganhou o seu lado e a fuga de quadril não bastou. O que a inversão busca?",
+          "alternativas": [
+            "Rolar para trás e ficar de quatro apoios",
+            "Girar nos ombros e recompor a guarda",
+            "Girar sobre a cabeça e ficar em pé",
+            "Fugir o quadril de novo, para mais longe"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Ficar de quatro apoios expõe as costas; não recompõe a guarda.",
+            "Certo: o giro nos ombros traz as pernas de volta para a frente.",
+            "Girar sobre a cabeça põe peso no pescoço: o erro comum.",
+            "A fuga é a P18; aqui ela já não bastou e entra o giro."
+          ]
+        },
+        {
+          "id": "P21-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Antes de tentar inverter, o que você precisa ter?",
+          "alternativas": [
+            "Escudo de joelho e underhook firmes",
+            "Mobilidade e pescoço protegido",
+            "Pés nos bíceps, com pressão",
+            "Peso firme no peito dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Escudo e underhook são da retenção na meia guarda (P23).",
+            "Certo: sem mobilidade e pescoço protegido, a inversão é risco.",
+            "Pés nos bíceps são da retenção com pés (P20).",
+            "Peso no peito é de quem está por cima, como na P17."
+          ]
+        },
+        {
+          "id": "P21-Q3",
+          "tipo": "principio",
+          "enunciado": "Durante a inversão, onde fica o peso do seu corpo?",
+          "alternativas": [
+            "No pescoço, com o queixo para cima",
+            "Na cabeça, reta contra o tatame",
+            "Nos ombros, com a cabeça de lado",
+            "Nas mãos, empurrando o chão"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Peso no pescoço é o erro comum e pode lesionar.",
+            "Cabeça reta no tatame carrega a coluna do pescoço.",
+            "Certo: ombros apoiados e cabeça de lado protegem o pescoço.",
+            "As mãos ajudam, mas não sustentam o giro do corpo."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "P21-Q4",
+          "tipo": "erro",
+          "enunciado": "Você inverte girando sobre o pescoço, com a cabeça reta. O que acontece?",
+          "alternativas": [
+            "Você gira mais rápido e recompõe a guarda",
+            "Ele perde o controle e você raspa",
+            "O giro fica mais baixo e seguro",
+            "O pescoço carrega o peso e pode lesionar"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Girar no pescoço não acelera; só aumenta o risco.",
+            "O giro não tira a base dele; a inversão é retenção.",
+            "Peso no pescoço é o oposto de seguro.",
+            "Certo: é o erro comum; gire nos ombros, cabeça de lado."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "P21-Q5",
+          "tipo": "situacao",
+          "enunciado": "Você inverteu e trouxe as pernas de volta, mas ele ainda está perto do seu lado. O que fazer?",
+          "alternativas": [
+            "Recompor a guarda rápido, joelho por dentro",
+            "Ficar invertido, esperando ele se mexer primeiro",
+            "Rolar de novo para o outro lado",
+            "Soltar as pernas e sentar de frente"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: recompor rápido é ponto de atenção da inversão.",
+            "Parado invertido, ele empilha você e passa.",
+            "Rolar de novo sem recompor gasta o giro que deu certo.",
+            "Soltar as pernas tira a barreira que você acabou de trazer."
+          ]
+        },
+        {
+          "id": "P21-Q6",
+          "tipo": "continuacao",
+          "enunciado": "A inversão recompôs a guarda, mas ele volta a ganhar o lado. Qual retenção básica vem?",
+          "alternativas": [
+            "Retenção contra o corte de joelho",
+            "Repor a guarda fechada",
+            "Retenção de guarda com fuga de quadril",
+            "Estabilização após a passagem"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O corte de joelho (P23) é defesa da meia guarda.",
+            "Fechar a guarda (P24) pede ele de frente e perto do quadril.",
+            "Certo: a fuga de quadril (P18) é a resposta ao lado sendo ganho.",
+            "A estabilização (P17) é de quem passou, por cima."
+          ],
+          "tecnica_relacionada": "P18"
+        },
+        {
+          "id": "P21-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Na P22, a perna entra por dentro na volta do toreando. O que a inversão faz de diferente?",
+          "alternativas": [
+            "Usa os braços em moldura no pescoço",
+            "Gira o corpo nos ombros e traz as pernas",
+            "Fecha a guarda em volta da cintura",
+            "Põe os pés no quadril e no bíceps"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Moldura no pescoço é a retenção com frames (P19).",
+            "Certo: o corpo todo gira sobre os ombros para recompor.",
+            "Fechar na cintura é repor a guarda fechada (P24).",
+            "Pés no quadril e bíceps são a retenção com pés (P20)."
+          ],
+          "tecnica_relacionada": "P22"
+        },
+        {
+          "id": "P21-Q8",
+          "tipo": "principio",
+          "enunciado": "Na inversão, o que de fato recoloca a guarda na frente dele?",
+          "alternativas": [
+            "A força dos braços empurrando ele",
+            "A cabeça apoiada servindo de eixo",
+            "As mãos segurando a calça dele",
+            "O giro do quadril sobre os ombros"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Empurrar com os braços não leva as pernas para a frente.",
+            "Cabeça como eixo é o erro de girar sobre o pescoço.",
+            "Segurar a calça ajuda, mas não traz suas pernas de volta.",
+            "Certo: princípio do quadril; ele gira e as pernas voltam."
+          ]
+        }
+      ],
+      "ancora_memoria": "Gira no ombro, nunca no pescoço.",
+      "dica_drill": "1 minuto sozinho: deitado, gire sobre um ombro com a cabeça de lado, traga as pernas e volte de frente. Devagar, alternando os lados."
+    }
   },
   {
     "id": "P22",
@@ -1128,7 +4403,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs",
+    "quiz": {
+      "id_tecnica": "P22",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/P22.json",
+      "perguntas": [
+        {
+          "id": "P22-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Ele controla seus joelhos e dá a volta nas suas pernas. O que esta retenção busca?",
+          "alternativas": [
+            "Montar o escudo e segurar o corte",
+            "Virar de quatro apoios, para longe dele",
+            "Trazer a perna para dentro e recompor",
+            "Puxar ele para a guarda fechada"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Escudo contra o corte é a retenção da meia guarda (P23).",
+            "Virar de quatro expõe as costas e não recompõe a guarda.",
+            "Certo: a perna entra entre vocês e a guarda volta.",
+            "Na volta do toreando ele está longe; fechar a guarda (P24) pede perto."
+          ]
+        },
+        {
+          "id": "P22-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Nesta retenção, qual é a primeira ação quando ele começa a volta do toreando?",
+          "alternativas": [
+            "Trazer a perna para dentro, entre vocês",
+            "Segurar as mangas e esperar ele parar de vir",
+            "Esticar as pernas e empurrar ele",
+            "Cruzar os pés atrás das costas dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: a perna por dentro corta o caminho da volta.",
+            "Segurar e esperar é ficar parado, o erro comum.",
+            "Pernas esticadas são fáceis de afastar para o lado.",
+            "Cruzar os pés é a guarda fechada (P24), sem alcance aqui."
+          ]
+        },
+        {
+          "id": "P22-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que fugir o quadril junto com a perna que entra?",
+          "alternativas": [
+            "Para levantar e sair em pé",
+            "Para encostar as costas no chão",
+            "Para ficar de frente e esperar ele vir",
+            "Para o quadril acompanhar a perna"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Levantar é outra saída; aqui o objetivo é recompor a guarda.",
+            "Costas chapadas no chão deixam ele chegar ao 100 kg.",
+            "Esperar parado é o erro comum desta retenção.",
+            "Certo: princípio do quadril; sem ele, a perna fica sozinha e cede."
+          ]
+        },
+        {
+          "id": "P22-Q4",
+          "tipo": "erro",
+          "enunciado": "Ele dá a volta nas suas pernas e você fica parado. O que acontece?",
+          "alternativas": [
+            "Ele se embola nas pernas e cai",
+            "Ele desiste da volta e retorna para a frente",
+            "Ele contorna as pernas e chega ao lado",
+            "Ele fica preso na sua meia guarda"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Parado, você não oferece nada para ele se embolar.",
+            "Com o caminho livre, ele não tem por que voltar.",
+            "Certo: ficar parado é o erro comum e o toreando passa.",
+            "Sem perna por dentro, não há meia guarda para prender."
+          ]
+        },
+        {
+          "id": "P22-Q5",
+          "tipo": "comparacao",
+          "enunciado": "A P18 também tem o erro de ficar parado. O que é próprio desta retenção?",
+          "alternativas": [
+            "A moldura segura o peito que pressiona",
+            "A perna entra contra a volta do toreando",
+            "O escudo protege a meia guarda",
+            "O giro sobre os ombros traz a guarda"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Moldura contra o peito é a retenção com frames (P19).",
+            "Certo: a P22 responde à volta pelas pernas; a P18, ao lado ganho.",
+            "Escudo na meia guarda é a retenção contra o corte (P23).",
+            "Giro sobre os ombros é a inversão (P21)."
+          ],
+          "tecnica_relacionada": "P18"
+        },
+        {
+          "id": "P22-Q6",
+          "tipo": "continuacao",
+          "enunciado": "Você trouxe a perna para dentro, mas ele segue pressionando para ganhar o lado. Qual retenção vem?",
+          "alternativas": [
+            "Retenção contra o corte de joelho",
+            "Retenção de guarda com fuga de quadril",
+            "Repor a guarda fechada",
+            "Retenção com pés no quadril e bíceps"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O corte de joelho (P23) é defesa da meia guarda.",
+            "Certo: com ele ganhando o lado, entra a fuga de quadril (P18).",
+            "Fechar a guarda (P24) pede ele de frente e perto.",
+            "Os pés (P20) pedem distância, que ele já está fechando."
+          ],
+          "tecnica_relacionada": "P18"
+        },
+        {
+          "id": "P22-Q7",
+          "tipo": "situacao",
+          "enunciado": "Você bloqueou a volta, mas ele troca e contorna pelo outro lado. O que fazer?",
+          "alternativas": [
+            "Manter a mesma perna e esperar",
+            "Soltar as pernas e virar de costas",
+            "Trazer a outra perna para dentro",
+            "Fechar a guarda alta, no peito dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "A perna antiga ficou do lado errado; esperar é ficar parado.",
+            "Virar de costas entrega a posição para ele.",
+            "Certo: do novo lado, a outra perna entra entre vocês.",
+            "Fechar alto no peito é o erro de repor a guarda fechada (P24)."
+          ]
+        },
+        {
+          "id": "P22-Q8",
+          "tipo": "prerequisito",
+          "enunciado": "Contra a passagem toreando (P03), o que esta retenção pede antes de tudo?",
+          "alternativas": [
+            "Pés cruzados nas costas dele",
+            "Uma perna pronta para entrar",
+            "Peso firme no peito dele",
+            "Pescoço protegido para girar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Pés cruzados são a guarda fechada (P24), não esta retenção.",
+            "Certo: perna por dentro é o pré-requisito contra o toreando.",
+            "Peso no peito é de quem está por cima (P17).",
+            "Pescoço protegido é pré-requisito da inversão (P21)."
+          ],
+          "tecnica_relacionada": "P03"
+        }
+      ],
+      "ancora_memoria": "Ele dá a volta, a perna entra.",
+      "dica_drill": "1 minuto em dupla: o parceiro faz o toreando devagar, alternando os lados; a cada volta, traga a perna daquele lado para dentro e fuja o quadril junto."
+    }
   },
   {
     "id": "P23",
@@ -1178,7 +4609,162 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs",
+    "quiz": {
+      "id_tecnica": "P23",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/P23.json",
+      "perguntas": [
+        {
+          "id": "P23-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Na meia guarda por baixo, ele tenta cortar o joelho sobre a sua coxa. O que esta retenção busca?",
+          "alternativas": [
+            "Segurar o corte com escudo e underhook",
+            "Puxar ele para dentro da guarda fechada",
+            "Fazer moldura no 100 kg e sair dali",
+            "Virar de quatro apoios e sair por baixo"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o escudo segura a distância e o underhook controla o tronco.",
+            "Fechar a guarda (P24) parte da guarda aberta, não da meia guarda.",
+            "A moldura no 100 kg é a F12, depois que a guarda já foi passada.",
+            "Virar de quatro expõe as costas e não segura o corte."
+          ]
+        },
+        {
+          "id": "P23-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "O que precisa estar montado antes de o corte chegar?",
+          "alternativas": [
+            "Pés no quadril e no bíceps dele",
+            "O escudo de joelho, firme",
+            "A perna por dentro, contra a volta",
+            "Quadril perto e pés cruzados"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Pés no quadril e bíceps são da guarda aberta (P20).",
+            "Certo: o escudo de joelho é o pré-requisito.",
+            "Perna por dentro contra a volta é a retenção do toreando (P22).",
+            "Quadril perto e pés cruzados são a guarda fechada (P24)."
+          ]
+        },
+        {
+          "id": "P23-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que o escudo de joelho precisa estar firme?",
+          "alternativas": [
+            "Para prender a perna dele entre as suas",
+            "Para segurar a distância e o peso dele",
+            "Para apoiar o pé no chão e levantar",
+            "Para empurrar ele com a perna esticada"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Prender a perna é o trabalho da meia guarda, não do escudo.",
+            "Certo: princípio do espaço; o escudo mantém ele longe do peito.",
+            "Levantar é outra saída, que não segura o corte.",
+            "Perna esticada empurra e cede; o escudo é joelho dobrado."
+          ]
+        },
+        {
+          "id": "P23-Q4",
+          "tipo": "erro",
+          "enunciado": "Seu escudo de joelho está frouxo e ele pesa em cima. O que acontece?",
+          "alternativas": [
+            "Ele perde a base e cai para trás",
+            "Ele desiste do corte e levanta",
+            "Ele amassa o escudo e corta o joelho",
+            "Você ganha espaço para o underhook"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Escudo frouxo não tira a base de quem está pesando.",
+            "Com o caminho livre, ele não tem motivo para levantar.",
+            "Certo: escudo frouxo é o erro comum e o corte passa.",
+            "Sem escudo, o peso dele fecha o espaço do underhook."
+          ]
+        },
+        {
+          "id": "P23-Q5",
+          "tipo": "situacao",
+          "enunciado": "Ele vai cortar o joelho e vocês brigam pelo underhook do mesmo lado. Por que ganhar essa pegada?",
+          "alternativas": [
+            "Para finalizar o braço dele por baixo",
+            "Para controlar o tronco dele e recompor",
+            "Para travar a cabeça dele no seu peito",
+            "Para soltar o escudo e usar só os braços"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O underhook aqui é controle, não ataque ao braço.",
+            "Certo: com o underhook, ele não fica de frente para cortar.",
+            "Puxar a cabeça para o peito ajuda ele a pesar em você.",
+            "Soltar o escudo tira a distância; os dois trabalham juntos."
+          ]
+        },
+        {
+          "id": "P23-Q6",
+          "tipo": "continuacao",
+          "enunciado": "O escudo segurou e você tem o underhook. Ele tenta firmar a base. Que ataque vem?",
+          "alternativas": [
+            "Raspagem da guarda aranha",
+            "Raspagem com escudo de joelho",
+            "Repor a guarda fechada",
+            "Retenção com inversão"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "A raspagem da aranha (R18) pede pés nos bíceps, na guarda aberta.",
+            "Certo: do escudo com underhook vem a raspagem com escudo (R23).",
+            "Fechar a guarda (P24) não é ataque e parte da guarda aberta.",
+            "A inversão (P21) é retenção, não ataque."
+          ],
+          "tecnica_relacionada": "R23"
+        },
+        {
+          "id": "P23-Q7",
+          "tipo": "comparacao",
+          "enunciado": "A P22 defende a volta do toreando na guarda aberta. O que muda contra o corte de joelho?",
+          "alternativas": [
+            "A defesa usa os pés no quadril e bíceps",
+            "A defesa é na meia guarda, com o escudo",
+            "A defesa é girar sobre os dois ombros",
+            "A defesa fecha a guarda na cintura dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Pés no quadril e no bíceps são a retenção P20.",
+            "Certo: o corte vem na meia guarda; escudo e underhook seguram.",
+            "Girar sobre os ombros é a inversão (P21).",
+            "Fechar na cintura é repor a guarda fechada (P24)."
+          ],
+          "tecnica_relacionada": "P22"
+        },
+        {
+          "id": "P23-Q8",
+          "tipo": "principio",
+          "enunciado": "Escudo montado e underhook ganho. Qual é o passo seguinte da retenção?",
+          "alternativas": [
+            "Soltar o escudo e puxar a cabeça dele",
+            "Cruzar os pés atrás das costas dele",
+            "Esticar a perna de baixo e empurrar",
+            "Fugir o quadril e recompor a guarda"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Soltar o escudo devolve a distância que ele queria.",
+            "Cruzar os pés é a guarda fechada (P24), sem alcance na meia guarda.",
+            "Esticar a perna solta a meia guarda e abre o corte.",
+            "Certo: com escudo e underhook, o quadril sai e a guarda volta."
+          ]
+        }
+      ],
+      "ancora_memoria": "Escudo firme, braço por baixo, quadril sai.",
+      "dica_drill": "1 minuto em dupla: na meia guarda por baixo, o parceiro tenta cortar o joelho devagar; segure com escudo firme, brigue pelo underhook e fuja o quadril. Troque o lado."
+    }
   },
   {
     "id": "P24",
@@ -1228,7 +4814,162 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs",
+    "quiz": {
+      "id_tecnica": "P24",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/P24.json",
+      "perguntas": [
+        {
+          "id": "P24-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Você está na guarda aberta e ele chega perto, de frente para o seu quadril. O que esta técnica busca?",
+          "alternativas": [
+            "Pôr os pés no quadril e no bíceps",
+            "Girar sobre os ombros para longe",
+            "Montar o escudo de joelho",
+            "Voltar à guarda fechada"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Pés no quadril e bíceps (P20) servem para ele longe, não perto.",
+            "Girar sobre os ombros é a inversão (P21), para quando ele ganha o lado.",
+            "O escudo de joelho é da meia guarda (P23).",
+            "Certo: com ele perto, as pernas fecham na cintura."
+          ]
+        },
+        {
+          "id": "P24-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Qual condição precisa existir para conseguir fechar a guarda?",
+          "alternativas": [
+            "Ele de lado, quase no 100 kg",
+            "Quadril perto do adversário",
+            "Distância longa entre vocês",
+            "Seus pés presos nos bíceps dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "De lado, a resposta é a fuga de quadril (P18), não fechar.",
+            "Certo: sem quadril perto, as pernas não alcançam a cintura.",
+            "Com distância longa, os pés não se cruzam atrás dele.",
+            "Pés nos bíceps são a guarda aranha, que trabalha longe (R18)."
+          ]
+        },
+        {
+          "id": "P24-Q3",
+          "tipo": "principio",
+          "enunciado": "Ao fechar a guarda, onde cruzar os pés?",
+          "alternativas": [
+            "Alto, nas costas, na altura do peito",
+            "Baixo, nas costas, na altura da cintura",
+            "Por cima de um dos ombros dele",
+            "Em volta de uma perna só dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Fechar alto no peito é o erro comum desta técnica.",
+            "Certo: na cintura, as pernas controlam o quadril dele.",
+            "Perna por cima do ombro é montagem de triângulo, outro ataque.",
+            "Uma perna só presa é meia guarda, não guarda fechada."
+          ]
+        },
+        {
+          "id": "P24-Q4",
+          "tipo": "erro",
+          "enunciado": "Você fechou a guarda alta, no peito dele. O que acontece?",
+          "alternativas": [
+            "Ele perde a postura e cai em você",
+            "O quadril dele fica livre para abrir",
+            "Ele fica sem ar e bate rápido",
+            "Você prende os dois braços dele juntos"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Fechado alto, ele mantém a postura com facilidade.",
+            "Certo: é o erro comum; o quadril solto abre a guarda.",
+            "Guarda fechada no peito não é finalização.",
+            "Fechar no peito não prende os braços; eles ficam livres."
+          ]
+        },
+        {
+          "id": "P24-Q5",
+          "tipo": "principio",
+          "enunciado": "Depois de cruzar os pés, por que puxar com as pernas?",
+          "alternativas": [
+            "Para empurrar ele e criar espaço",
+            "Para levantar o quadril e raspar",
+            "Para soltar os pés e abrir de novo",
+            "Para trazer ele e tirar a postura dele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Na guarda fechada, empurrar dá postura a ele.",
+            "Raspar é outro objetivo; aqui você firma a guarda primeiro.",
+            "Abrir de novo desfaz o que você acabou de conseguir.",
+            "Certo: puxar com as pernas prepara a quebra de postura (G15)."
+          ]
+        },
+        {
+          "id": "P24-Q6",
+          "tipo": "continuacao",
+          "enunciado": "Você fechou a guarda baixo e puxou com as pernas. Qual técnica vem em seguida?",
+          "alternativas": [
+            "Raspagem com escudo de joelho",
+            "Quebra de postura",
+            "Retenção com inversão",
+            "Retenção de guarda com frames"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O escudo de joelho (R23) é ataque da meia guarda.",
+            "Certo: guarda fechada e pernas puxando levam à quebra de postura (G15).",
+            "A inversão (P21) é retenção da guarda aberta.",
+            "Os frames (P19) seguram um passador; aqui a guarda já fechou."
+          ],
+          "tecnica_relacionada": "G15"
+        },
+        {
+          "id": "P24-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Na P20 você mantém ele longe com os pés. Quando a escolha é repor a guarda fechada?",
+          "alternativas": [
+            "Quando ele está longe, em pé",
+            "Quando ele já firmou o 100 kg",
+            "Quando o quadril dele está perto do seu",
+            "Quando ele corta o joelho na meia guarda"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Com ele longe, os pés da P20 seguram melhor.",
+            "Com o 100 kg firmado, a saída é a moldura (F12).",
+            "Certo: quadril perto é o pré-requisito para fechar.",
+            "Contra o corte de joelho, a resposta é a retenção P23."
+          ],
+          "tecnica_relacionada": "P20"
+        },
+        {
+          "id": "P24-Q8",
+          "tipo": "situacao",
+          "enunciado": "Ele abriu sua guarda fechada. Você fugiu o quadril e ele chega de frente, perto de novo. O que fazer?",
+          "alternativas": [
+            "Esticar as pernas e afastar ele",
+            "Virar de lado e mostrar as costas",
+            "Ficar parado esperando o passo dele",
+            "Pernas na cintura dele e fechar de novo"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Esticar as pernas joga fora a chance de fechar com ele perto.",
+            "Virar de lado entrega as costas para ele.",
+            "Parado, ele escolhe por onde passar.",
+            "Certo: quadril perto, pernas na cintura e pés fechados."
+          ]
+        }
+      ],
+      "ancora_memoria": "Quadril perto, pés na cintura, puxa.",
+      "dica_drill": "1 minuto em dupla: o parceiro abre sua guarda e recua um pouco; fuja o quadril para perto, feche os pés baixo na cintura e puxe. Ele abre de novo e repete."
+    }
   },
   {
     "id": "P25",
@@ -1278,6 +5019,162 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/revisoes-04-06.mjs"
+    "origem": "tools/fonte-congelada/revisoes-04-06.mjs",
+    "quiz": {
+      "id_tecnica": "P25",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/P25.json",
+      "perguntas": [
+        {
+          "id": "P25-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Na meia guarda por cima, você vira o quadril e troca a base. Para quê?",
+          "alternativas": [
+            "Firmar o underhook antes de passar",
+            "Soltar a perna presa e passar",
+            "Cortar o joelho sobre a coxa dele",
+            "Fugir o quadril e repor a guarda"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Firmar o underhook é o domínio (P08), que vem antes da troca.",
+            "Certo: a troca de base solta a perna pelo lado oposto.",
+            "Cortar sobre a coxa é a passagem cortando o joelho (P10).",
+            "Fugir e repor é a resposta de quem está por baixo (P23)."
+          ]
+        },
+        {
+          "id": "P25-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "O que precisa estar firme antes de trocar a base?",
+          "alternativas": [
+            "O domínio da meia guarda",
+            "A pegada nas calças, em pé",
+            "O joelho no cóccix dele",
+            "O pé apoiado no quadril dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: underhook e peso no peito (P08) vêm antes da troca.",
+            "Pegada nas calças em pé é da passagem toreando (P03).",
+            "Joelho no cóccix abre a guarda fechada (P16).",
+            "Pé no quadril é ferramenta de quem está por baixo (P20)."
+          ],
+          "tecnica_relacionada": "P08"
+        },
+        {
+          "id": "P25-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que a base precisa ficar ampla durante a troca?",
+          "alternativas": [
+            "Para cortar o joelho mais rápido",
+            "Para ele soltar a perna sozinho",
+            "Para levantar e passar em pé",
+            "Para não ser raspado enquanto vira"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Cortar o joelho é a P10; aqui a troca é pelo lado oposto.",
+            "Base não faz ele soltar; quem solta a perna é você.",
+            "Ficar em pé muda a passagem e tira o peso do peito.",
+            "Certo: princípio da base; no meio do giro você é mais raspável."
+          ]
+        },
+        {
+          "id": "P25-Q4",
+          "tipo": "erro",
+          "enunciado": "Você troca a base sem dominar a meia guarda. O que acontece?",
+          "alternativas": [
+            "Ele solta a perna com mais facilidade",
+            "Você chega direto ao 100 kg do outro lado",
+            "Ele pega o underhook ou prende de novo",
+            "Ele fica sem reação no chão"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Sem domínio, ele tem espaço para apertar a perna, não soltar.",
+            "Sem domínio, o 100 kg fica mais longe, não mais perto.",
+            "Certo: é o erro comum; ele aproveita a troca para reagir.",
+            "Sem peso no peito, ele reage com quadril e braços."
+          ]
+        },
+        {
+          "id": "P25-Q5",
+          "tipo": "situacao",
+          "enunciado": "Você trocou a base, mas ele prendeu a perna de novo. O que fazer?",
+          "alternativas": [
+            "Puxar a perna com força para sair dali",
+            "Voltar ao domínio e tentar de novo",
+            "Cortar o joelho com a cabeça alta",
+            "Levantar e ficar em pé na guarda"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Puxar sem domínio é o erro da passagem tirando a perna (P09).",
+            "Certo: domínio antes da troca; recomece pela base.",
+            "Cabeça alta no corte é o erro da P10 e ele pega as costas.",
+            "Ficar em pé abandona o domínio e dá espaço a ele."
+          ]
+        },
+        {
+          "id": "P25-Q6",
+          "tipo": "continuacao",
+          "enunciado": "Você soltou a perna e chegou ao 100 kg. Qual técnica vem em seguida?",
+          "alternativas": [
+            "Domínio da meia guarda",
+            "Estabilização após a passagem",
+            "Retenção de guarda com frames",
+            "Passagem toreando"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O domínio (P08) vem antes da troca, não depois de passar.",
+            "Certo: passou, estabiliza três segundos (P17).",
+            "Os frames (P19) são a defesa de quem está por baixo.",
+            "O toreando (P03) é passagem da guarda aberta, não do 100 kg."
+          ],
+          "tecnica_relacionada": "P17"
+        },
+        {
+          "id": "P25-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Na passagem tirando a perna (P09), você puxa a perna presa. O que esta passagem faz de diferente?",
+          "alternativas": [
+            "Corta o joelho sobre a coxa dele",
+            "Amassa as duas pernas juntas",
+            "Vira o quadril e troca a base de lado",
+            "Dá um passo ao lado da guarda aberta"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Cortar sobre a coxa é a passagem cortando o joelho (P10).",
+            "Amassar as pernas é a passagem por cima das pernas (P11).",
+            "Certo: a troca de base solta a perna pelo lado oposto.",
+            "O passo ao lado é a passagem X (P15), da guarda aberta."
+          ],
+          "tecnica_relacionada": "P09"
+        },
+        {
+          "id": "P25-Q8",
+          "tipo": "erro",
+          "enunciado": "No meio da troca de base, seu peso sai do peito dele. Qual é o risco?",
+          "alternativas": [
+            "Ele perde a meia guarda sozinho",
+            "Ele ganha espaço para repor a guarda",
+            "Você estabiliza mais rápido do outro lado",
+            "Ele fica preso pelo seu quadril"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Sem peso, ele ganha liberdade para apertar a meia guarda.",
+            "Certo: sem peso no peito, ele recompõe a guarda.",
+            "Sem peso no peito, estabilizar fica mais difícil, não mais fácil.",
+            "Seu quadril virando não prende ele sem o peso no peito."
+          ]
+        }
+      ],
+      "ancora_memoria": "Domina, vira a base, solta a perna, estabiliza.",
+      "dica_drill": "1 minuto em dupla: na meia guarda por cima, domine com underhook e peso no peito, troque a base virando o quadril e volte. O parceiro só reage se a base ficar estreita."
+    }
   }
 ]

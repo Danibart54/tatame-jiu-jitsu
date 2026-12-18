@@ -1,0 +1,178 @@
+{
+  "id_tecnica": "P19",
+  "nome": "Retenção de guarda com frames",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Enquadrar o pescoço e o quadril dele para não ser passado.",
+    "prerequisito": "Antebraços prontos para a moldura.",
+    "passos": [
+      "Moldura no pescoço ou ombro",
+      "Outra mão no quadril",
+      "Fugir o quadril",
+      "Recompor a guarda"
+    ],
+    "pontos_atencao": [
+      "Moldura antes da fuga",
+      "Cotovelos dobrados",
+      "Recompor rápido"
+    ],
+    "erro_comum": "Empurrar com os braços esticados.",
+    "principio_principal": "espaco",
+    "principios_secundarios": ["quadril"],
+    "continuacao": { "id": "P20", "nome": "Retenção com pés no quadril e bíceps", "quando": "Você recriou distância e quer manter ele longe com os pés" }
+  },
+  "perguntas": [
+    {
+      "id": "P19-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Na guarda aberta, ele encosta o peito para passar. O que a retenção com frames busca?",
+      "alternativas": [
+        "Sair do 100 kg depois que ele já firmou",
+        "Empurrar ele longe para ficar em pé",
+        "Travar pescoço e quadril e recompor",
+        "Abraçar o pescoço e fechar a guarda"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Sair do 100 kg já firmado é a moldura por baixo (F12).",
+        "Empurrar longe com força é o erro dos braços esticados.",
+        "Certo: as molduras seguram o peso e a guarda volta.",
+        "Fechar a guarda (P24) pede quadril perto e de frente, não peito no seu."
+      ]
+    },
+    {
+      "id": "P19-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Ele pressiona com o peito. Qual é a primeira coisa a pôr no lugar?",
+      "alternativas": [
+        "Antebraço no pescoço ou ombro dele",
+        "Pé no quadril e outro pé no bíceps",
+        "Underhook do lado da perna presa",
+        "Perna para dentro, contra a volta dele"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: a moldura no pescoço ou ombro vem primeiro.",
+        "Os pés (P20) pedem distância; com o peito encostado, não cabem.",
+        "Underhook com perna presa é da meia guarda (P23).",
+        "Perna para dentro responde à volta do toreando (P22)."
+      ]
+    },
+    {
+      "id": "P19-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que a moldura vem antes da fuga de quadril?",
+      "alternativas": [
+        "Ela empurra ele longe sem precisar fugir",
+        "Ela tira o equilíbrio dele para raspar",
+        "Ela prende a cabeça dele para finalizar",
+        "Ela segura o peso e cria espaço"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "A moldura não empurra; ela trava e a fuga faz o resto.",
+        "Moldura não tira a base; raspar é outro objetivo.",
+        "A moldura no pescoço não finaliza; só segura a distância.",
+        "Certo: estrutura de ossos segura o peso, e o quadril usa o espaço."
+      ]
+    },
+    {
+      "id": "P19-Q4",
+      "tipo": "erro",
+      "enunciado": "Você empurra o passador com os braços esticados. O que acontece?",
+      "alternativas": [
+        "Ele fica longe e desiste de passar",
+        "Seus braços cedem e ele passa",
+        "Você ganha espaço sem gastar força",
+        "Ele perde a base e cai para o lado"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Braço esticado não segura o peso; ele não desiste.",
+        "Certo: é o erro comum; o músculo cansa e o peso dele vence.",
+        "Esticar e empurrar é justamente o que gasta força.",
+        "Empurrar não tira a base de quem está pesando por cima."
+      ]
+    },
+    {
+      "id": "P19-Q5",
+      "tipo": "comparacao",
+      "enunciado": "A moldura por baixo (F12) tem o mesmo erro comum desta retenção. O que muda na P19?",
+      "alternativas": [
+        "Você já está no 100 kg e quer sair",
+        "Você ainda tem a guarda e quer mantê-la",
+        "Você está por cima e quer passar",
+        "Você está na meia guarda, com escudo"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Já estar no 100 kg por baixo é a situação da F12.",
+        "Certo: a P19 é antes da passagem, para não perder a guarda.",
+        "Quem está por cima passando usa as técnicas de passagem.",
+        "Meia guarda com escudo é a retenção contra o corte (P23)."
+      ],
+      "tecnica_relacionada": "F12"
+    },
+    {
+      "id": "P19-Q6",
+      "tipo": "continuacao",
+      "enunciado": "As molduras seguraram e você recriou distância. Para manter ele longe com os pés, qual técnica vem?",
+      "alternativas": [
+        "Retenção com inversão",
+        "Repor a guarda fechada",
+        "Retenção contra o corte de joelho",
+        "Retenção com pés no quadril e bíceps"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "A inversão (P21) gira sobre os ombros, sem usar os pés como trava.",
+        "A guarda fechada (P24) pede quadril perto, não distância.",
+        "O corte de joelho (P23) é defesa da meia guarda.",
+        "Certo: pés no quadril e no bíceps (P20) mantêm a distância."
+      ],
+      "tecnica_relacionada": "P20"
+    },
+    {
+      "id": "P19-Q7",
+      "tipo": "situacao",
+      "enunciado": "Ele está quase com o peito no seu e seus cotovelos estão esticados. O que ajustar?",
+      "alternativas": [
+        "Dobrar e travar os cotovelos na moldura",
+        "Esticar mais e empurrar com força",
+        "Soltar os braços e fugir só o quadril",
+        "Abraçar o pescoço e puxar ele para baixo"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: cotovelos dobrados formam estrutura que aguenta o peso.",
+        "Empurrar com força é o erro comum e cansa os braços.",
+        "Sem a moldura, a fuga não tem espaço para acontecer.",
+        "Puxar para baixo traz o peito dele de vez para cima de você."
+      ]
+    },
+    {
+      "id": "P19-Q8",
+      "tipo": "erro",
+      "enunciado": "Você fez a moldura e fugiu o quadril, mas demorou a recompor. O que acontece?",
+      "alternativas": [
+        "A moldura segura ele pelo tempo necessário",
+        "Ele cansa de empurrar e recua",
+        "Você sobe para o 100 kg por cima",
+        "Ele ajusta a pressão e volta a passar"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "A moldura segura por pouco tempo; o espaço precisa ser usado.",
+        "Ele não precisa recuar: o espaço vazio é dele de novo.",
+        "Recompor é voltar à guarda, não chegar por cima.",
+        "Certo: recompor rápido é ponto de atenção desta retenção."
+      ]
+    }
+  ],
+  "ancora_memoria": "Osso trava, quadril foge, guarda volta.",
+  "dica_drill": "1 minuto em dupla: o parceiro pressiona com o peito; monte a moldura com cotovelos dobrados, fuja o quadril e recomponha a guarda. Ele repete do outro lado.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: o vídeo está marcado para revisão e nenhum timestamp foi conferido. Q5 separa a P19 da F12 (mesmo erro comum) pela posição: guarda ainda presente x 100 kg já firmado."
+}

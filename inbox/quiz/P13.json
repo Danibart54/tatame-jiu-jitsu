@@ -1,0 +1,179 @@
+{
+  "id_tecnica": "P13",
+  "nome": "Passagem leg drag",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Arrastar a perna do adversário para o lado e passar a guarda aberta.",
+    "prerequisito": "Controle de uma perna na altura do joelho.",
+    "passos": [
+      "Pegar a perna dele",
+      "Arrastar para o outro lado do corpo",
+      "Colar o quadril no quadril dele",
+      "Estabilizar"
+    ],
+    "pontos_atencao": [
+      "Perna arrastada para fora da linha",
+      "Quadril colado",
+      "Peso no peito"
+    ],
+    "erro_comum": "Soltar a perna e ele recompõe.",
+    "principio_principal": "angulo",
+    "principios_secundarios": ["quadril"],
+    "continuacao": { "id": "P03", "nome": "Passagem toreando", "quando": "Ele recompõe a guarda e as pernas voltam para a sua frente" }
+  },
+  "perguntas": [
+    {
+      "id": "P13-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Na guarda aberta por cima, o que busca o leg drag?",
+      "alternativas": [
+        "Arrastar a perna dele para o outro lado e passar",
+        "Contornar as pernas pegando as duas calças",
+        "Empilhar ele com os dois braços por baixo",
+        "Cortar o joelho por cima da coxa dele"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: a perna sai da linha e você passa pelo lado aberto.",
+        "Contornar as pernas pelas calças é o toreando (P03).",
+        "Empilhar com os braços por baixo é o duplo underhook (P14).",
+        "Cortar o joelho sobre a coxa é a passagem cruzando o joelho (P04)."
+      ]
+    },
+    {
+      "id": "P13-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Antes de arrastar, o que você precisa controlar?",
+      "alternativas": [
+        "Uma perna dele, na altura do joelho",
+        "As duas pernas, empilhadas nos ombros",
+        "O underhook e a cabeça, na meia guarda",
+        "Os dois ganchos de borboleta, afastados"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: com o joelho controlado, você leva a perna para o outro lado.",
+        "Empilhar as duas pernas é o duplo underhook (P14).",
+        "Underhook e cabeça na meia guarda preparam o corte (P10).",
+        "Afastar os ganchos é a passagem sobre a borboleta (P12)."
+      ]
+    },
+    {
+      "id": "P13-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que levar a perna dele para fora da linha do corpo?",
+      "alternativas": [
+        "Fora da linha, as pernas dele não bloqueiam você",
+        "Para ele perder a pegada na sua gola",
+        "Para você ficar de frente para ele",
+        "Para poder soltar a perna e passar livre pelo lado"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: ângulo; com as pernas de lado, o caminho até o peito abre.",
+        "A pegada dele não é o alvo; o alvo é tirar as pernas do caminho.",
+        "De frente, as pernas dele seguem entre vocês; o drag tira você dali.",
+        "Soltar a perna é o erro comum: ele traz a perna de volta."
+      ]
+    },
+    {
+      "id": "P13-Q4",
+      "tipo": "erro",
+      "enunciado": "Você arrasta a perna e logo solta. O que acontece?",
+      "alternativas": [
+        "Ele traz a perna de volta e recompõe",
+        "Ele fica de lado e você estabiliza",
+        "A perna dele fica presa no lugar",
+        "Você ganha tempo para colar o quadril"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: é o erro comum; a perna solta volta para a frente.",
+        "Estabilizar exige a perna presa e o quadril colado.",
+        "Sem a sua mão ou o seu quadril, nada prende a perna dele.",
+        "Soltar dá tempo a ele, não a você."
+      ]
+    },
+    {
+      "id": "P13-Q5",
+      "tipo": "principio",
+      "enunciado": "A perna dele foi arrastada para o lado. Onde fica o seu quadril?",
+      "alternativas": [
+        "Colado no quadril dele, com peso no peito",
+        "Afastado, para ele não puxar você",
+        "Alto, para olhar as pernas dele",
+        "Sentado no chão, entre as pernas dele"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: quadril colado prende a perna arrastada no lugar.",
+        "Afastado, sobra espaço para ele recompor a guarda.",
+        "Quadril alto é o erro comum do 100 kg (L18).",
+        "Entre as pernas dele você volta para dentro da guarda."
+      ]
+    },
+    {
+      "id": "P13-Q6",
+      "tipo": "continuacao",
+      "enunciado": "Ele recompõe e as pernas voltam para a sua frente, soltas. Qual passagem encadear?",
+      "alternativas": [
+        "Passagem toreando",
+        "Passagem de meia guarda tirando a perna",
+        "Abertura da guarda com joelho no cóccix",
+        "Passagem de meia guarda cortando o joelho"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: com as pernas na frente, você pega as calças e contorna (P03).",
+        "Tirar a perna (P09) é para quando ele prende a sua perna na meia guarda.",
+        "O joelho no cóccix (P16) abre a guarda fechada, não a aberta.",
+        "O corte da P10 começa com a sua perna presa na meia guarda."
+      ],
+      "tecnica_relacionada": "P03"
+    },
+    {
+      "id": "P13-Q7",
+      "tipo": "situacao",
+      "enunciado": "No leg drag, ele vira de costas para fugir da passagem. O que você faz?",
+      "alternativas": [
+        "Pegar as costas controlando o quadril dele",
+        "Soltar a perna e voltar para o toreando",
+        "Esperar ele virar de frente para estabilizar",
+        "Puxar ele de volta à força para o 100 kg"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: o giro dele abre as costas; controle o quadril (CA06).",
+        "Soltar a perna desfaz o leg drag e ele recompõe.",
+        "Esperar dá tempo para ele voltar à guarda.",
+        "Puxar à força gasta energia e perde a chance das costas."
+      ],
+      "tecnica_relacionada": "CA06"
+    },
+    {
+      "id": "P13-Q8",
+      "tipo": "comparacao",
+      "enunciado": "Comparado ao toreando (P03), o que muda no leg drag?",
+      "alternativas": [
+        "A perna é arrastada e o quadril cola no dele",
+        "Aqui você passa sem pegar as pernas dele",
+        "Aqui a chegada é a montada, não o 100 kg",
+        "Aqui você fica parado na frente dele"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: no toreando você contorna de longe; aqui cola o quadril.",
+        "As duas controlam as pernas; aqui a mão segura uma perna no joelho.",
+        "As duas terminam no 100 kg.",
+        "Ficar parado na frente é o erro comum do toreando, não uma diferença."
+      ],
+      "tecnica_relacionada": "P03"
+    }
+  ],
+  "ancora_memoria": "Arrasta para fora da linha e cola o quadril: a perna só volta se você soltar.",
+  "dica_drill": "1 minuto em dupla: o parceiro de guarda aberta. Pegue uma perna no joelho, arraste para o outro lado, cole o quadril e segure 3 segundos. Alterne os lados.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: o vídeo está em revisão e nenhum timestamp foi conferido. A continuação L18 também aparece nas ligações; a Q6 segue a continuacao publicada (P03)."
+}

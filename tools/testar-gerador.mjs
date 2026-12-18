@@ -53,7 +53,7 @@ const editarFicha = (bloco, id, alterar) => editar(`tecnicas/bloco-${bloco}.json
   assert.ok(ficha, id);
   alterar(ficha, lista);
 });
-falhaCom(rodar(editarFicha('06', 'P01', (t, lista) => lista.push({ ...t, id: 'F08' }))), 'id reaproveitado');
+falhaCom(rodar(editarFicha('06', 'P01', (t, lista) => { const { quiz, ...semQuiz } = t; lista.push({ ...semQuiz, id: 'F08' }); })), 'id reaproveitado');
 falhaCom(rodar(editarFicha('06', 'P01', (t, lista) => lista.push(t))), 'id duplicado');
 falhaCom(rodar(editarFicha('06', 'P01', t => { t.bloco = 7; })), 'bloco incorreto');
 falhaCom(rodar(editarFicha('15', 'CA11', t => { t.quiz.id_tecnica = 'P01'; })), 'quiz inválido');
