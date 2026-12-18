@@ -99,17 +99,40 @@
     <section id="agentes" hidden>
       <h2>Equipe de agentes</h2>
       <p id="resumo-equipe"></p>
-      <h3>Fluxo de vídeo e quiz</h3>
-      <p>O coordenador distribui a triagem e a pesquisa. O professor decide o que aprovar.</p>
+      <p class="aviso-simulacao"><strong>Simulação local</strong> · Os três perfis de treino usam dados fictícios nesta central. As recomendações pessoais são calculadas no dispositivo do aluno.</p>
+      <div id="eficiencia"></div>
+      <details>
+        <summary>Como ler os indicadores</summary>
+        <p>As tarefas são contadas desde a ativação da coordenação. Falhas, pausas e incertezas mostram o estado atual de cada tarefa. Cada tentativa além da primeira conta como repetição.</p>
+        <p>Os tokens informados e os pedidos sem medição incluem todo o histórico do Gemini, inclusive antes da coordenação. Esse consumo é atribuído ao analista de vídeo.</p>
+      </details>
+      <div class="linha">
+        <h3>Desempenho por perfil</h3>
+        <button type="button" id="ir-tarefas">Ir para o histórico</button>
+      </div>
+      <div class="filtros">
+        <label>Área <select id="escopo-agente"><option value="">Todas as áreas</option></select></label>
+        <label>Atividade
+          <select id="atividade-agente">
+            <option value="">Todos os perfis</option>
+            <option value="atencao">Com alerta, falha ou incerteza</option>
+            <option value="pausa">Com pausa</option>
+            <option value="execucao">Com tarefas</option>
+            <option value="vazio">Sem tarefas registradas</option>
+          </select>
+        </label>
+      </div>
+      <p id="total-perfis" role="status"></p>
+      <div id="equipe" class="grade"></div>
+      <h3 id="titulo-tarefas" tabindex="-1">Histórico de tarefas</h3>
+      <p>O coordenador distribui as tarefas. O professor decide o que aprovar.</p>
       <div class="filtros">
         <label>Responsável <select id="responsavel"></select></label>
-        <label>Técnica ou vídeo <input type="search" id="buscar-tarefa"></label>
+        <label>Buscar na entrada da tarefa <input type="search" id="buscar-tarefa" placeholder="Técnica, vídeo ou arquivo"></label>
       </div>
       <p id="total-tarefas" role="status"></p>
       <div id="tarefas" class="grade"></div>
       <button type="button" id="mais-tarefas">Mostrar mais tarefas</button>
-      <h3>Perfis cadastrados</h3>
-      <div id="equipe" class="grade"></div>
     </section>
     <section id="consumo" hidden>
       <h2>Consumo por dia</h2>

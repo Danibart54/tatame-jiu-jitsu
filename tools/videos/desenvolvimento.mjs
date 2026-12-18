@@ -1,0 +1,45 @@
+// Executado em etapa sem chaves. Somente código e dados públicos entram neste relatório.
+import {createHash} from 'node:crypto';
+import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {inspecionar} from './projeto.mjs';
+import {orientar} from '../../public/js/evolucao.js';
+
+const raiz=fileURLToPath(new URL('../../',import.meta.url));
+const ler=p=>readFileSync(new URL('../../public/'+p,import.meta.url),'utf8');
+
+export function simularAluno() {
+  const tecnicas=JSON.parse(ler('data/tecnicas.json')).tecnicas;
+  const lutas=JSON.parse(ler('data/lutas.json'));
+  // O cenário é fixo. Não aceita backups, identificadores de alunos ou dados da sessão.
+  const ataque=tecnicas.find(t=>t.objetivo_tipo==='finalizar' && t.lutas?.length &&
+    t.ligacoes?.some(l=>l.tipo==='defesa'))??tecnicas.find(t=>t.ligacoes?.some(l=>l.tipo==='defesa'));
+  if(!ataque) throw Error('Falta uma técnica com defesa para a simulação.');
+  const treinos=[{data:'2026-12-17',placar:{sofri:[{resultado:'finalizacao',tecnicaId:ataque.id}]}}];
+  const plano=orientar({treinos,tecnicas,lutas,data:'2026-12-18',medir:true});
+  if(!plano.jogo?.defesaId || !plano.missao || plano.missao.concluida)
+    throw Error('A simulação não produziu uma missão de defesa pendente.');
+  const versao=createHash('sha256').update(ler('js/evolucao.js')).update(ler('js/datas.js')).digest('hex');
+  return plano.tarefas.map(({agente,etapa,resultado,proxima,duracaoMs})=>({
+    agente,etapa,assinatura:createHash('sha256').update(JSON.stringify([versao,etapa,resultado])).digest('hex'),
+    entrada:{escopo:'simulacao',cenario:'Finalização em treino fictício',tecnica:ataque.id},
+    resultado,proxima,duracaoMs
+  }));
+}
+
+export function revisarProjeto() {
+  return [...inspecionar(raiz),...simularAluno()];
+}
+
+if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
+  const tarefas=revisarProjeto();
+  const bloqueios=tarefas.reduce((n,t)=>n+(t.resultado.bloqueantes??0),0);
+  const resumo=['### Revisão do Tatame','',...tarefas.map(t=>
+    '- '+t.agente+' · '+(t.entrada.escopo==='simulacao'?'simulação concluída':
+      t.resultado.total+' alertas, '+t.resultado.bloqueantes+' bloqueios')),''].join('\n');
+  console.log(resumo);
+  for(const t of tarefas) for(const aviso of t.resultado.alertas??[]) console.log('  • '+JSON.stringify(aviso));
+  if(process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY,resumo);
+  if(process.env.TATAME_RELATORIO) writeFileSync(process.env.TATAME_RELATORIO,JSON.stringify(tarefas),{mode:0o600});
+  if(bloqueios && process.argv.includes('--ci')) process.exitCode=1;
+}

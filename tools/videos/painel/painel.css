@@ -97,3 +97,15 @@ th:first-child { text-align:left }
   #numeros { grid-template-columns:repeat(8,minmax(0,1fr)) }
 }
 #tarefas article { overflow-wrap: anywhere; min-width: 0; }
+.aviso-simulacao { border-inline-start:4px solid var(--sol); padding:10px 14px; background:var(--destaque) }
+#equipe article { display:flex; flex-direction:column; font-variant-numeric:tabular-nums }
+#equipe article.simulado { border-inline-start:4px solid var(--sol) }
+#equipe article.atencao .resumo-agente + p { color:var(--acao); font-weight:700 }
+#equipe details { margin-top:auto; padding-inline:10px }
+#equipe dl { display:grid; grid-template-columns:1fr auto; gap:6px 12px; font-size:.93rem }
+#equipe dt { color:var(--apoio) }
+#equipe dd { margin:0; text-align:right; font-weight:650 }
+#equipe button { margin:0 }
+.resumo-agente strong { display:inline-block; margin-right:4px; font-size:1.35rem; letter-spacing:-.02em }
+.resumo-agente progress { margin:6px 0 0 }
+#titulo-tarefas { scroll-margin:20px }

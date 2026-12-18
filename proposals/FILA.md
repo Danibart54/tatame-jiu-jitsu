@@ -6,9 +6,9 @@
 
 Comparar o piloto com o fluxo atual sobre a mesma amostra de evidências, medindo tempo, tokens, análises duplicadas e correções do professor. Validar retomada sem duplicações e respeito ao limite gratuito antes de substituir a automação. O professor continua aprovando o conteúdo.
 
-O piloto conecta oito funções e mantém os quinze perfis cadastrados. A comparação local sobre 18 vídeos resultou em 90 tarefas e 23 vínculos para pesquisa. A retomada reproduziu a triagem sem tarefas duplicadas. Falta medir o ciclo com novas chamadas reais e correções do professor antes de ampliar a migração.
+O piloto conecta oito funções e mantém os quinze perfis cadastrados. A comparação local sobre 18 vídeos resultou em 90 tarefas e 23 vínculos para pesquisa. A retomada reproduziu a triagem sem tarefas duplicadas. O ciclo com novas chamadas reais e correções do professor segue em observação.
 
-**Próximas fases** — desenvolvimento e design, evolução individual do aluno e medição de desempenho dos quinze perfis. Acompanhar o piloto em [Curadoria de vídeos](../docs/curadoria-videos.md#coordenador).
+**Fases 3 a 5 implementadas.** O workflow de revisão cobre desenvolvimento, design e organização. A tela Hoje orienta a defesa e o painel de agentes mostra os indicadores dos quinze perfis. Os testes da central usam um aluno fictício. Ver [escopo e validação](../docs/curadoria-videos.md#projeto-e-aluno).
 
 ## Histórico da fila de decisões
 

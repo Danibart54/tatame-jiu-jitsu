@@ -173,4 +173,8 @@ Na instalação que transferiu a fila, atualize a cópia com `node tools/videos/
 
 No app, abra Progresso → Mapa de conhecimento → Explorar por posição. A estimativa usa acertos, revisões, tempo desde o último estudo e treino. Os pesos estão na tela. A estimativa não muda o critério oficial de domínio ou de exame.
 
-O [piloto de coordenação de vídeo e quiz](docs/curadoria-videos.md#coordenador) usa oito funções especializadas com uma única fila de execução. A aba Agentes da central mostra os quinze perfis e permite filtrar as tarefas realizadas.
+A [coordenação dos quinze perfis](docs/curadoria-videos.md#coordenador) reúne oito funções de curadoria, três de projeto, três de orientação no aparelho e uma de eficiência. Em Agentes, consulte indicadores, filtros por área e histórico. Também é possível executar `node tools/videos.mjs indicadores` na instalação de origem.
+
+O workflow Revisão do Tatame verifica alterações da main e pull requests. Para reproduzir a revisão estática e a simulação de treino, execute `node tools/videos/desenvolvimento.mjs --ci`.
+
+Na tela Hoje, a Missão de defesa usa as finalizações sofridas nos últimos 30 dias. Marque o golpe no treino para receber orientação. A análise usa o histórico disponível no aparelho e a base publicada. O app mantém a sincronização normal dos treinos. A central usa apenas um treino fictício para testar a orientação.

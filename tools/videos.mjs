@@ -8,7 +8,8 @@ import {join} from 'node:path';
 import {existsSync} from 'node:fs';
 import {controle,pasta} from './videos/cota.mjs';
 import {progresso} from './videos/acervo.mjs';
-import {historicoAgentes} from './videos/coordenador.mjs';
+import {indicadores,eficiencia} from './videos/desempenho.mjs';
+import {responsaveis,historicoAgentes} from './videos/coordenador.mjs';
 import {pilotoAgentes} from './videos/piloto-agentes.mjs';
 import {central} from './videos/central.mjs';
 import {memoria} from './videos/memoria.mjs';
@@ -29,7 +30,7 @@ if (process.argv[2] !== 'limites') {
 }
 const situacao=()=>({...cota.resumo(),pendentes:tarefas.ler().pendentes});
 const uso = `node tools/videos.mjs
-  catalogar | resumo | memoria [ID ou termo] | painel | agentes [perfil ou ID] | piloto-agentes | auditoria [status] | propostas | exportar | cota | cobertura
+  catalogar | resumo | memoria [ID ou termo] | painel | indicadores | agentes [perfil ou ID] | piloto-agentes | auditoria [status] | propostas | exportar | cota | cobertura
   limites RPM TPM RPD --gratuito
   sincronizar RPD_USADO
   acervo [--aguardar] | andamento
@@ -40,8 +41,14 @@ const uso = `node tools/videos.mjs
   importar caminho/rascunho.json`;
 
 async function executar([acao,...args]) {
-  if(remoto && (!['agentes','piloto-agentes','painel','auditoria','propostas','memoria','resumo','andamento','cota','cobertura'].includes(acao) || !existsSync(join(dir,'fila.json'))))
+  if(remoto && (!['indicadores','agentes','piloto-agentes','painel','auditoria','propostas','memoria','resumo','andamento','cota','cobertura'].includes(acao) || !existsSync(join(dir,'fila.json'))))
     throw Error('Fila transferida. Execute node tools/videos/automacao.mjs consultar e use somente comandos de leitura.');
+  if (acao==='indicadores') {
+    const tarefas=historicoAgentes(dir);
+    const reservas=existsSync(join(dir,'cota.json'))?ler(join(dir,'cota.json')).historico:[];
+    return console.log(JSON.stringify({indicadores:indicadores(responsaveis,tarefas,reservas),
+      eficiencia:eficiencia(reservas,banco.listar(),tarefas)},null,2));
+  }
   if (acao==='piloto-agentes') {
     const tecnicas=ler(new URL('../public/data/tecnicas.json',import.meta.url)).tecnicas;
     return console.log(JSON.stringify(pilotoAgentes(tecnicas,banco.listar()),null,2));

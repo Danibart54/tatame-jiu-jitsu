@@ -98,6 +98,7 @@ async function executar() {
   });
   const tecnicas=lerEstado(join(raiz,'public/data/tecnicas.json')).tecnicas;
   const equipe=coordenador({dir:pasta,tecnicas});
+  if(process.env.TATAME_RELATORIO) equipe.registrarProjeto(lerEstado(process.env.TATAME_RELATORIO));
   const checkpoint=()=>{equipe.salvar(); salvar(chave,origem);};
   aoReservar(checkpoint);
   // Não enviar textos, IDs de vídeo ou mensagens externas para logs públicos.
@@ -125,11 +126,12 @@ async function executar() {
   const atual=banco.listar(),filaAtual=tarefas.ler();
   // Pareceres locais também podem avançar em dias sem orçamento de API.
   const pareceres=equipe.revisar(atual);
+  equipe.otimizar(lerEstado(join(pasta,'cota.json')).historico,atual);
   if(equipe.salvar()) salvar(chave,origem);
   const p=progresso(atual,filaAtual,cota.resumo());
   const notas=atual.reduce((n,v)=>n+Object.keys(v.qualidade??{}).length,0);
   const extras=temExtras(atual,filaAtual)?'Há complementos ou pesquisas pendentes.':'Sem complementos ou pesquisas pendentes.';
-  const resumo=`### Curadoria gratuita\n${pareceres.length} vídeos triados · ${equipe.tarefas.length} tarefas registradas\n\n${p.processados}/${p.videos} vídeos · ${p.avaliadas}/${p.tecnicas} técnicas avaliadas · ${p.pendentes} pendentes · ${p.falhas} falhas\n\n${notas} avaliações de qualidade · ${filaAtual.pesquisas?.length??0} pesquisas registradas. ${extras}\n\nHoje, ${uso.rpd}/18 solicitações · ${uso.tokens} tokens informados · ${uso.semMedicao} sem medição. ${ate?'Pausa até '+new Date(ate).toISOString():''}\n`;
+  const resumo=`### Curadoria gratuita\n${pareceres.length} vídeos triados · ${equipe.tarefas.length} tarefas registradas (inclui verificações e simulações)\n\n${p.processados}/${p.videos} vídeos · ${p.avaliadas}/${p.tecnicas} técnicas avaliadas · ${p.pendentes} pendentes · ${p.falhas} falhas\n\n${notas} avaliações de qualidade · ${filaAtual.pesquisas?.length??0} pesquisas registradas. ${extras}\n\nHoje, ${uso.rpd}/18 solicitações · ${uso.tokens} tokens informados · ${uso.semMedicao} sem medição. ${ate?'Pausa até '+new Date(ate).toISOString():''}\n`;
   if(process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY,resumo);
 }
 try {
