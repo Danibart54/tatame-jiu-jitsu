@@ -35,7 +35,8 @@ test('um vídeo para duas técnicas, rascunho isolado, aprovação humana, expor
   assert.throws(()=>b.analisar(c,{trechos:[]}),/Verifique/);
   b.verificar([c],[meta]);
   const r = b.analisar(b.obter(youtube_id),{trechos:[trecho],modelo:'local'});
-  assert.equal(r.status,'analisado');
+  assert.equal(r.status,'revisao');
+  assert.deepEqual(r.cobertura.faltam,['G02']);
   assert.equal(b.exportar(),0);
   assert.throws(()=>b.analisar(r,{trechos:[]}),/existe/);
   const pedido = {...r,status:'aprovado'};
@@ -67,4 +68,15 @@ test('candidato externo não altera catálogo e não pode aprovar intervalos inv
   assert.equal(r.status,'revisao');
   b.revisar({...r,status:'rejeitado'});
   assert.equal(b.exportar(),0);
+});
+test('trecho longo fica para revisão até ser recortado pelo dono',t=>{
+  const {b}=preparar(t);
+  b.verificar(b.listar(),[meta]);
+  const v=b.analisar(b.obter(youtube_id),{trechos:[{...trecho,fim_seg:31},{...trecho,tecnica_id:'G02'}]});
+  assert.deepEqual(v.cobertura,{longos:[1],faltam:[],comRecorte:1});
+  assert.equal(v.status,'revisao');
+  const pedido={...v,status:'aprovado',confirmado:true};
+  assert.throws(()=>b.revisar(pedido),/30 segundos/);
+  pedido.trechos[0].fim_seg=30;
+  assert.equal(b.revisar(pedido).status,'aprovado');
 });

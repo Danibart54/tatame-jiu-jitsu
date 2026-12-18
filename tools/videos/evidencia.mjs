@@ -19,7 +19,7 @@ export function erroEvidencia(p, tecnicaId, analises) {
   if (video?.status !== 'aprovado' || !Array.isArray(video.trechos) || !video.trechos.some(t =>
     t?.tecnica_id === tecnicaId && typeof t.evidencia === 'string' && t.evidencia.trim() &&
     Number.isSafeInteger(t.inicio_seg) && Number.isSafeInteger(t.fim_seg) &&
-    t.inicio_seg >= 0 && t.inicio_seg <= tempo && tempo < t.fim_seg
+    t.inicio_seg >= 0 && t.fim_seg - t.inicio_seg <= 30 && t.inicio_seg <= tempo && tempo < t.fim_seg
   )) return `sem trecho aprovado com evidência para ${tecnicaId} em ${youtube_id} aos ${tempo}s`;
   return null;
 }

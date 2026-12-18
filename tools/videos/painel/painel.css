@@ -53,3 +53,8 @@ legend { color:var(--acao); font-weight:750; padding:0 6px }
   nav { max-height:none }
   #player { width:min(100%,76vh) }
 }
+#cota { background:var(--papel); padding:16px 4%; border-bottom:1px solid var(--costura) }
+#medidas { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr)); gap:8px 24px; margin:10px 0; font-variant-numeric:tabular-nums }
+progress { display:block; width:100%; height:10px; accent-color:var(--fita) }
+#limite,#fila { color:var(--apoio); font-size:.92rem; margin:0 }
+#lacunas { border-left:4px solid var(--sol); padding:8px 12px; background:var(--destaque) }

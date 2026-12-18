@@ -1,4 +1,5 @@
 // Executa os comandos em uma cópia temporária. Nenhum vídeo ou serviço real é consultado.
+import {controle} from './cota.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {cpSync,mkdtempSync,rmSync,writeFileSync,readFileSync} from 'node:fs';
@@ -31,8 +32,9 @@ test('piloto de ponta a ponta sem cota, sem repetir análises e sem aprovar auto
       return Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify({trechos})}]}}]});
     };
   `);
+  controle(join(dir,'videos'),()=>Date.now()-2*86400000).configurar({gratuito:true,rpm:100,rpd:100,tpm:2000000});
   const rodar = (...args)=>execFileSync(process.execPath,['--import','./simular.mjs','tools/videos.mjs',...args],
-    {cwd:dir,env:{YOUTUBE_API_KEY:'mock',GEMINI_API_KEY:'mock'}});
+    {cwd:dir,env:{GEMINI_MODEL:process.env.GEMINI_MODEL||'gemini-3.5-flash',YOUTUBE_API_KEY:'mock',GEMINI_API_KEY:'mock'}});
   for (let i=0;i<2;i++) {
     rodar('verificar','--piloto');
     rodar('analisar','--piloto');
