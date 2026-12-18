@@ -1,5 +1,5 @@
 {
- "versao": "e202e739ed",
+ "versao": "9dc1e9644b",
  "blocos": [
   {
    "id": 1,
@@ -3498,78 +3498,160 @@
     }
    ],
    "seguranca": null,
+   "ancora_memoria": "Primeiro o pescoço, depois a base, só então a saída.",
+   "dica_drill": "1 minuto em dupla: o parceiro fecha a gravata por trás sem apertar. Puxe o braço com as duas mãos, vire o queixo e baixe a base. Se incomodar, bata.",
    "perguntas": [
     {
+     "id": "D01-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é o objetivo de “Defesa de gravata por trás”?",
+     "enunciado": "Alguém fecha a gravata por trás e fica parado, com você em pé. Qual é a meta da defesa?",
      "alternativas": [
-      "Aliviar e sair da gravata aplicada por trás",
-      "Defender o mata-leão aplicado em pé",
-      "Soltar o punho agarrado usando o ponto fraco da pegada",
-      "Acompanhar o puxão e escapar da gravata sem cair"
+      "Aliviar o pescoço e depois sair do aperto",
+      "Soltar a cabeça puxando o corpo para a frente",
+      "Andar para trás junto com o agressor",
+      "Abrir os cotovelos para soltar os braços"
      ],
      "correta": 0,
-     "explicacao": "Defesa de gravata por trás serve para: aliviar e sair da gravata aplicada por trás."
+     "explicacao": "Certo: a ordem é aliviar primeiro e sair depois.",
+     "explicacoes": [
+      "Certo: a ordem é aliviar primeiro e sair depois.",
+      "Puxar para a frente com o braço fechado aperta ainda mais o pescoço.",
+      "Andar junto é da gravata puxando (D02); aqui ele está parado.",
+      "Abrir os cotovelos é do abraço por cima dos braços (D06)."
+     ]
     },
     {
+     "id": "D01-Q2",
      "tipo": "prerequisito",
-     "enunciado": "Em “Defesa de gravata por trás”, o que precisa estar certo antes de tudo?",
+     "enunciado": "A gravata por trás acabou de fechar. Qual é a primeira ação das suas mãos?",
      "alternativas": [
-      "Proteger o pescoço puxando o braço do agressor",
-      "Baixar a base antes de qualquer ação",
-      "Dar passos para trás acompanhando o puxão",
-      "Proteger o pescoço com a mão de dentro"
-     ],
-     "correta": 0,
-     "explicacao": "Primeiro: proteger o pescoço puxando o braço do agressor; sem isso a técnica não encaixa."
-    },
-    {
-     "tipo": "principio",
-     "enunciado": "Qual princípio fundamental está mais em jogo em “Defesa de gravata por trás”?",
-     "alternativas": [
-      "Posição antes da finalização",
-      "Ângulo",
-      "Proteção (pescoço e braços)",
-      "Espaço e moldura (frames)"
-     ],
-     "correta": 2,
-     "explicacao": "Proteção (pescoço e braços): Pescoço e braços protegidos antes de escapar."
-    },
-    {
-     "tipo": "erro",
-     "enunciado": "Qual é o erro mais comum em “Defesa de gravata por trás”?",
-     "alternativas": [
-      "Tentar soltar as mãos dele uma por uma",
-      "Tentar sair antes de aliviar o pescoço",
-      "Tentar sair sem proteger o rosto",
-      "Puxar a cabeça para trás com força"
-     ],
-     "correta": 1,
-     "explicacao": "Esse é o erro típico. O certo: pescoço primeiro, saída depois."
-    },
-    {
-     "tipo": "continuacao",
-     "enunciado": "Em “Defesa de gravata por trás”, o parceiro reage assim: “Aperta mais e puxa para trás”. O que vem depois?",
-     "alternativas": [
-      "Defesa de gravata por trás puxando",
-      "Saída de gravata lateral",
-      "Abraço pela frente por baixo dos braços",
-      "Defesa de pegada no punho"
-     ],
-     "correta": 0,
-     "explicacao": "A continuação natural é Defesa de gravata por trás puxando, que parte de: em pé – agarrado pelo agressor."
-    },
-    {
-     "tipo": "detalhe",
-     "enunciado": "Qual destes é um detalhe decisivo de “Defesa de gravata por trás”?",
-     "alternativas": [
-      "Distância antes de entrar",
-      "Avançar, nunca recuar",
-      "Travar antes de girar",
-      "Pescoço primeiro, saída depois"
+      "Empurrar o quadril dele para longe, as duas juntas",
+      "Alcançar a perna dele para tentar derrubar",
+      "Empurrar o rosto dele por cima do ombro",
+      "Puxar o braço dele para baixo, as duas juntas"
      ],
      "correta": 3,
-     "explicacao": "Detalhe decisivo: pescoço primeiro, saída depois."
+     "explicacao": "Certo: as duas mãos no braço dele aliviam o pescoço.",
+     "explicacoes": [
+      "Mãos no quadril é a defesa do abraço pela frente (D07).",
+      "Derrubar vem no fim; antes disso, o pescoço segue apertado.",
+      "Mão no rosto é da gravata lateral (D03); aqui ele está atrás.",
+      "Certo: as duas mãos no braço dele aliviam o pescoço."
+     ]
+    },
+    {
+     "id": "D01-Q3",
+     "tipo": "principio",
+     "enunciado": "Por que virar o queixo para dentro do cotovelo dele?",
+     "alternativas": [
+      "O queixo empurra o braço dele para longe",
+      "Na dobra do cotovelo sobra mais espaço",
+      "A cabeça escapa sem precisar das mãos",
+      "A base desce e ele não consegue puxar"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: é proteção; a dobra do braço aperta menos a frente do pescoço.",
+     "explicacoes": [
+      "O queixo protege; quem puxa o braço são as duas mãos.",
+      "Certo: é proteção; a dobra do braço aperta menos a frente do pescoço.",
+      "Sem as mãos no braço, ele volta a fechar a gravata.",
+      "Quem baixa a base são as pernas; o queixo cuida do pescoço."
+     ]
+    },
+    {
+     "id": "D01-Q4",
+     "tipo": "erro",
+     "enunciado": "Você tenta girar para sair, mas o braço dele ainda aperta o pescoço. O que acontece?",
+     "alternativas": [
+      "O aperto continua e a saída trava",
+      "O giro afrouxa o braço e solta o pescoço",
+      "Ele perde a base e você termina de frente",
+      "A gravata vira um abraço por cima dos braços"
+     ],
+     "correta": 0,
+     "explicacao": "Certo: sair antes de aliviar o pescoço é o erro comum.",
+     "explicacoes": [
+      "Certo: sair antes de aliviar o pescoço é o erro comum.",
+      "O giro sozinho não abre o braço; antes é preciso puxá-lo.",
+      "Com o pescoço preso, é você quem perde o equilíbrio.",
+      "O abraço (D06) é outra pegada; o braço dele segue no pescoço."
+     ]
+    },
+    {
+     "id": "D01-Q5",
+     "tipo": "continuacao",
+     "enunciado": "Você puxa o braço dele, mas ele passa a andar para trás e arrasta você. Como seguir?",
+     "alternativas": [
+      "Travar os pés e segurar o corpo no lugar",
+      "Abrir os cotovelos, como no abraço por trás",
+      "Acompanhar com passos para trás, aliviando o pescoço",
+      "Levar a mão ao queixo dele, como na lateral"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: virou gravata puxando (D02); os pés acompanham.",
+     "explicacoes": [
+      "Resistir parado é o erro comum da D02: você é arrastado.",
+      "Cotovelos abertos são da D06; aqui o perigo está no pescoço.",
+      "Certo: virou gravata puxando (D02); os pés acompanham.",
+      "Isso é da gravata lateral (D03), com ele ao seu lado."
+     ]
+    },
+    {
+     "id": "D01-Q6",
+     "tipo": "situacao",
+     "enunciado": "Você puxou o braço e virou o queixo, mas está com as pernas retas. O que falta antes de sair?",
+     "alternativas": [
+      "Soltar o braço dele para girar mais livre",
+      "Baixar o quadril e firmar a base",
+      "Subir na ponta dos pés para ganhar espaço",
+      "Inclinar o tronco para trás, sobre ele"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: base baixa antes de agir evita ser desequilibrado.",
+     "explicacoes": [
+      "Soltar o braço devolve o aperto ao pescoço.",
+      "Certo: base baixa antes de agir evita ser desequilibrado.",
+      "Na ponta dos pés, um puxão simples derruba você.",
+      "Inclinar para trás dá o seu peso para ele puxar."
+     ]
+    },
+    {
+     "id": "D01-Q7",
+     "tipo": "comparacao",
+     "enunciado": "Na gravata por trás, o que muda quando ele puxa (D02) em vez de ficar parado (D01)?",
+     "alternativas": [
+      "As mãos: na puxada, elas soltam o braço dele",
+      "O queixo: na puxada, ele fica alto e livre",
+      "A base: na puxada, as pernas terminam retas",
+      "Os pés: na puxada, você anda para trás junto com ele"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: o pescoço é protegido nas duas; mudam os passos.",
+     "explicacoes": [
+      "Nas duas as mãos puxam o braço para aliviar o pescoço.",
+      "Queixo alto abre o pescoço; nas duas ele fica protegido.",
+      "Nas duas a base fica baixa antes de sair.",
+      "Certo: o pescoço é protegido nas duas; mudam os passos."
+     ]
+    },
+    {
+     "id": "D01-Q8",
+     "tipo": "situacao",
+     "enunciado": "No treino desta defesa, o aperto no pescoço ficou forte. O que você faz?",
+     "alternativas": [
+      "Puxa com mais força até conseguir sair",
+      "Prende o ar e termina todos os passos",
+      "Bate na hora, para o parceiro soltar",
+      "Gira rápido para escapar do aperto"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: pescoço não se testa; bata cedo e recomece.",
+     "explicacoes": [
+      "Insistir com o pescoço apertado pode machucar ou apagar.",
+      "Prender o ar não protege o pescoço do aperto.",
+      "Certo: pescoço não se testa; bata cedo e recomece.",
+      "Girar antes de aliviar é o erro comum e força o pescoço."
+     ]
     }
    ]
   },
@@ -3630,78 +3712,160 @@
     }
    ],
    "seguranca": null,
+   "ancora_memoria": "Ele puxa, eu ando junto; o pescoço alivia no caminho.",
+   "dica_drill": "1 minuto em dupla: o parceiro fecha a gravata por trás sem apertar e anda devagar para trás. Acompanhe os passos, com as duas mãos no braço dele, e termine de base baixa ao lado.",
    "perguntas": [
     {
+     "id": "D02-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é o objetivo de “Defesa de gravata por trás puxando”?",
+     "enunciado": "Ele fecha a gravata por trás e puxa você. Qual é a meta desta defesa?",
      "alternativas": [
-      "Defender o mata-leão aplicado em pé",
-      "Escapar da gravata no chão e repor a guarda",
-      "Acompanhar o puxão e escapar da gravata sem cair",
-      "Neutralizar e controlar quem agarra suas duas golas"
-     ],
-     "correta": 2,
-     "explicacao": "Defesa de gravata por trás puxando serve para: acompanhar o puxão e escapar da gravata sem cair."
-    },
-    {
-     "tipo": "prerequisito",
-     "enunciado": "Em “Defesa de gravata por trás puxando”, o que precisa estar certo antes de tudo?",
-     "alternativas": [
-      "Pés em base antes do contato",
-      "Dar passos para trás acompanhando o puxão",
-      "Proteger o rosto com a mão livre",
-      "Baixar a base e abrir os cotovelos"
-     ],
-     "correta": 1,
-     "explicacao": "Primeiro: dar passos para trás acompanhando o puxão; sem isso a técnica não encaixa."
-    },
-    {
-     "tipo": "principio",
-     "enunciado": "Qual princípio fundamental está mais em jogo em “Defesa de gravata por trás puxando”?",
-     "alternativas": [
-      "Timing / ação-reação",
-      "Desequilíbrio (kuzushi)",
-      "Alavanca",
-      "Espaço e moldura (frames)"
-     ],
-     "correta": 0,
-     "explicacao": "Timing / ação-reação: Usar a reação do parceiro a seu favor."
-    },
-    {
-     "tipo": "erro",
-     "enunciado": "Qual é o erro mais comum em “Defesa de gravata por trás puxando”?",
-     "alternativas": [
-      "Resistir parado e ser arrastado",
-      "Tentar sair sem proteger o rosto",
-      "Ficar ereto e ser levantado do chão",
-      "Tentar empurrar a cabeça dele de costas no chão"
-     ],
-     "correta": 0,
-     "explicacao": "Esse é o erro típico. O certo: não travar no lugar."
-    },
-    {
-     "tipo": "continuacao",
-     "enunciado": "Em “Defesa de gravata por trás puxando”, o parceiro reage assim: “Continua puxando”. O que vem depois?",
-     "alternativas": [
-      "Defesa de mata-leão em pé",
-      "Defesa de pegada no punho",
-      "Abraço por trás por cima dos braços",
-      "Saída de gravata lateral no chão"
-     ],
-     "correta": 0,
-     "explicacao": "A continuação natural é Defesa de mata-leão em pé, que parte de: em pé – agarrado pelo agressor."
-    },
-    {
-     "tipo": "detalhe",
-     "enunciado": "Qual destes é um detalhe decisivo de “Defesa de gravata por trás puxando”?",
-     "alternativas": [
-      "Cabeça dele para trás quebra a postura",
-      "Aliviar antes de sair",
-      "Rosto protegido antes de tudo",
-      "Não travar no lugar"
+      "Travar os pés até ele parar de puxar",
+      "Sentar no chão para interromper o puxão",
+      "Abrir os cotovelos para soltar os braços",
+      "Acompanhar o puxão e escapar sem cair"
      ],
      "correta": 3,
-     "explicacao": "Detalhe decisivo: não travar no lugar."
+     "explicacao": "Certo: você usa o movimento dele para manter a base e sair.",
+     "explicacoes": [
+      "Resistir parado é o erro comum; você acaba arrastado.",
+      "No chão, com o pescoço preso, a sua saída piora.",
+      "Cotovelos abertos são do abraço por trás (D06).",
+      "Certo: você usa o movimento dele para manter a base e sair."
+     ]
+    },
+    {
+     "id": "D02-Q2",
+     "tipo": "prerequisito",
+     "enunciado": "Você sentiu o puxão para trás. O que os pés fazem primeiro?",
+     "alternativas": [
+      "Afastam-se e ficam firmes no lugar",
+      "Dão passos para trás, no ritmo do puxão",
+      "Dão um passo largo para a frente",
+      "Cruzam-se para girar o corpo de lado"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: acompanhar mantém os pés embaixo do corpo.",
+     "explicacoes": [
+      "Firme no lugar, o tronco vai para trás e a base quebra.",
+      "Certo: acompanhar mantém os pés embaixo do corpo.",
+      "Ir contra o puxão aperta mais o braço no pescoço.",
+      "Pés cruzados não seguram um puxão; você tropeça."
+     ]
+    },
+    {
+     "id": "D02-Q3",
+     "tipo": "principio",
+     "enunciado": "Por que andar junto funciona melhor do que resistir ao puxão?",
+     "alternativas": [
+      "O puxão deixa de quebrar a sua base",
+      "O andar faz o braço dele se abrir sozinho",
+      "Os passos dispensam as mãos no braço dele",
+      "As pernas retas aguentam melhor o puxão"
+     ],
+     "correta": 0,
+     "explicacao": "Certo: é timing; você se move na hora em que ele puxa.",
+     "explicacoes": [
+      "Certo: é timing; você se move na hora em que ele puxa.",
+      "O braço só alivia porque as suas mãos o puxam.",
+      "As mãos seguem aliviando o pescoço durante os passos.",
+      "Pernas retas facilitam o arrasto; a base fica baixa."
+     ]
+    },
+    {
+     "id": "D02-Q4",
+     "tipo": "erro",
+     "enunciado": "Você trava as pernas e tenta segurar o puxão parado. O que acontece?",
+     "alternativas": [
+      "A base firme tira o aperto do pescoço",
+      "Ele passa para a sua frente e solta o braço",
+      "Ele arrasta você para trás, pelo pescoço",
+      "Ele perde o equilíbrio e cai por cima de você"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: parado, você perde a base e o aperto aumenta.",
+     "explicacoes": [
+      "A base não alivia o pescoço; quem alivia são as mãos.",
+      "Ele continua atrás e ganha força com o seu corpo travado.",
+      "Certo: parado, você perde a base e o aperto aumenta.",
+      "Quem perde o equilíbrio é quem está sendo puxado."
+     ]
+    },
+    {
+     "id": "D02-Q5",
+     "tipo": "continuacao",
+     "enunciado": "Ele parou de puxar e fechou o mata-leão, com vocês em pé. O que vem agora?",
+     "alternativas": [
+      "Passos para trás, mesmo sem ele puxar mais",
+      "Mãos no antebraço dele, queixo baixo e base baixa",
+      "Mãos no quadril dele, para abrir distância",
+      "Fuga de quadril no chão, para repor a guarda"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: é a defesa de mata-leão em pé (D13).",
+     "explicacoes": [
+      "Sem puxão, os passos não ajudam; o perigo é o pescoço.",
+      "Certo: é a defesa de mata-leão em pé (D13).",
+      "Isso é do abraço pela frente (D07); ele está atrás.",
+      "Isso é da gravata no chão (D05); vocês estão em pé."
+     ]
+    },
+    {
+     "id": "D02-Q6",
+     "tipo": "situacao",
+     "enunciado": "Você já anda para trás junto com ele. O que as mãos fazem durante os passos?",
+     "alternativas": [
+      "Abrem para os lados, para dar equilíbrio",
+      "Buscam a perna dele, para derrubar logo",
+      "Empurram o rosto dele, por cima do ombro",
+      "Puxam o braço dele e aliviam o pescoço"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: aliviar o pescoço e andar acontecem ao mesmo tempo.",
+     "explicacoes": [
+      "Mãos abertas deixam o pescoço sem proteção.",
+      "Derrubar só depois de aliviar o pescoço e baixar a base.",
+      "Mão no rosto é da gravata lateral (D03).",
+      "Certo: aliviar o pescoço e andar acontecem ao mesmo tempo."
+     ]
+    },
+    {
+     "id": "D02-Q7",
+     "tipo": "comparacao",
+     "enunciado": "Qual sinal pede esta defesa (D02), e não a da gravata parada (D01)?",
+     "alternativas": [
+      "O braço dele aperta o seu pescoço",
+      "O agressor está atrás de você, em pé",
+      "Seu corpo está sendo levado para trás",
+      "Seus braços ficaram presos ao tronco"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: é o puxão que pede os passos para trás.",
+     "explicacoes": [
+      "O aperto existe nas duas; não separa uma da outra.",
+      "Isso vale para as duas gravatas por trás.",
+      "Certo: é o puxão que pede os passos para trás.",
+      "Braços presos indicam o abraço por cima (D06)."
+     ]
+    },
+    {
+     "id": "D02-Q8",
+     "tipo": "situacao",
+     "enunciado": "Depois de acompanhar o puxão, qual posição ajuda a sair com segurança?",
+     "alternativas": [
+      "Ao lado dele, com a base baixa",
+      "À frente dele, ereto e de costas",
+      "Embaixo dele, sentado no chão",
+      "Colado nele, com as pernas retas"
+     ],
+     "correta": 0,
+     "explicacao": "Certo: ao lado e baixo, você tem base para sair ou derrubar.",
+     "explicacoes": [
+      "Certo: ao lado e baixo, você tem base para sair ou derrubar.",
+      "De costas e ereto, ele volta a puxar com facilidade.",
+      "Sentado com o pescoço preso, você perde a mobilidade.",
+      "Pernas retas tiram a base que segura a saída."
+     ]
     }
    ]
   },
@@ -3762,78 +3926,160 @@
     }
    ],
    "seguranca": null,
+   "ancora_memoria": "Queixo virado, mão no rosto dele, quadril baixo atrás.",
+   "dica_drill": "1 minuto em dupla: o parceiro fecha a gravata lateral em pé, leve. Vire o queixo, ponha a palma no queixo dele e encaixe o quadril atrás, com os joelhos flexionados. Troque o lado a cada repetição.",
    "perguntas": [
     {
+     "id": "D03-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é o objetivo de “Saída de gravata lateral”?",
+     "enunciado": "Ele prende sua cabeça de lado, em pé, sem socar. Qual é a meta desta saída?",
      "alternativas": [
-      "Defender o mata-leão aplicado em pé",
-      "Sair da gravata lateral em pé sem ser derrubado",
-      "Neutralizar e controlar quem agarra suas duas golas",
-      "Absorver o empurrão sem perder a base"
+      "Ir ao chão e repor a guarda ali",
+      "Sair da gravata sem ser derrubado",
+      "Bloquear os socos antes de sair",
+      "Andar para trás junto com o puxão"
      ],
      "correta": 1,
-     "explicacao": "Saída de gravata lateral serve para: sair da gravata lateral em pé sem ser derrubado."
+     "explicacao": "Certo: a ameaça dele é levar você ao chão.",
+     "explicacoes": [
+      "Repor a guarda é da gravata no chão (D05).",
+      "Certo: a ameaça dele é levar você ao chão.",
+      "Bloquear socos é da gravata com soco (D04); aqui não há.",
+      "Acompanhar o puxão é da gravata por trás (D02)."
+     ]
     },
     {
+     "id": "D03-Q2",
      "tipo": "prerequisito",
-     "enunciado": "Em “Saída de gravata lateral”, o que precisa estar certo antes de tudo?",
+     "enunciado": "Na gravata lateral sem socos, você já virou o queixo. Para onde vai a mão de fora?",
      "alternativas": [
-      "Mão na frente do rosto/queixo do agressor",
-      "Proteger o pescoço puxando o braço do agressor",
-      "Dar passos para trás acompanhando o puxão",
-      "Mãos no quadril do agressor"
+      "Para o rosto dele, controlando o queixo",
+      "Para o seu rosto, cobrindo contra golpes",
+      "Para o chão, apoiando o peso do corpo",
+      "Para o pescoço dele, fechando outra gravata"
      ],
      "correta": 0,
-     "explicacao": "Primeiro: mão na frente do rosto/queixo do agressor; sem isso a técnica não encaixa."
+     "explicacao": "Certo: controlar a cabeça dele pelo queixo abre a saída.",
+     "explicacoes": [
+      "Certo: controlar a cabeça dele pelo queixo abre a saída.",
+      "Cobrir o rosto é a prioridade quando ele soca (D04).",
+      "Mão no chão quebra a base e facilita a queda.",
+      "Disputar gravata não solta a sua cabeça nem dá base."
+     ]
     },
     {
+     "id": "D03-Q3",
      "tipo": "principio",
-     "enunciado": "Qual princípio fundamental está mais em jogo em “Saída de gravata lateral”?",
+     "enunciado": "Por que manter o quadril baixo e encaixado atrás dele?",
      "alternativas": [
-      "Ângulo",
-      "Controle de quadril",
-      "Alavanca",
-      "Base"
-     ],
-     "correta": 3,
-     "explicacao": "Base: Centro de gravidade baixo e apoios bem distribuídos."
-    },
-    {
-     "tipo": "erro",
-     "enunciado": "Qual é o erro mais comum em “Saída de gravata lateral”?",
-     "alternativas": [
-      "Puxar o braço reto contra a força da mão",
-      "Ficar com as pernas retas e ser derrubado",
-      "Tentar sair antes de aliviar o pescoço",
-      "Tentar sair sem proteger o rosto"
-     ],
-     "correta": 1,
-     "explicacao": "Esse é o erro típico. O certo: base baixa o tempo todo."
-    },
-    {
-     "tipo": "continuacao",
-     "enunciado": "Em “Saída de gravata lateral”, o parceiro reage assim: “Tenta derrubar para o chão”. O que vem depois?",
-     "alternativas": [
-      "Defesa de pegada de duas golas",
-      "Defesa de mata-leão em pé",
-      "Saída de gravata lateral no chão",
-      "Abraço por trás por baixo dos braços"
+      "O braço dele solta o pescoço sozinho",
+      "A sua cabeça sobe acima do ombro dele",
+      "Fica difícil ele jogar você no chão",
+      "O queixo pode ficar solto e para cima"
      ],
      "correta": 2,
-     "explicacao": "A continuação natural é Saída de gravata lateral no chão, que parte de: kesa-gatame – por baixo."
+     "explicacao": "Certo: é base; baixo e atrás, ele não consegue carregar você.",
+     "explicacoes": [
+      "O braço só afrouxa com o trabalho da mão no rosto.",
+      "O quadril baixo não levanta a cabeça; ele firma a base.",
+      "Certo: é base; baixo e atrás, ele não consegue carregar você.",
+      "O pescoço segue protegido; a base não substitui o queixo."
+     ]
     },
     {
-     "tipo": "detalhe",
-     "enunciado": "Qual destes é um detalhe decisivo de “Saída de gravata lateral”?",
+     "id": "D03-Q4",
+     "tipo": "erro",
+     "enunciado": "Preso na gravata lateral, você estica as pernas. O que tende a acontecer?",
      "alternativas": [
-      "Avançar, nunca recuar",
-      "Não travar no lugar",
-      "Pescoço primeiro, saída depois",
-      "Base baixa o tempo todo"
+      "Seu pescoço escapa por cima do braço",
+      "Seu peso sobe e ele derruba você",
+      "Sua mão ganha força contra o rosto dele",
+      "Seu quadril encaixa melhor atrás dele"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: pernas retas é o erro comum desta saída.",
+     "explicacoes": [
+      "Esticar com a cabeça presa só força o pescoço.",
+      "Certo: pernas retas é o erro comum desta saída.",
+      "Sem base, o empurrão perde força em vez de ganhar.",
+      "O quadril só encaixa com os joelhos flexionados."
+     ]
+    },
+    {
+     "id": "D03-Q5",
+     "tipo": "continuacao",
+     "enunciado": "Ele derrubou você e manteve a gravata lateral no chão. Como continuar?",
+     "alternativas": [
+      "Ficar de costas e empurrar a cabeça dele",
+      "Levantar direto, com a cabeça ainda presa",
+      "Esticar os braços até ele soltar a gravata",
+      "Proteger o pescoço, ficar de lado e fugir o quadril"
      ],
      "correta": 3,
-     "explicacao": "Detalhe decisivo: base baixa o tempo todo."
+     "explicacao": "Certo: agora é a saída de gravata no chão (D05).",
+     "explicacoes": [
+      "Empurrar chapado é o erro comum da D05; só cansa.",
+      "Levantar com a cabeça presa põe o peso dele no pescoço.",
+      "Braço esticado não vence o peso dele por cima.",
+      "Certo: agora é a saída de gravata no chão (D05)."
+     ]
+    },
+    {
+     "id": "D03-Q6",
+     "tipo": "situacao",
+     "enunciado": "Ele tenta jogar você no chão com a gravata lateral. Qual é a melhor resposta?",
+     "alternativas": [
+      "Esticar as pernas e puxar a cabeça",
+      "Tirar a mão do rosto e pular para a frente",
+      "Baixar mais a base e colar o quadril atrás dele",
+      "Inclinar o tronco para a frente dele"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: baixo e colado atrás, a queda dele perde força.",
+     "explicacoes": [
+      "Pernas retas é o erro comum e ajuda a queda dele.",
+      "À frente dele, você fica no caminho da queda.",
+      "Certo: baixo e colado atrás, a queda dele perde força.",
+      "Inclinar leva o seu peso para onde ele quer jogar."
+     ]
+    },
+    {
+     "id": "D03-Q7",
+     "tipo": "comparacao",
+     "enunciado": "O que muda na gravata lateral em pé quando ele também soca (D04)?",
+     "alternativas": [
+      "A mão livre cobre o seu rosto primeiro",
+      "A base fica alta, para desviar dos socos",
+      "O quadril vai para a frente do agressor",
+      "A saída passa a ser com fuga de quadril"
+     ],
+     "correta": 0,
+     "explicacao": "Certo: com socos, o rosto vem antes do queixo dele.",
+     "explicacoes": [
+      "Certo: com socos, o rosto vem antes do queixo dele.",
+      "A base fica baixa nas duas; alta, você cai fácil.",
+      "Nas duas o quadril encaixa atrás ou nas costas dele.",
+      "Fuga de quadril é da gravata no chão (D05)."
+     ]
+    },
+    {
+     "id": "D03-Q8",
+     "tipo": "situacao",
+     "enunciado": "No treino, como empurrar o rosto do parceiro sem machucar?",
+     "alternativas": [
+      "Dedos abertos, na altura dos olhos",
+      "Empurrão seco, para ele soltar logo",
+      "Torção rápida da cabeça para o lado",
+      "Palma no queixo, com pressão que cresce aos poucos"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: a palma no queixo controla a cabeça sem ferir.",
+     "explicacoes": [
+      "Dedos perto dos olhos podem ferir o parceiro.",
+      "Tranco no rosto força o pescoço dele sem controle.",
+      "Torcer a cabeça rápido pode lesionar o pescoço.",
+      "Certo: a palma no queixo controla a cabeça sem ferir."
+     ]
     }
    ]
   },
@@ -3894,78 +4140,160 @@
     }
    ],
    "seguranca": null,
+   "ancora_memoria": "Rosto coberto, braço bloqueado, saída pelas costas.",
+   "dica_drill": "1 minuto em dupla: o parceiro segura a gravata lateral leve e toca de mão aberta, devagar. Cubra o rosto, bloqueie o braço, baixe a base e saia pelas costas. Sem socos de verdade.",
    "perguntas": [
     {
+     "id": "D04-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é o objetivo de “Saída de gravata lateral com soco”?",
+     "enunciado": "Ele prende sua cabeça na gravata lateral e soca com a outra mão. Qual é a meta?",
      "alternativas": [
-      "Soltar o punho agarrado usando o ponto fraco da pegada",
-      "Abrir espaço e escapar do abraço que prende os braços",
-      "Sair da gravata lateral em pé sem ser derrubado",
-      "Se proteger dos socos enquanto sai da gravata lateral"
-     ],
-     "correta": 3,
-     "explicacao": "Saída de gravata lateral com soco serve para: se proteger dos socos enquanto sai da gravata lateral."
-    },
-    {
-     "tipo": "prerequisito",
-     "enunciado": "Em “Saída de gravata lateral com soco”, o que precisa estar certo antes de tudo?",
-     "alternativas": [
-      "Proteger o rosto com a mão livre",
-      "Puxar o braço do agressor para aliviar o pescoço",
-      "Empurrar o rosto/queixo do agressor",
-      "Dar passos para trás acompanhando o puxão"
+      "Proteger o rosto enquanto sai da gravata",
+      "Trocar golpes até ele abrir a gravata",
+      "Empurrar o queixo dele e aceitar os socos",
+      "Cair com ele e repor a guarda no chão"
      ],
      "correta": 0,
-     "explicacao": "Primeiro: proteger o rosto com a mão livre; sem isso a técnica não encaixa."
+     "explicacao": "Certo: proteção e saída andam juntas, com o rosto primeiro.",
+     "explicacoes": [
+      "Certo: proteção e saída andam juntas, com o rosto primeiro.",
+      "Trocar golpes com a cabeça presa deixa o seu rosto aberto.",
+      "O queixo é o foco sem socos (D03); aqui o rosto vem antes.",
+      "Repor a guarda é da gravata no chão (D05)."
+     ]
     },
     {
-     "tipo": "principio",
-     "enunciado": "Qual princípio fundamental está mais em jogo em “Saída de gravata lateral com soco”?",
+     "id": "D04-Q2",
+     "tipo": "prerequisito",
+     "enunciado": "O primeiro soco está vindo, com você preso na gravata lateral. O que faz a mão livre?",
      "alternativas": [
-      "Postura",
-      "Proteção (pescoço e braços)",
-      "Ângulo",
-      "Pegadas"
+      "Agarra o punho dele",
+      "Empurra o queixo dele",
+      "Cobre o seu rosto",
+      "Puxa a gravata para baixo"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: rosto protegido antes de tudo.",
+     "explicacoes": [
+      "O punho é rápido e pequeno; a ficha pede bloquear o braço.",
+      "Queixo primeiro é da gravata sem soco (D03).",
+      "Certo: rosto protegido antes de tudo.",
+      "Puxar o braço é da gravata por trás (D01)."
+     ]
+    },
+    {
+     "id": "D04-Q3",
+     "tipo": "principio",
+     "enunciado": "Por que bloquear o braço que soca, em vez de caçar o punho?",
+     "alternativas": [
+      "O braço preso solta a gravata do pescoço",
+      "O braço é um alvo maior e mais lento",
+      "O bloqueio dispensa proteger o rosto",
+      "O punho só alcança quem está abaixado"
      ],
      "correta": 1,
-     "explicacao": "Proteção (pescoço e braços): Pescoço e braços protegidos antes de escapar."
+     "explicacao": "Certo: é mais fácil parar o golpe no braço do que no punho.",
+     "explicacoes": [
+      "A gravata é do outro braço; o bloqueio só para os socos.",
+      "Certo: é mais fácil parar o golpe no braço do que no punho.",
+      "A proteção do rosto continua; um soco pode passar.",
+      "O soco alcança também quem está ereto; baixar dá base."
+     ]
     },
     {
+     "id": "D04-Q4",
      "tipo": "erro",
-     "enunciado": "Qual é o erro mais comum em “Saída de gravata lateral com soco”?",
+     "enunciado": "Você tenta sair da gravata sem cobrir o rosto. O que tende a acontecer?",
      "alternativas": [
-      "Recuar e ficar na distância do tapa",
-      "Ficar de quadril colado e ser levantado",
-      "Tentar sair sem proteger o rosto",
-      "Abraçar de volta e ficar parado"
-     ],
-     "correta": 2,
-     "explicacao": "Esse é o erro típico. O certo: rosto protegido antes de tudo."
-    },
-    {
-     "tipo": "continuacao",
-     "enunciado": "Em “Saída de gravata lateral com soco”, o parceiro reage assim: “Continua socando”. O que vem depois?",
-     "alternativas": [
-      "Defesa de pegada de duas golas",
-      "Defesa de gravata por trás puxando",
-      "Abraço pela frente por baixo dos braços",
-      "Saída de gravata lateral"
+      "A saída acelera e os socos perdem o alvo",
+      "Ele solta a gravata para socar melhor",
+      "O quadril encaixa melhor com a mão livre",
+      "Os socos entram limpos e a saída para no meio"
      ],
      "correta": 3,
-     "explicacao": "A continuação natural é Saída de gravata lateral, que parte de: em pé – agarrado pelo agressor."
+     "explicacao": "Certo: sair sem proteger o rosto é o erro comum.",
+     "explicacoes": [
+      "A cabeça está presa; ele sabe onde o seu rosto está.",
+      "Ele soca com a outra mão, sem soltar a gravata.",
+      "Sob socos, você se encolhe e perde a base do quadril.",
+      "Certo: sair sem proteger o rosto é o erro comum."
+     ]
     },
     {
-     "tipo": "detalhe",
-     "enunciado": "Qual destes é um detalhe decisivo de “Saída de gravata lateral com soco”?",
+     "id": "D04-Q5",
+     "tipo": "continuacao",
+     "enunciado": "Ele parou de socar, mas mantém a gravata lateral em pé. Como você segue?",
      "alternativas": [
-      "Aliviar antes de sair",
-      "Avançar, nunca recuar",
-      "Rosto protegido antes de tudo",
-      "Base primeiro"
+      "Pernas esticadas, puxando a cabeça para fora",
+      "Passos para trás, como na gravata puxada",
+      "Mão no queixo dele, base baixa e quadril atrás",
+      "De lado no chão, fazendo fuga de quadril"
      ],
      "correta": 2,
-     "explicacao": "Detalhe decisivo: rosto protegido antes de tudo."
+     "explicacao": "Certo: sem socos, é a saída de gravata lateral (D03).",
+     "explicacoes": [
+      "Pernas retas é o erro comum da D03; ele derruba você.",
+      "Andar para trás é da gravata por trás (D02).",
+      "Certo: sem socos, é a saída de gravata lateral (D03).",
+      "Isso é da gravata no chão (D05); vocês estão em pé."
+     ]
+    },
+    {
+     "id": "D04-Q6",
+     "tipo": "situacao",
+     "enunciado": "Seu rosto está coberto, e ele continua socando. Qual é o próximo passo?",
+     "alternativas": [
+      "Bloquear o braço que soca e baixar a base",
+      "Esticar a mão para tentar agarrar o punho",
+      "Ficar coberto e parado no mesmo lugar",
+      "Baixar a mão e empurrar o queixo dele"
+     ],
+     "correta": 0,
+     "explicacao": "Certo: cobrir, bloquear e só então encaixar o quadril.",
+     "explicacoes": [
+      "Certo: cobrir, bloquear e só então encaixar o quadril.",
+      "Caçar o punho abre a proteção do seu rosto.",
+      "Só cobrir não resolve; ele continua socando.",
+      "Tirar a mão do rosto durante os socos é arriscado."
+     ]
+    },
+    {
+     "id": "D04-Q7",
+     "tipo": "comparacao",
+     "enunciado": "Qual sinal pede esta defesa (D04), e não a da gravata lateral simples (D03)?",
+     "alternativas": [
+      "O braço dele fecha de lado no pescoço",
+      "Ele tenta derrubar você para o chão",
+      "Ele puxa você para trás, andando",
+      "A outra mão dele começa a golpear o seu rosto"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: são os socos que mudam a prioridade da mão livre.",
+     "explicacoes": [
+      "A gravata lateral existe nas duas; não separa.",
+      "A queda é a reação típica da gravata simples (D03).",
+      "Puxar para trás é da gravata por trás (D02).",
+      "Certo: são os socos que mudam a prioridade da mão livre."
+     ]
+    },
+    {
+     "id": "D04-Q8",
+     "tipo": "situacao",
+     "enunciado": "Braço bloqueado e quadril encaixado. Por onde sair com mais segurança?",
+     "alternativas": [
+      "Pela frente do agressor",
+      "Pelas costas do agressor",
+      "Por baixo do braço que soca",
+      "Pelo chão, com a cabeça presa"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: nas costas dele, os socos quase não alcançam você.",
+     "explicacoes": [
+      "Pela frente, você passa na linha dos socos.",
+      "Certo: nas costas dele, os socos quase não alcançam você.",
+      "Por ali, o rosto vai de encontro ao golpe.",
+      "Cair preso leva à gravata no chão (D05), uma posição pior."
+     ]
     }
    ]
   },
@@ -4259,78 +4587,160 @@
     }
    ],
    "seguranca": null,
+   "ancora_memoria": "Braços presos? Desce a base e abre os cotovelos.",
+   "dica_drill": "1 minuto em dupla: o parceiro abraça por trás, por cima dos braços, sem levantar. Baixe o quadril, abra os cotovelos e leve o quadril para o lado. Volte e repita para o outro lado.",
    "perguntas": [
     {
+     "id": "D06-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é o objetivo de “Abraço por trás por cima dos braços”?",
+     "enunciado": "Ele abraça você por trás e prende os seus braços. Qual é a meta da defesa?",
      "alternativas": [
-      "Criar distância e reagir ao abraço frontal",
-      "Abrir espaço e escapar do abraço que prende os braços",
-      "Neutralizar e controlar quem agarra suas duas golas",
-      "Absorver o empurrão sem perder a base"
+      "Aliviar o braço dele no pescoço",
+      "Abrir espaço e escapar do abraço",
+      "Pôr as mãos no quadril dele à frente",
+      "Andar para trás no ritmo do puxão"
      ],
      "correta": 1,
-     "explicacao": "Abraço por trás por cima dos braços serve para: abrir espaço e escapar do abraço que prende os braços."
+     "explicacao": "Certo: sem espaço, os braços e o quadril não trabalham.",
+     "explicacoes": [
+      "Aliviar o pescoço é da gravata por trás (D01).",
+      "Certo: sem espaço, os braços e o quadril não trabalham.",
+      "Isso é do abraço pela frente (D07); ele está atrás.",
+      "Acompanhar o puxão é da gravata puxando (D02)."
+     ]
     },
     {
+     "id": "D06-Q2",
      "tipo": "prerequisito",
-     "enunciado": "Em “Abraço por trás por cima dos braços”, o que precisa estar certo antes de tudo?",
+     "enunciado": "O abraço por trás fechou por cima dos seus braços. O que você faz no primeiro instante?",
      "alternativas": [
-      "Baixar a base e abrir os cotovelos",
-      "Travar as mãos do agressor contra o próprio peito",
-      "Duas mãos puxando o braço que estrangula",
-      "Mão protegendo o rosto ao avançar"
-     ],
-     "correta": 0,
-     "explicacao": "Primeiro: baixar a base e abrir os cotovelos; sem isso a técnica não encaixa."
-    },
-    {
-     "tipo": "principio",
-     "enunciado": "Qual princípio fundamental está mais em jogo em “Abraço por trás por cima dos braços”?",
-     "alternativas": [
-      "Proteção (pescoço e braços)",
-      "Controle de quadril",
-      "Desequilíbrio (kuzushi)",
-      "Base"
+      "Estica o corpo e tenta subir os braços",
+      "Procura a perna dele com o corpo ereto",
+      "Gira o corpo com os cotovelos fechados",
+      "Baixa o quadril e abre os cotovelos"
      ],
      "correta": 3,
-     "explicacao": "Base: Centro de gravidade baixo e apoios bem distribuídos."
+     "explicacao": "Certo: a base baixa segura você no chão e os cotovelos afrouxam.",
+     "explicacoes": [
+      "Ereto, você fica fácil de levantar do chão.",
+      "A perna vem no fim, depois da base e do espaço.",
+      "Girar sem afrouxar o abraço deixa você preso no lugar.",
+      "Certo: a base baixa segura você no chão e os cotovelos afrouxam."
+     ]
     },
     {
+     "id": "D06-Q3",
+     "tipo": "principio",
+     "enunciado": "Por que a base baixa atrapalha quem tenta levantar você?",
+     "alternativas": [
+      "O abraço sobe e vai para o pescoço",
+      "Os seus braços se soltam na mesma hora",
+      "O seu peso fica abaixo da força dele",
+      "O seu corpo fica mais leve para girar"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: é base; para erguer, ele teria de descer mais que você.",
+     "explicacoes": [
+      "Baixar não leva o braço ao pescoço; isso é outra pegada.",
+      "Só baixar não solta; os cotovelos precisam abrir.",
+      "Certo: é base; para erguer, ele teria de descer mais que você.",
+      "Você fica mais difícil de mover, e não mais leve."
+     ]
+    },
+    {
+     "id": "D06-Q4",
      "tipo": "erro",
-     "enunciado": "Qual é o erro mais comum em “Abraço por trás por cima dos braços”?",
+     "enunciado": "Ele abraça por trás e você continua ereto. Qual é o risco maior?",
      "alternativas": [
-      "Ficar com as pernas retas e ser derrubado",
-      "Tentar empurrar a cabeça dele de costas no chão",
-      "Ficar ereto e ser levantado do chão",
-      "Recuar e ficar na distância do tapa"
-     ],
-     "correta": 2,
-     "explicacao": "Esse é o erro típico. O certo: base baixa evita ser levantado."
-    },
-    {
-     "tipo": "continuacao",
-     "enunciado": "Em “Abraço por trás por cima dos braços”, o parceiro reage assim: “Tenta levantar”. O que vem depois?",
-     "alternativas": [
-      "Defesa de gravata técnica (guilhotina em pé)",
-      "Saída de gravata lateral no chão",
-      "Abraço por trás por baixo dos braços",
-      "Defesa de mata-leão em pé"
-     ],
-     "correta": 2,
-     "explicacao": "A continuação natural é Abraço por trás por baixo dos braços, que parte de: em pé – agarrado pelo agressor."
-    },
-    {
-     "tipo": "detalhe",
-     "enunciado": "Qual destes é um detalhe decisivo de “Abraço por trás por cima dos braços”?",
-     "alternativas": [
-      "Base baixa evita ser levantado",
-      "Avançar, nunca recuar",
-      "Pescoço primeiro, saída depois",
-      "Travar antes de girar"
+      "Ser levantado do chão",
+      "Ficar sem ar pela gravata",
+      "Perder a pegada na perna",
+      "Ser puxado de frente para ele"
      ],
      "correta": 0,
-     "explicacao": "Detalhe decisivo: base baixa evita ser levantado."
+     "explicacao": "Certo: ficar ereto é o erro comum; sem os pés no chão, não há base.",
+     "explicacoes": [
+      "Certo: ficar ereto é o erro comum; sem os pés no chão, não há base.",
+      "O braço dele está no tronco; gravata é outra pegada (D01).",
+      "A perna só entra depois; o perigo imediato é subir.",
+      "Ele está colado atrás; a força dele é para cima."
+     ]
+    },
+    {
+     "id": "D06-Q5",
+     "tipo": "continuacao",
+     "enunciado": "Seus braços escaparam, mas ele refez o abraço por trás, agora por baixo deles. O que usar?",
+     "alternativas": [
+      "Cotovelos abertos para soltar os braços",
+      "Mãos no quadril dele, criando distância",
+      "Força dos braços para rasgar o abraço",
+      "Base baixa e alavanca nos dedos dele"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: agora é o abraço por baixo dos braços (D11).",
+     "explicacoes": [
+      "Os braços já estão livres; abrir cotovelos é da D06.",
+      "Isso é do abraço pela frente (D07); ele está atrás.",
+      "Usar só força de braço é o erro comum da D11.",
+      "Certo: agora é o abraço por baixo dos braços (D11)."
+     ]
+    },
+    {
+     "id": "D06-Q6",
+     "tipo": "situacao",
+     "enunciado": "Você baixou a base e o abraço afrouxou. O que prepara o ataque à perna dele?",
+     "alternativas": [
+      "Subir o quadril e ficar de pé, reto",
+      "Levar o quadril para o lado, ainda baixo",
+      "Fechar os cotovelos e esperar a reação",
+      "Empurrar o quadril reto contra o dele"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: com o quadril ao lado, a perna dele fica ao alcance.",
+     "explicacoes": [
+      "Subir devolve a ele a chance de levantar você.",
+      "Certo: com o quadril ao lado, a perna dele fica ao alcance.",
+      "Fechar os cotovelos entrega o espaço que você ganhou.",
+      "Reto para trás, você fica colado e sem ângulo."
+     ]
+    },
+    {
+     "id": "D06-Q7",
+     "tipo": "comparacao",
+     "enunciado": "O que você percebe para escolher entre as duas defesas de abraço por trás (D06 e D11)?",
+     "alternativas": [
+      "Se os seus braços estão presos ou livres",
+      "Se ele está à sua frente ou às suas costas",
+      "Se a sua base deve ficar alta ou baixa",
+      "Se ele está puxando ou parado no lugar"
+     ],
+     "correta": 0,
+     "explicacao": "Certo: presos pedem cotovelos (D06); livres permitem atacar os dedos (D11).",
+     "explicacoes": [
+      "Certo: presos pedem cotovelos (D06); livres permitem atacar os dedos (D11).",
+      "Nos dois ele está atrás; pela frente são a D07 e a D12.",
+      "Nos dois a base baixa vem primeiro.",
+      "Puxão ou não separa as gravatas por trás (D01 e D02)."
+     ]
+    },
+    {
+     "id": "D06-Q8",
+     "tipo": "situacao",
+     "enunciado": "No treino, você pegou a perna do parceiro que abraça por trás. Como derrubar com cuidado?",
+     "alternativas": [
+      "Sentar de uma vez em cima do joelho dele",
+      "Torcer a perna dele para fora e puxar",
+      "Segurar a perna e descer devagar, com controle",
+      "Cair solto para trás, com ele embaixo"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: devagar, o joelho dele não recebe carga de repente.",
+     "explicacoes": [
+      "Sentar no joelho estendido pode causar lesão séria.",
+      "Torcer a perna presa força o joelho do parceiro.",
+      "Certo: devagar, o joelho dele não recebe carga de repente.",
+      "Cair em cima sem controle machuca quem está embaixo."
+     ]
     }
    ]
   },
@@ -4396,78 +4806,160 @@
     }
    ],
    "seguranca": null,
+   "ancora_memoria": "Mãos no quadril dele, o meu para trás: distância primeiro.",
+   "dica_drill": "1 minuto em dupla: o parceiro abraça pela frente, por cima dos braços. Leve as mãos ao quadril dele, recue o seu e baixe a base, com as costas retas. Repita aumentando um pouco o aperto.",
    "perguntas": [
     {
+     "id": "D07-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é o objetivo de “Abraço pela frente por cima dos braços”?",
+     "enunciado": "Ele abraça pela frente e prende os seus braços. Qual é a meta da defesa?",
      "alternativas": [
-      "Aliviar e sair da gravata aplicada por trás",
-      "Absorver o empurrão sem perder a base",
-      "Criar distância e reagir ao abraço frontal",
-      "Neutralizar e controlar quem agarra suas duas golas"
+      "Abraçar de volta e segurar firme",
+      "Prender as mãos dele no seu peito",
+      "Aliviar o braço dele no pescoço",
+      "Criar distância para poder reagir"
      ],
-     "correta": 2,
-     "explicacao": "Abraço pela frente por cima dos braços serve para: criar distância e reagir ao abraço frontal."
+     "correta": 3,
+     "explicacao": "Certo: colado, ele levanta você; com distância, há saída.",
+     "explicacoes": [
+      "Abraçar e ficar parado é o erro comum da D12.",
+      "Isso é da pegada de duas golas (D08).",
+      "Aliviar o pescoço é das gravatas (D01); aqui é o tronco.",
+      "Certo: colado, ele levanta você; com distância, há saída."
+     ]
     },
     {
+     "id": "D07-Q2",
      "tipo": "prerequisito",
-     "enunciado": "Em “Abraço pela frente por cima dos braços”, o que precisa estar certo antes de tudo?",
+     "enunciado": "O abraço fechou pela frente, por cima dos seus braços. Onde as mãos vão primeiro?",
      "alternativas": [
-      "Pés em base antes do contato",
-      "Mão na frente do rosto/queixo do agressor",
-      "Mãos no quadril do agressor",
-      "Baixar a base e abrir os cotovelos"
+      "No queixo dele",
+      "Nos dedos dele",
+      "No quadril dele",
+      "Nas costas dele"
      ],
      "correta": 2,
-     "explicacao": "Primeiro: mãos no quadril do agressor; sem isso a técnica não encaixa."
+     "explicacao": "Certo: é onde as mãos alcançam e onde nasce a distância.",
+     "explicacoes": [
+      "O queixo é da D12; aqui os braços presos não sobem.",
+      "Atacar os dedos é do abraço por trás (D11).",
+      "Certo: é onde as mãos alcançam e onde nasce a distância.",
+      "Mãos nas costas colam os corpos, e ele levanta você."
+     ]
     },
     {
+     "id": "D07-Q3",
      "tipo": "principio",
-     "enunciado": "Qual princípio fundamental está mais em jogo em “Abraço pela frente por cima dos braços”?",
+     "enunciado": "Por que levar o seu quadril para trás nesse abraço?",
      "alternativas": [
-      "Base",
-      "Desequilíbrio (kuzushi)",
-      "Espaço e moldura (frames)",
-      "Pegadas"
-     ],
-     "correta": 2,
-     "explicacao": "Espaço e moldura (frames): Criar ou negar espaço com antebraços, joelhos e pés."
-    },
-    {
-     "tipo": "erro",
-     "enunciado": "Qual é o erro mais comum em “Abraço pela frente por cima dos braços”?",
-     "alternativas": [
-      "Ficar de quadril colado e ser levantado",
-      "Puxar o braço reto contra a força da mão",
-      "Abraçar de volta e ficar parado",
-      "Recuar e ficar na distância do tapa"
+      "Com espaço, ele perde a alavanca para erguer",
+      "Com espaço, as suas costas podem curvar",
+      "Com o quadril longe, a base pode ficar alta",
+      "Com espaço, as mãos podem soltar o quadril dele"
      ],
      "correta": 0,
-     "explicacao": "Esse é o erro típico. O certo: distância antes de entrar."
+     "explicacao": "Certo: é espaço; longe do seu quadril, ele tem menos força.",
+     "explicacoes": [
+      "Certo: é espaço; longe do seu quadril, ele tem menos força.",
+      "Curvar quebra a postura; ela precisa continuar firme.",
+      "A base baixa junto; alta, você ainda pode ser erguido.",
+      "As mãos ficam ali; sem elas, ele fecha a distância de novo."
+     ]
     },
     {
-     "tipo": "continuacao",
-     "enunciado": "Em “Abraço pela frente por cima dos braços”, o parceiro reage assim: “Aperta mais o abraço”. O que vem depois?",
+     "id": "D07-Q4",
+     "tipo": "erro",
+     "enunciado": "Você deixa o quadril colado no dele durante o abraço. O que ele consegue fazer?",
      "alternativas": [
-      "Defesa de pegada de duas golas",
-      "Defesa de gravata por trás puxando",
-      "Abraço pela frente por baixo dos braços",
-      "Saída de gravata lateral"
+      "Prender só um dos braços",
+      "Cair sozinho para trás",
+      "Passar para a pegada nas golas",
+      "Levantar você do chão"
      ],
-     "correta": 2,
-     "explicacao": "A continuação natural é Abraço pela frente por baixo dos braços, que parte de: em pé – agarrado pelo agressor."
+     "correta": 3,
+     "explicacao": "Certo: quadril colado é o erro comum desta defesa.",
+     "explicacoes": [
+      "O abraço já prende os dois; colado, ele fica mais justo.",
+      "Colado, ele ganha base para erguer, e não perde.",
+      "Golas pedem distância (D08); colado, ele usa o abraço.",
+      "Certo: quadril colado é o erro comum desta defesa."
+     ]
     },
     {
-     "tipo": "detalhe",
-     "enunciado": "Qual destes é um detalhe decisivo de “Abraço pela frente por cima dos braços”?",
+     "id": "D07-Q5",
+     "tipo": "continuacao",
+     "enunciado": "Ele trocou o abraço frontal: agora os braços dele passam por baixo dos seus. Como reagir?",
      "alternativas": [
-      "Base baixa o tempo todo",
-      "Distância antes de entrar",
-      "Não travar no lugar",
-      "Polegar é o ponto fraco"
+      "Abraçar de volta e ficar no lugar",
+      "Empurrar o queixo dele e recuar o quadril",
+      "Abrir os cotovelos para soltar os braços",
+      "Prender as mãos dele contra o seu peito"
      ],
      "correta": 1,
-     "explicacao": "Detalhe decisivo: distância antes de entrar."
+     "explicacao": "Certo: é a D12; com os braços livres, o queixo quebra a postura.",
+     "explicacoes": [
+      "Abraçar e ficar parado é o erro comum da D12.",
+      "Certo: é a D12; com os braços livres, o queixo quebra a postura.",
+      "Os braços já estão livres; isso é do abraço por trás (D06).",
+      "As mãos dele estão nas suas costas; isso é da D08."
+     ]
+    },
+    {
+     "id": "D07-Q6",
+     "tipo": "situacao",
+     "enunciado": "Suas mãos estão no quadril dele, e ele aperta mais o abraço. Como você responde?",
+     "alternativas": [
+      "Recua o quadril e baixa a base, com a postura firme",
+      "Empurra só com os braços, de pernas retas",
+      "Cola o quadril nele e tenta girar",
+      "Tira as mãos e abraça as costas dele"
+     ],
+     "correta": 0,
+     "explicacao": "Certo: quadril e base vencem o aperto melhor que os braços.",
+     "explicacoes": [
+      "Certo: quadril e base vencem o aperto melhor que os braços.",
+      "Só braço cansa rápido, e ereto você pode ser erguido.",
+      "Quadril colado dá a ele a chance de levantar.",
+      "Sem as mãos no quadril, a distância some."
+     ]
+    },
+    {
+     "id": "D07-Q7",
+     "tipo": "comparacao",
+     "enunciado": "Por que aqui as mãos vão ao quadril, e no abraço por baixo (D12) a mão vai ao queixo?",
+     "alternativas": [
+      "Aqui ele abraça você por trás",
+      "Aqui a distância não é necessária",
+      "Aqui os seus braços estão presos",
+      "Aqui a base precisa ficar mais alta"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: por cima dos braços, as mãos só alcançam o quadril.",
+     "explicacoes": [
+      "Nos dois ele está à frente; por trás são a D06 e a D11.",
+      "A distância é a meta aqui; nos dois o quadril recua.",
+      "Certo: por cima dos braços, as mãos só alcançam o quadril.",
+      "Nos dois a base baixa, para ele não levantar você."
+     ]
+    },
+    {
+     "id": "D07-Q8",
+     "tipo": "situacao",
+     "enunciado": "A distância já abriu. Qual cuidado vale antes de entrar com a joelhada ou a queda?",
+     "alternativas": [
+      "Estar com as pernas retas e o peito colado",
+      "Estar com a base baixa e a postura firme",
+      "Estar com a cabeça baixa e as costas curvas",
+      "Estar com os pés juntos, perto dos dele"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: entrar equilibrado protege você e o parceiro.",
+     "explicacoes": [
+      "Ereto e colado, ele volta a abraçar e levanta você.",
+      "Certo: entrar equilibrado protege você e o parceiro.",
+      "Curvado, você perde a postura e expõe o pescoço.",
+      "Pés juntos tiram a base; ele derruba você primeiro."
+     ]
     }
    ]
   },
@@ -4533,78 +5025,160 @@
     }
    ],
    "seguranca": null,
+   "ancora_memoria": "Trava no peito, gira o corpo, desce junto.",
+   "dica_drill": "1 minuto em dupla: o parceiro segura as duas golas. Prenda as mãos dele no peito e gire o corpo devagar até ele sentir o punho. Pare, solte e troque o lado. Sem tranco.",
    "perguntas": [
     {
+     "id": "D08-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é o objetivo de “Defesa de pegada de duas golas”?",
+     "enunciado": "Ele agarra as suas duas golas. Qual é a meta desta defesa?",
      "alternativas": [
-      "Se proteger dos socos enquanto sai da gravata lateral",
-      "Aliviar a guilhotina em pé e sair",
-      "Criar distância e reagir ao abraço frontal",
-      "Neutralizar e controlar quem agarra suas duas golas"
+      "Arrancar as mãos dele das golas, uma por uma",
+      "Abrir distância empurrando o quadril dele",
+      "Neutralizar as mãos e controlar quem agarrou",
+      "Entrar por dentro e fechar o clinche nele"
      ],
-     "correta": 3,
-     "explicacao": "Defesa de pegada de duas golas serve para: neutralizar e controlar quem agarra suas duas golas."
+     "correta": 2,
+     "explicacao": "Certo: as mãos dele viram o seu ponto de controle.",
+     "explicacoes": [
+      "Soltar uma por uma é o erro comum desta defesa.",
+      "Mãos no quadril é do abraço pela frente (D07).",
+      "Certo: as mãos dele viram o seu ponto de controle.",
+      "Fechar o clinche é da defesa de tapa (D10)."
+     ]
     },
     {
+     "id": "D08-Q2",
      "tipo": "prerequisito",
-     "enunciado": "Em “Defesa de pegada de duas golas”, o que precisa estar certo antes de tudo?",
+     "enunciado": "Nesta defesa com giro do corpo, o que você faz antes de girar?",
      "alternativas": [
-      "Dar passos para trás acompanhando o puxão",
-      "Proteger o pescoço com a mão de dentro",
-      "Duas mãos puxando o braço que estrangula",
-      "Travar as mãos do agressor contra o próprio peito"
-     ],
-     "correta": 3,
-     "explicacao": "Primeiro: travar as mãos do agressor contra o próprio peito; sem isso a técnica não encaixa."
-    },
-    {
-     "tipo": "principio",
-     "enunciado": "Qual princípio fundamental está mais em jogo em “Defesa de pegada de duas golas”?",
-     "alternativas": [
-      "Posição antes da finalização",
-      "Alavanca",
-      "Base",
-      "Postura"
-     ],
-     "correta": 1,
-     "explicacao": "Alavanca: Usar estrutura e ângulo em vez de força."
-    },
-    {
-     "tipo": "erro",
-     "enunciado": "Qual é o erro mais comum em “Defesa de pegada de duas golas”?",
-     "alternativas": [
-      "Tentar sair sem proteger o rosto",
-      "Tentar soltar as mãos dele uma por uma",
-      "Abraçar de volta e ficar parado",
-      "Resistir parado e ser arrastado"
-     ],
-     "correta": 1,
-     "explicacao": "Esse é o erro típico. O certo: travar antes de girar."
-    },
-    {
-     "tipo": "continuacao",
-     "enunciado": "Em “Defesa de pegada de duas golas”, o parceiro reage assim: “Empurra contra a parede”. O que vem depois?",
-     "alternativas": [
-      "Abraço pela frente por cima dos braços",
-      "Saída de gravata lateral no chão",
-      "Defesa de gravata por trás",
-      "Defesa de pegada no punho"
-     ],
-     "correta": 3,
-     "explicacao": "A continuação natural é Defesa de pegada no punho, que parte de: em pé – agarrado pelo agressor."
-    },
-    {
-     "tipo": "detalhe",
-     "enunciado": "Qual destes é um detalhe decisivo de “Defesa de pegada de duas golas”?",
-     "alternativas": [
-      "Travar antes de girar",
-      "Pescoço primeiro, saída depois",
-      "Base baixa evita ser levantado",
-      "Avançar, nunca recuar"
+      "Prende as mãos dele contra o seu peito",
+      "Puxa as suas golas para longe das mãos dele",
+      "Abaixa o corpo com as mãos dele soltas",
+      "Solta primeiro a mão mais fraca dele"
      ],
      "correta": 0,
-     "explicacao": "Detalhe decisivo: travar antes de girar."
+     "explicacao": "Certo: travar antes de girar faz o giro chegar ao punho.",
+     "explicacoes": [
+      "Certo: travar antes de girar faz o giro chegar ao punho.",
+      "Puxar as golas é disputa de força e não trava as mãos.",
+      "Sem travar, ele solta quando quer e não há controle.",
+      "Soltar uma mão é o erro comum; a outra continua."
+     ]
+    },
+    {
+     "id": "D08-Q3",
+     "tipo": "principio",
+     "enunciado": "Por que girar o corpo inteiro, e não só os braços?",
+     "alternativas": [
+      "O giro do corpo dispensa prender as mãos dele",
+      "O corpo girando solta as golas sem torção",
+      "O giro do corpo permite ficar com a base alta",
+      "O corpo todo vence a força dos punhos dele"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: é alavanca; seu tronco contra o punho, e não braço contra braço.",
+     "explicacoes": [
+      "Sem prender as mãos, o giro não chega ao punho.",
+      "O efeito vem da torção do punho preso no peito.",
+      "Você precisa abaixar para levar o agressor ao chão.",
+      "Certo: é alavanca; seu tronco contra o punho, e não braço contra braço."
+     ]
+    },
+    {
+     "id": "D08-Q4",
+     "tipo": "erro",
+     "enunciado": "Você tenta soltar as mãos dele uma por uma. O que costuma acontecer?",
+     "alternativas": [
+      "As duas abrem quando a primeira solta",
+      "Uma abre, e a outra segue segurando",
+      "O punho dele torce e ele vai ao chão",
+      "Ele perde a base e cai para a frente"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: ele mantém o controle e volta a pegar a gola.",
+     "explicacoes": [
+      "Cada mão segura sozinha; a outra não abre junto.",
+      "Certo: ele mantém o controle e volta a pegar a gola.",
+      "A torção vem do giro com as mãos presas no peito.",
+      "Puxar uma mão não tira a base de quem agarra."
+     ]
+    },
+    {
+     "id": "D08-Q5",
+     "tipo": "continuacao",
+     "enunciado": "Ele largou as golas e agarrou só um dos seus punhos. Como soltar?",
+     "alternativas": [
+      "Girar o punho para o polegar dele, com o cotovelo perto",
+      "Puxar o braço reto contra a mão dele",
+      "Girar o punho contra os quatro dedos dele",
+      "Afastar o cotovelo e puxar só com o braço"
+     ],
+     "correta": 0,
+     "explicacao": "Certo: é a D15; o polegar é o ponto fraco da pegada.",
+     "explicacoes": [
+      "Certo: é a D15; o polegar é o ponto fraco da pegada.",
+      "Puxar reto é o erro comum da D15.",
+      "Os quatro dedos são o lado mais forte da pegada.",
+      "O cotovelo fica perto do corpo, e o corpo inteiro puxa."
+     ]
+    },
+    {
+     "id": "D08-Q6",
+     "tipo": "situacao",
+     "enunciado": "Segurando as golas, ele empurra você contra a parede. Como aplicar esta defesa com giro?",
+     "alternativas": [
+      "Solta as mãos dele e empurra o peito reto",
+      "Junta os pés e tenta segurar o empurrão",
+      "Mantém as mãos dele presas e gira o corpo",
+      "Puxa uma das mãos para fora da gola"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: com as mãos travadas, o giro tira você da linha do empurrão.",
+     "explicacoes": [
+      "Empurrar reto vira força contra força, perto da parede.",
+      "Pés juntos é o erro comum da defesa de empurrão (D14).",
+      "Certo: com as mãos travadas, o giro tira você da linha do empurrão.",
+      "Soltar uma por vez deixa a outra empurrando."
+     ]
+    },
+    {
+     "id": "D08-Q7",
+     "tipo": "comparacao",
+     "enunciado": "O que separa a defesa das duas golas (D08) da defesa de punho (D15)?",
+     "alternativas": [
+      "Aqui você puxa reto; lá, gira para o polegar",
+      "Aqui você prende a pegada dele; lá, você a desfaz",
+      "Aqui só os braços trabalham; lá, o corpo inteiro",
+      "Aqui você ataca o polegar; lá, trava no peito"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: na D08 as mãos dele ficam travadas; na D15, seu punho sai.",
+     "explicacoes": [
+      "Puxar reto não serve em nenhuma; aqui se trava e gira.",
+      "Certo: na D08 as mãos dele ficam travadas; na D15, seu punho sai.",
+      "Nas duas o corpo inteiro trabalha, e não só o braço.",
+      "Está invertido: o polegar é da D15 e o peito é da D08."
+     ]
+    },
+    {
+     "id": "D08-Q8",
+     "tipo": "situacao",
+     "enunciado": "As mãos do parceiro estão presas no seu peito. Como girar sem machucar o punho dele?",
+     "alternativas": [
+      "De uma vez, para ele descer logo",
+      "Rápido, segurando só pelos dedos",
+      "Devagar, mas sem ele poder bater",
+      "Devagar, parando quando ele bater"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: o punho é frágil; ele precisa de tempo para bater.",
+     "explicacoes": [
+      "O tranco pode lesionar o punho antes de ele bater.",
+      "Torcer pelos dedos pode machucar e tira o controle.",
+      "Com as mãos presas, combine antes: ele bate com o pé ou avisa.",
+      "Certo: o punho é frágil; ele precisa de tempo para bater."
+     ]
     }
    ]
   },
@@ -4674,78 +5248,160 @@
     }
    ],
    "seguranca": null,
+   "ancora_memoria": "Alivia o braço, ombro por cima, sai pelas costas.",
+   "dica_drill": "1 minuto em dupla: o parceiro encaixa a guilhotina em pé sem apertar. Puxe o antebraço, guarde o queixo, passe o ombro por cima e ande para o lado das costas. Troque a cada repetição.",
    "perguntas": [
     {
+     "id": "D09-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é o objetivo de “Defesa de gravata técnica (guilhotina em pé)”?",
+     "enunciado": "Em pé, ele abraça seu pescoço pela frente com a guilhotina. Qual é a sua meta?",
      "alternativas": [
-      "Escapar da gravata no chão e repor a guarda",
-      "Abrir espaço e escapar do abraço que prende os braços",
-      "Aliviar a guilhotina em pé e sair",
-      "Desfazer o abraço por baixo dos braços com alavanca"
+      "Derrubar ele logo, com o pescoço ainda preso",
+      "Aliviar o pescoço e sair do estrangulamento",
+      "Passar a guarda dele e estabilizar no 100 kg",
+      "Soltar os braços presos pelo abraço dele"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: primeiro tirar a pressão do pescoço, depois sair do alcance do braço.",
+     "explicacoes": [
+      "Cair com o pescoço preso ajuda ele a fechar a guilhotina no chão.",
+      "Certo: primeiro tirar a pressão do pescoço, depois sair do alcance do braço.",
+      "Essa é a meta da defesa da guilhotina no chão (S20), não em pé.",
+      "Braços presos é o problema do abraço por cima dos braços (D07); aqui é o pescoço."
+     ]
+    },
+    {
+     "id": "D09-Q2",
+     "tipo": "prerequisito",
+     "enunciado": "A guilhotina em pé encaixou no seu pescoço. Qual é a primeira ação?",
+     "alternativas": [
+      "Passar o ombro por cima do braço dele",
+      "Andar já para o lado das costas dele",
+      "Puxar o antebraço dele para baixo",
+      "Puxar a cabeça para trás até ela sair"
      ],
      "correta": 2,
-     "explicacao": "Defesa de gravata técnica (guilhotina em pé) serve para: aliviar a guilhotina em pé e sair."
+     "explicacao": "Certo: aliviar o pescoço abre caminho para todo o resto.",
+     "explicacoes": [
+      "O ombro por cima vem depois; com o pescoço apertado, ele não encaixa.",
+      "Ir para as costas é o último passo, quando o pescoço já tem alívio.",
+      "Certo: aliviar o pescoço abre caminho para todo o resto.",
+      "Esse é o erro comum: a cabeça trava no antebraço e o aperto cresce."
+     ]
     },
     {
-     "tipo": "prerequisito",
-     "enunciado": "Em “Defesa de gravata técnica (guilhotina em pé)”, o que precisa estar certo antes de tudo?",
-     "alternativas": [
-      "Dar passos para trás acompanhando o puxão",
-      "Puxar o braço do agressor para aliviar o pescoço",
-      "Baixar a base antes de qualquer ação",
-      "Mão protegendo o rosto ao avançar"
-     ],
-     "correta": 1,
-     "explicacao": "Primeiro: puxar o braço do agressor para aliviar o pescoço; sem isso a técnica não encaixa."
-    },
-    {
+     "id": "D09-Q3",
      "tipo": "principio",
-     "enunciado": "Qual princípio fundamental está mais em jogo em “Defesa de gravata técnica (guilhotina em pé)”?",
+     "enunciado": "Por que aliviar o antebraço antes de ir para o lado das costas dele?",
      "alternativas": [
-      "Timing / ação-reação",
-      "Proteção (pescoço e braços)",
-      "Base",
-      "Posição antes da finalização"
+      "Andar com o pescoço apertado pode fechar mais a guilhotina",
+      "O antebraço dele serve de apoio para você erguer a cabeça",
+      "Puxar o antebraço já faz ele soltar, e a defesa acaba",
+      "Puxar o antebraço tira a base dele e leva ele ao chão"
      ],
-     "correta": 1,
-     "explicacao": "Proteção (pescoço e braços): Pescoço e braços protegidos antes de escapar."
+     "correta": 0,
+     "explicacao": "Certo: proteção vem antes do ângulo; sem alívio, o movimento trabalha para ele.",
+     "explicacoes": [
+      "Certo: proteção vem antes do ângulo; sem alívio, o movimento trabalha para ele.",
+      "Erguer a cabeça contra o antebraço é o erro comum e aumenta a pressão.",
+      "Puxar alivia, mas ele ainda segura; faltam o ombro e o ângulo.",
+      "A puxada protege o seu pescoço; ela não derruba ninguém sozinha."
+     ]
     },
     {
+     "id": "D09-Q4",
      "tipo": "erro",
-     "enunciado": "Qual é o erro mais comum em “Defesa de gravata técnica (guilhotina em pé)”?",
+     "enunciado": "Você puxa a cabeça para trás com força. O que tende a acontecer?",
      "alternativas": [
-      "Abraçar de volta e ficar parado",
-      "Tentar soltar as mãos dele uma por uma",
-      "Tentar empurrar a cabeça dele de costas no chão",
-      "Puxar a cabeça para trás com força"
+      "A pegada dele abre e a sua cabeça sai limpa",
+      "Ele perde a base e cai de costas no chão",
+      "O seu ombro sobe e encaixa sobre o braço dele",
+      "O antebraço dele aperta mais o seu pescoço"
      ],
      "correta": 3,
-     "explicacao": "Esse é o erro típico. O certo: aliviar antes de sair."
+     "explicacao": "Certo: você puxa o pescoço contra o braço que estrangula.",
+     "explicacoes": [
+      "Com a pegada fechada, a cabeça trava no antebraço em vez de sair.",
+      "Puxar para trás traz ele na sua direção, com a pegada firme.",
+      "O ombro só passa por cima depois de aliviar e chegar perto.",
+      "Certo: você puxa o pescoço contra o braço que estrangula."
+     ]
     },
     {
+     "id": "D09-Q5",
      "tipo": "continuacao",
-     "enunciado": "Em “Defesa de gravata técnica (guilhotina em pé)”, o parceiro reage assim: “Puxa a guarda com a guilhotina”. O que vem depois?",
+     "enunciado": "Ele puxa a guarda sem soltar a guilhotina. Você fica por cima, na guarda fechada. O que continua daqui?",
      "alternativas": [
-      "Defesa da guilhotina no chão",
-      "Saída de gravata lateral no chão",
-      "Defesa de pegada no punho",
-      "Abraço por trás por baixo dos braços"
+      "Puxar o braço e escorregar, como no mata-leão",
+      "Aliviar, pôr o ombro no pescoço e passar a guarda",
+      "Ficar de lado e repor a guarda, como na gravata",
+      "Baixar a base e girar para dentro, ainda em pé"
      ],
-     "correta": 0,
-     "explicacao": "A continuação natural é Defesa da guilhotina no chão, que parte de: guarda fechada – por cima."
+     "correta": 1,
+     "explicacao": "Certo: é a defesa da guilhotina no chão (S20), para o lado do braço.",
+     "explicacoes": [
+      "Essa é a defesa do mata-leão no chão (S21), com ele nas suas costas.",
+      "Certo: é a defesa da guilhotina no chão (S20), para o lado do braço.",
+      "Repor a guarda é da gravata lateral no chão (D05); aqui você está por cima.",
+      "Girar em pé é a defesa do mata-leão em pé (D13); vocês já estão no chão."
+     ]
     },
     {
-     "tipo": "detalhe",
-     "enunciado": "Qual destes é um detalhe decisivo de “Defesa de gravata técnica (guilhotina em pé)”?",
+     "id": "D09-Q6",
+     "tipo": "situacao",
+     "enunciado": "Você aliviou o pescoço e guardou o queixo, mas ele ainda segura. Qual é o próximo passo?",
      "alternativas": [
-      "Aliviar antes de sair",
-      "Não travar no lugar",
-      "Base baixa evita ser levantado",
-      "Pescoço protegido primeiro"
+      "Soltar o antebraço dele para empurrar o quadril",
+      "Erguer a cabeça e recuar em linha reta",
+      "Passar o ombro por cima do braço que aperta",
+      "Abraçar a cintura dele e ficar parado à frente"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: o ombro tira o ângulo do aperto e abre o lado das costas.",
+     "explicacoes": [
+      "Largar o antebraço devolve a pressão ao pescoço antes da saída.",
+      "Recuar puxa a cabeça contra o braço dele, que é o erro comum.",
+      "Certo: o ombro tira o ângulo do aperto e abre o lado das costas.",
+      "Parado à frente, você segue na linha em que a guilhotina aperta."
+     ]
+    },
+    {
+     "id": "D09-Q7",
+     "tipo": "comparacao",
+     "enunciado": "Depois de aliviar o pescoço, o que muda da guilhotina em pé para a do chão?",
+     "alternativas": [
+      "Em pé, você vai para as costas; no chão, passa a guarda",
+      "Em pé, você recua reto; no chão, empurra ele para trás",
+      "Em pé, você repõe a guarda; no chão, vai para as costas",
+      "Em pé, você abre os cotovelos; no chão, levanta reto"
      ],
      "correta": 0,
-     "explicacao": "Detalhe decisivo: aliviar antes de sair."
+     "explicacao": "Certo: a D09 sai para o lado das costas; a S20 passa e pressiona no 100 kg.",
+     "explicacoes": [
+      "Certo: a D09 sai para o lado das costas; a S20 passa e pressiona no 100 kg.",
+      "Recuar reto e empurrar para trás são os erros comuns das duas defesas.",
+      "Repor a guarda é de quem está por baixo; na S20 você está por cima.",
+      "Abrir os cotovelos é do abraço por trás (D06); levantar reto aperta o pescoço."
+     ]
+    },
+    {
+     "id": "D09-Q8",
+     "tipo": "situacao",
+     "enunciado": "No treino, a guilhotina apertou de verdade antes de você aliviar. O que fazer?",
+     "alternativas": [
+      "Girar a cabeça com força até escapar",
+      "Prender o ar e tentar mais uma saída",
+      "Cair no chão para quebrar a pegada dele",
+      "Bater logo, para ele soltar na hora"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: bater cedo protege o pescoço e permite repetir a defesa.",
+     "explicacoes": [
+      "Torcer o pescoço preso pode causar lesão e não abre a pegada.",
+      "Insistir no aperto pode levar ao desmaio em poucos segundos.",
+      "Cair com o pescoço preso soma o peso do corpo ao aperto.",
+      "Certo: bater cedo protege o pescoço e permite repetir a defesa."
+     ]
     }
    ]
   },
@@ -4811,78 +5467,160 @@
     }
    ],
    "seguranca": null,
+   "ancora_memoria": "Mão no rosto, entra por dentro, cola.",
+   "dica_drill": "1 minuto em dupla: o parceiro faz um tapa lento e aberto, sem contato. Entre por dentro com a mão no rosto e feche o clinche com a base baixa. Alterne o lado a cada repetição.",
    "perguntas": [
     {
+     "id": "D10-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é o objetivo de “Defesa de tapa”?",
+     "enunciado": "Nesta defesa de tapa, o que você busca?",
      "alternativas": [
-      "Aliviar a guilhotina em pé e sair",
-      "Escapar da gravata no chão e repor a guarda",
-      "Fechar a distância por dentro do tapa e controlar",
-      "Desfazer o abraço por baixo dos braços com alavanca"
-     ],
-     "correta": 2,
-     "explicacao": "Defesa de tapa serve para: fechar a distância por dentro do tapa e controlar."
-    },
-    {
-     "tipo": "prerequisito",
-     "enunciado": "Em “Defesa de tapa”, o que precisa estar certo antes de tudo?",
-     "alternativas": [
-      "Proteger o pescoço com a mão de dentro",
-      "Mãos no quadril do agressor",
-      "Dar passos para trás acompanhando o puxão",
-      "Mão protegendo o rosto ao avançar"
-     ],
-     "correta": 3,
-     "explicacao": "Primeiro: mão protegendo o rosto ao avançar; sem isso a técnica não encaixa."
-    },
-    {
-     "tipo": "principio",
-     "enunciado": "Qual princípio fundamental está mais em jogo em “Defesa de tapa”?",
-     "alternativas": [
-      "Timing / ação-reação",
-      "Pegadas",
-      "Ângulo",
-      "Alavanca"
+      "Entrar por dentro do golpe e controlar de perto",
+      "Recuar um pouco para o tapa passar à sua frente",
+      "Recuar um pé e absorver a força com a base",
+      "Segurar a mão dele no ar e girar o seu punho"
      ],
      "correta": 0,
-     "explicacao": "Timing / ação-reação: Usar a reação do parceiro a seu favor."
+     "explicacao": "Certo: colado nele, o tapa perde espaço e você controla.",
+     "explicacoes": [
+      "Certo: colado nele, o tapa perde espaço e você controla.",
+      "Recuar pouco é o erro comum: você segue no alcance do golpe seguinte.",
+      "Isso serve para o empurrão (D14); o tapa pede entrar por dentro.",
+      "Girar o punho é da pegada no punho (D15); mirar a mão no ar falha fácil."
+     ]
     },
     {
-     "tipo": "erro",
-     "enunciado": "Qual é o erro mais comum em “Defesa de tapa”?",
+     "id": "D10-Q2",
+     "tipo": "prerequisito",
+     "enunciado": "O que precisa estar no lugar no instante em que você avança?",
      "alternativas": [
-      "Resistir parado e ser arrastado",
-      "Recuar e ficar na distância do tapa",
-      "Ficar ereto e ser levantado do chão",
-      "Tentar soltar o abraço só com força dos braços"
-     ],
-     "correta": 1,
-     "explicacao": "Esse é o erro típico. O certo: avançar, nunca recuar."
-    },
-    {
-     "tipo": "continuacao",
-     "enunciado": "Em “Defesa de tapa”, o parceiro reage assim: “Tenta empurrar para afastar”. O que vem depois?",
-     "alternativas": [
-      "Saída de gravata lateral com soco",
-      "Abraço pela frente por cima dos braços",
-      "Estrangulamento relógio (clock choke)",
-      "Raspagem da meia guarda funda"
-     ],
-     "correta": 1,
-     "explicacao": "A continuação natural é Abraço pela frente por cima dos braços, que parte de: em pé – agarrado pelo agressor."
-    },
-    {
-     "tipo": "detalhe",
-     "enunciado": "Qual destes é um detalhe decisivo de “Defesa de tapa”?",
-     "alternativas": [
-      "Distância antes de entrar",
-      "Base nunca com os pés paralelos",
-      "Não travar no lugar",
-      "Avançar, nunca recuar"
+      "As duas mãos buscando a cintura dele",
+      "Um braço esticado para pegar o punho dele",
+      "Os braços baixos, prontos para o abraço",
+      "Uma mão protegendo o seu rosto"
      ],
      "correta": 3,
-     "explicacao": "Detalhe decisivo: avançar, nunca recuar."
+     "explicacao": "Certo: se o tapa vier antes do clinche, a mão recebe, não o rosto.",
+     "explicacoes": [
+      "Com as duas mãos embaixo, o rosto fica aberto no pior momento.",
+      "Tentar pegar a mão no ar deixa você parado na distância do tapa.",
+      "Braços baixos só servem depois de colar; na entrada, o rosto vem primeiro.",
+      "Certo: se o tapa vier antes do clinche, a mão recebe, não o rosto."
+     ]
+    },
+    {
+     "id": "D10-Q3",
+     "tipo": "principio",
+     "enunciado": "Por que entrar assim que o braço dele começa a se mover?",
+     "alternativas": [
+      "No fim, a mão dele já chegou sem perigo",
+      "No começo, o golpe ainda tem pouca força",
+      "No começo, ele está sem base e cai sozinho",
+      "No fim, o braço dele fica fácil de segurar"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: é o timing; você chega antes de o braço ganhar velocidade.",
+     "explicacoes": [
+      "É ao contrário: no fim do caminho a mão chega com mais força.",
+      "Certo: é o timing; você chega antes de o braço ganhar velocidade.",
+      "Ele ainda tem base; é o clinche que dá controle a você.",
+      "Esperar o fim do golpe é receber o tapa na distância dele."
+     ]
+    },
+    {
+     "id": "D10-Q4",
+     "tipo": "erro",
+     "enunciado": "Você dá um passo curto para trás e para à frente dele. Qual é o problema?",
+     "alternativas": [
+      "Você fica colado demais para fechar o clinche",
+      "Você perde a chance de segurar a mão dele no ar",
+      "Você continua na distância em que o tapa alcança",
+      "Você fica com o peso à frente e ele puxa você"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: é o erro comum; ali ele bate de novo e você não controla.",
+     "explicacoes": [
+      "É o contrário: recuando, você fica longe demais para o clinche.",
+      "Segurar a mão no ar não é o plano; o plano é entrar por dentro.",
+      "Certo: é o erro comum; ali ele bate de novo e você não controla.",
+      "Recuar leva o peso para trás; o problema aqui é a distância."
+     ]
+    },
+    {
+     "id": "D10-Q5",
+     "tipo": "continuacao",
+     "enunciado": "Você fechou a distância e ele abraça você pela frente, prendendo seus dois braços. O que continua daqui?",
+     "alternativas": [
+      "Mãos no quadril dele e o seu quadril para trás",
+      "Mão no queixo dele, empurrando a cabeça para trás",
+      "Cotovelos abertos e giro para ficar de frente",
+      "Mãos no antebraço dele, puxando para baixo"
+     ],
+     "correta": 0,
+     "explicacao": "Certo: é a defesa do abraço frontal por cima dos braços (D07).",
+     "explicacoes": [
+      "Certo: é a defesa do abraço frontal por cima dos braços (D07).",
+      "Essa é do abraço por baixo (D12), quando os seus braços estão livres.",
+      "Essa é do abraço por trás (D06); aqui ele já está à sua frente.",
+      "Puxar o antebraço é para o pescoço preso (D09, D13), não para abraço no tronco."
+     ]
+    },
+    {
+     "id": "D10-Q6",
+     "tipo": "situacao",
+     "enunciado": "Você chegou ao clinche e ele empurra para afastar. Como manter o controle?",
+     "alternativas": [
+      "Esticar os braços e empurrar ele de volta",
+      "Juntar os pés e puxar o pescoço dele",
+      "Soltar o abraço e parar à frente dele",
+      "Ficar colado nele, com a base baixa"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: sem espaço, ele não arma outro golpe nem empurra com força.",
+     "explicacoes": [
+      "Braço esticado abre de novo a distância de que o tapa precisa.",
+      "Pés juntos tiram a sua base e o empurrão derruba você.",
+      "Parar à frente devolve a ele a distância do tapa.",
+      "Certo: sem espaço, ele não arma outro golpe nem empurra com força."
+     ]
+    },
+    {
+     "id": "D10-Q7",
+     "tipo": "comparacao",
+     "enunciado": "O que muda da defesa de tapa para a defesa de empurrão?",
+     "alternativas": [
+      "No tapa, você recua um pé; no empurrão, avança",
+      "No tapa, você avança; no empurrão, recua um pé",
+      "No tapa, você firma a base; no empurrão, cobre o rosto",
+      "Nos dois, você recua até sair do alcance do braço"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: o tapa se fecha por dentro; o empurrão se absorve com a base (D14).",
+     "explicacoes": [
+      "Está trocado: recuar no tapa deixa o rosto no alcance da mão.",
+      "Certo: o tapa se fecha por dentro; o empurrão se absorve com a base (D14).",
+      "Está trocado: o rosto corre risco no tapa, e a base no empurrão.",
+      "As duas fichas terminam no clinche, perto, e não longe dele."
+     ]
+    },
+    {
+     "id": "D10-Q8",
+     "tipo": "situacao",
+     "enunciado": "No clinche, ele para de reagir. Qual é a atitude mais segura?",
+     "alternativas": [
+      "Soltar tudo de uma vez e baixar as mãos à frente dele",
+      "Revidar com um tapa enquanto ele está preso no clinche",
+      "Manter o controle e só sair quando houver espaço seguro",
+      "Derrubar com toda a força, mesmo com ele parado"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: o objetivo é parar a agressão e sair protegido.",
+     "explicacoes": [
+      "Ele ainda está perto e pode bater de novo, com o seu rosto aberto.",
+      "Revidar reabre a briga e tira você do controle que já tinha.",
+      "Certo: o objetivo é parar a agressão e sair protegido.",
+      "Sem ameaça, a queda forte só cria risco de lesão para os dois."
+     ]
     }
    ]
   },
@@ -4949,78 +5687,160 @@
     }
    ],
    "seguranca": null,
+   "ancora_memoria": "Base primeiro, alavanca depois, gira e sai.",
+   "dica_drill": "1 minuto em dupla: o parceiro abraça sua cintura por trás, com os seus braços livres. Baixe o quadril, abra a pegada com pressão leve e gire para ficar de frente. Troque a cada repetição.",
    "perguntas": [
     {
+     "id": "D11-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é o objetivo de “Abraço por trás por baixo dos braços”?",
+     "enunciado": "Ele abraça sua cintura por trás e os seus braços estão livres. Qual é a meta?",
      "alternativas": [
-      "Escapar da gravata no chão e repor a guarda",
-      "Desfazer o abraço por baixo dos braços com alavanca",
-      "Abrir espaço e escapar do abraço que prende os braços",
-      "Se proteger dos socos enquanto sai da gravata lateral"
+      "Abrir os cotovelos para soltar os braços presos",
+      "Tirar o braço dele do pescoço com as duas mãos",
+      "Desfazer o abraço com alavanca e girar para sair",
+      "Empurrar o queixo dele para trás e criar espaço"
      ],
-     "correta": 1,
-     "explicacao": "Abraço por trás por baixo dos braços serve para: desfazer o abraço por baixo dos braços com alavanca."
+     "correta": 2,
+     "explicacao": "Certo: base baixa, alavanca na pegada e giro para a frente dele.",
+     "explicacoes": [
+      "Isso é do abraço por cima dos braços (D06); aqui eles já estão livres.",
+      "Esse é o mata-leão em pé (D13); aqui a pegada está na cintura.",
+      "Certo: base baixa, alavanca na pegada e giro para a frente dele.",
+      "Isso é do abraço pela frente (D12); aqui ele está atrás de você."
+     ]
     },
     {
+     "id": "D11-Q2",
      "tipo": "prerequisito",
-     "enunciado": "Em “Abraço por trás por baixo dos braços”, o que precisa estar certo antes de tudo?",
+     "enunciado": "Ele acabou de travar o abraço na sua cintura, por trás. Qual é a primeira ação?",
      "alternativas": [
-      "Mão na frente do rosto/queixo do agressor",
-      "Girar o punho na direção do polegar do agressor",
-      "Baixar a base antes de qualquer ação",
-      "Proteger o rosto com a mão livre"
+      "Dobrar os joelhos e baixar o quadril",
+      "Puxar as mãos dele com toda a força",
+      "Girar logo, ainda com as pernas retas",
+      "Pegar os dedos dele, com o corpo ereto"
      ],
-     "correta": 2,
-     "explicacao": "Primeiro: baixar a base antes de qualquer ação; sem isso a técnica não encaixa."
+     "correta": 0,
+     "explicacao": "Certo: base primeiro; só depois você mexe na pegada.",
+     "explicacoes": [
+      "Certo: base primeiro; só depois você mexe na pegada.",
+      "Só força de braço é o erro comum, e em pé reto ele ergue você.",
+      "Com as pernas retas, o giro facilita ele levantar você.",
+      "A alavanca nos dedos vem depois; ereto, você sai do chão antes."
+     ]
     },
     {
+     "id": "D11-Q3",
      "tipo": "principio",
-     "enunciado": "Qual princípio fundamental está mais em jogo em “Abraço por trás por baixo dos braços”?",
+     "enunciado": "Por que baixar a base antes de mexer na pegada dele?",
      "alternativas": [
-      "Postura",
-      "Espaço e moldura (frames)",
-      "Base",
-      "Ângulo"
-     ],
-     "correta": 2,
-     "explicacao": "Base: Centro de gravidade baixo e apoios bem distribuídos."
-    },
-    {
-     "tipo": "erro",
-     "enunciado": "Qual é o erro mais comum em “Abraço por trás por baixo dos braços”?",
-     "alternativas": [
-      "Puxar o braço reto contra a força da mão",
-      "Ficar com as pernas retas e ser derrubado",
-      "Resistir parado e ser arrastado",
-      "Tentar soltar o abraço só com força dos braços"
+      "Com o quadril baixo, os dedos dele se abrem sozinhos",
+      "Com o quadril baixo, basta puxar com os braços",
+      "Com o quadril baixo, ele troca a cintura pelo pescoço",
+      "Com o quadril baixo, é mais difícil levantar você"
      ],
      "correta": 3,
-     "explicacao": "Esse é o erro típico. O certo: base primeiro."
+     "explicacao": "Certo: com a base firme, sobra tempo para usar a alavanca.",
+     "explicacoes": [
+      "A base não abre a pegada; quem faz isso é a alavanca ou o giro.",
+      "Só força de braço continua sendo o erro, mesmo com boa base.",
+      "Ele subir ao pescoço seria pior para você, não uma vantagem.",
+      "Certo: com a base firme, sobra tempo para usar a alavanca."
+     ]
     },
     {
+     "id": "D11-Q4",
+     "tipo": "erro",
+     "enunciado": "Você tenta abrir o abraço só com a força dos braços. O que tende a acontecer?",
+     "alternativas": [
+      "Ele solta, porque a pegada é mais fraca",
+      "Você cansa e o abraço continua travado",
+      "Ele cai, porque você tirou a base dele",
+      "Você gira livre, mesmo sem baixar a base"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: braço contra braço, a pegada fechada dele leva vantagem.",
+     "explicacoes": [
+      "Mãos travadas são fortes contra um puxão direto; falta alavanca.",
+      "Certo: braço contra braço, a pegada fechada dele leva vantagem.",
+      "Puxar as mãos não mexe nos pés dele; a base dele segue inteira.",
+      "O abraço travado segura o giro, e sem base você pode ser erguido."
+     ]
+    },
+    {
+     "id": "D11-Q5",
      "tipo": "continuacao",
-     "enunciado": "Em “Abraço por trás por baixo dos braços”, o parceiro reage assim: “Tenta levantar e jogar”. O que vem depois?",
+     "enunciado": "Você afrouxa a pegada, mas ele refaz o abraço por trás, agora por cima dos seus braços. O que fazer?",
      "alternativas": [
-      "Defesa de empurrão",
-      "Abraço por trás por cima dos braços",
-      "Saída de gravata lateral",
-      "Passagem contra a meia guarda profunda"
+      "Empurrar o queixo dele com a mão, por cima do ombro",
+      "Pôr as mãos no quadril dele e afastar o seu para trás",
+      "Baixar o quadril, abrir os cotovelos e sair de lado",
+      "Puxar o antebraço dele para baixo e guardar o queixo"
      ],
-     "correta": 1,
-     "explicacao": "A continuação natural é Abraço por trás por cima dos braços, que parte de: em pé – agarrado pelo agressor."
+     "correta": 2,
+     "explicacao": "Certo: com os braços presos, vale a saída do abraço por cima (D06).",
+     "explicacoes": [
+      "A mão no queixo é do abraço pela frente (D12), com os braços livres.",
+      "Isso é do abraço pela frente (D07); de costas, você cola mais nele.",
+      "Certo: com os braços presos, vale a saída do abraço por cima (D06).",
+      "Isso protege o pescoço (D13); aqui ele prende tronco e braços."
+     ]
     },
     {
-     "tipo": "detalhe",
-     "enunciado": "Qual destes é um detalhe decisivo de “Abraço por trás por baixo dos braços”?",
+     "id": "D11-Q6",
+     "tipo": "situacao",
+     "enunciado": "Ele tenta levantar você para jogar. Como responder?",
      "alternativas": [
-      "Travar antes de girar",
-      "Base primeiro",
-      "Avançar, nunca recuar",
-      "Ficar de lado, nunca chapado"
+      "Esticar as pernas e subir junto com a força dele",
+      "Inclinar o tronco para trás, contra o peito dele",
+      "Juntar os pés para ficar mais firme no chão",
+      "Baixar mais o quadril e seguir atacando a pegada"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: a base anula a subida e a alavanca volta a trabalhar.",
+     "explicacoes": [
+      "Subir junto entrega o seu peso para ele levantar e jogar.",
+      "O peso para trás vai para cima dele e facilita a queda.",
+      "Pés juntos estreitam a base e deixam você mais fácil de erguer.",
+      "Certo: a base anula a subida e a alavanca volta a trabalhar."
+     ]
+    },
+    {
+     "id": "D11-Q7",
+     "tipo": "comparacao",
+     "enunciado": "No abraço por trás, o que muda na saída quando ele pega por baixo ou por cima dos braços?",
+     "alternativas": [
+      "Por baixo, você ataca a pegada; por cima, abre os cotovelos",
+      "Por baixo, você abre os cotovelos; por cima, ataca a pegada",
+      "Por baixo, você fica ereto; por cima, precisa baixar a base",
+      "Por baixo, você puxa o antebraço; por cima, guarda o queixo"
+     ],
+     "correta": 0,
+     "explicacao": "Certo: braços livres alcançam as mãos (D11); presos, precisam de espaço antes (D06).",
+     "explicacoes": [
+      "Certo: braços livres alcançam as mãos (D11); presos, precisam de espaço antes (D06).",
+      "Está trocado: abrir os cotovelos só ajuda quando os braços estão presos.",
+      "Nos dois a base baixa vem primeiro; ereto, você é levantado.",
+      "As duas ações protegem o pescoço, como no mata-leão em pé (D13)."
+     ]
+    },
+    {
+     "id": "D11-Q8",
+     "tipo": "situacao",
+     "enunciado": "No treino, como praticar a alavanca nos dedos sem machucar o parceiro?",
+     "alternativas": [
+      "Rápido, em um dedo só, para ele soltar no susto",
+      "Devagar, com pressão leve, parando quando ele soltar",
+      "Com força total, mas só na última repetição",
+      "Torcendo o dedo para o lado até ele bater"
      ],
      "correta": 1,
-     "explicacao": "Detalhe decisivo: base primeiro."
+     "explicacao": "Certo: dedo é articulação pequena e se machuca com pouca força.",
+     "explicacoes": [
+      "O tranco em um dedo só é um jeito fácil de causar lesão.",
+      "Certo: dedo é articulação pequena e se machuca com pouca força.",
+      "Força total em dedo machuca em qualquer repetição.",
+      "O dedo não dobra para o lado; a lesão pode vir antes da batida."
+     ]
     }
    ]
   },
@@ -5082,78 +5902,160 @@
     }
    ],
    "seguranca": null,
+   "ancora_memoria": "Queixo para trás, quadril para longe, base baixa.",
+   "dica_drill": "1 minuto em dupla: o parceiro abraça sua cintura pela frente, com os seus braços livres. Palma no queixo com pressão leve, quadril para trás e base baixa até soltar. Troque a cada repetição.",
    "perguntas": [
     {
+     "id": "D12-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é o objetivo de “Abraço pela frente por baixo dos braços”?",
+     "enunciado": "Ele abraça você pela frente, por baixo dos seus braços. Qual é a meta?",
      "alternativas": [
-      "Criar espaço e reverter o abraço frontal por baixo dos braços",
-      "Abrir espaço e escapar do abraço que prende os braços",
-      "Absorver o empurrão sem perder a base",
-      "Aliviar e sair da gravata aplicada por trás"
-     ],
-     "correta": 0,
-     "explicacao": "Abraço pela frente por baixo dos braços serve para: criar espaço e reverter o abraço frontal por baixo dos braços."
-    },
-    {
-     "tipo": "prerequisito",
-     "enunciado": "Em “Abraço pela frente por baixo dos braços”, o que precisa estar certo antes de tudo?",
-     "alternativas": [
-      "Girar o punho na direção do polegar do agressor",
-      "Baixar a base antes de qualquer ação",
-      "Empurrar o rosto/queixo do agressor",
-      "Proteger o rosto com a mão livre"
-     ],
-     "correta": 2,
-     "explicacao": "Primeiro: empurrar o rosto/queixo do agressor; sem isso a técnica não encaixa."
-    },
-    {
-     "tipo": "principio",
-     "enunciado": "Qual princípio fundamental está mais em jogo em “Abraço pela frente por baixo dos braços”?",
-     "alternativas": [
-      "Alavanca",
-      "Desequilíbrio (kuzushi)",
-      "Base",
-      "Controle de quadril"
-     ],
-     "correta": 0,
-     "explicacao": "Alavanca: Usar estrutura e ângulo em vez de força."
-    },
-    {
-     "tipo": "erro",
-     "enunciado": "Qual é o erro mais comum em “Abraço pela frente por baixo dos braços”?",
-     "alternativas": [
-      "Tentar empurrar a cabeça dele de costas no chão",
-      "Tentar soltar as mãos dele uma por uma",
-      "Abraçar de volta e ficar parado",
-      "Tentar sair antes de aliviar o pescoço"
-     ],
-     "correta": 2,
-     "explicacao": "Esse é o erro típico. O certo: cabeça dele para trás quebra a postura."
-    },
-    {
-     "tipo": "continuacao",
-     "enunciado": "Em “Abraço pela frente por baixo dos braços”, o parceiro reage assim: “Aperta e tenta erguer”. O que vem depois?",
-     "alternativas": [
-      "Abraço pela frente por cima dos braços",
-      "Saída de gravata lateral no chão",
-      "Defesa de gravata por trás",
-      "Defesa de pegada de duas golas"
-     ],
-     "correta": 0,
-     "explicacao": "A continuação natural é Abraço pela frente por cima dos braços, que parte de: em pé – agarrado pelo agressor."
-    },
-    {
-     "tipo": "detalhe",
-     "enunciado": "Qual destes é um detalhe decisivo de “Abraço pela frente por baixo dos braços”?",
-     "alternativas": [
-      "Base baixa o tempo todo",
-      "Pescoço protegido primeiro",
-      "Travar antes de girar",
-      "Cabeça dele para trás quebra a postura"
+      "Colar o quadril no dele e abraçar de volta",
+      "Soltar os seus braços presos pelo abraço",
+      "Aliviar o pescoço e ir para as costas dele",
+      "Quebrar a postura, abrir espaço e sair"
      ],
      "correta": 3,
-     "explicacao": "Detalhe decisivo: cabeça dele para trás quebra a postura."
+     "explicacao": "Certo: a cabeça dele para trás enfraquece o abraço e abre a saída.",
+     "explicacoes": [
+      "Abraçar de volta é o erro comum: tira o espaço e ajuda ele a erguer você.",
+      "Braços presos é o abraço por cima (D07); aqui eles estão livres.",
+      "Isso é da guilhotina em pé (D09); aqui ele prende o seu tronco.",
+      "Certo: a cabeça dele para trás enfraquece o abraço e abre a saída."
+     ]
+    },
+    {
+     "id": "D12-Q2",
+     "tipo": "prerequisito",
+     "enunciado": "O abraço pela frente fechou na sua cintura, com seus braços livres. O que vem primeiro?",
+     "alternativas": [
+      "Abraçar ele de volta e esperar uma brecha",
+      "Pôr a mão no queixo dele e empurrar",
+      "Pular para trás, com as pernas esticadas",
+      "Buscar a perna dele para derrubar de início"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: a mão livre quebra a postura dele antes do quadril sair.",
+     "explicacoes": [
+      "Parado e colado, é ele quem ganha tempo para erguer você.",
+      "Certo: a mão livre quebra a postura dele antes do quadril sair.",
+      "O abraço segura a sua cintura; de pernas retas, você perde a base.",
+      "A queda vem no fim; antes é preciso ter espaço e base."
+     ]
+    },
+    {
+     "id": "D12-Q3",
+     "tipo": "principio",
+     "enunciado": "Por que empurrar o queixo funciona melhor que empurrar o peito dele?",
+     "alternativas": [
+      "A cabeça para trás quebra a postura e o abraço enfraquece",
+      "A pressão no queixo causa dor, e ele solta o abraço",
+      "O peito dele fica longe demais para a sua mão chegar",
+      "A cabeça para trás já afasta o quadril dele sozinha"
+     ],
+     "correta": 0,
+     "explicacao": "Certo: é alavanca; mover a cabeça desalinha o corpo com pouca força.",
+     "explicacoes": [
+      "Certo: é alavanca; mover a cabeça desalinha o corpo com pouca força.",
+      "O efeito vem da postura quebrada, não da dor.",
+      "O peito está colado em você; empurrar ali é disputar força.",
+      "Quem afasta o quadril é você; a mão só quebra a postura."
+     ]
+    },
+    {
+     "id": "D12-Q4",
+     "tipo": "erro",
+     "enunciado": "Você abraça ele de volta e fica parado. O que tende a acontecer?",
+     "alternativas": [
+      "Ele cansa e abre espaço para o seu quadril",
+      "Ele perde a postura e a cabeça vai para trás",
+      "Ele aperta, cola o quadril e ergue você",
+      "Ele solta a cintura para proteger o rosto"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: sem espaço nem base baixa, levantar você fica fácil.",
+     "explicacoes": [
+      "Parado, o abraço dele só fica mais apertado.",
+      "A cabeça dele só vai para trás se a sua mão empurrar.",
+      "Certo: sem espaço nem base baixa, levantar você fica fácil.",
+      "Sem nenhuma ação sua, ele não tem motivo para soltar."
+     ]
+    },
+    {
+     "id": "D12-Q5",
+     "tipo": "continuacao",
+     "enunciado": "Você cria espaço, mas ele refaz o abraço pela frente, agora prendendo seus braços. O que fazer primeiro?",
+     "alternativas": [
+      "Mão no queixo dele, com o braço bem esticado",
+      "Cotovelos abertos e giro para ficar de frente",
+      "Mãos no antebraço dele e o queixo para baixo",
+      "Mãos no quadril dele e o seu quadril para trás"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: com os braços presos, vale a saída do abraço por cima (D07).",
+     "explicacoes": [
+      "Com os braços presos junto ao corpo, a mão não chega ao queixo.",
+      "Isso é do abraço por trás (D06); aqui ele já está à sua frente.",
+      "Isso protege o pescoço (D13); aqui ele prende tronco e braços.",
+      "Certo: com os braços presos, vale a saída do abraço por cima (D07)."
+     ]
+    },
+    {
+     "id": "D12-Q6",
+     "tipo": "situacao",
+     "enunciado": "A cabeça dele já foi para trás, mas ele aperta e tenta erguer você. O que fazer?",
+     "alternativas": [
+      "Tirar a mão do queixo e abraçar o pescoço dele",
+      "Afastar o quadril e baixar a base sem parar",
+      "Subir na ponta dos pés para empurrar mais alto",
+      "Parar no lugar, com as pernas bem esticadas"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: longe e baixo, você fica pesado e ele segue sem postura.",
+     "explicacoes": [
+      "Sem a mão no queixo, ele recupera a postura e a força.",
+      "Certo: longe e baixo, você fica pesado e ele segue sem postura.",
+      "Na ponta dos pés, você fica leve e sem base para resistir.",
+      "Parar quebra o movimento contínuo, e pernas retas facilitam a subida."
+     ]
+    },
+    {
+     "id": "D12-Q7",
+     "tipo": "comparacao",
+     "enunciado": "No abraço pela frente, onde vai a sua mão quando ele pega por baixo ou por cima dos braços?",
+     "alternativas": [
+      "Por baixo, no quadril dele; por cima, no queixo dele",
+      "Por baixo, nas costas dele; por cima, no pescoço dele",
+      "Por baixo, no queixo dele; por cima, no quadril dele",
+      "Nos dois, nas mãos dele, para abrir a pegada à força"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: braço livre alcança o queixo (D12); preso, alcança o quadril (D07).",
+     "explicacoes": [
+      "Está trocado: com os braços presos, a mão não sobe até o queixo.",
+      "Abraçar de volta é o erro comum do abraço por baixo.",
+      "Certo: braço livre alcança o queixo (D12); preso, alcança o quadril (D07).",
+      "As mãos dele estão atrás de você; abrir à força só cansa."
+     ]
+    },
+    {
+     "id": "D12-Q8",
+     "tipo": "situacao",
+     "enunciado": "No treino, como fazer a pressão no queixo do parceiro?",
+     "alternativas": [
+      "Com a palma da mão, de forma gradual, sem tranco",
+      "Com um golpe seco, para a cabeça ir de uma vez",
+      "Com os dedos abertos no rosto, perto dos olhos",
+      "Com as duas mãos, torcendo a cabeça para o lado"
+     ],
+     "correta": 0,
+     "explicacao": "Certo: a pressão gradual quebra a postura com menos risco para o pescoço.",
+     "explicacoes": [
+      "Certo: a pressão gradual quebra a postura com menos risco para o pescoço.",
+      "O tranco pode lesionar o pescoço e a mandíbula do parceiro.",
+      "Dedos perto dos olhos são um risco sério de lesão.",
+      "Torcer o pescoço é perigoso; a direção da técnica é para trás."
+     ]
     }
    ]
   },
@@ -5219,78 +6121,160 @@
     }
    ],
    "seguranca": null,
+   "ancora_memoria": "Duas mãos no braço, queixo baixo, gira para o cotovelo.",
+   "dica_drill": "1 minuto em dupla: o parceiro encaixa o mata-leão em pé sem apertar. Puxe o antebraço com as duas mãos, baixe o queixo e a base e gire para o cotovelo dele. Troque a cada repetição.",
    "perguntas": [
     {
+     "id": "D13-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é o objetivo de “Defesa de mata-leão em pé”?",
+     "enunciado": "Em pé, o braço dele fecha no seu pescoço por trás. Qual é a meta?",
      "alternativas": [
-      "Aliviar a guilhotina em pé e sair",
-      "Desfazer o abraço por baixo dos braços com alavanca",
-      "Fechar a distância por dentro do tapa e controlar",
-      "Defender o mata-leão aplicado em pé"
-     ],
-     "correta": 3,
-     "explicacao": "Defesa de mata-leão em pé serve para: defender o mata-leão aplicado em pé."
-    },
-    {
-     "tipo": "prerequisito",
-     "enunciado": "Em “Defesa de mata-leão em pé”, o que precisa estar certo antes de tudo?",
-     "alternativas": [
-      "Dar passos para trás acompanhando o puxão",
-      "Puxar o braço do agressor para aliviar o pescoço",
-      "Duas mãos puxando o braço que estrangula",
-      "Empurrar o rosto/queixo do agressor"
-     ],
-     "correta": 2,
-     "explicacao": "Primeiro: duas mãos puxando o braço que estrangula; sem isso a técnica não encaixa."
-    },
-    {
-     "tipo": "principio",
-     "enunciado": "Qual princípio fundamental está mais em jogo em “Defesa de mata-leão em pé”?",
-     "alternativas": [
-      "Proteção (pescoço e braços)",
-      "Posição antes da finalização",
-      "Pegadas",
-      "Desequilíbrio (kuzushi)"
-     ],
-     "correta": 0,
-     "explicacao": "Proteção (pescoço e braços): Pescoço e braços protegidos antes de escapar."
-    },
-    {
-     "tipo": "erro",
-     "enunciado": "Qual é o erro mais comum em “Defesa de mata-leão em pé”?",
-     "alternativas": [
-      "Puxar o braço reto contra a força da mão",
-      "Ficar ereto e ser levantado do chão",
-      "Tentar sair sem puxar o braço",
-      "Tentar sair antes de aliviar o pescoço"
-     ],
-     "correta": 2,
-     "explicacao": "Esse é o erro típico. O certo: pescoço protegido primeiro."
-    },
-    {
-     "tipo": "continuacao",
-     "enunciado": "Em “Defesa de mata-leão em pé”, o parceiro reage assim: “Pula nas costas”. O que vem depois?",
-     "alternativas": [
-      "Saída de gravata lateral no chão",
-      "Abraço pela frente por cima dos braços",
-      "Defesa do mata-leão no chão",
-      "Defesa de pegada no punho"
-     ],
-     "correta": 2,
-     "explicacao": "A continuação natural é Defesa do mata-leão no chão, que parte de: costas – defendendo."
-    },
-    {
-     "tipo": "detalhe",
-     "enunciado": "Qual destes é um detalhe decisivo de “Defesa de mata-leão em pé”?",
-     "alternativas": [
-      "Travar antes de girar",
-      "Pescoço protegido primeiro",
-      "Aliviar antes de sair",
-      "Ficar de lado, nunca chapado"
+      "Soltar as mãos dele, travadas na sua cintura",
+      "Impedir o aperto no pescoço e sair sem cair",
+      "Passar o ombro por cima do braço dele",
+      "Ir logo ao chão e começar a defesa por lá"
      ],
      "correta": 1,
-     "explicacao": "Detalhe decisivo: pescoço protegido primeiro."
+     "explicacao": "Certo: pescoço primeiro, com base para não ser arrastado.",
+     "explicacoes": [
+      "Isso é do abraço por trás (D11); aqui o perigo está no pescoço.",
+      "Certo: pescoço primeiro, com base para não ser arrastado.",
+      "Isso é da guilhotina (D09), com ele à sua frente, não atrás.",
+      "Cair com o pescoço preso piora a posição; a meta é resolver em pé."
+     ]
+    },
+    {
+     "id": "D13-Q2",
+     "tipo": "prerequisito",
+     "enunciado": "Você sente o braço dele entrar no seu pescoço por trás. O que as suas mãos fazem primeiro?",
+     "alternativas": [
+      "Vão para trás e agarram a cabeça dele",
+      "Empurram o quadril dele para longe",
+      "Abrem para os lados, buscando espaço",
+      "Puxam o antebraço dele, as duas juntas"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: duas mãos contra um braço aliviam o pescoço.",
+     "explicacoes": [
+      "Com as mãos na cabeça dele, nada protege o seu pescoço.",
+      "Com as mãos no quadril dele, o braço fecha livre no seu pescoço.",
+      "Abrir os braços é do abraço por cima (D06) e deixa o pescoço livre.",
+      "Certo: duas mãos contra um braço aliviam o pescoço."
+     ]
+    },
+    {
+     "id": "D13-Q3",
+     "tipo": "principio",
+     "enunciado": "Você já está puxando o braço. Por que baixar a base em seguida?",
+     "alternativas": [
+      "Para ele não arrastar nem desequilibrar você",
+      "Para pendurar o seu peso no braço dele",
+      "Para ele subir nas suas costas e se cansar",
+      "Para soltar as mãos e pegar a perna dele"
+     ],
+     "correta": 0,
+     "explicacao": "Certo: com base firme, você continua a defesa no lugar.",
+     "explicacoes": [
+      "Certo: com base firme, você continua a defesa no lugar.",
+      "Pendurar o peso no braço aperta o pescoço; quem alivia são as mãos.",
+      "Ele nas costas é pior: é a reação que você quer evitar.",
+      "Soltar o antebraço devolve o aperto ao pescoço."
+     ]
+    },
+    {
+     "id": "D13-Q4",
+     "tipo": "erro",
+     "enunciado": "Você tenta girar sem puxar o braço dele. O que tende a acontecer?",
+     "alternativas": [
+      "O giro abre o braço dele, e a sua cabeça sai sozinha",
+      "O giro desequilibra ele, que cai para a frente",
+      "O aperto fecha no giro, com o pescoço exposto",
+      "O braço dele sobe para o rosto e perde a força"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: é o erro comum; sem aliviar, o movimento ajuda o estrangulamento.",
+     "explicacoes": [
+      "Um braço já fechado no pescoço acompanha o giro e não abre.",
+      "Ele está colado atrás de você e gira junto, com a base inteira.",
+      "Certo: é o erro comum; sem aliviar, o movimento ajuda o estrangulamento.",
+      "Sem as suas mãos nele, o braço fica no pescoço."
+     ]
+    },
+    {
+     "id": "D13-Q5",
+     "tipo": "continuacao",
+     "enunciado": "Ele pula nas suas costas e vocês vão ao chão, com o braço dele ainda no pescoço. O que continua daqui?",
+     "alternativas": [
+      "Puxar o antebraço e passar a guarda para o lado do braço",
+      "Puxar o braço e escorregar para o lado do braço de baixo",
+      "Fugir o quadril e repor a guarda, como na gravata lateral",
+      "Baixar o quadril e abrir os cotovelos, como no abraço"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: é a defesa do mata-leão no chão (S21), com o pescoço ainda primeiro.",
+     "explicacoes": [
+      "Isso é da guilhotina no chão (S20), com ele à sua frente.",
+      "Certo: é a defesa do mata-leão no chão (S21), com o pescoço ainda primeiro.",
+      "Isso é da gravata lateral no chão (D05); aqui ele está nas suas costas.",
+      "Isso é do abraço por trás (D06), em pé, e não protege o pescoço."
+     ]
+    },
+    {
+     "id": "D13-Q6",
+     "tipo": "situacao",
+     "enunciado": "O pescoço está aliviado, o queixo baixo e a base firme. Para onde você gira?",
+     "alternativas": [
+      "Para fora, na direção da mão dele",
+      "Para trás, jogando o peso no peito dele",
+      "Para a frente, andando reto com força",
+      "Para dentro, na direção do cotovelo dele"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: na dobra do cotovelo sobra espaço para o pescoço.",
+     "explicacoes": [
+      "Desse lado o antebraço pressiona a garganta e o aperto piora.",
+      "O peso para trás entrega a sua base e ele arrasta você.",
+      "Andar reto puxa o seu pescoço contra o braço dele.",
+      "Certo: na dobra do cotovelo sobra espaço para o pescoço."
+     ]
+    },
+    {
+     "id": "D13-Q7",
+     "tipo": "comparacao",
+     "enunciado": "Mata-leão em pé e gravata por trás atacam o pescoço. O que é próprio do mata-leão?",
+     "alternativas": [
+      "O outro braço dele trava o aperto atrás da sua cabeça",
+      "A sua cabeça fica presa ao lado do quadril dele",
+      "O braço dele entra pela frente, com a sua cabeça baixa",
+      "Os dois braços dele fecham em volta da sua cintura"
+     ],
+     "correta": 0,
+     "explicacao": "Certo: com o segundo braço o aperto fecha de vez; na gravata (D01), um braço só segura.",
+     "explicacoes": [
+      "Certo: com o segundo braço o aperto fecha de vez; na gravata (D01), um braço só segura.",
+      "Isso é a gravata lateral (D03), com ele ao seu lado.",
+      "Isso é a guilhotina em pé (D09), com ele à sua frente.",
+      "Isso é o abraço por trás (D11), que não ataca o pescoço."
+     ]
+    },
+    {
+     "id": "D13-Q8",
+     "tipo": "situacao",
+     "enunciado": "No treino, o mata-leão fechou e a sua vista começa a escurecer. O que fazer?",
+     "alternativas": [
+      "Girar mais rápido, porque falta pouco",
+      "Prender o ar e puxar com mais força",
+      "Bater na hora, sem tentar outra saída",
+      "Cair no chão com ele para afrouxar"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: vista escurecendo é sinal de que o desmaio está perto.",
+     "explicacoes": [
+      "Com o aperto fechado, você pode apagar no meio do giro.",
+      "Prender o ar não alivia o pescoço, e o tempo é muito curto.",
+      "Certo: vista escurecendo é sinal de que o desmaio está perto.",
+      "A queda pode apertar mais, e apagando você não se protege."
+     ]
     }
    ]
   },
@@ -5352,78 +6336,160 @@
     }
    ],
    "seguranca": null,
+   "ancora_memoria": "Um pé atrás, a força vai para o chão.",
+   "dica_drill": "1 minuto em dupla, em área livre: o parceiro empurra o seu peito de leve, sem avisar a hora. Recue um pé, absorva, domine o braço e feche o clinche. Aumente a força aos poucos.",
    "perguntas": [
     {
+     "id": "D14-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é o objetivo de “Defesa de empurrão”?",
+     "enunciado": "Ele empurra o seu peito com força. O que esta defesa busca?",
      "alternativas": [
-      "Desfazer o abraço por baixo dos braços com alavanca",
-      "Absorver o empurrão sem perder a base",
-      "Soltar o punho agarrado usando o ponto fraco da pegada",
-      "Se proteger dos socos enquanto sai da gravata lateral"
+      "Devolver o empurrão na hora, com mais força",
+      "Entrar por dentro do golpe, com a mão no rosto",
+      "Absorver a força, manter a base e controlar",
+      "Recuar vários passos até ele parar de empurrar"
      ],
-     "correta": 1,
-     "explicacao": "Defesa de empurrão serve para: absorver o empurrão sem perder a base."
+     "correta": 2,
+     "explicacao": "Certo: a base recebe o empurrão e você chega ao braço dele.",
+     "explicacoes": [
+      "Empurrar de volta é disputar força e deixa você sem base.",
+      "Isso é da defesa de tapa (D10), quando a mão vem no rosto.",
+      "Certo: a base recebe o empurrão e você chega ao braço dele.",
+      "Recuar sem apoio deixa ele empurrar de novo até você cair."
+     ]
     },
     {
+     "id": "D14-Q2",
      "tipo": "prerequisito",
-     "enunciado": "Em “Defesa de empurrão”, o que precisa estar certo antes de tudo?",
+     "enunciado": "Antes do contato, como devem estar os seus pés?",
      "alternativas": [
-      "Duas mãos puxando o braço que estrangula",
-      "Proteger o rosto com a mão livre",
-      "Pés em base antes do contato",
-      "Baixar a base e abrir os cotovelos"
+      "Um à frente do outro, com os joelhos dobrados",
+      "Paralelos e bem abertos, com os joelhos retos",
+      "Juntos, para conseguir recuar rápido com os dois",
+      "Cruzados, prontos para girar o corpo de lado"
      ],
-     "correta": 2,
-     "explicacao": "Primeiro: pés em base antes do contato; sem isso a técnica não encaixa."
+     "correta": 0,
+     "explicacao": "Certo: essa base segura a força que vem de frente.",
+     "explicacoes": [
+      "Certo: essa base segura a força que vem de frente.",
+      "Pés paralelos não seguram força de frente: você cai para trás.",
+      "Pés juntos são o erro comum: falta apoio atrás.",
+      "Pernas cruzadas tropeçam; a base em pé (F07) pede não cruzar."
+     ]
     },
     {
+     "id": "D14-Q3",
      "tipo": "principio",
-     "enunciado": "Qual princípio fundamental está mais em jogo em “Defesa de empurrão”?",
+     "enunciado": "Por que recuar um pé quando sente o empurrão?",
      "alternativas": [
-      "Controle de quadril",
-      "Base",
-      "Alavanca",
-      "Espaço e moldura (frames)"
-     ],
-     "correta": 1,
-     "explicacao": "Base: Centro de gravidade baixo e apoios bem distribuídos."
-    },
-    {
-     "tipo": "erro",
-     "enunciado": "Qual é o erro mais comum em “Defesa de empurrão”?",
-     "alternativas": [
-      "Tentar sair sem puxar o braço",
-      "Tentar empurrar a cabeça dele de costas no chão",
-      "Ficar com os pés juntos e cair para trás",
-      "Tentar soltar o abraço só com força dos braços"
-     ],
-     "correta": 2,
-     "explicacao": "Esse é o erro típico. O certo: base nunca com os pés paralelos."
-    },
-    {
-     "tipo": "continuacao",
-     "enunciado": "Em “Defesa de empurrão”, o parceiro reage assim: “Tenta empurrar de novo”. O que vem depois?",
-     "alternativas": [
-      "Saída de gravata lateral",
-      "Arm drag para as costas",
-      "Abraço pela frente por baixo dos braços",
-      "Defesa de tapa"
+      "O pé de trás põe você fora do alcance do braço",
+      "O pé da frente fica livre para chutar a perna dele",
+      "O corpo fica de costas e o braço dele escorrega",
+      "O pé de trás vira apoio e leva a força do empurrão ao chão"
      ],
      "correta": 3,
-     "explicacao": "A continuação natural é Defesa de tapa, que parte de: em pé."
+     "explicacao": "Certo: a base absorve o que os braços não conseguem segurar.",
+     "explicacoes": [
+      "Um pé só não tira você do alcance; ele dá apoio.",
+      "O pé da frente faz parte da base; chutar ali desequilibra você.",
+      "Você não vira de costas; isso entregaria as costas a ele.",
+      "Certo: a base absorve o que os braços não conseguem segurar."
+     ]
     },
     {
-     "tipo": "detalhe",
-     "enunciado": "Qual destes é um detalhe decisivo de “Defesa de empurrão”?",
+     "id": "D14-Q4",
+     "tipo": "erro",
+     "enunciado": "O empurrão chega e os seus pés estão juntos. O que tende a acontecer?",
      "alternativas": [
-      "Base baixa o tempo todo",
-      "Travar antes de girar",
-      "Base nunca com os pés paralelos",
-      "Rosto protegido antes de tudo"
+      "Você gira fácil, e o braço dele passa direto",
+      "Você cai para trás, sem apoio para a força",
+      "Você absorve igual, só que com passos menores",
+      "Você fica mais leve e ele perde a direção"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: é o erro comum; não há pé atrás para segurar o peso.",
+     "explicacoes": [
+      "Com os pés juntos, qualquer giro também sai sem equilíbrio.",
+      "Certo: é o erro comum; não há pé atrás para segurar o peso.",
+      "Passos pequenos não criam apoio atrás e a força segue derrubando.",
+      "Ficar leve só ajuda ele a tirar você do lugar."
+     ]
+    },
+    {
+     "id": "D14-Q5",
+     "tipo": "continuacao",
+     "enunciado": "Ele para de empurrar e arma um tapa no seu rosto. O que vem agora?",
+     "alternativas": [
+      "Recuar um pé de novo e esperar a mão dele chegar",
+      "Prender as mãos dele no seu peito e girar o corpo",
+      "Avançar por dentro, com a mão protegendo o rosto",
+      "Levar as mãos ao quadril dele e afastar o seu"
      ],
      "correta": 2,
-     "explicacao": "Detalhe decisivo: base nunca com os pés paralelos."
+     "explicacao": "Certo: é a defesa de tapa (D10), fechando a distância.",
+     "explicacoes": [
+      "Isso serve para o empurrão; no tapa, recuar deixa o rosto no alcance.",
+      "Isso é da pegada de duas golas (D08); aqui ele não segura nada.",
+      "Certo: é a defesa de tapa (D10), fechando a distância.",
+      "Isso é do abraço pela frente (D07); ele ainda está longe."
+     ]
+    },
+    {
+     "id": "D14-Q6",
+     "tipo": "situacao",
+     "enunciado": "Você absorveu o empurrão e o braço dele ficou esticado. Como passar ao controle?",
+     "alternativas": [
+      "Dominar esse braço e fechar o clinche, colado nele",
+      "Empurrar o peito dele com os dois braços",
+      "Puxar o braço dele com os pés paralelos",
+      "Soltar a base e abraçar a perna dele"
+     ],
+     "correta": 0,
+     "explicacao": "Certo: com o braço controlado, ele não empurra de novo.",
+     "explicacoes": [
+      "Certo: com o braço controlado, ele não empurra de novo.",
+      "Isso recomeça a disputa de força e abre a distância.",
+      "Os pés paralelos tiram a sua base no meio da puxada.",
+      "Sem base, outro empurrão derruba você antes do abraço."
+     ]
+    },
+    {
+     "id": "D14-Q7",
+     "tipo": "comparacao",
+     "enunciado": "O que a defesa de empurrão acrescenta à base em pé?",
+     "alternativas": [
+      "Juntar os pés no contato para empurrar com mais força",
+      "Cruzar as pernas para girar para fora do braço dele",
+      "Esticar os joelhos para travar o corpo no lugar",
+      "Recuar um pé na hora certa e controlar o braço dele"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: a base (F07) já existe; a defesa soma o tempo e o controle.",
+     "explicacoes": [
+      "Juntar os pés desfaz a base e é o erro comum.",
+      "A base em pé (F07) pede deslocar sem cruzar as pernas.",
+      "Joelho esticado não absorve; a força passa direto para o tronco.",
+      "Certo: a base (F07) já existe; a defesa soma o tempo e o controle."
+     ]
+    },
+    {
+     "id": "D14-Q8",
+     "tipo": "situacao",
+     "enunciado": "Como treinar o empurrão com menos risco de uma queda feia?",
+     "alternativas": [
+      "Com empurrão forte logo no início, para acostumar o corpo",
+      "Em área livre, começando leve e com o queixo guardado",
+      "Com a mão esticada para trás, para se apoiar se cair",
+      "Com os joelhos travados, para o corpo não se mexer"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: se cair, há espaço e o queixo guardado ajuda a proteger a cabeça.",
+     "explicacoes": [
+      "Força alta antes de acertar a base aumenta o risco de queda feia.",
+      "Certo: se cair, há espaço e o queixo guardado ajuda a proteger a cabeça.",
+      "Apoiar a mão esticada pode machucar punho e cotovelo.",
+      "Joelho travado não absorve a força e pode se lesionar."
+     ]
     }
    ]
   },
@@ -5485,78 +6551,160 @@
     }
    ],
    "seguranca": null,
+   "ancora_memoria": "Cotovelo no corpo, saída pelo polegar.",
+   "dica_drill": "1 minuto em dupla: o parceiro segura o seu punho com firmeza. Cole o cotovelo, gire para o polegar dele e puxe curto com o corpo, sem tranco. Alterne os braços a cada repetição.",
    "perguntas": [
     {
+     "id": "D15-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é o objetivo de “Defesa de pegada no punho”?",
+     "enunciado": "Ele agarra o seu punho com uma mão. O que esta defesa busca?",
      "alternativas": [
-      "Defender o mata-leão aplicado em pé",
-      "Criar espaço e reverter o abraço frontal por baixo dos braços",
-      "Abrir espaço e escapar do abraço que prende os braços",
-      "Soltar o punho agarrado usando o ponto fraco da pegada"
-     ],
-     "correta": 3,
-     "explicacao": "Defesa de pegada no punho serve para: soltar o punho agarrado usando o ponto fraco da pegada."
-    },
-    {
-     "tipo": "prerequisito",
-     "enunciado": "Em “Defesa de pegada no punho”, o que precisa estar certo antes de tudo?",
-     "alternativas": [
-      "Puxar o braço do agressor para aliviar o pescoço",
-      "Proteger o rosto com a mão livre",
-      "Mão na frente do rosto/queixo do agressor",
-      "Girar o punho na direção do polegar do agressor"
-     ],
-     "correta": 3,
-     "explicacao": "Primeiro: girar o punho na direção do polegar do agressor; sem isso a técnica não encaixa."
-    },
-    {
-     "tipo": "principio",
-     "enunciado": "Qual princípio fundamental está mais em jogo em “Defesa de pegada no punho”?",
-     "alternativas": [
-      "Alavanca",
-      "Timing / ação-reação",
-      "Postura",
-      "Posição antes da finalização"
-     ],
-     "correta": 0,
-     "explicacao": "Alavanca: Usar estrutura e ângulo em vez de força."
-    },
-    {
-     "tipo": "erro",
-     "enunciado": "Qual é o erro mais comum em “Defesa de pegada no punho”?",
-     "alternativas": [
-      "Puxar o braço reto contra a força da mão",
-      "Abraçar de volta e ficar parado",
-      "Ficar ereto e ser levantado do chão",
-      "Tentar soltar as mãos dele uma por uma"
-     ],
-     "correta": 0,
-     "explicacao": "Esse é o erro típico. O certo: polegar é o ponto fraco."
-    },
-    {
-     "tipo": "continuacao",
-     "enunciado": "Em “Defesa de pegada no punho”, o parceiro reage assim: “Agarra com as duas mãos”. O que vem depois?",
-     "alternativas": [
-      "Defesa de pegada de duas golas",
-      "Abraço pela frente por cima dos braços",
-      "Defesa de mata-leão em pé",
-      "Defesa de gravata técnica (guilhotina em pé)"
-     ],
-     "correta": 0,
-     "explicacao": "A continuação natural é Defesa de pegada de duas golas, que parte de: em pé – agarrado pelo agressor."
-    },
-    {
-     "tipo": "detalhe",
-     "enunciado": "Qual destes é um detalhe decisivo de “Defesa de pegada no punho”?",
-     "alternativas": [
-      "Não travar no lugar",
-      "Polegar é o ponto fraco",
-      "Cabeça dele para trás quebra a postura",
-      "Ficar de lado, nunca chapado"
+      "Puxar o braço reto até vencer a mão dele",
+      "Soltar o punho pelo ponto fraco da pegada",
+      "Prender a mão dele no peito e levar ao chão",
+      "Recuar um pé e absorver a força com a base"
      ],
      "correta": 1,
-     "explicacao": "Detalhe decisivo: polegar é o ponto fraco."
+     "explicacao": "Certo: a saída é pelo polegar, com pouca força.",
+     "explicacoes": [
+      "Puxar reto é o erro comum: vira disputa de força.",
+      "Certo: a saída é pelo polegar, com pouca força.",
+      "Isso é da pegada de duas golas (D08); aqui a meta é soltar.",
+      "Isso é da defesa de empurrão (D14); não solta a pegada."
+     ]
+    },
+    {
+     "id": "D15-Q2",
+     "tipo": "prerequisito",
+     "enunciado": "Antes de puxar, como ficam o cotovelo e o punho?",
+     "alternativas": [
+      "Cotovelo aberto e punho girado para os quatro dedos dele",
+      "Cotovelo esticado e punho parado, só com o ombro firme",
+      "Cotovelo perto do corpo e punho girado para o polegar dele",
+      "Cotovelo alto, acima do ombro, e punho solto e mole"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: assim o corpo ajuda e a força vai no ponto fraco.",
+     "explicacoes": [
+      "Os quatro dedos são o lado forte da mão; ali a pegada segura.",
+      "Braço reto é o erro comum: puxa contra a mão inteira.",
+      "Certo: assim o corpo ajuda e a força vai no ponto fraco.",
+      "Com o cotovelo longe, o corpo não participa da puxada."
+     ]
+    },
+    {
+     "id": "D15-Q3",
+     "tipo": "principio",
+     "enunciado": "Por que sair pelo lado do polegar?",
+     "alternativas": [
+      "Ali só um dedo segura; do outro lado são quatro",
+      "Ali o punho dele dobra e a dor faz a mão abrir",
+      "Ali o braço dele estica e ele perde toda a base",
+      "Ali a sua mão já chega perto da gola dele"
+     ],
+     "correta": 0,
+     "explicacao": "Certo: é alavanca contra a parte mais fraca da pegada.",
+     "explicacoes": [
+      "Certo: é alavanca contra a parte mais fraca da pegada.",
+      "A saída não depende de dor; ela passa pela abertura da mão.",
+      "Soltar a pegada não derruba; ele continua em pé e firme.",
+      "A meta é soltar o punho; pegar a gola é outra etapa (F09)."
+     ]
+    },
+    {
+     "id": "D15-Q4",
+     "tipo": "erro",
+     "enunciado": "Você puxa o braço reto para trás. Por que costuma falhar?",
+     "alternativas": [
+      "Você solta cedo demais e ele acerta um tapa",
+      "Você aproxima o cotovelo e perde o alcance",
+      "Você gira demais e o polegar dele aperta mais",
+      "Você disputa força com a mão inteira dele"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: sem giro, os cinco dedos seguram juntos.",
+     "explicacoes": [
+      "O puxão reto nem chega a soltar o punho.",
+      "É o contrário: braço reto afasta o cotovelo, que deveria estar perto.",
+      "No puxão reto não há giro, e é isso que falta.",
+      "Certo: sem giro, os cinco dedos seguram juntos."
+     ]
+    },
+    {
+     "id": "D15-Q5",
+     "tipo": "continuacao",
+     "enunciado": "O punho saiu, e agora ele agarra as suas duas golas. O que você faz primeiro?",
+     "alternativas": [
+      "Soltar uma mão dele de cada vez",
+      "Travar as mãos dele no seu peito",
+      "Girar o corpo com as mãos dele livres",
+      "Puxar o tronco para trás, com os braços"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: na pegada de duas golas (D08), travar vem antes de girar.",
+     "explicacoes": [
+      "Esse é o erro comum da D08: enquanto solta uma, a outra controla.",
+      "Certo: na pegada de duas golas (D08), travar vem antes de girar.",
+      "O giro vem depois; sem travar, ele só larga e pega de novo.",
+      "Puxar para trás estica as golas e mantém a pegada dele."
+     ]
+    },
+    {
+     "id": "D15-Q6",
+     "tipo": "situacao",
+     "enunciado": "Ele reforça e segura o seu punho com as duas mãos. Qual ajuste segue a ideia da técnica?",
+     "alternativas": [
+      "Braço bem esticado e puxada longa só com o ombro",
+      "Cotovelo aberto e giro lento só com a mão",
+      "Cotovelo colado e puxada curta com o corpo inteiro",
+      "Braço parado e a mão livre empurrando o peito dele"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: contra duas mãos, o corpo inteiro precisa ajudar a alavanca.",
+     "explicacoes": [
+      "Braço esticado perde a alavanca, ainda mais contra duas mãos.",
+      "Devagar e sem o corpo, ele acompanha o giro e segura.",
+      "Certo: contra duas mãos, o corpo inteiro precisa ajudar a alavanca.",
+      "Empurrar com o punho preso estica o seu braço e firma a pegada."
+     ]
+    },
+    {
+     "id": "D15-Q7",
+     "tipo": "comparacao",
+     "enunciado": "O que muda da pegada no punho para a pegada de duas golas?",
+     "alternativas": [
+      "No punho, você solta a mão dele; nas golas, prende as duas",
+      "No punho, você prende a mão dele; nas golas, solta as duas",
+      "No punho, você usa só o braço; nas golas, usa o corpo todo",
+      "Nos dois casos, você puxa reto para trás até ele largar"
+     ],
+     "correta": 0,
+     "explicacao": "Certo: a D15 escapa pelo polegar; a D08 trava as mãos e usa o giro.",
+     "explicacoes": [
+      "Certo: a D15 escapa pelo polegar; a D08 trava as mãos e usa o giro.",
+      "Está trocado: soltar as mãos uma a uma é o erro comum da D08.",
+      "As duas fichas pedem o corpo inteiro, não só os braços.",
+      "Puxar reto é disputa de força e falha nas duas pegadas."
+     ]
+    },
+    {
+     "id": "D15-Q8",
+     "tipo": "situacao",
+     "enunciado": "O seu punho está livre e ele continua à sua frente. Qual atitude é mais segura?",
+     "alternativas": [
+      "Virar de costas para ele e sair andando sem olhar",
+      "Ficar perto, com as mãos baixas, para conversar",
+      "Agarrar o punho dele de volta e puxar com força",
+      "Afastar com a base firme e as mãos à frente do corpo"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: distância e mãos à frente protegem se ele voltar a agarrar.",
+     "explicacoes": [
+      "De costas, você não vê outro ataque e entrega o pescoço.",
+      "Perto e de mãos baixas, ele agarra ou bate antes de você reagir.",
+      "Agarrar de volta mantém a briga quando você já pode sair.",
+      "Certo: distância e mãos à frente protegem se ele voltar a agarrar."
+     ]
     }
    ]
   },
