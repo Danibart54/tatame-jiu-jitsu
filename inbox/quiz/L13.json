@@ -1,0 +1,180 @@
+{
+  "id_tecnica": "L13",
+  "nome": "Estrangulamento no norte-sul",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Estrangular a partir do norte-sul.",
+    "prerequisito": "Transição do 100 kg sem dar espaço.",
+    "passos": [
+      "Do 100 kg, girar para o norte-sul",
+      "Peso no peito",
+      "Braço em volta do pescoço",
+      "Apertar com o ombro"
+    ],
+    "pontos_atencao": ["Sem espaço na transição", "Peso no peito", "Apertar com o ombro"],
+    "erro_comum": "Abrir espaço na troca de posição.",
+    "principio_principal": "posicao",
+    "principios_secundarios": ["base"],
+    "continuacao": {
+      "id": "L02",
+      "nome": "Kimura do 100 kg",
+      "quando": "Ele protege o pescoço e deixa um braço longe do corpo"
+    },
+    "seguranca": "Aperte aos poucos e solte no primeiro tapinha. Em dúvida de regra ou segurança, o professor decide."
+  },
+  "perguntas": [
+    {
+      "id": "L13-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Qual é o objetivo do estrangulamento no norte-sul?",
+      "alternativas": [
+        "Torcer o ombro levando a mão dele às costas",
+        "Estrangular do norte-sul, com braço e ombro",
+        "Esticar o braço dele girando para a cabeça",
+        "Estrangular na gola sem sair do 100 kg"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Levar a mão às costas é a kimura (L02), a continuação deste ataque.",
+        "Certo: o braço envolve o pescoço e o ombro aperta.",
+        "Esticar o braço girando é o armlock do 100 kg (L03).",
+        "Estrangular na gola no 100 kg é a L14; aqui você já girou."
+      ]
+    },
+    {
+      "id": "L13-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "O que precisa estar certo antes de passar o braço no pescoço?",
+      "alternativas": [
+        "Montar e só então girar para a cabeça dele",
+        "Pegar a gola com quatro dedos atrás da nuca",
+        "Prender o braço dele no kuzure-kesa",
+        "Girar do 100 kg sem dar espaço a ele"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "O giro sai do 100 kg; montar antes abre outra posição.",
+        "Quatro dedos atrás da nuca é o braço enrolado (L08), do 100 kg.",
+        "Prender o braço no kuzure-kesa prepara o triângulo do 100 kg (L10).",
+        "Certo: a transição sem espaço (L20) é o pré-requisito."
+      ]
+    },
+    {
+      "id": "L13-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que o peso no peito vem antes do braço no pescoço?",
+      "alternativas": [
+        "Sem peso, ele vira antes de o aperto fechar",
+        "O peso no peito sozinho faz ele bater",
+        "O peito pesado deixa o seu braço mais longo",
+        "Com peso, você não precisa apertar com o ombro"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: posição primeiro; o peso segura ele enquanto o braço entra.",
+        "O peso controla; quem finaliza é o braço com o ombro.",
+        "O peso não muda o alcance do braço; ele tira o espaço dele.",
+        "Apertar com o ombro continua sendo o último passo."
+      ]
+    },
+    {
+      "id": "L13-Q4",
+      "tipo": "erro",
+      "enunciado": "Na troca do 100 kg para o norte-sul, você abre espaço. O que acontece?",
+      "alternativas": [
+        "Você chega mais rápido ao pescoço dele",
+        "Ele fica preso com os braços para baixo",
+        "O aperto fica mais forte no seu ombro",
+        "Ele usa o espaço e vira para fugir"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Espaço não acelera nada; ele reage antes do braço entrar.",
+        "Com espaço, os braços dele ficam livres para se defender.",
+        "O ombro só aperta se ele estiver preso pelo peso.",
+        "Certo: abrir espaço na troca de posição é o erro comum."
+      ]
+    },
+    {
+      "id": "L13-Q5",
+      "tipo": "continuacao",
+      "enunciado": "No norte-sul, ele protege o pescoço e deixa um braço longe do corpo. Qual o ataque?",
+      "alternativas": [
+        "Kimura, levando a mão dele para as costas",
+        "Triângulo de pernas na cabeça e no braço",
+        "Gola cruzada passando a perna pela cabeça",
+        "Pegada atrás da nuca com o braço enrolado"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: o braço solto abre a kimura (L02), a continuação.",
+        "O triângulo do 100 kg (L10) sai do kuzure-kesa, não do norte-sul.",
+        "A gola cruzada passando a perna (L07) é ataque do 100 kg.",
+        "O braço enrolado (L08) é feito do 100 kg, com troca de base."
+      ],
+      "tecnica_relacionada": "L02"
+    },
+    {
+      "id": "L13-Q6",
+      "tipo": "comparacao",
+      "enunciado": "A transição 100 kg para norte-sul (L20) é só o giro. O que este ataque acrescenta?",
+      "alternativas": [
+        "Pegada de quatro dedos atrás da nuca",
+        "Braço em volta do pescoço e aperto com o ombro",
+        "Pernas fechadas na cabeça e no braço",
+        "Mão na manga e cotovelos fechando"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "A pegada atrás da nuca é do braço enrolado (L08).",
+        "Certo: depois do giro, braço e ombro fazem o estrangulamento.",
+        "Pernas na cabeça e no braço é o triângulo do 100 kg (L10).",
+        "Mão na manga e cotovelos fechando é o ezequiel por cima (L09)."
+      ],
+      "tecnica_relacionada": "L20"
+    },
+    {
+      "id": "L13-Q7",
+      "tipo": "situacao",
+      "enunciado": "Você está no norte-sul e ele vira para fugir. O que faz?",
+      "alternativas": [
+        "Levanta o peito para ver para onde ele vai",
+        "Pesa no peito dele e acompanha o giro",
+        "Solta o pescoço e volta devagar ao 100 kg",
+        "Fica de pé para ter mais força no aperto"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Levantar o peito dá a ele o espaço que faltava para sair.",
+        "Certo: base é o princípio secundário; o peso segue ele.",
+        "Soltar e voltar devagar entrega o tempo que ele precisa.",
+        "De pé você tira o peso, e o aperto vem do ombro, não da força."
+      ]
+    },
+    {
+      "id": "L13-Q8",
+      "tipo": "situacao",
+      "enunciado": "O ombro encaixou no pescoço dele no treino. Como você finaliza?",
+      "alternativas": [
+        "Joga todo o peso de uma vez no pescoço",
+        "Torce o pescoço dele para o lado",
+        "Aperta aos poucos e solta no primeiro tapinha",
+        "Aperta até ele parar de se mexer"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Peso de uma vez não dá tempo de o parceiro bater.",
+        "Torcer o pescoço carrega a coluna e pode machucar.",
+        "Certo: apertar aos poucos e soltar no tapinha é a regra do treino.",
+        "Esperar ele parar de se mexer é perigoso; o sinal é o tapinha."
+      ],
+      "revisao_professor": true
+    }
+  ],
+  "ancora_memoria": "Gira sem espaço, peso no peito, ombro aperta.",
+  "dica_drill": "1 minuto em dupla: do 100 kg, gire para o norte-sul sem tirar o peito, passe o braço no pescoço sem apertar e volte. Alterne os lados.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: nenhum timestamp foi conferido. A defesa ligada (S06, saída do norte-sul) é genérica: não usei nenhuma defesa específica do estrangulamento. Q8 trata da segurança: revisao_professor."
+}

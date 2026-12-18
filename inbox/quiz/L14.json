@@ -1,0 +1,175 @@
+{
+  "id_tecnica": "L14",
+  "nome": "Estrangulamento de gola no 100 kg",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Estrangular na gola sem sair do 100 kg.",
+    "prerequisito": "Pegada na gola antes de ajustar.",
+    "passos": ["Pegada na gola", "Peito com peito", "Segunda pegada", "Apertar"],
+    "pontos_atencao": ["Pegada primeiro", "Peito colado", "Apertar devagar"],
+    "erro_comum": "Afastar o peito.",
+    "principio_principal": "pegadas",
+    "principios_secundarios": ["posicao"],
+    "continuacao": {
+      "id": "L06",
+      "nome": "Estrangulamento com uma gola",
+      "quando": "Ele protege o pescoço e bloqueia a segunda pegada"
+    },
+    "seguranca": "Aperte devagar e solte no primeiro tapinha. Em dúvida de regra ou segurança, o professor decide."
+  },
+  "perguntas": [
+    {
+      "id": "L14-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Qual é o objetivo do estrangulamento de gola no 100 kg?",
+      "alternativas": [
+        "Estrangular nos 4 apoios, andando em volta dele",
+        "Estrangular na gola sem sair do 100 kg",
+        "Estrangular com mãos invertidas, girando o corpo",
+        "Estrangular passando a perna pela cabeça dele"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Andar em volta nos 4 apoios é o estrangulamento relógio (FA04).",
+        "Certo: a gola aperta com você ainda no 100 kg.",
+        "Mãos invertidas girando o corpo é o estrangulamento baseball (L05).",
+        "Passar a perna pela cabeça é a gola cruzada passando a perna (L07)."
+      ]
+    },
+    {
+      "id": "L14-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Qual é a primeira coisa a garantir neste estrangulamento?",
+      "alternativas": [
+        "Peito afastado para ter espaço nas mãos",
+        "Mão dentro da sua manga, no pescoço",
+        "Braço dele preso no kuzure-kesa",
+        "Pegada na gola antes de ajustar o corpo"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Afastar o peito é o erro comum; ele ganha espaço.",
+        "Mão dentro da própria manga é o ezequiel por cima (L09).",
+        "Braço preso no kuzure-kesa prepara o triângulo do 100 kg (L10).",
+        "Certo: a pegada vem primeiro; o resto se ajusta depois."
+      ]
+    },
+    {
+      "id": "L14-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que a pegada na gola vem antes de ajustar o corpo?",
+      "alternativas": [
+        "A gola serve para virar ele de costas",
+        "Sem a gola presa, ele protege o pescoço",
+        "Com a gola presa, dá para afastar o peito",
+        "A gola só segura o 100 kg, sem apertar"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "A gola aqui é para o pescoço; virar de costas é outro objetivo.",
+        "Certo: pegadas é o princípio; sem a gola, ele fecha a defesa.",
+        "Afastar o peito é o erro comum, mesmo com a gola presa.",
+        "A primeira pegada já é parte do aperto, não só controle."
+      ]
+    },
+    {
+      "id": "L14-Q4",
+      "tipo": "erro",
+      "enunciado": "Você afasta o peito para pôr a segunda pegada. O que acontece?",
+      "alternativas": [
+        "O aperto fica mais forte e mais rápido",
+        "A segunda pegada entra mais funda",
+        "Ele perde a base e fica imóvel no chão",
+        "Ele ganha espaço para proteger ou fugir"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Sem o peito colado, o aperto perde força.",
+        "O espaço também serve a ele; a pegada fica disputada.",
+        "Espaço dá movimento a ele, não tira a base.",
+        "Certo: afastar o peito é o erro comum desta técnica."
+      ]
+    },
+    {
+      "id": "L14-Q5",
+      "tipo": "continuacao",
+      "enunciado": "Ele protege o pescoço e bloqueia a segunda pegada. O que segue?",
+      "alternativas": [
+        "Soltar a gola e subir ao joelho na barriga",
+        "Usar só uma gola, com o antebraço no pescoço",
+        "Afastar o peito para encaixar a segunda mão",
+        "Puxar a mão dele do pescoço com força"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Soltar a gola joga fora a pegada que você já tem.",
+        "Certo: é o estrangulamento com uma gola (L06), a continuação.",
+        "Afastar o peito é o erro comum; ele ganha espaço.",
+        "Brigar com a mão dele gasta força e abre espaço."
+      ],
+      "tecnica_relacionada": "L06"
+    },
+    {
+      "id": "L14-Q6",
+      "tipo": "comparacao",
+      "enunciado": "No papel cortado (FA05), o antebraço corta o pescoço. O que marca este estrangulamento?",
+      "alternativas": [
+        "Antebraço deslizando pelo pescoço dele",
+        "Você andando em volta dele nos 4 apoios",
+        "Duas pegadas na gola, com peito no peito",
+        "Mãos invertidas e o corpo girando"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Antebraço deslizando pelo pescoço é o papel cortado (FA05).",
+        "Andar em volta nos 4 apoios é o estrangulamento relógio (FA04).",
+        "Certo: gola, peito colado e segunda pegada são a marca dele.",
+        "Mãos invertidas girando o corpo é o baseball (L05)."
+      ],
+      "tecnica_relacionada": "FA05"
+    },
+    {
+      "id": "L14-Q7",
+      "tipo": "situacao",
+      "enunciado": "Pegada na gola feita, mas ele empurra o seu peito. O que você faz?",
+      "alternativas": [
+        "Cola o peito de novo antes da segunda pegada",
+        "Afasta mais o corpo para ganhar força",
+        "Solta a gola e pega o braço dele",
+        "Gira para o norte-sul para fugir do empurrão"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: peito colado está nos pontos de atenção da técnica.",
+        "Afastar o corpo é o erro comum; ele ganha espaço.",
+        "Soltar a gola perde a pegada, o princípio desta técnica.",
+        "Girar com ele empurrando abre espaço; o norte-sul (L20) pede peso."
+      ]
+    },
+    {
+      "id": "L14-Q8",
+      "tipo": "situacao",
+      "enunciado": "As duas pegadas estão firmes no treino. Como você aperta?",
+      "alternativas": [
+        "De uma vez, com um tranco nas duas mãos",
+        "Devagar, soltando no primeiro tapinha",
+        "Forte, e solta só no segundo tapinha",
+        "Até ele reclamar, e então para"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Um tranco não dá tempo de o parceiro bater.",
+        "Certo: apertar devagar está nos pontos de atenção.",
+        "O treino para no primeiro tapinha; esperar é perigoso.",
+        "O sinal é o tapinha; esperar ele reclamar é tarde."
+      ],
+      "revisao_professor": true
+    }
+  ],
+  "ancora_memoria": "Gola primeiro, peito colado, depois a segunda mão.",
+  "dica_drill": "1 minuto em dupla no 100 kg: pegue a gola, cole o peito e encaixe a segunda pegada, sem apertar. Solte e repita.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: nenhum timestamp foi conferido. L14 e L06 podem ser duplicata: L06 não aparece como alternativa errada; só como continuação publicada (Q5). Q8 trata da segurança: revisao_professor."
+}
