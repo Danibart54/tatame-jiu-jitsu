@@ -39,6 +39,17 @@ function validar(v, trechos) {
   });
 }
 
+export function cobertura(tecnicas,trechos) {
+  const longos = [], curtos = new Set(), presentes = new Set();
+  for (const [i,t] of trechos.entries()) {
+    presentes.add(t.tecnica_id);
+    if (t.fim_seg-t.inicio_seg>30) longos.push(i+1);
+    else curtos.add(t.tecnica_id);
+  }
+  const faltam=tecnicas.filter(t=>!presentes.has(t.id)).map(t=>t.id);
+  return {longos,faltam,comRecorte:curtos.size};
+}
+
 export function curadoria(raiz) {
   const arquivo = join(raiz,'videos/curadoria.json');
   const publicado = join(raiz,'data/videos/analises.json');
@@ -77,7 +88,9 @@ export function curadoria(raiz) {
         v.status = 'candidato';
         v.motivo = 'Verificação expirada';
       }
-      return {...v,versao:hash(v)};
+      const revisao=cobertura(v.tecnicas,v.trechos);
+      if (v.status==='analisado' && (revisao.faltam.length || revisao.longos.length)) v.status='revisao';
+      return {...v,cobertura:revisao,versao:hash(v)};
     });
   }
   function obter(id) {
@@ -130,6 +143,7 @@ export function curadoria(raiz) {
     elegivel(v);
     exigir(['aprovado','rejeitado','revisao'].includes(status),'Decisão inválida.');
     const itens = status === 'rejeitado' ? [] : validar(v,trechos);
+    if (status === 'aprovado') exigir(!cobertura(v.tecnicas,itens).longos.length,'Recorte cada movimento em até 30 segundos antes de aprovar.');
     if (status === 'aprovado') exigir(confirmado === true && itens.length,'Confira a reprodução e pelo menos um trecho.');
     return salvar(v,{status,trechos:itens,revisado:new Date().toISOString()});
   }

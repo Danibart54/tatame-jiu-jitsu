@@ -1,0 +1,146 @@
+// Uma instalação por projeto. Nenhuma chave ou conteúdo de vídeo entra no histórico.
+import {readFileSync, writeFileSync, renameSync, mkdirSync, rmdirSync} from 'node:fs';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+export const pasta = fileURLToPath(new URL('../../videos/',import.meta.url));
+export const modeloAtual = () => process.env.GEMINI_MODEL?.trim() || 'gemini-3.5-flash';
+const calendario = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'});
+const dia = ms => calendario.format(ms);
+export function renovacao(ms) {
+  // Busca o primeiro segundo do dia seguinte inclusive nas mudanças de horário de verão.
+  let a=Math.floor(ms/1000), b=a+26*3600;
+  while (b-a>1) {
+    const meio=Math.floor((a+b)/2);
+    if (dia(meio*1000) === dia(ms)) a=meio;
+    else b=meio;
+  }
+  return b*1000;
+}
+export function lerEstado(arquivo,padrao) {
+  try { return JSON.parse(readFileSync(arquivo,'utf8')); }
+  catch (e) { if (e.code==='ENOENT') return padrao; throw e; }
+}
+export function gravarEstado(arquivo,dados) {
+  const tmp=arquivo+'.'+process.pid+'.tmp';
+  writeFileSync(tmp,JSON.stringify(dados,null,2)+'\n',{mode:0o600,flush:true});
+  renameSync(tmp,arquivo);
+}
+export function bloquear(dir,nome) {
+  mkdirSync(dir,{recursive:true});
+  const trava=join(dir,nome+'.lock');
+  try { mkdirSync(trava); }
+  catch(e) {
+    if (e.code==='EEXIST') throw Error('Outra operação em andamento ou trava pendente: '+nome);
+    throw e;
+  }
+  const remover=()=>rmdirSync(trava);
+  process.once('exit',remover);
+  return ()=>{
+    process.off('exit',remover);
+    remover();
+  };
+}
+const inteiro = n=>Number.isSafeInteger(n) && n>0;
+const teto = n=>Math.max(1,Math.floor(n*0.9));
+export function pausa(motivo,ate) {
+  return Object.assign(Error(motivo),{ate});
+}
+export async function erroLimite(resposta,agora=Date.now()) {
+  const info=await resposta.json().catch(()=>null);
+  const detalhes=info?.error?.details;
+  const texto=JSON.stringify(info?.error ?? {});
+  const diario=/per.?day|daily/i.test(texto);
+  const minuto=/per.?minute|per.?min\b/i.test(texto);
+  const retry=Array.isArray(detalhes) && detalhes.find(d=>typeof d?.retryDelay==='string')?.retryDelay;
+  const segundos=Number(/^([0-9.]+)s$/.exec(retry)?.[1]) || 0;
+  const header=resposta.headers.get('retry-after');
+  const espera=Number(header)*1000 || Date.parse(header)-agora || 0;
+  // Se o tipo for desconhecido, não testar a cota a cada minuto.
+  const ate=Math.max(diario || !minuto ? renovacao(agora) : agora+60000,
+    agora+segundos*1000,agora+espera)+2000;
+  return Object.assign(pausa('Gemini HTTP 429 • limite '+(diario?'diário':minuto?'por minuto':'não identificado'),ate),{status:429});
+}
+
+export function controle(dir=pasta,relogio=Date.now) {
+  const arquivo=join(dir,'cota.json');
+  function ler(){
+    const dados=lerEstado(arquivo,{historico:[]});
+    if (!Array.isArray(dados?.historico)) throw Error('Histórico de cota inválido.');
+    return dados;
+  }
+  function alterar(fn) {
+    const liberar=bloquear(dir,'cota');
+    try {
+      const d=ler();
+      const resultado=fn(d);
+      gravarEstado(arquivo,d);
+      return resultado;
+    } finally { liberar(); }
+  }
+  function configurar({rpm,tpm,rpd,gratuito}) {
+    if (gratuito!==true || ![rpm,tpm,rpd].every(inteiro))
+      throw Error('Confirme o plano gratuito e informe RPM, TPM e RPD positivos do AI Studio.');
+    alterar(d=>{
+      // O consumo anterior à ativação ou à troca de modelo é desconhecido.
+      if (d.limites?.modelo!==modeloAtual() || !inteiro(d.inicio)) d.inicio=renovacao(relogio());
+      d.limites={rpm,tpm,rpd,modelo:modeloAtual(),gratuito:true};
+    });
+  }
+  // O painel do Google inclui outros computadores. Nunca diminua a contagem local.
+  function sincronizar(usadas) {
+    if (!Number.isSafeInteger(usadas) || usadas<0) throw Error('RPD utilizado inválido.');
+    alterar(d=>{
+      if (d.limites?.modelo!==modeloAtual()) throw Error('Configure primeiro os limites do modelo.');
+      const agora=relogio();
+      const local=d.historico.filter(h=>dia(h.em)===dia(agora)).length;
+      const anterior=d.externo?.dia===dia(agora) ? d.externo.extra : 0;
+      d.externo={dia:dia(agora),extra:Math.max(anterior,usadas-local)};
+    });
+  }
+  function resumo(d=ler()) {
+    const agora=relogio(), modelo=modeloAtual(), l=d.limites;
+    const ativo=l?.gratuito===true && l.modelo===modelo && [l.rpm,l.tpm,l.rpd,d.inicio].every(inteiro);
+    const limites=ativo ? {rpm:teto(l.rpm),tpm:teto(l.tpm),rpd:teto(l.rpd)} : null;
+    const hoje=d.historico.filter(h=>dia(h.em)===dia(agora));
+    const minuto=d.historico.filter(h=>h.em>agora-60000);
+    const extra=d.externo?.dia===dia(agora)?d.externo.extra:0;
+    const uso={rpd:hoje.length+extra,rpm:minuto.length,tpm:minuto.reduce((n,h)=>n+h.entrada,0),
+      tokens:hoje.reduce((n,h)=>n+(h.total??0),0),semMedicao:hoje.filter(h=>h.total==null).length};
+    const ate=Math.max(d.ate||0,d.inicio||0,
+      ativo && uso.rpd>=limites.rpd ? renovacao(agora) : 0,
+      ativo && uso.rpm>=limites.rpm ? minuto.at(-1).em+60001 : 0);
+    return {modelo,limites,uso,extra,renova:renovacao(agora),ate:ate>agora?ate:null,
+      motivo:!ativo?'Análises pausadas. Confirme o plano gratuito e configure RPM, TPM e RPD.':
+      d.ate>agora?d.motivo:d.inicio>agora?'Aguardando o primeiro dia completo de medição.':
+      ate>agora?'Teto local de requisições atingido.':''};
+  }
+  async function executar(id,estimativa,consulta) {
+    const indice=alterar(d=>{
+      const {limites,uso,ate,motivo}=resumo(d);
+      if(!limites) throw Error(motivo);
+      if(!inteiro(estimativa) || estimativa>limites.tpm)
+        throw Error('Estimativa de entrada excede o teto por minuto. Use análise local ou revisão manual.');
+      if(ate) throw pausa(motivo,ate);
+      if(uso.tpm+estimativa>limites.tpm)
+        throw pausa('Reserva de tokens do minuto esgotada.',d.historico.at(-1).em+60001);
+      return d.historico.push({em:relogio(),id,modelo:modeloAtual(),entrada:estimativa,estado:'reservado'})-1;
+    });
+    let resposta,erro;
+    try { resposta=await consulta(); }
+    catch(e) { erro=e; }
+    alterar(d=>{
+      const h=d.historico[indice], u=resposta?.usageMetadata;
+      h.estado=erro ? (erro.status||'falha') : 'recebido';
+      if(inteiro(u?.promptTokenCount)) h.entrada=u.promptTokenCount;
+      if(inteiro(u?.totalTokenCount)) h.total=u.totalTokenCount;
+      if(erro?.ate && erro.ate>(d.ate||0)) {
+        d.ate=erro.ate;
+        d.motivo=erro.message;
+      }
+    });
+    if(erro) throw erro;
+    return resposta;
+  }
+  return {resumo,configurar,sincronizar,executar};
+}

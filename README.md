@@ -27,7 +27,7 @@ Os arquivos em `.claude/agents/` seguem o formato de subagente do Claude Code; o
 [Guia da curadoria, configuração das APIs e piloto no Windows](docs/curadoria-videos.md)
 
 1. A sessão principal gera o catálogo com `node tools/videos.mjs catalogar`. Os agentes 1 e 2 encaminham links e IDs ao 14. Para uma nova associação, o 14 executa `node tools/videos.mjs candidato ID_YOUTUBE ID_TECNICA` e `node tools/videos.mjs verificar ID_YOUTUBE`.
-2. No piloto, o 14 executa `node tools/videos.mjs verificar --piloto` com `YOUTUBE_API_KEY`. O 12 usa `node tools/videos.mjs analisar --piloto` com `GEMINI_API_KEY` para propor trechos dos vídeos disponíveis. Mantenha as chaves no ambiente local e os rascunhos em `videos/curadoria.json`, fora do Git e do site.
+2. No piloto, o 14 executa `node tools/videos.mjs verificar --piloto` com `YOUTUBE_API_KEY`. O 12 confere `node tools/videos.mjs cota` e usa `node tools/videos.mjs analisar --piloto --aguardar` com `GEMINI_API_KEY` para propor trechos dos vídeos disponíveis. Mantenha as chaves no ambiente local e os rascunhos em `videos/curadoria.json`, fora do Git e do site.
 3. O dono abre `node tools/videos.mjs painel`, reproduz o trecho e corrige, aprova ou rejeita. Após a aprovação, a sessão principal executa `node tools/videos.mjs exportar` e revisa `data/videos/analises.json`.
 4. Os agentes 7, 3 e 5 conferem técnica, vídeo e segundo da pergunta contra o trecho aprovado. Sem evidência aprovada, use perguntas gerais. Cada técnica mantém pelo menos cinco perguntas independentes do vídeo.
 

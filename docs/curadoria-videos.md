@@ -29,12 +29,32 @@ node tools/videos.mjs resumo
 
 A consulta de metadados verifica privacidade, processamento, incorporação, restrição de idade e região BR. Registra idioma quando informado, duração e título. A ausência de um item em uma resposta válida impede seu uso. Erros de rede, cota e autenticação interrompem a operação sem classificar o lote inteiro como indisponível. Em caso de HTTP 403 confira a API habilitada, restrições da chave, cota e acesso à rede. Não tente contornar restrições de reprodução.
 
+## Controle de consumo do Gemini
+
+A análise começa bloqueada. Confirme o **Free Tier** do projeto em [Projetos](https://aistudio.google.com/projects) e selecione o mesmo modelo em [Limites](https://aistudio.google.com/rate-limit). O limite de tokens de entrada por minuto mede velocidade de consumo. O preço depende do plano. Confira [preços](https://ai.google.dev/gemini-api/docs/pricing) e [regras de cota](https://ai.google.dev/gemini-api/docs/rate-limits).
+
+Exemplo exclusivo para um projeto gratuito **com os três limites abaixo** no Gemini 3.6 Flash. Troque os valores pelos do seu painel. Use a ordem pedidos por minuto, tokens de entrada por minuto e pedidos por dia. Informe em sincronizar apenas a quantidade de pedidos já usada hoje no projeto.
+
+```powershell
+$env:GEMINI_MODEL = "gemini-3.6-flash"
+node tools/videos.mjs limites 5 250000 20 --gratuito
+node tools/videos.mjs sincronizar 17
+node tools/videos.mjs cota
+```
+
+- O teto local é 90% de cada limite, arredondado para baixo com mínimo de um. No exemplo são 4 pedidos por minuto, 225 mil tokens de entrada por minuto e 18 pedidos diários. Uma troca de modelo exige conferir os limites outra vez. O primeiro ciclo aguarda a meia-noite do Pacífico para evitar gastar uma cota parcialmente usada.
+- O registro privado em `videos/cota.json` reserva o pedido antes do envio e conta falhas, inclusive erros 429. A janela móvel usa 60 segundos. Para baixa resolução a previsão reserva 150 tokens por segundo mais o tamanho do pedido em bytes e 4.096 de margem. É uma estimativa. Quando disponível, a medição de entrada da resposta substitui a reserva. O total de tokens exibido usa apenas medições recebidas desde a ativação.
+- A cota pertence ao projeto inteiro. A ferramenta não consegue verificar faturamento nem consultar o saldo global automaticamente. Use um projeto dedicado no plano gratuito e um único executor. Se houver outras aplicações, sincronize a contagem diária antes dos lotes. A sincronização só aumenta o total utilizado. Não alterne chaves ou modelos para superar limites. Não apague a pasta privada ao atualizar.
+- `analisar` grava o lote em `videos/fila.json`. Sem `--aguardar`, o processo termina ao encontrar um limite. `node tools/videos.mjs retomar --aguardar` reabre a fila e aguarda automaticamente novas janelas enquanto o processo estiver ativo. HTTP 429 respeita o maior prazo entre a janela e a espera solicitada pelo Google. Um segundo 429 consecutivo interrompe o processo. Outros erros preservam o trabalho para retomada manual. Não há serviço permanente depois de desligar o computador. Para cancelar use Ctrl+C e `node tools/videos.mjs cancelar-fila`. O histórico de consumo permanece.
+- Confira o consumo pelo painel local ou com `node tools/videos.mjs cota`. Se o processo for encerrado à força, antes de remover qualquer diretório de trava `*.lock` em `videos/`, confira se não há nenhum executor ativo. Uma tentativa interrompida continuará contabilizada.
+
 ## Piloto de dez vídeos
 
 O piloto usa um exemplo de cada bloco de exame, incluindo dois vídeos com sete vínculos cada. Confira as durações e o custo. Para testar apenas um, substitua `--piloto` pelo ID em ambos os comandos. A análise envia a URL pública, a duração e os códigos e nomes das técnicas ao Gemini. Vídeos do aluno, diários e dados de acesso ficam de fora.
 
 ```powershell
-node tools/videos.mjs analisar --piloto
+node tools/videos.mjs analisar --piloto --aguardar
+node tools/videos.mjs cobertura
 node tools/videos.mjs resumo
 Remove-Item Env:GEMINI_API_KEY, Env:YOUTUBE_API_KEY
 node tools/videos.mjs painel
@@ -43,6 +63,8 @@ node tools/videos.mjs painel
 A análise é sequencial, salva cada sucesso e para no primeiro erro do serviço. Cada execução aceita no máximo dez IDs distintos. Rodar de novo pula os vídeos já analisados, em revisão, aprovados, rejeitados ou indisponíveis. O resumo mostra os tokens informados na última análise, sem prometer uma estimativa de fatura. Verificar --todos consulta metadados em lotes de até 50. Não há análise paga automática para todo o acervo.
 
 Se o Gemini devolver um trecho inválido, o sistema informa o número e os campos com problema no terminal e no painel. Os demais trechos são preservados e o vídeo segue para revisão, mesmo quando nenhum trecho é válido. Corrija manualmente no painel. Falhas de conexão, cota ou resposta ilegível ainda interrompem o lote para evitar cobranças repetidas.
+
+Use os filtros de pendências ou o comando cobertura para localizar vínculos sem evidência e recortes longos. Cada trecho deve durar até 30 segundos para aprovação. Localize o movimento e ajuste os limites reais ou adicione trechos separados. Não divida o vídeo mecanicamente para preencher lacunas. Técnicas ausentes continuam sem pergunta específica.
 
 Compare os tempos sugeridos com a reprodução. Confira a variação da técnica, a posição inicial, as pegadas e o resultado. Use o botão de rever para cada intervalo. Corrija ou remova o que estiver errado. Uma fala ou o título sozinho não comprova o movimento. Em caso de dúvida, salve para revisão. Confirme a reprodução e aprove apenas os trechos assistidos. Um vídeo sem trechos ou com baixa confiança exige revisão. Rejeitar descarta os trechos da fila local. Para avaliar o piloto, registre quantos vídeos tocaram, quantos trechos precisaram de correção, quantas técnicas foram demonstradas e o consumo observado.
 

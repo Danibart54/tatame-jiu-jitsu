@@ -18,7 +18,9 @@ function avisar(texto) {
 function listar() {
   const filtro = $('filtro').value;
   const busca = normalizar($('busca').value.trim());
+  const pendencia = $('pendencia').value;
   const itens = videos.filter(v => (!filtro || filtro === v.status)
+    && (!pendencia || (['analisado','revisao','aprovado'].includes(v.status) && v.cobertura?.[pendencia]?.length))
     && normalizar([v.youtube_id, v.titulo, nomes(v)].join(' ')).includes(busca));
   $('lista').replaceChildren();
   $('quantidade').textContent = itens.length + ' de ' + videos.length + ' vídeos';
@@ -62,9 +64,23 @@ function tocar(trecho) {
 }
 
 function atualizar() {
-  $('aprovar').disabled = !$('conferi').checked || !campos().length;
+  const presentes = new Set();
+  let longo = false;
+  campos().forEach((campo,i)=>{
+    const t = ler(campo);
+    const segundos = t.fim_seg-t.inicio_seg;
+    const valido = segundos>0 && segundos<=30;
+    if (valido) presentes.add(t.tecnica_id);
+    if (segundos>30) longo = true;
+    campo.querySelector('legend').textContent = 'Trecho '+(i+1) +
+      (segundos>0 ? ' · '+segundos+' s' : '') + (segundos>30 ? ' · Recorte para até 30 s' : '');
+  });
+  const faltam = atual.tecnicas.filter(t=>!presentes.has(t.id)).map(t=>t.id);
+  $('lacunas').textContent = faltam.length ? 'Sem recorte de até 30 s para ' + faltam.join(', ') +
+    '. Aprove apenas o que aparece no vídeo.' : 'Todas as técnicas têm um recorte de até 30 s.';
+  $('aprovar').disabled = !$('conferi').checked || !campos().length || longo;
   $('conferi').disabled = !campos().length;
-  campos().forEach((campo, i) => { campo.querySelector('legend').textContent = 'Trecho ' + (i + 1); });
+
 }
 
 function editar() {
@@ -129,6 +145,33 @@ function abrir(v) {
   atualizar();
 }
 
+async function mostrarCota() {
+  try {
+    const resp=await fetch('/api/cota');
+    if (!resp.ok) throw Error();
+    const {uso,limites,pendentes,renova,ate,motivo,modelo,extra}=await resp.json();
+    $('fila').textContent=modelo+' · '+pendentes.length+' na fila · '+uso.tokens.toLocaleString('pt-BR')+' tokens registrados hoje';
+    $('medidas').replaceChildren();
+    for(const [k,nome] of [['rpd','Pedidos hoje'],['rpm','Pedidos em 60 s'],['tpm','Tokens de entrada em 60 s']]) {
+      const item=document.createElement('div');
+      const n=uso[k].toLocaleString('pt-BR');
+      item.textContent=nome+' · '+n+(limites?' / '+limites[k].toLocaleString('pt-BR'):'');
+      if(limites) {
+        const barra=document.createElement('progress');
+        barra.max=limites[k]; barra.value=uso[k]; barra.setAttribute('aria-label',nome);
+        item.append(barra);
+      }
+      $('medidas').append(item);
+    }
+    const data=new Date(ate||renova).toLocaleString('pt-BR');
+    $('limite').textContent=[motivo,ate?'Pausa até '+data:'Renovação diária em '+data,
+      extra ? extra+' pedidos anteriores informados pelo dono.' : '',
+      uso.semMedicao ? uso.semMedicao+' tentativa(s) sem medição de tokens.' : ''].filter(Boolean).join(' ');
+  } catch { $('limite').textContent='Não foi possível consultar o registro de consumo.'; }
+}
+mostrarCota();
+setInterval(mostrarCota,30000);
+$('pendencia').onchange = listar;
 $('busca').oninput = listar;
 $('filtro').onchange = listar;
 $('novo').onclick = () => adicionar();

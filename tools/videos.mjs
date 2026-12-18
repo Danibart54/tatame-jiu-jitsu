@@ -1,18 +1,48 @@
 // CLI administrativa local. As chaves só são lidas pelos conectores em operações explícitas.
 import {fileURLToPath} from 'node:url';
 import {curadoria, piloto, ler} from './videos/curadoria.mjs';
-import {consultarVideos, analisarVideo} from './videos/apis.mjs';
+import {consultarVideos} from './videos/apis.mjs';
 import {criarServidor} from './videos/servidor.mjs';
 
+import {controle} from './videos/cota.mjs';
+import {fila} from './videos/fila.mjs';
+
+// Fecha as travas da fila ao encerrar o processo durante uma espera.
+process.once('SIGINT',()=>process.exit(130));
+process.once('SIGTERM',()=>process.exit(143));
 const banco = curadoria(fileURLToPath(new URL('../',import.meta.url)));
+const tarefas=fila(banco);
+const cota=controle();
+const situacao=()=>({...cota.resumo(),pendentes:tarefas.ler().pendentes});
 const uso = `node tools/videos.mjs
-  catalogar | resumo | painel | exportar
+  catalogar | resumo | painel | exportar | cota | cobertura
+  limites RPM TPM RPD --gratuito
+  sincronizar RPD_USADO
+  retomar [--aguardar] | cancelar-fila
   candidato ID_YOUTUBE ID_TECNICA [NOME]
   verificar --piloto | --todos | ID_YOUTUBE ...
-  analisar --piloto | ID_YOUTUBE ...   (até dez, pode consumir créditos)
+  analisar --piloto | ID_YOUTUBE ... [--aguardar] (até dez)
   importar caminho/rascunho.json`;
 
 async function executar([acao,...args]) {
+  if (acao === 'limites') {
+    if(args.length!==4 || args[3]!=='--gratuito') throw Error(uso);
+    const [rpm,tpm,rpd]=args.slice(0,3).map(Number);
+    cota.configurar({rpm,tpm,rpd,gratuito:true});
+    acao='cota';
+  }
+  if (acao === 'sincronizar' && args.length===1) {
+    cota.sincronizar(Number(args[0]));
+    acao='cota';
+  }
+  if (acao === 'cota') {
+    const s=situacao();
+    return console.log({...s,renova:new Date(s.renova).toISOString(),ate:s.ate && new Date(s.ate).toISOString()});
+  }
+  const aguardar=args.includes('--aguardar');
+  if(aguardar) args=args.filter(a=>a!=='--aguardar');
+  if(acao==='cancelar-fila') return tarefas.cancelar();
+  if(acao==='retomar') return tarefas.rodar(aguardar);
   if (acao === 'catalogar') return console.log(banco.gerar(), 'vídeos distintos.');
   if (acao === 'candidato' && [2,3].includes(args.length)) return banco.candidato(...args);
   if (acao === 'exportar') return console.log(banco.exportar(),'análises aprovadas no arquivo de autoria.');
@@ -23,12 +53,20 @@ async function executar([acao,...args]) {
   }
   const lista = banco.listar();
   if (acao === 'painel') {
-    criarServidor(banco).on('error', () => {
+    criarServidor({...banco,situacao}).on('error', () => {
       console.error('Não foi possível abrir a porta local 8787.'); process.exitCode = 1;
     }).listen(8787,'127.0.0.1',()=> console.log('Curadoria em http://127.0.0.1:8787/ • Ctrl+C encerra'));
     return;
   }
+  if (acao === 'cobertura') {
+    const vistos=lista.filter(v=>['analisado','revisao','aprovado'].includes(v.status));
+    console.table(vistos.map(v=>({video:v.youtube_id,tecnicas:v.tecnicas.length,
+      comRecorte:v.cobertura.comRecorte,semTrecho:v.cobertura.faltam.join(', '),
+      recortar:v.cobertura.longos.map(i=>'#'+i).join(', ')})));
+    return;
+  }
   if (acao === 'resumo') {
+    await executar(['cota']);
     console.table(Object.entries(Object.groupBy(lista,v=>v.status)).map(([status,vs]) =>
       ({status,videos:vs.length,trechos:vs.reduce((n,v)=>n+v.trechos.length,0)})));
     console.log('Piloto • segundos, trechos e tokens informados na última análise');
@@ -52,23 +90,11 @@ async function executar([acao,...args]) {
     return;
   }
   if (ids.length > 10) throw Error('Limite de dez análises por execução.');
-  for (const v of alvos) {
-    if (v.status !== 'disponivel') {
-      console.log(v.youtube_id,'ignorado •',v.status);
-      if (v.status === 'candidato') {
-        console.error('Execute verificar primeiro.'); process.exitCode = 1;
-      }
-      continue;
-    }
-    try {
-      const resultado = await analisarVideo(v);
-      const salvo = banco.analisar(v,resultado);
-      for (const aviso of salvo.avisos) console.warn(v.youtube_id, aviso);
-      console.log(v.youtube_id,salvo.status,salvo.trechos.length,'trechos',salvo.uso);
-    } catch (e) {
-      // Interromper em vez de repetir cobranças após uma falha.
-      throw Error(v.youtube_id+' • '+e.message);
-    }
+  for(const v of alvos) {
+    if(v.status==='candidato') throw Error('Execute verificar primeiro para '+v.youtube_id);
+    if(v.status!=='disponivel') console.log(v.youtube_id,'ignorado •',v.status);
   }
+  tarefas.adicionar(ids);
+  return tarefas.rodar(aguardar);
 }
 executar(process.argv.slice(2)).catch(e=>{console.error(e.message);process.exitCode=1;});

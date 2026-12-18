@@ -13,12 +13,24 @@
     <h1>Curadoria de vídeos</h1>
     <span id="resumo">Carregando catálogo…</span>
   </header>
+  <section id="cota" aria-label="Consumo local do Gemini">
+    <div class="linha"><strong>Gemini · uso nesta instalação</strong><span id="fila"></span></div>
+    <div id="medidas"></div>
+    <p id="limite">Consultando o registro local…</p>
+  </section>
   <main>
     <aside aria-label="Catálogo">
       <label>Buscar no catálogo
         <input id="busca" type="search" placeholder="Técnica, código ou vídeo">
       </label>
       <label>Etapa <select id="filtro"></select></label>
+      <label>Pendência
+        <select id="pendencia">
+          <option value="">Todas</option>
+          <option value="longos">Trechos acima de 30 s</option>
+          <option value="faltam">Técnicas sem trecho após análise</option>
+        </select>
+      </label>
       <p id="quantidade" role="status"></p>
       <nav id="lista" aria-label="Vídeos encontrados"></nav>
     </aside>
@@ -34,6 +46,7 @@
           <h3>Trechos da aula</h3>
           <button type="button" id="novo">+ Adicionar trecho</button>
         </div>
+        <p id="lacunas" role="status"></p>
         <div id="trechos"></div>
         <label class="confirmacao">
           <input type="checkbox" id="conferi">
