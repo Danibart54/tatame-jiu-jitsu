@@ -1,0 +1,88 @@
+name: Firebase Hosting
+run-name: ${{ inputs.acao }} • ${{ inputs.sha }}
+on:
+  workflow_dispatch:
+    inputs:
+      acao:
+        description: Ação no Firebase Hosting de produção
+        required: true
+        type: choice
+        default: verificar
+        options: [verificar, publicar, restaurar]
+      sha:
+        description: SHA completo do commit aprovado (40 caracteres)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: hosting-producao
+  cancel-in-progress: false
+
+env:
+  ACAO: ${{ inputs.acao }}
+  ALVO: ${{ inputs.sha }}
+
+jobs:
+  revisar:
+    if: >-
+      github.repository == 'Danibart54/tatame-jiu-jitsu' &&
+      github.actor == github.repository_owner && github.triggering_actor == github.actor &&
+      github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Validar histórico e revisão
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/hosting.mjs preparar
+      - name: Comparar com a produção sem alterar o site
+        if: inputs.acao == 'verificar'
+        run: node tools/hosting.mjs verificar
+
+  publicar:
+    needs: revisar
+    if: >-
+      (inputs.acao == 'publicar' || inputs.acao == 'restaurar') &&
+      github.triggering_actor == github.repository_owner && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: producao
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Instalar Firebase CLI
+        run: npm install --prefix "$RUNNER_TEMP/cli" --ignore-scripts --no-audit --no-fund firebase-tools@16.0.1
+      - name: Revalidar após aprovação e isolar arquivos públicos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/hosting.mjs preparar
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - name: Enviar somente Hosting
+        run: |
+          cd "$RUNNER_TEMP/site-tatame"
+          "$RUNNER_TEMP/cli/node_modules/.bin/firebase" deploy --non-interactive --project jiu-jitsu-machine --only hosting --message "$ACAO $ALVO"
+      - name: Conferir cada arquivo publicado
+        run: node tools/hosting.mjs verificar

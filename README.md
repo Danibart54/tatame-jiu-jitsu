@@ -1,5 +1,7 @@
 # Agentes do projeto de jiu-jitsu
 
+[Guia da v40 para alunos e equipe](docs/v40.md) · [Publicação e restauração](docs/publicar.md)
+
 Quinze agentes para escalar o app: base de técnicas, lutas, quiz, gamificação, organização, integridade, supervisão, direção, jogo do aluno, design visual, arquitetura, vídeo, eficiência, verificação e pesquisa de vídeos.
 Os arquivos em `.claude/agents/` seguem o formato de subagente do Claude Code; o texto abaixo do cabeçalho também funciona como prompt em qualquer outra ferramenta.
 

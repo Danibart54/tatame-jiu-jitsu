@@ -191,5 +191,12 @@ export function coordenador({dir,tecnicas,conectores={}}) {
     const dados=eficiencia(historico,lista,tarefas);
     return local('otimizar',{escopo:'curadoria'},dados,'Revisar consumo com o diretor',()=>dados);
   }
-  return {tarefas,salvar,verificar,buscar,analisar,revisar,registrarProjeto,otimizar};
+  // Uma ata por semana na memória cifrada. Não duplicar o histórico de semanas anteriores.
+  function registrarConselho({historico,...ata}) {
+    const t=iniciar('encaminhar',{escopo:'conselho',semana:ata.inicio},'ata-1');
+    if(t.estado==='concluida' && hash(t.resultado)===hash(ata)) return;
+    abrir(t);
+    concluir(t,ata,'Conferir prioridades com o professor');
+  }
+  return {tarefas,salvar,verificar,buscar,analisar,revisar,registrarProjeto,otimizar,registrarConselho};
 }
