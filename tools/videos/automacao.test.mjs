@@ -50,10 +50,16 @@ test('transferência cifrada, reserva durável, retomada e consulta sem duplicar
   assert.throws(()=>local('concluir'));
   rodar();
   const reserva=git('rev-list','--reverse','estado-curadoria').split('\n')[1];
-  assert.equal(ver(reserva).cota.historico[0].estado,'reservado');
+  const durante=ver(reserva);
+  assert.equal(durante.cota.historico[0].estado,'reservado');
+  assert.equal(durante.agentes.tarefas.find(t=>t.etapa==='analisar').estado,'executando');
   rmSync(join(raiz,'runner/videos'),{recursive:true});
   rodar();
-  assert.equal(ver('estado-curadoria').cota.historico.length,1);
+  const depois=ver('estado-curadoria');
+  assert.equal(depois.cota.historico.length,1);
+  assert.equal(depois.agentes.tarefas.find(t=>t.etapa==='analisar').resultado.tokens,123);
+  assert.equal(depois.agentes.tarefas.filter(t=>t.etapa==='analisar').length,1);
+  assert.equal(depois.agentes.tarefas.find(t=>t.etapa==='encaminhar').proxima,'Pesquisar substituição');
   local('consultar');
   const dir=join(raiz,'local/videos/remoto');
   const resultado=memoria(curadoria(join(raiz,'local'),dir).listar(),{},'F01',dir);

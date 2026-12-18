@@ -98,7 +98,17 @@
     </section>
     <section id="agentes" hidden>
       <h2>Equipe de agentes</h2>
-      <p><strong>Na fila de desenvolvimento</strong> · Piloto de coordenação multiagente com memória compartilhada e cota única. A execução atual continua com uma fila central.</p>
+      <p id="resumo-equipe"></p>
+      <h3>Fluxo de vídeo e quiz</h3>
+      <p>O coordenador distribui a triagem e a pesquisa. O professor decide o que aprovar.</p>
+      <div class="filtros">
+        <label>Responsável <select id="responsavel"></select></label>
+        <label>Técnica ou vídeo <input type="search" id="buscar-tarefa"></label>
+      </div>
+      <p id="total-tarefas" role="status"></p>
+      <div id="tarefas" class="grade"></div>
+      <button type="button" id="mais-tarefas">Mostrar mais tarefas</button>
+      <h3>Perfis cadastrados</h3>
       <div id="equipe" class="grade"></div>
     </section>
     <section id="consumo" hidden>

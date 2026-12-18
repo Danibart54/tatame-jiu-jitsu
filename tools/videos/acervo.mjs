@@ -64,7 +64,7 @@ export function progresso(lista,lote,cota) {
     diasMinimos:cota.limites?Math.max(Math.ceil(pedidos/cota.limites.rpd),Math.ceil(segundos/cota.tetoVideo)):null};
 }
 
-export async function processar(banco,lote,dir,gravar) {
+export async function processar(banco,lote,dir,gravar,equipe={}) {
   const id=lote.pendentes[0];
   const cota=controle(dir).resumo();
   if(!cota.limites || cota.modelo!=='gemini-3.6-flash') throw Error('Acervo exige Gemini 3.6 Flash com limites gratuitos confirmados.');
@@ -74,7 +74,7 @@ export async function processar(banco,lote,dir,gravar) {
     // Apenas IDs já presentes na fila e no catálogo, em lotes de até 50.
     const ids=new Set(lote.pendentes.slice(0,50));
     const expirados=banco.listar().filter(x=>ids.has(x.youtube_id) && x.status==='candidato');
-    banco.verificar(expirados,await consultarVideos(expirados.map(x=>x.youtube_id)));
+    banco.verificar(expirados,await (equipe.verificar??consultarVideos)(expirados.map(x=>x.youtube_id)));
     v=banco.obter(id);
   }
   if(v.status==='indisponivel') {
@@ -87,7 +87,7 @@ export async function processar(banco,lote,dir,gravar) {
   const parcial=lote.parciais[id]??={assinatura,resultados:[]};
   if(parcial.assinatura!==assinatura) throw Error('Vídeo ou limites mudaram durante a análise. Confira os recortes salvos.');
   for(const janela of partes.slice(parcial.resultados.length)) {
-    const resultado=await analisarVideo(v,dir,janela);
+    const resultado=await (equipe.analisar??analisarVideo)(v,dir,janela);
     parcial.resultados.push(resultado);
     gravar();
   }

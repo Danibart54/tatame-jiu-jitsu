@@ -364,6 +364,29 @@ function historico() {
 }
 $('busca-historico').oninput = historico;
 
+let limiteTarefas=12;
+function mostrarTarefas() {
+  const termo=normalizar($('buscar-tarefa').value.trim()), perfil=$('responsavel').value;
+  const registros=(central.tarefas??[]).filter(t=>(!perfil || t.agente===perfil) &&
+    normalizar(JSON.stringify(t.entrada)).includes(termo)).sort((a,b)=>b.inicio-a.inicio);
+  $('tarefas').replaceChildren();
+  $('total-tarefas').textContent=numero(registros.length)+' tarefas encontradas';
+  $('mais-tarefas').hidden=registros.length<=limiteTarefas;
+  for(const t of registros.slice(0,limiteTarefas)) {
+    const {video,videos,tecnica,tecnicas,janela}=t.entrada;
+    const el=artigo($('tarefas'),t.agente+' · '+t.etapa,
+      [tecnica,...(tecnicas??[]),video,videos?.length && videos.length+' vídeos',janela && tempo(janela.inicio)+' – '+tempo(janela.fim)].filter(Boolean).join(' · '),
+      [t.estado==='concluida'?'Concluída':t.estado,t.erro,new Date(t.inicio).toLocaleString('pt-BR')].filter(Boolean).join(' · '),
+      ...(t.resultado?.alertas??[]),'Próxima ação · '+t.proxima);
+    const detalhes=criar('details');
+    detalhes.append(criar('summary','Registro da tarefa'),criar('p',JSON.stringify(t)));
+    el.append(detalhes);
+    linkVideo(el,video);
+  }
+}
+$('buscar-tarefa').oninput=$('responsavel').onchange=()=>{limiteTarefas=12;mostrarTarefas();};
+$('mais-tarefas').onclick=()=>{limiteTarefas+=12;mostrarTarefas();};
+
 function preencher() {
   const {progresso:p,integridade:i,quizzes,agentes,memoria,historico:dias,propostas} = central;
   $('modo').textContent = central.somenteLeitura ? 'Cópia da fila remota · somente leitura' : 'Curadoria local · revisão habilitada';
@@ -388,7 +411,13 @@ function preencher() {
   }
   $('status-quiz').value = status;
   listarQuiz(pagina);
-  for (const a of agentes) artigo($('equipe'),a.nome,a.descricao);
+  $('resumo-equipe').textContent=agentes.filter(a=>a.ativo).length+' de '+agentes.length+' perfis habilitados neste piloto.';
+  $('responsavel').replaceChildren(new Option('Toda a equipe',''));
+  for(const a of agentes) {
+    artigo($('equipe'),a.nome,a.ativo?'Habilitado no piloto':'Sob demanda',a.descricao);
+    if(a.ativo) $('responsavel').add(new Option(a.nome,a.nome));
+  }
+  mostrarTarefas();
   if (!agentes.length) $('equipe').append('Nenhum perfil de agente disponível.');
   for (const d of dias) {
     const linha = criar('tr');

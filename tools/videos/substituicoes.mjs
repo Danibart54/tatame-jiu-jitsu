@@ -49,13 +49,15 @@ export function temExtras(lista,lote) {
 
 // Até uma busca e três janelas extras por dia enquanto a fila original estiver ativa.
 // Uma pesquisa serve a todos os vídeos problemáticos da mesma técnica.
-export async function complementarFila(banco,lote,dir,checkpoint,buscar=pesquisar) {
+export async function complementarFila(banco,lote,dir,checkpoint,buscar=pesquisar,equipe={}) {
   const cota=controle(dir);
   const {renova,ate,limites,modelo}=cota.resumo();
   if(ate || !limites || modelo!=='gemini-3.6-flash') return;
   const salvar=()=>{gravarEstado(join(dir,'fila.json'),lote); checkpoint();};
   const lista=banco.listar();
-  const alvo=proxima(lista,lote);
+  const prioridades=equipe.revisar?.(lista).filter(r=>r.proxima==='Pesquisar substituição')??[];
+  const ativos=necessidades(lista,lote).filter(a=>!lote.pesquisas?.some(p=>p.tecnica_id===a.tecnica_id));
+  const alvo=ativos.find(a=>prioridades.some(r=>r.video===a.youtube_id && r.tecnicas.includes(a.tecnica_id)))??ativos[0];
   if(!alvo && !pendentes(lista,lote).length) return;
   if(lote.extras?.renova!==renova) lote.extras={renova,pedidos:0,buscas:0};
   const extra=lote.extras;
@@ -89,7 +91,7 @@ export async function complementarFila(banco,lote,dir,checkpoint,buscar=pesquisa
     let v=banco.obter(id);
     try {
       if(v.status==='candidato') {
-        banco.verificar([v],await consultarVideos([id]));
+        banco.verificar([v],await (equipe.verificar??consultarVideos)([id]));
         v=banco.obter(id);
       }
       if(!v.disponivel) { (lote.errosExtras??={})[id]='Vídeo indisponível'; salvar(); continue; }
@@ -105,7 +107,7 @@ export async function complementarFila(banco,lote,dir,checkpoint,buscar=pesquisa
         if(extra.pedidos>=(principal?3:18) || cota.resumo().renova!==renova) return;
         extra.pedidos++;
         gravarEstado(join(dir,'fila.json'),lote);
-        parcial.resultados.push(await analisarVideo(v,dir,janela));
+        parcial.resultados.push(await (equipe.analisar??analisarVideo)(v,dir,janela));
         salvar();
       }
       const resultado=consolidarResultados(parcial.resultados);

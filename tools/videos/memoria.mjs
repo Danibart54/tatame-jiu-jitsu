@@ -1,5 +1,6 @@
 import {readdirSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {historicoAgentes} from './coordenador.mjs';
 import {lerEstado,pasta} from './cota.mjs';
 
 const normalizar = s => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
@@ -18,6 +19,7 @@ export function memoria(lista,lote,termo='',dir=pasta) {
     }
   }
   const {historico}=lerEstado(join(dir,'cota.json'),{historico:[]});
+  const tarefas=historicoAgentes(dir);
   const videos=[];
   for(const v of lista) {
     const id=v.youtube_id;
@@ -29,6 +31,7 @@ export function memoria(lista,lote,termo='',dir=pasta) {
       pesquisas:(lote.pesquisas??[]).filter(p=>p.youtube_id===id || p.candidatos?.includes(id)),tentativas:lote.tentativas?.[id],
       tokens:pedidos.reduce((n,h)=>n+(h.total??0),0),semMedicao:pedidos.filter(h=>!h.total).length};
     if(filtro) {
+      registro.tarefas=tarefas.filter(t=>t.entrada.video===id || t.entrada.videos?.includes(id));
       if(!normalizar(JSON.stringify([registro,v.titulo,v.trechos,v.complemento,v.auditoria,pedidos])).includes(filtro)) continue;
       Object.assign(registro,{trechos:v.trechos,complemento:v.complemento,auditoria:v.auditoria,pedidos});
     } else if(!pedidos.length && !v.modelo && !v.revisado && !falha && !v.motivo) continue;

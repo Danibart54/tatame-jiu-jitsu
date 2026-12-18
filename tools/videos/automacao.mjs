@@ -8,12 +8,12 @@ import {aoReservar,bloquear,controle,gravarEstado,lerEstado,pasta} from './cota.
 import {curadoria} from './curadoria.mjs';
 import {fila} from './fila.mjs';
 import {complementarFila,temExtras} from './substituicoes.mjs';
-import {consultarVideos} from './apis.mjs';
+import {coordenador} from './coordenador.mjs';
 import {progresso} from './acervo.mjs';
 
 const raiz=fileURLToPath(new URL('../../',import.meta.url));
 const ref='refs/heads/estado-curadoria';
-const arquivos=['cota','curadoria','fila'];
+const arquivos=['cota','curadoria','fila','agentes'];
 const local=join(pasta,'transferencia.json');
 const git=(args,input)=>execFileSync('git',args,{cwd:raiz,input,encoding:'utf8',maxBuffer:32*1024*1024,
   stdio:['pipe','pipe','pipe'],env:{...process.env,GIT_AUTHOR_NAME:'Tatame',GIT_COMMITTER_NAME:'Tatame',
@@ -25,11 +25,12 @@ function baixar() {
   return JSON.parse(git(['show',anterior+':estado.enc']));
 }
 function ler(dir=pasta) {
-  return Object.fromEntries(arquivos.map(nome=>[nome,lerEstado(join(dir,nome+'.json'))]));
+  return Object.fromEntries(arquivos.map(nome=>[nome,lerEstado(join(dir,nome+'.json'),nome==='agentes'?{versao:1,tarefas:[]}:undefined)]));
 }
 function restaurar(dados,dir) {
   if(!dados.fila?.acervo || !dados.curadoria || !dados.cota?.historico) throw Error('Estado incompleto.');
   mkdirSync(dir,{recursive:true});
+  dados.agentes??={versao:1,tarefas:[]};
   for(const nome of arquivos) gravarEstado(join(dir,nome+'.json'),dados[nome]);
 }
 // Árvore isolada de um único arquivo. Uma corrida ou falha no push interrompe o lote.
@@ -95,7 +96,9 @@ async function executar() {
     if(ms>125000 || Date.now()+ms>fim) throw pausa;
     await new Promise(resolve=>setTimeout(resolve,ms));
   });
-  const checkpoint=()=>salvar(chave,origem);
+  const tecnicas=lerEstado(join(raiz,'public/data/tecnicas.json')).tecnicas;
+  const equipe=coordenador({dir:pasta,tecnicas});
+  const checkpoint=()=>{equipe.salvar(); salvar(chave,origem);};
   aoReservar(checkpoint);
   // Não enviar textos, IDs de vídeo ou mensagens externas para logs públicos.
   console.log=console.warn=()=>{};
@@ -109,21 +112,24 @@ async function executar() {
       // Mantém evidências de vídeos já processados disponíveis durante filas longas.
       const vencidos=lista.filter(v=>v.modelo && v.status==='candidato' && v.motivo==='Verificação expirada').slice(0,50);
       if(vencidos.length) {
-        banco.verificar(vencidos,await consultarVideos(vencidos.map(v=>v.youtube_id)));
+        banco.verificar(vencidos,await equipe.verificar(vencidos.map(v=>v.youtube_id)));
         persistir();
       }
-      await complementarFila(banco,lote,pasta,persistir);
-      if(lote.pendentes.length) await tarefas.rodar(true,persistir);
+      await complementarFila(banco,lote,pasta,persistir,equipe.buscar,equipe);
+      if(lote.pendentes.length) await tarefas.rodar(true,persistir,equipe);
     }
     catch(e) { if(e!==pausa) throw e; }
     finally { checkpoint(); }
   }
   const {uso,ate}=cota.resumo();
   const atual=banco.listar(),filaAtual=tarefas.ler();
+  // Pareceres locais também podem avançar em dias sem orçamento de API.
+  const pareceres=equipe.revisar(atual);
+  if(equipe.salvar()) salvar(chave,origem);
   const p=progresso(atual,filaAtual,cota.resumo());
   const notas=atual.reduce((n,v)=>n+Object.keys(v.qualidade??{}).length,0);
   const extras=temExtras(atual,filaAtual)?'Há complementos ou pesquisas pendentes.':'Sem complementos ou pesquisas pendentes.';
-  const resumo=`### Curadoria gratuita\n${p.processados}/${p.videos} vídeos · ${p.avaliadas}/${p.tecnicas} técnicas avaliadas · ${p.pendentes} pendentes · ${p.falhas} falhas\n\n${notas} avaliações de qualidade · ${filaAtual.pesquisas?.length??0} pesquisas registradas. ${extras}\n\nHoje, ${uso.rpd}/18 solicitações · ${uso.tokens} tokens informados · ${uso.semMedicao} sem medição. ${ate?'Pausa até '+new Date(ate).toISOString():''}\n`;
+  const resumo=`### Curadoria gratuita\n${pareceres.length} vídeos triados · ${equipe.tarefas.length} tarefas registradas\n\n${p.processados}/${p.videos} vídeos · ${p.avaliadas}/${p.tecnicas} técnicas avaliadas · ${p.pendentes} pendentes · ${p.falhas} falhas\n\n${notas} avaliações de qualidade · ${filaAtual.pesquisas?.length??0} pesquisas registradas. ${extras}\n\nHoje, ${uso.rpd}/18 solicitações · ${uso.tokens} tokens informados · ${uso.semMedicao} sem medição. ${ate?'Pausa até '+new Date(ate).toISOString():''}\n`;
   if(process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY,resumo);
 }
 try {
