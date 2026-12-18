@@ -1,3 +1,4 @@
+import { finalizacoesSofridas } from './rolas.js';
 // A orientação é derivada dos registros do próprio aparelho. Não altera o plano,
 // o agendamento de revisões, a sequência nem os registros do aluno.
 import { somarDias } from './datas.js';
@@ -14,7 +15,7 @@ export function diagnosticar({ treinos, tecnicas, progresso, analises, data }) {
   const grupos = new Map();
   for (const t of treinos) {
     if (!t.data || t.data < inicio || t.data > data) continue;
-    for (const x of t.placar?.sofri ?? []) {
+    for (const x of finalizacoesSofridas(t)) {
       if (x.resultado !== 'finalizacao' || !porId.has(x.tecnicaId)) continue;
       const g = grupos.get(x.tecnicaId) ?? { ataqueId: x.tecnicaId, vezes: 0, ultima: '', instante: 0 };
       g.vezes++;

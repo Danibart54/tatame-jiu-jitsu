@@ -1,3 +1,4 @@
+import { montarMissoes } from './missoes.js';
 import { professorSemanal } from '../professor.js';
 import { orientar } from '../evolucao.js';
 import { base, tecnica, nomeBloco, nomePrincipio, principal, serveNoFoco, posicaoDoTexto } from '../dados.js';
@@ -207,6 +208,7 @@ export function renderHoje(el, irPara) {
           <span class="texto">${esc(m.texto)}</span>
         </label>`).join('')}
       </section>
+      <div data-missoes-hoje></div>
       <section class="registrar" aria-labelledby="t-treino">
         <h3 id="t-treino" class="visual-oculto">Depois do treino</h3>
         <button type="button" class="botao ${treinouHoje.length ? 'discreto' : ''} largo alto" data-treino>${ICONES.mais}${treinouHoje.length ? 'Registrar outro treino' : 'Registrar treino de hoje'}</button>
@@ -217,6 +219,7 @@ export function renderHoje(el, irPara) {
     <div>
       <button type="button" class="botao secundario largo mt-3" data-pre-aula>${ICONES.pergunta}Quiz pré-aula · ${pos(tamanhoQuiz)}</button>
 
+      <a class="botao discreto largo mt-2" href="#/simulador">${ICONES.elos}Simulador de combate</a>
       ${pend.length ? `<section class="secao" aria-labelledby="t-rev">
         <div class="painel-coral">
           <div class="secao-cabeca"><h3 id="t-rev">Revisões</h3><span class="espaco"></span><span class="num num-m">${pend.length}</span></div>
@@ -253,6 +256,7 @@ export function renderHoje(el, irPara) {
     </div>
     </div>`;
 
+  montarMissoes(el.querySelector('[data-missoes-hoje]'));
   montarDesenhos(el);
   el.querySelector('[data-quiz-dia]').addEventListener('click', () => estudar('avulsa', { tecnicaId: destaque.id }, irPara));
   el.querySelector('[data-quiz-professor]')?.addEventListener('click', () =>

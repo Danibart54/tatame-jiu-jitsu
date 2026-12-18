@@ -1,8 +1,8 @@
 # Agentes do projeto de jiu-jitsu
 
-[Guia da v40 para alunos e equipe](docs/v40.md) · [Publicação e restauração](docs/publicar.md)
+[Guia da v41](docs/v41.md) · [Guia da v40 para alunos e equipe](docs/v40.md) · [Publicação e restauração](docs/publicar.md)
 
-Quinze agentes para escalar o app: base de técnicas, lutas, quiz, gamificação, organização, integridade, supervisão, direção, jogo do aluno, design visual, arquitetura, vídeo, eficiência, verificação e pesquisa de vídeos.
+O Tatame reúne 21 perfis para curadoria, revisão de projeto, eficiência e orientação técnica.
 Os arquivos em `.claude/agents/` seguem o formato de subagente do Claude Code; o texto abaixo do cabeçalho também funciona como prompt em qualquer outra ferramenta.
 
 | Nº | Agente | Arquivo | Papel |
@@ -22,6 +22,12 @@ Os arquivos em `.claude/agents/` seguem o formato de subagente do Claude Code; o
 | 13 | Otimizador de eficiência | `otimizador-eficiencia.md` | Mede custo x resultado de cada agente e propõe cortes de desperdício ao diretor |
 | 14 | Verificador de vídeos | `verificador-videos.md` | Confere os candidatos com a YouTube Data API antes da coleta e separa falhas de consulta de vídeos indisponíveis |
 | 15 | Pesquisador de vídeos | `pesquisador-videos.md` | Procura aulas substitutas no YouTube, prioriza canais de referência e encaminha alternativas para avaliação e aprovação humana |
+| 16 | Estrategista | `estrategista.md` | Constrói um plano de combate com opções de defesa sustentadas pela base aprovada. |
+| 17 | Analista de derrotas | `analista-derrotas.md` | Identifica sequências recorrentes antes de uma finalização sofrida e aponta oportunidades de prevenção. |
+| 18 | Simulador | `simulador.md` | Constrói cenários de decisão com reações do parceiro, feedback e dificuldade progressiva. |
+| 19 | Preparador de competição | `preparador-competicao.md` | Organiza uma preparação técnica por etapas de acordo com o tempo até o evento e o plano de combate. |
+| 20 | Analista biomecânico | `analista-biomecanico.md` | Estima ângulos em coordenadas bidimensionais confiáveis e aponta limitações para revisão com o professor. |
+| 21 | Personalizador | `personalizador.md` | Prioriza missões de estudo e prática conforme histórico, resultados recentes e oportunidades de revisão. |
 
 ## Fluxo entre os agentes
 
@@ -150,6 +156,7 @@ state/                       # ponto onde cada agente parou (regra 12)
 | 13 Otimizador de eficiência | mensal, antes do supervisor | até 3 propostas |
 | 14 Verificador de vídeos | antes da coleta e quando um vídeo falhar | piloto de 10 vídeos distintos |
 | 15 Pesquisador de vídeos | após falha de disponibilidade, nota baixa ou ausência de demonstração | propostas privadas por técnica, sem publicação automática |
+| 16 a 21 Equipe de treino | a cada revisão de projeto e execução da curadoria | cenário fictício local, sem dados de alunos |
 
 Ajuste o ritmo à capacidade de revisão do professor: se a fila de aprovação humana passar de uma semana de trabalho, diminua a frequência dos agentes 1 e 2.
 
@@ -175,7 +182,7 @@ Na instalação que transferiu a fila, atualize a cópia com `node tools/videos/
 
 No app, abra Progresso → Mapa de conhecimento → Explorar por posição. A estimativa usa acertos, revisões, tempo desde o último estudo e treino. Os pesos estão na tela. A estimativa não muda o critério oficial de domínio ou de exame.
 
-A [coordenação dos quinze perfis](docs/curadoria-videos.md#coordenador) reúne oito funções de curadoria, três de projeto, três de orientação no aparelho e uma de eficiência. Em Agentes, consulte indicadores, filtros por área e histórico. Também é possível executar `node tools/videos.mjs indicadores` na instalação de origem.
+A [coordenação dos 21 perfis](docs/curadoria-videos.md#coordenador) reúne oito funções de curadoria, três de projeto, nove de simulação local e uma de eficiência. Em Agentes, consulte indicadores, filtros por área e histórico. Também é possível executar `node tools/videos.mjs indicadores` na instalação de origem.
 
 O workflow Revisão do Tatame verifica alterações da main e pull requests. Para reproduzir a revisão estática e a simulação de treino, execute `node tools/videos/desenvolvimento.mjs --ci`.
 

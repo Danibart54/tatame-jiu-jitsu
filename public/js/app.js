@@ -6,6 +6,7 @@ import { toast, pontaHtml } from './ui.js';
 import { renderHoje } from './telas/hoje.js';
 import { renderEstudar, renderTrilha, renderTecnica } from './telas/estudar.js';
 import { renderAnalise } from './telas/analise.js';
+import { renderSimulador } from './telas/simulador.js';
 import { renderCadeia } from './telas/cadeia.js';
 import { renderCalendario } from './telas/calendario.js';
 import { renderProgresso } from './telas/progresso.js';
@@ -29,7 +30,7 @@ function irPara(destino) {
 
 function desenhar() {
   const [rota, param] = (location.hash.replace(/^#\/?/, '').split('#')[0] || 'hoje').split('/');
-  const aba = { hoje: 'hoje', mobilidade: 'hoje', estudar: 'estudar', trilha: 'estudar', tecnica: 'estudar', analise: 'estudar', cadeia: 'estudar', lutas: 'estudar', posicoes: 'estudar', posicao: 'estudar', calendario: 'calendario', progresso: 'progresso' }[rota] ?? 'hoje';
+  const aba = { hoje: 'hoje', mobilidade: 'hoje', estudar: 'estudar', trilha: 'estudar', tecnica: 'estudar', analise: 'estudar', cadeia: 'estudar', simulador: 'estudar', lutas: 'estudar', posicoes: 'estudar', posicao: 'estudar', calendario: 'calendario', progresso: 'progresso' }[rota] ?? 'hoje';
   document.querySelectorAll('.abas a').forEach((a) => (a.dataset.aba === aba ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
 
   const telas = {
@@ -39,6 +40,7 @@ function desenhar() {
     trilha: () => renderTrilha(main, param, irPara),
     tecnica: () => renderTecnica(main, param, irPara),
     analise: () => renderAnalise(main, irPara),
+    simulador: () => renderSimulador(main, irPara),
     cadeia: () => renderCadeia(main, irPara),
     lutas: () => renderLutas(main, irPara),
     posicoes: () => renderPosicoes(main, irPara),
@@ -157,7 +159,7 @@ async function iniciar() {
   E.aoMudarDeFora(() => {
     hojeContava = E.sequenciaDias().hojeFeito;
     aplicarTema(E.obter().config.tema);
-    const ocupado = document.getElementById('folha')?.open || /analise|mobilidade|cadeia/.test(location.hash) || !!document.querySelector('dialog.modo-tatame[open]');
+    const ocupado = document.getElementById('folha')?.open || /analise|mobilidade|cadeia|simulador/.test(location.hash) || !!document.querySelector('dialog.modo-tatame[open]');
     if (ocupado) atualizarTopo(); else desenhar();
     toast('Progresso atualizado com o de outro aparelho.');
   });

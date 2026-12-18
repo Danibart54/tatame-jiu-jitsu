@@ -1,13 +1,18 @@
 // O livro de reservas é a fonte do consumo, inclusive antes da coordenação.
 // O mesmo pedido de vídeo pode produzir recortes, notas e respostas de quiz.
+const treino={
+  diagnosticar:'analista-jogo',contextualizar:'analista-lutas',proporMissao:'designer-gamificacao',
+  planejarCombate:'estrategista',identificarPadrao:'analista-derrotas',simularCombate:'simulador',
+  prepararCompeticao:'preparador-competicao',medirProjecao:'analista-biomecanico',personalizar:'personalizador'
+};
 export const especialidades=Object.freeze({
   arquitetura:'arquiteto-projeto',interface:'designer-visual',organizar:'organizador-base',
-  diagnosticar:'analista-jogo',contextualizar:'analista-lutas',proporMissao:'designer-gamificacao',
+  ...treino,
   otimizar:'otimizador-eficiencia'
 });
 const ambitos={
   arquitetura:'Projeto',interface:'Projeto',organizar:'Projeto',
-  diagnosticar:'Simulação local',contextualizar:'Simulação local',proporMissao:'Simulação local',
+  ...Object.fromEntries(Object.keys(treino).map(k=>[k,'Simulação local'])),
   otimizar:'Eficiência'
 };
 

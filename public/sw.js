@@ -1,8 +1,10 @@
 // Service worker: app instalável e utilizável offline (os vídeos precisam de internet).
-const VERSAO = 'tatame-v40';
+const VERSAO = 'tatame-v41';
 const ARQUIVOS = [
   './', 'index.html', 'css/app.css', 'fonts/barlow-condensed-600.woff2', 'fonts/barlow-condensed-700.woff2', 'manifest.webmanifest', 'icons/icone.svg', 'icons/icone-192.png',
   'js/app.js', 'js/dados.js', 'js/estado.js', 'js/evolucao.js', 'js/armazenamento.js', 'js/datas.js', 'js/ui.js', 'js/video.js', 'js/graficos.js', 'js/tema.js',
+  'js/conquistas-jogo.js', 'js/dna.js', 'js/missoes.js', 'js/padroes.js', 'js/simulador.js',
+  'js/telas/dna.js', 'js/telas/missoes.js', 'js/telas/padroes.js', 'js/telas/simulador.js',
   'js/rolas.js', 'js/adaptativo.js', 'js/professor.js', 'js/mapa-jogo.js', 'js/revisar-rola.js',
   'js/telas/rolas.js', 'js/telas/mapa-jogo.js', 'js/telas/revisar-rola.js',
   'js/sincronizacao.js', 'js/firebase-config.js', 'js/mobilidade-dados.js',
