@@ -1,0 +1,39 @@
+name: Curadoria gratuita
+on:
+  workflow_dispatch:
+    inputs:
+      preparar:
+        description: Mostrar somente a chave pública de transferência
+        type: boolean
+        default: true
+  schedule:
+    - cron: '23 8,14,20,2 * * *'
+
+permissions:
+  contents: write
+concurrency:
+  group: curadoria-gratuita
+  cancel-in-progress: false
+
+jobs:
+  acervo:
+    if: github.ref == 'refs/heads/main' && github.repository == 'Danibart54/tatame-jiu-jitsu' && (github.event_name == 'workflow_dispatch' || vars.CURADORIA_ATIVA == 'sim')
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Preparar transferência
+        if: inputs.preparar
+        env:
+          CURADORIA_CHAVE: ${{ secrets.CURADORIA_CHAVE }}
+        run: node tools/videos/automacao.mjs publica
+      - name: Processar fila privada
+        if: "!inputs.preparar && vars.CURADORIA_ATIVA == 'sim'"
+        env:
+          CURADORIA_CHAVE: ${{ secrets.CURADORIA_CHAVE }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: node tools/videos/automacao.mjs executar
