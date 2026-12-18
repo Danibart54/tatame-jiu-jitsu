@@ -605,7 +605,7 @@ const novidades = [];
   const novasNoDia = new Set(novidades.filter((x) => x.tipo === 'nova').map((x) => `${x.data}|${x.tecnica_id}`));
   for (const [id, q] of QUIZ_APROVADO) {
     if (!q.aprovado_em || novasNoDia.has(`${q.aprovado_em}|${id}`)) continue;
-    nova(`quiz de ${id}`, q.aprovado_em, id, 'ajuste', q.resumo ?? 'Quiz novo, revisado pelo professor, com a explicação de cada alternativa.');
+    nova(`quiz de ${id}`, q.aprovado_em, id, 'ajuste', q.resumo ?? 'Quiz novo, com a explicação de cada alternativa.');
   }
 }
 const ORDEM_TIPO_NOVIDADE = { nova: 0, variacao: 1, uniao: 2, ajuste: 3 };

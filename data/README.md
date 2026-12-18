@@ -101,7 +101,7 @@ O gerador publica `public/data/novidades.json`: `[{ data, tecnica_id, tipo, resu
 | `tecnicas/bloco-NN.json` com `aprovado_em` | `aprovado_em` | `nova` (ou `tipo_novidade`, ex.: `variacao`) | "Técnica nova na base: <nome>." |
 | `ajustes.json` | `aprovado_em` | `ajuste` (ou `tipo_novidade`) | tirado do `motivo` |
 | `ids_redirecionados.json` | `data` | `uniao`, na técnica que fica (`id_atual`) | tirado do `motivo` |
-| `quiz` na ficha | `aprovado_em` | `ajuste` (não repete técnica `nova` do mesmo dia) | "Quiz novo, revisado pelo professor, ..." |
+| `quiz` na ficha | `aprovado_em` | `ajuste` (não repete técnica `nova` do mesmo dia) | "Quiz novo, com a explicação de cada alternativa." |
 
 Resumo padrão tirado do `motivo`: sem o prefixo "agente n.n:", sem parênteses, até o primeiro ";". Prefira escrever um
 `resumo` curto pensado para o aluno. `resumo`, `aprovado_em` e `tipo_novidade` de `ajustes.json` não entram na ficha.
