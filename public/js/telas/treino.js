@@ -1,5 +1,5 @@
 ﻿// Registro de treino em ~30 segundos: quase tudo por toques.
-import { tecnica } from '../dados.js';
+import { base, tecnica } from '../dados.js';
 import * as E from '../estado.js';
 import { abrirFolha, fecharFolha, esc, escolherTecnica, toast, ICONES } from '../ui.js';
 import { dataLonga } from '../datas.js';
@@ -41,7 +41,8 @@ export function ladoPlacarTexto(lista, lado) {
   for (const x of lista) {
     const g = grupos.get(x.resultado) ?? { n: 0, tecs: [] };
     g.n++;
-    if (x.tecnicaId && tecnica(x.tecnicaId)) g.tecs.push(tecnica(x.tecnicaId).nome);
+    if (x.tecnicaId && tecnica(x.tecnicaId)) g.tecs.push(tecnica(x.tecnicaId).nome + (x.posicao ? ' · ' + x.posicao : ''));
+    else if (x.posicao) g.tecs.push(x.posicao);
     grupos.set(x.resultado, g);
   }
   return [...grupos].map(([r, g]) => `${E.RESULTADOS_ROLA[r][lado]} ${g.n}${g.tecs.length ? ` (${[...new Set(g.tecs)].join(', ')})` : ''}`).join(', ');
@@ -97,6 +98,10 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
           <p class="apoio sem-margem mt-2">"Quase" coloca a técnica na revisão de amanhã. "Saiu" fica registrado.</p>
         </div>` : ''}
       <div data-rola ${dados.tipos.includes('rola') ? '' : 'hidden'}>
+        <fieldset class="cartao mt-3"><legend>Finalizações do dia</legend>
+          <p class="apoio sem-margem">Some uma por vez. Marque onde aconteceu e qual foi o golpe para acompanhar seu jogo.</p>
+          <div data-finais></div>
+        </fieldset>
         <details class="placar mt-3" data-placar${opcoes.placarAberto ? ' open' : ''}>
           <summary><span>Placar do rola</span> <span class="apoio" data-placar-resumo></span></summary>
           <div data-placar-corpo></div>
@@ -125,10 +130,34 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
   desenharListas();
 
   // Placar do rola: recolhido por padrão; cada toque num resultado soma 1, com técnica opcional.
+  const golpes = base.tecnicas.filter((t) => t.objetivo_tipo === 'finalizar').sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
   const desenharPlacar = () => {
     const p = dados.placar;
     corpo.querySelector('[data-placar-resumo]').textContent = resumoPlacar(p) ? `· ${resumoPlacar(p)}` : '(opcional)';
+    corpo.querySelector('[data-finais]').innerHTML = ['eu', 'sofri'].map((lado) => {
+      const rotulo = E.RESULTADOS_ROLA.finalizacao[lado];
+      const finais = p[lado].map((x, i) => ({ ...x, i })).filter((x) => x.resultado === 'finalizacao');
+      return `<button type="button" class="botao discreto largo mt-2" data-somar="${lado}:finalizacao">${ICONES.mais}${rotulo} · ${finais.length}</button>
+        ${finais.map(({ tecnicaId, posicao, i }, n) => {
+          const tec = tecnica(tecnicaId);
+          const opcoes = tec && !golpes.includes(tec) ? [tec, ...golpes] : golpes;
+          const defesas = lado === 'sofri' && tec ? E.defesasDe(tec.id) : [];
+          const nome = `${rotulo} ${n + 1}`;
+          return `<div class="final-dia mt-2">
+            <select data-final="${lado}:${i}" aria-label="Golpe · ${nome}">
+              <option value="">Qual golpe?</option>
+              ${opcoes.map((t) => `<option value="${t.id}" ${t === tec ? 'selected' : ''}>${esc(t.nome)} · ${esc(t.posicao_partida ?? t.id)}</option>`).join('')}
+            </select>
+            <select data-posicao="${lado}:${i}" aria-label="Posição · ${nome}">
+              <option value="">De qual posição?</option>
+              ${E.POSICOES_FINAL.map((v) => `<option ${v === posicao ? 'selected' : ''}>${v}</option>`).join('')}
+            </select>
+            <button type="button" class="icone-botao" data-rem="${lado}:${i}" aria-label="Remover ${nome}">${ICONES.x}</button>
+          </div>${lado === 'sofri' && tec ? `<p class="apoio">${defesas.length ? 'Revisar amanhã · ' + esc(defesas.map((id) => tecnica(id).nome).join(', ')) : 'Sem defesa vinculada. Peça orientação ao professor.'}</p>` : ''}`;
+        }).join('')}`;
+    }).join('');
     const itens = (lado) => p[lado].map((x, i) => {
+      if (x.resultado === 'finalizacao') return '';
       const tec = x.tecnicaId && tecnica(x.tecnicaId);
       const defesas = lado === 'sofri' && tec ? E.defesasDe(tec.id) : [];
       const nota = lado === 'sofri' && tec ? `<span class="apoio placar-nota">${defesas.length ? `Revisão da defesa: ${esc(defesas.map((d) => tecnica(d).nome).join(', '))}` : 'Defesa em breve na base'}</span>` : '';
@@ -142,11 +171,11 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
       </div></fieldset>
       ${Object.entries(LADOS).map(([lado, titulo]) => `
         <fieldset class="placar-lado" data-lado="${lado}"><legend>${titulo} <span class="sutil pequeno dica-legenda">(toque para somar)</span></legend>
-          <div class="chips">${Object.entries(E.RESULTADOS_ROLA).map(([r, rot]) => {
+          <div class="chips">${Object.entries(E.RESULTADOS_ROLA).filter(([r]) => r !== 'finalizacao').map(([r, rot]) => {
             const n = p[lado].filter((x) => x.resultado === r).length;
             return `<button type="button" class="chip soma" data-somar="${lado}:${r}">${ICONES.mais}${esc(rot[lado])}${n ? ` <span class="contador">${n}</span>` : ''}</button>`;
           }).join('')}</div>
-          ${p[lado].length ? `<ul class="placar-lista">${itens(lado)}</ul>` : ''}
+          ${p[lado].some((x) => x.resultado !== 'finalizacao') ? `<ul class="placar-lista">${itens(lado)}</ul>` : ''}
         </fieldset>`).join('')}
       <p class="apoio sem-margem mt-2">A técnica é opcional. Em "Fizeram comigo", ela agenda a revisão da defesa.</p>`;
   };
@@ -169,6 +198,13 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
     });
   };
 
+  corpo.querySelector('[data-finais]').addEventListener('change', ({ target }) => {
+    const campo = target.hasAttribute('data-final') ? 'final' : 'posicao';
+    const [lado, i] = target.dataset[campo].split(':');
+    dados.placar[lado][i][campo === 'final' ? 'tecnicaId' : 'posicao'] = target.value;
+    desenharPlacar();
+    corpo.querySelector(`[data-${campo}="${lado}:${i}"]`).focus();
+  });
   corpo.addEventListener('click', (e) => {
     const ini = e.target.closest('[data-inicio]');
     if (ini) { dados.placar.inicio = dados.placar.inicio === ini.dataset.inicio ? '' : ini.dataset.inicio; desenharPlacar(); return; }
@@ -203,6 +239,11 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
         chip.setAttribute('aria-pressed', String(!marcado));
         if (campo === 'tipos') {
           const temRola = dados.tipos.includes('rola');
+          if (!temRola && E.normalizarPlacar(dados.placar) && !confirm('Salvar sem rola vai remover o placar e as finalizações deste treino. Continuar?')) {
+            dados.tipos.push('rola');
+            chip.setAttribute('aria-pressed', 'true');
+            return;
+          }
           corpo.querySelector('[data-rola]').hidden = !temRola;
           corpo.querySelector('label[for="funcionou"]').textContent = temRola ? 'O que funcionou na aula' : 'O que funcionou';
         }

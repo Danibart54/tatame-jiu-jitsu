@@ -157,12 +157,37 @@ export const RESULTADOS_ROLA = {
   queda: { eu: 'Derrubei', sofri: 'Me derrubaram' },
 };
 
+export const POSICOES_FINAL = ['Guarda fechada', 'Guarda aberta', 'Meia-guarda', '100 kg', 'Montada', 'Costas', 'Norte-sul', 'Tartaruga', 'Em pé', 'Emaranhamento de pernas', 'Outra'];
+
+// A posição é a informada por quem treinou. Uma mesma chave pode sair de vários lugares.
+export function finalizacoes(treinos = estado.treinos) {
+  const contar = (lado) => {
+    const golpes = new Map(), posicoes = new Map();
+    let total = 0;
+    for (const t of treinos) {
+      for (const x of t.placar?.[lado] ?? []) {
+        if (x.resultado !== 'finalizacao') continue;
+        total++;
+        const id = tecnica(x.tecnicaId)?.id ?? '';
+        golpes.set(id, (golpes.get(id) ?? 0) + 1);
+        if (x.posicao) posicoes.set(x.posicao, (posicoes.get(x.posicao) ?? 0) + 1);
+      }
+    }
+    const ordenar = (m) => [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    return { total, golpes: ordenar(golpes), posicoes: ordenar(posicoes) };
+  };
+  return { eu: contar('eu'), sofri: contar('sofri') };
+}
+
 /** Placar limpo: { inicio, eu: [{ resultado, tecnicaId? }], sofri: [...] } ou null quando está vazio. */
 export function normalizarPlacar(p) {
   if (!p || typeof p !== 'object') return null;
   const lado = (l) => (Array.isArray(l) ? l : [])
-    .filter((x) => x && RESULTADOS_ROLA[x.resultado])
-    .map((x) => (x.tecnicaId ? { resultado: x.resultado, tecnicaId: x.tecnicaId } : { resultado: x.resultado }));
+    .filter((x) => x && Object.hasOwn(RESULTADOS_ROLA, x.resultado))
+    .map(({ resultado, tecnicaId, posicao }) => ({
+      resultado, ...(tecnicaId ? { tecnicaId } : {}),
+      ...(resultado === 'finalizacao' && POSICOES_FINAL.includes(posicao) ? { posicao } : {}),
+    }));
   const placar = { inicio: INICIOS_ROLA[p.inicio] ? p.inicio : '', eu: lado(p.eu), sofri: lado(p.sofri) };
   return placar.inicio || placar.eu.length || placar.sofri.length ? placar : null;
 }
