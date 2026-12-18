@@ -4,16 +4,21 @@ import {curadoria, piloto, ler} from './videos/curadoria.mjs';
 import {consultarVideos} from './videos/apis.mjs';
 import {criarServidor} from './videos/servidor.mjs';
 
-import {controle} from './videos/cota.mjs';
+import {join} from 'node:path';
+import {existsSync} from 'node:fs';
+import {controle,pasta} from './videos/cota.mjs';
 import {progresso} from './videos/acervo.mjs';
+import {memoria} from './videos/memoria.mjs';
 import {fila} from './videos/fila.mjs';
 
 // Fecha as travas da fila ao encerrar o processo durante uma espera.
 process.once('SIGINT',()=>process.exit(130));
 process.once('SIGTERM',()=>process.exit(143));
-const banco = curadoria(fileURLToPath(new URL('../',import.meta.url)));
-const tarefas=fila(banco);
-const cota=controle();
+const remoto=existsSync(join(pasta,'transferencia.json'));
+const dir=remoto ? join(pasta,'remoto') : pasta;
+const banco = curadoria(fileURLToPath(new URL('../',import.meta.url)),dir);
+const tarefas=fila(banco,dir);
+const cota=controle(dir);
 // A escolha explícita feita em limites vale para as próximas sessões desta CLI.
 if (process.argv[2] !== 'limites') {
   const escolhido=cota.modeloConfigurado();
@@ -21,7 +26,7 @@ if (process.argv[2] !== 'limites') {
 }
 const situacao=()=>({...cota.resumo(),pendentes:tarefas.ler().pendentes});
 const uso = `node tools/videos.mjs
-  catalogar | resumo | painel | exportar | cota | cobertura
+  catalogar | resumo | memoria [ID ou termo] | painel | exportar | cota | cobertura
   limites RPM TPM RPD --gratuito
   sincronizar RPD_USADO
   acervo [--aguardar] | andamento
@@ -32,6 +37,9 @@ const uso = `node tools/videos.mjs
   importar caminho/rascunho.json`;
 
 async function executar([acao,...args]) {
+  if(remoto && (!['memoria','resumo','andamento','cota','cobertura'].includes(acao) || !existsSync(join(dir,'fila.json'))))
+    throw Error('Fila transferida. Execute node tools/videos/automacao.mjs consultar e use somente comandos de leitura.');
+  if (acao === 'memoria') return console.log(JSON.stringify(memoria(banco.listar(),tarefas.ler(),args.join(' '),dir),null,2));
   if (acao === 'limites') {
     if(args.length!==4 || args[3]!=='--gratuito') throw Error(uso);
     const [rpm,tpm,rpd]=args.slice(0,3).map(Number);

@@ -79,6 +79,10 @@ export async function erroLimite(resposta,agora=Date.now()) {
   return Object.assign(pausa('Gemini HTTP 429 • limite '+(diario?'diário':minuto?'por minuto':'não identificado'),ate),{status:429});
 }
 
+// O executor remoto precisa persistir a reserva antes de qualquer envio ao Gemini.
+let registrarReserva = () => {};
+export function aoReservar(fn) { registrarReserva=fn; }
+
 export function controle(dir=pasta,relogio=Date.now) {
   const arquivo=join(dir,'cota.json');
   function ler(){
@@ -135,6 +139,7 @@ export function controle(dir=pasta,relogio=Date.now) {
       ate>agora?'Teto local de requisições atingido.':''};
   }
   async function executar(id,estimativa,consulta,videoSeg=0) {
+    if(lerEstado(join(dir,'transferencia.json'),null)) throw Error('A fila foi transferida para o Actions.');
     const indice=alterar(d=>{
       const {limites,uso,ate,motivo,videoSeg:reservado}=resumo(d);
       if(!limites) throw Error(motivo);
@@ -151,6 +156,7 @@ export function controle(dir=pasta,relogio=Date.now) {
         throw pausa('Reserva de tokens do minuto esgotada.',d.historico.at(-1).em+60001);
       return d.historico.push({em:relogio(),id,videoSeg,modelo:modeloAtual(),entrada:estimativa,estado:'reservado'})-1;
     });
+    registrarReserva();
     let resposta,erro;
     try { resposta=await consulta(); }
     catch(e) { erro=e; }

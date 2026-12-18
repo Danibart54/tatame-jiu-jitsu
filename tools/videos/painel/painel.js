@@ -137,7 +137,7 @@ function abrir(v) {
   carregar.onclick = () => tocar();
   $('player').append(carregar);
   const editavel = v.disponivel && v.duracao_seg > 0 && !['candidato', 'indisponivel'].includes(v.status);
-  $('motivo').textContent = v.motivo || (v.status === 'revisao' && v.avisos?.join(' ')) || (editavel ? '' : 'Verifique a disponibilidade antes de revisar este vídeo.');
+  $('motivo').textContent = v.decisoes?.at(-1)?.nota || v.motivo || (v.status === 'revisao' && v.avisos?.join(' ')) || (editavel ? '' : 'Verifique a disponibilidade antes de revisar este vídeo.');
   $('edicao').hidden = !editavel;
   $('trechos').replaceChildren();
   $('conferi').checked = false;
@@ -183,14 +183,16 @@ $('edicao').onsubmit = async e => {
   e.preventDefault();
   const status = e.submitter?.value;
   if (!status || (status === 'aprovado' && $('aprovar').disabled)) return;
-  if (status === 'rejeitado' && !confirm('Rejeitar este vídeo e descartar as alterações sem salvar?')) return;
+  const nota = prompt(status === 'rejeitado' ? 'Por que rejeitar o vídeo? (até 500 caracteres)' : 'Correção ou orientação do professor (opcional, até 500 caracteres)', '');
+  if (nota === null) return;
+  if (status === 'rejeitado' && !nota.trim()) return avisar('Informe o motivo da rejeição.');
   const trechos = status === 'rejeitado' ? (atual.trechos ?? []) : campos().map(ler);
   const {youtube_id, versao} = atual;
   document.querySelector('main').inert = true;
   try {
     const resp = await fetch('/api/revisar', {
       method: 'POST', headers: {'Content-Type': 'application/json', 'X-Tatame': '1'},
-      body: JSON.stringify({youtube_id, versao, status, trechos, confirmado: status === 'aprovado'}),
+      body: JSON.stringify({youtube_id, versao, status, trechos, nota, confirmado: status === 'aprovado'}),
     });
     const dados = await resp.json();
     if (!resp.ok) throw new Error(dados.erro || 'Falha ao salvar. Confira os trechos.');

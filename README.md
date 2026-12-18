@@ -157,3 +157,9 @@ Ajuste o ritmo à capacidade de revisão do professor: se a fila de aprovação 
 | `scripts/extrair_fotos.py <link> --legenda videos/<id>/legenda.srt` | Gera `videos/<id>/fotos/` (1-2 fotos por segundo, nomeadas pelo tempo) e `index.json` com a fala de cada momento |
 
 Instalação: `ffmpeg` + `pip install yt-dlp faster-whisper`. Opções úteis: `--inicio 1:20 --fim 3:05`, `--fps 2`, `--modelo medium`. O vídeo e o áudio baixados são apagados no fim. Só use com vídeos seus ou autorizados.
+
+## Memória compartilhada dos agentes
+
+Antes de repetir uma análise, consulte `node tools/videos.mjs memoria G03`. A pesquisa aceita uma técnica, um vídeo ou texto. Sem filtro, mostra as fontes e o histórico do acervo. Leia a decisão original para conferir vigência e aprovação. O painel local conserva os motivos de rejeição e as versões dos trechos revisados. Notas do professor só têm o status da revisão em que foram registradas. Não publique a saída privada.
+
+Consulte o [guia da fila gratuita](docs/curadoria-videos.md#automacao) para transferir o processamento. Os registros do aluno ficam separados dessa fila. Em Registrar treino, com Rola marcado, use Finalizações do dia para registrar cada ocorrência. Em Progresso, consulte a frequência de golpes e posições e abra as defesas disponíveis. O calendário permite corrigir treinos anteriores.
