@@ -9,4 +9,10 @@ node_modules/
 
 # Fotos, legendas e vídeos do analista de vídeo: ficam só no computador (podem mostrar parceiros de treino)
 videos/
+!/tools/videos/
+!/data/videos/
 reports/videos/
+
+.env
+.env.*
+__pycache__/

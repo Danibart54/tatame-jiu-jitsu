@@ -237,8 +237,8 @@ function renderPergunta(el, t, irPara) {
   const acertos = quiz.respostas.filter(Boolean).length;
   const erros = quiz.respostas.filter((r) => r === false).length;
   const rotulo = `Pergunta ${quiz.i + 1} de 5. Acertou ${acertos}, errou ${erros}.`;
-  // Errou? Se a pergunta tem segundo marcado (ou a técnica tem trecho), o vídeo abre ali mesmo.
-  const trecho = resp === false ? E.trechoDaPergunta(p, t, quiz.youtubeId) : null;
+  // Após responder, o aluno pode rever o momento confirmado mesmo que tenha acertado.
+  const trecho = resp === false || (resp === true && p.timestamp_seg != null) ? E.trechoDaPergunta(p, t, quiz.youtubeId) : null;
   el.innerHTML = `
     ${cabecalho(t)}
     <div class="progresso-quiz">

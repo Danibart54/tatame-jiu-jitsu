@@ -2,6 +2,7 @@
 // Uso: node tools/gerar-dados.mjs            -> valida e escreve public/data/
 //      node tools/gerar-dados.mjs --verificar -> só valida, não escreve nada
 // tools/fonte-congelada/ é só histórico: este gerador não lê nada de lá.
+import { lerAnalises, perguntaGeral, erroEvidencia } from './videos/evidencia.mjs';
 import { writeFileSync, mkdirSync, readFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
@@ -9,6 +10,9 @@ import { fileURLToPath } from 'node:url';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const saida = join(raiz, 'public', 'data');
+const analises = lerAnalises();
+// Catálogo da versão anterior. Um vínculo novo passa primeiro pela curadoria.
+const conhecidos = JSON.parse(readFileSync(join(raiz, 'data/videos/catalogo.json'), 'utf8'));
 
 export const BLOCOS = [
   { id: 1, nome: 'Fundamentos', meta: 15, fase: 'exame' },
@@ -356,13 +360,13 @@ function distratores(t, extrair, correta, evitar, r) {
   return escolhidas;
 }
 
-function montarPergunta(tipo, enunciado, correta, erradas, explicacao, r, extra = {}) {
+function montarPergunta(tipo, enunciado, correta, erradas, explicacao, r) {
   if (erradas.length < 3) {
     erros.push(`sem alternativas suficientes: ${tipo} / ${enunciado}`);
     return null;
   }
   const alternativas = embaralhar([correta, ...erradas.slice(0, 3)], r);
-  return { tipo, enunciado, alternativas, correta: alternativas.indexOf(correta), explicacao, ...extra };
+  return { tipo, enunciado, alternativas, correta: alternativas.indexOf(correta), explicacao };
 }
 
 const pnome = (id) => PRINCIPIOS.find((p) => p.id === id)?.nome;
@@ -401,13 +405,12 @@ function gerarPerguntas(t) {
       `A continuação natural é ${cont.nome}, que parte de: ${cont.posicao_partida.toLowerCase()}.`, r));
   }
 
-  const v = t.videos[0];
-  const trecho = v && v.inicio_seg != null ? ` (trecho a partir de ${Math.floor(v.inicio_seg / 60)}:${String(v.inicio_seg % 60).padStart(2, '0')})` : '';
+  // O template usa a ficha e não comprova o conteúdo do vídeo. Manter o índice no histórico.
   const ponto = t.pontos_atencao[0];
   const evitarPontos = (o) => (t.pontos_atencao.some((p) => parecido(p, o.pontos_atencao[0])) ? null : o.pontos_atencao[0]);
-  lista.push(montarPergunta('video', `No vídeo${trecho}, observe a execução: qual destes é um detalhe decisivo de “${t.nome}”?`, ponto,
+  lista.push(montarPergunta('detalhe', `Qual destes é um detalhe decisivo de “${t.nome}”?`, ponto,
     distratores(t, evitarPontos, ponto, nada, r),
-    `Detalhe decisivo: ${semPonto(ponto).toLowerCase()}.`, r, v?.inicio_seg != null ? { youtube_id: v.youtube_id, timestamp_seg: v.inicio_seg } : {}));
+    `Detalhe decisivo: ${semPonto(ponto).toLowerCase()}.`, r));
 
   return lista.filter(Boolean);
 }
@@ -548,17 +551,21 @@ const saidaTecnicas = tecnicas.map((t) => {
   t.principios.forEach((p) => exigir(pnome(p), `${t.id}: princípio desconhecido ${p}`));
   exigir(t.videos.length >= 1, `${t.id}: sem vídeo`);
   exigir(registro.conexoes.length >= 1, `${t.id}: sem conexão`);
+  for (const {youtube_id} of t.videos) {
+    if (conhecidos[youtube_id]?.tecnicas.some(x => x.id === t.id)) continue;
+    const aprovado = analises[youtube_id]?.trechos?.some(x => x &&
+      !erroEvidencia({youtube_id, timestamp_seg:x.inicio_seg}, t.id, analises));
+    exigir(aprovado, localFicha(t) + ': vídeo novo sem trecho aprovado para a técnica: ' + youtube_id);
+  }
   for (const [i, p] of perguntas.entries()) {
     const onde = `${localFicha(t)}: pergunta ${p.id ?? i + 1}`;
     if ('youtube_id' in p) {
       exigir(t.videos.some(v => v.youtube_id === p.youtube_id), `${onde}: vídeo ${p.youtube_id} fora da ficha após ajustes`);
     }
-    if ('timestamp_seg' in p) {
-      exigir(!!p.youtube_id, `${onde}: timestamp_seg exige youtube_id`);
-      exigir(Number.isSafeInteger(p.timestamp_seg) && p.timestamp_seg >= 0, `${onde}: timestamp_seg inválido`);
-    }
+    const erro = erroEvidencia(p, t.id, analises);
+    if (erro) erros.push(`${onde}: ${erro}`);
   }
-  const gerais = perguntas.filter(p => !p.youtube_id && !['video', 'momento_video'].includes(p.tipo));
+  const gerais = perguntas.filter(perguntaGeral);
   exigir(gerais.length >= 5, `${localFicha(t)}: precisa de 5 perguntas independentes de vídeo, encontradas ${gerais.length}`);
   exigir(!t.continuacao || mapa.has(t.continuacao), `${t.id}: continuação inexistente ${t.continuacao}`);
   for (const s of [...t.passos, ...t.pontos_atencao, t.erro_comum, t.prerequisito, t.objetivo]) {

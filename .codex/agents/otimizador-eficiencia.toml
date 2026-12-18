@@ -29,7 +29,7 @@ Sem dados de tokens, use ações e tamanho das saídas como aproximação e diga
 7. **Saídas no tamanho certo**: formato fixo e curto (JSON para máquina, resumo de poucas linhas para pessoa); nada de repetir na saída o que já está nos arquivos.
 8. **Sem trabalho duplicado**: dois agentes buscando a mesma coisa (ex.: curador e analista-lutas pesquisando a mesma técnica) → um faz, o outro consome pelo `inbox/pedidos/`.
 9. **Limites e paradas**: volume máximo por execução, parar quando a fila estiver vazia, não rodar agente sem item novo.
-10. **Vídeo**: menos fotos por segundo em aula (1 fps), cortar só o trecho necessário, fotos menores (ex.: 768 px) quando a posição é legível, pular fotos quase iguais às anteriores.
+10. **Vídeo**: compare vídeos únicos, chamadas ao Gemini, tokens informados e trechos aprovados. Reaproveite análises válidas por ID sem atribuir o mesmo trecho a técnicas diferentes automaticamente. No processamento local, use menos fotos por segundo em aula (1 fps), cortar só o trecho necessário, fotos menores (ex.: 768 px) quando a posição é legível, pular fotos quase iguais às anteriores.
 11. **Frequência**: agente que roda mais do que a revisão consegue absorver está gastando à toa — reduzir a frequência.
 
 ## Como trabalhar

@@ -1,6 +1,6 @@
 # Agentes do projeto de jiu-jitsu
 
-Treze agentes para escalar o app: base de técnicas, lutas, quiz, gamificação, organização, integridade, supervisão, direção, jogo do aluno, design visual, arquitetura, vídeo e eficiência.
+Quatorze agentes para escalar o app: base de técnicas, lutas, quiz, gamificação, organização, integridade, supervisão, direção, jogo do aluno, design visual, arquitetura, vídeo, eficiência e verificação de vídeos.
 Os arquivos em `.claude/agents/` seguem o formato de subagente do Claude Code; o texto abaixo do cabeçalho também funciona como prompt em qualquer outra ferramenta.
 
 | Nº | Agente | Arquivo | Papel |
@@ -16,10 +16,22 @@ Os arquivos em `.claude/agents/` seguem o formato de subagente do Claude Code; o
 | 9 | Analista de jogo | `analista-jogo.md` | Perfil do jogo do aluno (guardeiro, passador, quedista, misto), o que encaixa e o que complica; faz pedidos aos agentes 1, 2 e 7 |
 | 10 | Designer visual | `designer-visual.md` | Identidade visual e interface com cara de tatame, sem cara de IA; propõe e implementa depois de aprovado |
 | 11 | Arquiteto do projeto | `arquiteto-projeto.md` | Estrutura do código, schemas, testes, CI e fluxo de desenvolvimento; ADRs e refatorações aprovadas |
-| 12 | Analista de vídeo | `analista-video.md` | Transforma vídeos (seus ou autorizados) em fotos + legenda com os scripts e monta a linha do tempo das posições |
+| 12 | Analista de vídeo | `analista-video.md` | Propõe trechos com o Gemini para URLs públicas compatíveis ou analisa gravações próprias e autorizadas localmente |
 | 13 | Otimizador de eficiência | `otimizador-eficiencia.md` | Mede custo x resultado de cada agente e propõe cortes de desperdício ao diretor |
+| 14 | Verificador de vídeos | `verificador-videos.md` | Confere os candidatos com a YouTube Data API antes da coleta e separa falhas de consulta de vídeos indisponíveis |
 
 ## Fluxo entre os agentes
+
+### Antes de usar um vídeo em uma pergunta
+
+[Guia da curadoria, configuração das APIs e piloto no Windows](docs/curadoria-videos.md)
+
+1. A sessão principal gera o catálogo com `node tools/videos.mjs catalogar`. Os agentes 1 e 2 encaminham links e IDs ao 14. Para uma nova associação, o 14 executa `node tools/videos.mjs candidato ID_YOUTUBE ID_TECNICA` e `node tools/videos.mjs verificar ID_YOUTUBE`.
+2. No piloto, o 14 executa `node tools/videos.mjs verificar --piloto` com `YOUTUBE_API_KEY`. O 12 usa `node tools/videos.mjs analisar --piloto` com `GEMINI_API_KEY` para propor trechos dos vídeos disponíveis. Mantenha as chaves no ambiente local e os rascunhos em `videos/curadoria.json`, fora do Git e do site.
+3. O dono abre `node tools/videos.mjs painel`, reproduz o trecho e corrige, aprova ou rejeita. Após a aprovação, a sessão principal executa `node tools/videos.mjs exportar` e revisa `data/videos/analises.json`.
+4. Os agentes 7, 3 e 5 conferem técnica, vídeo e segundo da pergunta contra o trecho aprovado. Sem evidência aprovada, use perguntas gerais. Cada técnica mantém pelo menos cinco perguntas independentes do vídeo.
+
+### Revisão e publicação
 
 ```
  [1 Curador de posições]   [2 Analista de lutas]
@@ -98,7 +110,7 @@ state/                       # ponto onde cada agente parou (regra 12)
 
 1. **Nunca escrever direto em `data/`.** Tudo entra por `inbox/` ou `proposals/` e só vai para a base depois da validação (agente 5) e da aprovação humana do professor.
 2. **Nunca inventar links, IDs de vídeo, datas, resultados ou nomes de atletas.** Só usar o que foi encontrado em fonte aberta e citar a fonte (URL) em cada item. Sem fonte, o item não entra.
-3. **Vídeos:** no app, apenas incorporar (embed) do YouTube; nunca re-hospedar. Usar `inicio_seg`/`fim_seg` para apontar o trecho. A única exceção é o analista de vídeo (12), que baixa temporariamente (e apaga) **só vídeos do próprio dono do app ou com autorização/licença do autor**, para tirar fotos e legenda; os Termos do YouTube não permitem baixar sem autorização. Vídeos de terceiros sem autorização: só página e descrição. Fotos e legendas ficam em `videos/` e `reports/videos/`, fora do repositório público.
+3. **Vídeos:** no app, apenas incorporar (embed) do YouTube; nunca re-hospedar. Usar `inicio_seg`/`fim_seg` para apontar o trecho. A única exceção é o analista de vídeo (12), que baixa temporariamente (e apaga) **só vídeos do próprio dono do app ou com autorização/licença do autor**, para tirar fotos e legenda; os Termos do YouTube não permitem baixar sem autorização. Para vídeos públicos compatíveis, use a URL nas APIs oficiais quando permitido. Se o processamento não for permitido, limite-se à página e à descrição, sem alegar que assistiu. Fotos e legendas ficam em `videos/` e `reports/videos/`, fora do repositório público.
 4. **Português do Brasil**, com os nomes do `data/glossario.json` (nome em inglês/japonês entre parênteses quando ajudar).
 5. Seguir o modelo de dados do prompt do app (campos da técnica, princípios fundamentais, conexões do grafo).
 6. Usar a skill `jiu-jitsu-tecnicas` (ficha da técnica, princípios, tipos de pergunta) quando ela estiver disponível.
@@ -131,8 +143,9 @@ state/                       # ponto onde cada agente parou (regra 12)
 | 9 Analista de jogo | mensal ou a pedido do aluno | 1 perfil por aluno |
 | 10 Designer visual | sob demanda | até 3 propostas |
 | 11 Arquiteto | antes de mudança estrutural + mensal | até 3 ADRs/propostas |
-| 12 Analista de vídeo | sob demanda (rola do dono, vídeo autorizado) | até ~10 min de vídeo por vez |
+| 12 Analista de vídeo | sob demanda, após verificação ou para gravação autorizada | até ~10 min de vídeo por vez |
 | 13 Otimizador de eficiência | mensal, antes do supervisor | até 3 propostas |
+| 14 Verificador de vídeos | antes da coleta e quando um vídeo falhar | piloto de 10 vídeos distintos |
 
 Ajuste o ritmo à capacidade de revisão do professor: se a fila de aprovação humana passar de uma semana de trabalho, diminua a frequência dos agentes 1 e 2.
 

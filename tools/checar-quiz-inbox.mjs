@@ -2,8 +2,10 @@
 // Uso: node tools/checar-quiz-inbox.mjs ID1 ID2 ...
 //      node tools/checar-quiz-inbox.mjs --lote      (todos os rascunhos de inbox/quiz/ que ainda não estão no catálogo aprovado)
 // ERRO = precisa corrigir (sai com código 1). AVISO = corrigir ou justificar em "observacoes" (não bloqueia).
+import { lerAnalises, perguntaGeral, erroEvidencia } from './videos/evidencia.mjs';
 import fs from 'node:fs';
 import { lerCatalogo } from './catalogo.mjs';
+const analises = lerAnalises();
 const catalogo = new Map(lerCatalogo().map(t => [t.id, t]));
 
 const base = JSON.parse(fs.readFileSync('public/data/tecnicas.json', 'utf8'));
@@ -63,7 +65,7 @@ for (const id of ids) {
   // ---- perguntas ----
   const ps = Array.isArray(q.perguntas) ? q.perguntas.map(p => p ?? {}) : [];
   if (ps.length !== 8) erros.push(`${ps.length} perguntas (precisa de 8)`);
-  const gerais = ps.filter(p => !('youtube_id' in p) && !['video', 'momento_video'].includes(p.tipo)).length;
+  const gerais = ps.filter(perguntaGeral).length;
   if (gerais < 5) erros.push(`só ${gerais} perguntas gerais (mínimo 5 para o quiz sem vídeo)`);
   const pos = [0, 0, 0, 0];
   let certaMaisLonga = 0, absolutas = 0;
@@ -73,11 +75,8 @@ for (const id of ids) {
     if (!p.enunciado) erros.push(`${n}: sem enunciado`);
     else if (palavras(p.enunciado).length > 25) avisos.push(`${n}: enunciado com mais de 25 palavras`);
     if ('youtube_id' in p && !idsVideo.has(p.youtube_id)) erros.push(`${n}: vídeo ${p.youtube_id} não pertence à técnica`);
-    if ('timestamp_seg' in p) {
-      if (!('youtube_id' in p) || !Number.isSafeInteger(p.timestamp_seg) || p.timestamp_seg < 0)
-        erros.push(`${n}: timestamp_seg exige youtube_id e segundos inteiros não negativos`);
-      else avisos.push(`${n}: confirmar o trecho com o dono antes da aprovação`);
-    }
+    const erro = erroEvidencia(p, id, analises);
+    if (erro) erros.push(`${n}: ${erro}`);
     if (p.alternativas?.length !== 4) { erros.push(`${n}: ${p.alternativas?.length ?? 0} alternativas`); return; }
     if (new Set(p.alternativas.map((a) => a.trim().toLowerCase())).size !== 4) erros.push(`${n}: alternativas repetidas`);
     if (p.explicacoes?.length !== 4) erros.push(`${n}: explicacoes precisa de 4`);

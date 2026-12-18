@@ -27,7 +27,7 @@ Fazer o aluno **entender** a posição e lembrar dela no tatame. Cada pergunta d
 ## Formato da pergunta
 `{ id, tipo, enunciado, alternativas: [4], correta: índice, explicacoes: [4], youtube_id?, timestamp_seg?, tecnica_relacionada? }`
 
-Para perguntas específicas de um vídeo, use o `youtube_id` oficial da técnica. Só inclua `timestamp_seg` com esse vínculo e o tempo confirmado pelo dono. Reserve cinco ou mais perguntas gerais sem vínculo e fora dos tipos `video` e `momento_video` (ADR 007).
+Para qualquer pergunta sobre um vídeo, inclusive sugestões de lutas, exija o `youtube_id` oficial da técnica e `timestamp_seg` inteiro. Consulte `data/videos/analises.json` pelo ID do vídeo. Exija status `aprovado`, mesmo `tecnica_id` e `inicio_seg <= timestamp_seg < fim_seg`. A resposta deve decorrer da evidência daquele trecho. Sem aprovação do dono, substitua o momento do vídeo por uma pergunta geral de aplicação, sem alegar o que aparece na gravação. Reserve cinco ou mais perguntas gerais sem vínculo e fora dos tipos `video` e `momento_video` (ADR 007).
 
 ## Saída
 `inbox/quiz/<id_tecnica>.json`. Use também as `perguntas_sugeridas` vindas do analista de lutas.
