@@ -13,6 +13,11 @@ process.once('SIGTERM',()=>process.exit(143));
 const banco = curadoria(fileURLToPath(new URL('../',import.meta.url)));
 const tarefas=fila(banco);
 const cota=controle();
+// A escolha explícita feita em limites vale para as próximas sessões desta CLI.
+if (process.argv[2] !== 'limites') {
+  const escolhido=cota.modeloConfigurado();
+  if (escolhido) process.env.GEMINI_MODEL=escolhido;
+}
 const situacao=()=>({...cota.resumo(),pendentes:tarefas.ler().pendentes});
 const uso = `node tools/videos.mjs
   catalogar | resumo | painel | exportar | cota | cobertura

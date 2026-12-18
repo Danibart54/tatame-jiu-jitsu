@@ -34,7 +34,7 @@ test('piloto de ponta a ponta sem cota, sem repetir análises e sem aprovar auto
   `);
   controle(join(dir,'videos'),()=>Date.now()-2*86400000).configurar({gratuito:true,rpm:100,rpd:100,tpm:2000000});
   const rodar = (...args)=>execFileSync(process.execPath,['--import','./simular.mjs','tools/videos.mjs',...args],
-    {cwd:dir,env:{GEMINI_MODEL:process.env.GEMINI_MODEL||'gemini-3.5-flash',YOUTUBE_API_KEY:'mock',GEMINI_API_KEY:'mock'}});
+    {cwd:dir,env:{GEMINI_MODEL:'outro-modelo-da-sessao',YOUTUBE_API_KEY:'mock',GEMINI_API_KEY:'mock'}});
   for (let i=0;i<2;i++) {
     rodar('verificar','--piloto');
     rodar('analisar','--piloto');

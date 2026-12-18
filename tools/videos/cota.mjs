@@ -142,5 +142,9 @@ export function controle(dir=pasta,relogio=Date.now) {
     if(erro) throw erro;
     return resposta;
   }
-  return {resumo,configurar,sincronizar,executar};
+  function modeloConfigurado() {
+    const l=ler().limites;
+    return l?.gratuito===true && /^[a-zA-Z0-9_.-]+$/.test(l.modelo ?? '') ? l.modelo : null;
+  }
+  return {resumo,configurar,sincronizar,executar,modeloConfigurado};
 }
