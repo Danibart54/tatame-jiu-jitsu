@@ -53,7 +53,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "Q01",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/Q01.json",
+      "perguntas": [
+        {
+          "id": "Q01-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Com a manga e a cintura dele na mão, o que o O-goshi busca?",
+          "alternativas": [
+            "Projetar ele por cima do seu quadril",
+            "Ceifar o calcanhar dele por dentro",
+            "Varrer a coxa dele com a perna esticada",
+            "Jogar ele por cima das costas pelo braço"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o quadril é o eixo por onde ele passa.",
+            "Ceifar o calcanhar por dentro é o Ko-uchi-gari (Q09), a continuação.",
+            "Varrer a coxa com a perna esticada é o Harai-goshi (Q03), vizinho.",
+            "Passar por cima das costas pelo braço é o Ippon-seoi-nage (Q05)."
+          ]
+        },
+        {
+          "id": "Q01-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "O que precisa acontecer antes de você entrar com o quadril?",
+          "alternativas": [
+            "Puxar a manga e levar o peso dele à frente",
+            "Abraçar a cintura com ele bem plantado",
+            "Girar de costas rápido, de pernas esticadas",
+            "Empurrar ele para trás para firmar a pegada"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: kuzushi antes da entrada; sem peso à frente, nada gira.",
+            "Com ele plantado, ele trava o quadril para trás e a entrada para.",
+            "Pernas esticadas são o erro comum: você não tem como levantar.",
+            "Peso para trás serve ao Ko-uchi-gari (Q09), não ao O-goshi."
+          ]
+        },
+        {
+          "id": "Q01-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que o seu quadril precisa passar além do quadril dele?",
+          "alternativas": [
+            "Para ficar de lado e ceifar a perna dele por fora",
+            "Para puxar só com os braços, sem usar as pernas",
+            "Para o seu quadril virar o eixo por onde ele roda",
+            "Para empurrar ele de costas com o seu peito"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Ceifar por fora, de lado, é o O-soto-gari (Q08), outra queda.",
+            "Puxar só com os braços é o erro do Tsuri-goshi (Q19) também.",
+            "Certo: com o quadril além do dele, ele rola por cima como alavanca.",
+            "Empurrar de costas leva o peso dele para trás, contra a queda."
+          ]
+        },
+        {
+          "id": "Q01-Q4",
+          "tipo": "erro",
+          "enunciado": "Você entra com as pernas esticadas e o quadril alto. O que acontece?",
+          "alternativas": [
+            "Ele cai mais rápido, porque você fica mais alto",
+            "Você ganha força, porque as pernas ficam firmes",
+            "Ele perde a base e cai para trás sozinho",
+            "Você não fica abaixo dele e não consegue levantar"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Mais alto que ele, seu quadril não fica por baixo do dele.",
+            "A força vem de estender os joelhos dobrados; esticadas, não sobra impulso.",
+            "Sem kuzushi para trás, ele não cai sozinho; ele trava o quadril.",
+            "Certo: é o erro comum; sem joelhos flexionados, não há como levantar."
+          ]
+        },
+        {
+          "id": "Q01-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você puxa para o O-goshi e ele trava o quadril para trás. Qual continuação a ficha indica?",
+          "alternativas": [
+            "Ko-uchi-gari, ceifando o calcanhar com o peso dele atrás",
+            "Insistir no O-goshi, puxando mais forte com o braço",
+            "Ippon-seoi-nage, girando de costas com o peso dele atrás",
+            "Uchi-mata, varrendo por dentro com o peso dele atrás"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o peso dele foi para trás, e o Ko-uchi-gari (Q09) usa isso.",
+            "Insistir contra o quadril travado é brigar com a reação dele.",
+            "O Ippon-seoi-nage (Q05) também precisa do peso dele à frente.",
+            "O Uchi-mata (Q04) precisa do peso à frente, não para trás."
+          ],
+          "tecnica_relacionada": "Q09"
+        },
+        {
+          "id": "Q01-Q6",
+          "tipo": "situacao",
+          "enunciado": "No treino, ele dá um passo à frente puxando a sua gola. O que você faz?",
+          "alternativas": [
+            "Esperar ele parar e só então puxar a manga",
+            "Usar o passo: puxar a manga, abraçar e entrar",
+            "Empurrar de volta até ele firmar os dois pés",
+            "Soltar a manga e abraçar a cintura com as duas mãos"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Parado, ele firma a base e você tem que criar o kuzushi do zero.",
+            "Certo: o passo à frente já é o desequilíbrio de que a queda precisa.",
+            "Empurrar de volta tira o peso da frente, o oposto do O-goshi.",
+            "Sem a manga, o braço dele fica livre para bloquear o seu quadril."
+          ]
+        },
+        {
+          "id": "Q01-Q7",
+          "tipo": "comparacao",
+          "enunciado": "O-goshi e Ippon-seoi-nage entram de costas. O que é próprio do O-goshi?",
+          "alternativas": [
+            "O cotovelo encaixa na axila e ele passa pelo ombro",
+            "A perna varre a coxa dele por fora, bem esticada",
+            "A pegada vai na faixa dele, puxando para cima",
+            "O braço abraça a cintura e o quadril é a alavanca"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Cotovelo na axila e passagem pelo ombro são do Ippon-seoi-nage (Q05).",
+            "Varrer a coxa esticada é o Harai-goshi (Q03), que vem depois da entrada.",
+            "Pegada na faixa puxando para cima é o Tsuri-goshi (Q19).",
+            "Certo: abraço na cintura e quadril como eixo definem o O-goshi."
+          ],
+          "tecnica_relacionada": "Q05"
+        },
+        {
+          "id": "Q01-Q8",
+          "tipo": "situacao",
+          "enunciado": "Na hora da projeção no treino, qual cuidado protege quem cai?",
+          "alternativas": [
+            "Soltar a manga no ar para ele cair mais livre",
+            "Cair junto, com o peso no peito dele, para controlar",
+            "Segurar a manga até o fim e não cair por cima dele",
+            "Projetar com força total para a queda ser rápida"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Sem a manga, ele pode cair de cabeça ou de ombro, sem amortecer.",
+            "Cair por cima é o que a ficha proíbe: risco para costelas e peito.",
+            "Certo: a manga guia a queda de costas para ele amortecer (ukemi).",
+            "Força total tira o seu controle; no treino a projeção é controlada."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Peso à frente, quadril além, levanta com as pernas.",
+      "dica_drill": "1 minuto em dupla, em área livre: puxe a manga, abrace a cintura e entre com o quadril além do dele, joelhos dobrados, sem projetar (uchi-komi). Alterne os lados a cada 5 entradas."
+    }
   },
   {
     "id": "Q02",
@@ -108,7 +264,164 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "Q02",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/Q02.json",
+      "perguntas": [
+        {
+          "id": "Q02-Q1",
+          "tipo": "objetivo",
+          "enunciado": "O que o Koshi-guruma busca?",
+          "alternativas": [
+            "Projetar pelo quadril com o braço no pescoço",
+            "Projetar pelo quadril com o braço na cintura",
+            "Apertar o pescoço até ele bater, ainda em pé",
+            "Projetar pelo quadril com a mão na faixa dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o braço envolve o pescoço e o quadril faz o eixo.",
+            "Braço na cintura é o O-goshi (Q01), a continuação desta queda.",
+            "Apertar até ele bater é o erro comum: estrangular em vez de controlar.",
+            "Mão na faixa é o Tsuri-goshi (Q19), queda vizinha de quadril."
+          ]
+        },
+        {
+          "id": "Q02-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Qual pegada precisa estar pronta antes de atravessar o quadril?",
+          "alternativas": [
+            "O cotovelo encaixado na axila dele",
+            "O braço envolvendo o pescoço dele",
+            "A mão na faixa dele, puxando para cima",
+            "As duas mãos atrás das coxas dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Cotovelo na axila é a pegada do Ippon-seoi-nage (Q05).",
+            "Certo: é o pré-requisito da ficha; sem ele, a cabeça não gira.",
+            "Mão na faixa puxando é a pegada do Tsuri-goshi (Q19).",
+            "Mãos atrás das coxas são a pegada da Baiana (Q06)."
+          ]
+        },
+        {
+          "id": "Q02-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que girar a cabeça dele para o lado da projeção?",
+          "alternativas": [
+            "Para apertar o pescoço e ele desistir da luta",
+            "Para ele ficar de frente e você ir na perna",
+            "Para você ficar de costas sem atravessar o quadril",
+            "Porque o corpo segue a cabeça e perde o equilíbrio"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Apertar o pescoço é o erro comum; o braço controla, não estrangula.",
+            "Ir na perna é outra queda (Q07); aqui a entrada é de quadril.",
+            "Sem atravessar o quadril não há eixo; a cabeça sozinha não projeta.",
+            "Certo: kuzushi; para onde a cabeça vai, o corpo dele vai junto."
+          ]
+        },
+        {
+          "id": "Q02-Q4",
+          "tipo": "erro",
+          "enunciado": "Você aperta o pescoço com força enquanto entra. O que está errado?",
+          "alternativas": [
+            "Nada: o aperto ajuda a tirar o equilíbrio dele",
+            "O braço deveria estar na cintura, não no pescoço",
+            "Você estrangula em vez de controlar e pode machucar",
+            "O aperto deveria vir só depois de ele cair no chão"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O que tira o equilíbrio é o giro da cabeça, não o aperto.",
+            "Braço na cintura é outra queda, o O-goshi (Q01); aqui é no pescoço.",
+            "Certo: é o erro comum; o braço só guia a cabeça na projeção.",
+            "Apertar no chão vira estrangulamento, outro objetivo, e segue arriscado."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "Q02-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Ele abaixa o quadril e a entrada de Koshi-guruma trava. Qual continuação a ficha indica?",
+          "alternativas": [
+            "Apertar mais o pescoço até ele levantar o quadril",
+            "Levar o braço para a cintura e entrar no O-goshi",
+            "Soltar tudo e puxar ele para a sua guarda fechada",
+            "Girar de costas de pernas esticadas e puxar forte"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Apertar mais é o erro comum e não levanta o quadril dele.",
+            "Certo: o O-goshi (Q01) é a continuação, com o braço na cintura.",
+            "Puxar para a guarda abandona a queda que ainda pode sair.",
+            "Pernas esticadas é o erro comum do O-goshi: você não levanta ele."
+          ],
+          "tecnica_relacionada": "Q01"
+        },
+        {
+          "id": "Q02-Q6",
+          "tipo": "situacao",
+          "enunciado": "Seu quadril ficou ao lado do dele, não atravessado. Você puxa a cabeça. O que acontece?",
+          "alternativas": [
+            "Ele roda por cima do seu quadril do mesmo jeito",
+            "Ele perde a base para trás e cai sentado",
+            "Sem o quadril de eixo, você só puxa a cabeça dele",
+            "Você consegue varrer a coxa dele por dentro"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Sem o quadril atravessado não há eixo para ele rodar por cima.",
+            "Puxar a cabeça leva o peso dele à frente, não para trás.",
+            "Certo: o quadril bem atravessado é ponto de atenção da ficha.",
+            "Varrer por dentro é o Uchi-mata (Q04), que pede outra entrada."
+          ]
+        },
+        {
+          "id": "Q02-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Koshi-guruma e Tsuri-goshi são quedas de quadril. O que muda entre elas?",
+          "alternativas": [
+            "Koshi-guruma: braço no pescoço. Tsuri-goshi: mão na faixa",
+            "Koshi-guruma: mão na faixa. Tsuri-goshi: braço no pescoço",
+            "Koshi-guruma: perna varre a coxa. Tsuri-goshi: só o quadril",
+            "Koshi-guruma: cotovelo na axila. Tsuri-goshi: braço na cintura"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: a pegada é a diferença; as duas usam o quadril como eixo.",
+            "As pegadas estão trocadas; a faixa é do Tsuri-goshi (Q19).",
+            "Varrer a coxa é o Harai-goshi (Q03), não o Koshi-guruma.",
+            "Cotovelo na axila é do Ippon-seoi-nage (Q05); cintura, do O-goshi (Q01)."
+          ],
+          "tecnica_relacionada": "Q19"
+        },
+        {
+          "id": "Q02-Q8",
+          "tipo": "situacao",
+          "enunciado": "No treino, como você segura a cabeça dele durante a projeção?",
+          "alternativas": [
+            "Aperta forte o pescoço para ele não escapar no ar",
+            "Solta a cabeça no ar para ele amortecer sozinho",
+            "Envolve a cabeça sem fechar a garganta, até ele cair",
+            "Cai com todo o seu peso por cima do pescoço dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Apertar na queda soma estrangulamento ao impacto: risco no pescoço.",
+            "Soltando no ar, ele perde a referência e pode cair de cabeça.",
+            "Certo: controle sem aperto e queda guiada para ele amortecer.",
+            "Cair por cima do pescoço é o que a ficha proíbe: risco grave."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Braço guia a cabeça, quadril atravessa, sem apertar.",
+      "dica_drill": "1 minuto em dupla, em área livre: envolva o pescoço sem apertar, atravesse o quadril e gire a cabeça dele para o lado da projeção, sem projetar. Troque o lado a cada 5 entradas."
+    }
   },
   {
     "id": "Q03",
@@ -157,7 +470,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "Q03",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/Q03.json",
+      "perguntas": [
+        {
+          "id": "Q03-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Depois da entrada de quadril, o que o Harai-goshi busca?",
+          "alternativas": [
+            "Varrer por dentro, entre as pernas dele",
+            "Varrer a coxa dele com a perna estendida",
+            "Levantar ele com a perna dobrada como mola",
+            "Ceifar a perna de apoio dele por fora"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Varrer por dentro das pernas é o Uchi-mata (Q04), a continuação.",
+            "Certo: a perna estendida varre a coxa depois da entrada.",
+            "Perna dobrada levantando como mola é o Hane-goshi (Q20), vizinho.",
+            "Ceifar a perna de apoio por fora é o O-soto-gari (Q08)."
+          ]
+        },
+        {
+          "id": "Q03-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Para onde você leva o peso dele antes de entrar?",
+          "alternativas": [
+            "Para trás, nos calcanhares dele",
+            "Para baixo, fazendo ele agachar",
+            "Para cima e para a frente, na ponta dos pés",
+            "Para o lado, com ele parado no lugar"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Peso nos calcanhares serve às quedas por dentro, como o O-uchi-gari (Q10).",
+            "Agachado, ele fica pesado e trava a sua entrada de quadril.",
+            "Certo: na ponta dos pés, ele passa por cima da sua perna.",
+            "De lado e parado, ele mantém a base e a varrida não levanta."
+          ]
+        },
+        {
+          "id": "Q03-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que a sua perna de apoio precisa ficar firme?",
+          "alternativas": [
+            "Porque é ela que varre a coxa dele por fora",
+            "Porque todo o seu peso fica nela na varrida",
+            "Porque assim você varre com o joelho dobrado",
+            "Porque ela vai ceifar o calcanhar dele por dentro"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Quem varre é a outra perna, esticada; a de apoio só sustenta.",
+            "Certo: princípio da base; com uma perna no ar, a outra é tudo.",
+            "Joelho dobrado em mola é o Hane-goshi (Q20), não o Harai-goshi.",
+            "Ceifar o calcanhar por dentro é o Ko-uchi-gari (Q09), outra queda."
+          ]
+        },
+        {
+          "id": "Q03-Q4",
+          "tipo": "erro",
+          "enunciado": "Você varre e fica pulando na perna de apoio. O que acontece?",
+          "alternativas": [
+            "Ele cai mais rápido com o seu peso em cima",
+            "A varrida fica mais forte com o impulso do pulo",
+            "Ele perde a base e você termina por cima",
+            "Você perde o equilíbrio e abre o contra-ataque"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Seu peso solto não derruba ele; desequilibra você.",
+            "Pular tira a força da varrida, que depende do apoio firme.",
+            "Com você instável, quem perde a base é você, não ele.",
+            "Certo: é o erro comum; ele aproveita com um contra como o Ushiro-goshi (Q15)."
+          ]
+        },
+        {
+          "id": "Q03-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Ele trava e a varrida na coxa não passa. Qual continuação a ficha indica?",
+          "alternativas": [
+            "Varrer de novo a coxa, pulando na perna de apoio",
+            "Soltar a pegada e esperar ele andar de novo",
+            "Uchi-mata, levando a perna por dentro das dele",
+            "Ura-nage, abraçando a cintura dele por trás"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Pular na perna de apoio é o erro comum: você perde o equilíbrio.",
+            "Soltar a pegada perde o kuzushi que você já tinha criado.",
+            "Certo: o Uchi-mata (Q04) é a continuação, varrendo por dentro.",
+            "O Ura-nage (Q14) parte de trás dele; aqui você está de frente."
+          ],
+          "tecnica_relacionada": "Q04"
+        },
+        {
+          "id": "Q03-Q6",
+          "tipo": "situacao",
+          "enunciado": "Ele anda para a frente e fica na ponta dos pés. Sua pegada está pronta. O que você faz?",
+          "alternativas": [
+            "Esperar ele firmar os calcanhares para entrar",
+            "Entrar já com o quadril e varrer a coxa dele",
+            "Empurrar ele de volta antes de fazer a entrada",
+            "Soltar a manga para conseguir entrar mais rápido"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Com os calcanhares firmes, o kuzushi some e ele trava.",
+            "Certo: o peso já está para cima e à frente, o pré-requisito.",
+            "Empurrar de volta desfaz o desequilíbrio que ele mesmo criou.",
+            "Sem a manga, você perde o controle da queda e da projeção."
+          ]
+        },
+        {
+          "id": "Q03-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Harai-goshi e Hane-goshi entram pelo quadril. O que muda na perna que ataca?",
+          "alternativas": [
+            "Harai: dobra e levanta. Hane: varre a coxa esticada",
+            "Harai: varre a coxa esticada. Hane: dobra e levanta",
+            "Harai: ceifa o calcanhar. Hane: varre por dentro",
+            "Harai: fica parada. Hane: bloqueia o joelho dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "As ações estão trocadas; a perna em mola é do Hane-goshi (Q20).",
+            "Certo: varrida esticada no Harai-goshi, mola no Hane-goshi.",
+            "Ceifar o calcanhar é o Ko-uchi-gari (Q09); por dentro, o Uchi-mata (Q04).",
+            "Bloquear o joelho é o Hiza-guruma (Q18); no Harai a perna varre."
+          ],
+          "tecnica_relacionada": "Q20"
+        },
+        {
+          "id": "Q03-Q8",
+          "tipo": "situacao",
+          "enunciado": "Você vai treinar Harai-goshi em dupla. O que confere antes de projetar?",
+          "alternativas": [
+            "Que ele trava forte, para você testar a força",
+            "Que ele sabe amortecer e a área está livre",
+            "Que a primeira projeção já sai com força total",
+            "Que ele cai de braços soltos, sem bater no chão"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Resistência total no aprendizado gera queda descontrolada para os dois.",
+            "Certo: ukemi e espaço livre são o básico da segurança na queda.",
+            "Força total desde a primeira tira o controle da projeção.",
+            "Bater o braço no chão faz parte do ukemi e protege quem cai."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Peso para cima, apoio firme, perna esticada varre.",
+      "dica_drill": "1 minuto em dupla, em área livre: puxe para cima e para a frente, entre com o quadril e leve a perna esticada até a coxa dele, parando antes de projetar. Conte 3 segundos firme na perna de apoio."
+    }
   },
   {
     "id": "Q04",
@@ -206,7 +675,162 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "Q04",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/Q04.json",
+      "perguntas": [
+        {
+          "id": "Q04-Q1",
+          "tipo": "objetivo",
+          "enunciado": "O que o Uchi-mata busca?",
+          "alternativas": [
+            "Varrer por dentro, entre as pernas dele",
+            "Varrer a coxa dele por fora da perna",
+            "Ceifar a perna de apoio por fora, de frente",
+            "Ceifar o calcanhar dele por dentro"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: a perna entra e varre por dentro das pernas dele.",
+            "Varrer a coxa por fora é o Harai-goshi (Q03), a continuação.",
+            "Ceifar a perna de apoio por fora é o O-soto-gari (Q08).",
+            "Ceifar o calcanhar por dentro é o Ko-uchi-gari (Q09), sem giro."
+          ]
+        },
+        {
+          "id": "Q04-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "O que vem antes da perna varrer por dentro?",
+          "alternativas": [
+            "Empurrar ele para os calcanhares",
+            "Desequilibrar ele para a frente",
+            "Abraçar as duas pernas dele",
+            "Bloquear o joelho da frente dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Peso nos calcanhares serve ao O-uchi-gari (Q10), não ao Uchi-mata.",
+            "Certo: kuzushi para a frente é o pré-requisito da ficha.",
+            "Abraçar as duas pernas é a Baiana (Q06), queda de outro tipo.",
+            "Bloquear o joelho é o Hiza-guruma (Q18), outra queda do bloco."
+          ]
+        },
+        {
+          "id": "Q04-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que o seu tronco inclina para a frente durante a varrida?",
+          "alternativas": [
+            "Para baixar a cabeça e fugir da guilhotina dele",
+            "Para varrer a coxa dele por fora com mais força",
+            "Para levar o peso dele junto e fazer ele girar",
+            "Para apoiar a mão livre no chão e ter base"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Guilhotina é risco de quem entra nas pernas, como na Baiana (Q06).",
+            "Varrer a coxa por fora é o Harai-goshi (Q03), não o Uchi-mata.",
+            "Certo: tronco à frente e perna para trás fazem a gangorra que gira ele.",
+            "Mão no chão tira a sua pegada e para a projeção no meio."
+          ]
+        },
+        {
+          "id": "Q04-Q4",
+          "tipo": "erro",
+          "enunciado": "Sua perna passa por fora da perna dele, não entre elas. O que acontece?",
+          "alternativas": [
+            "Ele cai igual, só que caindo de lado",
+            "A queda fica mais forte, com a perna mais longa",
+            "Ele não gira e sai da sua varrida",
+            "Vira um O-soto-gari e ele cai para trás"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Por fora, a perna não levanta ele; ele não cai de lado nem de frente.",
+            "Comprimento de perna não compensa varrer no lugar errado.",
+            "Certo: é o erro comum; varrendo por fora, ele não gira.",
+            "O O-soto-gari (Q08) é de frente, ceifando por trás da perna de apoio."
+          ]
+        },
+        {
+          "id": "Q04-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Ele recua o quadril e a varrida por dentro falha. Qual continuação a ficha indica?",
+          "alternativas": [
+            "Insistir no Uchi-mata com a perna por fora",
+            "Harai-goshi, varrendo a coxa dele por fora",
+            "Ippon-seoi-nage com as pernas esticadas",
+            "Soltar a pegada e esperar ele voltar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Perna por fora é o erro comum do Uchi-mata: ele não gira.",
+            "Certo: o Harai-goshi (Q03) é a continuação publicada da ficha.",
+            "Pernas esticadas são o erro comum do Ippon-seoi-nage (Q05).",
+            "Soltar a pegada perde o kuzushi e entrega a iniciativa a ele."
+          ],
+          "tecnica_relacionada": "Q03"
+        },
+        {
+          "id": "Q04-Q6",
+          "tipo": "situacao",
+          "enunciado": "Ele ataca a sua perna e fica com o peso à frente. Você responde com Uchi-mata. Por que funciona?",
+          "alternativas": [
+            "Porque ele está com o peso nos calcanhares",
+            "Porque ele está de costas para você, sem pegada",
+            "Porque o peso dele já está à frente, desequilibrado",
+            "Porque ele está com as duas pernas bem plantadas"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Peso nos calcanhares é o contrário do que a entrada na perna cria.",
+            "Quem ataca a perna fica de frente, com a cabeça perto de você.",
+            "Certo: o kuzushi já veio pronto; só falta o tempo da varrida.",
+            "Pernas plantadas dariam base; quem entra na perna não está assim."
+          ]
+        },
+        {
+          "id": "Q04-Q7",
+          "tipo": "situacao",
+          "enunciado": "Você projeta com Uchi-mata e cai junto, com um braço solto no chão. Qual o risco?",
+          "alternativas": [
+            "Ele levanta e volta a pegar a sua perna",
+            "Ele ataca o armlock no braço exposto",
+            "Ele pega a guilhotina pela sua cabeça baixa",
+            "Ele faz o sprawl e trava o seu quadril"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Ele está de costas no chão; voltar à perna não é a ameaça imediata.",
+            "Certo: na troca, o braço solto no chão fica livre para a chave.",
+            "Guilhotina é risco para quem entra na perna, não para quem projeta.",
+            "O sprawl (Q11) defende entrada nas pernas, não serve no chão."
+          ]
+        },
+        {
+          "id": "Q04-Q8",
+          "tipo": "situacao",
+          "enunciado": "No treino de Uchi-mata, qual cuidado protege quem cai e quem projeta?",
+          "alternativas": [
+            "Soltar a manga para ele girar mais livre no ar",
+            "Segurar a manga e não mergulhar de cabeça",
+            "Mergulhar de cabeça para a queda ficar mais forte",
+            "Cair com o peito por cima dele para segurar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Sem a manga, ele perde a referência e pode cair de cabeça.",
+            "Certo: a manga guia a queda dele e mergulhar de cabeça arrisca seu pescoço.",
+            "Mergulhar de cabeça põe o seu pescoço contra o tatame.",
+            "Cair por cima é o que a ficha proíbe: risco para quem cai."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Peso à frente, perna por dentro, tronco desce.",
+      "dica_drill": "1 minuto em dupla, em área livre: puxe à frente, entre como no O-goshi e levante a perna por dentro das dele, tronco inclinando, sem projetar. Troque de lado a cada 5 entradas."
+    }
   },
   {
     "id": "Q05",
@@ -260,7 +884,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "Q05",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/Q05.json",
+      "perguntas": [
+        {
+          "id": "Q05-Q1",
+          "tipo": "objetivo",
+          "enunciado": "O que o Ippon-seoi-nage busca?",
+          "alternativas": [
+            "Projetar ele por cima das costas, com o braço preso",
+            "Projetar ele por cima do quadril, abraçando a cintura",
+            "Projetar ele para trás, abraçando a cintura por trás",
+            "Torcer o braço preso até ele bater, ainda em pé"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o braço preso no seu ombro leva ele por cima das costas.",
+            "Abraçar a cintura e usar o quadril é o O-goshi (Q01), vizinho.",
+            "Projetar para trás abraçando por trás é o Ura-nage (Q14).",
+            "O braço preso guia a queda; torcer ele é risco para o ombro."
+          ]
+        },
+        {
+          "id": "Q05-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "O que precisa estar encaixado antes de você virar de costas?",
+          "alternativas": [
+            "O seu braço em volta do pescoço dele",
+            "O seu cotovelo na axila dele",
+            "A sua mão na faixa dele",
+            "As suas mãos atrás das coxas dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Braço em volta do pescoço é a pegada do Koshi-guruma (Q02).",
+            "Certo: é o pré-requisito da ficha; o cotovelo prende o braço dele.",
+            "Mão na faixa é a pegada do Tsuri-goshi (Q19), queda de quadril.",
+            "Mãos atrás das coxas são a pegada da Baiana (Q06)."
+          ]
+        },
+        {
+          "id": "Q05-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que flexionar os joelhos ao entrar de costas?",
+          "alternativas": [
+            "Para ajoelhar e esperar ele cair por cima sozinho",
+            "Para varrer a coxa dele com a perna estendida",
+            "Para puxar só com os braços, poupando as pernas",
+            "Para ficar abaixo dele e levantar com as pernas"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Sem puxar a manga para baixo, ele não cai sozinho por cima.",
+            "Varrer a coxa esticada é o Harai-goshi (Q03), outra queda.",
+            "Puxar só com os braços cansa e não tira ele do chão.",
+            "Certo: abaixo do centro dele, as pernas viram a alavanca da subida."
+          ]
+        },
+        {
+          "id": "Q05-Q4",
+          "tipo": "erro",
+          "enunciado": "Você entra alto, com as pernas esticadas. O que acontece?",
+          "alternativas": [
+            "Ele sobe nas suas costas e cai mais fácil",
+            "Você ganha alavanca, porque fica mais alto",
+            "Ele baixa o quadril e trava a sua entrada",
+            "Ele perde a base e cai para trás sozinho"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Alto, você não fica por baixo dele, então ele não sobe nas costas.",
+            "A alavanca vem de ficar abaixo dele, não acima.",
+            "Certo: é o erro comum, e baixar o quadril é a reação dele.",
+            "Sem kuzushi para trás, ele não cai; ele só trava a entrada."
+          ]
+        },
+        {
+          "id": "Q05-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você entra no seoi-nage e ele baixa o quadril. Pelo lado dele, que contra-ataque a ficha liga?",
+          "alternativas": [
+            "Sprawl: ele joga o quadril no chão sobre você",
+            "Tani-otoshi: ele bloqueia e derruba você para trás",
+            "Guilhotina: ele prende a sua cabeça na entrada",
+            "Whizzer: ele passa o braço por cima e se afasta"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O sprawl (Q11) defende a Baiana, quando você entra baixo nas pernas.",
+            "Certo: o Tani-otoshi (Q13) é a continuação e a defesa ligada à ficha.",
+            "A guilhotina (Q12) pega a cabeça de quem entra nas pernas.",
+            "O whizzer (NE08) defende o Single leg, não a entrada de costas."
+          ],
+          "tecnica_relacionada": "Q13"
+        },
+        {
+          "id": "Q05-Q6",
+          "tipo": "situacao",
+          "enunciado": "Você puxa a manga, mas ele segue firme, com o peso para trás. Vale girar para o seoi-nage?",
+          "alternativas": [
+            "Sim: o giro rápido compensa a falta de desequilíbrio",
+            "Sim: basta entrar mais alto, de pernas esticadas",
+            "Sim: o cotovelo na axila já faz o desequilíbrio",
+            "Não: sem o peso dele à frente, ele trava ou contra-ataca"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Velocidade sem kuzushi só leva você para as costas de quem está firme.",
+            "Entrar alto de pernas esticadas é o erro comum da ficha.",
+            "O cotovelo prende o braço; o desequilíbrio vem da manga puxada.",
+            "Certo: kuzushi é o princípio principal; sem ele, a entrada vira contra."
+          ]
+        },
+        {
+          "id": "Q05-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Ippon-seoi-nage e O-goshi entram de costas. Qual a diferença na pegada?",
+          "alternativas": [
+            "Seoi: cotovelo na axila. O-goshi: braço na cintura",
+            "Seoi: braço na cintura. O-goshi: cotovelo na axila",
+            "Seoi: braço no pescoço. O-goshi: mão na faixa",
+            "Seoi: mãos nas coxas. O-goshi: braço no pescoço"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o cotovelo prende o braço no seoi; no O-goshi (Q01), a cintura.",
+            "As pegadas estão trocadas entre as duas quedas.",
+            "Braço no pescoço é o Koshi-guruma (Q02); faixa, o Tsuri-goshi (Q19).",
+            "Mãos nas coxas é a Baiana (Q06); braço no pescoço, o Koshi-guruma (Q02)."
+          ],
+          "tecnica_relacionada": "Q01"
+        },
+        {
+          "id": "Q05-Q8",
+          "tipo": "situacao",
+          "enunciado": "Na projeção com o braço dele preso, qual cuidado protege o ombro dele?",
+          "alternativas": [
+            "Prender o braço com força e cair sentado sobre ele",
+            "Soltar a manga no meio para ele virar sozinho",
+            "Puxar a manga até ele cair de costas, sem torcer",
+            "Girar o braço dele para dentro para cair mais rápido"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Cair sentado com o braço preso joga o seu peso no ombro dele.",
+            "Soltar no meio deixa ele cair sem controle, de ombro ou de cabeça.",
+            "Certo: a manga guia a queda de costas para ele amortecer (ukemi).",
+            "Torcer o braço preso na queda é o risco de lesão que a ficha cita."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Cotovelo na axila, joelhos dobrados, manga para baixo.",
+      "dica_drill": "1 minuto em dupla, em área livre: puxe a manga, encaixe o cotovelo na axila e gire de costas com os joelhos dobrados, sem projetar (uchi-komi). Troque de lado a cada 5 entradas."
+    }
   },
   {
     "id": "Q06",
@@ -310,7 +1090,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "Q06",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/Q06.json",
+      "perguntas": [
+        {
+          "id": "Q06-Q1",
+          "tipo": "objetivo",
+          "enunciado": "O que a Baiana busca?",
+          "alternativas": [
+            "Derrubar agarrando uma perna e tirando a base",
+            "Derrubar agarrando as duas pernas dele",
+            "Pegar o tornozelo da frente e puxar",
+            "Bater no joelho dele com a mão e girar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Uma perna só, tirando a base da outra, é o Single leg (Q07).",
+            "Certo: as duas pernas presas e o ombro empurrando derrubam.",
+            "Pegar o tornozelo da frente é o ankle pick (NE10), queda vizinha.",
+            "Bater no joelho com a mão é o knee tap (NE11), queda vizinha."
+          ]
+        },
+        {
+          "id": "Q06-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Qual a primeira ação antes de entrar nas pernas dele?",
+          "alternativas": [
+            "Mergulhar com a cabeça baixa e para dentro",
+            "Esticar os braços para pegar as pernas de longe",
+            "Mudar de nível, abaixando o corpo",
+            "Puxar a nuca dele para baixo com a mão"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Cabeça baixa e para dentro é o erro comum: abre a guilhotina.",
+            "Braços esticados de longe avisam a entrada e dão tempo ao sprawl.",
+            "Certo: é o pré-requisito; sem baixar, você não alcança o quadril.",
+            "Puxar a nuca para baixo é o snap down (NE03), outro ataque."
+          ]
+        },
+        {
+          "id": "Q06-Q3",
+          "tipo": "principio",
+          "enunciado": "Quando a Baiana tem mais chance de entrar?",
+          "alternativas": [
+            "Quando ele dá um passo e o peso vai para as pernas",
+            "Quando ele já está baixo, esperando a sua entrada",
+            "Quando ele está longe, fora do seu alcance",
+            "Quando ele está parado, de base baixa e firme"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: timing; no passo, ele não consegue jogar o quadril para trás.",
+            "Baixo e esperando, ele tem o sprawl (Q11) pronto.",
+            "De longe, a entrada demora e ele vê a mudança de nível.",
+            "Parado e de base firme, ele está pronto para defender."
+          ]
+        },
+        {
+          "id": "Q06-Q4",
+          "tipo": "erro",
+          "enunciado": "Você entra com a cabeça baixa, no meio da barriga dele. O que ele pode fazer?",
+          "alternativas": [
+            "Cair de costas, empurrado pela sua cabeça",
+            "Nada, porque a cabeça baixa protege o pescoço",
+            "Prender a sua cabeça na guilhotina",
+            "Recuar de pé, porque você não alcança as pernas"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Com a cabeça para dentro, você empurra sem tirar a base dele.",
+            "A cabeça baixa entrega o pescoço, ao contrário do que parece.",
+            "Certo: é o erro comum; a guilhotina contra a baiana (Q12) aproveita.",
+            "Com a mudança de nível feita, as pernas dele estão ao seu alcance."
+          ]
+        },
+        {
+          "id": "Q06-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Ele faz o sprawl, mas uma perna dele fica ao seu alcance. Qual continuação a ficha indica?",
+          "alternativas": [
+            "Insistir nas duas pernas, empurrando de cabeça baixa",
+            "Soltar as pernas e puxar ele para a guarda fechada",
+            "Puxar a nuca dele e cair na gravata de frente",
+            "Single leg: agarrar a perna perto, cabeça colada"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Contra o sprawl, insistir de cabeça baixa entrega a guilhotina.",
+            "Puxar para a guarda desiste da queda que ainda pode sair.",
+            "Puxar a nuca é o snap down (NE03), arma de quem está por cima.",
+            "Certo: o Single leg (Q07) é a continuação publicada da ficha."
+          ],
+          "tecnica_relacionada": "Q07"
+        },
+        {
+          "id": "Q06-Q6",
+          "tipo": "situacao",
+          "enunciado": "Você mudou de nível e entrou com o joelho. Como ficam a cabeça e a coluna?",
+          "alternativas": [
+            "Cabeça para fora, ao lado dele, coluna reta",
+            "Cabeça no meio da barriga dele, coluna curva",
+            "Cabeça baixa olhando o chão, costas arqueadas",
+            "Cabeça para trás, longe dele, braços esticados"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: cabeça para fora e coluna reta são os pontos de atenção.",
+            "Cabeça para dentro é o erro comum: expõe você à guilhotina (Q12).",
+            "Olhar o chão de costas curvas tira sua força e entrega o pescoço.",
+            "Longe dele e de braços esticados, ele joga o quadril no sprawl."
+          ]
+        },
+        {
+          "id": "Q06-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Baiana e Single leg derrubam pelas pernas. O que muda entre elas?",
+          "alternativas": [
+            "Baiana: uma perna. Single leg: as duas, empurrando",
+            "Baiana: cabeça para dentro. Single leg: para fora",
+            "Baiana: as duas pernas. Single leg: uma e tira a base",
+            "Baiana: pega o tornozelo. Single leg: bate no joelho"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Os números estão trocados entre a Baiana e o Single leg (Q07).",
+            "Cabeça para dentro é erro na Baiana; ela vai para fora.",
+            "Certo: duas pernas na Baiana; no Single leg, uma e tira a base.",
+            "Tornozelo é o ankle pick (NE10); joelho, o knee tap (NE11)."
+          ],
+          "tecnica_relacionada": "Q07"
+        },
+        {
+          "id": "Q06-Q8",
+          "tipo": "situacao",
+          "enunciado": "No treino de Baiana, o que protege quem é derrubado?",
+          "alternativas": [
+            "Erguer ele bem alto e largar para a queda ser limpa",
+            "Levar ele ao chão com controle, sem erguer e largar",
+            "Cair com o ombro e todo o peso no peito dele",
+            "Entrar com força total, mesmo perto da parede"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Erguer e largar (slam) faz ele cair sem controle, de cabeça ou costas.",
+            "Certo: queda controlada e parceiro que sabe amortecer (ukemi).",
+            "Cair por cima com o ombro é o que a ficha proíbe: risco nas costelas.",
+            "Perto da parede, força total joga os dois contra o obstáculo: área livre."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Desce o nível, cabeça para fora, ombro empurra.",
+      "dica_drill": "1 minuto sozinho ou em dupla: mude de nível, dê o passo com o joelho no chão e abrace as pernas com a cabeça para fora e a coluna reta, sem derrubar. Alterne a cabeça para cada lado."
+    }
   },
   {
     "id": "Q07",
@@ -359,7 +1295,164 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "Q07",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/Q07.json",
+      "perguntas": [
+        {
+          "id": "Q07-Q1",
+          "tipo": "objetivo",
+          "enunciado": "O que o Single leg busca?",
+          "alternativas": [
+            "Derrubar agarrando as duas pernas e empurrando",
+            "Puxar a nuca dele e cair na gravata de frente",
+            "Puxar o braço dele através do seu corpo",
+            "Derrubar com uma perna presa, tirando a base"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "As duas pernas presas, empurrando com o ombro, é a Baiana (Q06).",
+            "Puxar a nuca para a gravata de frente é o snap down (NE03).",
+            "Puxar o braço através do corpo é o arm drag (NE05), vizinho.",
+            "Certo: uma perna presa e a base da outra tirada derrubam ele."
+          ]
+        },
+        {
+          "id": "Q07-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Com a perna dele presa, onde fica a sua cabeça?",
+          "alternativas": [
+            "Afastada dele, com os braços esticados",
+            "Colada ao corpo dele",
+            "Baixa, olhando para o chão",
+            "Solta, longe do quadril dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Afastada, a cabeça vira alvo e você perde força para levantar a perna.",
+            "Certo: é o pré-requisito; colada, ela protege e empurra.",
+            "Olhando para o chão, você curva as costas e entrega o pescoço.",
+            "Longe do quadril, ele afasta a perna e ganha espaço para sair."
+          ]
+        },
+        {
+          "id": "Q07-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que você não pode ficar parado segurando a perna dele?",
+          "alternativas": [
+            "Parado, ele ganha tempo para o whizzer e o sprawl",
+            "Parado, ele se cansa de pular e cai sozinho",
+            "Parado, a perna dele fica presa e a queda sai",
+            "Parado, você guarda força para a hora certa"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: timing; parado, ele monta a defesa com whizzer (NE08).",
+            "Pular numa perna cansa pouco; ele espera e defende.",
+            "Segurar a perna não derruba; é preciso tirar a base da outra.",
+            "Guardar força parado é o erro comum: a hora certa passa."
+          ]
+        },
+        {
+          "id": "Q07-Q4",
+          "tipo": "erro",
+          "enunciado": "Você pega a perna com a cabeça longe e fica parado. O que ele ataca?",
+          "alternativas": [
+            "Um Uchi-mata, varrendo por dentro das suas pernas",
+            "Uma guilhotina, aproveitando a sua cabeça exposta",
+            "Um O-soto-gari, ceifando a sua perna de apoio",
+            "Um armlock em pé no braço que segura a perna"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O Uchi-mata (Q04) pede ele com a perna livre e o peso à frente.",
+            "Certo: atacar a guilhotina é a reação do parceiro na ficha.",
+            "Com uma perna presa, ele não tem base para o O-soto-gari (Q08).",
+            "Seus braços estão na perna; a ameaça perto dele é o pescoço."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "Q07-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Ele defende o Single leg e a outra perna fica perto. Qual continuação a ficha indica?",
+          "alternativas": [
+            "Ficar parado com uma perna até ele se cansar",
+            "Soltar a perna e puxar ele para a sua guarda",
+            "Baiana: agarrar também a outra perna dele",
+            "Ankle pick: puxar a nuca e pegar o tornozelo"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Ficar parado é o erro comum: ele defende com whizzer.",
+            "Puxar para a guarda desiste da queda que está perto de sair.",
+            "Certo: a Baiana (Q06) é a continuação publicada da ficha.",
+            "O ankle pick (NE10) começa em pé, com a pegada na nuca."
+          ],
+          "tecnica_relacionada": "Q06"
+        },
+        {
+          "id": "Q07-Q6",
+          "tipo": "situacao",
+          "enunciado": "Numa luta, ele força a pegada na sua nuca, com o peso à frente. O que você faz?",
+          "alternativas": [
+            "Esperar ele soltar a nuca para só então entrar",
+            "Entrar na perna da frente, aproveitando o peso dele",
+            "Recuar e lutar só para tirar a mão da sua nuca",
+            "Ficar ereto e empurrar a mão dele com força"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Quando ele solta, o peso volta para trás e o momento passa.",
+            "Certo: timing; o peso dele à frente deixa a perna leve e perto.",
+            "Brigar só pela mão gasta o tempo em que a perna estava exposta.",
+            "Ereto, você fica longe da perna e ele mantém o controle da nuca."
+          ]
+        },
+        {
+          "id": "Q07-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Single leg e ankle pick atacam uma perna. O que muda entre eles?",
+          "alternativas": [
+            "Single: puxa a nuca e pega o tornozelo. Ankle pick: levanta a perna",
+            "Single: agarra e levanta a perna. Ankle pick: puxa a nuca e o tornozelo",
+            "Single: agarra as duas pernas. Ankle pick: bate no joelho dele",
+            "Single: bloqueia o joelho. Ankle pick: varre por dentro"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "As ações estão trocadas; puxar a nuca é do ankle pick (NE10).",
+            "Certo: o Single leg agarra e levanta; o ankle pick puxa e pega.",
+            "Duas pernas é a Baiana (Q06); bater no joelho, o knee tap (NE11).",
+            "Bloquear o joelho é o Hiza-guruma (Q18); por dentro, o Uchi-mata (Q04)."
+          ],
+          "tecnica_relacionada": "NE10"
+        },
+        {
+          "id": "Q07-Q8",
+          "tipo": "situacao",
+          "enunciado": "No treino de Single leg, o que protege quem é derrubado?",
+          "alternativas": [
+            "Levantar a perna bem alto e largar ele de costas",
+            "Tirar a base com controle e segurar na descida",
+            "Varrer a base com força total perto da parede",
+            "Cair com todo o seu peso por cima do joelho dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Largar de costas tira o controle e ele pode bater a cabeça.",
+            "Certo: queda controlada e parceiro que sabe amortecer (ukemi).",
+            "Perto da parede, força total arrisca os dois: treine em área livre.",
+            "Peso sobre o joelho preso força a articulação: risco de lesão."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Cabeça colada, perna alta, tira a base, não para.",
+      "dica_drill": "1 minuto em dupla, em área livre: pegue uma perna com a cabeça colada, levante e dê passos girando até tirar a base da outra, sem derrubar forte. O parceiro pula devagar; troque a perna a cada 15 segundos."
+    }
   },
   {
     "id": "Q08",
@@ -414,7 +1507,164 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "Q08",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/Q08.json",
+      "perguntas": [
+        {
+          "id": "Q08-Q1",
+          "tipo": "objetivo",
+          "enunciado": "No O-soto-gari, o que você ceifa e por onde?",
+          "alternativas": [
+            "A perna de apoio dele, por fora, com a perna esticada",
+            "O calcanhar dele, por dentro, de trás para a frente",
+            "A perna de trás dele, por dentro, empurrando na diagonal",
+            "O tornozelo da frente, bloqueando com a sola do pé"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é o objetivo da ficha, ceifar a perna de apoio por fora.",
+            "Ceifar o calcanhar por dentro é o Ko-uchi-gari (Q09), queda vizinha.",
+            "Ceifar a perna de trás por dentro é o O-uchi-gari (Q10), a continuação.",
+            "Bloquear o tornozelo com a sola é o Sasae-tsurikomi-ashi (Q16)."
+          ]
+        },
+        {
+          "id": "Q08-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "O que precisa estar pronto antes de ceifar no O-soto-gari?",
+          "alternativas": [
+            "Peito com peito e o peso dele jogado para trás",
+            "Seu quadril abaixo e além do quadril dele",
+            "Cotovelo na axila dele e costas no peito dele",
+            "Corpo abaixado e o joelho entre as pernas dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: peito com peito é o pré-requisito, e o peso para trás é o kuzushi.",
+            "Quadril abaixo e além do dele é a entrada do O-goshi (Q01), queda para a frente.",
+            "Cotovelo na axila e costas no peito é o Ippon-seoi-nage (Q05).",
+            "Abaixar e entrar com o joelho é a mudança de nível da baiana (Q06)."
+          ]
+        },
+        {
+          "id": "Q08-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que jogar o peso dele para trás antes de ceifar?",
+          "alternativas": [
+            "Para ele avançar o pé e você varrer no meio do passo",
+            "Com o peso na perna de apoio, a ceifada tira a base dele",
+            "Para baixar o quadril dele e entrar com o seu por baixo",
+            "Para soltar as pegadas e ceifar com as mãos livres"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Varrer o pé no meio do passo é a lógica do De-ashi-barai (Q17), outra queda.",
+            "Certo: é o kuzushi, princípio principal; perna carregada não escapa da ceifada.",
+            "Baixar o quadril e entrar por baixo é a lógica do Ura-nage (Q14).",
+            "Soltar as pegadas tira o controle da queda e o cuidado com quem cai."
+          ]
+        },
+        {
+          "id": "Q08-Q4",
+          "tipo": "erro",
+          "enunciado": "Você ceifa forte, mas sem desequilibrar antes. O que costuma acontecer?",
+          "alternativas": [
+            "Ele cai para trás do mesmo jeito, só que mais devagar",
+            "Ele trava a perna e você fica apoiado numa perna só",
+            "Ele cai de frente, por cima do seu quadril e ombro",
+            "Ele perde a base e senta no chão na sua frente"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Sem kuzushi a perna dele não está carregada; a ceifada sozinha não derruba.",
+            "Certo: é o erro comum da ficha, e travar a perna é a reação do parceiro.",
+            "Cair de frente por cima do quadril é queda de quadril, como o O-goshi (Q01).",
+            "Sem desequilíbrio ele não perde a base; quem fica exposto é você."
+          ]
+        },
+        {
+          "id": "Q08-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Ele trava a perna e o O-soto-gari não entra. Qual a continuação da ficha?",
+          "alternativas": [
+            "Insistir na mesma ceifada, só que com mais força",
+            "Trocar para o O-uchi-gari, ceifando a perna de trás por dentro",
+            "Soltar as pegadas e recomeçar a luta de longe",
+            "Largar a manga e empurrar o peito com as duas mãos"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Insistir contra a perna travada é repetir o erro comum sem desequilíbrio.",
+            "Certo: a continuação publicada é o O-uchi-gari (Q10), atacando a outra perna.",
+            "Soltar as pegadas joga fora o peito com peito que você já conquistou.",
+            "Largar a manga tira o controle e o cuidado com a queda dele."
+          ],
+          "tecnica_relacionada": "Q10"
+        },
+        {
+          "id": "Q08-Q6",
+          "tipo": "situacao",
+          "enunciado": "O peso dele foi para trás, mas o seu pé de apoio ficou longe dele. O que fazer?",
+          "alternativas": [
+            "Ceifar assim mesmo, esticando bem a perna até alcançar",
+            "Dar o passo ao lado dele, peito colado, e então ceifar",
+            "Puxar ele para a frente e entrar com o quadril",
+            "Soltar a gola e empurrar o peito dele com as mãos"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Ceifar de longe tira a sua base, como no erro do Harai-goshi (Q03).",
+            "Certo: peito com peito é o pré-requisito; o passo aproxima a sua base.",
+            "Puxar para a frente desfaz o kuzushi para trás; isso é a entrada do O-goshi (Q01).",
+            "Soltar a gola afasta os peitos e perde o controle do tronco dele."
+          ]
+        },
+        {
+          "id": "Q08-Q7",
+          "tipo": "comparacao",
+          "enunciado": "O-soto-gari e O-uchi-gari derrubam para trás. Qual a diferença?",
+          "alternativas": [
+            "O-soto ceifa por fora a perna de apoio; o O-uchi ceifa por dentro",
+            "O-soto ceifa o calcanhar por dentro; o O-uchi ceifa a coxa por fora",
+            "O-soto põe o quadril por baixo; o O-uchi encaixa as costas no peito",
+            "O-soto derruba para a frente; o O-uchi derruba para trás"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: por fora no O-soto, por dentro no O-uchi (Q10), sua continuação.",
+            "Está invertido; ceifar o calcanhar por dentro lembra o Ko-uchi-gari (Q09).",
+            "Quadril por baixo e costas no peito são do O-goshi (Q01) e do seoi-nage (Q05).",
+            "O enunciado já diz: as duas derrubam para trás, nenhuma para a frente."
+          ],
+          "tecnica_relacionada": "Q10"
+        },
+        {
+          "id": "Q08-Q8",
+          "tipo": "situacao",
+          "enunciado": "No treino do O-soto-gari, como cuidar de quem cai de costas?",
+          "alternativas": [
+            "Soltar as pegadas no ar para ele cair livre e rolar",
+            "Segurar a manga até o fim; ele cai de queixo no peito",
+            "Ceifar com força total para a queda acabar logo",
+            "Ele apoia a mão esticada no chão para amortecer"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Solto no ar, ele cai sem controle e a nuca pode bater no chão.",
+            "Certo: a manga segura a queda e o queixo no peito protege a nuca (F11).",
+            "Força total aumenta o impacto; o ponto de atenção é o parceiro saber cair.",
+            "A mão esticada atrás machuca punho e cotovelo; o ukemi bate o braço todo (F11)."
+          ],
+          "tecnica_relacionada": "F11",
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Peito no peito, peso para trás, ceifa por fora.",
+      "dica_drill": "1 minuto em dupla: peito com peito, jogue o peso dele para trás e ponha a perna atrás da dele, sem projetar. Faça 10 repetições por lado; nas 2 últimas, projete devagar segurando a manga, com ele fazendo o ushiro ukemi."
+    }
   },
   {
     "id": "Q09",
@@ -469,7 +1719,164 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/revisoes-09-10.mjs"
+    "origem": "tools/fonte-congelada/revisoes-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "Q09",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/Q09.json",
+      "perguntas": [
+        {
+          "id": "Q09-Q1",
+          "tipo": "objetivo",
+          "enunciado": "No Ko-uchi-gari, o que você ceifa e como?",
+          "alternativas": [
+            "A perna de apoio dele, por fora, com a perna esticada",
+            "O calcanhar dele, por dentro, de trás para a frente",
+            "O pé que avança, por fora, na altura do tornozelo",
+            "A coxa dele, por dentro, com a perna dobrada em mola"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Ceifar a perna de apoio por fora é o O-soto-gari (Q08), queda vizinha.",
+            "Certo: é o objetivo e o segundo passo da ficha.",
+            "Varrer por fora o pé que avança é o De-ashi-barai (Q17), vizinha.",
+            "Levantar a coxa com a perna em mola é o Hane-goshi (Q20), queda de quadril."
+          ]
+        },
+        {
+          "id": "Q09-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Qual a primeira ação para o Ko-uchi-gari funcionar?",
+          "alternativas": [
+            "Puxar ele para que apoie o peso na perna a ser ceifada",
+            "Abraçar a cintura dele e baixar o quadril por baixo",
+            "Virar de costas e encaixar o quadril abaixo do dele",
+            "Abaixar o corpo e entrar com o joelho entre as pernas"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é o primeiro passo; perna com peso não consegue fugir da ceifada.",
+            "Abraçar a cintura e baixar o quadril é o começo do Ura-nage (Q14).",
+            "Virar de costas com o quadril abaixo é a entrada do O-goshi (Q01).",
+            "Abaixar e entrar com o joelho é a mudança de nível da baiana (Q06)."
+          ]
+        },
+        {
+          "id": "Q09-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que empurrar o tronco dele junto com a ceifada?",
+          "alternativas": [
+            "Para ele recuar a perna e abrir espaço para a ceifada",
+            "Sem o empurrão, ele só levanta o pé e continua em pé",
+            "Para ficar de costas para ele e entrar com o quadril",
+            "Para ele cair de frente por cima da sua perna"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Recuar a perna é a reação dele para escapar, não algo que você quer.",
+            "Certo: é o kuzushi; o pé sai e o tronco vai para onde não há base.",
+            "Ficar de costas com o quadril é a lógica das quedas de quadril, como o O-goshi (Q01).",
+            "O empurrão leva ele para trás; cair de frente é de outras quedas."
+          ]
+        },
+        {
+          "id": "Q09-Q4",
+          "tipo": "erro",
+          "enunciado": "Você ceifa alto, na panturrilha, em vez do calcanhar. O que tende a acontecer?",
+          "alternativas": [
+            "A queda fica mais forte, porque a alavanca é maior",
+            "A perna dobra, mas o pé fica no chão e ele não cai",
+            "Ele cai de frente, por cima da sua perna ceifadora",
+            "Ele recua a perna e você ganha as costas dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Alto, a perna só dobra; o ponto de atenção da ficha é ceifar baixo, no calcanhar.",
+            "Certo: o pé precisa sair do chão; por isso a ficha pede ceifar baixo.",
+            "Você empurra para trás; ele não tem como cair de frente.",
+            "Recuar a perna não entrega as costas; ele só sai da ceifada."
+          ]
+        },
+        {
+          "id": "Q09-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Ele recua a perna e o Ko-uchi-gari não entra. Qual a continuação da ficha?",
+          "alternativas": [
+            "Insistir no mesmo calcanhar, com mais força, até ele cair no chão",
+            "Atacar o O-uchi-gari, ceifando a perna de trás por dentro",
+            "Ficar parado segurando a gola e esperar ele vir",
+            "Soltar as pegadas e recomeçar a luta de longe"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Com o pé recuado, o calcanhar já saiu do alcance da ceifada.",
+            "Certo: a continuação publicada é o O-uchi-gari (Q10).",
+            "Ficar parado dá tempo para ele arrumar a base e as pegadas.",
+            "Soltar as pegadas perde a distância curta que a ceifada exige."
+          ],
+          "tecnica_relacionada": "Q10"
+        },
+        {
+          "id": "Q09-Q6",
+          "tipo": "situacao",
+          "enunciado": "Ele está com quase todo o peso na perna de trás. O que fazer antes do Ko-uchi-gari?",
+          "alternativas": [
+            "Ceifar já o pé da frente, que está leve e solto",
+            "Puxar ele para que o peso venha para a perna da frente",
+            "Entrar com o quadril e projetar ele para a frente",
+            "Empurrar ele para trás com as duas mãos e esperar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Pé leve só levanta e volta; falta peso na perna para a ceifada derrubar.",
+            "Certo: é o primeiro passo da ficha, carregar a perna que você vai ceifar.",
+            "Com o peso atrás, a queda para a frente do O-goshi (Q01) não encaixa.",
+            "Empurrar para trás deixa a perna da frente ainda mais leve."
+          ]
+        },
+        {
+          "id": "Q09-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Ko-uchi-gari e De-ashi-barai atacam o pé. Qual a diferença?",
+          "alternativas": [
+            "Ko-uchi ceifa por dentro, empurrando; o De-ashi varre por fora no passo",
+            "Ko-uchi varre por fora no passo; o De-ashi ceifa por dentro, empurrando",
+            "Ko-uchi bloqueia o joelho e gira; o De-ashi bloqueia o tornozelo",
+            "Ko-uchi encaixa o quadril por baixo; o De-ashi põe as costas no peito"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: por dentro com empurrão no Ko-uchi; por fora, no passo, no De-ashi (Q17).",
+            "Está invertido: quem varre por fora no passo é o De-ashi-barai (Q17).",
+            "Bloquear joelho e tornozelo são o Hiza-guruma (Q18) e o Sasae (Q16).",
+            "Quadril por baixo e costas no peito são do O-goshi (Q01) e do seoi-nage (Q05)."
+          ],
+          "tecnica_relacionada": "Q17"
+        },
+        {
+          "id": "Q09-Q8",
+          "tipo": "situacao",
+          "enunciado": "O Ko-uchi-gari é queda de baixo risco. Mesmo assim, como cuidar de quem cai?",
+          "alternativas": [
+            "Soltar a pegada no ar para ele cair longe de você",
+            "Acompanhar a queda sem despencar o peso em cima dele",
+            "Cair junto com o joelho no peito dele para estabilizar",
+            "Ele amortece apoiando a mão esticada atrás do corpo"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Solto no ar, ele cai sem controle e a nuca pode bater no chão.",
+            "Certo: o último passo é acompanhar a queda; peso controlado protege o tronco dele.",
+            "Joelho no peito na chegada pode machucar costela e esterno.",
+            "A mão esticada atrás machuca punho e cotovelo; o ukemi bate o braço todo (F11)."
+          ],
+          "tecnica_relacionada": "F11",
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Puxa o peso, ceifa o calcanhar, empurra junto.",
+      "dica_drill": "1 minuto em dupla: o parceiro anda para a frente; puxe para ele pôr o peso na perna, encoste a sola no calcanhar por dentro e empurre o tronco devagar até ele perder a base, sem derrubar. Alterne os lados."
+    }
   },
   {
     "id": "Q10",
@@ -518,7 +1925,164 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "Q10",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/Q10.json",
+      "perguntas": [
+        {
+          "id": "Q10-Q1",
+          "tipo": "objetivo",
+          "enunciado": "No O-uchi-gari, que perna você ceifa e por onde?",
+          "alternativas": [
+            "A perna de apoio dele, por fora, com a perna esticada",
+            "A perna de trás dele, por dentro, entre as pernas",
+            "O pé que avança, por fora, no meio do passo dele",
+            "O tornozelo da frente, bloqueado com a sola do pé"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Ceifar a perna de apoio por fora é o O-soto-gari (Q08), a continuação.",
+            "Certo: é o objetivo da ficha, ceifar a perna de trás por dentro.",
+            "Varrer por fora o pé que avança é o De-ashi-barai (Q17).",
+            "Bloquear o tornozelo com a sola é o Sasae-tsurikomi-ashi (Q16)."
+          ]
+        },
+        {
+          "id": "Q10-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Onde precisa estar a sua perna para começar o O-uchi-gari?",
+          "alternativas": [
+            "Por fora da perna de apoio dele, longe do corpo",
+            "Entre as pernas dele, pronta para ceifar a de trás",
+            "Atrás das duas pernas dele, com o seu quadril baixo",
+            "Na frente do tornozelo dele, com a sola apoiada"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Por fora é o lado do O-soto-gari (Q08); o O-uchi ceifa por dentro.",
+            "Certo: é o pré-requisito e o primeiro passo da ficha.",
+            "Perna atrás das duas pernas com quadril baixo é o Tani-otoshi (Q13).",
+            "Sola na frente do tornozelo é o bloqueio do Sasae-tsurikomi-ashi (Q16)."
+          ]
+        },
+        {
+          "id": "Q10-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que empurrar na diagonal depois de ceifar a perna de trás?",
+          "alternativas": [
+            "Na diagonal ele cai de frente, por cima da sua perna ceifadora",
+            "A diagonal leva ele para o lado onde a perna saiu e não há base",
+            "Na diagonal você fica de costas e entra com o quadril",
+            "Na diagonal ele dá um passo e você varre o pé dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O empurrão leva ele para trás; cair de frente é de quedas de quadril.",
+            "Certo: é o ângulo (princípio da ficha) somado ao kuzushi.",
+            "Ficar de costas e entrar com o quadril é a lógica do O-goshi (Q01).",
+            "Varrer o pé no passo é o De-ashi-barai (Q17), outra queda."
+          ]
+        },
+        {
+          "id": "Q10-Q4",
+          "tipo": "erro",
+          "enunciado": "Você ceifa a perna de trás, mas não empurra. O que acontece?",
+          "alternativas": [
+            "Ele cai igual, porque a ceifada sozinha tira a base",
+            "Ele se equilibra na outra perna e volta para a base",
+            "Ele cai de frente, por cima do seu quadril",
+            "Ele perde o equilíbrio e você pega as costas"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Não empurrar é o erro comum: sem kuzushi a ceifada não derruba.",
+            "Certo: sem o empurrão na diagonal, nada leva o peso dele para fora da base.",
+            "Cair de frente por cima do quadril é queda de quadril, como o O-goshi (Q01).",
+            "Sem empurrão ele não perde o equilíbrio, e nada aqui expõe as costas."
+          ]
+        },
+        {
+          "id": "Q10-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Ele abre a base para se salvar do O-uchi-gari. Qual a continuação da ficha?",
+          "alternativas": [
+            "Insistir na mesma ceifada, agora com mais força",
+            "Trocar para o O-soto-gari, ceifando por fora a perna de apoio",
+            "Soltar as pegadas e recomeçar a luta de longe",
+            "Ficar parado com a perna entre as dele e esperar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Com a base aberta, a mesma perna já não está ao seu alcance.",
+            "Certo: a continuação publicada é o O-soto-gari (Q08).",
+            "Soltar as pegadas perde a distância curta que você conquistou.",
+            "Parado, ele recupera a base e tira a sua perna do meio."
+          ],
+          "tecnica_relacionada": "Q08"
+        },
+        {
+          "id": "Q10-Q6",
+          "tipo": "situacao",
+          "enunciado": "Você ceifa, mas há um palmo entre o seu peito e o dele. O que ajustar?",
+          "alternativas": [
+            "Afastar mais, para a perna ceifar com mais espaço",
+            "Colar o peito no dele para o empurrão virar queda",
+            "Virar de costas e encaixar o quadril abaixo do dele",
+            "Soltar a gola e empurrar só com a mão da manga"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Afastar tira a força do empurrão e deixa a sua base exposta.",
+            "Certo: peito junto é ponto de atenção da ficha.",
+            "Virar de costas é a entrada das quedas de quadril, como o O-goshi (Q01).",
+            "Uma mão só empurra menos e perde o controle do tronco dele."
+          ]
+        },
+        {
+          "id": "Q10-Q7",
+          "tipo": "comparacao",
+          "enunciado": "O-uchi-gari e Ko-uchi-gari ceifam por dentro. O que muda?",
+          "alternativas": [
+            "O-uchi ceifa a perna de trás; o Ko-uchi engancha o calcanhar baixo",
+            "O-uchi ceifa por fora; o Ko-uchi ceifa por dentro",
+            "O-uchi projeta para a frente; o Ko-uchi projeta para trás",
+            "O-uchi exige entrar de costas; o Ko-uchi, de frente"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: perna de trás no O-uchi; calcanhar, baixo, no Ko-uchi (Q09).",
+            "O enunciado já diz: os dois ceifam por dentro; por fora é o O-soto-gari (Q08).",
+            "Os dois derrubam para trás, empurrando o tronco.",
+            "Entrar de costas é das quedas de quadril; os dois entram de frente."
+          ],
+          "tecnica_relacionada": "Q09"
+        },
+        {
+          "id": "Q10-Q8",
+          "tipo": "situacao",
+          "enunciado": "Quem cai no O-uchi-gari cai de costas. Como ele protege a cabeça?",
+          "alternativas": [
+            "Olhar para trás para ver o chão e apoiar as mãos",
+            "Queixo no peito e bater os braços no chão no ushiro ukemi",
+            "Segurar firme o pescoço de quem projeta e cair abraçado com ele",
+            "Esticar o braço atrás para aparar o peso do corpo"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Olhar para trás estica o pescoço e a nuca bate no chão.",
+            "Certo: é o quebra-queda para trás (F11); quem projeta segura a manga.",
+            "Puxar o pescoço de quem projeta faz os dois caírem mal, de cabeça.",
+            "Braço esticado atrás machuca punho e cotovelo; o ukemi bate o braço todo."
+          ],
+          "tecnica_relacionada": "F11",
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Perna por dentro, peito junto, empurra na diagonal.",
+      "dica_drill": "1 minuto em dupla: ponha a perna entre as dele, cole o peito e ceife a perna de trás devagar, empurrando na diagonal até ele perder a base, sem derrubar. Encadeie com o O-soto-gari quando ele abrir a base."
+    }
   },
   {
     "id": "Q11",
@@ -568,7 +2132,164 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "Q11",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/Q11.json",
+      "perguntas": [
+        {
+          "id": "Q11-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Ele muda de nível e entra na baiana. O que o sprawl busca?",
+          "alternativas": [
+            "Tirar as pernas do alcance e pôr o peso do quadril nele",
+            "Puxar a guarda antes que ele feche o abraço nas suas pernas",
+            "Abraçar a cintura dele e projetar ele para trás",
+            "Baixar o quadril e passar a perna atrás das dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é o objetivo, defender jogando as pernas para trás e o quadril no chão.",
+            "Puxar a guarda com ele já mergulhando entrega a queda e a passagem.",
+            "Abraçar a cintura e projetar para trás é o Ura-nage (Q14).",
+            "Passar a perna atrás é o Tani-otoshi (Q13), contra a entrada de quadril."
+          ]
+        },
+        {
+          "id": "Q11-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Qual o sinal para começar o sprawl contra a baiana?",
+          "alternativas": [
+            "Ele já fechou as mãos atrás dos seus joelhos",
+            "Ele abaixa o corpo e muda de nível para entrar",
+            "Você sente o ombro dele empurrando a sua barriga",
+            "Ele pega a sua manga e puxa para a frente"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Com as mãos fechadas atrás dos joelhos, o sprawl chega atrasado.",
+            "Certo: atenção à mudança de nível é o pré-requisito; o timing é reagir nela.",
+            "Ombro na barriga é o fim da baiana (Q06); aí já é tarde.",
+            "Puxar a manga para a frente prepara quedas de quadril, não a baiana."
+          ]
+        },
+        {
+          "id": "Q11-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que jogar o quadril no chão, e não só recuar o corpo?",
+          "alternativas": [
+            "Para ficar mais leve e sair correndo da pegada dele",
+            "O peso do quadril esmaga a entrada e ele não te levanta",
+            "Para deitar de costas e puxar ele para a guarda",
+            "Para cair de joelhos e ter mais apoio no chão"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Leve, ele levanta você; a ficha pede quadril pesado.",
+            "Certo: é o princípio base; quadril pesado em cima dele trava a queda.",
+            "Deitar de costas é cair na queda que você queria evitar.",
+            "Cair de joelhos é o erro comum: as pernas ficam no alcance dele."
+          ]
+        },
+        {
+          "id": "Q11-Q4",
+          "tipo": "erro",
+          "enunciado": "Você cai de joelhos em vez de jogar as pernas para trás. O que acontece?",
+          "alternativas": [
+            "Você ganha base e ele não consegue avançar",
+            "As pernas ficam no alcance e ele completa a baiana",
+            "Ele fica preso embaixo de você e você pega as costas dele",
+            "Ele desiste da baiana e volta a ficar em pé"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "De joelhos a base fica curta; as pernas continuam onde ele quer.",
+            "Certo: é o erro comum da ficha; ajoelhar deixa as pernas para ele.",
+            "Sem o quadril pesado em cima dele, não há como girar para as costas.",
+            "Com as pernas ao alcance, ele tem motivo para insistir, não para desistir."
+          ]
+        },
+        {
+          "id": "Q11-Q5",
+          "tipo": "continuacao",
+          "enunciado": "O sprawl entrou e ele insiste na perna. Qual a continuação da ficha?",
+          "alternativas": [
+            "Ficar parado com o quadril em cima, esperando ele",
+            "Afastar a cabeça dele e girar para as costas",
+            "Soltar o peso e voltar a ficar em pé de frente",
+            "Puxar a guarda fechada com ele agarrado na perna"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Parado, ele ajusta a pegada; o ponto de atenção é girar logo.",
+            "Certo: a continuação publicada é pegar as costas a partir do sprawl (C14).",
+            "Soltar o peso dá a ele espaço para levantar e entrar de novo.",
+            "Puxar a guarda com ele na perna desfaz a defesa que você ganhou."
+          ],
+          "tecnica_relacionada": "C14"
+        },
+        {
+          "id": "Q11-Q6",
+          "tipo": "situacao",
+          "enunciado": "Sprawl feito, mas a cabeça dele está colada no seu peito, empurrando. O que fazer?",
+          "alternativas": [
+            "Abraçar a cabeça dele com força e ficar parado em cima",
+            "Afastar a cabeça dele com a mão e girar para o lado",
+            "Levantar o quadril para ganhar espaço e sair",
+            "Ajoelhar ao lado dele e puxar a perna dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Parado, ele continua empurrando; a ficha pede girar logo.",
+            "Certo: afastar a cabeça é o terceiro passo e abre o giro para as costas.",
+            "Levantar o quadril tira o peso que segura a entrada dele.",
+            "Ajoelhar é o erro comum e devolve as pernas ao alcance dele."
+          ]
+        },
+        {
+          "id": "Q11-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Sprawl e guilhotina defendem a baiana. O que a guilhotina exige que o sprawl não exige?",
+          "alternativas": [
+            "As pernas jogadas para trás e o quadril pesado no chão",
+            "A cabeça dele do lado de fora e o antebraço no pescoço",
+            "Abraçar a cintura dele e baixar o quadril por baixo",
+            "Passar a perna atrás das pernas dele e cair junto"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Pernas para trás e quadril pesado são o próprio sprawl.",
+            "Certo: a cabeça por fora é o pré-requisito da guilhotina (Q12).",
+            "Abraçar a cintura e baixar o quadril é o Ura-nage (Q14).",
+            "Perna atrás das pernas dele é o Tani-otoshi (Q13)."
+          ],
+          "tecnica_relacionada": "Q12"
+        },
+        {
+          "id": "Q11-Q8",
+          "tipo": "situacao",
+          "enunciado": "No treino, o parceiro entra de cabeça baixa, para dentro. Com que cuidado você faz o sprawl?",
+          "alternativas": [
+            "Peso todo de uma vez, para ele aprender a entrar certo",
+            "Peso devagar, sem despencar o quadril no pescoço dele",
+            "Cair de joelhos perto da cabeça dele para não pesar",
+            "Abraçar a cabeça dele e puxar para cima com força"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Despencar o quadril sobre a cabeça baixa sobrecarrega o pescoço dele.",
+            "Certo: cabeça baixa é o erro da baiana (Q06) e põe o pescoço dele em risco.",
+            "Joelho perto da cabeça pode bater nela; e ajoelhar é o erro comum.",
+            "Puxar a cabeça para cima com força torce o pescoço dele."
+          ],
+          "tecnica_relacionada": "Q06",
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Viu baixar, joga as pernas: quadril pesado e gira.",
+      "dica_drill": "1 minuto em dupla: o parceiro muda de nível devagar; na hora em que ele abaixa, jogue as pernas para trás, quadril no chão, afaste a cabeça e gire para as costas. Volte e repita alternando o lado do giro."
+    }
   },
   {
     "id": "Q12",
@@ -617,7 +2338,164 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "Q12",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/Q12.json",
+      "perguntas": [
+        {
+          "id": "Q12-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Qual o objetivo da guilhotina contra a baiana?",
+          "alternativas": [
+            "Parar a entrada jogando as pernas e o quadril no chão",
+            "Usar a cabeça que vem por fora para finalizar no pescoço",
+            "Girar por cima dele e pegar as costas logo depois do sprawl",
+            "Abraçar a cintura dele e projetar ele para trás"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Pernas para trás e quadril no chão é o sprawl (Q11), a outra defesa da baiana.",
+            "Certo: é o objetivo da ficha, aproveitar a cabeça para a guilhotina.",
+            "Girar para as costas depois do sprawl é a C14, não a guilhotina.",
+            "Abraçar a cintura e projetar para trás é o Ura-nage (Q14)."
+          ]
+        },
+        {
+          "id": "Q12-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Ele mergulha na baiana. Quando a guilhotina fica disponível?",
+          "alternativas": [
+            "Quando ele já te levantou e está terminando a queda",
+            "Quando a cabeça dele passa por fora, ao lado da costela",
+            "Quando ele ainda está longe de você, em pé, segurando a gola",
+            "Quando você já está por baixo dele, nos 100 kg"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "No fim da queda o timing passou; você está caindo, sem base para apertar.",
+            "Certo: a cabeça do lado de fora é o pré-requisito da ficha.",
+            "Longe e em pé, a cabeça dele não está ao alcance do seu braço.",
+            "Por baixo nos 100 kg, você já levou a queda e o pescoço está protegido."
+          ]
+        },
+        {
+          "id": "Q12-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que a guilhotina contra a baiana depende tanto do timing?",
+          "alternativas": [
+            "Porque o aperto só funciona depois que você cai no chão",
+            "A cabeça só fica exposta no instante da entrada dele",
+            "Porque ele só levanta a cabeça depois de terminar a queda",
+            "Porque é preciso esperar ele soltar as suas pernas"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "A ficha pede perceber a cabeça na entrada, ainda em pé.",
+            "Certo: timing é o princípio principal; a janela é a entrada dele.",
+            "Levantar a cabeça é a defesa dele, e fecha a chance da guilhotina.",
+            "Se ele soltar as pernas, a entrada acabou e a cabeça sai junto."
+          ]
+        },
+        {
+          "id": "Q12-Q4",
+          "tipo": "erro",
+          "enunciado": "Você puxa a guarda sem o antebraço fundo no pescoço. O que acontece?",
+          "alternativas": [
+            "A guilhotina aperta mais, com o peso dele por cima",
+            "Ele tira a cabeça e fica por cima, na sua guarda",
+            "Ele fica preso na guarda e bate na hora",
+            "Ele perde a base e cai para trás, montado"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Sem pegada funda, o peso dele não aperta nada; só tira a cabeça.",
+            "Certo: é o erro comum; sem a pegada, ele levanta a cabeça e fica por cima.",
+            "Sem antebraço no pescoço não há aperto que faça ele bater.",
+            "Puxar a guarda leva você para baixo; ele não cai para trás."
+          ]
+        },
+        {
+          "id": "Q12-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você encaixou a guilhotina em pé e ele está te derrubando. Qual a continuação da ficha?",
+          "alternativas": [
+            "Soltar o pescoço e tentar o sprawl, já atrasado",
+            "Fechar a guarda e terminar como guilhotina da guarda",
+            "Soltar e virar de bruços para não cair de costas",
+            "Segurar só a cabeça e cair sentado sem a guarda"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Com ele já te derrubando, o sprawl (Q11) chega tarde e você perde a pegada.",
+            "Certo: a continuação publicada é a guilhotina da guarda (G07).",
+            "De bruços você entrega as costas e solta uma pegada pronta.",
+            "Sem a guarda ele passa para o lado e a guilhotina perde a força."
+          ],
+          "tecnica_relacionada": "G07",
+          "revisao_professor": true
+        },
+        {
+          "id": "Q12-Q6",
+          "tipo": "situacao",
+          "enunciado": "Seu antebraço entrou no pescoço, mas o seu quadril ficou colado no dele. O que ajustar?",
+          "alternativas": [
+            "Colar ainda mais o quadril para apertar com o corpo",
+            "Levar o quadril para trás para ele não te derrubar",
+            "Soltar o pescoço e abraçar a cintura dele",
+            "Ajoelhar para ganhar mais base embaixo dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Quadril colado deixa ele completar a baiana e te derrubar.",
+            "Certo: quadril para trás é o terceiro passo e ponto de atenção da ficha.",
+            "Abraçar a cintura troca a guilhotina por uma pegada de queda, como no Ura-nage (Q14).",
+            "Ajoelhar é o erro do sprawl (Q11) e deixa as pernas no alcance dele."
+          ]
+        },
+        {
+          "id": "Q12-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Sprawl e guilhotina respondem à baiana. Qual a diferença de objetivo?",
+          "alternativas": [
+            "O sprawl busca finalizar; a guilhotina só defende a queda",
+            "O sprawl defende e busca as costas; a guilhotina finaliza",
+            "Os dois buscam as costas; só muda a pegada no pescoço",
+            "O sprawl derruba para trás; a guilhotina projeta para a frente"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Está invertido: quem finaliza é a guilhotina; o sprawl (Q11) defende.",
+            "Certo: o sprawl (Q11) segue para as costas (C14); a guilhotina segue para finalizar.",
+            "A guilhotina busca o pescoço para finalizar, não as costas.",
+            "Nenhum dos dois é projeção; ambos respondem à entrada dele."
+          ],
+          "tecnica_relacionada": "Q11"
+        },
+        {
+          "id": "Q12-Q8",
+          "tipo": "situacao",
+          "enunciado": "No treino, como aplicar a guilhotina contra a baiana com segurança para o pescoço?",
+          "alternativas": [
+            "Apertar forte na entrada, para ele sentir o golpe",
+            "Entrada lenta, apertar devagar e soltar no primeiro tapinha",
+            "Puxar o pescoço para cima no tranco da entrada dele",
+            "Cair sentado com tudo, puxando a cabeça dele junto"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Aperto forte na entrada não dá tempo de bater e machuca o pescoço.",
+            "Certo: cuidado com o pescoço do parceiro é ponto de atenção da ficha.",
+            "O tranco da entrada somado ao puxão torce a coluna cervical dele.",
+            "Cair sentado puxando a cabeça dá um tranco no pescoço dele."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Cabeça por fora, antebraço fundo, quadril para trás.",
+      "dica_drill": "1 minuto em dupla: o parceiro entra na baiana devagar, com a cabeça por fora; encaixe o antebraço sob o queixo e leve o quadril para trás, sem apertar. Solte e repita; nas últimas, puxe a guarda com a pegada pronta."
+    }
   },
   {
     "id": "Q13",
@@ -666,7 +2544,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "Q13",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/Q13.json",
+      "perguntas": [
+        {
+          "id": "Q13-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Ele gira de costas para o seoi-nage. O que o tani-otoshi busca?",
+          "alternativas": [
+            "Derrubar ele para trás, aproveitando a entrada dele",
+            "Levantar ele pela cintura por trás e derrubar para baixo",
+            "Puxar a guarda antes que ele consiga te jogar",
+            "Girar junto com ele e cair de frente por cima"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é o objetivo, contra-atacar a entrada de quadril derrubando para trás.",
+            "Levantar pela cintura e derrubar para baixo é o Ushiro-goshi (Q15), a continuação.",
+            "Puxar a guarda com ele já de costas não evita a queda e entrega a posição.",
+            "Girar junto e cair de frente é acompanhar a projeção dele."
+          ]
+        },
+        {
+          "id": "Q13-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Em que momento o tani-otoshi precisa começar?",
+          "alternativas": [
+            "Depois que ele já te levantou e te carregou nas costas",
+            "Assim que ele gira, antes de o quadril dele encaixar",
+            "Antes de ele pegar a manga, ainda de longe",
+            "Quando ele recua e volta de frente para você"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Levantado nas costas dele, você já está sendo projetado: é o erro de reagir tarde.",
+            "Certo: o pré-requisito é baixar o quadril assim que ele gira.",
+            "De longe não há entrada para contra-atacar nem perna para alcançar.",
+            "Ele voltar de frente é a reação dele; a entrada que você queria passou."
+          ]
+        },
+        {
+          "id": "Q13-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que baixar o quadril é a primeira ação do tani-otoshi?",
+          "alternativas": [
+            "Para ficar perto do chão e cair mais suave depois",
+            "Com o quadril baixo, ele não consegue te levantar",
+            "Para pegar as duas pernas dele, como na baiana",
+            "Para pôr o seu quadril abaixo e além do dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O quadril baixo é base contra a projeção, não preparo para cair.",
+            "Certo: é a base; sem você levantar, o seoi-nage dele trava.",
+            "Pegar as duas pernas é a baiana (Q06), ataque de frente.",
+            "Quadril abaixo e além do dele é a sua entrada no O-goshi (Q01)."
+          ]
+        },
+        {
+          "id": "Q13-Q4",
+          "tipo": "erro",
+          "enunciado": "Você só reage quando os seus pés já saíram do chão. O que acontece?",
+          "alternativas": [
+            "O tani-otoshi fica mais forte com o seu peso no ar",
+            "Ele completa o seoi-nage e você é projetado",
+            "Você cai em cima dele e estabiliza nos 100 kg",
+            "Ele perde o equilíbrio e cai de frente sozinho"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "No ar você não tem base para passar a perna nem para cair junto.",
+            "Certo: reagir tarde é o erro comum; timing é o princípio principal.",
+            "Sem base, quem cai por cima é ele, ao terminar a projeção.",
+            "Com você nas costas dele, a queda segue a favor dele."
+          ]
+        },
+        {
+          "id": "Q13-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Ele volta para trás e logo insiste na entrada de quadril. Qual a continuação da ficha?",
+          "alternativas": [
+            "Deixar ele girar e pular nas costas dele",
+            "Abraçar a cintura por trás e fazer o ushiro-goshi",
+            "Soltar a pegada e recuar para longe dele",
+            "Virar de costas e entrar no seu próprio seoi-nage"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Pular nas costas em pé, durante o giro dele, ajuda a projeção.",
+            "Certo: a continuação publicada é o Ushiro-goshi (Q15).",
+            "Soltar e recuar só adia; ele volta a entrar.",
+            "Virar de costas no meio da entrada dele expõe as suas costas."
+          ],
+          "tecnica_relacionada": "Q15"
+        },
+        {
+          "id": "Q13-Q6",
+          "tipo": "situacao",
+          "enunciado": "Ele gira, você baixa o quadril, mas a sua perna ficou na frente das pernas dele. O que falta?",
+          "alternativas": [
+            "Cair para trás assim mesmo, puxando com força a gola dele",
+            "Passar a perna por trás das pernas dele antes de cair",
+            "Empurrar ele para a frente, ajudando o giro dele",
+            "Levantar ele pela cintura curvando as costas"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Sem a perna atrás, ele não tropeça; você só cai sozinho.",
+            "Certo: perna atrás é o segundo passo e ponto de atenção da ficha.",
+            "Empurrar para a frente ajuda o seoi-nage (Q05) dele.",
+            "Levantar com as costas é o erro do Ura-nage (Q14) e machuca a lombar."
+          ]
+        },
+        {
+          "id": "Q13-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Tani-otoshi e ushiro-goshi respondem à entrada de quadril. O que muda?",
+          "alternativas": [
+            "No tani você levanta ele; no ushiro você cai junto",
+            "No tani você cai junto para o lado; no ushiro você levanta ele",
+            "Os dois só funcionam depois que ele te tira do chão",
+            "No tani você ceifa por fora; no ushiro, por dentro"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Está invertido: quem levanta pelo quadril é o Ushiro-goshi (Q15).",
+            "Certo: o tani cai junto; o ushiro-goshi (Q15) levanta e derruba.",
+            "Os dois exigem bloquear antes; fora do chão é tarde.",
+            "Ceifar por fora ou por dentro é de O-soto (Q08) e O-uchi (Q10)."
+          ],
+          "tecnica_relacionada": "Q15"
+        },
+        {
+          "id": "Q13-Q8",
+          "tipo": "situacao",
+          "enunciado": "No tani-otoshi, o joelho de quem cai corre risco. Como treinar com cuidado?",
+          "alternativas": [
+            "Cair em cima das pernas dele para travar a base",
+            "Cair para o lado, sem pôr o peso na perna dele",
+            "Ele trava a perna esticada para não ser derrubado",
+            "Entrar rápido e forte para a queda acabar logo"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Seu peso caindo sobre as pernas dele força o joelho para o lado errado.",
+            "Certo: cair para o lado é ponto de atenção; o joelho dele fica livre.",
+            "Perna travada e esticada recebe o peso dos dois e o joelho cede.",
+            "Velocidade e força deixam sem tempo de ajustar o peso na queda."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Ele gira, você senta: perna atrás e cai de lado.",
+      "dica_drill": "1 minuto em dupla: o parceiro entra devagar no seoi-nage; ao primeiro giro, baixe o quadril e passe a perna atrás das dele, sem cair. Nas 2 últimas, caia de lado em área livre, com ele sem travar a perna."
+    }
   },
   {
     "id": "Q14",
@@ -715,7 +2749,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "Q14",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/Q14.json",
+      "perguntas": [
+        {
+          "id": "Q14-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Qual o objetivo do ura-nage?",
+          "alternativas": [
+            "Ceifar a perna de apoio dele, por fora",
+            "Projetar ele para trás com a cintura abraçada",
+            "Projetar ele por cima do seu quadril, para a frente",
+            "Bloquear o joelho dele com o pé e girar por cima"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Ceifar a perna de apoio por fora é o O-soto-gari (Q08).",
+            "Certo: é o objetivo da ficha.",
+            "Projetar por cima do quadril, para a frente, é o O-goshi (Q01).",
+            "Bloquear o joelho e girar é o Hiza-guruma (Q18)."
+          ]
+        },
+        {
+          "id": "Q14-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Cintura abraçada. Qual a ação seguinte no ura-nage?",
+          "alternativas": [
+            "Curvar as costas e puxar ele para cima com os braços",
+            "Baixar o seu quadril por baixo do quadril dele",
+            "Passar a perna atrás das pernas dele e cair junto",
+            "Ceifar a perna de trás dele por dentro"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Puxar com as costas é o erro comum e machuca a sua lombar.",
+            "Certo: é o segundo passo; o quadril por baixo vira a alavanca.",
+            "Perna atrás e cair junto é o Tani-otoshi (Q13).",
+            "Ceifar a perna de trás por dentro é o O-uchi-gari (Q10)."
+          ]
+        },
+        {
+          "id": "Q14-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que levantar com o quadril, e não com as costas?",
+          "alternativas": [
+            "As costas curvadas puxam mais rápido que as pernas",
+            "O quadril é a alavanca forte e poupa a sua lombar",
+            "O quadril só serve para girar, não para levantar",
+            "Com as costas ele não consegue abaixar o quadril"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Costas curvadas levantam menos e põem a sua lombar em risco.",
+            "Certo: alavanca é o princípio principal; o quadril faz a força.",
+            "No ura-nage o quadril é justamente o que levanta (terceiro passo).",
+            "Abaixar o quadril é a reação dele, e as costas não impedem isso."
+          ]
+        },
+        {
+          "id": "Q14-Q4",
+          "tipo": "erro",
+          "enunciado": "Ele abaixa o quadril antes de você baixar o seu. O que acontece com o ura-nage?",
+          "alternativas": [
+            "Ele fica leve e a projeção sai mais alta",
+            "Ele fica pesado e você não consegue levantar",
+            "Ele cai de frente, por cima do seu ombro",
+            "Ele perde a base e acaba sentando sozinho no chão"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Quadril baixo deixa ele pesado, não leve.",
+            "Certo: é a reação do parceiro; seu quadril precisa ficar abaixo do dele.",
+            "Cair de frente por cima do ombro é de outras quedas, não do ura-nage.",
+            "Abaixar o quadril é base; ele não perde o equilíbrio com isso."
+          ]
+        },
+        {
+          "id": "Q14-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Depois do ura-nage, ele levanta e tenta te jogar com entrada de quadril. O que a ficha liga?",
+          "alternativas": [
+            "Deixar ele girar e rolar junto no ar com ele",
+            "Baixar o quadril, abraçar por trás e fazer o ushiro-goshi",
+            "Recuar e esperar ele terminar o giro de costas",
+            "Ceifar por fora a perna de apoio dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Rolar junto no ar é ser projetado; você perde o controle da queda.",
+            "Certo: a continuação publicada é o Ushiro-goshi (Q15).",
+            "Esperar o giro terminar deixa ele encaixar o quadril e projetar.",
+            "Com ele de costas para você, o O-soto-gari (Q08) não tem a perna ao alcance."
+          ],
+          "tecnica_relacionada": "Q15"
+        },
+        {
+          "id": "Q14-Q6",
+          "tipo": "situacao",
+          "enunciado": "Cintura abraçada e quadril baixo, mas o seu peito está longe dele. O que ajustar?",
+          "alternativas": [
+            "Levantar já, esticando bem os braços para alcançar ele",
+            "Colar o tronco nele antes de levantar com o quadril",
+            "Soltar a cintura e segurar só a gola dele",
+            "Curvar as costas para encurtar a distância"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Braços esticados não levantam ninguém e soltam no meio da queda.",
+            "Certo: colado, o quadril levanta o corpo dele inteiro.",
+            "Soltar a cintura desfaz o pré-requisito do ura-nage.",
+            "Curvar as costas é o erro comum e põe a sua lombar em risco."
+          ]
+        },
+        {
+          "id": "Q14-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Ura-nage e ushiro-goshi levantam pela cintura. O que difere entre os dois?",
+          "alternativas": [
+            "Ura-nage usa as costas; o ushiro-goshi usa o quadril",
+            "Ura-nage projeta para trás; o ushiro-goshi derruba para baixo",
+            "Ura-nage ceifa a perna dele; o ushiro-goshi bloqueia o joelho dele",
+            "Ura-nage projeta para a frente; o ushiro-goshi, para trás"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Os dois levantam com o quadril; usar as costas é erro nos dois.",
+            "Certo: o Ushiro-goshi (Q15) derruba para baixo, contra a entrada de quadril.",
+            "Ceifar a perna e bloquear o joelho são de outras quedas, como o Hiza-guruma (Q18).",
+            "O ura-nage projeta para trás, como diz o objetivo da ficha."
+          ],
+          "tecnica_relacionada": "Q15"
+        },
+        {
+          "id": "Q14-Q8",
+          "tipo": "situacao",
+          "enunciado": "O ura-nage tem risco alto para o pescoço de quem cai. Como treinar com segurança?",
+          "alternativas": [
+            "Projetar por cima da sua cabeça, como numa ponte alta",
+            "Controlar até o chão, com área livre e parceiro que sabe cair",
+            "Soltar a cintura no alto para ele cair livre",
+            "Quem cai segura o seu pescoço para não se soltar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Por cima da cabeça ele cai de nuca: é o maior risco do ura-nage.",
+            "Certo: controlar a queda e o parceiro saber cair são pontos de atenção da ficha.",
+            "Solto no alto, ele cai sem controle e pode bater a cabeça.",
+            "Agarrado ao seu pescoço, ele não faz o ukemi e cai com os dois."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Abraça, desce o quadril, levanta com ele, não com as costas.",
+      "dica_drill": "1 minuto em dupla: abrace a cintura, baixe o quadril por baixo do dele, cole o tronco e levante só alguns centímetros com o quadril, sem projetar. Repita 10 vezes com as costas retas."
+    }
   },
   {
     "id": "Q15",
@@ -764,7 +2954,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/revisoes-09-10.mjs"
+    "origem": "tools/fonte-congelada/revisoes-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "Q15",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/Q15.json",
+      "perguntas": [
+        {
+          "id": "Q15-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Ele gira de costas para você, entrando com o quadril. O que esta técnica busca?",
+          "alternativas": [
+            "Travar a entrada dele e levá-lo para baixo",
+            "Cair junto para o lado, com a perna atrás dele",
+            "Abraçar e projetá-lo para trás, por cima de você",
+            "Empurrar as costas dele e recompor a sua base"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: bloquear a entrada de quadril e projetar quem atacou.",
+            "Cair para o lado com a perna atrás é o tani-otoshi (Q13).",
+            "Projetar para trás por cima de você é o ura-nage (Q14).",
+            "Só empurrar afasta o golpe, mas deixa ele tentar de novo."
+          ]
+        },
+        {
+          "id": "Q15-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Ele começa a girar para a entrada de quadril. Qual é a sua primeira ação?",
+          "alternativas": [
+            "Baixar o quadril e o centro de gravidade",
+            "Abraçar a cintura dele com o corpo ereto",
+            "Puxar a manga dele para a frente com força",
+            "Passar a perna por trás das pernas dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: base baixa primeiro; sem isso o quadril dele te levanta.",
+            "Abraçar em pé, com o quadril alto, deixa ele te projetar.",
+            "Puxar para a frente ajuda o golpe dele em vez de travar.",
+            "Perna atrás é o segundo passo do tani-otoshi (Q13), não o primeiro."
+          ]
+        },
+        {
+          "id": "Q15-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que baixar o quadril antes de abraçar a cintura dele?",
+          "alternativas": [
+            "Assim você fica de frente e trava o tronco dele",
+            "Com a base baixa, o quadril dele não te levanta",
+            "Assim ele desiste do giro e volta para a pegada",
+            "Assim você puxa ele para a frente, ajudando a queda"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Na entrada dele você fica atrás, não de frente para ele.",
+            "Certo: princípio de base; centro de gravidade abaixo do dele.",
+            "Ele pode insistir; por isso existe a continuação no tani-otoshi.",
+            "Puxar para a frente é o desequilíbrio que ele quer para projetar."
+          ]
+        },
+        {
+          "id": "Q15-Q4",
+          "tipo": "erro",
+          "enunciado": "Ele entra com o quadril e você demora para bloquear. O que acontece?",
+          "alternativas": [
+            "Você ainda o levanta, só que com mais esforço",
+            "Ele perde a base e cai de costas sozinho",
+            "Você é projetado por cima do quadril dele",
+            "Você passa para o ura-nage sem perder nada"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Com a entrada completa, o quadril dele já está abaixo do seu.",
+            "Com a entrada pronta é ele quem tem a base, não você.",
+            "Certo: é o erro comum; bloquear tarde é ser projetado.",
+            "O ura-nage (Q14) também precisa do quadril abaixo do dele."
+          ]
+        },
+        {
+          "id": "Q15-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você bloqueou, mas ele insiste na entrada e não sobe. O que vem depois?",
+          "alternativas": [
+            "Tani-otoshi: perna atrás das dele e cair de lado",
+            "Soltar a cintura dele e puxar para a guarda",
+            "O-goshi: entrar com o seu quadril na frente",
+            "Abraçar mais alto e levantar com as costas"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: a continuação é o tani-otoshi (Q13), usando a força dele.",
+            "Puxar a guarda solta o controle que você já tinha nas costas dele.",
+            "O o-goshi (Q01) pede você na frente; aqui você está atrás.",
+            "Levantar com as costas é o ponto de atenção que machuca a lombar."
+          ],
+          "tecnica_relacionada": "Q13"
+        },
+        {
+          "id": "Q15-Q6",
+          "tipo": "situacao",
+          "enunciado": "Você abraçou a cintura dele por trás e vai levantar. Com o que você levanta?",
+          "alternativas": [
+            "Com as costas, curvando o tronco para a frente",
+            "Com o quadril, encaixado por baixo do dele",
+            "Com os braços, puxando a cintura dele para cima",
+            "Com as pernas esticadas, na ponta dos pés"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Levantar com as costas é o erro que sobrecarrega a lombar.",
+            "Certo: o quadril abaixo do dele faz a alavanca para subir.",
+            "Só os braços não aguentam o peso dele; falta o quadril.",
+            "Pernas esticadas tiram a base e ele volta a entrar."
+          ]
+        },
+        {
+          "id": "Q15-Q7",
+          "tipo": "comparacao",
+          "enunciado": "O ura-nage (Q14) também abraça a cintura. O que muda no ushiro-goshi?",
+          "alternativas": [
+            "Ele desce à sua frente e você fica em pé",
+            "Você cai de costas e projeta por cima de você",
+            "Você agarra as pernas dele, não a cintura",
+            "Você cai de lado com a perna atrás das dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: no ushiro-goshi você levanta e derruba para baixo, em pé.",
+            "Cair de costas projetando por cima é o ura-nage (Q14).",
+            "Agarrar as pernas é queda de baiana (Q06), outra técnica.",
+            "Cair de lado com a perna atrás é o tani-otoshi (Q13)."
+          ],
+          "tecnica_relacionada": "Q14"
+        },
+        {
+          "id": "Q15-Q8",
+          "tipo": "situacao",
+          "enunciado": "No treino, você levantou o parceiro no ushiro-goshi. Como ele volta ao chão?",
+          "alternativas": [
+            "Você solta no alto e ele amortece sozinho",
+            "Você cai por cima dele para firmar os 100 kg",
+            "Você desce com ele, controlando a cabeça e as costas",
+            "Você joga de costas com força, rápido e seco"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Soltar no alto arrisca queda de cabeça ou de costas sem controle.",
+            "Cair por cima dele machuca; a ficha pede não cair sobre ele.",
+            "Certo: controle a queda; ele precisa saber amortecer (ukemi).",
+            "Força e velocidade tiram do parceiro o tempo de amortecer."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Quadril baixo antes do abraço: ele entra, você trava e leva para baixo.",
+      "dica_drill": "1 minuto em dupla, em área livre: o parceiro gira para o o-goshi; você baixa o quadril e abraça a cintura. Só trave e levante poucos centímetros, sem projetar."
+    }
   },
   {
     "id": "Q16",
@@ -814,7 +3160,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/revisoes-09-10.mjs"
+    "origem": "tools/fonte-congelada/revisoes-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "Q16",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/Q16.json",
+      "perguntas": [
+        {
+          "id": "Q16-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Ele está com o peso no pé da frente. O que esta técnica busca?",
+          "alternativas": [
+            "Travar o tornozelo apoiado e girá-lo por cima",
+            "Varrer o pé dele no meio do passo, sem peso",
+            "Bloquear o joelho dele com a sola e girar",
+            "Ceifar o calcanhar dele por dentro, para trás"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o pé trava o tornozelo e o giro do tronco faz a queda.",
+            "Varrer o pé em movimento é o de-ashi-barai (Q17).",
+            "Bloquear o joelho é o hiza-guruma (Q18), mais alto na perna.",
+            "Ceifar o calcanhar por dentro é o ko-uchi-gari (Q09)."
+          ]
+        },
+        {
+          "id": "Q16-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Antes de pôr a sola no tornozelo dele, o que precisa acontecer?",
+          "alternativas": [
+            "Varrer o pé dele para tirá-lo do chão",
+            "Desequilibrar para a frente e para o lado",
+            "Encostar o seu quadril na frente do dele",
+            "Baixar o quadril e abraçar a cintura dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Aqui o pé bloqueia, não varre; varrer é o de-ashi-barai (Q17).",
+            "Certo: o desequilíbrio leva o peso dele para o pé bloqueado.",
+            "Encostar o quadril é a entrada das quedas de quadril, como o O-goshi (Q01).",
+            "Baixar o quadril e abraçar é o ushiro-goshi (Q15), contra a entrada dele."
+          ]
+        },
+        {
+          "id": "Q16-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que puxar a manga até o fim no sasae-tsurikomi-ashi?",
+          "alternativas": [
+            "Para trazer ele perto e entrar com o quadril",
+            "Para o peso dele passar por cima do pé travado",
+            "Para o peso dele ir para o pé de trás",
+            "Para soltar a mão dele da sua gola"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Entrar com o quadril é de outra família, como o O-goshi (Q01).",
+            "Certo: kuzushi; a manga leva o peso por cima do bloqueio.",
+            "Peso no pé de trás é o contrário: o tornozelo da frente fica leve.",
+            "A manga puxa o corpo dele; a gola não é o foco aqui."
+          ]
+        },
+        {
+          "id": "Q16-Q4",
+          "tipo": "erro",
+          "enunciado": "Você apoia a sola no tornozelo dele, mas o tronco fica parado. O que acontece?",
+          "alternativas": [
+            "Ele cai mesmo assim, só que mais devagar",
+            "Ele cai para trás, por cima do seu calcanhar",
+            "Ele fica em pé e passa por cima do seu pé",
+            "O bloqueio vira uma varrida e ele cai de lado"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Sem giro não há queda; o bloqueio sozinho não derruba.",
+            "A queda é para a frente e de lado, nunca para trás aqui.",
+            "Certo: é o erro comum; só bloquear sem girar o tronco.",
+            "Pé parado no tornozelo não varre; quem derruba é o giro."
+          ]
+        },
+        {
+          "id": "Q16-Q5",
+          "tipo": "continuacao",
+          "enunciado": "No sasae, ele levanta o pé e pisa por cima do seu bloqueio. O que vem depois?",
+          "alternativas": [
+            "Insistir no bloqueio, empurrando o tornozelo",
+            "Soltar a manga e recomeçar a disputa de pegada",
+            "O-goshi: abraçar a cintura e entrar com o quadril",
+            "De-ashi-barai: varrer esse pé antes de ele apoiar"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "O pé dele já saiu; empurrar o tornozelo no ar não derruba.",
+            "Soltar a manga joga fora o desequilíbrio que você já criou.",
+            "O O-goshi (Q01) pede outra entrada; o pé dele está no ar.",
+            "Certo: a continuação é o de-ashi-barai (Q17), no pé que passa."
+          ],
+          "tecnica_relacionada": "Q17"
+        },
+        {
+          "id": "Q16-Q6",
+          "tipo": "situacao",
+          "enunciado": "Você puxa a manga e ele dá um passo à frente para se equilibrar. Onde vai a sua sola?",
+          "alternativas": [
+            "No tornozelo do pé apoiado à frente",
+            "Na canela, no meio da perna da frente",
+            "No calcanhar dele, ceifando por dentro",
+            "Atrás do joelho, ceifando para trás"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: sola no tornozelo da frente, depois gira o tronco.",
+            "Canela não é ponto de giro; é o erro visto no hiza-guruma (Q18).",
+            "Calcanhar por dentro é o ko-uchi-gari (Q09), outra direção.",
+            "Ceifar atrás da perna é o o-soto-gari (Q08), não um bloqueio."
+          ]
+        },
+        {
+          "id": "Q16-Q7",
+          "tipo": "comparacao",
+          "enunciado": "O que muda do sasae-tsurikomi-ashi para o hiza-guruma (Q18)?",
+          "alternativas": [
+            "O sasae varre o pé; o hiza-guruma só bloqueia",
+            "O sasae dispensa o giro; o hiza-guruma não",
+            "O sasae usa a faixa; o hiza-guruma usa a manga",
+            "O ponto travado: tornozelo no sasae, joelho no hiza"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Os dois só bloqueiam; quem varre é o de-ashi-barai (Q17).",
+            "Os dois dependem do giro do tronco para derrubar.",
+            "Os dois puxam a manga; a faixa é do tsuri-goshi (Q19).",
+            "Certo: a mecânica é a mesma; muda a altura do bloqueio."
+          ],
+          "tecnica_relacionada": "Q18"
+        },
+        {
+          "id": "Q16-Q8",
+          "tipo": "situacao",
+          "enunciado": "No treino, você projeta com o sasae. Como cuidar do parceiro na queda?",
+          "alternativas": [
+            "Soltar a manga no giro para ele cair solto",
+            "Chutar o tornozelo forte para ele cair rápido",
+            "Cair junto por cima dele para firmar os 100 kg",
+            "Manter a manga presa para ele cair de lado"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Sem a manga ele perde o apoio e pode cair de ombro ou cabeça.",
+            "Chutar o tornozelo machuca; a sola só apoia e bloqueia.",
+            "Cair por cima dele é o que a ficha manda evitar.",
+            "Certo: a manga presa guia a queda; ele precisa saber amortecer."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "O pé trava, o tronco gira, a manga leva.",
+      "dica_drill": "1 minuto em dupla, em área livre: o parceiro anda para a frente; a cada passo, apoie a sola no tornozelo dele e gire o tronco sem projetar. Troque o lado a cada 30 segundos."
+    }
   },
   {
     "id": "Q17",
@@ -864,7 +3366,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/revisoes-09-10.mjs"
+    "origem": "tools/fonte-congelada/revisoes-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "Q17",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/Q17.json",
+      "perguntas": [
+        {
+          "id": "Q17-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Na disputa de pegadas, ele anda na sua direção. O que esta técnica busca?",
+          "alternativas": [
+            "Varrer o pé que avança antes de ele pôr o peso",
+            "Travar o tornozelo apoiado e girá-lo por cima",
+            "Bloquear o joelho com a sola e girar o tronco",
+            "Ceifar o calcanhar de apoio por dentro"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o de-ashi-barai varre o pé no meio do passo.",
+            "Travar o tornozelo já apoiado é o sasae-tsurikomi-ashi (Q16).",
+            "Bloquear o joelho com a sola é o hiza-guruma (Q18).",
+            "Ceifar o calcanhar por dentro é o ko-uchi-gari (Q09)."
+          ]
+        },
+        {
+          "id": "Q17-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Antes de varrer no de-ashi-barai, o que você precisa sentir?",
+          "alternativas": [
+            "O peso dele todo apoiado no pé da frente",
+            "O ritmo dos passos dele",
+            "O quadril dele encostado no seu quadril",
+            "A sua pegada firme na faixa dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Peso já apoiado é tarde: é o erro comum desta varrida.",
+            "Certo: o pré-requisito é ler o ritmo dos passos dele.",
+            "Quadril com quadril é das quedas de quadril, como o O-goshi (Q01).",
+            "A faixa é a pegada do tsuri-goshi (Q19); aqui é a manga."
+          ]
+        },
+        {
+          "id": "Q17-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que varrer antes de o peso dele cair no pé?",
+          "alternativas": [
+            "Pé sem peso desliza; com peso, ele fica preso",
+            "Assim a varrida sobe e pega o joelho dele",
+            "Assim dá tempo de entrar com o quadril depois",
+            "Assim ele cai para trás, longe de você"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: princípio de timing; a varrida usa o passo dele.",
+            "Varrer é baixo, no tornozelo; o joelho é do hiza-guruma (Q18).",
+            "A varrida é a própria queda; não prepara entrada de quadril.",
+            "Ele cai de lado, puxado pela manga, não para trás."
+          ]
+        },
+        {
+          "id": "Q17-Q4",
+          "tipo": "erro",
+          "enunciado": "Você varre o pé dele quando ele já apoiou o peso. O que acontece?",
+          "alternativas": [
+            "Ele cai igual, só que mais pesado",
+            "O pé não sai e você chuta a perna dele",
+            "Ele cai para trás, por cima do outro pé",
+            "O pé desliza fácil, porque está parado"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Com peso no pé a varrida não move a perna; não há queda.",
+            "Certo: é o erro comum; varrer atrasado vira um chute.",
+            "Varrida atrasada não derruba para trás; ele só firma a base.",
+            "Pé parado com peso fica preso no chão, não desliza."
+          ]
+        },
+        {
+          "id": "Q17-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você tenta o de-ashi-barai e ele recua o pé. O que vem depois?",
+          "alternativas": [
+            "Varrer de novo o mesmo pé, com mais força",
+            "Sasae-tsurikomi-ashi: travar o tornozelo e girar",
+            "Uchi-mata: entrar com o quadril e varrer por dentro",
+            "Soltar a manga e voltar à disputa de pegada"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Insistir na mesma varrida é chutar uma perna que já fugiu.",
+            "Certo: a continuação é o sasae-tsurikomi-ashi (Q16).",
+            "O uchi-mata (Q04) pede entrada de quadril, outra família.",
+            "Soltar a manga perde o desequilíbrio que você já começou."
+          ],
+          "tecnica_relacionada": "Q16"
+        },
+        {
+          "id": "Q17-Q6",
+          "tipo": "situacao",
+          "enunciado": "Ele dá um passo à frente com o pé direito. Em que momento você varre?",
+          "alternativas": [
+            "Quando o pé já está firme no chão",
+            "Quando o pé vai pousar, ainda leve",
+            "Quando ele tira o pé de trás do chão",
+            "Antes do passo, com o pé ainda parado"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Pé firme no chão tem peso; é o erro de varrer atrasado.",
+            "Certo: no fim do passo, antes do peso, o pé sai fácil.",
+            "O pé de trás não é o alvo; a varrida é no pé que avança.",
+            "Pé parado antes do passo ainda carrega o peso dele."
+          ]
+        },
+        {
+          "id": "Q17-Q7",
+          "tipo": "comparacao",
+          "enunciado": "O que separa o de-ashi-barai do sasae-tsurikomi-ashi (Q16)?",
+          "alternativas": [
+            "De-ashi trava o joelho; sasae varre o tornozelo",
+            "De-ashi usa a faixa; sasae usa a manga",
+            "De-ashi dispensa a manga; sasae depende dela",
+            "De-ashi varre o pé no ar; sasae trava o pé apoiado"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Travar o joelho é o hiza-guruma (Q18); o sasae não varre.",
+            "As duas usam a manga; a faixa é do tsuri-goshi (Q19).",
+            "O de-ashi-barai também puxa a manga junto com a varrida.",
+            "Certo: muda o momento; um varre o passo, o outro trava o apoio."
+          ],
+          "tecnica_relacionada": "Q16"
+        },
+        {
+          "id": "Q17-Q8",
+          "tipo": "situacao",
+          "enunciado": "No treino, como varrer o pé do parceiro sem machucar?",
+          "alternativas": [
+            "Com a canela, batendo forte na perna dele",
+            "Com a sola, baixo, puxando a manga",
+            "Com o dedo do pé, na altura da canela dele",
+            "Soltando a manga para ele cair mais rápido"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Canela contra canela machuca os dois e não varre.",
+            "Certo: sola baixa varre sem bater; a manga guia a queda.",
+            "Dedo do pé na canela machuca o seu pé e o dele.",
+            "Sem a manga ele cai sem apoio e pode bater ombro ou cabeça."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Varre o passo, não o apoio.",
+      "dica_drill": "1 minuto em dupla: o parceiro anda de lado e para a frente; você só encosta a sola no pé dele no fim de cada passo, sem projetar. Conte quantas vezes acertou antes do peso cair."
+    }
   },
   {
     "id": "Q18",
@@ -914,7 +3572,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/revisoes-09-10.mjs"
+    "origem": "tools/fonte-congelada/revisoes-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "Q18",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/Q18.json",
+      "perguntas": [
+        {
+          "id": "Q18-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Ele pisa à frente e apoia o peso. O que esta técnica busca?",
+          "alternativas": [
+            "Travar o tornozelo com a sola e girar o tronco",
+            "Travar o joelho com a sola e girá-lo por cima",
+            "Varrer o pé dele antes de o peso cair",
+            "Bater a mão no joelho e derrubar na diagonal"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Travar o tornozelo é o sasae-tsurikomi-ashi (Q16), mais baixo.",
+            "Certo: o hiza-guruma bloqueia o joelho e gira por cima.",
+            "Varrer o pé no passo é o de-ashi-barai (Q17).",
+            "Travar o joelho com a mão é o knee tap (NE11), de nogi."
+          ]
+        },
+        {
+          "id": "Q18-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Antes de apoiar a sola no joelho dele, o que precisa vir?",
+          "alternativas": [
+            "Encostar o quadril na frente do dele",
+            "Puxar e desequilibrar ele para a frente",
+            "Empurrar ele para trás, sobre os calcanhares",
+            "Pegar a faixa dele por cima do braço"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Encostar o quadril é a entrada do O-goshi (Q01), outra família.",
+            "Certo: desequilíbrio antes do bloqueio, como diz a ficha.",
+            "Peso para trás afasta o joelho e o giro não acontece.",
+            "A faixa é a pegada do tsuri-goshi (Q19); aqui é a manga."
+          ]
+        },
+        {
+          "id": "Q18-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que desequilibrar para a frente antes de bloquear o joelho?",
+          "alternativas": [
+            "Para ele dobrar o joelho e sentar no chão",
+            "Para você entrar com o quadril em seguida",
+            "Com o peso à frente, o joelho travado vira eixo",
+            "Para o peso dele ir para o pé de trás"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Ele não senta; ele gira por cima do joelho travado.",
+            "Não há entrada de quadril; o giro do tronco faz a queda.",
+            "Certo: kuzushi; com o peso à frente ele roda sobre o bloqueio.",
+            "Peso atrás deixa o joelho livre e ele dá um passo e sai."
+          ]
+        },
+        {
+          "id": "Q18-Q4",
+          "tipo": "erro",
+          "enunciado": "Você trava o joelho dele com a sola, mas não gira o tronco. O que acontece?",
+          "alternativas": [
+            "Ele cai para trás, por cima do seu pé",
+            "Ele fica em pé, firme no bloqueio",
+            "Ele cai devagar, só com o bloqueio",
+            "O joelho dobra e ele senta no chão"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Sem giro não há queda para nenhum lado; ele só para.",
+            "Certo: é o erro comum; bloquear o joelho sem girar.",
+            "O bloqueio é o eixo; quem derruba é o giro do tronco.",
+            "Com a sola no joelho ele não senta; ele só firma a base."
+          ]
+        },
+        {
+          "id": "Q18-Q5",
+          "tipo": "continuacao",
+          "enunciado": "No hiza-guruma, ele pisa à frente e passa do bloqueio. Que bloqueio continua a ação?",
+          "alternativas": [
+            "Subir de novo a sola ao joelho dele e insistir",
+            "Sasae-tsurikomi-ashi: sola no tornozelo dele",
+            "Apoiar a sola na canela dele e girar",
+            "Soltar a manga e recomeçar a pegada"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O joelho já passou; insistir é bloquear o vazio.",
+            "Certo: a continuação é o sasae-tsurikomi-ashi (Q16).",
+            "Canela não é ponto de giro; é o erro de altura do bloqueio.",
+            "Soltar a manga perde o desequilíbrio que você já criou."
+          ],
+          "tecnica_relacionada": "Q16"
+        },
+        {
+          "id": "Q18-Q6",
+          "tipo": "situacao",
+          "enunciado": "Você tenta o hiza-guruma, mas a sola ficou na canela dele. O que ajustar?",
+          "alternativas": [
+            "Empurrar a canela com mais força",
+            "Subir a sola até o joelho dele",
+            "Manter na canela e puxar mais a manga",
+            "Trocar a sola pelo peito do pé"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Força na canela não cria eixo; ele dá um passo e sai.",
+            "Certo: pé no joelho, não na canela, é o ponto de atenção.",
+            "Puxar mais sem o eixo certo só arrasta ele para a frente.",
+            "Peito do pé vira chute; o bloqueio é com a sola."
+          ]
+        },
+        {
+          "id": "Q18-Q7",
+          "tipo": "comparacao",
+          "enunciado": "O knee tap (NE11) também ataca o joelho. O que muda no hiza-guruma?",
+          "alternativas": [
+            "Trava o tornozelo, e não o joelho dele",
+            "Trava o joelho com o pé, girando o tronco",
+            "Pega as duas pernas, e não só uma",
+            "Puxa a cabeça dele para baixo antes"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Travar o tornozelo é o sasae-tsurikomi-ashi (Q16).",
+            "Certo: no knee tap a mão trava o joelho; aqui é a sola.",
+            "Pegar as duas pernas é a baiana (Q06), outra queda.",
+            "Puxar a cabeça é a preparação do knee tap (NE11)."
+          ],
+          "tecnica_relacionada": "NE11"
+        },
+        {
+          "id": "Q18-Q8",
+          "tipo": "situacao",
+          "enunciado": "No treino de hiza-guruma, como o seu pé encosta no joelho do parceiro?",
+          "alternativas": [
+            "Chutando o joelho por fora para ele dobrar",
+            "Pisando com o calcanhar na frente do joelho",
+            "Apoiando a sola, sem forçar o joelho",
+            "Empurrando o joelho com força até ceder"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Chutar o joelho pela lateral arrisca lesão de ligamento.",
+            "Calcanhar na frente do joelho força a articulação para trás.",
+            "Certo: a sola só apoia; quem derruba é o giro do tronco.",
+            "Empurrar o joelho até ceder machuca e não faz a queda."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Sola no joelho, giro no tronco.",
+      "dica_drill": "1 minuto em dupla, em área livre: puxe a manga, apoie a sola no joelho dele e gire o tronco até ele dar o passo. Sem projetar; troque de lado a cada 30 segundos."
+    }
   },
   {
     "id": "Q19",
@@ -964,7 +3778,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/revisoes-09-10.mjs"
+    "origem": "tools/fonte-congelada/revisoes-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "Q19",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/Q19.json",
+      "perguntas": [
+        {
+          "id": "Q19-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Qual destas descreve o tsuri-goshi?",
+          "alternativas": [
+            "Projetar pelo quadril com o braço na cintura",
+            "Projetar pelo quadril com o braço no pescoço",
+            "Projetar pelo quadril puxando pela faixa",
+            "Projetar levantando a coxa com a perna"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Abraçar a cintura é o O-goshi (Q01), a queda base de quadril.",
+            "Braço no pescoço é o koshi-guruma (Q02), vizinho desta.",
+            "Certo: a pegada na faixa é o que define o tsuri-goshi.",
+            "Levantar a coxa com a perna em mola é o hane-goshi (Q20)."
+          ]
+        },
+        {
+          "id": "Q19-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "No tsuri-goshi, qual pegada precisa estar firme antes da entrada?",
+          "alternativas": [
+            "Na faixa, por cima ou por baixo do braço",
+            "Na cintura dele, abraçando por trás",
+            "No pescoço dele, com o braço envolvendo",
+            "Na gola dele, puxando a cabeça para baixo"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: sem a faixa na mão, a técnica não encaixa.",
+            "Abraçar por trás é o ushiro-goshi (Q15) ou o ura-nage (Q14).",
+            "Braço no pescoço é a pegada do koshi-guruma (Q02).",
+            "Puxar a cabeça é preparação do knee tap (NE11), não daqui."
+          ]
+        },
+        {
+          "id": "Q19-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que a pegada na faixa ajuda a levantar no tsuri-goshi?",
+          "alternativas": [
+            "A faixa prende o braço dele e trava a defesa",
+            "A faixa deixa você entrar sem baixar o quadril",
+            "A faixa fica no quadril dele, perto do centro",
+            "A faixa mantém a cabeça dele baixa e presa"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "A faixa não prende o braço; quem controla o braço é a manga.",
+            "Entrar sem o quadril é justamente o erro comum desta queda.",
+            "Certo: princípio de pegadas; puxa perto do centro de gravidade.",
+            "A faixa está no quadril; a cabeça é do koshi-guruma (Q02)."
+          ]
+        },
+        {
+          "id": "Q19-Q4",
+          "tipo": "erro",
+          "enunciado": "Você pega a faixa e puxa, mas não entra com o quadril. O que acontece?",
+          "alternativas": [
+            "Ele sobe igual, porque a faixa basta",
+            "Ele cai para trás, por cima da sua perna",
+            "Só o braço puxa e ele fica firme em pé",
+            "Vira um O-goshi sem perder força"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "A faixa sozinha não levanta; falta o quadril embaixo dele.",
+            "Sem entrada não há queda para trás; ele só resiste.",
+            "Certo: é o erro comum; puxar só com o braço.",
+            "O O-goshi (Q01) também pede o quadril dentro; não salva o erro."
+          ]
+        },
+        {
+          "id": "Q19-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Ele trava o quadril e você perde a faixa, mas segue com o braço na cintura. O que vem depois?",
+          "alternativas": [
+            "Ushiro-goshi: abraçar a cintura por trás",
+            "Puxar só com o braço, mais forte",
+            "O-goshi: abraçar a cintura e entrar o quadril",
+            "Ura-nage: cair para trás junto com ele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O ushiro-goshi (Q15) é contra a entrada dele, com você atrás.",
+            "Puxar só com o braço é o erro comum; ele segue travado.",
+            "Certo: a continuação é o O-goshi (Q01), com a cintura abraçada.",
+            "O ura-nage (Q14) pede você atrás dele; aqui você está na frente."
+          ],
+          "tecnica_relacionada": "Q01"
+        },
+        {
+          "id": "Q19-Q6",
+          "tipo": "situacao",
+          "enunciado": "Você pegou a faixa por cima do braço dele e entrou. Como levanta?",
+          "alternativas": [
+            "Quadril na altura do dele, puxando com as costas",
+            "Quadril abaixo do dele, esticando as pernas",
+            "Puxando a faixa com os dois braços, sem girar",
+            "Perna estendida varrendo a coxa dele por fora"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Quadril na mesma altura não levanta e força a lombar.",
+            "Certo: quadril abaixo e além do dele; as pernas levantam.",
+            "Só os braços é o erro comum; falta o quadril e o giro.",
+            "Varrer a coxa com a perna estendida é o harai-goshi (Q03)."
+          ]
+        },
+        {
+          "id": "Q19-Q7",
+          "tipo": "comparacao",
+          "enunciado": "O que separa o tsuri-goshi do O-goshi (Q01)?",
+          "alternativas": [
+            "A perna: o tsuri-goshi varre a coxa; o O-goshi, não",
+            "A pegada: faixa no tsuri-goshi, cintura no O-goshi",
+            "O alvo: o tsuri-goshi trava o joelho dele",
+            "A queda: o tsuri-goshi joga ele para trás"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Nenhum dos dois varre a coxa; isso é do harai-goshi (Q03).",
+            "Certo: a entrada é parecida; muda a mão, faixa ou cintura.",
+            "Travar o joelho é o hiza-guruma (Q18), não queda de quadril.",
+            "Os dois projetam para a frente, por cima do quadril."
+          ],
+          "tecnica_relacionada": "Q01"
+        },
+        {
+          "id": "Q19-Q8",
+          "tipo": "situacao",
+          "enunciado": "No treino de tsuri-goshi, o que protege o parceiro na projeção?",
+          "alternativas": [
+            "Soltar a faixa e a manga no alto do giro",
+            "Cair por cima dele para firmar a posição",
+            "Projetar perto de outra dupla, se for rápido",
+            "Manter a manga presa e ter área livre em volta"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Soltar tudo no alto deixa ele cair sem apoio, de cabeça.",
+            "Cair por cima dele é o que a ficha manda evitar.",
+            "Projetar perto de outra dupla arrisca bater em alguém.",
+            "Certo: manga presa guia a queda; ele precisa saber amortecer."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Mão na faixa, quadril embaixo, pernas levantam.",
+      "dica_drill": "1 minuto em dupla: pegue a faixa, entre com o quadril abaixo e além do dele e levante poucos centímetros com as pernas, sem projetar. Alterne pegada por cima e por baixo do braço."
+    }
   },
   {
     "id": "Q20",
@@ -1014,6 +3984,162 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/revisoes-09-10.mjs"
+    "origem": "tools/fonte-congelada/revisoes-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "Q20",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/Q20.json",
+      "perguntas": [
+        {
+          "id": "Q20-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Qual destas descreve o hane-goshi?",
+          "alternativas": [
+            "Levantar a coxa dele com a perna dobrada, em mola",
+            "Varrer a coxa dele com a perna estendida",
+            "Varrer por dentro, entre as pernas dele",
+            "Levantar pelo quadril puxando pela faixa"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: a perna dobrada levanta a coxa dele como uma mola.",
+            "Perna estendida varrendo a coxa é o harai-goshi (Q03).",
+            "Varrer por dentro das pernas é o uchi-mata (Q04).",
+            "Levantar pela faixa é o tsuri-goshi (Q19), sem a mola."
+          ]
+        },
+        {
+          "id": "Q20-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Antes de entrar com o quadril no hane-goshi, para onde vai o desequilíbrio?",
+          "alternativas": [
+            "Para trás, sobre os calcanhares dele",
+            "Para cima e para a frente",
+            "Para baixo, curvando ele à frente",
+            "Para o lado do pé que avança"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Para trás afasta ele do seu quadril e a entrada falha.",
+            "Certo: para cima e para a frente, ele fica na ponta dos pés.",
+            "Curvado e baixo, ele trava o quadril e a mola não sobe.",
+            "Puxar para o lado do passo é o de-ashi-barai (Q17)."
+          ]
+        },
+        {
+          "id": "Q20-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que desequilibrar para cima antes da mola no hane-goshi?",
+          "alternativas": [
+            "Assim ele trava o quadril e fica parado",
+            "Na ponta dos pés, a coxa dele sobe fácil",
+            "Assim a sua perna de apoio pode sair do chão",
+            "Assim ele cai para trás, por cima de você"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Quadril travado é a reação dele que bloqueia a queda.",
+            "Certo: kuzushi; sem peso nos pés, a mola levanta a coxa.",
+            "A perna de apoio fica firme; perder essa base é o erro comum.",
+            "A queda é para a frente, por cima do seu quadril."
+          ]
+        },
+        {
+          "id": "Q20-Q4",
+          "tipo": "erro",
+          "enunciado": "No hane-goshi, a sua perna de apoio dobra e balança na mola. O que acontece?",
+          "alternativas": [
+            "A mola fica mais forte e ele voa mais",
+            "Nada muda, pois a força vem do braço",
+            "Ele cai para trás, por cima da sua perna",
+            "Você perde a base e cai junto ou desfaz"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Sem apoio firme a mola perde força, não ganha.",
+            "A força vem do desequilíbrio e da mola, não só do braço.",
+            "Base fraca não muda a direção dele; só tira a sua base.",
+            "Certo: é o erro comum; perder a base na perna de apoio."
+          ]
+        },
+        {
+          "id": "Q20-Q5",
+          "tipo": "continuacao",
+          "enunciado": "No hane-goshi, ele trava o quadril, mas deixa as pernas abertas. O que vem depois?",
+          "alternativas": [
+            "Harai-goshi: varrer a coxa dele por fora",
+            "Tsuri-goshi: pegar a faixa e insistir",
+            "Uchi-mata: varrer por dentro das pernas",
+            "Hane-goshi de novo, com mais braço"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O harai-goshi (Q03) também depende do quadril que ele travou.",
+            "O tsuri-goshi (Q19) é outra entrada de quadril, também travada.",
+            "Certo: a continuação é o uchi-mata (Q04), entre as pernas.",
+            "Insistir com braço contra o quadril travado é o mesmo bloqueio."
+          ],
+          "tecnica_relacionada": "Q04"
+        },
+        {
+          "id": "Q20-Q6",
+          "tipo": "situacao",
+          "enunciado": "Você levanta a coxa dele com a mola, mas ele escorrega e não gira. O que faltou?",
+          "alternativas": [
+            "Esticar a perna e varrer mais longe",
+            "Soltar a manga para girar mais livre",
+            "Girar o tronco junto com a mola",
+            "Baixar o quadril bem abaixo do dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Esticar a perna troca para o harai-goshi (Q03) sem resolver o giro.",
+            "Sem a manga ele não acompanha o giro e a queda perde controle.",
+            "Certo: girar o tronco junto é ponto de atenção da ficha.",
+            "Quadril muito baixo é do O-goshi (Q01); a mola pede altura."
+          ]
+        },
+        {
+          "id": "Q20-Q7",
+          "tipo": "comparacao",
+          "enunciado": "O que separa o hane-goshi do harai-goshi (Q03)?",
+          "alternativas": [
+            "A pegada: faixa no hane-goshi, manga no harai",
+            "A direção: o hane-goshi projeta para trás",
+            "A perna: dobrada em mola ou estendida varrendo",
+            "A entrada: o hane-goshi entra sem o quadril"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "A faixa é a pegada do tsuri-goshi (Q19), não do hane-goshi.",
+            "Os dois projetam para a frente, por cima do quadril.",
+            "Certo: hane-goshi levanta com a perna dobrada; harai varre estendida.",
+            "Os dois entram com o quadril antes da ação da perna."
+          ],
+          "tecnica_relacionada": "Q03"
+        },
+        {
+          "id": "Q20-Q8",
+          "tipo": "situacao",
+          "enunciado": "No treino de hane-goshi, o que protege o parceiro na queda?",
+          "alternativas": [
+            "Soltar a manga para ele girar livre no ar",
+            "Cair por cima dele para não perder a posição",
+            "Levantar o mais alto possível antes de soltar",
+            "Manter a manga presa e a perna de apoio firme"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Sem a manga ele gira sem controle e pode cair de cabeça.",
+            "Cair por cima dele é o que a ficha manda evitar.",
+            "Quanto mais alto, mais dura a queda e maior o risco.",
+            "Certo: manga presa e base firme controlam a queda dele."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Puxa para cima, a perna é mola, o tronco gira.",
+      "dica_drill": "1 minuto em dupla, em área livre: puxe para cima, entre com o quadril e encoste a perna dobrada na coxa dele, levantando só um pouco. Sem projetar; foco na perna de apoio firme."
+    }
   }
 ]
