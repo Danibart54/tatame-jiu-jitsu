@@ -96,3 +96,30 @@ node --test tools/videos/*.test.mjs
 ```
 
 Os comandos de curadoria não publicam no Firebase. O catálogo é derivado das fichas públicas já geradas, com uma entrada por ID. Os vínculos históricos permanecem legíveis sem alegar validação visual. Os metadados de trabalho e rascunhos ficam em `videos/curadoria.json`, ignorado pelo Git. A verificação expira após sete dias ou mudança de vínculos. Repita verificar antes de novas decisões. A reconsulta preserva revisões quando título, duração e vínculos são iguais. Esses campos não detectam toda edição do vídeo. Confira novamente se suspeitar de mudança. Use uma cópia local por operador e não rode duas escritas em paralelo.
+
+## Processar o acervo inteiro com a cota gratuita
+
+Com o projeto do Gemini 3.6 Flash confirmado no plano gratuito e as cotas configuradas, execute em um único computador. Para iniciar de uma cópia nova, verifique os vídeos primeiro. Se a fila já existir, use retomar.
+
+```powershell
+node tools/videos.mjs verificar --todos
+node tools/videos.mjs acervo --aguardar
+```
+
+O comando acervo usa os IDs oficiais e mantém os IDs pendentes do piloto no começo. Depois prioriza vídeos que cobrem mais técnicas ainda sem sugestão. Ele ignora candidatos privados e vídeos já analisados, com revisão humana ou rejeitados. Quando os metadados expiram, a consulta do YouTube é refeita em lotes de até 50. A fila salva em `videos/fila.json` pertence a esta instalação. O log, os rascunhos, o consumo e a fila ficam fora do Git e do Firebase.
+
+Os pedidos acima do orçamento de tokens são divididos em janelas com 15 segundos de sobreposição, com tempos do vídeo original. A fila registra cada parte recebida antes de avançar. Para o [limite de mídia do plano gratuito](https://ai.google.dev/gemini-api/docs/video-understanding) são reservados até 25.920 segundos (7h12 de 8h) nas últimas 24 horas e no dia do Pacífico, contando a duração do vídeo inteiro por chamada mesmo em recortes ou falhas. Essa proteção abrange o tráfego desta instalação. Outros clientes podem usar a mesma cota. Se o projeto passar a ter cobrança, interrompa o executor e cancele a fila.
+
+Em outro terminal, use:
+
+```powershell
+node tools/videos.mjs andamento
+node tools/videos.mjs cota
+node tools/videos.mjs cobertura
+```
+
+“Avaliadas” conta as técnicas associadas a vídeos processados, mesmo sem sugestão. “Com recorte” significa que existe ao menos um trecho de até 30 segundos, ainda sujeito à conferência humana. A duração estimada é um mínimo de dias de cota completos com os metadados conhecidos, sem falhas ou suspensões.
+
+O executor espera por janelas de consumo e respeita 429. Falhas 5xx têm até duas novas tentativas com espera. Após a terceira, o vídeo fica na lista de falhas e o executor descansa até a próxima cota diária. Respostas sem formato válido também ficam para revisão. Erros de configuração ou autenticação param a fila para correção. Confira falhas e cobertura antes de declarar o acervo completo.
+
+Em caso de suspensão do computador, a fila não trabalha enquanto ele estiver desligado. Na mesma pasta com o histórico original, use `node tools/videos.mjs retomar --aguardar`. No Linux do ambiente de nuvem com Node 24 e proxy, use `node --use-env-proxy --use-system-ca tools/videos.mjs retomar --aguardar`. Uma trava com PID encerrado é recuperada automaticamente. Nunca copie o controle de cota para habilitar um segundo executor.

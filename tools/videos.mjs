@@ -5,6 +5,7 @@ import {consultarVideos} from './videos/apis.mjs';
 import {criarServidor} from './videos/servidor.mjs';
 
 import {controle} from './videos/cota.mjs';
+import {progresso} from './videos/acervo.mjs';
 import {fila} from './videos/fila.mjs';
 
 // Fecha as travas da fila ao encerrar o processo durante uma espera.
@@ -23,6 +24,7 @@ const uso = `node tools/videos.mjs
   catalogar | resumo | painel | exportar | cota | cobertura
   limites RPM TPM RPD --gratuito
   sincronizar RPD_USADO
+  acervo [--aguardar] | andamento
   retomar [--aguardar] | cancelar-fila
   candidato ID_YOUTUBE ID_TECNICA [NOME]
   verificar --piloto | --todos | ID_YOUTUBE ...
@@ -42,11 +44,21 @@ async function executar([acao,...args]) {
   }
   if (acao === 'cota') {
     const s=situacao();
-    return console.log({...s,renova:new Date(s.renova).toISOString(),ate:s.ate && new Date(s.ate).toISOString()});
+    return console.log({...s,pendentes:s.pendentes.length,proximos:s.pendentes.slice(0,3),renova:new Date(s.renova).toISOString(),ate:s.ate && new Date(s.ate).toISOString()});
   }
   const aguardar=args.includes('--aguardar');
   if(aguardar) args=args.filter(a=>a!=='--aguardar');
   if(acao==='cancelar-fila') return tarefas.cancelar();
+  if(acao==='andamento') {
+    const lote=tarefas.ler();
+    console.log(progresso(banco.listar(),lote,cota.resumo()),lote.falhas??{});
+    return;
+  }
+  if(acao==='acervo') {
+    tarefas.acervo();
+    await executar(['andamento']);
+    return tarefas.rodar(aguardar);
+  }
   if(acao==='retomar') return tarefas.rodar(aguardar);
   if (acao === 'catalogar') return console.log(banco.gerar(), 'vídeos distintos.');
   if (acao === 'candidato' && [2,3].includes(args.length)) return banco.candidato(...args);

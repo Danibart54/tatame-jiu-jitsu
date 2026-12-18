@@ -1,0 +1,104 @@
+import {analisarVideo,consultarVideos} from './apis.mjs';
+import {controle,modeloAtual,pausa} from './cota.mjs';
+
+// Reserva 15 mil tokens para instruções e segurança. A última validação é feita no conector.
+export function janelas(duracao,tpm) {
+  const max=Math.min(1400,Math.floor((tpm-15000)/150));
+  if(max<60) throw Error('TPM insuficiente para o acervo.');
+  const partes=[];
+  for(let inicio=0;inicio<duracao;inicio+=max-15) {
+    const fim=Math.min(inicio+max,duracao);
+    partes.push({inicio,fim});
+    if(fim===duracao) break;
+  }
+  return partes;
+}
+
+function curtas(v) {
+  return v.trechos.filter(t=>t.fim_seg-t.inicio_seg<=30).map(t=>t.tecnica_id);
+}
+
+// Uma primeira passagem sobre o maior número de técnicas possível antes das variações.
+export function ordenar(lista,prioridade=[]) {
+  const vistos=new Set(lista.flatMap(curtas));
+  const disponiveis=lista.filter(v=>v.oficial && ['disponivel','candidato'].includes(v.status)
+    && !v.revisado && !v.modelo && !v.trechos.length);
+  const ids=[];
+  function incluir(v) {
+    ids.push(v.youtube_id);
+    v.tecnicas.forEach(t=>vistos.add(t.id));
+    disponiveis.splice(disponiveis.indexOf(v),1);
+  }
+  for(const id of prioridade) {
+    const v=disponiveis.find(x=>x.youtube_id===id);
+    if(v) incluir(v);
+  }
+  const ganho=v=>v.tecnicas.filter(t=>!vistos.has(t.id)).length;
+  while(disponiveis.length) {
+    const v=disponiveis.reduce((a,b)=>ganho(b)>ganho(a) ||
+      (ganho(b)===ganho(a) && b.duracao_seg<a.duracao_seg) ? b:a);
+    incluir(v);
+  }
+  return ids;
+}
+
+export function progresso(lista,lote,cota) {
+  const oficiais=lista.filter(v=>v.oficial);
+  const porId=new Map(oficiais.map(v=>[v.youtube_id,v]));
+  const todas=new Set(oficiais.flatMap(v=>v.tecnicas.map(t=>t.id)));
+  const recortes=new Set(oficiais.flatMap(curtas));
+  const vistos=oficiais.filter(v=>v.modelo || v.trechos.length);
+  const avaliadas=new Set(vistos.flatMap(v=>v.tecnicas.map(t=>t.id)));
+  let pedidos=0,segundos=0;
+  for(const id of lote.pendentes) {
+    const v=porId.get(id);
+    if(!v?.duracao_seg || !cota.limites || cota.limites.tpm<24000) continue;
+    const n=janelas(v.duracao_seg,cota.limites.tpm).length-(lote.parciais?.[id]?.resultados.length||0);
+    pedidos+=n;
+    segundos+=n*v.duracao_seg;
+  }
+  return {tecnicas:todas.size,avaliadas:avaliadas.size,comRecorte:recortes.size,
+    videos:oficiais.length,processados:vistos.length,pendentes:lote.pendentes.length,
+    falhas:Object.keys(lote.falhas??{}).length,pedidosPrevistos:pedidos,
+    diasMinimos:cota.limites?Math.max(Math.ceil(pedidos/cota.limites.rpd),Math.ceil(segundos/cota.tetoVideo)):null};
+}
+
+export async function processar(banco,lote,dir,gravar) {
+  const id=lote.pendentes[0];
+  const cota=controle(dir).resumo();
+  if(!cota.limites || cota.modelo!=='gemini-3.6-flash') throw Error('Acervo exige Gemini 3.6 Flash com limites gratuitos confirmados.');
+  if(cota.ate) throw pausa(cota.motivo,cota.ate);
+  let v=banco.obter(id);
+  if(v.status==='candidato') {
+    // Apenas IDs já presentes na fila e no catálogo, em lotes de até 50.
+    const ids=new Set(lote.pendentes.slice(0,50));
+    const expirados=banco.listar().filter(x=>ids.has(x.youtube_id) && x.status==='candidato');
+    banco.verificar(expirados,await consultarVideos(expirados.map(x=>x.youtube_id)));
+    v=banco.obter(id);
+  }
+  if(v.status==='indisponivel') {
+    lote.falhas[id]='YouTube indisponível';
+    return;
+  }
+  if(v.status!=='disponivel') return;
+  const partes=janelas(v.duracao_seg,cota.limites.tpm);
+  const assinatura=JSON.stringify([v.vinculo,v.titulo,v.duracao_seg,partes]);
+  const parcial=lote.parciais[id]??={assinatura,resultados:[]};
+  if(parcial.assinatura!==assinatura) throw Error('Vídeo ou limites mudaram durante a análise. Confira os recortes salvos.');
+  for(const janela of partes.slice(parcial.resultados.length)) {
+    const resultado=await analisarVideo(v,dir,janela);
+    parcial.resultados.push(resultado);
+    gravar();
+  }
+  const trechos=[], avisos=[], uso={};
+  for(const r of parcial.resultados) {
+    avisos.push(...r.avisos);
+    for(const [k,n] of Object.entries(r.uso)) uso[k]=(uso[k]||0)+n;
+    for(const t of r.trechos) {
+      if(!trechos.some(x=>x.tecnica_id===t.tecnica_id && x.inicio_seg===t.inicio_seg && x.fim_seg===t.fim_seg))
+        trechos.push(t);
+    }
+  }
+  const salvo=banco.analisar(v,{trechos,avisos,uso,modelo:modeloAtual()});
+  console.log(id,salvo.status,trechos.length,'trechos',uso.totalTokenCount,'tokens');
+}

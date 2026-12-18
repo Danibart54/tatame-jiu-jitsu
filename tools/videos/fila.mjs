@@ -1,7 +1,8 @@
 import {join} from 'node:path';
 import {setTimeout as esperar} from 'node:timers/promises';
+import {ordenar,processar} from './acervo.mjs';
 import {analisarVideo} from './apis.mjs';
-import {bloquear,lerEstado,gravarEstado,modeloAtual,pasta} from './cota.mjs';
+import {controle,bloquear,lerEstado,gravarEstado,modeloAtual,pasta} from './cota.mjs';
 
 export function fila(banco,dir=pasta,dormir=esperar) {
   const arquivo=join(dir,'fila.json');
@@ -15,6 +16,21 @@ export function fila(banco,dir=pasta,dormir=esperar) {
           pendentes.some(id=>!anterior.pendentes.includes(id)) || anterior.pendentes.some(id=>!ids.includes(id))))
         throw Error('Já há um lote pendente. Use retomar ou cancelar-fila antes de adicionar outro.');
       if(!anterior.pendentes.length) gravarEstado(arquivo,{pendentes,modelo:modeloAtual()});
+    } finally { liberar(); }
+  }
+  function acervo() {
+    const liberar=bloquear(dir,'fila');
+    try {
+      const anterior=ler();
+      if (anterior.acervo) return;
+      if (modeloAtual()!=='gemini-3.6-flash' || !controle(dir).resumo().limites)
+        throw Error('Confirme o modelo e os limites gratuitos antes de preparar o acervo.');
+      const lista=banco.listar();
+      const pendentes=ordenar(lista,anterior.pendentes);
+      if(anterior.pendentes.some(id=>!pendentes.includes(id)))
+        throw Error('Finalize a fila de candidatos antes do acervo.');
+      gravarEstado(arquivo,{acervo:true,modelo:modeloAtual(),pendentes,
+        parciais:{},falhas:{},tentativas:{},inicio:Date.now()});
     } finally { liberar(); }
   }
   function cancelar() {
@@ -33,31 +49,66 @@ export function fila(banco,dir=pasta,dormir=esperar) {
           const lote=ler(),id=lote.pendentes[0];
           if(!id) return;
           if(lote.modelo!==modeloAtual()) throw Error('Use o modelo da fila ou cancele o lote.');
-          const v=banco.obter(id);
-          if (v.status==='candidato') throw Error('Revalide o vídeo '+id+' antes de retomar.');
-          if (v.status==='disponivel') {
+          if(lote.acervo) {
+            const salvar=()=>gravarEstado(arquivo,lote);
             try {
-              const r=await analisarVideo(v,dir);
-              const salvo=banco.analisar(v,r);
-              for(const aviso of salvo.avisos) console.warn(id,aviso);
-              console.log(id,salvo.status,salvo.trechos.length,'trechos',salvo.uso);
+              await processar(banco,lote,dir,salvar);
+              delete lote.parciais[id];
+              delete lote.tentativas[id];
+              lote.pendentes.shift();
+              salvar();
+              repeticoes=0;
             } catch(e) {
-              if(!e.ate) throw Error(id+' • '+e.message);
-              ate=e.ate;
-              console.log(id,e.message,'• tentar a partir de',new Date(ate).toISOString());
-              if(!aguardar || (e.status===429 && ++repeticoes>1))
-                throw Error('Fila preservada. Execute retomar --aguardar quando houver cota.');
+              if(e.ate) {
+                ate=e.ate;
+                if(e.status===429 && ++repeticoes>1) {
+                  // A cota pode ser compartilhada com clientes fora desta instalação.
+                  ate=Math.max(ate,controle(dir).resumo().renova+2000);
+                }
+              } else if([500,502,503,504].includes(e.status)) {
+                const n=lote.tentativas[id]=(lote.tentativas[id]||0)+1;
+                if(n<=2) ate=Date.now()+60000*n;
+                else {
+                  lote.falhas[id]='Serviço indisponível após três tentativas';
+                  lote.pendentes.shift();
+                  ate=controle(dir).resumo().renova+2000;
+                }
+                salvar();
+              } else if(e.respostaInvalida) {
+                lote.falhas[id]=e.message;
+                lote.pendentes.shift();
+                salvar();
+              } else throw e;
+              console.log(id,e.message,ate?new Date(ate).toISOString():'revisão manual');
+              if(ate && !aguardar) throw Error('Fila salva. Use retomar --aguardar.');
             }
-          }
-          if (!ate) {
-            lote.pendentes.shift();
-            gravarEstado(arquivo,lote);
-            repeticoes=0;
+          } else {
+            const v=banco.obter(id);
+            if (v.status==='candidato') throw Error('Revalide o vídeo '+id+' antes de retomar.');
+            if (v.status==='disponivel') {
+              try {
+                const r=await analisarVideo(v,dir);
+                const salvo=banco.analisar(v,r);
+                for(const aviso of salvo.avisos) console.warn(id,aviso);
+                console.log(id,salvo.status,salvo.trechos.length,'trechos',salvo.uso);
+              } catch(e) {
+                if(!e.ate) throw Error(id+' • '+e.message);
+                ate=e.ate;
+                console.log(id,e.message,'• tentar a partir de',new Date(ate).toISOString());
+                if(!aguardar || (e.status===429 && ++repeticoes>1))
+                  throw Error('Fila preservada. Execute retomar --aguardar quando houver cota.');
+              }
+            }
+            if (!ate) {
+              lote.pendentes.shift();
+              gravarEstado(arquivo,lote);
+              repeticoes=0;
+            }
           }
         } finally { liberarFila(); }
         if(ate) await dormir(Math.min(2147483647,Math.max(1000,ate-Date.now())));
       }
     } finally { liberar(); }
   }
-  return {ler,adicionar,cancelar,rodar};
+  return {ler,adicionar,acervo,cancelar,rodar};
 }
