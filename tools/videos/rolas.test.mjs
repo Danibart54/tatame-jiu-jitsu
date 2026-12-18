@@ -38,3 +38,23 @@ test('cada faixa conta um rola, cada dificuldade conta uma vez por treino e IDs 
   assert.equal(r.quantidade,3);
   assert.equal(r.eficiencia[0].percentual,0);
 });
+
+test('detalhes mantêm ordem, remapeiam golpes e preservam faixa sem duplicar o placar', () => {
+  const eventos = [{tipo:'perda', posicao:'Guarda aberta'}, {tipo:'isolamento'}, {tipo:'finalizacao_sofrida', tecnicaId:'antigo'}];
+  const r = normalizarRolas({
+    faixas:['','azul'], detalhes:[null, {apelido:'  A   1 ', eventos:[null, ...eventos, {tipo:'__proto__'}]}]
+  }, id => id === 'antigo' ? 'G03' : id);
+  assert.deepEqual(r.detalhes[0],{apelido:'',eventos:[]});
+  assert.equal(r.detalhes[1].apelido,'A 1');
+  assert.deepEqual(r.detalhes[1].eventos,[...eventos.slice(0,2), {tipo:'finalizacao_sofrida',tecnicaId:'G03'}]);
+  const t = normalizarTreino({rolas:r,placar:{sofri:[golpe]}});
+  assert.deepEqual(t.rolas,r);
+  assert.equal(resumoRolas([t]).placar.sofri.finalizacao,1);
+});
+
+test('rolas antigos continuam anônimos e eventos incompletos não inventam técnicas ou posições', () => {
+  const antigo = normalizarRolas({faixas:['azul','']});
+  assert.deepEqual(antigo.detalhes,[{apelido:'',eventos:[]},{apelido:'',eventos:[]}]);
+  const r = normalizarRolas({faixas:[''], detalhes:[{apelido:0,eventos:[{tipo:'defesa',tecnicaId:1,posicao:' inválida '},{tipo:'defesa'}]}]});
+  assert.deepEqual(r.detalhes,[{apelido:'', eventos:[{tipo:'defesa'},{tipo:'defesa'}]}]);
+});

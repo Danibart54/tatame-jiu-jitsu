@@ -66,6 +66,12 @@ export function renderEstudar(el, irPara) {
     <p class="sutil pequeno mt-2">Revisão sorteia entre as ${estudadas} posições já estudadas; desafio sorteia entre ${foco === 'todas' ? `todas as ${noFoco}` : `as ${noFoco} que servem para ${NOMES_FOCO[foco].toLowerCase()}`}.</p>
 
     <div class="cartao mt-4">
+      <div class="cartao-cabeca"><h3>Simulador de combate</h3><span class="selo sol">${E.obter().simulacoes.length} concluídos</span></div>
+      <p class="apoio">Escolha o estilo do parceiro e decida como reagir a cada lance. Jogue no seu ritmo ou contra o relógio.</p>
+      <a class="botao largo" href="#/simulador">Simular combate${ICONES.seta}</a>
+    </div>
+
+    <div class="cartao mt-4">
       <div class="cartao-cabeca"><h3>Desafio: cadeia do parceiro</h3><span class="sutil">recorde ${E.recordeCadeia()} de ${E.ELOS_CADEIA}</span></div>
       <p class="sutil">O app narra a reação do parceiro e você escolhe a continuação. Até ${E.ELOS_CADEIA} elos. É treino livre: não conta para a meta do dia nem para a sequência.</p>
       <a class="botao fita largo" href="#/cadeia">${ICONES.elos}Jogar a cadeia</a>

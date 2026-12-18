@@ -1,3 +1,4 @@
+import { marcosJogo } from './conquistas-jogo.js';
 import { FAIXAS, POSICOES_FINAL, normalizarRolas } from './rolas.js';
 export { FAIXAS, POSICOES_FINAL };
 // Progresso do aluno: estado, regras (revisão espaçada, sequências, metas,
@@ -26,6 +27,7 @@ function estadoInicial() {
     analises: [],
     sequencia: { nivel: 0, progresso: 0, completasNoNivel: 0, totalCompletas: 0 },
     treinos: [],
+    simulacoes: [],
     planos: {},
     pesos: [],
     conquistas: {},
@@ -100,6 +102,7 @@ export function migrar(salvo) {
     novidadesVistas: { ...salvo.novidadesVistas },
     analisesArquivadas: normalizarArquivadas(salvo.analisesArquivadas),
     analises: Array.isArray(salvo.analises) ? salvo.analises : [],
+    simulacoes: Array.isArray(salvo.simulacoes) ? salvo.simulacoes.filter(simulacaoValida) : [],
     treinos: (salvo.treinos ?? []).map(normalizarTreino),
   };
 }
@@ -231,7 +234,7 @@ const ouvintesMudanca = new Set();
 export const aoMudarDeFora = (fn) => ouvintesMudanca.add(fn);
 
 /** Ids dos registros de um estado (análises, treinos, mobilidade, cadeia). */
-const idsRegistros = (e) => [...e.analises, ...e.treinos, ...e.mobilidade.sessoes, ...e.cadeia.partidas].map((x) => x?.id).filter(Boolean);
+const idsRegistros = (e) => [...e.analises, ...e.treinos, ...e.mobilidade.sessoes, ...e.cadeia.partidas, ...e.simulacoes].map((x) => x?.id).filter(Boolean);
 
 /**
  * Importar um backup é "voltar àquele ponto" (decisão do dono, item 20): o lado com `importadoEm` mais
@@ -310,6 +313,7 @@ export function mesclar(local, remoto) {
     ...(importadoEm ? { importadoEm } : {}),
     analisesArquivadas,
     analises: semJaArquivadas(unir(velho.analises, novo.analises, 'id'), analisesArquivadas).sort((x, y) => (x.ts ?? 0) - (y.ts ?? 0)),
+    simulacoes: unir(velho.simulacoes, novo.simulacoes, 'id').sort((x, y) => x.ts - y.ts || x.id.localeCompare(y.id)),
     treinos: unir(velho.treinos, novo.treinos, 'id', maisNovo),
     pesos: unir(velho.pesos, novo.pesos, 'data').sort((x, y) => x.data.localeCompare(y.data)),
     videosCustom: { ...velho.videosCustom, ...novo.videosCustom },
@@ -535,6 +539,7 @@ function remapear(e) {
     trechos,
     analisesArquivadas,
     analises: e.analises.map((a) => (redirecionamentos[a.tecnicaId] ? { ...a, tecnicaId: atual(a.tecnicaId) } : a)),
+    simulacoes: e.simulacoes.map(s => ({ ...s, tecnicaId: atual(s.tecnicaId) })),
     treinos: e.treinos.map((t) => ({
       ...t,
       tecnicaIds: [...new Set((t.tecnicaIds ?? []).map(atual))],
@@ -1386,6 +1391,22 @@ export function seriesSemanais(n = 12) {
   });
 }
 
+// A simulação é treino livre e não altera notas, revisões ou domínio.
+function simulacaoValida(s) {
+  return typeof s?.id === 'string' && s.id && Number.isFinite(s.ts) &&
+    ['pressao', 'guardeiro', 'defensivo'].includes(s.estilo) && [1, 2, 3].includes(s.nivel) &&
+    [3, 4, 5].includes(s.total) && Number.isInteger(s.acertos) && s.acertos >= 0 &&
+    s.acertos <= s.total && typeof s.tecnicaId === 'string';
+}
+
+export function registrarSimulacao({ estilo, nivel, acertos, total, tecnicaId }) {
+  const s = { id: novoId(), data: hoje(), ts: Date.now(), estilo, nivel, acertos, total, tecnicaId };
+  if (!simulacaoValida(s)) throw Error('Resultado de simulação inválido.');
+  estado.simulacoes.push(s);
+  salvar();
+  return s;
+}
+
 // ---------- conquistas ----------
 const marcos = (lista, prefixo, nome, desc, contar) =>
   lista.map((n) => ({ id: `${prefixo}-${n}`, grupo: prefixo, nome: nome(n), descricao: desc(n), teste: () => contar() >= n }));
@@ -1428,6 +1449,7 @@ export function etapasBloco(blocoId) {
 
 export function definicoesConquistas() {
   return [
+    ...marcosJogo(estado, hoje()),
     ...marcos([10, 50, 100, 250], 'treinos', (n) => `${n} treinos`, (n) => `Registrou ${n} treinos.`, () => estado.treinos.length),
     // Conta posições diferentes aprovadas (quem já ganhou pela regra antiga mantém a conquista).
     ...marcos([10, 50, 100], 'analises', (n) => `${n} análises`, (n) => `Aprovou ${n} posições diferentes.`, posicoesAprovadas),

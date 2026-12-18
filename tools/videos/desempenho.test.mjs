@@ -6,14 +6,15 @@ import {join} from 'node:path';
 import {indicadores,eficiencia} from './desempenho.mjs';
 import {revisarProjeto} from './desenvolvimento.mjs';
 import {coordenador,responsaveis} from './coordenador.mjs';
+import {anguloProjetado,prepararCompeticao,estrategia} from './equipe-treino.mjs';
 import {perfis} from './central.mjs';
 
-test('cada perfil tem uma responsabilidade, inclusive os sete incorporados nas fases 3 a 5',()=>{
+test('cada perfil tem uma responsabilidade, inclusive os seis novos perfis de treino',()=>{
   const nomes=perfis().map(p=>p.nome).sort();
   const metricas=indicadores(responsaveis,[],[]);
-  assert.equal(metricas.length,15);
+  assert.equal(metricas.length,21);
   assert.deepEqual(metricas.map(m=>m.agente).sort(),nomes);
-  assert.equal(metricas.filter(m=>m.escopo==='Simulação local').length,3);
+  assert.equal(metricas.filter(m=>m.escopo==='Simulação local').length,9);
   assert.ok(metricas.every(m=>m.total===0 && m.ultima===null && m.mediaMs===null));
 });
 
@@ -23,9 +24,18 @@ test('revisão e simulação são reproduzíveis e não registram treinos reais'
   const e=coordenador({dir,tecnicas:[]});
   const relatorio=revisarProjeto();
   const sims=relatorio.filter(r=>r.entrada.escopo==='simulacao');
-  assert.equal(sims.length,3);
+  assert.equal(sims.length,9);
   assert.ok(sims.every(r=>r.entrada.cenario.includes('fictício')));
-  assert.ok(sims.find(r=>r.etapa==='diagnosticar').resultado.defesaId);
+  const resultados=Object.fromEntries(sims.map(s=>[s.etapa,s.resultado]));
+  const defesa=resultados.diagnosticar.defesaId;
+  assert.ok(defesa);
+  assert.equal(resultados.planejarCombate.defesaId,defesa);
+  assert.equal(resultados.identificarPadrao.padrao.n,2);
+  assert.equal(resultados.planejarCombate.observar,'perda');
+  assert.equal(resultados.simularCombate.recuperacoes,1);
+  assert.equal(resultados.prepararCompeticao.blocos.length,4);
+  assert.equal(resultados.medirProjecao.graus2D,90);
+  assert.ok(resultados.personalizar.metas.some(m=>m.chave==='defesa-'+defesa));
   assert.ok(!JSON.stringify(sims).includes('"treinos"'));
   assert.throws(()=>e.registrarProjeto(relatorio.slice(1)));
   assert.throws(()=>e.registrarProjeto([...relatorio.slice(1),relatorio[1]]));
@@ -37,7 +47,7 @@ test('revisão e simulação são reproduzíveis e não registram treinos reais'
   nova.registrarProjeto(revisarProjeto());
   nova.otimizar([],[]);
   assert.equal(nova.salvar(),false);
-  assert.equal(nova.tarefas.length,7);
+  assert.equal(nova.tarefas.length,13);
   assert.ok(nova.tarefas.every(t=>t.tentativas===1 && t.duracaoMs>=0));
 });
 
@@ -55,4 +65,26 @@ test('indicadores não duplicam tokens e reservam a média para medições compl
   assert.equal(eficiencia(reservas,lista,tarefas).tokensPorAprovado,null);
   assert.equal(eficiencia(reservas.slice(0,2),lista,tarefas).tokensPorAprovado,60);
   assert.equal(eficiencia([],[],[]).tokensPorAprovado,null);
+});
+
+test('estratégia só usa defesa vinculada e existente',()=>{
+  const golpe={id:'a'};
+  const base=new Map([['a',{ligacoes:[{tipo:'defesa',id:'b'},{tipo:'ataque',id:'c'}]}],['c',{}]]);
+  assert.equal(estrategia(golpe,base,'c').defesaId,null);
+  base.set('b',{objetivo:'Praticar'});
+  assert.equal(estrategia(golpe,base,'c').defesaId,'b');
+});
+
+test('preparação respeita a semana final e rejeita datas passadas ou impossíveis',()=>{
+  const preparar=dia=>prepararCompeticao('2026-02-20',dia,{defesaId:'b'});
+  assert.deepEqual(preparar('2026-03-01').blocos.map(b=>[b.inicio,b.dias]),
+    [['2026-02-20',2],['2026-02-22',7]]);
+  assert.throws(()=>preparar('2026-02-29'));
+  assert.throws(()=>preparar('2026-02-19'));
+});
+
+test('análise 2D descarta pontos coincidentes, ausentes, ocultos ou sem escala finita',()=>{
+  const a={x:1,y:0,visibilidade:1},b={...a,x:0},c={...a,x:-1};
+  assert.equal(anguloProjetado(a,b,c),180);
+  for(const p of [null,b,{...c,visibilidade:0.1},{...c,y:NaN}]) assert.equal(anguloProjetado(a,b,p),null);
 });

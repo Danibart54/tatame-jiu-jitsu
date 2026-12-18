@@ -1,3 +1,5 @@
+import { montarDNA } from './dna.js';
+import { montarPadroes } from './padroes.js';
 import { montarMapaJogo } from './mapa-jogo.js';
 import { montarRolas } from './rolas.js';
 import { montarRevisaoRola } from './revisar-rola.js';
@@ -192,7 +194,8 @@ export function renderProgresso(el, irPara) {
   const conquistas = E.definicoesConquistas();
   const ganhas = conquistas.filter((c) => est.conquistas[c.id]).length;
   const { metaTreinos, metaEstudos, tema } = est.config;
-  const outras = conquistas.filter((c) => c.grupo !== 'bloco');
+  const jogo = conquistas.filter(c => c.grupo === 'jogo');
+  const outras = conquistas.filter(c => c.grupo !== 'bloco' && c.grupo !== 'jogo');
   // Conquista de bloco: um patch por bloco com as 3 fitas (Estudou → Levou ao tatame → Dominou).
   const NOMES_ETAPA = ['Estudou', 'Levou ao tatame', 'Dominou'];
   const patchBloco = (b) => {
@@ -211,9 +214,18 @@ export function renderProgresso(el, irPara) {
 
   el.innerHTML = `
     <h2 class="titulo-tela">Progresso</h2>
+    <nav class="atalhos-jogo" aria-label="Ir para a seção de progresso">
+      <button type="button" data-saltar="jogo-dna">DNA</button>
+      <button type="button" data-saltar="jogo-padroes">Parceiros e padrões</button>
+      <button type="button" data-saltar="jogo-mapa">Mapa</button>
+      <button type="button" data-saltar="jogo-medalhas">Conquistas</button>
+      <button type="button" data-saltar="ajustes">Ajustes</button>
+    </nav>
+    <section class="cartao" id="jogo-dna" aria-labelledby="t-dna" data-dna></section>
     ${placarTreino()}
     <div data-rolas></div>
-    <section class="cartao mapa-jogo" aria-labelledby="t-mapa-jogo" data-mapa-jogo></section>
+    <div id="jogo-padroes" data-padroes></div>
+    <section id="jogo-mapa" class="cartao mapa-jogo" aria-labelledby="t-mapa-jogo" data-mapa-jogo></section>
     <section class="cartao" aria-labelledby="t-revisar-rola" data-revisao-rola></section>
     ${painelFinais()}
     <section class="cartao mapa-saber" aria-labelledby="t-mapa-saber" data-mapa-saber></section>
@@ -298,8 +310,22 @@ export function renderProgresso(el, irPara) {
       </form>
     </section>
 
-    <section class="cartao" aria-labelledby="t-conq">
+    <section class="cartao" id="jogo-medalhas" aria-labelledby="t-conq">
       <div class="cartao-cabeca"><h3 id="t-conq">Conquistas</h3><span class="sutil">${ganhas} de ${conquistas.length}</span></div>
+      <h4 class="titulo-grafico">No tatame e no simulador</h4>
+      <p class="apoio">Marque as ações em Rolas e tentativas. Identifique a técnica para acompanhar variedade e retomadas. Respeite o sinal de desistência e encerre o movimento imediatamente.</p>
+      <div class="conquistas">${jogo.map(c => {
+        const ganha = est.conquistas[c.id];
+        const valor = ganha ? c.meta : Math.min(c.atual, c.meta);
+        return `<div class="conquista marco-jogo ${ganha ? 'ganha' : ''}">
+          <div class="c-nome">${ganha ? ICONES.check : ''}${esc(c.nome)}</div>
+          <div class="c-desc">${esc(c.descricao)}</div>
+          <div class="c-progresso"><div class="barra" aria-hidden="true"><span style="width:${100 * valor / c.meta}%"></span></div>
+          <span>${ganha ? 'Conquistada em ' + dataCurta(ganha) : valor + ' de ' + c.meta}</span></div>
+        </div>`;
+      }).join('')}</div>
+      <a href="#/simulador" class="botao discreto largo mt-3">Treinar decisões</a>
+      <h4 class="titulo-grafico">Frequência e estudo</h4>
       <div class="conquistas">${outras.map((c) => `
         <div class="conquista ${est.conquistas[c.id] ? 'ganha' : ''}"><div class="c-nome">${esc(c.nome)}</div><div class="c-desc">${esc(c.descricao)}${est.conquistas[c.id] ? ` · ${dataCurta(est.conquistas[c.id])}` : ''}</div></div>`).join('')}</div>
       <h4 class="titulo-grafico">Blocos: estudou, levou ao tatame, dominou</h4>
@@ -344,6 +370,16 @@ ${backupHtml(usuario)}
       <p class="sutil pequeno mt-4">Base de técnicas: ${base.tecnicas.length} técnicas (${pr.total} do exame, ${evo.total} de evolução e ${base.tecnicas.length - pr.total - evo.total} de sem kimono; ${mod.tecnicas.gi.total} dependem do kimono, ${mod.tecnicas.nogi.total} são de sem kimono e ${mod.tecnicas.ambos.total} servem para os dois), versão ${esc(base.versao)}. Vídeos tocam dentro do app pelo player do YouTube.</p>
     </section>`;
 
+  montarDNA(el.querySelector('[data-dna]'));
+  montarPadroes(el.querySelector('[data-padroes]'));
+  for (const b of el.querySelectorAll('[data-saltar]')) {
+    b.onclick = () => {
+      const alvo = el.querySelector('#' + b.dataset.saltar);
+      alvo.tabIndex = -1;
+      alvo.focus({ preventScroll: true });
+      alvo.scrollIntoView({ block: 'start' });
+    };
+  }
   montarRolas(el.querySelector('[data-rolas]'));
   montarMapaJogo(el.querySelector('[data-mapa-jogo]'));
   montarRevisaoRola(el.querySelector('[data-revisao-rola]'));

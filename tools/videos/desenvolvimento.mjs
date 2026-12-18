@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {inspecionar} from './projeto.mjs';
+import {simularEquipe} from './equipe-treino.mjs';
 import {orientar} from '../../public/js/evolucao.js';
 
 const raiz=fileURLToPath(new URL('../../',import.meta.url));
@@ -20,7 +21,8 @@ export function simularAluno() {
   if(!plano.jogo?.defesaId || !plano.missao || plano.missao.concluida)
     throw Error('A simulação não produziu uma missão de defesa pendente.');
   const versao=createHash('sha256').update(ler('js/evolucao.js')).update(ler('js/datas.js')).digest('hex');
-  return plano.tarefas.map(({agente,etapa,resultado,proxima,duracaoMs})=>({
+  const equipe=simularEquipe(tecnicas,plano.jogo,'2026-12-18');
+  return [...plano.tarefas,...equipe].map(({agente,etapa,resultado,proxima,duracaoMs})=>({
     agente,etapa,assinatura:createHash('sha256').update(JSON.stringify([versao,etapa,resultado])).digest('hex'),
     entrada:{escopo:'simulacao',cenario:'Finalização em treino fictício',tecnica:ataque.id},
     resultado,proxima,duracaoMs

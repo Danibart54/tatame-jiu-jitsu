@@ -1,3 +1,4 @@
+import { editarMissoes } from './missoes.js';
 ﻿// Registro de treino em ~30 segundos: quase tudo por toques.
 import { editarRolas } from './rolas.js';
 import { normalizarRolas } from '../rolas.js';
@@ -99,6 +100,7 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
           ${grupo('testou', `Testou ${esc(tecnica(dados.plano.tecnicaId)?.nome ?? 'a técnica')}?`, dados.plano.testou)}
           <p class="apoio sem-margem mt-2">"Quase" coloca a técnica na revisão de amanhã. "Saiu" fica registrado.</p>
         </div>` : ''}
+      <div data-missoes></div>
       <div data-rola ${dados.tipos.includes('rola') ? '' : 'hidden'}>
         <fieldset class="cartao mt-3"><legend>Finalizações do dia</legend>
           <p class="apoio sem-margem">Some uma por vez. Marque onde aconteceu e qual foi o golpe para acompanhar seu jogo.</p>
@@ -134,7 +136,8 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
 
   // Placar do rola: recolhido por padrão; cada toque num resultado soma 1, com técnica opcional.
   const golpes = base.tecnicas.filter((t) => t.objetivo_tipo === 'finalizar').sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
-  const validarRolas = editarRolas(corpo.querySelector('[data-editar-rolas]'), dados, golpes);
+  editarMissoes(corpo.querySelector('[data-missoes]'), dados);
+  const validarRolas = editarRolas(corpo.querySelector('[data-editar-rolas]'), dados, golpes, base.tecnicas);
   const desenharPlacar = () => {
     const p = dados.placar;
     corpo.querySelector('[data-placar-resumo]').textContent = resumoPlacar(p) ? `· ${resumoPlacar(p)}` : '(opcional)';

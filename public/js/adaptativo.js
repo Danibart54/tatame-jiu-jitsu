@@ -1,3 +1,4 @@
+import { finalizacoesSofridas } from './rolas.js';
 // A dificuldade é uma heurística por tipo de pergunta. O banco aprovado não tem
 // graus de dificuldade. A seleção final e as regras de revisão ficam em montarQuiz.
 import { diferencaDias, hoje, somarDias } from './datas.js';
@@ -11,7 +12,7 @@ export function perfilQuiz(t, estado, tecnicas, data = hoje()) {
   const desde = somarDias(data, -29);
   const ataques = new Set(tecnicas.filter(a => a.ligacoes?.some(l => l.tipo === 'defesa' && l.id === t.id)).map(a => a.id));
   const defesa = treinos.some(r => r.data >= desde && r.data <= data &&
-    r.placar?.sofri?.some(x => x.resultado === 'finalizacao' && ataques.has(x.tecnicaId)));
+    finalizacoesSofridas(r).some(x => ataques.has(x.tecnicaId)));
 
   // Algumas perguntas de todos os tipos continuam entrando por sorteio. A
   // preferência dura uma rodada, para não repetir sempre o mesmo subconjunto.
