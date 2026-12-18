@@ -503,6 +503,14 @@ console.log('Item 7: placar do rola');
   assert.equal('placar' in vazio, false);
   assert.equal(E.normalizarPlacar({ inicio: 'lado', eu: [], sofri: [] }), null);
   ok('placar vazio não é gravado');
+  const golpe = { resultado: 'finalizacao', tecnicaId: 'G03', posicao: 'Montada' };
+  const registrado = E.normalizarTreino({ placar: { eu: [golpe, golpe], sofri: [golpe] } });
+  const resumo = E.finalizacoes([tp, registrado]);
+  assert.equal(resumo.eu.total, 3);
+  assert.deepEqual(resumo.eu.golpes, [['G03', 2], ['', 1]]);
+  assert.deepEqual(resumo.sofri.posicoes, [['Montada', 1]]);
+  assert.equal(E.finalizacoes([tp]).sofri.total, 0);
+  ok('finalizações por lado e posição incluem repetições e placares antigos');
   // Editar o placar: o treino continua sendo juntado pelo editadoEm.
   const antes = JSON.parse(JSON.stringify(E.obter()));
   agora += 60000;

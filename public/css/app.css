@@ -691,3 +691,7 @@ details.placar[open] { padding-bottom: 12px; }
 .placar-treino .contou > span { background: var(--sol); color: var(--sobre-sol); border-color: var(--sol); font-weight: bold; }
 .placar-treino .grade-2 { border-top: 1px dashed #FF8F98; padding-top: var(--e-3); }
 .placar-treino .grade-2 strong { display:block; font:700 2rem/1.1 var(--fonte-titulo); }
+
+.final-dia { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--e-2); align-items: center; }
+.final-dia select { min-width: 0; width: 100%; text-overflow: ellipsis; }
+.final-dia button { grid-column: 2; grid-row: 1 / span 2; }

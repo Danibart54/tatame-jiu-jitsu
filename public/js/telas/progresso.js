@@ -135,6 +135,24 @@ function perfilHtml(perfil) {
       </div></fieldset>`;
 }
 
+function painelFinais() {
+  const { eu, sofri } = E.finalizacoes();
+  const coluna = ({ total, golpes, posicoes }, titulo, defesa) => `
+    <h4>${titulo} · ${total}</h4>
+    ${posicoes.length ? `<p class="apoio">${posicoes.map(([nome, n]) => esc(nome) + ' × ' + n).join(' · ')}</p>` : ''}
+    <ul class="lista-jogo">${golpes.map(([id, n]) => {
+      const links = defesa && id ? E.defesasDe(id).map(linkTec) : [];
+      return `<li><span>${id ? linkTec(id) : 'Golpe não informado'} · ${vezes(n)}</span>
+        ${defesa && id ? `<span class="apoio">${links.length ? 'Treine a defesa · ' + links.join(', ') : 'Sem defesa vinculada. Consulte seu professor.'}</span>` : ''}</li>`;
+    }).join('')}</ul>`;
+  return `<section class="cartao meu-jogo" aria-labelledby="t-finais">
+    <h3 id="t-finais">Finalizações</h3>
+    ${eu.total + sofri.total ? coluna(eu, 'Apliquei', false) + coluna(sofri, 'Sofri', true) +
+      '<p class="apoio">Frequência em todos os treinos registrados. As tentativas sem finalização não entram na conta.</p>'
+      : '<p class="apoio">Marque Rola no treino de hoje e registre as finalizações para ver seus golpes mais usados e as defesas para treinar.</p>'}
+  </section>`;
+}
+
 function placarTreino() {
   const dias = E.sequenciaDias();
   const semana = E.resumoSemana();
@@ -190,6 +208,7 @@ export function renderProgresso(el, irPara) {
   el.innerHTML = `
     <h2 class="titulo-tela">Progresso</h2>
     ${placarTreino()}
+    ${painelFinais()}
 
     <section class="cartao" aria-labelledby="t-exame">
       <div class="cartao-cabeca"><h3 id="t-exame">Prontidão para o exame</h3><span class="selo ${pr.pronto ? 'certo' : 'sol'}">${pr.pronto ? 'Pronto pela regra do roteiro' : 'Em preparação'}</span></div>
