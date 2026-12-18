@@ -695,3 +695,17 @@ details.placar[open] { padding-bottom: 12px; }
 .final-dia { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--e-2); align-items: center; }
 .final-dia select { min-width: 0; width: 100%; text-overflow: ellipsis; }
 .final-dia button { grid-column: 2; grid-row: 1 / span 2; }
+
+/* Mapa por posição. O nível é indicado por cor, texto e porcentagem. */
+.mapa-saber summary { font-weight: 600; cursor: pointer; min-height: 44px; padding: 10px 0; }
+.mapa-saber [data-grupos] details { border-top: 1px solid var(--costura); }
+.mapa-saber ul { list-style: none; margin: 0 0 var(--e-3) var(--e-1); padding: 0 0 0 var(--e-3); border-left: 2px solid var(--costura); }
+.mapa-saber li a { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: var(--e-1) var(--e-2); min-height: 44px; padding: var(--e-2) 0; text-decoration: none; color: var(--texto); }
+.mapa-saber li strong { overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 3px; }
+.mapa-saber li + li { border-top: 1px solid var(--costura); }
+.mapa-saber li .apoio, .mapa-saber .barra { grid-column: 1 / -1; }
+.mapa-saber .barra { height: 6px; }
+.mapa-saber .saber-nota { font-weight: 700; font-variant-numeric: tabular-nums; }
+.mapa-saber [data-faixa=forte] .barra span { background: var(--certo); }
+.mapa-saber [data-faixa=curso] .barra span { background: var(--costura-sol); }
+.mapa-saber [data-faixa=reforcar] .barra span { background: var(--erro); }

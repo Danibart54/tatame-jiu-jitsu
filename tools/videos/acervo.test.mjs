@@ -26,7 +26,8 @@ function video(id,ids,duracao_seg=60) {
 }
 const simular=(inicio=0)=>Response.json({candidates:[{finishReason:'STOP',content:{parts:[{
   text:JSON.stringify({trechos:[{tecnica_id:'F01',inicio_seg:inicio,fim_seg:inicio+4,
-    evidencia:'Simulação',confianca:'alta'}]})
+    evidencia:'Simulação',confianca:'alta'}],qualidade:[{tecnica_id:'F01',justificativa:'Aula simulada',
+      criterios:{compatibilidade:inicio?0:100,clareza:100,explicacao:100,detalhes:100,seguranca:100,audio:100}}]})
 }]}}],usageMetadata:{totalTokenCount:100,promptTokenCount:80}});
 
 test('prioriza maior cobertura, pula análises prontas, rejeitados e candidatos privados',()=>{
@@ -59,6 +60,8 @@ test('retoma a segunda parte após o limite, soma uso e conserva tempos absoluto
   assert.deepEqual(inicios,['0s','1385s','1385s']);
   assert.deepEqual(v.trechos.map(x=>x.inicio_seg),[0,1450]);
   assert.equal(v.uso.totalTokenCount,200);
+  assert.equal(v.qualidade.F01.nota,85);
+  assert.equal(v.qualidade.F01.criterios.compatibilidade,50);
   assert.equal(retomada.ler().pendentes.length,0);
 });
 test('orçamento de mídia considera a duração mesmo em falha e espera 24 h',async t=>{

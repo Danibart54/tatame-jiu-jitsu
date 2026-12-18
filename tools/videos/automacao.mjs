@@ -7,6 +7,8 @@ import {abrir,acordo,cifrar,executor} from './cofre.mjs';
 import {aoReservar,bloquear,controle,gravarEstado,lerEstado,pasta} from './cota.mjs';
 import {curadoria} from './curadoria.mjs';
 import {fila} from './fila.mjs';
+import {complementarFila,temExtras} from './substituicoes.mjs';
+import {consultarVideos} from './apis.mjs';
 import {progresso} from './acervo.mjs';
 
 const raiz=fileURLToPath(new URL('../../',import.meta.url));
@@ -64,14 +66,14 @@ function consultar(concluir=false) {
   const pacote=baixar();
   if(pacote.origem!==par.getPublicKey('hex')) throw Error('Origem diferente.');
   const dados=abrir(acordo(par,publica),pacote.conteudo);
+  restaurar(dados,join(pasta,'remoto'));
   if(concluir) {
-    if(dados.fila.pendentes.length) throw Error('Ainda há vídeos pendentes.');
+    if(dados.fila.pendentes.length || temExtras(curadoria(raiz,join(pasta,'remoto')).listar(),dados.fila)) throw Error('Ainda há vídeos pendentes.');
     restaurar(dados,pasta);
     renameSync(local,join(pasta,'transferencia-concluida.json'));
     console.log('Fila concluída. Painel local liberado para revisão.');
     return;
   }
-  restaurar(dados,join(pasta,'remoto'));
   console.log('Cópia local atualizada. Use node tools/videos.mjs memoria para consultar.');
 }
 async function executar() {
@@ -99,14 +101,29 @@ async function executar() {
   console.log=console.warn=()=>{};
   const estado=cota.resumo();
   if(!estado.limites) throw Error('Sem cota.');
-  if(tarefas.ler().pendentes.length && !estado.ate) {
-    try { await tarefas.rodar(true,()=>{checkpoint(); if(Date.now()>fim) throw pausa;}); }
+  const lote=tarefas.ler();
+  const lista=banco.listar();
+  if(!estado.ate && (lote.pendentes.length || temExtras(lista,lote))) {
+    const persistir=()=>{checkpoint(); if(Date.now()>fim) throw pausa;};
+    try {
+      // Mantém evidências de vídeos já processados disponíveis durante filas longas.
+      const vencidos=lista.filter(v=>v.modelo && v.status==='candidato' && v.motivo==='Verificação expirada').slice(0,50);
+      if(vencidos.length) {
+        banco.verificar(vencidos,await consultarVideos(vencidos.map(v=>v.youtube_id)));
+        persistir();
+      }
+      await complementarFila(banco,lote,pasta,persistir);
+      if(lote.pendentes.length) await tarefas.rodar(true,persistir);
+    }
     catch(e) { if(e!==pausa) throw e; }
     finally { checkpoint(); }
   }
   const {uso,ate}=cota.resumo();
-  const p=progresso(banco.listar(),tarefas.ler(),cota.resumo());
-  const resumo=`### Curadoria gratuita\n${p.processados}/${p.videos} vídeos · ${p.avaliadas}/${p.tecnicas} técnicas avaliadas · ${p.pendentes} pendentes · ${p.falhas} falhas\n\nHoje, ${uso.rpd}/18 solicitações · ${uso.tokens} tokens informados · ${uso.semMedicao} sem medição. ${ate?'Pausa até '+new Date(ate).toISOString():''}\n`;
+  const atual=banco.listar(),filaAtual=tarefas.ler();
+  const p=progresso(atual,filaAtual,cota.resumo());
+  const notas=atual.reduce((n,v)=>n+Object.keys(v.qualidade??{}).length,0);
+  const extras=temExtras(atual,filaAtual)?'Há complementos ou pesquisas pendentes.':'Sem complementos ou pesquisas pendentes.';
+  const resumo=`### Curadoria gratuita\n${p.processados}/${p.videos} vídeos · ${p.avaliadas}/${p.tecnicas} técnicas avaliadas · ${p.pendentes} pendentes · ${p.falhas} falhas\n\n${notas} avaliações de qualidade · ${filaAtual.pesquisas?.length??0} pesquisas registradas. ${extras}\n\nHoje, ${uso.rpd}/18 solicitações · ${uso.tokens} tokens informados · ${uso.semMedicao} sem medição. ${ate?'Pausa até '+new Date(ate).toISOString():''}\n`;
   if(process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY,resumo);
 }
 try {

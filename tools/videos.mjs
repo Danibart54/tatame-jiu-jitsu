@@ -8,6 +8,7 @@ import {join} from 'node:path';
 import {existsSync} from 'node:fs';
 import {controle,pasta} from './videos/cota.mjs';
 import {progresso} from './videos/acervo.mjs';
+import {central} from './videos/central.mjs';
 import {memoria} from './videos/memoria.mjs';
 import {fila} from './videos/fila.mjs';
 
@@ -26,7 +27,7 @@ if (process.argv[2] !== 'limites') {
 }
 const situacao=()=>({...cota.resumo(),pendentes:tarefas.ler().pendentes});
 const uso = `node tools/videos.mjs
-  catalogar | resumo | memoria [ID ou termo] | painel | exportar | cota | cobertura
+  catalogar | resumo | memoria [ID ou termo] | painel | auditoria [status] | propostas | exportar | cota | cobertura
   limites RPM TPM RPD --gratuito
   sincronizar RPD_USADO
   acervo [--aguardar] | andamento
@@ -37,7 +38,7 @@ const uso = `node tools/videos.mjs
   importar caminho/rascunho.json`;
 
 async function executar([acao,...args]) {
-  if(remoto && (!['memoria','resumo','andamento','cota','cobertura'].includes(acao) || !existsSync(join(dir,'fila.json'))))
+  if(remoto && (!['painel','auditoria','propostas','memoria','resumo','andamento','cota','cobertura'].includes(acao) || !existsSync(join(dir,'fila.json'))))
     throw Error('Fila transferida. Execute node tools/videos/automacao.mjs consultar e use somente comandos de leitura.');
   if (acao === 'memoria') return console.log(JSON.stringify(memoria(banco.listar(),tarefas.ler(),args.join(' '),dir),null,2));
   if (acao === 'limites') {
@@ -77,8 +78,13 @@ async function executar([acao,...args]) {
     return console.log(v.youtube_id,v.status);
   }
   const lista = banco.listar();
+  if (acao==='auditoria' || acao==='propostas') {
+    const dados=central(banco,tarefas,cota,dir,remoto)();
+    const itens=acao==='auditoria'?dados.quizzes:dados.propostas;
+    return console.log(JSON.stringify(itens.filter(x=>!args[0]||x.status===args[0]),null,2));
+  }
   if (acao === 'painel') {
-    criarServidor({...banco,situacao}).on('error', () => {
+    criarServidor({...banco,situacao,central:central(banco,tarefas,cota,dir,remoto),somenteLeitura:remoto}).on('error', () => {
       console.error('Não foi possível abrir a porta local 8787.'); process.exitCode = 1;
     }).listen(8787,'127.0.0.1',()=> console.log('Curadoria em http://127.0.0.1:8787/ • Ctrl+C encerra'));
     return;

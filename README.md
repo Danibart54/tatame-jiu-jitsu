@@ -1,6 +1,6 @@
 # Agentes do projeto de jiu-jitsu
 
-Quatorze agentes para escalar o app: base de técnicas, lutas, quiz, gamificação, organização, integridade, supervisão, direção, jogo do aluno, design visual, arquitetura, vídeo, eficiência e verificação de vídeos.
+Quinze agentes para escalar o app: base de técnicas, lutas, quiz, gamificação, organização, integridade, supervisão, direção, jogo do aluno, design visual, arquitetura, vídeo, eficiência, verificação e pesquisa de vídeos.
 Os arquivos em `.claude/agents/` seguem o formato de subagente do Claude Code; o texto abaixo do cabeçalho também funciona como prompt em qualquer outra ferramenta.
 
 | Nº | Agente | Arquivo | Papel |
@@ -19,6 +19,7 @@ Os arquivos em `.claude/agents/` seguem o formato de subagente do Claude Code; o
 | 12 | Analista de vídeo | `analista-video.md` | Propõe trechos com o Gemini para URLs públicas compatíveis ou analisa gravações próprias e autorizadas localmente |
 | 13 | Otimizador de eficiência | `otimizador-eficiencia.md` | Mede custo x resultado de cada agente e propõe cortes de desperdício ao diretor |
 | 14 | Verificador de vídeos | `verificador-videos.md` | Confere os candidatos com a YouTube Data API antes da coleta e separa falhas de consulta de vídeos indisponíveis |
+| 15 | Pesquisador de vídeos | `pesquisador-videos.md` | Procura aulas substitutas no YouTube, prioriza canais de referência e encaminha alternativas para avaliação e aprovação humana |
 
 ## Fluxo entre os agentes
 
@@ -146,6 +147,7 @@ state/                       # ponto onde cada agente parou (regra 12)
 | 12 Analista de vídeo | sob demanda, após verificação ou para gravação autorizada | até ~10 min de vídeo por vez |
 | 13 Otimizador de eficiência | mensal, antes do supervisor | até 3 propostas |
 | 14 Verificador de vídeos | antes da coleta e quando um vídeo falhar | piloto de 10 vídeos distintos |
+| 15 Pesquisador de vídeos | após falha de disponibilidade, nota baixa ou ausência de demonstração | propostas privadas por técnica, sem publicação automática |
 
 Ajuste o ritmo à capacidade de revisão do professor: se a fila de aprovação humana passar de uma semana de trabalho, diminua a frequência dos agentes 1 e 2.
 
@@ -163,3 +165,10 @@ Instalação: `ffmpeg` + `pip install yt-dlp faster-whisper`. Opções úteis: `
 Antes de repetir uma análise, consulte `node tools/videos.mjs memoria G03`. A pesquisa aceita uma técnica, um vídeo ou texto. Sem filtro, mostra as fontes e o histórico do acervo. Leia a decisão original para conferir vigência e aprovação. O painel local conserva os motivos de rejeição e as versões dos trechos revisados. Notas do professor só têm o status da revisão em que foram registradas. Não publique a saída privada.
 
 Consulte o [guia da fila gratuita](docs/curadoria-videos.md#automacao) para transferir o processamento. Os registros do aluno ficam separados dessa fila. Em Registrar treino, com Rola marcado, use Finalizações do dia para registrar cada ocorrência. Em Progresso, consulte a frequência de golpes e posições e abra as defesas disponíveis. O calendário permite corrigir treinos anteriores.
+
+
+## Central da curadoria
+
+Na instalação que transferiu a fila, atualize a cópia com `node tools/videos/automacao.mjs consultar` e execute `node tools/videos.mjs painel`. Abra http://127.0.0.1:8787/ na mesma máquina. Veja os critérios, a auditoria dos quizzes e as regras de pesquisa no [guia de curadoria](docs/curadoria-videos.md#qualidade). A central é administrativa e fica fora do Firebase Hosting.
+
+No app, abra Progresso → Mapa de conhecimento → Explorar por posição. A estimativa usa acertos, revisões, tempo desde o último estudo e treino. Os pesos estão na tela. A estimativa não muda o critério oficial de domínio ou de exame.

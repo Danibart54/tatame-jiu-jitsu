@@ -1170,4 +1170,36 @@ console.log('Registro de erros (item 23)');
   assert.deepEqual(A.errosRegistrados(), []);
 }
 
+console.log('Mapa de conhecimento');
+{
+  salvo = null;
+  E.iniciar(arm);
+  const data = '2026-12-18';
+  const ficha = (dia = data) => E.mapaConhecimento(dia).find((x) => x.tecnica.id === 'G03');
+  const e = E.obter();
+  assert.equal(new Set(E.mapaConhecimento(data).map((x) => x.tecnica.id)).size, base.tecnicas.length);
+  assert.equal(ficha().nota, null);
+  e.progresso.G03 = { perguntas: 5, acertos: 4, ultima: data, revisao: { etapa: 1, proxima: '2026-12-19' } };
+  assert.equal(ficha().nota, 59);
+  assert.equal(ficha().revisar, false);
+  assert.equal(ficha('2026-12-19').revisar, true);
+  assert.equal(ficha('2027-01-31').nota, 47);
+  e.progresso.G03.revisao.etapa = 3;
+  assert.equal(ficha().revisoes, 2);
+  assert.equal(ficha().faixa, 'curso');
+  e.progresso.G03 = { perguntas: 20, acertos: 20, ultima: data, dominada: true };
+  assert.equal(ficha().nota, 100);
+  assert.equal(ficha().faixa, 'forte');
+  const golpe = { tecnicaId: 'G03', resultado: 'finalizacao' };
+  e.treinos.push({ data, placar: { sofri: [golpe] } });
+  assert.equal(ficha().treinos, 0);
+  e.treinos.push({ data, placar: { eu: [golpe, golpe] }, plano: { tecnicaId: 'G03', testou: 'quase' } });
+  assert.equal(ficha().treinos, 1);
+  assert.equal(ficha().nota, 93);
+  e.treinos.push({ data, naoFuncionouIds: ['G03'] });
+  assert.equal(ficha().nota, 89);
+  assert.equal(E.dominada('G03'), true);
+  ok('cobre a base e pondera quiz, revisões, tempo e prática sem duplicar treinos nem mudar o exame');
+}
+
 console.log('\nTodos os testes passaram.');

@@ -326,4 +326,4 @@ if (args.has('--json')) {
     for (const a of achados[g]) console.log(`  [${a.arquivo} :: ${a.campo}] ${a.msg}  -> ${a.agente}`);
   }
 }
-process.exit(total.bloqueante ? 1 : 0);
+process.exitCode = total.bloqueante ? 1 : 0;

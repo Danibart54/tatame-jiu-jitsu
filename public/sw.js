@@ -1,10 +1,10 @@
 // Service worker: app instalável e utilizável offline (os vídeos precisam de internet).
-const VERSAO = 'tatame-v32';
+const VERSAO = 'tatame-v33';
 const ARQUIVOS = [
   './', 'index.html', 'css/app.css', 'fonts/barlow-condensed-600.woff2', 'fonts/barlow-condensed-700.woff2', 'manifest.webmanifest', 'icons/icone.svg', 'icons/icone-192.png',
   'js/app.js', 'js/dados.js', 'js/estado.js', 'js/armazenamento.js', 'js/datas.js', 'js/ui.js', 'js/video.js', 'js/graficos.js', 'js/tema.js',
   'js/sincronizacao.js', 'js/firebase-config.js', 'js/mobilidade-dados.js',
-  'js/telas/hoje.js', 'js/telas/estudar.js', 'js/telas/analise.js', 'js/telas/treino.js', 'js/telas/calendario.js', 'js/telas/progresso.js', 'js/telas/mobilidade.js', 'js/telas/cadeia.js', 'js/telas/tatame.js', 'js/telas/lutas.js', 'js/telas/posicoes.js',
+  'js/telas/hoje.js', 'js/telas/estudar.js', 'js/telas/analise.js', 'js/telas/treino.js', 'js/telas/calendario.js', 'js/telas/progresso.js', 'js/telas/mapa-conhecimento.js', 'js/telas/mobilidade.js', 'js/telas/cadeia.js', 'js/telas/tatame.js', 'js/telas/lutas.js', 'js/telas/posicoes.js',
   'data/tecnicas.json', 'data/trilhas.json', 'data/lutas.json', 'data/novidades.json', 'data/posicoes.json',
   'img/posicoes/guarda-fechada.svg', 'img/posicoes/cem-kg.svg', 'img/posicoes/montada.svg',
 ];

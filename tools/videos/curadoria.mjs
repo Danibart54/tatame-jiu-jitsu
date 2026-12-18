@@ -134,8 +134,21 @@ export function curadoria(raiz,dir=join(raiz,'videos')) {
     exigir(v.status === 'disponivel','Já existe uma análise ou decisão.');
     const trechos = validar(v,resultado.trechos);
     const avisos = resultado.avisos ?? [];
-    return salvar(v,{trechos,avisos,modelo:resultado.modelo,uso:resultado.uso,
-      status:!avisos.length && trechos.length && trechos.every(t => t.confianca === 'alta') ? 'analisado' : 'revisao'});
+    const qualidade=resultado.qualidade??{};
+    const auditoria=resultado.auditoria??[];
+    const revisarQualidade=Object.values(qualidade).some(q=>q.classe!=='excelente');
+    return salvar(v,{trechos,avisos,qualidade,auditoria,modelo:resultado.modelo,uso:resultado.uso,
+      avaliadoEm:new Date().toISOString(),
+      status:!revisarQualidade && !avisos.length && trechos.length && trechos.every(t => t.confianca === 'alta') ? 'analisado' : 'revisao'});
+  }
+  // Vídeos analisados antes das notas conservam a evidência original e a decisão humana.
+  function complementar(v, resultado) {
+    elegivel(v);
+    exigir(!v.avaliadoEm && !v.complemento && (v.modelo || v.trechos.length) && v.status!=='rejeitado',
+      'Vídeo sem análise anterior elegível para complemento.');
+    const {modelo,uso,avisos=[],qualidade={},auditoria=[]}=resultado;
+    const complemento={modelo,uso,avisos,trechos:validar(v,resultado.trechos)};
+    return salvar(v,{complemento,qualidade,auditoria,avaliadoEm:new Date().toISOString()});
   }
   function revisar({youtube_id,versao,status,trechos,confirmado,nota}) {
     const v = obter(youtube_id);
@@ -174,5 +187,5 @@ export function curadoria(raiz,dir=join(raiz,'videos')) {
     proposta.tecnicas.push({id:t.id,nome:t.nome});
     gravar(arquivo,local);
   }
-  return {gerar,listar,obter,verificar,analisar,revisar,exportar,candidato};
+  return {gerar,listar,obter,verificar,analisar,complementar,revisar,exportar,candidato};
 }

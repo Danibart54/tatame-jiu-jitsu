@@ -82,3 +82,21 @@ test('trecho longo fica para revisão até ser recortado pelo dono',t=>{
   pedido.trechos[0].fim_seg=30;
   assert.equal(b.revisar(pedido).status,'aprovado');
 });
+test('o complemento privado só roda uma vez e preserva a revisão, o uso e os trechos originais',t=>{
+  const {b,arquivo}=preparar(t);
+  b.verificar(b.listar(),[meta]);
+  const oficial=b.revisar({...b.obter(youtube_id),status:'aprovado',trechos:[trecho],confirmado:true});
+  const resultado={modelo:'teste',trechos:[{...trecho,inicio_seg:3}],uso:{totalTokenCount:42},qualidade:{},auditoria:[]};
+  const r=b.complementar(oficial,resultado);
+  assert.ok(Date.parse(r.avaliadoEm));
+  assert.equal(r.status,'aprovado');
+  assert.deepEqual(r.trechos,[trecho]);
+  assert.deepEqual(r.decisoes,oficial.decisoes);
+  assert.deepEqual(r.uso,oficial.uso);
+  assert.deepEqual(r.complemento.trechos,resultado.trechos);
+  assert.deepEqual(r.complemento.uso,resultado.uso);
+  assert.throws(()=>b.complementar(r,resultado),/elegível/);
+  b.exportar();
+  assert.deepEqual(ler(arquivo)[youtube_id].trechos,[trecho]);
+  assert.equal(ler(arquivo)[youtube_id].complemento,undefined);
+});
