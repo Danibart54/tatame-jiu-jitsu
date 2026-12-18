@@ -7,6 +7,7 @@ const tempo = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
 const normalizar = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const nomes = v => v.tecnicas.map(t => t.id + ' · ' + t.nome).join(' / ');
 const campos = () => [...$('trechos').children];
+let central, pagina = 0;
 let videos = [], atual, alterado = false, timer;
 
 function avisar(texto) {
@@ -20,6 +21,7 @@ function listar() {
   const busca = normalizar($('busca').value.trim());
   const pendencia = $('pendencia').value;
   const itens = videos.filter(v => (!filtro || filtro === v.status)
+    && (!$('classe').value || v.tecnicas.some(t=>(v.qualidade?.[t.id]?.classe ?? 'pendente') === $('classe').value))
     && (!pendencia || (['analisado','revisao','aprovado'].includes(v.status) && v.cobertura?.[pendencia]?.length))
     && normalizar([v.youtube_id, v.titulo, nomes(v)].join(' ')).includes(busca));
   $('lista').replaceChildren();
@@ -130,6 +132,7 @@ function abrir(v) {
   $('etapa').textContent = etapas[v.status];
   $('dados').textContent = [v.idioma, v.duracao_seg && tempo(v.duracao_seg), v.youtube_id].filter(Boolean).join(' · ');
   $('tecnicas').textContent = nomes(v);
+  qualidade(v);
   $('externo').href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.youtube_id);
   $('player').replaceChildren();
   const carregar = document.createElement('button');
@@ -138,19 +141,43 @@ function abrir(v) {
   $('player').append(carregar);
   const editavel = v.disponivel && v.duracao_seg > 0 && !['candidato', 'indisponivel'].includes(v.status);
   $('motivo').textContent = v.decisoes?.at(-1)?.nota || v.motivo || (v.status === 'revisao' && v.avisos?.join(' ')) || (editavel ? '' : 'Verifique a disponibilidade antes de revisar este vídeo.');
-  $('edicao').hidden = !editavel;
+  $('edicao').hidden = !editavel || central?.somenteLeitura !== false;
+  $('evidencias').replaceChildren();
+  if ($('edicao').hidden) {
+    for (const t of v.trechos ?? []) {
+      const item = artigo($('evidencias'), t.tecnica_id + ' · ' + tempo(t.inicio_seg) + ' – ' + tempo(t.fim_seg), t.evidencia);
+      const rever = criar('button','Rever trecho');
+      rever.onclick = () => tocar(t);
+      item.append(rever);
+    }
+  }
+  mostrarTrechos($('evidencias'),v.complemento?.trechos,'Recortes complementares para conferência');
   $('trechos').replaceChildren();
   $('conferi').checked = false;
-  if (editavel) v.trechos?.forEach(adicionar);
+  if (!$('edicao').hidden) v.trechos?.forEach(adicionar);
   atualizar();
 }
 
-async function mostrarCota() {
+function mostrarTrechos(pai, trechos, titulo) {
+  if (!trechos?.length) return;
+  const caixa = criar('details');
+  caixa.append(criar('summary',titulo+' · '+trechos.length));
+  for (const t of trechos) {
+    const intervalo = tempo(t.inicio_seg)+' – '+tempo(t.fim_seg);
+    caixa.append(criar('p',[t.tecnica_id,intervalo,t.evidencia].filter(Boolean).join(' · ')));
+    if (t.youtube_id) {
+      caixa.append(criar('p',[classificacoes[t.status],t.aprovada?'Trecho aprovado':'Aguardando revisão',t.motivo].filter(Boolean).join(' · ')));
+      linkVideo(caixa,t.youtube_id,'Conferir vídeo · '+t.youtube_id);
+    }
+  }
+  pai.append(caixa);
+}
+
+async function mostrarCota(dados) {
   try {
-    const resp=await fetch('/api/cota');
-    if (!resp.ok) throw Error();
-    const {uso,limites,pendentes,renova,ate,motivo,modelo,extra}=await resp.json();
-    $('fila').textContent=modelo+' · '+pendentes.length+' na fila · '+uso.tokens.toLocaleString('pt-BR')+' tokens registrados hoje';
+    const {uso,limites,pendentes,renova,ate,motivo,modelo,extra}=dados ?? await obter('/api/cota');
+    const nFila=Array.isArray(pendentes) ? pendentes.length : pendentes ?? central?.progresso.pendentes;
+    $('fila').textContent=(modelo || 'Gemini')+' · '+nFila+' na fila · '+uso.tokens.toLocaleString('pt-BR')+' tokens registrados hoje';
     $('medidas').replaceChildren();
     for(const [k,nome] of [['rpd','Pedidos hoje'],['rpm','Pedidos em 60 s'],['tpm','Tokens de entrada em 60 s']]) {
       const item=document.createElement('div');
@@ -169,7 +196,6 @@ async function mostrarCota() {
       uso.semMedicao ? uso.semMedicao+' tentativa(s) sem medição de tokens.' : ''].filter(Boolean).join(' ');
   } catch { $('limite').textContent='Não foi possível consultar o registro de consumo.'; }
 }
-mostrarCota();
 setInterval(mostrarCota,30000);
 $('pendencia').onchange = listar;
 $('busca').oninput = listar;
@@ -181,6 +207,7 @@ window.onbeforeunload = e => { if (alterado) e.preventDefault(); };
 
 $('edicao').onsubmit = async e => {
   e.preventDefault();
+  if ($('edicao').hidden || central?.somenteLeitura !== false) return;
   const status = e.submitter?.value;
   if (!status || (status === 'aprovado' && $('aprovar').disabled)) return;
   const nota = prompt(status === 'rejeitado' ? 'Por que rejeitar o vídeo? (até 500 caracteres)' : 'Correção ou orientação do professor (opcional, até 500 caracteres)', '');
@@ -199,6 +226,7 @@ $('edicao').onsubmit = async e => {
     Object.assign(atual, dados);
     contagens();
     abrir(atual);
+    await carregarCentral();
     avisar('Decisão salva. ' + etapas[atual.status] + ' · ' + youtube_id);
   } catch (erro) {
     avisar(erro.message);
@@ -207,12 +235,213 @@ $('edicao').onsubmit = async e => {
   }
 };
 
+const classificacoes = {
+  confirmada:'Confirmada', parcial:'Parcial', contraditoria:'Contraditória',
+  sem_evidencia:'Sem evidência', geral:'Geral',
+};
+const classes = {excelente:'Excelente', revisao:'Revisar', alternativa:'Buscar alternativa'};
+const criterios = {
+  compatibilidade:'Compatibilidade com a técnica (30%)', clareza:'Clareza visual (20%)',
+  explicacao:'Explicação (20%)', detalhes:'Demonstração dos detalhes (15%)',
+  seguranca:'Segurança da execução (10%)', audio:'Áudio (5%)',
+};
+const numero = n => Number.isFinite(n) ? n.toLocaleString('pt-BR') : '—';
+const criar = (tag, texto) => {
+  const el = document.createElement(tag);
+  if (texto != null) el.textContent = texto;
+  return el;
+};
+function artigo(pai, titulo, ...linhas) {
+  const el = criar('article');
+  el.append(criar('h3',titulo));
+  for (const texto of linhas.filter(Boolean)) el.append(criar('p',texto));
+  pai.append(el);
+  return el;
+}
+function qualidade(v) {
+  $('qualidade').replaceChildren();
+  for (const t of v.tecnicas) {
+    const q = v.qualidade?.[t.id];
+    if (!q) {
+      $('qualidade').append(criar('p', t.id + ' · Sem nota de qualidade'));
+      continue;
+    }
+    const caixa = criar('details');
+    caixa.className = q.classe;
+    caixa.append(criar('summary', t.id + ' · ' + numero(q.nota) + '/100 · ' + classes[q.classe]));
+    caixa.append(criar('p',q.justificativa));
+    const itens = criar('ul');
+    for (const [k,nome] of Object.entries(criterios)) itens.append(criar('li',nome + ' · ' + numero(q.criterios[k])));
+    caixa.append(itens);
+    $('qualidade').append(caixa);
+  }
+}
+
+const areas = document.querySelectorAll('#areas button');
+function mostrar(id) {
+  for (const botao of areas) {
+    const alvo = botao.getAttribute('aria-controls');
+    $(alvo).hidden = alvo !== id;
+    if (alvo === id) botao.setAttribute('aria-current','page');
+    else botao.removeAttribute('aria-current');
+  }
+  if (id !== 'catalogo' && $('player').querySelector('iframe')) {
+    const voltar = criar('button','▶ Abrir vídeo');
+    voltar.onclick = () => tocar();
+    $('player').replaceChildren(voltar);
+  }
+}
+for (const botao of areas) botao.onclick = () => mostrar(botao.getAttribute('aria-controls'));
+
+function linkVideo(pai, id, texto='Ver vídeo') {
+  if (!id || !/^[\w-]{11}$/.test(id)) return;
+  const video = videos.find(v => v.youtube_id === id);
+  if (!video) {
+    const a = criar('a', texto + ' no YouTube ↗');
+    a.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(id);
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    pai.append(a);
+    return;
+  }
+  const abrirVideo = criar('button',texto);
+  abrirVideo.onclick = () => {
+    if (alterado && atual !== video && !confirm('Descartar alterações sem salvar?')) return;
+    for (const filtro of ['busca','filtro','classe','pendencia']) $(filtro).value = '';
+    mostrar('catalogo');
+    if (atual !== video) abrir(video);
+    else listar();
+    $('titulo').focus();
+  };
+  pai.append(abrirVideo);
+}
+
+function listarQuiz(n=0) {
+  const busca = normalizar($('busca-quiz').value.trim());
+  const status = $('status-quiz').value;
+  const lista = central.quizzes.filter(q => (!status || status === q.status) &&
+    normalizar([q.enunciado,q.resposta,q.tecnica_id,q.youtube_id,q.motivo,...(q.fontes ?? []).map(f=>f.youtube_id)].join(' ')).includes(busca));
+  const tamanho = 20;
+  pagina = Math.max(0, Math.min(n, Math.ceil(lista.length/tamanho)-1));
+  const inicio = pagina*tamanho;
+  const parte = lista.slice(inicio,inicio+tamanho);
+  $('resultado-quiz').textContent = parte.length ? (inicio+1)+' a '+(inicio+parte.length)+' de '+numero(lista.length)+' perguntas' : 'Nenhuma pergunta encontrada.';
+  $('anterior').disabled = !inicio;
+  $('proxima').disabled = inicio+tamanho >= lista.length;
+  $('perguntas').replaceChildren();
+  for (const q of parte) {
+    const el = artigo($('perguntas'), [q.tecnica_id,q.numero && 'Questão '+q.numero,classificacoes[q.status]].filter(Boolean).join(' · '),
+      q.enunciado, q.resposta && 'Resposta da base · '+q.resposta, q.motivo);
+    el.className = q.status;
+    if (q.fontes?.length) mostrarTrechos(el,q.fontes,'Evidências');
+    else linkVideo(el,q.youtube_id,'Ver vídeo · '+q.youtube_id);
+  }
+}
+$('anterior').onclick = () => { listarQuiz(pagina-1); $('status-quiz').focus(); };
+$('proxima').onclick = () => { listarQuiz(pagina+1); $('status-quiz').focus(); };
+$('busca-quiz').oninput = $('status-quiz').onchange = () => listarQuiz();
+$('classe').onchange = listar;
+$('recarregar').onclick = () => location.reload();
+
+function historico() {
+  const busca = normalizar($('busca-historico').value.trim());
+  const registros = central.memoria.videos.filter(v => normalizar(JSON.stringify(v)).includes(busca));
+  $('registros').replaceChildren();
+  $('resultado-historico').textContent = numero(registros.length)+' vídeos encontrados.';
+  for (const v of registros) {
+    const el = artigo($('registros'),v.id+' · '+(etapas[v.status] || v.status),
+      v.tecnicas?.map(t=>t.id+' · '+t.nome).join(' / '),
+      numero(v.tokens)+' tokens registrados'+(v.semMedicao ? ' · '+v.semMedicao+' sem medição' : ''),
+      v.motivo,v.falha,...(v.avisos ?? []));
+    for (const d of v.decisoes ?? []) {
+      const data = new Date(d.revisado).toLocaleString('pt-BR');
+      el.append(criar('p',[data, etapas[d.status], d.nota].filter(Boolean).join(' · ')));
+      mostrarTrechos(el,d.antes,'Antes da decisão');
+      mostrarTrechos(el,d.trechos,'Após a decisão');
+    }
+    linkVideo(el,v.id);
+  }
+}
+$('busca-historico').oninput = historico;
+
+function preencher() {
+  const {progresso:p,integridade:i,quizzes,agentes,memoria,historico:dias,propostas} = central;
+  $('modo').textContent = central.somenteLeitura ? 'Cópia da fila remota · somente leitura' : 'Curadoria local · revisão habilitada';
+  for (const id of ['numeros','equipe','dias','propostas','revisar','fontes']) $(id).replaceChildren();
+  for (const [nome,n,alerta] of [
+    ['Técnicas',p.tecnicas],['Avaliadas',p.avaliadas],['Vídeos',p.videos],['Processados',p.processados],
+    ['Pendentes',p.pendentes],['Perguntas',quizzes.length],['Alertas importantes',i?.importante,true],['Erros bloqueantes',i?.bloqueante,true],
+  ]) {
+    const item = criar('div');
+    item.append(criar('strong',numero(n)),nome);
+    if (alerta && n) item.className='alerta';
+    $('numeros').append(item);
+  }
+  if (!i) $('modo').append(' · Relatório de integridade indisponível');
+  if (p.falhas) $('modo').append(' · Falhas na fila de vídeos: '+p.falhas);
+  mostrarCota(central.cota);
+  const status = $('status-quiz').value;
+  $('status-quiz').replaceChildren(new Option('Todas as perguntas',''));
+  for (const [id,nome] of Object.entries(classificacoes)) {
+    const qtd = quizzes.filter(q=>q.status===id).length;
+    $('status-quiz').add(new Option(nome+' ('+numero(qtd)+')',id));
+  }
+  $('status-quiz').value = status;
+  listarQuiz(pagina);
+  for (const a of agentes) artigo($('equipe'),a.nome,a.descricao);
+  if (!agentes.length) $('equipe').append('Nenhum perfil de agente disponível.');
+  for (const d of dias) {
+    const linha = criar('tr');
+    const dia = criar('th',d.dia);
+    dia.scope = 'row';
+    linha.append(dia,...[d.pedidos,d.tokens,d.semMedicao].map(n=>criar('td',numero(n))));
+    $('dias').append(linha);
+  }
+  if (!dias.length) {
+    const linha = $('dias').insertRow();
+    const celula = linha.insertCell();
+    celula.colSpan=4;
+    celula.textContent='Sem solicitações registradas.';
+  }
+  for (const v of propostas) {
+    const el = artigo($('propostas'),[v.tecnica_id,v.nome].filter(Boolean).join(' · '),v.motivo,v.titulo,v.canal,
+      [v.status,Number.isFinite(v.nota) ? numero(v.nota)+'/100' : ''].filter(Boolean).join(' · '));
+    mostrarTrechos(el,v.trechos,'Trechos da alternativa');
+    linkVideo(el,v.youtube_id,'Ver original');
+    linkVideo(el,v.candidato,'Ver alternativa');
+  }
+  if (!propostas.length) $('propostas').append('Nenhuma substituição registrada.');
+  for (const v of videos.filter(v=>['revisao','analisado'].includes(v.status))) {
+    const el = artigo($('revisar'),v.titulo || v.youtube_id,nomes(v),etapas[v.status]);
+    linkVideo(el,v.youtube_id,'Conferir trechos');
+  }
+  if (!$('revisar').childElementCount) $('revisar').append('Nenhuma revisão pendente.');
+  for (const f of memoria.fontes) artigo($('fontes'),f.titulo.replace(/^#+\s*/,''),f.fonte);
+  historico();
+}
+
+async function obter(url) {
+  const resp = await fetch(url);
+  if (!resp.ok) throw Error();
+  return resp.json();
+}
+async function carregarCentral() {
+  try {
+    central = await obter('/api/central');
+    preencher();
+  } catch {
+    central = null;
+    $('edicao').hidden = true;
+    $('modo').textContent = 'Central indisponível. Atualize o painel para habilitar a revisão.';
+    for (const b of areas) b.disabled = b.getAttribute('aria-controls') !== 'catalogo';
+    mostrarCota();
+  }
+}
 try {
-  const resp = await fetch('/api/videos');
-  if (!resp.ok) throw new Error();
-  videos = await resp.json();
+  videos = await obter('/api/videos');
   contagens();
-  if (videos.length) abrir(videos.find(v => ['analisado', 'revisao'].includes(v.status)) || videos[0]);
+  await carregarCentral();
+  if (videos.length) abrir(videos.find(v => ['analisado','revisao'].includes(v.status)) || videos[0]);
   else listar();
 } catch {
   $('resumo').textContent = 'Falha ao abrir o catálogo. Confira o servidor e recarregue.';

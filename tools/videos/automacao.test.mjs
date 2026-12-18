@@ -36,7 +36,7 @@ test('transferência cifrada, reserva durável, retomada e consulta sem duplicar
   gravar('local/videos/fila.json',{acervo:true,modelo,pendentes:[id],falhas:{},tentativas:{},parciais:{}});
   const local=(...args)=>cmd(join(raiz,'local'),process.execPath,'tools/videos/automacao.mjs',...args);
   local('transferir',local('publica').split(' ').at(-1));
-  writeFileSync(join(raiz,'runner/mock.mjs'),`globalThis.fetch=async()=>Response.json({
+  writeFileSync(join(raiz,'runner/mock.mjs'),`globalThis.fetch=async url=>String(url).includes('/search?')?Response.json({items:[]}):Response.json({
     candidates:[{finishReason:'STOP',content:{parts:[{text:'{"trechos":[]}'}]}}],usageMetadata:{totalTokenCount:123}});`);
   const rodar=()=>cmd(join(raiz,'runner'),process.execPath,'--import','./mock.mjs','tools/videos/automacao.mjs','executar');
   const git=(...args)=>cmd(remoto,'git',...args);

@@ -1,5 +1,13 @@
 # Fila de decisões do dono
 
+## Desenvolvimento solicitado em 18/12/2026
+
+**Pendente · Migrar para um sistema multiagente.** Pedido do dono após a criação da central. Começar por um piloto em que um coordenador distribui tarefas entre pesquisa, verificação, análise, auditoria de quiz e revisão. Registrar responsável, entrada, resultado, versão e próxima ação por tarefa. Usar a memória compartilhada e uma fila única com reservas antes de chamar o Gemini.
+
+Comparar o piloto com o fluxo atual sobre a mesma amostra de evidências, medindo tempo, tokens, análises duplicadas e correções do professor. Validar retomada sem duplicações e respeito ao limite gratuito antes de substituir a automação. O professor continua aprovando o conteúdo.
+
+## Histórico da fila de decisões
+
 Gerada em 2026-12-16 (conselho, item 25), **à mão pelo supervisor**. Esta é a única versão manual: a próxima deve sair do script especificado na seção 4.
 Idade = dias desde o campo `data` do item. Todos os itens com data são de 2026-12-16, então a idade é 0. As 2 lutas não têm `data` e aparecem como "?". O alerta do README (linha 126: "fila de aprovação passou de uma semana") dispara quando a idade passar de 7 dias.
 

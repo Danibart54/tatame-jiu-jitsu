@@ -3,22 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Curadoria de vídeos · Tatame</title>
+  <title>Central de controle · Tatame</title>
   <link rel="stylesheet" href="./painel.css">
   <script type="module" src="./painel.js"></script>
 </head>
 <body>
   <header>
     <strong class="marca">Tatame</strong>
-    <h1>Curadoria de vídeos</h1>
+    <h1>Central de controle</h1>
     <span id="resumo">Carregando catálogo…</span>
   </header>
-  <section id="cota" aria-label="Consumo local do Gemini">
-    <div class="linha"><strong>Gemini · uso nesta instalação</strong><span id="fila"></span></div>
+  <main>
+    <div class="linha">
+      <span id="modo" role="status">Conferindo a fila…</span>
+      <button id="recarregar">Atualizar painel</button>
+    </div>
+    <section id="numeros" aria-label="Visão geral"></section>
+    <section id="cota" aria-label="Consumo local do Gemini">
+    <div class="linha"><strong>Gemini · consumo registrado</strong><span id="fila"></span></div>
     <div id="medidas"></div>
     <p id="limite">Consultando o registro local…</p>
   </section>
-  <main>
+    <nav id="areas" aria-label="Áreas de controle">
+      <button aria-controls="catalogo" aria-current="page">Vídeos</button>
+      <button aria-controls="quizzes">Quizzes</button>
+      <button aria-controls="agentes">Agentes</button>
+      <button aria-controls="consumo">Consumo</button>
+      <button aria-controls="revisoes">Revisões</button>
+      <button aria-controls="historico">Histórico</button>
+    </nav>
+    <div id="catalogo">
     <aside aria-label="Catálogo">
       <label>Buscar no catálogo
         <input id="busca" type="search" placeholder="Técnica, código ou vídeo">
@@ -31,6 +45,15 @@
           <option value="faltam">Técnicas sem trecho após análise</option>
         </select>
       </label>
+      <label>Qualidade por técnica
+        <select id="classe">
+          <option value="">Todas as notas</option>
+          <option value="excelente">Excelente · 85 a 100</option>
+          <option value="revisao">Revisar · 70 a 84</option>
+          <option value="alternativa">Buscar alternativa · abaixo de 70</option>
+          <option value="pendente">Sem nota</option>
+        </select>
+      </label>
       <p id="quantidade" role="status"></p>
       <nav id="lista" aria-label="Vídeos encontrados"></nav>
     </aside>
@@ -38,10 +61,12 @@
       <div class="linha"><span id="etapa"></span><span id="dados"></span></div>
       <h2 id="titulo" tabindex="-1"></h2>
       <p id="tecnicas"></p>
+      <div id="qualidade"></div>
       <div id="player"></div>
       <a id="externo" target="_blank" rel="noopener">Ver no YouTube ↗</a>
       <p id="motivo"></p>
-      <form id="edicao">
+      <div id="evidencias"></div>
+      <form id="edicao" hidden>
         <div class="linha">
           <h3>Trechos da aula</h3>
           <button type="button" id="novo">+ Adicionar trecho</button>
@@ -58,6 +83,45 @@
           <button type="submit" value="rejeitado" id="rejeitar" formnovalidate>Rejeitar</button>
         </div>
       </form>
+    </section>
+    </div>
+    <section id="quizzes" hidden>
+      <h2>Auditoria dos quizzes</h2>
+      <p>As classificações orientam a revisão do professor. Perguntas gerais independem de um vídeo.</p>
+      <div class="filtros">
+        <label>Buscar pergunta <input id="busca-quiz" type="search" placeholder="Texto, técnica ou vídeo"></label>
+        <label>Classificação <select id="status-quiz"></select></label>
+      </div>
+      <p id="resultado-quiz" role="status"></p>
+      <div id="perguntas"></div>
+      <div class="linha"><button id="anterior">Anterior</button><button id="proxima">Próxima</button></div>
+    </section>
+    <section id="agentes" hidden>
+      <h2>Equipe de agentes</h2>
+      <p><strong>Na fila de desenvolvimento</strong> · Piloto de coordenação multiagente com memória compartilhada e cota única. A execução atual continua com uma fila central.</p>
+      <div id="equipe" class="grade"></div>
+    </section>
+    <section id="consumo" hidden>
+      <h2>Consumo por dia</h2>
+      <p>O dia segue o horário de Los Angeles. Os totais incluem somente os tokens informados pelo Gemini. Falhas também podem consumir solicitações.</p>
+      <table>
+        <thead><tr><th scope="col">Dia</th><th scope="col">Pedidos</th><th scope="col">Tokens</th><th scope="col">Sem medição</th></tr></thead>
+        <tbody id="dias"></tbody>
+      </table>
+    </section>
+    <section id="revisoes" hidden>
+      <h2>Substituições de vídeos</h2>
+      <p>Confira as alternativas antes de decidir. A troca depende de aprovação humana.</p>
+      <div id="propostas" class="grade"></div>
+      <h2>Trechos para revisar</h2>
+      <div id="revisar" class="grade"></div>
+    </section>
+    <section id="historico" hidden>
+      <h2>Memória compartilhada</h2>
+      <details><summary>Decisões e padrões técnicos</summary><div id="fontes"></div></details>
+      <label>Buscar no histórico de vídeos <input id="busca-historico" type="search" placeholder="Código, decisão, erro ou nota"></label>
+      <p id="resultado-historico" role="status"></p>
+      <div id="registros"></div>
     </section>
   </main>
   <div id="aviso" role="status"></div>

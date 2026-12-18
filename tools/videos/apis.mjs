@@ -1,13 +1,15 @@
 import {controle,erroLimite,modeloAtual} from './cota.mjs';
+import {formatoQualidade,instrucaoQualidade,lerQualidade} from './qualidade.mjs';
+import {prepararAuditoria,lerAuditoria} from './auditoria.mjs';
 // Executado apenas no Node. Nunca encaminhar chaves, URLs de requisição ou corpos de erros ao painel.
 const idValido = id => typeof id === 'string' && /^[\w-]{11}$/.test(id);
-function chave(nome) {
+export function chave(nome) {
   const valor = process.env[nome]?.trim();
   if (!valor) throw Error('Configure ' + nome + ' no ambiente local.');
   return valor;
 }
 
-async function requisitar(servico, url, timeout, opcoes = {}) {
+export async function requisitar(servico, url, timeout, opcoes = {}) {
   let resposta;
   try {
     resposta = await fetch(url, { ...opcoes, redirect: 'error', signal: AbortSignal.timeout(timeout) });
@@ -44,6 +46,8 @@ function metadados(youtube_id, item) {
     motivo = 'Restrição no Brasil';
   return {
     youtube_id, disponivel: !motivo, titulo: s?.title ?? '',
+    ...(s?.channelId ? {canal_id:s.channelId} : {}),
+    ...(s?.channelTitle ? {canal:s.channelTitle} : {}),
     idioma: s?.defaultAudioLanguage ?? s?.defaultLanguage ?? '', duracao_seg, motivo
   };
 }
@@ -58,7 +62,7 @@ export async function consultarVideos(ids) {
     const url = new URL('https://www.googleapis.com/youtube/v3/videos');
     url.search = new URLSearchParams({
       part: 'snippet,status,contentDetails', id: lote.join(','), key: chave('YOUTUBE_API_KEY'),
-      fields: 'items(id,snippet(title,defaultAudioLanguage,defaultLanguage),status(privacyStatus,uploadStatus,embeddable),contentDetails(duration,regionRestriction,contentRating(ytRating)))'
+      fields: 'items(id,snippet(title,channelId,channelTitle,defaultAudioLanguage,defaultLanguage),status(privacyStatus,uploadStatus,embeddable),contentDetails(duration,regionRestriction,contentRating(ytRating)))'
     });
     const dados = await requisitar('YouTube', url, 30000);
     if (!Array.isArray(dados?.items)) throw Error('Resposta inválida do YouTube.');
@@ -79,20 +83,22 @@ function formato(tecnicas, duracao, inicio) {
     evidencia: { type: 'STRING' }, confianca: { type: 'STRING', enum: confiancas }
   };
   return {
-    type: 'OBJECT', required: ['trechos'], properties: {
+    type: 'OBJECT', required: ['trechos','qualidade'], properties: {
+      qualidade: formatoQualidade(tecnicas),
       trechos: { type: 'ARRAY', items: { type: 'OBJECT', required: Object.keys(campos), properties: campos } }
     }
   };
 }
 
-function lerTrechos(resposta, tecnicas, duracao_seg, inicio) {
+function lerTrechos(resposta, tecnicas, duracao_seg, inicio, perguntas) {
   const candidato = resposta?.candidates?.[0];
   if (candidato?.finishReason !== 'STOP') throw Error('Gemini não concluiu a análise do vídeo.');
-  let trechos;
+  let dados;
   try {
     const texto = candidato.content.parts.filter(p => !p.thought).map(p => p.text).join('');
-    trechos = JSON.parse(texto).trechos;
+    dados = JSON.parse(texto);
   } catch { throw Error('Gemini retornou uma análise ilegível.'); }
+  const trechos=dados?.trechos;
   if (!Array.isArray(trechos)) throw Error('Análise sem lista de trechos.');
   const validos = [], avisos = [];
   for (const [i, t] of trechos.entries()) {
@@ -111,7 +117,9 @@ function lerTrechos(resposta, tecnicas, duracao_seg, inicio) {
     if (erros.length) avisos.push('Trecho ' + (i + 1) + ' descartado • ' + erros.join(', '));
     else validos.push({ tecnica_id, inicio_seg, fim_seg, evidencia: evidencia.trim(), confianca });
   }
-  return { trechos: validos, avisos };
+  const qualidade=lerQualidade(dados.qualidade,validos,avisos);
+  const auditoria=lerAuditoria(dados.auditoria,perguntas,validos);
+  return { trechos: validos, avisos, qualidade, auditoria };
 }
 
 export async function analisarVideo({ youtube_id, disponivel, duracao_seg, tecnicas }, dir, {inicio=0,fim=duracao_seg}={}) {
@@ -134,7 +142,7 @@ export async function analisarVideo({ youtube_id, disponivel, duracao_seg, tecni
       'Confira cada código da lista separadamente. Omita técnicas ausentes ou ambíguas. Não presuma uma execução para preencher a lista. ' +
       'Isole cada movimento em até 30 segundos, desde a preparação visível até o resultado. Separe repetições e não inclua explicações longas. ' +
       'Descreva em português a pegada, posição ou transição efetivamente observada em até 500 caracteres por trecho. ' +
-      'Avalie a confiança pela visibilidade. Não deduza pelo título ou pela fala. Retorne trechos vazios se não houver evidência visual.' }] },
+      'Avalie a confiança pela visibilidade. Não deduza pelo título ou pela fala. Retorne trechos vazios se não houver evidência visual.' + instrucaoQualidade }] },
     contents: [{ role: 'user', parts: [
       video,
       { text: JSON.stringify({ duracao_seg, tecnicas: tecnicas.map(({ id, nome }) => ({ id, nome })) }) }
@@ -142,6 +150,7 @@ export async function analisarVideo({ youtube_id, disponivel, duracao_seg, tecni
     generationConfig: { mediaResolution: 'MEDIA_RESOLUTION_LOW', responseMimeType: 'application/json', responseSchema: formato(tecnicas, fim, inicio) }
   };
   const key = chave('GEMINI_API_KEY');
+  const perguntas=prepararAuditoria(pedido,youtube_id,tecnicas,inicio,fim);
   const body = JSON.stringify(pedido);
   // Reserva conservadora a 1 fps, incluindo áudio e margem para instruções.
   const entrada = (fim-inicio) * 150 + Buffer.byteLength(body) + 4096;
@@ -154,6 +163,6 @@ export async function analisarVideo({ youtube_id, disponivel, duracao_seg, tecni
     const n = resposta?.usageMetadata?.[campo];
     if (Number.isSafeInteger(n) && n >= 0) uso[campo] = n;
   }
-  try { return { ...lerTrechos(resposta, tecnicas, fim, inicio), modelo, uso }; }
+  try { return { ...lerTrechos(resposta, tecnicas, fim, inicio, perguntas), modelo, uso }; }
   catch(e) { throw Object.assign(e,{respostaInvalida:true}); }
 }

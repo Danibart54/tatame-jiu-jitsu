@@ -18,8 +18,8 @@ const simular = (t, fn) => {
   t.after(() => { process.env = original; rmSync(dir,{recursive:true,force:true}); });
   return t.mock.method(globalThis, 'fetch', fn);
 };
-const gemini = trechos => Response.json({
-  candidates: [{ finishReason: 'STOP', content: { parts: [{ text: JSON.stringify({ trechos }) }] } }],
+const gemini = (trechos,qualidade) => Response.json({
+  candidates: [{ finishReason: 'STOP', content: { parts: [{ text: JSON.stringify({ trechos,qualidade }) }] } }],
   usageMetadata: { totalTokenCount: 101, outro: 'ignorado' }
 });
 
@@ -57,7 +57,7 @@ test('Gemini recebe somente link, duração e técnicas e filtra a saída', asyn
   const campos = JSON.parse(req.body).generationConfig.responseSchema.properties.trechos.items.properties;
   assert.deepEqual(campos.tecnica_id.enum, ['M01']);
   assert.equal(campos.fim_seg.maximum, 120);
-  assert.deepEqual(r, { avisos: [], modelo: 'modelo', uso: { totalTokenCount: 101 }, trechos: [trecho] });
+  assert.deepEqual(r, { avisos: [], qualidade:{}, auditoria:[], modelo: 'modelo', uso: { totalTokenCount: 101 }, trechos: [trecho] });
 });
 
 test('Não aceita tempo, referência, confiança ou evidência inválidos', async t => {
@@ -106,4 +106,26 @@ test('429 do conector impede nova chamada inclusive depois de reabrir o controle
   await assert.rejects(analisarVideo(video,dir),/429/);
   assert.equal(f.mock.callCount(),1);
   assert.equal(controle(dir).resumo().uso.rpd,1);
+});
+
+test('a mesma chamada coleta os seis critérios e descarta a nota enviada pelo modelo',async t=>{
+  const criterios={compatibilidade:100,clareza:90,explicacao:80,detalhes:60,seguranca:100,audio:40};
+  const nota={tecnica_id:'M01',criterios,justificativa:'Áudio baixo',nota:100};
+  const f=simular(t,async()=>gemini([trecho],[nota]));
+  const r=await analisarVideo(video,dir);
+  assert.equal(f.mock.callCount(),1);
+  assert.deepEqual(r.qualidade.M01,{criterios,nota:85,classe:'excelente',justificativa:'Áudio baixo'});
+  const pedido=JSON.parse(f.mock.calls[0].arguments[1].body);
+  assert.deepEqual(pedido.generationConfig.responseSchema.properties.qualidade.items.properties.criterios.required,Object.keys(criterios));
+});
+
+test('a janela longa com mais técnicas respeita a reserva de 15 mil para instruções, quiz e segurança',async t=>{
+  const {default:catalogo}=await import('../../data/videos/catalogo.json',{with:{type:'json'}});
+  const f=simular(t,async()=>gemini([],[]));
+  const maior=Math.max(...Object.values(catalogo).map(v=>v.tecnicas.length));
+  for(const v of Object.values(catalogo).filter(v=>v.tecnicas.length===maior)) {
+    await analisarVideo({...v,disponivel:true,duracao_seg:1800},dir,{inicio:0,fim:1400});
+    const body=f.mock.calls.at(-1).arguments[1].body;
+    assert.ok(Buffer.byteLength(body)+4096<=15000);
+  }
 });

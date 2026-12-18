@@ -44,3 +44,13 @@ test('painel local serve apenas a interface, a listagem e a revisão autorizada'
   assert.deepEqual(await (await enviar(valido)).json(), videos[0]);
   assert.deepEqual(gravados, videos);
 });
+
+test('central em modo remoto permite consulta e bloqueia alterações no servidor',async t=>{
+  const s=criarServidor({central:()=>({quizzes:[]}),somenteLeitura:true,revisar:()=>assert.fail()});
+  s.listen(0,'127.0.0.1');
+  await once(s,'listening');
+  t.after(()=>s.close());
+  const origin='http://127.0.0.1:'+s.address().port;
+  assert.deepEqual(await (await fetch(origin+'/api/central')).json(),{quizzes:[]});
+  assert.equal((await fetch(origin+'/api/revisar',{method:'POST',headers:{origin}})).status,403);
+});

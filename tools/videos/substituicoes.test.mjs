@@ -1,0 +1,64 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,rmSync,mkdirSync,writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {curadoria} from './curadoria.mjs';
+import {complementarFila,propostas,temExtras} from './substituicoes.mjs';
+import {controle,gravarEstado,lerEstado} from './cota.mjs';
+import {pesos} from './qualidade.mjs';
+import {consumo} from './central.mjs';
+
+test('complemento e alternativas preservam o original, usam a mesma cota e não se repetem',async t=>{
+  const raiz=mkdtempSync(join(tmpdir(),'pesquisa-'));
+  const dir=join(raiz,'videos');
+  const ambiente=process.env;
+  process.env={...ambiente,GEMINI_MODEL:'gemini-3.6-flash',GEMINI_API_KEY:'teste'};
+  t.after(()=>{process.env=ambiente;rmSync(raiz,{recursive:true,force:true});});
+  const youtube_id='abcdefghijk',id='G03';
+  const tecnicas=[{id,nome:'Armlock',videos:[{youtube_id}]}];
+  mkdirSync(join(raiz,'public/data'),{recursive:true});
+  gravarEstado(join(raiz,'public/data/tecnicas.json'),{tecnicas});
+  const b=curadoria(raiz);
+  b.gerar();
+  writeFileSync(join(raiz,'data/videos/analises.json'),'{}');
+  const meta={youtube_id,disponivel:true,duracao_seg:30,titulo:'Aula'};
+  b.verificar(b.listar(),[meta]);
+  const cache=join(dir,'curadoria.json');
+  const v=lerEstado(cache);
+  Object.assign(v[youtube_id],{trechos:[],status:'revisao',modelo:'antigo'});
+  gravarEstado(cache,v);
+  const c=controle(dir);
+  c.configurar({gratuito:true,rpd:20,rpm:5,tpm:250000});
+  const agora=Date.now()+86400000;
+  t.mock.method(Date,'now',()=>agora);
+  let pedidos=0,buscas=0;
+  const buscar=async()=>{buscas++;return ['1234567890a','1234567890b'].map(youtube_id=>({...meta,youtube_id}));};
+  t.mock.method(globalThis,'fetch',async()=>{
+    const nota=++pedidos===3?91:58;
+    const dados={trechos:[{tecnica_id:id,inicio_seg:0,fim_seg:5,evidencia:'Simulação',confianca:'alta'}],
+      qualidade:[{tecnica_id:id,justificativa:'Simulação',criterios:Object.fromEntries(Object.keys(pesos).map(k=>[k,nota]))}]};
+    return Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify(dados)}]}}],usageMetadata:{totalTokenCount:200}});
+  });
+  const lote={pendentes:['outro'],falhas:{}};
+  await complementarFila(b,lote,dir,()=>{},buscar);
+  const gravado=lerEstado(join(dir,'fila.json'));
+  await complementarFila(b,gravado,dir,()=>{},buscar);
+  assert.equal(buscas,1);
+  assert.equal(pedidos,3);
+  assert.equal(controle(dir).resumo().uso.rpd,3);
+  assert.equal(temExtras(b.listar(),gravado),false);
+  assert.deepEqual(b.obter(youtube_id).trechos,[]);
+  assert.equal(b.obter(youtube_id).complemento.trechos.length,1);
+  assert.deepEqual(propostas(b.listar(),gravado).map(v=>[v.nota,v.status]),
+    [[91,'Aprovação pendente'],[58,'Buscar outra fonte']]);
+  assert.equal(b.exportar(),0);
+  assert.deepEqual(gravado.pendentes,['outro']);
+});
+
+test('histórico respeita a meia-noite do Pacífico e distingue tokens sem medição',()=>{
+  const em=Date.parse('2026-12-19T08:00Z');
+  assert.deepEqual(consumo([{em:em-1},{em,total:12}]),[
+    {dia:'2026-12-19',pedidos:1,tokens:12,semMedicao:0},
+    {dia:'2026-12-18',pedidos:1,tokens:0,semMedicao:1}]);
+});

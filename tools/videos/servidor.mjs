@@ -49,7 +49,7 @@ async function receber(req, res, revisar) {
 }
 
 /** Iniciar com .listen(porta, '127.0.0.1'). Nenhuma pasta do repositório é servida. */
-export function criarServidor({ listar, revisar, situacao }) {
+export function criarServidor({ listar, revisar, situacao, central, somenteLeitura=false }) {
   return createServer({ requestTimeout: 15000 }, async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -64,8 +64,9 @@ export function criarServidor({ listar, revisar, situacao }) {
       return json(res, 403, { erro: 'Origem não permitida.' });
     }
     try {
-      if (req.method === 'POST' && req.url === '/api/revisar') return await receber(req, res, revisar);
+      if (req.method === 'POST' && req.url === '/api/revisar') return somenteLeitura ? json(res,403,{erro:'Cópia somente para consulta.'}) : await receber(req, res, revisar);
       if (req.method === 'GET') {
+        if (req.url === '/api/central' && central) return json(res,200,await central());
         if (req.url === '/api/cota' && situacao) return json(res, 200, situacao());
         if (req.url === '/api/videos') return json(res, 200, await listar());
         const arquivo = arquivos.get(req.url);

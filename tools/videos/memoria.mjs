@@ -22,13 +22,15 @@ export function memoria(lista,lote,termo='',dir=pasta) {
   for(const v of lista) {
     const id=v.youtube_id;
     const pedidos=historico.filter(h=>h.id===id);
-    const falha=lote.falhas?.[id];
+    const falha=lote.falhas?.[id]??lote.errosExtras?.[id];
     const registro={id,tecnicas:v.tecnicas,status:v.status,modelo:v.modelo,motivo:v.motivo,
-      avisos:v.avisos,decisoes:v.decisoes,falha,tentativas:lote.tentativas?.[id],
+      avisos:v.avisos,decisoes:v.decisoes,qualidade:v.qualidade,falha,
+      erros:pedidos.filter(h=>h.estado!=='recebido').map(({em,estado})=>({em,estado})),
+      pesquisas:(lote.pesquisas??[]).filter(p=>p.youtube_id===id || p.candidatos?.includes(id)),tentativas:lote.tentativas?.[id],
       tokens:pedidos.reduce((n,h)=>n+(h.total??0),0),semMedicao:pedidos.filter(h=>!h.total).length};
     if(filtro) {
-      if(!normalizar(JSON.stringify([registro,v.titulo,v.trechos,pedidos])).includes(filtro)) continue;
-      Object.assign(registro,{trechos:v.trechos,pedidos});
+      if(!normalizar(JSON.stringify([registro,v.titulo,v.trechos,v.complemento,v.auditoria,pedidos])).includes(filtro)) continue;
+      Object.assign(registro,{trechos:v.trechos,complemento:v.complemento,auditoria:v.auditoria,pedidos});
     } else if(!pedidos.length && !v.modelo && !v.revisado && !falha && !v.motivo) continue;
     videos.push(registro);
   }

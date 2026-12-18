@@ -1,3 +1,4 @@
+import {consolidarQualidade} from './qualidade.mjs';
 import {analisarVideo,consultarVideos} from './apis.mjs';
 import {controle,modeloAtual,pausa} from './cota.mjs';
 
@@ -90,8 +91,14 @@ export async function processar(banco,lote,dir,gravar) {
     parcial.resultados.push(resultado);
     gravar();
   }
+  const resultado=consolidarResultados(parcial.resultados);
+  const salvo=banco.analisar(v,resultado);
+  console.log(id,salvo.status,resultado.trechos.length,'trechos',resultado.uso.totalTokenCount,'tokens');
+}
+
+export function consolidarResultados(resultados) {
   const trechos=[], avisos=[], uso={};
-  for(const r of parcial.resultados) {
+  for(const r of resultados) {
     avisos.push(...r.avisos);
     for(const [k,n] of Object.entries(r.uso)) uso[k]=(uso[k]||0)+n;
     for(const t of r.trechos) {
@@ -99,6 +106,7 @@ export async function processar(banco,lote,dir,gravar) {
         trechos.push(t);
     }
   }
-  const salvo=banco.analisar(v,{trechos,avisos,uso,modelo:modeloAtual()});
-  console.log(id,salvo.status,trechos.length,'trechos',uso.totalTokenCount,'tokens');
+  const qualidade=consolidarQualidade(resultados);
+  const auditoria=resultados.flatMap(r=>r.auditoria??[]);
+  return {trechos,avisos,uso,qualidade,auditoria,modelo:modeloAtual()};
 }

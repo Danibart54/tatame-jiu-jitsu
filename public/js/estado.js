@@ -1,7 +1,7 @@
 // Progresso do aluno: estado, regras (revisão espaçada, sequências, metas,
 // conquistas) e estatísticas derivadas. Tudo salvo localmente.
 import { base, tecnica, nomeBloco, tecnicasDaFase } from './dados.js';
-import { hoje, somarDias, inicioSemana, paraChave } from './datas.js';
+import { hoje, somarDias, inicioSemana, paraChave, diferencaDias } from './datas.js';
 
 // v1 → v2 (ADR 006): análises de anos encerrados viram resumo em `analisesArquivadas`; o detalhe vai para o arquivo anual.
 export const VERSAO_ESTADO = 2;
@@ -821,6 +821,51 @@ export function salvarTreino(dados) {
   }
   salvar();
   return treino;
+}
+
+// Índice de acompanhamento. A regra oficial de domínio continua sendo vencer as três revisões.
+export function mapaConhecimento(data = hoje()) {
+  const pratica = new Map();
+  for (const t of estado.treinos) {
+    if (t.data > data) continue;
+    // Até uma observação por técnica e treino. O relato explícito do plano tem prioridade.
+    const resultados = new Map();
+    for (const x of t.placar?.eu ?? []) if (x.tecnicaId) resultados.set(x.tecnicaId, 1);
+    for (const id of t.naoFuncionouIds ?? []) resultados.set(id, 0);
+    const plano = t.plano;
+    if (plano?.tecnicaId && plano.tentou !== 'nao') {
+      const resultado = TESTOU[plano.testou]?.funcionou ?? plano.funcionou;
+      if (['sim', 'parcial', 'nao'].includes(resultado)) {
+        resultados.set(plano.tecnicaId, resultado === 'sim' ? 1 : resultado === 'parcial' ? 0.5 : 0);
+      }
+    }
+    for (const [id, pontos] of resultados) {
+      const r = pratica.get(id) ?? { treinos: 0, pontos: 0 };
+      r.treinos++;
+      r.pontos += pontos;
+      pratica.set(id, r);
+    }
+  }
+  return base.tecnicas.map((t) => {
+    const p = progresso(t.id);
+    const { treinos, pontos } = pratica.get(t.id) ?? { treinos: 0, pontos: 0 };
+    const revisoes = p.dominada ? INTERVALOS_REVISAO.length : (p.revisao?.etapa ?? 1) - 1;
+    const intervalo = typeof p.ultima === 'string' ? diferencaDias(p.ultima, data) : NaN;
+    const dias = Number.isFinite(intervalo) ? Math.max(0, intervalo) : null;
+    const recente = dias === null ? 0 : Math.min(10, Math.max(0, 10 - (dias - 7) / 3));
+    const avaliar = () => {
+      const estudo = 50 * p.acertos / p.perguntas + 25 * revisoes / INTERVALOS_REVISAO.length + recente;
+      // Sem relato de execução, não contar ausência como falha.
+      return Math.round(treinos ? estudo + 15 * pontos / treinos : estudo * 100 / 85);
+    };
+    const indice = p.perguntas > 0 ? avaliar() : null;
+    const nota = Number.isFinite(indice) ? Math.max(0, Math.min(100, indice)) : null;
+    const faixa = nota === null ? 'novo' : nota >= 85 ? 'forte' : nota >= 60 ? 'curso' : 'reforcar';
+    return {
+      tecnica: t, nota, faixa, revisoes, treinos, pontos, dias, acertos: p.acertos, perguntas: p.perguntas,
+      revisar: !!p.revisao && p.revisao.proxima <= data,
+    };
+  });
 }
 
 // ---------- perfil e "Meu jogo" ----------
