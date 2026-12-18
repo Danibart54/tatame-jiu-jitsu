@@ -1,0 +1,180 @@
+{
+  "id_tecnica": "G21",
+  "nome": "Armlock do triângulo",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Finalizar o braço quando o triângulo é defendido.",
+    "prerequisito": "Triângulo encaixado.",
+    "passos": [
+      "Montar o triângulo",
+      "Segurar o braço preso",
+      "Girar o quadril",
+      "Finalizar no armlock"
+    ],
+    "pontos_atencao": [
+      "Braço preso no peito",
+      "Girar o quadril",
+      "Quadril alto"
+    ],
+    "erro_comum": "Soltar o braço na transição.",
+    "principio_principal": "posicao",
+    "principios_secundarios": ["alavanca"],
+    "continuacao": { "id": "G05", "nome": "Triângulo", "quando": "Ele puxa o braço" },
+    "seguranca": "Aplique a pressão devagar e solte no primeiro tapinha. Em dúvida de regra ou segurança, o professor decide."
+  },
+  "perguntas": [
+    {
+      "id": "G21-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Você tem o triângulo, mas ele defende bem o pescoço. O que o armlock do triângulo busca?",
+      "alternativas": [
+        "Finalizar o braço que já está preso",
+        "Apertar o pescoço com mais força",
+        "Esmagar o bíceps com a sua canela",
+        "Raspar usando o peso dele para frente"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: o triângulo defendido deixa o braço pronto para o armlock.",
+        "Mais força sem ângulo não vence a defesa do pescoço.",
+        "Canela no bíceps é a chave de bíceps do triângulo (G20).",
+        "Raspar com o peso dele é a raspagem do triângulo (R14)."
+      ]
+    },
+    {
+      "id": "G21-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Qual é o ponto de partida do armlock do triângulo?",
+      "alternativas": [
+        "Ele empilhando contra o armlock reto",
+        "Triângulo encaixado, braço dentro",
+        "Lapela dele solta e puxada para fora",
+        "Pés nos bíceps e mangas controladas"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Ele empilhando no armlock é a deixa do giro completo (G18).",
+        "Certo: o armlock nasce do triângulo já encaixado.",
+        "Lapela solta é o começo do estrangulamento de lapela (G19).",
+        "Pés nos bíceps e mangas são da guarda aranha (G24)."
+      ]
+    },
+    {
+      "id": "G21-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que manter as pernas no triângulo enquanto ataca o braço?",
+      "alternativas": [
+        "Para poder soltar o braço dele com calma",
+        "Elas seguram a posição enquanto ataca",
+        "Para ficar reto e de frente para ele",
+        "Para ele conseguir levantar a postura"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Soltar o braço na transição é o erro comum.",
+        "Certo: posição antes da finalização; o triângulo é a sua base.",
+        "Reto e de frente você perde o ângulo para o armlock.",
+        "Ele levantar a postura tira o braço do seu alcance."
+      ]
+    },
+    {
+      "id": "G21-Q4",
+      "tipo": "erro",
+      "enunciado": "Na troca para o armlock, você solta o braço dele. O que acontece?",
+      "alternativas": [
+        "O armlock entra mais fácil e mais rápido",
+        "Ele recolhe o braço e escapa dos dois ataques",
+        "Ele cai de lado e você termina por cima",
+        "O triângulo aperta sozinho no pescoço"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Sem o braço preso não há armlock para encaixar.",
+        "Certo: é o erro comum; segure o braço no peito.",
+        "Soltar o braço não tira a base dele.",
+        "Com o braço solto ele também pode tirar o braço do triângulo."
+      ]
+    },
+    {
+      "id": "G21-Q5",
+      "tipo": "principio",
+      "enunciado": "Para finalizar o armlock do triângulo, o que você faz com o quadril?",
+      "alternativas": [
+        "Gira de lado e sobe, braço no peito",
+        "Deixa baixo e puxa o braço com as mãos",
+        "Fica reto, de frente para ele",
+        "Afasta e solta as pernas do triângulo"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: girar e subir o quadril faz a alavanca no cotovelo.",
+        "Só com as mãos não há alavanca para finalizar.",
+        "De frente, o cotovelo dele não fica no seu quadril.",
+        "Soltar as pernas desmonta a posição antes de finalizar."
+      ]
+    },
+    {
+      "id": "G21-Q6",
+      "tipo": "continuacao",
+      "enunciado": "Ele puxa o braço para salvar o cotovelo, mas a cabeça segue entre suas pernas. O que vem depois?",
+      "alternativas": [
+        "Voltar ao triângulo e ajustar o ângulo",
+        "Soltar as pernas e repor a guarda aberta",
+        "Insistir no armlock puxando mais forte",
+        "Pressionar o bíceps dele com a canela"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: o braço que sai do armlock reabre o triângulo (G05).",
+        "Soltar as pernas joga fora a cabeça que ainda está presa.",
+        "O braço já saiu; mais força não traz de volta.",
+        "A chave de bíceps (G20) precisa do braço preso, que ele puxou."
+      ],
+      "tecnica_relacionada": "G05"
+    },
+    {
+      "id": "G21-Q7",
+      "tipo": "situacao",
+      "enunciado": "O armlock do triângulo encaixou no treino. Como finalizar?",
+      "alternativas": [
+        "Subir o quadril devagar e soltar no tapinha",
+        "Subir o quadril de uma vez, sem aviso",
+        "Torcer o punho dele junto para garantir",
+        "Puxar o braço com força e esperar o tapinha"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: quadril alto, pressão devagar e solta no primeiro tapinha.",
+        "De uma vez, o parceiro não tem tempo de bater: risco no cotovelo.",
+        "Torcer o punho junto soma outra lesão ao armlock.",
+        "Força bruta machuca antes de o parceiro conseguir bater."
+      ],
+      "revisao_professor": true
+    },
+    {
+      "id": "G21-Q8",
+      "tipo": "comparacao",
+      "enunciado": "No armlock da guarda fechada (G02) você também gira o quadril. O que muda aqui?",
+      "alternativas": [
+        "O triângulo já prende o braço e a cabeça",
+        "Aqui não é preciso girar o quadril",
+        "Aqui o ataque começa com ele empilhando",
+        "Aqui a pressão vai no bíceps dele"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: no G02 você controla só o braço; aqui as pernas já prendem tudo.",
+        "Girar o quadril é passo dos dois armlocks.",
+        "Começar com ele empilhando é o giro completo (G18).",
+        "Pressão no bíceps é a chave de bíceps do triângulo (G20)."
+      ],
+      "tecnica_relacionada": "G02"
+    }
+  ],
+  "ancora_memoria": "Triângulo defendido? O braço já é seu: segura no peito e gira.",
+  "dica_drill": "1 minuto em dupla: monte o triângulo, segure o braço preso no peito, gire o quadril e encaixe o armlock devagar. O parceiro puxa o braço: volte ao triângulo. Repita.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: o vídeo está marcado para revisão e nenhum timestamp foi conferido. Q7 é sobre segurança da finalização: revisao_professor."
+}

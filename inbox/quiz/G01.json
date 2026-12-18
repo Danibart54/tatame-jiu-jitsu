@@ -1,0 +1,155 @@
+{
+  "id_tecnica": "G01",
+  "perguntas": [
+    {
+      "id": "G01-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Na guarda fechada, você pega a gola dele com as mãos cruzadas. O que busca?",
+      "alternativas": [
+        "Estrangular apertando a gola dos dois lados do pescoço",
+        "Quebrar a postura dele para depois raspar",
+        "Prender o braço por cima para estrangular",
+        "Puxar a gola para passar a perna no triângulo"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: as duas mãos cruzadas fecham a gola no pescoço.",
+        "Quebrar a postura (G15) vem antes; aqui a meta é finalizar.",
+        "Prender o braço por cima é o estrangulamento com overhook (G12).",
+        "O triângulo (G05) usa as pernas, não a gola cruzada."
+      ]
+    },
+    {
+      "id": "G01-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Antes de colocar a segunda mão, o que precisa estar pronto?",
+      "alternativas": [
+        "Duas pegadas rasas, uma em cada lado da gola",
+        "Primeira mão funda na gola, perto da nuca",
+        "Pé no quadril dele para girar de lado",
+        "Um braço dele dentro e outro fora"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Pegada rasa é o erro comum; o aperto não chega no pescoço.",
+        "Certo: a profundidade da primeira mão decide o estrangulamento.",
+        "Pé no quadril para girar prepara o armlock da guarda (G02).",
+        "Um braço dentro e outro fora é o requisito do triângulo (G05)."
+      ]
+    },
+    {
+      "id": "G01-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que puxar com as pernas durante o estrangulamento?",
+      "alternativas": [
+        "Para abrir a guarda e passar a perna no rosto",
+        "Para empurrar ele e criar espaço para raspar",
+        "Traz ele para perto e as pegadas apertam mais",
+        "Para ele levantar a postura e se expor"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Passar a perna no rosto é o armlock (G02), não a gola cruzada.",
+        "Espaço afasta o pescoço dele das suas mãos e solta o aperto.",
+        "Certo: as pernas puxam e a gola aperta mais; é ponto de atenção.",
+        "Ele levantar a postura é a defesa dele contra a gola."
+      ]
+    },
+    {
+      "id": "G01-Q4",
+      "tipo": "erro",
+      "enunciado": "Sua primeira pegada ficou rasa, longe da nuca. O que acontece?",
+      "alternativas": [
+        "O estrangulamento entra mais rápido e mais forte",
+        "Você ganha alavanca para abrir os cotovelos",
+        "A segunda mão fica sem lugar para pegar",
+        "O aperto não chega no pescoço e ele se defende"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Pegada rasa deixa folga na gola; o aperto fica fraco.",
+        "Sem profundidade, abrir os cotovelos só puxa pano solto.",
+        "A segunda mão ainda pega a gola; o problema é a primeira.",
+        "Certo: pegada rasa é o erro comum desta finalização."
+      ]
+    },
+    {
+      "id": "G01-Q5",
+      "tipo": "continuacao",
+      "enunciado": "Ele levanta a postura e estica os braços na sua gola. Qual ataque segue?",
+      "alternativas": [
+        "Armlock, girando no braço que ele esticou",
+        "Insistir na gola, puxando com mais força",
+        "Gola paralela, trocando as duas pegadas",
+        "Soltar a gola e só segurar a guarda fechada"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: braço esticado é a deixa para o armlock da guarda (G02).",
+        "Com a postura alta, a gola não aperta mesmo com força.",
+        "A gola paralela (G08) também precisa dele perto; ele já se afastou.",
+        "Só segurar a guarda desperdiça o braço que ele entregou."
+      ],
+      "tecnica_relacionada": "G02"
+    },
+    {
+      "id": "G01-Q6",
+      "tipo": "comparacao",
+      "enunciado": "Na gola paralela (G08) as palmas ficam iguais. Como ficam as mãos na gola cruzada?",
+      "alternativas": [
+        "As duas mãos pegam a mesma lapela dele",
+        "Uma mão na gola e a outra segurando a manga",
+        "As mãos se cruzam, cada uma na gola oposta",
+        "Uma mão na gola e a outra na nuca dele"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Usar a lapela como corda é o estrangulamento de lapela (G19).",
+        "Gola e manga é pegada de guarda, não de estrangulamento.",
+        "Certo: os braços cruzam e cada mão pega o lado oposto.",
+        "Mão na nuca não fecha a gola dos dois lados do pescoço."
+      ],
+      "tecnica_relacionada": "G08"
+    },
+    {
+      "id": "G01-Q7",
+      "tipo": "situacao",
+      "enunciado": "Você fechou o estrangulamento e ele bate no seu braço. O que fazer?",
+      "alternativas": [
+        "Apertar mais um pouco para garantir",
+        "Manter o aperto até ele bater de novo",
+        "Afrouxar as pernas e manter a gola",
+        "Soltar as duas pegadas na mesma hora"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Apertar depois do tapa machuca o parceiro; o tapa encerra.",
+        "Um tapa já basta; esperar outro é erro de segurança.",
+        "A gola continua apertando o pescoço mesmo sem as pernas.",
+        "Certo: no tapa, solta tudo na hora."
+      ],
+      "revisao_professor": true
+    },
+    {
+      "id": "G01-Q8",
+      "tipo": "situacao",
+      "enunciado": "Primeira mão funda, segunda na gola, mas o aperto não vem. O que ajustar?",
+      "alternativas": [
+        "Abrir os cotovelos e puxar ele com as pernas",
+        "Fechar os cotovelos junto ao seu peito",
+        "Empurrar ele para longe com os braços",
+        "Trocar a primeira mão por uma pegada rasa"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: cotovelos para fora e pernas puxando são pontos de atenção.",
+        "Cotovelos fechados tiram a alavanca do aperto.",
+        "Afastar ele solta a gola do pescoço.",
+        "Pegada rasa é justamente o erro comum."
+      ]
+    }
+  ],
+  "ancora_memoria": "Primeira mão funda, pernas puxam, cotovelos abrem.",
+  "dica_drill": "1 minuto em dupla na guarda fechada: coloque a primeira mão funda, puxe com as pernas, ponha a segunda mão e abra os cotovelos devagar. Solte e repita.",
+  "observacoes": "Sem pergunta de momento do vídeo: timestamp não conferido."
+}

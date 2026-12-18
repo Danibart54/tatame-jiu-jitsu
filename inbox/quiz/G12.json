@@ -1,0 +1,180 @@
+{
+  "id_tecnica": "G12",
+  "nome": "Estrangulamento com overhook",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Estrangular prendendo o braço por cima.",
+    "prerequisito": "Overhook firme.",
+    "passos": [
+      "Prender o braço dele por cima (overhook)",
+      "Com essa mão, pegar a gola oposta",
+      "Outra mão empurra a cabeça para o lado",
+      "Apertar puxando a gola"
+    ],
+    "pontos_atencao": [
+      "Overhook firme",
+      "Pegada na gola",
+      "Empurrar a cabeça"
+    ],
+    "erro_comum": "Overhook solto.",
+    "principio_principal": "pegadas",
+    "principios_secundarios": ["alavanca"],
+    "continuacao": { "id": "G05", "nome": "Triângulo", "quando": "Ele puxa o braço" },
+    "seguranca": "Aplique a pressão devagar e solte no primeiro tapinha. Em dúvida de regra ou segurança, o professor decide."
+  },
+  "perguntas": [
+    {
+      "id": "G12-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Da guarda fechada, você prendeu o braço dele por cima. O que este ataque busca?",
+      "alternativas": [
+        "Estrangular puxando a gola com a mão do overhook",
+        "Torcer o ombro levando o cotovelo dele para dentro",
+        "Estrangular com as duas mãos cruzadas na gola",
+        "Esticar o braço preso até o cotovelo ceder"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: a mão do overhook pega a gola oposta e aperta.",
+        "Levar o cotovelo para dentro é o Mir lock (FA13), do mesmo overhook.",
+        "Duas mãos cruzadas na gola é a gola cruzada (G01), vizinha.",
+        "Esticar o cotovelo é o armlock da guarda fechada (G02)."
+      ]
+    },
+    {
+      "id": "G12-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Antes de pegar a gola, o que precisa estar firme?",
+      "alternativas": [
+        "O overhook, prendendo o braço por cima",
+        "A figura 4 no punho do braço dele",
+        "A mão bem funda dentro da manga",
+        "A primeira mão funda na gola cruzada"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: o overhook firme é o pré-requisito; sem ele o braço escapa.",
+        "Figura 4 no punho é a pegada da kimura (G04).",
+        "Mão dentro da própria manga é o Ezequiel (G10).",
+        "Mão funda na gola cruzada é o começo do G01, outra técnica."
+      ]
+    },
+    {
+      "id": "G12-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que a mão do overhook pega a gola oposta?",
+      "alternativas": [
+        "O braço preso vira parte do aperto no pescoço",
+        "Assim você raspa ele para o lado do braço",
+        "Assim a mão fica pronta para a figura 4",
+        "Assim você abre a guarda e ganha ângulo"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: uma só pegada prende o braço e fecha a gola (pegadas).",
+        "Raspar para o lado do braço preso é outra família de técnicas.",
+        "A figura 4 pega o punho; aqui a mão vai à gola.",
+        "Abrir a guarda dá espaço para ele tirar o braço do overhook."
+      ]
+    },
+    {
+      "id": "G12-Q4",
+      "tipo": "erro",
+      "enunciado": "Seu overhook está solto quando você vai apertar. O que ele faz?",
+      "alternativas": [
+        "Puxa o braço para fora e o aperto some",
+        "Fica mais preso e bate mais rápido ainda",
+        "Perde a postura e cai no seu peito",
+        "Levanta e passa a sua guarda direto"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: overhook solto é o erro comum; o braço sai e leva a gola junto.",
+        "Overhook solto deixa o braço com folga; ele não fica mais preso.",
+        "A postura cai pelas pernas; o overhook solto não muda isso.",
+        "Com a guarda fechada, ele ainda precisa abrir suas pernas para passar."
+      ]
+    },
+    {
+      "id": "G12-Q5",
+      "tipo": "continuacao",
+      "enunciado": "Ele puxa o braço do overhook para trás e escapa. O que vem depois?",
+      "alternativas": [
+        "Triângulo, com um braço dele dentro e um fora",
+        "Mir lock, travando as mãos no braço dele",
+        "Insistir no aperto, puxando a gola com força",
+        "Armlock invertido, com o braço no seu peito"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: a continuação publicada é o triângulo (G05); um braço sai e o outro fica.",
+        "O Mir lock (FA13) precisa do braço preso, e ele acabou de sair.",
+        "Sem o braço preso, puxar a gola com força não fecha o aperto.",
+        "O braço foi para trás; não está mais no seu peito para o G03."
+      ],
+      "tecnica_relacionada": "G05"
+    },
+    {
+      "id": "G12-Q6",
+      "tipo": "situacao",
+      "enunciado": "No treino, você aperta e sente o pescoço dele travar. Como continua?",
+      "alternativas": [
+        "Devagar, soltando no primeiro tapinha",
+        "Num tranco, antes que ele puxe o braço",
+        "Mais forte, porque ele ainda não bateu",
+        "Torce o braço preso junto, para garantir"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: estrangulamento apaga rápido; pressão lenta e soltar no tapinha.",
+        "Tranco no pescoço pode apagar ou machucar antes do tapinha.",
+        "Ele pode apagar antes de bater; aperte devagar e observe.",
+        "Torcer o braço junto vira chave de ombro sem aviso; é risco de lesão."
+      ],
+      "revisao_professor": true
+    },
+    {
+      "id": "G12-Q7",
+      "tipo": "comparacao",
+      "enunciado": "Do mesmo overhook saem este estrangulamento e o Mir lock (FA13). O que muda?",
+      "alternativas": [
+        "Aqui a mão vai à gola; no Mir lock, as mãos travam",
+        "Aqui as mãos travam; no Mir lock, a mão vai à gola",
+        "Os dois estrangulam, só muda o lado da gola",
+        "Os dois torcem o ombro, só muda a força"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: aqui o alvo é o pescoço; no Mir lock, o ombro.",
+        "Está trocado: o Mir lock trava as mãos e torce o ombro.",
+        "O Mir lock não estrangula; é chave de ombro.",
+        "Este ataque estrangula; quem torce o ombro é o Mir lock."
+      ],
+      "tecnica_relacionada": "FA13"
+    },
+    {
+      "id": "G12-Q8",
+      "tipo": "situacao",
+      "enunciado": "Você tem o overhook e a gola, mas a cabeça dele está reta. O que a outra mão faz?",
+      "alternativas": [
+        "Empurra a cabeça dele para o lado",
+        "Puxa a nuca dele para o seu peito",
+        "Segura a manga do outro braço dele",
+        "Cruza na outra gola, como na gola cruzada"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: empurrar a cabeça é ponto de atenção; o pescoço encosta na gola.",
+        "Puxar a nuca é a quebra de postura (G15), que vem antes.",
+        "Segurar a outra manga não fecha o pescoço contra a gola.",
+        "Duas mãos na gola é a gola cruzada (G01), outra técnica."
+      ]
+    }
+  ],
+  "ancora_memoria": "Prende o braço, pega a gola, empurra a cabeça.",
+  "dica_drill": "1 minuto em dupla: da guarda fechada, quebre a postura, pegue o overhook, leve essa mão à gola oposta e empurre a cabeça com a outra. Aperte só até ele sentir e troque de lado.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: timestamp não conferido (vídeo em espanhol marcado para revisão)."
+}

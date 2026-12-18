@@ -1,0 +1,180 @@
+{
+  "id_tecnica": "G19",
+  "nome": "Estrangulamento de lapela",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Usar a lapela do adversário como corda em volta do pescoço.",
+    "prerequisito": "Lapela solta e puxada para fora.",
+    "passos": [
+      "Soltar a lapela do adversário",
+      "Passar a lapela por trás do pescoço",
+      "Pegar com a outra mão",
+      "Puxar para baixo e apertar"
+    ],
+    "pontos_atencao": [
+      "Lapela bem esticada",
+      "Puxar para baixo, não para o lado",
+      "Pescoço controlado"
+    ],
+    "erro_comum": "Lapela frouxa que não aperta.",
+    "principio_principal": "pegadas",
+    "principios_secundarios": ["alavanca"],
+    "continuacao": { "id": "G08", "nome": "Estrangulamento de gola paralela", "quando": "Ele afasta a cabeça" },
+    "seguranca": "Aplique a pressão devagar e solte no primeiro tapinha. Em dúvida de regra ou segurança, o professor decide."
+  },
+  "perguntas": [
+    {
+      "id": "G19-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Na guarda fechada, você soltou a lapela dele. Para que ela serve aqui?",
+      "alternativas": [
+        "Como corda em volta do pescoço dele",
+        "Para quebrar a postura dele de vez",
+        "Para prender o punho dele no peito",
+        "Para prender a perna dele e raspar"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: a lapela passa por trás do pescoço e vira estrangulamento.",
+        "Quebrar a postura (G15) se faz com as pernas, não com a lapela.",
+        "Punho preso no peito é da mão de vaca (G09).",
+        "Prender a perna com a lapela é da raspagem da worm guard (RA05)."
+      ]
+    },
+    {
+      "id": "G19-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "O que precisa estar pronto antes de passar a lapela pelo pescoço?",
+      "alternativas": [
+        "Lapela solta e puxada para fora",
+        "Primeira mão bem funda na gola",
+        "Mão dentro da própria manga",
+        "Duas mãos fundas, em paralelo"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: sem a lapela solta e longa, não há corda para passar.",
+        "Mão funda na gola é o começo da gola cruzada (G01).",
+        "Mão dentro da própria manga é o começo do Ezequiel (G10).",
+        "Duas mãos fundas em paralelo são da gola paralela (G08)."
+      ]
+    },
+    {
+      "id": "G19-Q3",
+      "tipo": "principio",
+      "enunciado": "Para onde puxar a lapela na hora de apertar?",
+      "alternativas": [
+        "Para baixo, com a lapela bem esticada",
+        "Para o lado, afastando a cabeça dele",
+        "Para cima, levantando o queixo dele",
+        "Para você, com a lapela folgada no pescoço"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: para baixo e esticada, a lapela fecha o pescoço.",
+        "Para o lado é o erro que o ponto de atenção avisa.",
+        "Para cima a lapela sobe no queixo e não aperta o pescoço.",
+        "Lapela folgada é o erro comum: não aperta."
+      ]
+    },
+    {
+      "id": "G19-Q4",
+      "tipo": "erro",
+      "enunciado": "A lapela passou pelo pescoço, mas está frouxa. O que acontece?",
+      "alternativas": [
+        "Aperta igual, só que demora mais",
+        "Ele põe a mão no meio e desfaz",
+        "Ele cai para o lado e você raspa",
+        "O braço dele fica preso para a kimura"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Frouxa ela não aperta; esperar não resolve.",
+        "Certo: é o erro comum; a folga dá espaço para a defesa.",
+        "A lapela no pescoço não tira a base dele.",
+        "A lapela frouxa não prende o braço para a kimura (G04)."
+      ]
+    },
+    {
+      "id": "G19-Q5",
+      "tipo": "principio",
+      "enunciado": "Você passou a lapela por trás do pescoço. Qual é o passo seguinte?",
+      "alternativas": [
+        "Abrir a guarda e girar o quadril",
+        "Pegar a ponta com a outra mão",
+        "Cruzar a outra mão na gola dele",
+        "Puxar a lapela para o lado dele"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Girar o quadril é passo de armlock e omoplata, não da lapela.",
+        "Certo: a outra mão pega a ponta e fecha a corda.",
+        "Cruzar a mão na gola é a gola cruzada (G01).",
+        "Puxar para o lado afrouxa; o certo é para baixo."
+      ]
+    },
+    {
+      "id": "G19-Q6",
+      "tipo": "continuacao",
+      "enunciado": "Você aperta a lapela e ele afasta a cabeça, deixando a gola aberta. O que vem depois?",
+      "alternativas": [
+        "Estrangulamento de gola paralela",
+        "Lapela de novo, puxando de lado",
+        "Guilhotina com o antebraço no queixo",
+        "Triângulo com os dois braços dentro"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: com a gola aberta, as duas mãos entram em paralelo (G08).",
+        "Puxar para o lado é o erro; a lapela não aperta assim.",
+        "A guilhotina (G07) pede a cabeça perto, não afastada.",
+        "Com os dois braços dentro, o triângulo não prende o pescoço."
+      ],
+      "tecnica_relacionada": "G08"
+    },
+    {
+      "id": "G19-Q7",
+      "tipo": "situacao",
+      "enunciado": "O estrangulamento de lapela encaixou no treino. Como apertar?",
+      "alternativas": [
+        "Puxar devagar e soltar no primeiro tapinha",
+        "Puxar de uma vez, antes de ele pôr a mão",
+        "Manter o aperto até ele bater várias vezes",
+        "Puxar a cabeça para o lado junto da lapela"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: pressão devagar e solta no primeiro tapinha.",
+        "De uma vez, o parceiro não tem tempo de bater: risco de apagar.",
+        "O primeiro tapinha já é o sinal; segurar depois é perigoso.",
+        "Torcer a cabeça de lado força o pescoço e pode lesionar."
+      ],
+      "revisao_professor": true
+    },
+    {
+      "id": "G19-Q8",
+      "tipo": "comparacao",
+      "enunciado": "Gola cruzada (G01) e lapela usam o quimono. O que é próprio da lapela?",
+      "alternativas": [
+        "A lapela dele dá a volta no pescoço",
+        "As duas mãos cruzam fundo na gola",
+        "A mão entra dentro da própria manga",
+        "As pernas prendem braço e pescoço"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: a corda é o pano dele, passado por trás do pescoço.",
+        "Mãos cruzadas fundas na gola são da gola cruzada (G01).",
+        "Mão dentro da própria manga é o Ezequiel (G10).",
+        "Pernas prendendo braço e pescoço são do triângulo (G05)."
+      ],
+      "tecnica_relacionada": "G01"
+    }
+  ],
+  "ancora_memoria": "Lapela longa vira corda: esticada e para baixo.",
+  "dica_drill": "1 minuto em dupla: na guarda fechada, solte a lapela do parceiro, passe por trás do pescoço, pegue a ponta com a outra mão e estique para baixo sem apertar. Repita 5 vezes.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: o vídeo está marcado para revisão e nenhum timestamp foi conferido. Q7 é sobre segurança do estrangulamento: revisao_professor."
+}

@@ -1,0 +1,180 @@
+{
+  "id_tecnica": "G15",
+  "nome": "Quebra de postura",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Puxar o adversário para baixo e impedir que ele se levante.",
+    "prerequisito": "Guarda fechada apertada.",
+    "passos": [
+      "Fechar a guarda",
+      "Puxar com as pernas",
+      "Mãos na nuca",
+      "Manter o controle"
+    ],
+    "pontos_atencao": [
+      "Puxar com as pernas",
+      "Mãos na nuca",
+      "Cabeça dele baixa"
+    ],
+    "erro_comum": "Puxar só com os braços.",
+    "principio_principal": "kuzushi",
+    "principios_secundarios": ["postura"],
+    "continuacao": { "id": "G01", "nome": "Estrangulamento de gola cruzada", "quando": "Ele levanta a postura" },
+    "seguranca": null
+  },
+  "perguntas": [
+    {
+      "id": "G15-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Na guarda fechada, ele está com a postura alta. Para que serve a quebra de postura?",
+      "alternativas": [
+        "Trazer ele para baixo e não deixar levantar",
+        "Afastar ele para abrir espaço e raspar",
+        "Prender um braço dele no centro do corpo",
+        "Abrir a guarda para levantar de base"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: com ele baixo, seus ataques alcançam o pescoço e os braços.",
+        "Afastar dá a ele a postura alta que você quer tirar.",
+        "Prender um braço no centro é o controle de manga cruzada (G16), vizinho.",
+        "Abrir a guarda e levantar é outro caminho; aqui você mantém ele fechado."
+      ]
+    },
+    {
+      "id": "G15-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "O que precisa estar certo antes de puxar ele para baixo?",
+      "alternativas": [
+        "Guarda fechada e bem apertada",
+        "Guarda aberta com os pés no quadril",
+        "Duas mãos fundas cruzadas na gola",
+        "Overhook firme num braço dele"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: guarda fechada apertada é o que dá força às pernas para puxar.",
+        "Com a guarda aberta, as pernas empurram em vez de puxar.",
+        "Mãos cruzadas na gola é a gola cruzada (G01), que vem depois.",
+        "Overhook é pegada de ataque, como no G12; vem depois da postura quebrada."
+      ]
+    },
+    {
+      "id": "G15-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que puxar com as pernas quebra a postura dele?",
+      "alternativas": [
+        "As pernas tiram a base e trazem ele para frente",
+        "As pernas empurram ele e criam espaço",
+        "As pernas seguram ele parado, sem mexer",
+        "As pernas protegem você de ser passado"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: tirar a base dele é desequilíbrio (kuzushi), o princípio principal.",
+        "Empurrar e criar espaço é frame; aqui você quer ele perto.",
+        "Só segurar parado deixa ele manter a postura alta.",
+        "Proteger a passagem é efeito da guarda, não do puxão das pernas."
+      ]
+    },
+    {
+      "id": "G15-Q4",
+      "tipo": "erro",
+      "enunciado": "Você puxa a nuca só com os braços, sem as pernas. O que acontece?",
+      "alternativas": [
+        "Ele mantém a postura e solta suas mãos",
+        "Ele cai mais rápido no seu peito",
+        "Ele perde a base e você raspa de lado",
+        "Você ganha ângulo para o armlock"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: puxar só com os braços é o erro comum; o tronco dele vence.",
+        "Braço contra a postura dele perde; ele não desce mais rápido.",
+        "Sem as pernas, ele não perde a base e não há raspagem.",
+        "Ângulo vem da fuga de quadril, não do puxão dos braços."
+      ]
+    },
+    {
+      "id": "G15-Q5",
+      "tipo": "continuacao",
+      "enunciado": "Você quebrou a postura, mas ele começa a levantar de novo. Qual ataque segue?",
+      "alternativas": [
+        "Gola cruzada, com a primeira mão funda",
+        "Soltar a guarda e deixar ele levantar",
+        "Puxar a nuca de novo, só com os braços",
+        "Abrir a guarda e empurrar o quadril"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: a continuação publicada é a gola cruzada (G01).",
+        "Soltar a guarda dá a ele postura e espaço para passar.",
+        "Puxar só com os braços é o erro comum desta técnica.",
+        "Empurrar o quadril afasta ele e desfaz o controle."
+      ],
+      "tecnica_relacionada": "G01"
+    },
+    {
+      "id": "G15-Q6",
+      "tipo": "comparacao",
+      "enunciado": "Quebra de postura e controle de manga cruzada (G16) preparam ataques. O que cada uma controla?",
+      "alternativas": [
+        "Quebra: a cabeça e o tronco; manga cruzada: um braço",
+        "Quebra: um braço; manga cruzada: a cabeça e o tronco",
+        "As duas controlam as pernas dele para raspar",
+        "Quebra: os quadris; manga cruzada: as duas golas"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: uma derruba a postura; a outra prende um braço no centro.",
+        "Está trocado: a manga cruzada prende o braço.",
+        "As duas são da guarda fechada e controlam o tronco e os braços.",
+        "Nenhuma das duas segura as golas dele; a manga cruzada pega a manga."
+      ],
+      "tecnica_relacionada": "G16"
+    },
+    {
+      "id": "G15-Q7",
+      "tipo": "situacao",
+      "enunciado": "Ele está de joelhos com a postura reta (P01). Onde vão suas mãos ao puxar com as pernas?",
+      "alternativas": [
+        "Na nuca dele, trazendo a cabeça para baixo",
+        "No quadril dele, empurrando ele para longe",
+        "Nos joelhos dele, puxando as pernas",
+        "Nos cotovelos dele, empurrando para trás"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: mãos na nuca e cabeça dele baixa são pontos de atenção.",
+        "Empurrar o quadril afasta ele e ajuda a postura dele (P01).",
+        "Puxar os joelhos é ideia de raspagem, não de quebrar a postura.",
+        "Empurrar os cotovelos para trás ajuda ele a ficar reto."
+      ],
+      "tecnica_relacionada": "P01"
+    },
+    {
+      "id": "G15-Q8",
+      "tipo": "situacao",
+      "enunciado": "Postura quebrada, cabeça dele baixa. O que mantém o controle enquanto você monta o ataque?",
+      "alternativas": [
+        "Pernas puxando e cabeça dele baixa",
+        "Guarda aberta e pés no quadril dele",
+        "Uma mão na nuca e a guarda solta",
+        "Mãos no peito dele, afastando ele"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: manter o controle é o último passo; pernas e cabeça baixa seguram ele.",
+        "Pés no quadril com a guarda aberta deixam ele levantar.",
+        "Guarda solta tira a força das pernas e ele sobe.",
+        "Afastar pelo peito devolve a postura alta para ele."
+      ]
+    }
+  ],
+  "ancora_memoria": "Pernas puxam, mãos na nuca, cabeça dele baixa.",
+  "dica_drill": "1 minuto em dupla: parceiro na sua guarda fechada com postura alta. Puxe com as pernas, leve as mãos à nuca e segure 5 segundos. Ele levanta de novo e você repete.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: timestamp não conferido (vídeos marcados para revisão). Técnica de controle, sem pergunta de segurança."
+}

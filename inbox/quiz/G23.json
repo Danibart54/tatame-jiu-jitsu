@@ -1,0 +1,180 @@
+{
+  "id_tecnica": "G23",
+  "nome": "Sequência armlock → triângulo → omoplata",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Encadear armlock (G02), triângulo (G05) e omoplata (G06) conforme a defesa do adversário.",
+    "prerequisito": "Saber ler a defesa do adversário.",
+    "passos": [
+      "Atacar o armlock",
+      "Ele defende empilhando: trocar para o triângulo",
+      "Ele defende postura: girar para a omoplata",
+      "Finalizar ou raspar"
+    ],
+    "pontos_atencao": [
+      "Ler a defesa antes de trocar",
+      "Transições rápidas",
+      "Manter o controle do braço"
+    ],
+    "erro_comum": "Parar entre os ataques.",
+    "principio_principal": "timing",
+    "principios_secundarios": ["angulo"],
+    "continuacao": { "id": "G06", "nome": "Omoplata", "quando": "Ele defende cada ataque e levanta a postura" },
+    "seguranca": "Aplique a pressão devagar e solte no primeiro tapinha. Em dúvida de regra ou segurança, o professor decide."
+  },
+  "perguntas": [
+    {
+      "id": "G23-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Qual é a ideia da sequência armlock, triângulo e omoplata?",
+      "alternativas": [
+        "Repetir a mesma ordem, defenda ele ou não",
+        "Trocar de ataque conforme a defesa dele",
+        "Insistir no primeiro ataque até ele cansar",
+        "Raspar antes de tentar qualquer finalização"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Ordem fixa ignora a defesa; você troca quando ele reage.",
+        "Certo: cada defesa dele indica o próximo ataque.",
+        "Insistir no mesmo ataque dá tempo para ele se defender.",
+        "Raspar é a saída final da sequência, não o começo."
+      ]
+    },
+    {
+      "id": "G23-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "O que você precisa saber antes de encadear os três ataques?",
+      "alternativas": [
+        "Apertar cada ataque com força máxima",
+        "Decorar uma ordem fixa dos três ataques",
+        "Ler qual defesa ele está fazendo",
+        "Quebrar a postura puxando com os braços"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Força máxima em cada ataque cansa e trava a troca.",
+        "A ordem depende da defesa dele, não de decorar.",
+        "Certo: ler a defesa antes de trocar é ponto de atenção.",
+        "Puxar só com os braços é o erro da quebra de postura (G15)."
+      ]
+    },
+    {
+      "id": "G23-Q3",
+      "tipo": "comparacao",
+      "enunciado": "Ele empilha contra o armlock. O giro completo (G18) segue no braço. O que esta sequência faz?",
+      "alternativas": [
+        "Gira para a omoplata, de lado",
+        "Insiste no armlock, puxando reto",
+        "Sobe a perna e troca para o triângulo",
+        "Solta o braço e faz a gola cruzada"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "A omoplata (G06) é a resposta para quando ele levanta a postura.",
+        "Insistir reto contra o empilhamento não finaliza.",
+        "Certo: empilhado, ele traz a cabeça para perto e o triângulo (G05) entra.",
+        "Soltar o braço para a gola cruzada (G01) quebra a sequência."
+      ],
+      "tecnica_relacionada": "G18"
+    },
+    {
+      "id": "G23-Q4",
+      "tipo": "continuacao",
+      "enunciado": "No triângulo da sequência, ele levanta a postura para defender. Qual é o próximo ataque?",
+      "alternativas": [
+        "Gola cruzada, soltando as pernas",
+        "Omoplata, girando o quadril de lado",
+        "Fechar o triângulo reto, sem ângulo",
+        "Raspar pegando a perna de base dele"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Soltar as pernas para a gola cruzada (G01) perde o braço preso.",
+        "Certo: postura alta abre o ombro para a omoplata (G06).",
+        "Fechar sem ângulo é o erro comum do triângulo.",
+        "Pegar a perna de base é a raspagem para quem empilha (R14)."
+      ],
+      "tecnica_relacionada": "G06"
+    },
+    {
+      "id": "G23-Q5",
+      "tipo": "principio",
+      "enunciado": "Por que trocar de ataque logo que ele defende?",
+      "alternativas": [
+        "Para ele cansar com tantos ataques",
+        "A defesa de um ataque abre o próximo",
+        "Para não precisar controlar o braço dele",
+        "Para esperar ele voltar ao início"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "O objetivo não é cansar, é usar a reação dele.",
+        "Certo: timing; a defesa dele é a deixa do ataque seguinte.",
+        "Manter o controle do braço é ponto de atenção da sequência.",
+        "Esperar dá tempo para ele se ajeitar e fechar a janela."
+      ]
+    },
+    {
+      "id": "G23-Q6",
+      "tipo": "erro",
+      "enunciado": "Ele defende o armlock e você para para se ajeitar. O que acontece?",
+      "alternativas": [
+        "O triângulo encaixa mais fácil depois",
+        "Ele se recompõe e a janela do próximo fecha",
+        "Ele cai de lado sozinho e você raspa",
+        "Você ganha tempo e ele perde a postura"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Parado, o triângulo fica mais difícil, não mais fácil.",
+        "Certo: parar entre os ataques é o erro comum.",
+        "Parar não tira a base dele para o lado.",
+        "A pausa dá tempo a ele, que recupera a postura."
+      ]
+    },
+    {
+      "id": "G23-Q7",
+      "tipo": "situacao",
+      "enunciado": "Na omoplata, ele rola para frente para escapar. Como a sequência termina?",
+      "alternativas": [
+        "Recomeçar do armlock, deitado",
+        "Acompanhar o rolamento e raspar",
+        "Soltar a omoplata e fechar a guarda",
+        "Segurar a omoplata e não se mexer"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Ele já está rolando; recomeçar deixa ele escapar.",
+        "Certo: finalizar ou raspar; o rolamento vira a raspagem (R15).",
+        "Soltar a omoplata desperdiça o rolamento dele.",
+        "Parado, você é levado junto e perde a posição."
+      ],
+      "tecnica_relacionada": "R15"
+    },
+    {
+      "id": "G23-Q8",
+      "tipo": "principio",
+      "enunciado": "O que precisa ficar com você durante as trocas?",
+      "alternativas": [
+        "A guarda fechada, com os pés cruzados",
+        "A pegada nas duas golas dele",
+        "As costas retas e paradas no chão",
+        "O controle do braço dele"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Com os pés cruzados você não sobe a perna nem gira.",
+        "Com as duas mãos na gola, o braço dele fica livre.",
+        "Sem mexer o quadril não há ângulo para trocar.",
+        "Certo: o mesmo braço liga armlock, triângulo e omoplata."
+      ]
+    }
+  ],
+  "ancora_memoria": "Empilhou, triângulo; levantou, omoplata; rolou, raspa. Sem soltar o braço.",
+  "dica_drill": "1 minuto em dupla: ataque o armlock; o parceiro empilha e você troca para o triângulo; ele levanta a postura e você gira para a omoplata. Sem apertar, sem parar entre as trocas.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Combinação de G02, G05 e G06: perguntas focam a ordem e o momento de trocar. Q3 diferencia do giro completo (G18), que também responde ao empilhamento. Sem pergunta de momento do vídeo: nenhum timestamp foi conferido. Sem pergunta de segurança: o foco são as trocas, sem finalizar."
+}

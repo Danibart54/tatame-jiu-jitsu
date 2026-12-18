@@ -1,0 +1,180 @@
+{
+  "id_tecnica": "G14",
+  "nome": "Omoplata da guarda gola e manga",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Entrar na omoplata a partir da guarda aberta.",
+    "prerequisito": "Pé no bíceps empurrando o braço para dentro.",
+    "passos": [
+      "Pé no bíceps",
+      "Girar o quadril",
+      "Perna por cima do ombro",
+      "Controlar a cintura"
+    ],
+    "pontos_atencao": [
+      "Empurrar o braço para dentro",
+      "Girar",
+      "Controlar a cintura"
+    ],
+    "erro_comum": "Não girar o quadril.",
+    "principio_principal": "angulo",
+    "principios_secundarios": ["quadril"],
+    "continuacao": { "id": "R15", "nome": "Raspagem da omoplata", "quando": "Ele rola para frente" },
+    "seguranca": "Aplique a pressão devagar e solte no primeiro tapinha. Em dúvida de regra ou segurança, o professor decide."
+  },
+  "perguntas": [
+    {
+      "id": "G14-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Da guarda aberta, com o pé no bíceps dele. O que esta entrada busca?",
+      "alternativas": [
+        "Levar a perna por cima do ombro e torcer",
+        "Esticar o braço passando a perna no rosto",
+        "Fechar as pernas no pescoço e num braço",
+        "Raspar ele puxando a gola e a manga"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: a perna passa por cima do ombro e as pernas torcem o ombro.",
+        "Perna no rosto esticando o braço é o armlock gola e manga (G13).",
+        "Pernas no pescoço e num braço é o triângulo gola e manga (G25).",
+        "Raspar com gola e manga é a raspagem gola e manga (R19), vizinha."
+      ]
+    },
+    {
+      "id": "G14-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "O que o pé no bíceps faz antes do giro?",
+      "alternativas": [
+        "Empurra o braço dele para dentro",
+        "Afasta o braço dele para o lado de fora",
+        "Prende o braço dele no seu peito",
+        "Empurra o quadril dele para longe"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: o braço para dentro abre caminho para a perna passar no ombro.",
+        "Braço para fora deixa o ombro longe da sua perna.",
+        "Braço preso no peito é da guarda fechada, como na mão de vaca (G09).",
+        "O pé no bíceps controla o braço; empurrar o quadril é outra pegada."
+      ]
+    },
+    {
+      "id": "G14-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que girar o quadril é o centro desta omoplata?",
+      "alternativas": [
+        "O giro cria o ângulo para a perna passar no ombro",
+        "O giro tira a base e raspa ele para trás",
+        "O giro afasta o tronco e cria espaço para fugir",
+        "O giro solta o braço para atacar o pescoço"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: ângulo é o princípio principal; de frente, a perna não chega.",
+        "A omoplata não raspa para trás; a raspagem dela vem quando ele rola.",
+        "Você está atacando; criar espaço para fugir é ideia de defesa.",
+        "Soltar o braço desfaz a omoplata; o braço é o alvo."
+      ]
+    },
+    {
+      "id": "G14-Q4",
+      "tipo": "erro",
+      "enunciado": "Você tenta passar a perna sem girar o quadril. O que acontece?",
+      "alternativas": [
+        "A perna não chega ao ombro e ele tira o braço",
+        "A perna passa direto e a torção entra mais rápido",
+        "Ele cai de lado e você raspa direto",
+        "O braço estica e entra o armlock"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: não girar o quadril é o erro comum; falta ângulo para a perna.",
+        "Sem giro a perna não alcança o ombro; nada fica mais rápido.",
+        "Sem ângulo, ele não perde a base; só recolhe o braço.",
+        "O armlock (G13) também precisa do giro de quadril."
+      ]
+    },
+    {
+      "id": "G14-Q5",
+      "tipo": "continuacao",
+      "enunciado": "Na omoplata, ele rola para frente para escapar. O que vem depois?",
+      "alternativas": [
+        "Rolar junto e terminar por cima no 100 kg",
+        "Soltar o ombro e voltar para a guarda",
+        "Puxar ele de volta e insistir na torção",
+        "Trocar para o armlock esticando o braço"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: a continuação publicada é a raspagem da omoplata (R15).",
+        "Soltar o ombro joga fora a posição e você fica por baixo.",
+        "Rolando, ele já saiu da torção; puxar de volta não funciona.",
+        "No rolamento o braço dele gira junto e não fica esticado."
+      ],
+      "tecnica_relacionada": "R15"
+    },
+    {
+      "id": "G14-Q6",
+      "tipo": "situacao",
+      "enunciado": "No treino, a omoplata encaixou e você inclina o tronco para frente. Como aperta?",
+      "alternativas": [
+        "Devagar, soltando no primeiro tapinha",
+        "Num tranco do tronco, antes que ele role",
+        "Com força, porque ombro aguenta mais",
+        "Só solta quando ele bater duas vezes"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: chave de ombro dá pouco aviso; pressão lenta e soltar no tapinha.",
+        "Tranco no ombro lesiona antes de ele conseguir bater.",
+        "O ombro cede rápido na omoplata; força não é segurança.",
+        "Um tapinha basta; esperar o segundo arrisca lesão no ombro."
+      ],
+      "revisao_professor": true
+    },
+    {
+      "id": "G14-Q7",
+      "tipo": "comparacao",
+      "enunciado": "A omoplata da guarda fechada (G06) é da mesma família. O que muda nesta entrada?",
+      "alternativas": [
+        "Aqui o pé no bíceps leva o braço para dentro",
+        "Aqui você prende o braço por cima no overhook",
+        "Aqui a perna passa no rosto e estica o braço",
+        "Aqui você quebra a postura com as mãos na nuca"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: da guarda aberta, o pé no bíceps faz o trabalho da guarda fechada.",
+        "Overhook é pegada da guarda fechada, como no G12.",
+        "Perna no rosto esticando o braço é o armlock gola e manga (G13).",
+        "Mãos na nuca é a quebra de postura (G15), da guarda fechada."
+      ],
+      "tecnica_relacionada": "G06"
+    },
+    {
+      "id": "G14-Q8",
+      "tipo": "situacao",
+      "enunciado": "A perna já está no ombro dele. O que você controla para ele não rolar e escapar?",
+      "alternativas": [
+        "A cintura dele, abraçando por cima",
+        "A gola dele, puxando para frente",
+        "O punho dele, torcendo para trás",
+        "O pé dele, segurando o calcanhar"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: controlar a cintura é ponto de atenção; segura o rolamento.",
+        "Puxar a gola para frente ajuda ele a rolar.",
+        "Torcer o punho não segura o corpo dele no lugar.",
+        "Segurar o pé não impede o tronco de rolar para frente."
+      ]
+    }
+  ],
+  "ancora_memoria": "Pé no bíceps, gira o quadril, perna no ombro, segura a cintura.",
+  "dica_drill": "1 minuto em dupla: da guarda gola e manga, ponha o pé no bíceps, empurre o braço para dentro, gire e passe a perna no ombro. Segure a cintura e solte. Alterne os lados.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: timestamp não conferido."
+}

@@ -1,0 +1,180 @@
+{
+  "id_tecnica": "G17",
+  "nome": "Triângulo da guarda borboleta",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Encaixar o triângulo de pernas a partir da guarda borboleta.",
+    "prerequisito": "Um braço do adversário dentro e outro fora.",
+    "passos": [
+      "Ganchos de borboleta e pegadas",
+      "Empurrar um braço dele para dentro",
+      "Subir a perna por cima do ombro",
+      "Fechar o triângulo e ajustar o ângulo"
+    ],
+    "pontos_atencao": [
+      "Um braço dentro, outro fora",
+      "Subir a perna rápido",
+      "Ângulo antes de apertar"
+    ],
+    "erro_comum": "Fechar o triângulo sem ângulo.",
+    "principio_principal": "angulo",
+    "principios_secundarios": ["timing"],
+    "continuacao": { "id": "R20", "nome": "Raspagem borboleta com braço por cima", "quando": "Ele puxa o braço para fora" },
+    "seguranca": "Aplique a pressão devagar e solte no primeiro tapinha. Em dúvida de regra ou segurança, o professor decide."
+  },
+  "perguntas": [
+    {
+      "id": "G17-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Você está na borboleta, com ganchos e pegadas. O que esta técnica busca?",
+      "alternativas": [
+        "Prender braço e pescoço num triângulo",
+        "Raspar levantando ele com o gancho",
+        "Prender o braço por cima e virar ele",
+        "Esticar o braço dele com o quadril"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: da borboleta, a perna sobe e fecha o triângulo.",
+        "Levantar com o gancho é a raspagem borboleta (R09), não finalização.",
+        "Prender o braço por cima e virar é a raspagem com overhook (R20).",
+        "Esticar o braço com o quadril é o armlock, outro ataque da guarda."
+      ]
+    },
+    {
+      "id": "G17-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Antes de subir a perna, como precisam estar os braços dele?",
+      "alternativas": [
+        "Os dois braços dentro das suas pernas",
+        "Um braço dentro e o outro fora",
+        "Os dois braços fora das suas pernas",
+        "Um braço preso por cima, no overhook"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Com os dois dentro, ele empurra e o pescoço não fica preso.",
+        "Certo: o braço de dentro e a sua perna fecham o pescoço.",
+        "Com os dois fora, a cabeça dele sai do triângulo.",
+        "O overhook prepara a raspagem com braço por cima (R20)."
+      ]
+    },
+    {
+      "id": "G17-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que ajustar o ângulo antes de apertar o triângulo?",
+      "alternativas": [
+        "Para a coxa fechar o lado do pescoço",
+        "Para puxar a cabeça só com os braços",
+        "Para ficar reto, de frente para ele",
+        "Para os ganchos levantarem ele de lado"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: de lado, a coxa corta o pescoço e o aperto fecha.",
+        "Puxar só com os braços cansa e não fecha o espaço no pescoço.",
+        "Reto, de frente, é justamente o erro comum: sobra espaço.",
+        "Levantar com os ganchos é da raspagem borboleta (R09)."
+      ]
+    },
+    {
+      "id": "G17-Q4",
+      "tipo": "erro",
+      "enunciado": "Você fecha o triângulo reto, de frente para ele. O que acontece?",
+      "alternativas": [
+        "Aperta mais rápido, porque está no centro",
+        "Ele ganha espaço no pescoço e se defende",
+        "Ele perde a base e cai de lado, raspado",
+        "O braço de dentro fica livre para a kimura"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "No centro sobra espaço; o aperto vem do ângulo, não da força.",
+        "Certo: é o erro comum; sem ângulo, o triângulo não aperta.",
+        "Fechar o triângulo reto não tira a base dele para o lado.",
+        "O braço de dentro segue preso; o problema é o espaço no pescoço."
+      ]
+    },
+    {
+      "id": "G17-Q5",
+      "tipo": "principio",
+      "enunciado": "Na borboleta, qual é a hora de subir a perna por cima do ombro?",
+      "alternativas": [
+        "Logo que um braço fica dentro e o outro fora",
+        "Depois de soltar os ganchos e deitar de costas",
+        "Quando ele põe os dois braços por dentro",
+        "Quando ele tira o braço e você pega o overhook"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: timing; a janela fecha rápido, então a perna sobe na hora.",
+        "Deitar de costas na borboleta é erro comum da raspagem (R09).",
+        "Com os dois braços dentro, o triângulo não prende o pescoço.",
+        "Com o overhook, o caminho é a raspagem por cima (R20)."
+      ]
+    },
+    {
+      "id": "G17-Q6",
+      "tipo": "continuacao",
+      "enunciado": "Você ia subir a perna, mas ele puxa o braço para fora. O que vem depois?",
+      "alternativas": [
+        "Raspagem borboleta com braço por cima",
+        "Fechar o triângulo com os braços fora",
+        "Deitar de costas e puxar a cabeça dele",
+        "Armlock com giro completo por baixo"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: o braço que ele puxa vira o overhook da raspagem (R20).",
+        "Sem um braço dentro, o triângulo não prende o pescoço.",
+        "Deitar de costas na borboleta tira a força dos ganchos.",
+        "O giro completo (G18) é contra quem empilha na guarda fechada."
+      ],
+      "tecnica_relacionada": "R20"
+    },
+    {
+      "id": "G17-Q7",
+      "tipo": "situacao",
+      "enunciado": "O triângulo encaixou no treino. Como você aperta?",
+      "alternativas": [
+        "Ajustar o ângulo, apertar devagar e soltar no tapinha",
+        "Apertar de uma vez, antes de ele defender",
+        "Puxar a cabeça dele com força, sem ângulo",
+        "Manter a força até ele bater várias vezes"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: ângulo, pressão devagar e solta no primeiro tapinha.",
+        "De uma vez, o parceiro não tem tempo de bater: risco de apagar.",
+        "Puxar a cabeça sem ângulo força o pescoço e pode lesionar.",
+        "O primeiro tapinha já é o sinal; segurar depois dele é perigoso."
+      ],
+      "revisao_professor": true
+    },
+    {
+      "id": "G17-Q8",
+      "tipo": "comparacao",
+      "enunciado": "Comparado ao triângulo da guarda fechada (G05), o que muda no da borboleta?",
+      "alternativas": [
+        "A entrada: sentado, com ganchos e pegadas",
+        "O erro: aqui não é preciso ajustar ângulo",
+        "Os braços: aqui os dois ficam dentro",
+        "O objetivo: aqui o triângulo serve para raspar"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: muda a entrada; o encaixe e o ângulo são os mesmos do G05.",
+        "Os dois erram igual: fechar sem ângulo deixa espaço no pescoço.",
+        "Nos dois, um braço fica dentro e o outro fora.",
+        "Aqui o objetivo é finalizar; raspar é a continuação (R20)."
+      ],
+      "tecnica_relacionada": "G05"
+    }
+  ],
+  "ancora_memoria": "Um dentro, um fora: a perna sobe rápido e o ângulo vem antes do aperto.",
+  "dica_drill": "1 minuto em dupla: na borboleta, empurre um braço do parceiro para dentro, suba a perna por cima do ombro, feche e gire de lado. Solte e repita alternando os lados.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: nenhum timestamp foi conferido. Q7 é sobre segurança do estrangulamento: revisao_professor."
+}
