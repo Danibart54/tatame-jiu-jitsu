@@ -47,7 +47,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "C01",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/C01.json",
+      "perguntas": [
+        {
+          "id": "C01-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Você está por cima e ele fica nos 4 apoios. O que esta técnica busca?",
+          "alternativas": [
+            "Prender os dois braços dele com braço e pernas",
+            "Pegar as costas dele com cinto e ganchos",
+            "Estrangular andando em volta dele no chão",
+            "Travar a perna dele e esmagar a panturrilha"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Prender os dois braços é o crucifixo (CA01), outra saída dos 4 apoios.",
+            "Certo: o objetivo é chegar às costas com cinto e ganchos.",
+            "Andar em volta estrangulando é o relógio (FA04), que vem antes desta.",
+            "Esmagar a panturrilha é o calf slicer (PE05), ataque de perna vizinho."
+          ]
+        },
+        {
+          "id": "C01-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Nos 4 apoios, o que você faz antes de colocar o primeiro gancho?",
+          "alternativas": [
+            "Fecha o cinto de segurança no tronco dele",
+            "Coloca os dois ganchos de uma vez só, sem pegada",
+            "Puxa a gola dele para já estrangular",
+            "Cruza os pés por baixo da barriga dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: cinto antes do gancho; sem o tronco preso, o gancho não segura.",
+            "Os dois ganchos de uma vez, sem cinto, deixam ele girar e sair.",
+            "Atacar a gola antes do controle troca a posição pela finalização.",
+            "Pés cruzados na barriga expõem você à chave de pé dele."
+          ]
+        },
+        {
+          "id": "C01-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que colocar o seu peso sobre as costas dele antes dos ganchos?",
+          "alternativas": [
+            "Para soltar as mãos e ir direto à gola dele",
+            "Para fixar ele no chão e montar o controle",
+            "Para passar para a gravata de frente dele",
+            "Para ficar alto e enxergar os braços dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Soltar as mãos para a gola pula o controle; primeiro vem o cinto.",
+            "Certo: princípio de posição; com peso, ele não senta nem vira.",
+            "A gravata de frente é outra posição (NE04 sai dela para as costas).",
+            "Ficar alto tira o peso e dá espaço para ele sentar ou virar."
+          ]
+        },
+        {
+          "id": "C01-Q4",
+          "tipo": "erro",
+          "enunciado": "Você enfia os ganchos sem controlar o tronco dele. O que acontece?",
+          "alternativas": [
+            "Os ganchos sozinhos já fecham o controle",
+            "Ele abre os cotovelos e entrega o pescoço",
+            "Ele gira o quadril e tira você das costas",
+            "Ele fica preso e você finaliza mais rápido"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Ganchos sem cinto não seguram o tronco; é o erro comum da técnica.",
+            "Ganchos não abrem os cotovelos dele; quem defende segue fechado.",
+            "Certo: é o erro comum; sem o tronco preso, ele gira e escapa.",
+            "Sem controle do tronco não há finalização; ele sai antes."
+          ]
+        },
+        {
+          "id": "C01-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você tem o cinto e o primeiro gancho, mas ele fecha os cotovelos. O que vem?",
+          "alternativas": [
+            "Rolar para o lado do braço de cima e pôr o gancho",
+            "Soltar o cinto e brigar pelo gancho com as mãos",
+            "Cruzar os pés na frente da barriga dele",
+            "Rolar para o lado do braço de baixo e pôr o gancho"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Rolar para o lado do braço de cima é o lado errado; ele bloqueia.",
+            "Soltar o cinto devolve o tronco a ele, o erro comum da C12.",
+            "Pés cruzados expõem você à chave de pé, o erro da C05.",
+            "Certo: é a continuação, o segundo gancho nos 4 apoios (C15)."
+          ],
+          "tecnica_relacionada": "C15"
+        },
+        {
+          "id": "C01-Q6",
+          "tipo": "situacao",
+          "enunciado": "Numa final, o lutador por baixo vira de 4 apoios para não ser passado. Que risco ele corre?",
+          "alternativas": [
+            "Ficar chapado de costas no chão, sem guarda",
+            "Oferecer as costas para quem está por cima",
+            "Ficar preso no 100 kg de quem passou por cima",
+            "Ficar preso na montada de quem estava por cima"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Virar de 4 apoios é justamente para não ficar chapado de costas.",
+            "Certo: os 4 apoios evitam a passagem, mas oferecem as costas.",
+            "De 4 apoios ele saiu do 100 kg; o risco agora são as costas.",
+            "De 4 apoios o caminho aberto são as costas, não a montada."
+          ]
+        },
+        {
+          "id": "C01-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Dos 4 apoios, o que diferencia esta técnica do crucifixo?",
+          "alternativas": [
+            "Aqui você prende os dois braços; lá, põe ganchos",
+            "As duas buscam os ganchos com o mesmo controle",
+            "Aqui você põe cinto e ganchos; lá, prende os braços",
+            "Aqui você ataca a perna; lá, estrangula com a gola"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Está invertido: prender os braços é o crucifixo (CA01).",
+            "O crucifixo (CA01) não usa ganchos; ele prende os dois braços.",
+            "Certo: aqui o controle é cinto e ganchos; no crucifixo, os braços.",
+            "Atacar a perna é do truck (CA03); esta técnica busca as costas."
+          ],
+          "tecnica_relacionada": "CA01"
+        },
+        {
+          "id": "C01-Q8",
+          "tipo": "situacao",
+          "enunciado": "Agora você está nos 4 apoios e ele busca as suas costas. Como você se defende?",
+          "alternativas": [
+            "Cotovelos colados nos joelhos, sem abrir espaço",
+            "Cotovelos abertos para firmar uma base larga",
+            "Quadril alto para fugir andando para a frente",
+            "Um braço solto empurrando o joelho dele para trás"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é a defesa de 4 apoios (S09); cotovelo colado fecha o gancho.",
+            "Abrir os cotovelos é o erro comum da S09 e deixa o gancho entrar.",
+            "Quadril alto abre espaço embaixo para o gancho dele entrar.",
+            "Braço solto longe do corpo deixa o cinto de segurança passar."
+          ],
+          "tecnica_relacionada": "S09"
+        }
+      ],
+      "ancora_memoria": "Peso nas costas, cinto primeiro, gancho depois.",
+      "dica_drill": "1 minuto em dupla: parceiro nos 4 apoios. Ponha o peso, feche o cinto, encaixe o primeiro gancho e role para o lado do braço de baixo. Solte e repita do outro lado."
+    }
   },
   {
     "id": "C02",
@@ -101,7 +257,162 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "C02",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/C02.json",
+      "perguntas": [
+        {
+          "id": "C02-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Na guarda fechada, você arrasta o braço dele para o outro lado. O que busca?",
+          "alternativas": [
+            "Esticar esse braço no armlock da guarda",
+            "Subir pelas costas dele e pôr os ganchos",
+            "Abrir a gola dele para a gola cruzada",
+            "Segurar a manga cruzada e esperar o ataque"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Esticar o braço é o armlock da guarda fechada (G02), outro ataque.",
+            "Certo: o braço arrastado abre o caminho para as costas.",
+            "A gola cruzada (G01) ataca o pescoço de frente, sem arrastar o braço.",
+            "Só segurar a manga é o controle de manga cruzada (G16), preparação."
+          ]
+        },
+        {
+          "id": "C02-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "O que precisa estar garantido antes de fugir o quadril?",
+          "alternativas": [
+            "Pegada funda na gola do lado oposto",
+            "Guarda já aberta e pés no quadril dele",
+            "Controle firme do braço que você arrastou",
+            "Quadril alto, pronto para o triângulo"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Gola funda é o pré-requisito da gola cruzada (G01), não desta.",
+            "Abrir a guarda cedo é o erro comum: ele recupera a postura.",
+            "Certo: sem o braço controlado, ele puxa de volta e fecha o caminho.",
+            "Quadril alto prepara o triângulo, outro ataque da guarda."
+          ]
+        },
+        {
+          "id": "C02-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que fugir o quadril para o lado depois de arrastar o braço?",
+          "alternativas": [
+            "Para criar ângulo e chegar por trás dele",
+            "Para ficar de frente e puxar a cabeça dele",
+            "Para abrir distância e se levantar da guarda",
+            "Para encaixar a perna no rosto dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: princípio de ângulo; de lado você alcança as costas.",
+            "De frente você continua na guarda e não chega às costas.",
+            "Levantar da guarda é outra ideia; aqui você sobe nas costas.",
+            "Perna no rosto é passo do armlock da guarda (G02)."
+          ]
+        },
+        {
+          "id": "C02-Q4",
+          "tipo": "erro",
+          "enunciado": "Você solta a guarda antes de abraçar as costas dele. O que acontece?",
+          "alternativas": [
+            "Fica mais fácil pôr os dois ganchos",
+            "Ele recupera a postura e sai do ângulo",
+            "Ele fica preso e vira de bruços sozinho",
+            "O braço arrastado basta para prender ele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Sem o abraço, os ganchos não têm onde se apoiar.",
+            "Certo: é o erro comum; primeiro abraça, depois solta a guarda.",
+            "Sem guarda e sem abraço, nada prende ele de bruços.",
+            "O braço arrastado sozinho não segura; ele puxa de volta."
+          ]
+        },
+        {
+          "id": "C02-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você abraçou as costas e soltou a guarda. O que vem agora?",
+          "alternativas": [
+            "Cruzar os pés na frente da barriga dele",
+            "Mata-leão antes de colocar os ganchos",
+            "Cinto de segurança e ganchos com pés para fora",
+            "Voltar para a guarda e atacar a gola"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Pés cruzados expõem você à chave de pé, o erro da C05.",
+            "O mata-leão (C06) pede as costas já controladas com ganchos.",
+            "Certo: a continuação é o cinto de segurança e ganchos (C05).",
+            "Voltar para a guarda desperdiça as costas que você já pegou."
+          ],
+          "tecnica_relacionada": "C05"
+        },
+        {
+          "id": "C02-Q6",
+          "tipo": "situacao",
+          "enunciado": "Você sobe pelas costas, mas sobra espaço entre o seu peito e ele. O que ajustar?",
+          "alternativas": [
+            "Soltar a guarda logo para ganhar velocidade",
+            "Colar o peito antes de soltar a guarda",
+            "Puxar a gola para estrangular dali mesmo",
+            "Afastar o quadril para enxergar os ganchos"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Soltar a guarda com espaço é o erro comum; ele vira de frente.",
+            "Certo: peito colado tira o espaço para ele virar.",
+            "Estrangular sem controle dá tempo para ele defender e escapar.",
+            "Afastar o quadril aumenta o espaço que você quer fechar."
+          ]
+        },
+        {
+          "id": "C02-Q7",
+          "tipo": "comparacao",
+          "enunciado": "O que diferencia esta técnica do controle de manga cruzada (G16)?",
+          "alternativas": [
+            "Aqui você só segura a manga para atacar depois",
+            "Aqui você isola o braço para esticar o cotovelo",
+            "Aqui você leva o braço para o lado e sobe nas costas",
+            "Aqui você prende a manga para fazer a gola cruzada"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Segurar a manga para atacar depois é o próprio G16.",
+            "Esticar o cotovelo é o armlock da guarda fechada (G02).",
+            "Certo: o braço arrastado abre o caminho para as costas.",
+            "A gola cruzada (G01) usa as duas mãos na gola, não na manga."
+          ],
+          "tecnica_relacionada": "G16"
+        },
+        {
+          "id": "C02-Q8",
+          "tipo": "principio",
+          "enunciado": "Por que puxar o braço dele para o outro lado do seu corpo?",
+          "alternativas": [
+            "Para esticar o braço e atacar o cotovelo",
+            "Para trazer a cabeça dele para a sua gola",
+            "Para ele firmar a base com as duas mãos",
+            "Para tirar o braço do caminho das costas"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Atacar o cotovelo é o armlock (G02), outro ataque da guarda.",
+            "Trazer a cabeça para a gola é do estrangulamento (G01).",
+            "Com o braço arrastado, ele perde um apoio; a base fica fraca.",
+            "Certo: sem o braço na frente, ele não bloqueia a sua subida."
+          ]
+        }
+      ],
+      "ancora_memoria": "Arrasta o braço, abraça as costas, só então solta a guarda.",
+      "dica_drill": "1 minuto em dupla: na guarda fechada, arraste o braço, fuja o quadril e abrace as costas. Solte a guarda só depois do abraço. Volte e troque de lado."
+    }
   },
   {
     "id": "C03",
@@ -150,7 +461,162 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "C03",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/C03.json",
+      "perguntas": [
+        {
+          "id": "C03-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Por baixo da meia guarda, com o underhook, o que esta técnica busca?",
+          "alternativas": [
+            "Virar por cima e estabilizar na frente dele",
+            "Sair por baixo e subir pelas costas dele",
+            "Entrar fundo embaixo das pernas dele",
+            "Fechar a guarda e atacar a gola dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Virar por cima é a raspagem com underhook (R17), que vem antes.",
+            "Certo: a saída por baixo termina nas costas, com ganchos.",
+            "Entrar embaixo das pernas é a meia guarda profunda (RA12).",
+            "Fechar a guarda abandona o underhook, que é a chave da técnica."
+          ]
+        },
+        {
+          "id": "C03-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Qual é a primeira ação para esta pegada de costas funcionar?",
+          "alternativas": [
+            "Deitar de costas e puxar ele para cima",
+            "Pegar a gola dele por cima do ombro",
+            "Vencer a briga do underhook",
+            "Abraçar a cabeça com o braço livre"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Deitar de costas é o erro comum: ele achata você.",
+            "A pegada na gola não tira você de baixo dele.",
+            "Certo: sem o underhook não há saída por baixo nem costas.",
+            "Abraçar a cabeça deixa o underhook com ele e trava você embaixo."
+          ]
+        },
+        {
+          "id": "C03-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que o underhook precisa ser profundo?",
+          "alternativas": [
+            "Para puxar ele de volta para a guarda fechada",
+            "Para controlar o tronco e sair por baixo dele",
+            "Para empurrar o rosto dele para longe de você",
+            "Para isolar o braço dele e finalizar ali"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Puxar para a guarda fechada não usa o underhook para sair.",
+            "Certo: princípio de pegadas; underhook fundo segura o tronco.",
+            "Empurrar o rosto não controla o tronco nem abre a saída.",
+            "O underhook aqui controla o tronco; não é pegada de finalização."
+          ]
+        },
+        {
+          "id": "C03-Q4",
+          "tipo": "erro",
+          "enunciado": "Durante a saída, você deita de costas no chão. O que acontece?",
+          "alternativas": [
+            "Você ganha força para subir nas costas",
+            "Ele perde a base e cai de lado",
+            "Ele achata você e anula o underhook",
+            "Fica mais fácil colocar o primeiro gancho"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Deitado você perde a alavanca; a força vem de ficar de lado.",
+            "Ele não perde a base; você é que fica embaixo e preso.",
+            "Certo: é o erro comum; de costas você perde o underhook.",
+            "Deitado embaixo dele você nem chega às costas para o gancho."
+          ]
+        },
+        {
+          "id": "C03-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você saiu da meia guarda e chegou às costas dele. Qual é o passo seguinte?",
+          "alternativas": [
+            "Fechar o cinto e encaixar os ganchos",
+            "Cruzar os pés na frente da barriga dele",
+            "Voltar para a meia guarda por baixo",
+            "Soltar o underhook e puxar a perna"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: a continuação é o cinto de segurança e ganchos (C05).",
+            "Pés cruzados expõem você à chave de pé, o erro da C05.",
+            "Voltar para baixo desperdiça as costas que você pegou.",
+            "Soltar o underhook antes do cinto devolve o tronco a ele."
+          ],
+          "tecnica_relacionada": "C05"
+        },
+        {
+          "id": "C03-Q6",
+          "tipo": "situacao",
+          "enunciado": "Você ganha o underhook e ele faz o whizzer por cima do seu braço. O que manter?",
+          "alternativas": [
+            "Cabeça baixa, longe do corpo dele",
+            "Cabeça colada e saída por trás dele",
+            "Underhook raso para trocar de lado",
+            "Costas no chão para puxar o braço"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Cabeça longe deixa o whizzer empurrar você de volta ao chão.",
+            "Certo: cabeça colada e subir por trás vencem a pressão do whizzer.",
+            "Underhook raso perde o tronco dele; a pegada precisa ser funda.",
+            "Costas no chão é o erro comum e entrega o underhook."
+          ]
+        },
+        {
+          "id": "C03-Q7",
+          "tipo": "comparacao",
+          "enunciado": "O que diferencia esta técnica da raspagem com underhook (R17)?",
+          "alternativas": [
+            "Aqui se começa sem underhook; lá, com ele",
+            "Aqui o fim é controlar as costas; lá, virar por cima",
+            "Aqui se parte da meia profunda; lá, da comum",
+            "Aqui se sai pela frente dele; lá, por trás"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "As duas começam com o underhook; ele é o pré-requisito.",
+            "Certo: R17 vira por cima; aqui você fica nas costas com ganchos.",
+            "Partir da meia guarda profunda é da RA12, não desta técnica.",
+            "Aqui se sobe pelas costas; sair pela frente é um erro."
+          ],
+          "tecnica_relacionada": "R17"
+        },
+        {
+          "id": "C03-Q8",
+          "tipo": "erro",
+          "enunciado": "Saindo da meia guarda, você sobe pela frente dele, não pelas costas. Qual o risco?",
+          "alternativas": [
+            "Ele cai sentado e entrega as costas",
+            "Você chega mais rápido aos dois ganchos",
+            "Ele faz o sprawl e prende você embaixo",
+            "Ele perde o whizzer na mesma hora"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Pela frente você não ganha as costas; ele fica de frente.",
+            "Pela frente o caminho para os ganchos fica fechado.",
+            "Certo: subir pela frente leva ao sprawl, erro também da RA12.",
+            "Subir pela frente não tira o whizzer; ele pesa mais em você."
+          ]
+        }
+      ],
+      "ancora_memoria": "Underhook fundo, cabeça colada, sobe pelas costas.",
+      "dica_drill": "1 minuto em dupla: na meia guarda por baixo, ganhe o underhook, fique de lado e saia por trás até o cinto. Volte e repita; o parceiro faz um whizzer leve."
+    }
   },
   {
     "id": "C04",
@@ -204,7 +670,162 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "C04",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/C04.json",
+      "perguntas": [
+        {
+          "id": "C04-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Você passa emborcando e ele vira de bruços para defender. O que esta técnica busca?",
+          "alternativas": [
+            "Esperar ele terminar o giro e passar de novo",
+            "Acompanhar o giro e pegar as costas dele",
+            "Montar por cima enquanto ele gira",
+            "Atacar a perna dele no meio do giro"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Esperar o giro acabar dá tempo para ele repor a guarda.",
+            "Certo: quem vira para fugir da passagem entrega as costas.",
+            "De bruços ele não oferece a montada; o caminho são as costas.",
+            "Atacar a perna solta a pressão e não é o objetivo desta técnica."
+          ]
+        },
+        {
+          "id": "C04-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Qual condição faz esta pegada de costas aparecer?",
+          "alternativas": [
+            "Guarda fechada dele bem travada",
+            "Distância longe das pernas dele",
+            "Pegada nas duas mangas dele",
+            "Pressão forte na emborcada"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Com a guarda fechada, ele não precisa virar de bruços.",
+            "Longe das pernas não há pressão; ele não sente necessidade de virar.",
+            "Pegada nas mangas é de passagem em pé, sem a pressão da emborcada.",
+            "Certo: a pressão da emborcada (P05) é que faz ele virar."
+          ]
+        },
+        {
+          "id": "C04-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que colocar os ganchos assim que ele vira de bruços?",
+          "alternativas": [
+            "Porque a janela fecha quando ele senta ou repõe",
+            "Porque os ganchos dispensam a pressão do peito",
+            "Porque esperar ele parar deixa o gancho mais fundo",
+            "Porque assim você troca direto para a montada"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: princípio de tempo; a chance dura só o instante do giro.",
+            "Gancho sem peito colado não segura; os dois andam juntos.",
+            "Esperar ele parar dá tempo para ele sentar ou repor a guarda.",
+            "Com ele de bruços, o destino são as costas, não a montada."
+          ]
+        },
+        {
+          "id": "C04-Q4",
+          "tipo": "erro",
+          "enunciado": "Ele começa a girar e você alivia a pressão para ver o que ele faz. O que acontece?",
+          "alternativas": [
+            "Ele fica de bruços parado e espera",
+            "Você ganha tempo para pôr os ganchos",
+            "Ele cai de costas e você passa",
+            "Ele completa o giro e repõe a guarda"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Sem pressão ele não fica parado; usa o espaço para sair.",
+            "O tempo que você ganha também é dele, e ele escapa primeiro.",
+            "Ele já está girando para o outro lado; não cai de costas.",
+            "Certo: é o erro comum; soltar a pressão no giro deixa ele sair."
+          ]
+        },
+        {
+          "id": "C04-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você acompanhou o giro e chegou às costas dele. O que vem?",
+          "alternativas": [
+            "Soltar o peito para enxergar o pescoço",
+            "Firmar o cinto de segurança e os ganchos",
+            "Cruzar os pés na cintura dele",
+            "Voltar para a emborcada e passar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Soltar o peito abre espaço e ele escorrega para fora.",
+            "Certo: a continuação é o cinto de segurança e ganchos (C05).",
+            "Pés cruzados expõem você à chave de pé, o erro da C05.",
+            "Voltar para a passagem desperdiça as costas que ele deu."
+          ],
+          "tecnica_relacionada": "C05"
+        },
+        {
+          "id": "C04-Q6",
+          "tipo": "situacao",
+          "enunciado": "Ele gira de bruços e sobra espaço entre o seu peito e as costas dele. O que ajustar?",
+          "alternativas": [
+            "Soltar as pernas dele e se levantar",
+            "Parar e firmar o 100 kg do lado",
+            "Colar o peito e seguir o giro dele",
+            "Puxar a perna dele para uma chave"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Levantar aumenta o espaço e ele senta ou repõe a guarda.",
+            "De bruços ele não está de costas no chão para o 100 kg.",
+            "Certo: peito colado acompanha o giro sem dar espaço.",
+            "Puxar a perna solta o tronco dele, que escapa do controle."
+          ]
+        },
+        {
+          "id": "C04-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Na passagem emborcando (P05), quando você troca a passagem por esta técnica?",
+          "alternativas": [
+            "Quando ele vira de bruços para fugir da passagem",
+            "Quando ele fica de costas no chão, sem guarda",
+            "Quando ele fecha a guarda em volta da sua cintura",
+            "Quando ele empurra o seu quadril com os pés"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: virar de bruços é o gatilho; a passagem vira pegada de costas.",
+            "De costas no chão, você completa a passagem emborcando (P05).",
+            "Com a guarda fechada não há emborcada nem giro para acompanhar.",
+            "Pés no quadril pedem mais pressão; ele ainda não virou."
+          ],
+          "tecnica_relacionada": "P05"
+        },
+        {
+          "id": "C04-Q8",
+          "tipo": "principio",
+          "enunciado": "Por que manter o peito colado durante o giro dele?",
+          "alternativas": [
+            "Para empurrar ele de volta para a guarda",
+            "Para seguir o giro dele sem abrir espaço",
+            "Para segurar a cabeça dele no chão",
+            "Para poder soltar as mãos das pernas"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Empurrar para a guarda devolve a posição que ele quer.",
+            "Certo: peito colado acompanha o giro e não deixa ele sair.",
+            "O peito vai nas costas dele, não na cabeça.",
+            "O peito colado não serve para soltar as pegadas antes da hora."
+          ]
+        }
+      ],
+      "ancora_memoria": "Ele virou, você foi junto: peito colado, gancho na hora.",
+      "dica_drill": "1 minuto em dupla: emborque o parceiro, ele vira de bruços devagar. Acompanhe com o peito colado e ponha os ganchos no giro. Troque de lado."
+    }
   },
   {
     "id": "C05",
@@ -254,7 +875,164 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "C05",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/C05.json",
+      "perguntas": [
+        {
+          "id": "C05-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Você acabou de chegar às costas dele. Qual é o objetivo desta técnica?",
+          "alternativas": [
+            "Estrangular com o braço em volta do pescoço",
+            "Controlar as costas com cinto e ganchos",
+            "Travar o tronco com as pernas em triângulo",
+            "Trocar de lado quando ele escorrega"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Estrangular com o braço é o mata-leão (C06), que vem depois.",
+            "Certo: antes de atacar, o controle é cinto e ganchos.",
+            "Travar o tronco com as pernas é o triângulo de corpo (C11).",
+            "Trocar de lado na fuga é recuperar as costas (C12)."
+          ]
+        },
+        {
+          "id": "C05-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "O que precisa estar certo antes de montar o cinto e os ganchos?",
+          "alternativas": [
+            "Pés cruzados na frente da barriga dele",
+            "Braço já em volta do pescoço dele",
+            "Peito colado nas costas dele",
+            "Ele deitado de costas no chão"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Pés cruzados são o erro comum e expõem à chave de pé.",
+            "Braço no pescoço é o ataque; ele vem depois do controle.",
+            "Certo: peito colado tira o espaço para ele virar.",
+            "De costas no chão ele já escapou para o lado; é outra situação."
+          ]
+        },
+        {
+          "id": "C05-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que uma mão passa por cima do ombro e a outra por baixo do braço?",
+          "alternativas": [
+            "Para prender o tronco dele sem deixar sair",
+            "Para estrangular usando as duas mãos juntas",
+            "Para isolar o braço dele para o armlock",
+            "Para segurar as duas golas do kimono dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: princípio de posição; o cinto prende o tronco por dois lados.",
+            "O cinto controla; o estrangulamento é o próximo passo (C06).",
+            "Isolar o braço é do armlock das costas (C09), outro ataque.",
+            "A pegada nas golas é da lapela cruzada (C07), não do cinto."
+          ]
+        },
+        {
+          "id": "C05-Q4",
+          "tipo": "erro",
+          "enunciado": "Você cruza os pés na frente da barriga dele. Qual é o risco?",
+          "alternativas": [
+            "Ele não consegue mais escorregar de lado",
+            "Ele trava os seus pés e ataca uma chave de pé",
+            "Você perde a pegada do cinto de segurança",
+            "Ele prende o seu braço para um armlock"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Pés cruzados não impedem a fuga; e dão uma chave a ele.",
+            "Certo: é o erro comum; ganchos com os pés para fora, sem cruzar.",
+            "O cinto é das mãos; cruzar os pés não mexe nele.",
+            "Pés cruzados expõem a perna, não o seu braço."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "C05-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Cinto firme, ganchos com pés para fora e peito colado. Qual ataque vem em seguida?",
+          "alternativas": [
+            "Americana no braço de cima dele",
+            "Chave de pé cruzando as pernas",
+            "Gola cruzada com ele de frente",
+            "Mata-leão com o braço no pescoço"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "A americana (M06) é ataque da montada, não das costas.",
+            "Cruzar as pernas é o erro comum da técnica, não um ataque.",
+            "A gola cruzada (G01) pede ele de frente, na guarda.",
+            "Certo: a continuação é o mata-leão (C06)."
+          ],
+          "tecnica_relacionada": "C06"
+        },
+        {
+          "id": "C05-Q6",
+          "tipo": "situacao",
+          "enunciado": "Ele escorrega para um lado tentando sair. O que você mantém firme enquanto ajusta?",
+          "alternativas": [
+            "Os dois ganchos parados no mesmo lugar",
+            "Os pés cruzados na barriga dele",
+            "O cinto de segurança no tronco dele",
+            "A mão empurrando o queixo dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Para recuperar (C12), às vezes você tira um gancho e troca de lado.",
+            "Pés cruzados são o erro comum e expõem à chave de pé.",
+            "Certo: soltar o cinto é o erro da C12; ele segura o tronco.",
+            "Empurrar o queixo solta o cinto e não segura o tronco."
+          ],
+          "tecnica_relacionada": "C12"
+        },
+        {
+          "id": "C05-Q7",
+          "tipo": "comparacao",
+          "enunciado": "O que diferencia os ganchos desta técnica do triângulo de corpo (C11)?",
+          "alternativas": [
+            "Aqui os pés se cruzam; lá, ficam soltos",
+            "Aqui ganchos nas coxas; lá, pernas no tronco",
+            "Aqui se estrangula; lá, só se controla",
+            "Aqui se trava atrás do joelho; lá, nas coxas"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Está errado nos dois: aqui os pés não cruzam; lá, travam.",
+            "Certo: ganchos por dentro das coxas; no C11, a perna trava o tronco.",
+            "As duas são de controle; o estrangulamento é o mata-leão (C06).",
+            "Travar atrás do joelho é do triângulo de corpo, não daqui."
+          ],
+          "tecnica_relacionada": "C11"
+        },
+        {
+          "id": "C05-Q8",
+          "tipo": "situacao",
+          "enunciado": "Você tem os ganchos, mas o seu peito descola das costas dele. O que acontece?",
+          "alternativas": [
+            "Os ganchos seguram ele sozinhos no lugar",
+            "Fica mais fácil achar o pescoço",
+            "Ele fica preso de bruços no chão",
+            "Ele ganha espaço para virar e sair"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Ganchos sem peito colado deixam o tronco dele livre.",
+            "Com espaço, ele protege o pescoço e gira antes.",
+            "Com o peito longe, ele não fica preso; ele gira.",
+            "Certo: peito colado é ponto de atenção; o espaço dá a fuga."
+          ]
+        }
+      ],
+      "ancora_memoria": "Cinto fechado, pés para fora, peito colado.",
+      "dica_drill": "1 minuto em dupla: sentado atrás do parceiro, feche o cinto, ponha os ganchos com os pés para fora e cole o peito. Ele se mexe devagar; você só mantém."
+    }
   },
   {
     "id": "C06",
@@ -309,7 +1087,165 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "C06",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/C06.json",
+      "perguntas": [
+        {
+          "id": "C06-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Nas costas com ganchos, você passa o braço em volta do pescoço dele. O que busca?",
+          "alternativas": [
+            "Estrangular puxando as duas lapelas dele",
+            "Estrangular fechando o braço no pescoço",
+            "Estrangular puxando a gola e a calça",
+            "Finalizar o braço que defende o pescoço"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Puxar as lapelas é a lapela cruzada das costas (C07).",
+            "Certo: o mata-leão estrangula com o braço, sem a gola.",
+            "Gola e calça é o arco e flecha (C08), saindo de lado.",
+            "Finalizar o braço que defende é o armlock das costas (C09)."
+          ]
+        },
+        {
+          "id": "C06-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "O que precisa estar pronto antes de buscar o mata-leão?",
+          "alternativas": [
+            "Pegada funda na gola dele",
+            "Sair de lado com a perna por cima",
+            "Controle das costas com ganchos",
+            "Braço dele isolado no seu peito"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Gola funda é o pré-requisito da lapela cruzada (C07).",
+            "Sair de lado com a perna por cima é do arco e flecha (C08).",
+            "Certo: sem as costas controladas, ele escapa antes do aperto.",
+            "Braço isolado no peito é do armlock das costas (C09)."
+          ]
+        },
+        {
+          "id": "C06-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que alinhar o seu cotovelo com o queixo dele?",
+          "alternativas": [
+            "Para a pressão ir na mandíbula dele",
+            "Para deixar a mão livre para a gola",
+            "Para os dois lados do pescoço ficarem presos",
+            "Para a pressão cair na nuca dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Pressão na mandíbula é o erro comum: machuca e não estrangula.",
+            "No mata-leão a mão vai no bíceps, não na gola.",
+            "Certo: princípio de pegadas; o cotovelo alinhado fecha os dois lados.",
+            "A nuca recebe a outra mão; o aperto vem dos lados do pescoço."
+          ]
+        },
+        {
+          "id": "C06-Q4",
+          "tipo": "erro",
+          "enunciado": "Você aperta com o queixo dele baixo, travado no seu braço. O que acontece?",
+          "alternativas": [
+            "O estrangulamento entra mais rápido",
+            "Ele precisa soltar os seus ganchos",
+            "Ele abre o pescoço sozinho para você",
+            "Só machuca a mandíbula e não estrangula"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Com o queixo no caminho, o braço não chega ao pescoço.",
+            "O queixo baixo defende o pescoço; não mexe nos ganchos.",
+            "Queixo baixo é defesa; ele não abre o pescoço por isso.",
+            "Certo: é o erro comum; ajuste o queixo antes de apertar."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "C06-Q5",
+          "tipo": "continuacao",
+          "enunciado": "O braço não entra no pescoço. De kimono, sem sair de trás dele, qual ataque segue?",
+          "alternativas": [
+            "Arco e flecha, saindo de lado",
+            "Americana no braço que protege",
+            "Lapela cruzada, puxando a gola",
+            "Soltar os ganchos e ir à montada"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O arco e flecha (C08) pede sair de lado; aqui você fica atrás.",
+            "A americana (M06) é ataque da montada, não das costas.",
+            "Certo: a continuação é a lapela cruzada das costas (C07).",
+            "Ir à montada (C13) é para quando ele escapa para o lado."
+          ],
+          "tecnica_relacionada": "C07"
+        },
+        {
+          "id": "C06-Q6",
+          "tipo": "situacao",
+          "enunciado": "Ele segura o seu braço do mata-leão com as duas mãos. O que tentar?",
+          "alternativas": [
+            "Insistir no mata-leão completo com força",
+            "Encurtar o braço no mata-leão curto",
+            "Soltar os ganchos para ajudar com as pernas",
+            "Largar o cinto e brigar pelos punhos dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Insistir no completo com o braço preso é o erro da CA07; cansa.",
+            "Certo: o mata-leão curto (CA07) aperta mesmo com o braço seguro.",
+            "Soltar os ganchos devolve o quadril e ele escapa.",
+            "Largar o cinto solta o tronco e tira o controle das costas."
+          ],
+          "tecnica_relacionada": "CA07"
+        },
+        {
+          "id": "C06-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Agora é você que defende o mata-leão nas costas. Qual é a defesa certa?",
+          "alternativas": [
+            "Puxar o braço de cima com uma só mão",
+            "Tirar os ganchos antes de cuidar do pescoço",
+            "Erguer o queixo e olhar para cima",
+            "Puxar o braço dele com as duas mãos"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Uma mão só é o erro comum da defesa do mata-leão (S21).",
+            "Tirar os ganchos antes do pescoço é o erro da saída das costas (S08).",
+            "Erguer o queixo abre o pescoço para o braço entrar.",
+            "Certo: é a defesa S21; duas mãos tiram o braço do pescoço."
+          ],
+          "tecnica_relacionada": "S21"
+        },
+        {
+          "id": "C06-Q8",
+          "tipo": "situacao",
+          "enunciado": "No treino, o mata-leão está encaixado. Como você aplica a pressão?",
+          "alternativas": [
+            "Fecha rápido para ele não ter tempo de defender",
+            "Aperta forte de uma vez até ele bater",
+            "Fecha os cotovelos devagar e solta no tapinha",
+            "Mantém o aperto um pouco depois do tapinha"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Aperto rápido no pescoço tira do parceiro o tempo de bater.",
+            "Força de uma vez tira o controle da pressão e machuca.",
+            "Certo: pressão devagar dá tempo de bater; solte no primeiro tapinha.",
+            "Depois do tapinha, qualquer pressão a mais é risco de lesão."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Cotovelo no queixo, mão no bíceps, peito colado.",
+      "dica_drill": "1 minuto em dupla: nas costas com ganchos, encaixe o braço com o cotovelo no queixo, mão no bíceps e a outra atrás da cabeça. Não aperte; solte e troque o braço."
+    }
   },
   {
     "id": "C07",
@@ -367,7 +1303,163 @@
     "origem": [
       "tools/fonte-congelada/bloco-09-10.mjs",
       "decisions/2026-12-16.md (C10 → C07, decisão do dono)"
-    ]
+    ],
+    "quiz": {
+      "id_tecnica": "C07",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/C07.json",
+      "perguntas": [
+        {
+          "id": "C07-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Nas costas, de kimono, você ataca usando a gola dele. O que esta técnica busca?",
+          "alternativas": [
+            "Estrangular com a gola, ficando atrás dele",
+            "Estrangular com a gola e a calça, de lado",
+            "Estrangular com o braço, sem usar a gola",
+            "Estrangular com a gola e os braços dele presos"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: a lapela cruzada estrangula com a gola, sem sair das costas.",
+            "Gola e calça, saindo de lado, é o arco e flecha (C08).",
+            "Estrangular só com o braço é o mata-leão (C06).",
+            "Com os braços dele presos é o estrangulamento no crucifixo (CA02)."
+          ]
+        },
+        {
+          "id": "C07-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Qual pegada decide se esta lapela aperta?",
+          "alternativas": [
+            "Mão rasa, perto da ponta da gola",
+            "Mão funda na gola, perto do pescoço",
+            "Mão na calça, perto do joelho dele",
+            "Mão no bíceps do seu outro braço"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Pegada rasa é o erro comum: a gola não chega a apertar.",
+            "Certo: pegada funda é o pré-requisito da técnica.",
+            "Mão na calça é do arco e flecha (C08), não da lapela.",
+            "Mão no bíceps é a pegada do mata-leão (C06)."
+          ]
+        },
+        {
+          "id": "C07-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que puxar a gola para baixo com uma mão antes da pegada funda?",
+          "alternativas": [
+            "Para derrubar ele de costas no chão",
+            "Para a outra mão entrar mais funda na gola",
+            "Para abrir espaço para o armlock das costas",
+            "Para tirar a mão dele da sua própria gola"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Puxar a gola não derruba; você quer ele preso nas costas.",
+            "Certo: princípio de pegadas; a gola esticada deixa a mão ir funda.",
+            "O armlock das costas (C09) pede isolar o braço, não a gola.",
+            "A mão que puxa trabalha na gola dele, não na sua defesa."
+          ]
+        },
+        {
+          "id": "C07-Q4",
+          "tipo": "erro",
+          "enunciado": "Você faz a pegada rasa e começa a puxar. O que acontece?",
+          "alternativas": [
+            "Aperta igual, só demora um pouco mais",
+            "Ele bate rápido porque a gola corta mais",
+            "A gola não aperta e ele desfaz a pegada",
+            "A outra mão compensa e fecha o aperto"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Pegada rasa não aperta mesmo com tempo; falta alcance.",
+            "Gola rasa não corta o pescoço; ela só puxa o kimono.",
+            "Certo: é o erro comum; rasa, a gola não chega ao pescoço.",
+            "A segunda mão depende da primeira; ela não salva a pegada rasa."
+          ]
+        },
+        {
+          "id": "C07-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você tem a gola funda e ele protege a lapela. Que ataque vem depois, mudando o ângulo?",
+          "alternativas": [
+            "Mata-leão, soltando as duas golas",
+            "Arco e flecha, puxando gola e calça",
+            "Triângulo de corpo, travando o tronco",
+            "Estrangulamento no crucifixo, com a gola"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O mata-leão (C06) vem antes e não muda o ângulo.",
+            "Certo: a continuação é o arco e flecha (C08), saindo de lado.",
+            "O triângulo de corpo (C11) é controle, não ataque.",
+            "O crucifixo (CA02) pede os braços dele presos, outra posição."
+          ],
+          "tecnica_relacionada": "C08"
+        },
+        {
+          "id": "C07-Q6",
+          "tipo": "situacao",
+          "enunciado": "A gola está funda, mas a segunda mão não alcança a lapela oposta. Como fechar com a gola?",
+          "alternativas": [
+            "Puxar a gola rasa com mais força",
+            "Trocar a mão da gola pela da calça",
+            "Soltar a gola funda e pegar a lapela",
+            "Gola funda e empurrar a nuca dele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Força com pegada rasa é o erro comum; não aperta.",
+            "Mão na calça muda para o arco e flecha (C08), saindo de lado.",
+            "Soltar a gola funda joga fora a pegada mais importante.",
+            "Certo: é o acabamento unido à técnica; a nuca vai contra a gola."
+          ]
+        },
+        {
+          "id": "C07-Q7",
+          "tipo": "comparacao",
+          "enunciado": "O que diferencia esta técnica do estrangulamento no crucifixo (CA02)?",
+          "alternativas": [
+            "Aqui ele tem os braços livres para defender a gola",
+            "Aqui os braços dele ficam presos nas suas pernas",
+            "Aqui o aperto vem do seu braço, não da gola",
+            "Aqui você fica de frente para ele, montado"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: nas costas ele pode proteger a gola; no crucifixo, não.",
+            "Braços presos nas pernas é o crucifixo (CA01), não as costas.",
+            "Aperto só do braço é o mata-leão (C06); aqui é a gola.",
+            "De frente e montado é a gola cruzada da montada (M05)."
+          ],
+          "tecnica_relacionada": "CA02"
+        },
+        {
+          "id": "C07-Q8",
+          "tipo": "situacao",
+          "enunciado": "No treino, a lapela está encaixada. Como você aplica a pressão?",
+          "alternativas": [
+            "Puxa rápido para ele não ter tempo de defender",
+            "Aperta forte de uma vez até ele bater",
+            "Mantém o aperto um pouco depois do tapinha",
+            "Puxa a gola devagar e solta no primeiro tapinha"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Aperto rápido no pescoço tira do parceiro o tempo de bater.",
+            "Força de uma vez tira o controle da pressão e machuca.",
+            "Depois do tapinha, qualquer pressão a mais é risco de lesão.",
+            "Certo: pressão devagar dá tempo de bater; solte no primeiro tapinha."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Puxa para baixo, entra fundo, fecha com a lapela ou a nuca.",
+      "dica_drill": "1 minuto em dupla: nas costas, puxe a gola para baixo, entre fundo com a outra mão e pegue a lapela oposta. Sem apertar; repita trocando a lapela pela mão na nuca."
+    }
   },
   {
     "id": "C08",
@@ -421,7 +1513,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "C08",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/C08.json",
+      "perguntas": [
+        {
+          "id": "C08-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Nas costas, você tem a gola funda com uma mão. O que o arco e flecha busca?",
+          "alternativas": [
+            "Estrangular puxando a gola e a calça em sentidos opostos",
+            "Estrangular com as duas mãos cruzadas nas lapelas dele",
+            "Estrangular com o braço em volta do pescoço, sem gola",
+            "Esticar o braço que ele usa para proteger a gola"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: gola e calça puxadas em sentidos opostos fazem o arco.",
+            "Mãos cruzadas nas lapelas é a lapela cruzada das costas (C07).",
+            "Braço em volta do pescoço, sem gola, é o mata-leão (C06).",
+            "Esticar o braço que defende é o armlock das costas (C09)."
+          ]
+        },
+        {
+          "id": "C08-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Qual pegada vem primeiro para montar o arco e flecha?",
+          "alternativas": [
+            "Gola funda com uma mão, cruzando o pescoço",
+            "Mão na calça dele, antes de pegar qualquer gola",
+            "Braço no pescoço, com a mão no seu bíceps",
+            "Braço dele preso e colado contra o seu peito"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: sem a gola funda não há estrangulamento.",
+            "A calça vem depois; sem a gola, puxar a perna não aperta nada.",
+            "Mão no bíceps é a pegada do mata-leão (C06), sem kimono.",
+            "Braço preso no peito é o começo do armlock das costas (C09)."
+          ]
+        },
+        {
+          "id": "C08-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que você estica o corpo no final do arco e flecha?",
+          "alternativas": [
+            "Gola e calça puxam para lados opostos e fecham o aperto",
+            "Para passar a perna por cima da cabeça dele e girar",
+            "Para manter o peito colado e os dois ganchos firmes",
+            "Para afastar o quadril e ele não escorregar para o lado"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: princípio da alavanca; o corpo esticado vira o arco.",
+            "Passar a perna pela cabeça é o giro do armlock das costas (C09).",
+            "Peito colado e ganchos é o controle das costas (C05); aqui você sai de lado.",
+            "Segurar a fuga para o lado é o trabalho da troca de lado (C12)."
+          ]
+        },
+        {
+          "id": "C08-Q4",
+          "tipo": "erro",
+          "enunciado": "Você pegou gola e calça, mas continuou atrás dele, sem sair de lado. O que acontece?",
+          "alternativas": [
+            "O peito colado deixa o aperto ainda mais forte",
+            "Falta ângulo e o aperto não chega no pescoço",
+            "Ele perde as mãos para proteger a gola",
+            "O braço dele estica e a chave vira armlock"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Atrás dele, o corpo não estica; peito colado não fecha este aperto.",
+            "Certo: é o erro comum; sem sair de lado não há ângulo.",
+            "Atrás dele, as mãos dele seguem livres para proteger a gola.",
+            "O armlock das costas (C09) pede isolar o braço e girar, não só a gola."
+          ]
+        },
+        {
+          "id": "C08-Q5",
+          "tipo": "continuacao",
+          "enunciado": "No arco e flecha, ele defende a gola com um braço colado no pescoço. Como seguir?",
+          "alternativas": [
+            "Isolar esse braço e atacar o armlock das costas",
+            "Largar a calça e cruzar as duas mãos na lapela",
+            "Soltar o gancho de baixo e subir para a montada",
+            "Trocar de lado e recolocar os dois ganchos"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o braço que defende vira alvo do armlock das costas (C09).",
+            "A lapela cruzada (C07) também vai ao pescoço, que o braço dele já protege.",
+            "Subir para a montada (C13) é resposta a ele escapar para o lado.",
+            "Trocar de lado (C12) é para quando ele escorrega, não quando defende."
+          ],
+          "tecnica_relacionada": "C09"
+        },
+        {
+          "id": "C08-Q6",
+          "tipo": "situacao",
+          "enunciado": "Você saiu de lado, mas a mão da calça escorrega. Onde mais essa mão pode pegar?",
+          "alternativas": [
+            "No joelho dele, mantendo a tração da perna",
+            "Na lapela oposta, cruzando com a outra mão",
+            "No seu bíceps, fechando o braço no pescoço",
+            "No punho dele que protege a gola, puxando"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: a ficha aceita calça ou joelho para a segunda mão.",
+            "Mãos cruzadas nas lapelas é a lapela cruzada das costas (C07).",
+            "Mão no bíceps é o mata-leão (C06); a gola já está com você.",
+            "Puxar o punho tira a mão da perna e desfaz o arco."
+          ]
+        },
+        {
+          "id": "C08-Q7",
+          "tipo": "situacao",
+          "enunciado": "O arco e flecha aperta forte quando você estica o corpo. Como aplicar no treino?",
+          "alternativas": [
+            "Esticar de uma vez, antes que ele proteja a gola",
+            "Esticar aos poucos e soltar no primeiro tapinha",
+            "Segurar mais um pouco depois do primeiro tapinha",
+            "Esticar até ele bater duas vezes, para garantir"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Esticar de uma vez aperta o pescoço sem tempo para ele bater.",
+            "Certo: aperto gradual e soltura no primeiro tapinha.",
+            "Segurar depois do tapinha é o maior risco num estrangulamento.",
+            "Um tapinha já basta; esperar outro é erro de segurança."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "C08-Q8",
+          "tipo": "comparacao",
+          "enunciado": "Na lapela cruzada das costas, as duas mãos vão na gola. O que muda no arco e flecha?",
+          "alternativas": [
+            "As duas mãos saem da gola e vão para o pescoço",
+            "Uma mão vai na calça e você sai de lado",
+            "Você passa a perna por cima da cabeça dele",
+            "Você trava as pernas em triângulo no tronco"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Mãos no pescoço, sem gola, é o mata-leão (C06).",
+            "Certo: calça e saída de lado são o que fazem o arco.",
+            "Passar a perna pela cabeça é o armlock das costas (C09).",
+            "Pernas em triângulo no tronco é o triângulo de corpo (C11)."
+          ],
+          "tecnica_relacionada": "C07"
+        }
+      ],
+      "ancora_memoria": "Gola funda, mão na calça, sai de lado e vira arco.",
+      "dica_drill": "1 minuto em dupla: das costas, pegue a gola funda, leve a outra mão à calça, saia de lado e passe a perna por cima, sem esticar. Volte às costas e repita do outro lado."
+    }
   },
   {
     "id": "C09",
@@ -470,7 +1718,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "C09",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/C09.json",
+      "perguntas": [
+        {
+          "id": "C09-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Nas costas, ele defende o pescoço com um braço só. O que o armlock das costas ataca?",
+          "alternativas": [
+            "O braço que ele usa para defender o pescoço",
+            "O pescoço, puxando a gola e a calça dele",
+            "O tronco, apertado com as pernas em triângulo",
+            "O pescoço, com as duas mãos cruzadas na lapela"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o braço que defende fica isolado e vira o alvo.",
+            "Gola e calça puxadas é o arco e flecha (C08).",
+            "Tronco apertado com as pernas é o triângulo de corpo (C11), um controle.",
+            "Mãos cruzadas na lapela é a lapela cruzada das costas (C07)."
+          ]
+        },
+        {
+          "id": "C09-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Antes de passar a perna por cima da cabeça dele, o que precisa estar feito?",
+          "alternativas": [
+            "Os seus pés cruzados na frente da barriga dele",
+            "O braço dele isolado e preso contra o seu peito",
+            "A gola funda com uma mão e a outra na calça",
+            "O gancho de baixo solto e o quadril de lado"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Pés cruzados pela frente é erro comum e expõe você à chave de pé.",
+            "Certo: sem o braço isolado, ele puxa e a chave some.",
+            "Gola e calça são a pegada do arco e flecha (C08).",
+            "Soltar o gancho de baixo é a troca para a montada (C13)."
+          ]
+        },
+        {
+          "id": "C09-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que o armlock das costas depende do momento certo?",
+          "alternativas": [
+            "O braço só fica exposto enquanto ele defende o pescoço",
+            "Ele só entra depois de você fechar o triângulo de corpo",
+            "Ele só entra quando ele já escorregou para o chão",
+            "O braço só estica depois que você solta o cinto"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: princípio do timing; o braço aparece quando ele defende o pescoço.",
+            "O triângulo de corpo (C11) ajuda o controle, mas não é condição da chave.",
+            "Com ele escorregando para o chão, a resposta é trocar de lado (C12) ou montar (C13).",
+            "Soltar o cinto antes é erro: você perde o controle das costas."
+          ]
+        },
+        {
+          "id": "C09-Q4",
+          "tipo": "erro",
+          "enunciado": "No giro para o armlock, você perde o controle das costas. O que acontece?",
+          "alternativas": [
+            "O braço estica sozinho e a chave fica mais forte",
+            "Ele puxa o braço e escapa da posição de costas",
+            "Ele fica preso porque o seu quadril está de lado",
+            "Ele perde a base e você monta sem esforço"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Sem controle, o braço não fica preso; ele recolhe.",
+            "Certo: é o erro comum; sem controle ele recolhe o braço e sai.",
+            "Quadril de lado sem controle do tronco não prende ninguém.",
+            "A montada (C13) vem da fuga dele com você no controle, não do giro solto."
+          ]
+        },
+        {
+          "id": "C09-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você isolou o braço, mas ele puxa de volta e deixa o pescoço livre. O que atacar?",
+          "alternativas": [
+            "Trocar de lado e recolocar os dois ganchos",
+            "Voltar ao pescoço com o mata-leão",
+            "Soltar o gancho de baixo e subir na montada",
+            "Rolar para o lado e pôr o segundo gancho"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Trocar de lado (C12) é para quando ele escorrega, não quando puxa o braço.",
+            "Certo: braço fora do pescoço abre o mata-leão (C06), como na ficha.",
+            "Subir na montada (C13) é resposta à fuga para o lado.",
+            "O segundo gancho no rolamento (C15) é do 4 apoios, antes das costas."
+          ],
+          "tecnica_relacionada": "C06"
+        },
+        {
+          "id": "C09-Q6",
+          "tipo": "situacao",
+          "enunciado": "Você passou a perna por cima da cabeça dele e começa a girar. O que mantém?",
+          "alternativas": [
+            "Os seus pés cruzados atrás das costas dele",
+            "A mão no pescoço, apertando o mata-leão",
+            "O braço dele colado no seu peito",
+            "O gancho de baixo enfiado na coxa dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Pés cruzados não seguram o braço e atrapalham o giro.",
+            "No giro a mão sai do pescoço para segurar o braço; o mata-leão é a C06.",
+            "Certo: braço no peito durante o giro, como diz o passo 3.",
+            "O gancho na coxa é do controle das costas (C05); no giro a perna já saiu."
+          ]
+        },
+        {
+          "id": "C09-Q7",
+          "tipo": "situacao",
+          "enunciado": "Com o braço dele esticado, como você finaliza no treino?",
+          "alternativas": [
+            "Estender o quadril de uma vez, antes que ele puxe",
+            "Estender o quadril devagar e soltar no tapinha",
+            "Segurar a extensão um pouco depois do tapinha",
+            "Esperar ele bater duas vezes para soltar o braço"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Extensão de uma vez pode lesionar o cotovelo antes do tapinha.",
+            "Certo: a ficha pede finalizar devagar e soltar no primeiro tapinha.",
+            "Manter depois do tapinha é a maior causa de lesão em chave de braço.",
+            "Um tapinha já basta; esperar outro é erro de segurança."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "C09-Q8",
+          "tipo": "comparacao",
+          "enunciado": "O arco e flecha e o armlock das costas punem quem defende. Qual a diferença entre eles?",
+          "alternativas": [
+            "O arco e flecha ataca o braço; o armlock, o pescoço",
+            "Os dois atacam o pescoço; só a pegada muda",
+            "O armlock ataca o braço; o arco e flecha, o pescoço",
+            "O armlock só existe com kimono; o arco, sem ele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Está invertido: o arco e flecha (C08) estrangula; o armlock dobra o braço.",
+            "Só o arco e flecha (C08) é estrangulamento; o armlock é chave de braço.",
+            "Certo: o C08 vai ao pescoço pela gola; o C09 ao braço que defende.",
+            "Está invertido: o arco e flecha (C08) usa gola; o armlock vale com e sem kimono."
+          ],
+          "tecnica_relacionada": "C08"
+        }
+      ],
+      "ancora_memoria": "Braço que defende o pescoço é braço que se ataca.",
+      "dica_drill": "1 minuto em dupla: nas costas, o parceiro defende o pescoço com um braço; prenda esse braço no peito, passe a perna pela cabeça e gire sem estender. Volte às costas e troque o lado."
+    }
   },
   {
     "id": "C11",
@@ -520,7 +1924,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "C11",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/C11.json",
+      "perguntas": [
+        {
+          "id": "C11-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Nas costas, você fecha as pernas em triângulo. O que esse triângulo de corpo faz?",
+          "alternativas": [
+            "Trava o tronco dele com as pernas fechadas",
+            "Estrangula o pescoço dele com as pernas",
+            "Põe os dois ganchos por dentro das coxas",
+            "Prende o braço dele para o armlock das costas"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é um controle; as pernas travam o tronco dele.",
+            "Pernas no pescoço é o triângulo de guarda, outra técnica; aqui o alvo é o tronco.",
+            "Ganchos por dentro das coxas é o controle do cinto e ganchos (C05).",
+            "Prender o braço com as mãos é o começo do armlock das costas (C09)."
+          ]
+        },
+        {
+          "id": "C11-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Antes de fechar o triângulo de corpo, o que precisa estar garantido?",
+          "alternativas": [
+            "A gola funda com uma mão, cruzando o pescoço",
+            "O braço que defende isolado no seu peito",
+            "As costas controladas, com cinto e ganchos",
+            "Ele de costas no chão, virado para você"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Gola funda é a pegada do arco e flecha (C08), um ataque.",
+            "Isolar o braço prepara o armlock das costas (C09).",
+            "Certo: o triângulo sai dos ganchos, com as costas já controladas.",
+            "De costas no chão e virado para você, ele já escapou; é hora da C13."
+          ]
+        },
+        {
+          "id": "C11-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que o triângulo de corpo ajuda a atacar o pescoço?",
+          "alternativas": [
+            "Joga todo o seu peso em cima da cabeça dele",
+            "Prende o quadril dele e libera suas mãos",
+            "Faz ele virar de frente e abrir a montada",
+            "Estica o braço dele para o lado do armlock"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O peso fica no tronco dele, não na cabeça; a trava é das pernas.",
+            "Certo: princípio da posição; as pernas seguram e as mãos atacam.",
+            "Ele virar de frente é fuga das costas; a montada (C13) é outro caminho.",
+            "O triângulo não estica braço; isso é o armlock das costas (C09)."
+          ]
+        },
+        {
+          "id": "C11-Q4",
+          "tipo": "erro",
+          "enunciado": "Você cruza os pés na frente da barriga dele, sem travar atrás do joelho. O que acontece?",
+          "alternativas": [
+            "O aperto no tronco fica ainda mais firme",
+            "Ele pode cruzar as pernas e atacar o seu pé",
+            "Você ganha liberdade para soltar o cinto",
+            "Ele fica sem como virar para os lados"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Pés cruzados pela frente apertam menos que a trava atrás do joelho.",
+            "Certo: é o erro comum; pés cruzados ficam expostos à chave de pé.",
+            "Soltar o cinto é erro em qualquer controle das costas (C05).",
+            "Sem trava atrás do joelho ele gira com mais facilidade, não menos."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "C11-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Triângulo de corpo travado e cinto firme. Qual o ataque seguinte da ficha?",
+          "alternativas": [
+            "Mata-leão, com as mãos livres para o pescoço",
+            "Montada, soltando o triângulo para subir nele",
+            "Trocar de lado e recolocar os dois ganchos",
+            "Segundo gancho, rolando para o braço de baixo"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: com o quadril dele preso, o mata-leão (C06) é o próximo passo.",
+            "Subir na montada (C13) é para quando ele escapa para o lado.",
+            "Trocar de lado (C12) é para quando ele escorrega, não com ele travado.",
+            "O segundo gancho no rolamento (C15) vem antes, nos 4 apoios."
+          ],
+          "tecnica_relacionada": "C06"
+        },
+        {
+          "id": "C11-Q6",
+          "tipo": "situacao",
+          "enunciado": "Você pegou as costas de quem estava nos 4 apoios, e ele mexe o quadril para sair. O que fazer?",
+          "alternativas": [
+            "Soltar o cinto e segurar o quadril dele com as mãos",
+            "Fechar o triângulo de corpo e travar o quadril dele",
+            "Cruzar os pés na frente e apertar a barriga dele",
+            "Largar os ganchos e voltar para o 4 apoios por cima"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Soltar o cinto libera o tronco dele; as mãos ficam no peito.",
+            "Certo: o triângulo prende o quadril e mantém as costas, como em lutas aprovadas.",
+            "Pés cruzados na frente é o erro comum e expõe você à chave de pé.",
+            "Voltar para o 4 apoios (C01) joga fora as costas que você já tem."
+          ]
+        },
+        {
+          "id": "C11-Q7",
+          "tipo": "situacao",
+          "enunciado": "Com o triângulo fechado, ele tenta virar de frente para você. O que segurar?",
+          "alternativas": [
+            "Abrir as pernas e recolocar os dois ganchos",
+            "Soltar o cinto e apoiar as mãos no chão",
+            "O cinto firme e as pernas apertando o tronco",
+            "Sair de lado e esticar o corpo como um arco"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Abrir as pernas tira a trava no momento em que ele mais força.",
+            "Mãos no chão soltam o tronco dele e ajudam o giro.",
+            "Certo: cinto e aperto nas pernas seguram o giro.",
+            "Sair de lado e esticar é o arco e flecha (C08), não segura o giro."
+          ]
+        },
+        {
+          "id": "C11-Q8",
+          "tipo": "comparacao",
+          "enunciado": "Comparado aos ganchos do cinto de segurança, o que muda no triângulo de corpo?",
+          "alternativas": [
+            "Os pés podem ficar cruzados na frente, sem risco",
+            "As mãos saem do cinto e vão apoiar no chão",
+            "As pernas envolvem o tronco, não as coxas",
+            "Você sai de lado e estica o corpo para trás"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Pés cruzados pela frente seguem sendo erro e expõem à chave de pé.",
+            "O cinto continua; só as pernas mudam de lugar.",
+            "Certo: no C05 os ganchos vão nas coxas; aqui a perna trava o tronco.",
+            "Sair de lado e esticar é o arco e flecha (C08)."
+          ],
+          "tecnica_relacionada": "C05"
+        }
+      ],
+      "ancora_memoria": "Pernas prendem o tronco, mãos livres para o pescoço.",
+      "dica_drill": "1 minuto em dupla: nas costas com ganchos, passe uma perna em volta do tronco, trave o pé atrás do outro joelho e mantenha o cinto; o parceiro tenta girar devagar. Solte e troque o lado."
+    }
   },
   {
     "id": "C12",
@@ -571,7 +2131,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/bloco-09-10.mjs"
+    "origem": "tools/fonte-congelada/bloco-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "C12",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/C12.json",
+      "perguntas": [
+        {
+          "id": "C12-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Nas costas, ele escorrega para um lado tentando sair. O que você busca com a C12?",
+          "alternativas": [
+            "Atacar o braço que ficou longe do pescoço",
+            "Soltar o cinto e segurar o quadril dele",
+            "Fechar os pés na frente da barriga dele",
+            "Trocar de lado e manter as costas"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Atacar o braço é o armlock das costas (C09), contra quem defende o pescoço.",
+            "Soltar o cinto é o erro comum; sem ele, ele gira e sai.",
+            "Pés cruzados pela frente expõem você à chave de pé e não seguem a fuga.",
+            "Certo: troca de lado, cinto mantido e ganchos de volta."
+          ]
+        },
+        {
+          "id": "C12-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Durante a troca de lado, o que precisa continuar firme?",
+          "alternativas": [
+            "O gancho do lado para onde ele escorrega",
+            "O cinto de segurança bem firme no tronco dele",
+            "A gola funda com uma mão no pescoço",
+            "O triângulo de pernas travado no tronco"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Esse gancho é justamente o que você tira para trocar de lado.",
+            "Certo: o cinto é o elo que segura ele enquanto as pernas trocam.",
+            "Gola funda é ataque do arco e flecha (C08), não segura a troca.",
+            "O triângulo de corpo (C11) trava as pernas e impede a troca."
+          ]
+        },
+        {
+          "id": "C12-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que a troca de lado precisa ser rápida?",
+          "alternativas": [
+            "Para passar a perna por cima da cabeça dele",
+            "Para soltar o cinto e ajeitar as duas mãos",
+            "Se demorar, ele encosta as costas no chão e sai",
+            "Para cruzar os pés antes que ele se mexa de novo"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Perna por cima da cabeça é o giro do armlock das costas (C09).",
+            "Soltar o cinto é o erro comum da C12.",
+            "Certo: princípio do timing; a janela fecha quando as costas dele tocam o chão.",
+            "Cruzar os pés expõe à chave de pé; ganchos vão com os pés para fora."
+          ]
+        },
+        {
+          "id": "C12-Q4",
+          "tipo": "erro",
+          "enunciado": "Na troca de lado, você solta o cinto para se apoiar no chão. O que acontece?",
+          "alternativas": [
+            "Você troca mais rápido e segura as costas",
+            "O peito descola e ele gira de frente",
+            "Ele fica preso pelo gancho que sobrou",
+            "Você fica pronto para o mata-leão na hora"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Sem o cinto, a troca fica solta e ele se afasta de você.",
+            "Certo: é o erro comum; sem cinto não há peito colado.",
+            "Um gancho sozinho não segura o tronco que gira.",
+            "O mata-leão (C06) pede peito colado e controle, que você acabou de perder."
+          ]
+        },
+        {
+          "id": "C12-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você vai trocar de lado, mas ele já encostou as costas no chão. O que vem agora?",
+          "alternativas": [
+            "Insistir em recolocar os dois ganchos",
+            "Passar a perna por cima e subir na montada",
+            "Fechar o triângulo de pernas pela frente",
+            "Prender o braço de baixo e girar para o armlock"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Insistir nos ganchos atrasa a troca e ele repõe a guarda.",
+            "Certo: é a continuação da ficha, das costas para a montada (C13).",
+            "O triângulo de corpo (C11) exige as costas dele contra o seu peito.",
+            "O armlock das costas (C09) parte do braço que defende o pescoço."
+          ],
+          "tecnica_relacionada": "C13"
+        },
+        {
+          "id": "C12-Q6",
+          "tipo": "situacao",
+          "enunciado": "Numa luta, ele tira um dos seus ganchos com a mão. O que você faz?",
+          "alternativas": [
+            "Soltar o cinto para tirar a mão dele da perna",
+            "Manter o cinto e recolocar o gancho logo",
+            "Cruzar os pés para ele não tirar outra vez",
+            "Largar as costas e subir logo para a montada"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Soltar o cinto troca um gancho perdido pelas costas inteiras.",
+            "Certo: com o cinto, o gancho volta; foi assim numa luta aprovada.",
+            "Pés cruzados expõem você à chave de pé (erro do C05).",
+            "A montada (C13) é para quando as costas dele tocam o chão; aqui você ainda tem as costas."
+          ]
+        },
+        {
+          "id": "C12-Q7",
+          "tipo": "situacao",
+          "enunciado": "Na saída das costas, quem defende faz um movimento que a C12 responde. Qual é?",
+          "alternativas": [
+            "Ele protege a gola com as duas mãos",
+            "Ele puxa de volta o braço que você isolou",
+            "Ele fecha os cotovelos colados nos joelhos",
+            "Ele escorrega para o lado, buscando o chão"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Proteger a gola é defesa contra o arco e flecha (S24).",
+            "Puxar o braço é a reação ao armlock das costas (C09).",
+            "Cotovelos nos joelhos é defesa de 4 apoios (S09), antes das costas.",
+            "Certo: é a saída das costas (S08), que a C12 acompanha trocando de lado."
+          ],
+          "tecnica_relacionada": "S08"
+        },
+        {
+          "id": "C12-Q8",
+          "tipo": "comparacao",
+          "enunciado": "C12 e C13 começam com ele escorregando para o lado. Quando você escolhe a C12?",
+          "alternativas": [
+            "Quando as costas dele já estão no chão",
+            "Quando ele ainda não encostou as costas",
+            "Quando ele está nos 4 apoios, encolhido",
+            "Quando ele segura a sua gola com as mãos"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Com as costas no chão, o caminho é a montada (C13).",
+            "Certo: ainda de lado, dá para trocar e manter as costas.",
+            "Nos 4 apoios, o trabalho é pôr o segundo gancho (C15).",
+            "Segurar a gola é defesa de estrangulamento, não fuga para o lado."
+          ],
+          "tecnica_relacionada": "C13"
+        }
+      ],
+      "ancora_memoria": "Cinto fica, perna troca, peito colado.",
+      "dica_drill": "1 minuto em dupla: nas costas, o parceiro escorrega devagar para um lado; mantenha o cinto, tire o gancho, troque de lado e recoloque. Alterne os lados."
+    }
   },
   {
     "id": "C13",
@@ -621,7 +2337,164 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/revisoes-09-10.mjs"
+    "origem": "tools/fonte-congelada/revisoes-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "C13",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/C13.json",
+      "perguntas": [
+        {
+          "id": "C13-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Ele escapa das costas para o lado e encosta as costas no chão. O que a C13 busca?",
+          "alternativas": [
+            "Trocar de lado e recolocar os dois ganchos",
+            "Subir para a montada em vez de perder tudo",
+            "Prender o braço dele e girar para o armlock",
+            "Fechar o triângulo de corpo para ele parar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Trocar de lado (C12) só funciona antes de as costas dele tocarem o chão.",
+            "Certo: a fuga dele abre a montada, e você não perde a posição de cima.",
+            "O armlock das costas (C09) ataca o braço que defende o pescoço.",
+            "O triângulo de corpo (C11) exige as costas dele contra o seu peito."
+          ]
+        },
+        {
+          "id": "C13-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Você sente ele escorregar e encostar as costas no chão. Qual a primeira ação?",
+          "alternativas": [
+            "Soltar o cinto de segurança das mãos",
+            "Cruzar os pés na frente da barriga dele",
+            "Soltar o gancho de baixo",
+            "Fechar o triângulo de pernas no tronco"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Soltar o cinto é o erro comum da troca de lado (C12) e tira o controle.",
+            "Pés cruzados pela frente expõem você à chave de pé e travam a saída.",
+            "Certo: com o gancho de baixo solto, a perna passa por cima do quadril.",
+            "O triângulo de corpo (C11) prende as suas pernas e impede a subida."
+          ]
+        },
+        {
+          "id": "C13-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que manter o peso em cima dele durante a troca para a montada?",
+          "alternativas": [
+            "Sem peso, ele cria espaço e vira de frente",
+            "Para soltar o cinto e girar mais rápido",
+            "Para ele voltar aos 4 apoios por baixo",
+            "Para ganhar tempo e recolocar os ganchos"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o peso tira o espaço que ele usa para repor a guarda.",
+            "Soltar o cinto cedo é erro; o peso não serve para isso.",
+            "Nos 4 apoios a técnica seria a C15, e a troca aqui é para a montada.",
+            "Recolocar os ganchos é a C12; com as costas dele no chão, já passou a hora."
+          ]
+        },
+        {
+          "id": "C13-Q4",
+          "tipo": "erro",
+          "enunciado": "Ele já está de costas no chão, e você demora tentando segurar as costas. O que acontece?",
+          "alternativas": [
+            "Ele cansa e volta a ficar de costas para você",
+            "Ele vira de frente e repõe a guarda",
+            "Você ganha tempo para trocar de lado",
+            "Os ganchos seguram ele até você montar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Quem está escapando não volta sozinho; ele continua a fuga.",
+            "Certo: é o erro comum; atrasar a troca devolve a guarda para ele.",
+            "Com as costas dele no chão, a troca de lado (C12) já passou da hora.",
+            "Ganchos não seguram quem já está de costas no chão."
+          ]
+        },
+        {
+          "id": "C13-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você chegou à montada saindo das costas. O que fazer primeiro?",
+          "alternativas": [
+            "Atacar a gola cruzada antes que ele se mexa",
+            "Estabilizar a montada antes de atacar",
+            "Subir os joelhos até as axilas na hora",
+            "Deixar ele virar para voltar às costas"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Atacar a gola cruzada (M05) sem base dá chance de ele inverter.",
+            "Certo: é a continuação da ficha, estabilizar a montada (M03).",
+            "Montada alta (M04) vem depois de estabilizar, um joelho de cada vez.",
+            "Voltar às costas pela montada (M11) depende dele virar; primeiro estabilize."
+          ],
+          "tecnica_relacionada": "M03"
+        },
+        {
+          "id": "C13-Q6",
+          "tipo": "situacao",
+          "enunciado": "Na troca, ele vira de lado em vez de ficar de costas no chão. Para onde você vai?",
+          "alternativas": [
+            "Montada técnica, acompanhando o giro dele",
+            "Montada alta, com os joelhos nas axilas",
+            "Guarda fechada, puxando ele para você",
+            "Voltar para os 4 apoios por cima dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: a montada técnica (M10) acompanha quem vira de lado.",
+            "Montada alta (M04) pede ele de costas no chão e a montada estável.",
+            "Puxar para a guarda entrega a posição de cima que você conquistou.",
+            "Ele está de lado, não nos 4 apoios; voltar ao C01 perde a montada."
+          ],
+          "tecnica_relacionada": "M10"
+        },
+        {
+          "id": "C13-Q7",
+          "tipo": "comparacao",
+          "enunciado": "C12 e C13 respondem à fuga para o lado. Quando a C13 é a escolha certa?",
+          "alternativas": [
+            "Quando ele ainda está de lado, sem tocar o chão",
+            "Quando ele fecha os cotovelos nos joelhos",
+            "Quando as costas dele já tocam o chão",
+            "Quando ele defende o pescoço com um braço"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Ainda de lado, dá para trocar e manter as costas (C12).",
+            "Cotovelos nos joelhos é o 4 apoios; ali entra o segundo gancho (C15).",
+            "Certo: costas no chão fecham a troca de lado; resta subir na montada.",
+            "Braço defendendo o pescoço abre o armlock das costas (C09)."
+          ],
+          "tecnica_relacionada": "C12"
+        },
+        {
+          "id": "C13-Q8",
+          "tipo": "comparacao",
+          "enunciado": "A M11 leva da montada para as costas. E a C13, que caminho faz?",
+          "alternativas": [
+            "O mesmo caminho, só que com o triângulo de corpo",
+            "Dos 4 apoios para as costas, rolando com o cinto",
+            "O caminho inverso, das costas para a montada",
+            "Das costas para o 100 kg, saindo pelo lado dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O triângulo de corpo (C11) é controle das costas, não troca de posição.",
+            "Dos 4 apoios para as costas é a pegada de costas (C01) e o segundo gancho (C15).",
+            "Certo: as duas formam um ciclo entre montada e costas.",
+            "A C13 termina na montada; o 100 kg não é a posição de chegada."
+          ],
+          "tecnica_relacionada": "M11"
+        }
+      ],
+      "ancora_memoria": "Costas no chão? Solta o gancho de baixo e monta.",
+      "dica_drill": "1 minuto em dupla: nas costas, o parceiro escorrega e encosta as costas no chão; solte o gancho de baixo, passe a perna por cima do quadril e estabilize a montada. Volte às costas e alterne os lados."
+    }
   },
   {
     "id": "C14",
@@ -671,7 +2544,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/revisoes-09-10.mjs"
+    "origem": "tools/fonte-congelada/revisoes-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "C14",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/C14.json",
+      "perguntas": [
+        {
+          "id": "C14-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Você defendeu a entrada de queda com o sprawl. O que a C14 busca em seguida?",
+          "alternativas": [
+            "Ficar no sprawl até ele desistir da queda",
+            "Girar para trás dele e pegar as costas",
+            "Soltar o peso e voltar a lutar em pé",
+            "Puxar ele para a sua guarda fechada"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Ficar parado no sprawl é o erro comum: ele recompõe.",
+            "Certo: o sprawl vira ataque quando você gira para as costas.",
+            "Voltar a lutar em pé joga fora a vantagem da defesa.",
+            "Puxar para a guarda põe você por baixo de quem estava sob o seu peso."
+          ]
+        },
+        {
+          "id": "C14-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Antes de girar para as costas, o que precisa estar encaixado?",
+          "alternativas": [
+            "Os dois ganchos por dentro das coxas dele",
+            "O cinto de segurança fechado no peito dele",
+            "O sprawl com o seu quadril pesado sobre ele",
+            "A gola funda com uma mão no pescoço dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Os ganchos são o último passo, depois do giro e do cinto.",
+            "O cinto vem depois do giro, quando você já está atrás dele.",
+            "Certo: quadril pesado prende ele e dá apoio para o giro.",
+            "Gola funda é ataque das costas, como o arco e flecha (C08)."
+          ]
+        },
+        {
+          "id": "C14-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que girar para as costas sem tirar o peso de cima dele?",
+          "alternativas": [
+            "Sem o peso, ele levanta e recompõe a postura",
+            "Para ficar leve e girar mais rápido em volta",
+            "Para manter a cabeça dele colada no seu peito",
+            "Para pôr os ganchos antes de fechar o cinto"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: princípio da base; o peso prende ele enquanto você gira.",
+            "Girar leve é o erro que deixa ele puxar a perna e levantar.",
+            "O passo 2 é afastar a cabeça dele, não colar.",
+            "A ordem é cinto antes dos ganchos, como no C01."
+          ]
+        },
+        {
+          "id": "C14-Q4",
+          "tipo": "erro",
+          "enunciado": "Você acerta o sprawl e fica parado esperando. O que acontece?",
+          "alternativas": [
+            "Ele cansa e entrega as costas sozinho",
+            "Ele puxa a perna e se recompõe",
+            "Você ganha tempo para fechar o cinto",
+            "O seu peso termina a queda por ele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Parado, você dá tempo para ele, não o contrário.",
+            "Certo: é o erro comum; a janela do giro se fecha.",
+            "O cinto só entra depois do giro, e parado você não gira.",
+            "O sprawl só defende; sem o giro, a posição não avança."
+          ]
+        },
+        {
+          "id": "C14-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você girou do sprawl e ele ficou nos 4 apoios. Qual a sequência?",
+          "alternativas": [
+            "Montada, passando a perna por cima dele",
+            "Ganchos primeiro e o cinto logo depois",
+            "Cinto de segurança primeiro, depois ganchos",
+            "Guarda fechada, puxando ele por baixo"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Montada não sai dos 4 apoios; a perna por cima é da C13, com ele no chão.",
+            "Ganchos sem cinto é o erro comum da pegada de costas (C01).",
+            "Certo: é a continuação da ficha, a pegada de costas do 4 apoios (C01).",
+            "Puxar para a guarda entrega a posição de cima."
+          ],
+          "tecnica_relacionada": "C01"
+        },
+        {
+          "id": "C14-Q6",
+          "tipo": "situacao",
+          "enunciado": "No sem kimono, durante o giro ele puxa a perna e fica em pé de costas para você. O que fazer?",
+          "alternativas": [
+            "Travar a cintura por trás e trazer ele ao chão",
+            "Soltar e voltar para a sua base em pé",
+            "Pular para a guarda fechada nas costas dele",
+            "Abraçar a cabeça dele pela frente e puxar"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: body lock por trás e volta ao chão (NE07), vizinho da C14.",
+            "Soltar perde as costas que você já tinha.",
+            "Pular nas costas em pé sem travar a cintura é arriscado e perde a base.",
+            "Ele está de costas para você; a cabeça não está na frente."
+          ],
+          "tecnica_relacionada": "NE07"
+        },
+        {
+          "id": "C14-Q7",
+          "tipo": "situacao",
+          "enunciado": "No sprawl, a cabeça dele está colada no seu peito. O que fazer antes de girar?",
+          "alternativas": [
+            "Pôr os ganchos antes de mexer na cabeça",
+            "Tirar o quadril de cima para girar solto",
+            "Afastar a cabeça dele para abrir caminho",
+            "Levantar e recomeçar a luta lá em pé"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Os ganchos são o último passo; daqui você nem alcança as pernas dele.",
+            "Tirar o quadril solta o peso, e ele levanta.",
+            "Certo: é o passo 2; com a cabeça afastada, o giro passa.",
+            "Recomeçar em pé joga fora a defesa que deu certo."
+          ]
+        },
+        {
+          "id": "C14-Q8",
+          "tipo": "comparacao",
+          "enunciado": "A Q11 defende a baiana com o sprawl. O que a C14 acrescenta a ela?",
+          "alternativas": [
+            "Uma queda nova para quem estava defendendo",
+            "O giro para as costas depois da defesa",
+            "A guarda puxada logo depois do sprawl",
+            "Um sprawl sem jogar o quadril no chão"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Não há queda nova; ele já está no chão sob o seu peso.",
+            "Certo: a Q11 vem antes; a C14 transforma a defesa em costas.",
+            "Puxar a guarda desperdiça a posição de cima.",
+            "Sem quadril no chão não há sprawl; a base vem dele."
+          ],
+          "tecnica_relacionada": "Q11"
+        }
+      ],
+      "ancora_memoria": "Sprawl pesado, cabeça longe, gira para as costas.",
+      "dica_drill": "1 minuto em dupla: o parceiro entra devagar na baiana; faça o sprawl, afaste a cabeça, gire para trás sem tirar o peso e feche o cinto. Troque o lado a cada repetição."
+    }
   },
   {
     "id": "C15",
@@ -720,6 +2749,161 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/revisoes-09-10.mjs"
+    "origem": "tools/fonte-congelada/revisoes-09-10.mjs",
+    "quiz": {
+      "id_tecnica": "C15",
+      "aprovado_em": "2026-12-17",
+      "origem": "inbox/quiz/C15.json",
+      "perguntas": [
+        {
+          "id": "C15-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Você tem um gancho em quem está nos 4 apoios. O que a C15 busca?",
+          "alternativas": [
+            "Pôr o segundo gancho e fechar o controle das costas",
+            "Tirar o gancho e voltar para o sprawl por cima",
+            "Passar a perna e montar em cima dele de bruços",
+            "Isolar o braço de baixo e girar para o armlock"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: com os dois ganchos, as costas ficam completas.",
+            "Voltar ao sprawl (C14) desfaz o gancho que você já conquistou.",
+            "Montar alguém de bruços não é a montada; a C13 parte das costas no chão.",
+            "O armlock das costas (C09) parte das costas já controladas."
+          ]
+        },
+        {
+          "id": "C15-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "O que precisa estar firme antes de buscar o segundo gancho?",
+          "alternativas": [
+            "Os seus pés cruzados embaixo da barriga dele",
+            "O primeiro gancho e o cinto de segurança",
+            "A gola funda com uma mão, cruzando o pescoço",
+            "O triângulo de pernas fechado no tronco dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Pés cruzados expõem você à chave de pé (erro do C05).",
+            "Certo: é o pré-requisito da ficha; sem eles, o rolamento solta.",
+            "Gola funda é ataque do arco e flecha (C08), depois das costas.",
+            "O triângulo de corpo (C11) só fecha com as costas já controladas."
+          ]
+        },
+        {
+          "id": "C15-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que fazer o cinto de segurança firme antes de rolar?",
+          "alternativas": [
+            "Para soltar o peso e rolar mais leve",
+            "Sem o cinto, ele escapa durante o rolamento",
+            "Para cruzar os pés firmes na barriga dele",
+            "Para ter uma mão livre e puxar a perna dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O peso fica em cima das costas; rolar leve é o que deixa ele sair.",
+            "Certo: princípio da posição; o cinto leva ele junto no rolamento.",
+            "Pés cruzados são erro, com ou sem cinto: expõem à chave de pé.",
+            "As duas mãos ficam no cinto; soltar uma tira o controle do tronco."
+          ]
+        },
+        {
+          "id": "C15-Q4",
+          "tipo": "erro",
+          "enunciado": "Você força o segundo gancho com ele firme na base, sem peso nas costas. O que acontece?",
+          "alternativas": [
+            "O gancho entra fácil pelo meio das pernas",
+            "Ele te derruba e você sai das costas",
+            "Ele vira de frente e você monta nele",
+            "Ele fecha os cotovelos e você finaliza"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Com ele firme na base, o espaço para o pé não existe.",
+            "Certo: é o erro comum; gancho cedo demais e você é derrubado.",
+            "A montada (C13) é resposta a ele escapar com as costas no chão.",
+            "Cotovelos fechados são defesa (S09), não chance de finalizar."
+          ]
+        },
+        {
+          "id": "C15-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Os dois ganchos entraram depois do rolamento. Qual o passo seguinte da ficha?",
+          "alternativas": [
+            "Soltar o cinto e atacar o armlock direto",
+            "Cruzar os pés para não perder os ganchos",
+            "Estabilizar com cinto, ganchos e peito colado",
+            "Passar a perna por cima e montar nele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Soltar o cinto antes de estabilizar abre espaço para ele escapar.",
+            "Pés cruzados expõem você à chave de pé; ganchos vão com os pés para fora.",
+            "Certo: é a continuação da ficha, cinto de segurança e ganchos (C05).",
+            "A montada (C13) é para quando ele escapa para o lado, não agora."
+          ],
+          "tecnica_relacionada": "C05"
+        },
+        {
+          "id": "C15-Q6",
+          "tipo": "situacao",
+          "enunciado": "Ele fecha os cotovelos nos joelhos e não deixa o pé entrar. O que você faz?",
+          "alternativas": [
+            "Forçar o pé entre o cotovelo e o joelho dele",
+            "Soltar o cinto e puxar o braço dele para fora",
+            "Peso nas costas e rolar com o cinto firme",
+            "Desistir das costas e voltar a ficar em pé"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Forçar o pé com ele fechado é o erro comum: você é derrubado.",
+            "Soltar o cinto tira o controle do tronco para ganhar um braço.",
+            "Certo: rolar para o lado do braço de baixo abre o espaço do gancho.",
+            "Desistir entrega a posição; a defesa S09 é justamente fechar os cotovelos."
+          ]
+        },
+        {
+          "id": "C15-Q7",
+          "tipo": "situacao",
+          "enunciado": "Ao encaixar o segundo gancho, como fica o seu pé?",
+          "alternativas": [
+            "Cruzado com o outro na frente da barriga",
+            "Preso atrás do seu outro joelho",
+            "Por fora da coxa dele, apoiado no chão",
+            "Para fora, sem cruzar com o outro pé"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Pés cruzados expõem você à chave de pé (erro do C05).",
+            "Pé atrás do joelho é a trava do triângulo de corpo (C11), outro controle.",
+            "Por fora da coxa o pé não engancha; ele abre as pernas e sai.",
+            "Certo: pés para fora, sem cruzar, como na ficha."
+          ]
+        },
+        {
+          "id": "C15-Q8",
+          "tipo": "comparacao",
+          "enunciado": "A C01 começa nos 4 apoios ainda sem gancho. Que parte a C15 detalha?",
+          "alternativas": [
+            "Pôr o primeiro gancho antes de fazer o cinto",
+            "Sair por baixo dos 4 apoios pelo lado",
+            "Recuperar as costas quando ele escorrega",
+            "Pôr o segundo gancho depois do primeiro"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Gancho antes do cinto é o erro comum da pegada de costas (C01).",
+            "Sair por baixo é a defesa de 4 apoios (S09), o lado de quem defende.",
+            "Recuperar as costas quando ele escorrega é a troca de lado (C12).",
+            "Certo: a C01 vem antes; a C15 resolve o segundo gancho."
+          ],
+          "tecnica_relacionada": "C01"
+        }
+      ],
+      "ancora_memoria": "Cinto firme, peso nas costas, rola e engancha.",
+      "dica_drill": "1 minuto em dupla: o parceiro fica nos 4 apoios com um gancho seu; feche o cinto, ponha o peso, role para o lado do braço de baixo e encaixe o segundo gancho com o pé para fora. Alterne os lados."
+    }
   }
 ]
