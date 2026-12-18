@@ -117,6 +117,12 @@ try {
   else if(acao==='executar') await executar();
   else throw Error('Ação inválida.');
 } catch {
-  console.error('Curadoria interrompida. Confira as chaves, a fila, as travas e a permissão de gravação do estado. Não reinicie a cota.');
+  if(process.argv[2]==='publica') {
+    const segredo=process.env.CURADORIA_CHAVE;
+    const motivo=!segredo ? 'CURADORIA_CHAVE ausente. Confira os segredos do repositório.'
+      : segredo.length<32 ? 'CURADORIA_CHAVE curta. Use pelo menos 32 caracteres aleatórios.'
+      : 'Falha ao gerar a chave pública. Confira o suporte a scrypt e ECDH no Node.js.';
+    console.error((process.env.GITHUB_ACTIONS==='true'?'::error::':'')+motivo);
+  } else console.error('Curadoria interrompida. Confira as chaves, a fila, as travas e a permissão de gravação do estado. Não reinicie a cota.');
   process.exitCode=1;
 }
