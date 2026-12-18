@@ -8,6 +8,8 @@ import {join} from 'node:path';
 import {existsSync} from 'node:fs';
 import {controle,pasta} from './videos/cota.mjs';
 import {progresso} from './videos/acervo.mjs';
+import {historicoAgentes} from './videos/coordenador.mjs';
+import {pilotoAgentes} from './videos/piloto-agentes.mjs';
 import {central} from './videos/central.mjs';
 import {memoria} from './videos/memoria.mjs';
 import {fila} from './videos/fila.mjs';
@@ -27,7 +29,7 @@ if (process.argv[2] !== 'limites') {
 }
 const situacao=()=>({...cota.resumo(),pendentes:tarefas.ler().pendentes});
 const uso = `node tools/videos.mjs
-  catalogar | resumo | memoria [ID ou termo] | painel | auditoria [status] | propostas | exportar | cota | cobertura
+  catalogar | resumo | memoria [ID ou termo] | painel | agentes [perfil ou ID] | piloto-agentes | auditoria [status] | propostas | exportar | cota | cobertura
   limites RPM TPM RPD --gratuito
   sincronizar RPD_USADO
   acervo [--aguardar] | andamento
@@ -38,8 +40,17 @@ const uso = `node tools/videos.mjs
   importar caminho/rascunho.json`;
 
 async function executar([acao,...args]) {
-  if(remoto && (!['painel','auditoria','propostas','memoria','resumo','andamento','cota','cobertura'].includes(acao) || !existsSync(join(dir,'fila.json'))))
+  if(remoto && (!['agentes','piloto-agentes','painel','auditoria','propostas','memoria','resumo','andamento','cota','cobertura'].includes(acao) || !existsSync(join(dir,'fila.json'))))
     throw Error('Fila transferida. Execute node tools/videos/automacao.mjs consultar e use somente comandos de leitura.');
+  if (acao==='piloto-agentes') {
+    const tecnicas=ler(new URL('../public/data/tecnicas.json',import.meta.url)).tecnicas;
+    return console.log(JSON.stringify(pilotoAgentes(tecnicas,banco.listar()),null,2));
+  }
+  if (acao==='agentes') {
+    const tarefas=historicoAgentes(dir).filter(t=>!args[0] || t.agente===args[0] ||
+      t.entrada.video===args[0] || t.entrada.videos?.includes(args[0]) || t.entrada.tecnicas?.includes(args[0]) || t.entrada.tecnica===args[0]);
+    return console.log(JSON.stringify(tarefas,null,2));
+  }
   if (acao === 'memoria') return console.log(JSON.stringify(memoria(banco.listar(),tarefas.ler(),args.join(' '),dir),null,2));
   if (acao === 'limites') {
     if(args.length!==4 || args[3]!=='--gratuito') throw Error(uso);

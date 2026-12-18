@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {lerEstado} from './cota.mjs';
 import {progresso} from './acervo.mjs';
 import {memoria} from './memoria.mjs';
+import {historicoAgentes,responsaveis} from './coordenador.mjs';
 import {auditar} from './auditoria.mjs';
 import {propostas} from './substituicoes.mjs';
 
@@ -39,7 +40,7 @@ export function central(banco,tarefas,controle,dir,somenteLeitura) {
     const quizzes=auditar(tecnicas,lista);
     const historico=consumo(lerEstado(join(dir,'cota.json'),{historico:[]}).historico);
     return {progresso:{...progresso(lista,lote,cota),tecnicas:tecnicas.length},cota,integridade,
-      agentes:perfis(),quizzes,memoria:memoria(lista,lote,'',dir),historico,
+      agentes:perfis().map(p=>({...p,ativo:Object.values(responsaveis).includes(p.nome)})),tarefas:historicoAgentes(dir),quizzes,memoria:memoria(lista,lote,'',dir),historico,
       propostas:propostas(lista,lote),somenteLeitura};
   };
 }

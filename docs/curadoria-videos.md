@@ -149,3 +149,27 @@ O pesquisador considera indisponibilidade, rejeição humana, nota baixa e falta
 A auditoria separa perguntas conceituais gerais das que dependem de execução. Compara o enunciado e a alternativa correta com o trecho da mesma técnica e respeita vínculos de vídeo e tempo. Mudanças na pergunta ou na evidência invalidam o parecer anterior. Sem comparação válida, a pergunta fica sem evidência. Pareceres divergentes, confiança limitada e rascunhos ficam parciais para revisão. Só uma fonte aprovada com confiança alta pode sustentar confirmação ou contradição definitiva. Use `node tools/videos.mjs auditoria` ou filtre por `confirmada`, `parcial`, `contraditoria`, `sem_evidencia` ou `geral`.
 
 O painel local apresenta a cópia consultada por último. Para atualizar, execute a consulta da automação e recarregue a página. O relatório de integridade é calculado ao abrir o servidor. A memória reúne referências, decisões, motivos de rejeição, pesquisas, notas e medição de tokens. A central bloqueia edições durante a transferência e a execução remota. Para concluir, aguarde também o término das buscas e análises complementares. Não compartilhe exportações privadas.
+
+<a id="coordenador"></a>
+## Coordenação de vídeo e quiz
+
+O piloto roda no mesmo workflow e mantém a fila, a cota, a trava de execução e os dados anteriores. O diretório de perfis fornece os quinze nomes e descrições. Oito perfis têm funções executáveis neste fluxo. O coordenador passa resultados estruturados entre módulos JavaScript. As instruções dos perfis servem de referência para a equipe. O único modelo remoto de análise continua sendo o Gemini.
+
+| Responsável | Trabalho executado |
+|---|---|
+| Supervisor | Escolhe as etapas aplicáveis ao vídeo, incluindo a elegibilidade para auditoria |
+| Pesquisador | Recebe as técnicas com pendências e busca candidatos |
+| Verificador de vídeos | Consulta disponibilidade, incorporação e restrições no YouTube |
+| Analista de vídeo | Envia a janela ao Gemini após a reserva de cota, incluindo critérios de qualidade e perguntas |
+| Curador | Localiza demonstrações ausentes e notas baixas por técnica |
+| Professor de quiz | Compara a ficha e os recortes vinculados e separa divergências por vídeo |
+| Verificador de integridade | Cruza intervalos, cobertura, notas e evidências do quiz |
+| Diretor | Encaminha pendências para pesquisa ou revisão humana e preserva decisões existentes |
+
+O professor humano confere os resultados. O coordenador não altera a autoria nem publica conteúdo. A classificação na aba Quizzes considera todas as fontes, enquanto cada tarefa do professor avalia um vídeo. Por isso, um parecer isolado pode divergir do consolidado.
+
+Na instalação de origem, execute `node tools/videos/automacao.mjs consultar` para atualizar a cópia privada. Use `node tools/videos.mjs agentes` com um ID de técnica, vídeo ou nome de perfil opcional. No painel, a aba Agentes mostra tarefas, responsáveis, tentativas, entradas, resultados e próximos passos. A memória detalhada por vídeo também inclui as tarefas.
+
+O histórico é salvo em `videos/agentes.json` na execução e dentro do mesmo pacote cifrado na transferência. O coordenador reaproveita resultados locais por etapa, versão e conteúdo. Ao alterar as regras de um especialista, atualize a versão no coordenador. Uma reserva interrompida sem resultado recuperável exige revisão manual. Não apague a reserva nem reinicie a cota. Erros de serviço com resposta e pausas de cota continuam sob a política de espera da fila.
+
+`node tools/videos.mjs piloto-agentes` compara as duas formas de triagem local sobre a mesma amostra disponível, sem gravar decisões nem fazer chamadas externas. A duração cobre somente processamento local. Ausência de decisões humanas aparece como valor nulo. Para decidir sobre a expansão, acompanhe também tokens e tentativas nas tarefas reais, aprovação e correções do professor.

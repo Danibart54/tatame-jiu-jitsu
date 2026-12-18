@@ -2,9 +2,13 @@
 
 ## Desenvolvimento solicitado em 18/12/2026
 
-**Pendente · Migrar para um sistema multiagente.** Pedido do dono após a criação da central. Começar por um piloto em que um coordenador distribui tarefas entre pesquisa, verificação, análise, auditoria de quiz e revisão. Registrar responsável, entrada, resultado, versão e próxima ação por tarefa. Usar a memória compartilhada e uma fila única com reservas antes de chamar o Gemini.
+**Piloto em execução · Coordenação de vídeo e quiz (fases 1 e 2).** Pedido do dono após a criação da central. Começar por um piloto em que um coordenador distribui tarefas entre pesquisa, verificação, análise, auditoria de quiz e revisão. Registrar responsável, entrada, resultado, versão e próxima ação por tarefa. Usar a memória compartilhada e uma fila única com reservas antes de chamar o Gemini.
 
 Comparar o piloto com o fluxo atual sobre a mesma amostra de evidências, medindo tempo, tokens, análises duplicadas e correções do professor. Validar retomada sem duplicações e respeito ao limite gratuito antes de substituir a automação. O professor continua aprovando o conteúdo.
+
+O piloto conecta oito funções e mantém os quinze perfis cadastrados. A comparação local sobre 18 vídeos resultou em 90 tarefas e 23 vínculos para pesquisa. A retomada reproduziu a triagem sem tarefas duplicadas. Falta medir o ciclo com novas chamadas reais e correções do professor antes de ampliar a migração.
+
+**Próximas fases** — desenvolvimento e design, evolução individual do aluno e medição de desempenho dos quinze perfis. Acompanhar o piloto em [Curadoria de vídeos](../docs/curadoria-videos.md#coordenador).
 
 ## Histórico da fila de decisões
 

@@ -38,7 +38,7 @@ export function fila(banco,dir=pasta,dormir=esperar) {
     try { gravarEstado(arquivo,{pendentes:[]}); }
     finally { liberar(); }
   }
-  async function rodar(aguardar=false,checkpoint=()=>{}) {
+  async function rodar(aguardar=false,checkpoint=()=>{},equipe) {
     const liberar=bloquear(dir,'executor');
     try {
       let repeticoes=0;
@@ -52,7 +52,7 @@ export function fila(banco,dir=pasta,dormir=esperar) {
           if(lote.acervo) {
             const salvar=()=>{ gravarEstado(arquivo,lote); checkpoint(); };
             try {
-              await processar(banco,lote,dir,salvar);
+              await processar(banco,lote,dir,salvar,equipe);
               delete lote.parciais[id];
               delete lote.tentativas[id];
               lote.pendentes.shift();

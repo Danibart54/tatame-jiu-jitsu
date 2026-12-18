@@ -172,3 +172,5 @@ Consulte o [guia da fila gratuita](docs/curadoria-videos.md#automacao) para tran
 Na instalação que transferiu a fila, atualize a cópia com `node tools/videos/automacao.mjs consultar` e execute `node tools/videos.mjs painel`. Abra http://127.0.0.1:8787/ na mesma máquina. Veja os critérios, a auditoria dos quizzes e as regras de pesquisa no [guia de curadoria](docs/curadoria-videos.md#qualidade). A central é administrativa e fica fora do Firebase Hosting.
 
 No app, abra Progresso → Mapa de conhecimento → Explorar por posição. A estimativa usa acertos, revisões, tempo desde o último estudo e treino. Os pesos estão na tela. A estimativa não muda o critério oficial de domínio ou de exame.
+
+O [piloto de coordenação de vídeo e quiz](docs/curadoria-videos.md#coordenador) usa oito funções especializadas com uma única fila de execução. A aba Agentes da central mostra os quinze perfis e permite filtrar as tarefas realizadas.

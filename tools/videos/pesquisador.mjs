@@ -39,7 +39,7 @@ function canaisDeReferencia(lista) {
   return canais;
 }
 
-export async function pesquisar(alvo, lista) {
+export async function pesquisar(alvo, lista, verificar=consultarVideos) {
   if (!idVideo(alvo?.youtube_id) || typeof alvo.nome !== 'string' || !alvo.nome.trim() || alvo.nome.length > 200)
     throw Error('Informe o vídeo original e o nome da técnica.');
   const url = new URL('https://www.googleapis.com/youtube/v3/search');
@@ -61,7 +61,7 @@ export async function pesquisar(alvo, lista) {
   // Confere vídeo, canal e incorporação no videos.list. Nunca usa o nome exibido
   // pelo canal como prova de identidade. Empates mantêm a relevância do YouTube.
   const canais = canaisDeReferencia(lista);
-  const videos = await consultarVideos([...ids]);
+  const videos = await verificar([...ids]);
   return videos.filter(v => v.disponivel).map(v => {
     const confiavel = canais.has(v.canal_id);
     const prioridade = (confiavel ? 4 : 0) + (/^pt(-|$)/i.test(v.idioma) ? 2 : 0)
