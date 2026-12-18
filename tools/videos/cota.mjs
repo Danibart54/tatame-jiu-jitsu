@@ -1,5 +1,5 @@
 // Uma instalação por projeto. Nenhuma chave ou conteúdo de vídeo entra no histórico.
-import {readFileSync, writeFileSync, renameSync, mkdirSync, rmdirSync} from 'node:fs';
+import {readFileSync, writeFileSync, renameSync, mkdirSync, rmdirSync, unlinkSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -29,18 +29,35 @@ export function gravarEstado(arquivo,dados) {
 export function bloquear(dir,nome) {
   mkdirSync(dir,{recursive:true});
   const trava=join(dir,nome+'.lock');
+  const dono=join(trava,'pid');
   try { mkdirSync(trava); }
   catch(e) {
-    if (e.code==='EEXIST') throw Error('Outra operação em andamento ou trava pendente: '+nome);
-    throw e;
+    if(e.code!=='EEXIST') throw e;
+    const pid=Number(lerEstado(dono,0));
+    let vivo=true;
+    if(Number.isSafeInteger(pid) && pid>0) {
+      try { process.kill(pid,0); }
+      catch(erro) { vivo=erro.code!=='ESRCH'; }
+    }
+    if(vivo) throw Error('Outra operação em andamento ou trava pendente: '+nome);
+    // Se um processo foi encerrado sem executar o manipulador de saída,
+    // só recupere a trava se o PID salvo ainda for o que foi verificado.
+    if(lerEstado(dono,null)!==pid) throw Error('Trava alterada: '+nome);
+    unlinkSync(dono);
+    rmdirSync(trava);
+    mkdirSync(trava);
   }
-  const remover=()=>rmdirSync(trava);
+  writeFileSync(dono,String(process.pid),{flag:'wx',mode:0o600});
+  const remover=()=>{unlinkSync(dono);rmdirSync(trava);};
   process.once('exit',remover);
   return ()=>{
     process.off('exit',remover);
     remover();
   };
 }
+// A janela móvel também cobre dias que mudam de fuso ou de horário de verão.
+export const tetoVideo = 8*3600*0.9;
+const janela = 86400000;
 const inteiro = n=>Number.isSafeInteger(n) && n>0;
 const teto = n=>Math.max(1,Math.floor(n*0.9));
 export function pausa(motivo,ate) {
@@ -110,21 +127,29 @@ export function controle(dir=pasta,relogio=Date.now) {
     const ate=Math.max(d.ate||0,d.inicio||0,
       ativo && uso.rpd>=limites.rpd ? renovacao(agora) : 0,
       ativo && uso.rpm>=limites.rpm ? minuto.at(-1).em+60001 : 0);
-    return {modelo,limites,uso,extra,renova:renovacao(agora),ate:ate>agora?ate:null,
+    const videoSeg=d.historico.filter(h=>h.em>agora-janela || dia(h.em)===dia(agora))
+      .reduce((s,h)=>s+(h.videoSeg??0),0);
+    return {modelo,limites,uso,extra,videoSeg,tetoVideo,renova:renovacao(agora),ate:ate>agora?ate:null,
       motivo:!ativo?'Análises pausadas. Confirme o plano gratuito e configure RPM, TPM e RPD.':
       d.ate>agora?d.motivo:d.inicio>agora?'Aguardando o primeiro dia completo de medição.':
       ate>agora?'Teto local de requisições atingido.':''};
   }
-  async function executar(id,estimativa,consulta) {
+  async function executar(id,estimativa,consulta,videoSeg=0) {
     const indice=alterar(d=>{
-      const {limites,uso,ate,motivo}=resumo(d);
+      const {limites,uso,ate,motivo,videoSeg:reservado}=resumo(d);
       if(!limites) throw Error(motivo);
       if(!inteiro(estimativa) || estimativa>limites.tpm)
         throw Error('Estimativa de entrada excede o teto por minuto. Use análise local ou revisão manual.');
       if(ate) throw pausa(motivo,ate);
+      if(!Number.isSafeInteger(videoSeg) || videoSeg<0 || videoSeg>tetoVideo) throw Error('Duração fora do orçamento de vídeo.');
+      if(reservado+videoSeg>tetoVideo) {
+        const agora=relogio();
+        const primeiro=d.historico.find(h=>h.videoSeg && (h.em>agora-janela || dia(h.em)===dia(agora)));
+        throw pausa('Reserva diária de horas do YouTube atingida.',Math.max(primeiro.em+janela,renovacao(primeiro.em))+1000);
+      }
       if(uso.tpm+estimativa>limites.tpm)
         throw pausa('Reserva de tokens do minuto esgotada.',d.historico.at(-1).em+60001);
-      return d.historico.push({em:relogio(),id,modelo:modeloAtual(),entrada:estimativa,estado:'reservado'})-1;
+      return d.historico.push({em:relogio(),id,videoSeg,modelo:modeloAtual(),entrada:estimativa,estado:'reservado'})-1;
     });
     let resposta,erro;
     try { resposta=await consulta(); }

@@ -1,0 +1,114 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,rmSync,mkdirSync,writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {controle,bloquear} from './cota.mjs';
+import {fila} from './fila.mjs';
+import {ordenar,janelas,progresso} from './acervo.mjs';
+
+function preparar(t) {
+  const dir=mkdtempSync(join(tmpdir(),'acervo-'));
+  const env=process.env;
+  process.env={...env,GEMINI_MODEL:'gemini-3.6-flash',GEMINI_API_KEY:'teste',YOUTUBE_API_KEY:'teste'};
+  t.after(()=>{process.env=env;rmSync(dir,{recursive:true,force:true});});
+  let ms=Date.parse('2026-01-15T12:00Z');
+  t.mock.method(Date,'now',()=>ms);
+  const c=controle(dir);
+  c.configurar({rpm:5,tpm:250000,rpd:20,gratuito:true});
+  const avancar=n=>{ms+=n;};
+  avancar(86400000);
+  return {dir,c,avancar};
+}
+function video(id,ids,duracao_seg=60) {
+  return {youtube_id:id,tecnicas:ids.map(id=>({id,nome:'Técnica '+id})),trechos:[],duracao_seg,
+    disponivel:true,status:'disponivel',oficial:true};
+}
+const simular=(inicio=0)=>Response.json({candidates:[{finishReason:'STOP',content:{parts:[{
+  text:JSON.stringify({trechos:[{tecnica_id:'F01',inicio_seg:inicio,fim_seg:inicio+4,
+    evidencia:'Simulação',confianca:'alta'}]})
+}]}}],usageMetadata:{totalTokenCount:100,promptTokenCount:80}});
+
+test('prioriza maior cobertura, pula análises prontas, rejeitados e candidatos privados',()=>{
+  const lista=[video('a',['F01']),video('b',['F01','F02']),video('c',['F03']),
+    {...video('d',['F04']),status:'rejeitado'}, {...video('e',['F05']),oficial:false},
+    {...video('f',['F06']),status:'candidato',modelo:'anterior'}];
+  assert.deepEqual(ordenar(lista),['b','c','a']);
+  assert.deepEqual(ordenar(lista,['c']),['c','b','a']);
+  assert.deepEqual(janelas(1812,225000),[{inicio:0,fim:1400},{inicio:1385,fim:1812}]);
+});
+test('retoma a segunda parte após o limite, soma uso e conserva tempos absolutos',async t=>{
+  const {dir,avancar,c}=preparar(t);
+  const v=video('1234567890a',['F01'],1812);
+  const b={listar:()=>[v],obter:()=>v,analisar:(v,r)=>Object.assign(v,r,{status:'analisado'})};
+  const inicios=[];
+  t.mock.method(globalThis,'fetch',async (url,op)=>{
+    const trecho=JSON.parse(op.body).contents[0].parts[0].videoMetadata;
+    inicios.push(trecho.startOffset);
+    if(inicios.length===1) return simular();
+    if(inicios.length===2) return Response.json({error:{message:'PerDay'}},{status:429});
+    return simular(1450);
+  });
+  const a=fila(b,dir);
+  a.acervo();
+  await assert.rejects(a.rodar(),/Fila salva/);
+  assert.equal(a.ler().parciais[v.youtube_id].resultados.length,1);
+  assert.equal(progresso([v],a.ler(),c.resumo()).pedidosPrevistos,1);
+  const retomada=fila(b,dir,avancar);
+  await retomada.rodar(true);
+  assert.deepEqual(inicios,['0s','1385s','1385s']);
+  assert.deepEqual(v.trechos.map(x=>x.inicio_seg),[0,1450]);
+  assert.equal(v.uso.totalTokenCount,200);
+  assert.equal(retomada.ler().pendentes.length,0);
+});
+test('orçamento de mídia considera a duração mesmo em falha e espera 24 h',async t=>{
+  const {c,avancar}=preparar(t);
+  await assert.rejects(c.executar('a',10,async()=>{throw Error('falhou');},25000),/falhou/);
+  avancar(60000);
+  await assert.rejects(c.executar('b',10,simular,1000),/horas/);
+  avancar(86400000);
+  await c.executar('b',10,simular,1000);
+  assert.equal(c.resumo().videoSeg,1000);
+});
+test('revalida links expirados e recupera uma falha transitória sem chamada adicional ao YouTube',async t=>{
+  const {dir,avancar,c}=preparar(t);
+  const v={...video('1234567890b',['F01']),status:'candidato'};
+  const b={listar:()=>[v],obter:()=>v,verificar:()=>{v.status='disponivel';},
+    analisar:()=>({...v,status:'analisado',uso:{totalTokenCount:100}})};
+  let yt=0,g=0;
+  t.mock.method(globalThis,'fetch',async url=>{
+    if(url instanceof URL){yt++;return Response.json({items:[]});}
+    return ++g===1 ? new Response('',{status:503}) : simular();
+  });
+  const f=fila(b,dir,avancar);
+  f.acervo();
+  await f.rodar(true);
+  assert.deepEqual([yt,g,c.resumo().uso.rpd],[1,2,2]);
+});
+test('recupera trava após encerramento do processo e rejeita executor simultâneo',t=>{
+  const {dir}=preparar(t);
+  mkdirSync(join(dir,'executor.lock'));
+  writeFileSync(join(dir,'executor.lock/pid'),'99999999');
+  const soltar=bloquear(dir,'executor');
+  assert.throws(()=>bloquear(dir,'executor'),/andamento/);
+  soltar();
+});
+test('atravessa vários dias de cota sem exceder pedidos, tokens ou tempo de mídia',async t=>{
+  const {dir,c,avancar}=preparar(t);
+  const itens=Array.from({length:40},(_,i)=>video(String(i).padStart(11,'0'),['F01'],300));
+  const b={listar:()=>itens,obter:id=>itens.find(v=>v.youtube_id===id),
+    analisar:(v,r)=>Object.assign(v,r,{status:'analisado'})};
+  const dias=new Set();
+  const f=t.mock.method(globalThis,'fetch',async()=>{
+    const s=c.resumo();
+    dias.add(s.renova);
+    assert.ok(s.uso.rpd<=18 && s.uso.rpm<=4 && s.uso.tpm<=225000 && s.videoSeg<=25920);
+    return simular();
+  });
+  const a=fila(b,dir,avancar);
+  a.acervo();
+  await a.rodar(true);
+  assert.equal(f.mock.callCount(),40);
+  assert.equal(dias.size,3);
+  assert.equal(a.ler().pendentes.length,0);
+});
