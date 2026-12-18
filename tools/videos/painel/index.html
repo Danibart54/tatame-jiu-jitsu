@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Curadoria de vídeos · Tatame</title>
+  <link rel="stylesheet" href="./painel.css">
+  <script type="module" src="./painel.js"></script>
+</head>
+<body>
+  <header>
+    <strong class="marca">Tatame</strong>
+    <h1>Curadoria de vídeos</h1>
+    <span id="resumo">Carregando catálogo…</span>
+  </header>
+  <main>
+    <aside aria-label="Catálogo">
+      <label>Buscar no catálogo
+        <input id="busca" type="search" placeholder="Técnica, código ou vídeo">
+      </label>
+      <label>Etapa <select id="filtro"></select></label>
+      <p id="quantidade" role="status"></p>
+      <nav id="lista" aria-label="Vídeos encontrados"></nav>
+    </aside>
+    <section id="editor" hidden aria-labelledby="titulo">
+      <div class="linha"><span id="etapa"></span><span id="dados"></span></div>
+      <h2 id="titulo" tabindex="-1"></h2>
+      <p id="tecnicas"></p>
+      <div id="player"></div>
+      <a id="externo" target="_blank" rel="noopener">Ver no YouTube ↗</a>
+      <p id="motivo"></p>
+      <form id="edicao">
+        <div class="linha">
+          <h3>Trechos da aula</h3>
+          <button type="button" id="novo">+ Adicionar trecho</button>
+        </div>
+        <div id="trechos"></div>
+        <label class="confirmacao">
+          <input type="checkbox" id="conferi">
+          Conferi a reprodução, a técnica e os tempos de todos os trechos.
+        </label>
+        <div class="acoes">
+          <button type="submit" value="aprovado" id="aprovar" disabled>Aprovar</button>
+          <button type="submit" value="revisao" id="salvar">Salvar para revisão</button>
+          <button type="submit" value="rejeitado" id="rejeitar" formnovalidate>Rejeitar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <div id="aviso" role="status"></div>
+  <template id="trecho">
+    <fieldset>
+      <legend></legend>
+      <label>Técnica <select name="tecnica_id" required></select></label>
+      <div class="tempos">
+        <label>Início (s) <input type="number" min="0" name="inicio_seg" required></label>
+        <label>Fim (s) <input type="number" min="1" name="fim_seg" required></label>
+        <button type="button" class="ver">▶ Rever</button>
+      </div>
+      <label>Evidência
+        <textarea name="evidencia" rows="2" maxlength="500" placeholder="Descreva o movimento visível neste trecho." required></textarea>
+      </label>
+      <div class="linha">
+        <label>Confiança
+          <select name="confianca">
+            <option value="baixa">Baixa</option>
+            <option value="media">Média</option>
+            <option value="alta">Alta</option>
+          </select>
+        </label>
+        <button type="button" class="remover">Remover trecho</button>
+      </div>
+    </fieldset>
+  </template>
+</body>
+</html>

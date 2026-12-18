@@ -1,0 +1,83 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { consultarVideos, analisarVideo } from './apis.mjs';
+
+const youtube_id = 'abc12345_-0';
+const video = { youtube_id, disponivel: true, duracao_seg: 120, tecnicas: [{ id: 'M01', nome: 'Montada' }] };
+const trecho = { tecnica_id: 'M01', inicio_seg: 1, fim_seg: 29, evidencia: 'Controle do quadril', confianca: 'alta' };
+const simular = (t, fn) => {
+  const original = process.env;
+  process.env = { ...original, YOUTUBE_API_KEY: 'teste-yt', GEMINI_API_KEY: 'teste-gem', GEMINI_MODEL: 'modelo' };
+  t.after(() => { process.env = original; });
+  return t.mock.method(globalThis, 'fetch', fn);
+};
+const gemini = trechos => Response.json({
+  candidates: [{ finishReason: 'STOP', content: { parts: [{ text: JSON.stringify({ trechos }) }] } }],
+  usageMetadata: { totalTokenCount: 101, outro: 'ignorado' }
+});
+
+test('YouTube envia lotes únicos de até 50 e conserva ordem e ausências', async t => {
+  const ids = Array.from({ length: 52 }, (_, i) => String(i).padStart(11, '0'));
+  const chamadas = simular(t, async url => {
+    const lote = url.searchParams.get('id').split(',');
+    assert.ok(lote.length <= 50);
+    return Response.json({ items: lote.reverse().filter(id => id !== ids[0]).map(id => ({
+      id, snippet: { title: id, defaultAudioLanguage: 'pt-BR' },
+      status: { privacyStatus: id === ids[1] ? 'private' : 'public', embeddable: id !== ids[2],
+        uploadStatus: id === ids[3] ? 'uploaded' : 'processed' },
+      contentDetails: {
+        duration: id === ids[7] ? 'P0D' : 'PT1H2M3S',
+        regionRestriction: id === ids[4] ? { blocked: ['BR'] } : id === ids[5] ? { allowed: [] } : {},
+        contentRating: id === ids[6] ? { ytRating: 'ytAgeRestricted' } : {}
+      }
+    })) });
+  });
+  const sequencia = [...ids, ids[8]];
+  const resultados = await consultarVideos(sequencia);
+  assert.equal(chamadas.mock.callCount(), 2);
+  assert.deepEqual(resultados.map(x => x.youtube_id), sequencia);
+  assert.ok(resultados.slice(0, 8).every(x => !x.disponivel && x.motivo));
+  assert.ok(resultados.slice(8).every(x => x.disponivel && x.duracao_seg === 3723 && x.idioma === 'pt-BR'));
+});
+
+test('Gemini recebe somente link, duração e técnicas e filtra a saída', async t => {
+  const f = simular(t, async () => gemini([{ ...trecho, aprovado: true }]));
+  const r = await analisarVideo({ ...video, privado: 'pessoal' });
+  const [url, req] = f.mock.calls[0].arguments;
+  assert.match(url, /modelo:generateContent$/);
+  assert.ok(!req.body.includes('pessoal'));
+  assert.equal(JSON.parse(req.body).contents[0].parts[0].fileData.fileUri, 'https://www.youtube.com/watch?v=' + youtube_id);
+  assert.deepEqual(r, { modelo: 'modelo', uso: { totalTokenCount: 101 }, trechos: [trecho] });
+});
+
+test('Não aceita tempo, referência, confiança ou evidência inválidos', async t => {
+  let dados;
+  simular(t, async () => gemini(dados));
+  for (const erro of [{ inicio_seg: -1 }, { fim_seg: 1 }, { fim_seg: 121 }, { inicio_seg: 1.5 },
+    { evidencia: '  ' }, { confianca: 'talvez' }, { tecnica_id: 'M02' }]) {
+    dados = [{ ...trecho, ...erro }];
+    await assert.rejects(analisarVideo(video), /Trecho inválido/);
+  }
+  dados = [];
+  assert.deepEqual((await analisarVideo(video)).trechos, []);
+});
+
+test('Falhas de API não revelam a chave nem fingem indisponibilidade do vídeo', async t => {
+  simular(t, async url => {
+    if (String(url).includes('youtube')) throw Error(String(url));
+    return new Response('teste-gem', { status: 403 });
+  });
+  await assert.rejects(consultarVideos([youtube_id]), /^Error: YouTube sem resposta\. Confira a conexão e tente novamente\.$/);
+  await assert.rejects(analisarVideo(video), e => /403/.test(e.message) && !e.message.includes('teste-gem'));
+});
+
+test('Não consome API sem credenciais, ID válido ou disponibilidade', async t => {
+  const f = simular(t, async () => { throw Error('inesperado'); });
+  await assert.rejects(consultarVideos(['x']), /inválido/);
+  await assert.rejects(analisarVideo({ ...video, disponivel: false }), /disponibilidade/);
+  delete process.env.YOUTUBE_API_KEY;
+  delete process.env.GEMINI_API_KEY;
+  await assert.rejects(consultarVideos([youtube_id]), /YOUTUBE_API_KEY/);
+  await assert.rejects(analisarVideo(video), /GEMINI_API_KEY/);
+  assert.equal(f.mock.callCount(), 0);
+});

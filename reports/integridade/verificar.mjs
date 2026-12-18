@@ -4,6 +4,7 @@
 //   node reports/integridade/verificar.mjs --json     -> mesma coisa, saída em JSON
 //   node reports/integridade/verificar.mjs --videos   -> também consulta o oEmbed do YouTube (sequencial, com pausa)
 // Sai com código 1 se houver erro bloqueante.
+import { lerAnalises, perguntaGeral, erroEvidencia } from '../../tools/videos/evidencia.mjs';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,7 +17,7 @@ const OBRIGATORIAS = ['D05', 'S01', 'S02', 'S04', 'S08', 'S09'];
 const FASE_NIVEIS = { exame: [1, 3], evolucao: [4, 5], nogi: [1, 3] };
 const MODALIDADES = ['gi', 'nogi', 'ambos'];
 const OBJETIVOS = ['sair', 'inverter', 'passar', 'finalizar', 'controlar', 'proteger', 'derrubar'];
-const TIPOS_PERGUNTA = ['objetivo', 'prerequisito', 'principio', 'erro', 'continuacao', 'video', 'situacao', 'comparacao', 'momento_video'];
+const TIPOS_PERGUNTA = ['objetivo', 'prerequisito', 'principio', 'erro', 'continuacao', 'detalhe', 'video', 'situacao', 'comparacao', 'momento_video'];
 const RE_ID = /^[A-Z]{1,2}\d{2}$/;
 const RE_YT = /^[A-Za-z0-9_-]{11}$/;
 
@@ -194,12 +195,12 @@ stats.coberturaSequenciaPorBloco = Object.fromEntries([...blocos.values()].map((
 // ---------- perguntas ----------
 const enunciados = new Map(); const pares = new Map();
 let nPerg = 0; const porTipo = {}; let ambiguas = 0; let semDistratorProximo = 0;
-const dependeDeVideo = (p) => 'youtube_id' in p || ['video', 'momento_video'].includes(p.tipo);
+const analises = lerAnalises();
 const campoDoTipo = { objetivo: 'objetivo', prerequisito: 'prerequisito', erro: 'erro_comum' };
 for (const t of T) {
   const c = (campo) => `${t.id}.${campo}`;
   const P = t.perguntas ?? [];
-  const gerais = P.filter(p => !dependeDeVideo(p)).length;
+  const gerais = P.filter(perguntaGeral).length;
   if (gerais < 5) add('bloqueante', ARQ_T, c('perguntas'), `só ${gerais} perguntas gerais (mínimo 5 para o quiz sem vídeo)`, AG.quiz);
   const videos = new Set(t.videos.map(v => v.youtube_id));
   const tipos = new Set();
@@ -208,8 +209,8 @@ for (const t of T) {
     const cp = c(`perguntas[${i}]`);
     if ('youtube_id' in p && !videos.has(p.youtube_id))
       add('bloqueante', ARQ_T, `${cp}.youtube_id`, `vídeo ${p.youtube_id} não pertence à técnica`, AG.quiz);
-    if ('timestamp_seg' in p && (!('youtube_id' in p) || !Number.isSafeInteger(p.timestamp_seg) || p.timestamp_seg < 0))
-      add('bloqueante', ARQ_T, `${cp}.timestamp_seg`, 'timestamp_seg exige youtube_id e segundos inteiros não negativos', AG.quiz);
+    const erro = erroEvidencia(p, t.id, analises);
+    if (erro) add('bloqueante', ARQ_T, cp, erro, AG.quiz);
     if (!TIPOS_PERGUNTA.includes(p.tipo)) add('importante', ARQ_T, `${cp}.tipo`, `tipo desconhecido ${p.tipo}`, AG.quiz);
     if (!texto(p.enunciado)) add('bloqueante', ARQ_T, `${cp}.enunciado`, 'vazio', AG.quiz);
     if (!texto(p.explicacao)) add('bloqueante', ARQ_T, `${cp}.explicacao`, 'sem explicação', AG.quiz);
@@ -221,7 +222,7 @@ for (const t of T) {
     // A resposta certa deve bater com o campo da ficha (garante exatamente 1 correta).
     const esperado = p.tipo === 'continuacao' ? porId.get(t.continuacao)?.nome
       : p.tipo === 'principio' ? dados.principios.find((x) => x.id === t.principios.find((y) => y.principal)?.id)?.nome
-      : p.tipo === 'video' ? t.pontos_atencao[0] : t[campoDoTipo[p.tipo]];
+      : p.tipo === 'detalhe' ? t.pontos_atencao[0] : t[campoDoTipo[p.tipo]];
     // Só vale para perguntas de template; as aprovadas (com explicacoes[]) não copiam a ficha.
     if (!p.explicacoes && esperado && certa !== esperado) add('bloqueante', ARQ_T, `${cp}.correta`, `alternativa marcada “${certa}” não é a da ficha “${esperado}”`, AG.quiz);
     // Mais de uma alternativa defensável: distrator igual a outro campo da própria ficha.
@@ -259,9 +260,9 @@ stats.perguntas = nPerg; stats.perguntasPorTipo = porTipo;
 stats.perguntasComDistratorSuspeito = ambiguas;
 stats.perguntasSemDistratorProximo = semDistratorProximo;
 stats.tecnicasComMenosDe6 = T.filter((t) => t.perguntas.length < 6).length;
-stats.perguntasVideoSemTrecho = T.filter(t => t.perguntas.some(p => dependeDeVideo(p) && p.timestamp_seg == null)).length;
+stats.perguntasVideoSemTrecho = T.filter(t => t.perguntas.some(p => !perguntaGeral(p) && p.timestamp_seg == null)).length;
 stats.perguntasVideoEmVideoDeRevisao = T.filter(t => t.perguntas.some(p =>
-  dependeDeVideo(p) && t.videos.some(v => v.revisao && (!p.youtube_id || p.youtube_id === v.youtube_id))
+  !perguntaGeral(p) && t.videos.some(v => v.revisao && (!p.youtube_id || p.youtube_id === v.youtube_id))
 )).length;
 
 // ---------- obrigatórias ----------

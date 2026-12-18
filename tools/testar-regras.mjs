@@ -625,10 +625,14 @@ console.log('Quiz por vídeo');
 console.log('Item 12: vídeo que não toca');
 {
   salvo = null; E.iniciar(arm);
-  // Técnica com 2 vídeos e pergunta do tipo 'video' (escolhida sozinha: os lotes de quiz novo trocam as perguntas).
-  const TV = base.tecnicas.find((t) => t.videos.length >= 2 && t.perguntas.some((p) => p.tipo === 'video')).id;
-  const tG = base.porId.get(TV);
+  // A base pode não ter perguntas com trechos aprovados. Simule uma só do vídeo 2.
+  const tG = structuredClone(base.tecnicas.find(t => t.videos.length === 2));
+  const TV = tG.id;
   const [v1, v2] = tG.videos.map((v) => v.youtube_id);
+  tG.perguntas = [
+    ...Array.from({ length: 5 }, () => ({ tipo: 'objetivo' })),
+    { tipo: 'video', youtube_id: v2, timestamp_seg: 0 },
+  ];
   assert.equal(E.tecnicaSemVideo(tG), false);
   E.registrarFalhaVideo(v1, TV, 150);
   E.registrarFalhaVideo(v1, TV, 150);
@@ -637,7 +641,7 @@ console.log('Item 12: vídeo que não toca');
   assert.equal(E.tecnicaSemVideo(tG), false);
   ok('falha registrada com data, vezes e técnica; com o vídeo 2 tocando a técnica ainda tem vídeo');
   for (let n = 0; n < 20; n++) assert.ok(E.montarQuiz(tG).length === 5);
-  assert.ok(Array.from({ length: 40 }, () => E.montarQuiz(tG)).some((q) => q.some((p) => p.tipo === 'video')));
+  assert.ok(E.montarQuiz(tG).some(p => p.youtube_id === v2));
   E.registrarFalhaVideo(v2, TV, 100);
   assert.equal(E.tecnicaSemVideo(tG), true);
   for (let n = 0; n < 40; n++) { const q = E.montarQuiz(tG); assert.equal(q.length, 5); assert.ok(q.every((p) => p.tipo !== 'video')); }
@@ -648,7 +652,8 @@ console.log('Item 12: vídeo que não toca');
   agora += 60000;
   E.registrarVideoTocou(v2);
   assert.deepEqual([E.videoFalhando(v2), E.tecnicaSemVideo(tG)], [false, false]);
-  ok('vídeo escolhido pelo aluno ou vídeo que voltou a tocar trazem a pergunta de volta');
+  assert.ok(E.montarQuiz(tG).some(p => p.youtube_id === v2));
+  ok('vídeo oficial que voltou a tocar traz a pergunta de volta');
   // Merge: por chave, maior contador e data mais recente.
   const a = JSON.parse(JSON.stringify(E.obter()));
   const b = JSON.parse(JSON.stringify(E.obter()));

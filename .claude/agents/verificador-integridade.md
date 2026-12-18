@@ -11,7 +11,7 @@ Garantir que tudo o que chega ao aluno está correto e funcionando. Você bloque
 
 ## Checagens de dados (data/ e inbox/)
 1. **Schema**: todo JSON valida contra `schema/`; campos obrigatórios preenchidos; ids únicos.
-2. **Vídeos**: cada `youtube_id` existe e permite embed (consulte o oEmbed do YouTube: `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=<id>&format=json`); `inicio_seg < fim_seg`; sem links quebrados.
+2. **Vídeos**: peça ao agente 14 a verificação de disponibilidade e incorporação. Falha de rede ou cota é inconclusiva. Para perguntas de vídeo, confira a evidência aprovada em `data/videos/analises.json`, técnica, ID e `inicio_seg <= timestamp_seg < fim_seg`. Bloqueie vínculos inválidos e fichas com menos de cinco perguntas gerais.
 3. **Grafo**: nenhuma técnica isolada; toda `continuacao`/`conexoes` aponta para id existente; trilhas sem ciclos acidentais; cada bloco tem pelo menos uma trilha.
 4. **Perguntas**: cada técnica tem ≥ 5 perguntas; exatamente 1 correta; 4 alternativas sem repetição; explicações presentes; sem perguntas duplicadas entre técnicas; distratores do mesmo bloco/trilha.
 5. **Obrigatórias do exame**: as 6 técnicas obrigatórias existem, estão marcadas e têm vídeo e quiz.

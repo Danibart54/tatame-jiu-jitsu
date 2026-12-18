@@ -1,0 +1,74 @@
+# Curadoria de vídeos no Tatame
+
+Use o Node.js 22 ou 24 na pasta do repositório. O painel é uma ferramenta para o dono no computador local. Não há cadastro de administrador nem servidor de produção novo. Nunca hospede a raiz do projeto. Só a pasta `public/` vai para o Firebase Hosting.
+
+## Primeira execução no Windows
+
+Abra o PowerShell na pasta que contém `firebase.json`. Os comandos abaixo não precisam de chave.
+
+```powershell
+node --version
+node tools/videos.mjs resumo
+node tools/videos.mjs painel
+```
+
+Abra http://127.0.0.1:8787/ no mesmo computador. Use Ctrl+C para fechar. A lista começa em Candidato. O botão de reprodução permite conferir o link. A edição é liberada após a verificação dos metadados. Atualize a página após executar comandos em outro terminal.
+
+## Configurar os dois serviços
+
+1. Ative a [YouTube Data API v3](https://console.cloud.google.com/apis/library/youtube.googleapis.com) e crie uma chave restrita a essa API em [Credenciais](https://console.cloud.google.com/apis/credentials). Confira a cota do projeto.
+2. Crie uma chave para a [Gemini API no AI Studio](https://aistudio.google.com/apikey). Confira a [disponibilidade de entrada por URL do YouTube](https://ai.google.dev/gemini-api/docs/video-understanding), os termos aplicáveis e o [preço](https://ai.google.dev/gemini-api/docs/pricing) antes de analisar. Só envie conteúdo que possa processar nesse serviço. O modelo padrão é gemini-2.5-flash. É possível escolher outro modelo compatível com vídeo do YouTube e JSON estruturado pela variável GEMINI_MODEL.
+3. Para definir as chaves somente na sessão do PowerShell, use as caixas de entrada abaixo. A entrada fica oculta. As chaves ficam disponíveis para processos filhos até fechar a sessão. Não cole chaves na conversa, no site, em perfis de agentes ou no GitHub. Uma conta de serviço do Firebase não é necessária.
+
+```powershell
+$env:YOUTUBE_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "Chave YouTube" -AsSecureString)).Password
+$env:GEMINI_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "Chave Gemini" -AsSecureString)).Password
+node tools/videos.mjs verificar --piloto
+node tools/videos.mjs resumo
+```
+
+A consulta de metadados verifica privacidade, processamento, incorporação, restrição de idade e região BR. Registra idioma quando informado, duração e título. A ausência de um item em uma resposta válida impede seu uso. Erros de rede, cota e autenticação interrompem a operação sem classificar o lote inteiro como indisponível. Em caso de HTTP 403 confira a API habilitada, restrições da chave, cota e acesso à rede. Não tente contornar restrições de reprodução.
+
+## Piloto de dez vídeos
+
+O piloto usa um exemplo de cada bloco de exame, incluindo dois vídeos com sete vínculos cada. Confira as durações e o custo. Para testar apenas um, substitua `--piloto` pelo ID em ambos os comandos. A análise envia a URL pública, a duração e os códigos e nomes das técnicas ao Gemini. Vídeos do aluno, diários e dados de acesso ficam de fora.
+
+```powershell
+node tools/videos.mjs analisar --piloto
+node tools/videos.mjs resumo
+Remove-Item Env:GEMINI_API_KEY, Env:YOUTUBE_API_KEY
+node tools/videos.mjs painel
+```
+
+A análise é sequencial, salva cada sucesso e para no primeiro erro do serviço. Cada execução aceita no máximo dez IDs distintos. Rodar de novo pula os vídeos já analisados, em revisão, aprovados, rejeitados ou indisponíveis. O resumo mostra os tokens informados na última análise, sem prometer uma estimativa de fatura. Verificar --todos consulta metadados em lotes de até 50. Não há análise paga automática para todo o acervo.
+
+Compare os tempos sugeridos com a reprodução. Confira a variação da técnica, a posição inicial, as pegadas e o resultado. Use o botão de rever para cada intervalo. Corrija ou remova o que estiver errado. Uma fala ou o título sozinho não comprova o movimento. Em caso de dúvida, salve para revisão. Confirme a reprodução e aprove apenas os trechos assistidos. Um vídeo sem trechos ou com baixa confiança exige revisão. Rejeitar descarta os trechos da fila local. Para avaliar o piloto, registre quantos vídeos tocaram, quantos trechos precisaram de correção, quantas técnicas foram demonstradas e o consumo observado.
+
+## Propor um vídeo antes de alterar uma ficha
+
+```powershell
+node tools/videos.mjs candidato ID_YOUTUBE Q01
+node tools/videos.mjs verificar ID_YOUTUBE
+node tools/videos.mjs analisar ID_YOUTUBE
+node tools/videos.mjs painel
+```
+
+Substitua ID_YOUTUBE pelo código de 11 caracteres. Para técnica inédita informe também o nome entre aspas depois do código da técnica. Cadastre todas as associações antes da consulta. Para marcar à mão, pule o comando analisar e use o painel após verificar. Para mídia local autorizada veja [análise local](../scripts/LOCAL.md). Importe um rascunho correspondente ao mesmo vídeo e à mesma edição com `node tools/videos.mjs importar caminho.json` após verificar. O rascunho passa pela mesma revisão humana.
+
+## Entregar aos agentes e publicar
+
+1. Após as decisões do dono, execute `node tools/videos.mjs exportar`. Confira o diff de `data/videos/analises.json`. O arquivo contém apenas as evidências aprovadas, com segundos absolutos, e não deve conter informações pessoais. Revisão, rejeição e indisponibilidade retiram a autorização na próxima exportação. Resolva eventuais perguntas dependentes antes de publicar.
+2. O curador propõe a ficha com fonte e o professor de quiz prepara o rascunho. Cada pergunta específica exige youtube_id e timestamp_seg dentro de um trecho aprovado daquela técnica, incluindo o início e excluindo o fim. Preserve cinco perguntas gerais. Execute `node tools/checar-quiz-inbox.mjs Q01` para o rascunho correspondente. Uma aprovação não importa perguntas automaticamente.
+3. Após revisão do conteúdo, aplique as alterações nos blocos. O gerador compara os vínculos com o catálogo anterior. Não edite o catálogo manualmente. Gere a base e só depois atualize o índice.
+
+```powershell
+node tools/gerar-dados.mjs --verificar
+node tools/gerar-dados.mjs
+node tools/videos.mjs catalogar
+node reports/integridade/verificar.mjs
+node tools/testar-regras.mjs
+node tools/testar-gerador.mjs
+node --test tools/videos/*.test.mjs
+```
+
+Os comandos de curadoria não publicam no Firebase. O catálogo é derivado das fichas públicas já geradas, com uma entrada por ID. Os vínculos históricos permanecem legíveis sem alegar validação visual. Os metadados de trabalho e rascunhos ficam em `videos/curadoria.json`, ignorado pelo Git. A verificação expira após sete dias ou mudança de vínculos. Repita verificar antes de novas decisões. A reconsulta preserva revisões quando título, duração e vínculos são iguais. Esses campos não detectam toda edição do vídeo. Confira novamente se suspeitar de mudança. Use uma cópia local por operador e não rode duas escritas em paralelo.

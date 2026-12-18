@@ -18,6 +18,7 @@ function rodar(mudar = () => {}, args = ['--verificar']) {
     mkdirSync(join(dir, 'tools'));
     cpSync(join(raiz, 'tools', 'gerar-dados.mjs'), join(dir, 'tools', 'gerar-dados.mjs'));
     cpSync(join(raiz, 'tools', 'catalogo.mjs'), join(dir, 'tools', 'catalogo.mjs'));
+    cpSync(join(raiz, 'tools/videos/evidencia.mjs'), join(dir, 'tools/videos/evidencia.mjs'));
     cpSync(join(raiz, 'data'), join(dir, 'data'), { recursive: true });
     mudar(dir);
     const r = spawnSync(process.execPath, [join(dir, 'tools', 'gerar-dados.mjs'), ...args], { encoding: 'utf8' });
@@ -90,10 +91,18 @@ console.log('Vínculos entre perguntas e vídeos (ADR 007)');
   falhaCom(rodar(ajustar(a => { a.videos_adicionar.push(a.videos_adicionar[0]); })), 'vídeo repetido');
   ok('recusa terceiro vídeo e duplicatas na mesma técnica após os ajustes');
 
+  const mudarVideo = ajustar(a => { a.videos_adicionar[0].youtube_id = 'abcdefghijk'; });
+  falhaCom(rodar(mudarVideo), 'vídeo novo sem trecho aprovado');
   const ficha = f => editarFicha('01', 'F01', f);
   const vincular = campos => ficha(t => Object.assign(t.quiz.perguntas[0], campos));
   const youtube_id = 'I30j5WPkC4Q';
-  const r = rodar(vincular({ youtube_id, timestamp_seg: 0 }), []);
+  const trecho = { tecnica_id: 'F01', inicio_seg: 0, fim_seg: 12, evidencia: 'Entrada demonstrada de frente', confianca: 'alta' };
+  const comTrecho = (campos, status = 'aprovado', t = trecho) => dir => {
+    gravarJ(dir, 'videos/analises.json', { [youtube_id]: { status, trechos: [t] } });
+    vincular(campos)(dir);
+  };
+  const ligada = { youtube_id, timestamp_seg: 0 };
+  const r = rodar(comTrecho(ligada), []);
   assert.equal(r.codigo, 0, r.saida);
   const t = r.publicado.tecnicas.find(t => t.id === 'F01');
   assert.equal(t.videos[1].youtube_id, youtube_id);
@@ -102,6 +111,19 @@ console.log('Vínculos entre perguntas e vídeos (ADR 007)');
   assert.ok(!('youtube_id' in t.perguntas[1]));
   ok('publica vínculo com o segundo vídeo e tempo zero sem alterar perguntas comuns');
 
+  assert.ok(!JSON.stringify(r.publicado).includes(trecho.evidencia));
+  for (const p of r.publicado.tecnicas.flatMap(t => t.perguntas).filter(p => !p.id)) {
+    assert.ok(!['video', 'momento_video'].includes(p.tipo) && !/^No vídeo/.test(p.enunciado));
+  }
+  ok('não publica evidências e não atribui perguntas de template a vídeos');
+
+  falhaCom(rodar(comTrecho(ligada, 'revisao')), 'sem trecho aprovado');
+  falhaCom(rodar(comTrecho(ligada, 'aprovado', { ...trecho, tecnica_id: 'F02' })), 'sem trecho aprovado');
+  falhaCom(rodar(comTrecho(ligada, 'aprovado', { ...trecho, evidencia: '  ' })), 'sem trecho aprovado');
+  falhaCom(rodar(comTrecho({ youtube_id, timestamp_seg: 12 })), 'sem trecho aprovado');
+  falhaCom(rodar(vincular({ tipo: 'momento_video' })), 'timestamp_seg exige youtube_id');
+  falhaCom(rodar(vincular({ youtube_id })), 'timestamp_seg inválido');
+  ok('exige evidência aprovada para o vídeo, a técnica e o segundo exatos');
   falhaCom(rodar(vincular({ youtube_id: 'c7KI_us-J1o' })), 'fora da ficha após ajustes');
   falhaCom(rodar(vincular({ timestamp_seg: 12 })), 'timestamp_seg exige youtube_id');
   for (const timestamp_seg of [-1, 1.5, '2']) {

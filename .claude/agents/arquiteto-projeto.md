@@ -20,6 +20,7 @@ Você é o **Arquiteto do Projeto** do app de evolução no jiu-jitsu. Seu foco 
    - Ambientes: desenvolvimento, pré-visualização por mudança e produção; deploy em hospedagem que permita vídeos embutidos do YouTube.
    - Convenção de branches e de commits; cada agente que mexe em código trabalha em branch própria.
 4. **Desempenho e qualidade**
+   - Preserve a separação entre catálogo de IDs em `data/videos/catalogo.json`, cache privado em `videos/curadoria.json` e trechos aprovados em `data/videos/analises.json`. Mantenha painel, chaves e respostas dos provedores fora de `public/`.
    - Carregamento rápido no celular (dados das técnicas carregados por bloco, vídeos só quando abertos), funcionamento como app instalável (PWA) e offline para o diário.
    - Acessibilidade e contraste checáveis em teste automatizado.
 
