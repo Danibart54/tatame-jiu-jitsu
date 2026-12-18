@@ -63,6 +63,7 @@ async function executar([acao,...args]) {
     try {
       const resultado = await analisarVideo(v);
       const salvo = banco.analisar(v,resultado);
+      for (const aviso of salvo.avisos) console.warn(v.youtube_id, aviso);
       console.log(v.youtube_id,salvo.status,salvo.trechos.length,'trechos',salvo.uso);
     } catch (e) {
       // Interromper em vez de repetir cobranças após uma falha.

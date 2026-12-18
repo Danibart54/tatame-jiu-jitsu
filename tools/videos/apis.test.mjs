@@ -47,7 +47,10 @@ test('Gemini recebe somente link, duração e técnicas e filtra a saída', asyn
   assert.match(url, /modelo:generateContent$/);
   assert.ok(!req.body.includes('pessoal'));
   assert.equal(JSON.parse(req.body).contents[0].parts[0].fileData.fileUri, 'https://www.youtube.com/watch?v=' + youtube_id);
-  assert.deepEqual(r, { modelo: 'modelo', uso: { totalTokenCount: 101 }, trechos: [trecho] });
+  const campos = JSON.parse(req.body).generationConfig.responseSchema.properties.trechos.items.properties;
+  assert.deepEqual(campos.tecnica_id.enum, ['M01']);
+  assert.equal(campos.fim_seg.maximum, 120);
+  assert.deepEqual(r, { avisos: [], modelo: 'modelo', uso: { totalTokenCount: 101 }, trechos: [trecho] });
 });
 
 test('Não aceita tempo, referência, confiança ou evidência inválidos', async t => {
@@ -56,8 +59,16 @@ test('Não aceita tempo, referência, confiança ou evidência inválidos', asyn
   for (const erro of [{ inicio_seg: -1 }, { fim_seg: 1 }, { fim_seg: 121 }, { inicio_seg: 1.5 },
     { evidencia: '  ' }, { confianca: 'talvez' }, { tecnica_id: 'M02' }]) {
     dados = [{ ...trecho, ...erro }];
-    await assert.rejects(analisarVideo(video), /Trecho inválido/);
+    const r = await analisarVideo(video);
+    assert.deepEqual(r.trechos, []);
+    assert.match(r.avisos[0], /Trecho 1 descartado/);
+    assert.ok(r.avisos[0].includes(Object.keys(erro)[0]));
   }
+  dados = [trecho, { ...trecho, fim_seg: 130 }, { ...trecho, evidencia: 'X'.repeat(501) }];
+  const r = await analisarVideo(video);
+  assert.deepEqual(r.trechos, [trecho]);
+  assert.match(r.avisos[0], /Trecho 2 descartado .*fim_seg/);
+  assert.match(r.avisos[1], /Trecho 3 descartado .*evidencia/);
   dados = [];
   assert.deepEqual((await analisarVideo(video)).trechos, []);
 });
