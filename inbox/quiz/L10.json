@@ -1,0 +1,180 @@
+{
+  "id_tecnica": "L10",
+  "nome": "Triângulo do 100 kg",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Fechar o triângulo de pernas a partir do 100 kg.",
+    "prerequisito": "Trocar a base para o kuzure-kesa e prender o braço.",
+    "passos": [
+      "Trocar a base para o kuzure-kesa",
+      "Prender o braço dele",
+      "Passar as pernas em volta da cabeça e do braço",
+      "Fechar e apertar"
+    ],
+    "pontos_atencao": ["Braço preso antes das pernas", "Troca de base suave", "Apertar devagar"],
+    "erro_comum": "Encaixar as pernas sem prender o braço.",
+    "principio_principal": "posicao",
+    "principios_secundarios": ["angulo"],
+    "continuacao": {
+      "id": "L11",
+      "nome": "Kimura para triângulo",
+      "quando": "Na montagem você tem a pegada de kimura e ele segura a faixa"
+    },
+    "seguranca": "Aperte devagar e solte no primeiro tapinha. Em dúvida de regra ou segurança, o professor decide."
+  },
+  "perguntas": [
+    {
+      "id": "L10-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Qual é o objetivo do triângulo do 100 kg?",
+      "alternativas": [
+        "Torcer o ombro levando a mão dele às costas",
+        "Fechar as pernas em volta da cabeça e do braço",
+        "Estrangular com o braço dele e a sua cabeça",
+        "Esticar o braço dele girando para a cabeça"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Levar a mão às costas é a kimura do 100 kg (L02), vizinha deste ataque.",
+        "Certo: o triângulo prende cabeça e braço com as pernas.",
+        "Braço dele contra o pescoço com a sua cabeça é o katagatame (L04).",
+        "Esticar o braço girando é o armlock do 100 kg (L03)."
+      ]
+    },
+    {
+      "id": "L10-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "O que precisa acontecer antes de passar as pernas?",
+      "alternativas": [
+        "Montar e subir os joelhos até as axilas dele",
+        "Girar para o norte-sul sem dar espaço",
+        "Trocar a base para o kuzure-kesa e prender o braço",
+        "Subir para o joelho na barriga com controle"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Montar muda a posição; o triângulo do 100 kg sai do kuzure-kesa.",
+        "O norte-sul (L20) prepara o estrangulamento do norte-sul (L13).",
+        "Certo: base trocada e braço preso são o pré-requisito.",
+        "O joelho na barriga tira o peito dele e não prende o braço."
+      ]
+    },
+    {
+      "id": "L10-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que prender o braço dele antes de encaixar as pernas?",
+      "alternativas": [
+        "O braço preso serve só para a kimura depois",
+        "Sem o braço preso, ele gira e desfaz o ângulo",
+        "Preso, o braço dele empurra a cabeça para você",
+        "Com o braço preso, a troca de base fica dispensada"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "A kimura (L02) é outro ataque; aqui o braço preso monta o triângulo.",
+        "Certo: posição e ângulo; o braço preso segura ele no lugar.",
+        "O braço preso não empurra a cabeça; ele só deixa de defender.",
+        "A troca de base para o kuzure-kesa continua sendo o primeiro passo."
+      ]
+    },
+    {
+      "id": "L10-Q4",
+      "tipo": "erro",
+      "enunciado": "Você passa as pernas sem prender o braço. O que acontece?",
+      "alternativas": [
+        "As pernas fecham e o triângulo aperta mais",
+        "Ele trava e não consegue girar para nenhum lado",
+        "Você ganha as costas dele na mesma hora",
+        "Ele tira o braço e gira para fora da posição"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Sem o braço dentro, as pernas fecham só na cabeça e não estrangulam.",
+        "Sem o braço preso, ele tem justamente o espaço para girar.",
+        "Pernas soltas não levam às costas; ele foge para fora.",
+        "Certo: encaixar as pernas sem prender o braço é o erro comum."
+      ]
+    },
+    {
+      "id": "L10-Q5",
+      "tipo": "continuacao",
+      "enunciado": "Na montagem, você tem a pegada de kimura e ele segura a faixa. O que faz?",
+      "alternativas": [
+        "Puxa com força até a mão dele soltar a faixa",
+        "Mantém a kimura e passa as pernas para o triângulo",
+        "Solta a kimura e tenta prender o braço de novo",
+        "Larga o braço e sobe para a montada"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Brigar com a faixa gasta força e deixa ele recompor o 100 kg.",
+        "Certo: é a kimura para triângulo (L11), a continuação deste ataque.",
+        "Soltar a kimura para trocar é o erro comum da L11; o braço escapa.",
+        "Largar o braço desfaz o controle que montava o triângulo."
+      ],
+      "tecnica_relacionada": "L11"
+    },
+    {
+      "id": "L10-Q6",
+      "tipo": "comparacao",
+      "enunciado": "Na kimura do 100 kg (L02) as mãos torcem o ombro. O que finaliza no triângulo?",
+      "alternativas": [
+        "As pernas fechadas na cabeça e no braço",
+        "As mãos levando o punho dele às costas",
+        "O braço dele esticado contra o seu quadril",
+        "O punho dele colado no chão com a figura 4"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: no triângulo, quem aperta são as pernas.",
+        "Levar o punho às costas é a própria kimura do 100 kg (L02).",
+        "Braço esticado contra o quadril é o armlock do 100 kg (L03).",
+        "Punho no chão com figura 4 é a americana do 100 kg (L01)."
+      ],
+      "tecnica_relacionada": "L02"
+    },
+    {
+      "id": "L10-Q7",
+      "tipo": "situacao",
+      "enunciado": "Você troca a base e ele começa a girar para fora. O que faz?",
+      "alternativas": [
+        "Solta o braço e fecha as pernas bem rápido",
+        "Segura o braço e acompanha com peso no peito",
+        "Pula as pernas por cima dele de uma vez só",
+        "Volta para a base de antes e deixa ele girar"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Soltar o braço é o erro comum; ele termina de girar e sai.",
+        "Certo: braço preso e peso no peito seguram o ângulo do triângulo.",
+        "Pular de uma vez abre espaço; a troca precisa ser suave.",
+        "Deixar ele girar entrega a posição sem tentar o ataque."
+      ]
+    },
+    {
+      "id": "L10-Q8",
+      "tipo": "situacao",
+      "enunciado": "O triângulo fechou no treino. Como você aperta?",
+      "alternativas": [
+        "Apertar de uma vez para finalizar rápido",
+        "Puxar a cabeça dele com força para fechar",
+        "Apertar forte e soltar só no segundo tapinha",
+        "Apertar devagar e soltar no primeiro tapinha"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Apertar de uma vez não dá tempo ao parceiro de bater.",
+        "Puxar a cabeça com força carrega o pescoço e pode machucar.",
+        "O treino para no primeiro tapinha; esperar o segundo é perigoso.",
+        "Certo: apertar devagar está nos pontos de atenção da técnica."
+      ],
+      "revisao_professor": true
+    }
+  ],
+  "ancora_memoria": "Primeiro o braço, depois as pernas.",
+  "dica_drill": "1 minuto em dupla: do 100 kg, troque a base para o kuzure-kesa, prenda o braço e passe as pernas, sem apertar. Volte e repita.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: nenhum timestamp foi conferido. As ligações listam L11 como continuação e como vem_antes; segui a continuacao publicada (Q5). Q8 trata da segurança: revisao_professor."
+}

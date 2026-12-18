@@ -1,0 +1,180 @@
+{
+  "id_tecnica": "L11",
+  "nome": "Kimura para triângulo",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Encadear a kimura defendida com o triângulo.",
+    "prerequisito": "Pegada da kimura mantida.",
+    "passos": [
+      "Atacar a kimura",
+      "Ele defende segurando a faixa",
+      "Manter a pegada e passar as pernas",
+      "Fechar o triângulo"
+    ],
+    "pontos_atencao": ["Não soltar o braço", "Passar as pernas com calma", "Apertar no final"],
+    "erro_comum": "Soltar a kimura para trocar.",
+    "principio_principal": "timing",
+    "principios_secundarios": ["posicao"],
+    "continuacao": {
+      "id": "L10",
+      "nome": "Triângulo do 100 kg",
+      "quando": "As pernas passaram pela cabeça e pelo braço; falta fechar e apertar"
+    },
+    "seguranca": "Aperte devagar e solte no primeiro tapinha. Em dúvida de regra ou segurança, o professor decide."
+  },
+  "perguntas": [
+    {
+      "id": "L11-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Qual é a ideia da kimura para triângulo?",
+      "alternativas": [
+        "Usar a kimura defendida para o triângulo",
+        "Usar o triângulo para abrir a pegada da kimura",
+        "Soltar a kimura e montar para a gola cruzada",
+        "Trocar a kimura defendida pela americana"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: a defesa da kimura abre o caminho para o triângulo.",
+        "A ordem está invertida; a kimura vem primeiro e prende o braço.",
+        "Soltar a kimura é o erro comum desta sequência; o braço escapa.",
+        "A americana do 100 kg (L01) é vizinha, mas não é esta combinação."
+      ]
+    },
+    {
+      "id": "L11-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Qual é a ordem certa desta sequência?",
+      "alternativas": [
+        "Pernas, kimura, ele segura a faixa, triângulo",
+        "Kimura, você solta a pegada, pernas, triângulo",
+        "Kimura, ele segura a faixa, pernas, triângulo",
+        "Triângulo, ele gira, kimura, finalização"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Passar as pernas antes da kimura não tem o braço preso para segurar ele.",
+        "Soltar a pegada é o erro comum; sem ela o triângulo não monta.",
+        "Certo: a kimura defendida, com a pegada mantida, leva às pernas.",
+        "A sequência começa na kimura, não no triângulo."
+      ]
+    },
+    {
+      "id": "L11-Q3",
+      "tipo": "principio",
+      "enunciado": "Quando é a hora certa de passar as pernas?",
+      "alternativas": [
+        "Antes do ataque, com ele ainda parado",
+        "Quando ele segura a faixa contra a kimura",
+        "Depois de soltar a pegada, com as mãos livres",
+        "Quando ele estica o braço para fugir"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Parado, ele ainda não se fechou; as pernas não têm o que prender.",
+        "Certo: timing; a defesa dele trava o braço para o triângulo.",
+        "Soltar a pegada é o erro comum; o braço escapa.",
+        "Braço esticado pede o armlock do 100 kg (L03), não o triângulo."
+      ]
+    },
+    {
+      "id": "L11-Q4",
+      "tipo": "erro",
+      "enunciado": "Você solta a kimura para passar as pernas. O que acontece?",
+      "alternativas": [
+        "O triângulo fecha mais rápido e mais justo",
+        "Ele recupera o braço e o triângulo não encaixa",
+        "Ele fica com as duas mãos presas na faixa",
+        "Você ganha a montada sem nenhuma resistência"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Sem a pegada, nada segura o braço dentro do triângulo.",
+        "Certo: soltar a kimura para trocar é o erro comum.",
+        "Com a pegada solta, ele larga a faixa e recolhe o braço.",
+        "Soltar o braço devolve espaço; ele recompõe em vez de ceder a montada."
+      ]
+    },
+    {
+      "id": "L11-Q5",
+      "tipo": "continuacao",
+      "enunciado": "As pernas passaram pela cabeça e pelo braço. O que vem agora?",
+      "alternativas": [
+        "Soltar as pernas e voltar para a kimura",
+        "Largar o braço e girar para o norte-sul",
+        "Abrir as pernas e esperar ele se mexer",
+        "Fechar o triângulo e apertar devagar"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Voltar para a kimura desfaz a sequência que ele já não defende.",
+        "Girar para o norte-sul (L20) solta o braço que montava o triângulo.",
+        "Esperar dá tempo para ele girar para fora.",
+        "Certo: fechar e apertar é o triângulo do 100 kg (L10)."
+      ],
+      "tecnica_relacionada": "L10"
+    },
+    {
+      "id": "L11-Q6",
+      "tipo": "comparacao",
+      "enunciado": "Na kimura do 100 kg (L02), a pegada finaliza o ombro. E nesta combinação?",
+      "alternativas": [
+        "A pegada leva o punho dele até o chão",
+        "A pegada vira o controle para o triângulo",
+        "A pegada sai para as mãos pegarem a gola",
+        "A pegada estica o braço dele no quadril"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Punho no chão é a americana do 100 kg (L01).",
+        "Certo: a kimura defendida segura o braço enquanto as pernas passam.",
+        "Soltar a pegada para pegar a gola é o erro comum desta sequência.",
+        "Esticar o braço no quadril é o armlock do 100 kg (L03)."
+      ],
+      "tecnica_relacionada": "L02"
+    },
+    {
+      "id": "L11-Q7",
+      "tipo": "situacao",
+      "enunciado": "Você ataca a kimura e ele agarra a própria faixa. O que faz?",
+      "alternativas": [
+        "Puxa com força até a faixa soltar",
+        "Solta a kimura e sobe para a montada",
+        "Mantém a pegada e passa as pernas",
+        "Desiste do braço e pega a gola atrás da nuca"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Brigar com a faixa é o que ele quer; gasta força e tempo.",
+        "Soltar a kimura é o erro comum; o braço volta para o corpo dele.",
+        "Certo: segurar a faixa é a reação esperada e abre o triângulo.",
+        "A pegada na nuca é do braço enrolado (L08); aqui o braço já está preso."
+      ]
+    },
+    {
+      "id": "L11-Q8",
+      "tipo": "situacao",
+      "enunciado": "Triângulo fechado e a kimura ainda presa. Como finalizar no treino?",
+      "alternativas": [
+        "Torcer o ombro e apertar o pescoço de uma vez",
+        "Puxar a kimura com força enquanto aperta",
+        "Manter tudo apertado até o professor ver",
+        "Apertar devagar e soltar no primeiro tapinha"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Dois ataques de uma vez não dão tempo de o parceiro bater.",
+        "Puxar a kimura com força no fim pode lesionar o ombro.",
+        "O tapinha do parceiro é o sinal; não se espera o professor.",
+        "Certo: apertar no final e devagar está nos pontos de atenção."
+      ],
+      "revisao_professor": true
+    }
+  ],
+  "ancora_memoria": "Ele segura a faixa, você passa as pernas.",
+  "dica_drill": "1 minuto em dupla: ataque a kimura, o parceiro segura a faixa, mantenha a pegada e passe as pernas até o triângulo, sem apertar. Repita.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: nenhum timestamp foi conferido. Combinação: Q1 a Q5 e Q7 perguntam sobre a ordem e o momento da sequência. Q8 trata de segurança (ombro e pescoço juntos): revisao_professor."
+}

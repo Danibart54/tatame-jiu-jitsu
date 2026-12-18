@@ -1,0 +1,188 @@
+{
+  "id_tecnica": "L12",
+  "nome": "Finalização com a faixa",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Estrangular usando a faixa.",
+    "prerequisito": "Conhecer a regra do uso da faixa.",
+    "passos": [
+      "Soltar a faixa com controle",
+      "Passar pelo pescoço",
+      "Manter o quadril controlado",
+      "Apertar"
+    ],
+    "pontos_atencao": [
+      "Respeitar a regra",
+      "Controle do quadril",
+      "Apertar devagar"
+    ],
+    "erro_comum": "Perder a posição ao soltar a faixa.",
+    "principio_principal": "posicao",
+    "principios_secundarios": [
+      "pegadas"
+    ],
+    "continuacao": {
+      "id": "L13",
+      "nome": "Estrangulamento no norte-sul",
+      "quando": "A faixa não passou e você gira para o norte-sul sem dar espaço"
+    },
+    "seguranca": "Aperte devagar e solte no primeiro tapinha. Confirme antes se o uso da faixa é permitido no seu treino. Em dúvida de regra ou segurança, o professor decide."
+  },
+  "perguntas": [
+    {
+      "id": "L12-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Qual é o objetivo da finalização com a faixa?",
+      "alternativas": [
+        "Estrangular com as mãos invertidas na gola",
+        "Estrangular passando a sua faixa pelo pescoço",
+        "Estrangular com a mão dentro da própria manga",
+        "Amarrar o braço dele com a faixa no corpo"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Mãos invertidas na gola é o estrangulamento baseball (L05), vizinho.",
+        "Certo: a faixa faz o papel da gola em volta do pescoço.",
+        "Mão dentro da própria manga é o ezequiel por cima (L09).",
+        "Amarrar o braço não finaliza; a faixa vai no pescoço."
+      ]
+    },
+    {
+      "id": "L12-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Você vai soltar a faixa para o ataque. O que precisa manter enquanto faz isso?",
+      "alternativas": [
+        "O peso no peito e o quadril controlado",
+        "As duas mãos livres para ajustar a faixa",
+        "Distância do corpo dele para ter espaço",
+        "A montada, com os joelhos nas axilas dele"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: soltar a faixa sem perder o 100 kg evita o erro mais comum, que é perder a posição.",
+        "Soltar todo o controle para mexer na faixa é o erro comum: ele escapa.",
+        "Afastar o corpo dá espaço para ele repor a guarda antes do aperto.",
+        "Esta finalização sai do 100 kg; montar é outra posição."
+      ]
+    },
+    {
+      "id": "L12-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que o controle do quadril importa enquanto você solta a faixa?",
+      "alternativas": [
+        "O quadril controlado deixa a faixa mais comprida",
+        "Controlar o quadril só importa depois de apertar",
+        "Suas mãos se ocupam, e o peso segura ele no lugar",
+        "Soltar o quadril dá espaço para a faixa passar"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "O quadril não muda o tamanho da faixa; ele segura a posição.",
+        "Ao soltar a faixa é quando ele tenta fugir; depois é tarde.",
+        "Certo: posição é o princípio; sem as mãos, o peso faz o controle.",
+        "Soltar o quadril é perder a posição, o erro comum desta técnica."
+      ]
+    },
+    {
+      "id": "L12-Q4",
+      "tipo": "erro",
+      "enunciado": "Você solta a faixa e deixa espaço entre vocês. O que acontece?",
+      "alternativas": [
+        "A faixa passa mais fácil pelo pescoço dele",
+        "Ele fica parado esperando o seu aperto",
+        "Ele usa o espaço e escapa do 100 kg",
+        "Você ganha a montada sem fazer esforço"
+      ],
+      "correta": 2,
+      "explicacoes": [
+        "Espaço não ajuda a faixa; ele usa o espaço para se mexer.",
+        "Com espaço, ele reage; ninguém espera o aperto parado.",
+        "Certo: perder a posição ao soltar a faixa é o erro comum.",
+        "O espaço é dele, não seu; quem ganha movimento é ele."
+      ]
+    },
+    {
+      "id": "L12-Q5",
+      "tipo": "continuacao",
+      "enunciado": "A faixa não passou e você girou para o norte-sul sem dar espaço. O que segue?",
+      "alternativas": [
+        "Pernas em volta da cabeça e do braço dele",
+        "Braço em volta do pescoço e aperto com o ombro",
+        "Quatro dedos na gola, trocando a base",
+        "Perna por cima da cabeça, puxando a gola"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Pernas na cabeça e no braço é o triângulo do 100 kg (L10), de outra posição.",
+        "Certo: é o estrangulamento no norte-sul (L13), a continuação.",
+        "Quatro dedos na gola com troca de base é o braço enrolado (L08), do 100 kg.",
+        "Perna pela cabeça é a gola cruzada passando a perna (L07), do 100 kg."
+      ],
+      "tecnica_relacionada": "L13"
+    },
+    {
+      "id": "L12-Q6",
+      "tipo": "comparacao",
+      "enunciado": "No baseball (L05), as mãos invertidas puxam a gola. O que muda na finalização com a faixa?",
+      "alternativas": [
+        "As mãos ficam dentro da sua própria manga",
+        "A faixa passa pelo pescoço no lugar da gola",
+        "As pernas fecham em volta do pescoço dele",
+        "O braço dele fica preso contra o pescoço"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Mãos dentro da manga é o ezequiel por cima (L09).",
+        "Certo: a faixa substitui a gola como laço no pescoço.",
+        "Pernas em volta do pescoço é o triângulo do 100 kg (L10).",
+        "Braço dele contra o pescoço é o katagatame (L04)."
+      ],
+      "tecnica_relacionada": "L05"
+    },
+    {
+      "id": "L12-Q7",
+      "tipo": "situacao",
+      "enunciado": "Sua faixa está meio solta e ele começa a se mexer. O que faz?",
+      "alternativas": [
+        "Puxa a faixa rápido, mesmo sem controle",
+        "Larga a posição e termina de tirar a faixa",
+        "Fica de joelhos para ter as duas mãos livres",
+        "Firma o peso e o quadril antes de seguir"
+      ],
+      "correta": 3,
+      "explicacoes": [
+        "Puxar sem controle dá a ele o espaço para escapar.",
+        "Largar a posição é o erro comum; ele foge do 100 kg.",
+        "Ficar de joelhos tira o peso dele e abre espaço.",
+        "Certo: posição primeiro; a faixa só segue com ele controlado."
+      ]
+    },
+    {
+      "id": "L12-Q8",
+      "tipo": "situacao",
+      "enunciado": "A faixa está no pescoço dele. Como você aperta no treino?",
+      "alternativas": [
+        "De uma vez, com um puxão seco na faixa",
+        "Devagar, soltando no primeiro tapinha",
+        "Forte, até o professor mandar parar",
+        "Amarrando a faixa para não escapar"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Puxão seco não dá tempo de o parceiro bater.",
+        "Certo: apertar devagar está nos pontos de atenção da técnica.",
+        "O tapinha do parceiro é o sinal; não se espera o professor.",
+        "Amarrar impede soltar rápido no tapinha; é perigoso."
+      ],
+      "revisao_professor": true
+    }
+  ],
+  "ancora_memoria": "Peso segura, faixa passa, aperta devagar.",
+  "dica_drill": "1 minuto em dupla no 100 kg: solte a faixa mantendo o peso e o quadril, passe pelo pescoço sem apertar e devolva. Só se o professor liberar.",
+  "tipos_ausentes": [
+    "momento_video"
+  ],
+  "observacoes": "Sem pergunta de momento do vídeo: nenhum timestamp foi conferido. Q2 é sobre a regra do uso da faixa e Q8 sobre segurança: revisao_professor. Q2 não afirma a regra, só pede para conferir. L12-Q2 trocada a pedido do dono (2026-12-17): a pergunta de regra de academia virou pergunta de mecânica, baseada no erro comum da ficha."
+}
