@@ -38,7 +38,7 @@ export function fila(banco,dir=pasta,dormir=esperar) {
     try { gravarEstado(arquivo,{pendentes:[]}); }
     finally { liberar(); }
   }
-  async function rodar(aguardar=false) {
+  async function rodar(aguardar=false,checkpoint=()=>{}) {
     const liberar=bloquear(dir,'executor');
     try {
       let repeticoes=0;
@@ -50,7 +50,7 @@ export function fila(banco,dir=pasta,dormir=esperar) {
           if(!id) return;
           if(lote.modelo!==modeloAtual()) throw Error('Use o modelo da fila ou cancele o lote.');
           if(lote.acervo) {
-            const salvar=()=>gravarEstado(arquivo,lote);
+            const salvar=()=>{ gravarEstado(arquivo,lote); checkpoint(); };
             try {
               await processar(banco,lote,dir,salvar);
               delete lote.parciais[id];

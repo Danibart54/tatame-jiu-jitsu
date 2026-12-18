@@ -50,8 +50,8 @@ export function cobertura(tecnicas,trechos) {
   return {longos,faltam,comRecorte:curtos.size};
 }
 
-export function curadoria(raiz) {
-  const arquivo = join(raiz,'videos/curadoria.json');
+export function curadoria(raiz,dir=join(raiz,'videos')) {
+  const arquivo = join(dir,'curadoria.json');
   const publicado = join(raiz,'data/videos/analises.json');
   const indice = join(raiz,'data/videos/catalogo.json');
   const base = () => ler(join(raiz,'public/data/tecnicas.json')).tecnicas;
@@ -137,7 +137,7 @@ export function curadoria(raiz) {
     return salvar(v,{trechos,avisos,modelo:resultado.modelo,uso:resultado.uso,
       status:!avisos.length && trechos.length && trechos.every(t => t.confianca === 'alta') ? 'analisado' : 'revisao'});
   }
-  function revisar({youtube_id,versao,status,trechos,confirmado}) {
+  function revisar({youtube_id,versao,status,trechos,confirmado,nota}) {
     const v = obter(youtube_id);
     exigir(v.versao === versao,'Dados alterados. Atualize o painel.');
     elegivel(v);
@@ -145,7 +145,11 @@ export function curadoria(raiz) {
     const itens = status === 'rejeitado' ? [] : validar(v,trechos);
     if (status === 'aprovado') exigir(!cobertura(v.tecnicas,itens).longos.length,'Recorte cada movimento em até 30 segundos antes de aprovar.');
     if (status === 'aprovado') exigir(confirmado === true && itens.length,'Confira a reprodução e pelo menos um trecho.');
-    return salvar(v,{status,trechos:itens,revisado:new Date().toISOString()});
+    const texto = typeof nota === 'string' ? nota.trim() : '';
+    exigir(texto.length <= 500 && (status !== 'rejeitado' || texto),'Informe o motivo da rejeição em até 500 caracteres.');
+    const revisado = new Date().toISOString();
+    const decisao = {revisado,status,nota:texto,antes:v.trechos,trechos:itens};
+    return salvar(v,{status,trechos:itens,revisado,decisoes:[...(v.decisoes??[]),decisao]});
   }
   function exportar() {
     const saida = ler(publicado);

@@ -66,7 +66,9 @@ test('candidato externo não altera catálogo e não pode aprovar intervalos inv
   }
   const r = b.analisar(v,{trechos:[]});
   assert.equal(r.status,'revisao');
-  b.revisar({...r,status:'rejeitado'});
+  assert.throws(()=>b.revisar({...r,status:'rejeitado'}),/motivo/);
+  const rejeitado=b.revisar({...r,status:'rejeitado',nota:'Sem demonstração'});
+  assert.equal(rejeitado.decisoes[0].nota,'Sem demonstração');
   assert.equal(b.exportar(),0);
 });
 test('trecho longo fica para revisão até ser recortado pelo dono',t=>{

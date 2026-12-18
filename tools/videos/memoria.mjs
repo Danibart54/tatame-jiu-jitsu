@@ -1,0 +1,36 @@
+import {readdirSync,readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {lerEstado,pasta} from './cota.mjs';
+
+const normalizar = s => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+
+// Consulta as fontes originais. Não cria uma segunda base de decisões ou de trechos.
+export function memoria(lista,lote,termo='',dir=pasta) {
+  const filtro=normalizar(termo.trim());
+  const fontes=[];
+  for(const pasta of ['decisions','docs/adr']) {
+    const base=new URL('../../'+pasta+'/',import.meta.url);
+    for(const nome of readdirSync(base).filter(n=>n.endsWith('.md')).sort()) {
+      const linhas=readFileSync(new URL(nome,base),'utf8').split(/\r?\n/);
+      const trechos=linhas.filter(l=>l && normalizar(l).includes(filtro)).slice(0,4);
+      if(!filtro || trechos.length || normalizar(nome).includes(filtro))
+        fontes.push({fonte:pasta+'/'+nome,titulo:linhas[0],...(filtro?{trechos}:{})});
+    }
+  }
+  const {historico}=lerEstado(join(dir,'cota.json'),{historico:[]});
+  const videos=[];
+  for(const v of lista) {
+    const id=v.youtube_id;
+    const pedidos=historico.filter(h=>h.id===id);
+    const falha=lote.falhas?.[id];
+    const registro={id,tecnicas:v.tecnicas,status:v.status,modelo:v.modelo,motivo:v.motivo,
+      avisos:v.avisos,decisoes:v.decisoes,falha,tentativas:lote.tentativas?.[id],
+      tokens:pedidos.reduce((n,h)=>n+(h.total??0),0),semMedicao:pedidos.filter(h=>!h.total).length};
+    if(filtro) {
+      if(!normalizar(JSON.stringify([registro,v.titulo,v.trechos,pedidos])).includes(filtro)) continue;
+      Object.assign(registro,{trechos:v.trechos,pedidos});
+    } else if(!pedidos.length && !v.modelo && !v.revisado && !falha && !v.motivo) continue;
+    videos.push(registro);
+  }
+  return {fontes,videos};
+}
