@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perguntas para o professor</title>
+<meta name="claude:search" content="Lista das perguntas do quiz de jiu-jitsu do Tatame que esperam a revisão do professor, separadas por bloco. Cada uma mostra as alternativas, a resposta e a explicação, com botões para marcar como certa ou pedir mudança. Um botão copia o resultado. Checklist de revisão em vermelho e amarelo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0c0e);--ink:light-dark(#24130f,#fff3ec);--ink2:light-dark(#5f4640,#dcbdb5);--linha:light-dark(#e6cfca,#55282c);--campo:light-dark(#8f6e66,#a67c76);--fita:light-dark(#cc1a26,#a8121d);--sol:#ffc72e;--sol2:light-dark(#fff3c4,#43290d);--certo:light-dark(#1e7b34,#8fdc9f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.08;margin:0}
+.w{max-width:1120px;margin:auto;padding-inline:20px}
+header{background:var(--fita);color:#fff;padding-block:40px 32px}
+h1{font-size:clamp(34px,6vw,52px);font-weight:700;text-wrap:balance}
+header p{max-width:62ch;margin:12px 0 0}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+nav a{display:flex;gap:8px;align-items:center;min-height:44px;padding:6px 12px;background:#fff;color:#24130f;text-decoration:none;border-radius:3px}
+nav a b{font-variant-numeric:tabular-nums;color:#b3131f}
+#barra{position:sticky;top:0;z-index:2;background:var(--sol);color:#24130f}
+#barra .w{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-block:10px}
+#conta{flex:1 1 180px;margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+button{font:inherit;min-height:44px;padding:6px 16px;border-radius:8px;border:1.5px solid var(--campo);background:transparent;color:inherit;cursor:pointer}
+#barra button{border-color:#24130f}#copiar{background:#24130f;color:#fff}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+#antes{background:var(--sol2);padding-block:28px}
+#antes h2,.bloco h2{font-size:30px}
+#antes ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+#antes a{color:inherit;font-weight:700}
+.bloco{padding-block:36px 8px}
+.bloco h2 span{font:400 16px system-ui,sans-serif;color:var(--ink2)}
+h3{font-size:22px;margin-top:26px;padding-bottom:6px;border-bottom:3px solid var(--fita)}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding-block:18px;border-bottom:1px solid var(--linha)}
+.q>*{grid-column:1;margin:0}
+.cod{font-size:14px;color:var(--ink2)}h4{margin:0;font-size:17px;line-height:1.35}
+.q ul{padding-left:20px;max-width:70ch;margin-top:4px}.certa{color:var(--certo);font-weight:600}
+.exp{color:var(--ink2);max-width:70ch}
+.acoes{grid-column:2;grid-row:1/6;display:grid;gap:8px;align-content:start;width:160px}
+[data-v=ok][aria-pressed=true]{background:#1e7b34;border-color:#1e7b34;color:#fff}
+[data-v=mudar][aria-pressed=true]{background:var(--fita);border-color:var(--fita);color:#fff}
+.nota{font-weight:600;margin-top:8px}textarea{display:block;width:100%;font:inherit;font-weight:400;padding:8px;border:1.5px solid var(--campo);border-radius:8px;background:var(--bg);color:var(--ink)}
+[hidden]{display:none!important}
+#saida{margin-block:20px}
+body.faltam .q.feita{display:none}
+footer{padding-block:32px;color:var(--ink2)}
+@media(max-width:640px){html{scroll-padding-top:116px}#conta{flex-basis:100%}#barra button{flex:1 1 0;white-space:nowrap}.q{grid-template-columns:minmax(0,1fr)}.acoes{grid-column:1;grid-row:auto;grid-template-columns:1fr 1fr;width:auto;margin-top:8px}button{padding-inline:10px}}
+@media print{:root{color-scheme:light}body{font-size:11pt}header{background:none;color:#000;padding:0}nav,#barra,#saida{display:none}#antes{background:none}.q{break-inside:avoid}h2,h3{break-after:avoid}.acoes button{background:none!important;color:#000!important;border:0;text-align:left;min-height:0;padding:0}.acoes button::before{content:"☐ "}.acoes button[aria-pressed=true]::before{content:"☑ "}}
+</style></head><body>
+<header><div class="w"><h1>173 perguntas do quiz esperam a sua revisão, professor</h1>
+<p>Elas já estão no aplicativo e muitas tratam de segurança. Confira se a resposta marcada está certa e se combina com o que você ensina na academia.</p>
+<nav aria-label="Blocos"><a href="#bloco-1">Fundamentos <b>14</b></a><a href="#bloco-2">Defesa pessoal <b>34</b></a><a href="#bloco-3">Saídas de baixo <b>17</b></a><a href="#bloco-4">Raspagens <b>1</b></a><a href="#bloco-5">Ataques na guarda <b>23</b></a><a href="#bloco-6">Passagem <b>5</b></a><a href="#bloco-7">Ataques laterais <b>19</b></a><a href="#bloco-8">Montada <b>9</b></a><a href="#bloco-9">Pegada pelas costas <b>7</b></a><a href="#bloco-10">Quedas <b>23</b></a><a href="#bloco-11">Guardas modernas <b>1</b></a><a href="#bloco-13">Passagens avançadas <b>1</b></a><a href="#bloco-14">Chaves de perna <b>13</b></a><a href="#bloco-15">Costas e controle avançado <b>2</b></a><a href="#bloco-16">Finalizações avançadas <b>2</b></a><a href="#bloco-17">No-Gi: luta em pé e controle <b>2</b></a></nav></div></header>
+<div id="barra"><div class="w"><p id="conta" role="status">0 de 173 conferidas</p><button type="button" id="so" aria-pressed="false">Só as que faltam</button><button type="button" id="copiar">Copiar resultado</button></div></div>
+<main><div class="w" id="saida" hidden><label>Copie o texto abaixo<textarea id="texto" rows="8" readonly></textarea></label></div>
+<section id="antes"><div class="w"><h2>Comece por estas 4</h2><ul><li><a href="#D08-Q2">D08-Q2</a> A ficha aceita variações. O quiz cobra prender as mãos dele no peito e girar. É assim na academia?</li><li><a href="#D08-Q6">D08-Q6</a> Mesma dúvida da D08-Q2, agora com ele empurrando contra a parede.</li><li><a href="#D13-Q7">D13-Q7</a> A resposta certa não está na ficha. Veio de conhecimento geral.</li><li><a href="#Q12-Q5">Q12-Q5</a> A ligação da guilhotina em pé com a guilhotina da guarda ainda espera confirmação.</li></ul></div></section>
+<section class="bloco w" id="bloco-1"><h2>Fundamentos <span>14 perguntas</span></h2><h3>F01 · Rolamento de costas</h3><article class="q" id="F01-Q2" data-id="F01-Q2">
+<p class="cod">F01-Q2</p>
+<h4>Antes de começar a cair para trás, o que você faz primeiro?</h4>
+<ul><li class="certa"><b>Resposta:</b> Encosta o queixo no peito</li><li>Estica os braços para trás para apoiar</li><li>Olha para trás para ver o chão</li><li>Estica as pernas para ganhar velocidade</li></ul>
+<p class="exp">Certo: com o queixo no peito, a cabeça não bate no chão.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-F01-Q2" rows="2"></textarea></label>
+</article><article class="q" id="F01-Q3" data-id="F01-Q3">
+<p class="cod">F01-Q3</p>
+<h4>O que acontece se você rolar reto, passando por cima da nuca?</h4>
+<ul><li>Nada: o rolamento só fica mais rápido</li><li>Você termina mais perto do parceiro, com vantagem</li><li>Você só perde o equilíbrio no fim, sem risco</li><li class="certa"><b>Resposta:</b> O peso passa pelo pescoço e pode lesionar</li></ul>
+<p class="exp">Certo: é o erro mais comum e o mais perigoso do rolamento.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-F01-Q3" rows="2"></textarea></label>
+</article><article class="q" id="F01-Q4" data-id="F01-Q4">
+<p class="cod">F01-Q4</p>
+<h4>Por que a cabeça vira para o lado oposto ao ombro por onde você rola?</h4>
+<ul><li>Para ganhar impulso com o movimento da cabeça</li><li>Para apoiar a cabeça no chão e girar sobre ela</li><li class="certa"><b>Resposta:</b> Para abrir caminho e tirar o pescoço de baixo</li><li>Para olhar o teto durante todo o rolamento</li></ul>
+<p class="exp">Certo: virando a cabeça, o corpo passa pelo ombro e o pescoço fica livre.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-F01-Q4" rows="2"></textarea></label>
+</article><article class="q" id="F01-Q7" data-id="F01-Q7">
+<p class="cod">F01-Q7</p>
+<h4>Na guarda invertida (GM11), qual cuidado vem direto do rolamento de costas?</h4>
+<ul><li class="certa"><b>Resposta:</b> Girar sobre os ombros, sem peso na cabeça</li><li>Manter as pernas esticadas e longe do corpo</li><li>Bater os dois braços no chão antes de girar</li><li>Levantar o queixo para olhar o passador</li></ul>
+<p class="exp">Certo: a inversão é um rolamento pelos ombros, com o pescoço solto.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-F01-Q7" rows="2"></textarea></label>
+</article><h3>F02 · Rolamento de frente</h3><article class="q" id="F02-Q3" data-id="F02-Q3">
+<p class="cod">F02-Q3</p>
+<h4>O que acontece se você apoiar a cabeça no chão e rolar reto?</h4>
+<ul><li class="certa"><b>Resposta:</b> O peso passa pela cabeça e coluna e força o pescoço</li><li>Nada: é só um jeito diferente e mais rápido de rolar</li><li>Você rola mais longe e levanta mais rápido em base</li><li>Você só fica um pouco tonto, sem outro risco</li></ul>
+<p class="exp">Certo: esse é o erro comum e o mais perigoso do rolamento.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-F02-Q3" rows="2"></textarea></label>
+</article><article class="q" id="F02-Q4" data-id="F02-Q4">
+<p class="cod">F02-Q4</p>
+<h4>Por que o rolamento vai na diagonal, do ombro até o quadril oposto?</h4>
+<ul><li>Para terminar de costas para onde você veio</li><li class="certa"><b>Resposta:</b> Para o corpo rolar arredondado, longe da cabeça</li><li>Para cair mais longe e ganhar mais velocidade no giro</li><li>Para poder apoiar as duas mãos no chão</li></ul>
+<p class="exp">Certo: a diagonal tira a cabeça e a coluna do caminho.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-F02-Q4" rows="2"></textarea></label>
+</article><article class="q" id="F02-Q6" data-id="F02-Q6">
+<p class="cod">F02-Q6</p>
+<h4>O que o rolamento de frente e o rolamento de costas (F01) têm em comum?</h4>
+<ul><li>Os dois terminam deitados de costas</li><li>Os dois rolam reto pela coluna, sem usar o ombro</li><li class="certa"><b>Resposta:</b> Os dois passam pelo ombro, não pela cabeça</li><li>Os dois começam com as duas mãos atrás do corpo</li></ul>
+<p class="exp">Certo: muda a direção, mas o caminho seguro é o mesmo, pelo ombro.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-F02-Q6" rows="2"></textarea></label>
+</article><article class="q" id="F02-Q7" data-id="F02-Q7">
+<p class="cod">F02-Q7</p>
+<h4>Você é jogado para a frente num treino de quedas. Qual reação te protege?</h4>
+<ul><li>Esticar o braço para frear a queda no chão</li><li class="certa"><b>Resposta:</b> Transformar a queda num rolamento pelo ombro</li><li>Encolher o corpo e cair com a cabeça na frente</li><li>Travar o corpo duro para não rolar no chão</li></ul>
+<p class="exp">Certo: o rolamento espalha a força e você volta em base.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-F02-Q7" rows="2"></textarea></label>
+</article><h3>F05 · Ponte (upa sozinho)</h3><article class="q" id="F05-Q8" data-id="F05-Q8">
+<p class="cod">F05-Q8</p>
+<h4>No alto da ponte, você coloca o peso no alto da cabeça. Qual é o problema?</h4>
+<ul><li>Nenhum: assim a ponte fica mais alta</li><li>Os pés escorregam no tatame</li><li class="certa"><b>Resposta:</b> Força o pescoço; o apoio certo é o ombro</li><li>O quadril sobe demais e você perde o equilíbrio</li></ul>
+<p class="exp">Certo: a ponte sobe por cima do ombro, com o pescoço livre.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-F05-Q8" rows="2"></textarea></label>
+</article><h3>F10 · Queda lateral (ukemi lateral)</h3><article class="q" id="F10-Q4" data-id="F10-Q4">
+<p class="cod">F10-Q4</p>
+<h4>Você cai de lado e apoia a mão esticada no chão. O que pode acontecer?</h4>
+<ul><li>Nada: a mão esticada amortece bem</li><li>Você levanta mais rápido já em base</li><li class="certa"><b>Resposta:</b> O impacto vai todo para o braço</li><li>Ele perde a base e cai junto com você</li></ul>
+<p class="exp">Certo: esse é o erro comum e uma causa clássica de lesão no braço.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-F10-Q4" rows="2"></textarea></label>
+</article><article class="q" id="F10-Q5" data-id="F10-Q5">
+<p class="cod">F10-Q5</p>
+<h4>Você cai de lado com as pernas cruzadas. O que dá errado?</h4>
+<ul><li>Você perde a pegada que tinha na manga</li><li>A cabeça fica mais protegida</li><li class="certa"><b>Resposta:</b> Os tornozelos batem e podem torcer</li><li>Você cai mais longe do parceiro</li></ul>
+<p class="exp">Certo: por isso as pernas ficam afastadas na queda.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-F10-Q5" rows="2"></textarea></label>
+</article><h3>F11 · Quebra-queda para trás (ushiro ukemi)</h3><article class="q" id="F11-Q4" data-id="F11-Q4">
+<p class="cod">F11-Q4</p>
+<h4>Você cai com as costas retas e a cabeça para trás. O que acontece?</h4>
+<ul><li>Você levanta mais rápido</li><li class="certa"><b>Resposta:</b> Nuca e lombar levam a pancada</li><li>Os braços ficam mais livres para bater</li><li>Nada, se o tatame for macio</li></ul>
+<p class="exp">Certo: esse é o erro comum e o mais perigoso desta queda.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-F11-Q4" rows="2"></textarea></label>
+</article><article class="q" id="F11-Q8" data-id="F11-Q8">
+<p class="cod">F11-Q8</p>
+<h4>No treino de o-soto-gari (Q08), você é o derrubado e vai de costas. O que faz?</h4>
+<ul><li>Estica o braço para trás para apoiar</li><li>Joga a cabeça para trás para ver o chão</li><li class="certa"><b>Resposta:</b> Queixo no peito, costas redondas e bate os braços</li><li>Deixa o corpo duro, de costas retas</li></ul>
+<p class="exp">Certo: é o quebra-queda aplicado numa queda de verdade.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-F11-Q8" rows="2"></textarea></label>
+</article><h3>F15 · Entrada de quadril (uchi-komi)</h3><article class="q" id="F15-Q8" data-id="F15-Q8">
+<p class="cod">F15-Q8</p>
+<h4>Você vai passar do uchi-komi para a queda completa. O que garante a segurança do parceiro?</h4>
+<ul><li>Cair com todo o peso por cima dele, para segurar ele no chão</li><li>Soltar a manga no meio da projeção, para ele cair livre</li><li>Projetar rápido, sem olhar o parceiro</li><li class="certa"><b>Resposta:</b> Ele saber o ukemi e você controlar a queda até o fim</li></ul>
+<p class="exp">Certo: é a regra de segurança da ficha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-F15-Q8" rows="2"></textarea></label>
+</article></section>
+<section class="bloco w" id="bloco-2"><h2>Defesa pessoal <span>34 perguntas</span></h2><h3>D01 · Defesa de gravata por trás</h3><article class="q" id="D01-Q2" data-id="D01-Q2">
+<p class="cod">D01-Q2</p>
+<h4>A gravata por trás acabou de fechar. Qual é a primeira ação das suas mãos?</h4>
+<ul><li>Empurrar o quadril dele para longe, as duas juntas</li><li>Alcançar a perna dele para tentar derrubar</li><li>Empurrar o rosto dele por cima do ombro</li><li class="certa"><b>Resposta:</b> Puxar o braço dele para baixo, as duas juntas</li></ul>
+<p class="exp">Certo: as duas mãos no braço dele aliviam o pescoço.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D01-Q2" rows="2"></textarea></label>
+</article><article class="q" id="D01-Q3" data-id="D01-Q3">
+<p class="cod">D01-Q3</p>
+<h4>Por que virar o queixo para dentro do cotovelo dele?</h4>
+<ul><li>O queixo empurra o braço dele para longe</li><li class="certa"><b>Resposta:</b> Na dobra do cotovelo sobra mais espaço</li><li>A cabeça escapa sem precisar das mãos</li><li>A base desce e ele não consegue puxar</li></ul>
+<p class="exp">Certo: é proteção; a dobra do braço aperta menos a frente do pescoço.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D01-Q3" rows="2"></textarea></label>
+</article><article class="q" id="D01-Q4" data-id="D01-Q4">
+<p class="cod">D01-Q4</p>
+<h4>Você tenta girar para sair, mas o braço dele ainda aperta o pescoço. O que acontece?</h4>
+<ul><li class="certa"><b>Resposta:</b> O aperto continua e a saída trava</li><li>O giro afrouxa o braço e solta o pescoço</li><li>Ele perde a base e você termina de frente</li><li>A gravata vira um abraço por cima dos braços</li></ul>
+<p class="exp">Certo: sair antes de aliviar o pescoço é o erro comum.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D01-Q4" rows="2"></textarea></label>
+</article><article class="q" id="D01-Q8" data-id="D01-Q8">
+<p class="cod">D01-Q8</p>
+<h4>No treino desta defesa, o aperto no pescoço ficou forte. O que você faz?</h4>
+<ul><li>Puxa com mais força até conseguir sair</li><li>Prende o ar e termina todos os passos</li><li class="certa"><b>Resposta:</b> Bate na hora, para o parceiro soltar</li><li>Gira rápido para escapar do aperto</li></ul>
+<p class="exp">Certo: pescoço não se testa; bata cedo e recomece.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D01-Q8" rows="2"></textarea></label>
+</article><h3>D02 · Defesa de gravata por trás puxando</h3><article class="q" id="D02-Q4" data-id="D02-Q4">
+<p class="cod">D02-Q4</p>
+<h4>Você trava as pernas e tenta segurar o puxão parado. O que acontece?</h4>
+<ul><li>A base firme tira o aperto do pescoço</li><li>Ele passa para a sua frente e solta o braço</li><li class="certa"><b>Resposta:</b> Ele arrasta você para trás, pelo pescoço</li><li>Ele perde o equilíbrio e cai por cima de você</li></ul>
+<p class="exp">Certo: parado, você perde a base e o aperto aumenta.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D02-Q4" rows="2"></textarea></label>
+</article><article class="q" id="D02-Q5" data-id="D02-Q5">
+<p class="cod">D02-Q5</p>
+<h4>Ele parou de puxar e fechou o mata-leão, com vocês em pé. O que vem agora?</h4>
+<ul><li>Passos para trás, mesmo sem ele puxar mais</li><li class="certa"><b>Resposta:</b> Mãos no antebraço dele, queixo baixo e base baixa</li><li>Mãos no quadril dele, para abrir distância</li><li>Fuga de quadril no chão, para repor a guarda</li></ul>
+<p class="exp">Certo: é a defesa de mata-leão em pé (D13).</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D02-Q5" rows="2"></textarea></label>
+</article><article class="q" id="D02-Q6" data-id="D02-Q6">
+<p class="cod">D02-Q6</p>
+<h4>Você já anda para trás junto com ele. O que as mãos fazem durante os passos?</h4>
+<ul><li>Abrem para os lados, para dar equilíbrio</li><li>Buscam a perna dele, para derrubar logo</li><li>Empurram o rosto dele, por cima do ombro</li><li class="certa"><b>Resposta:</b> Puxam o braço dele e aliviam o pescoço</li></ul>
+<p class="exp">Certo: aliviar o pescoço e andar acontecem ao mesmo tempo.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D02-Q6" rows="2"></textarea></label>
+</article><article class="q" id="D02-Q8" data-id="D02-Q8">
+<p class="cod">D02-Q8</p>
+<h4>Depois de acompanhar o puxão, qual posição ajuda a sair com segurança?</h4>
+<ul><li class="certa"><b>Resposta:</b> Ao lado dele, com a base baixa</li><li>À frente dele, ereto e de costas</li><li>Embaixo dele, sentado no chão</li><li>Colado nele, com as pernas retas</li></ul>
+<p class="exp">Certo: ao lado e baixo, você tem base para sair ou derrubar.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D02-Q8" rows="2"></textarea></label>
+</article><h3>D03 · Saída de gravata lateral</h3><article class="q" id="D03-Q5" data-id="D03-Q5">
+<p class="cod">D03-Q5</p>
+<h4>Ele derrubou você e manteve a gravata lateral no chão. Como continuar?</h4>
+<ul><li>Ficar de costas e empurrar a cabeça dele</li><li>Levantar direto, com a cabeça ainda presa</li><li>Esticar os braços até ele soltar a gravata</li><li class="certa"><b>Resposta:</b> Proteger o pescoço, ficar de lado e fugir o quadril</li></ul>
+<p class="exp">Certo: agora é a saída de gravata no chão (D05).</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D03-Q5" rows="2"></textarea></label>
+</article><article class="q" id="D03-Q7" data-id="D03-Q7">
+<p class="cod">D03-Q7</p>
+<h4>O que muda na gravata lateral em pé quando ele também soca (D04)?</h4>
+<ul><li class="certa"><b>Resposta:</b> A mão livre cobre o seu rosto primeiro</li><li>A base fica alta, para desviar dos socos</li><li>O quadril vai para a frente do agressor</li><li>A saída passa a ser com fuga de quadril</li></ul>
+<p class="exp">Certo: com socos, o rosto vem antes do queixo dele.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D03-Q7" rows="2"></textarea></label>
+</article><article class="q" id="D03-Q8" data-id="D03-Q8">
+<p class="cod">D03-Q8</p>
+<h4>No treino, como empurrar o rosto do parceiro sem machucar?</h4>
+<ul><li>Dedos abertos, na altura dos olhos</li><li>Empurrão seco, para ele soltar logo</li><li>Torção rápida da cabeça para o lado</li><li class="certa"><b>Resposta:</b> Palma no queixo, com pressão que cresce aos poucos</li></ul>
+<p class="exp">Certo: a palma no queixo controla a cabeça sem ferir.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D03-Q8" rows="2"></textarea></label>
+</article><h3>D04 · Saída de gravata lateral com soco</h3><article class="q" id="D04-Q1" data-id="D04-Q1">
+<p class="cod">D04-Q1</p>
+<h4>Ele prende sua cabeça na gravata lateral e soca com a outra mão. Qual é a meta?</h4>
+<ul><li class="certa"><b>Resposta:</b> Proteger o rosto enquanto sai da gravata</li><li>Trocar golpes até ele abrir a gravata</li><li>Empurrar o queixo dele e aceitar os socos</li><li>Cair com ele e repor a guarda no chão</li></ul>
+<p class="exp">Certo: proteção e saída andam juntas, com o rosto primeiro.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D04-Q1" rows="2"></textarea></label>
+</article><article class="q" id="D04-Q2" data-id="D04-Q2">
+<p class="cod">D04-Q2</p>
+<h4>O primeiro soco está vindo, com você preso na gravata lateral. O que faz a mão livre?</h4>
+<ul><li>Agarra o punho dele</li><li>Empurra o queixo dele</li><li class="certa"><b>Resposta:</b> Cobre o seu rosto</li><li>Puxa a gravata para baixo</li></ul>
+<p class="exp">Certo: rosto protegido antes de tudo.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D04-Q2" rows="2"></textarea></label>
+</article><article class="q" id="D04-Q3" data-id="D04-Q3">
+<p class="cod">D04-Q3</p>
+<h4>Por que bloquear o braço que soca, em vez de caçar o punho?</h4>
+<ul><li>O braço preso solta a gravata do pescoço</li><li class="certa"><b>Resposta:</b> O braço é um alvo maior e mais lento</li><li>O bloqueio dispensa proteger o rosto</li><li>O punho só alcança quem está abaixado</li></ul>
+<p class="exp">Certo: é mais fácil parar o golpe no braço do que no punho.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D04-Q3" rows="2"></textarea></label>
+</article><article class="q" id="D04-Q4" data-id="D04-Q4">
+<p class="cod">D04-Q4</p>
+<h4>Você tenta sair da gravata sem cobrir o rosto. O que tende a acontecer?</h4>
+<ul><li>A saída acelera e os socos perdem o alvo</li><li>Ele solta a gravata para socar melhor</li><li>O quadril encaixa melhor com a mão livre</li><li class="certa"><b>Resposta:</b> Os socos entram limpos e a saída para no meio</li></ul>
+<p class="exp">Certo: sair sem proteger o rosto é o erro comum.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D04-Q4" rows="2"></textarea></label>
+</article><article class="q" id="D04-Q6" data-id="D04-Q6">
+<p class="cod">D04-Q6</p>
+<h4>Seu rosto está coberto, e ele continua socando. Qual é o próximo passo?</h4>
+<ul><li class="certa"><b>Resposta:</b> Bloquear o braço que soca e baixar a base</li><li>Esticar a mão para tentar agarrar o punho</li><li>Ficar coberto e parado no mesmo lugar</li><li>Baixar a mão e empurrar o queixo dele</li></ul>
+<p class="exp">Certo: cobrir, bloquear e só então encaixar o quadril.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D04-Q6" rows="2"></textarea></label>
+</article><article class="q" id="D04-Q8" data-id="D04-Q8">
+<p class="cod">D04-Q8</p>
+<h4>Braço bloqueado e quadril encaixado. Por onde sair com mais segurança?</h4>
+<ul><li>Pela frente do agressor</li><li class="certa"><b>Resposta:</b> Pelas costas do agressor</li><li>Por baixo do braço que soca</li><li>Pelo chão, com a cabeça presa</li></ul>
+<p class="exp">Certo: nas costas dele, os socos quase não alcançam você.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D04-Q8" rows="2"></textarea></label>
+</article><h3>D05 · Saída de gravata lateral no chão</h3><article class="q" id="D05-Q6" data-id="D05-Q6">
+<p class="cod">D05-Q6</p>
+<h4>Ao sentir sua mão no pescoço, o agressor aperta mais a gravata. O que você faz?</h4>
+<ul><li>Solta a mão para empurrar o rosto dele com as duas</li><li>Vira de costas para ele para fugir do aperto</li><li class="certa"><b>Resposta:</b> Mantém a mão, fica de lado e foge o quadril</li><li>Fica parado esperando ele cansar de apertar</li></ul>
+<p class="exp">Certo: a proteção segura o aperto e o quadril cria a saída. No treino, se apertar de verdade, bata.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D05-Q6" rows="2"></textarea></label>
+</article><h3>D06 · Abraço por trás por cima dos braços</h3><article class="q" id="D06-Q4" data-id="D06-Q4">
+<p class="cod">D06-Q4</p>
+<h4>Ele abraça por trás e você continua ereto. Qual é o risco maior?</h4>
+<ul><li class="certa"><b>Resposta:</b> Ser levantado do chão</li><li>Ficar sem ar pela gravata</li><li>Perder a pegada na perna</li><li>Ser puxado de frente para ele</li></ul>
+<p class="exp">Certo: ficar ereto é o erro comum; sem os pés no chão, não há base.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D06-Q4" rows="2"></textarea></label>
+</article><article class="q" id="D06-Q5" data-id="D06-Q5">
+<p class="cod">D06-Q5</p>
+<h4>Seus braços escaparam, mas ele refez o abraço por trás, agora por baixo deles. O que usar?</h4>
+<ul><li>Cotovelos abertos para soltar os braços</li><li>Mãos no quadril dele, criando distância</li><li>Força dos braços para rasgar o abraço</li><li class="certa"><b>Resposta:</b> Base baixa e alavanca nos dedos dele</li></ul>
+<p class="exp">Certo: agora é o abraço por baixo dos braços (D11).</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D06-Q5" rows="2"></textarea></label>
+</article><article class="q" id="D06-Q8" data-id="D06-Q8">
+<p class="cod">D06-Q8</p>
+<h4>No treino, você pegou a perna do parceiro que abraça por trás. Como derrubar com cuidado?</h4>
+<ul><li>Sentar de uma vez em cima do joelho dele</li><li>Torcer a perna dele para fora e puxar</li><li class="certa"><b>Resposta:</b> Segurar a perna e descer devagar, com controle</li><li>Cair solto para trás, com ele embaixo</li></ul>
+<p class="exp">Certo: devagar, o joelho dele não recebe carga de repente.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D06-Q8" rows="2"></textarea></label>
+</article><h3>D07 · Abraço pela frente por cima dos braços</h3><article class="q" id="D07-Q4" data-id="D07-Q4">
+<p class="cod">D07-Q4</p>
+<h4>Você deixa o quadril colado no dele durante o abraço. O que ele consegue fazer?</h4>
+<ul><li>Prender só um dos braços</li><li>Cair sozinho para trás</li><li>Passar para a pegada nas golas</li><li class="certa"><b>Resposta:</b> Levantar você do chão</li></ul>
+<p class="exp">Certo: quadril colado é o erro comum desta defesa.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D07-Q4" rows="2"></textarea></label>
+</article><article class="q" id="D07-Q8" data-id="D07-Q8">
+<p class="cod">D07-Q8</p>
+<h4>A distância já abriu. Qual cuidado vale antes de entrar com a joelhada ou a queda?</h4>
+<ul><li>Estar com as pernas retas e o peito colado</li><li class="certa"><b>Resposta:</b> Estar com a base baixa e a postura firme</li><li>Estar com a cabeça baixa e as costas curvas</li><li>Estar com os pés juntos, perto dos dele</li></ul>
+<p class="exp">Certo: entrar equilibrado protege você e o parceiro.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D07-Q8" rows="2"></textarea></label>
+</article><h3>D08 · Defesa de pegada de duas golas</h3><article class="q" id="D08-Q2" data-id="D08-Q2">
+<p class="cod">D08-Q2</p>
+<h4>Nesta defesa com giro do corpo, o que você faz antes de girar?</h4>
+<ul><li class="certa"><b>Resposta:</b> Prende as mãos dele contra o seu peito</li><li>Puxa as suas golas para longe das mãos dele</li><li>Abaixa o corpo com as mãos dele soltas</li><li>Solta primeiro a mão mais fraca dele</li></ul>
+<p class="exp">Certo: travar antes de girar faz o giro chegar ao punho.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D08-Q2" rows="2"></textarea></label>
+</article><article class="q" id="D08-Q6" data-id="D08-Q6">
+<p class="cod">D08-Q6</p>
+<h4>Segurando as golas, ele empurra você contra a parede. Como aplicar esta defesa com giro?</h4>
+<ul><li>Solta as mãos dele e empurra o peito reto</li><li>Junta os pés e tenta segurar o empurrão</li><li class="certa"><b>Resposta:</b> Mantém as mãos dele presas e gira o corpo</li><li>Puxa uma das mãos para fora da gola</li></ul>
+<p class="exp">Certo: com as mãos travadas, o giro tira você da linha do empurrão.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D08-Q6" rows="2"></textarea></label>
+</article><article class="q" id="D08-Q8" data-id="D08-Q8">
+<p class="cod">D08-Q8</p>
+<h4>As mãos do parceiro estão presas no seu peito. Como girar sem machucar o punho dele?</h4>
+<ul><li>De uma vez, para ele descer logo</li><li>Rápido, segurando só pelos dedos</li><li>Devagar, mas sem ele poder bater</li><li class="certa"><b>Resposta:</b> Devagar, parando quando ele bater</li></ul>
+<p class="exp">Certo: o punho é frágil; ele precisa de tempo para bater.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D08-Q8" rows="2"></textarea></label>
+</article><h3>D09 · Defesa de gravata técnica (guilhotina em pé)</h3><article class="q" id="D09-Q8" data-id="D09-Q8">
+<p class="cod">D09-Q8</p>
+<h4>No treino, a guilhotina apertou de verdade antes de você aliviar. O que fazer?</h4>
+<ul><li>Girar a cabeça com força até escapar</li><li>Prender o ar e tentar mais uma saída</li><li>Cair no chão para quebrar a pegada dele</li><li class="certa"><b>Resposta:</b> Bater logo, para ele soltar na hora</li></ul>
+<p class="exp">Certo: bater cedo protege o pescoço e permite repetir a defesa.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D09-Q8" rows="2"></textarea></label>
+</article><h3>D10 · Defesa de tapa</h3><article class="q" id="D10-Q8" data-id="D10-Q8">
+<p class="cod">D10-Q8</p>
+<h4>No clinche, ele para de reagir. Qual é a atitude mais segura?</h4>
+<ul><li>Soltar tudo de uma vez e baixar as mãos à frente dele</li><li>Revidar com um tapa enquanto ele está preso no clinche</li><li class="certa"><b>Resposta:</b> Manter o controle e só sair quando houver espaço seguro</li><li>Derrubar com toda a força, mesmo com ele parado</li></ul>
+<p class="exp">Certo: o objetivo é parar a agressão e sair protegido.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D10-Q8" rows="2"></textarea></label>
+</article><h3>D11 · Abraço por trás por baixo dos braços</h3><article class="q" id="D11-Q8" data-id="D11-Q8">
+<p class="cod">D11-Q8</p>
+<h4>No treino, como praticar a alavanca nos dedos sem machucar o parceiro?</h4>
+<ul><li>Rápido, em um dedo só, para ele soltar no susto</li><li class="certa"><b>Resposta:</b> Devagar, com pressão leve, parando quando ele soltar</li><li>Com força total, mas só na última repetição</li><li>Torcendo o dedo para o lado até ele bater</li></ul>
+<p class="exp">Certo: dedo é articulação pequena e se machuca com pouca força.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D11-Q8" rows="2"></textarea></label>
+</article><h3>D12 · Abraço pela frente por baixo dos braços</h3><article class="q" id="D12-Q8" data-id="D12-Q8">
+<p class="cod">D12-Q8</p>
+<h4>No treino, como fazer a pressão no queixo do parceiro?</h4>
+<ul><li class="certa"><b>Resposta:</b> Com a palma da mão, de forma gradual, sem tranco</li><li>Com um golpe seco, para a cabeça ir de uma vez</li><li>Com os dedos abertos no rosto, perto dos olhos</li><li>Com as duas mãos, torcendo a cabeça para o lado</li></ul>
+<p class="exp">Certo: a pressão gradual quebra a postura com menos risco para o pescoço.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D12-Q8" rows="2"></textarea></label>
+</article><h3>D13 · Defesa de mata-leão em pé</h3><article class="q" id="D13-Q7" data-id="D13-Q7">
+<p class="cod">D13-Q7</p>
+<h4>Mata-leão em pé e gravata por trás atacam o pescoço. O que é próprio do mata-leão?</h4>
+<ul><li class="certa"><b>Resposta:</b> O outro braço dele trava o aperto atrás da sua cabeça</li><li>A sua cabeça fica presa ao lado do quadril dele</li><li>O braço dele entra pela frente, com a sua cabeça baixa</li><li>Os dois braços dele fecham em volta da sua cintura</li></ul>
+<p class="exp">Certo: com o segundo braço o aperto fecha de vez; na gravata (D01), um braço só segura.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D13-Q7" rows="2"></textarea></label>
+</article><article class="q" id="D13-Q8" data-id="D13-Q8">
+<p class="cod">D13-Q8</p>
+<h4>No treino, o mata-leão fechou e a sua vista começa a escurecer. O que fazer?</h4>
+<ul><li>Girar mais rápido, porque falta pouco</li><li>Prender o ar e puxar com mais força</li><li class="certa"><b>Resposta:</b> Bater na hora, sem tentar outra saída</li><li>Cair no chão com ele para afrouxar</li></ul>
+<p class="exp">Certo: vista escurecendo é sinal de que o desmaio está perto.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D13-Q8" rows="2"></textarea></label>
+</article><h3>D14 · Defesa de empurrão</h3><article class="q" id="D14-Q8" data-id="D14-Q8">
+<p class="cod">D14-Q8</p>
+<h4>Como treinar o empurrão com menos risco de uma queda feia?</h4>
+<ul><li>Com empurrão forte logo no início, para acostumar o corpo</li><li class="certa"><b>Resposta:</b> Em área livre, começando leve e com o queixo guardado</li><li>Com a mão esticada para trás, para se apoiar se cair</li><li>Com os joelhos travados, para o corpo não se mexer</li></ul>
+<p class="exp">Certo: se cair, há espaço e o queixo guardado ajuda a proteger a cabeça.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D14-Q8" rows="2"></textarea></label>
+</article><h3>D15 · Defesa de pegada no punho</h3><article class="q" id="D15-Q8" data-id="D15-Q8">
+<p class="cod">D15-Q8</p>
+<h4>O seu punho está livre e ele continua à sua frente. Qual atitude é mais segura?</h4>
+<ul><li>Virar de costas para ele e sair andando sem olhar</li><li>Ficar perto, com as mãos baixas, para conversar</li><li>Agarrar o punho dele de volta e puxar com força</li><li class="certa"><b>Resposta:</b> Afastar com a base firme e as mãos à frente do corpo</li></ul>
+<p class="exp">Certo: distância e mãos à frente protegem se ele voltar a agarrar.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-D15-Q8" rows="2"></textarea></label>
+</article></section>
+<section class="bloco w" id="bloco-3"><h2>Saídas de baixo <span>17 perguntas</span></h2><h3>S04 · Virada de quatro</h3><article class="q" id="S04-Q8" data-id="S04-Q8">
+<p class="cod">S04-Q8</p>
+<h4>Por que o pescoço precisa estar protegido durante o giro?</h4>
+<ul><li class="certa"><b>Resposta:</b> Porque o giro deixa suas costas expostas por um instante</li><li>Porque a mão no pescoço ajuda a girar mais rápido</li><li>Porque a mão no pescoço te dá base para terminar nos 4 apoios</li><li>Porque assim ele solta o 100 kg</li></ul>
+<p class="exp">Certo: nesse instante ele pode buscar o pescoço; proteção é o princípio principal.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-S04-Q8" rows="2"></textarea></label>
+</article><h3>S06 · Saída do norte-sul</h3><article class="q" id="S06-Q8" data-id="S06-Q8">
+<p class="cod">S06-Q8</p>
+<h4>A kimura encaixou e você sente o ombro torcer, sem saída. O que fazer?</h4>
+<ul><li>Aguentar a dor para não perder</li><li class="certa"><b>Resposta:</b> Bater na hora, no parceiro ou no chão</li><li>Girar o corpo de qualquer jeito para soltar</li><li>Puxar o braço com força</li></ul>
+<p class="exp">Certo: bater cedo é a regra de segurança no treino; confirme o combinado com o professor.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-S06-Q8" rows="2"></textarea></label>
+</article><h3>S08 · Saída das costas</h3><article class="q" id="S08-Q3" data-id="S08-Q3">
+<p class="cod">S08-Q3</p>
+<h4>Pescoço protegido. Segundo a técnica ensinada, para que lado você escorrega?</h4>
+<ul><li class="certa"><b>Resposta:</b> Para o lado do braço de baixo dele</li><li>Para o lado do braço de cima dele</li><li>Para frente, saindo de cabeça</li><li>Para nenhum lado: fica parado defendendo</li></ul>
+<p class="exp">Certo: é a direção da ficha desta técnica; confirme o detalhe com o professor.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-S08-Q3" rows="2"></textarea></label>
+</article><article class="q" id="S08-Q8" data-id="S08-Q8">
+<p class="cod">S08-Q8</p>
+<h4>Você escorregou, mas ele mantém o cinto de segurança e troca de lado. O que você faz?</h4>
+<ul><li class="certa"><b>Resposta:</b> Mantém as mãos no pescoço e recomeça a saída do novo lado</li><li>Solta o pescoço e usa as duas mãos para empurrar o braço dele</li><li>Desiste da saída e vira de barriga para baixo</li><li>Tenta tirar os ganchos enquanto ele troca de lado</li></ul>
+<p class="exp">Certo: ele trocou de lado (C12), então a direção da saída também muda.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-S08-Q8" rows="2"></textarea></label>
+</article><h3>S09 · Defesa de quatro apoios</h3><article class="q" id="S09-Q8" data-id="S09-Q8">
+<p class="cod">S09-Q8</p>
+<h4>Nos 4 apoios, ele prende um dos seus braços entre as pernas (crucifixo). O que fazer?</h4>
+<ul><li>Esperar ele prender o outro braço para só então reagir</li><li>Esticar o braço preso e puxá-lo para fora com toda a força</li><li class="certa"><b>Resposta:</b> Proteger o pescoço com a mão livre e liberar o braço já</li><li>Deitar de barriga para baixo e ficar parado, fechado</li></ul>
+<p class="exp">Certo: é a saída do crucifixo (CA10), que termina de volta nos 4 apoios.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-S09-Q8" rows="2"></textarea></label>
+</article><h3>S10 · Inversão dos 4 apoios</h3><article class="q" id="S10-Q5" data-id="S10-Q5">
+<p class="cod">S10-Q5</p>
+<h4>Na hora de rolar, por onde o seu corpo passa no chão?</h4>
+<ul><li class="certa"><b>Resposta:</b> Pelo ombro, com a cabeça de lado</li><li>Pelo topo da cabeça</li><li>Pela nuca, com o queixo para cima</li><li>Pelas costas retas, sem girar</li></ul>
+<p class="exp">Certo: rolar pelo ombro protege o pescoço; confirme o detalhe com o professor.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-S10-Q5" rows="2"></textarea></label>
+</article><h3>S13 · Saída do kesa-gatame</h3><article class="q" id="S13-Q8" data-id="S13-Q8">
+<p class="cod">S13-Q8</p>
+<h4>Ele aperta a sua cabeça e o pescoço dói. O que vem antes de qualquer ponte?</h4>
+<ul><li>Ponte imediata, com toda a força do quadril</li><li>Fugir o quadril para longe dele</li><li class="certa"><b>Resposta:</b> Proteger o pescoço e liberar a cabeça</li><li>Ficar parado e aguentar a pressão</li></ul>
+<p class="exp">Certo: proteger o pescoço é o primeiro passo; se a dor apertar, bata.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-S13-Q8" rows="2"></textarea></label>
+</article><h3>S15 · Defesa do armlock da guarda</h3><article class="q" id="S15-Q7" data-id="S15-Q7">
+<p class="cod">S15-Q7</p>
+<h4>O armlock encaixou e o cotovelo começou a doer. O que fazer?</h4>
+<ul><li>Aguentar firme para não perder no treino</li><li>Puxar o braço para fora com força</li><li>Girar o corpo de qualquer jeito</li><li class="certa"><b>Resposta:</b> Bater na hora, no parceiro ou no chão</li></ul>
+<p class="exp">Certo: bater cedo é a regra de segurança no treino; confirme o combinado com o professor.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-S15-Q7" rows="2"></textarea></label>
+</article><h3>S16 · Defesa do armlock da montada</h3><article class="q" id="S16-Q3" data-id="S16-Q3">
+<p class="cod">S16-Q3</p>
+<h4>Por que girar na direção do polegar do braço atacado?</h4>
+<ul><li>Para ficar de costas e fugir pela lateral</li><li>Para ele perder a pegada da sua gola</li><li>Para esticar o braço e puxá-lo para fora mais rápido</li><li class="certa"><b>Resposta:</b> Para tirar o cotovelo da linha da chave e ela perder força</li></ul>
+<p class="exp">Certo: com o cotovelo fora da linha, o quadril dele não consegue esticar o braço.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-S16-Q3" rows="2"></textarea></label>
+</article><article class="q" id="S16-Q8" data-id="S16-Q8">
+<p class="cod">S16-Q8</p>
+<h4>Ele caiu para trás no armlock, mas suas mãos seguem juntas. O que fazer?</h4>
+<ul><li class="certa"><b>Resposta:</b> Girar para o polegar, sentar e empilhar o peso nele</li><li>Soltar as mãos para empurrar a perna dele para longe</li><li>Ficar parado, com as mãos juntas, esperando ele cansar</li><li>Puxar o braço reto para trás com toda a força</li></ul>
+<p class="exp">Certo: girar, sentar e empilhar tira a força da chave e te leva para cima.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-S16-Q8" rows="2"></textarea></label>
+</article><h3>S18 · Saída do triângulo empilhando</h3><article class="q" id="S18-Q8" data-id="S18-Q8">
+<p class="cod">S18-Q8</p>
+<h4>No treino, você empilhou e o pescoço do parceiro ficou dobrado sob o seu peso. Como agir?</h4>
+<ul><li>Jogar todo o peso de uma vez</li><li>Pular em cima para ele soltar rápido</li><li class="certa"><b>Resposta:</b> Pressionar devagar e soltar se ele bater</li><li>Ficar parado com o peso até ele desistir</li></ul>
+<p class="exp">Certo: pressão controlada, e soltar no primeiro toque.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-S18-Q8" rows="2"></textarea></label>
+</article><h3>S20 · Defesa da guilhotina no chão</h3><article class="q" id="S20-Q8" data-id="S20-Q8">
+<p class="cod">S20-Q8</p>
+<h4>No treino, a guilhotina apertou e você não consegue aliviar. O que fazer?</h4>
+<ul><li class="certa"><b>Resposta:</b> Bater e recomeçar</li><li>Levantar ele e soltar no chão</li><li>Aguentar até o fim para não perder</li><li>Empurrar para trás com toda a força</li></ul>
+<p class="exp">Certo: bater cedo protege o pescoço; no treino você recomeça.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-S20-Q8" rows="2"></textarea></label>
+</article><h3>S22 · Defesa da gola cruzada na montada</h3><article class="q" id="S22-Q8" data-id="S22-Q8">
+<p class="cod">S22-Q8</p>
+<h4>No treino, as duas mãos dele entraram fundas e a gola está apertando. O que fazer?</h4>
+<ul><li>Aguentar até o fim para não perder</li><li>Fazer uma ponte reta com toda a força</li><li class="certa"><b>Resposta:</b> Bater e recomeçar</li><li>Virar de costas para aliviar</li></ul>
+<p class="exp">Certo: bater cedo é segurança; no treino você recomeça.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-S22-Q8" rows="2"></textarea></label>
+</article><h3>S23 · Defesa da americana</h3><article class="q" id="S23-Q6" data-id="S23-Q6">
+<p class="cod">S23-Q6</p>
+<h4>Você tirou o braço da americana. Ele gira seu braço para trás, buscando a kimura. O que fazer?</h4>
+<ul><li>Esticar o braço para trás para tirar ele da pegada</li><li class="certa"><b>Resposta:</b> Segurar a própria faixa e manter o cotovelo baixo</li><li>Abrir a mão e apoiar no chão para fazer força</li><li>Dobrar o braço no alto de novo, perto da cabeça</li></ul>
+<p class="exp">Certo: é a defesa da kimura (S19).</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-S23-Q6" rows="2"></textarea></label>
+</article><article class="q" id="S23-Q8" data-id="S23-Q8">
+<p class="cod">S23-Q8</p>
+<h4>No treino, ele fechou a figura 4 e seu ombro começa a doer. O que fazer?</h4>
+<ul><li>Aguentar para não perder a luta</li><li>Girar de costas com força</li><li>Fazer uma ponte explosiva</li><li class="certa"><b>Resposta:</b> Bater e recomeçar</li></ul>
+<p class="exp">Certo: bater cedo protege o ombro; no treino você recomeça.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-S23-Q8" rows="2"></textarea></label>
+</article><h3>S24 · Defesa do arco e flecha</h3><article class="q" id="S24-Q8" data-id="S24-Q8">
+<p class="cod">S24-Q8</p>
+<h4>No treino, o arco esticou e a gola está apertando forte. O que fazer?</h4>
+<ul><li class="certa"><b>Resposta:</b> Bater e recomeçar</li><li>Aguentar até o fim para não perder</li><li>Dar um chute forte para trás</li><li>Esticar mais a perna para escapar</li></ul>
+<p class="exp">Certo: bater cedo protege; no treino você recomeça.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-S24-Q8" rows="2"></textarea></label>
+</article><h3>S25 · Defesa da omoplata (rolamento)</h3><article class="q" id="S25-Q5" data-id="S25-Q5">
+<p class="cod">S25-Q5</p>
+<h4>Por onde o seu corpo deve passar no rolamento?</h4>
+<ul><li>Por cima da cabeça, apoiando o topo dela no chão</li><li class="certa"><b>Resposta:</b> Pelo ombro preso, com a cabeça protegida</li><li>Para trás, puxando o braço</li><li>Para o lado do braço livre</li></ul>
+<p class="exp">Certo: rolar pelo ombro, com a cabeça de lado, protege o pescoço.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-S25-Q5" rows="2"></textarea></label>
+</article></section>
+<section class="bloco w" id="bloco-4"><h2>Raspagens <span>1 pergunta</span></h2><h3>R16 · Tesoura combinada com armlock</h3><article class="q" id="R16-Q7" data-id="R16-Q7">
+<p class="cod">R16-Q7</p>
+<h4>O armlock encaixou no treino. Como aplicar a pressão?</h4>
+<ul><li>Subir o quadril de uma vez para ele não escapar</li><li class="certa"><b>Resposta:</b> Subir o quadril devagar e soltar no tapinha</li><li>Puxar o braço com força e esperar o tapinha</li><li>Manter o quadril baixo e torcer o punho</li></ul>
+<p class="exp">Certo: quadril alto, devagar, e solta no primeiro tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-R16-Q7" rows="2"></textarea></label>
+</article></section>
+<section class="bloco w" id="bloco-5"><h2>Ataques na guarda <span>23 perguntas</span></h2><h3>G01 · Estrangulamento de gola cruzada</h3><article class="q" id="G01-Q7" data-id="G01-Q7">
+<p class="cod">G01-Q7</p>
+<h4>Você fechou o estrangulamento e ele bate no seu braço. O que fazer?</h4>
+<ul><li>Apertar mais um pouco para garantir</li><li>Manter o aperto até ele bater de novo</li><li>Afrouxar as pernas e manter a gola</li><li class="certa"><b>Resposta:</b> Soltar as duas pegadas na mesma hora</li></ul>
+<p class="exp">Certo: no tapa, solta tudo na hora.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-G01-Q7" rows="2"></textarea></label>
+</article><h3>G02 · Armlock da guarda fechada</h3><article class="q" id="G02-Q7" data-id="G02-Q7">
+<p class="cod">G02-Q7</p>
+<h4>Você encaixou o armlock no treino. Como aplicar a pressão?</h4>
+<ul><li>Subir o quadril de uma vez, bem rápido</li><li class="certa"><b>Resposta:</b> Subir o quadril devagar e soltar no tapa</li><li>Subir rápido e soltar só se ele gritar</li><li>Apertar forte e soltar depois de uns segundos</li></ul>
+<p class="exp">Certo: pressão devagar e soltar no primeiro tapa.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-G02-Q7" rows="2"></textarea></label>
+</article><h3>G03 · Armlock invertido</h3><article class="q" id="G03-Q7" data-id="G03-Q7">
+<p class="cod">G03-Q7</p>
+<h4>O invertido entra rápido e com pouca força. Como treinar com segurança?</h4>
+<ul><li>Pressionar rápido, porque o ataque entra fácil</li><li>Segurar a pressão até ele bater duas vezes</li><li class="certa"><b>Resposta:</b> Pressionar devagar e soltar no primeiro tapa</li><li>Soltar o braço quando ele parar de resistir</li></ul>
+<p class="exp">Certo: devagar e soltar no primeiro tapa.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-G03-Q7" rows="2"></textarea></label>
+</article><h3>G04 · Kimura da guarda</h3><article class="q" id="G04-Q7" data-id="G04-Q7">
+<p class="cod">G04-Q7</p>
+<h4>A kimura encaixou e ele ainda não bateu. Como seguir no treino?</h4>
+<ul><li>Girar o ombro de uma vez para finalizar</li><li class="certa"><b>Resposta:</b> Girar o ombro devagar e soltar no tapa</li><li>Girar rápido antes que ele pense em bater</li><li>Soltar a figura 4 e reaplicar mais forte</li></ul>
+<p class="exp">Certo: o ombro gira devagar e solta no primeiro tapa.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-G04-Q7" rows="2"></textarea></label>
+</article><h3>G05 · Triângulo</h3><article class="q" id="G05-Q7" data-id="G05-Q7">
+<p class="cod">G05-Q7</p>
+<h4>Triângulo fechado e você puxa a cabeça dele. Como apertar no treino?</h4>
+<ul><li class="certa"><b>Resposta:</b> Apertar devagar e soltar no primeiro tapa</li><li>Apertar com tudo de uma vez, sem pausa</li><li>Segurar o aperto até ele parar de se mexer</li><li>Soltar só depois que ele bater três vezes</li></ul>
+<p class="exp">Certo: aperto devagar e soltar no primeiro tapa.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-G05-Q7" rows="2"></textarea></label>
+</article><h3>G06 · Omoplata</h3><article class="q" id="G06-Q7" data-id="G06-Q7">
+<p class="cod">G06-Q7</p>
+<h4>Na omoplata, o ombro dele começa a girar. Como inclinar no treino?</h4>
+<ul><li>Inclinar de uma vez antes que ele role</li><li>Inclinar forte até ele parar de resistir</li><li>Soltar a cintura e inclinar com mais força</li><li class="certa"><b>Resposta:</b> Inclinar devagar e soltar no primeiro tapa</li></ul>
+<p class="exp">Certo: devagar e soltar no primeiro tapa.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-G06-Q7" rows="2"></textarea></label>
+</article><h3>G07 · Guilhotina da guarda</h3><article class="q" id="G07-Q7" data-id="G07-Q7">
+<p class="cod">G07-Q7</p>
+<h4>Guilhotina encaixada no treino. Como aplicar a pressão?</h4>
+<ul><li>Puxar de uma vez para pegar ele de surpresa</li><li class="certa"><b>Resposta:</b> Esticar devagar e soltar no primeiro tapa</li><li>Torcer o pescoço para o lado para apertar</li><li>Manter o aperto até ele parar de lutar</li></ul>
+<p class="exp">Certo: esticar devagar e soltar no primeiro tapa.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-G07-Q7" rows="2"></textarea></label>
+</article><h3>G08 · Estrangulamento de gola paralela</h3><article class="q" id="G08-Q7" data-id="G08-Q7">
+<p class="cod">G08-Q7</p>
+<h4>Gola paralela fechada no treino. Como apertar?</h4>
+<ul><li>Abrir os cotovelos de uma vez, bem forte</li><li>Manter o aperto até ele parar de se mexer</li><li class="certa"><b>Resposta:</b> Abrir os cotovelos devagar e soltar no tapa</li><li>Soltar só depois de ele bater várias vezes</li></ul>
+<p class="exp">Certo: aperto devagar e soltar no primeiro tapa.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-G08-Q7" rows="2"></textarea></label>
+</article><h3>G09 · Mão de vaca / americana da guarda</h3><article class="q" id="G09-Q6" data-id="G09-Q6">
+<p class="cod">G09-Q6</p>
+<h4>No treino, a mão de vaca encaixou e o punho dele começa a dobrar. Como você aperta?</h4>
+<ul><li class="certa"><b>Resposta:</b> Devagar, soltando no primeiro tapinha</li><li>Num tranco, antes que ele puxe a mão</li><li>Com força, porque punho aguenta mais</li><li>Só para depois de ele bater duas vezes</li></ul>
+<p class="exp">Certo: o punho lesiona rápido; pressão lenta e soltar no tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-G09-Q6" rows="2"></textarea></label>
+</article><h3>G10 · Ezequiel da guarda</h3><article class="q" id="G10-Q6" data-id="G10-Q6">
+<p class="cod">G10-Q6</p>
+<h4>No treino, o Ezequiel fechou e ele começa a ficar vermelho. Como você aperta?</h4>
+<ul><li class="certa"><b>Resposta:</b> Devagar, soltando no primeiro tapinha</li><li>Num tranco, antes que ele defenda</li><li>Só solta quando ele bater duas vezes</li><li>Mais forte, porque estrangulamento não machuca</li></ul>
+<p class="exp">Certo: o estrangulamento apaga rápido; pressão lenta e soltar no tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-G10-Q6" rows="2"></textarea></label>
+</article><h3>G11 · Chave de pé reta</h3><article class="q" id="G11-Q4" data-id="G11-Q4">
+<p class="cod">G11-Q4</p>
+<h4>Você vai arquear para finalizar o tornozelo. Que cuidado com as suas pernas a ficha pede?</h4>
+<ul><li class="certa"><b>Resposta:</b> Não cruzar as pernas por dentro</li><li>Cruzar as pernas por dentro, travando</li><li>Soltar as pernas do quadril dele</li><li>Esticar as pernas por baixo dele</li></ul>
+<p class="exp">Certo: cruzar as pernas por dentro é o erro comum desta chave.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-G11-Q4" rows="2"></textarea></label>
+</article><article class="q" id="G11-Q6" data-id="G11-Q6">
+<p class="cod">G11-Q6</p>
+<h4>No treino, a chave encaixou e você vai arquear. Como faz?</h4>
+<ul><li class="certa"><b>Resposta:</b> Devagar, soltando no primeiro tapinha</li><li>Num tranco, antes que ele tire o pé</li><li>Com força, porque tornozelo aguenta mais</li><li>Girando o pé junto, para apertar mais</li></ul>
+<p class="exp">Certo: arquear devagar é ponto de atenção; solte no primeiro tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-G11-Q6" rows="2"></textarea></label>
+</article><h3>G12 · Estrangulamento com overhook</h3><article class="q" id="G12-Q6" data-id="G12-Q6">
+<p class="cod">G12-Q6</p>
+<h4>No treino, você aperta e sente o pescoço dele travar. Como continua?</h4>
+<ul><li class="certa"><b>Resposta:</b> Devagar, soltando no primeiro tapinha</li><li>Num tranco, antes que ele puxe o braço</li><li>Mais forte, porque ele ainda não bateu</li><li>Torce o braço preso junto, para garantir</li></ul>
+<p class="exp">Certo: estrangulamento apaga rápido; pressão lenta e soltar no tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-G12-Q6" rows="2"></textarea></label>
+</article><h3>G13 · Armlock da guarda aberta (gola e manga)</h3><article class="q" id="G13-Q6" data-id="G13-Q6">
+<p class="cod">G13-Q6</p>
+<h4>No treino, o braço esticou e o cotovelo dele está no limite. Como você termina?</h4>
+<ul><li class="certa"><b>Resposta:</b> Subindo o quadril devagar até o tapinha</li><li>Num tranco do quadril, antes que ele gire</li><li>Puxando o punho com força até ele bater</li><li>Segurando firme até ele bater duas vezes</li></ul>
+<p class="exp">Certo: o cotovelo cede rápido; suba devagar e solte no primeiro tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-G13-Q6" rows="2"></textarea></label>
+</article><h3>G14 · Omoplata da guarda gola e manga</h3><article class="q" id="G14-Q6" data-id="G14-Q6">
+<p class="cod">G14-Q6</p>
+<h4>No treino, a omoplata encaixou e você inclina o tronco para frente. Como aperta?</h4>
+<ul><li class="certa"><b>Resposta:</b> Devagar, soltando no primeiro tapinha</li><li>Num tranco do tronco, antes que ele role</li><li>Com força, porque ombro aguenta mais</li><li>Só solta quando ele bater duas vezes</li></ul>
+<p class="exp">Certo: chave de ombro dá pouco aviso; pressão lenta e soltar no tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-G14-Q6" rows="2"></textarea></label>
+</article><h3>G17 · Triângulo da guarda borboleta</h3><article class="q" id="G17-Q7" data-id="G17-Q7">
+<p class="cod">G17-Q7</p>
+<h4>O triângulo encaixou no treino. Como você aperta?</h4>
+<ul><li class="certa"><b>Resposta:</b> Ajustar o ângulo, apertar devagar e soltar no tapinha</li><li>Apertar de uma vez, antes de ele defender</li><li>Puxar a cabeça dele com força, sem ângulo</li><li>Manter a força até ele bater várias vezes</li></ul>
+<p class="exp">Certo: ângulo, pressão devagar e solta no primeiro tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-G17-Q7" rows="2"></textarea></label>
+</article><h3>G18 · Armlock com giro completo</h3><article class="q" id="G18-Q7" data-id="G18-Q7">
+<p class="cod">G18-Q7</p>
+<h4>O giro deu certo e o braço está esticado. Como finalizar no treino?</h4>
+<ul><li class="certa"><b>Resposta:</b> Subir o quadril devagar e soltar no tapinha</li><li>Subir o quadril de uma vez para não perder</li><li>Torcer o punho junto para garantir</li><li>Puxar o braço com força e esperar o tapinha</li></ul>
+<p class="exp">Certo: quadril alto, pressão devagar e solta no primeiro tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-G18-Q7" rows="2"></textarea></label>
+</article><h3>G19 · Estrangulamento de lapela</h3><article class="q" id="G19-Q7" data-id="G19-Q7">
+<p class="cod">G19-Q7</p>
+<h4>O estrangulamento de lapela encaixou no treino. Como apertar?</h4>
+<ul><li class="certa"><b>Resposta:</b> Puxar devagar e soltar no primeiro tapinha</li><li>Puxar de uma vez, antes de ele pôr a mão</li><li>Manter o aperto até ele bater várias vezes</li><li>Puxar a cabeça para o lado junto da lapela</li></ul>
+<p class="exp">Certo: pressão devagar e solta no primeiro tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-G19-Q7" rows="2"></textarea></label>
+</article><h3>G20 · Chave de bíceps do triângulo</h3><article class="q" id="G20-Q7" data-id="G20-Q7">
+<p class="cod">G20-Q7</p>
+<h4>A chave de bíceps encaixou no treino. Como finalizar?</h4>
+<ul><li class="certa"><b>Resposta:</b> Pressionar devagar e soltar no primeiro tapinha</li><li>Pressionar de uma vez, porque o bíceps aguenta</li><li>Pressionar no cotovelo para garantir</li><li>Apertar o triângulo junto, com força total</li></ul>
+<p class="exp">Certo: finalizar devagar é ponto de atenção; solte no tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-G20-Q7" rows="2"></textarea></label>
+</article><h3>G21 · Armlock do triângulo</h3><article class="q" id="G21-Q7" data-id="G21-Q7">
+<p class="cod">G21-Q7</p>
+<h4>O armlock do triângulo encaixou no treino. Como finalizar?</h4>
+<ul><li class="certa"><b>Resposta:</b> Subir o quadril devagar e soltar no tapinha</li><li>Subir o quadril de uma vez, sem aviso</li><li>Torcer o punho dele junto para garantir</li><li>Puxar o braço com força e esperar o tapinha</li></ul>
+<p class="exp">Certo: quadril alto, pressão devagar e solta no primeiro tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-G21-Q7" rows="2"></textarea></label>
+</article><h3>G22 · Kimura a partir da guilhotina defendida</h3><article class="q" id="G22-Q7" data-id="G22-Q7">
+<p class="cod">G22-Q7</p>
+<h4>A kimura encaixou no treino. Como torcer o ombro?</h4>
+<ul><li class="certa"><b>Resposta:</b> Girar devagar e soltar no primeiro tapinha</li><li>Torcer de uma vez, antes de ele bater</li><li>Puxar o braço para trás com um tranco</li><li>Manter a torção até ele bater várias vezes</li></ul>
+<p class="exp">Certo: o ombro lesiona rápido; devagar e solta no tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-G22-Q7" rows="2"></textarea></label>
+</article><h3>G24 · Armlock da guarda aranha</h3><article class="q" id="G24-Q7" data-id="G24-Q7">
+<p class="cod">G24-Q7</p>
+<h4>O armlock da aranha encaixou no treino. Como finalizar?</h4>
+<ul><li class="certa"><b>Resposta:</b> Subir o quadril devagar e soltar no tapinha</li><li>Subir o quadril de uma vez, antes de ele defender</li><li>Torcer o punho dele junto para garantir</li><li>Manter a pressão até ele bater várias vezes</li></ul>
+<p class="exp">Certo: quadril alto, pressão devagar e solta no primeiro tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-G24-Q7" rows="2"></textarea></label>
+</article><h3>G25 · Triângulo da guarda gola e manga</h3><article class="q" id="G25-Q7" data-id="G25-Q7">
+<p class="cod">G25-Q7</p>
+<h4>O triângulo da gola e manga encaixou no treino. Como você aperta?</h4>
+<ul><li class="certa"><b>Resposta:</b> Ajustar o ângulo, apertar devagar e soltar no tapinha</li><li>Apertar de uma vez, antes de ele defender</li><li>Puxar a cabeça dele com força, sem ângulo</li><li>Manter a força até ele bater várias vezes</li></ul>
+<p class="exp">Certo: ângulo, pressão devagar e solta no primeiro tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-G25-Q7" rows="2"></textarea></label>
+</article></section>
+<section class="bloco w" id="bloco-6"><h2>Passagem <span>5 perguntas</span></h2><h3>P05 · Passagem emborcando</h3><article class="q" id="P05-Q7" data-id="P05-Q7">
+<p class="cod">P05-Q7</p>
+<h4>Ao empilhar, o pescoço dele dobra e ele reclama. O que fazer?</h4>
+<ul><li>Aumentar o peso até ele bater</li><li>Empilhar mais alto para passar rápido</li><li class="certa"><b>Resposta:</b> Aliviar o peso e circular para o lado</li><li>Ficar parado ali até ele desistir</li></ul>
+<p class="exp">Certo: segurança primeiro, e circular já é o passo da passagem.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-P05-Q7" rows="2"></textarea></label>
+</article><h3>P14 · Passagem de duplo underhook</h3><article class="q" id="P14-Q7" data-id="P14-Q7">
+<p class="cod">P14-Q7</p>
+<h4>No treino, ele está bem empilhado e reclama do pescoço. O que fazer?</h4>
+<ul><li class="certa"><b>Resposta:</b> Aliviar o peso e ir para o lado com controle</li><li>Empilhar mais forte até ele bater</li><li>Ficar parado ali até ele desistir</li><li>Jogar o peso à frente para passar rápido</li></ul>
+<p class="exp">Certo: o pescoço dele é a parte frágil; alivie e termine com controle.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-P14-Q7" rows="2"></textarea></label>
+</article><h3>P16 · Abertura da guarda com joelho no cóccix</h3><article class="q" id="P16-Q3" data-id="P16-Q3">
+<p class="cod">P16-Q3</p>
+<h4>Por que colocar o joelho no cóccix dele?</h4>
+<ul><li class="certa"><b>Resposta:</b> Serve de apoio para a coxa dele ceder e abrir</li><li>Para ele sentir dor e soltar a guarda</li><li>Para você conseguir inclinar o tronco à frente</li><li>Para levantar o quadril dele e empilhar</li></ul>
+<p class="exp">Certo: alavanca; o joelho é o apoio e a coxa dele abre sobre ele.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-P16-Q3" rows="2"></textarea></label>
+</article><h3>P21 · Retenção com inversão</h3><article class="q" id="P21-Q3" data-id="P21-Q3">
+<p class="cod">P21-Q3</p>
+<h4>Durante a inversão, onde fica o peso do seu corpo?</h4>
+<ul><li>No pescoço, com o queixo para cima</li><li>Na cabeça, reta contra o tatame</li><li class="certa"><b>Resposta:</b> Nos ombros, com a cabeça de lado</li><li>Nas mãos, empurrando o chão</li></ul>
+<p class="exp">Certo: ombros apoiados e cabeça de lado protegem o pescoço.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-P21-Q3" rows="2"></textarea></label>
+</article><article class="q" id="P21-Q4" data-id="P21-Q4">
+<p class="cod">P21-Q4</p>
+<h4>Você inverte girando sobre o pescoço, com a cabeça reta. O que acontece?</h4>
+<ul><li>Você gira mais rápido e recompõe a guarda</li><li>Ele perde o controle e você raspa</li><li>O giro fica mais baixo e seguro</li><li class="certa"><b>Resposta:</b> O pescoço carrega o peso e pode lesionar</li></ul>
+<p class="exp">Certo: é o erro comum; gire nos ombros, cabeça de lado.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-P21-Q4" rows="2"></textarea></label>
+</article></section>
+<section class="bloco w" id="bloco-7"><h2>Ataques laterais <span>19 perguntas</span></h2><h3>L01 · Americana do 100 kg</h3><article class="q" id="L01-Q7" data-id="L01-Q7">
+<p class="cod">L01-Q7</p>
+<h4>No treino, como aplicar a torção da americana no ombro do parceiro?</h4>
+<ul><li>Com um tranco rápido, antes que ele defenda</li><li>Firme, até ele bater pela segunda vez</li><li>Forte no começo e aliviando depois</li><li class="certa"><b>Resposta:</b> Devagar, soltando no primeiro tapinha</li></ul>
+<p class="exp">Certo: pressão devagar e soltura no primeiro tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-L01-Q7" rows="2"></textarea></label>
+</article><h3>L02 · Kimura do 100 kg</h3><article class="q" id="L02-Q6" data-id="L02-Q6">
+<p class="cod">L02-Q6</p>
+<h4>Você tem a figura 4 e peso no tronco dele. Como levar a mão às costas no treino?</h4>
+<ul><li>Com um tranco, antes que ele pegue a faixa</li><li class="certa"><b>Resposta:</b> Devagar e controlado, soltando no tapinha</li><li>Tirando o peso e levantando o seu corpo</li><li>Arrastando o punho no chão rumo à cabeça</li></ul>
+<p class="exp">Certo: movimento lento e controlado é ponto de atenção da kimura.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-L02-Q6" rows="2"></textarea></label>
+</article><h3>L03 · Armlock do 100 kg</h3><article class="q" id="L03-Q6" data-id="L03-Q6">
+<p class="cod">L03-Q6</p>
+<h4>Você sentou perto do ombro e passou a perna. O braço está preso. Como finalizar?</h4>
+<ul><li class="certa"><b>Resposta:</b> Polegar dele para cima e quadril subindo devagar</li><li>Polegar dele para baixo e puxão forte no cotovelo</li><li>Afastar os joelhos para dar espaço ao braço</li><li>Soltar o braço e voltar para o 100 kg</li></ul>
+<p class="exp">Certo: cotovelo apontado certo e pressão devagar, com controle.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-L03-Q6" rows="2"></textarea></label>
+</article><article class="q" id="L03-Q7" data-id="L03-Q7">
+<p class="cod">L03-Q7</p>
+<h4>No treino, o armlock entrou e ele bate. O que fazer?</h4>
+<ul><li>Subir o quadril mais um pouco para confirmar</li><li>Manter a posição até ele bater de novo</li><li class="certa"><b>Resposta:</b> Soltar o braço e abrir o quadril na hora</li><li>Soltar as pernas, mas manter o braço esticado</li></ul>
+<p class="exp">Certo: no tapinha, solta o braço e tira a pressão na hora.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-L03-Q7" rows="2"></textarea></label>
+</article><h3>L04 · Katagatame (triângulo de mão)</h3><article class="q" id="L04-Q7" data-id="L04-Q7">
+<p class="cod">L04-Q7</p>
+<h4>O katagatame aperta o pescoço do parceiro. Como aplicar no treino?</h4>
+<ul><li>De uma vez, antes que ele puxe o braço</li><li>Segurando mais um pouco após o tapinha</li><li class="certa"><b>Resposta:</b> Aos poucos, soltando no primeiro tapinha</li><li>Até ele bater duas vezes, para confirmar</li></ul>
+<p class="exp">Certo: aperto gradual e soltura no primeiro tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-L04-Q7" rows="2"></textarea></label>
+</article><h3>L05 · Estrangulamento baseball</h3><article class="q" id="L05-Q7" data-id="L05-Q7">
+<p class="cod">L05-Q7</p>
+<h4>O baseball fecha rápido durante o giro. Como fazer no treino?</h4>
+<ul><li>Girar rápido para fechar antes da defesa</li><li>Terminar o giro mesmo depois do tapinha</li><li class="certa"><b>Resposta:</b> Girar devagar e soltar no primeiro tapinha</li><li>Apertar forte antes de começar a girar</li></ul>
+<p class="exp">Certo: giro controlado e soltura no primeiro tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-L05-Q7" rows="2"></textarea></label>
+</article><h3>L06 · Estrangulamento com uma gola</h3><article class="q" id="L06-Q7" data-id="L06-Q7">
+<p class="cod">L06-Q7</p>
+<h4>A pegada funda fecha rápido no pescoço. Como agir no treino?</h4>
+<ul><li>Fechar com tranco para a gola não escapar</li><li class="certa"><b>Resposta:</b> Fechar o cotovelo aos poucos e soltar no tapinha</li><li>Apertar até ele parar de se defender</li><li>Soltar só quando ele bater várias vezes</li></ul>
+<p class="exp">Certo: aperto gradual e soltura no primeiro tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-L06-Q7" rows="2"></textarea></label>
+</article><h3>L07 · Gola cruzada passando a perna</h3><article class="q" id="L07-Q7" data-id="L07-Q7">
+<p class="cod">L07-Q7</p>
+<h4>Ao passar a perna, o seu pé passa perto do rosto dele. Como fazer no treino?</h4>
+<ul><li>Passar a perna rápido, com o calcanhar</li><li>Usar o pé para empurrar a cabeça dele</li><li class="certa"><b>Resposta:</b> Passar a perna devagar, sem tocar o rosto</li><li>Apoiar o joelho em cima do rosto dele</li></ul>
+<p class="exp">Certo: passada controlada protege o rosto do parceiro.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-L07-Q7" rows="2"></textarea></label>
+</article><h3>L08 · Estrangulamento com braço enrolado</h3><article class="q" id="L08-Q8" data-id="L08-Q8">
+<p class="cod">L08-Q8</p>
+<h4>Ao deixar o peso cair, o parceiro bate. O que você faz?</h4>
+<ul><li>Termina de apertar para garantir a finalização</li><li class="certa"><b>Resposta:</b> Solta na hora e alivia o peso de cima dele</li><li>Mantém a pegada e só tira o peso do peito</li><li>Espera o professor mandar soltar a pegada</li></ul>
+<p class="exp">Certo: soltar no primeiro tapinha é a regra de segurança do treino.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-L08-Q8" rows="2"></textarea></label>
+</article><h3>L09 · Ezequiel por cima</h3><article class="q" id="L09-Q8" data-id="L09-Q8">
+<p class="cod">L09-Q8</p>
+<h4>Seu antebraço ficou no rosto dele, não no pescoço. O que fazer?</h4>
+<ul><li>Apertar o rosto até ele bater de dor</li><li>Fechar os cotovelos com mais força ali mesmo</li><li class="certa"><b>Resposta:</b> Aliviar e descer o antebraço para o pescoço</li><li>Pôr mais peso do peito em cima do rosto</li></ul>
+<p class="exp">Certo: segurança primeiro; o antebraço fino vai abaixo do queixo.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-L09-Q8" rows="2"></textarea></label>
+</article><h3>L10 · Triângulo do 100 kg</h3><article class="q" id="L10-Q8" data-id="L10-Q8">
+<p class="cod">L10-Q8</p>
+<h4>O triângulo fechou no treino. Como você aperta?</h4>
+<ul><li>Apertar de uma vez para finalizar rápido</li><li>Puxar a cabeça dele com força para fechar</li><li>Apertar forte e soltar só no segundo tapinha</li><li class="certa"><b>Resposta:</b> Apertar devagar e soltar no primeiro tapinha</li></ul>
+<p class="exp">Certo: apertar devagar está nos pontos de atenção da técnica.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-L10-Q8" rows="2"></textarea></label>
+</article><h3>L11 · Kimura para triângulo</h3><article class="q" id="L11-Q8" data-id="L11-Q8">
+<p class="cod">L11-Q8</p>
+<h4>Triângulo fechado e a kimura ainda presa. Como finalizar no treino?</h4>
+<ul><li>Torcer o ombro e apertar o pescoço de uma vez</li><li>Puxar a kimura com força enquanto aperta</li><li>Manter tudo apertado até o professor ver</li><li class="certa"><b>Resposta:</b> Apertar devagar e soltar no primeiro tapinha</li></ul>
+<p class="exp">Certo: apertar no final e devagar está nos pontos de atenção.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-L11-Q8" rows="2"></textarea></label>
+</article><h3>L12 · Finalização com a faixa</h3><article class="q" id="L12-Q8" data-id="L12-Q8">
+<p class="cod">L12-Q8</p>
+<h4>A faixa está no pescoço dele. Como você aperta no treino?</h4>
+<ul><li>De uma vez, com um puxão seco na faixa</li><li class="certa"><b>Resposta:</b> Devagar, soltando no primeiro tapinha</li><li>Forte, até o professor mandar parar</li><li>Amarrando a faixa para não escapar</li></ul>
+<p class="exp">Certo: apertar devagar está nos pontos de atenção da técnica.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-L12-Q8" rows="2"></textarea></label>
+</article><h3>L13 · Estrangulamento no norte-sul</h3><article class="q" id="L13-Q8" data-id="L13-Q8">
+<p class="cod">L13-Q8</p>
+<h4>O ombro encaixou no pescoço dele no treino. Como você finaliza?</h4>
+<ul><li>Joga todo o peso de uma vez no pescoço</li><li>Torce o pescoço dele para o lado</li><li class="certa"><b>Resposta:</b> Aperta aos poucos e solta no primeiro tapinha</li><li>Aperta até ele parar de se mexer</li></ul>
+<p class="exp">Certo: apertar aos poucos e soltar no tapinha é a regra do treino.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-L13-Q8" rows="2"></textarea></label>
+</article><h3>L14 · Estrangulamento de gola no 100 kg</h3><article class="q" id="L14-Q8" data-id="L14-Q8">
+<p class="cod">L14-Q8</p>
+<h4>As duas pegadas estão firmes no treino. Como você aperta?</h4>
+<ul><li>De uma vez, com um tranco nas duas mãos</li><li class="certa"><b>Resposta:</b> Devagar, soltando no primeiro tapinha</li><li>Forte, e solta só no segundo tapinha</li><li>Até ele reclamar, e então para</li></ul>
+<p class="exp">Certo: apertar devagar está nos pontos de atenção.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-L14-Q8" rows="2"></textarea></label>
+</article><h3>L15 · Armlock do joelho na barriga (braço distante)</h3><article class="q" id="L15-Q8" data-id="L15-Q8">
+<p class="cod">L15-Q8</p>
+<h4>No treino, você sentou perto e o braço está esticado. Como aplica a pressão?</h4>
+<ul><li>Sobe o quadril rápido para ele não escapar</li><li>Puxa o braço com força até ele bater</li><li class="certa"><b>Resposta:</b> Sobe o quadril devagar e solta no tapinha</li><li>Segura a pressão um pouco após o tapinha</li></ul>
+<p class="exp">Certo: pressão devagar dá tempo de bater; solte no primeiro tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-L15-Q8" rows="2"></textarea></label>
+</article><h3>L16 · Estrangulamento do joelho na barriga</h3><article class="q" id="L16-Q8" data-id="L16-Q8">
+<p class="cod">L16-Q8</p>
+<h4>No treino, o estrangulamento entra e ele bate. O que você faz?</h4>
+<ul><li>Aperta mais um segundo para confirmar</li><li class="certa"><b>Resposta:</b> Solta a gola na hora e alivia o peso</li><li>Mantém a gola e só tira o joelho</li><li>Solta devagar, terminando o giro antes</li></ul>
+<p class="exp">Certo: soltou no tapinha, tirou o aperto e a pressão.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-L16-Q8" rows="2"></textarea></label>
+</article><h3>L17 · Ataque surpresa do joelho na barriga</h3><article class="q" id="L17-Q8" data-id="L17-Q8">
+<p class="cod">L17-Q8</p>
+<h4>No treino, você sentou rápido e o braço já está esticado. Como finaliza?</h4>
+<ul><li>Joga o quadril com o mesmo embalo do giro</li><li>Puxa o braço com força para não perder</li><li class="certa"><b>Resposta:</b> Sobe o quadril devagar e solta no tapinha</li><li>Espera ele bater duas vezes para soltar</li></ul>
+<p class="exp">Certo: o giro é rápido, mas a pressão é devagar.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-L17-Q8" rows="2"></textarea></label>
+</article><h3>L19 · Transição 100 kg → joelho na barriga</h3><article class="q" id="L19-Q6" data-id="L19-Q6">
+<p class="cod">L19-Q6</p>
+<h4>No treino, onde o seu joelho deve pesar ao subir?</h4>
+<ul><li>No peito dele, para pesar mais</li><li class="certa"><b>Resposta:</b> Na barriga dele, não no peito</li><li>No pescoço, para travar a cabeça</li><li>No chão, ao lado do corpo dele</li></ul>
+<p class="exp">Certo: joelho na barriga, não no peito, é ponto de atenção.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-L19-Q6" rows="2"></textarea></label>
+</article></section>
+<section class="bloco w" id="bloco-8"><h2>Montada <span>9 perguntas</span></h2><h3>M05 · Gola cruzada da montada</h3><article class="q" id="M05-Q8" data-id="M05-Q8">
+<p class="cod">M05-Q8</p>
+<h4>No treino, a gola cruzada está encaixada. Como você aplica a pressão?</h4>
+<ul><li>Fecha rápido para ele não ter tempo de defender</li><li>Aperta forte de uma vez até ele bater</li><li class="certa"><b>Resposta:</b> Abre os cotovelos devagar e solta no tapinha</li><li>Mantém o aperto um pouco depois do tapinha</li></ul>
+<p class="exp">Certo: pressão devagar dá tempo de bater; solte no primeiro tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-M05-Q8" rows="2"></textarea></label>
+</article><h3>M06 · Americana da montada</h3><article class="q" id="M06-Q8" data-id="M06-Q8">
+<p class="cod">M06-Q8</p>
+<h4>No treino, a americana está encaixada. Como você aplica a pressão?</h4>
+<ul><li>Levanta o cotovelo de uma vez, sem esperar</li><li>Torce com força até ouvir o tapinha</li><li class="certa"><b>Resposta:</b> Arrasta devagar e solta no primeiro tapinha</li><li>Segura um pouco depois do tapinha</li></ul>
+<p class="exp">Certo: pressão devagar dá tempo de bater; solte no primeiro tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-M06-Q8" rows="2"></textarea></label>
+</article><h3>M07 · Armlock da montada</h3><article class="q" id="M07-Q8" data-id="M07-Q8">
+<p class="cod">M07-Q8</p>
+<h4>No treino, você sentou e o braço está esticado. Como aplica a pressão?</h4>
+<ul><li>Sobe o quadril rápido para ele não fugir</li><li>Puxa o braço com força até ele bater</li><li class="certa"><b>Resposta:</b> Sobe o quadril devagar e solta no tapinha</li><li>Segura a pressão um pouco depois do tapinha</li></ul>
+<p class="exp">Certo: pressão devagar dá tempo de bater; solte no primeiro tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-M07-Q8" rows="2"></textarea></label>
+</article><h3>M08 · Ezequiel da montada</h3><article class="q" id="M08-Q8" data-id="M08-Q8">
+<p class="cod">M08-Q8</p>
+<h4>No treino, o Ezequiel está encaixado. Como você aplica a pressão?</h4>
+<ul><li>Fecha os cotovelos rápido, antes de ele defender</li><li>Aperta forte de uma vez até ele bater</li><li class="certa"><b>Resposta:</b> Fecha os cotovelos devagar e solta no tapinha</li><li>Mantém o aperto um pouco depois do tapinha</li></ul>
+<p class="exp">Certo: pressão devagar dá tempo de bater; solte no primeiro tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-M08-Q8" rows="2"></textarea></label>
+</article><h3>M09 · Katagatame da montada</h3><article class="q" id="M09-Q7" data-id="M09-Q7">
+<p class="cod">M09-Q7</p>
+<h4>O katagatame aperta o pescoço do parceiro. Como aplicar no treino?</h4>
+<ul><li>Rápido, antes que ele puxe o braço</li><li>Mantendo um pouco depois do tapinha</li><li class="certa"><b>Resposta:</b> Aos poucos, soltando no primeiro tapinha</li><li>Até ele bater duas vezes, para ter certeza</li></ul>
+<p class="exp">Certo: aperto gradual e soltura no primeiro tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-M09-Q7" rows="2"></textarea></label>
+</article><h3>M11 · Pegar as costas da montada</h3><article class="q" id="M11-Q5" data-id="M11-Q5">
+<p class="cod">M11-Q5</p>
+<h4>Ao colocar os ganchos, onde ficam os seus pés?</h4>
+<ul><li>Cruzados na frente da barriga dele</li><li class="certa"><b>Resposta:</b> Para fora, sem cruzar um no outro</li><li>Esticados atrás, longe das pernas dele</li><li>No chão, por fora das pernas dele</li></ul>
+<p class="exp">Certo: pés para fora, como no ponto de atenção da ficha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-M11-Q5" rows="2"></textarea></label>
+</article><h3>M12 · Triângulo da montada</h3><article class="q" id="M12-Q7" data-id="M12-Q7">
+<p class="cod">M12-Q7</p>
+<h4>O triângulo aperta o pescoço do parceiro. Como apertar no treino?</h4>
+<ul><li>De uma vez, antes de ele girar</li><li class="certa"><b>Resposta:</b> Devagar, soltando no primeiro tapinha</li><li>Segurando um pouco após o tapinha</li><li>Até ele bater duas vezes, para confirmar</li></ul>
+<p class="exp">Certo: a ficha pede apertar devagar e soltar no primeiro tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-M12-Q7" rows="2"></textarea></label>
+</article><h3>M13 · Armlock após americana defendida</h3><article class="q" id="M13-Q7" data-id="M13-Q7">
+<p class="cod">M13-Q7</p>
+<h4>No armlock, como estender o braço do parceiro no treino?</h4>
+<ul><li>Rápido, antes de ele juntar as mãos</li><li class="certa"><b>Resposta:</b> Devagar, soltando no primeiro tapinha</li><li>Até ele bater duas vezes, para confirmar</li><li>Mantendo um pouco após o tapinha</li></ul>
+<p class="exp">Certo: pressão gradual e soltura no primeiro tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-M13-Q7" rows="2"></textarea></label>
+</article><h3>M14 · Estrangulamento de lapela da montada</h3><article class="q" id="M14-Q8" data-id="M14-Q8">
+<p class="cod">M14-Q8</p>
+<h4>A gola paralela aperta o pescoço do parceiro. Como apertar no treino?</h4>
+<ul><li>De uma vez, antes de ele proteger</li><li class="certa"><b>Resposta:</b> Aos poucos, soltando no primeiro tapinha</li><li>Segurando um pouco após o tapinha</li><li>Até ele bater duas vezes, para confirmar</li></ul>
+<p class="exp">Certo: aperto gradual e soltura no primeiro tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-M14-Q8" rows="2"></textarea></label>
+</article></section>
+<section class="bloco w" id="bloco-9"><h2>Pegada pelas costas <span>7 perguntas</span></h2><h3>C05 · Cinto de segurança e ganchos</h3><article class="q" id="C05-Q4" data-id="C05-Q4">
+<p class="cod">C05-Q4</p>
+<h4>Você cruza os pés na frente da barriga dele. Qual é o risco?</h4>
+<ul><li>Ele não consegue mais escorregar de lado</li><li class="certa"><b>Resposta:</b> Ele trava os seus pés e ataca uma chave de pé</li><li>Você perde a pegada do cinto de segurança</li><li>Ele prende o seu braço para um armlock</li></ul>
+<p class="exp">Certo: é o erro comum; ganchos com os pés para fora, sem cruzar.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-C05-Q4" rows="2"></textarea></label>
+</article><h3>C06 · Mata-leão</h3><article class="q" id="C06-Q4" data-id="C06-Q4">
+<p class="cod">C06-Q4</p>
+<h4>Você aperta com o queixo dele baixo, travado no seu braço. O que acontece?</h4>
+<ul><li>O estrangulamento entra mais rápido</li><li>Ele precisa soltar os seus ganchos</li><li>Ele abre o pescoço sozinho para você</li><li class="certa"><b>Resposta:</b> Só machuca a mandíbula e não estrangula</li></ul>
+<p class="exp">Certo: é o erro comum; ajuste o queixo antes de apertar.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-C06-Q4" rows="2"></textarea></label>
+</article><article class="q" id="C06-Q8" data-id="C06-Q8">
+<p class="cod">C06-Q8</p>
+<h4>No treino, o mata-leão está encaixado. Como você aplica a pressão?</h4>
+<ul><li>Fecha rápido para ele não ter tempo de defender</li><li>Aperta forte de uma vez até ele bater</li><li class="certa"><b>Resposta:</b> Fecha os cotovelos devagar e solta no tapinha</li><li>Mantém o aperto um pouco depois do tapinha</li></ul>
+<p class="exp">Certo: pressão devagar dá tempo de bater; solte no primeiro tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-C06-Q8" rows="2"></textarea></label>
+</article><h3>C07 · Lapela cruzada das costas</h3><article class="q" id="C07-Q8" data-id="C07-Q8">
+<p class="cod">C07-Q8</p>
+<h4>No treino, a lapela está encaixada. Como você aplica a pressão?</h4>
+<ul><li>Puxa rápido para ele não ter tempo de defender</li><li>Aperta forte de uma vez até ele bater</li><li>Mantém o aperto um pouco depois do tapinha</li><li class="certa"><b>Resposta:</b> Puxa a gola devagar e solta no primeiro tapinha</li></ul>
+<p class="exp">Certo: pressão devagar dá tempo de bater; solte no primeiro tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-C07-Q8" rows="2"></textarea></label>
+</article><h3>C08 · Arco e flecha</h3><article class="q" id="C08-Q7" data-id="C08-Q7">
+<p class="cod">C08-Q7</p>
+<h4>O arco e flecha aperta forte quando você estica o corpo. Como aplicar no treino?</h4>
+<ul><li>Esticar de uma vez, antes que ele proteja a gola</li><li class="certa"><b>Resposta:</b> Esticar aos poucos e soltar no primeiro tapinha</li><li>Segurar mais um pouco depois do primeiro tapinha</li><li>Esticar até ele bater duas vezes, para garantir</li></ul>
+<p class="exp">Certo: aperto gradual e soltura no primeiro tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-C08-Q7" rows="2"></textarea></label>
+</article><h3>C09 · Armlock das costas</h3><article class="q" id="C09-Q7" data-id="C09-Q7">
+<p class="cod">C09-Q7</p>
+<h4>Com o braço dele esticado, como você finaliza no treino?</h4>
+<ul><li>Estender o quadril de uma vez, antes que ele puxe</li><li class="certa"><b>Resposta:</b> Estender o quadril devagar e soltar no tapinha</li><li>Segurar a extensão um pouco depois do tapinha</li><li>Esperar ele bater duas vezes para soltar o braço</li></ul>
+<p class="exp">Certo: a ficha pede finalizar devagar e soltar no primeiro tapinha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-C09-Q7" rows="2"></textarea></label>
+</article><h3>C11 · Triângulo de corpo (body triangle)</h3><article class="q" id="C11-Q4" data-id="C11-Q4">
+<p class="cod">C11-Q4</p>
+<h4>Você cruza os pés na frente da barriga dele, sem travar atrás do joelho. O que acontece?</h4>
+<ul><li>O aperto no tronco fica ainda mais firme</li><li class="certa"><b>Resposta:</b> Ele pode cruzar as pernas e atacar o seu pé</li><li>Você ganha liberdade para soltar o cinto</li><li>Ele fica sem como virar para os lados</li></ul>
+<p class="exp">Certo: é o erro comum; pés cruzados ficam expostos à chave de pé.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-C11-Q4" rows="2"></textarea></label>
+</article></section>
+<section class="bloco w" id="bloco-10"><h2>Quedas <span>23 perguntas</span></h2><h3>Q01 · O-goshi</h3><article class="q" id="Q01-Q8" data-id="Q01-Q8">
+<p class="cod">Q01-Q8</p>
+<h4>Na hora da projeção no treino, qual cuidado protege quem cai?</h4>
+<ul><li>Soltar a manga no ar para ele cair mais livre</li><li>Cair junto, com o peso no peito dele, para controlar</li><li class="certa"><b>Resposta:</b> Segurar a manga até o fim e não cair por cima dele</li><li>Projetar com força total para a queda ser rápida</li></ul>
+<p class="exp">Certo: a manga guia a queda de costas para ele amortecer (ukemi).</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-Q01-Q8" rows="2"></textarea></label>
+</article><h3>Q02 · Koshi-guruma</h3><article class="q" id="Q02-Q4" data-id="Q02-Q4">
+<p class="cod">Q02-Q4</p>
+<h4>Você aperta o pescoço com força enquanto entra. O que está errado?</h4>
+<ul><li>Nada: o aperto ajuda a tirar o equilíbrio dele</li><li>O braço deveria estar na cintura, não no pescoço</li><li class="certa"><b>Resposta:</b> Você estrangula em vez de controlar e pode machucar</li><li>O aperto deveria vir só depois de ele cair no chão</li></ul>
+<p class="exp">Certo: é o erro comum; o braço só guia a cabeça na projeção.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-Q02-Q4" rows="2"></textarea></label>
+</article><article class="q" id="Q02-Q8" data-id="Q02-Q8">
+<p class="cod">Q02-Q8</p>
+<h4>No treino, como você segura a cabeça dele durante a projeção?</h4>
+<ul><li>Aperta forte o pescoço para ele não escapar no ar</li><li>Solta a cabeça no ar para ele amortecer sozinho</li><li class="certa"><b>Resposta:</b> Envolve a cabeça sem fechar a garganta, até ele cair</li><li>Cai com todo o seu peso por cima do pescoço dele</li></ul>
+<p class="exp">Certo: controle sem aperto e queda guiada para ele amortecer.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-Q02-Q8" rows="2"></textarea></label>
+</article><h3>Q03 · Harai-goshi</h3><article class="q" id="Q03-Q8" data-id="Q03-Q8">
+<p class="cod">Q03-Q8</p>
+<h4>Você vai treinar Harai-goshi em dupla. O que confere antes de projetar?</h4>
+<ul><li>Que ele trava forte, para você testar a força</li><li class="certa"><b>Resposta:</b> Que ele sabe amortecer e a área está livre</li><li>Que a primeira projeção já sai com força total</li><li>Que ele cai de braços soltos, sem bater no chão</li></ul>
+<p class="exp">Certo: ukemi e espaço livre são o básico da segurança na queda.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-Q03-Q8" rows="2"></textarea></label>
+</article><h3>Q04 · Uchi-mata</h3><article class="q" id="Q04-Q8" data-id="Q04-Q8">
+<p class="cod">Q04-Q8</p>
+<h4>No treino de Uchi-mata, qual cuidado protege quem cai e quem projeta?</h4>
+<ul><li>Soltar a manga para ele girar mais livre no ar</li><li class="certa"><b>Resposta:</b> Segurar a manga e não mergulhar de cabeça</li><li>Mergulhar de cabeça para a queda ficar mais forte</li><li>Cair com o peito por cima dele para segurar</li></ul>
+<p class="exp">Certo: a manga guia a queda dele e mergulhar de cabeça arrisca seu pescoço.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-Q04-Q8" rows="2"></textarea></label>
+</article><h3>Q05 · Ippon-seoi-nage</h3><article class="q" id="Q05-Q8" data-id="Q05-Q8">
+<p class="cod">Q05-Q8</p>
+<h4>Na projeção com o braço dele preso, qual cuidado protege o ombro dele?</h4>
+<ul><li>Prender o braço com força e cair sentado sobre ele</li><li>Soltar a manga no meio para ele virar sozinho</li><li class="certa"><b>Resposta:</b> Puxar a manga até ele cair de costas, sem torcer</li><li>Girar o braço dele para dentro para cair mais rápido</li></ul>
+<p class="exp">Certo: a manga guia a queda de costas para ele amortecer (ukemi).</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-Q05-Q8" rows="2"></textarea></label>
+</article><h3>Q06 · Baiana (double leg)</h3><article class="q" id="Q06-Q8" data-id="Q06-Q8">
+<p class="cod">Q06-Q8</p>
+<h4>No treino de Baiana, o que protege quem é derrubado?</h4>
+<ul><li>Erguer ele bem alto e largar para a queda ser limpa</li><li class="certa"><b>Resposta:</b> Levar ele ao chão com controle, sem erguer e largar</li><li>Cair com o ombro e todo o peso no peito dele</li><li>Entrar com força total, mesmo perto da parede</li></ul>
+<p class="exp">Certo: queda controlada e parceiro que sabe amortecer (ukemi).</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-Q06-Q8" rows="2"></textarea></label>
+</article><h3>Q07 · Single leg</h3><article class="q" id="Q07-Q4" data-id="Q07-Q4">
+<p class="cod">Q07-Q4</p>
+<h4>Você pega a perna com a cabeça longe e fica parado. O que ele ataca?</h4>
+<ul><li>Um Uchi-mata, varrendo por dentro das suas pernas</li><li class="certa"><b>Resposta:</b> Uma guilhotina, aproveitando a sua cabeça exposta</li><li>Um O-soto-gari, ceifando a sua perna de apoio</li><li>Um armlock em pé no braço que segura a perna</li></ul>
+<p class="exp">Certo: atacar a guilhotina é a reação do parceiro na ficha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-Q07-Q4" rows="2"></textarea></label>
+</article><article class="q" id="Q07-Q8" data-id="Q07-Q8">
+<p class="cod">Q07-Q8</p>
+<h4>No treino de Single leg, o que protege quem é derrubado?</h4>
+<ul><li>Levantar a perna bem alto e largar ele de costas</li><li class="certa"><b>Resposta:</b> Tirar a base com controle e segurar na descida</li><li>Varrer a base com força total perto da parede</li><li>Cair com todo o seu peso por cima do joelho dele</li></ul>
+<p class="exp">Certo: queda controlada e parceiro que sabe amortecer (ukemi).</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-Q07-Q8" rows="2"></textarea></label>
+</article><h3>Q08 · O-soto-gari</h3><article class="q" id="Q08-Q8" data-id="Q08-Q8">
+<p class="cod">Q08-Q8</p>
+<h4>No treino do O-soto-gari, como cuidar de quem cai de costas?</h4>
+<ul><li>Soltar as pegadas no ar para ele cair livre e rolar</li><li class="certa"><b>Resposta:</b> Segurar a manga até o fim; ele cai de queixo no peito</li><li>Ceifar com força total para a queda acabar logo</li><li>Ele apoia a mão esticada no chão para amortecer</li></ul>
+<p class="exp">Certo: a manga segura a queda e o queixo no peito protege a nuca (F11).</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-Q08-Q8" rows="2"></textarea></label>
+</article><h3>Q09 · Ko-uchi-gari</h3><article class="q" id="Q09-Q8" data-id="Q09-Q8">
+<p class="cod">Q09-Q8</p>
+<h4>O Ko-uchi-gari é queda de baixo risco. Mesmo assim, como cuidar de quem cai?</h4>
+<ul><li>Soltar a pegada no ar para ele cair longe de você</li><li class="certa"><b>Resposta:</b> Acompanhar a queda sem despencar o peso em cima dele</li><li>Cair junto com o joelho no peito dele para estabilizar</li><li>Ele amortece apoiando a mão esticada atrás do corpo</li></ul>
+<p class="exp">Certo: o último passo é acompanhar a queda; peso controlado protege o tronco dele.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-Q09-Q8" rows="2"></textarea></label>
+</article><h3>Q10 · O-uchi-gari</h3><article class="q" id="Q10-Q8" data-id="Q10-Q8">
+<p class="cod">Q10-Q8</p>
+<h4>Quem cai no O-uchi-gari cai de costas. Como ele protege a cabeça?</h4>
+<ul><li>Olhar para trás para ver o chão e apoiar as mãos</li><li class="certa"><b>Resposta:</b> Queixo no peito e bater os braços no chão no ushiro ukemi</li><li>Segurar firme o pescoço de quem projeta e cair abraçado com ele</li><li>Esticar o braço atrás para aparar o peso do corpo</li></ul>
+<p class="exp">Certo: é o quebra-queda para trás (F11); quem projeta segura a manga.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-Q10-Q8" rows="2"></textarea></label>
+</article><h3>Q11 · Sprawl contra a baiana</h3><article class="q" id="Q11-Q8" data-id="Q11-Q8">
+<p class="cod">Q11-Q8</p>
+<h4>No treino, o parceiro entra de cabeça baixa, para dentro. Com que cuidado você faz o sprawl?</h4>
+<ul><li>Peso todo de uma vez, para ele aprender a entrar certo</li><li class="certa"><b>Resposta:</b> Peso devagar, sem despencar o quadril no pescoço dele</li><li>Cair de joelhos perto da cabeça dele para não pesar</li><li>Abraçar a cabeça dele e puxar para cima com força</li></ul>
+<p class="exp">Certo: cabeça baixa é o erro da baiana (Q06) e põe o pescoço dele em risco.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-Q11-Q8" rows="2"></textarea></label>
+</article><h3>Q12 · Guilhotina contra a baiana</h3><article class="q" id="Q12-Q5" data-id="Q12-Q5">
+<p class="cod">Q12-Q5</p>
+<h4>Você encaixou a guilhotina em pé e ele está te derrubando. Qual a continuação da ficha?</h4>
+<ul><li>Soltar o pescoço e tentar o sprawl, já atrasado</li><li class="certa"><b>Resposta:</b> Fechar a guarda e terminar como guilhotina da guarda</li><li>Soltar e virar de bruços para não cair de costas</li><li>Segurar só a cabeça e cair sentado sem a guarda</li></ul>
+<p class="exp">Certo: a continuação publicada é a guilhotina da guarda (G07).</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-Q12-Q5" rows="2"></textarea></label>
+</article><article class="q" id="Q12-Q8" data-id="Q12-Q8">
+<p class="cod">Q12-Q8</p>
+<h4>No treino, como aplicar a guilhotina contra a baiana com segurança para o pescoço?</h4>
+<ul><li>Apertar forte na entrada, para ele sentir o golpe</li><li class="certa"><b>Resposta:</b> Entrada lenta, apertar devagar e soltar no primeiro tapinha</li><li>Puxar o pescoço para cima no tranco da entrada dele</li><li>Cair sentado com tudo, puxando a cabeça dele junto</li></ul>
+<p class="exp">Certo: cuidado com o pescoço do parceiro é ponto de atenção da ficha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-Q12-Q8" rows="2"></textarea></label>
+</article><h3>Q13 · Tani-otoshi contra o seoi-nage</h3><article class="q" id="Q13-Q8" data-id="Q13-Q8">
+<p class="cod">Q13-Q8</p>
+<h4>No tani-otoshi, o joelho de quem cai corre risco. Como treinar com cuidado?</h4>
+<ul><li>Cair em cima das pernas dele para travar a base</li><li class="certa"><b>Resposta:</b> Cair para o lado, sem pôr o peso na perna dele</li><li>Ele trava a perna esticada para não ser derrubado</li><li>Entrar rápido e forte para a queda acabar logo</li></ul>
+<p class="exp">Certo: cair para o lado é ponto de atenção; o joelho dele fica livre.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-Q13-Q8" rows="2"></textarea></label>
+</article><h3>Q14 · Ura-nage</h3><article class="q" id="Q14-Q8" data-id="Q14-Q8">
+<p class="cod">Q14-Q8</p>
+<h4>O ura-nage tem risco alto para o pescoço de quem cai. Como treinar com segurança?</h4>
+<ul><li>Projetar por cima da sua cabeça, como numa ponte alta</li><li class="certa"><b>Resposta:</b> Controlar até o chão, com área livre e parceiro que sabe cair</li><li>Soltar a cintura no alto para ele cair livre</li><li>Quem cai segura o seu pescoço para não se soltar</li></ul>
+<p class="exp">Certo: controlar a queda e o parceiro saber cair são pontos de atenção da ficha.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-Q14-Q8" rows="2"></textarea></label>
+</article><h3>Q15 · Ushiro-goshi contra a entrada de quadril</h3><article class="q" id="Q15-Q8" data-id="Q15-Q8">
+<p class="cod">Q15-Q8</p>
+<h4>No treino, você levantou o parceiro no ushiro-goshi. Como ele volta ao chão?</h4>
+<ul><li>Você solta no alto e ele amortece sozinho</li><li>Você cai por cima dele para firmar os 100 kg</li><li class="certa"><b>Resposta:</b> Você desce com ele, controlando a cabeça e as costas</li><li>Você joga de costas com força, rápido e seco</li></ul>
+<p class="exp">Certo: controle a queda; ele precisa saber amortecer (ukemi).</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-Q15-Q8" rows="2"></textarea></label>
+</article><h3>Q16 · Sasae-tsurikomi-ashi</h3><article class="q" id="Q16-Q8" data-id="Q16-Q8">
+<p class="cod">Q16-Q8</p>
+<h4>No treino, você projeta com o sasae. Como cuidar do parceiro na queda?</h4>
+<ul><li>Soltar a manga no giro para ele cair solto</li><li>Chutar o tornozelo forte para ele cair rápido</li><li>Cair junto por cima dele para firmar os 100 kg</li><li class="certa"><b>Resposta:</b> Manter a manga presa para ele cair de lado</li></ul>
+<p class="exp">Certo: a manga presa guia a queda; ele precisa saber amortecer.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-Q16-Q8" rows="2"></textarea></label>
+</article><h3>Q17 · De-ashi-barai</h3><article class="q" id="Q17-Q8" data-id="Q17-Q8">
+<p class="cod">Q17-Q8</p>
+<h4>No treino, como varrer o pé do parceiro sem machucar?</h4>
+<ul><li>Com a canela, batendo forte na perna dele</li><li class="certa"><b>Resposta:</b> Com a sola, baixo, puxando a manga</li><li>Com o dedo do pé, na altura da canela dele</li><li>Soltando a manga para ele cair mais rápido</li></ul>
+<p class="exp">Certo: sola baixa varre sem bater; a manga guia a queda.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-Q17-Q8" rows="2"></textarea></label>
+</article><h3>Q18 · Hiza-guruma</h3><article class="q" id="Q18-Q8" data-id="Q18-Q8">
+<p class="cod">Q18-Q8</p>
+<h4>No treino de hiza-guruma, como o seu pé encosta no joelho do parceiro?</h4>
+<ul><li>Chutando o joelho por fora para ele dobrar</li><li>Pisando com o calcanhar na frente do joelho</li><li class="certa"><b>Resposta:</b> Apoiando a sola, sem forçar o joelho</li><li>Empurrando o joelho com força até ceder</li></ul>
+<p class="exp">Certo: a sola só apoia; quem derruba é o giro do tronco.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-Q18-Q8" rows="2"></textarea></label>
+</article><h3>Q19 · Tsuri-goshi</h3><article class="q" id="Q19-Q8" data-id="Q19-Q8">
+<p class="cod">Q19-Q8</p>
+<h4>No treino de tsuri-goshi, o que protege o parceiro na projeção?</h4>
+<ul><li>Soltar a faixa e a manga no alto do giro</li><li>Cair por cima dele para firmar a posição</li><li>Projetar perto de outra dupla, se for rápido</li><li class="certa"><b>Resposta:</b> Manter a manga presa e ter área livre em volta</li></ul>
+<p class="exp">Certo: manga presa guia a queda; ele precisa saber amortecer.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-Q19-Q8" rows="2"></textarea></label>
+</article><h3>Q20 · Hane-goshi</h3><article class="q" id="Q20-Q8" data-id="Q20-Q8">
+<p class="cod">Q20-Q8</p>
+<h4>No treino de hane-goshi, o que protege o parceiro na queda?</h4>
+<ul><li>Soltar a manga para ele girar livre no ar</li><li>Cair por cima dele para não perder a posição</li><li>Levantar o mais alto possível antes de soltar</li><li class="certa"><b>Resposta:</b> Manter a manga presa e a perna de apoio firme</li></ul>
+<p class="exp">Certo: manga presa e base firme controlam a queda dele.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-Q20-Q8" rows="2"></textarea></label>
+</article></section>
+<section class="bloco w" id="bloco-11"><h2>Guardas modernas <span>1 pergunta</span></h2><h3>GM13 · Puxar a guarda sentando</h3><article class="q" id="GM13-Q8" data-id="GM13-Q8">
+<p class="cod">GM13-Q8</p>
+<h4>Na IBJJF, a partir de 2027, por que a faixa branca deve sentar em vez de pular na guarda?</h4>
+<ul><li>Porque sentar conta como queda e pular na guarda não conta</li><li class="certa"><b>Resposta:</b> Porque pular na guarda fechada passou a ser falta grave</li><li>Porque sentar obriga o parceiro a cair junto com você</li><li>Porque pular só passou a ser falta para faixa preta</li></ul>
+<p class="exp">Certo: a regra de 2027 desclassifica a faixa branca que pula na guarda fechada.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-GM13-Q8" rows="2"></textarea></label>
+</article></section>
+<section class="bloco w" id="bloco-13"><h2>Passagens avançadas <span>1 pergunta</span></h2><h3>PA13 · Passagem da single-leg X (tirar o pé do quadril)</h3><article class="q" id="PA13-Q8" data-id="PA13-Q8">
+<p class="cod">PA13-Q8</p>
+<h4>Você está passando e o pé de fora dele encosta no seu quadril. O que essa situação abre para você?</h4>
+<ul><li>Agarrar a cabeça dele para encaixar o mata-leão</li><li>Soltar o pé e recuar para recomeçar a passagem</li><li>Sentar na guarda fechada dele para trabalhar</li><li class="certa"><b>Resposta:</b> Abraçar o pé para o Estima lock (PE09)</li></ul>
+<p class="exp">Certo: o pé encostado no seu quadril é o momento do Estima lock.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-PA13-Q8" rows="2"></textarea></label>
+</article></section>
+<section class="bloco w" id="bloco-14"><h2>Chaves de perna <span>13 perguntas</span></h2><h3>PE09 · Estima lock</h3><article class="q" id="PE09-Q1" data-id="PE09-Q1">
+<p class="cod">PE09-Q1</p>
+<h4>Você está passando a guarda e o pé de fora dele encosta no seu quadril. Qual é a ideia do Estima lock?</h4>
+<ul><li>Torcer o joelho dele para fora com o calcanhar</li><li class="certa"><b>Resposta:</b> Prender o pé na sua barriga e comprimir</li><li>Subir para as costas dele pela lateral</li><li>Estrangular com a gola enquanto passa</li></ul>
+<p class="exp">Certo: o pé preso na sua barriga vira o ponto de apoio da compressão.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-PE09-Q1" rows="2"></textarea></label>
+</article><article class="q" id="PE09-Q2" data-id="PE09-Q2">
+<p class="cod">PE09-Q2</p>
+<h4>Qual momento abre o Estima lock?</h4>
+<ul><li>Ele de quatro, se defendendo</li><li>Você montado nele, peito colado</li><li class="certa"><b>Resposta:</b> O pé dele encostando no seu quadril</li><li>Ele te prendendo no ashi garami</li></ul>
+<p class="exp">Certo: o pé encostado é a deixa da chave.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-PE09-Q2" rows="2"></textarea></label>
+</article><article class="q" id="PE09-Q4" data-id="PE09-Q4">
+<p class="cod">PE09-Q4</p>
+<h4>O que acontece se você aplicar o Estima lock de uma vez, no susto?</h4>
+<ul><li>Ele escapa com mais facilidade da pegada</li><li class="certa"><b>Resposta:</b> Pode lesionar o pé antes de ele bater</li><li>Nada: é uma chave segura de qualquer jeito</li><li>Você perde a passagem que estava fazendo</li></ul>
+<p class="exp">Certo: chave de pé lesiona antes de doer; entrada rápida, pressão lenta.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-PE09-Q4" rows="2"></textarea></label>
+</article><article class="q" id="PE09-Q6" data-id="PE09-Q6">
+<p class="cod">PE09-Q6</p>
+<h4>Você prendeu o pé dele contra a barriga e fechou a pegada. Qual é o próximo movimento?</h4>
+<ul><li class="certa"><b>Resposta:</b> Girar o quadril para dentro e subir o calcanhar</li><li>Soltar a pegada e segurar a ponta do pé</li><li>Afastar o pé do seu corpo para ganhar ângulo</li><li>Cair para trás e entrar no ashi garami</li></ul>
+<p class="exp">Certo: o giro do quadril e o calcanhar levantado fazem a compressão.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-PE09-Q6" rows="2"></textarea></label>
+</article><article class="q" id="PE09-Q7" data-id="PE09-Q7">
+<p class="cod">PE09-Q7</p>
+<h4>Qual é a diferença entre o Estima lock e a chave de pé reta (PE02)?</h4>
+<ul><li>As duas atacam o joelho, e não o tornozelo</li><li>A chave reta é aplicada em pé, passando a guarda dele</li><li class="certa"><b>Resposta:</b> O Estima sai da passagem; a reta, do ashi garami</li><li>O Estima lock só existe na luta sem kimono</li></ul>
+<p class="exp">Certo: muda de onde a chave sai, e por isso muda quem está por cima.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-PE09-Q7" rows="2"></textarea></label>
+</article><article class="q" id="PE09-Q8" data-id="PE09-Q8">
+<p class="cod">PE09-Q8</p>
+<h4>No treino, o parceiro bate no meio da compressão. O que você faz?</h4>
+<ul><li>Termina o movimento e depois solta</li><li>Solta só depois de levantar o calcanhar</li><li>Pergunta se ele está bem antes de soltar</li><li class="certa"><b>Resposta:</b> Solta na hora</li></ul>
+<p class="exp">Certo: o tapa encerra a chave na hora.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-PE09-Q8" rows="2"></textarea></label>
+</article><h3>PE13 · Defesa do Estima lock</h3><article class="q" id="PE13-Q1" data-id="PE13-Q1">
+<p class="cod">PE13-Q1</p>
+<h4>Na single-leg X, ele abaixa e abraça o seu pé de fora contra a barriga. Qual é o objetivo da defesa?</h4>
+<ul><li>Empurrar ainda mais o pé no quadril dele</li><li>Segurar a cabeça dele com as duas mãos</li><li class="certa"><b>Resposta:</b> Tirar o pé antes de a pegada dele fechar</li><li>Esticar a perna e esperar</li></ul>
+<p class="exp">Certo: sem o pé na barriga dele, não existe Estima lock.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-PE13-Q1" rows="2"></textarea></label>
+</article><article class="q" id="PE13-Q6" data-id="PE13-Q6">
+<p class="cod">PE13-Q6</p>
+<h4>No treino, a pegada dele já fechou e você sente o pé torcer. O que faz?</h4>
+<ul><li>Puxa o pé com força</li><li>Aguenta para tentar raspar</li><li class="certa"><b>Resposta:</b> Bate cedo</li><li>Espera ver se dói mais</li></ul>
+<p class="exp">Certo: chave de pé lesiona antes de doer; com a pressão chegando, bata.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-PE13-Q6" rows="2"></textarea></label>
+</article><article class="q" id="PE13-Q7" data-id="PE13-Q7">
+<p class="cod">PE13-Q7</p>
+<h4>Qual é a diferença entre esta defesa e a defesa da chave de pé reta (PE10)?</h4>
+<ul><li class="certa"><b>Resposta:</b> O Estima vem na passagem; a PE10, do ashi garami</li><li>As duas defendem chaves de joelho, e não de pé</li><li>Na PE10 é você quem está passando a guarda dele</li><li>O Estima lock só existe na luta sem kimono</li></ul>
+<p class="exp">Certo: a ameaça vem de lugares diferentes, por isso a defesa muda.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-PE13-Q7" rows="2"></textarea></label>
+</article><article class="q" id="PE13-Q8" data-id="PE13-Q8">
+<p class="cod">PE13-Q8</p>
+<h4>Por que o Estima lock pega justamente quem joga single-leg X (GM04)?</h4>
+<ul><li>Porque a single-leg X deixa o seu pescoço livre</li><li class="certa"><b>Resposta:</b> Porque o seu pé fica no quadril de quem passa</li><li>Porque na single-leg X você não pode mexer as pernas</li><li>Porque a single-leg X só funciona com kimono</li></ul>
+<p class="exp">Certo: o pé no quadril dele é o ponto de entrada da chave.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-PE13-Q8" rows="2"></textarea></label>
+</article><h3>PE14 · Da K-guard para o ashi garami</h3><article class="q" id="PE14-Q5" data-id="PE14-Q5">
+<p class="cod">PE14-Q5</p>
+<h4>Você fechou o ashi garami com o pé dele abraçado, e ele tenta tirar a perna e recuar. O que vem depois?</h4>
+<ul><li>Voltar para a guarda fechada</li><li class="certa"><b>Resposta:</b> Chave de pé reta (PE02)</li><li>Soltar o pé para pegar a gola</li><li>Levantar e passar</li></ul>
+<p class="exp">Certo: com o pé abraçado no ashi garami, a chave reta é o próximo passo.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-PE14-Q5" rows="2"></textarea></label>
+</article><article class="q" id="PE14-Q6" data-id="PE14-Q6">
+<p class="cod">PE14-Q6</p>
+<h4>Você abraçou a perna e fechou as mãos, mas ainda está sentado de frente para ele. O que faz?</h4>
+<ul><li class="certa"><b>Resposta:</b> Gira o quadril por baixo dele</li><li>Solta a perna e recomeça a entrada</li><li>Levanta e fica de frente para ele</li><li>Puxa ele para cima do seu peito</li></ul>
+<p class="exp">Certo: o giro do quadril leva a perna dele para dentro das suas.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-PE14-Q6" rows="2"></textarea></label>
+</article><article class="q" id="PE14-Q8" data-id="PE14-Q8">
+<p class="cod">PE14-Q8</p>
+<h4>No treino, você fechou o ashi garami e parte para a chave. Como aplica?</h4>
+<ul><li>Num tranco, para ele não ter tempo</li><li>Só solta depois do segundo tapa</li><li>Com força máxima, já que é treino</li><li class="certa"><b>Resposta:</b> Devagar, soltando no primeiro tapa</li></ul>
+<p class="exp">Certo: chave de perna lesiona antes de doer; devagar e soltar no tapa.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-PE14-Q8" rows="2"></textarea></label>
+</article></section>
+<section class="bloco w" id="bloco-15"><h2>Costas e controle avançado <span>2 perguntas</span></h2><h3>CA11 · Saída do truck e defesa do esmaga-panturrilha</h3><article class="q" id="CA11-Q8" data-id="CA11-Q8">
+<p class="cod">CA11-Q8</p>
+<h4>No treino, ele dobrou a sua perna sobre a canela e a panturrilha começa a apertar. O que faz?</h4>
+<ul><li>Aguenta e tenta girar</li><li class="certa"><b>Resposta:</b> Bate cedo, logo no aperto</li><li>Puxa a perna com força</li><li>Espera para ver se dói mais</li></ul>
+<p class="exp">Certo: chave de perna lesiona antes de doer; com o aperto chegando, bata.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-CA11-Q8" rows="2"></textarea></label>
+</article><h3>CA13 · Costas pelo truck (rolamento do truck)</h3><article class="q" id="CA13-Q8" data-id="CA13-Q8">
+<p class="cod">CA13-Q8</p>
+<h4>No treino, durante o rolamento, o parceiro avisa dor no joelho preso no seu gancho. O que faz?</h4>
+<ul><li>Termina o rolamento bem rápido</li><li>Aperta o gancho para ele não escapar</li><li>Ignora: é só posição</li><li class="certa"><b>Resposta:</b> Solta o gancho e para o rolamento</li></ul>
+<p class="exp">Certo: o gancho torce o joelho e a virilha; pare no primeiro aviso.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-CA13-Q8" rows="2"></textarea></label>
+</article></section>
+<section class="bloco w" id="bloco-16"><h2>Finalizações avançadas <span>2 perguntas</span></h2><h3>FA13 · Mir lock da guarda fechada</h3><article class="q" id="FA13-Q6" data-id="FA13-Q6">
+<p class="cod">FA13-Q6</p>
+<h4>No treino, você encaixou o Mir lock e sente o ombro dele começar a girar. Como aperta?</h4>
+<ul><li>Num tranco rápido, para ele não ter tempo de defender</li><li class="certa"><b>Resposta:</b> Devagar, soltando no primeiro tapa</li><li>Só depois que ele bater duas vezes</li><li>Com toda a força, já que é treino</li></ul>
+<p class="exp">Certo: chave de ombro dá pouco aviso; pressão lenta e soltar no tapa.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-FA13-Q6" rows="2"></textarea></label>
+</article><h3>FA14 · Defesa do D&#39;Arce e do anaconda</h3><article class="q" id="FA14-Q8" data-id="FA14-Q8">
+<p class="cod">FA14-Q8</p>
+<h4>No treino, ele já fechou o laço, caiu de lado e você sente o aperto chegar. O que faz?</h4>
+<ul><li>Aguenta para ganhar tempo</li><li class="certa"><b>Resposta:</b> Bate antes de apagar</li><li>Puxa a cabeça para trás com força</li><li>Espera ele cansar</li></ul>
+<p class="exp">Certo: com o laço fechado e o aperto chegando, bater é a defesa segura.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-FA14-Q8" rows="2"></textarea></label>
+</article></section>
+<section class="bloco w" id="bloco-17"><h2>No-Gi: luta em pé e controle <span>2 perguntas</span></h2><h3>NE12 · Queda com body lock pela frente</h3><article class="q" id="NE12-Q8" data-id="NE12-Q8">
+<p class="cod">NE12-Q8</p>
+<h4>No fim da queda, você tirou o parceiro do chão. Como termina a queda?</h4>
+<ul><li>Solta ele lá de cima, para cair mais forte</li><li>Projeta ele de cabeça para garantir os pontos</li><li class="certa"><b>Resposta:</b> Desce junto com ele, de lado, sem soltar o abraço</li><li>Larga o abraço no alto e deixa ele cair sozinho no tatame</li></ul>
+<p class="exp">Certo: cair junto e com controle protege o parceiro e já deixa você por cima.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-NE12-Q8" rows="2"></textarea></label>
+</article><h3>NE13 · Saída da gravata de frente para as costas (sucker drag)</h3><article class="q" id="NE13-Q8" data-id="NE13-Q8">
+<p class="cod">NE13-Q8</p>
+<h4>No treino, a guilhotina dele já encaixou e o aperto chegou. O que você faz?</h4>
+<ul><li>Tenta o sucker drag na força</li><li>Aguenta até ele cansar</li><li>Puxa a cabeça para trás de uma vez</li><li class="certa"><b>Resposta:</b> Bate</li></ul>
+<p class="exp">Certo: com o aperto já no pescoço, bater é o seguro.</p>
+<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-NE13-Q8" rows="2"></textarea></label>
+</article></section>
+</main><footer class="w">As marcações ficam guardadas só neste aparelho e navegador. Use “Copiar resultado” para enviá-las.</footer>
+<script>{
+const CHAVE='tatame-revisao-professor',$=i=>document.getElementById(i),qs=[...document.querySelectorAll('.q')];
+let d={};try{d=JSON.parse(localStorage.getItem(CHAVE))||{}}catch{}
+const salvar=()=>{try{localStorage.setItem(CHAVE,JSON.stringify(d))}catch{}};
+const pintar=q=>{const x=d[q.dataset.id]||{};q.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===x.v));q.querySelector('.nota').hidden=x.v!=='mudar';q.classList.toggle('feita',!!x.v)};
+const contar=()=>{const n=qs.filter(q=>d[q.dataset.id]?.v).length,m=qs.filter(q=>d[q.dataset.id]?.v==='mudar').length;$('conta').textContent=n+' de '+qs.length+' conferidas'+(m?', '+m+' para mudar':'')};
+for(const q of qs){const id=q.dataset.id,t=q.querySelector('textarea');t.value=d[id]?.n||'';pintar(q);
+q.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const x=d[id]??={};x.v=x.v===b.dataset.v?'':b.dataset.v;salvar();pintar(q);contar();if(x.v==='mudar')t.focus()});
+t.oninput=()=>{(d[id]??={}).n=t.value;salvar()}}
+contar();
+$('so').onclick=()=>{const on=document.body.classList.toggle('faltam');$('so').setAttribute('aria-pressed',on);$('so').textContent=on?'Mostrar todas':'Só as que faltam'};
+// Um link para pergunta já conferida volta a mostrar todas.
+addEventListener('hashchange',()=>{const q=$(location.hash.slice(1));if(q?.classList.contains('feita')&&document.body.classList.contains('faltam')){$('so').click();q.scrollIntoView()}});
+$('copiar').onclick=async()=>{const por=v=>qs.map(q=>q.dataset.id).filter(i=>d[i]?.v===v),ok=por('ok'),mu=por('mudar');
+const s='Revisão do professor: '+(ok.length+mu.length)+' de '+qs.length+' conferidas\n\nPara mudar ('+mu.length+'):\n'+(mu.map(i=>'- '+i+': '+(d[i].n?.trim()||'sem comentário')).join('\n')||'nenhuma')+'\n\nCertas ('+ok.length+'): '+(ok.join(', ')||'nenhuma');
+try{await navigator.clipboard.writeText(s);$('copiar').textContent='Copiado';setTimeout(()=>$('copiar').textContent='Copiar resultado',2000)}catch{$('saida').hidden=false;$('texto').value=s;$('texto').focus();$('texto').select()}};
+}</script></body></html>
