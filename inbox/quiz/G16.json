@@ -1,0 +1,179 @@
+{
+  "id_tecnica": "G16",
+  "nome": "Controle de manga cruzada",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Controlar um braço do adversário para preparar ataques.",
+    "prerequisito": "Pegada cruzada na manga.",
+    "passos": [
+      "Pegar a manga do braço oposto",
+      "Puxar o braço para o centro do corpo",
+      "Fugir o quadril e criar ângulo",
+      "Escolher o ataque (kimura, costas, armlock)"
+    ],
+    "pontos_atencao": [
+      "Braço dele no centro do seu corpo",
+      "Pegada firme no punho",
+      "Ângulo antes de atacar"
+    ],
+    "erro_comum": "Pegada solta que ele desfaz fácil.",
+    "principio_principal": "pegadas",
+    "principios_secundarios": ["angulo"],
+    "continuacao": { "id": "G04", "nome": "Kimura da guarda", "quando": "Ele puxa o braço de volta" },
+    "seguranca": null
+  },
+  "perguntas": [
+    {
+      "id": "G16-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Na guarda fechada, você pega a manga do braço oposto. Para que serve?",
+      "alternativas": [
+        "Controlar um braço dele e preparar ataques",
+        "Torcer o punho preso no seu peito",
+        "Puxar a cabeça dele para baixo pela nuca",
+        "Estrangular puxando a manga no pescoço"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: é controle; o ataque vem depois (kimura, costas, armlock).",
+        "Torcer o punho no peito é a mão de vaca (G09), outro ataque.",
+        "Puxar a cabeça pela nuca é a quebra de postura (G15), vizinha.",
+        "Estrangular com a manga é o Ezequiel (G10), com a sua própria manga."
+      ]
+    },
+    {
+      "id": "G16-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Qual pegada vem primeiro neste controle?",
+      "alternativas": [
+        "A manga do braço oposto, cruzando",
+        "A manga do mesmo lado, em paralelo",
+        "A gola oposta, com a mão bem funda",
+        "A nuca dele, com as duas mãos"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: a pegada cruzada na manga é o pré-requisito.",
+        "Manga do mesmo lado não leva o braço para o centro do seu corpo.",
+        "Mão funda na gola oposta é o começo da gola cruzada (G01).",
+        "Mãos na nuca é a quebra de postura (G15), não este controle."
+      ]
+    },
+    {
+      "id": "G16-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que puxar o braço dele para o centro do seu corpo?",
+      "alternativas": [
+        "Ele fica sem esse braço para apoiar ou defender",
+        "Assim você cria espaço para fugir o quadril",
+        "Assim ele cai para trás, longe de você",
+        "Assim a gola dele fica livre para pegar"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: braço no centro é ponto de atenção; ele perde esse apoio.",
+        "A fuga de quadril vem depois; o puxão não serve para isso.",
+        "Puxar o braço traz ele para você, não para trás.",
+        "A sua mão segue na manga; a gola não é o alvo deste controle."
+      ]
+    },
+    {
+      "id": "G16-Q4",
+      "tipo": "erro",
+      "enunciado": "Sua pegada na manga está solta. O que ele faz?",
+      "alternativas": [
+        "Gira o punho e desfaz a pegada fácil",
+        "Fica preso e entrega o braço para a kimura",
+        "Perde a postura e cai no seu peito",
+        "Abre sua guarda pelo braço preso"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: pegada solta que ele desfaz fácil é o erro comum.",
+        "Pegada solta não prende nada; ele recolhe o braço antes da kimura.",
+        "A manga não mexe na postura; isso é das pernas (G15).",
+        "Abrir a guarda depende das pernas, não da sua pegada na manga."
+      ]
+    },
+    {
+      "id": "G16-Q5",
+      "tipo": "continuacao",
+      "enunciado": "Você controla a manga cruzada e ele puxa o braço de volta. O que vem depois?",
+      "alternativas": [
+        "Kimura da guarda, com a figura 4 no punho",
+        "Armlock invertido, com o braço dele esticado",
+        "Mão de vaca, com o punho preso no peito",
+        "Soltar a manga e pegar a gola dele"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: a continuação publicada é a kimura (G04); o braço volta dobrado.",
+        "O armlock invertido (G03) pede o braço esticado; ele puxou e dobrou.",
+        "Puxando de volta, o punho sai do seu peito; a mão de vaca (G09) perde a pegada.",
+        "Soltar a manga joga fora o braço que você controla."
+      ],
+      "tecnica_relacionada": "G04"
+    },
+    {
+      "id": "G16-Q6",
+      "tipo": "comparacao",
+      "enunciado": "A quebra de postura (G15) controla a cabeça dele. O que a manga cruzada controla?",
+      "alternativas": [
+        "Um braço dele, puxado para o centro",
+        "A cabeça dele, trazida para baixo",
+        "O quadril dele, empurrado para longe",
+        "As duas golas dele, puxadas juntas"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: a manga cruzada prende um braço no centro do seu corpo.",
+        "Cabeça para baixo é o trabalho da quebra de postura (G15).",
+        "Empurrar o quadril afasta ele; não é controle de braço.",
+        "As golas não entram neste controle; a pegada é na manga."
+      ],
+      "tecnica_relacionada": "G15"
+    },
+    {
+      "id": "G16-Q7",
+      "tipo": "situacao",
+      "enunciado": "Você tem a manga cruzada, mas está reto, de frente para ele. O que faz antes de atacar?",
+      "alternativas": [
+        "Foge o quadril para um lado e cria ângulo",
+        "Ataca já, de frente, puxando a manga com força",
+        "Solta a manga e pega a gola dele",
+        "Abre a guarda e empurra ele para longe"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: ângulo antes de atacar é ponto de atenção da ficha.",
+        "De frente, sem ângulo, ele defende o ataque com facilidade.",
+        "Soltar a manga desfaz o controle que você acabou de montar.",
+        "Empurrar para longe dá espaço para ele recolher o braço."
+      ]
+    },
+    {
+      "id": "G16-Q8",
+      "tipo": "erro",
+      "enunciado": "Você pega a manga cruzada longe do punho, perto do cotovelo. O que acontece?",
+      "alternativas": [
+        "Ele tem folga para girar e soltar o braço",
+        "O braço fica mais preso e ele não mexe",
+        "Ele perde a base e tomba para frente",
+        "Você ganha a kimura sem precisar de ângulo"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: pegada firme no punho é ponto de atenção; longe dele sobra folga.",
+        "Longe do punho a alavanca é menor; o braço fica mais solto.",
+        "A pegada na manga não tira a base dele.",
+        "A kimura (G04) também pede ângulo; a pegada não substitui isso."
+      ]
+    }
+  ],
+  "ancora_memoria": "Manga cruzada, braço no centro, ângulo e ataca.",
+  "dica_drill": "1 minuto em dupla: da guarda fechada, pegue a manga cruzada no punho, puxe o braço para o centro e fuja o quadril. Ele puxa o braço de volta e você entra na figura 4. Alterne os lados.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: timestamp não conferido (vídeo marcado para revisão). Técnica de controle, sem pergunta de segurança."
+}

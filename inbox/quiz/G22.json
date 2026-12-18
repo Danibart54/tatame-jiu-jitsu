@@ -1,0 +1,180 @@
+{
+  "id_tecnica": "G22",
+  "nome": "Kimura a partir da guilhotina defendida",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Usar a defesa da guilhotina para entrar na kimura.",
+    "prerequisito": "Guilhotina defendida com o braço dele exposto.",
+    "passos": [
+      "Atacar a guilhotina",
+      "Ele defende puxando o braço",
+      "Pegar o punho dele e fazer a figura 4",
+      "Girar o quadril e finalizar"
+    ],
+    "pontos_atencao": [
+      "A defesa dele deixa o braço livre",
+      "Figura 4 firme",
+      "Girar o quadril"
+    ],
+    "erro_comum": "Insistir na guilhotina sem pressão.",
+    "principio_principal": "timing",
+    "principios_secundarios": ["alavanca"],
+    "continuacao": { "id": "G04", "nome": "Kimura da guarda", "quando": "Ele puxa o braço" },
+    "seguranca": "Aplique a pressão devagar e solte no primeiro tapinha. Em dúvida de regra ou segurança, o professor decide."
+  },
+  "perguntas": [
+    {
+      "id": "G22-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Você ataca a guilhotina e ele defende com o braço. O que esta técnica busca?",
+      "alternativas": [
+        "Usar essa defesa para entrar na kimura",
+        "Apertar mais a guilhotina sem ajustar",
+        "Prender o punho dele no peito e torcer",
+        "Soltar o pescoço e fechar a guarda"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: o braço que defende a guilhotina vira o alvo da kimura.",
+        "Insistir na guilhotina sem pressão é o erro comum.",
+        "Torcer o punho preso no peito é a mão de vaca (G09).",
+        "Fechar a guarda desperdiça o braço que ele deixou livre."
+      ]
+    },
+    {
+      "id": "G22-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "O que a guilhotina defendida precisa deixar para a kimura entrar?",
+      "alternativas": [
+        "O pescoço dele livre para outro aperto",
+        "O braço dele exposto, perto de você",
+        "A cabeça dele presa entre suas pernas",
+        "O pé dele preso embaixo da sua axila"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "A kimura ataca o ombro; pescoço livre não é o que ela pede.",
+        "Certo: sem o braço exposto não há punho para pegar.",
+        "Cabeça entre as pernas é o triângulo (G05).",
+        "Pé preso na axila é da chave de pé reta (G11)."
+      ]
+    },
+    {
+      "id": "G22-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que a defesa da guilhotina abre a kimura?",
+      "alternativas": [
+        "Ele cansa e para de defender o pescoço",
+        "Para salvar o pescoço, ele solta o braço",
+        "Ele levanta a postura e se afasta",
+        "Ele agarra a faixa e prende o próprio braço"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Não é cansaço: é a reação dele que abre o braço.",
+        "Certo: timing; a defesa de um ataque abre o outro.",
+        "Se ele se afasta, o braço não fica ao seu alcance.",
+        "Agarrar a faixa bloqueia a kimura; aí vem a raspagem (R13)."
+      ]
+    },
+    {
+      "id": "G22-Q4",
+      "tipo": "erro",
+      "enunciado": "Ele defendeu a guilhotina e você segue puxando o pescoço, sem pressão. O que acontece?",
+      "alternativas": [
+        "A guilhotina aperta com mais tempo",
+        "Você perde tempo e ele esconde o braço",
+        "Ele cai para o lado e você raspa",
+        "Ele perde a base e você monta nele"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Sem pressão, a guilhotina defendida não aperta com o tempo.",
+        "Certo: é o erro comum; a janela da kimura fecha.",
+        "Puxar o pescoço não tira a base dele para o lado.",
+        "Puxar o pescoço sem pressão não leva à montada."
+      ]
+    },
+    {
+      "id": "G22-Q5",
+      "tipo": "principio",
+      "enunciado": "Você pegou o punho dele. Qual é o próximo passo?",
+      "alternativas": [
+        "Fazer a figura 4 e girar o quadril",
+        "Soltar o punho e voltar à guilhotina",
+        "Esticar o braço dele sobre a coxa",
+        "Passar a perna pela frente do rosto"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: figura 4 firme e giro do quadril finalizam o ombro.",
+        "Voltar à guilhotina defendida repete o erro comum.",
+        "Braço esticado na coxa é da chave de bíceps (G20).",
+        "Perna pela frente do rosto é passo de armlock, não de kimura."
+      ]
+    },
+    {
+      "id": "G22-Q6",
+      "tipo": "continuacao",
+      "enunciado": "Com o punho dele na figura 4, a finalização segue os detalhes de qual técnica?",
+      "alternativas": [
+        "Kimura da guarda",
+        "Mão de vaca da guarda",
+        "Armlock invertido",
+        "Guilhotina da guarda"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: daqui em diante é a kimura da guarda (G04).",
+        "A mão de vaca (G09) torce o punho preso no peito, sem figura 4.",
+        "O armlock invertido (G03) pressiona o cotovelo com o antebraço.",
+        "A guilhotina (G07) já foi defendida; agora o alvo é o ombro."
+      ],
+      "tecnica_relacionada": "G04"
+    },
+    {
+      "id": "G22-Q7",
+      "tipo": "situacao",
+      "enunciado": "A kimura encaixou no treino. Como torcer o ombro?",
+      "alternativas": [
+        "Girar devagar e soltar no primeiro tapinha",
+        "Torcer de uma vez, antes de ele bater",
+        "Puxar o braço para trás com um tranco",
+        "Manter a torção até ele bater várias vezes"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: o ombro lesiona rápido; devagar e solta no tapinha.",
+        "De uma vez, o parceiro não tem tempo de bater: risco no ombro.",
+        "Um tranco no ombro pode lesionar antes do tapinha.",
+        "O primeiro tapinha já é o sinal; segurar depois machuca."
+      ],
+      "revisao_professor": true
+    },
+    {
+      "id": "G22-Q8",
+      "tipo": "comparacao",
+      "enunciado": "A mão de vaca (G09) também ataca o braço na guarda. O que é próprio desta técnica?",
+      "alternativas": [
+        "Torcer o punho preso contra o peito",
+        "Torcer o ombro com a figura 4",
+        "Esticar o cotovelo sobre a coxa",
+        "Esmagar o bíceps com a canela"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Torcer o punho preso no peito é a mão de vaca (G09).",
+        "Certo: a kimura usa a figura 4 para torcer o ombro.",
+        "Cotovelo esticado sobre a coxa é o armlock.",
+        "Canela no bíceps é a chave de bíceps do triângulo (G20)."
+      ],
+      "tecnica_relacionada": "G09"
+    }
+  ],
+  "ancora_memoria": "Defendeu a guilhotina? Pega o punho: figura 4 e gira.",
+  "dica_drill": "1 minuto em dupla: ataque a guilhotina; o parceiro defende puxando o braço. Pegue o punho, faça a figura 4 e gire o quadril sem torcer. Repita trocando os lados.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: o vídeo está marcado para revisão e nenhum timestamp foi conferido. Q7 é sobre segurança da kimura: revisao_professor."
+}

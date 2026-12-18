@@ -625,24 +625,26 @@ console.log('Quiz por vídeo');
 console.log('Item 12: vídeo que não toca');
 {
   salvo = null; E.iniciar(arm);
-  const tG = base.porId.get('G05');
+  // Técnica com 2 vídeos e pergunta do tipo 'video' (escolhida sozinha: os lotes de quiz novo trocam as perguntas).
+  const TV = base.tecnicas.find((t) => t.videos.length >= 2 && t.perguntas.some((p) => p.tipo === 'video')).id;
+  const tG = base.porId.get(TV);
   const [v1, v2] = tG.videos.map((v) => v.youtube_id);
   assert.equal(E.tecnicaSemVideo(tG), false);
-  E.registrarFalhaVideo(v1, 'G05', 150);
-  E.registrarFalhaVideo(v1, 'G05', 150);
-  assert.deepEqual([E.obter().videosFalhos[v1].vezes, E.obter().videosFalhos[v1].tecnicaId, E.obter().videosFalhos[v1].codigo], [2, 'G05', 150]);
+  E.registrarFalhaVideo(v1, TV, 150);
+  E.registrarFalhaVideo(v1, TV, 150);
+  assert.deepEqual([E.obter().videosFalhos[v1].vezes, E.obter().videosFalhos[v1].tecnicaId, E.obter().videosFalhos[v1].codigo], [2, TV, 150]);
   assert.equal(E.videoFalhando(v1), true);
   assert.equal(E.tecnicaSemVideo(tG), false);
   ok('falha registrada com data, vezes e técnica; com o vídeo 2 tocando a técnica ainda tem vídeo');
   for (let n = 0; n < 20; n++) assert.ok(E.montarQuiz(tG).length === 5);
   assert.ok(Array.from({ length: 40 }, () => E.montarQuiz(tG)).some((q) => q.some((p) => p.tipo === 'video')));
-  E.registrarFalhaVideo(v2, 'G05', 100);
+  E.registrarFalhaVideo(v2, TV, 100);
   assert.equal(E.tecnicaSemVideo(tG), true);
   for (let n = 0; n < 40; n++) { const q = E.montarQuiz(tG); assert.equal(q.length, 5); assert.ok(q.every((p) => p.tipo !== 'video')); }
   ok('nenhum vídeo da técnica toca: a pergunta do tipo "video" não é sorteada (e ainda saem 5)');
-  E.trocarVideo('G05', 'abcdefghijk');
+  E.trocarVideo(TV, 'abcdefghijk');
   assert.equal(E.tecnicaSemVideo(tG), false);
-  E.trocarVideo('G05', null);
+  E.trocarVideo(TV, null);
   agora += 60000;
   E.registrarVideoTocou(v2);
   assert.deepEqual([E.videoFalhando(v2), E.tecnicaSemVideo(tG)], [false, false]);
@@ -650,7 +652,7 @@ console.log('Item 12: vídeo que não toca');
   // Merge: por chave, maior contador e data mais recente.
   const a = JSON.parse(JSON.stringify(E.obter()));
   const b = JSON.parse(JSON.stringify(E.obter()));
-  b.videosFalhos = { [v1]: { data: '2099-01-01T00:00:00.000Z', vezes: 1, tecnicaId: 'G05', codigo: 101 }, outro0000ab: { data: '2026-12-01T00:00:00.000Z', vezes: 3, tecnicaId: 'S01' } };
+  b.videosFalhos = { [v1]: { data: '2099-01-01T00:00:00.000Z', vezes: 1, tecnicaId: TV, codigo: 101 }, outro0000ab: { data: '2026-12-01T00:00:00.000Z', vezes: 3, tecnicaId: 'S01' } };
   const m = E.mesclar(a, { ...b, atualizadoEm: '2000-01-01T00:00:00.000Z' });
   assert.deepEqual([m.videosFalhos[v1].vezes, m.videosFalhos[v1].data, m.videosFalhos[v1].codigo], [2, '2099-01-01T00:00:00.000Z', 101]);
   assert.equal(m.videosFalhos.outro0000ab.vezes, 3);

@@ -1,0 +1,180 @@
+{
+  "id_tecnica": "G20",
+  "nome": "Chave de bíceps do triângulo",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Finalizar o bíceps quando o triângulo não aperta.",
+    "prerequisito": "Triângulo encaixado com o braço preso.",
+    "passos": [
+      "Montar o triângulo",
+      "Esticar o braço preso sobre a coxa",
+      "Pressionar o bíceps com a canela",
+      "Finalizar devagar"
+    ],
+    "pontos_atencao": [
+      "Pressão no bíceps, não no cotovelo",
+      "Controle do braço",
+      "Finalizar devagar"
+    ],
+    "erro_comum": "Pressionar no lugar errado.",
+    "principio_principal": "alavanca",
+    "principios_secundarios": ["posicao"],
+    "continuacao": { "id": "G21", "nome": "Armlock do triângulo", "quando": "Ele defende o triângulo" },
+    "seguranca": "Aplique a pressão devagar e solte no primeiro tapinha. Em dúvida de regra ou segurança, o professor decide."
+  },
+  "perguntas": [
+    {
+      "id": "G20-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Você montou o triângulo, mas ele não aperta. O que a chave de bíceps faz?",
+      "alternativas": [
+        "Finaliza o bíceps usando o braço preso",
+        "Aperta o pescoço puxando a cabeça dele",
+        "Estica o cotovelo dele com o quadril",
+        "Vira ele usando o peso que ele empilha"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: o braço que já está preso vira o alvo.",
+        "Puxar a cabeça sem ângulo força o pescoço e não resolve.",
+        "Esticar o cotovelo com o quadril é o armlock do triângulo (G21).",
+        "Virar com o empilhamento é a raspagem do triângulo (R14)."
+      ]
+    },
+    {
+      "id": "G20-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "O que precisa estar pronto antes da chave de bíceps?",
+      "alternativas": [
+        "Triângulo encaixado com o braço preso",
+        "Pé no bíceps dele e manga controlada",
+        "Punho dele preso contra o seu peito",
+        "Braço dele preso por cima, no overhook"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: a chave nasce do triângulo, com o braço dele preso.",
+        "Pé no bíceps e manga são da guarda gola e manga (G25).",
+        "Punho preso no peito é da mão de vaca (G09).",
+        "O overhook é a base do estrangulamento com overhook (G12)."
+      ]
+    },
+    {
+      "id": "G20-Q3",
+      "tipo": "principio",
+      "enunciado": "Na chave de bíceps, onde a sua canela precisa fazer pressão?",
+      "alternativas": [
+        "No cotovelo, travando a articulação",
+        "No bíceps dele, não no cotovelo",
+        "No pescoço, junto com a sua coxa",
+        "No punho, dobrando a mão dele"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "No cotovelo a alavanca falha; esse é o erro comum.",
+        "Certo: alavanca; a canela no bíceps esmaga o músculo.",
+        "Pescoço com a coxa é o próprio triângulo, que não apertou.",
+        "Dobrar o punho é outra chave, não a de bíceps."
+      ]
+    },
+    {
+      "id": "G20-Q4",
+      "tipo": "erro",
+      "enunciado": "Sua canela escorrega do bíceps para o antebraço dele. O que acontece?",
+      "alternativas": [
+        "Finaliza mais rápido e com menos força",
+        "A alavanca some e a chave não finaliza",
+        "Vira armlock sem você girar o quadril",
+        "Ele perde a postura e cai para frente"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Longe do bíceps você perde a alavanca, não ganha.",
+        "Certo: é o erro comum; pressão no lugar errado não finaliza.",
+        "O armlock (G21) precisa do giro do quadril; não vem sozinho.",
+        "A canela no antebraço não mexe na postura dele."
+      ]
+    },
+    {
+      "id": "G20-Q5",
+      "tipo": "principio",
+      "enunciado": "Em que momento trocar o triângulo pela chave de bíceps?",
+      "alternativas": [
+        "Antes de montar o triângulo, para ganhar tempo",
+        "Quando o triângulo não aperta e o braço segue preso",
+        "Quando ele tira o braço de dentro das pernas",
+        "Quando ele empilha e você quer raspar"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Sem o triângulo montado não há braço preso para atacar.",
+        "Certo: a chave aproveita o triângulo que não fechou.",
+        "Se o braço sai, não sobra braço para a chave.",
+        "Raspar quando ele empilha é a R14, não a chave."
+      ]
+    },
+    {
+      "id": "G20-Q6",
+      "tipo": "continuacao",
+      "enunciado": "Ele defende o triângulo e a chave de bíceps. Qual ataque segue sem soltar o braço?",
+      "alternativas": [
+        "Armlock do triângulo, com o quadril",
+        "Omoplata da guarda gola e manga",
+        "Estrangulamento de gola paralela",
+        "Guilhotina com o antebraço no queixo"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: girando o quadril, o mesmo braço vira armlock (G21).",
+        "A omoplata da gola e manga (G14) parte da guarda aberta.",
+        "Gola paralela (G08) pede as mãos na gola, não o braço preso.",
+        "A guilhotina (G07) pede a cabeça livre, fora das pernas."
+      ],
+      "tecnica_relacionada": "G21"
+    },
+    {
+      "id": "G20-Q7",
+      "tipo": "situacao",
+      "enunciado": "A chave de bíceps encaixou no treino. Como finalizar?",
+      "alternativas": [
+        "Pressionar devagar e soltar no primeiro tapinha",
+        "Pressionar de uma vez, porque o bíceps aguenta",
+        "Pressionar no cotovelo para garantir",
+        "Apertar o triângulo junto, com força total"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: finalizar devagar é ponto de atenção; solte no tapinha.",
+        "A chave de bíceps dói rápido; de uma vez pode romper o músculo.",
+        "Pressionar no cotovelo é o erro comum e pode lesionar.",
+        "Força total em dois ataques tira o tempo de o parceiro bater."
+      ],
+      "revisao_professor": true
+    },
+    {
+      "id": "G20-Q8",
+      "tipo": "comparacao",
+      "enunciado": "Chave de bíceps e armlock do triângulo (G21) atacam o mesmo braço. O que muda?",
+      "alternativas": [
+        "Aqui a canela pressiona o bíceps; lá o cotovelo estica",
+        "Aqui o braço fica fora das pernas; lá fica dentro",
+        "Aqui o alvo é o pescoço; lá o alvo é o braço",
+        "Aqui a entrada é da borboleta; lá é da guarda"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: mesmo braço preso, alavancas diferentes.",
+        "Nos dois o braço segue preso no triângulo.",
+        "Os dois atacam o braço; o pescoço é o triângulo (G05).",
+        "Da borboleta é o triângulo da borboleta (G17); os dois aqui são da guarda fechada."
+      ],
+      "tecnica_relacionada": "G21"
+    }
+  ],
+  "ancora_memoria": "Triângulo não fecha? Canela no bíceps, devagar.",
+  "dica_drill": "1 minuto em dupla: monte o triângulo, estique o braço preso sobre a coxa e posicione a canela no bíceps sem apertar. Solte, volte ao triângulo e repita.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: o vídeo está marcado para revisão e nenhum timestamp foi conferido. Q7 é sobre segurança da chave: revisao_professor."
+}

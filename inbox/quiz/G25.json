@@ -1,0 +1,180 @@
+{
+  "id_tecnica": "G25",
+  "nome": "Triângulo da guarda gola e manga",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Encaixar o triângulo a partir da guarda aberta de gola e manga.",
+    "prerequisito": "Pé no bíceps e manga controlada.",
+    "passos": [
+      "Pé no bíceps",
+      "Puxar a manga",
+      "Subir a outra perna por cima do ombro",
+      "Fechar o triângulo"
+    ],
+    "pontos_atencao": [
+      "Manga controlada",
+      "Subir rápido",
+      "Ângulo antes de apertar"
+    ],
+    "erro_comum": "Fechar sem ângulo.",
+    "principio_principal": "angulo",
+    "principios_secundarios": ["pegadas"],
+    "continuacao": { "id": "G05", "nome": "Triângulo", "quando": "Pernas fechadas: ajustar e apertar como no triângulo da guarda fechada" },
+    "seguranca": "Aplique a pressão devagar e solte no primeiro tapinha. Em dúvida de regra ou segurança, o professor decide."
+  },
+  "perguntas": [
+    {
+      "id": "G25-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Na guarda aberta, com pé no bíceps e manga, o que esta técnica busca?",
+      "alternativas": [
+        "Encaixar o triângulo de pernas",
+        "Esticar o braço com o quadril",
+        "Torcer o ombro com as pernas",
+        "Desequilibrar e raspar por cima"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: da gola e manga, a outra perna sobe e fecha o triângulo.",
+        "Esticar o braço daqui é o armlock da gola e manga (G13).",
+        "Torcer o ombro com as pernas é a omoplata da gola e manga (G14).",
+        "Raspar é outro caminho da guarda aberta, não esta finalização."
+      ]
+    },
+    {
+      "id": "G25-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "O que precisa estar pronto antes de subir a perna?",
+      "alternativas": [
+        "Ganchos de borboleta e um braço dentro",
+        "Pé no bíceps e manga controlada",
+        "Guarda fechada e postura quebrada",
+        "Montada alta com um braço dentro"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Ganchos de borboleta são a entrada do triângulo da borboleta (G17).",
+        "Certo: o pé no bíceps e a manga controlam a distância e o braço.",
+        "Guarda fechada é a entrada do triângulo clássico (G05).",
+        "Montada alta é a entrada do triângulo por cima (M12)."
+      ]
+    },
+    {
+      "id": "G25-Q3",
+      "tipo": "principio",
+      "enunciado": "Você subiu a perna e fechou o triângulo. O que fazer antes de apertar?",
+      "alternativas": [
+        "Apertar de frente, ainda reto",
+        "Girar de lado para ganhar ângulo",
+        "Soltar a manga para cruzar os pés",
+        "Puxar a cabeça com as duas mãos"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Reto, de frente, é o erro comum: sobra espaço no pescoço.",
+        "Certo: ângulo antes de apertar é o ponto de atenção.",
+        "Soltar a manga cedo deixa o braço dele escapar.",
+        "Puxar a cabeça sem ângulo força o pescoço e não fecha."
+      ]
+    },
+    {
+      "id": "G25-Q4",
+      "tipo": "erro",
+      "enunciado": "Você fecha sem ângulo, reto na frente dele. O que acontece?",
+      "alternativas": [
+        "Aperta mais porque ele está no centro",
+        "Sobra espaço e ele levanta a postura",
+        "Ele perde a base e cai para o lado",
+        "Ele fica sem postura e bate rápido"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "No centro sobra espaço; o aperto vem do ângulo.",
+        "Certo: é o erro comum; sem ângulo ele se defende.",
+        "Fechar reto não tira a base dele para o lado.",
+        "Sem ângulo o triângulo não aperta, então ele não bate."
+      ]
+    },
+    {
+      "id": "G25-Q5",
+      "tipo": "principio",
+      "enunciado": "Com a manga controlada, quando subir a perna por cima do ombro?",
+      "alternativas": [
+        "Devagar, depois de soltar a manga",
+        "Rápido, enquanto a manga está presa",
+        "Só depois de fechar a guarda nele",
+        "Quando ele tira o pé do seu alcance"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Sem a manga, o braço dele sai e o triângulo não entra.",
+        "Certo: subir rápido, com a manga presa, é ponto de atenção.",
+        "Fechar a guarda antes muda a entrada para o triângulo G05.",
+        "A entrada depende da manga e do pé no bíceps, não do pé dele."
+      ]
+    },
+    {
+      "id": "G25-Q6",
+      "tipo": "continuacao",
+      "enunciado": "As pernas fecharam vindo da gola e manga. O aperto segue os detalhes de qual técnica?",
+      "alternativas": [
+        "Armlock da guarda fechada",
+        "Triângulo da guarda fechada",
+        "Omoplata da guarda fechada",
+        "Estrangulamento com overhook"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "O armlock (G02) estica o cotovelo; aqui o alvo é o pescoço.",
+        "Certo: fechado o triângulo, os ajustes são os do G05.",
+        "A omoplata (G06) torce o ombro, não estrangula.",
+        "O estrangulamento com overhook (G12) usa os braços, não as pernas."
+      ],
+      "tecnica_relacionada": "G05"
+    },
+    {
+      "id": "G25-Q7",
+      "tipo": "situacao",
+      "enunciado": "O triângulo da gola e manga encaixou no treino. Como você aperta?",
+      "alternativas": [
+        "Ajustar o ângulo, apertar devagar e soltar no tapinha",
+        "Apertar de uma vez, antes de ele defender",
+        "Puxar a cabeça dele com força, sem ângulo",
+        "Manter a força até ele bater várias vezes"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: ângulo, pressão devagar e solta no primeiro tapinha.",
+        "De uma vez, o parceiro não tem tempo de bater: risco de apagar.",
+        "Puxar a cabeça sem ângulo força o pescoço e pode lesionar.",
+        "O primeiro tapinha já é o sinal; segurar depois dele é perigoso."
+      ],
+      "revisao_professor": true
+    },
+    {
+      "id": "G25-Q8",
+      "tipo": "comparacao",
+      "enunciado": "G05, G25 e M12 erram igual: fechar sem ângulo. O que é próprio do G25?",
+      "alternativas": [
+        "Entrada da guarda fechada, braço dentro",
+        "Entrada da guarda aberta, pé no bíceps",
+        "Entrada por cima, da montada alta",
+        "Entrada da borboleta, com ganchos"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Guarda fechada com um braço dentro é o triângulo G05.",
+        "Certo: o G25 nasce da gola e manga, com pé no bíceps.",
+        "Por cima, da montada alta, é o triângulo da montada (M12).",
+        "Da borboleta com ganchos é o triângulo da borboleta (G17)."
+      ],
+      "tecnica_relacionada": "M12"
+    }
+  ],
+  "ancora_memoria": "Manga presa, perna rápida no ombro, ângulo antes do aperto.",
+  "dica_drill": "1 minuto em dupla: na gola e manga, com o pé no bíceps, puxe a manga, suba a outra perna por cima do ombro, feche e gire de lado. Solte e repita trocando o lado.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: o vídeo está marcado para revisão e nenhum timestamp foi conferido. Q8 diferencia G05, G25 e M12 pela posição de entrada. Q6 não usa a reação publicada ('puxa o braço') porque, com o braço fora, o triângulo não prende; a pergunta liga ao G05 pelo aperto. Q7 é sobre segurança: revisao_professor."
+}

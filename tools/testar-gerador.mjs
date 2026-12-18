@@ -211,7 +211,7 @@ console.log('Novidades (item 15)');
   ok('novidades em ordem, com tipo válido, união na técnica que fica, quiz aprovado e sem campos novos na ficha');
   const padrao = rodar(editar('ajustes.json', (a) => { delete a.G09.resumo; delete a.L01.resumo; }), []);
   assert.equal(padrao.codigo, 0, padrao.saida);
-  assert.equal(padrao.novidades.find((n) => n.tecnica_id === 'G09').resumo, 'Os passos são da mão de vaca, não da americana.');
+  assert.ok(padrao.novidades.some((n) => n.tecnica_id === 'G09' && n.resumo === 'Os passos são da mão de vaca, não da americana.'), 'sem resumo, o padrão vem do motivo (G09)');
   assert.ok(padrao.novidades.some((n) => n.tecnica_id === 'L01' && n.resumo === 'Vídeo fora do ar ou com embed bloqueado.'), 'sem resumo, o padrão vem do motivo');
   ok('sem "resumo", o padrão vem do motivo');
   // Datas relativas à novidade mais recente (a base cresce; não fixe datas).

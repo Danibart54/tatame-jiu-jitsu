@@ -1,0 +1,180 @@
+{
+  "id_tecnica": "G09",
+  "nome": "Mão de vaca da guarda",
+  "agente": "professor-quiz",
+  "data": "2026-12-17",
+  "status": "rascunho",
+  "ficha": {
+    "objetivo": "Torcer o punho preso no peito.",
+    "prerequisito": "Prender o punho no peito.",
+    "passos": [
+      "Prender o punho dele no peito com as duas mãos",
+      "Fugir o quadril para criar ângulo",
+      "Torcer o punho girando o quadril",
+      "Finalizar devagar"
+    ],
+    "pontos_atencao": [
+      "Punho preso contra o peito",
+      "Torcer com o quadril, não só com os braços",
+      "Ângulo antes de torcer"
+    ],
+    "erro_comum": "Torcer só com os braços.",
+    "principio_principal": "alavanca",
+    "principios_secundarios": ["angulo"],
+    "continuacao": { "id": "G04", "nome": "Kimura da guarda", "quando": "Ele puxa o braço" },
+    "seguranca": "Aplique a pressão devagar e solte no primeiro tapinha. Em dúvida de regra ou segurança, o professor decide."
+  },
+  "perguntas": [
+    {
+      "id": "G09-Q1",
+      "tipo": "objetivo",
+      "enunciado": "Da guarda fechada, ele deixou a mão no seu peito. O que a mão de vaca ataca?",
+      "alternativas": [
+        "O ombro, girando o braço para trás",
+        "O punho, torcendo a mão presa",
+        "O cotovelo, esticando o braço dele",
+        "O pescoço, cruzando as mãos na gola"
+      ],
+      "correta": 1,
+      "explicacoes": [
+        "Girar o ombro para trás é a kimura da guarda (G04), vizinha.",
+        "Certo: a mão de vaca torce o punho preso no seu peito.",
+        "Esticar o cotovelo é o armlock invertido (G03), outro ataque do braço no peito.",
+        "Mãos cruzadas na gola é o estrangulamento de gola cruzada (G01)."
+      ]
+    },
+    {
+      "id": "G09-Q2",
+      "tipo": "prerequisito",
+      "enunciado": "Antes de torcer, o que precisa estar garantido?",
+      "alternativas": [
+        "A mão dele presa no seu peito",
+        "A figura 4 no punho dele",
+        "O braço dele preso no overhook",
+        "A postura dele alta e longe"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: sem o punho preso no peito, ele tira a mão antes da torção.",
+        "Figura 4 no punho é a pegada da kimura (G04), não da mão de vaca.",
+        "Braço no overhook é a base do Mir lock (FA13), vizinho.",
+        "Com a postura alta, ele afasta a mão e nada fica preso."
+      ]
+    },
+    {
+      "id": "G09-Q3",
+      "tipo": "principio",
+      "enunciado": "Por que a torção sai do quadril e não só dos braços?",
+      "alternativas": [
+        "O quadril gera alavanca maior com menos força",
+        "O quadril tira a base e raspa ele junto",
+        "Os braços ficam livres para pegar a gola",
+        "O quadril afasta ele e cria espaço"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: girar o quadril é alavanca, o princípio principal desta chave.",
+        "Tirar a base para raspar é kuzushi; aqui o objetivo é o punho.",
+        "As duas mãos seguem prendendo o punho; não sobra mão para a gola.",
+        "Criar espaço deixa ele tirar a mão do seu peito."
+      ]
+    },
+    {
+      "id": "G09-Q4",
+      "tipo": "erro",
+      "enunciado": "Você tenta torcer o punho só com os braços. O que costuma acontecer?",
+      "alternativas": [
+        "Ele resiste com o braço e a chave não entra",
+        "O punho torce mais rápido e ele bate na hora",
+        "Ele perde a postura e cai na sua guarda",
+        "Você ganha ângulo e passa para o armlock"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: torcer só com os braços é o erro comum; a força dele empata.",
+        "Só braço é mais fraco que o quadril; a torção fica mais lenta.",
+        "Torcer o punho não mexe na postura dele.",
+        "O ângulo vem da fuga de quadril, não da força dos braços."
+      ]
+    },
+    {
+      "id": "G09-Q5",
+      "tipo": "continuacao",
+      "enunciado": "Na mão de vaca, ele puxa o braço para tirar o punho do peito. O que vem depois?",
+      "alternativas": [
+        "Kimura da guarda, pegando o punho em figura 4",
+        "Armlock invertido, com o braço dele bem esticado",
+        "Insistir na torção, correndo atrás da mão",
+        "Soltar o punho e fechar a guarda de novo"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: a continuação publicada é a kimura (G04); o braço dobrado serve à figura 4.",
+        "O armlock invertido (G03) pede o braço esticado; puxado, ele fica dobrado.",
+        "Correr atrás da mão dá tempo para ele recompor a postura.",
+        "Soltar o punho joga fora o braço que você já controla."
+      ],
+      "tecnica_relacionada": "G04"
+    },
+    {
+      "id": "G09-Q6",
+      "tipo": "situacao",
+      "enunciado": "No treino, a mão de vaca encaixou e o punho dele começa a dobrar. Como você aperta?",
+      "alternativas": [
+        "Devagar, soltando no primeiro tapinha",
+        "Num tranco, antes que ele puxe a mão",
+        "Com força, porque punho aguenta mais",
+        "Só para depois de ele bater duas vezes"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: o punho lesiona rápido; pressão lenta e soltar no tapinha.",
+        "Tranco em chave de punho machuca antes de ele conseguir bater.",
+        "O punho é uma articulação pequena e cede rápido sob pressão.",
+        "Um tapinha basta; esperar o segundo arrisca lesão no punho."
+      ],
+      "revisao_professor": true
+    },
+    {
+      "id": "G09-Q7",
+      "tipo": "comparacao",
+      "enunciado": "Na mão de vaca e no armlock invertido (G03), o braço dele fica junto ao seu corpo. O que cada um ataca?",
+      "alternativas": [
+        "Mão de vaca: punho; invertido: cotovelo",
+        "Mão de vaca: cotovelo; invertido: punho",
+        "Os dois atacam o ombro, girando o braço",
+        "Mão de vaca: punho; invertido: ombro"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: a mesma posição do braço dá duas chaves em articulações diferentes.",
+        "Está trocado: a mão de vaca torce o punho e o invertido estica o cotovelo.",
+        "Girar o ombro é a kimura (G04); nenhum dos dois faz isso.",
+        "O armlock invertido estica o cotovelo, não gira o ombro."
+      ],
+      "tecnica_relacionada": "G03"
+    },
+    {
+      "id": "G09-Q8",
+      "tipo": "situacao",
+      "enunciado": "Você prendeu o punho no peito, mas está reto, de frente para ele. O que faz antes de torcer?",
+      "alternativas": [
+        "Foge o quadril para um lado e cria ângulo",
+        "Torce já, puxando o punho com os braços",
+        "Abre a guarda e empurra ele para longe",
+        "Solta uma mão para pegar a gola dele"
+      ],
+      "correta": 0,
+      "explicacoes": [
+        "Certo: ângulo antes de torcer é ponto de atenção da ficha.",
+        "Torcer de frente, só com os braços, é o erro comum desta chave.",
+        "Empurrar para longe dá espaço para ele tirar a mão do peito.",
+        "Com uma mão só, o punho dele escapa do seu peito."
+      ]
+    }
+  ],
+  "ancora_memoria": "Punho no peito, quadril de lado, torce com o corpo.",
+  "dica_drill": "1 minuto em dupla: da guarda fechada, prenda o punho do parceiro no peito com as duas mãos, fuja o quadril e gire só até ele sentir. Solte e repita do outro lado.",
+  "tipos_ausentes": ["momento_video"],
+  "observacoes": "Sem pergunta de momento do vídeo: timestamp não conferido. Nome atualizado para mão de vaca; nenhuma pergunta trata a técnica como americana."
+}
