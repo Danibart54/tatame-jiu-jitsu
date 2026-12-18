@@ -1,5 +1,5 @@
 {
- "versao": "afb96ed2cf",
+ "versao": "87d0a53e9d",
  "blocos": [
   {
    "id": 1,
@@ -32997,78 +32997,160 @@
     }
    ],
    "seguranca": null,
+   "ancora_memoria": "Trava o quadril, depois passa o joelho.",
+   "dica_drill": "1 minuto em dupla: do 100 kg, bloqueie o quadril com o cotovelo, passe o joelho baixo pela barriga e estabilize 3 s. Volte ao 100 kg e repita dos dois lados.",
    "perguntas": [
     {
+     "id": "M01-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é o objetivo de “Montar do 100 kg”?",
+     "enunciado": "Você está no 100 kg firme e quer avançar. O que esta técnica busca?",
      "alternativas": [
-      "Estrangular com a manga da montada",
-      "Chegar à montada passando o joelho sobre a barriga",
-      "Acompanhar o adversário quando ele vira de lado na montada",
-      "Torcer o ombro com o punho colado no chão"
+      "Montar passando o joelho sobre a barriga",
+      "Subir o joelho e ficar no joelho na barriga",
+      "Girar por cima da cabeça até o norte-sul",
+      "Cortar o pescoço com o antebraço por cima"
      ],
-     "correta": 1,
-     "explicacao": "Montar do 100 kg serve para: chegar à montada passando o joelho sobre a barriga."
+     "correta": 0,
+     "explicacao": "Certo: do 100 kg, o joelho cruza a barriga e você chega montado.",
+     "explicacoes": [
+      "Certo: do 100 kg, o joelho cruza a barriga e você chega montado.",
+      "Ficar no joelho na barriga é a transição L19, outra posição.",
+      "Girar para o norte-sul é a L20, que não chega à montada.",
+      "Cortar o pescoço do 100 kg é o papel cortado (FA05), uma finalização."
+     ]
     },
     {
+     "id": "M01-Q2",
      "tipo": "prerequisito",
-     "enunciado": "Em “Montar do 100 kg”, o que precisa estar certo antes de tudo?",
+     "enunciado": "Antes de passar o joelho por cima da barriga, qual é a primeira ação?",
      "alternativas": [
-      "Primeira mão funda na gola",
-      "Joelhos baixos e base larga",
-      "Joelho na barriga estável",
-      "Bloquear o quadril do adversário"
+      "Subir o quadril para abrir espaço ao joelho",
+      "Bloquear o quadril dele com a mão ou o cotovelo",
+      "Pegar a gola funda para ameaçar o pescoço",
+      "Soltar o controle da cabeça para ir mais rápido"
      ],
-     "correta": 3,
-     "explicacao": "Primeiro: bloquear o quadril do adversário; sem isso a técnica não encaixa."
+     "correta": 1,
+     "explicacao": "Certo: quadril bloqueado é o pré-requisito para montar.",
+     "explicacoes": [
+      "Subir o quadril dá o espaço que ele precisa para virar e travar.",
+      "Certo: quadril bloqueado é o pré-requisito para montar.",
+      "Gola funda prepara o papel cortado (FA05), não a montada.",
+      "Sem controle da cabeça, ele vira de frente e repõe a guarda."
+     ]
     },
     {
+     "id": "M01-Q3",
      "tipo": "principio",
-     "enunciado": "Qual princípio fundamental está mais em jogo em “Montar do 100 kg”?",
+     "enunciado": "Por que bloquear o quadril antes de passar o joelho?",
      "alternativas": [
-      "Proteção (pescoço e braços)",
-      "Posição antes da finalização",
-      "Espaço e moldura (frames)",
-      "Desequilíbrio (kuzushi)"
+      "Assim os braços dele ficam presos e sem moldura",
+      "Assim ele não vira e não põe o joelho no caminho",
+      "Assim o braço dele já fica pronto para a americana",
+      "Assim você pode passar o joelho alto e com pressa"
      ],
      "correta": 1,
-     "explicacao": "Posição antes da finalização: Estabilizar antes de atacar."
+     "explicacao": "Certo: princípio de posição; o quadril parado deixa o joelho passar.",
+     "explicacoes": [
+      "Os braços dele seguem livres; o bloqueio segura só o quadril.",
+      "Certo: princípio de posição; o quadril parado deixa o joelho passar.",
+      "A americana do 100 kg (L01) depende do punho no chão, não do quadril.",
+      "Montar alto e com pressa é ponto de atenção: dá espaço a ele."
+     ]
     },
     {
+     "id": "M01-Q4",
      "tipo": "erro",
-     "enunciado": "Qual é o erro mais comum em “Montar do 100 kg”?",
+     "enunciado": "Você passa o joelho sem bloquear o quadril. O que costuma acontecer?",
      "alternativas": [
-      "Ficar parado e ele escapar pela lateral",
-      "Primeira pegada rasa",
-      "Fechar sem ângulo",
-      "Passar o joelho sem bloquear o quadril"
+      "Você chega montado, só que com os joelhos altos",
+      "Ele fica preso de lado, sem conseguir girar",
+      "Ele vira de frente e coloca o joelho no caminho",
+      "Ele estica o braço e entrega o armlock na hora"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: é o erro comum, e a reação dele é pôr o joelho na frente.",
+     "explicacoes": [
+      "Sem bloqueio, o mais comum é nem chegar à montada.",
+      "O quadril solto é justamente o que deixa ele girar.",
+      "Certo: é o erro comum, e a reação dele é pôr o joelho na frente.",
+      "O braço esticado não vem deste erro; ele usa o joelho para travar."
+     ]
+    },
+    {
+     "id": "M01-Q5",
+     "tipo": "continuacao",
+     "enunciado": "Você acabou de montar vindo do 100 kg. Qual é o próximo passo?",
+     "alternativas": [
+      "Subir logo os dois joelhos até as axilas",
+      "Atacar a gola cruzada antes de ele reagir",
+      "Voltar ao 100 kg para conferir o controle",
+      "Estabilizar com joelhos baixos e base larga"
      ],
      "correta": 3,
-     "explicacao": "Esse é o erro típico. O certo: bloquear o quadril antes de passar."
+     "explicacao": "Certo: a continuação é estabilizar a montada (M03).",
+     "explicacoes": [
+      "Subir rápido é o erro da montada alta (M04): perde a base.",
+      "Atacar a gola (M05) sem estabilizar dá espaço para a ponte.",
+      "Voltar ao 100 kg joga fora a posição que você acabou de ganhar.",
+      "Certo: a continuação é estabilizar a montada (M03)."
+     ]
     },
     {
-     "tipo": "continuacao",
-     "enunciado": "Em “Montar do 100 kg”, o parceiro reage assim: “Coloca o joelho na frente”. O que vem depois?",
+     "id": "M01-Q6",
+     "tipo": "comparacao",
+     "enunciado": "Você está no joelho na barriga, não no 100 kg. Como chega à montada?",
      "alternativas": [
-      "Defesa de gravata por trás puxando",
-      "Estabilização da montada",
-      "Kimura do crucifixo",
-      "Armlock após americana defendida"
+      "Pula com as duas pernas e cai montado de vez",
+      "Desliza o joelho e passa o pé de trás por cima",
+      "Gira por cima da cabeça dele até o outro lado",
+      "Desce o peito no peito dele e trava a cabeça"
      ],
      "correta": 1,
-     "explicacao": "A continuação natural é Estabilização da montada, que parte de: montada – por cima."
+     "explicacao": "Certo: é a montada do joelho na barriga (M02), técnica vizinha.",
+     "explicacoes": [
+      "Pular sem controle é o erro comum de montar do joelho na barriga.",
+      "Certo: é a montada do joelho na barriga (M02), técnica vizinha.",
+      "Girar por cima da cabeça é o armlock do joelho na barriga (L15).",
+      "Peito no peito é o controle do 100 kg (L18), não a montada."
+     ]
     },
     {
-     "tipo": "video",
-     "enunciado": "No vídeo, observe a execução: qual destes é um detalhe decisivo de “Montar do 100 kg”?",
+     "id": "M01-Q7",
+     "tipo": "situacao",
+     "enunciado": "Você começa a passar o joelho e ele vira de lado, pondo o joelho na frente. O que faz?",
      "alternativas": [
-      "Mão livre para apoiar",
-      "Bloquear o quadril antes de passar",
-      "Movimento curto",
-      "Mão bem dentro da manga"
+      "Força o seu joelho por cima do joelho dele",
+      "Sobe o quadril para ganhar altura e pular",
+      "Abaixa o joelho dele e bloqueia o quadril de novo",
+      "Solta o 100 kg e tenta montar pela cabeça"
      ],
-     "correta": 1,
-     "explicacao": "Detalhe decisivo: bloquear o quadril antes de passar."
+     "correta": 2,
+     "explicacao": "Certo: tire o joelho do caminho e refaça o bloqueio antes de passar.",
+     "explicacoes": [
+      "Forçar contra o joelho dele gasta força e abre espaço para a guarda.",
+      "Subir o quadril é montar alto, o que dá espaço para ele escapar.",
+      "Certo: tire o joelho do caminho e refaça o bloqueio antes de passar.",
+      "Soltar o 100 kg perde o controle que sustenta a montada."
+     ]
+    },
+    {
+     "id": "M01-Q8",
+     "tipo": "situacao",
+     "enunciado": "Numa final, o lutador passa, firma o 100 kg e só depois monta para finalizar. Que princípio ele segue?",
+     "alternativas": [
+      "Velocidade: atacar antes de ele repor a guarda",
+      "Pegadas: garantir a gola antes de qualquer avanço",
+      "Base: ficar alto para enxergar a reação dele",
+      "Posição antes da finalização, um degrau por vez"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: posição mais dominante primeiro, finalização depois.",
+     "explicacoes": [
+      "Atacar com pressa, sem firmar, é o que dá a chance de repor a guarda.",
+      "A gola vem depois; aqui ele garante a posição primeiro.",
+      "Ficar alto é erro do 100 kg e da montada: dá espaço.",
+      "Certo: posição mais dominante primeiro, finalização depois."
+     ]
     }
    ]
   },
@@ -33135,78 +33217,160 @@
     }
    ],
    "seguranca": null,
+   "ancora_memoria": "Desliza curto, peso sempre em cima.",
+   "dica_drill": "1 minuto em dupla: do joelho na barriga, deslize o joelho para o outro lado, passe o pé de trás e estabilize 3 s. Volte ao joelho na barriga e repita.",
    "perguntas": [
     {
+     "id": "M02-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é o objetivo de “Montar do joelho na barriga”?",
+     "enunciado": "Você está no joelho na barriga e quer avançar. O que esta técnica busca?",
      "alternativas": [
-      "Torcer o ombro com o punho colado no chão",
-      "Usar o braço esticado da defesa da americana para o armlock",
-      "Prender o braço junto ao pescoço e estrangular",
-      "Deslizar a perna e chegar à montada"
+      "Prender o braço que empurra o seu joelho",
+      "Estrangular na gola sem tirar o joelho",
+      "Deslizar a perna e chegar à montada",
+      "Voltar ao 100 kg com peito no peito"
      ],
-     "correta": 3,
-     "explicacao": "Montar do joelho na barriga serve para: deslizar a perna e chegar à montada."
+     "correta": 2,
+     "explicacao": "Certo: o joelho desliza e você termina montado.",
+     "explicacoes": [
+      "Prender o braço que empurra é o armlock do joelho na barriga (L15).",
+      "Estrangular mantendo o joelho é a L16, uma finalização.",
+      "Certo: o joelho desliza e você termina montado.",
+      "Voltar ao 100 kg (L18) recua em vez de avançar para a montada."
+     ]
     },
     {
+     "id": "M02-Q2",
      "tipo": "prerequisito",
-     "enunciado": "Em “Montar do joelho na barriga”, o que precisa estar certo antes de tudo?",
+     "enunciado": "O que precisa estar firme antes de deslizar para a montada?",
      "alternativas": [
-      "Primeira mão funda na gola",
-      "Braço dele cruzando o pescoço",
-      "Duas pegadas fundas na gola",
-      "Joelho na barriga estável"
+      "O joelho na barriga, estável e com peso",
+      "A gola funda, com a outra mão na manga",
+      "O quadril dele travado pelo seu cotovelo",
+      "A montada alta, com os braços dele no alto"
      ],
-     "correta": 3,
-     "explicacao": "Primeiro: joelho na barriga estável; sem isso a técnica não encaixa."
+     "correta": 0,
+     "explicacao": "Certo: sem joelho estável, o deslize vira um pulo.",
+     "explicacoes": [
+      "Certo: sem joelho estável, o deslize vira um pulo.",
+      "A gola funda prepara o estrangulamento (L16), não a montada.",
+      "Travar o quadril com o cotovelo é a entrada pelo 100 kg (M01).",
+      "A montada alta (M04) vem depois de montar e estabilizar."
+     ]
     },
     {
+     "id": "M02-Q3",
      "tipo": "principio",
-     "enunciado": "Qual princípio fundamental está mais em jogo em “Montar do joelho na barriga”?",
+     "enunciado": "Por que o movimento do joelho na barriga para a montada deve ser curto?",
      "alternativas": [
-      "Controle de quadril",
-      "Posição antes da finalização",
-      "Pegadas",
-      "Desequilíbrio (kuzushi)"
+      "Para poupar energia para a finalização",
+      "Para soltar a gola e a calça no caminho",
+      "Para chegar já com os joelhos nas axilas",
+      "Para manter o peso em cima, sem dar espaço"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: princípio de posição; peso sempre em cima, sem espaço.",
+     "explicacoes": [
+      "Poupar energia não é o motivo; o risco é abrir espaço para ele.",
+      "Soltar as pegadas no caminho tira o seu controle sobre ele.",
+      "Joelhos nas axilas é a montada alta (M04), passo posterior.",
+      "Certo: princípio de posição; peso sempre em cima, sem espaço."
+     ]
+    },
+    {
+     "id": "M02-Q4",
+     "tipo": "erro",
+     "enunciado": "Você pula do joelho na barriga para a montada de uma vez. O que costuma acontecer?",
+     "alternativas": [
+      "Chega mais rápido e já fica na montada alta",
+      "Cai sem controle e ele usa o espaço para virar",
+      "Ele fica preso porque o seu peso cai de uma vez",
+      "Ele estica o braço e entrega o armlock no ar"
      ],
      "correta": 1,
-     "explicacao": "Posição antes da finalização: Estabilizar antes de atacar."
+     "explicacao": "Certo: é o erro comum, pular sem controle.",
+     "explicacoes": [
+      "Pular não leva à montada alta; costuma levar a perder a base.",
+      "Certo: é o erro comum, pular sem controle.",
+      "O peso que cai sem controle abre espaço em vez de prender.",
+      "No pulo ele protege o corpo e gira, não entrega o braço."
+     ]
     },
     {
-     "tipo": "erro",
-     "enunciado": "Qual é o erro mais comum em “Montar do joelho na barriga”?",
-     "alternativas": [
-      "Pular para a montada sem controle",
-      "Insistir na americana com o braço esticado",
-      "Subir rápido e perder a base",
-      "Ficar em cima da montada tentando apertar"
-     ],
-     "correta": 0,
-     "explicacao": "Esse é o erro típico. O certo: movimento curto."
-    },
-    {
+     "id": "M02-Q5",
      "tipo": "continuacao",
-     "enunciado": "Em “Montar do joelho na barriga”, o parceiro reage assim: “Gira para o lado”. O que vem depois?",
+     "enunciado": "Você chegou à montada vindo do joelho na barriga. O que faz agora?",
      "alternativas": [
-      "Estabilização da montada",
-      "Saída do crucifixo",
-      "Costas pelo truck (rolamento do truck)",
-      "Armlock após americana defendida"
+      "Sobe os joelhos às axilas no mesmo movimento",
+      "Ataca o armlock antes de ele perceber",
+      "Estabiliza uns 3 segundos, joelhos baixos",
+      "Volta ao joelho na barriga do outro lado"
      ],
-     "correta": 0,
-     "explicacao": "A continuação natural é Estabilização da montada, que parte de: montada – por cima."
+     "correta": 2,
+     "explicacao": "Certo: a continuação é estabilizar a montada (M03).",
+     "explicacoes": [
+      "Subir no mesmo embalo é o erro da montada alta (M04).",
+      "O armlock da montada (M07) pede montada alta e braço isolado antes.",
+      "Certo: a continuação é estabilizar a montada (M03).",
+      "Voltar ao joelho na barriga desfaz a montada que você ganhou."
+     ]
     },
     {
-     "tipo": "video",
-     "enunciado": "No vídeo, observe a execução: qual destes é um detalhe decisivo de “Montar do joelho na barriga”?",
+     "id": "M02-Q6",
+     "tipo": "situacao",
+     "enunciado": "No meio do deslize, ele gira para o lado. O que evita você cair?",
      "alternativas": [
-      "Um joelho de cada vez",
-      "Mão bem dentro da manga",
-      "Girar sem soltar o braço",
-      "Movimento curto"
+      "Levantar o quadril para acompanhar o giro",
+      "Soltar as pegadas e se apoiar no chão",
+      "Pular de vez para cair do outro lado",
+      "Manter o peso em cima dele o tempo todo"
      ],
      "correta": 3,
-     "explicacao": "Detalhe decisivo: movimento curto."
+     "explicacao": "Certo: com o peso sempre em cima, o giro dele não te derruba.",
+     "explicacoes": [
+      "Quadril alto tira o peso de cima e facilita o giro dele.",
+      "Soltar as pegadas entrega o controle e ele gira solto.",
+      "Pular é o erro comum desta técnica e piora o giro dele.",
+      "Certo: com o peso sempre em cima, o giro dele não te derruba."
+     ]
+    },
+    {
+     "id": "M02-Q7",
+     "tipo": "comparacao",
+     "enunciado": "Do 100 kg você também monta. O que muda na entrada pelo joelho na barriga?",
+     "alternativas": [
+      "O joelho já está sobre a barriga e só desliza",
+      "Você trava o quadril com o cotovelo primeiro",
+      "Você parte da montada e sobe para as axilas",
+      "Você parte das costas e passa a perna por cima"
+     ],
+     "correta": 0,
+     "explicacao": "Certo: aqui o joelho já está em cima; basta deslizar.",
+     "explicacoes": [
+      "Certo: aqui o joelho já está em cima; basta deslizar.",
+      "Travar o quadril com o cotovelo é a entrada do 100 kg (M01).",
+      "Subir para as axilas é a montada alta (M04), já montado.",
+      "Passar a perna saindo das costas é a C13, outra entrada."
+     ]
+    },
+    {
+     "id": "M02-Q8",
+     "tipo": "continuacao",
+     "enunciado": "Você está no 100 kg e quer usar esta entrada. Que transição vem antes?",
+     "alternativas": [
+      "Girar por cima da cabeça até o norte-sul",
+      "Subir o joelho sem afastar o pé de trás",
+      "Ajustar um joelho perto da cabeça dele",
+      "Subir ao joelho na barriga com o pé de trás longe"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: a transição 100 kg para joelho na barriga (L19) vem antes.",
+     "explicacoes": [
+      "Girar para o norte-sul (L20) leva a outra posição, não ao joelho.",
+      "Sem afastar o pé de trás, você sobe sem base e é derrubado.",
+      "Joelho perto da cabeça é a montada técnica (M10), já montado.",
+      "Certo: a transição 100 kg para joelho na barriga (L19) vem antes."
+     ]
     }
    ]
   },
@@ -33283,78 +33447,160 @@
     }
    ],
    "seguranca": null,
+   "ancora_memoria": "Joelhos baixos, quadril pesado, mão pronta para a ponte.",
+   "dica_drill": "1 minuto em dupla: fique montado baixo; o parceiro faz pontes para os dois lados, devagar. Abra a mão no chão do lado da ponte e volte ao centro.",
    "perguntas": [
     {
+     "id": "M03-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é o objetivo de “Estabilização da montada”?",
+     "enunciado": "Você acabou de montar. Qual é a meta desta técnica?",
      "alternativas": [
-      "Pegar as costas quando o adversário vira de bruços",
+      "Subir os joelhos até as axilas dele",
       "Manter a montada sem ser invertido",
-      "Usar o braço esticado da defesa da americana para o armlock",
-      "Estrangular com a gola cruzada por cima"
+      "Acompanhar quando ele vira de lado",
+      "Encaixar logo a primeira mão na gola"
      ],
      "correta": 1,
-     "explicacao": "Estabilização da montada serve para: manter a montada sem ser invertido."
+     "explicacao": "Certo: estabilizar é ficar montado sem ser invertido.",
+     "explicacoes": [
+      "Subir às axilas é a montada alta (M04), o passo seguinte.",
+      "Certo: estabilizar é ficar montado sem ser invertido.",
+      "Acompanhar quando ele vira de lado é a montada técnica (M10).",
+      "Atacar a gola (M05) antes de estabilizar dá espaço para a ponte."
+     ]
     },
     {
+     "id": "M03-Q2",
      "tipo": "prerequisito",
-     "enunciado": "Em “Estabilização da montada”, o que precisa estar certo antes de tudo?",
+     "enunciado": "Qual é a base para estabilizar a montada?",
      "alternativas": [
-      "Americana defendida com o braço estendido",
-      "Braço do adversário dobrado no chão",
-      "Braço dele cruzando o pescoço",
-      "Joelhos baixos e base larga"
-     ],
-     "correta": 3,
-     "explicacao": "Primeiro: joelhos baixos e base larga; sem isso a técnica não encaixa."
-    },
-    {
-     "tipo": "principio",
-     "enunciado": "Qual princípio fundamental está mais em jogo em “Estabilização da montada”?",
-     "alternativas": [
-      "Base",
-      "Desequilíbrio (kuzushi)",
-      "Ângulo",
-      "Pegadas"
-     ],
-     "correta": 0,
-     "explicacao": "Base: Centro de gravidade baixo e apoios bem distribuídos."
-    },
-    {
-     "tipo": "erro",
-     "enunciado": "Qual é o erro mais comum em “Estabilização da montada”?",
-     "alternativas": [
-      "Subir rápido e perder a base",
-      "Deixar o braço e a perna presos do mesmo lado",
-      "Ficar alto e perder o controle",
-      "Ficar de joelhos altos e sem base"
-     ],
-     "correta": 3,
-     "explicacao": "Esse é o erro típico. O certo: base larga."
-    },
-    {
-     "tipo": "continuacao",
-     "enunciado": "Em “Estabilização da montada”, o parceiro reage assim: “Faz a ponte”. O que vem depois?",
-     "alternativas": [
-      "Armlock após americana defendida",
-      "Guilhotina com braço dentro (arm-in)",
-      "Subir a montada (montada alta)",
-      "Raspagem da 50/50"
+      "Joelhos altos, já perto das axilas",
+      "Peso no peito e pernas esticadas",
+      "Joelhos baixos e base larga",
+      "Mãos na gola e cotovelos fechados"
      ],
      "correta": 2,
-     "explicacao": "A continuação natural é Subir a montada (montada alta), que parte de: montada – por cima."
+     "explicacao": "Certo: joelhos baixos e base larga seguram a ponte.",
+     "explicacoes": [
+      "Joelhos altos logo de início é o erro comum desta posição.",
+      "Pernas esticadas tiram a sua base e soltam o quadril dele.",
+      "Certo: joelhos baixos e base larga seguram a ponte.",
+      "Mãos na gola atacam, mas não dão base; você fica sem apoio."
+     ]
     },
     {
-     "tipo": "video",
-     "enunciado": "No vídeo, observe a execução: qual destes é um detalhe decisivo de “Estabilização da montada”?",
+     "id": "M03-Q3",
+     "tipo": "principio",
+     "enunciado": "Por que, na montada baixa, o seu peso fica no quadril dele?",
      "alternativas": [
-      "Movimento curto",
-      "Base larga",
-      "Pegadas fundas",
-      "Mão bem dentro da manga"
+      "Peso no quadril tira a força da ponte dele",
+      "Peso no quadril libera os braços para atacar",
+      "Peso no quadril deixa os joelhos mais altos",
+      "Peso no quadril prende as mãos dele no chão"
+     ],
+     "correta": 0,
+     "explicacao": "Certo: princípio de base; quadril pesado não sobe na ponte.",
+     "explicacoes": [
+      "Certo: princípio de base; quadril pesado não sobe na ponte.",
+      "Seus braços ainda ajustam a base; atacar vem depois.",
+      "Joelhos altos são o erro comum, não efeito do peso no quadril.",
+      "As mãos dele seguem livres; o peso segura o quadril."
+     ]
+    },
+    {
+     "id": "M03-Q4",
+     "tipo": "erro",
+     "enunciado": "Você fica montado com os joelhos altos e sem base. O que costuma acontecer?",
+     "alternativas": [
+      "Ele fica preso porque você está mais alto",
+      "Ele estica os braços e entrega o armlock",
+      "Você chega mais rápido à montada alta",
+      "Ele faz a ponte e vira você para a guarda"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: sem base, a ponte dele te inverte.",
+     "explicacoes": [
+      "Mais alto e sem base, você fica mais fácil de derrubar.",
+      "O armlock (M07) pede montada alta estável e braço isolado.",
+      "Sem base, você nem segura a montada para subir com calma.",
+      "Certo: sem base, a ponte dele te inverte."
+     ]
+    },
+    {
+     "id": "M03-Q5",
+     "tipo": "situacao",
+     "enunciado": "Montado, ele faz uma ponte forte para o lado. Como você reage?",
+     "alternativas": [
+      "Segura a gola com as duas mãos e aperta",
+      "Abre a mão no chão do lado da ponte",
+      "Sobe os joelhos para as axilas na hora",
+      "Fecha as pernas e junta os seus pés"
      ],
      "correta": 1,
-     "explicacao": "Detalhe decisivo: base larga."
+     "explicacao": "Certo: a mão aberta no chão vira base contra a ponte.",
+     "explicacoes": [
+      "Com as duas mãos na gola, nada te apoia do lado da ponte.",
+      "Certo: a mão aberta no chão vira base contra a ponte.",
+      "Subir durante a ponte é o erro da montada alta (M04).",
+      "Pés juntos estreitam a base, e a ponte te derruba."
+     ]
+    },
+    {
+     "id": "M03-Q6",
+     "tipo": "continuacao",
+     "enunciado": "A montada está estável e a ponte dele não funciona. O que vem depois?",
+     "alternativas": [
+      "Subir os dois joelhos às axilas de uma vez",
+      "Descer para o 100 kg e atacar a americana",
+      "Subir um joelho de cada vez para as axilas",
+      "Ficar parado até ele cansar de fazer a ponte"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: a continuação é a montada alta (M04), joelho por joelho.",
+     "explicacoes": [
+      "Subir rápido é o erro comum da montada alta (M04).",
+      "Descer para o 100 kg (L01) troca uma posição melhor por uma pior.",
+      "Certo: a continuação é a montada alta (M04), joelho por joelho.",
+      "Ficar parado dá tempo para ele virar de lado e escapar."
+     ]
+    },
+    {
+     "id": "M03-Q7",
+     "tipo": "comparacao",
+     "enunciado": "Ele prende seu braço e sua perna do mesmo lado para a barrigada. O que você faz?",
+     "alternativas": [
+      "Solta o braço e abre a base para esse lado",
+      "Abraça a cabeça dele com os dois braços",
+      "Sobe para a montada alta para fugir dali",
+      "Cola os joelhos e deixa o braço preso"
+     ],
+     "correta": 0,
+     "explicacao": "Certo: é a M15, manter a montada contra a barrigada.",
+     "explicacoes": [
+      "Certo: é a M15, manter a montada contra a barrigada.",
+      "Abraçar a cabeça deixa o braço preso e sem base do lado.",
+      "Subir com o braço preso tira a base e facilita a barrigada.",
+      "Braço e perna presos do mesmo lado é o erro comum da M15."
+     ]
+    },
+    {
+     "id": "M03-Q8",
+     "tipo": "principio",
+     "enunciado": "Na montada baixa, para que servem os seus pés por baixo das pernas dele?",
+     "alternativas": [
+      "Preparar o triângulo com as pernas",
+      "Subir os joelhos mais depressa",
+      "Prender a perna dele para o armlock",
+      "Dar base para ele não te rolar na ponte"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: os pés presos firmam a base contra a ponte.",
+     "explicacoes": [
+      "O triângulo da montada (M12) usa as pernas na montada alta.",
+      "Os pés presos seguram a montada baixa, não aceleram a subida.",
+      "O armlock da montada (M07) é no braço, não na perna.",
+      "Certo: os pés presos firmam a base contra a ponte."
+     ]
     }
    ]
   },
@@ -33431,78 +33677,160 @@
     }
    ],
    "seguranca": null,
+   "ancora_memoria": "Um joelho de cada vez, peso para frente.",
+   "dica_drill": "1 minuto em dupla: da montada baixa, suba um joelho por vez até as axilas enquanto o parceiro empurra de leve. Desça e repita.",
    "perguntas": [
     {
+     "id": "M04-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é o objetivo de “Subir a montada (montada alta)”?",
+     "enunciado": "A montada está estável. Para que subir os joelhos até as axilas dele?",
      "alternativas": [
-      "Acompanhar o adversário quando ele vira de lado na montada",
-      "Subir os joelhos para as axilas e preparar ataques",
-      "Estrangular com as duas mãos na gola em paralelo",
-      "Prender o braço junto ao pescoço e estrangular"
-     ],
-     "correta": 1,
-     "explicacao": "Subir a montada (montada alta) serve para: subir os joelhos para as axilas e preparar ataques."
-    },
-    {
-     "tipo": "prerequisito",
-     "enunciado": "Em “Subir a montada (montada alta)”, o que precisa estar certo antes de tudo?",
-     "alternativas": [
-      "Joelhos baixos e base larga",
-      "Primeira mão funda na gola",
-      "Bloquear o quadril do adversário",
-      "Montada estabilizada"
-     ],
-     "correta": 3,
-     "explicacao": "Primeiro: montada estabilizada; sem isso a técnica não encaixa."
-    },
-    {
-     "tipo": "principio",
-     "enunciado": "Qual princípio fundamental está mais em jogo em “Subir a montada (montada alta)”?",
-     "alternativas": [
-      "Ângulo",
-      "Posição antes da finalização",
-      "Pegadas",
-      "Postura"
-     ],
-     "correta": 1,
-     "explicacao": "Posição antes da finalização: Estabilizar antes de atacar."
-    },
-    {
-     "tipo": "erro",
-     "enunciado": "Qual é o erro mais comum em “Subir a montada (montada alta)”?",
-     "alternativas": [
-      "Fechar sem ângulo",
-      "Subir rápido e perder a base",
-      "Primeira pegada rasa",
-      "Ficar alto e perder o controle"
-     ],
-     "correta": 1,
-     "explicacao": "Esse é o erro típico. O certo: um joelho de cada vez."
-    },
-    {
-     "tipo": "continuacao",
-     "enunciado": "Em “Subir a montada (montada alta)”, o parceiro reage assim: “Empurra os joelhos”. O que vem depois?",
-     "alternativas": [
-      "Gola cruzada da montada",
-      "Pegar as costas da montada",
-      "Montar do joelho na barriga",
-      "Manter a montada contra a barrigada"
+      "Tirar os braços dele de cena e preparar ataques",
+      "Prender as pernas dele com os pés por baixo",
+      "Sair da montada para o joelho na barriga",
+      "Tirar o peso do quadril para travar a ponte"
      ],
      "correta": 0,
-     "explicacao": "A continuação natural é Gola cruzada da montada, que parte de: montada – por cima."
+     "explicacao": "Certo: joelhos nas axilas deixam os braços dele no alto, prontos para o ataque.",
+     "explicacoes": [
+      "Certo: joelhos nas axilas deixam os braços dele no alto, prontos para o ataque.",
+      "Pés por baixo das pernas é a montada baixa (M03), não a alta.",
+      "O joelho na barriga é outra posição; aqui você continua montado.",
+      "Tirar peso do quadril facilita a ponte; por isso estabilize antes."
+     ]
     },
     {
-     "tipo": "video",
-     "enunciado": "No vídeo, observe a execução: qual destes é um detalhe decisivo de “Subir a montada (montada alta)”?",
+     "id": "M04-Q2",
+     "tipo": "prerequisito",
+     "enunciado": "O que precisa estar pronto antes de subir a montada?",
      "alternativas": [
-      "Punho no chão",
-      "Base larga",
-      "Um joelho de cada vez",
-      "Bloquear o quadril antes de passar"
+      "Um braço dele já entre as suas pernas",
+      "A primeira mão já funda na gola dele",
+      "A montada estabilizada, sem ponte dele",
+      "Um joelho perto da cabeça, pé no quadril"
      ],
      "correta": 2,
-     "explicacao": "Detalhe decisivo: um joelho de cada vez."
+     "explicacao": "Certo: só suba depois de estabilizar (M03).",
+     "explicacoes": [
+      "Braço entre as pernas é a entrada do triângulo da montada (M12).",
+      "Primeira mão funda é o pré-requisito da gola cruzada (M05).",
+      "Certo: só suba depois de estabilizar (M03).",
+      "Joelho perto da cabeça e pé no quadril é a montada em S (CA08)."
+     ]
+    },
+    {
+     "id": "M04-Q3",
+     "tipo": "principio",
+     "enunciado": "Por que subir um joelho de cada vez?",
+     "alternativas": [
+      "Para gastar menos força das pernas",
+      "Para deixar uma mão sempre na gola",
+      "Para manter os pés presos nas pernas dele",
+      "Para não perder a base enquanto sobe"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: princípio de posição; um joelho por vez mantém a base.",
+     "explicacoes": [
+      "Economia de força não é o ponto; o risco é a ponte dele.",
+      "Você pode usar as mãos para a base; a gola não é a razão.",
+      "Para subir, os pés saem de baixo das pernas dele.",
+      "Certo: princípio de posição; um joelho por vez mantém a base."
+     ]
+    },
+    {
+     "id": "M04-Q4",
+     "tipo": "erro",
+     "enunciado": "Você sobe os dois joelhos rápido, de uma vez. O que costuma acontecer?",
+     "alternativas": [
+      "Perde a base e ele faz a ponte",
+      "Os braços dele ficam presos no alto",
+      "Você chega direto na montada em S",
+      "Ele fica sem moldura e você finaliza"
+     ],
+     "correta": 0,
+     "explicacao": "Certo: é o erro comum, subir rápido e perder a base.",
+     "explicacoes": [
+      "Certo: é o erro comum, subir rápido e perder a base.",
+      "Os braços só ficam no alto se você subir com controle.",
+      "A montada em S (CA08) parte da montada alta já estável.",
+      "A pressa abre espaço; ele usa isso para empurrar e fugir."
+     ]
+    },
+    {
+     "id": "M04-Q5",
+     "tipo": "situacao",
+     "enunciado": "Você sobe e ele empurra os seus joelhos para baixo. O que você faz?",
+     "alternativas": [
+      "Joga o peso para trás e levanta o quadril",
+      "Peso para frente e braços dele no alto",
+      "Sobe o outro joelho rápido para forçar",
+      "Desce para o lado e vai para o 100 kg"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: peso para frente e braços dele no alto vencem o empurrão.",
+     "explicacoes": [
+      "Peso para trás é o oposto do ponto de atenção e solta os braços dele.",
+      "Certo: peso para frente e braços dele no alto vencem o empurrão.",
+      "Subir rápido é o erro comum e tira a sua base.",
+      "Descer ao 100 kg entrega a montada que você tinha."
+     ]
+    },
+    {
+     "id": "M04-Q6",
+     "tipo": "continuacao",
+     "enunciado": "Os joelhos estão nas axilas e ele cola os braços no corpo. Qual ataque vem?",
+     "alternativas": [
+      "Armlock girando no braço colado ao corpo",
+      "Gola cruzada com a primeira mão funda",
+      "Triângulo com os dois braços dele fora",
+      "Americana com o braço dele esticado"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: braços colados deixam a gola livre; a continuação é a M05.",
+     "explicacoes": [
+      "O armlock (M07) pede um braço isolado, não colado no corpo.",
+      "Certo: braços colados deixam a gola livre; a continuação é a M05.",
+      "O triângulo da montada (M12) pede um braço dentro das pernas.",
+      "Americana com braço esticado é o erro comum da M06."
+     ]
+    },
+    {
+     "id": "M04-Q7",
+     "tipo": "comparacao",
+     "enunciado": "Na montada alta, um braço dele fica afastado do corpo. Qual vizinha isola esse braço?",
+     "alternativas": [
+      "Montada técnica, joelho atrás das costas",
+      "Montada em S, joelho perto da cabeça",
+      "Gola cruzada, com a primeira mão funda",
+      "Montada baixa, pés por baixo das pernas"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: a montada em S (CA08) prende o braço para o armlock.",
+     "explicacoes": [
+      "A montada técnica (M10) responde a ele virar de lado.",
+      "Certo: a montada em S (CA08) prende o braço para o armlock.",
+      "A gola cruzada (M05) ataca o pescoço, não isola o braço.",
+      "A montada baixa (M03) é para estabilizar, um passo atrás."
+     ]
+    },
+    {
+     "id": "M04-Q8",
+     "tipo": "comparacao",
+     "enunciado": "Na montada alta, um braço dele fica entre as suas pernas. Que ataque usa esse braço?",
+     "alternativas": [
+      "Americana, com o punho dele no chão",
+      "Katagatame, descendo para o lado",
+      "Gola paralela, com as duas mãos",
+      "Triângulo, passando a perna por cima"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: braço dentro das pernas abre o triângulo da montada (M12).",
+     "explicacoes": [
+      "A americana (M06) usa o braço dobrado no chão, fora das pernas.",
+      "O katagatame (M09) usa o braço cruzando o pescoço.",
+      "A gola paralela (M14) ataca o pescoço com as mãos, sem o braço.",
+      "Certo: braço dentro das pernas abre o triângulo da montada (M12)."
+     ]
     }
    ]
   },
@@ -33593,78 +33921,160 @@
     }
    ],
    "seguranca": "Aplique a pressão devagar e solte no primeiro tapinha. Em dúvida de regra ou segurança, o professor decide.",
+   "ancora_memoria": "Primeira funda, segunda cruza, peito desce.",
+   "dica_drill": "1 minuto em dupla: montado, encaixe a primeira mão funda, a segunda na gola oposta e abra os cotovelos sem apertar. Solte e troque a mão da frente.",
    "perguntas": [
     {
+     "id": "M05-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é o objetivo de “Gola cruzada da montada”?",
+     "enunciado": "Montado, você encaixa uma mão funda na gola dele. O que esta técnica busca?",
      "alternativas": [
-      "Estrangular com a gola cruzada por cima",
-      "Manter a montada sem ser invertido",
-      "Torcer o ombro com o punho colado no chão",
-      "Subir os joelhos para as axilas e preparar ataques"
-     ],
-     "correta": 0,
-     "explicacao": "Gola cruzada da montada serve para: estrangular com a gola cruzada por cima."
-    },
-    {
-     "tipo": "prerequisito",
-     "enunciado": "Em “Gola cruzada da montada”, o que precisa estar certo antes de tudo?",
-     "alternativas": [
-      "Primeira mão funda na gola",
-      "Braço do adversário dobrado no chão",
-      "Mão dentro da própria manga",
-      "Joelhos baixos e base larga"
-     ],
-     "correta": 0,
-     "explicacao": "Primeiro: primeira mão funda na gola; sem isso a técnica não encaixa."
-    },
-    {
-     "tipo": "principio",
-     "enunciado": "Qual princípio fundamental está mais em jogo em “Gola cruzada da montada”?",
-     "alternativas": [
-      "Base",
-      "Ângulo",
-      "Pegadas",
-      "Controle de quadril"
+      "Estrangular com as mãos paralelas na gola",
+      "Estrangular com a mão dentro da manga",
+      "Estrangular com as mãos cruzadas na gola",
+      "Torcer o ombro com o punho dele no chão"
      ],
      "correta": 2,
-     "explicacao": "Pegadas: Saber qual pegada vem primeiro e por quê."
+     "explicacao": "Certo: as duas mãos cruzadas na gola fecham o estrangulamento.",
+     "explicacoes": [
+      "Mãos paralelas, palmas na mesma direção, é a gola paralela (M14).",
+      "Mão dentro da própria manga é o Ezequiel da montada (M08).",
+      "Certo: as duas mãos cruzadas na gola fecham o estrangulamento.",
+      "Torcer o ombro com o punho no chão é a americana (M06)."
+     ]
     },
     {
+     "id": "M05-Q2",
+     "tipo": "prerequisito",
+     "enunciado": "Qual é a primeira ação que faz esta gola funcionar?",
+     "alternativas": [
+      "Primeira mão bem funda na gola dele",
+      "Segunda mão na gola antes da primeira",
+      "Cotovelos fechados junto ao seu peito",
+      "Peito alto, bem longe do rosto dele"
+     ],
+     "correta": 0,
+     "explicacao": "Certo: sem a primeira mão funda, a gola não aperta.",
+     "explicacoes": [
+      "Certo: sem a primeira mão funda, a gola não aperta.",
+      "A ordem é primeira mão funda, depois a segunda na gola oposta.",
+      "Cotovelos fechados não cortam; no final eles abrem.",
+      "Peito alto tira o peso; no final o peito desce."
+     ]
+    },
+    {
+     "id": "M05-Q3",
+     "tipo": "principio",
+     "enunciado": "No final da gola cruzada, por que abrir os cotovelos e descer o peito?",
+     "alternativas": [
+      "Para puxar a cabeça dele para fora do chão",
+      "Para trocar o estrangulamento pela americana",
+      "Para os punhos fecharem os lados do pescoço",
+      "Para deixar a segunda mão sair da gola"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: princípio de alavanca; cotovelos abertos fecham o pescoço.",
+     "explicacoes": [
+      "Levantar a cabeça dele não aperta; o corte vem dos punhos.",
+      "A americana (M06) é outro ataque, no braço, não no pescoço.",
+      "Certo: princípio de alavanca; cotovelos abertos fecham o pescoço.",
+      "As duas mãos ficam na gola até o fim do aperto."
+     ]
+    },
+    {
+     "id": "M05-Q4",
      "tipo": "erro",
-     "enunciado": "Qual é o erro mais comum em “Gola cruzada da montada”?",
+     "enunciado": "Montado, você encaixa a primeira mão rasa na gola. O que acontece?",
      "alternativas": [
-      "Ficar em cima da montada tentando apertar",
-      "Primeira pegada rasa",
-      "Insistir na americana com o braço esticado",
-      "Pegadas rasas"
+      "O peso da montada compensa e aperta igual",
+      "Mesmo com o peito baixo, o aperto não chega",
+      "A segunda mão entra mais funda e resolve",
+      "Ele perde a ponte e precisa bater logo"
      ],
      "correta": 1,
-     "explicacao": "Esse é o erro típico. O certo: primeira mão funda."
+     "explicacao": "Certo: é o erro comum; montado ou não, pegada rasa não aperta.",
+     "explicacoes": [
+      "O peso por cima não corrige a pegada rasa; falta alcance no pescoço.",
+      "Certo: é o erro comum; montado ou não, pegada rasa não aperta.",
+      "A segunda mão depende da primeira; ela não salva a pegada rasa.",
+      "A pegada rasa não mexe na ponte dele e não força o tapinha."
+     ]
     },
     {
+     "id": "M05-Q5",
      "tipo": "continuacao",
-     "enunciado": "Em “Gola cruzada da montada”, o parceiro reage assim: “Empurra os cotovelos”. O que vem depois?",
+     "enunciado": "Ele empurra os seus cotovelos para proteger o pescoço. Qual ataque vem?",
      "alternativas": [
-      "Montar do joelho na barriga",
-      "Raspagem da Reverse De La Riva",
-      "Rolamento de frente",
-      "Armlock da montada"
+      "Apertar mais forte a mesma gola cruzada",
+      "Americana com o braço dele esticado",
+      "Armlock no braço que empurrou",
+      "Soltar a gola e descer para o 100 kg"
      ],
-     "correta": 3,
-     "explicacao": "A continuação natural é Armlock da montada, que parte de: montada – por cima."
+     "correta": 2,
+     "explicacao": "Certo: o braço que empurra fica longe do corpo; a continuação é a M07.",
+     "explicacoes": [
+      "Brigar de força com ele empurrando cansa e não fecha a gola.",
+      "Americana com braço esticado é o erro comum da M06.",
+      "Certo: o braço que empurra fica longe do corpo; a continuação é a M07.",
+      "Descer para o 100 kg troca a montada por uma posição pior."
+     ]
     },
     {
-     "tipo": "video",
-     "enunciado": "No vídeo, observe a execução: qual destes é um detalhe decisivo de “Gola cruzada da montada”?",
+     "id": "M05-Q6",
+     "tipo": "situacao",
+     "enunciado": "Numa final, o lutador montado encaixa a gola cruzada e finaliza. O que deu firmeza ao aperto?",
      "alternativas": [
-      "Braço dele colado no próprio pescoço",
-      "Primeira mão funda",
-      "Base larga",
-      "Bloquear o quadril antes de passar"
+      "Montada estável e primeira pegada funda",
+      "Montada alta e as duas pegadas rasas",
+      "Pegada na manga e braço dele isolado",
+      "Ataque rápido antes de estabilizar"
+     ],
+     "correta": 0,
+     "explicacao": "Certo: posição estável primeiro, depois a pegada profunda.",
+     "explicacoes": [
+      "Certo: posição estável primeiro, depois a pegada profunda.",
+      "Pegadas rasas são o erro comum e não apertam.",
+      "Pegada na manga é do Ezequiel (M08); braço isolado é do armlock.",
+      "Atacar sem estabilizar dá espaço para a ponte e a saída."
+     ]
+    },
+    {
+     "id": "M05-Q7",
+     "tipo": "comparacao",
+     "enunciado": "Por baixo da montada, qual é o ponto-chave para defender esta gola?",
+     "alternativas": [
+      "Empurrar o peito dele com os braços esticados",
+      "Bloquear a segunda pegada antes de entrar",
+      "Fazer a ponte reta antes de cobrir o pescoço",
+      "Segurar a primeira mão e esperar ele cansar"
      ],
      "correta": 1,
-     "explicacao": "Detalhe decisivo: primeira mão funda."
+     "explicacao": "Certo: é a defesa S22; sem a segunda pegada, não há gola.",
+     "explicacoes": [
+      "Braços esticados no peito entregam o armlock da montada (M07).",
+      "Certo: é a defesa S22; sem a segunda pegada, não há gola.",
+      "Ponte com o pescoço aberto deixa a segunda mão entrar.",
+      "Só segurar a primeira mão deixa a segunda livre para entrar."
+     ]
+    },
+    {
+     "id": "M05-Q8",
+     "tipo": "situacao",
+     "enunciado": "No treino, a gola cruzada está encaixada. Como você aplica a pressão?",
+     "alternativas": [
+      "Fecha rápido para ele não ter tempo de defender",
+      "Aperta forte de uma vez até ele bater",
+      "Abre os cotovelos devagar e solta no tapinha",
+      "Mantém o aperto um pouco depois do tapinha"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: pressão devagar dá tempo de bater; solte no primeiro tapinha.",
+     "explicacoes": [
+      "Aperto rápido no pescoço tira do parceiro o tempo de bater.",
+      "Força de uma vez tira o controle da pressão e machuca.",
+      "Certo: pressão devagar dá tempo de bater; solte no primeiro tapinha.",
+      "Depois do tapinha, qualquer pressão a mais é risco de lesão."
+     ]
     }
    ]
   },
@@ -33735,78 +34145,160 @@
     }
    ],
    "seguranca": "Aplique a pressão devagar e solte no primeiro tapinha. Em dúvida de regra ou segurança, o professor decide.",
+   "ancora_memoria": "Punho no chão, cotovelo perto, arrasta e levanta.",
+   "dica_drill": "1 minuto em dupla: montado, prenda o punho do parceiro no chão, faça a figura 4 e arraste até o quadril sem levantar. Ele estica o braço; você gira para o armlock, sem aplicar.",
    "perguntas": [
     {
+     "id": "M06-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é o objetivo de “Americana da montada”?",
+     "enunciado": "Montado, o braço dele está dobrado no chão. O que a americana busca?",
      "alternativas": [
-      "Estrangular com a gola cruzada por cima",
-      "Torcer o ombro com o punho colado no chão",
-      "Não ser invertido pela barrigada",
-      "Subir os joelhos para as axilas e preparar ataques"
+      "Esticar o cotovelo dele girando por cima",
+      "Torcer o ombro com o punho dele no chão",
+      "Prender o braço junto ao pescoço e apertar",
+      "Fechar as pernas no braço e na cabeça dele"
      ],
      "correta": 1,
-     "explicacao": "Americana da montada serve para: torcer o ombro com o punho colado no chão."
+     "explicacao": "Certo: punho colado no chão e ombro torcido.",
+     "explicacoes": [
+      "Esticar o cotovelo girando é o armlock da montada (M07).",
+      "Certo: punho colado no chão e ombro torcido.",
+      "Braço junto ao pescoço é o katagatame da montada (M09).",
+      "Pernas no braço e na cabeça é o triângulo da montada (M12)."
+     ]
     },
     {
+     "id": "M06-Q2",
      "tipo": "prerequisito",
-     "enunciado": "Em “Americana da montada”, o que precisa estar certo antes de tudo?",
+     "enunciado": "O que precisa acontecer antes de montar a figura 4?",
      "alternativas": [
-      "Braço do adversário dobrado no chão",
-      "Braço dele cruzando o pescoço",
-      "Joelhos baixos e base larga",
-      "Primeira mão funda na gola"
-     ],
-     "correta": 0,
-     "explicacao": "Primeiro: braço do adversário dobrado no chão; sem isso a técnica não encaixa."
-    },
-    {
-     "tipo": "principio",
-     "enunciado": "Qual princípio fundamental está mais em jogo em “Americana da montada”?",
-     "alternativas": [
-      "Alavanca",
-      "Ângulo",
-      "Desequilíbrio (kuzushi)",
-      "Espaço e moldura (frames)"
-     ],
-     "correta": 0,
-     "explicacao": "Alavanca: Usar estrutura e ângulo em vez de força."
-    },
-    {
-     "tipo": "erro",
-     "enunciado": "Qual é o erro mais comum em “Americana da montada”?",
-     "alternativas": [
-      "Ficar parado e ele escapar pela lateral",
-      "Ficar de joelhos altos e sem base",
-      "Ficar alto e perder o controle",
-      "Braço esticado"
+      "Braço dele esticado e longe do corpo",
+      "Braço dele cruzando o próprio pescoço",
+      "Braço dele preso entre as suas pernas",
+      "Braço dele dobrado, com o punho no chão"
      ],
      "correta": 3,
-     "explicacao": "Esse é o erro típico. O certo: punho no chão."
+     "explicacao": "Certo: braço dobrado com o punho no chão é o pré-requisito.",
+     "explicacoes": [
+      "Braço esticado é o erro comum: a figura 4 não torce.",
+      "Braço cruzando o pescoço é a entrada do katagatame (M09).",
+      "Braço entre as pernas é a entrada do triângulo (M12).",
+      "Certo: braço dobrado com o punho no chão é o pré-requisito."
+     ]
     },
     {
-     "tipo": "continuacao",
-     "enunciado": "Em “Americana da montada”, o parceiro reage assim: “Estica o braço”. O que vem depois?",
+     "id": "M06-Q3",
+     "tipo": "principio",
+     "enunciado": "Na americana, por que arrastar o punho dele em direção ao quadril?",
      "alternativas": [
-      "Defesa do mata-leão no chão",
-      "Armlock após americana defendida",
-      "Raspagem quando defende o triângulo",
-      "Montar do joelho na barriga"
-     ],
-     "correta": 1,
-     "explicacao": "A continuação natural é Armlock após americana defendida, que parte de: montada – por cima."
-    },
-    {
-     "tipo": "video",
-     "enunciado": "No vídeo, observe a execução: qual destes é um detalhe decisivo de “Americana da montada”?",
-     "alternativas": [
-      "Punho no chão",
-      "Girar sem soltar o braço",
-      "Pegadas fundas",
-      "Cinto de segurança antes dos ganchos"
+      "Arrastar e levantar o cotovelo gira o ombro",
+      "Arrastar estica o braço dele para o armlock",
+      "Arrastar afasta o cotovelo do corpo dele",
+      "Arrastar tira o punho do chão e alivia"
      ],
      "correta": 0,
-     "explicacao": "Detalhe decisivo: punho no chão."
+     "explicacao": "Certo: princípio de alavanca; o arrasto com o cotovelo subindo torce o ombro.",
+     "explicacoes": [
+      "Certo: princípio de alavanca; o arrasto com o cotovelo subindo torce o ombro.",
+      "Esticar o braço é o que ele faz para defender, não o seu objetivo.",
+      "O cotovelo dele deve ficar perto do corpo, não afastado.",
+      "O punho fica colado no chão durante todo o arrasto."
+     ]
+    },
+    {
+     "id": "M06-Q4",
+     "tipo": "erro",
+     "enunciado": "Você tenta a americana com o braço dele esticado. O que acontece?",
+     "alternativas": [
+      "A chave entra mais rápida e mais forte",
+      "Ele fica sem defesa e precisa bater",
+      "A figura 4 perde a alavanca no ombro",
+      "Basta levantar mais o cotovelo dele"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: é o erro comum; sem o braço dobrado, o ombro não torce.",
+     "explicacoes": [
+      "Com o braço esticado a chave perde força, não ganha.",
+      "Esticar o braço é justamente a defesa dele contra a americana.",
+      "Certo: é o erro comum; sem o braço dobrado, o ombro não torce.",
+      "Levantar o cotovelo de um braço esticado não gira o ombro."
+     ]
+    },
+    {
+     "id": "M06-Q5",
+     "tipo": "continuacao",
+     "enunciado": "Na americana, ele estica o braço para defender. O que vem depois?",
+     "alternativas": [
+      "Insistir na americana puxando mais forte",
+      "Soltar o braço e voltar à montada baixa",
+      "Dobrar o braço dele de volta na força",
+      "Armlock no braço esticado, girando"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: o braço esticado abre o armlock após americana (M13).",
+     "explicacoes": [
+      "Insistir com o braço esticado é o erro comum da M13.",
+      "Soltar o braço desperdiça o ataque que ele te entregou.",
+      "Brigar de força pelo braço cansa e dá tempo a ele.",
+      "Certo: o braço esticado abre o armlock após americana (M13)."
+     ]
+    },
+    {
+     "id": "M06-Q6",
+     "tipo": "comparacao",
+     "enunciado": "Por baixo, o que o parceiro faz para tirar a sua americana?",
+     "alternativas": [
+      "Deixa o braço dobrado no alto, perto da cabeça",
+      "Cola o cotovelo no corpo e tira o punho do chão",
+      "Empurra seu peito com os dois braços esticados",
+      "Segura a própria faixa para travar o braço"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: é a mesma defesa da americana que se aprende no 100 kg (S23), cotovelo colado e punho fora do chão; na montada ela vale igual.",
+     "explicacoes": [
+      "Braço dobrado no alto é o erro comum da defesa (S23).",
+      "Certo: é a mesma defesa da americana que se aprende no 100 kg (S23), cotovelo colado e punho fora do chão; na montada ela vale igual.",
+      "Braços esticados no peito entregam o armlock da montada (M07).",
+      "Segurar a faixa é a defesa da kimura (S19), técnica vizinha."
+     ]
+    },
+    {
+     "id": "M06-Q7",
+     "tipo": "comparacao",
+     "enunciado": "A americana do 100 kg tem a mesma mecânica. O que muda na da montada?",
+     "alternativas": [
+      "A figura 4 passa por cima do braço dele",
+      "O braço dele fica esticado, não dobrado",
+      "O punho sai do chão para subir o cotovelo",
+      "Só a posição: aqui você está montado"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: a mecânica é a da L01; muda o lugar de onde você ataca.",
+     "explicacoes": [
+      "Nas duas, a figura 4 passa por baixo do braço dele.",
+      "Braço esticado é o erro comum nas duas versões.",
+      "Nas duas, o punho fica colado no chão durante a chave.",
+      "Certo: a mecânica é a da L01; muda o lugar de onde você ataca."
+     ]
+    },
+    {
+     "id": "M06-Q8",
+     "tipo": "situacao",
+     "enunciado": "No treino, a americana está encaixada. Como você aplica a pressão?",
+     "alternativas": [
+      "Levanta o cotovelo de uma vez, sem esperar",
+      "Torce com força até ouvir o tapinha",
+      "Arrasta devagar e solta no primeiro tapinha",
+      "Segura um pouco depois do tapinha"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: pressão devagar dá tempo de bater; solte no primeiro tapinha.",
+     "explicacoes": [
+      "Levantar de uma vez machuca o ombro antes de ele poder bater.",
+      "Força bruta no ombro tira o controle da pressão e machuca.",
+      "Certo: pressão devagar dá tempo de bater; solte no primeiro tapinha.",
+      "Depois do tapinha, qualquer pressão a mais é risco de lesão."
+     ]
     }
    ]
   },
@@ -33901,78 +34393,160 @@
     }
    ],
    "seguranca": "Aplique a pressão devagar e solte no primeiro tapinha. Em dúvida de regra ou segurança, o professor decide.",
+   "ancora_memoria": "Isola no alto, gira sem soltar, senta e aperta os joelhos.",
+   "dica_drill": "1 minuto em dupla: da montada alta, isole o braço, gire sem soltar e sente com os joelhos apertados, sem aplicar. Volte à montada e troque o lado.",
    "perguntas": [
     {
+     "id": "M07-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é o objetivo de “Armlock da montada”?",
+     "enunciado": "Montado alto, um braço dele está isolado. O que esta técnica busca?",
      "alternativas": [
-      "Não ser invertido pela barrigada",
-      "Pegar as costas quando o adversário vira de bruços",
-      "Finalizar o braço girando da montada",
-      "Subir os joelhos para as axilas e preparar ataques"
+      "Torcer o ombro com o punho dele no chão",
+      "Prender o braço junto ao pescoço e descer",
+      "Acompanhar quando ele vira de lado",
+      "Finalizar o braço girando da montada"
      ],
-     "correta": 2,
-     "explicacao": "Armlock da montada serve para: finalizar o braço girando da montada."
+     "correta": 3,
+     "explicacao": "Certo: você gira da montada e estica o braço isolado.",
+     "explicacoes": [
+      "Torcer o ombro com o punho no chão é a americana (M06).",
+      "Braço junto ao pescoço, descendo para o lado, é o katagatame (M09).",
+      "Acompanhar quando ele vira de lado é a montada técnica (M10).",
+      "Certo: você gira da montada e estica o braço isolado."
+     ]
     },
     {
+     "id": "M07-Q2",
      "tipo": "prerequisito",
-     "enunciado": "Em “Armlock da montada”, o que precisa estar certo antes de tudo?",
+     "enunciado": "De onde sai o armlock da montada?",
      "alternativas": [
-      "Primeira mão funda na gola",
-      "Joelhos baixos e base larga",
-      "Montada alta com o braço dele isolado",
-      "Braço do adversário dobrado no chão"
-     ],
-     "correta": 2,
-     "explicacao": "Primeiro: montada alta com o braço dele isolado; sem isso a técnica não encaixa."
-    },
-    {
-     "tipo": "principio",
-     "enunciado": "Qual princípio fundamental está mais em jogo em “Armlock da montada”?",
-     "alternativas": [
-      "Ângulo",
-      "Posição antes da finalização",
-      "Espaço e moldura (frames)",
-      "Base"
+      "Joelho na barriga, com ele empurrando",
+      "Montada alta, com o braço isolado",
+      "Montada baixa, pés nas pernas dele",
+      "Braço dele dobrado, punho no chão"
      ],
      "correta": 1,
-     "explicacao": "Posição antes da finalização: Estabilizar antes de atacar."
+     "explicacao": "Certo: montada alta com braço isolado é o pré-requisito.",
+     "explicacoes": [
+      "Empurrão no joelho é a entrada do armlock do joelho na barriga (L15).",
+      "Certo: montada alta com braço isolado é o pré-requisito.",
+      "A montada baixa (M03) serve para estabilizar; ainda falta subir.",
+      "Braço dobrado com punho no chão é a entrada da americana (M06)."
+     ]
     },
     {
+     "id": "M07-Q3",
      "tipo": "erro",
-     "enunciado": "Qual é o erro mais comum em “Armlock da montada”?",
+     "enunciado": "Montado, você gira para o armlock e solta o braço para se apoiar. O que acontece?",
      "alternativas": [
-      "Soltar o braço no giro",
-      "Ficar parado e ele escapar pela lateral",
-      "Insistir na americana com o braço esticado",
-      "Primeira pegada rasa"
-     ],
-     "correta": 0,
-     "explicacao": "Esse é o erro típico. O certo: girar sem soltar o braço."
-    },
-    {
-     "tipo": "continuacao",
-     "enunciado": "Em “Armlock da montada”, o parceiro reage assim: “Junta as mãos”. O que vem depois?",
-     "alternativas": [
-      "Katagatame da montada",
-      "Estrangulamento Von Flue (contra a guilhotina)",
-      "Guilhotina com braço dentro (arm-in)",
-      "Montar do joelho na barriga"
-     ],
-     "correta": 0,
-     "explicacao": "A continuação natural é Katagatame da montada, que parte de: montada – por cima."
-    },
-    {
-     "tipo": "video",
-     "enunciado": "No vídeo, observe a execução: qual destes é um detalhe decisivo de “Armlock da montada”?",
-     "alternativas": [
-      "Punho no chão",
-      "Um joelho de cada vez",
-      "Girar sem soltar o braço",
-      "Pegadas fundas"
+      "Seus joelhos seguram o braço até você sentar",
+      "Você cai sentado e o braço fica esticado",
+      "Ele recolhe o braço e escapa no giro",
+      "Ele fica preso porque está por baixo"
      ],
      "correta": 2,
-     "explicacao": "Detalhe decisivo: girar sem soltar o braço."
+     "explicacao": "Certo: é o erro comum; no giro você sai do quadril dele e abre espaço.",
+     "explicacoes": [
+      "Os joelhos só apertam depois de sentar; no giro, quem segura é a mão.",
+      "Solto, o braço volta para o corpo dele em vez de ficar esticado.",
+      "Certo: é o erro comum; no giro você sai do quadril dele e abre espaço.",
+      "Ao girar você sai de cima do quadril, e ele ganha espaço para fugir."
+     ]
+    },
+    {
+     "id": "M07-Q4",
+     "tipo": "principio",
+     "enunciado": "No final do armlock, por que manter o polegar dele para cima?",
+     "alternativas": [
+      "Assim ele não consegue juntar as mãos",
+      "Assim a pressão vai toda para o ombro",
+      "Assim ele não consegue girar o corpo",
+      "Assim o cotovelo fica contra a alavanca"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: princípio de alavanca; o cotovelo fica virado contra o seu quadril.",
+     "explicacoes": [
+      "Juntar as mãos é a defesa dele antes de esticar; o polegar não impede.",
+      "Pressão no ombro é a americana (M06); aqui o alvo é o cotovelo.",
+      "Ele ainda pode girar; quem segura o corpo são os joelhos apertados.",
+      "Certo: princípio de alavanca; o cotovelo fica virado contra o seu quadril."
+     ]
+    },
+    {
+     "id": "M07-Q5",
+     "tipo": "continuacao",
+     "enunciado": "Na entrada do armlock, ele recolhe e o braço dele fica cruzando o pescoço. O que vem?",
+     "alternativas": [
+      "Puxar o braço com força até soltar",
+      "Americana com o braço dele esticado",
+      "Katagatame, cabeça colada no braço",
+      "Gola cruzada com a primeira mão rasa"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: braço cruzando o pescoço abre o katagatame (M09).",
+     "explicacoes": [
+      "Brigar de força pelo braço cansa e não encaixa o armlock.",
+      "Americana com braço esticado é o erro comum da M06.",
+      "Certo: braço cruzando o pescoço abre o katagatame (M09).",
+      "Primeira mão rasa é o erro comum da gola cruzada (M05)."
+     ]
+    },
+    {
+     "id": "M07-Q6",
+     "tipo": "comparacao",
+     "enunciado": "Por baixo da montada, como se defende este armlock?",
+     "alternativas": [
+      "Esticar o braço e puxar para trás",
+      "Fazer a ponte reta, sem mexer as mãos",
+      "Empurrar os joelhos dele com os braços",
+      "Juntar as mãos e virar para o braço preso"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: é a defesa do armlock da montada (S16).",
+     "explicacoes": [
+      "Esticar o braço puxando é o erro comum da defesa (S16).",
+      "A ponte reta não tira o braço do lugar onde ele está preso.",
+      "Empurrar com os braços longe do corpo entrega mais o braço.",
+      "Certo: é a defesa do armlock da montada (S16)."
+     ]
+    },
+    {
+     "id": "M07-Q7",
+     "tipo": "comparacao",
+     "enunciado": "No armlock do joelho na barriga também não se solta o braço. O que muda na entrada daqui?",
+     "alternativas": [
+      "O braço vem do empurrão dele no seu joelho",
+      "O braço vem isolado na montada alta",
+      "O braço vem dobrado, com o punho no chão",
+      "O braço vem preso no 100 kg, entre as pernas"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: na montada, o braço é isolado da montada alta.",
+     "explicacoes": [
+      "O empurrão no joelho é a entrada do armlock do joelho na barriga (L15).",
+      "Certo: na montada, o braço é isolado da montada alta.",
+      "Braço dobrado com punho no chão é a americana da montada (M06).",
+      "Braço preso entre as pernas no 100 kg é o armlock do 100 kg (L03)."
+     ]
+    },
+    {
+     "id": "M07-Q8",
+     "tipo": "situacao",
+     "enunciado": "No treino, você sentou e o braço está esticado. Como aplica a pressão?",
+     "alternativas": [
+      "Sobe o quadril rápido para ele não fugir",
+      "Puxa o braço com força até ele bater",
+      "Sobe o quadril devagar e solta no tapinha",
+      "Segura a pressão um pouco depois do tapinha"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: pressão devagar dá tempo de bater; solte no primeiro tapinha.",
+     "explicacoes": [
+      "Quadril rápido no armlock pode lesionar o cotovelo do parceiro.",
+      "Força bruta no braço tira o controle da pressão e machuca.",
+      "Certo: pressão devagar dá tempo de bater; solte no primeiro tapinha.",
+      "Depois do tapinha, qualquer pressão a mais é risco de lesão."
+     ]
     }
    ]
   },
@@ -34038,78 +34612,160 @@
     }
    ],
    "seguranca": "Aplique a pressão devagar e solte no primeiro tapinha. Em dúvida de regra ou segurança, o professor decide.",
+   "ancora_memoria": "Mão funda na manga, peito desce, cotovelos fecham.",
+   "dica_drill": "1 minuto em dupla: montado, ponha a mão funda na manga, passe o antebraço pelo pescoço e a outra mão atrás da cabeça, sem apertar. Solte e troque o braço.",
    "perguntas": [
     {
+     "id": "M08-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é o objetivo de “Ezequiel da montada”?",
+     "enunciado": "Montado, você põe a mão dentro da própria manga. O que esta técnica busca?",
      "alternativas": [
-      "Usar o braço esticado da defesa da americana para o armlock",
-      "Subir os joelhos para as axilas e preparar ataques",
-      "Não ser invertido pela barrigada",
-      "Estrangular com a manga da montada"
+      "Estrangular com as mãos cruzadas na gola",
+      "Estrangular com as mãos paralelas na gola",
+      "Prender o braço dele junto ao pescoço",
+      "Estrangular usando a manga, montado"
      ],
      "correta": 3,
-     "explicacao": "Ezequiel da montada serve para: estrangular com a manga da montada."
+     "explicacao": "Certo: é o Ezequiel, estrangulamento com a manga.",
+     "explicacoes": [
+      "Mãos cruzadas na gola é a gola cruzada da montada (M05).",
+      "Mãos paralelas na gola é a gola paralela da montada (M14).",
+      "Braço junto ao pescoço é o katagatame da montada (M09).",
+      "Certo: é o Ezequiel, estrangulamento com a manga."
+     ]
     },
     {
+     "id": "M08-Q2",
      "tipo": "prerequisito",
-     "enunciado": "Em “Ezequiel da montada”, o que precisa estar certo antes de tudo?",
+     "enunciado": "Qual pegada faz o Ezequiel funcionar?",
      "alternativas": [
-      "Mão dentro da própria manga",
-      "Braço do adversário dobrado no chão",
-      "Bloquear o quadril do adversário",
-      "Joelho na barriga estável"
+      "Mão bem dentro da própria manga",
+      "Primeira mão funda na gola dele",
+      "Braço dele cruzando o pescoço",
+      "Duas pegadas fundas na gola dele"
      ],
      "correta": 0,
-     "explicacao": "Primeiro: mão dentro da própria manga; sem isso a técnica não encaixa."
+     "explicacao": "Certo: a mão funda na manga é a âncora do aperto.",
+     "explicacoes": [
+      "Certo: a mão funda na manga é a âncora do aperto.",
+      "Primeira mão funda na gola é a entrada da gola cruzada (M05).",
+      "Braço cruzando o pescoço é a entrada do katagatame (M09).",
+      "Duas pegadas na gola são da gola paralela (M14)."
+     ]
     },
     {
+     "id": "M08-Q3",
      "tipo": "principio",
-     "enunciado": "Qual princípio fundamental está mais em jogo em “Ezequiel da montada”?",
+     "enunciado": "No Ezequiel montado, para que descer o peso do peito?",
      "alternativas": [
-      "Timing / ação-reação",
-      "Desequilíbrio (kuzushi)",
-      "Pegadas",
-      "Posição antes da finalização"
-     ],
-     "correta": 2,
-     "explicacao": "Pegadas: Saber qual pegada vem primeiro e por quê."
-    },
-    {
-     "tipo": "erro",
-     "enunciado": "Qual é o erro mais comum em “Ezequiel da montada”?",
-     "alternativas": [
-      "Fechar sem ângulo",
-      "Pegadas rasas",
-      "Pegada solta",
-      "Braço esticado"
-     ],
-     "correta": 2,
-     "explicacao": "Esse é o erro típico. O certo: mão bem dentro da manga."
-    },
-    {
-     "tipo": "continuacao",
-     "enunciado": "Em “Ezequiel da montada”, o parceiro reage assim: “Afasta a cabeça”. O que vem depois?",
-     "alternativas": [
-      "Gola cruzada da montada",
-      "Armlock após americana defendida",
-      "Montar do 100 kg",
-      "Guarda 50/50"
-     ],
-     "correta": 0,
-     "explicacao": "A continuação natural é Gola cruzada da montada, que parte de: montada – por cima."
-    },
-    {
-     "tipo": "video",
-     "enunciado": "No vídeo, observe a execução: qual destes é um detalhe decisivo de “Ezequiel da montada”?",
-     "alternativas": [
-      "Cinto de segurança antes dos ganchos",
-      "Mão bem dentro da manga",
-      "Usar a reação dele",
-      "Mão livre para apoiar"
+      "Para o peso substituir a pegada na manga",
+      "Para o peso ajudar os cotovelos a fechar",
+      "Para abrir os cotovelos como na gola cruzada",
+      "Para soltar a mão de trás da cabeça dele"
      ],
      "correta": 1,
-     "explicacao": "Detalhe decisivo: mão bem dentro da manga."
+     "explicacao": "Certo: o peso do peito ajuda o antebraço a fechar no pescoço.",
+     "explicacoes": [
+      "Sem a mão funda na manga, o peso sozinho não aperta.",
+      "Certo: o peso do peito ajuda o antebraço a fechar no pescoço.",
+      "Cotovelos abertos são da gola cruzada (M05); aqui eles fecham.",
+      "A mão atrás da cabeça fica lá; é ela que segura o apoio."
+     ]
+    },
+    {
+     "id": "M08-Q4",
+     "tipo": "erro",
+     "enunciado": "Montado, sua mão pega só a ponta da manga. O que acontece?",
+     "alternativas": [
+      "O peso da montada segura a pegada sozinho",
+      "A manga estica e o aperto fica mais forte",
+      "A pegada escapa e o aperto não fecha",
+      "Ele perde o espaço para afastar a cabeça"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: é o erro comum, pegada solta, mesmo estando montado.",
+     "explicacoes": [
+      "Estar por cima não prende a manga; a pegada solta escapa igual.",
+      "Manga esticada só deixa a pegada mais fácil de soltar.",
+      "Certo: é o erro comum, pegada solta, mesmo estando montado.",
+      "Com a pegada solta, ele tem ainda mais espaço para afastar a cabeça."
+     ]
+    },
+    {
+     "id": "M08-Q5",
+     "tipo": "continuacao",
+     "enunciado": "Ele afasta a cabeça e foge do Ezequiel. Qual ataque vem depois?",
+     "alternativas": [
+      "Insistir no Ezequiel com a pegada solta",
+      "Americana com o braço dele esticado",
+      "Descer para o 100 kg e tentar de lá",
+      "Gola cruzada, com a primeira mão funda"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: a continuação publicada é a gola cruzada (M05).",
+     "explicacoes": [
+      "Insistir com a pegada solta repete o erro comum.",
+      "Americana com braço esticado é o erro comum da M06.",
+      "Descer para o 100 kg (L09) troca a montada por posição pior.",
+      "Certo: a continuação publicada é a gola cruzada (M05)."
+     ]
+    },
+    {
+     "id": "M08-Q6",
+     "tipo": "comparacao",
+     "enunciado": "O Ezequiel também sai da guarda e do 100 kg. O que você usa a seu favor na montada?",
+     "alternativas": [
+      "As pernas puxando ele para baixo",
+      "O peito no peito, de lado para ele",
+      "O braço dele preso entre as pernas",
+      "Seu peso por cima, descendo o peito"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: montado, o peso do peito para baixo ajuda a fechar.",
+     "explicacoes": [
+      "Puxar com as pernas é do Ezequiel da guarda (G10), por baixo.",
+      "Peito no peito, de lado, é o Ezequiel por cima no 100 kg (L09).",
+      "Braço entre as pernas é a entrada do triângulo da montada (M12).",
+      "Certo: montado, o peso do peito para baixo ajuda a fechar."
+     ]
+    },
+    {
+     "id": "M08-Q7",
+     "tipo": "situacao",
+     "enunciado": "Montado, a mão já está funda na manga. Qual é o próximo passo?",
+     "alternativas": [
+      "Fechar os cotovelos antes de passar o braço",
+      "Passar o antebraço pela frente do pescoço",
+      "Pegar a gola dele com a mão de trás",
+      "Subir para a montada em S primeiro"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: depois da manga, o antebraço passa pela frente do pescoço.",
+     "explicacoes": [
+      "Fechar os cotovelos é o último passo, depois do braço no pescoço.",
+      "Certo: depois da manga, o antebraço passa pela frente do pescoço.",
+      "A mão de trás vai atrás da cabeça, não na gola.",
+      "A montada em S (CA08) prepara o armlock, não o Ezequiel."
+     ]
+    },
+    {
+     "id": "M08-Q8",
+     "tipo": "situacao",
+     "enunciado": "No treino, o Ezequiel está encaixado. Como você aplica a pressão?",
+     "alternativas": [
+      "Fecha os cotovelos rápido, antes de ele defender",
+      "Aperta forte de uma vez até ele bater",
+      "Fecha os cotovelos devagar e solta no tapinha",
+      "Mantém o aperto um pouco depois do tapinha"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: pressão devagar dá tempo de bater; solte no primeiro tapinha.",
+     "explicacoes": [
+      "Aperto rápido no pescoço tira do parceiro o tempo de bater.",
+      "Força de uma vez tira o controle da pressão e machuca.",
+      "Certo: pressão devagar dá tempo de bater; solte no primeiro tapinha.",
+      "Depois do tapinha, qualquer pressão a mais é risco de lesão."
+     ]
     }
    ]
   },
@@ -34170,78 +34826,160 @@
     }
    ],
    "seguranca": "Aplique a pressão devagar e solte no primeiro tapinha. Em dúvida de regra ou segurança, o professor decide.",
+   "ancora_memoria": "Braço no pescoço, desce do outro lado, quadril baixo.",
+   "dica_drill": "1 minuto em dupla: da montada, empurre o braço dele até cruzar o pescoço, cole a cabeça, desça para o lado oposto e feche as mãos, sem apertar. Volte à montada e troque o lado.",
    "perguntas": [
     {
+     "id": "M09-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é o objetivo de “Katagatame da montada”?",
+     "enunciado": "Na montada, você empurra o braço dele até cruzar o pescoço. O que você busca?",
      "alternativas": [
-      "Não ser invertido pela barrigada",
-      "Usar o braço esticado da defesa da americana para o armlock",
-      "Prender o braço junto ao pescoço e estrangular",
-      "Estrangular com a gola cruzada por cima"
+      "Esticar o braço dele girando para o lado",
+      "Estrangular com o próprio braço dele",
+      "Torcer o ombro com o punho no chão",
+      "Fechar as pernas em triângulo no pescoço"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: o braço dele vira parte do estrangulamento.",
+     "explicacoes": [
+      "Girar e esticar o braço é o armlock da montada (M07).",
+      "Certo: o braço dele vira parte do estrangulamento.",
+      "Punho no chão e ombro torcido é a americana da montada (M06).",
+      "Triângulo de pernas por cima é o triângulo da montada (M12)."
+     ]
+    },
+    {
+     "id": "M09-Q2",
+     "tipo": "prerequisito",
+     "enunciado": "Antes de descer da montada no katagatame, o que precisa estar certo?",
+     "alternativas": [
+      "Mão funda na gola, do lado cruzado",
+      "Mão dentro da sua própria manga",
+      "Braço dele cruzado e colado no pescoço",
+      "Punho dele preso no chão, braço dobrado"
      ],
      "correta": 2,
-     "explicacao": "Katagatame da montada serve para: prender o braço junto ao pescoço e estrangular."
+     "explicacao": "Certo: sem o braço colado no pescoço, não há estrangulamento.",
+     "explicacoes": [
+      "Mão funda na gola é o começo da gola cruzada (M05).",
+      "Mão dentro da manga é a pegada do ezequiel (M08).",
+      "Certo: sem o braço colado no pescoço, não há estrangulamento.",
+      "Punho no chão com braço dobrado prepara a americana (M06)."
+     ]
     },
     {
-     "tipo": "prerequisito",
-     "enunciado": "Em “Katagatame da montada”, o que precisa estar certo antes de tudo?",
-     "alternativas": [
-      "Americana defendida com o braço estendido",
-      "Braço dele cruzando o pescoço",
-      "Base larga e mãos livres",
-      "Mão dentro da própria manga"
-     ],
-     "correta": 1,
-     "explicacao": "Primeiro: braço dele cruzando o pescoço; sem isso a técnica não encaixa."
-    },
-    {
+     "id": "M09-Q3",
      "tipo": "principio",
-     "enunciado": "Qual princípio fundamental está mais em jogo em “Katagatame da montada”?",
+     "enunciado": "Por que você desce da montada para o lado oposto ao braço preso?",
      "alternativas": [
-      "Controle de quadril",
-      "Ângulo",
-      "Proteção (pescoço e braços)",
-      "Espaço e moldura (frames)"
-     ],
-     "correta": 1,
-     "explicacao": "Ângulo: Sair da linha central antes de atacar ou defender."
-    },
-    {
-     "tipo": "erro",
-     "enunciado": "Qual é o erro mais comum em “Katagatame da montada”?",
-     "alternativas": [
-      "Subir rápido e perder a base",
-      "Pegada solta",
-      "Insistir na americana com o braço esticado",
-      "Ficar em cima da montada tentando apertar"
-     ],
-     "correta": 3,
-     "explicacao": "Esse é o erro típico. O certo: braço dele colado no próprio pescoço."
-    },
-    {
-     "tipo": "continuacao",
-     "enunciado": "Em “Katagatame da montada”, o parceiro reage assim: “Puxa o braço”. O que vem depois?",
-     "alternativas": [
-      "Montar do 100 kg",
-      "Katagatame (triângulo de mão)",
-      "De-ashi-barai",
-      "Armlock após americana defendida"
-     ],
-     "correta": 1,
-     "explicacao": "A continuação natural é Katagatame (triângulo de mão), que parte de: 100 kg – por cima."
-    },
-    {
-     "tipo": "video",
-     "enunciado": "No vídeo, observe a execução: qual destes é um detalhe decisivo de “Katagatame da montada”?",
-     "alternativas": [
-      "Braço dele colado no próprio pescoço",
-      "Mão livre para apoiar",
-      "Movimento curto",
-      "Usar a reação dele"
+      "Para o ângulo fechar o aperto no pescoço",
+      "Para o braço dele esticar e virar armlock",
+      "Para deixar o punho dele preso no chão",
+      "Para soltar as mãos e pegar a gola dele"
      ],
      "correta": 0,
-     "explicacao": "Detalhe decisivo: braço dele colado no próprio pescoço."
+     "explicacao": "Certo: princípio do ângulo; do lado oposto o aperto fecha.",
+     "explicacoes": [
+      "Certo: princípio do ângulo; do lado oposto o aperto fecha.",
+      "No katagatame o braço fica dobrado no pescoço; esticar é o armlock (M07).",
+      "Punho no chão é detalhe da americana (M06), não do katagatame.",
+      "As mãos ficam fechadas; trocar para a gola é a gola cruzada (M05)."
+     ]
+    },
+    {
+     "id": "M09-Q4",
+     "tipo": "erro",
+     "enunciado": "Você continua sentado na montada tentando apertar o katagatame. O que acontece?",
+     "alternativas": [
+      "O seu peso deixa o aperto mais forte",
+      "Ele fica sem saída e bate logo",
+      "O braço dele estica e vira armlock",
+      "Falta ângulo e ele puxa o braço"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: é o erro comum; desça para o lado oposto.",
+     "explicacoes": [
+      "Sentado em cima, o peso vai para o quadril dele, não para o pescoço.",
+      "Sem ângulo não há pressão no pescoço, então ele não precisa bater.",
+      "O armlock (M07) pede giro e o braço entre as pernas.",
+      "Certo: é o erro comum; desça para o lado oposto."
+     ]
+    },
+    {
+     "id": "M09-Q5",
+     "tipo": "continuacao",
+     "enunciado": "Você desceu da montada para o lado, com o braço dele no pescoço. Ele puxa o braço. Como seguir?",
+     "alternativas": [
+      "Voltar para a montada e recomeçar o ataque",
+      "Ajustar o katagatame do 100 kg, colando o braço de novo",
+      "Soltar tudo e atacar a americana do 100 kg",
+      "Trocar para a gola cruzada, com a mão funda"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: é a mesma chave, agora do 100 kg (L04), como na ficha.",
+     "explicacoes": [
+      "Voltar para a montada (M01) solta um aperto quase pronto.",
+      "Certo: é a mesma chave, agora do 100 kg (L04), como na ficha.",
+      "A americana do 100 kg (L01) pede o braço dobrado com o punho no chão.",
+      "A gola cruzada é ataque da montada (M05); você já desceu para o lado."
+     ]
+    },
+    {
+     "id": "M09-Q6",
+     "tipo": "situacao",
+     "enunciado": "Você desceu para o lado e fechou as mãos, mas o quadril ficou alto. O que ajustar?",
+     "alternativas": [
+      "Subir de novo para a montada alta",
+      "Baixar o quadril e colar a cabeça no braço",
+      "Soltar as mãos e pegar a gola cruzada",
+      "Voltar para o mesmo lado do braço preso"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: quadril baixo e cabeça colada fecham o aperto.",
+     "explicacoes": [
+      "Voltar à montada alta (M04) desfaz o ângulo que você já tem.",
+      "Certo: quadril baixo e cabeça colada fecham o aperto.",
+      "Trocar para a gola cruzada (M05) desmonta um aperto quase pronto.",
+      "O mesmo lado do braço tira o ângulo, o princípio da técnica."
+     ]
+    },
+    {
+     "id": "M09-Q7",
+     "tipo": "situacao",
+     "enunciado": "O katagatame aperta o pescoço do parceiro. Como aplicar no treino?",
+     "alternativas": [
+      "Rápido, antes que ele puxe o braço",
+      "Mantendo um pouco depois do tapinha",
+      "Aos poucos, soltando no primeiro tapinha",
+      "Até ele bater duas vezes, para ter certeza"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: aperto gradual e soltura no primeiro tapinha.",
+     "explicacoes": [
+      "Aperto brusco no pescoço não dá tempo de ele bater.",
+      "Segurar depois do tapinha é o maior risco num estrangulamento.",
+      "Certo: aperto gradual e soltura no primeiro tapinha.",
+      "Um tapinha já basta; esperar outro é erro de segurança."
+     ]
+    },
+    {
+     "id": "M09-Q8",
+     "tipo": "comparacao",
+     "enunciado": "A L04 é o katagatame do 100 kg. O que a M09 tem a mais?",
+     "alternativas": [
+      "Levar a mão dele para trás das costas",
+      "Usar a gola dele no lugar do braço",
+      "Fechar o triângulo com as suas pernas",
+      "Descer da montada para o lado oposto"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: a chave é a mesma; na M09 você parte da montada e desce.",
+     "explicacoes": [
+      "Mão atrás das costas é a kimura (L02), outra chave.",
+      "Usar a gola é estrangulamento de gola, como a gola cruzada (M05).",
+      "Triângulo de pernas é o triângulo da montada (M12).",
+      "Certo: a chave é a mesma; na M09 você parte da montada e desce."
+     ]
     }
    ]
   },
@@ -34308,78 +35046,160 @@
     }
    ],
    "seguranca": null,
+   "ancora_memoria": "Ele vira, você vira junto: joelho na cabeça, joelho nas costas.",
+   "dica_drill": "1 minuto em dupla: na montada, o parceiro vira de lado devagar, alternando os lados. Acompanhe com um joelho perto da cabeça e o outro atrás das costas, sem tirar o peso.",
    "perguntas": [
     {
+     "id": "M10-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é o objetivo de “Montada técnica”?",
+     "enunciado": "Na montada, ele vira de lado para escapar. Qual é a meta da montada técnica?",
      "alternativas": [
-      "Prender o braço junto ao pescoço e estrangular",
-      "Acompanhar o adversário quando ele vira de lado na montada",
-      "Usar o braço esticado da defesa da americana para o armlock",
-      "Torcer o ombro com o punho colado no chão"
+      "Segurar ele de barriga para cima à força",
+      "Acompanhar o giro e continuar por cima",
+      "Descer para o 100 kg e estabilizar ali",
+      "Subir os joelhos até as axilas dele"
      ],
      "correta": 1,
-     "explicacao": "Montada técnica serve para: acompanhar o adversário quando ele vira de lado na montada."
+     "explicacao": "Certo: você gira junto e mantém a montada, agora de lado.",
+     "explicacoes": [
+      "Resistir ao giro gasta força e abre espaço para ele escapar.",
+      "Certo: você gira junto e mantém a montada, agora de lado.",
+      "Descer para o 100 kg entrega a montada sem necessidade.",
+      "Subir às axilas é a montada alta (M04), com ele de costas no chão."
+     ]
     },
     {
+     "id": "M10-Q2",
      "tipo": "prerequisito",
-     "enunciado": "Em “Montada técnica”, o que precisa estar certo antes de tudo?",
+     "enunciado": "Qual é a primeira ação da montada técnica?",
      "alternativas": [
-      "Braço dele cruzando o pescoço",
-      "Primeira mão funda na gola",
-      "Base larga e mãos livres",
-      "Montada com o adversário virando de lado"
-     ],
-     "correta": 3,
-     "explicacao": "Primeiro: montada com o adversário virando de lado; sem isso a técnica não encaixa."
-    },
-    {
-     "tipo": "principio",
-     "enunciado": "Qual princípio fundamental está mais em jogo em “Montada técnica”?",
-     "alternativas": [
-      "Proteção (pescoço e braços)",
-      "Posição antes da finalização",
-      "Timing / ação-reação",
-      "Base"
-     ],
-     "correta": 1,
-     "explicacao": "Posição antes da finalização: Estabilizar antes de atacar."
-    },
-    {
-     "tipo": "erro",
-     "enunciado": "Qual é o erro mais comum em “Montada técnica”?",
-     "alternativas": [
-      "Primeira pegada rasa",
-      "Deixar o braço e a perna presos do mesmo lado",
-      "Passar o joelho sem bloquear o quadril",
-      "Ficar parado e ele escapar pela lateral"
-     ],
-     "correta": 3,
-     "explicacao": "Esse é o erro típico. O certo: acompanhar o giro sem resistir."
-    },
-    {
-     "tipo": "continuacao",
-     "enunciado": "Em “Montada técnica”, o parceiro reage assim: “Continua virando de costas”. O que vem depois?",
-     "alternativas": [
-      "Armlock após americana defendida",
-      "Da K-guard para o ashi garami",
-      "Pegar as costas da montada",
-      "Montar do joelho na barriga"
+      "Prender o punho dele no chão",
+      "Pegar fundo na gola dele",
+      "Perceber que ele está virando de lado",
+      "Colocar os dois ganchos nas pernas"
      ],
      "correta": 2,
-     "explicacao": "A continuação natural é Pegar as costas da montada, que parte de: montada – por cima."
+     "explicacao": "Certo: sem ler o giro, você não ajusta os joelhos a tempo.",
+     "explicacoes": [
+      "Prender o punho no chão é o começo da americana (M06).",
+      "Pegar fundo na gola é o começo da gola cruzada (M05).",
+      "Certo: sem ler o giro, você não ajusta os joelhos a tempo.",
+      "Ganchos vêm depois, quando você já pega as costas (M11)."
+     ]
     },
     {
-     "tipo": "video",
-     "enunciado": "No vídeo, observe a execução: qual destes é um detalhe decisivo de “Montada técnica”?",
+     "id": "M10-Q3",
+     "tipo": "principio",
+     "enunciado": "Por que acompanhar o giro em vez de resistir?",
      "alternativas": [
-      "Primeira mão funda",
-      "Acompanhar o giro sem resistir",
-      "Girar sem soltar o braço",
-      "Pegadas fundas"
+      "Porque você segue por cima e fica perto das costas",
+      "Porque, resistindo, ele perde força e volta",
+      "Porque, girando junto, você cai no 100 kg",
+      "Porque de lado ele não consegue usar os braços"
+     ],
+     "correta": 0,
+     "explicacao": "Certo: princípio da posição; o giro dele te aproxima das costas.",
+     "explicacoes": [
+      "Certo: princípio da posição; o giro dele te aproxima das costas.",
+      "Resistir cansa você, não ele, e abre espaço para a fuga.",
+      "Girando junto você continua montado, não no 100 kg.",
+      "De lado ele ainda usa os braços para empurrar seus joelhos."
+     ]
+    },
+    {
+     "id": "M10-Q4",
+     "tipo": "erro",
+     "enunciado": "Ele vira de lado e você fica parado, na mesma montada. O que acontece?",
+     "alternativas": [
+      "Ele escapa pela lateral e repõe a guarda",
+      "Ele fica preso e vira de bruços sozinho",
+      "Ele cansa e volta de costas para o chão",
+      "Você ganha a pegada das costas sem esforço"
+     ],
+     "correta": 0,
+     "explicacao": "Certo: é o erro comum; parado, você deixa a lateral aberta.",
+     "explicacoes": [
+      "Certo: é o erro comum; parado, você deixa a lateral aberta.",
+      "Sem seu ajuste, ele usa o espaço para sair, não para virar de bruços.",
+      "Com espaço livre, ele não tem motivo para voltar.",
+      "As costas (M11) pedem ajuste e cinto, não vêm sozinhas."
+     ]
+    },
+    {
+     "id": "M10-Q5",
+     "tipo": "principio",
+     "enunciado": "Na montada técnica, qual é a função do joelho que fica atrás das costas dele?",
+     "alternativas": [
+      "Prender o braço dele para o armlock",
+      "Bloquear o giro dele de volta",
+      "Dar apoio para subir a montada alta",
+      "Servir de gancho para pegar as costas"
      ],
      "correta": 1,
-     "explicacao": "Detalhe decisivo: acompanhar o giro sem resistir."
+     "explicacao": "Certo: o joelho de trás impede que ele volte para a guarda.",
+     "explicacoes": [
+      "O braço se isola com as mãos e o outro joelho, no armlock (M07).",
+      "Certo: o joelho de trás impede que ele volte para a guarda.",
+      "Montada alta (M04) é com ele de costas, joelhos nas axilas.",
+      "Gancho é feito com o pé dentro da coxa, já nas costas (M11)."
+     ]
+    },
+    {
+     "id": "M10-Q6",
+     "tipo": "continuacao",
+     "enunciado": "Na montada técnica, ele continua virando até ficar de bruços. O que vem depois?",
+     "alternativas": [
+      "Voltar para a montada e estabilizar",
+      "Descer para o 100 kg ao lado dele",
+      "Subir a montada alta para a gola",
+      "Pegar as costas com cinto e ganchos"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: é a continuação, pegar as costas da montada (M11).",
+     "explicacoes": [
+      "Ele já está de bruços; voltar à montada (M03) desperdiça a chance.",
+      "Descer para o lado deixa as costas dele livres.",
+      "A montada alta (M04) pede ele de costas no chão.",
+      "Certo: é a continuação, pegar as costas da montada (M11)."
+     ]
+    },
+    {
+     "id": "M10-Q7",
+     "tipo": "situacao",
+     "enunciado": "Na montada técnica, ele para de virar e estica o braço de cima para te empurrar. Que ataque aproveita isso?",
+     "alternativas": [
+      "O armlock, isolando o braço esticado",
+      "A gola cruzada, com a mão funda",
+      "A americana, com o punho no chão",
+      "O mata-leão, com o braço no pescoço"
+     ],
+     "correta": 0,
+     "explicacao": "Certo: braço esticado e isolado abre o armlock da montada (M07).",
+     "explicacoes": [
+      "Certo: braço esticado e isolado abre o armlock da montada (M07).",
+      "A gola cruzada (M05) ignora o braço que ele acabou de entregar.",
+      "A americana (M06) pede o braço dobrado, não esticado.",
+      "O mata-leão (C06) pede as costas pegas, com ganchos."
+     ]
+    },
+    {
+     "id": "M10-Q8",
+     "tipo": "comparacao",
+     "enunciado": "A C13 leva das costas para a montada. Qual caminho a montada técnica abre?",
+     "alternativas": [
+      "Das costas para a montada",
+      "Da montada para as costas",
+      "Da montada para o 100 kg",
+      "Da guarda para a montada"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: acompanhando o giro, você chega às costas (M11).",
+     "explicacoes": [
+      "Esse é o caminho da C13, o inverso desta técnica.",
+      "Certo: acompanhando o giro, você chega às costas (M11).",
+      "Ir ao 100 kg é perder a montada, não o objetivo dela.",
+      "Da guarda para a montada é passagem, outro bloco."
+     ]
     }
    ]
   },
@@ -34452,78 +35272,160 @@
     }
    ],
    "seguranca": null,
+   "ancora_memoria": "Deixa virar, cinto primeiro, ganchos depois, peito colado.",
+   "dica_drill": "1 minuto em dupla: na montada, o parceiro vira de bruços devagar. Deixe virar, faça o cinto, coloque os ganchos com os pés para fora e cole o peito. Volte e repita trocando o lado.",
    "perguntas": [
     {
+     "id": "M11-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é o objetivo de “Pegar as costas da montada”?",
+     "enunciado": "Na montada, ele vira de bruços para fugir dos ataques. O que você busca?",
      "alternativas": [
-      "Subir os joelhos para as axilas e preparar ataques",
-      "Finalizar o braço girando da montada",
-      "Usar o braço esticado da defesa da americana para o armlock",
-      "Pegar as costas quando o adversário vira de bruços"
+      "Segurar ele para não virar de jeito algum",
+      "Pegar as costas dele, com controle",
+      "Descer para o lado e ir ao 100 kg",
+      "Ficar alto na montada e esperar"
      ],
-     "correta": 3,
-     "explicacao": "Pegar as costas da montada serve para: pegar as costas quando o adversário vira de bruços."
+     "correta": 1,
+     "explicacao": "Certo: o giro de bruços abre as costas, uma posição melhor.",
+     "explicacoes": [
+      "Brigar contra o giro gasta força; o giro dele te dá as costas.",
+      "Certo: o giro de bruços abre as costas, uma posição melhor.",
+      "Descer para o lado deixa as costas dele livres.",
+      "Ficar alto é o erro comum: você perde o controle."
+     ]
     },
     {
+     "id": "M11-Q2",
      "tipo": "prerequisito",
-     "enunciado": "Em “Pegar as costas da montada”, o que precisa estar certo antes de tudo?",
+     "enunciado": "Ele começa a virar na montada. Qual é a primeira ação do seu lado?",
      "alternativas": [
-      "Braço dele cruzando o pescoço",
-      "Joelhos baixos e base larga",
-      "Braço do adversário dobrado no chão",
-      "Montada com o adversário virando"
+      "Colocar logo os dois ganchos",
+      "Deixar ele virar, sem brigar",
+      "Subir os joelhos para as axilas",
+      "Prender o punho dele no chão"
      ],
-     "correta": 3,
-     "explicacao": "Primeiro: montada com o adversário virando; sem isso a técnica não encaixa."
+     "correta": 1,
+     "explicacao": "Certo: deixar virar é o primeiro passo; o giro te leva às costas.",
+     "explicacoes": [
+      "Ganchos antes do cinto deixam o tronco dele solto.",
+      "Certo: deixar virar é o primeiro passo; o giro te leva às costas.",
+      "Subir às axilas é a montada alta (M04), com ele de costas.",
+      "Prender o punho no chão prepara a americana (M06)."
+     ]
     },
     {
+     "id": "M11-Q3",
      "tipo": "principio",
-     "enunciado": "Qual princípio fundamental está mais em jogo em “Pegar as costas da montada”?",
+     "enunciado": "Por que o cinto de segurança vem antes dos ganchos?",
      "alternativas": [
-      "Posição antes da finalização",
-      "Alavanca",
-      "Proteção (pescoço e braços)",
-      "Base"
+      "Porque o cinto controla o tronco e ele não escapa",
+      "Porque os ganchos só entram com ele sentado",
+      "Porque o cinto sozinho já finaliza o pescoço",
+      "Porque sem ganchos ele não consegue girar"
      ],
      "correta": 0,
-     "explicacao": "Posição antes da finalização: Estabilizar antes de atacar."
+     "explicacao": "Certo: com o tronco preso, os ganchos entram com calma.",
+     "explicacoes": [
+      "Certo: com o tronco preso, os ganchos entram com calma.",
+      "Os ganchos entram com ele de bruços ou de lado, não só sentado.",
+      "O cinto é controle; a finalização vem depois, no mata-leão (C06).",
+      "Sem cinto, ele gira mesmo que você tente os ganchos."
+     ]
     },
     {
+     "id": "M11-Q4",
      "tipo": "erro",
-     "enunciado": "Qual é o erro mais comum em “Pegar as costas da montada”?",
+     "enunciado": "Você chegou às costas, mas ficou alto, com o peito longe dele. O que acontece?",
      "alternativas": [
-      "Fechar sem ângulo",
-      "Ficar em cima da montada tentando apertar",
-      "Ficar alto e perder o controle",
-      "Pular para a montada sem controle"
+      "Ele fica preso pelo seu peso",
+      "Ele gira e escapa do controle",
+      "O mata-leão entra mais fácil",
+      "Ele abre espaço para os ganchos"
      ],
-     "correta": 2,
-     "explicacao": "Esse é o erro típico. O certo: cinto de segurança antes dos ganchos."
+     "correta": 1,
+     "explicacao": "Certo: é o erro comum; sem peito colado, ele gira e sai.",
+     "explicacoes": [
+      "Alto, o seu peso não fica sobre ele, então ele se mexe.",
+      "Certo: é o erro comum; sem peito colado, ele gira e sai.",
+      "Longe das costas, o braço não alcança bem o pescoço.",
+      "O espaço serve para ele girar, não para você pôr ganchos."
+     ]
     },
     {
+     "id": "M11-Q5",
+     "tipo": "situacao",
+     "enunciado": "Ao colocar os ganchos, onde ficam os seus pés?",
+     "alternativas": [
+      "Cruzados na frente da barriga dele",
+      "Para fora, sem cruzar um no outro",
+      "Esticados atrás, longe das pernas dele",
+      "No chão, por fora das pernas dele"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: pés para fora, como no ponto de atenção da ficha.",
+     "explicacoes": [
+      "Pés cruzados ficam expostos à chave de pé, erro comum na C05.",
+      "Certo: pés para fora, como no ponto de atenção da ficha.",
+      "Pés longe das pernas não seguram nada; não são ganchos.",
+      "Por fora das pernas, o pé não prende o quadril dele."
+     ]
+    },
+    {
+     "id": "M11-Q6",
      "tipo": "continuacao",
-     "enunciado": "Em “Pegar as costas da montada”, o parceiro reage assim: “Tenta virar de volta”. O que vem depois?",
+     "enunciado": "Você estabilizou as costas e ele tenta virar de volta. Qual finalização vem?",
      "alternativas": [
-      "Gola cruzada da montada",
-      "Manter a montada contra a barrigada",
-      "Mata-leão",
-      "Armlock após americana defendida"
+      "Americana, com o punho no chão",
+      "Katagatame, com o braço no pescoço",
+      "Mata-leão, com o peito colado",
+      "Gola cruzada, com as mãos na gola"
      ],
      "correta": 2,
-     "explicacao": "A continuação natural é Mata-leão, que parte de: costas – atacando."
+     "explicacao": "Certo: é a continuação, o mata-leão (C06) pelas costas.",
+     "explicacoes": [
+      "A americana (M06) pede ele de costas no chão, com você montado.",
+      "O katagatame (M09) pede a montada e o braço cruzando o pescoço.",
+      "Certo: é a continuação, o mata-leão (C06) pelas costas.",
+      "A gola cruzada (M05) é feita de frente, na montada."
+     ]
     },
     {
-     "tipo": "video",
-     "enunciado": "No vídeo, observe a execução: qual destes é um detalhe decisivo de “Pegar as costas da montada”?",
+     "id": "M11-Q7",
+     "tipo": "situacao",
+     "enunciado": "Na montada, você prende um braço dele por trás do pescoço dele. Ele vira de lado. Por que ir às costas?",
      "alternativas": [
-      "Mão bem dentro da manga",
-      "Mão livre para apoiar",
-      "Usar a reação dele",
-      "Cinto de segurança antes dos ganchos"
+      "Ele fica sem uma mão para defender a pegada",
+      "O braço preso já finaliza o ombro dele",
+      "Ele não consegue mais virar de bruços",
+      "Com o braço preso, os ganchos ficam dispensados"
+     ],
+     "correta": 0,
+     "explicacao": "Certo: assim foi numa luta de elite analisada no app; uma mão a menos na defesa.",
+     "explicacoes": [
+      "Certo: assim foi numa luta de elite analisada no app; uma mão a menos na defesa.",
+      "Prender o braço atrás do pescoço controla, mas não é chave de ombro.",
+      "Com o braço preso ele ainda vira; você aproveita o giro.",
+      "Os ganchos continuam necessários para estabilizar as costas."
+     ]
+    },
+    {
+     "id": "M11-Q8",
+     "tipo": "comparacao",
+     "enunciado": "Na montada técnica (M10), ele vira de lado. Que reação dele leva você às costas, na M11?",
+     "alternativas": [
+      "Ele estica o braço para te empurrar",
+      "Ele faz a ponte prendendo seu braço",
+      "Ele cruza o braço na frente do pescoço",
+      "Ele continua virando até ficar de bruços"
      ],
      "correta": 3,
-     "explicacao": "Detalhe decisivo: cinto de segurança antes dos ganchos."
+     "explicacao": "Certo: virando de bruços, ele entrega as costas.",
+     "explicacoes": [
+      "Braço esticado é a deixa para o armlock da montada (M07).",
+      "Ponte com o braço preso é a barrigada; você segura a montada (M15).",
+      "Braço cruzado no pescoço abre o katagatame da montada (M09).",
+      "Certo: virando de bruços, ele entrega as costas."
+     ]
     }
    ]
   },
@@ -34584,78 +35486,160 @@
     }
    ],
    "seguranca": "Aplique a pressão devagar e solte no primeiro tapinha. Em dúvida de regra ou segurança, o professor decide.",
+   "ancora_memoria": "Montada alta, um braço dentro, ângulo antes de apertar.",
+   "dica_drill": "1 minuto em dupla: da montada, suba um joelho de cada vez, deixe um braço dele dentro, passe a perna e feche o triângulo, ajustando o ângulo sem apertar. Desfaça e repita trocando o lado.",
    "perguntas": [
     {
+     "id": "M12-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é o objetivo de “Triângulo da montada”?",
+     "enunciado": "Na montada alta, um braço dele fica entre as suas pernas. O que você busca?",
      "alternativas": [
-      "Pegar as costas quando o adversário vira de bruços",
-      "Não ser invertido pela barrigada",
-      "Estrangular com as duas mãos na gola em paralelo",
-      "Encaixar o triângulo de pernas por cima, a partir da montada alta"
-     ],
-     "correta": 3,
-     "explicacao": "Triângulo da montada serve para: encaixar o triângulo de pernas por cima, a partir da montada alta."
-    },
-    {
-     "tipo": "prerequisito",
-     "enunciado": "Em “Triângulo da montada”, o que precisa estar certo antes de tudo?",
-     "alternativas": [
-      "Montada alta com um braço dele dentro",
-      "Base larga e mãos livres",
-      "Duas pegadas fundas na gola",
-      "Joelho na barriga estável"
-     ],
-     "correta": 0,
-     "explicacao": "Primeiro: montada alta com um braço dele dentro; sem isso a técnica não encaixa."
-    },
-    {
-     "tipo": "principio",
-     "enunciado": "Qual princípio fundamental está mais em jogo em “Triângulo da montada”?",
-     "alternativas": [
-      "Espaço e moldura (frames)",
-      "Proteção (pescoço e braços)",
-      "Pegadas",
-      "Ângulo"
-     ],
-     "correta": 3,
-     "explicacao": "Ângulo: Sair da linha central antes de atacar ou defender."
-    },
-    {
-     "tipo": "erro",
-     "enunciado": "Qual é o erro mais comum em “Triângulo da montada”?",
-     "alternativas": [
-      "Ficar de joelhos altos e sem base",
-      "Pegadas rasas",
-      "Fechar sem ângulo",
-      "Subir rápido e perder a base"
-     ],
-     "correta": 2,
-     "explicacao": "Esse é o erro típico. O certo: um braço dentro, outro fora."
-    },
-    {
-     "tipo": "continuacao",
-     "enunciado": "Em “Triângulo da montada”, o parceiro reage assim: “Gira para escapar”. O que vem depois?",
-     "alternativas": [
-      "Guilhotina com braço dentro (arm-in)",
-      "Armlock da montada",
-      "Montar do joelho na barriga",
-      "Estrangulamento com overhook"
+      "Prender o braço no pescoço e descer",
+      "Fechar o triângulo de pernas por cima",
+      "Torcer o ombro com o punho no chão",
+      "Girar e esticar o braço entre as pernas"
      ],
      "correta": 1,
-     "explicacao": "A continuação natural é Armlock da montada, que parte de: montada – por cima."
+     "explicacao": "Certo: com um braço dentro, as pernas fecham o triângulo por cima.",
+     "explicacoes": [
+      "Prender o braço no pescoço e descer é o katagatame da montada (M09).",
+      "Certo: com um braço dentro, as pernas fecham o triângulo por cima.",
+      "Punho no chão e ombro torcido é a americana da montada (M06).",
+      "Girar e esticar é o armlock da montada (M07), outro ataque."
+     ]
     },
     {
-     "tipo": "video",
-     "enunciado": "No vídeo, observe a execução: qual destes é um detalhe decisivo de “Triângulo da montada”?",
+     "id": "M12-Q2",
+     "tipo": "prerequisito",
+     "enunciado": "O que precisa estar certo antes de passar a perna para o triângulo?",
      "alternativas": [
-      "Movimento curto",
-      "Usar a reação dele",
-      "Um braço dentro, outro fora",
-      "Base larga"
+      "Os dois braços dele entre as suas pernas",
+      "Os dois braços dele fora das suas pernas",
+      "Montada baixa, com o peso no quadril dele",
+      "Montada alta, com um braço dele dentro"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: montada alta e um braço dentro, outro fora.",
+     "explicacoes": [
+      "Com os dois braços dentro, ele defende o pescoço e não há aperto.",
+      "Com os dois braços fora, as pernas apertam só o pescoço, sem triângulo.",
+      "Montada baixa é a estabilização (M03); o triângulo pede a montada alta.",
+      "Certo: montada alta e um braço dentro, outro fora."
+     ]
+    },
+    {
+     "id": "M12-Q3",
+     "tipo": "principio",
+     "enunciado": "Você fechou o triângulo da montada. Antes de apertar, o que fazer?",
+     "alternativas": [
+      "Ajustar o ângulo do corpo",
+      "Puxar a cabeça e apertar logo",
+      "Soltar o braço que está dentro",
+      "Descer para o lado do 100 kg"
+     ],
+     "correta": 0,
+     "explicacao": "Certo: princípio do ângulo; ajuste antes de apertar.",
+     "explicacoes": [
+      "Certo: princípio do ângulo; ajuste antes de apertar.",
+      "Apertar sem ajustar é fechar sem ângulo, o erro comum.",
+      "Sem o braço dentro, o triângulo vira só pernas no pescoço.",
+      "Descer para o lado é o caminho do katagatame (M09)."
+     ]
+    },
+    {
+     "id": "M12-Q4",
+     "tipo": "erro",
+     "enunciado": "Você aperta o triângulo da montada sem ajustar o ângulo. O que acontece?",
+     "alternativas": [
+      "O aperto fica mais rápido e mais forte",
+      "O aperto não encaixa e ele ganha tempo",
+      "Ele fica sem ar na hora e bate",
+      "Vira um armlock sem você mudar nada"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: é o erro comum, o mesmo do triângulo da guarda.",
+     "explicacoes": [
+      "Sem ângulo, a pressão fica no ombro, não no pescoço.",
+      "Certo: é o erro comum, o mesmo do triângulo da guarda.",
+      "Sem ângulo não há aperto no pescoço, então ele não precisa bater.",
+      "O armlock (M07) pede giro e o braço esticado, não vem sozinho."
+     ]
+    },
+    {
+     "id": "M12-Q5",
+     "tipo": "continuacao",
+     "enunciado": "No triângulo da montada, ele gira para escapar e o braço de dentro estica. O que vem?",
+     "alternativas": [
+      "Americana da montada",
+      "Gola cruzada da montada",
+      "Armlock da montada",
+      "Estabilizar a montada"
      ],
      "correta": 2,
-     "explicacao": "Detalhe decisivo: um braço dentro, outro fora."
+     "explicacao": "Certo: é a continuação; o braço esticado abre o armlock (M07).",
+     "explicacoes": [
+      "A americana (M06) pede o braço dobrado com o punho no chão.",
+      "A gola cruzada (M05) ignora o braço que ele acabou de esticar.",
+      "Certo: é a continuação; o braço esticado abre o armlock (M07).",
+      "Voltar a estabilizar (M03) desperdiça o braço isolado."
+     ]
+    },
+    {
+     "id": "M12-Q6",
+     "tipo": "comparacao",
+     "enunciado": "No triângulo da guarda (G05), você está por baixo. O que muda no triângulo da montada?",
+     "alternativas": [
+      "Os dois braços dele ficam dentro",
+      "O ângulo deixa de ser necessário",
+      "Você fecha por cima, da montada alta",
+      "Você puxa a cabeça com a gola dele"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: a ideia é a mesma; muda a posição, agora por cima.",
+     "explicacoes": [
+      "Também aqui é um braço dentro e outro fora, como na G05.",
+      "O ângulo continua sendo o princípio; fechar sem ele é o erro comum.",
+      "Certo: a ideia é a mesma; muda a posição, agora por cima.",
+      "Puxar a cabeça é detalhe da G05; aqui o peso vem de cima."
+     ]
+    },
+    {
+     "id": "M12-Q7",
+     "tipo": "situacao",
+     "enunciado": "O triângulo aperta o pescoço do parceiro. Como apertar no treino?",
+     "alternativas": [
+      "De uma vez, antes de ele girar",
+      "Devagar, soltando no primeiro tapinha",
+      "Segurando um pouco após o tapinha",
+      "Até ele bater duas vezes, para confirmar"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: a ficha pede apertar devagar e soltar no primeiro tapinha.",
+     "explicacoes": [
+      "Aperto brusco no pescoço não dá tempo de ele bater.",
+      "Certo: a ficha pede apertar devagar e soltar no primeiro tapinha.",
+      "Segurar depois do tapinha é o maior risco num estrangulamento.",
+      "Um tapinha já basta; esperar outro é erro de segurança."
+     ]
+    },
+    {
+     "id": "M12-Q8",
+     "tipo": "prerequisito",
+     "enunciado": "Você está na montada baixa e quer o triângulo. Qual é o primeiro passo?",
+     "alternativas": [
+      "Passar a perna por cima da cabeça já",
+      "Subir a montada alta, um joelho por vez",
+      "Prender os dois braços dele no chão",
+      "Descer para o lado oposto ao braço"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: é a montada alta (M04), o primeiro passo da ficha.",
+     "explicacoes": [
+      "Da montada baixa, a perna não alcança; falta subir antes.",
+      "Certo: é a montada alta (M04), o primeiro passo da ficha.",
+      "Com os dois braços presos fora, não há braço dentro para o triângulo.",
+      "Descer para o lado oposto é o katagatame da montada (M09)."
+     ]
     }
    ]
   },
@@ -34717,78 +35701,160 @@
     }
    ],
    "seguranca": "Aplique a pressão devagar e solte no primeiro tapinha. Em dúvida de regra ou segurança, o professor decide.",
+   "ancora_memoria": "Esticou contra a americana? Gira para o armlock.",
+   "dica_drill": "1 minuto em dupla: na montada, ataque a americana devagar; o parceiro estica o braço. Isole o braço, gire sem soltar e sente, sem estender. Volte à montada e repita trocando o lado.",
    "perguntas": [
     {
+     "id": "M13-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é o objetivo de “Armlock após americana defendida”?",
+     "enunciado": "Na montada, você ataca a americana e ele estica o braço para defender. O que buscar?",
      "alternativas": [
-      "Finalizar o braço girando da montada",
-      "Estrangular com as duas mãos na gola em paralelo",
-      "Não ser invertido pela barrigada",
-      "Usar o braço esticado da defesa da americana para o armlock"
+      "Insistir na americana com mais força",
+      "Usar o braço esticado para o armlock",
+      "Soltar e voltar a estabilizar a montada",
+      "Trocar para a gola cruzada da montada"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: a defesa dele entrega o braço reto para o armlock.",
+     "explicacoes": [
+      "Com o braço esticado, a americana não encaixa; é o erro comum.",
+      "Certo: a defesa dele entrega o braço reto para o armlock.",
+      "Voltar a estabilizar (M03) desperdiça o braço que ele entregou.",
+      "A gola cruzada (M05) ignora o braço esticado à sua frente."
+     ]
+    },
+    {
+     "id": "M13-Q2",
+     "tipo": "prerequisito",
+     "enunciado": "Qual sinal abre o armlock depois do ataque de americana?",
+     "alternativas": [
+      "Ele dobrar o braço com o punho no chão",
+      "Ele cruzar o braço na frente do pescoço",
+      "Ele esticar o braço para se defender",
+      "Ele virar de lado na sua montada"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: o braço estendido na defesa é o pré-requisito.",
+     "explicacoes": [
+      "Braço dobrado com punho no chão é a americana (M06) encaixando.",
+      "Braço cruzado no pescoço abre o katagatame da montada (M09).",
+      "Certo: o braço estendido na defesa é o pré-requisito.",
+      "Virar de lado pede a montada técnica (M10)."
+     ]
+    },
+    {
+     "id": "M13-Q3",
+     "tipo": "principio",
+     "enunciado": "Por que esse armlock costuma pegar o parceiro desprevenido?",
+     "alternativas": [
+      "Porque dispensa girar e sentar no ombro",
+      "Porque o braço esticado fica mais forte",
+      "Porque usa a reação dele à americana",
+      "Porque você não precisa isolar o braço"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: princípio do timing; a defesa de um ataque abre o outro.",
+     "explicacoes": [
+      "Você ainda gira e senta; esses passos vêm do armlock da montada (M07).",
+      "Braço esticado fica mais fraco para a alavanca do armlock.",
+      "Certo: princípio do timing; a defesa de um ataque abre o outro.",
+      "Isolar o braço continua sendo um passo da ficha."
+     ]
+    },
+    {
+     "id": "M13-Q4",
+     "tipo": "erro",
+     "enunciado": "Ele esticou o braço e você continua forçando a americana. O que acontece?",
+     "alternativas": [
+      "O ombro dele torce mais com o braço reto",
+      "A chave não encaixa e você perde tempo",
+      "Ele bate porque o braço está preso",
+      "Vira uma kimura sem você mudar nada"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: é o erro comum; aproveite o braço esticado.",
+     "explicacoes": [
+      "A americana pede o braço dobrado; reto, o ombro não torce.",
+      "Certo: é o erro comum; aproveite o braço esticado.",
+      "Braço reto e sem alavanca não leva ninguém a bater.",
+      "A kimura pede outra pegada e o braço dobrado para trás."
+     ]
+    },
+    {
+     "id": "M13-Q5",
+     "tipo": "erro",
+     "enunciado": "Você isolou o braço esticado e vai girar. Qual cuidado com o braço dele?",
+     "alternativas": [
+      "Soltar o braço para girar mais rápido",
+      "Prender o punho dele de novo no chão",
+      "Girar sem soltar o braço dele",
+      "Dobrar o braço dele antes do giro"
+     ],
+     "correta": 2,
+     "explicacao": "Certo: girar sem soltar mantém o braço isolado.",
+     "explicacoes": [
+      "Soltar no giro é o erro comum do armlock da montada (M07).",
+      "Punho no chão é a americana (M06), que ele já defendeu.",
+      "Certo: girar sem soltar mantém o braço isolado.",
+      "Dobrar o braço devolve a ele a defesa da americana."
+     ]
+    },
+    {
+     "id": "M13-Q6",
+     "tipo": "continuacao",
+     "enunciado": "Você girou sem soltar o braço esticado. Como terminar a finalização?",
+     "alternativas": [
+      "Descer para o lado e fechar as mãos",
+      "Sentar, apertar os joelhos e finalizar",
+      "Levantar o cotovelo com o punho no chão",
+      "Fazer o cinto e colocar os ganchos"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: o fim é o do armlock da montada (M07), a continuação.",
+     "explicacoes": [
+      "Descer para o lado e fechar as mãos é o katagatame (M09).",
+      "Certo: o fim é o do armlock da montada (M07), a continuação.",
+      "Levantar o cotovelo com punho no chão é a americana (M06).",
+      "Cinto e ganchos são para pegar as costas (M11)."
+     ]
+    },
+    {
+     "id": "M13-Q7",
+     "tipo": "situacao",
+     "enunciado": "No armlock, como estender o braço do parceiro no treino?",
+     "alternativas": [
+      "Rápido, antes de ele juntar as mãos",
+      "Devagar, soltando no primeiro tapinha",
+      "Até ele bater duas vezes, para confirmar",
+      "Mantendo um pouco após o tapinha"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: pressão gradual e soltura no primeiro tapinha.",
+     "explicacoes": [
+      "Estender de uma vez pode lesionar o cotovelo antes do tapinha.",
+      "Certo: pressão gradual e soltura no primeiro tapinha.",
+      "Um tapinha já basta; esperar outro é erro de segurança.",
+      "Segurar depois do tapinha é o maior risco numa chave de braço."
+     ]
+    },
+    {
+     "id": "M13-Q8",
+     "tipo": "comparacao",
+     "enunciado": "No armlock da montada (M07), você mesmo isola o braço. O que muda na M13?",
+     "alternativas": [
+      "Você termina sem girar nem sentar",
+      "Você finaliza o ombro, não o cotovelo",
+      "Você parte do 100 kg, não da montada",
+      "O braço estica pela defesa da americana"
      ],
      "correta": 3,
-     "explicacao": "Armlock após americana defendida serve para: usar o braço esticado da defesa da americana para o armlock."
-    },
-    {
-     "tipo": "prerequisito",
-     "enunciado": "Em “Armlock após americana defendida”, o que precisa estar certo antes de tudo?",
-     "alternativas": [
-      "Mão dentro da própria manga",
-      "Braço do adversário dobrado no chão",
-      "Americana defendida com o braço estendido",
-      "Braço dele cruzando o pescoço"
-     ],
-     "correta": 2,
-     "explicacao": "Primeiro: americana defendida com o braço estendido; sem isso a técnica não encaixa."
-    },
-    {
-     "tipo": "principio",
-     "enunciado": "Qual princípio fundamental está mais em jogo em “Armlock após americana defendida”?",
-     "alternativas": [
-      "Timing / ação-reação",
-      "Desequilíbrio (kuzushi)",
-      "Espaço e moldura (frames)",
-      "Posição antes da finalização"
-     ],
-     "correta": 0,
-     "explicacao": "Timing / ação-reação: Usar a reação do parceiro a seu favor."
-    },
-    {
-     "tipo": "erro",
-     "enunciado": "Qual é o erro mais comum em “Armlock após americana defendida”?",
-     "alternativas": [
-      "Primeira pegada rasa",
-      "Insistir na americana com o braço esticado",
-      "Ficar em cima da montada tentando apertar",
-      "Pular para a montada sem controle"
-     ],
-     "correta": 1,
-     "explicacao": "Esse é o erro típico. O certo: usar a reação dele."
-    },
-    {
-     "tipo": "continuacao",
-     "enunciado": "Em “Armlock após americana defendida”, o parceiro reage assim: “Estica o braço”. O que vem depois?",
-     "alternativas": [
-      "Esmaga-panturrilha (calf slicer)",
-      "Saída de gravata lateral",
-      "Armlock da montada",
-      "Montar do 100 kg"
-     ],
-     "correta": 2,
-     "explicacao": "A continuação natural é Armlock da montada, que parte de: montada – por cima."
-    },
-    {
-     "tipo": "video",
-     "enunciado": "No vídeo, observe a execução: qual destes é um detalhe decisivo de “Armlock após americana defendida”?",
-     "alternativas": [
-      "Bloquear o quadril antes de passar",
-      "Usar a reação dele",
-      "Primeira mão funda",
-      "Pegadas fundas"
-     ],
-     "correta": 1,
-     "explicacao": "Detalhe decisivo: usar a reação dele."
+     "explicacao": "Certo: a chave é a mesma; muda o gatilho, a defesa da americana.",
+     "explicacoes": [
+      "O fim é o mesmo da M07: girar, sentar e apertar os joelhos.",
+      "Os dois finalizam o cotovelo; o ombro é a americana (M06).",
+      "Do 100 kg é o armlock do 100 kg (L03); aqui é da montada.",
+      "Certo: a chave é a mesma; muda o gatilho, a defesa da americana."
+     ]
     }
    ]
   },
@@ -34850,78 +35916,160 @@
     }
    ],
    "seguranca": "Aplique a pressão devagar e solte no primeiro tapinha. Em dúvida de regra ou segurança, o professor decide.",
+   "ancora_memoria": "Duas fundas, palmas iguais, peito desce, cotovelos abrem.",
+   "dica_drill": "1 minuto em dupla: na montada, faça a primeira pegada funda, a segunda com a palma igual, desça o peito e abra os cotovelos, sem apertar. Solte e repita trocando a mão de cima.",
    "perguntas": [
     {
+     "id": "M14-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é o objetivo de “Estrangulamento de gola paralela da montada”?",
+     "enunciado": "Na montada, você pega fundo na gola com as duas mãos, palmas na mesma direção. O que busca?",
      "alternativas": [
-      "Não ser invertido pela barrigada",
-      "Torcer o ombro com o punho colado no chão",
-      "Estrangular com as duas mãos na gola em paralelo",
-      "Acompanhar o adversário quando ele vira de lado na montada"
+      "Estrangular com as mãos cruzadas na gola",
+      "Estrangular com a gola em paralelo",
+      "Estrangular com a mão dentro da manga",
+      "Prender o braço dele junto ao pescoço"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: duas pegadas fundas em paralelo estrangulam pelos lados.",
+     "explicacoes": [
+      "Mãos cruzadas, com palmas opostas, é a gola cruzada (M05).",
+      "Certo: duas pegadas fundas em paralelo estrangulam pelos lados.",
+      "Mão dentro da própria manga é o ezequiel da montada (M08).",
+      "Braço preso no pescoço é o katagatame da montada (M09)."
+     ]
+    },
+    {
+     "id": "M14-Q2",
+     "tipo": "prerequisito",
+     "enunciado": "Antes de descer o peito, o que precisa estar certo?",
+     "alternativas": [
+      "Uma mão funda na gola e outra na manga",
+      "Braço dele cruzando o próprio pescoço",
+      "Duas pegadas fundas na gola dele",
+      "Punho dele preso no chão, braço dobrado"
      ],
      "correta": 2,
-     "explicacao": "Estrangulamento de gola paralela da montada serve para: estrangular com as duas mãos na gola em paralelo."
+     "explicacao": "Certo: sem as duas pegadas fundas, o aperto não chega.",
+     "explicacoes": [
+      "Uma mão na manga tira a segunda pegada da gola.",
+      "Braço cruzado no pescoço prepara o katagatame (M09).",
+      "Certo: sem as duas pegadas fundas, o aperto não chega.",
+      "Punho no chão com braço dobrado prepara a americana (M06)."
+     ]
     },
     {
-     "tipo": "prerequisito",
-     "enunciado": "Em “Estrangulamento de gola paralela da montada”, o que precisa estar certo antes de tudo?",
-     "alternativas": [
-      "Duas pegadas fundas na gola",
-      "Joelho na barriga estável",
-      "Bloquear o quadril do adversário",
-      "Braço do adversário dobrado no chão"
-     ],
-     "correta": 0,
-     "explicacao": "Primeiro: duas pegadas fundas na gola; sem isso a técnica não encaixa."
-    },
-    {
+     "id": "M14-Q3",
      "tipo": "principio",
-     "enunciado": "Qual princípio fundamental está mais em jogo em “Estrangulamento de gola paralela da montada”?",
+     "enunciado": "Na segunda pegada da gola paralela, como fica a palma da mão?",
      "alternativas": [
-      "Pegadas",
-      "Posição antes da finalização",
-      "Desequilíbrio (kuzushi)",
-      "Timing / ação-reação"
+      "Na mesma direção da primeira",
+      "Virada ao contrário da primeira",
+      "Dentro da manga da outra mão",
+      "Atrás da cabeça, sem pegar a gola"
      ],
      "correta": 0,
-     "explicacao": "Pegadas: Saber qual pegada vem primeiro e por quê."
+     "explicacao": "Certo: princípio das pegadas; palmas iguais formam a gola paralela.",
+     "explicacoes": [
+      "Certo: princípio das pegadas; palmas iguais formam a gola paralela.",
+      "Palma ao contrário é a pegada da gola cruzada (M05).",
+      "Mão na manga é a pegada do ezequiel (M08).",
+      "Mão atrás da cabeça também é do ezequiel (M08), não da gola."
+     ]
     },
     {
+     "id": "M14-Q4",
      "tipo": "erro",
-     "enunciado": "Qual é o erro mais comum em “Estrangulamento de gola paralela da montada”?",
+     "enunciado": "Você pega raso na gola e começa a apertar. O que acontece?",
      "alternativas": [
-      "Pegadas rasas",
-      "Ficar em cima da montada tentando apertar",
-      "Deixar o braço e a perna presos do mesmo lado",
-      "Passar o joelho sem bloquear o quadril"
+      "O aperto fica mais rápido",
+      "O aperto não chega ao pescoço",
+      "Ele bate pela pressão no peito",
+      "Vira uma gola cruzada sozinha"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: é o erro comum; as pegadas precisam ser fundas.",
+     "explicacoes": [
+      "Pegada rasa deixa folga; o aperto fica mais fraco, não mais rápido.",
+      "Certo: é o erro comum; as pegadas precisam ser fundas.",
+      "A pressão no peito incomoda, mas não finaliza ninguém.",
+      "A gola cruzada (M05) pede outra pegada, com palma invertida."
+     ]
+    },
+    {
+     "id": "M14-Q5",
+     "tipo": "principio",
+     "enunciado": "Com as duas pegadas fundas na montada, como você gera o aperto?",
+     "alternativas": [
+      "Puxando com as pernas fechadas",
+      "Fechando os cotovelos e empurrando",
+      "Sentando alto e puxando a gola",
+      "Descendo o peito e abrindo os cotovelos"
+     ],
+     "correta": 3,
+     "explicacao": "Certo: peito para baixo e cotovelos abertos, como na ficha.",
+     "explicacoes": [
+      "Puxar com as pernas é o detalhe da gola paralela da guarda (G08).",
+      "Cotovelos fechados tiram a alavanca; eles precisam abrir.",
+      "Sentado alto, você afasta o peito e o aperto some.",
+      "Certo: peito para baixo e cotovelos abertos, como na ficha."
+     ]
+    },
+    {
+     "id": "M14-Q6",
+     "tipo": "continuacao",
+     "enunciado": "Você monta a gola paralela e ele protege o pescoço com as mãos. O que vem depois?",
+     "alternativas": [
+      "Puxar mais forte a mesma pegada",
+      "Trocar para a gola cruzada da montada",
+      "Sair da montada para o 100 kg",
+      "Soltar a gola e pegar as costas"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: é a continuação; trocar a pegada para a gola cruzada (M05).",
+     "explicacoes": [
+      "Insistir contra o pescoço protegido só gasta força.",
+      "Certo: é a continuação; trocar a pegada para a gola cruzada (M05).",
+      "Ir ao 100 kg entrega a montada sem necessidade.",
+      "As costas (M11) pedem ele virando de bruços, não protegendo o pescoço."
+     ]
+    },
+    {
+     "id": "M14-Q7",
+     "tipo": "comparacao",
+     "enunciado": "Na G08, a gola paralela sai da guarda fechada. O que muda na montada?",
+     "alternativas": [
+      "O peito desce, em vez de puxar com as pernas",
+      "As palmas ficam em direções opostas",
+      "As pegadas podem ficar mais rasas",
+      "Os cotovelos fecham, em vez de abrir"
      ],
      "correta": 0,
-     "explicacao": "Esse é o erro típico. O certo: pegadas fundas."
+     "explicacao": "Certo: mesma pegada e mesmo objetivo; muda a posição, agora por cima.",
+     "explicacoes": [
+      "Certo: mesma pegada e mesmo objetivo; muda a posição, agora por cima.",
+      "Palmas opostas são da gola cruzada (M05); aqui seguem paralelas.",
+      "Pegadas rasas são o erro comum nas duas posições.",
+      "Nas duas posições os cotovelos abrem para apertar."
+     ]
     },
     {
-     "tipo": "continuacao",
-     "enunciado": "Em “Estrangulamento de gola paralela da montada”, o parceiro reage assim: “Protege o pescoço”. O que vem depois?",
+     "id": "M14-Q8",
+     "tipo": "situacao",
+     "enunciado": "A gola paralela aperta o pescoço do parceiro. Como apertar no treino?",
      "alternativas": [
-      "Armlock após americana defendida",
-      "Gola cruzada da montada",
-      "Pegar as costas da montada",
-      "Manter a montada contra a barrigada"
+      "De uma vez, antes de ele proteger",
+      "Aos poucos, soltando no primeiro tapinha",
+      "Segurando um pouco após o tapinha",
+      "Até ele bater duas vezes, para confirmar"
      ],
      "correta": 1,
-     "explicacao": "A continuação natural é Gola cruzada da montada, que parte de: montada – por cima."
-    },
-    {
-     "tipo": "video",
-     "enunciado": "No vídeo, observe a execução: qual destes é um detalhe decisivo de “Estrangulamento de gola paralela da montada”?",
-     "alternativas": [
-      "Braço dele colado no próprio pescoço",
-      "Pegadas fundas",
-      "Bloquear o quadril antes de passar",
-      "Movimento curto"
-     ],
-     "correta": 1,
-     "explicacao": "Detalhe decisivo: pegadas fundas."
+     "explicacao": "Certo: aperto gradual e soltura no primeiro tapinha.",
+     "explicacoes": [
+      "Aperto brusco no pescoço não dá tempo de ele bater.",
+      "Certo: aperto gradual e soltura no primeiro tapinha.",
+      "Segurar depois do tapinha é o maior risco num estrangulamento.",
+      "Um tapinha já basta; esperar outro é erro de segurança."
+     ]
     }
    ]
   },
@@ -34983,78 +36131,160 @@
     }
    ],
    "seguranca": null,
+   "ancora_memoria": "Mão livre, base aberta, peso no quadril.",
+   "dica_drill": "1 minuto em dupla: na montada, o parceiro prende um braço e faz a ponte devagar, alternando os lados. Solte a mão, apoie no chão, abra a base e volte a estabilizar.",
    "perguntas": [
     {
+     "id": "M15-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é o objetivo de “Manter a montada contra a barrigada”?",
+     "enunciado": "Na montada, ele prende seu braço e começa a ponte. Qual é a sua meta?",
      "alternativas": [
-      "Prender o braço junto ao pescoço e estrangular",
-      "Chegar à montada passando o joelho sobre a barriga",
-      "Pegar as costas quando o adversário vira de bruços",
-      "Não ser invertido pela barrigada"
+      "Finalizar antes que a ponte termine",
+      "Não ser invertido e manter a montada",
+      "Sair da montada e ir para o 100 kg",
+      "Segurar a gola dele com mais força"
      ],
-     "correta": 3,
-     "explicacao": "Manter a montada contra a barrigada serve para: não ser invertido pela barrigada."
+     "correta": 1,
+     "explicacao": "Certo: o objetivo é segurar a ponte e continuar por cima.",
+     "explicacoes": [
+      "Atacar com o braço preso deixa a barrigada (S01) entrar.",
+      "Certo: o objetivo é segurar a ponte e continuar por cima.",
+      "Sair para o 100 kg entrega a montada sem necessidade.",
+      "Segurar a gola mantém a mão ocupada, sem apoio no chão."
+     ]
     },
     {
+     "id": "M15-Q2",
      "tipo": "prerequisito",
-     "enunciado": "Em “Manter a montada contra a barrigada”, o que precisa estar certo antes de tudo?",
+     "enunciado": "O que deixa você pronto para segurar a barrigada?",
      "alternativas": [
-      "Base larga e mãos livres",
-      "Primeira mão funda na gola",
-      "Montada alta com o braço dele isolado",
-      "Americana defendida com o braço estendido"
+      "Joelhos altos, perto das axilas dele",
+      "Base larga e as mãos livres",
+      "As duas mãos fundas na gola dele",
+      "Peso para frente, no peito dele"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: base larga e mão livre para apoiar seguram a ponte.",
+     "explicacoes": [
+      "Joelhos altos (M04) sem base facilitam a ponte dele.",
+      "Certo: base larga e mão livre para apoiar seguram a ponte.",
+      "Mãos na gola (M14) ficam presas e não apoiam no chão.",
+      "Peso à frente ajuda a ponte a te jogar por cima da cabeça dele."
+     ]
+    },
+    {
+     "id": "M15-Q3",
+     "tipo": "principio",
+     "enunciado": "Por que abrir a base para o lado da ponte?",
+     "alternativas": [
+      "Para levantar e sair da montada",
+      "Para apoiar onde ele quer te virar",
+      "Para prender a perna dele de volta",
+      "Para ficar mais alto na montada"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: princípio da base; o apoio fica do lado da queda.",
+     "explicacoes": [
+      "Levantar entrega a posição; o objetivo é ficar montado.",
+      "Certo: princípio da base; o apoio fica do lado da queda.",
+      "Prender a perna dele não segura o seu lado aberto.",
+      "Ficar alto tira o peso do quadril e facilita a inversão."
+     ]
+    },
+    {
+     "id": "M15-Q4",
+     "tipo": "erro",
+     "enunciado": "Ele prendeu seu braço e seu pé do mesmo lado. Se você não reage, o que acontece?",
+     "alternativas": [
+      "Ele fica sem saída por baixo",
+      "Ele faz a ponte e te inverte",
+      "Você ganha as costas dele",
+      "Ele vira de lado e perde base"
+     ],
+     "correta": 1,
+     "explicacao": "Certo: é o erro comum; sem apoio desse lado, você cai.",
+     "explicacoes": [
+      "Com braço e pé presos, quem fica sem saída é você.",
+      "Certo: é o erro comum; sem apoio desse lado, você cai.",
+      "As costas (M11) vêm quando ele vira de bruços, não na ponte.",
+      "Virar de lado pede a montada técnica (M10), outro caso."
+     ]
+    },
+    {
+     "id": "M15-Q5",
+     "tipo": "situacao",
+     "enunciado": "Na montada, qual reação dele avisa que a barrigada está vindo?",
+     "alternativas": [
+      "Ele prender o seu braço",
+      "Ele virar de lado",
+      "Ele esticar o braço para te empurrar",
+      "Ele cruzar o braço na frente do pescoço"
      ],
      "correta": 0,
-     "explicacao": "Primeiro: base larga e mãos livres; sem isso a técnica não encaixa."
+     "explicacao": "Certo: sentir o braço preso é o primeiro passo da ficha.",
+     "explicacoes": [
+      "Certo: sentir o braço preso é o primeiro passo da ficha.",
+      "Virar de lado pede a montada técnica (M10).",
+      "Braço esticado abre o armlock da montada (M07).",
+      "Braço cruzado no pescoço abre o katagatame da montada (M09)."
+     ]
     },
     {
-     "tipo": "principio",
-     "enunciado": "Qual princípio fundamental está mais em jogo em “Manter a montada contra a barrigada”?",
+     "id": "M15-Q6",
+     "tipo": "continuacao",
+     "enunciado": "Você abriu a base e segurou a ponte. O que vem depois?",
      "alternativas": [
-      "Alavanca",
-      "Controle de quadril",
-      "Posição antes da finalização",
-      "Base"
+      "Subir direto para a montada alta",
+      "Atacar logo a gola cruzada",
+      "Descer para o 100 kg ao lado",
+      "Estabilizar a montada de novo"
      ],
      "correta": 3,
-     "explicacao": "Base: Centro de gravidade baixo e apoios bem distribuídos."
+     "explicacao": "Certo: é a continuação, a estabilização da montada (M03).",
+     "explicacoes": [
+      "Subir rápido (M04) sem estabilizar é perder a base.",
+      "Atacar antes de estabilizar dá outra chance à ponte.",
+      "Descer para o 100 kg entrega a montada que você segurou.",
+      "Certo: é a continuação, a estabilização da montada (M03)."
+     ]
     },
     {
-     "tipo": "erro",
-     "enunciado": "Qual é o erro mais comum em “Manter a montada contra a barrigada”?",
+     "id": "M15-Q7",
+     "tipo": "situacao",
+     "enunciado": "Você segura a gola com uma mão e ele prende esse braço para a ponte. O que fazer?",
      "alternativas": [
-      "Ficar de joelhos altos e sem base",
-      "Deixar o braço e a perna presos do mesmo lado",
-      "Fechar sem ângulo",
-      "Soltar o braço no giro"
+      "Segurar a gola mais forte e esperar",
+      "Soltar a gola e abrir a mão no chão",
+      "Juntar os joelhos e subir a montada",
+      "Levantar o quadril para fugir da ponte"
      ],
      "correta": 1,
-     "explicacao": "Esse é o erro típico. O certo: mão livre para apoiar."
+     "explicacao": "Certo: mão livre no chão é o ponto de atenção da ficha.",
+     "explicacoes": [
+      "Mão presa na gola não apoia; a ponte te vira.",
+      "Certo: mão livre no chão é o ponto de atenção da ficha.",
+      "Joelhos juntos estreitam a base, o contrário do que precisa.",
+      "Quadril alto tira o peso e ajuda a ponte dele."
+     ]
     },
     {
-     "tipo": "continuacao",
-     "enunciado": "Em “Manter a montada contra a barrigada”, o parceiro reage assim: “Faz a ponte”. O que vem depois?",
+     "id": "M15-Q8",
+     "tipo": "comparacao",
+     "enunciado": "Na barrigada (S01), você está por baixo. Por cima, o que a S01 ensina a vigiar?",
      "alternativas": [
-      "Recuperar as costas quando ele escapa",
-      "Estabilização da montada",
-      "Montar do joelho na barriga",
-      "Armlock após americana defendida"
+      "Os pés dele longe do quadril",
+      "As duas mãos dele na sua gola",
+      "O joelho dele entrando no meio",
+      "Braço e perna presos do mesmo lado"
      ],
-     "correta": 1,
-     "explicacao": "A continuação natural é Estabilização da montada, que parte de: montada – por cima."
-    },
-    {
-     "tipo": "video",
-     "enunciado": "No vídeo, observe a execução: qual destes é um detalhe decisivo de “Manter a montada contra a barrigada”?",
-     "alternativas": [
-      "Movimento curto",
-      "Mão livre para apoiar",
-      "Braço dele colado no próprio pescoço",
-      "Um braço dentro, outro fora"
-     ],
-     "correta": 1,
-     "explicacao": "Detalhe decisivo: mão livre para apoiar."
+     "correta": 3,
+     "explicacao": "Certo: é o pré-requisito da S01, o que você não pode entregar.",
+     "explicacoes": [
+      "Na S01 os pés vão perto do quadril; longe, a ponte não sai.",
+      "Mãos na sua gola não invertem a montada sozinhas.",
+      "Joelho no meio é a fuga de cotovelo, outra saída da montada.",
+      "Certo: é o pré-requisito da S01, o que você não pode entregar."
+     ]
     }
    ]
   },

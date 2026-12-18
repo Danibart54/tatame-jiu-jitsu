@@ -216,10 +216,14 @@ console.log('Novidades (item 15)');
   ok('sem "resumo", o padrão vem do motivo');
   // Datas relativas à novidade mais recente (a base cresce; não fixe datas).
   const diasAntes = (n) => { const d = new Date(r.novidades[0].data + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - n); return d.toISOString().slice(0, 10); };
-  const janela = rodar(editar('ajustes.json', (a) => { a.G09.aprovado_em = diasAntes(59); a.M14.aprovado_em = diasAntes(60); }), []);
+  // A técnica "antiga" é um ajuste que só aparece uma vez nas novidades (sem quiz novo), para o teste não quebrar a cada lote de quiz.
+  const ajustes = lerJ(raiz, 'ajustes.json');
+  const ANTIGA = Object.keys(ajustes).find((id) => id !== 'G09' && r.novidades.filter((n) => n.tecnica_id === id).length === 1);
+  assert.ok(ANTIGA, 'precisa de um ajuste sem outra novidade para testar a janela');
+  const janela = rodar(editar('ajustes.json', (a) => { a.G09.aprovado_em = diasAntes(59); a[ANTIGA].aprovado_em = diasAntes(60); }), []);
   assert.equal(janela.codigo, 0, janela.saida);
   assert.ok(janela.novidades.some((n) => n.tecnica_id === 'G09'), 'o 60º dia (contando o da mais recente) ainda entra');
-  assert.ok(!janela.novidades.some((n) => n.tecnica_id === 'M14'), 'mais de 60 dias fica de fora');
+  assert.ok(!janela.novidades.some((n) => n.tecnica_id === ANTIGA), 'mais de 60 dias fica de fora');
   assert.equal(janela.novidades.at(-1).tecnica_id, 'G09');
   ok('só os últimos 60 dias (contados da novidade mais recente), a mais antiga no fim');
   falhaCom(rodar(editar('ajustes.json', (a) => { delete a.G09.aprovado_em; })), 'data/ajustes.json: G09: data de aprovação ausente');
