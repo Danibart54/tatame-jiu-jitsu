@@ -3,12 +3,10 @@ import {readFileSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {lerEstado} from './cota.mjs';
-import {progresso} from './acervo.mjs';
+import {relatorio} from './conselho.mjs';
 import {memoria} from './memoria.mjs';
 import {historicoAgentes,responsaveis} from './coordenador.mjs';
 import {indicadores,eficiencia} from './desempenho.mjs';
-import {auditar} from './auditoria.mjs';
-import {propostas} from './substituicoes.mjs';
 
 const raiz=fileURLToPath(new URL('../../',import.meta.url));
 export function perfis() {
@@ -38,14 +36,13 @@ export function central(banco,tarefas,controle,dir,somenteLeitura) {
   return ()=>{
     const lista=banco.listar(),lote=tarefas.ler(),cota=controle.resumo();
     const tecnicas=lerEstado(join(raiz,'public/data/tecnicas.json')).tecnicas;
-    const quizzes=auditar(tecnicas,lista);
     const reservas=lerEstado(join(dir,'cota.json'),{historico:[]}).historico;
     const historico=consumo(reservas);
     const registros=historicoAgentes(dir);
-    return {progresso:{...progresso(lista,lote,cota),tecnicas:tecnicas.length},cota,integridade,
+    return {...relatorio({tecnicas,lista,lote,cota,tarefas:registros,reservas}),cota,integridade,
       agentes:perfis().map(p=>({...p,ativo:Object.values(responsaveis).includes(p.nome)})),tarefas:registros,
       indicadores:indicadores(responsaveis,registros,reservas),eficiencia:eficiencia(reservas,lista,registros),
-      quizzes,memoria:memoria(lista,lote,'',dir),historico,
-      propostas:propostas(lista,lote),somenteLeitura};
+      memoria:memoria(lista,lote,'',dir),historico,
+      somenteLeitura};
   };
 }

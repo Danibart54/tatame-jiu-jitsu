@@ -1,3 +1,5 @@
+import { FAIXAS, POSICOES_FINAL, normalizarRolas } from './rolas.js';
+export { FAIXAS, POSICOES_FINAL };
 // Progresso do aluno: estado, regras (revisão espaçada, sequências, metas,
 // conquistas) e estatísticas derivadas. Tudo salvo localmente.
 import { base, tecnica, nomeBloco, tecnicasDaFase } from './dados.js';
@@ -133,7 +135,8 @@ function juntarTrechos(a = {}, b = {}, excluidos = {}) {
  * Agora são listas: várias posições do dia (tecnicaIds) e vários tipos (tipos: aula, rola, drill).
  */
 export function normalizarTreino(t) {
-  const { tecnicaId, tipo, placar, ...resto } = t;
+  const { tecnicaId, tipo, placar, rolas, ...resto } = t;
+  const r = normalizarRolas(rolas);
   const p = normalizarPlacar(placar);
   return {
     ...resto,
@@ -141,6 +144,7 @@ export function normalizarTreino(t) {
     tipos: t.tipos ?? (tipo ? [tipo] : ['aula']),
     funcionouRola: t.funcionouRola ?? '',
     ...(p ? { placar: p } : {}),
+    ...(r ? { rolas: r } : {}),
   };
 }
 
@@ -157,7 +161,6 @@ export const RESULTADOS_ROLA = {
   queda: { eu: 'Derrubei', sofri: 'Me derrubaram' },
 };
 
-export const POSICOES_FINAL = ['Guarda fechada', 'Guarda aberta', 'Meia-guarda', '100 kg', 'Montada', 'Costas', 'Norte-sul', 'Tartaruga', 'Em pé', 'Emaranhamento de pernas', 'Outra'];
 
 // A posição é a informada por quem treinou. Uma mesma chave pode sair de vários lugares.
 export function finalizacoes(treinos = estado.treinos) {
@@ -538,6 +541,7 @@ function remapear(e) {
       naoFuncionouIds: [...new Set((t.naoFuncionouIds ?? []).map(atual))],
       ...(t.plano?.tecnicaId ? { plano: { ...t.plano, tecnicaId: atual(t.plano.tecnicaId) } } : {}),
       ...(t.placar ? { placar: placarAtual(t.placar) } : {}),
+      ...(t.rolas ? { rolas: normalizarRolas(t.rolas, atual) } : {}),
     })),
     cadeia: e.cadeia ? {
       ...e.cadeia,
@@ -663,7 +667,7 @@ const perguntaGeral = (p) => !p.youtube_id && !['video', 'momento_video'].includ
  * Omitir youtubeId usa o primeiro vídeo disponível. null indica que nenhum está ativo.
  * Na revisão de 7 dias, uma das cinco perguntas vem da vizinha e conta para aprovar.
  */
-export function montarQuiz(t, { data = hoje(), total = 5, semVideo = false, youtubeId } = {}) {
+export function montarQuiz(t, { data = hoje(), total = 5, semVideo = false, youtubeId, prioridade } = {}) {
   const ativo = youtubeId === undefined
     ? videosDaTecnica(t).find(v => !videoFalhando(v.youtube_id))?.youtube_id
     : youtubeId;
@@ -681,6 +685,7 @@ export function montarQuiz(t, { data = hoje(), total = 5, semVideo = false, yout
     ...misturar(itens.filter(p => !erradas.has(p.chave) && !vistas.has(p.chave))),
     ...misturar(itens.filter(p => !erradas.has(p.chave) && vistas.has(p.chave))),
   ];
+  if (prioridade) demais.sort((a, b) => prioridade(b) - prioridade(a));
   // Garante espaço para uma específica sem monopolizar o quiz com as já vistas.
   if (!erros.some(p => p.youtube_id)) {
     const indice = demais.findIndex(p => p.youtube_id);
@@ -869,7 +874,6 @@ export function mapaConhecimento(data = hoje()) {
 }
 
 // ---------- perfil e "Meu jogo" ----------
-export const FAIXAS = { branca: 'Branca', azul: 'Azul', roxa: 'Roxa', marrom: 'Marrom', preta: 'Preta' };
 export const ESTILOS = { guardeiro: 'Guardeiro', passador: 'Passador', quedista: 'Quedista', misto: 'Misto' };
 export const JOGO_PRELIMINAR = 8; // treinos com placar para o cartão deixar de ser preliminar
 

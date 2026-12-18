@@ -1,3 +1,6 @@
+import { montarMapaJogo } from './mapa-jogo.js';
+import { montarRolas } from './rolas.js';
+import { montarRevisaoRola } from './revisar-rola.js';
 import { montarMapaConhecimento } from './mapa-conhecimento.js';
 import { base, tecnica } from '../dados.js';
 import * as E from '../estado.js';
@@ -209,6 +212,9 @@ export function renderProgresso(el, irPara) {
   el.innerHTML = `
     <h2 class="titulo-tela">Progresso</h2>
     ${placarTreino()}
+    <div data-rolas></div>
+    <section class="cartao mapa-jogo" aria-labelledby="t-mapa-jogo" data-mapa-jogo></section>
+    <section class="cartao" aria-labelledby="t-revisar-rola" data-revisao-rola></section>
     ${painelFinais()}
     <section class="cartao mapa-saber" aria-labelledby="t-mapa-saber" data-mapa-saber></section>
 
@@ -338,6 +344,9 @@ ${backupHtml(usuario)}
       <p class="sutil pequeno mt-4">Base de técnicas: ${base.tecnicas.length} técnicas (${pr.total} do exame, ${evo.total} de evolução e ${base.tecnicas.length - pr.total - evo.total} de sem kimono; ${mod.tecnicas.gi.total} dependem do kimono, ${mod.tecnicas.nogi.total} são de sem kimono e ${mod.tecnicas.ambos.total} servem para os dois), versão ${esc(base.versao)}. Vídeos tocam dentro do app pelo player do YouTube.</p>
     </section>`;
 
+  montarRolas(el.querySelector('[data-rolas]'));
+  montarMapaJogo(el.querySelector('[data-mapa-jogo]'));
+  montarRevisaoRola(el.querySelector('[data-revisao-rola]'));
   montarMapaConhecimento(el.querySelector('[data-mapa-saber]'));
   const fmtPct = (v) => `${Math.round(v * 100)}%`;
   desenharGrafico(el.querySelector('[data-g="acerto"]'), { titulo: 'Acerto por semana', colunaValor: 'Acerto', tipo: 'linha', rotulos: rotSem, valores: series.map((s) => s.acerto), formato: fmtPct, max: 1 });

@@ -7,7 +7,7 @@ function posterior(jogo, dia, ts, data) {
   return dia <= data && (dia > jogo.ultima || (dia === jogo.ultima && jogo.instante > 0 && ts > jogo.instante));
 }
 
-function diagnosticar({ treinos, tecnicas, progresso, analises, data }) {
+export function diagnosticar({ treinos, tecnicas, progresso, analises, data }) {
   if (!data) return null;
   const inicio = somarDias(data, -29);
   const porId = new Map(tecnicas.map(t => [t.id, t]));

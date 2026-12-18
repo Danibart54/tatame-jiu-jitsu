@@ -1,6 +1,7 @@
 // Análise de uma posição: vídeo + ficha (recolhida) → 5 perguntas → resultado.
 import { base, tecnica, nomeBloco, nomePrincipio, tecnicasDaFase, serveNoFoco, NOMES_FOCO } from '../dados.js';
 import * as E from '../estado.js';
+import { perfilQuiz } from '../adaptativo.js';
 import { esc, nivelHtml, modalidadeHtml, toast, embaralhar, pontaHtml, ICONES, montarDesenhos, desenhoPosicaoHtml } from '../ui.js';
 import { posicaoDoTexto } from '../dados.js';
 import { montarVideo, montarTrechoIframe, formatarTempo } from '../video.js';
@@ -160,6 +161,7 @@ function ligarSair(el, irPara) {
 }
 
 function renderEstudo(el, t, irPara) {
+  const perfil = perfilQuiz(t, E.obter(), base.tecnicas);
   const houveErros = E.erradasDaUltima(t.id).length > 0;
   const final = E.ehRevisaoFinal(t.id);
   const somaHoje = E.primeiraDoDia(t.id);
@@ -173,7 +175,8 @@ function renderEstudo(el, t, irPara) {
     <div data-video></div>
     ${fichaHtml(t)}
     <section class="secao">
-      <p>Responda <strong>5 perguntas sobre os fundamentos</strong>. Aprova com 4 acertos.</p>
+      <p>Responda <strong>5 perguntas</strong>. Aprova com 4 acertos.</p>
+      ${perfil ? `<p class="aviso-quiz"><strong>Quiz adaptativo · ${esc(perfil.nome)}</strong><br>${esc(perfil.motivo)}</p>` : ''}
       <p class="apoio aviso-quiz" data-aviso-video role="status"></p>
       ${avisos.map((a) => `<p class="apoio aviso-quiz">${esc(a)}</p>`).join('')}
       <button type="button" class="botao largo alto" data-comecar>Já assisti — responder</button>
@@ -198,7 +201,7 @@ function renderEstudo(el, t, irPara) {
     const youtubeId = navigator.onLine ? estudo.youtubeId : null;
     // 5 perguntas: as erradas da última vez primeiro; na revisão de 7 dias, 1 de técnica vizinha.
     // As alternativas são embaralhadas a cada tentativa.
-    const escolhidas = E.montarQuiz(t, { youtubeId, semVideo: !youtubeId }).map((p) => {
+    const escolhidas = E.montarQuiz(t, { youtubeId, prioridade: perfil?.prioridade, semVideo: !youtubeId }).map((p) => {
       // `original` guarda o índice da alternativa para achar a explicação dela depois de embaralhar.
       const ordem = embaralhar(p.alternativas.map((texto, i) => ({ texto, certa: i === p.correta, original: i })));
       return { ...p, ordem };
@@ -308,6 +311,7 @@ function renderResultado(el, t, irPara) {
     registrado.eventos.filter((e) => e.tipo !== 'revisao').forEach((e) => toast(e.texto));
   }
   const { aprovada, eventos, contaSequencia } = registrado;
+  const resposta = aprovada && E.dominada(t.id) && t.reacao_parceiro && tecnica(t.continuacao);
   const erradas = quiz.perguntas.filter((_, i) => !quiz.respostas[i]);
   const proximoTexto = sessao.modo === 'trilha' ? 'Próxima posição da trilha' : sessao.modo === 'pre-aula' ? 'Próxima posição' : 'Próxima posição';
   el.innerHTML = `
@@ -327,6 +331,14 @@ function renderResultado(el, t, irPara) {
     </section>
     ${erradas.length ? `<div class="cartao mt-4"><h3>Revise o que errou</h3>${erradas.map((p) => `
       <p>${p.vizinha ? `<span class="apoio">De ${esc(tecnica(p.vizinha)?.nome ?? '')}</span><br>` : ''}<strong>${esc(p.enunciado)}</strong><br>Resposta certa: ${esc(p.alternativas[p.correta])}<br><span class="sutil">${esc(p.explicacao)}</span></p>`).join('')}</div>` : ''}
+    ${resposta ? `<section class="cartao mt-4">
+      <h3>Desafio de transição · sem nota</h3>
+      <p>${esc(t.reacao_parceiro)}</p>
+      <p>Como você continuaria diante dessa reação?</p>
+      <details class="drill"><summary>Conferir uma opção</summary>
+        <a href="#/tecnica/${esc(resposta.id)}">${esc(resposta.nome)}</a>
+      </details>
+    </section>` : ''}
     ${fichaHtml(t, !aprovada)}`;
   ligarSair(el, irPara);
   el.querySelector('[data-refazer]').addEventListener('click', () => {

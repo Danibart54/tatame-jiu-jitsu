@@ -1,4 +1,6 @@
 ﻿// Registro de treino em ~30 segundos: quase tudo por toques.
+import { editarRolas } from './rolas.js';
+import { normalizarRolas } from '../rolas.js';
 import { base, tecnica } from '../dados.js';
 import * as E from '../estado.js';
 import { abrirFolha, fecharFolha, esc, escolherTecnica, toast, ICONES } from '../ui.js';
@@ -106,6 +108,7 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
           <summary><span>Placar do rola</span> <span class="apoio" data-placar-resumo></span></summary>
           <div data-placar-corpo></div>
         </details>
+        <details class="placar mt-3" data-editar-rolas></details>
         <label class="campo" for="funcionou-rola">O que funcionou no rola</label>
         <input id="funcionou-rola" type="text" maxlength="160" value="${esc(dados.funcionouRola)}" placeholder="Ex.: raspagem de gancho, passei 2 vezes no toreando">
       </div>
@@ -131,6 +134,7 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
 
   // Placar do rola: recolhido por padrão; cada toque num resultado soma 1, com técnica opcional.
   const golpes = base.tecnicas.filter((t) => t.objetivo_tipo === 'finalizar').sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  const validarRolas = editarRolas(corpo.querySelector('[data-editar-rolas]'), dados, golpes);
   const desenharPlacar = () => {
     const p = dados.placar;
     corpo.querySelector('[data-placar-resumo]').textContent = resumoPlacar(p) ? `· ${resumoPlacar(p)}` : '(opcional)';
@@ -239,12 +243,13 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
         chip.setAttribute('aria-pressed', String(!marcado));
         if (campo === 'tipos') {
           const temRola = dados.tipos.includes('rola');
-          if (!temRola && E.normalizarPlacar(dados.placar) && !confirm('Salvar sem rola vai remover o placar e as finalizações deste treino. Continuar?')) {
+          if (!temRola && (E.normalizarPlacar(dados.placar) || normalizarRolas(dados.rolas)) && !confirm('Salvar sem rola vai remover o placar, as finalizações e os detalhes dos rolas deste treino. Continuar?')) {
             dados.tipos.push('rola');
             chip.setAttribute('aria-pressed', 'true');
             return;
           }
           corpo.querySelector('[data-rola]').hidden = !temRola;
+          corpo.querySelectorAll('[data-total-rola]').forEach(c => { c.disabled = !temRola; });
           corpo.querySelector('label[for="funcionou"]').textContent = temRola ? 'O que funcionou na aula' : 'O que funcionou';
         }
         return;
@@ -273,7 +278,10 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
   corpo.querySelector('[data-form]').addEventListener('submit', (e) => {
     e.preventDefault();
     Object.assign(dados, lerTextos());
+    if (dados.tipos.includes('rola') && !validarRolas()) return;
     if (!dados.tipos.includes('rola')) dados.funcionouRola = '';
+    const rolas = dados.tipos.includes('rola') ? normalizarRolas(dados.rolas) : null;
+    if (rolas) dados.rolas = rolas; else delete dados.rolas;
     const placar = dados.tipos.includes('rola') ? E.normalizarPlacar(dados.placar) : null;
     if (placar) dados.placar = placar; else delete dados.placar;
     const novo = dados._novo || !dados.id;

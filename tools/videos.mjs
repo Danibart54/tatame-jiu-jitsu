@@ -30,7 +30,7 @@ if (process.argv[2] !== 'limites') {
 }
 const situacao=()=>({...cota.resumo(),pendentes:tarefas.ler().pendentes});
 const uso = `node tools/videos.mjs
-  catalogar | resumo | memoria [ID ou termo] | painel | indicadores | agentes [perfil ou ID] | piloto-agentes | auditoria [status] | propostas | exportar | cota | cobertura
+  catalogar | resumo | conselho | lacunas [tipo] | memoria [ID ou termo] | painel | indicadores | agentes [perfil ou ID] | piloto-agentes | auditoria [status] | propostas | exportar | cota | cobertura
   limites RPM TPM RPD --gratuito
   sincronizar RPD_USADO
   acervo [--aguardar] | andamento
@@ -41,8 +41,13 @@ const uso = `node tools/videos.mjs
   importar caminho/rascunho.json`;
 
 async function executar([acao,...args]) {
-  if(remoto && (!['indicadores','agentes','piloto-agentes','painel','auditoria','propostas','memoria','resumo','andamento','cota','cobertura'].includes(acao) || !existsSync(join(dir,'fila.json'))))
+  if(remoto && (!['conselho','lacunas','indicadores','agentes','piloto-agentes','painel','auditoria','propostas','memoria','resumo','andamento','cota','cobertura'].includes(acao) || !existsSync(join(dir,'fila.json'))))
     throw Error('Fila transferida. Execute node tools/videos/automacao.mjs consultar e use somente comandos de leitura.');
+  if (acao==='conselho' || acao==='lacunas') {
+    const dados=central(banco,tarefas,cota,dir,remoto)();
+    const itens=acao==='conselho'?dados.conselho:dados.lacunas.filter(l=>!args[0] || l.tipo===args[0]);
+    return console.log(JSON.stringify(itens,null,2));
+  }
   if (acao==='indicadores') {
     const tarefas=historicoAgentes(dir);
     const reservas=existsSync(join(dir,'cota.json'))?ler(join(dir,'cota.json')).historico:[];

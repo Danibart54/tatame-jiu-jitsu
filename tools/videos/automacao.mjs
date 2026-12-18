@@ -1,29 +1,19 @@
-import {execFileSync} from 'node:child_process';
+import {baixar,gravarRemoto,destinoOcupado} from './estado-remoto.mjs';
 import {createECDH} from 'node:crypto';
 import {mkdirSync,writeFileSync,appendFileSync,existsSync,renameSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {abrir,acordo,cifrar,executor} from './cofre.mjs';
+import {abrir,acordo,executor} from './cofre.mjs';
 import {aoReservar,bloquear,controle,gravarEstado,lerEstado,pasta} from './cota.mjs';
 import {curadoria} from './curadoria.mjs';
 import {fila} from './fila.mjs';
 import {complementarFila,temExtras} from './substituicoes.mjs';
 import {coordenador} from './coordenador.mjs';
-import {progresso} from './acervo.mjs';
+import {relatorio} from './conselho.mjs';
 
 const raiz=fileURLToPath(new URL('../../',import.meta.url));
-const ref='refs/heads/estado-curadoria';
 const arquivos=['cota','curadoria','fila','agentes'];
 const local=join(pasta,'transferencia.json');
-const git=(args,input)=>execFileSync('git',args,{cwd:raiz,input,encoding:'utf8',maxBuffer:32*1024*1024,
-  stdio:['pipe','pipe','pipe'],env:{...process.env,GIT_AUTHOR_NAME:'Tatame',GIT_COMMITTER_NAME:'Tatame',
-    GIT_AUTHOR_EMAIL:'curadoria@users.noreply.github.com',GIT_COMMITTER_EMAIL:'curadoria@users.noreply.github.com'}}).trim();
-let anterior;
-function baixar() {
-  git(['fetch','--no-tags','origin',ref]);
-  anterior=git(['rev-parse','FETCH_HEAD']);
-  return JSON.parse(git(['show',anterior+':estado.enc']));
-}
 function ler(dir=pasta) {
   return Object.fromEntries(arquivos.map(nome=>[nome,lerEstado(join(dir,nome+'.json'),nome==='agentes'?{versao:1,tarefas:[]}:undefined)]));
 }
@@ -33,21 +23,13 @@ function restaurar(dados,dir) {
   dados.agentes??={versao:1,tarefas:[]};
   for(const nome of arquivos) gravarEstado(join(dir,nome+'.json'),dados[nome]);
 }
-// Árvore isolada de um único arquivo. Uma corrida ou falha no push interrompe o lote.
-function salvar(chave,origem) {
-  const pacote=JSON.stringify({origem,conteudo:cifrar(chave,ler())});
-  const blob=git(['hash-object','-w','--stdin'],pacote);
-  const arvore=git(['mktree'],'100644 blob '+blob+'\testado.enc\n');
-  const commit=git(['commit-tree',arvore,...(anterior?['-p',anterior]:[]),'-m','Salvar curadoria cifrada']);
-  git(['push','origin',commit+':'+ref]);
-  anterior=commit;
-}
+function salvar(chave,origem) { gravarRemoto(chave,origem,ler()); }
 function transferir(publica) {
   const liberar=bloquear(pasta,'executor');
   try {
     const dados=ler();
     if(!dados.fila.acervo || !dados.cota?.historico || !dados.curadoria) throw Error('Fila ausente.');
-    if(git(['ls-remote','origin',ref])) throw Error('Destino ocupado.');
+    if(destinoOcupado()) throw Error('Destino ocupado.');
     const par=createECDH('prime256v1');
     const salvo=lerEstado(local,null);
     if(salvo) {
@@ -126,13 +108,18 @@ async function executar() {
   const atual=banco.listar(),filaAtual=tarefas.ler();
   // Pareceres locais também podem avançar em dias sem orçamento de API.
   const pareceres=equipe.revisar(atual);
-  equipe.otimizar(lerEstado(join(pasta,'cota.json')).historico,atual);
+  const reservas=lerEstado(join(pasta,'cota.json')).historico;
+  equipe.otimizar(reservas,atual);
+  const {conselho:p}=relatorio({tecnicas,lista:atual,lote:filaAtual,cota:cota.resumo(),tarefas:equipe.tarefas,reservas});
+  equipe.registrarConselho(p);
   if(equipe.salvar()) salvar(chave,origem);
-  const p=progresso(atual,filaAtual,cota.resumo());
   const notas=atual.reduce((n,v)=>n+Object.keys(v.qualidade??{}).length,0);
   const extras=temExtras(atual,filaAtual)?'Há complementos ou pesquisas pendentes.':'Sem complementos ou pesquisas pendentes.';
   const resumo=`### Curadoria gratuita\n${pareceres.length} vídeos triados · ${equipe.tarefas.length} tarefas registradas (inclui verificações e simulações)\n\n${p.processados}/${p.videos} vídeos · ${p.avaliadas}/${p.tecnicas} técnicas avaliadas · ${p.pendentes} pendentes · ${p.falhas} falhas\n\n${notas} avaliações de qualidade · ${filaAtual.pesquisas?.length??0} pesquisas registradas. ${extras}\n\nHoje, ${uso.rpd}/18 solicitações · ${uso.tokens} tokens informados · ${uso.semMedicao} sem medição. ${ate?'Pausa até '+new Date(ate).toISOString():''}\n`;
-  if(process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY,resumo);
+  if(process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY,resumo+
+    `\n### Conselho de ${p.inicio} a ${p.fim} (Pacífico)\n`+
+    `${p.tarefas} tarefas concluídas · ${p.agentes} agentes · ${p.pedidos} pedidos · ${p.tokens} tokens informados · ${p.semMedicao} sem medição\n\n`+
+    `Base atual com ${p.perguntas} perguntas e ${p.lacunas.alta} lacunas de prioridade alta. Revisão humana de ${p.aprovacoes.videos} vídeos, ${p.aprovacoes.propostas} propostas e ${p.aprovacoes.quizzes} perguntas.\n`);
 }
 try {
   const [, ,acao,arg]=process.argv;

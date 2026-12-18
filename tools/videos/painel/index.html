@@ -28,6 +28,8 @@
       <button aria-controls="catalogo" aria-current="page">Vídeos</button>
       <button aria-controls="quizzes">Quizzes</button>
       <button aria-controls="agentes">Agentes</button>
+      <button aria-controls="conselho">Conselho</button>
+      <button aria-controls="pendencias-base">Lacunas</button>
       <button aria-controls="consumo">Consumo</button>
       <button aria-controls="revisoes">Revisões</button>
       <button aria-controls="historico">Histórico</button>
@@ -134,6 +136,32 @@
       <div id="tarefas" class="grade"></div>
       <button type="button" id="mais-tarefas">Mostrar mais tarefas</button>
     </section>
+    <section id="conselho" hidden>
+      <h2>Conselho semanal</h2>
+      <p id="periodo-conselho"></p>
+      <div id="semana" class="grade"></div>
+      <h3>Próximas ações</h3>
+      <ol id="recomendacoes"></ol>
+      <h3>Situação atual da base</h3>
+      <div id="base-conselho" class="grade"></div>
+      <details>
+        <summary>Atividade por semana</summary>
+        <div id="semanas"></div>
+      </details>
+    </section>
+    <section id="pendencias-base" hidden>
+      <h2 id="titulo-lacunas" tabindex="-1">Lacunas da base</h2>
+      <p>Confira a sugestão com o responsável antes de alterar o conteúdo. Uma técnica pode ter várias pendências.</p>
+      <div class="filtros">
+        <label>Buscar técnica ou motivo <input id="busca-lacuna" type="search" placeholder="Nome, código ou palavra"></label>
+        <label>Prioridade <select id="prioridade-lacuna"></select></label>
+        <label>Tipo <select id="tipo-lacuna"></select></label>
+        <label>Responsável <select id="agente-lacuna"></select></label>
+      </div>
+      <p id="total-lacunas" role="status"></p>
+      <div class="grade" id="lista-lacunas"></div>
+      <button type="button" id="mais-lacunas">Mostrar mais lacunas</button>
+    </section>
     <section id="consumo" hidden>
       <h2>Consumo por dia</h2>
       <p>O dia segue o horário de Los Angeles. Os totais incluem somente os tokens informados pelo Gemini. Falhas também podem consumir solicitações.</p>
@@ -143,7 +171,7 @@
       </table>
     </section>
     <section id="revisoes" hidden>
-      <h2>Substituições de vídeos</h2>
+      <h2 id="titulo-revisoes" tabindex="-1">Substituições de vídeos</h2>
       <p>Confira as alternativas antes de decidir. A troca depende de aprovação humana.</p>
       <div id="propostas" class="grade"></div>
       <h2>Trechos para revisar</h2>

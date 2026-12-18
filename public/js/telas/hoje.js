@@ -1,3 +1,4 @@
+import { professorSemanal } from '../professor.js';
 import { orientar } from '../evolucao.js';
 import { base, tecnica, nomeBloco, nomePrincipio, principal, serveNoFoco, posicaoDoTexto } from '../dados.js';
 import * as E from '../estado.js';
@@ -79,6 +80,30 @@ function novidadesHtml(itens) {
   </section>`;
 }
 
+function professorHtml(p, orientacao) {
+  const t = tecnica(p.id);
+  const golpe = tecnica(p.jogo?.ataqueId);
+  const quizNaMissao = p.id === orientacao.jogo?.defesaId && !orientacao.missao?.quiz;
+  const dicas = {
+    defesa: 'No próximo treino, peça ao professor para mostrar a primeira reação. Pratique devagar e registre como saiu.',
+    orientacao: 'Ainda não há defesa ligada a esse golpe. Leve a ficha ao professor e pergunte em que momento poderia ter evitado a entrada.',
+    fundamentos: 'Releia o objetivo e o erro comum. Depois, tente acertar pelo menos 4 de 5 perguntas sem consultar a ficha.',
+    retencao: 'Faz pelo menos 30 dias desde o último quiz desta posição. Tente lembrar o primeiro passo antes de rever a ficha.',
+    aplicacao: 'Você acertou pelo menos 80% em cada posição estudada nesta semana. Teste esta com orientação e observe como o parceiro reage.',
+    registro: p.sofridas ? 'Identifique o golpe no placar para receber sugestões de defesa.' :
+      'Faça um quiz ou marque as finalizações no placar do treino para receber uma sugestão personalizada.',
+  };
+  return `<section class="cartao secao professor-semana" aria-labelledby="t-professor">
+    <h3 id="t-professor">Professor da semana</h3>
+    <p class="apoio mt-1">Desde ${esc(dataCurta(p.inicio))} · ${p.treinos} ${p.treinos === 1 ? 'treino' : 'treinos'}</p>
+    ${golpe ? `<p>${esc(golpe.nome)} apareceu em <strong>${p.participacao}%</strong> das finalizações sofridas (${p.jogo.vezes} de ${p.sofridas}).</p>` : ''}
+    ${t ? `<a href="#/tecnica/${esc(t.id)}"><strong>${esc(t.nome)}</strong></a>` : ''}
+    ${p.quiz ? `<p class="apoio mt-1">${p.quiz.acertos} de ${p.quiz.total} acertos nesta posição na semana</p>` : ''}
+    <p class="sem-margem mt-2">${esc(dicas[p.foco])}</p>
+    ${t && !quizNaMissao && p.foco !== 'orientacao' ? '<button type="button" class="botao secundario largo mt-3" data-quiz-professor>Praticar no quiz</button>' : ''}
+  </section>`;
+}
+
 function defesaHtml({ jogo, luta, missao }, planejada) {
   if (!jogo) return '';
   const ataque = tecnica(jogo.ataqueId);
@@ -119,6 +144,7 @@ export function renderHoje(el, irPara) {
   const seqSem = E.sequenciaSemanas();
   const treinouHoje = E.treinosDoDia(data);
   const { treinos, analises, progresso } = E.obter();
+  const professor = professorSemanal(E.obter(), base.tecnicas, data);
   const orientacao = orientar({ treinos, analises, progresso, tecnicas: base.tecnicas, lutas: base.lutas, data });
   const seq = E.obter().sequencia;
   // Uma meta só de análises: vale quiz pré-aula, aleatório, trilha, revisão ou posição escolhida.
@@ -199,6 +225,7 @@ export function renderHoje(el, irPara) {
         </div>
       </section>` : ''}
 
+      ${professorHtml(professor, orientacao)}
       ${defesaHtml(orientacao, planejada)}
       ${novidadesHtml(novidades)}
 
@@ -228,6 +255,8 @@ export function renderHoje(el, irPara) {
 
   montarDesenhos(el);
   el.querySelector('[data-quiz-dia]').addEventListener('click', () => estudar('avulsa', { tecnicaId: destaque.id }, irPara));
+  el.querySelector('[data-quiz-professor]')?.addEventListener('click', () =>
+    estudar('avulsa', { tecnicaId: professor.id }, irPara));
   el.querySelector('[data-quiz-defesa]')?.addEventListener('click', () =>
     estudar('avulsa', { tecnicaId: orientacao.jogo.defesaId }, irPara));
   el.querySelector('[data-plano-defesa]')?.addEventListener('click', () => {

@@ -473,6 +473,112 @@ function mostrarTarefas() {
 $('buscar-tarefa').oninput=$('responsavel').onchange=()=>{limiteTarefas=12;mostrarTarefas();};
 $('mais-tarefas').onclick=()=>{limiteTarefas+=12;mostrarTarefas();};
 
+const prioridades = {alta:'Alta',media:'Média',baixa:'Baixa'};
+const tiposLacuna = {
+  defesa:'Defesa', saida:'Saída', continuacao:'Continuação', video:'Vídeo',
+  qualidade:'Qualidade', repeticao:'Perguntas repetidas', essencial:'Técnica essencial', quiz:'Quiz',
+};
+let limiteLacunas = 12;
+function listarLacunas() {
+  const busca = normalizar($('busca-lacuna').value.trim());
+  const itens = (central.lacunas ?? []).filter(l =>
+    ['agente','tipo','prioridade'].every(k => !$(k+'-lacuna').value || $(k+'-lacuna').value === l[k]) &&
+    normalizar([l.tecnica_id,l.nome,l.motivo,l.acao].join(' ')).includes(busca));
+  const lista = $('lista-lacunas');
+  lista.replaceChildren();
+  $('mais-lacunas').hidden = limiteLacunas >= itens.length;
+  $('total-lacunas').textContent = itens.length ?
+    'Exibindo '+numero(Math.min(limiteLacunas,itens.length))+' de '+numero(itens.length)+' lacunas' :
+    'Nenhuma lacuna encontrada com estes filtros.';
+  for (const l of itens.slice(0,limiteLacunas)) {
+    const el = artigo(lista,[l.tecnica_id,l.nome].filter(Boolean).join(' · ') || tiposLacuna[l.tipo],
+      [tiposLacuna[l.tipo], 'Prioridade '+prioridades[l.prioridade].toLowerCase(),l.agente].join(' · '),
+      l.motivo,l.acao);
+    el.className = l.prioridade;
+    if (['repeticao','quiz'].includes(l.tipo) && l.tecnica_id) {
+      const botao = criar('button','Conferir perguntas');
+      botao.onclick = () => {
+        $('status-quiz').value = '';
+        $('busca-quiz').value = l.tecnica_id;
+        listarQuiz();
+        mostrar('quizzes');
+        $('busca-quiz').focus();
+      };
+      el.append(botao);
+    }
+    if (['qualidade','video'].includes(l.tipo)) {
+      for (const v of videos.filter(v=>v.tecnicas.some(t=>t.id === l.tecnica_id))) {
+        linkVideo(el,v.youtube_id,'Ver vídeo · '+v.youtube_id);
+      }
+    }
+  }
+}
+function prepararLacunas() {
+  const lista = central.lacunas ?? [];
+  for (const [campo,titulo,nomes] of [
+    ['prioridade','Todas as prioridades',prioridades], ['tipo','Todos os tipos',tiposLacuna],
+    ['agente','Toda a equipe',Object.fromEntries(lista.map(l=>[l.agente,l.agente]).sort())],
+  ]) {
+    const select = $(campo+'-lacuna');
+    const anterior = select.value;
+    select.replaceChildren(new Option(titulo,''));
+    for (const [k,nome] of Object.entries(nomes)) {
+      const qtd = lista.filter(l=>l[campo]===k).length;
+      if (qtd) select.add(new Option(nome+' ('+numero(qtd)+')',k));
+    }
+    if (lista.some(l=>l[campo]===anterior)) select.value=anterior;
+  }
+  listarLacunas();
+}
+$('pendencias-base').oninput = () => { limiteLacunas=12; listarLacunas(); };
+$('mais-lacunas').onclick = () => { limiteLacunas+=12; listarLacunas(); };
+
+function mostrarConselho() {
+  const c = central.conselho;
+  for (const id of ['semana','recomendacoes','base-conselho','semanas']) $(id).replaceChildren();
+  if (!c) {
+    $('periodo-conselho').textContent = 'Resumo semanal indisponível.';
+    return;
+  }
+  const data = dia => dia.split('-').reverse().join('/');
+  const equipe = s => numero(s.tarefas)+' tarefas concluídas · '+numero(s.agentes)+' agentes';
+  const consumo = s => numero(s.pedidos)+' pedidos · '+numero(s.tokens)+' tokens informados · '+numero(s.semMedicao)+' sem medição';
+  $('periodo-conselho').textContent = data(c.inicio)+' a '+data(c.fim)+' · Horário de Los Angeles';
+  artigo($('semana'),'Atividade da equipe',equipe(c));
+  artigo($('semana'),'Consumo do Gemini',consumo(c));
+  for (const texto of c.recomendacoes) $('recomendacoes').append(criar('li',texto));
+  if (!c.recomendacoes.length) $('recomendacoes').append(criar('li','Nenhuma ação indicada na semana.'));
+  const base = $('base-conselho');
+  artigo(base,numero(c.tecnicas)+' técnicas · '+numero(c.videos)+' vídeos',
+    numero(c.processados)+' processados · '+numero(c.pendentes)+' pendentes');
+  artigo(base,numero(c.perguntas)+' perguntas',Object.entries(c.quizzes)
+    .map(([k,n])=>(classificacoes[k] ?? k)+' · '+numero(n)).join(' / '));
+  const revisoes = artigo(base,'Aguardando aprovação',numero(c.aprovacoes.videos)+' vídeos · '+
+    numero(c.aprovacoes.propostas)+' substituições · '+numero(c.aprovacoes.quizzes)+' perguntas');
+  const ir = criar('button','Abrir revisões de vídeo');
+  ir.onclick = () => {
+    mostrar('revisoes');
+    $('titulo-revisoes').focus();
+  };
+  revisoes.append(ir);
+  const lacunas = artigo(base,'Lacunas por prioridade');
+  for (const [k,nome] of Object.entries(prioridades)) {
+    const botao = criar('button',nome+' · '+numero(c.lacunas[k]));
+    botao.disabled = !c.lacunas[k];
+    botao.onclick = () => {
+      for (const campo of ['busca','tipo','agente']) $(campo+'-lacuna').value='';
+      $('prioridade-lacuna').value=k;
+      limiteLacunas=12;
+      listarLacunas();
+      mostrar('pendencias-base');
+      $('titulo-lacunas').focus();
+    };
+    lacunas.append(botao);
+  }
+  for (const s of c.historico) artigo($('semanas'),'Semana de '+data(s.inicio),equipe(s),consumo(s));
+  if (!c.historico.length) $('semanas').textContent='Sem histórico registrado.';
+}
+
 function preencher() {
   const {progresso:p,integridade:i,quizzes,agentes=[],memoria,historico:dias,propostas} = central;
   $('modo').textContent = central.somenteLeitura ? 'Cópia da fila remota · somente leitura' : 'Curadoria local · revisão habilitada';
@@ -489,6 +595,8 @@ function preencher() {
   if (!i) $('modo').append(' · Relatório de integridade indisponível');
   if (p.falhas) $('modo').append(' · Falhas na fila de vídeos: '+p.falhas);
   mostrarCota(central.cota);
+  prepararLacunas();
+  mostrarConselho();
   const status = $('status-quiz').value;
   $('status-quiz').replaceChildren(new Option('Todas as perguntas',''));
   for (const [id,nome] of Object.entries(classificacoes)) {
