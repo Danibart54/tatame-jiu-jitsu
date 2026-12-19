@@ -21,10 +21,16 @@ export function simularAluno() {
   if(!plano.jogo?.defesaId || !plano.missao || plano.missao.concluida)
     throw Error('A simulação não produziu uma missão de defesa pendente.');
   const versao=createHash('sha256').update(ler('js/evolucao.js')).update(ler('js/datas.js')).digest('hex');
+  const versoes={
+    explorarLacunas:ler('js/explorador.js'),
+    orientarAluno:versao+ler('js/professor-particular.js')+ler('js/linguagem.js')
+  };
   const equipe=simularEquipe(tecnicas,plano.jogo,'2026-12-18');
   return [...plano.tarefas,...equipe].map(({agente,etapa,resultado,proxima,duracaoMs})=>({
-    agente,etapa,assinatura:createHash('sha256').update(JSON.stringify([versao,etapa,resultado])).digest('hex'),
-    entrada:{escopo:'simulacao',cenario:'Finalização em treino fictício',tecnica:ataque.id},
+    agente,etapa,assinatura:createHash('sha256').update(JSON.stringify([versoes[etapa]??versao,etapa,resultado])).digest('hex'),
+    entrada:etapa==='explorarLacunas'
+      ? {escopo:'simulacao',cenario:'Pedido fictício de pesquisa'}
+      : {escopo:'simulacao',cenario:'Finalização em treino fictício',tecnica:ataque.id},
     resultado,proxima,duracaoMs
   }));
 }

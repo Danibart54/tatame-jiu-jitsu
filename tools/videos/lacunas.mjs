@@ -1,19 +1,30 @@
+import {explorar} from '../../public/js/explorador.js';
 // Triagem por vínculos publicados. Uma lacuna pede revisão humana e nunca cria uma técnica.
 import {alvos} from './pesquisador.mjs';
 
 const normalizar=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const prioridades=['alta','media','baixa'];
 const responsavel={
-  essencial:'verificador-integridade',defesa:'curador-posicoes',saida:'curador-posicoes',
+  variacao:'explorador-lacunas',essencial:'verificador-integridade',defesa:'curador-posicoes',saida:'curador-posicoes',
   continuacao:'organizador-base',qualidade:'pesquisador-videos',video:'pesquisador-videos',
   repeticao:'professor-quiz',quiz:'professor-quiz'
 };
 
-export function detectarLacunas(tecnicas,lista=[],posicoes=[],sequencias=[]) {
+export function detectarLacunas(...args) {
+  return analisarBase(...args).lacunas;
+}
+
+export function analisarBase(tecnicas,lista=[],posicoes=[],sequencias=[]) {
+  // A central usa somente fichas públicas. Buscas particulares ficam no aparelho.
+  const {pedidos,posicoes:coberturaPosicoes}=explorar(tecnicas);
   const saida=[],porId=new Map(tecnicas.map(t=>[t.id,t]));
   const perguntas=new Map();
-  function apontar(t,tipo,prioridade,motivo,acao) {
-    saida.push({tecnica_id:t.id,nome:t.nome,tipo,prioridade,motivo,acao,agente:responsavel[tipo]});
+  function apontar(t,tipo,prioridade,motivo,acao,pedido) {
+    saida.push({tecnica_id:t.id,nome:t.nome,tipo,prioridade,motivo,acao,agente:responsavel[tipo],
+      posicao:t.posicao_partida,pedido});
+  }
+  for(const pedido of pedidos) {
+    apontar(porId.get(pedido.tecnica_id),pedido.tipo,pedido.prioridade,pedido.motivo,pedido.acao,pedido);
   }
   // Mesmos seis requisitos do verificador de integridade, mais as referências de exame.
   const obrigatorias=['D05','S01','S02','S04','S08','S09'];
@@ -28,9 +39,6 @@ export function detectarLacunas(tecnicas,lista=[],posicoes=[],sequencias=[]) {
   const posVistas=new Set();
   for(const t of tecnicas) {
     const tem=tipo=>t.ligacoes?.some(l=>l.tipo===tipo && l.id!==t.id && porId.has(l.id));
-    if(['finalizar','derrubar','passar','inverter'].includes(t.objetivo_tipo) && !tem('defesa'))
-      apontar(t,'defesa',t.objetivo_tipo==='finalizar'?'alta':'media','Sem defesa vinculada ao ataque.',
-        'Localizar uma resposta e conferir a ligação nos dois sentidos.');
     const destino=posPorNome.get(t.posicao_chegada);
     const par=posPorId.get(destino?.par);
     if(t.objetivo_tipo==='controlar' && par && par!==destino && !posVistas.has(par.id) && !fugas.has(par.nome)) {
@@ -56,6 +64,7 @@ export function detectarLacunas(tecnicas,lista=[],posicoes=[],sequencias=[]) {
     if(t) apontar(t,a.motivo.startsWith('Qualidade')?'qualidade':'video','alta',
       a.youtube_id+' • '+a.motivo,'Consultar propostas e solicitar avaliação do professor.');
   }
-  return saida.sort((a,b)=>prioridades.indexOf(a.prioridade)-prioridades.indexOf(b.prioridade) ||
+  saida.sort((a,b)=>prioridades.indexOf(a.prioridade)-prioridades.indexOf(b.prioridade) ||
     a.tecnica_id.localeCompare(b.tecnica_id) || a.tipo.localeCompare(b.tipo));
+  return {lacunas:saida,coberturaPosicoes};
 }

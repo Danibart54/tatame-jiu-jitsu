@@ -1,4 +1,7 @@
 // A central recebe só resultados de um ensaio fixo. Nenhuma leitura de backups ou vídeo.
+import {base} from '../../public/js/dados.js';
+import {explorar} from '../../public/js/explorador.js';
+import {responderProfessor} from '../../public/js/professor-particular.js';
 import {lerPadroes} from '../../public/js/padroes.js';
 import {proximasMissoes} from '../../public/js/missoes.js';
 import {roteiro,decisao,avaliar,estilos} from '../../public/js/simulador.js';
@@ -83,5 +86,27 @@ export function simularEquipe(tecnicas,jogo,data) {
     if(!metas.some(m=>m.tecnicaId===plano.defesaId)) throw Error('Conferir a prioridade de defesa.');
     return {metas:metas.map(({chave,meta})=>({chave,meta}))};
   },'Conferir as metas com o professor');
+  rodar('explorarLacunas',()=>{
+    const {pedidos,posicoes}=explorar(tecnicas,[{termo:'guarda fictícia de teste',vezes:3}]);
+    const buscas=pedidos.filter(p=>p.tipo==='busca' && p.agente==='pesquisador-videos');
+    if(buscas.length!==1 || !posicoes.length) throw Error('Confira o encaminhamento da busca sem resultado.');
+    return {posicoes:posicoes.length,pedidos:pedidos.length,buscas:buscas.length};
+  },'Revisar a cobertura antes de solicitar pesquisa');
+  rodar('orientarAluno',()=>{
+    const estado={treinos:[{data,placar:{sofri:[{resultado:'finalizacao',tecnicaId:jogo.ataqueId}]}}]};
+    // O app resolve as fontes pelo índice da base. Isole o ensaio no processo da central.
+    const anterior=base.porId;
+    try {
+      base.porId=porId;
+      const resposta=responderProfessor('O que treinar hoje?',estado,{},data);
+      const detalhes=responderProfessor('E o passo a passo?',estado,resposta.contexto,data);
+      const defesaId=resposta.fontes?.[0]?.id;
+      if(defesaId!==plano.defesaId || detalhes.contexto?.id!==defesaId || !detalhes.passos?.length)
+        throw Error('Confira a defesa e a continuidade da orientação.');
+      return {defesaId,passos:detalhes.passos.length};
+    } finally {
+      base.porId=anterior;
+    }
+  },'Validar a prática com o professor');
   return tarefas;
 }

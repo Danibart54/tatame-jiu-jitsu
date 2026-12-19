@@ -153,7 +153,7 @@ O painel local apresenta a cópia consultada por último. Para atualizar, execut
 <a id="coordenador"></a>
 ## Coordenação de vídeo e quiz
 
-O piloto roda no mesmo workflow e mantém a fila, a cota, a trava de execução e os dados anteriores. O diretório de perfis fornece os 21 nomes e descrições. Oito perfis tratam a curadoria. Os demais cobrem projeto, orientação do aluno e eficiência. O coordenador passa resultados estruturados entre módulos JavaScript. As instruções dos perfis servem de referência para a equipe. O único modelo remoto de análise continua sendo o Gemini.
+O piloto roda no mesmo workflow e mantém a fila, a cota, a trava de execução e os dados anteriores. O diretório de perfis fornece os 23 nomes e descrições. Oito perfis tratam a curadoria. Os demais cobrem projeto, orientação do aluno e eficiência. O coordenador passa resultados estruturados entre módulos JavaScript. As instruções dos perfis servem de referência para a equipe. O único modelo remoto de análise continua sendo o Gemini.
 
 | Responsável | Trabalho executado |
 |---|---|
@@ -200,15 +200,17 @@ A recomendação não altera o plano por conta própria nem concede pontos adici
 
 ### Equipe de treino
 
-Os perfis 16 a 21 rodam na etapa de simulação da revisão. O analista de derrotas testa dois rolas fictícios com eventos ordenados. O estrategista cruza o padrão com defesas publicadas. O simulador testa um erro e a recuperação na sequência de decisões. O personalizador confere a defesa nas metas propostas pelo app.
+Os perfis 16 a 23 rodam na etapa de simulação da revisão. O analista de derrotas testa dois rolas fictícios com eventos ordenados. O estrategista cruza o padrão com defesas publicadas. O simulador testa um erro e a recuperação na sequência de decisões. O personalizador confere a defesa nas metas propostas pelo app.
 
 O preparador de competição organiza um calendário de 28 dias no ensaio. O analista biomecânico mede o ângulo de três pontos sintéticos e verifica o descarte de uma leitura com baixa visibilidade. São funções locais de apoio. Não há rastreamento corporal por câmera, avaliação clínica ou calendário de competição no app. Esses dois perfis também podem ser consultados por nome na sessão de desenvolvimento. A central não aceita vídeos ou backups pessoais como entrada desses ensaios.
 
-### Indicadores dos 21 perfis
+O explorador de lacunas testa se uma busca fictícia sem resultado gera uma sugestão para o pesquisador de vídeos. O professor particular indica uma defesa para a finalização do treino fictício e responde a uma segunda pergunta sobre os passos da ficha. A central recebe apenas contagens e identificadores de fichas públicas desses dois ensaios. Eles não acionam a fila de pesquisa nem o Gemini.
+
+### Indicadores dos 23 perfis
 
 Abra Agentes na central privada ou use `node tools/videos.mjs indicadores` após atualizar a cópia. Uma tarefa tem uma chave por entrada e versão. O painel separa tentativas, repetições, estados atuais, alertas, tempo por tarefa e última execução. Os tempos das tarefas antigas usam os horários disponíveis. Tarefas encadeadas podem incluir o tempo da etapa seguinte. Os totais por perfil não representam a duração do workflow.
 
-O otimizador de eficiência atribui o histórico do Gemini apenas ao analista de vídeo, inclusive pedidos anteriores à coordenação. A média de tokens por vídeo aprovado divide os tokens de todos os pedidos por vídeos distintos aprovados com pedido registrado. Ela fica indisponível se faltar medição ou aprovação. Perfis sem tarefa têm contagem zero. Os nove perfis de treino aparecem na área Simulação local, que mede somente uma execução com treino fictício. Os dados pessoais não alimentam esses indicadores.
+O otimizador de eficiência atribui o histórico do Gemini apenas ao analista de vídeo, inclusive pedidos anteriores à coordenação. A média de tokens por vídeo aprovado divide os tokens de todos os pedidos por vídeos distintos aprovados com pedido registrado. Ela fica indisponível se faltar medição ou aprovação. Perfis sem tarefa têm contagem zero. Os onze perfis de treino aparecem na área Simulação local, que mede somente uma execução com treino fictício. Os dados pessoais não alimentam esses indicadores.
 
 ## Ampliação privada do acervo
 

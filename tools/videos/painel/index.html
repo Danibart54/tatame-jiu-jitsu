@@ -153,11 +153,13 @@
       <h2 id="titulo-lacunas" tabindex="-1">Lacunas da base</h2>
       <p>Confira a sugestão com o responsável antes de alterar o conteúdo. Uma técnica pode ter várias pendências.</p>
       <div class="filtros">
+        <label>Posição de partida <select id="posicao-lacuna"></select></label>
         <label>Buscar técnica ou motivo <input id="busca-lacuna" type="search" placeholder="Nome, código ou palavra"></label>
         <label>Prioridade <select id="prioridade-lacuna"></select></label>
         <label>Tipo <select id="tipo-lacuna"></select></label>
         <label>Responsável <select id="agente-lacuna"></select></label>
       </div>
+      <p id="cobertura-posicao"></p>
       <p id="total-lacunas" role="status"></p>
       <div class="grade" id="lista-lacunas"></div>
       <button type="button" id="mais-lacunas">Mostrar mais lacunas</button>

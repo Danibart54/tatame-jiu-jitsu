@@ -1,3 +1,4 @@
+import { interpretar } from './linguagem.js';
 // Base de técnicas (somente leitura), carregada dos arquivos JSON em /data.
 
 export const base = {
@@ -180,7 +181,12 @@ export function buscar(termo, limite = 30, videosCustom = {}) {
       videosCustom[t.id] === codigo || t.videos?.some(v => v.youtube_id === codigo));
     if (codigo !== texto || relacionadas.length) return relacionadas.slice(0, limite);
   }
-  const q = textoBusca(texto) || normalizar(texto);
+  const literal = normalizar(texto);
+  const leitura = interpretar(texto);
+  const q = textoBusca(leitura.termo) || normalizar(texto);
+  // Uma defesa ausente para uma posição específica não deve virar uma
+  // recomendação de ataque ou defesa de outra posição.
+  const semDefesa = leitura.intencao === 'defesa' && leitura.ataques.length && !leitura.alvos.length;
   if (!q) return base.tecnicas.slice(0, limite);
   const partes = q.split(/\s+/);
   // Uma busca por defesa também encontra a resposta vinculada ao ataque.
@@ -194,6 +200,12 @@ export function buscar(termo, limite = 30, videosCustom = {}) {
     }
   }
   const pontuar = (t) => {
+    if (normalizar(t.nome) === literal) return 101;
+    if (semDefesa) return -1;
+    const prioridade = leitura.alvos.indexOf(t.id);
+    if (prioridade !== -1) return 80 - prioridade;
+    if (leitura.alvos.length && leitura.intencao === 'defesa') return -1;
+    if (leitura.intencao === 'passagem' && leitura.alvos.length && t.objetivo_tipo !== 'passar') return -1;
     if (t.id.toLowerCase() === q) return 100;
     const nome = textoBusca(t.nome);
     const extra = textoBusca(`${t.id} ${nomeBloco(t.bloco)} ${t.posicao_partida} ${t.posicao_chegada}`);

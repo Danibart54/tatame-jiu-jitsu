@@ -3,6 +3,7 @@ import * as E from './estado.js';
 import { criarArmazenamento, registrarErro } from './armazenamento.js';
 import { aplicarTema } from './tema.js';
 import { toast, pontaHtml } from './ui.js';
+import { renderProfessor } from './telas/professor-particular.js';
 import { renderHoje } from './telas/hoje.js';
 import { renderEstudar, renderTrilha, renderTecnica } from './telas/estudar.js';
 import { renderAnalise } from './telas/analise.js';
@@ -22,7 +23,9 @@ const main = document.getElementById('conteudo');
 window.addEventListener('error', (e) => registrarErro(e.error ?? e.message, 'erro não tratado'));
 window.addEventListener('unhandledrejection', (e) => registrarErro(e.reason, 'promessa rejeitada'));
 
-function irPara(destino) {
+let perguntaProfessor = '';
+function irPara(destino, pergunta = '') {
+  perguntaProfessor = destino === '#/professor' && typeof pergunta === 'string' ? pergunta : '';
   if (destino === 'voltar') history.back();
   else if (location.hash === destino) rotear();
   else location.hash = destino;
@@ -30,12 +33,17 @@ function irPara(destino) {
 
 function desenhar() {
   const [rota, param] = (location.hash.replace(/^#\/?/, '').split('#')[0] || 'hoje').split('/');
-  const aba = { hoje: 'hoje', mobilidade: 'hoje', estudar: 'estudar', trilha: 'estudar', tecnica: 'estudar', analise: 'estudar', cadeia: 'estudar', simulador: 'estudar', lutas: 'estudar', posicoes: 'estudar', posicao: 'estudar', calendario: 'calendario', progresso: 'progresso' }[rota] ?? 'hoje';
+  const aba = { hoje: 'hoje', mobilidade: 'hoje', estudar: 'estudar', professor: 'estudar', trilha: 'estudar', tecnica: 'estudar', analise: 'estudar', cadeia: 'estudar', simulador: 'estudar', lutas: 'estudar', posicoes: 'estudar', posicao: 'estudar', calendario: 'calendario', progresso: 'progresso' }[rota] ?? 'hoje';
   document.querySelectorAll('.abas a').forEach((a) => (a.dataset.aba === aba ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
 
   const telas = {
     hoje: () => renderHoje(main, irPara),
     mobilidade: () => renderMobilidade(main, irPara),
+    professor: () => {
+      const inicial = perguntaProfessor;
+      perguntaProfessor = '';
+      renderProfessor(main, irPara, inicial);
+    },
     estudar: () => renderEstudar(main, irPara),
     trilha: () => renderTrilha(main, param, irPara),
     tecnica: () => renderTecnica(main, param, irPara),
@@ -159,7 +167,7 @@ async function iniciar() {
   E.aoMudarDeFora(() => {
     hojeContava = E.sequenciaDias().hojeFeito;
     aplicarTema(E.obter().config.tema);
-    const ocupado = document.getElementById('folha')?.open || /analise|mobilidade|cadeia|simulador/.test(location.hash) || !!document.querySelector('dialog.modo-tatame[open]');
+    const ocupado = document.getElementById('folha')?.open || /analise|mobilidade|cadeia|simulador|professor|tecnica/.test(location.hash) || !!document.querySelector('dialog.modo-tatame[open]');
     if (ocupado) atualizarTopo(); else desenhar();
     toast('Progresso atualizado com o de outro aparelho.');
   });

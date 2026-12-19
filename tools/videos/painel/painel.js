@@ -475,15 +475,23 @@ $('mais-tarefas').onclick=()=>{limiteTarefas+=12;mostrarTarefas();};
 
 const prioridades = {alta:'Alta',media:'Média',baixa:'Baixa'};
 const tiposLacuna = {
-  defesa:'Defesa', saida:'Saída', continuacao:'Continuação', video:'Vídeo',
+  defesa:'Defesa', variacao:'Variação', saida:'Saída', continuacao:'Continuação', video:'Vídeo',
   qualidade:'Qualidade', repeticao:'Perguntas repetidas', essencial:'Técnica essencial', quiz:'Quiz',
 };
 let limiteLacunas = 12;
 function listarLacunas() {
   const busca = normalizar($('busca-lacuna').value.trim());
+  const posicoes = central.coberturaPosicoes ?? [];
+  const p = posicoes.find(p=>p.nome===$('posicao-lacuna').value);
+  $('cobertura-posicao').textContent = p ?
+    p.nome+' · Técnicas com variação ou família vinculada '+p.comVariacao+'/'+p.tecnicas+
+      ' · Ataques com defesa vinculada '+(p.ataques ? p.comDefesa+'/'+p.ataques : '—')+
+      ' · Vídeos distintos '+p.videos :
+    numero(posicoes.length)+' posições de partida. Selecione uma para conferir a cobertura. A lista começa pelas posições com mais ataques sem defesa vinculada.';
   const itens = (central.lacunas ?? []).filter(l =>
+    (!p || p.nome===l.posicao) &&
     ['agente','tipo','prioridade'].every(k => !$(k+'-lacuna').value || $(k+'-lacuna').value === l[k]) &&
-    normalizar([l.tecnica_id,l.nome,l.motivo,l.acao].join(' ')).includes(busca));
+    normalizar([l.tecnica_id,l.nome,l.posicao,l.motivo,l.acao].join(' ')).includes(busca));
   const lista = $('lista-lacunas');
   lista.replaceChildren();
   $('mais-lacunas').hidden = limiteLacunas >= itens.length;
@@ -495,6 +503,23 @@ function listarLacunas() {
       [tiposLacuna[l.tipo], 'Prioridade '+prioridades[l.prioridade].toLowerCase(),l.agente].join(' · '),
       l.motivo,l.acao);
     el.className = l.prioridade;
+    if (l.pedido) {
+      const detalhe = criar('details');
+      detalhe.append(criar('summary','Pedido de pesquisa para revisão'),
+        criar('p','Confira os vínculos existentes antes de repassar ao pesquisador de vídeos.'),
+        criar('p',l.pedido.termo));
+      const baixar = criar('button','Baixar pedido em JSON');
+      baixar.onclick = () => {
+        const arquivo = new Blob([JSON.stringify(l.pedido,null,2)],{type:'application/json'});
+        const link = criar('a');
+        link.href = URL.createObjectURL(arquivo);
+        link.download = 'pedido-'+l.tecnica_id+'-'+l.tipo+'.json';
+        link.click();
+        setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+      };
+      detalhe.append(baixar);
+      el.append(detalhe);
+    }
     if (['repeticao','quiz'].includes(l.tipo) && l.tecnica_id) {
       const botao = criar('button','Conferir perguntas');
       botao.onclick = () => {
@@ -514,6 +539,12 @@ function listarLacunas() {
   }
 }
 function prepararLacunas() {
+  const posicao = $('posicao-lacuna');
+  const antes = posicao.value;
+  posicao.replaceChildren(new Option('Todas as posições',''));
+  for (const p of central.coberturaPosicoes ?? []) {
+    posicao.add(new Option(p.nome+' · '+(p.ataques-p.comDefesa)+' sem defesa',p.nome,false,p.nome===antes));
+  }
   const lista = central.lacunas ?? [];
   for (const [campo,titulo,nomes] of [
     ['prioridade','Todas as prioridades',prioridades], ['tipo','Todos os tipos',tiposLacuna],
@@ -566,7 +597,7 @@ function mostrarConselho() {
     const botao = criar('button',nome+' · '+numero(c.lacunas[k]));
     botao.disabled = !c.lacunas[k];
     botao.onclick = () => {
-      for (const campo of ['busca','tipo','agente']) $(campo+'-lacuna').value='';
+      for (const campo of ['busca','tipo','agente','posicao']) $(campo+'-lacuna').value='';
       $('prioridade-lacuna').value=k;
       limiteLacunas=12;
       listarLacunas();

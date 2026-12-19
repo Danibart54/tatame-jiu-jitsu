@@ -2,8 +2,10 @@
 // Se o vídeo não puder ser exibido, passa sozinho para o próximo da técnica e guarda a falha
 // (E.videosFalhos); se nenhum tocar, mostra um aviso e deixa colar outro link.
 // Com trecho marcado pelo dono (E.trechos), o vídeo abre no ponto certo; "Marcar trecho" lê o segundo do player.
-import { obter, trocarVideo, videosDaTecnica, videoFalhando, registrarFalhaVideo, registrarVideoTocou, ERROS_EMBED, trechosDoVideo, marcarTrecho, excluirTrecho } from './estado.js';
+import { obter, trocarVideo, videosDaTecnica, videoFalhando, registrarFalhaVideo, registrarVideoTocou, ERROS_EMBED, trechosDoVideo, trechoPrincipal, ETAPAS_VIDEO, marcarTrecho, excluirTrecho } from './estado.js';
 import { extrairId } from './dados.js';
+import { segundoAtual, velocidades, iniciarLoop } from './player.js';
+import { montarComparacao } from './telas/comparar.js';
 export { extrairId };
 import { esc, toast } from './ui.js';
 
@@ -83,7 +85,14 @@ function criarPlayer(el, t, preferido, aoSelecionar, trocar) {
   let player = null;
   // Uma resposta tardia da API não pode trocar o vídeo depois de um clique ou do início do quiz.
   let versao = 0;
+  let pararLoop = null;
+  let velocidade = 1;
+  const selecionados = new Map();
+  let novo = false;
   function limpar() {
+    pararLoop?.();
+    pararLoop = null;
+    comandos.replaceChildren();
     versao++;
     player?.destroy?.();
     player = null;
@@ -91,8 +100,11 @@ function criarPlayer(el, t, preferido, aoSelecionar, trocar) {
   let inteiro = false; // "ver vídeo inteiro": ignora o trecho marcado
   let marcando = false;
   const falharamAgora = new Set(); // índices que falharam nesta tela (não tenta de novo em círculo)
-  // Trecho marcado da técnica neste vídeo (o mais recente).
-  const trechoDe = (v) => (v ? trechosDoVideo(v.youtube_id, t.id)[0] ?? null : null);
+  function trechoDe(v) {
+    if (!v) return null;
+    const id = selecionados.get(v.youtube_id);
+    return (id && trechosDoVideo(v.youtube_id, t.id).find(x => x.id === id)) ?? trechoPrincipal(v.youtube_id, t.id);
+  }
 
   el.innerHTML = `
     <div class="video-caixa"><div id="player-${t.id}"></div></div>
@@ -102,14 +114,88 @@ function criarPlayer(el, t, preferido, aoSelecionar, trocar) {
       <span class="espaco"></span>
       <button type="button" class="botao discreto" data-trocar>Vídeo com problema?</button>
     </div>
+    <div class="video-comandos" data-comandos></div>
+    <div class="video-etapas" data-etapas></div>
     <div class="video-trecho" data-trecho hidden></div>
     <div data-marcar-area></div>
+    <div data-comparar></div>
     <div data-aviso></div>`;
 
   const legenda = el.querySelector('[data-legenda]');
   const aviso = el.querySelector('[data-aviso]');
   const faixaTrecho = el.querySelector('[data-trecho]');
   const areaMarcar = el.querySelector('[data-marcar-area]');
+
+  const comandos = el.querySelector('[data-comandos]');
+  const etapas = el.querySelector('[data-etapas]');
+  function desenharEtapas(v) {
+    const tr = inteiro ? null : trechoDe(v);
+    etapas.replaceChildren();
+    for (const x of trechosDoVideo(v.youtube_id, t.id).slice().sort((a,b) => a.inicio_seg - b.inicio_seg)) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.textContent = [x.favorito ? '★' : '', formatarTempo(x.inicio_seg), x.etapa, x.nota].filter(Boolean).join(' ');
+      b.setAttribute('aria-pressed', String(x.id === tr?.id));
+      b.onclick = () => {
+        selecionados.set(v.youtube_id, x.id);
+        inteiro = false;
+        marcando = false;
+        tocar(atual);
+      };
+      etapas.append(b);
+    }
+  }
+
+  function desenharComandos(v) {
+    const tr = inteiro ? null : trechoDe(v);
+    comandos.innerHTML = `
+      <select data-velocidade aria-label="Velocidade de reprodução" hidden></select>
+      <button type="button" class="chip" data-favoritar>☆ Favoritar segundo</button>
+      ${tr?.fim_seg != null ? '<button type="button" class="chip" aria-pressed="false" data-loop>Repetir trecho A–B</button>' : ''}`;
+    if (velocidade !== 1 && velocidades(player).includes(velocidade)) player.setPlaybackRate(velocidade);
+    atualizarVelocidade();
+    comandos.querySelector('[data-favoritar]').onclick = () => {
+      const seg = segundoAtual(player);
+      if (seg == null) return toast('Toque o vídeo antes de favoritar.');
+      const youtubeId = v.youtube_id;
+      if (trechosDoVideo(youtubeId, t.id).some(x => x.favorito && x.inicio_seg === seg)) return toast('Este segundo já está nos favoritos.');
+      try {
+        marcarTrecho({ youtubeId, tecnicaId: t.id, inicio_seg: seg, favorito: true, novo: true });
+        desenharEtapas(v);
+        toast('Favorito salvo em ' + formatarTempo(seg) + '.');
+      } catch (err) { toast(err.message); }
+    };
+    const loop = comandos.querySelector('[data-loop]');
+    if (loop) loop.onclick = () => {
+      if (pararLoop) {
+        pararLoop();
+        pararLoop = null;
+      } else {
+        const vigente = versao;
+        pararLoop = iniciarLoop(player, tr, () => vigente === versao && el.isConnected, () => {
+          pararLoop = null;
+          loop.setAttribute('aria-pressed', 'false');
+          toast('Não foi possível repetir o trecho.');
+        });
+      }
+      loop.setAttribute('aria-pressed', String(!!pararLoop));
+    };
+  }
+
+  function atualizarVelocidade() {
+    const campo = comandos.querySelector('[data-velocidade]');
+    if (!campo) return;
+    const taxas = velocidades(player);
+    campo.hidden = taxas.length < 2;
+    if (campo.hidden) return;
+    campo.replaceChildren(...taxas.map(taxa => new Option(taxa + '×', String(taxa))));
+    campo.value = String(player.getPlaybackRate?.() ?? 1);
+    campo.onchange = () => {
+      velocidade = Number(campo.value);
+      player.setPlaybackRate(velocidade);
+    };
+  }
 
   /** Linha do trecho: "Trecho marcado: 0:42 a 1:10" + "Ver vídeo inteiro" / "Ver só o trecho" + "Marcar trecho". */
   function desenharTrecho() {
@@ -121,10 +207,12 @@ function criarPlayer(el, t, preferido, aoSelecionar, trocar) {
       ${x ? `<p class="apoio sem-margem">${inteiro ? 'Vídeo inteiro. ' : 'Abrindo no '}trecho marcado: <strong>${esc(textoTrecho(x))}</strong>${x.nota ? ` · ${esc(x.nota)}` : ''}</p>` : ''}
       <div class="linha">
         ${x ? `<button type="button" class="botao discreto" data-inteiro>${inteiro ? 'Ver só o trecho' : 'Ver vídeo inteiro'}</button>` : ''}
+        ${x && !marcando ? '<button type="button" class="botao discreto" data-novo-trecho>Novo trecho</button>' : ''}
         <button type="button" class="botao texto" data-marcar aria-expanded="${marcando}">${marcando ? 'Fechar marcação' : x ? 'Corrigir trecho' : 'Marcar trecho'}</button>
       </div>`;
     faixaTrecho.querySelector('[data-inteiro]')?.addEventListener('click', () => { inteiro = !inteiro; tocar(atual); });
-    faixaTrecho.querySelector('[data-marcar]').addEventListener('click', () => {
+    faixaTrecho.querySelectorAll('[data-marcar], [data-novo-trecho]').forEach(b => b.onclick = () => {
+      novo = b.hasAttribute('data-novo-trecho');
       marcando = !marcando;
       desenharTrecho();
       desenharMarcacao();
@@ -138,11 +226,11 @@ function criarPlayer(el, t, preferido, aoSelecionar, trocar) {
   function desenharMarcacao() {
     if (!marcando) { areaMarcar.innerHTML = ''; return; }
     const v = videos[atual];
-    const x = trechoDe(v);
+    const x = novo ? null : trechoDe(v);
     const pid = `${t.id}-${atual}`;
     areaMarcar.innerHTML = `
       <form class="marcar-trecho" data-form-trecho aria-label="Marcar trecho do vídeo">
-        <p class="apoio sem-margem">Toque o vídeo e marque onde a técnica começa e termina. O vídeo desta técnica passa a abrir nesse trecho.</p>
+        <p class="apoio sem-margem">Toque o vídeo e marque onde a técnica começa e termina. Para repetir em ciclo, salve início e fim. O vídeo abre no trecho mais recente que não seja favorito.</p>
         <div class="marcar-grade">
           <div>
             <label class="campo" for="ini-${pid}">Começa em</label>
@@ -155,6 +243,12 @@ function criarPlayer(el, t, preferido, aoSelecionar, trocar) {
             <button type="button" class="botao secundario largo mt-2" data-aqui="fim">Termina aqui</button>
           </div>
         </div>
+        <label class="campo" for="etapa-${pid}">Etapa (opcional)</label>
+        <select id="etapa-${pid}" data-etapa>
+          <option value="">Sem etapa</option>
+          ${ETAPAS_VIDEO.map(n => `<option${x?.etapa === n ? ' selected' : ''}>${esc(n)}</option>`).join('')}
+        </select>
+        <label class="favorito-trecho"><input type="checkbox" data-favorito ${x?.favorito ? 'checked' : ''}> Favorito</label>
         <label class="campo" for="nota-${pid}">Nota (opcional)</label>
         <input id="nota-${pid}" type="text" maxlength="200" placeholder="Ex.: olhe o joelho dele" value="${esc(x?.nota ?? '')}" data-nota>
         <p class="apoio erro-trecho" data-erro-trecho role="status"></p>
@@ -175,9 +269,10 @@ function criarPlayer(el, t, preferido, aoSelecionar, trocar) {
     form.querySelector('[data-cancelar]')?.addEventListener('click', fecharMarcacao);
     form.querySelector('[data-apagar-trecho]')?.addEventListener('click', () => {
       excluirTrecho(v.youtube_id, x.id);
-      inteiro = false;
+      selecionados.delete(v.youtube_id);
+      inteiro = marcando = false;
       toast('Trecho apagado.');
-      fecharMarcacao();
+      tocar(atual);
     });
     form.onsubmit = (e) => {
       e.preventDefault();
@@ -185,10 +280,16 @@ function criarPlayer(el, t, preferido, aoSelecionar, trocar) {
       const fim = lerTempo(form.querySelector('[data-fim]').value);
       if (ini == null || Number.isNaN(ini) || Number.isNaN(fim)) { erro.textContent = 'Use minutos e segundos, como 1:15, ou só os segundos.'; return; }
       try {
-        marcarTrecho({ youtubeId: v.youtube_id, tecnicaId: t.id, inicio_seg: ini, fim_seg: fim, nota: form.querySelector('[data-nota]').value });
+        const salvo = marcarTrecho({
+          youtubeId: v.youtube_id, tecnicaId: t.id, inicio_seg: ini, fim_seg: fim,
+          id: x?.id, novo: !x, nota: form.querySelector('[data-nota]').value,
+          favorito: form.querySelector('[data-favorito]').checked, etapa: form.querySelector('[data-etapa]').value,
+        });
+        selecionados.set(v.youtube_id, salvo.id);
       } catch (err) { erro.textContent = err.message; return; }
-      toast('Trecho salvo. O vídeo passa a abrir nele.');
-      fecharMarcacao();
+      toast('Trecho salvo.');
+      inteiro = marcando = false;
+      tocar(atual);
     };
   }
 
@@ -225,6 +326,7 @@ function criarPlayer(el, t, preferido, aoSelecionar, trocar) {
     if (deEmbed) registrarFalhaVideo(videos[i].youtube_id, t.id, codigo);
     const prox = [...videos.keys()].map((k) => (i + k) % videos.length).find((k) => !falharamAgora.has(k));
     if (prox == null) {
+      limpar();
       aoSelecionar?.(null);
       mostrarAviso(videos.length > 1 ? 'Nenhum vídeo desta técnica tocou aqui.' : 'Este vídeo não tocou aqui.');
       return;
@@ -248,6 +350,11 @@ function criarPlayer(el, t, preferido, aoSelecionar, trocar) {
     const v = tr && !inteiro ? { ...videos[i], inicio_seg: tr.inicio_seg, fim_seg: tr.fim_seg ?? undefined } : videos[i];
     desenharTrecho();
     desenharMarcacao();
+    desenharEtapas(v);
+    montarComparacao(el.querySelector('[data-comparar]'), {
+      t, videos, atual: i, trecho: inteiro ? null : tr,
+      lerSegundo: () => segundoAtual(player), pausar: () => player?.pauseVideo?.(), urlEmbed, formatarTempo,
+    });
     el.querySelectorAll('[data-video]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.video) === i)));
     const partes = [];
     if (v.custom) partes.push('vídeo escolhido por você');
@@ -266,9 +373,16 @@ function criarPlayer(el, t, preferido, aoSelecionar, trocar) {
           videoId: v.youtube_id,
           playerVars: { playsinline: 1, rel: 0, modestbranding: 1, ...(v.inicio_seg != null && { start: v.inicio_seg }), ...(v.fim_seg != null && { end: v.fim_seg }) },
           events: {
+            onReady: () => { if (vigente === versao && el.isConnected) desenharComandos(v); },
+            onPlaybackRateChange: (e) => {
+              if (vigente !== versao || !el.isConnected) return;
+              velocidade = e.data;
+              atualizarVelocidade();
+            },
             onError: (e) => { if (vigente === versao && el.isConnected) falhou(i, e.data); },
             onStateChange: (e) => {
               if (vigente !== versao || !el.isConnected || e.data !== 1) return;
+              atualizarVelocidade();
               falharamAgora.delete(i);
               registrarVideoTocou(v.youtube_id);
               aoSelecionar?.(v.youtube_id);

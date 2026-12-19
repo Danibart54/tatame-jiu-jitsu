@@ -8,13 +8,14 @@ import {revisarProjeto} from './desenvolvimento.mjs';
 import {coordenador,responsaveis} from './coordenador.mjs';
 import {anguloProjetado,prepararCompeticao,estrategia} from './equipe-treino.mjs';
 import {perfis} from './central.mjs';
+import {base} from '../../public/js/dados.js';
 
-test('cada perfil tem uma responsabilidade, inclusive os seis novos perfis de treino',()=>{
+test('cada perfil tem uma responsabilidade e indicadores próprios',()=>{
   const nomes=perfis().map(p=>p.nome).sort();
   const metricas=indicadores(responsaveis,[],[]);
-  assert.equal(metricas.length,21);
+  assert.equal(metricas.length,23);
   assert.deepEqual(metricas.map(m=>m.agente).sort(),nomes);
-  assert.equal(metricas.filter(m=>m.escopo==='Simulação local').length,9);
+  assert.equal(metricas.filter(m=>m.escopo==='Simulação local').length,11);
   assert.ok(metricas.every(m=>m.total===0 && m.ultima===null && m.mediaMs===null));
 });
 
@@ -22,9 +23,11 @@ test('revisão e simulação são reproduzíveis e não registram treinos reais'
   const dir=mkdtempSync(join(tmpdir(),'desempenho-'));
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
   const e=coordenador({dir,tecnicas:[]});
+  const indice=base.porId;
   const relatorio=revisarProjeto();
+  assert.equal(base.porId,indice);
   const sims=relatorio.filter(r=>r.entrada.escopo==='simulacao');
-  assert.equal(sims.length,9);
+  assert.equal(sims.length,11);
   assert.ok(sims.every(r=>r.entrada.cenario.includes('fictício')));
   const resultados=Object.fromEntries(sims.map(s=>[s.etapa,s.resultado]));
   const defesa=resultados.diagnosticar.defesaId;
@@ -36,6 +39,12 @@ test('revisão e simulação são reproduzíveis e não registram treinos reais'
   assert.equal(resultados.prepararCompeticao.blocos.length,4);
   assert.equal(resultados.medirProjecao.graus2D,90);
   assert.ok(resultados.personalizar.metas.some(m=>m.chave==='defesa-'+defesa));
+  assert.equal(resultados.explorarLacunas.buscas,1);
+  assert.ok(resultados.explorarLacunas.posicoes>0);
+  assert.equal(resultados.orientarAluno.defesaId,defesa);
+  assert.ok(resultados.orientarAluno.passos>0);
+  assert.deepEqual(Object.keys(resultados.explorarLacunas).sort(),['buscas','pedidos','posicoes']);
+  assert.deepEqual(Object.keys(resultados.orientarAluno).sort(),['defesaId','passos']);
   assert.ok(!JSON.stringify(sims).includes('"treinos"'));
   assert.throws(()=>e.registrarProjeto(relatorio.slice(1)));
   assert.throws(()=>e.registrarProjeto([...relatorio.slice(1),relatorio[1]]));
@@ -47,7 +56,7 @@ test('revisão e simulação são reproduzíveis e não registram treinos reais'
   nova.registrarProjeto(revisarProjeto());
   nova.otimizar([],[]);
   assert.equal(nova.salvar(),false);
-  assert.equal(nova.tarefas.length,13);
+  assert.equal(nova.tarefas.length,15);
   assert.ok(nova.tarefas.every(t=>t.tentativas===1 && t.duracaoMs>=0));
 });
 

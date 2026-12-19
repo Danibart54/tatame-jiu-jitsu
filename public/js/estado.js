@@ -1013,28 +1013,47 @@ export function trechosDoVideo(youtubeId, tecnicaId) {
     .sort((a, b) => (b.editadoEm ?? '').localeCompare(a.editadoEm ?? ''));
 }
 
+export const ETAPAS_VIDEO = ['Entrada', 'Controle', 'Ajuste', 'Execução', 'Transição', 'Defesa'];
+
+export function trechoPrincipal(youtubeId, tecnicaId) {
+  return trechosDoVideo(youtubeId, tecnicaId).find(x => !x.favorito) ?? null;
+}
+
 /** O trecho marcado da técnica, num dos vídeos dela: { youtube_id, inicio_seg, fim_seg, ... } ou null. */
 export function trechoDaTecnica(t) {
   if (!t) return null;
   for (const v of videosDaTecnica(t)) {
-    const x = trechosDoVideo(v.youtube_id, t.id)[0];
+    const x = trechoPrincipal(v.youtube_id, t.id);
     if (x) return { ...x, youtube_id: v.youtube_id };
   }
   return null;
 }
 
 /**
- * Marca (ou corrige) o trecho de um vídeo para uma técnica. Um trecho por vídeo e técnica:
- * marcar de novo edita o mesmo id. Devolve o trecho salvo.
+ * Marca (ou corrige) o trecho de um vídeo para uma técnica. Sem id ou novo, a marcação comum
+ * atualiza o trecho principal. Favoritos são independentes. Devolve o trecho salvo.
  */
-export function marcarTrecho({ youtubeId, tecnicaId, inicio_seg, fim_seg = null, nota = '' }) {
+export function marcarTrecho({ youtubeId, tecnicaId, inicio_seg, fim_seg = null, nota, etapa, favorito, id, novo = false }) {
   const ini = Math.max(0, Math.floor(Number(inicio_seg)));
   const fim = fim_seg == null || fim_seg === '' ? null : Math.ceil(Number(fim_seg));
   if (!youtubeId || !Number.isFinite(ini)) throw new Error('Marque onde o trecho começa.');
   if (fim != null && !(Number.isFinite(fim) && fim > ini)) throw new Error('O fim precisa vir depois do começo.');
   const lista = estado.trechos[youtubeId] ?? [];
-  const existente = lista.find((x) => x.tecnicaId === tecnicaId);
-  const trecho = { id: existente?.id ?? novoId(), inicio_seg: ini, fim_seg: fim, tecnicaId, nota: String(nota ?? '').trim().slice(0, 200), editadoEm: new Date().toISOString() };
+  const existente = id != null ? lista.find(x => x.id === id && x.tecnicaId === tecnicaId)
+    : novo || favorito ? null : trechoPrincipal(youtubeId, tecnicaId);
+  if (id != null && !existente) throw new Error('Marcação não encontrada neste vídeo e técnica.');
+  if (etapa === undefined) etapa = existente?.etapa;
+  if (etapa && !ETAPAS_VIDEO.includes(etapa)) throw new Error('Etapa inválida.');
+  if (favorito === undefined) favorito = existente?.favorito;
+  if (favorito != null && typeof favorito !== 'boolean') throw new Error('Favorito inválido.');
+  if (nota === undefined) nota = existente?.nota;
+  // Duas edições no mesmo milissegundo também precisam de ordem ao sincronizar.
+  const agora = Date.now();
+  const anterior = Date.parse(trechosDoVideo(youtubeId, tecnicaId)[0]?.editadoEm);
+  const editadoEm = new Date(anterior >= agora && anterior < agora + 1000 ? anterior + 1 : agora).toISOString();
+  const trecho = { id: existente?.id ?? novoId(), inicio_seg: ini, fim_seg: fim, tecnicaId,
+    ...(etapa ? { etapa } : {}), ...(favorito ? { favorito } : {}),
+    nota: String(nota ?? '').trim().slice(0, 200), editadoEm };
   estado.trechos = { ...estado.trechos, [youtubeId]: [...lista.filter((x) => x.id !== trecho.id), trecho].sort((a, b) => a.inicio_seg - b.inicio_seg) };
   salvar();
   return trecho;
@@ -1057,7 +1076,8 @@ export const totalTrechos = () => Object.values(estado.trechos).reduce((n, l) =>
 export function exportarTrechos() {
   const trechos = Object.entries(estado.trechos).flatMap(([youtube_id, lista]) => lista.map((x) => ({
     youtube_id, tecnica_id: x.tecnicaId ?? null, inicio_seg: x.inicio_seg, fim_seg: x.fim_seg ?? null,
-    ...(x.nota ? { nota: x.nota } : {}), marcado_por: 'dono', em: x.editadoEm,
+    ...(x.nota ? { nota: x.nota } : {}), ...(x.etapa ? { etapa: x.etapa } : {}),
+    ...(x.favorito ? { favorito: true } : {}), marcado_por: 'dono', em: x.editadoEm,
   })));
   return JSON.stringify({ app: 'tatame', tipo: 'trechos', exportadoEm: new Date().toISOString(), trechos }, null, 2);
 }
@@ -1076,11 +1096,11 @@ export function trechoDaPergunta(p, t, youtubeId) {
   if (p?.youtube_id) {
     const video = alvo.videos?.find(v => v.youtube_id === p.youtube_id);
     if (!video) return null;
-    const trecho = trechosDoVideo(p.youtube_id, alvo.id)[0] ?? video;
+    const trecho = trechoPrincipal(p.youtube_id, alvo.id) ?? video;
     return { youtube_id: p.youtube_id, inicio_seg: trecho.inicio_seg ?? 0, fim_seg: trecho.fim_seg ?? null, tecnicaId: alvo.id };
   }
   if (!p?.vizinha && youtubeId !== undefined) {
-    const trecho = youtubeId && trechosDoVideo(youtubeId, alvo.id)[0];
+    const trecho = youtubeId && trechoPrincipal(youtubeId, alvo.id);
     return trecho ? { ...trecho, youtube_id: youtubeId } : null;
   }
   return trechoDaTecnica(alvo);

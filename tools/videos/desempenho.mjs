@@ -3,7 +3,8 @@
 const treino={
   diagnosticar:'analista-jogo',contextualizar:'analista-lutas',proporMissao:'designer-gamificacao',
   planejarCombate:'estrategista',identificarPadrao:'analista-derrotas',simularCombate:'simulador',
-  prepararCompeticao:'preparador-competicao',medirProjecao:'analista-biomecanico',personalizar:'personalizador'
+  prepararCompeticao:'preparador-competicao',medirProjecao:'analista-biomecanico',personalizar:'personalizador',
+  explorarLacunas:'explorador-lacunas',orientarAluno:'professor-particular'
 };
 export const especialidades=Object.freeze({
   arquitetura:'arquiteto-projeto',interface:'designer-visual',organizar:'organizador-base',

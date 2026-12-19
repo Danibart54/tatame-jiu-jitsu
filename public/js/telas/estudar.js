@@ -1,3 +1,4 @@
+import { montarBuscas } from './buscas.js';
 import { base, tecnica, nomeBloco, buscar, faseDe, baseDoExame, serveNoFoco, NOMES_FOCO, NOMES_MODALIDADE } from '../dados.js';
 import * as E from '../estado.js';
 import { esc, nivelHtml, modalidadeHtml, pontaHtml, pontaTecnicaHtml, ICONES, montarDesenhos } from '../ui.js';
@@ -40,12 +41,15 @@ export function renderEstudar(el, irPara) {
     <section class="cartao mt-3" aria-labelledby="titulo-biblioteca">
       <h3 id="titulo-biblioteca">Biblioteca de técnicas</h3>
       <label class="visual-oculto" for="busca-bib">Buscar técnica</label>
-      <input id="busca-bib" type="search" placeholder="Nome, posição, código ou link do YouTube" autocomplete="off">
+      <input id="busca-bib" type="search" placeholder="Como sair de uma americana?" maxlength="400" autocomplete="off">
       <div class="chips mt-2" aria-label="Buscas rápidas">
         ${['Defesa de single leg', 'Defesa de double leg', 'Ezequiel'].map(q =>
           `<button type="button" class="chip" data-busca-rapida>${q}</button>`).join('')}
       </div>
+      <p class="apoio">Descreva o que aconteceu ou procure por nome, posição, código ou link do YouTube.</p>
+      <button type="button" class="botao discreto largo" data-perguntar>Perguntar ao professor</button>
       <p class="apoio" data-resumo-busca role="status"></p>
+      <div data-pedidos></div>
       <ul class="lista" data-bib></ul>
     </section>
     ${mapa && base.posicoes.length ? `<section class="cartao mapa-estudo">
@@ -145,11 +149,14 @@ export function renderEstudar(el, irPara) {
 
   const input = el.querySelector('#busca-bib');
   const lista = el.querySelector('[data-bib]');
+  el.querySelector('[data-perguntar]').onclick = () => irPara('#/professor', input.value.trim());
+  const pedidos = montarBuscas(el.querySelector('[data-pedidos]'));
   const desenhar = () => {
     const todas = input.value.trim() ? buscar(input.value, base.tecnicas.length, E.obter().videosCustom) : [];
     const dentro = todas.filter(t => serveNoFoco(t, foco));
     const fora = todas.filter(t => !serveNoFoco(t, foco));
     const r = [...dentro, ...fora].slice(0, 30);
+    pedidos(todas.length ? '' : input.value.trim());
     const resumo = el.querySelector('[data-resumo-busca]');
     const quantidade = new Set(r.flatMap(t => t.videos.map(v => v.youtube_id))).size;
     resumo.textContent = !input.value.trim() ? '' : !r.length ? 'Nenhuma técnica encontrada.' :

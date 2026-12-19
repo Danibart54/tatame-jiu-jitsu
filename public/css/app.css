@@ -869,3 +869,43 @@ button.dna-linha { width: 100%; min-height: 44px; background: transparent; color
   .topo .ofensiva { gap: 4px; padding-inline: 8px; }
   .botao-conta { padding-inline: 10px; }
 }
+
+/* Professor particular */
+.prof-particular { display:grid; gap:var(--e-3); grid-template-columns:minmax(0,1fr); overflow-wrap:anywhere }
+.prof-log { position:relative; max-height:50dvh; overflow-y:auto; padding-inline:2px }
+.prof-log:empty, .prof-reset[hidden] { display:none }
+.prof-pergunta { margin:var(--e-3) 0 var(--e-2) auto; width:fit-content; max-width:88%; background:var(--primaria); color:var(--sobre-primaria); border-radius:var(--raio-controle); padding:var(--e-2) var(--e-3) }
+.prof-resposta > strong { color:var(--primaria-texto) }
+.prof-resposta p { margin-block:var(--e-2) }
+.prof-amostra { background:var(--sol-suave); padding:var(--e-2); border-radius:var(--raio-controle) }
+.prof-ficha { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--e-2); padding-block:var(--e-2); border-top:1px solid var(--costura) }
+.prof-envio { margin-top:var(--e-2); display:grid; grid-template-columns:minmax(0,1fr) auto; gap:var(--e-2) }
+.prof-envio input { min-width:0; background:var(--superficie); color:var(--texto); font-size:1rem; padding:var(--e-2); border:1px solid var(--borda-campo); border-radius:var(--raio-controle) }
+.prof-particular .chips { flex-wrap:wrap }
+.prof-particular .chip { white-space:normal; max-width:100% }
+.prof-reset { justify-self:start }
+
+/* Revisão por segundo e etapas do vídeo */
+.video-comandos, .video-etapas {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:var(--e-2);
+}
+.video-comandos:not(:empty), .video-etapas:not(:empty) { margin-top:var(--e-2); }
+.video-comandos select { width:auto; min-height:44px; }
+.video-etapas .chip { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+.marcar-trecho .favorito-trecho { display:flex; align-items:center; gap:var(--e-2); min-height:44px; }
+.marcar-trecho .favorito-trecho input { width:20px; height:20px; }
+.video-trecho p { overflow-wrap:anywhere; }
+/* Comparação de demonstrações e prática sem pontuação */
+.comparar-painel { margin-block: 12px; padding: 12px; border: 1px solid var(--costura); border-radius: var(--raio-controle); background: var(--superficie); overflow-wrap: anywhere; }
+.comparar-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+.comparar-grade > div { min-width: 0; }
+.comparar-grade strong { display: flex; align-items: center; min-height: 44px; }
+.comparar-grade select { width: 100%; margin-bottom: 6px; }
+.comparar-grade iframe { display: block; width: 100%; aspect-ratio: 16 / 9; min-height: 200px; border: 0; border-radius: var(--raio-controle); }
+
+.pedidos-busca { margin-block: 1rem; overflow-wrap: anywhere; }
+.pedidos-busca summary { cursor: pointer; font-weight: 700; }
+.pedidos-busca li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding-block: .5rem; }

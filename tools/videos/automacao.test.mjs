@@ -24,6 +24,7 @@ test('transferência cifrada, reserva durável, retomada e consulta sem duplicar
     cmd(dir,'git','init');
     cmd(dir,'git','remote','add','origin',remoto);
     cpSync(new URL('./',import.meta.url),join(dir,'tools/videos'),{recursive:true});
+    cpSync(new URL('../../public/js/explorador.js',import.meta.url),join(dir,'public/js/explorador.js'));
     mkdirSync(join(dir,'public/data'),{recursive:true});
     mkdirSync(join(dir,'data/videos'),{recursive:true});
     gravar(a+'/public/data/tecnicas.json',{tecnicas:[{id:'F01',nome:'Teste',videos:[{youtube_id:id}]}]});

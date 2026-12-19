@@ -219,6 +219,7 @@ export function renderHoje(el, irPara) {
     <div>
       <button type="button" class="botao secundario largo mt-3" data-pre-aula>${ICONES.pergunta}Quiz pré-aula · ${pos(tamanhoQuiz)}</button>
 
+      <a class="botao discreto largo mt-2" href="#/professor">Professor particular</a>
       <a class="botao discreto largo mt-2" href="#/simulador">${ICONES.elos}Simulador de combate</a>
       ${pend.length ? `<section class="secao" aria-labelledby="t-rev">
         <div class="painel-coral">

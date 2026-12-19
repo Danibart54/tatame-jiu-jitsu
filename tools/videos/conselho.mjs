@@ -1,7 +1,7 @@
 import {lerEstado} from './cota.mjs';
 import {auditar} from './auditoria.mjs';
 import {propostas} from './substituicoes.mjs';
-import {detectarLacunas} from './lacunas.mjs';
+import {analisarBase} from './lacunas.mjs';
 import {progresso} from './acervo.mjs';
 
 // Mesma fronteira de dia da cota. Cálculo de calendário sem somar horas ao instante local.
@@ -62,8 +62,8 @@ export function consolidar({lista,progresso,quizzes,propostas,lacunas,tarefas,re
 
 export function relatorio({tecnicas,lista,lote,cota,tarefas,reservas}) {
   const dados=nome=>lerEstado(new URL('../../public/data/'+nome+'.json',import.meta.url),{});
-  const lacunas=detectarLacunas(tecnicas,lista,dados('posicoes').posicoes,dados('trilhas').sequencia);
+  const {lacunas,coberturaPosicoes}=analisarBase(tecnicas,lista,dados('posicoes').posicoes,dados('trilhas').sequencia);
   const base={progresso:{...progresso(lista,lote,cota),tecnicas:tecnicas.length},
-    quizzes:auditar(tecnicas,lista),propostas:propostas(lista,lote),lacunas};
+    quizzes:auditar(tecnicas,lista),propostas:propostas(lista,lote),lacunas,coberturaPosicoes};
   return {...base,conselho:consolidar({...base,lista,cota,tarefas,reservas})};
 }
