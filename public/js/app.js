@@ -1,3 +1,4 @@
+import { acompanharVirada, hoje } from './datas.js';
 import { carregarBase, base } from './dados.js';
 import * as E from './estado.js';
 import { criarArmazenamento, registrarErro } from './armazenamento.js';
@@ -158,6 +159,20 @@ async function iniciar() {
   atualizarConta();
   // Comemora quando o dia de hoje passa a contar na sequência.
   let hojeContava = E.sequenciaDias().hojeFeito;
+  function atualizarDia() {
+    hojeContava = E.sequenciaDias().hojeFeito;
+    atualizarTopo();
+    // Só substitui a tela Hoje. Preserva quizzes, vídeos e formulários em uso.
+    const tela = main.querySelector('[data-dia-hoje]');
+    if (!tela) return;
+    const dialogo = document.querySelector('dialog[open]');
+    if (dialogo) {
+      dialogo.addEventListener('close', atualizarDia, { once: true });
+      return;
+    }
+    if (tela.dataset.diaHoje !== hoje()) desenhar();
+  }
+  acompanharVirada(atualizarDia);
   E.aoSalvar(() => {
     const of = E.sequenciaDias();
     if (of.hojeFeito && !hojeContava) toast(`${of.atual} dia(s) seguidos! Hoje já conta.`);

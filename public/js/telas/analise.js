@@ -1,3 +1,4 @@
+import { hoje } from '../datas.js';
 // Análise de uma posição: vídeo + ficha (recolhida) → 5 perguntas → resultado.
 import { base, tecnica, nomeBloco, nomePrincipio, tecnicasDaFase, serveNoFoco, NOMES_FOCO } from '../dados.js';
 import * as E from '../estado.js';
@@ -201,7 +202,8 @@ function renderEstudo(el, t, irPara) {
     const youtubeId = navigator.onLine ? estudo.youtubeId : null;
     // 5 perguntas: as erradas da última vez primeiro; na revisão de 7 dias, 1 de técnica vizinha.
     // As alternativas são embaralhadas a cada tentativa.
-    const escolhidas = E.montarQuiz(t, { youtubeId, prioridade: perfil?.prioridade, semVideo: !youtubeId }).map((p) => {
+    const diaPreAula = sessao.modo === 'pre-aula' ? sessao.data : undefined;
+    const escolhidas = E.montarQuiz(t, { diaPreAula, youtubeId, prioridade: perfil?.prioridade, semVideo: !youtubeId }).map((p) => {
       // `original` guarda o índice da alternativa para achar a explicação dela depois de embaralhar.
       const ordem = embaralhar(p.alternativas.map((texto, i) => ({ texto, certa: i === p.correta, original: i })));
       return { ...p, ordem };
@@ -371,7 +373,7 @@ function renderFimSessao(el, irPara) {
       </div>
     </div>`;
   el.querySelectorAll('[data-plano]').forEach((b) => b.addEventListener('click', () => {
-    E.definirPlano(s.data, { tecnicaId: b.dataset.plano });
+    E.definirPlano(hoje(), { tecnicaId: b.dataset.plano });
     sessao = null;
     toast('Técnica do dia definida.');
     irPara('#/hoje');

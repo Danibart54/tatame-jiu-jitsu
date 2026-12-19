@@ -1,59 +1,63 @@
 import { montarMissoes } from './missoes.js';
 import { professorSemanal } from '../professor.js';
 import { orientar } from '../evolucao.js';
-import { base, tecnica, nomeBloco, nomePrincipio, principal, serveNoFoco, posicaoDoTexto } from '../dados.js';
+import { base, tecnica, nomeBloco, serveNoFoco, posicaoDoTexto } from '../dados.js';
 import * as E from '../estado.js';
-import { hoje, dataLonga, dataCurta } from '../datas.js';
-import { esc, escolherTecnica, toast, embaralhar, pontaHtml, ICONES, desenhoPosicaoHtml, montarDesenhos } from '../ui.js';
+import { hoje, dataLonga, dataCurta, rodizioDiario } from '../datas.js';
+import { esc, escolherTecnica, toast, pontaHtml, ICONES, desenhoPosicaoHtml, montarDesenhos } from '../ui.js';
 import { estudar } from './analise.js';
 import { abrirTreino } from './treino.js';
 import { abrirModoTatame } from './tatame.js';
 import * as S from '../sincronizacao.js';
 
-/** Sugestões coerentes com a técnica planejada. */
-export function sugestoes(planoId) {
-  const lista = [];
-  const add = (id, motivo) => { if (id && id !== planoId && !lista.some((s) => s.id === id) && tecnica(id)) lista.push({ id, motivo }); };
-  const pend = E.revisoesPendentes();
-  if (planoId) {
-    const p = tecnica(planoId);
-    add(p.continuacao, 'Continuação se o parceiro defender');
-    p.conexoes.slice(0, 2).forEach((id) => add(id, 'Conectada na mesma trilha'));
-    const pri = principal(p);
-    const mesmoPrincipio = base.tecnicas.find((t) => t.id !== planoId && principal(t) === pri && t.bloco === p.bloco && !p.conexoes.includes(t.id));
-    add(mesmoPrincipio?.id, `Mesmo princípio: ${nomePrincipio(pri)}`);
-    add(pend.find((id) => tecnica(id).bloco === p.bloco), 'Revisão pendente do mesmo bloco');
-  } else {
-    const tr = E.obter().trilhaAtual;
-    const trilha = tr && base.trilhaPorId.get(tr.id);
-    if (trilha) add(trilha.ids[tr.indice], `Próxima da trilha “${trilha.nome}”`);
-    pend.slice(0, 2).forEach((id) => add(id, 'Revisão pendente'));
-    if (!lista.length) add(base.trilhas.sequencia[0].ids[0], 'Comece pelos fundamentos');
+// A seleção avança sete posições a cada meia-noite (maior meta do pré-aula).
+// A ordem é calculada antes de remover as já feitas, sem deslocar a fila restante.
+export function selecaoDoDia(planoId, data = hoje()) {
+  const { config, trilhaAtual } = E.obter();
+  const plano = tecnica(planoId);
+  const feitas = new Set(E.analisesDoDia(data).map(a => a.tecnicaId));
+  const foco = base.tecnicas.filter(t => serveNoFoco(t, config.foco));
+  const disponiveis = rodizioDiario(foco, data, 7).filter(t => !feitas.has(t.id));
+  const opcoes = new Map();
+  function incluir(id, motivo) {
+    const t = tecnica(id);
+    if (!t || feitas.has(id) || opcoes.has(id)) return;
+    if (t !== plano && !serveNoFoco(t, config.foco)) return;
+    opcoes.set(id, { id, motivo });
   }
-  return lista.slice(0, 4);
+  const pendentes = E.revisoesPendentes(data);
+  if (plano) {
+    incluir(plano.id, 'Plano do dia');
+    const bloco = rodizioDiario(foco.filter(t => t.bloco === plano.bloco &&
+      t !== plano && t.id !== plano.continuacao), data).filter(t => !feitas.has(t.id));
+    const ligadas = rodizioDiario(plano.conexoes ?? [], data);
+    incluir(plano.continuacao, 'Continuação se o parceiro defender');
+    incluir(bloco[0]?.id, 'Mesmo bloco do plano');
+    incluir(ligadas[0], 'Conectada na mesma trilha');
+    pendentes.filter(id => tecnica(id)?.bloco === plano.bloco)
+      .forEach(id => incluir(id, 'Revisão pendente do mesmo bloco'));
+    ligadas.forEach(id => incluir(id, 'Conectada na mesma trilha'));
+    bloco.forEach(t => incluir(t.id, 'Mesmo bloco do plano'));
+  } else {
+    incluir(disponiveis[0]?.id, 'Sugestão do dia');
+    const tr = trilhaAtual && base.trilhaPorId.get(trilhaAtual.id);
+    if (tr) incluir(tr.ids[trilhaAtual.indice], 'Próxima da trilha “' + tr.nome + '”');
+    const revisao = pendentes.find(id => !opcoes.has(id) && !feitas.has(id)
+      && tecnica(id) && serveNoFoco(tecnica(id), config.foco));
+    incluir(revisao, 'Revisão pendente');
+    incluir(disponiveis[1]?.id, 'Prática do dia');
+  }
+  pendentes.forEach(id => incluir(id, 'Revisão pendente'));
+  disponiveis.forEach(t => incluir(t.id, nomeBloco(t.bloco)));
+  const fila = [...opcoes.keys()];
+  const destaque = plano ?? tecnica(fila[0]) ?? foco[0] ?? base.tecnicas[0];
+  const sugestoes = [...opcoes.values()].filter(s => s.id !== destaque?.id).slice(0, 4);
+  return { destaque, sugestoes, fila };
 }
 
-/** Fila do quiz pré-aula: sempre do tamanho da meta do dia (3, 5 ou 7 posições). */
-export function filaPreAula(planoId, tamanho = E.tamanhoSequencia()) {
-  const fila = [];
-  const foco = E.obter().config.foco;
-  const add = (id) => { if (fila.length < tamanho && id && !fila.includes(id) && tecnica(id)) fila.push(id); };
-  if (planoId) {
-    const p = tecnica(planoId);
-    add(planoId);
-    add(p.continuacao);
-    p.conexoes.forEach(add);
-  }
-  sugestoes(planoId).forEach((s) => add(s.id));
-  E.revisoesPendentes().forEach(add);
-  // Completa com posições do mesmo bloco (ou da trilha atual) e, por fim, sorteio no foco escolhido.
-  const ref = planoId ? tecnica(planoId) : tecnica(fila[0]);
-  const candidatas = base.tecnicas.filter((t) => serveNoFoco(t, foco));
-  if (ref) embaralhar(candidatas.filter((t) => t.bloco === ref.bloco)).forEach((t) => add(t.id));
-  embaralhar(candidatas.filter((t) => E.estudada(t.id))).forEach((t) => add(t.id));
-  embaralhar(candidatas).forEach((t) => add(t.id));
-  return fila;
-}
+export const sugestoes = (planoId, data) => selecaoDoDia(planoId, data).sugestoes;
+export const filaPreAula = (planoId, tamanho = E.tamanhoSequencia(), data) =>
+  selecaoDoDia(planoId, data).fila.slice(0, tamanho);
 
 const TIPOS_NOVIDADE = { nova: 'Técnica nova', ajuste: 'Ajuste', variacao: 'Variação', uniao: 'União' };
 
@@ -152,16 +156,10 @@ export function renderHoje(el, irPara) {
   const metaAnalises = E.metaAnalisesDoDia(data);
   const feitasHoje = E.analisesFeitasNoDia(data);
   const faltam = Math.max(0, metaAnalises - feitasHoje);
-  // O quiz pré-aula completa o que falta; com a meta cumprida, sorteia um quiz inteiro.
+  // O quiz pré-aula completa o que falta; com a meta cumprida, oferece outra sequência do dia.
   const tamanhoQuiz = faltam || metaAnalises;
 
-  const feitas = new Set(E.analisesDoDia(data).map(a => a.tecnicaId));
-  const foco = E.obter().config.foco;
-  const candidata = t => t && !feitas.has(t.id) && serveNoFoco(t, foco);
-  const trilha = E.obter().trilhaAtual;
-  const proxima = trilha && base.trilhaPorId.get(trilha.id)?.ids[trilha.indice];
-  const destaque = planejada || [...pend, proxima, 'M01'].filter(Boolean).map(id => tecnica(id)).find(candidata)
-    || base.tecnicas.find(candidata) || base.tecnicas[0];
+  const { destaque, sugestoes: relacionadas } = selecaoDoDia(plano.tecnicaId, data);
   const desenho = texto => desenhoPosicaoHtml(posicaoDoTexto(texto)?.id, 'arte-plano');
 
   // Só o marco manual fica na tela: as análises aparecem na ponta da meta e o treino no botão de registrar.
@@ -175,7 +173,7 @@ export function renderHoje(el, irPara) {
   const novidades = E.novidadesParaHoje({ data });
 
   el.innerHTML = `
-    <div class="cabeca-tela"><h2 class="titulo-tela">Hoje</h2><span class="apoio">${esc(dataLonga(data))}</span></div>
+    <div class="cabeca-tela" data-dia-hoje="${data}"><h2 class="titulo-tela">Hoje</h2><span class="apoio">${esc(dataLonga(data))}</span></div>
 
     <div class="hoje-colunas">
     <div>
@@ -218,6 +216,7 @@ export function renderHoje(el, irPara) {
 
     <div>
       <button type="button" class="botao secundario largo mt-3" data-pre-aula>${ICONES.pergunta}Quiz pré-aula · ${pos(tamanhoQuiz)}</button>
+      <p class="apoio mt-2">O pré-aula e as sugestões mudam à meia-noite no horário local.</p>
 
       <a class="botao discreto largo mt-2" href="#/professor">Professor particular</a>
       <a class="botao discreto largo mt-2" href="#/simulador">${ICONES.elos}Simulador de combate</a>
@@ -245,9 +244,9 @@ export function renderHoje(el, irPara) {
         <div class="linha mt-2"><a class="botao discreto" href="#/mobilidade">${E.mobilidadeDoDia(data).length ? 'Ver a rotina' : 'Mobilidade'} · nível ${E.nivelMobilidade()}</a><a class="botao texto" href="#/progresso#ajustes">Ajustar meta</a></div>
       </section>
 
-      ${sugestoes(plano.tecnicaId).length ? `<section class="secao" aria-labelledby="t-sug">
+      ${relacionadas.length ? `<section class="secao" aria-labelledby="t-sug">
         <h3 id="t-sug">${planejada ? 'Sugestões ligadas ao plano' : 'Sugestões'}</h3>
-        <ul class="lista">${sugestoes(plano.tecnicaId).map((s) => `<li><a class="item" href="#/tecnica/${s.id}"><span class="corpo"><span class="nome">${esc(tecnica(s.id).nome)}</span><br><span class="meta">${esc(s.motivo)}</span></span><span class="seta">${ICONES.seta}</span></a></li>`).join('')}</ul>
+        <ul class="lista">${relacionadas.map((s) => `<li><a class="item" href="#/tecnica/${s.id}"><span class="corpo"><span class="nome">${esc(tecnica(s.id).nome)}</span><br><span class="meta">${esc(s.motivo)}</span></span><span class="seta">${ICONES.seta}</span></a></li>`).join('')}</ul>
       </section>` : ''}
 
       ${login ? `<div class="rodape-login">
@@ -275,9 +274,8 @@ export function renderHoje(el, irPara) {
   const escolherPlano = () => escolherTecnica('Técnica que vou treinar', (id) => { E.definirPlano(data, { tecnicaId: id }); toast('Plano do dia definido.'); renderHoje(el, irPara); });
   el.querySelector('[data-escolher-plano]')?.addEventListener('click', escolherPlano);
   el.querySelector('[data-pre-aula]').addEventListener('click', () => {
-    // Não repete posições já analisadas hoje (em qualquer modo).
-    const jaFeitas = new Set(E.analisesDoDia(data).map((a) => a.tecnicaId));
-    const fila = filaPreAula(plano.tecnicaId, tamanhoQuiz + jaFeitas.size).filter((id) => !jaFeitas.has(id)).slice(0, tamanhoQuiz);
+    const fila = filaPreAula(plano.tecnicaId, tamanhoQuiz, data);
+    if (!fila.length) return toast('Você já analisou todas as posições deste foco hoje.');
     estudar('pre-aula', { fila, data, tecnicaId: fila[0] }, irPara);
   });
   el.querySelector('[data-na-aula]')?.addEventListener('click', () => abrirModoTatame(planejada, { aoSalvarTreino: () => renderHoje(el, irPara) }));

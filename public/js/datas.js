@@ -44,3 +44,32 @@ export function dataLonga(chave) {
   const d = deChave(chave);
   return `${DIAS[d.getDay()]}, ${d.getDate()} de ${MESES[d.getMonth()]}`;
 }
+
+// Avança pelo calendário local. A mesma data e lista sempre dão a mesma ordem.
+export function rodizioDiario(lista, data, passo = 1) {
+  if (lista.length < 2) return [...lista];
+  const dias = diferencaDias('2025-01-01', data);
+  const inicio = (dias * passo) % lista.length;
+  return [...lista.slice(inicio), ...lista.slice(0, inicio)];
+}
+
+export function acompanharVirada(aoVirar) {
+  let data = hoje();
+  let timer;
+  function conferir() {
+    clearTimeout(timer);
+    const agora = new Date();
+    const proxima = new Date(agora);
+    proxima.setHours(24, 0, 0, 0);
+    timer = setTimeout(conferir, proxima - agora);
+    const atual = paraChave(agora);
+    if (data === atual) return;
+    data = atual;
+    aoVirar();
+  }
+  // Celulares podem suspender o relógio da aba enquanto o app está em segundo plano.
+  document.addEventListener('visibilitychange', conferir);
+  window.addEventListener('pageshow', conferir);
+  window.addEventListener('focus', conferir);
+  conferir();
+}

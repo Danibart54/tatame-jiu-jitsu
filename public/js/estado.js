@@ -4,7 +4,7 @@ export { FAIXAS, POSICOES_FINAL };
 // Progresso do aluno: estado, regras (revisão espaçada, sequências, metas,
 // conquistas) e estatísticas derivadas. Tudo salvo localmente.
 import { base, tecnica, nomeBloco, tecnicasDaFase } from './dados.js';
-import { hoje, somarDias, inicioSemana, paraChave, diferencaDias } from './datas.js';
+import { hoje, somarDias, inicioSemana, paraChave, diferencaDias, rodizioDiario } from './datas.js';
 
 // v1 → v2 (ADR 006): análises de anos encerrados viram resumo em `analisesArquivadas`; o detalhe vai para o arquivo anual.
 export const VERSAO_ESTADO = 2;
@@ -655,13 +655,13 @@ export function ehRevisaoFinal(tecnicaId, data = hoje()) {
  * Técnica vizinha para misturar na revisão de 7 dias: primeiro a `tecnica_relacionada`
  * das perguntas, depois a continuação e, por fim, as conexões. Só técnicas com perguntas.
  */
-export function tecnicaVizinha(t) {
+export function tecnicaVizinha(t, ordenar = misturar) {
   const comPerguntas = (id) => { const x = tecnica(id); return x && x.id !== t.id && x.perguntas?.length ? x : null; };
-  const relacionadas = misturar([...new Set(t.perguntas.map((p) => p.tecnica_relacionada).filter(Boolean))]).map(comPerguntas).filter(Boolean);
+  const relacionadas = ordenar([...new Set(t.perguntas.map((p) => p.tecnica_relacionada).filter(Boolean))]).map(comPerguntas).filter(Boolean);
   if (relacionadas.length) return relacionadas[0];
   const cont = comPerguntas(t.continuacao);
   if (cont) return cont;
-  return misturar(t.conexoes ?? []).map(comPerguntas).find(Boolean) ?? null;
+  return ordenar(t.conexoes ?? []).map(comPerguntas).find(Boolean) ?? null;
 }
 
 /** Uma revisão da vizinha ou sem vídeo usa apenas perguntas independentes de imagens. */
@@ -672,7 +672,8 @@ const perguntaGeral = (p) => !p.youtube_id && !['video', 'momento_video'].includ
  * Omitir youtubeId usa o primeiro vídeo disponível. null indica que nenhum está ativo.
  * Na revisão de 7 dias, uma das cinco perguntas vem da vizinha e conta para aprovar.
  */
-export function montarQuiz(t, { data = hoje(), total = 5, semVideo = false, youtubeId, prioridade } = {}) {
+export function montarQuiz(t, { data = hoje(), total = 5, semVideo = false, youtubeId, prioridade, diaPreAula } = {}) {
+  const ordenar = diaPreAula ? lista => rodizioDiario(lista, diaPreAula) : misturar;
   const ativo = youtubeId === undefined
     ? videosDaTecnica(t).find(v => !videoFalhando(v.youtube_id))?.youtube_id
     : youtubeId;
@@ -685,10 +686,10 @@ export function montarQuiz(t, { data = hoje(), total = 5, semVideo = false, yout
   // O índice na ficha original faz parte do histórico das perguntas sem id.
   const itens = t.perguntas.map((p, i) => ({ ...p, chave: chavePergunta(t, i) }))
     .filter(p => oficial ? !p.youtube_id || p.youtube_id === ativo : perguntaGeral(p));
-  const erros = misturar(itens.filter(p => erradas.has(p.chave)));
+  const erros = ordenar(itens.filter(p => erradas.has(p.chave)));
   const demais = [
-    ...misturar(itens.filter(p => !erradas.has(p.chave) && !vistas.has(p.chave))),
-    ...misturar(itens.filter(p => !erradas.has(p.chave) && vistas.has(p.chave))),
+    ...ordenar(itens.filter(p => !erradas.has(p.chave) && !vistas.has(p.chave))),
+    ...ordenar(itens.filter(p => !erradas.has(p.chave) && vistas.has(p.chave))),
   ];
   if (prioridade) demais.sort((a, b) => prioridade(b) - prioridade(a));
   // Garante espaço para uma específica sem monopolizar o quiz com as já vistas.
@@ -697,11 +698,11 @@ export function montarQuiz(t, { data = hoje(), total = 5, semVideo = false, yout
     if (indice > 0) demais.unshift(...demais.splice(indice, 1));
   }
   const ordem = [...erros, ...demais];
-  const viz = ehRevisaoFinal(t.id, data) ? tecnicaVizinha(t) : null;
+  const viz = ehRevisaoFinal(t.id, data) ? tecnicaVizinha(t, ordenar) : null;
   if (viz) {
     const gerais = viz.perguntas.map((p, i) => ({ ...p, chave: chavePergunta(viz, i) })).filter(perguntaGeral);
     const ligadas = gerais.filter(p => p.tecnica_relacionada === t.id);
-    const pergunta = misturar(ligadas.length ? ligadas : gerais)[0];
+    const pergunta = ordenar(ligadas.length ? ligadas : gerais)[0];
     if (pergunta) return [...ordem.slice(0, total - 1), { ...pergunta, vizinha: viz.id }];
   }
   return ordem.slice(0, total);
