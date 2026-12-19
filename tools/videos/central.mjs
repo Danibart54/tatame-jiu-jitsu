@@ -1,3 +1,4 @@
+import {expansao} from './expansao.mjs';
 import {spawnSync} from 'node:child_process';
 import {readFileSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
@@ -43,6 +44,6 @@ export function central(banco,tarefas,controle,dir,somenteLeitura) {
       agentes:perfis().map(p=>({...p,ativo:Object.values(responsaveis).includes(p.nome)})),tarefas:registros,
       indicadores:indicadores(responsaveis,registros,reservas),eficiencia:eficiencia(reservas,lista,registros),
       memoria:memoria(lista,lote,'',dir),historico,
-      somenteLeitura};
+      expansao:expansao(lista,lote),somenteLeitura};
   };
 }

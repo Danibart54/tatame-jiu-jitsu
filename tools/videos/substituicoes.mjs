@@ -33,7 +33,7 @@ export function propostas(lista,lote) {
 }
 
 function pendentes(lista,lote) {
-  const ids=new Set((lote.pesquisas??[]).flatMap(p=>p.candidatos??[]));
+  const ids=new Set([...(lote.expansao??[]),...(lote.pesquisas??[]).flatMap(p=>p.candidatos??[])]);
   return lista.filter(v=>!lote.errosExtras?.[v.youtube_id] && !v.avaliadoEm &&
     !['rejeitado','indisponivel'].includes(v.status) &&
     (v.oficial ? v.modelo && !v.revisado : ids.has(v.youtube_id) && !v.modelo));
@@ -84,8 +84,13 @@ export async function complementarFila(banco,lote,dir,checkpoint,buscar=pesquisa
     }
   }
   const fila=pendentes(banco.listar(),lote);
-  // Intercalar vídeo antigo e candidatos, evitando que a revisão fique sem vez.
-  for(const item of [...fila.filter(v=>v.oficial).slice(0,1),...fila.filter(v=>!v.oficial),...fila.filter(v=>v.oficial).slice(1)]) {
+  // Uma vaga para ampliação, uma para revisão e uma para substituição, se disponíveis.
+  const novos=new Set(lote.expansao??[]);
+  const expansao=fila.filter(v=>!v.oficial && novos.has(v.youtube_id));
+  const revisao=fila.filter(v=>v.oficial);
+  const troca=fila.filter(v=>!v.oficial && !novos.has(v.youtube_id));
+  const ordem=[expansao.shift(),revisao.shift(),troca.shift(),...expansao,...troca,...revisao];
+  for(const item of ordem.filter(Boolean)) {
     if(extra.pedidos>=(principal?3:18) || cota.resumo().ate || cota.resumo().renova!==renova) return;
     const id=item.youtube_id;
     let v=banco.obter(id);

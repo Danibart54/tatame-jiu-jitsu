@@ -209,3 +209,18 @@ O preparador de competição organiza um calendário de 28 dias no ensaio. O ana
 Abra Agentes na central privada ou use `node tools/videos.mjs indicadores` após atualizar a cópia. Uma tarefa tem uma chave por entrada e versão. O painel separa tentativas, repetições, estados atuais, alertas, tempo por tarefa e última execução. Os tempos das tarefas antigas usam os horários disponíveis. Tarefas encadeadas podem incluir o tempo da etapa seguinte. Os totais por perfil não representam a duração do workflow.
 
 O otimizador de eficiência atribui o histórico do Gemini apenas ao analista de vídeo, inclusive pedidos anteriores à coordenação. A média de tokens por vídeo aprovado divide os tokens de todos os pedidos por vídeos distintos aprovados com pedido registrado. Ela fica indisponível se faltar medição ou aprovação. Perfis sem tarefa têm contagem zero. Os nove perfis de treino aparecem na área Simulação local, que mede somente uma execução com treino fictício. Os dados pessoais não alimentam esses indicadores.
+
+## Ampliação privada do acervo
+
+Na máquina de origem da transferência, consulte a memória de cada técnica antes de pesquisar. Monte um único lote privado dentro de `videos/` com uma lista JSON de objetos com os campos `id` (técnica existente) e `youtube_id`. Ordene os candidatos por prioridade. Use até três por técnica no lote. Não inclua credenciais, dados pessoais ou textos de terceiros.
+
+```sh
+node tools/videos/automacao.mjs ampliar videos/lote.json
+node tools/videos/automacao.mjs consultar
+node tools/videos.mjs expansao
+node tools/videos.mjs painel
+```
+
+O comando exige acesso ao estado cifrado, permissão de escrita na branch de curadoria e YOUTUBE_API_KEY. Confere até 150 itens por lote. Ignora IDs já conhecidos, inclusive os rejeitados. Se a gravação remota falhar, atualize a cópia e confira a lista antes de repetir. A lista de ampliação e as propostas de substituição ficam separadas em Revisões.
+
+O executor do Actions intercala ampliação, complementos e substituições no orçamento existente de até três janelas extras por dia enquanto a fila oficial estiver ativa. Todos os pedidos usam a mesma reserva do Gemini. O cadastro de um candidato não valida o conteúdo, não altera o quiz e não o publica. Depois da revisão técnica e da aprovação do dono, confira a fonte e o limite de dois vídeos oficiais por técnica antes de editar o bloco.

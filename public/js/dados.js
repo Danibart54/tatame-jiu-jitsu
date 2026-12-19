@@ -151,6 +151,26 @@ export function extrairId(texto) {
   return m ? m[1] : null;
 }
 
+// Nomes usados no tatame e em aulas internacionais. Nunca altera o nome da ficha.
+const sinonimos = {
+  Q06: 'baiana double leg queda duas pernas morote gari',
+  Q07: 'single leg queda uma perna one leg',
+  NE08: 'defesa single leg one leg whizzer whizer overhook',
+  Q11: 'sprawl defesa double leg baiana',
+  Q12: 'guilhotina defesa double leg baiana',
+  G10: 'ezequiel choke sode guruma jime estrangulamento guarda fechada',
+  L09: 'ezequiel choke sode guruma jime estrangulamento cem quilos 100kg lateral',
+  M08: 'ezequiel choke sode guruma jime estrangulamento mount montada',
+};
+const textoBusca = s => normalizar(s).replace(/[-‐-―_]/g, ' ')
+  .replace(/\bno gi\b/g, 'nogi')
+  .replace(/\b(?:ezekiel|ezequiel|ezekyel)\b/g, 'ezequiel')
+  .replace(/\b(single|double)leg\b/g, '$1 leg')
+  .replace(/\barm (?:lock|bar)\b|\barmbar\b/g, 'armlock')
+  .replace(/\b(?:defender|defesas|defense|defence)\b/g, 'defesa')
+  .replace(/\b(?:de|da|do|dos|das|a|o|contra|como|the|takedown|para|no|na|video|videos)\b/g, ' ')
+  .replace(/\s+/g, ' ').trim();
+
 /* A interface fornece os vídeos pessoais do aluno. A busca de catálogo funciona sem estado. */
 export function buscar(termo, limite = 30, videosCustom = {}) {
   const texto = termo.trim();
@@ -160,15 +180,32 @@ export function buscar(termo, limite = 30, videosCustom = {}) {
       videosCustom[t.id] === codigo || t.videos?.some(v => v.youtube_id === codigo));
     if (codigo !== texto || relacionadas.length) return relacionadas.slice(0, limite);
   }
-  const q = normalizar(texto);
+  const q = textoBusca(texto) || normalizar(texto);
   if (!q) return base.tecnicas.slice(0, limite);
   const partes = q.split(/\s+/);
+  // Uma busca por defesa também encontra a resposta vinculada ao ataque.
+  const respostas = new Map();
+  for (const ataque of base.tecnicas) {
+    for (const l of ataque.ligacoes ?? []) {
+      if (l.tipo !== 'defesa') continue;
+      const nomes = respostas.get(l.id) ?? [];
+      nomes.push(textoBusca(ataque.nome));
+      respostas.set(l.id, nomes);
+    }
+  }
   const pontuar = (t) => {
     if (t.id.toLowerCase() === q) return 100;
-    const nome = normalizar(t.nome);
-    const extra = normalizar(`${t.id} ${nomeBloco(t.bloco)} ${t.posicao_partida} ${t.posicao_chegada}`);
-    if (!partes.every((p) => nome.includes(p) || extra.includes(p))) return -1;
-    return (nome.startsWith(q) ? 3 : 0) + (nome.includes(q) ? 2 : 0) + partes.filter((p) => nome.includes(p)).length;
+    const nome = textoBusca(t.nome);
+    const extra = textoBusca(`${t.id} ${nomeBloco(t.bloco)} ${t.posicao_partida} ${t.posicao_chegada}`);
+    const termos = nome + ' ' + (sinonimos[t.id] ?? '');
+    const contem = (campo) => partes.every(p => campo.includes(p));
+    if (nome === q) return 90;
+    if (contem(termos)) return 30 + (nome.startsWith(q) ? 4 : 0) + partes.filter(p => nome.includes(p)).length;
+    const defesa = partes.includes('defesa');
+    if (defesa && !partes.includes('x') && (partes.includes('single') || partes.includes('double'))) return -1;
+    if (defesa && respostas.get(t.id)?.some(alvo => contem('defesa ' + alvo))) return 29;
+    if (contem(termos + ' ' + extra)) return 10 + partes.filter(p => nome.includes(p)).length;
+    return -1;
   };
   return base.tecnicas
     .map((t) => [t, pontuar(t)])

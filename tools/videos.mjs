@@ -7,6 +7,7 @@ import {criarServidor} from './videos/servidor.mjs';
 import {join} from 'node:path';
 import {existsSync} from 'node:fs';
 import {controle,pasta} from './videos/cota.mjs';
+import {expansao} from './videos/expansao.mjs';
 import {progresso} from './videos/acervo.mjs';
 import {indicadores,eficiencia} from './videos/desempenho.mjs';
 import {responsaveis,historicoAgentes} from './videos/coordenador.mjs';
@@ -30,7 +31,7 @@ if (process.argv[2] !== 'limites') {
 }
 const situacao=()=>({...cota.resumo(),pendentes:tarefas.ler().pendentes});
 const uso = `node tools/videos.mjs
-  catalogar | resumo | conselho | lacunas [tipo] | memoria [ID ou termo] | painel | indicadores | agentes [perfil ou ID] | piloto-agentes | auditoria [status] | propostas | exportar | cota | cobertura
+  catalogar | expansao [ID] | resumo | conselho | lacunas [tipo] | memoria [ID ou termo] | painel | indicadores | agentes [perfil ou ID] | piloto-agentes | auditoria [status] | propostas | exportar | cota | cobertura
   limites RPM TPM RPD --gratuito
   sincronizar RPD_USADO
   acervo [--aguardar] | andamento
@@ -41,7 +42,7 @@ const uso = `node tools/videos.mjs
   importar caminho/rascunho.json`;
 
 async function executar([acao,...args]) {
-  if(remoto && (!['conselho','lacunas','indicadores','agentes','piloto-agentes','painel','auditoria','propostas','memoria','resumo','andamento','cota','cobertura'].includes(acao) || !existsSync(join(dir,'fila.json'))))
+  if(remoto && (!['expansao','conselho','lacunas','indicadores','agentes','piloto-agentes','painel','auditoria','propostas','memoria','resumo','andamento','cota','cobertura'].includes(acao) || !existsSync(join(dir,'fila.json'))))
     throw Error('Fila transferida. Execute node tools/videos/automacao.mjs consultar e use somente comandos de leitura.');
   if (acao==='conselho' || acao==='lacunas') {
     const dados=central(banco,tarefas,cota,dir,remoto)();
@@ -101,6 +102,8 @@ async function executar([acao,...args]) {
     return console.log(v.youtube_id,v.status);
   }
   const lista = banco.listar();
+  if(acao==='expansao') return console.log(JSON.stringify(expansao(lista,tarefas.ler())
+    .filter(x=>!args[0] || x.tecnica_id===args[0]),null,2));
   if (acao==='auditoria' || acao==='propostas') {
     const dados=central(banco,tarefas,cota,dir,remoto)();
     const itens=acao==='auditoria'?dados.quizzes:dados.propostas;

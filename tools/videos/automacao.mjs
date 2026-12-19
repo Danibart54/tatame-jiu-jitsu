@@ -1,6 +1,7 @@
+import {ampliar} from './expansao.mjs';
 import {baixar,gravarRemoto,destinoOcupado} from './estado-remoto.mjs';
 import {createECDH} from 'node:crypto';
-import {mkdirSync,writeFileSync,appendFileSync,existsSync,renameSync} from 'node:fs';
+import {mkdtempSync,rmSync,mkdirSync,writeFileSync,appendFileSync,existsSync,renameSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {abrir,acordo,executor} from './cofre.mjs';
@@ -42,13 +43,27 @@ function transferir(publica) {
     console.log('Transferência concluída. Fila local bloqueada.');
   } finally { liberar(); }
 }
-function consultar(concluir=false) {
+async function consultar(concluir=false,arquivo) {
   const {privada,publica}=lerEstado(local);
   const par=createECDH('prime256v1');
   par.setPrivateKey(privada,'hex');
   const pacote=baixar();
   if(pacote.origem!==par.getPublicKey('hex')) throw Error('Origem diferente.');
-  const dados=abrir(acordo(par,publica),pacote.conteudo);
+  const chave=acordo(par,publica);
+  const dados=abrir(chave,pacote.conteudo);
+  if(arquivo) {
+    const liberar=bloquear(pasta,'executor');
+    const dir=mkdtempSync(join(pasta,'lote-'));
+    try {
+      restaurar(dados,dir);
+      const n=await ampliar(curadoria(raiz,dir),dados.fila,lerEstado(arquivo));
+      if(n) {
+        dados.curadoria=lerEstado(join(dir,'curadoria.json'));
+        gravarRemoto(chave,pacote.origem,dados);
+      }
+      console.log(n,'novos candidatos verificados na fila privada.');
+    } finally { rmSync(dir,{recursive:true,force:true}); liberar(); }
+  }
   restaurar(dados,join(pasta,'remoto'));
   if(concluir) {
     if(dados.fila.pendentes.length || temExtras(curadoria(raiz,join(pasta,'remoto')).listar(),dados.fila)) throw Error('Ainda há vídeos pendentes.');
@@ -125,7 +140,8 @@ try {
   const [, ,acao,arg]=process.argv;
   if(acao==='publica') console.log('Chave pública de transferência',executor(process.env.CURADORIA_CHAVE).getPublicKey('hex'));
   else if(acao==='transferir' && /^04[0-9a-f]{128}$/.test(arg)) transferir(arg);
-  else if(acao==='consultar' || acao==='concluir') consultar(acao==='concluir');
+  else if(acao==='ampliar' && arg) await consultar(false,arg);
+  else if(acao==='consultar' || acao==='concluir') await consultar(acao==='concluir');
   else if(acao==='executar') await executar();
   else throw Error('Ação inválida.');
 } catch {

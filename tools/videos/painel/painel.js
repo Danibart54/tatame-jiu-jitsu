@@ -630,6 +630,16 @@ function preencher() {
     celula.colSpan=4;
     celula.textContent='Sem solicitações registradas.';
   }
+  const novos = central.expansao ?? [];
+  $('expansao').replaceChildren();
+  $('resumo-expansao').textContent = novos.length + ' candidatos em ' +
+    new Set(novos.map(v=>v.tecnica_id)).size + ' técnicas. A inclusão exige revisão e aprovação do dono.';
+  for (const v of novos) {
+    const el = artigo($('expansao'),v.tecnica_id+' · '+v.nome,v.titulo,v.canal,
+      v.status,Number.isFinite(v.nota) ? numero(v.nota)+'/100' : '');
+    mostrarTrechos(el,v.trechos,'Trechos em avaliação');
+    linkVideo(el,v.candidato,'Ver candidato');
+  }
   for (const v of propostas) {
     const el = artigo($('propostas'),[v.tecnica_id,v.nome].filter(Boolean).join(' · '),v.motivo,v.titulo,v.canal,
       [v.status,Number.isFinite(v.nota) ? numero(v.nota)+'/100' : ''].filter(Boolean).join(' · '));

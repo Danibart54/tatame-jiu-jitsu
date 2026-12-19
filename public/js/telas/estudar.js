@@ -13,6 +13,7 @@ const estadoIcone = (id, atual = false) => pontaTecnicaHtml(E.progresso(id), { a
 const progressoTrilha = (tr) => tr.ids.filter((id) => E.progresso(id).aprovacoes > 0).length;
 
 export function renderEstudar(el, irPara) {
+  const pesquisa = el.querySelector('#busca-bib')?.value ?? '';
   const pend = E.revisoesPendentes().length;
   const estudadas = base.tecnicas.filter((t) => E.estudada(t.id)).length;
   const atual = E.obter().trilhaAtual;
@@ -36,6 +37,17 @@ export function renderEstudar(el, irPara) {
       <span class="sutil">Foco:</span>
       ${Object.entries(NOMES_FOCO).map(([k, r]) => `<button type="button" class="chip" data-foco="${k}" aria-pressed="${foco === k}">${r}</button>`).join('')}
     </div>
+    <section class="cartao mt-3" aria-labelledby="titulo-biblioteca">
+      <h3 id="titulo-biblioteca">Biblioteca de técnicas</h3>
+      <label class="visual-oculto" for="busca-bib">Buscar técnica</label>
+      <input id="busca-bib" type="search" placeholder="Nome, posição, código ou link do YouTube" autocomplete="off">
+      <div class="chips mt-2" aria-label="Buscas rápidas">
+        ${['Defesa de single leg', 'Defesa de double leg', 'Ezequiel'].map(q =>
+          `<button type="button" class="chip" data-busca-rapida>${q}</button>`).join('')}
+      </div>
+      <p class="apoio" data-resumo-busca role="status"></p>
+      <ul class="lista" data-bib></ul>
+    </section>
     ${mapa && base.posicoes.length ? `<section class="cartao mapa-estudo">
       <div class="cartao-cabeca"><h3>Mapa de posições</h3><span class="sutil">${esc(mapa.id)}</span></div>
       <h4 class="mapa-titulo">${esc(mapa.nome)}</h4>
@@ -111,12 +123,7 @@ export function renderEstudar(el, irPara) {
       </ul>
     </div>
 
-    <div class="cartao">
-      <h3>Biblioteca de técnicas</h3>
-      <label class="visual-oculto" for="busca-bib">Buscar técnica</label>
-      <input id="busca-bib" type="search" placeholder="Nome, ID, posição ou link do YouTube…" autocomplete="off">
-      <ul class="lista" data-bib></ul>
-    </div>`;
+`;
 
   montarDesenhos(el);
   el.querySelector('[data-continuar]')?.addEventListener('click', () => {
@@ -139,10 +146,25 @@ export function renderEstudar(el, irPara) {
   const input = el.querySelector('#busca-bib');
   const lista = el.querySelector('[data-bib]');
   const desenhar = () => {
-    const r = input.value.trim() ? buscar(input.value, base.tecnicas.length, E.obter().videosCustom).filter((t) => serveNoFoco(t, foco)).slice(0, 30) : [];
-    lista.innerHTML = r.map((t) => `<li><a class="item" href="#/tecnica/${t.id}">${estadoIcone(t.id)}<span class="corpo"><span class="nome">${esc(t.nome)}</span><br><span class="meta">${esc(t.id)} · ${esc(nomeBloco(t.bloco))} · ${esc(NOMES_MODALIDADE[t.modalidade])}</span></span></a></li>`).join('')
-      || (input.value.trim() ? '<li class="vazio">Nenhuma técnica encontrada.</li>' : '');
+    const todas = input.value.trim() ? buscar(input.value, base.tecnicas.length, E.obter().videosCustom) : [];
+    const dentro = todas.filter(t => serveNoFoco(t, foco));
+    const fora = todas.filter(t => !serveNoFoco(t, foco));
+    const r = [...dentro, ...fora].slice(0, 30);
+    const resumo = el.querySelector('[data-resumo-busca]');
+    const quantidade = new Set(r.flatMap(t => t.videos.map(v => v.youtube_id))).size;
+    resumo.textContent = !input.value.trim() ? '' : !r.length ? 'Nenhuma técnica encontrada.' :
+      `${r.length === todas.length ? r.length : r.length + ' de ' + todas.length} técnica${todas.length === 1 ? '' : 's'} · ${quantidade} vídeo${quantidade === 1 ? '' : 's distintos'}`;
+    lista.innerHTML = r.map((t, i) => `
+      ${i === dentro.length ? `<li class="apoio mt-3">Fora do foco “${esc(NOMES_FOCO[foco])}”</li>` : ''}
+      <li><a class="item" href="#/tecnica/${t.id}">${estadoIcone(t.id)}<span class="corpo"><span class="nome">${esc(t.nome)}</span><br>
+      <span class="meta">${esc(t.id)} · ${esc(nomeBloco(t.bloco))} · ${esc(NOMES_MODALIDADE[t.modalidade])} · ${t.videos.length} vídeo${t.videos.length === 1 ? '' : 's'}</span></span></a></li>`).join('');
   };
+  for (const b of el.querySelectorAll('[data-busca-rapida]')) b.onclick = () => {
+    input.value = b.textContent;
+    desenhar();
+  };
+  input.value = pesquisa;
+  desenhar();
   input.addEventListener('input', desenhar);
 }
 
