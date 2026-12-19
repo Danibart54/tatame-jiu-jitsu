@@ -226,3 +226,9 @@ node tools/videos.mjs painel
 O comando exige acesso ao estado cifrado, permissão de escrita na branch de curadoria e YOUTUBE_API_KEY. Confere até 150 itens por lote. Ignora IDs já conhecidos, inclusive os rejeitados. Se a gravação remota falhar, atualize a cópia e confira a lista antes de repetir. A lista de ampliação e as propostas de substituição ficam separadas em Revisões.
 
 O executor do Actions intercala ampliação, complementos e substituições no orçamento existente de até três janelas extras por dia enquanto a fila oficial estiver ativa. Todos os pedidos usam a mesma reserva do Gemini. O cadastro de um candidato não valida o conteúdo, não altera o quiz e não o publica. Depois da revisão técnica e da aprovação do dono, confira a fonte e o limite de dois vídeos oficiais por técnica antes de editar o bloco.
+
+## Relatório privado para o professor
+
+Na máquina de origem, atualize a cópia de leitura com `node tools/videos/automacao.mjs consultar` se a fila estiver no Actions. Depois execute `node tools/videos.mjs revisao-privada`. O comando imprime o caminho de um HTML local em `videos/`. Abra o arquivo ou imprima como PDF. Mantenha o relatório fora do Git e do Hosting.
+
+O relatório traz primeiro as perguntas com possível divergência, depois os candidatos triados e os vídeos oficiais em revisão. Os links abrem o YouTube no segundo inicial. Confira também o fim indicado e a etapa descrita no enunciado. A data no cabeçalho é a geração do relatório em UTC. O conteúdo reflete a última cópia consultada. Gerar o relatório não consome cota, registra decisões nem libera conteúdo para publicação.
