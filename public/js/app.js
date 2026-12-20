@@ -152,6 +152,10 @@ async function iniciar() {
       if (rota === 'progresso' || rota === 'hoje') desenhar();
     }
   });
+  // O link já leva a Hoje. Quando a tela já é Hoje, o endereço não muda: só volta ao começo.
+  document.getElementById('topo-inicio').addEventListener('click', () => {
+    if (location.hash === '#/hoje') window.scrollTo(0, 0);
+  });
   document.getElementById('botao-conta').addEventListener('click', (e) => {
     if (S.usuarioAtual()) irPara('#/progresso#ajustes');
     else entrarComGoogle(e.currentTarget);
