@@ -1,3 +1,4 @@
+import { lerLocal, gravarLocal } from '../armazenamento.js';
 import { montarMissoes } from './missoes.js';
 import { professorSemanal } from '../professor.js';
 import { orientar } from '../evolucao.js';
@@ -10,13 +11,39 @@ import { abrirTreino } from './treino.js';
 import { abrirModoTatame } from './tatame.js';
 import * as S from '../sincronizacao.js';
 
+let visitante;
+function perfilDiario() {
+  const uid = S.usuarioAtual()?.uid;
+  if (uid) return 'conta-' + uid;
+  if (!visitante) {
+    const chave = 'tatame.rodizio.v1';
+    const salvo = typeof window !== 'undefined' && lerLocal(chave);
+    visitante = typeof salvo === 'string' && salvo ? salvo : Math.random().toString(36).slice(2);
+    if (!salvo && typeof window !== 'undefined') gravarLocal(chave, visitante);
+  }
+  return 'local-' + visitante;
+}
+
+// Uma permutação estável por conta. A data desloca a fila sem repetir o lote anterior.
+function ordenarPorPerfil(lista, perfil) {
+  let semente = 2166136261;
+  for (const c of perfil) semente = Math.imul(semente ^ c.codePointAt(0), 16777619);
+  const ordem = [...lista];
+  for (let i = ordem.length - 1; i > 0; i--) {
+    semente = (Math.imul(semente, 1664525) + 1013904223) >>> 0;
+    const j = Math.floor(semente / 4294967296 * (i + 1));
+    [ordem[i], ordem[j]] = [ordem[j], ordem[i]];
+  }
+  return ordem;
+}
+
 // A seleção avança sete posições a cada meia-noite (maior meta do pré-aula).
 // A ordem é calculada antes de remover as já feitas, sem deslocar a fila restante.
-export function selecaoDoDia(planoId, data = hoje()) {
+export function selecaoDoDia(planoId, data = hoje(), perfil = perfilDiario()) {
   const { config, trilhaAtual } = E.obter();
   const plano = tecnica(planoId);
   const feitas = new Set(E.analisesDoDia(data).map(a => a.tecnicaId));
-  const foco = base.tecnicas.filter(t => serveNoFoco(t, config.foco));
+  const foco = ordenarPorPerfil(base.tecnicas.filter(t => serveNoFoco(t, config.foco)), perfil);
   const disponiveis = rodizioDiario(foco, data, 7).filter(t => !feitas.has(t.id));
   const opcoes = new Map();
   function incluir(id, motivo) {

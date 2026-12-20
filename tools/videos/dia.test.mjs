@@ -82,3 +82,19 @@ test('vira uma vez à meia-noite local e recupera a data ao retomar a aba', t =>
   t.mock.timers.tick(13 * 3600000);
   assert.equal(trocas,3);
 });
+
+test('a mesma conta reproduz a fila e contas diferentes têm rodízios pessoais', () => {
+  iniciar();
+  const antes = base.tecnicas.map(t => t.id);
+  const a = selecaoDoDia(null,dia,'conta-ana');
+  const b = selecaoDoDia(null,dia,'conta-bruno');
+  assert.notEqual(a.destaque.id,b.destaque.id);
+  assert.notDeepEqual(a.sugestoes,b.sugestoes);
+  assert.deepEqual(selecaoDoDia(null,dia,'conta-ana'),a);
+  assert.equal(selecaoDoDia('M01',dia,'conta-ana').destaque.id,'M01');
+  assert.equal(selecaoDoDia('M01',dia,'conta-bruno').destaque.id,'M01');
+  assert.deepEqual(base.tecnicas.map(t => t.id),antes);
+  const lotes = new Set(Array.from({length:100},(_,i) =>
+    selecaoDoDia(null,dia,'conta-'+i).fila.slice(0,7).join(',')));
+  assert.equal(lotes.size,100);
+});
