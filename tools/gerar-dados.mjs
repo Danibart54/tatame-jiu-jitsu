@@ -372,9 +372,7 @@ function montarPergunta(tipo, enunciado, correta, erradas, explicacao, r) {
 const pnome = (id) => PRINCIPIOS.find((p) => p.id === id)?.nome;
 const semPonto = (s) => s.replace(/[.\s]+$/, '');
 
-function perguntaDeAplicacao(t) {
-  const id = t.id + '-aplicacao-1';
-  const q = t.situacao_quiz;
+function perguntaDeAplicacao(t, q = t.situacao_quiz, id = t.id + '-aplicacao-1') {
   if (q) {
     exigir(q.enunciado?.trim() && q.alternativas?.length === 4 && new Set(q.alternativas).size === 4 &&
       q.explicacoes?.length === 4 && [...q.alternativas, ...q.explicacoes].every(x => typeof x === 'string' && x.trim()) &&
@@ -413,9 +411,17 @@ function gerarPerguntas(t) {
   lista.push(montarPergunta('principio', `Qual princípio fundamental está mais em jogo em “${t.nome}”?`, pnome(principal), outros,
     `${pnome(principal)}: ${PRINCIPIOS.find((p) => p.id === principal).descricao}`, r));
 
-  lista.push(montarPergunta('erro', `Qual é o erro mais comum em “${t.nome}”?`, t.erro_comum,
-    distratores(t, (o) => o.erro_comum, t.erro_comum, nada, r),
-    `Esse é o erro típico. O certo: ${semPonto(t.pontos_atencao[0]).toLowerCase()}.`, r));
+  // Conserva a ordem das outras questões e a chave histórica do erro.
+  distratores(t, (o) => o.erro_comum, t.erro_comum, nada, r);
+  embaralhar([0, 1, 2, 3], r);
+  const passos = t.passos.filter(p => p !== t.erro_comum);
+  const distancia = p => Math.abs(p.length - t.erro_comum.length);
+  const opcoes = passos.sort((a,b) => distancia(a) - distancia(b)).slice(0,3);
+  const erro = montarPergunta('erro', `Ao treinar “${t.nome}”, qual ação você precisa corrigir?`, t.erro_comum,
+    opcoes, `Ajuste para praticar: ${semPonto(t.pontos_atencao[0])}. Confira também: ${semPonto(t.pontos_atencao[1])}.`, rng('erro-'+t.id));
+  if (erro) erro.explicacoes = erro.alternativas.map((p,i) => i === erro.correta ? erro.explicacao :
+    `Essa ação faz parte do passo ${t.passos.indexOf(p)+1} da sequência. O erro a corrigir é: ${semPonto(t.erro_comum)}.`);
+  lista.push(erro);
 
   const cont = mapa.get(t.continuacao);
   if (cont) {
@@ -435,6 +441,7 @@ function gerarPerguntas(t) {
     distratores(t, evitarPontos, ponto, nada, r),
     `Detalhe decisivo: ${semPonto(ponto).toLowerCase()}.`, r));
 
+  if (t.decisao_quiz) lista[lista.length-1] = perguntaDeAplicacao(t, t.decisao_quiz, t.id + '-decisao-1');
   return lista.filter(Boolean);
 }
 

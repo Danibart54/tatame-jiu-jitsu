@@ -1,3 +1,4 @@
+import { montarRelato } from './relatar.js';
 // Player embutido do YouTube (youtube-nocookie), tocando dentro da página.
 // Se o vídeo não puder ser exibido, passa sozinho para o próximo da técnica e guarda a falha
 // (E.videosFalhos); se nenhum tocar, mostra um aviso e deixa colar outro link.
@@ -112,7 +113,8 @@ function criarPlayer(el, t, preferido, aoSelecionar, trocar) {
       ${videos.length > 1 ? videos.map((_, i) => `<button type="button" class="chip" data-video="${i}" aria-pressed="${i === 0}">Vídeo ${i + 1}</button>`).join('') : ''}
       <span class="sutil pequeno" data-legenda></span>
       <span class="espaco"></span>
-      <button type="button" class="botao discreto" data-trocar>Vídeo com problema?</button>
+      <button type="button" class="botao discreto" data-trocar>Trocar vídeo</button>
+      <button type="button" class="botao texto" data-relatar-video hidden>Reportar problema no vídeo</button>
     </div>
     <div class="video-comandos" data-comandos></div>
     <div class="video-etapas" data-etapas></div>
@@ -333,6 +335,12 @@ function criarPlayer(el, t, preferido, aoSelecionar, trocar) {
     }
     tocar(prox);
     avisoTroca(`Vídeo ${i + 1} indisponível; mostrando o vídeo ${prox + 1}.`);
+    const relatar = document.createElement('button');
+    relatar.type = 'button';
+    relatar.className = 'botao texto';
+    relatar.textContent = 'Reportar falha do vídeo ' + (i + 1);
+    montarRelato(relatar, t, { video: videos[i] });
+    aviso.append(relatar);
   }
 
   function avisoTroca(texto) {
@@ -351,6 +359,7 @@ function criarPlayer(el, t, preferido, aoSelecionar, trocar) {
     desenharTrecho();
     desenharMarcacao();
     desenharEtapas(v);
+    montarRelato(el.querySelector('[data-relatar-video]'), t, { video: v });
     montarComparacao(el.querySelector('[data-comparar]'), {
       t, videos, atual: i, trecho: inteiro ? null : tr,
       lerSegundo: () => segundoAtual(player), pausar: () => player?.pauseVideo?.(), urlEmbed, formatarTempo,

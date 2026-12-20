@@ -1,3 +1,4 @@
+import {auditarPedagogia} from './pedagogia.mjs';
 import {expansao} from './expansao.mjs';
 import {spawnSync} from 'node:child_process';
 import {readFileSync,readdirSync} from 'node:fs';
@@ -36,11 +37,21 @@ export function central(banco,tarefas,controle,dir,somenteLeitura) {
   const integridade=verificar();
   return ()=>{
     const lista=banco.listar(),lote=tarefas.ler(),cota=controle.resumo();
-    const tecnicas=lerEstado(join(raiz,'public/data/tecnicas.json')).tecnicas;
+    const {tecnicas,versao}=lerEstado(join(raiz,'public/data/tecnicas.json'));
     const reservas=lerEstado(join(dir,'cota.json'),{historico:[]}).historico;
     const historico=consumo(reservas);
     const registros=historicoAgentes(dir);
-    return {...relatorio({tecnicas,lista,lote,cota,tarefas:registros,reservas}),cota,integridade,
+    const dados=relatorio({tecnicas,lista,lote,cota,tarefas:registros,reservas});
+    const revisao=auditarPedagogia(tecnicas);
+    const fichas=new Map(tecnicas.map(t=>[t.id,t]));
+    const quizzes=dados.quizzes.map((q,i)=>{
+      const p=fichas.get(q.tecnica_id).perguntas[q.numero-1];
+      const {prioridade,alertas,pergunta_id}=revisao[i];
+      if(revisao[i].tecnica_id!==q.tecnica_id || revisao[i].enunciado!==q.enunciado)
+        throw Error('Ordem divergente na auditoria de perguntas.');
+      return {...q,prioridade,alertas,chave:pergunta_id,alternativas:p.alternativas,explicacoes:p.explicacoes,explicacao:p.explicacao};
+    });
+    return {...dados,quizzes,versaoBase:versao,cota,integridade,
       agentes:perfis().map(p=>({...p,ativo:Object.values(responsaveis).includes(p.nome)})),tarefas:registros,
       indicadores:indicadores(responsaveis,registros,reservas),eficiencia:eficiencia(reservas,lista,registros),
       memoria:memoria(lista,lote,'',dir),historico,

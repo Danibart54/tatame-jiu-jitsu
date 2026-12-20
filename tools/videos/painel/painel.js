@@ -319,8 +319,9 @@ function linkVideo(pai, id, texto='Ver vídeo') {
 function listarQuiz(n=0) {
   const busca = normalizar($('busca-quiz').value.trim());
   const status = $('status-quiz').value;
-  const lista = central.quizzes.filter(q => (!status || status === q.status) &&
-    normalizar([q.enunciado,q.resposta,q.tecnica_id,q.youtube_id,q.motivo,...(q.fontes ?? []).map(f=>f.youtube_id)].join(' ')).includes(busca));
+  const prioridade = $('prioridade-quiz').value;
+  const lista = central.quizzes.filter(q => (!prioridade || q.prioridade===prioridade) && (!status || status === q.status) &&
+    normalizar([q.chave,q.enunciado,...(q.alternativas??[]),q.resposta,q.tecnica_id,q.youtube_id,q.motivo,...(q.fontes ?? []).map(f=>f.youtube_id)].join(' ')).includes(busca));
   const tamanho = 20;
   pagina = Math.max(0, Math.min(n, Math.ceil(lista.length/tamanho)-1));
   const inicio = pagina*tamanho;
@@ -333,13 +334,43 @@ function listarQuiz(n=0) {
     const el = artigo($('perguntas'), [q.tecnica_id,q.numero && 'Questão '+q.numero,classificacoes[q.status]].filter(Boolean).join(' · '),
       q.enunciado, q.resposta && 'Resposta da base · '+q.resposta, q.motivo);
     el.className = q.status;
+    if (q.alertas?.length) el.append(criar('p','Revisar · '+q.alertas.join(' · ')));
+    const detalhes = criar('details');
+    detalhes.append(criar('summary','Conferir alternativas e explicações'));
+    for (const [i,alt] of (q.alternativas??[]).entries()) {
+      detalhes.append(criar('p',('ABCD'[i])+' · '+alt+(alt===q.resposta?' ✓':'')));
+      if (q.explicacoes?.[i]) detalhes.append(criar('p',q.explicacoes[i]));
+    }
+    if (!q.explicacoes && q.explicacao) detalhes.append(criar('p',q.explicacao));
+    el.append(detalhes);
     if (q.fontes?.length) mostrarTrechos(el,q.fontes,'Evidências');
     else linkVideo(el,q.youtube_id,'Ver vídeo · '+q.youtube_id);
   }
 }
 $('anterior').onclick = () => { listarQuiz(pagina-1); $('status-quiz').focus(); };
 $('proxima').onclick = () => { listarQuiz(pagina+1); $('status-quiz').focus(); };
-$('busca-quiz').oninput = $('status-quiz').onchange = () => listarQuiz();
+$('relato-aluno').onchange = async e => {
+  const arquivo=e.target.files[0];
+  if (!arquivo) return;
+  const saida=$('motivo-relato');
+  saida.replaceChildren();
+  try {
+    if (arquivo.size>8192) throw Error();
+    const r=JSON.parse(await arquivo.text());
+    if (r.app!=='tatame'||r.tipo!=='problema'||r.versao!==1||typeof r.motivo!=='string'||r.motivo.length>160) throw Error();
+    const aviso=r.base===central.versaoBase?'':'Outra versão da base. Confira se o conteúdo mudou. ';
+    if (r.pergunta_id && central.quizzes.some(q=>q.chave===r.pergunta_id && q.tecnica_id===r.tecnica_id)) {
+      $('status-quiz').value=$('prioridade-quiz').value='';
+      $('busca-quiz').value=r.pergunta_id;
+      listarQuiz();
+    } else if (r.youtube_id && videos.some(v=>v.oficial && v.youtube_id===r.youtube_id && v.tecnicas.some(t=>t.id===r.tecnica_id))) {
+      linkVideo(saida,r.youtube_id,'Conferir vídeo');
+    } else throw Error();
+    saida.prepend(document.createTextNode(aviso+r.tecnica_id+' · '+r.motivo+' '));
+  } catch { saida.textContent='Relato inválido ou item ausente no catálogo atual.'; }
+  e.target.value='';
+};
+$('prioridade-quiz').onchange = $('busca-quiz').oninput = $('status-quiz').onchange = () => listarQuiz();
 $('classe').onchange = listar;
 $('recarregar').onclick = () => location.reload();
 
@@ -524,6 +555,7 @@ function listarLacunas() {
       const botao = criar('button','Conferir perguntas');
       botao.onclick = () => {
         $('status-quiz').value = '';
+        $('prioridade-quiz').value = '';
         $('busca-quiz').value = l.tecnica_id;
         listarQuiz();
         mostrar('quizzes');
@@ -635,6 +667,8 @@ function preencher() {
     $('status-quiz').add(new Option(nome+' ('+numero(qtd)+')',id));
   }
   $('status-quiz').value = status;
+  const contar = nivel => quizzes.filter(q=>q.prioridade===nivel).length;
+  $('resumo-pedagogia').textContent = 'Triagem automática · '+contar('alta')+' de prioridade alta · '+contar('media')+' média · '+contar('baixa')+' baixa · '+contar('sem_alertas')+' sem alertas. A validação técnica cabe ao professor.';
   listarQuiz(pagina);
   $('resumo-equipe').textContent=agentes.filter(a=>a.ativo).length+' de '+agentes.length+' perfis habilitados.';
   const area=$('escopo-agente').value, perfil=$('responsavel').value;

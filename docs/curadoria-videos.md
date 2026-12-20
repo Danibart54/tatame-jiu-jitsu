@@ -232,3 +232,11 @@ O executor do Actions intercala ampliação, complementos e substituições no o
 Na máquina de origem, atualize a cópia de leitura com `node tools/videos/automacao.mjs consultar` se a fila estiver no Actions. Depois execute `node tools/videos.mjs revisao-privada`. O comando imprime o caminho de um HTML local em `videos/`. Abra o arquivo ou imprima como PDF. Mantenha o relatório fora do Git e do Hosting.
 
 O relatório traz primeiro as perguntas com possível divergência, depois os candidatos triados e os vídeos oficiais em revisão. Os links abrem o YouTube no segundo inicial. Confira também o fim indicado e a etapa descrita no enunciado. A data no cabeçalho é a geração do relatório em UTC. O conteúdo reflete a última cópia consultada. Gerar o relatório não consome cota, registra decisões nem libera conteúdo para publicação.
+
+## Revisão pedagógica e relatos de alunos
+
+Em **Quizzes** na central local, filtre por prioridade pedagógica e abra **Conferir alternativas e explicações**. Essa triagem é independente da conferência do vídeo. Um alerta pede leitura humana. A ausência de alertas não comprova a validade técnica. Rode `node tools/videos/pedagogia.mjs` para o resumo ou acrescente `--json` para obter as linhas completas, sem consultar APIs.
+
+Em **Reportar problema**, o aluno escolhe um motivo e pode copiar, compartilhar ou baixar o JSON. O envio ao responsável é manual. Na aba **Quizzes**, carregue o arquivo em **Localizar relato de aluno**. A central localiza a pergunta ou mostra o botão para conferir o vídeo. Se houver diferença de versão, compare a ficha antes de decidir. Não publique relatos no Git.
+
+Em **Revisões → Ampliação do acervo**, assista a todos os intervalos. Com o Actions ativo, a cópia é somente leitura. Registre o parecer em separado até a revisão no executor autorizado. O objetivo de expansão é cobrir **novas técnicas**, com uma ou duas demonstrações por ficha. Vídeos alternativos podem substituir fontes inadequadas após aprovação.

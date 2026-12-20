@@ -1,3 +1,4 @@
+import { montarRelato } from '../relatar.js';
 import { hoje } from '../datas.js';
 // Análise de uma posição: vídeo + ficha (recolhida) → 5 perguntas → resultado.
 import { base, tecnica, nomeBloco, nomePrincipio, tecnicasDaFase, serveNoFoco, NOMES_FOCO } from '../dados.js';
@@ -270,8 +271,10 @@ function renderPergunta(el, t, irPara) {
       ${trecho ? `<button type="button" class="botao secundario largo mt-3" data-ver-trecho>Ver o trecho no vídeo (${formatarTempo(trecho.inicio_seg)})</button>
       <div class="trecho-alvo" data-trecho-quiz></div>` : ''}
       <button type="button" class="botao largo alto" data-proxima>${quiz.i < 4 ? 'Próxima pergunta' : 'Ver resultado'}</button>` : ''}
+    <button type="button" class="botao texto" data-relatar-pergunta>Reportar problema na pergunta</button>
     <details class="ficha"><summary>Rever o vídeo</summary><div data-video class="video-rever"></div></details>`;
   ligarSair(el, irPara);
+  montarRelato(el.querySelector('[data-relatar-pergunta]'), (p.vizinha && tecnica(p.vizinha)) || t, { pergunta: p });
   if (resp === false) montarDesenhos(el);
   const det = el.querySelector('details.ficha');
   det.addEventListener('toggle', () => {

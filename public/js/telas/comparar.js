@@ -1,3 +1,4 @@
+import { montarRelato } from '../relatar.js';
 import { outrosVideos, intervaloRecente, selecionarPratica, priorizarEtapa } from '../comparar.js';
 import { trechosDoVideo, videoFalhando } from '../estado.js';
 import { esc, embaralhar } from '../ui.js';
@@ -82,9 +83,11 @@ export function montarComparacao(el, { t, videos, atual, trecho, lerSegundo, pau
       corpo.innerHTML = `<p class="pergunta" tabindex="-1">${i + 1}/${fila.length} · ${esc(p.enunciado)}</p>
         <div class="alternativas">${ordem.map((original, j) =>
           `<button type="button" class="alternativa"><span class="letra">${'ABCD'[j]}</span>${esc(p.alternativas[original])}</button>`).join('')}</div>
+        <button type="button" class="botao texto" data-relatar-pergunta>Reportar problema na pergunta</button>
         <div role="status"></div>`;
       corpo.firstElementChild.focus();
-      const botoes = corpo.querySelectorAll('button');
+      montarRelato(corpo.querySelector('[data-relatar-pergunta]'), t, { pergunta: p });
+      const botoes = corpo.querySelectorAll('.alternativa');
       botoes.forEach((botao, j) => {
         botao.onclick = () => {
           botoes.forEach(b => { b.disabled = true; });

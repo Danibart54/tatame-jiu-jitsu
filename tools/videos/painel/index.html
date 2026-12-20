@@ -89,10 +89,17 @@
     </div>
     <section id="quizzes" hidden>
       <h2>Auditoria dos quizzes</h2>
+      <p id="resumo-pedagogia"></p>
+      <label>Localizar relato de aluno <input type="file" id="relato-aluno" accept=".json,application/json"></label>
+      <p id="motivo-relato" role="status"></p>
       <p>As classificações orientam a revisão do professor. Perguntas gerais independem de um vídeo.</p>
       <div class="filtros">
         <label>Buscar pergunta <input id="busca-quiz" type="search" placeholder="Texto, técnica ou vídeo"></label>
-        <label>Classificação <select id="status-quiz"></select></label>
+        <label>Prioridade pedagógica <select id="prioridade-quiz">
+          <option value="">Todas</option><option value="alta">Alta</option><option value="media">Média</option>
+          <option value="baixa">Baixa</option><option value="sem_alertas">Sem alertas</option>
+        </select></label>
+        <label>Classificação <select id="status-quiz" ></select></label>
       </div>
       <p id="resultado-quiz" role="status"></p>
       <div id="perguntas"></div>

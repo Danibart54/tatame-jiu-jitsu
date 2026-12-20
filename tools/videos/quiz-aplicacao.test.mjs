@@ -24,3 +24,14 @@ test('50/50 e arm drag cobram decisões e explicam cada alternativa',()=>{
     assert.doesNotMatch(q.alternativas.join(' '),/50\/50|costas do adversário|lockdown|lapela/i);
   }
 });
+
+test('diagnóstico de erro usa ações da mesma ficha e decisões têm explicações por alternativa',()=>{
+  for (const t of tecnicas) for (const p of t.perguntas) {
+    if (p.enunciado.startsWith('Ao treinar “') && p.tipo==='erro' && !p.id) {
+      assert.equal(p.alternativas[p.correta],t.erro_comum);
+      assert.ok(p.alternativas.every((a,i)=>i===p.correta||t.passos.includes(a)));
+    } else if (p.id!==t.id+'-decisao-1') continue;
+    assert.equal(new Set(p.explicacoes).size,4);
+    assert.equal(p.explicacao,p.explicacoes[p.correta]);
+  }
+});
