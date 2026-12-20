@@ -286,12 +286,12 @@ const { hoje: hojeO, somarDias: somarO } = await import('../public/js/datas.js')
 console.log('Item 1: revisão volta no que você errou');
 {
   salvo = null; E.iniciar(arm);
-  // Técnica de template (sem id nas perguntas): a chave é o índice. Escolhida sozinha, porque os lotes de quiz novo vão tirando as de template.
-  const T = base.tecnicas.find((t) => t.perguntas.length >= 6 && t.perguntas.every((p) => p.id === undefined)).id;
+  // Ficha mista: a situação nova tem id próprio e os itens antigos continuam usando o índice.
+  const T = base.tecnicas.find((t) => t.perguntas.length >= 6 && t.perguntas.slice(1).every((p) => p.id === undefined)).id;
   const tF = base.porId.get(T);
-  assert.equal(tF.perguntas[0].id, undefined);
+  assert.equal(E.chavePergunta(tF, 0), `${T}-aplicacao-1`);
   assert.equal(E.chavePergunta(tF, 3), `${T}#3`);
-  E.registrarAnalise({ tecnicaId: T, acertos: 3, total: 5, modo: 'avulsa', perguntas: [`${T}#0`, `${T}#2`, `${T}#3`, `${T}#4`, `${T}#5`], erradas: [`${T}#2`, `${T}#5`] });
+  E.registrarAnalise({ tecnicaId: T, acertos: 3, total: 5, modo: 'avulsa', perguntas: [E.chavePergunta(tF, 0), `${T}#2`, `${T}#3`, `${T}#4`, `${T}#5`], erradas: [`${T}#2`, `${T}#5`] });
   for (let n = 0; n < 20; n++) {
     const q = E.montarQuiz(tF);
     assert.equal(q.length, 5);

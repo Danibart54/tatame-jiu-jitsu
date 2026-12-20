@@ -8,15 +8,28 @@ export async function ampliar(banco,lote,itens,consultar=consultarVideos) {
   const vistos=new Set(lista.map(v=>v.youtube_id));
   const novos=[];
   const quantidades=new Map();
-  for(const {id,youtube_id} of itens) {
-    if(!tecnicas.has(id) || typeof youtube_id!=='string' || !/^[\w-]{11}$/.test(youtube_id))
+  const nomes=new Map();
+  const ataques=new Map(Object.entries(lote.defesas??{}));
+  for(const v of lista) for(const t of v.tecnicas) {
+    nomes.set(t.id,t.nome);
+    if(v.oficial || !['rejeitado','indisponivel'].includes(v.status))
+      quantidades.set(t.id,(quantidades.get(t.id)??0)+1);
+  }
+  for(const {id,youtube_id,nova,nome,ataque_id} of itens) {
+    if(nova===true) {
+      if(typeof id!=='string' || !/^[A-Z]{1,2}\d{2}$/.test(id) || tecnicas.has(id) ||
+         !tecnicas.has(ataque_id) || typeof nome!=='string' || !/^[\p{L}\p{M}0-9 /()–-]{5,110}$/u.test(nome) ||
+         nome.trim()!==nome || (nomes.has(id) && nomes.get(id)!==nome) ||
+         [...nomes].some(([codigo,n])=>codigo!==id && n?.localeCompare(nome,'pt',{sensitivity:'base'})===0) ||
+         (ataques.has(id) && ataques.get(id)!==ataque_id)) throw Error('Proposta de defesa inválida.');
+      nomes.set(id,nome);
+      ataques.set(id,ataque_id);
+    }
+    if((nova!==true && !tecnicas.has(id)) || typeof youtube_id!=='string' || !/^[\w-]{11}$/.test(youtube_id))
       throw Error('Técnica ou vídeo inválido.');
     if(vistos.has(youtube_id)) continue;
     vistos.add(youtube_id);
-    const n=(quantidades.get(id)??0)+1;
-    if(n>3) throw Error('Máximo de três alternativas por técnica no lote.');
-    quantidades.set(id,n);
-    novos.push({id,youtube_id});
+    novos.push({id,youtube_id,...(nova===true?{nome,ataque_id}:{})});
   }
   if(!novos.length) return 0;
   const dados=await consultar(novos.map(x=>x.youtube_id));
@@ -24,7 +37,17 @@ export async function ampliar(banco,lote,itens,consultar=consultarVideos) {
     throw Error('Resposta divergente.');
   const metas=dados.filter(v=>v.disponivel);
   if(!metas.length) return 0;
-  for(const [i,v] of dados.entries()) if(v.disponivel) banco.candidato(v.youtube_id,novos[i].id);
+  for(const [i,v] of dados.entries()) if(v.disponivel) {
+    const {id}=novos[i];
+    const n=(quantidades.get(id)??0)+1;
+    if(n>2) throw Error('A técnica já tem duas demonstrações ou candidatos ativos.');
+    quantidades.set(id,n);
+  }
+  for(const [i,v] of dados.entries()) if(v.disponivel) {
+    const {id,nome,ataque_id}=novos[i];
+    banco.candidato(v.youtube_id,id,nome);
+    if(ataque_id) (lote.defesas??={})[id]=ataque_id;
+  }
   const indice=new Map(banco.listar().map(v=>[v.youtube_id,v]));
   banco.verificar(metas.map(v=>indice.get(v.youtube_id)),metas);
   (lote.expansao??=[]).push(...metas.map(v=>v.youtube_id));
@@ -44,7 +67,7 @@ export function expansao(lista,lote) {
         !v.modelo?'Na fila de análise':
         !trechos.length || nota<70?'Conferir alternativa':
         v.status==='aprovado'?'Trecho aprovado, aguarda decisão do dono':'Revisão pendente');
-      return {tecnica_id:t.id,nome:t.nome,candidato:id,titulo:v.titulo,canal:v.canal,nota,trechos,status,
+      return {tecnica_id:t.id,ataque_id:lote.defesas?.[t.id],nome:t.nome,candidato:id,titulo:v.titulo,canal:v.canal,nota,trechos,status,
         url:'https://www.youtube.com/watch?v='+id};
     });
   });

@@ -372,14 +372,37 @@ function montarPergunta(tipo, enunciado, correta, erradas, explicacao, r) {
 const pnome = (id) => PRINCIPIOS.find((p) => p.id === id)?.nome;
 const semPonto = (s) => s.replace(/[.\s]+$/, '');
 
+function perguntaDeAplicacao(t) {
+  const id = t.id + '-aplicacao-1';
+  const q = t.situacao_quiz;
+  if (q) {
+    exigir(q.enunciado?.trim() && q.alternativas?.length === 4 && new Set(q.alternativas).size === 4 &&
+      q.explicacoes?.length === 4 && [...q.alternativas, ...q.explicacoes].every(x => typeof x === 'string' && x.trim()) &&
+      Number.isInteger(q.correta) && q.correta >= 0 && q.correta < 4, id + ': situação inválida');
+    return {id, tipo:'situacao', enunciado:q.enunciado, alternativas:q.alternativas, correta:q.correta,
+      explicacoes:q.explicacoes, explicacao:q.explicacoes?.[q.correta]};
+  }
+  // Todas as alternativas usam os mesmos movimentos. Só muda a ordem.
+  const [a,b,c] = t.passos.map(semPonto);
+  const ordem = passos => passos.join(' → ');
+  const certa = ordem([a,b,c]);
+  const outras = embaralhar([[b,a,c],[a,c,b],[c,b,a],[b,c,a],[c,a,b]], rng('opcoes-'+id)).map(ordem);
+  exigir(new Set([a,b,c]).size === 3 && c, id + ': confira os três primeiros passos');
+  const pergunta = montarPergunta('situacao', 'Na sequência ensinada para “' + t.nome +
+    '”, em que ordem entram os três primeiros movimentos?', certa, outras,
+    'A sequência começa assim: ' + certa + '. Atenção ao ajuste: ' + semPonto(t.pontos_atencao[0]) + '.', rng(id));
+  return {id, ...pergunta};
+}
+
 function gerarPerguntas(t) {
   const r = rng(t.id);
   const nada = new Set([t.id]);
   const lista = [];
 
-  lista.push(montarPergunta('objetivo', `Qual é o objetivo de “${t.nome}”?`, t.objetivo,
-    distratores(t, (o) => o.objetivo, t.objetivo, nada, r),
-    `${t.nome} serve para: ${semPonto(t.objetivo).toLowerCase()}.`, r));
+  // Mantém a posição do gerador determinístico das demais perguntas legadas.
+  distratores(t, (o) => o.objetivo, t.objetivo, nada, r);
+  embaralhar([0, 1, 2, 3], r);
+  lista.push(perguntaDeAplicacao(t));
 
   lista.push(montarPergunta('prerequisito', `Em “${t.nome}”, o que precisa estar certo antes de tudo?`, t.prerequisito,
     distratores(t, (o) => o.prerequisito, t.prerequisito, nada, r),

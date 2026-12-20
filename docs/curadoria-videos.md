@@ -214,7 +214,7 @@ O otimizador de eficiência atribui o histórico do Gemini apenas ao analista de
 
 ## Ampliação privada do acervo
 
-Na máquina de origem da transferência, consulte a memória de cada técnica antes de pesquisar. Monte um único lote privado dentro de `videos/` com uma lista JSON de objetos com os campos `id` (técnica existente) e `youtube_id`. Ordene os candidatos por prioridade. Use até três por técnica no lote. Não inclua credenciais, dados pessoais ou textos de terceiros.
+Na máquina de origem da transferência, consulte a memória de cada técnica antes de pesquisar. Monte um único lote privado dentro de `videos/` com uma lista JSON de objetos com os campos `id` (técnica existente) e `youtube_id`. Ordene os candidatos por prioridade. Para uma defesa inédita, informe também `nova: true`, `nome` e `ataque_id` de uma técnica publicada. Reserve um código novo para a defesa. A admissão considera até duas fontes por técnica, contando vídeos oficiais e candidatos ativos. Candidatos anteriores permanecem para triagem. O cadastro privado não cria uma ficha pública. Não inclua credenciais, dados pessoais ou textos de terceiros.
 
 ```sh
 node tools/videos/automacao.mjs ampliar videos/lote.json

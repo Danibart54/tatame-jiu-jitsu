@@ -50,3 +50,19 @@ test('lote privado filtra duplicados e indisponíveis sem editar a fila oficial 
   assert.equal(b.exportar(),0);
   assert.equal(temExtras(b.listar(),{...lote,errosExtras:{[novo]:'revisar'}}),false);
 });
+
+test('defesa inédita fica privada, exige ataque válido e respeita duas fontes',async()=>{
+  const lista=[{oficial:true,youtube_id:'abcdefghijk',tecnicas:[{id:'M08',nome:'Ezequiel'}]}];
+  const banco={listar:()=>lista,candidato:(youtube_id,id,nome)=>lista.push({youtube_id,tecnicas:[{id,nome}],trechos:[]}),verificar(){}};
+  const lote={};
+  const consultar=async ids=>ids.map(youtube_id=>({youtube_id,disponivel:true}));
+  const item={nova:true,ataque_id:'M08',id:'FA15',nome:'Defesa de Ezequiel',youtube_id:'abcdefghij1'};
+  const inserir=x=>ampliar(banco,lote,[x],consultar);
+  await assert.rejects(inserir({...item,ataque_id:'ZZ99'}));
+  await assert.rejects(inserir({...item,id:'M08'}));
+  assert.equal(await inserir(item),1);
+  assert.equal(expansao(lista,lote)[0].ataque_id,'M08');
+  assert.equal(await inserir(item),0);
+  assert.equal(await inserir({...item,youtube_id:'abcdefghij2'}),1);
+  await assert.rejects(inserir({...item,youtube_id:'abcdefghij3'}));
+});

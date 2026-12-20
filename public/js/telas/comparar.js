@@ -77,22 +77,24 @@ export function montarComparacao(el, { t, videos, atual, trecho, lerSegundo, pau
     const corpo = painel.lastElementChild;
     function perguntar(i) {
       const p = fila[i];
+      const ordem = embaralhar(p.alternativas.map((_, indice) => indice));
+      const correta = ordem.indexOf(p.correta);
       corpo.innerHTML = `<p class="pergunta" tabindex="-1">${i + 1}/${fila.length} · ${esc(p.enunciado)}</p>
-        <div class="alternativas">${p.alternativas.map((alt, j) =>
-          `<button type="button" class="alternativa"><span class="letra">${'ABCD'[j]}</span>${esc(alt)}</button>`).join('')}</div>
+        <div class="alternativas">${ordem.map((original, j) =>
+          `<button type="button" class="alternativa"><span class="letra">${'ABCD'[j]}</span>${esc(p.alternativas[original])}</button>`).join('')}</div>
         <div role="status"></div>`;
       corpo.firstElementChild.focus();
       const botoes = corpo.querySelectorAll('button');
       botoes.forEach((botao, j) => {
         botao.onclick = () => {
           botoes.forEach(b => { b.disabled = true; });
-          const certo = j === p.correta;
+          const certo = j === correta;
           if (certo) acertos++;
           else botao.dataset.estado = 'errada';
-          botoes[p.correta].dataset.estado = 'certa';
+          botoes[correta].dataset.estado = 'certa';
           const resposta = corpo.lastElementChild;
-          resposta.innerHTML = `<p><strong>${certo ? 'Você acertou!' : 'Resposta correta · ' + 'ABCD'[p.correta]}</strong>
-            ${esc(p.explicacoes?.[j] ?? p.explicacao)}</p>`;
+          resposta.innerHTML = `<p><strong>${certo ? 'Você acertou!' : 'Resposta correta · ' + 'ABCD'[correta]}</strong>
+            ${esc(p.explicacoes?.[ordem[j]] ?? p.explicacao)}</p>`;
           if (i + 1 < fila.length) {
             const proxima = document.createElement('button');
             proxima.type = 'button';
