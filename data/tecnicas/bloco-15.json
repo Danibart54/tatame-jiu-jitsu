@@ -64,7 +64,161 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/evolucao.mjs"
+    "origem": "tools/fonte-congelada/evolucao.mjs",
+    "quiz": {
+      "id_tecnica": "CA01",
+      "aprovado_em": "2026-12-21",
+      "origem": "inbox/quiz/bloco-15.json",
+      "perguntas": [
+        {
+          "id": "CA01-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Você está por cima, e ele nos 4 apoios. O que o crucifixo busca?",
+          "alternativas": [
+            "Travar a perna dele para rolar junto com ele",
+            "Prender os dois braços dele para atacar sem defesa",
+            "Pegar as costas dele com cinto e ganchos",
+            "Estrangular andando em volta dele no chão"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Travar a perna para rolar é o truck (CA03), outro vizinho do bloco.",
+            "Certo: com os dois braços presos, ele não consegue se defender.",
+            "Cinto e ganchos é a pegada de costas dos 4 apoios (C01), técnica vizinha.",
+            "Andar em volta estrangulando é o relógio (FA04), outro ataque dos 4 apoios."
+          ]
+        },
+        {
+          "id": "CA01-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Nos 4 apoios, qual é o primeiro passo do crucifixo?",
+          "alternativas": [
+            "Prender o braço de perto entre as pernas, de lado",
+            "Rolar sobre o ombro antes de prender qualquer braço",
+            "Pegar a gola do outro lado e já puxar para esticar",
+            "Passar a perna por dentro da perna de trás dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o braço de perto preso entre as pernas é o pré-requisito.",
+            "Rolar antes de prender deixa ele puxar o braço e virar de frente.",
+            "Puxar a gola vem depois, no estrangulamento do crucifixo (CA02).",
+            "Passar a perna por dentro da perna dele é a entrada do truck (CA03)."
+          ]
+        },
+        {
+          "id": "CA01-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que as pernas fecham acima do cotovelo dele, como uma tesoura?",
+          "alternativas": [
+            "Para ele não conseguir apoiar a outra mão no chão",
+            "Para deixar o cotovelo dele esticado e sem força",
+            "Para apoiar o seu peito no ombro dele ao rolar",
+            "Para o braço não deslizar para fora quando você rolar"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Prender o outro braço vem depois, com a mão; a tesoura segura só um.",
+            "Esticar o cotovelo não é a função da tesoura, que serve para prender.",
+            "O peito pesa nas costas dele antes do rolamento, não no ombro.",
+            "Certo: pegada acima do cotovelo mantém o braço preso no rolamento."
+          ]
+        },
+        {
+          "id": "CA01-Q4",
+          "tipo": "erro",
+          "enunciado": "Você rola com o braço mal preso. O que costuma acontecer?",
+          "alternativas": [
+            "Ele fecha os cotovelos e você pega as costas",
+            "Ele fica com os braços presos ainda mais fundo",
+            "Ele puxa o braço e vira de frente para você",
+            "Ele fica de costas e entrega o pescoço de uma vez"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Pegar as costas depende do cinto e dos ganchos, não do braço solto.",
+            "O rolamento sem tesoura firme solta o braço, não o prende mais.",
+            "Certo: é o erro comum; com o braço solto, ele vira de frente.",
+            "Sem os braços presos, não há entrega do pescoço; ele ainda defende."
+          ]
+        },
+        {
+          "id": "CA01-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Com os dois braços presos, você quer estrangular com a gola. O que vem depois?",
+          "alternativas": [
+            "Tarikoplata, prendendo o braço dele com a perna",
+            "Estrangulamento no crucifixo, pegando a gola funda",
+            "Kimura do crucifixo, torcendo o outro braço",
+            "Truck, travando a perna de trás dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O tarikoplata (FA10) vem dos 4 apoios com a perna, sem o crucifixo.",
+            "Certo: com a gola, a continuação é o estrangulamento do crucifixo (CA02).",
+            "Kimura do crucifixo (CA05) também sai daqui, mas ataca o braço, não a gola.",
+            "O truck (CA03) é outra posição dos 4 apoios, sem prender os braços."
+          ]
+        },
+        {
+          "id": "CA01-Q6",
+          "tipo": "situacao",
+          "enunciado": "Ele senta e tenta puxar o braço preso. O que você faz antes de rolar?",
+          "alternativas": [
+            "Pesa o peito nas costas dele antes de rolar",
+            "Solta a tesoura para pegar a gola dele",
+            "Rola rápido, sem terminar de prender o outro braço",
+            "Dá espaço para ele sentar e ataca depois"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: peito pesado nas costas impede ele de sentar e puxar.",
+            "Soltar a tesoura é o erro do estrangulamento (CA02) e libera o braço.",
+            "Rolar sem prender o outro braço deixa ele virar de frente.",
+            "Dar espaço ajuda ele a sentar; o crucifixo pede peso e controle."
+          ]
+        },
+        {
+          "id": "CA01-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Dos 4 apoios, o que diferencia o crucifixo da pegada de costas (C01)?",
+          "alternativas": [
+            "O crucifixo põe cinto e ganchos; a C01 prende os braços",
+            "O crucifixo trava a perna; a C01 prende os dois braços",
+            "Os dois buscam o mesmo controle, só muda a pegada",
+            "O crucifixo prende os braços; a C01 põe cinto e ganchos"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Está invertido: cinto e ganchos são da C01, não do crucifixo.",
+            "Travar a perna é o truck (CA03), não o crucifixo.",
+            "Os controles são diferentes: braços presos contra tronco e ganchos.",
+            "Certo: crucifixo controla os braços; a C01 controla o tronco e as costas."
+          ]
+        },
+        {
+          "id": "CA01-Q8",
+          "tipo": "situacao",
+          "enunciado": "Você está por baixo e ele prende o seu braço. O que faz com a mão livre?",
+          "alternativas": [
+            "Segura a gola dele para disputar a pegada",
+            "Apoia no chão para se levantar rápido",
+            "Protege o pescoço com ela o tempo todo",
+            "Empurra o joelho dele para tirar a perna"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Disputar a gola abandona a proteção do pescoço, o erro comum.",
+            "Apoiar no chão sem puxar o braço deixa ele fechar as pernas.",
+            "Certo: pescoço protegido é a base da saída do crucifixo (CA10).",
+            "Empurrar o joelho solta a proteção e deixa a gola entrar."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Braço preso na tesoura, peito pesado, só então rola.",
+      "dica_drill": "1 minuto em dupla, sem finalizar: nos 4 apoios, prenda o braço de perto com as pernas, pese o peito e role devagar levando o outro braço. Troque de lado a cada 20 segundos."
+    }
   },
   {
     "id": "CA02",
@@ -130,7 +284,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/evolucao.mjs"
+    "origem": "tools/fonte-congelada/evolucao.mjs",
+    "quiz": {
+      "id_tecnica": "CA02",
+      "aprovado_em": "2026-12-21",
+      "origem": "inbox/quiz/bloco-15.json",
+      "perguntas": [
+        {
+          "id": "CA02-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Você tem o crucifixo com os dois braços presos. O que busca aqui?",
+          "alternativas": [
+            "Estrangular com o braço em volta do pescoço dele",
+            "Estrangular com a gola, sem ele poder se defender",
+            "Torcer o ombro com a pegada em figura quatro",
+            "Pegar as costas com cinto de segurança e ganchos"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Braço em volta do pescoço é o mata-leão (C06), feito de dentro das costas.",
+            "Certo: com os braços presos, a gola estrangula sem defesa.",
+            "Torcer o ombro é a kimura do crucifixo (CA05), outro ataque da posição.",
+            "Cinto e ganchos é outra posição das costas (C05), sem prender os braços."
+          ]
+        },
+        {
+          "id": "CA02-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Qual condição precisa existir antes de pegar a gola?",
+          "alternativas": [
+            "Os dois braços dele presos no crucifixo",
+            "Só o braço de perto preso, com o outro livre",
+            "Os dois ganchos já colocados nas costas dele",
+            "Ele sentado de frente e com a gola solta"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: os dois braços presos impedem a defesa.",
+            "Com um braço livre, ele protege o pescoço e o ataque falha.",
+            "Ganchos são da posição das costas (C05), não do crucifixo.",
+            "Sentado de frente ele escapa; o crucifixo exige ele de costas."
+          ]
+        },
+        {
+          "id": "CA02-Q3",
+          "tipo": "principio",
+          "enunciado": "De onde vem a força do aperto neste estrangulamento?",
+          "alternativas": [
+            "Do braço puxando a gola com toda a força",
+            "Das pernas apertando a cabeça dele",
+            "Do peso dos joelhos sobre o peito dele",
+            "Do giro do tronco, não da força do braço"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Puxar só com o braço cansa e afrouxa: o giro vem do tronco.",
+            "As pernas ficam no braço dele; apertar a cabeça não é a técnica.",
+            "O peso nos joelhos é de montada; aqui ele está de costas, braços presos.",
+            "Certo: o tronco gira e o braço só mantém a gola esticada."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "CA02-Q4",
+          "tipo": "erro",
+          "enunciado": "Você solta as pernas do braço para fazer mais força. O que acontece?",
+          "alternativas": [
+            "Ele vira de costas e fica preso de novo",
+            "Você passa direto para as costas dele",
+            "Ele libera o braço e se defende",
+            "O aperto fica mais forte e mais rápido"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Ele já está de costas; soltar o braço não o prende mais.",
+            "Sem cinto e ganchos, soltar as pernas não leva às costas.",
+            "Certo: é o erro comum; soltar a tesoura devolve o braço a ele.",
+            "O aperto vem do giro, e sem a tesoura ele protege o pescoço."
+          ]
+        },
+        {
+          "id": "CA02-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Ele tenta liberar o braço preso pelas pernas. Qual é a sequência mais direta?",
+          "alternativas": [
+            "Entrar no cinto e nos ganchos nas costas dele",
+            "Trocar para a kimura do crucifixo, no braço livre",
+            "Subir para a montada em S e buscar o armlock",
+            "Travar a perna dele no truck, rolando de lado"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Cinto e ganchos (C05) pedem outra posição, com ele de frente para você.",
+            "Certo: a sequência natural é a kimura do crucifixo (CA05).",
+            "A montada em S (CA08) parte da montada, não do crucifixo.",
+            "O truck (CA03) parte dos 4 apoios, sem o braço preso."
+          ]
+        },
+        {
+          "id": "CA02-Q6",
+          "tipo": "situacao",
+          "enunciado": "Você pegou a gola, mas quase não aperta. Qual é o ajuste?",
+          "alternativas": [
+            "Pegar a gola funda, perto da orelha dele",
+            "Apertar mais rápido com o braço da gola",
+            "Soltar um braço dele para ter mais espaço",
+            "Afastar o peito para esticar mais a gola"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: gola funda, perto da orelha, é o ponto-chave.",
+            "Mais rapidez no braço cansa e não aumenta o aperto.",
+            "Soltar o braço devolve a defesa a ele, o erro comum da técnica.",
+            "Afastar o peito tira o giro do tronco, que é a fonte do aperto."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "CA02-Q7",
+          "tipo": "comparacao",
+          "enunciado": "O que diferencia este estrangulamento da lapela cruzada das costas (C07)?",
+          "alternativas": [
+            "Aqui você usa ganchos nas costas; lá prende os braços dele com as pernas",
+            "Aqui o estrangulamento usa a gola; lá usa o braço em volta do pescoço",
+            "Aqui o aperto vem do braço; lá vem do giro do tronco",
+            "Aqui os braços dele estão presos nas pernas; lá você está atrás"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Está invertido: ganchos nas costas são da C07; braços presos, do crucifixo.",
+            "A C07 também usa a gola; a diferença é a posição, não a pegada.",
+            "Aqui o aperto vem do giro do tronco, não do braço.",
+            "Certo: a posição é a diferença; aqui crucifixo, lá costas com ganchos."
+          ]
+        },
+        {
+          "id": "CA02-Q8",
+          "tipo": "situacao",
+          "enunciado": "Ele prende o seu braço e vai pegar a gola. O que você faz?",
+          "alternativas": [
+            "Estica o braço preso para longe do corpo",
+            "Solta a mão do pescoço para empurrar o joelho",
+            "Protege o pescoço e puxa o braço antes de fechar",
+            "Espera a gola entrar para reagir só depois"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Esticar o braço o deixa mais exposto e preso pelas pernas dele.",
+            "Soltar a mão do pescoço abre a gola para o aperto.",
+            "Certo: proteção do pescoço e braço puxado cedo são a saída (CA10).",
+            "Esperar a gola entrar é o erro comum da saída: tarde demais."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "O aperto vem do giro do tronco, não do braço.",
+      "dica_drill": "1 minuto em dupla, sem apertar: no crucifixo, pegue a gola funda e treine só o giro do tronco para longe da cabeça. O parceiro avisa se você soltou a tesoura. Troque a cada 20 segundos."
+    }
   },
   {
     "id": "CA03",
@@ -197,7 +507,162 @@
       }
     ],
     "seguranca": "A abertura das pernas pode lesionar a virilha e o quadril: abra devagar e solte no primeiro sinal. Confira o regulamento do seu evento; o professor decide.",
-    "origem": "tools/fonte-congelada/evolucao.mjs"
+    "origem": "tools/fonte-congelada/evolucao.mjs",
+    "quiz": {
+      "id_tecnica": "CA03",
+      "aprovado_em": "2026-12-21",
+      "origem": "inbox/quiz/bloco-15.json",
+      "perguntas": [
+        {
+          "id": "CA03-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Dos 4 apoios, o que o truck busca?",
+          "alternativas": [
+            "Controlar o tronco com cinto e ganchos nas costas",
+            "Travar a perna dele para ir às costas ou à perna",
+            "Prender os dois braços dele para atacar sem defesa",
+            "Prender o braço dele nas costas com a perna"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Cinto e ganchos nas costas é outra posição (C05), sem travar a perna.",
+            "Certo: a perna travada leva às costas ou ao ataque de perna.",
+            "Prender os dois braços é o crucifixo (CA01), outro vizinho.",
+            "Braço nas costas com a perna é o tarikoplata (FA10)."
+          ]
+        },
+        {
+          "id": "CA03-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Dos 4 apoios, qual é o primeiro movimento do truck?",
+          "alternativas": [
+            "Passar a perna por dentro da perna dele",
+            "Rolar de lado levando ele junto com você",
+            "Prender o braço de perto entre as pernas",
+            "Pegar o cinto de segurança e o primeiro gancho"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: a perna por dentro da perna de trás dele abre a trava.",
+            "Rolar vem depois de travar a perna; sem trava, ele escapa.",
+            "Prender o braço entre as pernas é o crucifixo (CA01).",
+            "Cinto e gancho são das costas (C05), que o truck só busca depois."
+          ]
+        },
+        {
+          "id": "CA03-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que as mãos controlam o quadril dele durante o truck?",
+          "alternativas": [
+            "Para pegar a gola dele e já estrangular",
+            "Para apoiar o seu peso e levantá-lo do chão",
+            "Para soltar a perna e usar só as mãos",
+            "Para ele não girar e ficar de frente"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "A gola não faz parte do truck; o foco é quadril e perna.",
+            "Levantar o parceiro não é o objetivo; a trava e o rolamento são.",
+            "Soltar a perna é o erro comum; a trava firme é o centro da técnica.",
+            "Certo: quadril preso impede ele de girar e sair da trava."
+          ]
+        },
+        {
+          "id": "CA03-Q4",
+          "tipo": "erro",
+          "enunciado": "Você solta a trava da perna no rolamento. O que acontece?",
+          "alternativas": [
+            "A trava fica mais firme com o impulso do rolamento",
+            "Ele fica preso e sem reação dentro do truck",
+            "Ele recupera a perna e gira para ficar de frente",
+            "Ele rola junto e você chega às costas mais rápido"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O impulso sem trava solta ainda mais a perna dele.",
+            "Sem trava, ele reage e se livra; só presa a perna o segura.",
+            "Certo: é o erro comum; sem trava, ele gira para a guarda ou os 4 apoios.",
+            "Sem trava, ele não vai junto; o rolamento só funciona com a perna presa."
+          ]
+        },
+        {
+          "id": "CA03-Q5",
+          "tipo": "continuacao",
+          "enunciado": "No truck, você quer atacar a perna, esmagando a panturrilha. Qual a continuação?",
+          "alternativas": [
+            "Costas pelo crab ride, com ganchos invertidos",
+            "Esmaga-panturrilha, usando a canela atrás do joelho",
+            "Kimura do crucifixo, prendendo o braço livre",
+            "Estrangulamento no crucifixo, pela gola"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O crab ride (CA12) é outra posição, com ganchos invertidos.",
+            "Certo: o esmaga-panturrilha (PE05) é o ataque de perna do truck.",
+            "A kimura do crucifixo (CA05) vem do crucifixo, não do truck.",
+            "O estrangulamento do crucifixo (CA02) também vem dos braços presos."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "CA03-Q6",
+          "tipo": "situacao",
+          "enunciado": "Você trava a perna e rola, mas ele tenta ficar de frente. O que faz?",
+          "alternativas": [
+            "Mantém a trava e controla o quadril dele",
+            "Solta a trava e corre atrás das costas dele",
+            "Abre as pernas dele o mais rápido possível",
+            "Puxa a cabeça dele para baixo com as duas mãos"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: trava firme e quadril controlado seguram a posição.",
+            "Soltar a trava é o erro comum e devolve a perna a ele.",
+            "Abrir rápido machuca o quadril; a ficha manda abrir devagar.",
+            "Puxar a cabeça tira o controle do quadril, que impede o giro."
+          ]
+        },
+        {
+          "id": "CA03-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Dos 4 apoios, o que diferencia o truck do crucifixo?",
+          "alternativas": [
+            "O truck prende os dois braços; o crucifixo trava a perna",
+            "Os dois prendem o braço de perto entre as pernas",
+            "O truck usa a gola; o crucifixo usa a calça dele",
+            "O truck trava a perna; o crucifixo prende os braços"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Está invertido: braços presos são do crucifixo (CA01).",
+            "Só o crucifixo (CA01) começa prendendo o braço de perto.",
+            "Nenhum dos dois depende da gola ou da calça para entrar.",
+            "Certo: truck controla a perna; crucifixo controla os braços."
+          ]
+        },
+        {
+          "id": "CA03-Q8",
+          "tipo": "situacao",
+          "enunciado": "Ele reclama de dor na virilha quando você abre a perna dele no truck. O que faz?",
+          "alternativas": [
+            "Abre mais devagar até ele aguentar",
+            "Troca a mão e mantém a abertura firme",
+            "Solta na hora, sem terminar o movimento",
+            "Termina rápido para acabar logo a pressão"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Continuar, mesmo devagar, ignora o aviso do parceiro.",
+            "Manter a abertura prolonga a dor; a ficha manda soltar.",
+            "Certo: soltar no primeiro sinal evita lesão de virilha e quadril.",
+            "Terminar rápido aumenta o risco de lesão no quadril."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "A perna travada manda; solte a trava e ele gira.",
+      "dica_drill": "1 minuto em dupla, sem abrir nem finalizar: dos 4 apoios, passe a perna por dentro, trave com o pé atrás do joelho e role lento mantendo a trava. Troque de lado a cada 20 segundos."
+    }
   },
   {
     "id": "CA04",
@@ -264,7 +729,160 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/evolucao.mjs"
+    "origem": "tools/fonte-congelada/evolucao.mjs",
+    "quiz": {
+      "id_tecnica": "CA04",
+      "aprovado_em": "2026-12-21",
+      "origem": "inbox/quiz/bloco-15.json",
+      "perguntas": [
+        {
+          "id": "CA04-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Você fechou a figura quatro no braço dele, mas ele protege bem o ombro. Para que mais essa pegada serve?",
+          "alternativas": [
+            "Arrastar as pernas dele para passar a guarda",
+            "Usar o braço como alça para chegar às costas",
+            "Torcer o ombro com mais força até ele ceder",
+            "Prender os dois braços dele com as pernas"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "A pegada está no braço e não move as pernas dele.",
+            "Certo: a pegada controla o tronco mesmo quando o ataque ao ombro não sai.",
+            "Forçar um ombro bem defendido machuca e não abre a posição.",
+            "Prender os dois braços é o crucifixo (CA01)."
+          ]
+        },
+        {
+          "id": "CA04-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "O que você precisa ter antes de começar o kimura trap?",
+          "alternativas": [
+            "A pegada de kimura no braço dele",
+            "Os dois ganchos já fechados nas costas dele",
+            "Os dois braços dele presos pelas pernas",
+            "A perna de trás dele travada com a sua"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: a pegada de kimura é o ponto de partida.",
+            "Os ganchos são o resultado, não a partida da técnica.",
+            "Dois braços presos pelas pernas é o crucifixo (CA01).",
+            "Perna travada é a entrada do truck (CA03)."
+          ]
+        },
+        {
+          "id": "CA04-Q3",
+          "tipo": "principio",
+          "enunciado": "O que a pegada de kimura faz aqui, diferente de um ataque ao ombro?",
+          "alternativas": [
+            "Prende o pescoço para um estrangulamento",
+            "Segura o quadril para ele não levantar",
+            "Afasta o braço dele para criar distância",
+            "Serve de alça para controlar o tronco dele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "O pescoço não é atacado; o foco é levar o tronco para as costas.",
+            "O quadril é controlado pelo giro seu, não pela mão da kimura.",
+            "Afastar o braço solta o controle; o cotovelo fica colado ao peito.",
+            "Certo: princípio de pegadas; o braço vira alça para girar o tronco."
+          ]
+        },
+        {
+          "id": "CA04-Q4",
+          "tipo": "erro",
+          "enunciado": "Você solta a kimura antes de controlar as costas. O que acontece?",
+          "alternativas": [
+            "Você ganha o cinto de segurança sem esforço",
+            "Ele entrega o pescoço de imediato",
+            "Ele gira de frente e escapa para a guarda",
+            "Ele fica preso com o braço nas costas dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O cinto vem depois da alça firme, e com troca preparada.",
+            "Soltar a alça libera o corpo dele, que se defende.",
+            "Certo: é o erro comum; sem a alça, ele gira de frente.",
+            "Sem a pegada, o braço dele volta a ficar livre."
+          ]
+        },
+        {
+          "id": "CA04-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você girou o quadril e está nas costas dele. O que entra no lugar da kimura?",
+          "alternativas": [
+            "O estrangulamento pela gola no crucifixo",
+            "O cinto de segurança e os ganchos",
+            "O mata-leão com o braço no pescoço",
+            "A montada alta com joelhos nas axilas"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O crucifixo (CA01) prende os braços; aqui você já está nas costas.",
+            "Certo: a ficha manda trocar a kimura pelo cinto e pelos ganchos (C05).",
+            "O mata-leão (C06) vem depois, já com as costas controladas.",
+            "A montada alta (M04) é outra posição, por cima de frente."
+          ]
+        },
+        {
+          "id": "CA04-Q6",
+          "tipo": "situacao",
+          "enunciado": "Em luta, você tem a kimura e ele gira o corpo para tirar o braço. O que faz?",
+          "alternativas": [
+            "Cola o cotovelo no peito e gira para as costas",
+            "Solta o braço dele e tenta voltar para a sua guarda",
+            "Estica o braço dele para longe do seu peito e gira",
+            "Solta a figura quatro para pegar o pescoço dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: cotovelo colado ao peito mantém a alça enquanto você gira.",
+            "Soltar o braço devolve o controle a ele.",
+            "Esticar o braço longe do peito afrouxa a alça.",
+            "Soltar a figura quatro libera o braço que você usa de alça."
+          ]
+        },
+        {
+          "id": "CA04-Q7",
+          "tipo": "comparacao",
+          "enunciado": "O que diferencia o kimura trap do kimura do 100 kg (L02)?",
+          "alternativas": [
+            "Aqui você torce o ombro para finalizar; lá vai para as costas",
+            "Aqui não há pegada em figura quatro; lá há",
+            "Os dois buscam o mesmo resultado, só muda o lado",
+            "Aqui o braço vira alça para as costas; lá finaliza o ombro"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Está invertido: finalizar o ombro é o L02.",
+            "O kimura trap também usa a figura quatro firme na pegada.",
+            "Os resultados são diferentes: costas contra finalização.",
+            "Certo: no trap a kimura leva às costas; no 100 kg, ao tapinha."
+          ]
+        },
+        {
+          "id": "CA04-Q8",
+          "tipo": "situacao",
+          "enunciado": "Quando trocar a kimura pelo cinto de segurança?",
+          "alternativas": [
+            "Antes de girar o quadril para as costas",
+            "Quando ele parar de reagir ao braço",
+            "Só com os ganchos prontos para entrar",
+            "Assim que você pegar o braço dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Trocar antes do giro deixa o tronco sem controle.",
+            "Esperar ele parar de reagir não é um sinal confiável.",
+            "Certo: a ficha manda trocar só quando os ganchos estão prontos.",
+            "Trocar ao pegar o braço solta a alça cedo demais."
+          ]
+        }
+      ],
+      "ancora_memoria": "Kimura é alça: segure o braço, gire o quadril, troque por ganchos.",
+      "dica_drill": "1 minuto em dupla, sem torcer o ombro: faça a pegada de kimura, cole o cotovelo dele no peito e gire o quadril até o cinto e um gancho. Troque de lado a cada 20 segundos."
+    }
   },
   {
     "id": "CA05",
@@ -334,6 +952,161 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "enunciados_quiz": {
       "detalhe": "Ao montar a figura quatro no crucifixo, qual tarefa cabe às pernas?"
+    },
+    "quiz": {
+      "id_tecnica": "CA05",
+      "aprovado_em": "2026-12-21",
+      "origem": "inbox/quiz/bloco-15.json",
+      "perguntas": [
+        {
+          "id": "CA05-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Você tem o crucifixo com um braço preso. O que esta técnica busca?",
+          "alternativas": [
+            "Travar a perna dele para esmagar a panturrilha",
+            "Prender o outro braço dele em kimura",
+            "Estrangular com a gola, de trás do pescoço",
+            "Pegar as costas com cinto e ganchos"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Esmagar a panturrilha é o calf slicer (PE05), que parte do truck.",
+            "Certo: é a kimura no braço livre, a partir do crucifixo.",
+            "Estrangular com a gola é o estrangulamento do crucifixo (CA02).",
+            "Cinto e ganchos é outra posição de costas (C05), sem prender braços."
+          ]
+        },
+        {
+          "id": "CA05-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Qual condição vem antes de atacar o punho livre dele?",
+          "alternativas": [
+            "O braço de perto, preso entre as suas pernas",
+            "Os dois ganchos fechados nas costas dele",
+            "A gola dele, com a mão por trás do pescoço",
+            "A perna de trás dele, travada com a sua"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o braço de perto preso é o pré-requisito da kimura.",
+            "Ganchos nas costas são de outra posição (C05), não do crucifixo.",
+            "A gola é do estrangulamento (CA02), outro ataque da posição.",
+            "Perna travada é o truck (CA03), outro vizinho."
+          ]
+        },
+        {
+          "id": "CA05-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que manter preso o braço mais próximo durante a kimura?",
+          "alternativas": [
+            "Para ter uma alavanca mais longa no ombro dele",
+            "Para soltar as pernas e usar as duas mãos",
+            "Para afastar o cotovelo do braço que você ataca",
+            "Para a posição ficar firme e ele não virar de frente"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "A alavanca vem da figura quatro, não de prender o outro braço.",
+            "Soltar as pernas é o erro comum da técnica.",
+            "O braço de perto preso não afasta o outro cotovelo.",
+            "Certo: princípio de posição; com o braço preso, ele não vira."
+          ]
+        },
+        {
+          "id": "CA05-Q4",
+          "tipo": "erro",
+          "enunciado": "Você solta as pernas para ajudar na pegada. O que acontece?",
+          "alternativas": [
+            "Ele vira de costas e fica preso de novo",
+            "O braço livre dele fica sem nenhuma defesa",
+            "O braço de perto se solta e ele se defende",
+            "A figura quatro fecha com mais facilidade"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Ele já está de costas; soltar o braço não o prende mais.",
+            "Com o braço de perto solto, ele se defende com os dois braços.",
+            "Certo: é o erro comum; soltar as pernas devolve o braço a ele.",
+            "Sem a tesoura, ele protege o ombro e a pegada fica mais difícil."
+          ]
+        },
+        {
+          "id": "CA05-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Qual técnica vem na sequência, depois da kimura do crucifixo?",
+          "alternativas": [
+            "Kimura do 100 kg, por cima de lado",
+            "Tarikoplata, prendendo o braço dele com a perna",
+            "Estrangulamento pela gola, a partir do crucifixo",
+            "Esmaga-panturrilha, atacando a perna dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "A kimura do 100 kg (L02) é da mesma família, mas não vem depois.",
+            "Certo: a sequência natural é o tarikoplata (FA10).",
+            "O estrangulamento do crucifixo (CA02) vem antes da kimura.",
+            "O esmaga-panturrilha (PE05) parte do truck, não do crucifixo."
+          ]
+        },
+        {
+          "id": "CA05-Q6",
+          "tipo": "situacao",
+          "enunciado": "Ele tenta virar de frente enquanto você fecha a figura quatro. O que faz?",
+          "alternativas": [
+            "Mantém o braço de perto preso e puxa o punho dele para trás",
+            "Solta as pernas para acompanhar o giro dele",
+            "Gira o braço dele rápido para terminar logo",
+            "Solta o punho e vai pegar a gola dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: tesoura firme e punho para trás seguram a posição.",
+            "Soltar as pernas é o erro comum e o deixa virar.",
+            "Girar rápido aumenta o risco de lesão no ombro.",
+            "Trocar para a gola abandona a kimura sem controlar nada."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "CA05-Q7",
+          "tipo": "comparacao",
+          "enunciado": "O que diferencia esta kimura da kimura do 100 kg (L02)?",
+          "alternativas": [
+            "Aqui você finaliza com a gola; lá com a figura quatro",
+            "Aqui ele está por cima; lá ele está por baixo",
+            "Aqui a rotação é rápida; lá é lenta",
+            "Aqui o outro braço dele já está preso nas suas pernas"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "As duas usam figura quatro; a gola é de outro ataque (CA02).",
+            "Aqui você está por cima e ele de costas, como no 100 kg.",
+            "As duas pedem rotação lenta, por segurança do ombro.",
+            "Certo: no crucifixo, o outro braço já está preso pelas pernas."
+          ]
+        },
+        {
+          "id": "CA05-Q8",
+          "tipo": "situacao",
+          "enunciado": "Ao girar o braço dele para as costas, como você aplica a pressão?",
+          "alternativas": [
+            "Com um tranco curto para surpreender",
+            "Firme, até ele avisar com a voz",
+            "Devagar, soltando no primeiro tapinha",
+            "Rápido no início, depois mais devagar"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O tranco surpreende, mas lesiona o ombro antes do tapinha.",
+            "Esperar o aviso por voz atrasa; o tapinha é o primeiro sinal.",
+            "Certo: a ficha manda girar devagar e soltar no primeiro tapinha.",
+            "Começar rápido já machuca o ombro antes do aviso."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Um braço fica na tesoura; o outro vai para as costas, devagar.",
+      "dica_drill": "1 minuto em dupla, sem pressão: no crucifixo, mantenha o braço de perto preso, pegue o punho do outro e feche a figura quatro. Gire só até o parceiro sentir, e troque de lado a cada 20 segundos."
     }
   },
   {
@@ -400,7 +1173,160 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/evolucao.mjs"
+    "origem": "tools/fonte-congelada/evolucao.mjs",
+    "quiz": {
+      "id_tecnica": "CA06",
+      "aprovado_em": "2026-12-21",
+      "origem": "inbox/quiz/bloco-15.json",
+      "perguntas": [
+        {
+          "id": "CA06-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Você tem o leg drag firme. O que esta técnica busca?",
+          "alternativas": [
+            "Sair por cima da 50/50 levantando a perna dele",
+            "Pegar as costas quando ele vira para fugir",
+            "Passar a guarda e fechar no 100 kg",
+            "Subir a montada alta com os joelhos nas axilas"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Sair da 50/50 por cima é a raspagem RA10, outra posição.",
+            "Certo: a fuga dele vira o caminho para as costas.",
+            "Passar para o 100 kg é a passagem leg drag (P13), vizinha.",
+            "Subir os joelhos para as axilas é a montada alta (M04)."
+          ]
+        },
+        {
+          "id": "CA06-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "O que você precisa ter antes de buscar as costas?",
+          "alternativas": [
+            "Leg drag firme, com o quadril dele preso",
+            "Os dois ganchos já em volta da cintura dele",
+            "Os dois braços dele presos entre as suas pernas",
+            "A gola dele agarrada com a mão de trás"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: leg drag firme e quadril preso são o pré-requisito.",
+            "Os ganchos são o fim da técnica, não o começo.",
+            "Braços presos entre as pernas é o crucifixo (CA01).",
+            "A gola serve para estrangular, não para chegar às costas."
+          ]
+        },
+        {
+          "id": "CA06-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que pressionar o quadril dele contra o chão no leg drag?",
+          "alternativas": [
+            "Para abrir espaço e ele sentar sem atrito",
+            "Para soltar as mãos e pegar o pescoço dele",
+            "Para torcer a perna dele para dentro com força",
+            "Para ele não voltar para a guarda ao virar"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Abrir espaço deixa ele sentar e esconder as costas.",
+            "Pegar o pescoço antes do controle perde a posição.",
+            "Torcer a perna não é o objetivo e traz risco para o joelho.",
+            "Certo: princípio do quadril; sem ele solto, não volta à guarda."
+          ]
+        },
+        {
+          "id": "CA06-Q4",
+          "tipo": "erro",
+          "enunciado": "Você vai para as costas sem controlar o quadril. O que acontece?",
+          "alternativas": [
+            "Você pega o cinto sem esforço",
+            "Ele fica preso na sua montada",
+            "Ele volta para a guarda",
+            "Ele entrega o pescoço logo"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Sem o quadril, o cinto não entra com facilidade.",
+            "A montada não aparece nesta sequência; ele volta à guarda.",
+            "Certo: é o erro comum; sem quadril preso, ele recupera a guarda.",
+            "O pescoço só fica exposto com as costas já controladas."
+          ]
+        },
+        {
+          "id": "CA06-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Ele virou e você pôs o primeiro gancho. O que vem em seguida?",
+          "alternativas": [
+            "Subir para a montada em S para o armlock",
+            "Fechar o cinto de segurança e o segundo gancho",
+            "Trocar para o estrangulamento pela gola no crucifixo",
+            "Torcer o ombro dele com a kimura do 100 kg"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "A montada em S (CA08) parte da montada alta, não do leg drag.",
+            "Certo: cinto e segundo gancho completam as costas (C05).",
+            "O crucifixo (CA01) é outra posição, dos 4 apoios.",
+            "A kimura do 100 kg (L02) é outro ataque, sem relação com as costas."
+          ]
+        },
+        {
+          "id": "CA06-Q6",
+          "tipo": "situacao",
+          "enunciado": "Ele senta para esconder as costas. O que você faz?",
+          "alternativas": [
+            "Mantém o peito colado no quadril dele e não deixa ele sentar",
+            "Solta o quadril e corre atrás das costas dele",
+            "Afasta o peito para abrir espaço ao gancho",
+            "Dá espaço para ele sentar e pega o gancho depois"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: peito colado no quadril não deixa ele sentar.",
+            "Soltar o quadril é o erro comum e devolve a guarda a ele.",
+            "Afastar o peito tira o controle que impede ele de sentar.",
+            "Dar espaço é o que ele quer para esconder as costas."
+          ]
+        },
+        {
+          "id": "CA06-Q7",
+          "tipo": "comparacao",
+          "enunciado": "O que diferencia esta técnica da passagem leg drag (P13)?",
+          "alternativas": [
+            "Aqui o destino é o 100 kg; lá são as costas",
+            "Aqui você fica por baixo; lá fica por cima",
+            "Aqui só se usa a gola; lá só a calça",
+            "Aqui o destino são as costas; lá é o 100 kg"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Está invertido: passar para o 100 kg é a P13.",
+            "Nas duas você está por cima, pressionando o quadril dele.",
+            "Nenhuma depende só de gola ou de calça.",
+            "Certo: as duas partem do leg drag, mas chegam a posições diferentes."
+          ]
+        },
+        {
+          "id": "CA06-Q8",
+          "tipo": "situacao",
+          "enunciado": "Em que momento entra o primeiro gancho?",
+          "alternativas": [
+            "Depois de ele sentar e esconder as costas",
+            "Só depois de fechar o cinto de segurança",
+            "No instante em que ele vira",
+            "Antes de prender o quadril dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Depois de ele sentar, as costas já estão escondidas.",
+            "O cinto vem depois do primeiro gancho, não antes.",
+            "Certo: o gancho entra na hora em que ele vira.",
+            "Antes de prender o quadril, ele volta à guarda."
+          ]
+        }
+      ],
+      "ancora_memoria": "Quadril preso primeiro; quando ele vira, entra o gancho.",
+      "dica_drill": "1 minuto em dupla: no leg drag firme, pese o peito no quadril dele e, quando ele virar, entre com o primeiro gancho e feche o cinto. Troque de lado a cada 20 segundos."
+    }
   },
   {
     "id": "CA07",
@@ -469,7 +1395,164 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/evolucao.mjs"
+    "origem": "tools/fonte-congelada/evolucao.mjs",
+    "quiz": {
+      "id_tecnica": "CA07",
+      "aprovado_em": "2026-12-21",
+      "origem": "inbox/quiz/bloco-15.json",
+      "perguntas": [
+        {
+          "id": "CA07-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Ele segura o seu braço de mata-leão. O que o mata-leão curto busca?",
+          "alternativas": [
+            "Pegar a gola do outro lado para o crucifixo",
+            "Estrangular com o braço encurtado, sem usar o bíceps",
+            "Tirar as mãos dele do caminho antes do aperto",
+            "Soltar o braço dele e voltar para a guarda"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "A gola do crucifixo (CA02) é outro ataque, de outra posição.",
+            "Certo: o braço curto estrangula mesmo com a defesa dele.",
+            "Tirar as mãos do caminho é a luta de mãos (NC04), que vem antes.",
+            "Voltar à guarda abandona as costas, que você já tem."
+          ]
+        },
+        {
+          "id": "CA07-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Qual é a posição de partida do mata-leão curto?",
+          "alternativas": [
+            "Costas com ganchos e braço sob o queixo",
+            "Crucifixo com os dois braços dele presos",
+            "Montada alta com um braço dele isolado",
+            "Truck com a perna de trás dele travada"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: os ganchos impedem a fuga e o braço já está no lugar para encurtar.",
+            "O crucifixo (CA01) prende os braços, sem estar nas costas.",
+            "A montada alta (M04) é uma posição de frente, por cima.",
+            "O truck (CA03) trava a perna, sem ligação com o queixo."
+          ]
+        },
+        {
+          "id": "CA07-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que colar a cabeça atrás da cabeça dele?",
+          "alternativas": [
+            "Para ele sentir menos o aperto e se acalmar",
+            "Para soltar as pernas e usar só os braços",
+            "Para alcançar as mãos dele e bloquear a defesa",
+            "Para fechar o espaço entre o seu braço e o pescoço dele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Menos aperto não é o objetivo do encaixe.",
+            "As pernas ficam nos ganchos; soltá-las perde o controle.",
+            "Bloquear as mãos é outra tarefa, não a função da cabeça colada.",
+            "Certo: cabeça colada fecha o espaço e o aperto fica curto."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "CA07-Q4",
+          "tipo": "erro",
+          "enunciado": "Você insiste no mata-leão completo com o braço travado. O que acontece?",
+          "alternativas": [
+            "Ele solta as mãos e entrega o pescoço",
+            "Você muda sozinho para o aperto curto",
+            "Cansa o braço e o aperto não avança",
+            "O aperto fica mais forte e mais rápido"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Quem defende não solta as mãos por isso.",
+            "A troca para o curto é uma decisão sua, não acontece sozinha.",
+            "Certo: é o erro comum; o braço trava e o aperto não avança.",
+            "Com o braço travado, o aperto não cresce."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "CA07-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Qual finalização das costas, puxando gola e calça, vem depois do curto?",
+          "alternativas": [
+            "Cinto de segurança com os dois ganchos",
+            "Arco e flecha, esticando como um arco",
+            "Lapela cruzada, só com a gola do kimono",
+            "Luta de mãos, afastando os braços dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Cinto e ganchos (C05) são o controle, e você já o tem.",
+            "Certo: a sequência natural é o arco e flecha (C08).",
+            "A lapela cruzada (C07) usa só a gola, sem a calça.",
+            "A luta de mãos (NC04) prepara o aperto, não finaliza."
+          ]
+        },
+        {
+          "id": "CA07-Q6",
+          "tipo": "situacao",
+          "enunciado": "Ele puxa o seu braço para baixo com as duas mãos. O que faz?",
+          "alternativas": [
+            "Encurta o braço e cola a cabeça",
+            "Solta o braço e tenta o completo de novo",
+            "Puxa mais forte para soltar das mãos dele",
+            "Abandona as costas e volta para a guarda"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o aperto curto serve justo para essa defesa.",
+            "Insistir no completo é o erro comum e cansa o braço.",
+            "Puxar mais forte gasta o braço sem soltar as mãos dele.",
+            "Abandonar as costas joga fora a posição que você tem."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "CA07-Q7",
+          "tipo": "comparacao",
+          "enunciado": "O que diferencia o aperto curto do mata-leão (C06)?",
+          "alternativas": [
+            "No curto, a gola faz o aperto e não o braço",
+            "No curto, você estrangula com as pernas dele",
+            "No curto, você sai dos 4 apoios, sem ganchos",
+            "No curto, o braço é encurtado e não depende do bíceps"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "O aperto curto não usa a gola; segue com o braço sob o queixo.",
+            "As pernas ficam nos ganchos, não fazem o aperto.",
+            "Ambos partem das costas com ganchos.",
+            "Certo: o braço curto funciona com o braço dele travado."
+          ]
+        },
+        {
+          "id": "CA07-Q8",
+          "tipo": "situacao",
+          "enunciado": "Como você aplica o aperto do mata-leão curto?",
+          "alternativas": [
+            "Com tranco, puxando o cotovelo para cima",
+            "Constante, só soltando se ele pedir em voz alta",
+            "Progressivo, soltando no primeiro tapinha",
+            "De uma vez, para ele não reagir"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O tranco corta o sinal dele e é perigoso para o pescoço.",
+            "O tapinha é o primeiro sinal; esperar a voz atrasa a soltura.",
+            "Certo: pressão progressiva e soltar ao primeiro tapinha.",
+            "Apertar de uma vez tira o tempo de ele sinalizar."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Braço curto, cabeça colada, cotovelo para trás e para baixo.",
+      "dica_drill": "1 minuto em dupla, sem apertar: nas costas, passe o braço por baixo do queixo, segure o próprio ombro, cole a cabeça e simule o cotovelo para trás. Troque a cada 20 segundos."
+    }
   },
   {
     "id": "CA08",
@@ -535,7 +1618,160 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/evolucao.mjs"
+    "origem": "tools/fonte-congelada/evolucao.mjs",
+    "quiz": {
+      "id_tecnica": "CA08",
+      "aprovado_em": "2026-12-21",
+      "origem": "inbox/quiz/bloco-15.json",
+      "perguntas": [
+        {
+          "id": "CA08-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Você está na montada alta. O que a montada em S busca?",
+          "alternativas": [
+            "Estrangular com a gola, de cima dele",
+            "Isolar o braço dele para encaixar o armlock",
+            "Prender os dois braços dele com as pernas",
+            "Pegar as costas com cinto de segurança e ganchos"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "A gola é de outro ataque; aqui o alvo é o braço.",
+            "Certo: a montada em S isola o braço para o armlock.",
+            "Prender os dois braços com as pernas é o crucifixo (CA01).",
+            "Cinto e ganchos é a posição de costas (C05)."
+          ]
+        },
+        {
+          "id": "CA08-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Qual é a situação ideal para começar a montada em S?",
+          "alternativas": [
+            "Montada alta, com um braço dele afastado do corpo",
+            "Montada baixa, com os braços dele fechados",
+            "100 kg, com o braço dele enroscado na sua perna",
+            "Costas com os dois ganchos já fechados"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: montada alta com um braço afastado dá o espaço do S.",
+            "Com os braços fechados, não há braço para isolar.",
+            "O 100 kg é outra posição, sem o S da montada.",
+            "Nas costas você já está em outra posição (C05)."
+          ]
+        },
+        {
+          "id": "CA08-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que manter o peso nos joelhos, colado ao tronco dele?",
+          "alternativas": [
+            "Para ficar alto e alcançar a cabeça dele",
+            "Para soltar as mãos e pegar a gola",
+            "Para afastar o cotovelo dele do corpo",
+            "Para ele não fugir com a ponte"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Ficar alto tira o peso e deixa a ponte entrar.",
+            "Soltar as mãos para a gola abandona o controle do braço.",
+            "O cotovelo afasta pelo S, não pelo peso do joelho.",
+            "Certo: princípio de posição; peso colado trava a ponte."
+          ]
+        },
+        {
+          "id": "CA08-Q4",
+          "tipo": "erro",
+          "enunciado": "Você sobe para o S sem peso. O que acontece?",
+          "alternativas": [
+            "Você gira para as costas dele",
+            "O braço dele fica preso mais fundo",
+            "Ele foge com a ponte",
+            "Ele entrega o braço isolado"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Girar para as costas não é a saída desta posição.",
+            "Sem peso, o braço escapa, não fica preso.",
+            "Certo: é o erro comum; sem peso, a ponte desfaz a posição.",
+            "Sem peso, ele reage; o braço não fica isolado."
+          ]
+        },
+        {
+          "id": "CA08-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Com o S formado e o braço no seu peito, o que vem depois?",
+          "alternativas": [
+            "Fechar a kimura do crucifixo no outro braço",
+            "Girar e encaixar o armlock da montada",
+            "Subir à montada alta com os joelhos nas axilas",
+            "Entrar no cinto e ganchos nas costas dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "A kimura do crucifixo (CA05) é outra posição, dos 4 apoios.",
+            "Certo: a sequência natural é o armlock da montada (M07).",
+            "A montada alta (M04) vem antes do S, não depois.",
+            "Cinto e ganchos (C05) são outra posição, nas costas."
+          ]
+        },
+        {
+          "id": "CA08-Q6",
+          "tipo": "situacao",
+          "enunciado": "Ele abre o braço para empurrar você na montada alta. O que faz?",
+          "alternativas": [
+            "Sobe o joelho perto da cabeça e forma o S",
+            "Cai para o lado e vai atrás das costas dele",
+            "Desce para a montada baixa e solta o braço",
+            "Puxa o braço para trás e se levanta"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o braço afastado é a deixa para formar o S.",
+            "Cair de lado perde a montada, que é o controle que você tem.",
+            "Descer solta o braço que você quer isolar.",
+            "Se levantar tira o seu peso de cima dele."
+          ]
+        },
+        {
+          "id": "CA08-Q7",
+          "tipo": "comparacao",
+          "enunciado": "O que diferencia a montada em S da montada alta (M04)?",
+          "alternativas": [
+            "A em S sobe os joelhos até as axilas dele",
+            "A em S fica por baixo dele, em guarda",
+            "A em S usa gola; a alta só usa a calça",
+            "A em S isola e prende um braço no seu peito"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Subir os joelhos às axilas é a montada alta (M04).",
+            "Nas duas você está por cima, na montada.",
+            "Nenhuma das duas depende de gola ou calça.",
+            "Certo: o S isola o braço; a alta só prepara os ataques."
+          ]
+        },
+        {
+          "id": "CA08-Q8",
+          "tipo": "situacao",
+          "enunciado": "Antes de girar para o armlock, o que você garante com o braço dele?",
+          "alternativas": [
+            "Dobrado atrás da cabeça dele, sem pegada",
+            "Solto, com as suas mãos apoiadas no chão",
+            "Preso no seu peito, com o cotovelo apontado para cima",
+            "Esticado ao lado do corpo, com o cotovelo no chão"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Atrás da cabeça, o braço não fica no seu controle.",
+            "Solto, ele puxa o cotovelo e escapa.",
+            "Certo: braço no peito e cotovelo para cima mantêm o isolamento.",
+            "Esticado no chão, ele se defende e o S perde função."
+          ]
+        }
+      ],
+      "ancora_memoria": "Joelho na cabeça, pé no quadril, braço no peito: faz um S.",
+      "dica_drill": "1 minuto em dupla, sem torcer: da montada alta, suba o joelho perto da cabeça, ponha o outro pé no quadril e prenda o braço no peito, formando o S. Troque de lado a cada 20 segundos."
+    }
   },
   {
     "id": "CA09",
@@ -604,6 +1840,159 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "enunciados_quiz": {
       "detalhe": "No crab ride, onde você firma os pés para prender o quadril antes de subir?"
+    },
+    "quiz": {
+      "id_tecnica": "CA09",
+      "aprovado_em": "2026-12-21",
+      "origem": "inbox/quiz/bloco-15.json",
+      "perguntas": [
+        {
+          "id": "CA09-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Por trás dele, o que o crab ride busca?",
+          "alternativas": [
+            "Pôr cinto e ganchos normais nos 4 apoios",
+            "Controlar o quadril dele com ganchos invertidos",
+            "Prender os dois braços dele com as pernas",
+            "Travar a perna de trás dele como um lockdown"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Cinto e ganchos nos 4 apoios é a C01, com ganchos normais.",
+            "Certo: ganchos invertidos controlam o quadril para chegar às costas.",
+            "Prender os dois braços é o crucifixo (CA01).",
+            "Travar a perna é o truck (CA03), outro vizinho do bloco."
+          ]
+        },
+        {
+          "id": "CA09-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Onde ficam os seus ganchos antes de começar o crab ride?",
+          "alternativas": [
+            "Por dentro das coxas dele",
+            "Por fora das coxas, cruzados na barriga",
+            "Em volta do tronco, com o cinto",
+            "Presos nos braços dele, como tesoura"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: ganchos por dentro das coxas, vindos do berimbolo ou da K-guard.",
+            "Por fora e cruzados não prendem o quadril e expõem sua perna.",
+            "Em volta do tronco é o cinto de segurança (C05), já nas costas.",
+            "Prender os braços com as pernas é o crucifixo (CA01)."
+          ]
+        },
+        {
+          "id": "CA09-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que prender o quadril dele com as pernas no crab ride?",
+          "alternativas": [
+            "Para soltar as mãos e já estrangular",
+            "Para torcer o ombro dele com a perna",
+            "Para ficar mais alto e alcançar os braços dele",
+            "Para ele não sentar no seu quadril"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Estrangular antes de controlar o quadril perde a posição.",
+            "Torcer o ombro é outro ataque, sem relação com o crab ride.",
+            "Ficar alto não ajuda quem está por trás e por baixo.",
+            "Certo: princípio do quadril; sem ele preso, ele senta e esconde as costas."
+          ]
+        },
+        {
+          "id": "CA09-Q4",
+          "tipo": "erro",
+          "enunciado": "Você põe os ganchos rasos. O que costuma acontecer?",
+          "alternativas": [
+            "Ele entrega as costas logo",
+            "Você chega mais rápido às costas",
+            "Ele senta no seu quadril",
+            "Ele fica preso mais firme"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Ele só entrega as costas com o quadril já controlado.",
+            "Sem ganchos fundos, o caminho às costas fica mais lento.",
+            "Certo: é o erro comum; ganchos rasos deixam ele sentar no seu quadril.",
+            "Ganchos rasos soltam o quadril, não o prendem."
+          ]
+        },
+        {
+          "id": "CA09-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você puxou e já está nas costas dele. Qual posição você fecha?",
+          "alternativas": [
+            "Montada em S, isolando um braço",
+            "Cinto de segurança e ganchos",
+            "Truck, travando a perna dele",
+            "Crucifixo, prendendo os braços"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "A montada em S (CA08) parte da montada alta, de frente.",
+            "Certo: com as costas ganhas, fecha-se o cinto e os ganchos (C05).",
+            "O truck (CA03) parte dos 4 apoios e trava a perna.",
+            "O crucifixo (CA01) prende braços, nos 4 apoios, não nas costas."
+          ]
+        },
+        {
+          "id": "CA09-Q6",
+          "tipo": "situacao",
+          "enunciado": "Ele tenta sentar para esconder as costas. O que você faz?",
+          "alternativas": [
+            "Puxa pela faixa e sobe às costas antes",
+            "Solta os ganchos e persegue as costas em pé",
+            "Afrouxa o quadril para ele se acomodar",
+            "Espera ele sentar para depois pegar o cinto"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: puxar pela faixa e subir cedo impede que ele sente.",
+            "Soltar os ganchos perde o controle do quadril.",
+            "Afrouxar o quadril é a ajuda de que ele precisa para sentar.",
+            "Esperar ele sentar esconde as costas e perde a posição."
+          ]
+        },
+        {
+          "id": "CA09-Q7",
+          "tipo": "comparacao",
+          "enunciado": "O que diferencia o crab ride das costas pelo leg drag?",
+          "alternativas": [
+            "No crab ride você está por cima; no leg drag, por baixo",
+            "Os dois partem do mesmo leg drag, só muda a gola",
+            "No crab ride só se usa a calça; no leg drag, só a gola",
+            "No crab ride você está por baixo, atrás dele; no leg drag, por cima"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Está invertido: o leg drag é por cima, o crab ride por baixo.",
+            "O crab ride não parte do leg drag, e sim da guarda aberta por baixo.",
+            "Nenhuma das duas depende só de gola ou de calça.",
+            "Certo: a posição de partida é a diferença (por baixo contra por cima)."
+          ]
+        },
+        {
+          "id": "CA09-Q8",
+          "tipo": "situacao",
+          "enunciado": "Qual destas entradas pode levar ao crab ride?",
+          "alternativas": [
+            "Kimura do 100 kg, torcendo o ombro",
+            "Montada em S, com o braço no peito",
+            "Berimbolo, com ganchos por dentro das coxas",
+            "Armlock da montada, isolando o braço"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "A kimura do 100 kg (L02) é finalização do ombro, por cima.",
+            "A montada em S (CA08) é outra posição, por cima dele.",
+            "Certo: o berimbolo (RA01) está entre as entradas do crab ride.",
+            "O armlock da montada (M07) é finalização, não entrada de costas."
+          ]
+        }
+      ],
+      "ancora_memoria": "Ganchos por dentro das coxas, quadril preso, sobe antes de ele sentar.",
+      "dica_drill": "1 minuto em dupla, sem pressa: de trás dele, ponha os ganchos por dentro das coxas, prenda o quadril, segure a faixa e suba para as costas. Troque de lado a cada 20 segundos."
     }
   },
   {
@@ -670,7 +2059,163 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/evolucao.mjs"
+    "origem": "tools/fonte-congelada/evolucao.mjs",
+    "quiz": {
+      "id_tecnica": "CA10",
+      "aprovado_em": "2026-12-21",
+      "origem": "inbox/quiz/bloco-15.json",
+      "perguntas": [
+        {
+          "id": "CA10-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Ele começa a prender o seu braço no crucifixo. O que você busca?",
+          "alternativas": [
+            "Passar para as costas dele com cinto e ganchos",
+            "Liberar o braço e virar antes do aperto",
+            "Esperar os dois braços presos para então reagir",
+            "Prender o braço dele para travar o crucifixo"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "As costas dele não estão ao seu alcance, você está por baixo.",
+            "Certo: liberar o braço cedo evita o estrangulamento.",
+            "Esperar os dois braços presos é o erro comum desta saída.",
+            "O crucifixo (CA01) é o ataque dele, não a sua saída."
+          ]
+        },
+        {
+          "id": "CA10-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Qual é a primeira ação da saída do crucifixo?",
+          "alternativas": [
+            "Proteger o pescoço com a mão livre",
+            "Agarrar a gola dele com a mão livre",
+            "Esticar o braço preso para longe do corpo",
+            "Virar rápido para longe dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: proteger o pescoço vem antes de tudo.",
+            "Agarrar a gola deixa o seu pescoço sem proteção.",
+            "Esticar o braço preso o deixa mais exposto.",
+            "Virar para longe aumenta o aperto das pernas dele."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "CA10-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que manter o pescoço protegido o tempo todo na saída?",
+          "alternativas": [
+            "A mão livre vira alavanca para a sua kimura",
+            "Ele não consegue segurar a sua perna",
+            "Ele solta sozinho se você ganhar tempo",
+            "A gola fica livre e o aperto entra rápido"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Aqui você defende; não ataca com kimura.",
+            "A perna não é o foco da defesa do crucifixo.",
+            "Ele não solta sozinho; o aperto vem se a gola ficar livre.",
+            "Certo: princípio de proteção; a mão livre guarda a gola."
+          ],
+          "revisao_professor": true
+        },
+        {
+          "id": "CA10-Q4",
+          "tipo": "erro",
+          "enunciado": "Você espera os dois braços ficarem presos para reagir. O que acontece?",
+          "alternativas": [
+            "Ele solta as pernas sozinho",
+            "Você ganha a gola dele para atacar",
+            "Fica tarde demais para se defender",
+            "Você escapa mais fácil com o impacto"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Ele não solta as pernas sem motivo.",
+            "Com os braços presos, você não alcança a gola dele.",
+            "Certo: é o erro comum; sem braços, a defesa é muito mais difícil.",
+            "Com os dois braços presos, a saída é mais difícil, não mais fácil."
+          ]
+        },
+        {
+          "id": "CA10-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você soltou o braço e voltou a apoiar mãos e joelhos. Como se proteger agora?",
+          "alternativas": [
+            "Esticar os braços e levantar a cabeça",
+            "Fechar os cotovelos nos joelhos e esconder o pescoço",
+            "Virar de barriga e segurar a gola dele",
+            "Abrir os joelhos e buscar a perna dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Braço esticado é o que ele prende de novo.",
+            "Certo: fechado, você não dá espaço para gancho nem para a gola (S09).",
+            "De barriga no chão, as costas ficam entregues.",
+            "Abrir os joelhos dá o espaço do gancho."
+          ]
+        },
+        {
+          "id": "CA10-Q6",
+          "tipo": "situacao",
+          "enunciado": "Você ainda tem a mão livre e ele não fechou as pernas. Para onde vira?",
+          "alternativas": [
+            "Na direção dele, não para longe",
+            "Para longe dele, esticando o braço",
+            "Para o chão, ficando de barriga",
+            "Para cima, tentando sentar de costas"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: a ficha manda virar para o lado dele.",
+            "Virar para longe aperta a tesoura das pernas dele.",
+            "De barriga no chão, as costas ficam expostas.",
+            "Sentar de costas não solta o braço preso."
+          ]
+        },
+        {
+          "id": "CA10-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Qual a diferença entre esta saída e a defesa de quatro apoios (S09)?",
+          "alternativas": [
+            "Aqui você está por cima; lá, por baixo",
+            "Aqui o foco é a gola dele; lá, o gancho",
+            "Aqui você ataca o braço; lá, a perna",
+            "Aqui o braço já está sendo preso; lá você evita as costas"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Nas duas você está por baixo, defendendo.",
+            "O foco aqui é o seu pescoço, não a gola dele.",
+            "As duas são defesas; nenhuma ataca o braço ou a perna.",
+            "Certo: aqui é o crucifixo em andamento; lá, a defesa das costas."
+          ]
+        },
+        {
+          "id": "CA10-Q8",
+          "tipo": "situacao",
+          "enunciado": "O estrangulamento entra antes de você virar. O que faz?",
+          "alternativas": [
+            "Vira mais rápido, mesmo com o aperto",
+            "Empurra o rosto dele com a mão livre",
+            "Bate para avisar e não insiste",
+            "Segura até ele soltar sozinho"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Virar com o aperto apertado agrava a pressão.",
+            "Empurrar o rosto pode machucar e não solta o aperto.",
+            "Certo: avisar logo evita lesão no pescoço.",
+            "Segurar até ele soltar arrisca o pescoço sem necessidade."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Pescoço protegido, braço de volta cedo, vira na direção dele.",
+      "dica_drill": "1 minuto em dupla, sem apertar: o parceiro começa a prender o seu braço no crucifixo; proteja o pescoço, puxe o braço cedo e vire para ele. Troque os papéis a cada 20 segundos."
+    }
   },
   {
     "id": "CA11",

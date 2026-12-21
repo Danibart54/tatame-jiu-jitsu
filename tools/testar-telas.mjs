@@ -1,0 +1,130 @@
+// Abre todas as telas do app num navegador sem janela, no celular e no computador, e confere:
+// a tela abre com conteúdo, sem erro de JavaScript, sem arquivo faltando e sem passar da largura.
+// Uso: node tools/testar-telas.mjs   (usa o Chrome ou o Edge instalado; CHROME_PATH aponta para outro)
+// As rotas vêm de public/js/app.js: tela nova entra no teste sozinha. Sem login e sem rede externa.
+import { spawn } from 'node:child_process';
+import { createServer } from 'node:http';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, extname, join, normalize, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const publico = join(dirname(fileURLToPath(import.meta.url)), '..', 'public');
+const navegador = [process.env.CHROME_PATH,
+  'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+  '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((c) => c && existsSync(c));
+if (!navegador) {
+  console.error('Chrome ou Edge não encontrado. Defina CHROME_PATH.');
+  process.exit(1);
+}
+
+// ---------- rotas ----------
+const app = readFileSync(join(publico, 'js/app.js'), 'utf8');
+const bloco = app.match(/const telas = \{([\s\S]*?)\n {2}\};/)?.[1] ?? '';
+const nomes = [...bloco.matchAll(/^ {4}([a-z]+): \(\) =>/gm)].map((m) => m[1]);
+if (nomes.length < 10) throw Error('Não achei as rotas em public/js/app.js.');
+const base = JSON.parse(readFileSync(join(publico, 'data/tecnicas.json'), 'utf8'));
+const trilhas = JSON.parse(readFileSync(join(publico, 'data/trilhas.json'), 'utf8'));
+const posicoes = JSON.parse(readFileSync(join(publico, 'data/posicoes.json'), 'utf8'));
+const PARAM = { trilha: trilhas.sequencia[0].id, tecnica: 'G03', guia: base.guias[0]?.id, posicao: posicoes.posicoes[0].id };
+const rotas = nomes.map((n) => '#/' + n + (PARAM[n] ? '/' + PARAM[n] : ''));
+
+// ---------- servidor só da pasta public ----------
+const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
+const servidor = createServer((req, res) => {
+  const caminho = normalize(join(publico, decodeURIComponent(new URL(req.url, 'http://x').pathname)));
+  const arquivo = caminho.endsWith(sep) ? join(caminho, 'index.html') : caminho;
+  if (!arquivo.startsWith(publico) || !existsSync(arquivo)) return res.writeHead(404).end();
+  res.writeHead(200, { 'Content-Type': TIPOS[extname(arquivo)] ?? 'application/octet-stream' }).end(readFileSync(arquivo));
+});
+await new Promise((r) => servidor.listen(0, '127.0.0.1', r));
+const origem = 'http://127.0.0.1:' + servidor.address().port;
+
+// ---------- navegador (protocolo de depuração do Chrome) ----------
+const perfil = mkdtempSync(join(tmpdir(), 'tatame-telas-'));
+const processo = spawn(navegador, ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + perfil,
+  '--no-first-run', '--no-default-browser-check', '--disable-gpu', ...(process.env.CI ? ['--no-sandbox'] : []), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+const falhas = [];
+let ws;
+try {
+  const url = await new Promise((resolve, reject) => {
+    let texto = '';
+    const prazo = setTimeout(() => reject(Error('O navegador não abriu em 30 s.')), 30000);
+    processo.stderr.on('data', (d) => {
+      const m = /DevTools listening on (ws:\S+)/.exec(texto += d);
+      if (m) { clearTimeout(prazo); resolve(m[1]); }
+    });
+    processo.on('exit', () => reject(Error('O navegador fechou antes do teste.')));
+  });
+  ws = new WebSocket(url);
+  await new Promise((r, x) => { ws.onopen = r; ws.onerror = x; });
+  const espera = new Map();
+  let seq = 0, onde = '', sessao;
+  const enviar = (method, params = {}) => new Promise((resolve, reject) => {
+    const id = ++seq;
+    espera.set(id, { resolve, reject });
+    ws.send(JSON.stringify({ id, method, params, ...(sessao ? { sessionId: sessao } : {}) }));
+  });
+  ws.onmessage = ({ data }) => {
+    const m = JSON.parse(data);
+    if (m.id) {
+      const e = espera.get(m.id);
+      espera.delete(m.id);
+      return m.error ? e.reject(Error(m.error.message)) : e.resolve(m.result);
+    }
+    if (m.method === 'Runtime.exceptionThrown') {
+      const d = m.params.exceptionDetails;
+      falhas.push(`${onde}: erro de JavaScript: ${(d.exception?.description ?? d.text).split('\n').slice(0, 2).join(' ')}`);
+    }
+    // Só o que é do próprio site conta: YouTube e Firebase estão bloqueados de propósito.
+    if (m.method === 'Network.responseReceived' && m.params.response.url.startsWith(origem) && m.params.response.status >= 400)
+      falhas.push(`${onde}: arquivo faltando: ${m.params.response.url.slice(origem.length)}`);
+  };
+  const { targetId } = await enviar('Target.createTarget', { url: 'about:blank' });
+  sessao = (await enviar('Target.attachToTarget', { targetId, flatten: true })).sessionId;
+  await Promise.all(['Page.enable', 'Runtime.enable', 'Network.enable'].map((m) => enviar(m)));
+  await enviar('Network.setBypassServiceWorker', { bypass: true });
+  await enviar('Network.setBlockedURLs', { urls: ['*://*.gstatic.com/*', '*://*.googleapis.com/*', '*://*.youtube.com/*', '*://*.youtube-nocookie.com/*', '*://*.ytimg.com/*'] });
+  const avaliar = async (expression) => {
+    const r = await enviar('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+    if (r.exceptionDetails) throw Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text);
+    return r.result.value;
+  };
+
+  for (const [tela, largura, altura] of [['celular', 360, 780], ['computador', 1280, 800]]) {
+    await enviar('Emulation.setDeviceMetricsOverride', { width: largura, height: altura, deviceScaleFactor: 1, mobile: largura < 600 });
+    onde = tela + ' início';
+    await enviar('Page.navigate', { url: origem + '/' });
+    const abriu = await avaliar(`new Promise(async (r) => { for (let i = 0; i < 100; i++) { if (document.querySelector('main h2')) return r(true); await new Promise((z) => setTimeout(z, 100)); } r(false); })`);
+    if (!abriu) { falhas.push(`${onde}: o app não carregou em 10 s`); continue; }
+    for (const rota of rotas) {
+      onde = `${tela} ${rota}`;
+      const r = await avaliar(`(async () => {
+        location.hash = ${JSON.stringify(rota)};
+        await new Promise((z) => setTimeout(z, 350));
+        const m = document.querySelector('main');
+        // A página corta o que sobra, então mede cada elemento visível (menos o que está dentro de uma área que rola de lado).
+        const rola = (e) => { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) if (/auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowX)) return true; return false; };
+        const largura = document.documentElement.clientWidth;
+        const sobra = Math.max(document.documentElement.scrollWidth - innerWidth, ...[...document.querySelectorAll('header *, main *')]
+          .map((e) => [e, e.getBoundingClientRect()]).filter(([e, b]) => b.width > 1 && b.height > 1 && b.right > largura + 1 && !rola(e)).map(([, b]) => Math.round(b.right - largura)), 0);
+        return { texto: m.innerText.trim().length, titulo: !!m.querySelector('h2, h3'), sobra,
+          ruins: (m.innerText.match(/\\bundefined\\b|\\bNaN\\b|\\[object Object\\]/g) ?? []).join(', ') };
+      })()`);
+      if (r.texto < 40 || !r.titulo) falhas.push(`${onde}: tela vazia ou sem título`);
+      if (r.sobra > 1) falhas.push(`${onde}: passa ${r.sobra}px da largura`);
+      if (r.ruins) falhas.push(`${onde}: texto quebrado na tela (${r.ruins})`);
+    }
+  }
+} finally {
+  ws?.close();
+  const fechou = new Promise((r) => processo.once('exit', r));
+  if (processo.exitCode === null) { processo.kill(); await Promise.race([fechou, new Promise((r) => setTimeout(r, 5000))]); }
+  servidor.close();
+  try { rmSync(perfil, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* o sistema limpa a pasta temporária depois */ }
+}
+if (falhas.length) {
+  console.error(`Telas com problema (${falhas.length}):\n  ` + [...new Set(falhas)].join('\n  '));
+  process.exitCode = 1;
+} else console.log(`${rotas.length} telas abertas em 2 tamanhos (360 e 1280 px), sem erro. Telas: ${nomes.join(', ')}.`);

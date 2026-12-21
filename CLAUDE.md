@@ -13,7 +13,7 @@ PWA em português do Brasil, JavaScript puro (módulos ES, sem build), publicado
 | `data/` (conteúdo aprovado) | Existe: `data/tecnicas/`, `data/ajustes.json`, `data/trilhas.json`, `data/ids_redirecionados.json` (ver `data/README.md`). Inclui `ligacoes.json` (conexões com tipo); só a sessão principal escreve aqui, depois da aprovação do dono |
 | `data/glossario.json` | Ainda não aprovado; a proposta está em `inbox/organizacao/glossario-proposto.json` |
 | `schema/` | Rascunho do arquiteto (16/12/2026): 10 JSON Schema + `schema/README.md`; ainda não é o formato oficial nem está ligado ao gerador ou aos testes |
-| testes automatizados | `node tools/testar-regras.mjs` (regras do app), `node tools/testar-gerador.mjs` (travas do gerador), `node tools/gerar-dados.mjs --verificar` (valida a base sem escrever) e `node reports/integridade/verificar.mjs [--videos]` |
+| testes automatizados | `node tools/testar-regras.mjs` (regras do app), `node tools/testar-gerador.mjs` (travas do gerador), `node tools/gerar-dados.mjs --verificar` (valida a base sem escrever) `node reports/integridade/verificar.mjs [--videos]`, `node tools/testar-rascunhos.mjs` (pasta de rascunhos e aplicação), `node tools/testar-telas.mjs` (abre todas as telas no Chrome ou Edge) e `node tools/testar-sincronia.mjs` (dois aparelhos e limite da nuvem) |
 | `data/lutas/` (lutas aprovadas) | Ainda nenhuma aprovada; as análises estão em `inbox/lutas/` (o analista de jogo só cita lutas aprovadas) |
 | dados do aluno (analista de jogo) | Backup JSON exportado em Progresso → Ajustes (`estado`: treinos, analises, progresso, planos, mobilidade). Há um só aluno: o dono do app |
 | código e interface (arquiteto, designer visual) | `public/js/` (regras em `estado.js`, telas em `public/js/telas/`), estilos em `public/css/app.css`, sincronização em `sincronizacao.js` |
@@ -23,8 +23,13 @@ PWA em português do Brasil, JavaScript puro (módulos ES, sem build), publicado
 Nenhum agente escreve em `data/` nem em `public/`: tudo entra por `inbox/` ou `proposals/`
 e só vai para a base com aprovação humana (o dono do app). Quem aplica na base é a sessão principal.
 
+**Exceção, quiz (regra do dono, 21/12/2026):** o dono é o aluno e não quer ver as perguntas antes. A sessão principal lê todos os
+rascunhos, corrige, aplica com `node tools/aplicar-quiz.mjs <bloco>` e manda ao dono só números e alertas, **sem enunciado,
+alternativa, resposta ou exemplo**. O professor confere depois as perguntas marcadas (`node tools/lista-professor.mjs`; essa lista
+tem as respostas). Rascunhos ficam em `inbox/quiz/bloco-NN.json`, um arquivo por bloco, só enquanto esperam a revisão.
+
 ## Base atual
-- 292 técnicas (F08 → P01 e C10 → C07 unidas), ids como `F01`, `S01`, `G05`, `GM11`, `NE01`. Fases: `exame` (blocos 1-10, níveis 1-3),
+- 300 técnicas (F08 → P01 e C10 → C07 unidas), ids como `F01`, `S01`, `G05`, `GM11`, `NE01`. Fases: `exame` (blocos 1-10, níveis 1-3),
   `evolucao` (blocos 11-16, níveis 4-5), `nogi` (blocos 17-18).
 - Modalidade por técnica: `gi`, `nogi` ou `ambos`.
 - 6 obrigatórias do exame: D05, S01, S02, S04, S08, S09.

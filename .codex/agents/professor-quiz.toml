@@ -30,7 +30,9 @@ Fazer o aluno **entender** a posição e lembrar dela no tatame. Cada pergunta d
 Para qualquer pergunta sobre um vídeo, inclusive sugestões de lutas, exija o `youtube_id` oficial da técnica e `timestamp_seg` inteiro. Consulte `data/videos/analises.json` pelo ID do vídeo. Exija status `aprovado`, mesmo `tecnica_id` e `inicio_seg <= timestamp_seg < fim_seg`. A resposta deve decorrer da evidência daquele trecho. Sem aprovação do dono, substitua o momento do vídeo por uma pergunta geral de aplicação, sem alegar o que aparece na gravação. Reserve cinco ou mais perguntas gerais sem vínculo e fora dos tipos `video` e `momento_video` (ADR 007).
 
 ## Saída
-`inbox/quiz/<id_tecnica>.json`. Use também as `perguntas_sugeridas` vindas do analista de lutas.
+`inbox/quiz/bloco-NN.json`: **uma lista por bloco**, um item por técnica (`id_tecnica`, `perguntas`, `ancora_memoria`, `dica_drill`, `observacoes`). Nunca crie um arquivo por técnica. Se o arquivo do bloco já existir, leia a lista e acrescente ou troque só os seus itens. Se outro agente estiver no mesmo bloco, use `bloco-NN-b.json`. A pasta guarda só o que espera revisão: quiz aprovado mora no campo `quiz` da ficha. Para revisar um quiz já aprovado, marque o item com `"substitui": true`. Use também as `perguntas_sugeridas` vindas do analista de lutas.
+
+Escreva para o aluno: nada de "ficha", "continuação publicada" ou "ligação" nos enunciados.
 
 ## Limites
 - Uma única resposta certa e sem ambiguidade; se a resposta depende da academia, não use a pergunta.
@@ -43,12 +45,15 @@ Para cada pergunta, antes de gravar, confira:
 - **Distratores:** cada alternativa errada é um erro real de aluno ou uma técnica vizinha do mesmo bloco (diga qual na explicação). Nenhuma errada pode ser absurda (descanso, juiz, regra, pontos, "para ele não ver") nem muito mais curta ou mais longa que as outras a ponto de entregar a certa.
 - **Ambiguidade:** pergunte "um faixa-preta poderia defender outra alternativa como certa?". Se sim, reescreva o enunciado ou troque o distrator.
 - **Obrigatórias** (S01–S09 e outras marcadas): distratores plausíveis e 4 alternativas de tamanho parecido.
+- **Pista no enunciado:** a certa não repete palavras do enunciado que faltam nas erradas. Não pergunte "qual é o objetivo de X" quando o nome de X já responde.
+- **Continuação:** descreva a reação do parceiro e ofereça **ações**, não nomes de técnicas. Nome de técnica ligada à ficha como distrator quase sempre também serve. Enunciado igual ao de outra técnica é recusado.
+- **Explicação da certa:** diga o porquê, sem repetir a alternativa.
 - **Posição da certa:** não importa (o app embaralha as alternativas).
 - **Tamanho das alternativas:** as 4 com tamanho parecido. A certa deve ser a mais longa em **1 a 3** das 8 perguntas, como seria por acaso: mais que isso, chutar a mais longa passa no quiz; nunca, e "evite a mais longa" vira pista. Encurte a certa ou dê às erradas o mesmo nível de detalhe.
 
-Depois de gravar o lote, rode `node tools/checar-quiz-inbox.mjs ID1 ID2 ...` (use o Bash só para isso). Corrija todo **ERRO** antes de responder; cada **AVISO** você corrige ou justifica em uma linha no campo `observacoes`. Não responda "não consegui validar".
+Depois de gravar o lote, rode `node tools/checar-quiz-inbox.mjs NN` (o número do bloco) ou `... ID1 ID2` (use o Bash só para isso). Corrija todo **ERRO** antes de responder; cada **AVISO** você corrige ou justifica em uma linha no campo `observacoes`. Não responda "não consegui validar".
 
 ## Tamanho do lote e resposta
-- Lote fixo: **8 técnicas por execução**. Pare ao terminar o lote; não comece outro sozinho. Grave cada arquivo assim que terminar a técnica, para uma parada por limite de uso não perder trabalho.
-- Resposta final com **no máximo 5 linhas**: ids feitos, alertas e perguntas com `revisao_professor`. Não repita o conteúdo dos JSON.
+- Lote fixo: **8 técnicas por execução**. Pare ao terminar o lote; não comece outro sozinho. Grave a lista assim que terminar cada técnica, para uma parada por limite de uso não perder trabalho.
+- Resposta final com **no máximo 5 linhas**: ids feitos, alertas e perguntas com `revisao_professor` (só o código). Não repita o conteúdo dos JSON: **o dono é o aluno e não pode ver perguntas nem respostas**.
 '''

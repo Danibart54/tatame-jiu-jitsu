@@ -4,7 +4,7 @@ Tudo aqui foi aprovado pelo dono do app. Os agentes nunca escrevem nesta pasta.
 Desde 2026-12-16, `data/` é a **única fonte** da base (ADR 005): `node tools/gerar-dados.mjs` lê só esta pasta
 e gera `public/data/` (`tecnicas.json`, `trilhas.json`, `lutas.json` e `novidades.json`). `tools/fonte-congelada/` é só histórico e não é lido.
 
-- Localizar uma ficha por nome, ID ou vídeo na base gerada: `node tools/buscar.mjs P01`. Para editar, procure o ID no arquivo indicado. Mantenha a ordem por ID e deixe os rascunhos em `inbox/quiz/`.
+- Localizar uma ficha por nome, ID ou vídeo na base gerada: `node tools/buscar.mjs P01`. Para editar, procure o ID no arquivo indicado. Mantenha a ordem por ID e deixe os rascunhos em `inbox/quiz/bloco-NN.json` (um arquivo por bloco). Quiz revisado entra com `node tools/aplicar-quiz.mjs NN`, que confere, grava aqui e apaga o rascunho. Bloco com mais de 40 técnicas é dividido em dois (`tools/testar-rascunhos.mjs` avisa).
 - Conferir sem escrever nada: `node tools/gerar-dados.mjs --verificar`
 - Testar as travas do gerador: `node tools/testar-gerador.mjs` (também confere que `data/` gera exatamente a base publicada)
 
@@ -18,6 +18,7 @@ e gera `public/data/` (`tecnicas.json`, `trilhas.json`, `lutas.json` e `novidade
 | `ids_redirecionados.json` | Técnicas unidas ou renomeadas: `[{ id_antigo, id_atual, motivo, data, resumo?, origem }]`. O app passa o progresso salvo do id antigo para o atual. |
 | `lutas/<ano>-<slug>.json` | Luta aprovada (item 13 do conselho): a análise do `inbox/lutas/` com `aprovado_em` e `origem`. O nome do arquivo é o id da luta. Ver abaixo. |
 | `ligacoes.json` (opcional) | Ligações com tipo, direcionais: `{ "<id>": [{ id, tipo, revisao_professor? }] }`, `tipo` = `continuacao`, `defesa`, `variacao` ou `vizinho`. Ver abaixo. Sem o arquivo, nada muda. |
+| `guias.json` (opcional) | Guias de leitura: `[{ id, nome, grupo, posicao_partida, posicao_chegada, passos[3], cuidado, tecnica_id?, revisao_professor? }]`. `tecnica_id` aponta a técnica da base mais próxima, só quando a relação é clara. `revisao_professor: true` põe o guia na lista do professor e não é publicado. |
 
 ## Rastreio: `origem` e `fonte`
 

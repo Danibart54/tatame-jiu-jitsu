@@ -256,6 +256,11 @@ function baseHtml(t) {
   </div>`;
 }
 
+function guiasDaTecnica(t) {
+  const guias = base.guias.filter(g => g.tecnica_id === t.id);
+  return guias.length ? `<h3 class="mt-3">Guias relacionados</h3>${listaGuias(guias, 4)}` : '';
+}
+
 let desmontar = null;
 export function renderTecnica(el, id, irPara) {
   desmontar?.();
@@ -280,6 +285,7 @@ export function renderTecnica(el, id, irPara) {
     </nav>
     ${baseHtml(t)}
     ${fichaHtml(t, true, { links: true })}
+    ${guiasDaTecnica(t)}
     </div></div>`;
   el.querySelector('[data-voltar]').addEventListener('click', () => irPara('voltar'));
   let youtubeId = null;

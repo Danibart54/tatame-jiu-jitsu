@@ -71,7 +71,162 @@
       }
     ],
     "seguranca": "Inversões forçam o pescoço: role sobre o ombro, nunca sobre a cabeça, e treine devagar até ter mobilidade. O professor decide quando incluir no treino.",
-    "origem": "tools/fonte-congelada/evolucao.mjs"
+    "origem": "tools/fonte-congelada/evolucao.mjs",
+    "quiz": {
+      "id_tecnica": "RA01",
+      "aprovado_em": "2026-12-21",
+      "origem": "inbox/quiz/bloco-12.json",
+      "perguntas": [
+        {
+          "id": "RA01-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Da De La Riva, você faz o berimbolo. Onde ele deve te deixar?",
+          "alternativas": [
+            "No 100 kg, por cima, depois de varrer a perna",
+            "Nas costas dele, pronto para colocar os ganchos",
+            "Montado nele, depois de cortar a base em tesoura",
+            "Na guarda fechada, com os pés cruzados nas costas"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Terminar no 100 kg é o fim das raspagens, como a tornado (RA03).",
+            "Certo: o berimbolo inverte por baixo e termina nas costas.",
+            "A montada vem da tesoura (R01); o berimbolo vai às costas.",
+            "Fechar a guarda é desistir da inversão, não concluir ela."
+          ]
+        },
+        {
+          "id": "RA01-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Qual pegada vai junto com a De La Riva firme?",
+          "alternativas": [
+            "Gola e manga do mesmo lado",
+            "Tornozelo e calcanhar da perna da frente",
+            "Os dois punhos dele, cruzados na frente",
+            "Faixa ou calça de trás dele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Gola e manga são a base da guarda fechada, não do berimbolo.",
+            "O tornozelo da frente prende a perna, mas não leva às costas.",
+            "Cruzar os punhos é pegada de arm drag (RA11), técnica vizinha.",
+            "Certo: a pegada na faixa ou na calça puxa você para as costas."
+          ]
+        },
+        {
+          "id": "RA01-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que derrubar ele de lado antes de inverter?",
+          "alternativas": [
+            "Sem a base quebrada, você gira e não chega",
+            "Para ele soltar a faixa e você prender o braço",
+            "Para a perna dele esticar e o gancho sair fácil",
+            "Para ele cair sentado e você passar por cima"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é o kuzushi; derrubar vem antes de inverter.",
+            "Soltar a faixa tira a pegada que leva você às costas.",
+            "O gancho precisa continuar firme; sair fácil estraga a inversão.",
+            "Passar por cima é outro plano; o berimbolo vai por baixo."
+          ]
+        },
+        {
+          "id": "RA01-Q4",
+          "tipo": "erro",
+          "enunciado": "Você inverte, mas ele continua firme de base. O que costuma acontecer?",
+          "alternativas": [
+            "Você sai por cima e termina montado nele",
+            "Ele cai de lado e entrega as costas sozinho",
+            "Você fica de cabeça para baixo e não chega às costas",
+            "Você passa a guarda dele pelo outro lado"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Sair montado é resultado de outra raspagem, não da inversão sem base.",
+            "Ele só entrega as costas se já estiver desequilibrado.",
+            "Certo: é o erro mais comum; sem derrubar antes, a inversão não termina.",
+            "Passar a guarda é ação de quem está por cima, não da inversão."
+          ]
+        },
+        {
+          "id": "RA01-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Ele senta e esconde as costas depois do berimbolo. Qual é a sequência mais direta?",
+          "alternativas": [
+            "Rolamento de costas, voltando para a guarda",
+            "Raspagem de gancho, com a De La Riva de novo",
+            "Crab ride, prendendo as pernas dele",
+            "Guarda invertida, girando outra vez por baixo"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O rolamento de costas (F01) é um vizinho: ele desfaz a posição.",
+            "A raspagem de gancho (R08) é vizinha e parte da De La Riva, não das costas.",
+            "Certo: a ficha leva ao crab ride (CA09) quando as costas ficam fechadas.",
+            "A guarda invertida (GM11) volta para baixo, o contrário do plano."
+          ],
+          "tecnica_relacionada": "CA09"
+        },
+        {
+          "id": "RA01-Q6",
+          "tipo": "situacao",
+          "enunciado": "Seu gancho já derrubou o parceiro de lado. Qual o próximo passo?",
+          "alternativas": [
+            "Girar sobre os ombros por baixo das pernas dele",
+            "Soltar o gancho e levantar para passar a guarda",
+            "Levantar a perna dele e subir por cima",
+            "Sentar e fechar as pernas na cintura dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: com a base quebrada, é hora de inverter girando.",
+            "Soltar o gancho joga fora o desequilíbrio que você criou.",
+            "Subir por cima é a lógica da raspagem, não do berimbolo.",
+            "Fechar as pernas troca a inversão por uma guarda parada."
+          ]
+        },
+        {
+          "id": "RA01-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Berimbolo e beijo do dragão (RA02) chegam às costas. Qual a partida do berimbolo?",
+          "alternativas": [
+            "Reverse De La Riva, com a perna presa",
+            "Guarda X, com os dois ganchos dele",
+            "Guarda fechada, abrindo as pernas dele",
+            "De La Riva, derrubando ele de lado"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Reverse De La Riva é a partida do beijo do dragão (RA02).",
+            "A guarda X (GM03) é vizinha do beijo, não do berimbolo.",
+            "Na guarda fechada não existe gancho para inverter.",
+            "Certo: o berimbolo parte da De La Riva."
+          ]
+        },
+        {
+          "id": "RA01-Q8",
+          "tipo": "situacao",
+          "enunciado": "Ao girar por baixo das pernas dele, em que você deve rolar?",
+          "alternativas": [
+            "Na nuca, para girar mais rápido",
+            "No ombro, sem pôr o peso na cabeça",
+            "Nos cotovelos, esticando o pescoço",
+            "No peito dele, empurrando o queixo"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Rolar na nuca é o erro que machuca o pescoço nas inversões.",
+            "Certo: a ficha manda rolar sobre o ombro, nunca sobre o pescoço.",
+            "Esticar o pescoço sobre os cotovelos também sobrecarrega a coluna.",
+            "Empurrar o queixo dele é pegada de risco e não ajuda o giro."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Derrube de lado, gire sobre o ombro e chegue às costas.",
+      "dica_drill": "1 minuto em dupla, devagar: da De La Riva com a faixa presa, derrube o parceiro de lado e gire sobre o ombro até a posição das costas. Nunca role sobre a cabeça. Alterne os lados."
+    }
   },
   {
     "id": "RA02",
@@ -141,7 +296,162 @@
       }
     ],
     "seguranca": "Inversões forçam o pescoço: role sobre o ombro, nunca sobre a cabeça, e treine devagar até ter mobilidade. O professor decide quando incluir no treino.",
-    "origem": "tools/fonte-congelada/evolucao.mjs"
+    "origem": "tools/fonte-congelada/evolucao.mjs",
+    "quiz": {
+      "id_tecnica": "RA02",
+      "aprovado_em": "2026-12-21",
+      "origem": "inbox/quiz/bloco-12.json",
+      "perguntas": [
+        {
+          "id": "RA02-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Da Reverse De La Riva, você faz o beijo do dragão. Onde ele termina?",
+          "alternativas": [
+            "No 100 kg, por cima, depois de varrer",
+            "Nas costas dele, pegando a faixa ou a perna",
+            "Na 50/50, com a perna dele presa",
+            "Montado, depois de cortar a base dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Terminar no 100 kg é o fim da raspagem RA09 por cima.",
+            "Certo: passa por baixo das pernas e sai nas costas.",
+            "A 50/50 é a outra saída da raspagem RA09, não do beijo.",
+            "A montada vem da tesoura (R01), outro bloco."
+          ]
+        },
+        {
+          "id": "RA02-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "O que precisa estar firme antes de levar a cabeça sob o quadril dele?",
+          "alternativas": [
+            "Os dois pés dele presos na guarda fechada",
+            "O braço dele preso em uma gravata",
+            "A faixa dele puxada por cima do ombro",
+            "A perna dele bem presa pelo gancho"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Os pés presos em guarda fechada são outra posição.",
+            "Gravata no braço é ataque de finalização, não prepara a inversão.",
+            "Puxar a faixa por cima do ombro é pegada do berimbolo (RA01).",
+            "Certo: sem a perna presa, ele sai antes da inversão."
+          ]
+        },
+        {
+          "id": "RA02-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que passar rente ao chão, entre os tornozelos dele?",
+          "alternativas": [
+            "Mantém o ângulo por baixo e ele não fecha as pernas",
+            "Faz o peso dele cair sobre a sua cabeça",
+            "Deixa a perna presa esticar e soltar o gancho",
+            "Afasta ele em linha reta, para você levantar"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é o princípio do ângulo; passar baixo evita ficar preso.",
+            "O peso sobre a cabeça é o que você quer evitar na inversão.",
+            "O gancho precisa ficar firme durante toda a inversão.",
+            "Afastar ele em linha reta é o contrário de buscar o ângulo."
+          ]
+        },
+        {
+          "id": "RA02-Q4",
+          "tipo": "erro",
+          "enunciado": "Você inverte longe dele, sem passar rente ao chão. O que costuma acontecer?",
+          "alternativas": [
+            "Você sai nas costas, mas sem pegada",
+            "Ele cai de lado e você termina por cima",
+            "Você fica preso entre as pernas dele",
+            "Você entra na 50/50 sem querer"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Sem estar perto, você nem chega às costas; a pegada não é o problema.",
+            "Cair de lado é efeito da raspagem RA09, não do beijo.",
+            "Certo: é o erro mais comum.",
+            "A 50/50 é saída da raspagem RA09, não de uma inversão errada."
+          ]
+        },
+        {
+          "id": "RA02-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Ele fecha as pernas e senta enquanto você sai por trás. Qual é a sequência mais direta?",
+          "alternativas": [
+            "Rolamento de costas, voltando para a guarda",
+            "Raspagem da Reverse De La Riva, subindo por cima",
+            "Crab ride, prendendo as pernas dele",
+            "Retenção contra o corte de joelho, fechando a guarda"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O rolamento de costas (F01) é vizinho e desfaz a posição.",
+            "A raspagem RA09 é a irmã por cima, não a saída do beijo.",
+            "Certo: a ficha leva ao crab ride (CA09).",
+            "A retenção (P23) é defesa da guarda, não continuação do ataque."
+          ],
+          "tecnica_relacionada": "CA09"
+        },
+        {
+          "id": "RA02-Q6",
+          "tipo": "situacao",
+          "enunciado": "Você tem a Reverse De La Riva e quer sair nas costas, não raspar. O que faz?",
+          "alternativas": [
+            "Leva a cabeça sob o quadril dele e inverte",
+            "Puxa a perna de trás e empurra a da frente",
+            "Pisa à frente e levanta para passar a guarda",
+            "Prende a perna dele com a 50/50 e senta"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: a inversão por baixo leva às costas.",
+            "Puxar e empurrar é a raspagem RA09, que sobe por cima.",
+            "Levantar para passar abandona a guarda que você já tem.",
+            "Entrar na 50/50 também é saída da raspagem RA09, por cima."
+          ]
+        },
+        {
+          "id": "RA02-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Beijo do dragão e raspagem da Reverse De La Riva (RA09) saem da mesma guarda. Qual a diferença?",
+          "alternativas": [
+            "O beijo fica por cima; a raspagem vai às costas",
+            "O beijo puxa a perna de trás; a raspagem inverte",
+            "Os dois vão às costas, mudando só a pegada",
+            "O beijo passa por baixo; a raspagem sobe por cima"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Está trocado: o beijo termina nas costas, não por cima.",
+            "Também trocado: puxar a perna de trás é da raspagem.",
+            "A raspagem termina por cima ou na 50/50, não nas costas.",
+            "Certo: um inverte e sai nas costas, o outro desequilibra e sobe."
+          ]
+        },
+        {
+          "id": "RA02-Q8",
+          "tipo": "situacao",
+          "enunciado": "Durante a inversão, o que protege o seu pescoço?",
+          "alternativas": [
+            "Girar rápido, antes de ele reagir",
+            "Girar sobre o ombro, nunca sobre a cabeça",
+            "Apoiar a cabeça no chão e empurrar com as pernas",
+            "Prender o pescoço dele para se estabilizar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "A pressa piora a técnica e aumenta o risco para o pescoço.",
+            "Certo: a ficha manda rolar sobre o ombro.",
+            "Empurrar com a cabeça apoiada é justamente o erro perigoso.",
+            "Prender o pescoço dele não protege o seu e pode machucar o parceiro."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Cabeça sob o quadril, rente ao chão: passe e saia por trás.",
+      "dica_drill": "1 minuto em dupla, devagar: com o gancho da Reverse De La Riva firme, leve a cabeça sob o quadril do parceiro e passe rente ao chão entre os tornozelos até pegar a perna de trás. Alterne os lados."
+    }
   },
   {
     "id": "RA03",
@@ -209,7 +519,162 @@
       }
     ],
     "seguranca": "Inversões forçam o pescoço: role sobre o ombro, nunca sobre a cabeça, e treine devagar até ter mobilidade. O professor decide quando incluir no treino.",
-    "origem": "tools/fonte-congelada/evolucao.mjs"
+    "origem": "tools/fonte-congelada/evolucao.mjs",
+    "quiz": {
+      "id_tecnica": "RA03",
+      "aprovado_em": "2026-12-21",
+      "origem": "inbox/quiz/bloco-12.json",
+      "perguntas": [
+        {
+          "id": "RA03-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Na raspagem tornado, onde você termina?",
+          "alternativas": [
+            "Nas costas dele, com os dois ganchos",
+            "Por cima, no 100 kg, depois de girar",
+            "Por baixo, ainda preso à perna dele",
+            "Na guarda fechada, com ele de joelhos"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Ir às costas é o destino do berimbolo (RA01), não do tornado.",
+            "Certo: gira por baixo segurando a perna e cai no 100 kg.",
+            "Terminar por baixo é falhar na raspagem.",
+            "Fechar a guarda é recomeçar, não varrer."
+          ]
+        },
+        {
+          "id": "RA03-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "O que você precisa antes de levantar o quadril e girar?",
+          "alternativas": [
+            "Duas lapelas presas e ele sentado para trás",
+            "Os dois pés no quadril e a base dele alta",
+            "A faixa presa e o peso dele para trás",
+            "Perna ou calça presa e o peso dele à frente"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Duas lapelas e ele sentado é outra situação, sem peso à frente.",
+            "Pés no quadril com base alta é a montagem do balão (R05).",
+            "Peso para trás impede o giro, que depende do peso à frente.",
+            "Certo: pegada na perna mais peso à frente."
+          ]
+        },
+        {
+          "id": "RA03-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que esperar o peso dele ir à frente antes de girar?",
+          "alternativas": [
+            "Sem base à frente, ele não acompanha o giro",
+            "Ele solta a perna sozinho e abre o caminho",
+            "Ele se apoia no seu ombro e vira junto",
+            "O giro passa a precisar menos do ombro"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é o kuzushi; o peso à frente tira o apoio dele.",
+            "Ele não solta a perna por conta própria.",
+            "Virar junto é o que acontece quando você gira sem desequilibrar.",
+            "O ombro continua sendo o eixo do giro."
+          ]
+        },
+        {
+          "id": "RA03-Q4",
+          "tipo": "erro",
+          "enunciado": "Você gira sem ele estar desequilibrado. O que acontece?",
+          "alternativas": [
+            "Ele cai por cima e você fica no 100 kg",
+            "A perna dele sai sozinha e você sobe",
+            "Ele mantém a base e você gira sem varrer nada",
+            "Você termina nas costas dele sem esforço"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Cair por cima e dominar exige que ele esteja desequilibrado antes.",
+            "A perna não sai sozinha; a pegada é sua.",
+            "Certo: é o erro mais comum.",
+            "O tornado não leva às costas, mesmo quando dá certo."
+          ]
+        },
+        {
+          "id": "RA03-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você varreu e terminou por cima. Qual é a sequência mais direta?",
+          "alternativas": [
+            "Esmaga-panturrilha, prendendo a perna dele",
+            "Raspagem balão, por baixo outra vez",
+            "Consolidar o controle do 100 kg",
+            "Guarda invertida, girando de novo por baixo"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O esmaga-panturrilha (PE05) é vizinho e é ataque de perna.",
+            "A raspagem balão (R05) é vizinha e parte de baixo.",
+            "Certo: a ficha leva ao controle do 100 kg (L18).",
+            "A guarda invertida (GM11) volta para baixo, o contrário do plano."
+          ],
+          "tecnica_relacionada": "L18"
+        },
+        {
+          "id": "RA03-Q6",
+          "tipo": "situacao",
+          "enunciado": "Ele está à frente, em pé, e você já pegou a perna. O que faz com o quadril?",
+          "alternativas": [
+            "Levanta e gira sobre os ombros",
+            "Empurra para trás com os dois pés",
+            "Fecha a guarda e puxa a gola",
+            "Senta e estica a perna dele para cima"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o quadril sobe e o giro sai sobre os ombros.",
+            "Empurrar com os dois pés é o balão (R05), outra raspagem.",
+            "Fechar a guarda abandona a pegada na perna.",
+            "Esticar a perna sentado não faz o giro do tornado."
+          ]
+        },
+        {
+          "id": "RA03-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Tornado e balão (R05) raspam da guarda aberta. O que só o tornado usa?",
+          "alternativas": [
+            "Os dois pés no quadril, jogando por cima",
+            "Pegada nas duas mangas, puxando sobre a barriga",
+            "Esticar as pernas e rolar por cima",
+            "Giro sobre os ombros segurando a perna"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Os dois pés no quadril são o balão.",
+            "Puxar sobre a barriga com as mangas também é do balão.",
+            "Esticar as pernas e rolar é o fim do balão.",
+            "Certo: o giro com a perna presa é a marca do tornado."
+          ]
+        },
+        {
+          "id": "RA03-Q8",
+          "tipo": "situacao",
+          "enunciado": "Ao girar sobre os ombros, como proteger o pescoço?",
+          "alternativas": [
+            "Jogando o queixo para trás ao girar",
+            "Rolando sobre o ombro, não sobre a cabeça",
+            "Apoiando a testa no chão para ter eixo",
+            "Girando só depois de soltar a perna dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Jogar o queixo para trás tensiona o pescoço.",
+            "Certo: a ficha manda rolar sobre o ombro.",
+            "Apoiar a testa no chão carrega o pescoço no giro.",
+            "Soltar a perna acaba com a pegada e não protege nada."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Peso dele à frente, ombro como eixo, e a perna não solta.",
+      "dica_drill": "1 minuto em dupla, devagar: segure a perna do parceiro quando o peso dele vier à frente, levante o quadril e gire sobre o ombro até terminar no 100 kg. Rolar sempre sobre o ombro."
+    }
   },
   {
     "id": "RA04",
@@ -276,7 +741,161 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/evolucao.mjs"
+    "origem": "tools/fonte-congelada/evolucao.mjs",
+    "quiz": {
+      "id_tecnica": "RA04",
+      "aprovado_em": "2026-12-21",
+      "origem": "inbox/quiz/bloco-12.json",
+      "perguntas": [
+        {
+          "id": "RA04-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Qual é o objetivo da raspagem da guarda laço?",
+          "alternativas": [
+            "Prender o pescoço dele com o laço e girar por cima",
+            "Tirar a base dele com o laço e o pé, e inverter",
+            "Segurar ele longe com o laço, sem tentar raspar",
+            "Puxar a perna dele para a sua barriga e sentar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O laço fica no braço, não no pescoço.",
+            "Certo: laço e pé trabalham juntos para inverter.",
+            "Manter longe é guardar, não raspar.",
+            "Puxar a perna para a barriga é pegada de outra raspagem."
+          ]
+        },
+        {
+          "id": "RA04-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Além do laço profundo, qual pegada é necessária?",
+          "alternativas": [
+            "Gola do mesmo lado em que está o laço",
+            "Faixa dele por trás das costas, na cintura",
+            "Manga do braço que já está preso no laço",
+            "Tornozelo ou calça do outro lado"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "A gola não faz parte da pegada desta ficha.",
+            "A faixa por trás é pegada de costas, não de raspagem.",
+            "O braço no laço já está preso; falta o outro lado.",
+            "Certo: a pegada do outro lado completa a raspagem."
+          ]
+        },
+        {
+          "id": "RA04-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que o laço e o pé precisam trabalhar juntos?",
+          "alternativas": [
+            "O pé empurra o quadril e o laço puxa o braço",
+            "O pé segura ele perto e o laço o afasta",
+            "O pé prende a perna e o laço solta a manga",
+            "O laço levanta ele e o pé o apoia no chão"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: os dois movimentos tiram a base ao mesmo tempo.",
+            "Está trocado: o pé empurra, não segura perto.",
+            "O laço prende o braço; não solta a manga.",
+            "O pé não apoia ele no chão, empurra o quadril."
+          ]
+        },
+        {
+          "id": "RA04-Q4",
+          "tipo": "erro",
+          "enunciado": "Você solta o laço antes de terminar a raspagem. O que acontece?",
+          "alternativas": [
+            "Ele cai de lado e você sobe sem esforço",
+            "Ele perde o braço e você fica no 100 kg",
+            "Ele recupera a base e a raspagem não termina",
+            "O pé fica livre e você chega às costas"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Sem o laço, ninguém cai de lado sozinho.",
+            "No 100 kg você só chega se terminar a raspagem.",
+            "Certo: é o erro mais comum.",
+            "Soltar o laço não leva às costas."
+          ]
+        },
+        {
+          "id": "RA04-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você terminou a raspagem laço por cima. Qual é a sequência mais direta?",
+          "alternativas": [
+            "Raspagem da guarda aranha, por baixo outra vez",
+            "Guarda laço, voltando para baixo",
+            "Controle do 100 kg, estabilizando",
+            "Passagem contra a guarda laço, de pé"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "A raspagem aranha (R18) é vizinha e parte de baixo.",
+            "Voltar à guarda laço (GM05) desfaz o que você conquistou.",
+            "Certo: a ficha leva ao controle do 100 kg (L18).",
+            "A passagem (PA08) é a defesa de quem está em pé."
+          ],
+          "tecnica_relacionada": "L18"
+        },
+        {
+          "id": "RA04-Q6",
+          "tipo": "situacao",
+          "enunciado": "Laço profundo e calça do outro lado presas. Qual o próximo movimento?",
+          "alternativas": [
+            "Empurrar o quadril dele com o pé",
+            "Soltar o laço e levantar",
+            "Puxar a gola do mesmo lado do laço",
+            "Sentar e fechar a guarda"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o pé no quadril vem depois das pegadas.",
+            "Soltar o laço é o erro mais comum.",
+            "A gola não faz parte desta raspagem.",
+            "Fechar a guarda desmonta o ataque que você armou."
+          ]
+        },
+        {
+          "id": "RA04-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Laço e aranha (R18) são raspagens vizinhas. Qual a marca da raspagem laço?",
+          "alternativas": [
+            "Os dois pés nos bíceps, esticando as pernas",
+            "Gancho por dentro da perna da frente",
+            "Lapela presa na perna dele",
+            "Laço puxando o braço dele para cima e para o lado"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Os pés nos bíceps são da guarda aranha (R18).",
+            "O gancho por dentro da perna é da Reverse De La Riva (RA09).",
+            "A lapela na perna é a worm guard (RA05).",
+            "Certo: o laço no braço é a marca da raspagem laço."
+          ]
+        },
+        {
+          "id": "RA04-Q8",
+          "tipo": "erro",
+          "enunciado": "Ele cai, mas você fica parado embaixo. O que faltou?",
+          "alternativas": [
+            "Soltar a calça antes do pé empurrar",
+            "Subir junto com a raspagem",
+            "Fechar a guarda depois da queda",
+            "Esperar ele levantar para raspar de novo"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Soltar a calça perde a pegada no meio do movimento.",
+            "Certo: é o ponto-chave; suba junto para terminar por cima.",
+            "Fechar a guarda abandona a raspagem concluída.",
+            "Esperar devolve a base a ele."
+          ]
+        }
+      ],
+      "ancora_memoria": "Laço e pé juntos: não solte até virar por cima.",
+      "dica_drill": "1 minuto em dupla: com o laço profundo e a calça do outro lado presa, empurre o quadril com o pé e puxe o braço preso, subindo junto. Alterne os lados."
+    }
   },
   {
     "id": "RA05",
@@ -346,7 +965,161 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/evolucao.mjs"
+    "origem": "tools/fonte-congelada/evolucao.mjs",
+    "quiz": {
+      "id_tecnica": "RA05",
+      "aprovado_em": "2026-12-21",
+      "origem": "inbox/quiz/bloco-12.json",
+      "perguntas": [
+        {
+          "id": "RA05-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Qual é o objetivo da raspagem da worm guard?",
+          "alternativas": [
+            "Estrangular com a lapela e finalizar de baixo",
+            "Tirar a base com a lapela na perna e subir por cima",
+            "Inverter por baixo das pernas e sair às costas",
+            "Prender a perna e esperar ele sentar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O estrangulamento de lapela (G19) é outra técnica, vizinha.",
+            "Certo: a lapela presa tira a base e você sobe por cima.",
+            "Sair às costas por inversão é o berimbolo (RA01).",
+            "Esperar ele sentar não é raspar."
+          ]
+        },
+        {
+          "id": "RA05-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "O que precisa estar pronto antes de puxar e empurrar?",
+          "alternativas": [
+            "Lapela solta, para ter folga no puxão",
+            "Gola dele enrolada no pescoço dele",
+            "Manga dele solta e a lapela longa",
+            "Lapela curta e esticada, presa na perna dele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Lapela solta é o erro mais comum.",
+            "A gola no pescoço é pegada de estrangulamento, não da raspagem.",
+            "Lapela longa também dá folga e tira a tensão.",
+            "Certo: a worm guard só funciona com a lapela curta."
+          ]
+        },
+        {
+          "id": "RA05-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que puxar a lapela e empurrar o quadril ao mesmo tempo?",
+          "alternativas": [
+            "Os dois movimentos juntos tiram a base dele",
+            "O empurrão solta a lapela e o puxão fecha a guarda",
+            "O puxão afasta ele e o empurrão prende a manga",
+            "Assim ele fica sem apoio e você termina por baixo"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é o kuzushi com puxar e empurrar juntos.",
+            "Soltar a lapela estragaria a pegada que sustenta a raspagem.",
+            "O puxão aproxima a perna dele; ele não é afastado.",
+            "Terminar por baixo é falha, não objetivo."
+          ]
+        },
+        {
+          "id": "RA05-Q4",
+          "tipo": "erro",
+          "enunciado": "Você tenta raspar com a lapela frouxa. O que acontece?",
+          "alternativas": [
+            "Ele cai de lado e você sobe",
+            "A lapela estica sozinha e você passa",
+            "Ele não perde a base e fica de pé",
+            "Ele senta e você chega às costas"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Cair de lado exige a lapela esticada.",
+            "A lapela não estica sozinha; o ajuste é seu.",
+            "Certo: é o erro mais comum.",
+            "Sem tensão ele não senta nem entrega as costas."
+          ]
+        },
+        {
+          "id": "RA05-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você completou a raspagem da worm guard. Qual é a sequência mais direta?",
+          "alternativas": [
+            "Estrangulamento de lapela, de baixo",
+            "Raspagem da Reverse De La Riva, por baixo",
+            "Controle do 100 kg, por cima",
+            "Worm guard, voltando a ajustar a lapela"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O estrangulamento (G19) é vizinho e parte de outra posição.",
+            "A raspagem RA09 é vizinha e parte de baixo.",
+            "Certo: a ficha leva ao controle do 100 kg (L18).",
+            "Voltar à worm guard (GM07) desfaz a raspagem."
+          ],
+          "tecnica_relacionada": "L18"
+        },
+        {
+          "id": "RA05-Q6",
+          "tipo": "situacao",
+          "enunciado": "Lapela esticada na perna e manga do outro lado presa. Qual a próxima ação?",
+          "alternativas": [
+            "Empurrar o quadril com o pé e puxar a lapela",
+            "Soltar a manga e fechar a guarda",
+            "Subir antes de ele cair de lado",
+            "Esticar a lapela até o pescoço dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o pé empurra e a lapela puxa, juntos.",
+            "Soltar a manga tira o controle do outro lado.",
+            "Subir antes da queda deixa você sem ângulo.",
+            "Levar a lapela ao pescoço muda para estrangulamento."
+          ]
+        },
+        {
+          "id": "RA05-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Worm guard e Reverse De La Riva (RA09) raspam. O que só a worm guard usa?",
+          "alternativas": [
+            "O gancho por dentro da perna da frente",
+            "A calça de trás puxada com a mão",
+            "O gancho empurrando a perna da frente",
+            "A lapela dele enrolada na perna"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "O gancho por dentro da perna é da RA09.",
+            "Puxar a calça de trás também é da RA09.",
+            "Empurrar a perna da frente com o gancho é da RA09.",
+            "Certo: a lapela presa na perna é a marca da worm guard."
+          ]
+        },
+        {
+          "id": "RA05-Q8",
+          "tipo": "situacao",
+          "enunciado": "Ele cai de lado com a lapela esticada. O que faz agora?",
+          "alternativas": [
+            "Solta a lapela e espera ele levantar",
+            "Acompanha a raspagem e sobe por cima",
+            "Fica deitado e fecha a guarda",
+            "Puxa ele de volta para a worm guard"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Soltar a lapela devolve a base a ele.",
+            "Certo: acompanhar até o fim é ponto-chave.",
+            "Ficar deitado deixa você embaixo, sem terminar a raspagem.",
+            "Voltar à worm guard desfaz a vantagem."
+          ]
+        }
+      ],
+      "ancora_memoria": "Lapela curta e esticada: puxe e empurre juntos.",
+      "dica_drill": "1 minuto em dupla: com a lapela esticada na perna do parceiro, puxe a manga do outro lado, empurre o quadril com o pé e puxe a lapela ao mesmo tempo. Acompanhe a queda e suba. Alterne os lados."
+    }
   },
   {
     "id": "RA06",
@@ -412,7 +1185,161 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/evolucao.mjs"
+    "origem": "tools/fonte-congelada/evolucao.mjs",
+    "quiz": {
+      "id_tecnica": "RA06",
+      "aprovado_em": "2026-12-21",
+      "origem": "inbox/quiz/bloco-12.json",
+      "perguntas": [
+        {
+          "id": "RA06-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Da meia guarda profunda, o que faz a raspagem garçom?",
+          "alternativas": [
+            "Prende o braço dele e gira para cima",
+            "Levanta a perna livre dele como uma bandeja e derruba",
+            "Abre as pernas dele pelo quadril para raspar",
+            "Puxa o tornozelo para a barriga e senta"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Prender o braço é outra ideia, sem levantar a perna.",
+            "Certo: levantar a perna livre tira o apoio dele.",
+            "Abrir as pernas pelo quadril é a cadeira elétrica (RA07).",
+            "Puxar o tornozelo e sentar não derruba ninguém."
+          ]
+        },
+        {
+          "id": "RA06-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Em que momento a garçom funciona melhor?",
+          "alternativas": [
+            "Quando ele levanta o pé livre e recua",
+            "Quando ele solta a perna presa",
+            "Quando ele senta e fecha as pernas",
+            "Quando ele apoia o pé livre no chão"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Com o pé no ar não há o que levantar.",
+            "Sem a perna presa você já perdeu a meia guarda.",
+            "Sentado e fechado, ele não tem pé livre apoiado.",
+            "Certo: o pé apoiado é o que você levanta."
+          ]
+        },
+        {
+          "id": "RA06-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que levantar bem alto o pé livre dele?",
+          "alternativas": [
+            "Sem esse apoio, ele perde a base e cai",
+            "Para a perna presa soltar mais fácil",
+            "Para você passar o braço sob o quadril",
+            "Para ele apoiar o peso nas suas costas"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é o kuzushi; tirar o apoio faz ele cair.",
+            "Soltar a perna presa é o contrário do que você quer.",
+            "Passar o braço sob o quadril é outra ação, sem relação.",
+            "Ele apoiar peso em você bloqueia a raspagem."
+          ]
+        },
+        {
+          "id": "RA06-Q4",
+          "tipo": "erro",
+          "enunciado": "Você empurra com as pernas sem levantar a perna livre. O que acontece?",
+          "alternativas": [
+            "Ele cai e você sobe por cima",
+            "A perna presa sai e você vai às costas",
+            "Ele mantém o pé apoiado e não cai",
+            "Você sai por baixo e fica nas costas"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Sem levantar a perna livre ele não cai.",
+            "A perna presa não sai sozinha.",
+            "Certo: é o erro mais comum.",
+            "Sair por baixo não leva às costas; é o contrário do plano."
+          ]
+        },
+        {
+          "id": "RA06-Q5",
+          "tipo": "continuacao",
+          "enunciado": "O garçom derrubou e você saiu atrás dele, com o quadril colado. O que garante o controle?",
+          "alternativas": [
+            "Voltar para baixo e abraçar a perna",
+            "Levantar e dar a volta pela frente",
+            "Agarrar a cintura e colocar o gancho",
+            "Soltar tudo e esperar ele virar"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Voltar para baixo desfaz a raspagem.",
+            "Pela frente, ele abaixa o quadril e segura você.",
+            "Certo: a cintura impede o giro e o gancho firma as costas (RA12).",
+            "Sem contato, ele vira de frente e recompõe."
+          ],
+          "tecnica_relacionada": "RA12"
+        },
+        {
+          "id": "RA06-Q6",
+          "tipo": "situacao",
+          "enunciado": "Depois de empurrar a perna presa, por onde você sai?",
+          "alternativas": [
+            "De lado, por trás dele",
+            "Por baixo, entre as pernas dele",
+            "Pela frente, com a cabeça levantada",
+            "Para trás, voltando à meia guarda"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: a ficha manda sair de lado, não por baixo.",
+            "Por baixo é o erro: você fica sob o peso dele.",
+            "Pela frente deixa a cabeça no caminho do sprawl.",
+            "Voltar à meia guarda é abandonar a raspagem."
+          ]
+        },
+        {
+          "id": "RA06-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Garçom e cadeira elétrica (RA07) levantam a perna livre. O que só a garçom usa?",
+          "alternativas": [
+            "O lockdown esticado como alavanca",
+            "O ombro passado sob a perna livre",
+            "A abertura forçada do quadril dele",
+            "Parte da meia guarda profunda, sem lockdown"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "O lockdown esticado é da cadeira elétrica.",
+            "O ombro sob a perna livre também é da cadeira elétrica.",
+            "Forçar o quadril é risco da cadeira elétrica, não da garçom.",
+            "Certo: a garçom nasce da meia guarda profunda, sem lockdown."
+          ]
+        },
+        {
+          "id": "RA06-Q8",
+          "tipo": "prerequisito",
+          "enunciado": "Qual é a pegada da garçom na perna livre dele?",
+          "alternativas": [
+            "A coxa, puxada para a sua barriga",
+            "O pé, levantado com o braço",
+            "O joelho, empurrado para fora",
+            "A calça na cintura, puxada para trás"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "A coxa puxada para a barriga não levanta a perna.",
+            "Certo: a ficha manda segurar o pé da perna livre.",
+            "Empurrar o joelho para fora abre a perna, não derruba.",
+            "Puxar a calça na cintura não tira o apoio do pé."
+          ]
+        }
+      ],
+      "ancora_memoria": "Pé livre no ar, perna presa empurrada: saia de lado.",
+      "dica_drill": "1 minuto em dupla: da meia guarda profunda, quando o parceiro apoiar o pé livre, levante-o bem alto com o braço, empurre a perna presa com as pernas e saia de lado. Alterne os lados."
+    }
   },
   {
     "id": "RA07",
@@ -479,7 +1406,162 @@
       }
     ],
     "seguranca": "A abertura das pernas pode lesionar a virilha e o quadril: abra devagar e solte no primeiro sinal. Confira o regulamento do seu evento; o professor decide.",
-    "origem": "tools/fonte-congelada/evolucao.mjs"
+    "origem": "tools/fonte-congelada/evolucao.mjs",
+    "quiz": {
+      "id_tecnica": "RA07",
+      "aprovado_em": "2026-12-21",
+      "origem": "inbox/quiz/bloco-12.json",
+      "perguntas": [
+        {
+          "id": "RA07-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Qual é o objetivo da cadeira elétrica?",
+          "alternativas": [
+            "Do lockdown, inverter e sair às costas",
+            "Do lockdown, abrir a perna dele por baixo e raspar",
+            "Da meia guarda profunda, levantar o pé como bandeja",
+            "Do lockdown, prender o braço e finalizar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Inverter para as costas é o berimbolo (RA01).",
+            "Certo: do lockdown, o ombro por baixo abre a perna e raspa.",
+            "Levantar o pé como bandeja é a garçom (RA06).",
+            "A cadeira elétrica raspa; finalização é outra fase."
+          ]
+        },
+        {
+          "id": "RA07-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "O que precisa estar firme antes de passar o ombro?",
+          "alternativas": [
+            "Lockdown e gola dele",
+            "De La Riva e underhook",
+            "Meia guarda profunda e cabeça escondida",
+            "Lockdown e underhook"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "A gola não faz parte do que esta raspagem exige.",
+            "A De La Riva é outra guarda, sem lockdown.",
+            "A meia guarda profunda é a partida da garçom (RA06).",
+            "Certo: lockdown mais underhook, como diz a ficha."
+          ]
+        },
+        {
+          "id": "RA07-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que manter o lockdown esticado o tempo todo?",
+          "alternativas": [
+            "Ele prende a perna e vira alavanca para abrir",
+            "Para o parceiro soltar o underhook",
+            "Para ficar mais perto do quadril dele",
+            "Para travar o braço dele no tronco"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é o princípio da alavanca.",
+            "Soltar o underhook não é efeito do lockdown.",
+            "O lockdown prende a perna; a distância não muda.",
+            "O lockdown não prende o braço dele."
+          ]
+        },
+        {
+          "id": "RA07-Q4",
+          "tipo": "erro",
+          "enunciado": "O seu ombro não está bem embaixo da perna livre. O que acontece?",
+          "alternativas": [
+            "A perna dele sobe e você raspa fácil",
+            "Ele cai de lado sem você fazer nada",
+            "Você perde o apoio e a perna dele não sobe",
+            "Você abre o lockdown e vai às costas"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Sem o ombro sob a perna, ela não sobe.",
+            "Ele não cai sozinho sem a alavanca.",
+            "Certo: o ombro bem embaixo é o ponto de apoio.",
+            "Abrir o lockdown não leva às costas."
+          ]
+        },
+        {
+          "id": "RA07-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você raspou com a cadeira elétrica. Qual é a sequência mais direta?",
+          "alternativas": [
+            "Meia guarda profunda, entrando de novo",
+            "Lockdown, voltando a travar a perna",
+            "Controle do 100 kg, por cima",
+            "Raspagem garçom, levantando o pé livre"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "A meia guarda profunda (GM08) é vizinha e fica por baixo.",
+            "O lockdown (GM09) é a posição de partida, não o fim.",
+            "Certo: a ficha leva ao controle do 100 kg (L18).",
+            "A garçom (RA06) é outra raspagem, de outra guarda."
+          ],
+          "tecnica_relacionada": "L18"
+        },
+        {
+          "id": "RA07-Q6",
+          "tipo": "situacao",
+          "enunciado": "Você tem lockdown e underhook. O que faz com o ombro?",
+          "alternativas": [
+            "Passa por baixo da perna livre dele",
+            "Apoia na cabeça dele e empurra",
+            "Sobe no peito dele e solta o lockdown",
+            "Gira o ombro para fora, afastando"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: o ombro sob a perna livre é o passo da técnica.",
+            "Empurrar a cabeça não abre a perna.",
+            "Soltar o lockdown tira a alavanca.",
+            "Afastar o ombro desfaz o ponto de apoio."
+          ]
+        },
+        {
+          "id": "RA07-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Cadeira elétrica e garçom (RA06) levantam a perna livre. O que só a elétrica usa?",
+          "alternativas": [
+            "O braço levantando o pé como bandeja",
+            "A cabeça escondida na meia guarda profunda",
+            "A saída de lado, por trás dele",
+            "O lockdown esticado travando a perna"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Levantar o pé como bandeja é da garçom.",
+            "A cabeça escondida é da garçom, sem lockdown.",
+            "Sair de lado por trás é da garçom.",
+            "Certo: o lockdown é a marca da cadeira elétrica."
+          ]
+        },
+        {
+          "id": "RA07-Q8",
+          "tipo": "situacao",
+          "enunciado": "Quando soltar a abertura das pernas do parceiro?",
+          "alternativas": [
+            "Só quando a perna estiver quase aberta",
+            "No primeiro sinal de desconforto dele",
+            "Depois de terminar a raspagem",
+            "Quando ele parar de resistir"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Esperar quase abrir já pode machucar o quadril.",
+            "Certo: a ficha manda soltar no primeiro sinal.",
+            "Terminar a raspagem demora e aumenta o risco.",
+            "Parar de resistir pode ser tarde demais para a virilha."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Lockdown esticado, ombro embaixo, abra devagar.",
+      "dica_drill": "1 minuto em dupla, bem devagar: do lockdown com underhook, passe o ombro sob a perna livre e estique o lockdown, abrindo sem forçar, e solte ao primeiro sinal do parceiro."
+    }
   },
   {
     "id": "RA08",
@@ -546,7 +1628,161 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/evolucao.mjs"
+    "origem": "tools/fonte-congelada/evolucao.mjs",
+    "quiz": {
+      "id_tecnica": "RA08",
+      "aprovado_em": "2026-12-21",
+      "origem": "inbox/quiz/bloco-12.json",
+      "perguntas": [
+        {
+          "id": "RA08-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Qual é o objetivo da raspagem do single-leg X?",
+          "alternativas": [
+            "Prender o braço dele e girar às costas",
+            "Derrubar ele sentado e levantar por cima",
+            "Abrir a guarda dele e passar por baixo",
+            "Raspar levantando a perna livre como bandeja"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Prender o braço é outra linha, sem o tornozelo preso.",
+            "Certo: o quadril empurrado derruba e você levanta por cima.",
+            "Passar por baixo é inversão, não a single-leg X.",
+            "Levantar a perna livre como bandeja é a garçom (RA06)."
+          ]
+        },
+        {
+          "id": "RA08-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "O que precisa estar preso antes de empurrar o quadril?",
+          "alternativas": [
+            "As duas mangas dele, na altura do cotovelo",
+            "A faixa dele por trás, na cintura",
+            "O joelho de trás dele, por dentro",
+            "O tornozelo dele, na single-leg X"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Duas mangas é pegada de guarda aberta.",
+            "A faixa por trás é pegada de costas.",
+            "O joelho de trás é outra pegada, sem relação.",
+            "Certo: tornozelo preso é o prerrequisito."
+          ]
+        },
+        {
+          "id": "RA08-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que empurrar na diagonal, para trás e para fora?",
+          "alternativas": [
+            "É a direção em que ele tem menos apoio",
+            "Para ele pisar à frente e firmar",
+            "Para você soltar o tornozelo dele",
+            "Para a perna dele esticar e travar"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é o kuzushi; a diagonal tira o apoio dele.",
+            "Pisar à frente é o que você quer evitar.",
+            "Soltar o tornozelo estraga a raspagem.",
+            "A perna esticada trava e impede a queda."
+          ]
+        },
+        {
+          "id": "RA08-Q4",
+          "tipo": "erro",
+          "enunciado": "Você solta a perna para levantar. O que acontece?",
+          "alternativas": [
+            "Ele cai sentado e você passa fácil",
+            "Ele fica preso e você levanta rápido",
+            "Perde a vantagem e ele pode atacar sua perna",
+            "Você termina por cima com controle"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Sem a perna presa, ele não cai sentado.",
+            "Com a perna solta, ele não fica mais preso a você.",
+            "Certo: é o erro mais comum.",
+            "Sem a perna, o controle por cima some."
+          ]
+        },
+        {
+          "id": "RA08-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Ele caiu sentado, mas puxa você de volta e não deixa levantar. Qual ataque aproveita a perna presa?",
+          "alternativas": [
+            "Soltar o tornozelo e puxar a gola com as duas mãos",
+            "Abrir os joelhos e rolar para trás",
+            "Esticar o tornozelo com o antebraço no tendão",
+            "Dobrar o braço dele atrás das costas"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Soltar o tornozelo entrega o único controle que você tem.",
+            "Joelhos abertos deixam a perna dele sair.",
+            "Certo: a posição já é a da chave de pé reta (PE02).",
+            "O braço está longe; a perna é que está presa."
+          ],
+          "tecnica_relacionada": "PE02"
+        },
+        {
+          "id": "RA08-Q6",
+          "tipo": "situacao",
+          "enunciado": "Ele cai sentado e você ainda segura o tornozelo. Como levanta?",
+          "alternativas": [
+            "Com a levantada técnica, segurando a perna",
+            "Soltando o tornozelo e correndo",
+            "Rolando para trás sobre o ombro",
+            "Sentando junto e fechando a guarda"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: a ficha manda levantar segurando a perna.",
+            "Soltar o tornozelo perde a vantagem.",
+            "Rolar para trás não leva a ficar de pé.",
+            "Sentar junto desfaz a raspagem e devolve a guarda a ele."
+          ]
+        },
+        {
+          "id": "RA08-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Single-leg X e Reverse De La Riva (RA09) raspam quem está em pé. Qual a marca da single-leg X?",
+          "alternativas": [
+            "Gancho por dentro da perna da frente, puxando a calça",
+            "Lapela presa na perna dele",
+            "Laço enrolado no braço dele",
+            "Prender o tornozelo e empurrar o quadril com o pé"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "O gancho por dentro da perna é da RA09.",
+            "A lapela na perna é a worm guard (RA05).",
+            "O laço no braço é da guarda laço (RA04).",
+            "Certo: tornozelo preso e pé no quadril."
+          ]
+        },
+        {
+          "id": "RA08-Q8",
+          "tipo": "erro",
+          "enunciado": "Até quando você deve segurar o tornozelo?",
+          "alternativas": [
+            "Até ele cair sentado",
+            "Até estar em pé",
+            "Até o pé empurrar o quadril",
+            "Até a perna de dentro subir"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Soltar quando ele senta deixa ele recuperar.",
+            "Certo: a ficha manda segurar o tornozelo até estar em pé.",
+            "O pé empurra o quadril no começo; a pegada dura mais.",
+            "A perna de dentro sobe no meio; soltar ali ainda é cedo."
+          ]
+        }
+      ],
+      "ancora_memoria": "Empurre o quadril na diagonal; só solte o tornozelo em pé.",
+      "dica_drill": "1 minuto em dupla: da single-leg X com o tornozelo preso, empurre o quadril na diagonal, deixe o parceiro sentar e levante com a levantada técnica sem soltar a perna. Alterne os lados."
+    }
   },
   {
     "id": "RA09",
@@ -617,7 +1853,161 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/evolucao.mjs"
+    "origem": "tools/fonte-congelada/evolucao.mjs",
+    "quiz": {
+      "id_tecnica": "RA09",
+      "aprovado_em": "2026-12-21",
+      "origem": "inbox/quiz/bloco-12.json",
+      "perguntas": [
+        {
+          "id": "RA09-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Qual é o objetivo da raspagem da Reverse De La Riva?",
+          "alternativas": [
+            "Inverter por baixo das pernas e sair nas costas",
+            "Desequilibrar com o gancho e subir por cima ou entrar na 50/50",
+            "Levantar a perna livre como bandeja e derrubar",
+            "Prender o tornozelo e empurrar o quadril com o pé"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Inverter por baixo e sair nas costas é o beijo do dragão (RA02).",
+            "Certo: o gancho desequilibra e você sobe ou entra na 50/50.",
+            "Levantar a perna livre como bandeja é a garçom (RA06).",
+            "Prender o tornozelo e empurrar o quadril é a single-leg X (RA08)."
+          ]
+        },
+        {
+          "id": "RA09-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Qual pegada você precisa além do gancho por dentro?",
+          "alternativas": [
+            "A gola dele, do mesmo lado do gancho",
+            "A lapela enrolada na perna da frente",
+            "A manga dele, do lado do gancho",
+            "A calça da perna de trás dele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "A gola não faz parte desta raspagem.",
+            "A lapela na perna é da worm guard (RA05).",
+            "A manga puxa o braço, não a base de trás.",
+            "Certo: a calça de trás é a pegada certa."
+          ]
+        },
+        {
+          "id": "RA09-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que puxar a perna de trás antes de empurrar a da frente?",
+          "alternativas": [
+            "Tira a base de trás para a da frente cair",
+            "Para ele pisar à frente e recuperar",
+            "Para a perna da frente soltar o gancho",
+            "Para você ficar longe e evitar a passagem"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é o kuzushi; sem a base de trás, a da frente cede.",
+            "Pisar à frente é a reação que você quer evitar.",
+            "O gancho precisa ficar firme por dentro.",
+            "Ficar longe não tira a base dele."
+          ]
+        },
+        {
+          "id": "RA09-Q4",
+          "tipo": "erro",
+          "enunciado": "Você raspa sem puxar a perna de trás. O que acontece?",
+          "alternativas": [
+            "Ele cai de lado e você sobe",
+            "Você termina na 50/50 com a perna presa",
+            "Ele pisa à frente e recupera a base",
+            "Você sai nas costas dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Sem puxar a de trás, ele não cai.",
+            "Para entrar na 50/50 a raspagem precisa ter funcionado.",
+            "Certo: é o erro mais comum.",
+            "Nas costas se chega pelo beijo do dragão, não por esta raspagem."
+          ]
+        },
+        {
+          "id": "RA09-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Ele pisa à frente depois da raspagem e vocês ficam de frente, sentados. Como manter o controle da perna?",
+          "alternativas": [
+            "Soltar o gancho e fechar a guarda",
+            "Levantar rápido e largar a calça",
+            "Entrelaçar as pernas e prender o joelho dele",
+            "Esticar a perna e empurrar o peito dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Sentado de frente, ele sai antes de a guarda fechar.",
+            "Sem a calça, ele recolhe a perna e avança.",
+            "Certo: as pernas entrelaçadas seguram a posição na 50/50 (GM06).",
+            "Esticar a perna afasta você e solta o controle."
+          ],
+          "tecnica_relacionada": "GM06"
+        },
+        {
+          "id": "RA09-Q6",
+          "tipo": "situacao",
+          "enunciado": "Gancho por dentro e calça de trás presa. O que faz primeiro?",
+          "alternativas": [
+            "Puxar a perna de trás com a mão",
+            "Empurrar com o gancho antes de puxar",
+            "Levar a cabeça sob o quadril dele",
+            "Soltar a calça e sentar"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: puxar a base de trás vem antes do empurrão.",
+            "Empurrar antes faz ele pisar e recuperar.",
+            "A cabeça sob o quadril é o beijo do dragão (RA02).",
+            "Soltar a calça perde a pegada."
+          ]
+        },
+        {
+          "id": "RA09-Q7",
+          "tipo": "comparacao",
+          "enunciado": "A raspagem RA09 e o beijo do dragão (RA02) saem da mesma guarda. O que faz a raspagem?",
+          "alternativas": [
+            "Inverte por baixo e sai nas costas",
+            "Fica embaixo e prende a perna com o braço",
+            "Passa a cabeça sob o quadril dele",
+            "Desequilibra e sobe por cima, sem passar por baixo"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Inverter por baixo e sair nas costas é o beijo.",
+            "Prender a perna com o braço faz parte da saída do beijo.",
+            "Passar a cabeça sob o quadril é o começo do beijo.",
+            "Certo: a raspagem sobe por cima ou vai à 50/50."
+          ]
+        },
+        {
+          "id": "RA09-Q8",
+          "tipo": "situacao",
+          "enunciado": "Ele cai ao sentir o empurrão do gancho. O que você faz?",
+          "alternativas": [
+            "Espera ele levantar para raspar de novo",
+            "Segue rápido por cima ou entra na 50/50",
+            "Solta a calça e fecha a guarda",
+            "Fica deitado, mantendo o gancho"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Esperar devolve a base a ele.",
+            "Certo: seguir rápido evita ficar embaixo.",
+            "Fechar a guarda abandona a raspagem.",
+            "Ficar deitado, sem subir, deixa você embaixo dele."
+          ]
+        }
+      ],
+      "ancora_memoria": "Puxe a perna de trás antes de empurrar a da frente.",
+      "dica_drill": "1 minuto em dupla: com o gancho por dentro e a calça de trás presa, puxe a perna de trás, empurre a da frente com o gancho e suba rápido por cima ou entre na 50/50. Alterne os lados."
+    }
   },
   {
     "id": "RA10",
@@ -713,7 +2103,162 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/evolucao.mjs"
+    "origem": "tools/fonte-congelada/evolucao.mjs",
+    "quiz": {
+      "id_tecnica": "RA10",
+      "aprovado_em": "2026-12-21",
+      "origem": "inbox/quiz/bloco-12.json",
+      "perguntas": [
+        {
+          "id": "RA10-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Na 50/50, a posição empatou. O que você tenta ao segurar o pé dele e girar sentado?",
+          "alternativas": [
+            "Finalizar o pé dele girando o calcanhar",
+            "Sair por cima levantando a perna do adversário",
+            "Ir às costas puxando o quadril dele",
+            "Manter as pernas travadas e esperar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Finalizar o pé é a chave de calcanhar externa (PE06).",
+            "Certo: levantar a perna dele leva você por cima.",
+            "Ir às costas pelo leg drag é outra técnica (CA06).",
+            "Manter a 50/50 parada não é raspar."
+          ]
+        },
+        {
+          "id": "RA10-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "O que precisa estar firme antes de sentar e girar?",
+          "alternativas": [
+            "A gola dele, bem alta",
+            "O braço dele, preso no peito",
+            "Os dois ganchos nas costas dele",
+            "O controle do pé dele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "A gola não entra nesta raspagem.",
+            "Prender o braço no peito é outro controle.",
+            "Ganchos nas costas são de outra posição.",
+            "Certo: o controle do pé sustenta a raspagem."
+          ]
+        },
+        {
+          "id": "RA10-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que sentar antes de girar para o lado da perna presa?",
+          "alternativas": [
+            "Sentado, você gira o quadril sem ele virar junto",
+            "Sentado, ele solta o pé sozinho",
+            "Sentado, a perna dele fica mais pesada",
+            "Sentado, você já termina por cima"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é o kuzushi com o quadril; sentar evita o giro conjunto.",
+            "Ele não solta o pé; o controle é seu.",
+            "O peso da perna dele não muda por você sentar.",
+            "Sentar ainda não leva por cima; falta girar e levantar."
+          ]
+        },
+        {
+          "id": "RA10-Q4",
+          "tipo": "erro",
+          "enunciado": "Você gira deitado, sem sentar. O que acontece?",
+          "alternativas": [
+            "Ele cai de costas e você sobe por cima",
+            "A perna dele sobe e você passa a guarda",
+            "Ele vira junto e a 50/50 continua",
+            "Você chega às costas"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Sem sentar, não há desequilíbrio para ele cair.",
+            "A perna só sobe se você girar com o quadril.",
+            "Certo: é o erro mais comum.",
+            "Girar deitado não leva às costas."
+          ]
+        },
+        {
+          "id": "RA10-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você subiu com a perna dele ainda na mão e ele tenta recompor a guarda. Como passar?",
+          "alternativas": [
+            "Sentar de novo e puxar o calcanhar dele",
+            "Soltar a perna e recuar em pé",
+            "Cruzar a perna dele para o lado e colar o peito",
+            "Empurrar os dois joelhos para o chão e esperar"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Sentar devolve a posição de empate.",
+            "Recuar dá o tempo que ele precisa para recompor.",
+            "Certo: a perna cruzada tira o quadril dele do caminho (P13).",
+            "Parado, ele coloca o joelho na frente de novo."
+          ],
+          "tecnica_relacionada": "P13"
+        },
+        {
+          "id": "RA10-Q6",
+          "tipo": "situacao",
+          "enunciado": "Você tem o pé e a calça dele. Qual a próxima ação?",
+          "alternativas": [
+            "Sentar e girar para o lado da perna presa",
+            "Levantar a perna dele antes de sentar",
+            "Girar deitado, para o lado da perna livre",
+            "Soltar o pé e esconder o calcanhar"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: sentar e girar vêm antes de levantar a perna.",
+            "Levantar antes de sentar não tem alavanca.",
+            "Girar deitado é o erro mais comum.",
+            "Soltar o pé perde o controle da raspagem."
+          ]
+        },
+        {
+          "id": "RA10-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Da 50/50 dá para raspar ou ir para uma chave de calcanhar (PE06). Qual a meta da raspagem?",
+          "alternativas": [
+            "Torcer o calcanhar dele para finalizar",
+            "Pegar as costas e colocar os ganchos",
+            "Prender a perna e esperar ele sentar",
+            "Ficar por cima, passando a guarda"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Torcer o calcanhar é a PE06.",
+            "Pegar as costas é o destino do leg drag (CA06).",
+            "Esperar ele sentar não resolve a posição.",
+            "Certo: a raspagem vai por cima; finalizar é outro objetivo."
+          ]
+        },
+        {
+          "id": "RA10-Q8",
+          "tipo": "situacao",
+          "enunciado": "Qual cuidado ter com o seu próprio pé na raspagem?",
+          "alternativas": [
+            "Esticar o calcanhar para fora, bem à vista",
+            "Esconder o seu calcanhar",
+            "Deixar o pé solto no chão, sem tensão",
+            "Cruzar o pé sobre o joelho dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Expor o calcanhar dá ao parceiro a chave de calcanhar.",
+            "Certo: a ficha manda esconder o próprio calcanhar.",
+            "Pé solto no chão também fica exposto ao ataque.",
+            "Cruzar sobre o joelho dele expõe o seu joelho e o seu pé."
+          ],
+          "revisao_professor": true
+        }
+      ],
+      "ancora_memoria": "Primeiro sente, depois gire: calcanhar escondido.",
+      "dica_drill": "1 minuto em dupla, devagar: na 50/50 com o pé dele controlado, sente, gire para o lado da perna presa, levante a perna dele e suba por cima. Esconda o seu calcanhar. Alterne os lados."
+    }
   },
   {
     "id": "RA11",
@@ -807,7 +2352,161 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/evolucao.mjs"
+    "origem": "tools/fonte-congelada/evolucao.mjs",
+    "quiz": {
+      "id_tecnica": "RA11",
+      "aprovado_em": "2026-12-21",
+      "origem": "inbox/quiz/bloco-12.json",
+      "perguntas": [
+        {
+          "id": "RA11-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Da guarda sentada, você domina o punho e o tríceps dele. O que quer conseguir com esse controle?",
+          "alternativas": [
+            "Dobrar o braço e torcer o ombro dele",
+            "Tirar o braço da frente e sair atrás dele",
+            "Derrubar de lado e passar a guarda",
+            "Girar por baixo das pernas e subir"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Torcer o ombro pede outra pegada, em figura quatro.",
+            "Certo: com o braço fora do caminho, as costas ficam abertas.",
+            "Você está sentado, sem altura para passar a guarda.",
+            "Girar por baixo usa ganchos na perna, não o braço."
+          ]
+        },
+        {
+          "id": "RA11-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "Quais pegadas você precisa antes de puxar?",
+          "alternativas": [
+            "Gola e manga do braço oposto",
+            "Faixa e calça de trás dele",
+            "As duas mangas, na altura do punho",
+            "Punho e tríceps do mesmo braço"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Gola e manga são pegadas de guarda fechada.",
+            "Faixa e calça de trás são do berimbolo (RA01).",
+            "As duas mangas não prendem o tríceps.",
+            "Certo: um controla a mão e o outro o braço inteiro, sem deixar ele puxar de volta."
+          ]
+        },
+        {
+          "id": "RA11-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que puxar o braço e se mover ao mesmo tempo?",
+          "alternativas": [
+            "O ângulo novo nasce quando seu corpo sai da frente",
+            "Para ele soltar o braço sozinho",
+            "Para você ficar de frente com o peito dele",
+            "Para esticar o braço e finalizar o ombro"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é o princípio do ângulo.",
+            "Ele não solta o braço sozinho.",
+            "Ficar de frente é o oposto de ir às costas.",
+            "Esticar o braço para finalizar é outro objetivo."
+          ]
+        },
+        {
+          "id": "RA11-Q4",
+          "tipo": "erro",
+          "enunciado": "Você puxa o braço sem tirar o corpo do lugar. O que acontece?",
+          "alternativas": [
+            "Você chega às costas sem precisar sair do lugar",
+            "Ele cai de lado e você sobe",
+            "Você segue de frente e ele recupera a posição",
+            "O braço dele solta e você pega a perna"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Sem sair do lugar, não há ângulo para as costas.",
+            "Ele não cai só porque o braço passou.",
+            "Certo: é o erro mais comum.",
+            "Pegar a perna não vem de um arm drag parado."
+          ]
+        },
+        {
+          "id": "RA11-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você saiu do lado e já abraça o tronco dele por trás. O que firma a posição?",
+          "alternativas": [
+            "As duas mãos no punho dele e o corpo todo de lado",
+            "Os pés cruzados na barriga, sem as mãos",
+            "Um braço por cima, outro por baixo e os ganchos",
+            "O joelho nas costas e a mão na gola"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Só o punho deixa o tronco livre para girar.",
+            "Pés cruzados expõem o tornozelo e não seguram o tronco.",
+            "Certo: o cinto de segurança com ganchos segura tronco e quadril (C05).",
+            "O joelho afasta o seu peito e abre espaço para ele virar."
+          ],
+          "tecnica_relacionada": "C05"
+        },
+        {
+          "id": "RA11-Q6",
+          "tipo": "situacao",
+          "enunciado": "Você tem o punho com a mão cruzada e o tríceps. Qual o próximo movimento?",
+          "alternativas": [
+            "Puxar o braço pelo seu corpo e sair de lado",
+            "Empurrar o braço para longe de você",
+            "Soltar o tríceps e pegar a gola do outro lado",
+            "Sentar e fechar a guarda em volta dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: puxar e sair de lado cria o ângulo.",
+            "Empurrar o braço afasta a linha de ataque.",
+            "Soltar o tríceps perde o controle do braço.",
+            "Fechar a guarda abandona o arm drag."
+          ]
+        },
+        {
+          "id": "RA11-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Arm drag para as costas e arm drag em pé (NE05) usam o mesmo puxão. O que muda?",
+          "alternativas": [
+            "Aqui você puxa em pé, de frente para ele",
+            "Aqui você finaliza o braço dele",
+            "Aqui você inverte por baixo das pernas",
+            "Aqui você puxa sentado, da guarda sentada"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Em pé é a NE05, não esta ficha.",
+            "O objetivo é chegar às costas, não finalizar.",
+            "Inverter por baixo das pernas é do berimbolo (RA01).",
+            "Certo: esta ficha parte da guarda sentada."
+          ]
+        },
+        {
+          "id": "RA11-Q8",
+          "tipo": "situacao",
+          "enunciado": "Ao sair de lado, para onde vai a sua cabeça?",
+          "alternativas": [
+            "Para o peito dele",
+            "Perto das costas dele",
+            "Para longe, esticando o corpo",
+            "Por baixo do braço dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Ir ao peito dele mantém você de frente.",
+            "Certo: a cabeça perto das costas dele é ponto-chave.",
+            "Esticar o corpo longe perde o controle.",
+            "Passar sob o braço dele expõe você à reação dele."
+          ]
+        }
+      ],
+      "ancora_memoria": "Puxe e saia do lugar: o braço vai, você vai junto.",
+      "dica_drill": "1 minuto em dupla: da guarda sentada, punho com a mão cruzada e tríceps com a outra, puxe o braço pelo seu corpo e saia de lado até abraçar as costas. Alterne os lados."
+    }
   },
   {
     "id": "RA12",
@@ -873,6 +2572,160 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/evolucao.mjs"
+    "origem": "tools/fonte-congelada/evolucao.mjs",
+    "quiz": {
+      "id_tecnica": "RA12",
+      "aprovado_em": "2026-12-21",
+      "origem": "inbox/quiz/bloco-12.json",
+      "perguntas": [
+        {
+          "id": "RA12-Q1",
+          "tipo": "objetivo",
+          "enunciado": "Da meia guarda profunda, ele segura a base para não cair. Onde você quer chegar ao sair com o quadril?",
+          "alternativas": [
+            "À frente dele, com a cabeça no peito",
+            "Atrás dele, pronto para colocar o gancho",
+            "Por baixo, com o pé livre dele na mão",
+            "Ao lado, com as pernas dele abertas"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Pela frente, ele abaixa o quadril e segura você.",
+            "Certo: quando ele não cai, sair por trás leva às costas.",
+            "Levantar o pé é a raspagem garçom, que ele já defendeu.",
+            "Abrir as pernas é da cadeira elétrica (RA07)."
+          ]
+        },
+        {
+          "id": "RA12-Q2",
+          "tipo": "prerequisito",
+          "enunciado": "O que precisa estar firme antes de sair com o quadril?",
+          "alternativas": [
+            "As duas mangas dele e a guarda aberta",
+            "O braço dele preso e o corpo de frente",
+            "O lockdown esticado e o underhook",
+            "A perna dele presa e a cabeça escondida"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Mangas e guarda aberta são de outra guarda.",
+            "Corpo de frente é o oposto de sair por trás.",
+            "Lockdown e underhook são da cadeira elétrica (RA07).",
+            "Certo: perna presa e cabeça escondida."
+          ]
+        },
+        {
+          "id": "RA12-Q3",
+          "tipo": "principio",
+          "enunciado": "Por que controlar o quadril dele ao sair por trás?",
+          "alternativas": [
+            "Sem o giro do quadril dele, ele não volta de frente",
+            "Para ele afastar a perna presa",
+            "Para você ficar embaixo do peso dele",
+            "Para o gancho entrar sem agarrar a faixa"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: é o princípio do quadril; controlar impede o giro.",
+            "Afastar a perna presa libera ele.",
+            "Ficar sob o peso dele é o contrário do plano.",
+            "A faixa ou a cintura é pegada certa."
+          ]
+        },
+        {
+          "id": "RA12-Q4",
+          "tipo": "erro",
+          "enunciado": "Você sobe pela frente em vez de sair por trás. O que acontece?",
+          "alternativas": [
+            "Você chega às costas mais rápido",
+            "Ele cai de lado e você passa por cima",
+            "Ele faz o sprawl e te segura embaixo",
+            "A perna dele solta e você vira para ele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Pela frente, as costas ficam longe.",
+            "Cair de lado não decorre de subir pela frente.",
+            "Certo: é o erro mais comum.",
+            "A perna presa não solta por isso."
+          ]
+        },
+        {
+          "id": "RA12-Q5",
+          "tipo": "continuacao",
+          "enunciado": "Você já subiu nas costas e quer firmar o controle. Qual é a sequência mais direta?",
+          "alternativas": [
+            "Raspagem garçom, voltando para a guarda",
+            "Meia guarda profunda, entrando de novo",
+            "Cinto de segurança e ganchos",
+            "Raspagem da meia guarda funda, por baixo"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "A garçom (RA06) é de antes, não depois.",
+            "Voltar à meia guarda profunda (GM08) desfaz o ataque.",
+            "Certo: a ficha liga ao cinto de segurança e aos ganchos (C05).",
+            "A raspagem R12 termina por cima, não nas costas."
+          ],
+          "tecnica_relacionada": "C05"
+        },
+        {
+          "id": "RA12-Q6",
+          "tipo": "situacao",
+          "enunciado": "Ele gira o quadril para ficar de frente. O que você faz?",
+          "alternativas": [
+            "Controla o quadril e sai por trás",
+            "Sobe pela frente com a cabeça",
+            "Solta a perna presa e levanta para passar",
+            "Abre a guarda e fecha as pernas nele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Certo: controlar o quadril e sair por trás é a base da técnica.",
+            "Subir pela frente é o erro comum.",
+            "Soltar a perna presa devolve a posição a ele.",
+            "Fechar as pernas não segue o plano das costas."
+          ]
+        },
+        {
+          "id": "RA12-Q7",
+          "tipo": "comparacao",
+          "enunciado": "Garçom (RA06) e costas da meia guarda profunda partem da mesma guarda. O que só esta técnica busca?",
+          "alternativas": [
+            "Levantar o pé livre como bandeja",
+            "Terminar no 100 kg, por cima",
+            "Empurrar a perna presa para derrubar",
+            "Terminar nas costas, não por cima"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Levantar o pé como bandeja é a garçom.",
+            "Terminar no 100 kg é o destino da garçom.",
+            "Empurrar a perna presa também é da garçom.",
+            "Certo: esta ficha termina nas costas."
+          ]
+        },
+        {
+          "id": "RA12-Q8",
+          "tipo": "situacao",
+          "enunciado": "Você chegou atrás dele. O que faz logo em seguida?",
+          "alternativas": [
+            "Solta a faixa e recua",
+            "Coloca o gancho",
+            "Sobe pela frente com a cabeça",
+            "Fecha a guarda por baixo"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Soltar a faixa perde o controle.",
+            "Certo: a ficha diz que o gancho entra logo.",
+            "Subir pela frente é o erro mais comum.",
+            "Fechar a guarda desfaz o ataque."
+          ]
+        }
+      ],
+      "ancora_memoria": "Saia por trás, nunca pela frente: gancho entra logo.",
+      "dica_drill": "1 minuto em dupla: da meia guarda profunda com a perna dele presa, controle o quadril, saia por trás, agarre a faixa e coloque o gancho antes de ele girar. Alterne os lados."
+    }
   }
 ]

@@ -774,9 +774,12 @@ for (const g of guias) {
       ![g.nome, g.posicao_partida, g.posicao_chegada, g.cuidado, g.grupo].every(textoGuia) ||
       nomesGuias.has(g.nome.toLowerCase()) || !Array.isArray(g.passos) || g.passos.length !== 3 ||
       !g.passos.every(textoGuia) || new Set(g.passos).size !== 3 ||
-      Object.keys(g).some(k => !['id','nome','grupo','posicao_partida','posicao_chegada','passos','cuidado'].includes(k))) {
+      Object.keys(g).some(k => !['id','nome','grupo','posicao_partida','posicao_chegada','passos','cuidado','tecnica_id','revisao_professor'].includes(k))) {
     erros.push('Guia inválido ou duplicado ' + g.id);
   }
+  // Técnica da base mais próxima do guia (opcional). Só entra quando a relação é clara.
+  if ('tecnica_id' in g && !saidaTecnicas.some(t => t.id === g.tecnica_id)) erros.push(`Guia ${g.id}: tecnica_id inexistente ${g.tecnica_id}`);
+  if ('revisao_professor' in g && g.revisao_professor !== true) erros.push(`Guia ${g.id}: revisao_professor só aceita true`);
   codigos.add(g.id);
   nomesGuias.add(String(g.nome).toLowerCase());
 }
@@ -789,7 +792,9 @@ if (erros.length) {
 }
 
 // versao = hash do conteúdo: gerar duas vezes sem mudança dá o mesmo arquivo.
-const conteudo = { blocos: BLOCOS.map(({ id, nome, fase }) => ({ id, nome, fase })), fases: FASES, modalidades: MODALIDADES, principios: PRINCIPIOS, redirecionados: REDIRECIONADOS, tecnicas: saidaTecnicas, guias };
+const conteudo = { blocos: BLOCOS.map(({ id, nome, fase }) => ({ id, nome, fase })), fases: FASES, modalidades: MODALIDADES, principios: PRINCIPIOS, redirecionados: REDIRECIONADOS, tecnicas: saidaTecnicas,
+  // A marca de revisão é interna, como nas ligações: não vai para o app.
+  guias: guias.map(({ revisao_professor, ...g }) => g) };
 const versao = createHash('sha1').update(JSON.stringify([conteudo, trilhas])).digest('hex').slice(0, 10);
 if (process.argv.includes('--verificar')) {
   console.log(`OK (só verificação, nada foi escrito): ${saidaTecnicas.length} técnicas, ${lutasPublicadas.length} lutas, ${novidadesPublicadas.length} novidades, versão ${versao}.`);

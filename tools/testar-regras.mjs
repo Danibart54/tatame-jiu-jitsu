@@ -287,8 +287,10 @@ console.log('Item 1: revisão volta no que você errou');
 {
   salvo = null; E.iniciar(arm);
   // Ficha mista: a situação nova tem id próprio e os itens antigos continuam usando o índice.
-  const T = base.tecnicas.find((t) => t.perguntas.length >= 6 && t.perguntas.slice(1).every((p) => p.id === undefined)).id;
-  const tF = base.porId.get(T);
+  // Todas as fichas da base já têm quiz com ids, então a ficha mista é montada aqui.
+  const modelo = base.tecnicas.find((t) => t.perguntas.length >= 7 && t.id !== 'S01');
+  const T = modelo.id;
+  const tF = { ...modelo, perguntas: modelo.perguntas.slice(0, 7).map(({ id, ...p }, i) => (i ? p : { ...p, id: `${T}-aplicacao-1` })) };
   assert.equal(E.chavePergunta(tF, 0), `${T}-aplicacao-1`);
   assert.equal(E.chavePergunta(tF, 3), `${T}#3`);
   E.registrarAnalise({ tecnicaId: T, acertos: 3, total: 5, modo: 'avulsa', perguntas: [E.chavePergunta(tF, 0), `${T}#2`, `${T}#3`, `${T}#4`, `${T}#5`], erradas: [`${T}#2`, `${T}#5`] });

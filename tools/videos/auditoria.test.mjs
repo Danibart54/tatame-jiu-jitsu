@@ -76,7 +76,7 @@ test('Gemini avalia o gabarito junto ao vídeo e o controle inclui a auditoria e
   test.after(()=>{process.env=env;rmSync(dir,{recursive:true,force:true});});
   controle(dir,()=>Date.now()-86400000*2).configurar({rpm:5,tpm:250000,rpd:20,gratuito:true});
   const {tecnicas}=JSON.parse(readFileSync(new URL('../../public/data/tecnicas.json',import.meta.url)));
-  const ficha=tecnicas.find(t=>t.videos?.length && t.perguntas?.some(q=>q.tipo==='detalhe' && !q.youtube_id));
+  const ficha=tecnicas.find(t=>t.videos?.length && t.perguntas?.some(q=>['detalhe','situacao'].includes(q.tipo) && !q.youtube_id));
   const id=ficha.videos[0].youtube_id;
   const mock=test.mock.method(globalThis,'fetch',async(_url,{body})=>{
     const {contents}=JSON.parse(body);

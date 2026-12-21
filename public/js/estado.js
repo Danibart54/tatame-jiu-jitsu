@@ -300,7 +300,7 @@ export function mesclar(local, remoto) {
     // Campos que só existem de um lado (criados por outra versão do app) não se perdem.
     ...velho,
     ...novo,
-    config: { ...velho.config, ...novo.config },
+    config: juntarConfig(velho.config, novo.config),
     atualizadoEm: novo.atualizadoEm,
     excluidos,
     progresso,
@@ -322,6 +322,16 @@ export function mesclar(local, remoto) {
     mobilidade: { ...novo.mobilidade, sessoes: unir(velho.mobilidade.sessoes, novo.mobilidade.sessoes, 'id').sort((x, y) => x.data.localeCompare(y.data)) },
     cadeia: { ...velho.cadeia, ...novo.cadeia, partidas: unir(velho.cadeia.partidas, novo.cadeia.partidas, 'id').sort((x, y) => (x.ts ?? 0) - (y.ts ?? 0)) },
   });
+}
+
+/** Vale a configuração do lado salvo por último, menos o plano "Meu jogo": nele vale a edição mais recente. */
+function juntarConfig(velho, novo) {
+  const r = { ...velho, ...novo };
+  if ((velho.jogoPessoalEm ?? '') > (novo.jogoPessoalEm ?? '')) {
+    r.jogoPessoal = velho.jogoPessoal;
+    r.jogoPessoalEm = velho.jogoPessoalEm;
+  }
+  return r;
 }
 
 /** Junta dois registros de falha do mesmo vídeo: maior contador, datas mais recentes. */
@@ -986,7 +996,9 @@ export function definirPlano(data, mudancas) {
 
 // ---------- configurações e extras ----------
 export function definirConfig(mudancas) {
-  estado.config = { ...estado.config, ...mudancas };
+  // O plano "Meu jogo" leva a própria data: um aparelho desatualizado não o sobrescreve ao sincronizar.
+  const data = 'jogoPessoal' in mudancas ? { jogoPessoalEm: new Date().toISOString() } : {};
+  estado.config = { ...estado.config, ...mudancas, ...data };
   salvar();
 }
 // ---------- vídeos que não tocam ----------

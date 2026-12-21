@@ -120,7 +120,7 @@ state/                       # ponto onde cada agente parou (regra 12)
 
 ## Regras comuns a todos os agentes
 
-1. **Nunca escrever direto em `data/`.** Tudo entra por `inbox/` ou `proposals/` e só vai para a base depois da validação (agente 5) e da aprovação humana do professor.
+1. **Nunca escrever direto em `data/`.** Tudo entra por `inbox/` ou `proposals/` e só vai para a base depois da validação (agente 5) e da aprovação humana do professor. **Quiz:** a sessão principal revisa e aplica sem mostrar as perguntas ao dono, que é o aluno; o professor confere as marcadas.
 2. **Nunca inventar links, IDs de vídeo, datas, resultados ou nomes de atletas.** Só usar o que foi encontrado em fonte aberta e citar a fonte (URL) em cada item. Sem fonte, o item não entra.
 3. **Vídeos:** no app, apenas incorporar (embed) do YouTube; nunca re-hospedar. Usar `inicio_seg`/`fim_seg` para apontar o trecho. A única exceção é o analista de vídeo (12), que baixa temporariamente (e apaga) **só vídeos do próprio dono do app ou com autorização/licença do autor**, para tirar fotos e legenda; os Termos do YouTube não permitem baixar sem autorização. Para vídeos públicos compatíveis, use a URL nas APIs oficiais quando permitido. Se o processamento não for permitido, limite-se à página e à descrição, sem alegar que assistiu. Fotos e legendas ficam em `videos/` e `reports/videos/`, fora do repositório público.
 4. **Português do Brasil**, com os nomes do `data/glossario.json` (nome em inglês/japonês entre parênteses quando ajudar).

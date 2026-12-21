@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "quiz.schema.json",
   "$comment": "RASCUNHO do arquiteto-projeto (11), 2026-12-16. Ainda não é formato oficial: depende da aprovação da proposta proposals/arquitetura/2026-12-16-schemas-e-migracao-do-estado.md.",
-  "title": "Quiz do professor-quiz (3): inbox/quiz/<id_tecnica>.json (rascunho) e campo quiz de data/tecnicas/bloco-NN.json (aprovado)",
+  "title": "Quiz do professor-quiz (3): item da lista inbox/quiz/bloco-NN.json (rascunho) e campo quiz de data/tecnicas/bloco-NN.json (aprovado)",
   "description": "Escrito a partir dos 6 rascunhos de 2026-12-16. Campos extras são permitidos no rascunho (o validador avisa). Checado em código: correta bate com a ficha; explicacoes[correta] começa pela confirmação; continuacao.id existe.",
   "type": "object",
   "required": ["id_tecnica", "perguntas"],

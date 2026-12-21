@@ -1,16 +1,20 @@
 // Confere rascunhos de quiz em inbox/quiz/ antes da aprovação (v2, proposta de eficiência 2026-12-17).
 // Uso: node tools/checar-quiz-inbox.mjs ID1 ID2 ...
-//      node tools/checar-quiz-inbox.mjs --lote      (todos os rascunhos de inbox/quiz/ que ainda não estão no catálogo aprovado)
+//      node tools/checar-quiz-inbox.mjs 11          (todos os rascunhos do bloco 11)
+//      node tools/checar-quiz-inbox.mjs --lote      (tudo o que está em inbox/quiz/)
 // ERRO = precisa corrigir (sai com código 1). AVISO = corrigir ou justificar em "observacoes" (não bloqueia).
 import { lerAnalises, perguntaGeral, erroEvidencia } from './videos/evidencia.mjs';
 import fs from 'node:fs';
 import { lerCatalogo } from './catalogo.mjs';
+import { auditarPedagogia } from './videos/pedagogia.mjs';
+import { escolherIds, lerRascunhos } from './rascunhos-quiz.mjs';
 const analises = lerAnalises();
 const catalogo = new Map(lerCatalogo().map(t => [t.id, t]));
 
 const base = JSON.parse(fs.readFileSync('public/data/tecnicas.json', 'utf8'));
 const porId = new Map(base.tecnicas.map((t) => [t.id, t]));
 const doExame = (id) => (porId.get(id)?.bloco ?? 99) <= 10;
+const TIPOS = new Set(['objetivo', 'prerequisito', 'principio', 'erro', 'continuacao', 'detalhe', 'video', 'situacao', 'comparacao', 'momento_video']);
 const PADRAO_ID = /^(F|D|S|R|G|P|L|M|C|Q|GM|RA|PA|PE|CA|FA|NE|NC)\d{2}$/;
 const FRACAS = /descans|confort|juiz|placar|vale pontos|ganha pontos|a regra (exige|proíbe)|é proibido|para ele não (ver|perceber)|impressionar|por acaso|tanto faz/i;
 const ABSOLUTAS = /\b(sempre|nunca|nenhum|nenhuma|todas as|todos os)\b/i;
@@ -21,20 +25,25 @@ const parecido = (a, b) => {
   return inter / Math.max(1, new Set([...A, ...B]).size);
 };
 
-let ids = process.argv.slice(2);
-if (ids[0] === '--lote') {
-  const publicados = new Set([...catalogo.values()].filter(t => t.quiz).map(t => t.id));
-  ids = fs.readdirSync('inbox/quiz').filter((f) => /^[A-Z]{1,2}\d{2}\.json$/.test(f)).map((f) => f.replace(/\.json$/, '')).filter((id) => !publicados.has(id));
-}
+const { rascunhos, problemas } = lerRascunhos();
+for (const p of problemas) console.log('ERRO na pasta: ' + p);
+let ids;
+try { ids = escolherIds(process.argv.slice(2), rascunhos, (id) => catalogo.get(id)?.bloco); } catch (e) { console.error(e.message); process.exit(1); }
+
+// Mesma triagem que o projeto exige zerada no catálogo: roda com os rascunhos no lugar das perguntas atuais.
+const alertasDe = new Map();
+try {
+  const comRascunhos = base.tecnicas.map((t) => (ids.includes(t.id) && Array.isArray(rascunhos.get(t.id)?.quiz.perguntas) ? { ...t, perguntas: rascunhos.get(t.id).quiz.perguntas } : t));
+  for (const r of auditarPedagogia(comRascunhos, base.principios)) if (r.alertas.length && ids.includes(r.tecnica_id)) alertasDe.set(r.tecnica_id, [...(alertasDe.get(r.tecnica_id) ?? []), ...r.alertas.map((a) => `${r.pergunta_id}: ${a}`)]);
+} catch { /* rascunho malformado: os erros de estrutura abaixo explicam */ }
 
 let nOk = 0, nAviso = 0, nErro = 0;
 for (const id of ids) {
   const erros = [], avisos = [];
-  let q;
-  try { q = JSON.parse(fs.readFileSync(`inbox/quiz/${id}.json`, 'utf8')); } catch (e) { console.log(`${id}: ERRO JSON inválido ou ausente (${e.message.slice(0, 80)})`); nErro++; continue; }
+  const q = rascunhos.get(id)?.quiz;
+  if (!q) { console.log(`${id}: ERRO sem rascunho em inbox/quiz/`); nErro++; continue; }
 
   // ---- estrutura ----
-  if (q.id_tecnica !== id) erros.push(`id_tecnica "${q.id_tecnica}" diferente do arquivo`);
   if (!Array.isArray(q.perguntas)) erros.push('"perguntas" ausente no nível de cima (formato aninhado?)');
   const chavesId = Object.keys(q).filter((k) => PADRAO_ID.test(k));
   if (chavesId.length) erros.push(`chave com nome de técnica no nível de cima (${chavesId.join(', ')}): formato aninhado`);
@@ -72,6 +81,7 @@ for (const id of ids) {
   const contagemDistrator = new Map();
   ps.forEach((p, i) => {
     const n = `Q${i + 1}`;
+    if (!TIPOS.has(p.tipo)) erros.push(`${n}: tipo desconhecido "${p.tipo}"`);
     if (!p.enunciado) erros.push(`${n}: sem enunciado`);
     else if (palavras(p.enunciado).length > 25) avisos.push(`${n}: enunciado com mais de 25 palavras`);
     if ('youtube_id' in p && !idsVideo.has(p.youtube_id)) erros.push(`${n}: vídeo ${p.youtube_id} não pertence à técnica`);
@@ -106,6 +116,8 @@ for (const id of ids) {
   for (const [d, n] of contagemDistrator) if (n >= 3) avisos.push(`alternativa repetida em ${n} perguntas ("${d.slice(0, 40)}")`);
   if (!q.ancora_memoria || !q.dica_drill) erros.push('sem ancora_memoria ou dica_drill');
 
+  for (const a of alertasDe.get(id) ?? []) erros.push(a);
+
   const rev = ps.filter((p) => p.revisao_professor).length;
   const status = erros.length ? 'ERRO' : avisos.length ? 'AVISO' : 'ok';
   if (erros.length) nErro++; else if (avisos.length) nAviso++; else nOk++;
@@ -113,4 +125,4 @@ for (const id of ids) {
   console.log(`${id}: ${status}${det ? ' | ' + det : ''} | certas ${pos.join('/')} | revisão ${rev}`);
 }
 console.log(`RESUMO: ${nOk} ok, ${nAviso} com aviso, ${nErro} com erro`);
-process.exit(nErro ? 1 : 0);
+process.exit(nErro || problemas.length ? 1 : 0);

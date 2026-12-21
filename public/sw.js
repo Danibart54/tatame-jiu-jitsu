@@ -1,5 +1,5 @@
 // Service worker: app instalável e utilizável offline (os vídeos precisam de internet).
-const VERSAO = 'tatame-v55';
+const VERSAO = 'tatame-v56';
 const ARQUIVOS = [
   'js/treinador.js', 'js/telas/arvore.js', 'js/telas/laboratorio.js',
   'css/treinador.css', 'css/arvore.css', 'css/laboratorio.css',

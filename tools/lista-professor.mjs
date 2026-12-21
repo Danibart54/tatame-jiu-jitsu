@@ -1,9 +1,9 @@
-// Junta as perguntas com revisao_professor em uma página só, para o professor conferir.
+// Junta as perguntas e os guias com revisao_professor em uma página só, para o professor conferir.
 // Uso: node tools/lista-professor.mjs  -> escreve reports/professor/perguntas-para-revisar.html
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-
+import { createHash } from 'node:crypto';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BLOCOS = Object.fromEntries(JSON.parse(readFileSync(join(raiz, 'public/data/tecnicas.json'), 'utf8')).blocos.map((b) => [b.id, b.nome]));
@@ -17,6 +17,11 @@ const PRIMEIRO = {
   'Q12-Q5': 'A ligação da guilhotina em pé com a guilhotina da guarda ainda espera confirmação.',
 };
 
+// Dúvidas sobre a ficha, não sobre uma pergunta: [código, motivo, âncora]. Tire da lista quando o professor responder.
+const FICHAS = [
+  ['S20', 'Guilhotina no chão: a ficha manda passar para o lado do braço que aperta. A NC08 (Von Flue) manda passar para o lado oposto. Qual é o certo?', 'bloco-3'],
+];
+
 const blocos = [];
 for (const arquivo of readdirSync(join(raiz, 'data/tecnicas')).sort()) {
   const numero = Number(arquivo.match(/\d+/)[0]);
@@ -27,15 +32,28 @@ for (const arquivo of readdirSync(join(raiz, 'data/tecnicas')).sort()) {
 }
 const total = blocos.reduce((n, b) => n + b.total, 0);
 const todas = new Set(blocos.flatMap((b) => b.fichas.flatMap((t) => t.perguntas.map((p) => p.id))));
-const primeiro = Object.entries(PRIMEIRO).filter(([id]) => todas.has(id));
+const primeiro = [...FICHAS, ...Object.entries(PRIMEIRO).filter(([id]) => todas.has(id)).map(([id, m]) => [id, m, id])];
 
-const pergunta = (p) => `<article class="q" id="${esc(p.id)}" data-id="${esc(p.id)}">
+// Impressão do texto: se a pergunta mudar depois de conferida, a marca antiga não vale mais.
+const marca = (x) => createHash('sha1').update(JSON.stringify(x)).digest('hex').slice(0, 8);
+const acoes = (id) => `<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
+<label class="nota" hidden>O que mudar?<textarea id="n-${esc(id)}" rows="2"></textarea></label>`;
+const guias = JSON.parse(readFileSync(join(raiz, 'data/guias.json'), 'utf8')).filter((g) => g.revisao_professor);
+const grupos = [...new Set(guias.map((g) => g.grupo))].map((nome, i) => ({ nome, i: i + 1, guias: guias.filter((g) => g.grupo === nome) }));
+const guia = (g) => `<article class="q" id="${esc(g.id)}" data-id="${esc(g.id)}" data-h="${marca([g.nome, g.passos, g.cuidado])}">
+<p class="cod">${esc(g.id)} · ${esc(g.posicao_partida)} → ${esc(g.posicao_chegada)}</p>
+<h4>${esc(g.nome)}</h4>
+<ol>${g.passos.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>
+<p class="exp"><b>Cuidado:</b> ${esc(g.cuidado)}</p>
+${acoes(g.id)}
+</article>`;
+
+const pergunta = (p) => `<article class="q" id="${esc(p.id)}" data-id="${esc(p.id)}" data-h="${marca([p.enunciado, p.alternativas, p.correta, p.explicacoes])}">
 <p class="cod">${esc(p.id)}</p>
 <h4>${esc(p.enunciado)}</h4>
 <ul>${p.alternativas.map((a, i) => (i === p.correta ? `<li class="certa"><b>Resposta:</b> ${esc(a)}</li>` : `<li>${esc(a)}</li>`)).join('')}</ul>
 <p class="exp">${esc(p.explicacoes[p.correta])}</p>
-<div class="acoes"><button type="button" data-v="ok" aria-pressed="false">Está certa</button><button type="button" data-v="mudar" aria-pressed="false">Precisa mudar</button></div>
-<label class="nota" hidden>O que mudar?<textarea id="n-${esc(p.id)}" rows="2"></textarea></label>
+${acoes(p.id)}
 </article>`;
 
 const html = `<!DOCTYPE html>
@@ -73,7 +91,7 @@ h3{font-size:22px;margin-top:26px;padding-bottom:6px;border-bottom:3px solid var
 .q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding-block:18px;border-bottom:1px solid var(--linha)}
 .q>*{grid-column:1;margin:0}
 .cod{font-size:14px;color:var(--ink2)}h4{margin:0;font-size:17px;line-height:1.35}
-.q ul{padding-left:20px;max-width:70ch;margin-top:4px}.certa{color:var(--certo);font-weight:600}
+.q ul,.q ol{padding-left:22px;max-width:70ch;margin-top:4px}.certa{color:var(--certo);font-weight:600}
 .exp{color:var(--ink2);max-width:70ch}
 .acoes{grid-column:2;grid-row:1/6;display:grid;gap:8px;align-content:start;width:160px}
 [data-v=ok][aria-pressed=true]{background:#1e7b34;border-color:#1e7b34;color:#fff}
@@ -86,22 +104,26 @@ footer{padding-block:32px;color:var(--ink2)}
 @media(max-width:640px){html{scroll-padding-top:116px}#conta{flex-basis:100%}#barra button{flex:1 1 0;white-space:nowrap}.q{grid-template-columns:minmax(0,1fr)}.acoes{grid-column:1;grid-row:auto;grid-template-columns:1fr 1fr;width:auto;margin-top:8px}button{padding-inline:10px}}
 @media print{:root{color-scheme:light}body{font-size:11pt}header{background:none;color:#000;padding:0}nav,#barra,#saida{display:none}#antes{background:none}.q{break-inside:avoid}h2,h3{break-after:avoid}.acoes button{background:none!important;color:#000!important;border:0;text-align:left;min-height:0;padding:0}.acoes button::before{content:"☐ "}.acoes button[aria-pressed=true]::before{content:"☑ "}}
 </style></head><body>
-<header><div class="w"><h1>${total} perguntas do quiz esperam a sua revisão, professor</h1>
-<p>Elas já estão no aplicativo e muitas tratam de segurança. Confira se a resposta marcada está certa e se combina com o que você ensina na academia.</p>
-<nav aria-label="Blocos">${blocos.map((b) => `<a href="#bloco-${b.numero}">${esc(b.nome)} <b>${b.total}</b></a>`).join('')}</nav></div></header>
-<div id="barra"><div class="w"><p id="conta" role="status">0 de ${total} conferidas</p><button type="button" id="so" aria-pressed="false">Só as que faltam</button><button type="button" id="copiar">Copiar resultado</button></div></div>
+<header><div class="w"><h1>${total} perguntas do quiz e ${guias.length} guias esperam a sua revisão, professor</h1>
+<p>Tudo já está no aplicativo e boa parte trata de segurança. Confira se as respostas e os passos estão certos e se combinam com o que você ensina na academia. Comece pelas perguntas; os guias vêm depois.</p>
+<nav aria-label="Blocos">${blocos.map((b) => `<a href="#bloco-${b.numero}">${esc(b.nome)} <b>${b.total}</b></a>`).join('')}${grupos.map((g) => `<a href="#guias-${g.i}">Guias: ${esc(g.nome)} <b>${g.guias.length}</b></a>`).join('')}</nav></div></header>
+<div id="barra"><div class="w"><p id="conta" role="status">0 de ${total + guias.length} conferidas</p><button type="button" id="so" aria-pressed="false">Só as que faltam</button><button type="button" id="copiar">Copiar resultado</button></div></div>
 <main><div class="w" id="saida" hidden><label>Copie o texto abaixo<textarea id="texto" rows="8" readonly></textarea></label></div>
-${primeiro.length ? `<section id="antes"><div class="w"><h2>Comece por estas ${primeiro.length}</h2><ul>${primeiro.map(([id, m]) => `<li><a href="#${id}">${id}</a> ${esc(m)}</li>`).join('')}</ul></div></section>` : ''}
+${primeiro.length ? `<section id="antes"><div class="w"><h2>Comece por estas ${primeiro.length}</h2><ul>${primeiro.map(([id, m, ancora]) => `<li><a href="#${ancora}">${id}</a> ${esc(m)}</li>`).join('')}</ul></div></section>` : ''}
 ${blocos.map((b) => `<section class="bloco w" id="bloco-${b.numero}"><h2>${esc(b.nome)} <span>${b.total} ${b.total === 1 ? 'pergunta' : 'perguntas'}</span></h2>${b.fichas.map((t) => `<h3>${esc(t.id)} · ${esc(t.nome)}</h3>${t.perguntas.map(pergunta).join('')}`).join('')}</section>`).join('\n')}
+${grupos.map((g) => `<section class="bloco w" id="guias-${g.i}"><h2>Guias: ${esc(g.nome)} <span>${g.guias.length} guias em texto</span></h2>${g.guias.map(guia).join('')}</section>`).join('\n')}
 </main><footer class="w">As marcações ficam guardadas só neste aparelho e navegador. Use “Copiar resultado” para enviá-las.</footer>
 <script>{
 const CHAVE='tatame-revisao-professor',$=i=>document.getElementById(i),qs=[...document.querySelectorAll('.q')];
 let d={};try{d=JSON.parse(localStorage.getItem(CHAVE))||{}}catch{}
+// Marca de um texto que mudou volta a ficar pendente (o comentário fica). Marcas de antes de 21/12/2026 não têm impressão.
+const REESCRITAS=["S06-Q8","S09-Q8","S13-Q8","S15-Q7","S16-Q8","S18-Q8","G07-Q7","G10-Q6","G11-Q6","G12-Q6","P05-Q7","P14-Q7","L04-Q7","L09-Q8","L11-Q8","L12-Q8","M09-Q7","M13-Q7","GM13-Q8","PE09-Q4"];
+for(const q of qs){const x=d[q.dataset.id];if(x?.v&&(x.h?x.h!==q.dataset.h:REESCRITAS.includes(q.dataset.id)))x.v=''}
 const salvar=()=>{try{localStorage.setItem(CHAVE,JSON.stringify(d))}catch{}};
 const pintar=q=>{const x=d[q.dataset.id]||{};q.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===x.v));q.querySelector('.nota').hidden=x.v!=='mudar';q.classList.toggle('feita',!!x.v)};
 const contar=()=>{const n=qs.filter(q=>d[q.dataset.id]?.v).length,m=qs.filter(q=>d[q.dataset.id]?.v==='mudar').length;$('conta').textContent=n+' de '+qs.length+' conferidas'+(m?', '+m+' para mudar':'')};
 for(const q of qs){const id=q.dataset.id,t=q.querySelector('textarea');t.value=d[id]?.n||'';pintar(q);
-q.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const x=d[id]??={};x.v=x.v===b.dataset.v?'':b.dataset.v;salvar();pintar(q);contar();if(x.v==='mudar')t.focus()});
+q.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const x=d[id]??={};x.v=x.v===b.dataset.v?'':b.dataset.v;x.h=q.dataset.h;salvar();pintar(q);contar();if(x.v==='mudar')t.focus()});
 t.oninput=()=>{(d[id]??={}).n=t.value;salvar()}}
 contar();
 $('so').onclick=()=>{const on=document.body.classList.toggle('faltam');$('so').setAttribute('aria-pressed',on);$('so').textContent=on?'Mostrar todas':'Só as que faltam'};
@@ -116,4 +138,4 @@ try{await navigator.clipboard.writeText(s);$('copiar').textContent='Copiado';set
 const pasta = join(raiz, 'reports/professor');
 mkdirSync(pasta, { recursive: true });
 writeFileSync(join(pasta, 'perguntas-para-revisar.html'), html);
-console.log(`${total} perguntas em ${blocos.length} blocos → reports/professor/perguntas-para-revisar.html`);
+console.log(`${total} perguntas e ${guias.length} guias em ${blocos.length} blocos → reports/professor/perguntas-para-revisar.html`);

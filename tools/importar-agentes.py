@@ -21,7 +21,7 @@ for fonte in sorted((raiz / ".claude/agents").glob("*.md")):
         f"({meta['tools']}). Informe limitações que impeçam a tarefa.\n\n"
         + corpo.strip() + "\n"
     )
-    texto = (f"{marca} a partir de {fonte.relative_to(raiz)}\n"
+    texto = (f"{marca} a partir de {fonte.relative_to(raiz).as_posix()}\n"
              f"name = {json.dumps(meta['name'])}\n"
              f"description = {json.dumps(meta['description'], ensure_ascii=False)}\n"
              f"developer_instructions = '''\n{instrucoes}'''\n")

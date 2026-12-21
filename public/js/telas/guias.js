@@ -1,4 +1,4 @@
-import { buscarGuias, base } from '../dados.js';
+import { buscarGuias, base, tecnica } from '../dados.js';
 import { esc, ICONES } from '../ui.js';
 
 const linha = g => `<li><a class="item" href="#/guia/${g.id}">
@@ -44,6 +44,7 @@ export function renderGuias(el, id) {
 export function renderGuia(el, id, irPara) {
   const g = base.guias.find(item => item.id === id);
   if (!g) return irPara('#/guias');
+  const ligada = g.tecnica_id && tecnica(g.tecnica_id);
   const proximos = base.guias.filter(x => x.id !== id && x.posicao_partida.toLowerCase() === g.posicao_chegada.toLowerCase());
   el.innerHTML = `
     <a href="#/guias/${id}" class="voltar">${ICONES.voltar}${esc(g.grupo)}</a>
@@ -59,6 +60,9 @@ export function renderGuia(el, id, irPara) {
         <a class="botao secundario largo" href="#/progresso#meu-jogo">Abrir meu jogo ${ICONES.seta}</a>
       </section>
     </div>
+    ${ligada ? `<h3>Técnica relacionada</h3>
+      <ul class="lista"><li><a class="item" href="#/tecnica/${esc(ligada.id)}"><span class="corpo"><span class="nome">${esc(ligada.nome)}</span><br>
+      <span class="meta">${esc(ligada.id)} · Com vídeo e quiz</span></span>${ICONES.seta}</a></li></ul>` : ''}
     ${proximos.length ? `<h3>Outros guias que partem dessa posição</h3>${listaGuias(proximos,4)}` : ''}
     <p class="apoio mt-3">Guia em texto · Sem vídeo validado ou nota de quiz.</p>`;
 }
