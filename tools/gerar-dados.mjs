@@ -394,17 +394,23 @@ function perguntaDeAplicacao(t, q = t.situacao_quiz, id = t.id + '-aplicacao-1')
 
 function gerarPerguntas(t) {
   const r = rng(t.id);
-  const nada = new Set([t.id]);
+
   const lista = [];
 
-  // Mantém a posição do gerador determinístico das demais perguntas legadas.
-  distratores(t, (o) => o.objetivo, t.objetivo, nada, r);
-  embaralhar([0, 1, 2, 3], r);
   lista.push(perguntaDeAplicacao(t));
 
-  lista.push(montarPergunta('prerequisito', `Em “${t.nome}”, o que precisa estar certo antes de tudo?`, t.prerequisito,
-    distratores(t, (o) => o.prerequisito, t.prerequisito, nada, r),
-    `Primeiro: ${semPonto(t.prerequisito).toLowerCase()}; sem isso a técnica não encaixa.`, r));
+  function daFicha(tipo, enunciado, certa, dica) {
+    const opcoes = t.alternativas_quiz?.[tipo];
+    if (!Array.isArray(opcoes) || opcoes.length !== 3 || !opcoes.every(o => typeof o === 'string' && o.trim()) ||
+        new Set([certa,...opcoes].map(o=>o.trim().toLowerCase())).size !== 4) {
+      erros.push(t.id + ': confira as alternativas de ' + tipo);
+      return;
+    }
+    const pergunta = montarPergunta(tipo, enunciado, certa, opcoes, dica, rng(tipo+t.id));
+    lista.push(pergunta);
+  }
+  daFicha('prerequisito', `Qual preparação corresponde à entrada ensinada em “${t.nome}”?`,
+    t.prerequisito, `Na entrada, observe este ponto: ${semPonto(t.pontos_atencao[0])}. O primeiro movimento é: ${semPonto(t.passos[0])}.`);
 
   const principal = t.principios[0];
   const outros = embaralhar(PRINCIPIOS.filter((p) => !t.principios.includes(p.id)), r).slice(0, 3).map((p) => p.nome);
@@ -412,8 +418,7 @@ function gerarPerguntas(t) {
     `${pnome(principal)}: ${PRINCIPIOS.find((p) => p.id === principal).descricao}`, r));
 
   // Conserva a ordem das outras questões e a chave histórica do erro.
-  distratores(t, (o) => o.erro_comum, t.erro_comum, nada, r);
-  embaralhar([0, 1, 2, 3], r);
+
   const passos = t.passos.filter(p => p !== t.erro_comum);
   const distancia = p => Math.abs(p.length - t.erro_comum.length);
   const opcoes = passos.sort((a,b) => distancia(a) - distancia(b)).slice(0,3);
@@ -434,14 +439,32 @@ function gerarPerguntas(t) {
       `A continuação natural é ${cont.nome}, que parte de: ${cont.posicao_partida.toLowerCase()}.`, r));
   }
 
-  // O template usa a ficha e não comprova o conteúdo do vídeo. Manter o índice no histórico.
-  const ponto = t.pontos_atencao[0];
-  const evitarPontos = (o) => (t.pontos_atencao.some((p) => parecido(p, o.pontos_atencao[0])) ? null : o.pontos_atencao[0]);
-  lista.push(montarPergunta('detalhe', `Qual destes é um detalhe decisivo de “${t.nome}”?`, ponto,
-    distratores(t, evitarPontos, ponto, nada, r),
-    `Detalhe decisivo: ${semPonto(ponto).toLowerCase()}.`, r));
+  if (t.decisao_quiz) lista.push(perguntaDeAplicacao(t, t.decisao_quiz, t.id + '-decisao-1'));
+  else daFicha('detalhe', `Qual ajuste faz parte da execução apresentada em “${t.nome}”?`,
+    t.pontos_atencao[0], `Confira também: ${semPonto(t.pontos_atencao[1])}. Evite este erro: ${semPonto(t.erro_comum)}.`);
 
-  if (t.decisao_quiz) lista[lista.length-1] = perguntaDeAplicacao(t, t.decisao_quiz, t.id + '-decisao-1');
+  for (const p of lista.filter(Boolean)) {
+    if (t.enunciados_quiz?.[p.tipo]) p.enunciado = t.enunciados_quiz[p.tipo];
+    if (p.explicacoes) continue;
+    p.explicacoes = p.alternativas.map((opcao, i) => {
+      if (i === p.correta) return p.explicacao;
+      if (p.tipo === 'principio') {
+        const outro = PRINCIPIOS.find(x => x.nome === opcao);
+        return `${opcao} se refere a: ${outro.descricao} Nesta execução, observe principalmente: ${semPonto(t.pontos_atencao[0])}.`;
+      }
+      if (p.tipo === 'situacao') {
+        const ordem = opcao.split(' → ');
+        const indices = ordem.map(x => t.passos.findIndex(passo => semPonto(passo) === x));
+        const j = indices.findIndex((passo,k) => passo !== k);
+        return `Essa opção segue os passos ${indices.map(k=>k+1).join(' → ')}. No passo ${j+1}, faça “${semPonto(t.passos[j])}” antes de “${ordem[j]}”.`;
+      }
+      if (p.tipo === 'continuacao') {
+        const outra = tecnicas.find(x=>x.nome===opcao);
+        return `“${opcao}” parte de ${outra.posicao_partida.toLowerCase()}. A transição prevista nesta sequência começa com: ${semPonto(cont.passos[0])}.`;
+      }
+      return `“${semPonto(opcao)}” não corresponde à variação estudada. ${p.explicacao}`;
+    });
+  }
   return lista.filter(Boolean);
 }
 

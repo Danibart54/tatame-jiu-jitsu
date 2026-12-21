@@ -47,3 +47,16 @@ test('audita todas as perguntas publicadas uma vez, sem modificar o catálogo',(
   assert.equal(new Set(itens.map(p=>p.tecnica_id+'/'+p.pergunta_id)).size,itens.length);
   assert.equal(JSON.stringify(tecnicas),antes);
 });
+
+test('catálogo mantém explicações completas e distintas e passa na triagem pedagógica',()=>{
+  const {tecnicas} = JSON.parse(readFileSync(new URL('../../public/data/tecnicas.json',import.meta.url)));
+  for (const t of tecnicas) for (const p of t.perguntas) {
+    const ref = t.id + '/' + p.id;
+    assert.equal(p.explicacoes.length,4,ref);
+    assert.equal(new Set(p.explicacoes.map(e=>e.trim())).size,4,ref);
+    assert.ok(p.explicacoes.every(e=>e.trim()),ref);
+    assert.equal(p.explicacoes[p.correta],p.explicacao,ref);
+    assert.doesNotMatch(JSON.stringify(p),/undefined|passo 0\b/i,ref);
+  }
+  assert.deepEqual(auditarPedagogia(tecnicas).filter(p=>p.alertas.length),[]);
+});
