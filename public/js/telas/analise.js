@@ -174,7 +174,9 @@ function renderEstudo(el, t, irPara) {
   ].filter(Boolean);
   el.innerHTML = `
     ${cabecalho(t)}
+    <div class="estudo-video">
     <div data-video></div>
+    <div class="estudo-ficha">
     ${fichaHtml(t)}
     <section class="secao">
       <p>Responda <strong>5 perguntas</strong>. Aprova com 4 acertos.</p>
@@ -182,7 +184,8 @@ function renderEstudo(el, t, irPara) {
       <p class="apoio aviso-quiz" data-aviso-video role="status"></p>
       ${avisos.map((a) => `<p class="apoio aviso-quiz">${esc(a)}</p>`).join('')}
       <button type="button" class="botao largo alto" data-comecar>Já assisti — responder</button>
-    </section>`;
+    </section>
+    </div></div>`;
   ligarSair(el, irPara);
   const comecar = el.querySelector('[data-comecar]');
   const aviso = el.querySelector('[data-aviso-video]');

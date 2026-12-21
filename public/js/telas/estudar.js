@@ -63,6 +63,7 @@ export function renderEstudar(el, irPara) {
       <p class="rota">${esc(mapa.posicao_partida)} → ${esc(mapa.posicao_chegada)}</p>
       <a class="botao" href="#/tecnica/${mapa.id}">Ver vídeo e estudar ${ICONES.seta}</a>
     </section>` : ''}
+    <div class="estudo-trilhas">
     <h3 class="titulo-trilhas">Trilhas</h3>
     ${trilhas.slice(0,2).map(tr => `<a class="atalho-trilha" href="#/trilha/${tr.id}">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
@@ -84,6 +85,8 @@ export function renderEstudar(el, irPara) {
       </ul>
     </details>
     <button type="button" class="botao texto largo" data-perguntar>Perguntar ao professor ${ICONES.seta}</button>
+    </div>
+    <div class="estudo-pratica">
     <h3 class="titulo-trilhas">Prática</h3>
     ${mapa && base.posicoes.length ? `<details class="cartao mapa-estudo"><summary>Mapa de posições</summary>
 
@@ -106,6 +109,7 @@ export function renderEstudar(el, irPara) {
       <button type="button" class="botao fita largo" data-continuar>${atual.indice < trAtual.ids.length ? `Continuar: ${esc(tecnica(trAtual.ids[atual.indice])?.nome ?? '')}` : 'Recomeçar trilha'}</button>
     </div>` : ''}
 
+    <div class="estudo-modos">
     <div class="grade-2">
       <button type="button" class="botao discreto" data-modo="revisoes" ${pend ? '' : 'disabled'}>Revisões pendentes (${pend})</button>
       <button type="button" class="botao discreto" data-modo="revisao-aleatoria" ${estudadas ? '' : 'disabled'}>Aleatório – revisão</button>
@@ -114,6 +118,7 @@ export function renderEstudar(el, irPara) {
     </div>
     <p class="sutil pequeno mt-2">Revisão sorteia entre as ${estudadas} posições já estudadas; desafio sorteia entre ${foco === 'todas' ? `todas as ${noFoco}` : `as ${noFoco} que servem para ${NOMES_FOCO[foco].toLowerCase()}`}.</p>
 
+    </div>
     <div class="cartao mt-4">
       <div class="cartao-cabeca"><h3>Simulador de combate</h3><span class="selo sol">${E.obter().simulacoes.length} concluídos</span></div>
       <p class="apoio">Escolha o estilo do parceiro e decida como reagir a cada lance. Jogue no seu ritmo ou contra o relógio.</p>
@@ -142,10 +147,7 @@ export function renderEstudar(el, irPara) {
       <p class="sutil">Lutas de campeonato lance a lance, ligadas às técnicas da base, com as lições de cada uma.</p>
       <a class="botao discreto largo" href="#/lutas">Ver as lutas</a>
     </div>` : ''}
-
-
-
-`;
+    </div>`;
 
   if (mapa) montarCapa(el.querySelector('.capa'), mapa);
   montarDesenhos(el);
@@ -240,13 +242,16 @@ export function renderTecnica(el, id, irPara) {
     <h2 class="titulo-tela junto">${esc(t.nome)}</h2>
     <div class="linha mt-2">${nivelHtml(t.nivel)}<span class="selo">${esc(nomeBloco(t.bloco))}</span>${modalidadeHtml(t)}
       ${t.obrigatoria ? '<span class="selo obrigatoria">Obrigatória do exame</span>' : ''}${p.dominada ? '<span class="selo certo">Dominada</span>' : ''}</div>
+    <div class="estudo-video">
     <div data-video></div>
+    <div class="estudo-ficha">
     <div class="linha sem-quebra mt-3">${pontaTecnicaHtml(p, { tamanho: 'm' })}<p class="sutil pequeno sem-margem">${p.tentativas ? `${p.tentativas} análise(s), ${p.perguntas ? Math.round((p.acertos / p.perguntas) * 100) : 0}% de acerto.` : 'Ainda não estudada.'}
       ${p.revisao ? ` Próxima revisão: ${p.revisao.proxima.split('-').reverse().join('/')} (${p.revisao.etapa}ª de 3).` : ''}</p></div>
     <button type="button" class="botao fita largo mt-3" data-analisar>Analisar esta posição (5 perguntas)</button>
     <button type="button" class="botao secundario largo mt-2" data-na-aula>${ICONES.expandir}Na aula: passo a passo</button>
     ${baseHtml(t)}
-    ${fichaHtml(t, true, { links: true })}`;
+    ${fichaHtml(t, true, { links: true })}
+    </div></div>`;
   el.querySelector('[data-voltar]').addEventListener('click', () => irPara('voltar'));
   let youtubeId = null;
   desmontar = montarVideo(el.querySelector('[data-video]'), t, { aoSelecionar: id => { youtubeId = id; } });

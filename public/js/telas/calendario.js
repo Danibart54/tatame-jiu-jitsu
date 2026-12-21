@@ -57,9 +57,20 @@ export function renderCalendario(el, irPara) {
         }).join('')}
       </div>
       <div class="legenda"><span><i class="m-treino" aria-hidden="true"></i>Treino</span><span><i class="m-estudo" aria-hidden="true"></i>Estudo</span><span><i class="m-mob" aria-hidden="true"></i>Mobilidade</span><span><i class="m-ofensiva" aria-hidden="true"></i>Contou na sequência</span>
-        <span>No mês · Treinos ${treinosMes} · Dias de estudo ${estudosMes} · Mobilidade ${mobMes}</span></div>
+        <span class="cal-compacto">No mês · Treinos ${treinosMes} · Dias de estudo ${estudosMes} · Mobilidade ${mobMes}</span>
+      </div>
     </div>
-    <div data-dia-detalhe></div>`;
+    <div class="cal-painel">
+      <div data-dia-detalhe></div>
+      <section class="cartao cal-total">
+        <h3>Resumo de ${esc(nomeMes(mes))}</h3>
+        <dl>
+          <div><dt>Treinos</dt><dd>${treinosMes}</dd></div>
+          <div><dt>Dias de estudo</dt><dd>${estudosMes}</dd></div>
+          <div><dt>Sessões de mobilidade</dt><dd>${mobMes}</dd></div>
+        </dl>
+      </section>
+    </div>`;
 
   el.querySelectorAll('[data-mes]').forEach((b) => b.addEventListener('click', () => {
     const d = deChave(mesVisto);

@@ -244,11 +244,13 @@ export function renderHoje(el, irPara) {
     </div>
 
     <div>
+      <div class="hoje-atalhos">
       <button type="button" class="botao secundario largo mt-3" data-pre-aula>${ICONES.pergunta}Quiz pré-aula · ${pos(tamanhoQuiz)}</button>
       <p class="apoio mt-2">O pré-aula e as sugestões mudam à meia-noite no horário local.</p>
 
       <a class="botao discreto largo mt-2" href="#/professor">Professor particular</a>
       <a class="botao discreto largo mt-2" href="#/simulador">${ICONES.elos}Simulador de combate</a>
+      </div>
       ${pend.length ? `<section class="secao" aria-labelledby="t-rev">
         <div class="painel-coral">
           <div class="secao-cabeca"><h3 id="t-rev">Revisões</h3><span class="espaco"></span><span class="num num-m">${pend.length}</span></div>
