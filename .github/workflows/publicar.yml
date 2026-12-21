@@ -46,6 +46,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node tools/hosting.mjs preparar
+      - name: Fiscalizar os dados preparados antes da publicação
+        if: inputs.acao == 'publicar'
+        run: |
+          node tools/videos/fiscal.mjs "$RUNNER_TEMP/site-tatame/public/data"
+          node reports/integridade/verificar.mjs
       - name: Comparar com a produção sem alterar o site
         if: inputs.acao == 'verificar'
         run: node tools/hosting.mjs verificar

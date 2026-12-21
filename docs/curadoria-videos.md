@@ -153,7 +153,7 @@ O painel local apresenta a cópia consultada por último. Para atualizar, execut
 <a id="coordenador"></a>
 ## Coordenação de vídeo e quiz
 
-O piloto roda no mesmo workflow e mantém a fila, a cota, a trava de execução e os dados anteriores. O diretório de perfis fornece os 23 nomes e descrições. Oito perfis tratam a curadoria. Os demais cobrem projeto, orientação do aluno e eficiência. O coordenador passa resultados estruturados entre módulos JavaScript. As instruções dos perfis servem de referência para a equipe. O único modelo remoto de análise continua sendo o Gemini.
+O piloto roda no mesmo workflow e mantém a fila, a cota, a trava de execução e os dados anteriores. O diretório de perfis fornece os 24 nomes e descrições. Oito perfis tratam a curadoria. Os demais cobrem projeto, orientação do aluno e eficiência. O coordenador passa resultados estruturados entre módulos JavaScript. As instruções dos perfis servem de referência para a equipe. O único modelo remoto de análise continua sendo o Gemini.
 
 | Responsável | Trabalho executado |
 |---|---|
@@ -206,7 +206,9 @@ O preparador de competição organiza um calendário de 28 dias no ensaio. O ana
 
 O explorador de lacunas testa se uma busca fictícia sem resultado gera uma sugestão para o pesquisador de vídeos. O professor particular indica uma defesa para a finalização do treino fictício e responde a uma segunda pergunta sobre os passos da ficha. A central recebe apenas contagens e identificadores de fichas públicas desses dois ensaios. Eles não acionam a fila de pesquisa nem o Gemini.
 
-### Indicadores dos 23 perfis
+### Indicadores dos 24 perfis
+
+O [fiscal de qualidade](fiscal-qualidade.md) registra o resultado da revisão dos arquivos públicos no grupo Projeto.
 
 Abra Agentes na central privada ou use `node tools/videos.mjs indicadores` após atualizar a cópia. Uma tarefa tem uma chave por entrada e versão. O painel separa tentativas, repetições, estados atuais, alertas, tempo por tarefa e última execução. Os tempos das tarefas antigas usam os horários disponíveis. Tarefas encadeadas podem incluir o tempo da etapa seguinte. Os totais por perfil não representam a duração do workflow.
 

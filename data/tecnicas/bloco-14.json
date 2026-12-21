@@ -355,7 +355,8 @@
     "objetivo": "Girar o calcanhar para fora a partir do ashi garami",
     "prerequisito": "Ashi garami com o joelho dele preso e o calcanhar exposto",
     "enunciados_quiz": {
-      "continuacao": "Em estudo supervisionado, qual variação interna a ficha associa à mudança de encaixe da perna? Solte a pressão antes de qualquer giro."
+      "continuacao": "Em estudo supervisionado, qual variação interna a ficha associa à mudança de encaixe da perna? Solte a pressão antes de qualquer giro.",
+      "detalhe": "No encaixe da chave de calcanhar externa, que controle deve continuar presente enquanto as mãos se unem?"
     },
     "alternativas_quiz": {
       "prerequisito": [
@@ -364,9 +365,9 @@
         "Controle do joelho com o calcanhar escondido na coxa"
       ],
       "detalhe": [
-        "Joelho dele livre",
-        "Controle só do pé",
-        "Coxa fora da trava"
+        "Coxa livre acima da linha dos joelhos",
+        "Calcanhar escondido junto à coxa",
+        "Ponta do pé presa entre as mãos"
       ]
     },
     "passos": [
@@ -376,7 +377,7 @@
       "Girar o tronco devagar"
     ],
     "pontos_atencao": [
-      "Joelho dele preso",
+      "Joelho dele preso entre as pernas",
       "Calcanhar na dobra do cotovelo",
       "Rotação lenta"
     ],
@@ -433,9 +434,9 @@
         "Pé exposto com a coxa fora do encaixe"
       ],
       "detalhe": [
-        "Saddle aberto",
-        "Joelhos soltos",
-        "Coxa dele livre"
+        "Saddle fechado com o pé escondido",
+        "Meia guarda com a perna livre por fora",
+        "Pernas em paralelo e tornozelos cruzados"
       ]
     },
     "passos": [
@@ -445,7 +446,7 @@
       "Girar o tronco devagar"
     ],
     "pontos_atencao": [
-      "Saddle fechado",
+      "Saddle fechado com o calcanhar exposto",
       "Joelhos juntos",
       "Rotação lenta"
     ],
@@ -476,7 +477,10 @@
       }
     ],
     "seguranca": "Chaves de perna lesionam antes de doer: entre devagar, solte no primeiro tapinha e nunca gire com o joelho preso. Pelas regras da IBJJF, chave de joelho, toe hold e calf slicer só são permitidas a partir da faixa marrom, e heel hook só para marrom e preta sem kimono. Confira o regulamento do seu evento; o professor decide.",
-    "origem": "tools/fonte-congelada/evolucao.mjs"
+    "origem": "tools/fonte-congelada/evolucao.mjs",
+    "enunciados_quiz": {
+      "detalhe": "Na entrada da chave de calcanhar interna, que configuração precede a pegada das mãos?"
+    }
   },
   {
     "id": "PE08",
@@ -497,9 +501,9 @@
         "Entrada pelas costas mantendo os dois ganchos nas coxas"
       ],
       "detalhe": [
-        "Joelhos abertos",
-        "Triângulo solto",
-        "Pé dele livre"
+        "Joelhos afastados e pés cruzados",
+        "Pernas estendidas ao longo da canela",
+        "Joelhos apoiados no quadril dele"
       ]
     },
     "passos": [
@@ -509,7 +513,7 @@
       "Prender a outra perna dele"
     ],
     "pontos_atencao": [
-      "Joelhos juntos",
+      "Joelhos juntos em torno da coxa",
       "Controle do pé",
       "Corpo em ângulo"
     ],
@@ -543,7 +547,10 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/evolucao.mjs"
+    "origem": "tools/fonte-congelada/evolucao.mjs",
+    "enunciados_quiz": {
+      "detalhe": "O parceiro começa a retirar o joelho do saddle. Qual ajuste do triângulo de pernas reduz essa abertura?"
+    }
   },
   {
     "id": "PE09",
@@ -1321,19 +1328,19 @@
         {
           "id": "PE14-Q4",
           "tipo": "erro",
-          "enunciado": "O que acontece se você girar por baixo sem ligar o tronco à perna dele?",
+          "enunciado": "Na transição da K-guard, você gira com o tronco afastado da perna. Que reação do passador esse espaço facilita?",
           "alternativas": [
-            "Ele cai sentado na hora",
-            "Você chega ao saddle de graça",
-            "Ele tira a perna e passa",
-            "Ele bate"
+            "Usar a sua pegada firme como apoio para girar",
+            "Ficar preso com o joelho entre as suas coxas",
+            "Retirar a perna e contornar a guarda",
+            "Cair sentado ao perder o apoio do pé preso"
           ],
           "correta": 2,
           "explicacoes": [
-            "Sem a perna presa, nada tira o equilíbrio dele.",
-            "Sem controle da perna, você não chega a posição nenhuma.",
-            "Certo: esse é o erro comum; a perna solta escapa.",
-            "Girar não é finalização; ele não tem por que bater."
+            "O cenário descreve uma conexão frouxa, sem esse ponto de apoio.",
+            "Prender a linha do joelho exige manter a perna perto do corpo.",
+            "Sem conexão com o tronco, a perna pode escapar durante a rotação.",
+            "O giro isolado deixa o parceiro recuperar o apoio do pé."
           ]
         },
         {

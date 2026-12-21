@@ -1,3 +1,4 @@
+import {disponibilidade,prolongarPausa} from './disponibilidade.mjs';
 import {recuperarServico} from './acervo.mjs';
 import {ampliar} from './expansao.mjs';
 import {baixar,gravarRemoto,destinoOcupado} from './estado-remoto.mjs';
@@ -124,20 +125,25 @@ async function executar() {
     catch(e) { if(e!==pausa) throw e; }
     finally { checkpoint(); }
   }
-  const {uso,ate:limite}=cota.resumo();
+  const extrato=cota.resumo();
+  const {uso}=extrato;
   const atual=banco.listar(),filaAtual=tarefas.ler();
-  const ate=Math.max(limite??0,filaAtual.servicoAte>Date.now()?filaAtual.servicoAte:0);
+  const reservas=lerEstado(join(pasta,'cota.json')).historico;
+  if(prolongarPausa(filaAtual,reservas,dados.cota.historico.length)) {
+    gravarEstado(join(pasta,'fila.json'),filaAtual);
+    checkpoint();
+  }
   // Pareceres locais também podem avançar em dias sem orçamento de API.
   const pareceres=equipe.revisar(atual);
-  const reservas=lerEstado(join(pasta,'cota.json')).historico;
   equipe.otimizar(reservas,atual);
   const {conselho:p}=relatorio({tecnicas,lista:atual,lote:filaAtual,cota:cota.resumo(),tarefas:equipe.tarefas,reservas});
   equipe.registrarConselho(p);
   if(equipe.salvar()) salvar(chave,origem);
   const notas=atual.reduce((n,v)=>n+Object.keys(v.qualidade??{}).length,0);
   const extras=temExtras(atual,filaAtual,guias)?'Há complementos ou pesquisas pendentes.':'Sem complementos ou pesquisas pendentes.';
-  const resumo=`### Curadoria gratuita\n${pareceres.length} vídeos triados · ${equipe.tarefas.length} tarefas registradas (inclui verificações e simulações)\n\n${p.processados}/${p.videos} vídeos · ${p.avaliadas}/${p.tecnicas} técnicas avaliadas · ${p.pendentes} pendentes · ${p.falhas} falhas\n\n${notas} avaliações de qualidade · ${filaAtual.pesquisas?.length??0} pesquisas registradas. ${extras}\n\nHoje, ${uso.rpd}/18 solicitações · ${uso.tokens} tokens informados · ${uso.semMedicao} sem medição. ${ate?'Pausa até '+new Date(ate).toISOString():''}\n`;
+  const resumo=`### Curadoria gratuita\n${pareceres.length} vídeos triados · ${equipe.tarefas.length} tarefas registradas (inclui verificações e simulações)\n\n${p.processados}/${p.videos} vídeos · ${p.avaliadas}/${p.tecnicas} técnicas avaliadas · ${p.pendentes} pendentes · ${p.falhas} falhas\n\n${notas} avaliações de qualidade · ${filaAtual.pesquisas?.length??0} pesquisas registradas. ${extras}\n\nHoje, ${uso.rpd}/18 solicitações · ${uso.tokens} tokens informados · ${uso.semMedicao} sem medição.\n`;
   if(process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY,resumo+
+    '\n'+disponibilidade(filaAtual,extrato,reservas)+
     `\n### Conselho de ${p.inicio} a ${p.fim} (Pacífico)\n`+
     `${p.tarefas} tarefas concluídas · ${p.agentes} agentes · ${p.pedidos} pedidos · ${p.tokens} tokens informados · ${p.semMedicao} sem medição\n\n`+
     `Base atual com ${p.perguntas} perguntas e ${p.lacunas.alta} lacunas de prioridade alta. Revisão humana de ${p.aprovacoes.videos} vídeos, ${p.aprovacoes.propostas} propostas e ${p.aprovacoes.quizzes} perguntas.\n`);

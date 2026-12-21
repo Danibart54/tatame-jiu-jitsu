@@ -1,5 +1,5 @@
 // Uma expansão não substitui o vídeo da ficha. Os candidatos ficam no cofre até a revisão.
-import {propostaAula} from './aulas-guias.mjs';
+import {propostaAula,consolidarAula,fonteGuias} from './aulas-guias.mjs';
 import {consultarVideos} from './apis.mjs';
 
 export async function ampliar(banco,lote,itens,consultar=consultarVideos) {
@@ -55,8 +55,10 @@ export async function ampliar(banco,lote,itens,consultar=consultarVideos) {
   return metas.length;
 }
 
-export function expansao(lista,lote,guias=[]) {
+export function expansao(lista,lote,guias=fonteGuias()) {
   const indice=new Map(lista.map(v=>[v.youtube_id,v]));
+  const fontes=(lote.expansao??[]).map(id=>indice.get(id)).filter(v=>v && !v.oficial && !lote.errosExtras?.[v.youtube_id]);
+  const propostas=new Set();
   return (lote.expansao??[]).flatMap(id=>{
     const v=indice.get(id);
     if(!v || v.oficial) return [];
@@ -68,7 +70,12 @@ export function expansao(lista,lote,guias=[]) {
         !v.modelo?'Na fila de análise':
         !trechos.length || nota<70?'Conferir alternativa':
         v.status==='aprovado'?'Trecho aprovado, aguarda decisão do dono':'Revisão pendente');
-      const aula=propostaAula(v,guias.find(g=>g.id===t.id));
+      const guia=guias.find(g=>g.id===t.id && g.nome===t.nome);
+      const aula=!lote.errosExtras?.[id] && propostaAula(v,guia);
+      if (aula && !propostas.has(t.id)) {
+        aula.consolidada=consolidarAula(guia,fontes);
+        propostas.add(t.id);
+      }
       return {...(aula?{aula}:{}),tecnica_id:t.id,ataque_id:lote.defesas?.[t.id],nome:t.nome,candidato:id,titulo:v.titulo,canal:v.canal,nota,trechos,status,
         url:'https://www.youtube.com/watch?v='+id};
     });

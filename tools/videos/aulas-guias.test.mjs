@@ -89,3 +89,36 @@ test('uma segunda pesquisa de guia só acontece sem fonte compatível e respeita
   assert.ok(!temExtras([{...v,trechos:[trecho],qualidade}],lote,[guia]));
   assert.ok(!temExtras([v],{pesquisas:[busca,busca]},[guia]));
 });
+
+test('combina duas propostas parciais sem reanalisar e sem misturar versões do guia',t=>{
+  const semRede=t.mock.method(globalThis,'fetch',()=>assert.fail('Sem rede'));
+  const preparar=(id,questoes)=>({youtube_id:id,oficial:false,modelo:'teste',status:'analisado',disponivel:true,
+    tecnicas:[guia],qualidade,trechos:[trecho],quizGuia:proporQuiz(questoes,guia,id,[trecho],qualidade)});
+  const perguntas=[
+    ['objetivo','Aonde conduzir o peito no fim da sequência?','junto às costas'],
+    ['prerequisito','Que mudança do passador permite iniciar a entrada?','virar o tronco para suas pernas'],
+    ['detalhe','Qual apoio utilizar durante a transição?','Apoie o antebraço livre no chão'],
+    ['erro','Como agir se o parceiro já voltou a ficar de frente?','recomponha o escudo'],
+    ['situacao','Como manter a conexão após sentar?','Abrace a cintura'],
+  ].map(([tipo,enunciado,resposta])=>({...q,tipo,enunciado,inicio_seg:-1,alternativas:[resposta,...q.alternativas.slice(1)]}));
+  const a=preparar(youtube_id,[q,...perguntas.slice(0,2)]);
+  const b=preparar('abcdefghij2',perguntas.slice(2));
+  const lote={expansao:[a.youtube_id,b.youtube_id]};
+  const propostas=expansao([a,b],lote);
+  const r=propostas[0].aula.consolidada;
+  assert.equal(propostas[1].aula.consolidada,undefined);
+  assert.equal(r.estado,'rascunho privado');
+  assert.deepEqual(r.pendentes,[]);
+  assert.equal(r.completo,true);
+  assert.equal(r.quiz.perguntas.length,6);
+  assert.equal(r.demonstracoes.length,2);
+  assert.equal(r.demonstracoes[0].trechoAprovado,false);
+  assert.deepEqual(r.guia.passos,guia.passos);
+  assert.equal(expansao([a,{...b,status:'rejeitado'}],lote)[0].aula.consolidada.completo,false);
+  assert.equal(expansao([a,b],{...lote,errosExtras:{[b.youtube_id]:'revisar'}})[0].aula.consolidada.completo,false);
+  assert.equal(expansao([a,b],lote,[{...guia,cuidado:'Revisado.'}])[0].aula,undefined);
+  const antiga=expansao([{...a,quizGuia:[]}],lote)[0].aula.consolidada;
+  assert.equal(antiga.demonstracoes.length,1);
+  assert.equal(antiga.quiz.perguntas.length,0);
+  assert.equal(semRede.mock.callCount(),0);
+});

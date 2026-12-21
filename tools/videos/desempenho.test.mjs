@@ -13,7 +13,7 @@ import {base} from '../../public/js/dados.js';
 test('cada perfil tem uma responsabilidade e indicadores próprios',()=>{
   const nomes=perfis().map(p=>p.nome).sort();
   const metricas=indicadores(responsaveis,[],[]);
-  assert.equal(metricas.length,23);
+  assert.equal(metricas.length,24);
   assert.deepEqual(metricas.map(m=>m.agente).sort(),nomes);
   assert.equal(metricas.filter(m=>m.escopo==='Simulação local').length,11);
   assert.ok(metricas.every(m=>m.total===0 && m.ultima===null && m.mediaMs===null));
@@ -56,7 +56,7 @@ test('revisão e simulação são reproduzíveis e não registram treinos reais'
   nova.registrarProjeto(revisarProjeto());
   nova.otimizar([],[]);
   assert.equal(nova.salvar(),false);
-  assert.equal(nova.tarefas.length,15);
+  assert.equal(nova.tarefas.length,16);
   assert.ok(nova.tarefas.every(t=>t.tentativas===1 && t.duracaoMs>=0));
 });
 

@@ -3,7 +3,7 @@
 Em [Actions → Firebase Hosting](https://github.com/Danibart54/tatame-jiu-jitsu/actions/workflows/publicar.yml), o dono seleciona **Run workflow** na `main`, informa o SHA completo de 40 caracteres e escolhe a operação. Cada envio requer essa aprovação manual. Um push executa a revisão, sem publicar. Use uma nova execução para repetir uma tentativa.
 
 - **verificar** é o padrão. Compara os arquivos do commit com o site em produção. Funciona antes de configurar o Google Cloud.
-- **publicar** envia o commit atual da `main` após a [Revisão do Tatame](https://github.com/Danibart54/tatame-jiu-jitsu/actions/workflows/revisao.yml) ficar verde. Guarde o SHA da versão anterior antes de publicar.
+- **publicar** envia o commit atual da `main` após a [Revisão do Tatame](https://github.com/Danibart54/tatame-jiu-jitsu/actions/workflows/revisao.yml) ficar verde. Antes de obter acesso ao Firebase, o [fiscal de qualidade](fiscal-qualidade.md) confere os arquivos de dados preparados. Guarde o SHA da versão anterior antes de publicar.
 - **restaurar** republica os arquivos públicos de um commit anterior da `main`. A versão v35 conferida em produção corresponde a `0e602ea7fd7c9d31628a2331d844c02c5a1e38e0`.
 
 Todas as operações exigem uma revisão bem-sucedida do push correspondente ainda disponível no GitHub. O workflow usa a configuração de cabeçalhos atual e extrai apenas arquivos regulares de `public/`. O Firestore, suas regras e os registros dos alunos ficam intactos.

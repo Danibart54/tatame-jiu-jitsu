@@ -91,3 +91,30 @@ test('guias compartilham o limite de pesquisa e não publicam candidatos',async 
   assert.deepEqual(lote.expansao,['abcdefghija']);
   assert.equal(c.resumo().uso.rpd,0);
 });
+
+test('a primeira vaga de expansão atende o guia antes de candidatos antigos e mantém o teto diário',async t=>{
+  const dir=mkdtempSync(join(tmpdir(),'fila-guia-'));
+  const env=process.env;
+  process.env={...env,GEMINI_MODEL:'gemini-3.6-flash'};
+  t.after(()=>{process.env=env;rmSync(dir,{recursive:true,force:true});});
+  controle(dir,()=>Date.now()-86400000).configurar({gratuito:true,rpd:20,rpm:5,tpm:250000});
+  const guia={id:'GU01',nome:'Guarda polvo'};
+  const antigo={youtube_id:'abcdefghij1',tecnicas:[{id:'F01',nome:'A'}],oficial:false,status:'disponivel',
+    disponivel:true,duracao_seg:30,trechos:[]};
+  const lista=[antigo,{...antigo,oficial:true,youtube_id:'abcdefghij3',status:'indisponivel',disponivel:false}];
+  const banco={listar:()=>lista,obter:id=>lista.find(v=>v.youtube_id===id),
+    candidato:(youtube_id,id,nome)=>lista.push({...antigo,youtube_id,tecnicas:[{id,nome}]}),
+    verificar:([v],[meta])=>Object.assign(v,meta),analisar:v=>{v.modelo='teste';}};
+  const lote={pendentes:['outro'],expansao:[antigo.youtube_id],extras:{renova:controle(dir).resumo().renova,pedidos:2,buscas:0}};
+  const analisados=[];
+  const equipe={analisar:async v=>{analisados.push(v.youtube_id);return {trechos:[],avisos:[],uso:{},qualidade:{}};}};
+  const buscar=async alvo=>{
+    assert.equal(alvo.guia,true);
+    return [{youtube_id:'abcdefghij2',disponivel:true}];
+  };
+  await complementarFila(banco,lote,dir,()=>{},buscar,equipe,[guia]);
+  assert.deepEqual(analisados,['abcdefghij2']);
+  assert.equal(lote.extras.pedidos,3);
+  assert.equal(lote.extras.buscas,1);
+  assert.equal(antigo.modelo,undefined);
+});

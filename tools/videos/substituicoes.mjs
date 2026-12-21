@@ -85,7 +85,7 @@ export async function complementarFila(banco,lote,dir,checkpoint,buscar=pesquisa
   const guia=guiaPendente(lista,lote,guias);
   // Revezamento por pesquisa concluída, sem ampliar o limite diário.
   const ultima=lote.pesquisas?.at(-1);
-  const alvo=guia && (!trocaPrioritaria || (ultima && !ultima.guia)) ? guia : trocaPrioritaria;
+  const alvo=guia && (!trocaPrioritaria || !ultima?.guia) ? guia : trocaPrioritaria;
   if(!alvo && !pendentes(lista,lote).length) return;
   if(lote.extras?.renova!==renova) lote.extras={renova,pedidos:0,buscas:0};
   const extra=lote.extras;
@@ -114,12 +114,17 @@ export async function complementarFila(banco,lote,dir,checkpoint,buscar=pesquisa
     }
   }
   const fila=pendentes(banco.listar(),lote);
-  // Uma vaga para ampliação, uma para revisão e uma para substituição, se disponíveis.
+  // Uma pesquisa recém-feita não deve aguardar todas as ampliações antigas.
+  // Priorize o primeiro candidato de guia dentro da vaga de ampliação.
   const novos=new Set(lote.expansao??[]);
   const expansao=fila.filter(v=>!v.oficial && novos.has(v.youtube_id));
+  const catalogo=new Map(guias.map(g=>[g.id,g.nome]));
+  const i=expansao.findIndex(v=>v.tecnicas.length===1 && catalogo.has(v.tecnicas[0].id) &&
+    catalogo.get(v.tecnicas[0].id)===v.tecnicas[0].nome);
+  const primeiro=i<0 ? expansao.shift() : expansao.splice(i,1)[0];
   const revisao=fila.filter(v=>v.oficial);
   const troca=fila.filter(v=>!v.oficial && !novos.has(v.youtube_id));
-  const ordem=[expansao.shift(),revisao.shift(),troca.shift(),...expansao,...troca,...revisao];
+  const ordem=[primeiro,revisao.shift(),troca.shift(),...expansao,...troca,...revisao];
   for(const item of ordem.filter(Boolean)) {
     if(extra.pedidos>=(principal?3:18) || cota.resumo().ate || cota.resumo().renova!==renova) return;
     const id=item.youtube_id;

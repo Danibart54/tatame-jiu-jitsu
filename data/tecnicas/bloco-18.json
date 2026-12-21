@@ -18,9 +18,9 @@
         "Quadril virado de costas e pernas estendidas"
       ],
       "detalhe": [
-        "Joelho atrás do passador",
-        "Joelho por fora da moldura",
-        "Joelhos fora até o fim"
+        "Joelho por fora do ombro do passador",
+        "Canela atrás das costas do passador",
+        "Calcanhar por trás do joelho distante"
       ]
     },
     "passos": [
@@ -30,7 +30,7 @@
       "Voltar de frente com os pés no quadril"
     ],
     "pontos_atencao": [
-      "Joelho por dentro sempre",
+      "Joelho por dentro, entre os dois troncos",
       "Molduras antes de fugir o quadril",
       "Nunca deixar ele colar o peito"
     ],
@@ -64,7 +64,10 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/nogi.mjs"
+    "origem": "tools/fonte-congelada/nogi.mjs",
+    "enunciados_quiz": {
+      "detalhe": "Na retenção sem kimono, após formar as molduras, por onde volta a perna que recupera a guarda?"
+    }
   },
   {
     "id": "NC02",
@@ -351,7 +354,8 @@
     "objetivo": "Estrangular prendendo a cabeça e um braço do adversário juntos",
     "prerequisito": "Braço dele dentro da sua guilhotina",
     "enunciados_quiz": {
-      "prerequisito": "Nesta variação, você vai fechar as mãos palma com palma em volta do pescoço e de mais uma estrutura. Como deve estar o encaixe?"
+      "prerequisito": "Nesta variação, você vai fechar as mãos palma com palma em volta do pescoço e de mais uma estrutura. Como deve estar o encaixe?",
+      "detalhe": "Na guilhotina com a pegada palma com palma, o parceiro consegue retirar o cotovelo e mudar o encaixe. O que a variação estudada procurava manter no laço?"
     },
     "alternativas_quiz": {
       "prerequisito": [
@@ -360,9 +364,9 @@
         "Mãos dele isoladas na linha da cintura"
       ],
       "detalhe": [
-        "Braço dele fora do laço",
-        "Cotovelo dele livre na saída",
-        "Só a cabeça dentro da trava"
+        "Os dois braços dele junto ao peito",
+        "Um antebraço dele junto à cintura",
+        "Apenas a nuca entre os cotovelos"
       ]
     },
     "passos": [
@@ -372,7 +376,7 @@
       "Puxar e apertar com os cotovelos"
     ],
     "pontos_atencao": [
-      "Braço dele bem encaixado",
+      "Um braço dele junto ao pescoço",
       "Pegada perto do pescoço",
       "Apertar com os cotovelos, não com as mãos"
     ],
@@ -559,7 +563,8 @@
     "objetivo": "Usar a raspagem de quadril e, se o adversário apoiar a mão, encaixar a guilhotina",
     "prerequisito": "Adversário com postura alta e raspagem de quadril armada",
     "enunciados_quiz": {
-      "prerequisito": "Você quer provocar o apoio da mão do parceiro para envolver o pescoço. Qual cenário inicial favorece essa combinação?"
+      "prerequisito": "Você quer provocar o apoio da mão do parceiro para envolver o pescoço. Qual cenário inicial favorece essa combinação?",
+      "detalhe": "Na combinação de raspagem de quadril com guilhotina, quando você sai do chão com o tronco?"
     },
     "alternativas_quiz": {
       "prerequisito": [
@@ -568,9 +573,9 @@
         "Parceiro já estabilizado por cima após a passagem"
       ],
       "detalhe": [
-        "Sentar só após o apoio",
-        "Esperar deitado",
-        "Recuar deitado"
+        "Senta após o parceiro apoiar a mão",
+        "Senta depois de envolver o pescoço",
+        "Senta ao fechar de novo a guarda"
       ]
     },
     "passos": [
@@ -580,7 +585,7 @@
       "Puxar a guilhotina devagar"
     ],
     "pontos_atencao": [
-      "Sentar rápido",
+      "Senta rápido para iniciar a raspagem",
       "Envolver o pescoço quando ele apoia",
       "Combinar as duas ameaças"
     ],
@@ -636,9 +641,9 @@
         "Braço dele recolhido e ombros virados para você"
       ],
       "detalhe": [
-        "Braço dele no quadril",
-        "Braço junto à cintura",
-        "Braço baixo e livre"
+        "Para baixo, em direção à cintura",
+        "Para fora, alinhado com o ombro",
+        "Para trás, junto à lombar"
       ]
     },
     "passos": [
@@ -648,7 +653,7 @@
       "Cair de lado e apertar"
     ],
     "pontos_atencao": [
-      "Braço dele levantado",
+      "Para cima, junto à cabeça dele",
       "Pegada fechada",
       "Passar a perna antes de apertar"
     ],
@@ -682,6 +687,9 @@
         "legado": true
       }
     ],
-    "origem": "tools/fonte-congelada/nogi.mjs"
+    "origem": "tools/fonte-congelada/nogi.mjs",
+    "enunciados_quiz": {
+      "detalhe": "Na meia guarda por cima, para onde você conduz o braço antes de fechar o triângulo de braço?"
+    }
   }
 ]

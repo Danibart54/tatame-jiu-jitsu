@@ -699,6 +699,45 @@ function preencher() {
   $('expansao').replaceChildren();
   $('resumo-expansao').textContent = novos.length + ' candidatos em ' +
     new Set(novos.map(v=>v.tecnica_id)).size + ' técnicas. A inclusão exige revisão e aprovação do dono.';
+  const categorias={objetivo:'objetivo',prerequisito:'pré-requisito',detalhe:'detalhe',
+    erro:'erro comum',situacao:'situação de treino',momento_video:'trecho do vídeo'};
+  for (const v of novos) {
+    const resumo=v.aula?.consolidada;
+    if (!resumo) continue;
+    const {guia,demonstracoes,pendentes,quiz}=resumo;
+    const el=artigo($('expansao'),'Rascunho de aula · '+guia.nome,
+      guia.posicao_partida+' → '+guia.posicao_chegada,
+      resumo.completo ? 'Perguntas reunidas para revisão.' : 'Ainda falta cobrir '+pendentes.map(tipo=>categorias[tipo]).join(', ')+'.',
+      'A publicação depende da revisão técnica, da aprovação do quiz e da inclusão na biblioteca.');
+    const passos=criar('ol');
+    for (const passo of guia.passos) passos.append(criar('li',passo));
+    el.append(passos,criar('p',guia.cuidado));
+    for (const d of demonstracoes) {
+      const link=criar('a','Ver demonstração · '+d.inicio_seg+'–'+d.fim_seg+'s ↗');
+      link.href='https://www.youtube.com/watch?v='+encodeURIComponent(d.youtube_id)+'&t='+d.inicio_seg+'s';
+      link.target='_blank';
+      link.rel='noopener noreferrer';
+      el.append(link);
+      el.append(criar('p',d.evidencia+' · '+(d.trechoAprovado?'Trecho aprovado':'Trecho em análise')));
+    }
+    const grupo=criar('details');
+    grupo.append(criar('summary',quiz.perguntas.length+' perguntas selecionadas'));
+    for (const p of quiz.perguntas) {
+      grupo.append(criar('p',p.enunciado+' · Gabarito sugerido · '+p.alternativas[p.correta]));
+    }
+    el.append(grupo);
+    const baixar=criar('button','Baixar rascunho privado');
+    baixar.type='button';
+    baixar.onclick=()=>{
+      const arquivo=new Blob([JSON.stringify(resumo,null,2)],{type:'application/json'});
+      const link=criar('a');
+      link.href=URL.createObjectURL(arquivo);
+      link.download='rascunho-privado-'+guia.id+'.json';
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+    };
+    el.append(baixar);
+  }
   for (const v of novos) {
     const el = artigo($('expansao'),v.tecnica_id+' · '+v.nome,v.titulo,v.canal,
       v.status,Number.isFinite(v.nota) ? numero(v.nota)+'/100' : '');

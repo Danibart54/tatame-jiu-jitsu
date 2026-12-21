@@ -4,6 +4,7 @@ import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {auditarPedagogia} from './pedagogia.mjs';
 import {resumoContexto} from './pedagogia-contexto.mjs';
+import {fiscalizar} from './fiscal.mjs';
 import {inspecionar} from './projeto.mjs';
 import {simularEquipe} from './equipe-treino.mjs';
 import {orientar} from '../../public/js/evolucao.js';
@@ -38,7 +39,7 @@ export function simularAluno() {
 }
 
 export function revisarProjeto() {
-  return [...inspecionar(raiz),...simularAluno()];
+  return [...inspecionar(raiz),fiscalizar(),...simularAluno()];
 }
 
 if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {

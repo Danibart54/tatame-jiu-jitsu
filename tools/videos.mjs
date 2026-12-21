@@ -16,6 +16,8 @@ import {pilotoAgentes} from './videos/piloto-agentes.mjs';
 import {central} from './videos/central.mjs';
 import {memoria} from './videos/memoria.mjs';
 import {fila} from './videos/fila.mjs';
+import {vinculos} from './videos/vinculos.mjs';
+import {lerAnalises} from './videos/evidencia.mjs';
 
 // Fecha as travas da fila ao encerrar o processo durante uma espera.
 process.once('SIGINT',()=>process.exit(130));
@@ -32,7 +34,7 @@ if (process.argv[2] !== 'limites') {
 }
 const situacao=()=>({...cota.resumo(),pendentes:tarefas.ler().pendentes});
 const uso = `node tools/videos.mjs
-  catalogar | revisao-privada | expansao [ID] | resumo | conselho | lacunas [tipo] | memoria [ID ou termo] | painel | indicadores | agentes [perfil ou ID] | piloto-agentes | auditoria [status] | propostas | exportar | cota | cobertura
+  catalogar | revisao-privada | expansao [ID] | resumo | conselho | lacunas [tipo] | memoria [ID ou termo] | painel | indicadores | agentes [perfil ou ID] | piloto-agentes | auditoria [status] | vinculos [--pendentes ou --propostas] | propostas | exportar | cota | cobertura
   limites RPM TPM RPD --gratuito
   sincronizar RPD_USADO
   acervo [--aguardar] | andamento
@@ -43,8 +45,15 @@ const uso = `node tools/videos.mjs
   importar caminho/rascunho.json`;
 
 async function executar([acao,...args]) {
-  if(remoto && (!['revisao-privada','expansao','conselho','lacunas','indicadores','agentes','piloto-agentes','painel','auditoria','propostas','memoria','resumo','andamento','cota','cobertura'].includes(acao) || !existsSync(join(dir,'fila.json'))))
+  if(remoto && (!['revisao-privada','expansao','conselho','lacunas','indicadores','agentes','piloto-agentes','painel','auditoria','vinculos','propostas','memoria','resumo','andamento','cota','cobertura'].includes(acao) || !existsSync(join(dir,'fila.json'))))
     throw Error('Fila transferida. Execute node tools/videos/automacao.mjs consultar e use somente comandos de leitura.');
+  if (acao==='vinculos') {
+    if(args.length>1 || (args.length && !['--pendentes','--propostas'].includes(args[0])))
+      throw Error('Use vinculos, vinculos --pendentes ou vinculos --propostas.');
+    const {tecnicas}=ler(new URL('../public/data/tecnicas.json',import.meta.url));
+    const dados=vinculos(tecnicas,banco.listar(),lerAnalises());
+    return console.log(JSON.stringify(dados[args[0]?.slice(2)??'resumo'],null,2));
+  }
   if (acao==='conselho' || acao==='lacunas') {
     const dados=central(banco,tarefas,cota,dir,remoto)();
     const itens=acao==='conselho'?dados.conselho:dados.lacunas.filter(l=>!args[0] || l.tipo===args[0]);
