@@ -1,3 +1,4 @@
+import { abrirTreino } from './treino.js';
 import { montarDNA } from './dna.js';
 import { montarPadroes } from './padroes.js';
 import { montarMapaJogo } from './mapa-jogo.js';
@@ -165,8 +166,8 @@ function placarTreino() {
   const meta = E.metaAnalisesDoDia();
   const feitas = E.analisesFeitasNoDia();
   const rotulos = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
-  return `<section class="placar-treino" aria-labelledby="titulo-placar">
-    <h3 id="titulo-placar">Placar de treino</h3>
+  return `<section id="ritmo" class="placar-treino" aria-labelledby="titulo-placar">
+    <h3 id="titulo-placar">Seu ritmo</h3>
     <div class="linha"><strong class="num num-gg">${dias.atual}</strong>
       <div><b>${dias.atual === 1 ? 'dia seguido' : 'dias seguidos'}</b><br>Recorde de ${dias.recorde} ${dias.recorde === 1 ? 'dia' : 'dias'}</div></div>
     <ol aria-label="Últimos sete dias">${dias.semana.map((d,i) => `<li class="${d.feito ? 'contou' : ''}">
@@ -214,21 +215,16 @@ export function renderProgresso(el, irPara) {
 
   el.innerHTML = `
     <h2 class="titulo-tela">Progresso</h2>
-    <nav class="atalhos-jogo" aria-label="Ir para a seção de progresso">
-      <button type="button" data-saltar="jogo-dna">DNA</button>
-      <button type="button" data-saltar="jogo-padroes">Parceiros e padrões</button>
-      <button type="button" data-saltar="jogo-mapa">Mapa</button>
-      <button type="button" data-saltar="jogo-medalhas">Conquistas</button>
-      <button type="button" data-saltar="ajustes">Ajustes</button>
+    <p class="subtitulo">Cada treino conta.</p>
+    <nav class="atalhos-jogo" aria-label="Seções de progresso">
+      <button type="button" aria-controls="resumo">Resumo</button>
+      <button type="button" aria-controls="meu-jogo">Meu jogo</button>
+      <button type="button" aria-controls="jogo-medalhas">Conquistas</button>
+      <button type="button" aria-controls="ajustes">Ajustes</button>
     </nav>
-    <section class="cartao" id="jogo-dna" aria-labelledby="t-dna" data-dna></section>
+    <div id="resumo">
     ${placarTreino()}
-    <div data-rolas></div>
-    <div id="jogo-padroes" data-padroes></div>
-    <section id="jogo-mapa" class="cartao mapa-jogo" aria-labelledby="t-mapa-jogo" data-mapa-jogo></section>
-    <section class="cartao" aria-labelledby="t-revisar-rola" data-revisao-rola></section>
-    ${painelFinais()}
-    <section class="cartao mapa-saber" aria-labelledby="t-mapa-saber" data-mapa-saber></section>
+    <section class="cartao" id="jogo-dna" aria-labelledby="t-dna" data-dna></section>
 
     <section class="cartao" aria-labelledby="t-exame">
       <div class="cartao-cabeca"><h3 id="t-exame">Prontidão para o exame</h3><span class="selo ${pr.pronto ? 'certo' : 'sol'}">${pr.pronto ? 'Pronto pela regra do roteiro' : 'Em preparação'}</span></div>
@@ -247,7 +243,7 @@ export function renderProgresso(el, irPara) {
       <p class="sutil pequeno mt-2">${pr.estudadas} de ${pr.total} técnicas do exame já estudadas. A fase de evolução não entra nesta conta.</p>
     </section>
 
-    ${meuJogoHtml()}
+
 
     <section class="cartao" aria-labelledby="t-evo">
       <div class="cartao-cabeca"><h3 id="t-evo">Evolução além do exame</h3><span class="nivel" data-n="5">${evo.dominadas} dominadas</span></div>
@@ -310,6 +306,22 @@ export function renderProgresso(el, irPara) {
       </form>
     </section>
 
+    </div>
+    <div id="meu-jogo">
+    ${meuJogoHtml()}
+    <nav class="atalhos-jogo" aria-label="Atalhos do jogo">
+      <button type="button" data-saltar="jogo-padroes">Parceiros e padrões</button>
+      <button type="button" data-saltar="jogo-mapa">Mapa de jogo</button>
+      <button type="button" data-saltar="jogo-saber">Mapa de conhecimento</button>
+    </nav>
+    <div data-rolas></div>
+    <div id="jogo-padroes" data-padroes></div>
+    <section id="jogo-mapa" class="cartao mapa-jogo" aria-labelledby="t-mapa-jogo" data-mapa-jogo></section>
+    <section class="cartao" aria-labelledby="t-revisar-rola" data-revisao-rola></section>
+    ${painelFinais()}
+    <section id="jogo-saber" class="cartao mapa-saber" aria-labelledby="t-mapa-saber" data-mapa-saber></section>
+
+    </div>
     <section class="cartao" id="jogo-medalhas" aria-labelledby="t-conq">
       <div class="cartao-cabeca"><h3 id="t-conq">Conquistas</h3><span class="sutil">${ganhas} de ${conquistas.length}</span></div>
       <h4 class="titulo-grafico">No tatame e no simulador</h4>
@@ -370,7 +382,32 @@ ${backupHtml(usuario)}
       <p class="sutil pequeno mt-4">Base de técnicas: ${base.tecnicas.length} técnicas (${pr.total} do exame, ${evo.total} de evolução e ${base.tecnicas.length - pr.total - evo.total} de sem kimono; ${mod.tecnicas.gi.total} dependem do kimono, ${mod.tecnicas.nogi.total} são de sem kimono e ${mod.tecnicas.ambos.total} servem para os dois), versão ${esc(base.versao)}. Vídeos tocam dentro do app pelo player do YouTube.</p>
     </section>`;
 
-  montarDNA(el.querySelector('[data-dna]'));
+  // Mantém formulários e o vídeo local montados ao trocar de seção.
+  const abas = [...el.querySelectorAll('.atalhos-jogo button[aria-controls]')];
+  function mostrarSecao(ativa) {
+    for (const aba of abas) {
+      const painel = el.querySelector('#' + aba.getAttribute('aria-controls'));
+      aba.setAttribute('aria-pressed', String(aba === ativa));
+      painel.hidden = aba !== ativa;
+      if (painel.hidden) painel.querySelectorAll('video').forEach(v => v.pause());
+    }
+  }
+  const destino = location.hash.split('#')[2];
+  mostrarSecao(abas.find(a => a.getAttribute('aria-controls') === destino) ?? abas[0]);
+  for (const aba of abas) aba.onclick = () => {
+    mostrarSecao(aba);
+    const id = aba.getAttribute('aria-controls');
+    history.replaceState(history.state, '', '#/progresso' + (id === 'resumo' ? '' : '#' + id));
+  };
+  const dna = el.querySelector('[data-dna]');
+  montarDNA(dna);
+  dna.querySelector('[data-registrar]').onclick = () => abrirTreino(hoje(), null, () => renderProgresso(el, irPara));
+  dna.querySelector('[data-abrir-jogo]').onclick = () => {
+    abas[1].click();
+    el.querySelector('#jogo-saber').scrollIntoView({ block: 'start' });
+    el.querySelector('#jogo-saber').tabIndex = -1;
+    el.querySelector('#jogo-saber').focus({ preventScroll: true });
+  };
   montarPadroes(el.querySelector('[data-padroes]'));
   for (const b of el.querySelectorAll('[data-saltar]')) {
     b.onclick = () => {

@@ -86,7 +86,7 @@ function interfaceVisual(arquivos,{ler,indicar}) {
   const corpo=css.match(/\bbody\s*\{([^}]*)\}/i)?.[1]??'';
   const tamanho=corpo.match(/\bfont(?:-size)?\s*:\s*([\d.]+)px/i)?.[1];
   if(Number(tamanho)<16) indicar(estilo,'Aumente a fonte do corpo para pelo menos 16 px.');
-  const paleta={fita:'#CC1A26',sol:'#FFC72E'};
+  const paleta={fita:'#B54018',sol:'#FFB470'};
   for(const [,nome,cor] of css.matchAll(/--(fita|sol)\s*:\s*(#[\da-fA-F]+)\b/g))
     if(cor.toUpperCase()!==paleta[nome]) indicar(estilo,'Revise --'+nome+' com o valor aprovado '+paleta[nome]+'.');
   if(!/:focus-visible\b/.test(css)) indicar(estilo,'Defina um indicador de foco visível para navegação por teclado.');

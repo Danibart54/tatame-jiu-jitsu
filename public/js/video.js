@@ -67,6 +67,23 @@ export function montarTrechoIframe(el, { youtube_id, inicio_seg = null, fim_seg 
     : `<div class="video-caixa"><iframe src="${urlEmbed({ youtube_id, inicio_seg, fim_seg })}&amp;autoplay=1" title="${esc(titulo)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
 }
 
+// Mesma prioridade do player na ficha, inclusive para trechos personalizados.
+export function montarCapa(el, t) {
+  if (!el || !navigator.onLine) return;
+  const opcoes = videosDaTecnica(t).filter(v => !videoFalhando(v.youtube_id));
+  const video = opcoes.find(v => trechoPrincipal(v.youtube_id, t.id)) ?? opcoes[0];
+  if (!/^[a-zA-Z0-9_-]{11}$/.test(video?.youtube_id ?? '')) return;
+  const img = new Image();
+  img.alt = '';
+  img.referrerPolicy = 'no-referrer';
+  img.onload = () => {
+    if (img.naturalWidth < 240) return;
+    el.append(img);
+    el.hidden = false;
+  };
+  img.src = 'https://i.ytimg.com/vi/' + video.youtube_id + '/mqdefault.jpg';
+}
+
 /** Monta a área de vídeo da técnica dentro do elemento. */
 export function montarVideo(el, t, { youtubeId, aoSelecionar } = {}) {
   let desmontar;

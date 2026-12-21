@@ -3,7 +3,7 @@ import { base, tecnica, nomeBloco, buscar, faseDe, baseDoExame, serveNoFoco, NOM
 import * as E from '../estado.js';
 import { esc, nivelHtml, modalidadeHtml, pontaHtml, pontaTecnicaHtml, ICONES, montarDesenhos } from '../ui.js';
 import { estudar, fichaHtml, posicoesFichaHtml } from './analise.js';
-import { montarVideo } from '../video.js';
+import { montarVideo, montarCapa } from '../video.js';
 import { abrirModoTatame } from './tatame.js';
 
 let abaTrilhas = 'sequencia';
@@ -14,6 +14,7 @@ const estadoIcone = (id, atual = false) => pontaTecnicaHtml(E.progresso(id), { a
 const progressoTrilha = (tr) => tr.ids.filter((id) => E.progresso(id).aprovacoes > 0).length;
 
 export function renderEstudar(el, irPara) {
+  const trilhasAbertas = el.querySelector("#trilhas")?.open;
   const pesquisa = el.querySelector('#busca-bib')?.value ?? '';
   const pend = E.revisoesPendentes().length;
   const estudadas = base.tecnicas.filter((t) => E.estudada(t.id)).length;
@@ -34,32 +35,64 @@ export function renderEstudar(el, irPara) {
 
   el.innerHTML = `
     <h2 class="titulo-tela">Estudar</h2>
+    <p class="subtitulo">Uma técnica de cada vez.</p>
+    <section class="biblioteca" aria-label="Biblioteca de técnicas">
+      <label class="buscador">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input id="busca-bib" aria-label="Buscar técnica" type="search" placeholder="Buscar técnica..." maxlength="400" autocomplete="off">
+      </label>
     <div class="chips rotulado" role="group" aria-label="Foco do estudo">
-      <span class="sutil">Foco:</span>
+
       ${Object.entries(NOMES_FOCO).map(([k, r]) => `<button type="button" class="chip" data-foco="${k}" aria-pressed="${foco === k}">${r}</button>`).join('')}
     </div>
-    <section class="cartao mt-3" aria-labelledby="titulo-biblioteca">
-      <h3 id="titulo-biblioteca">Biblioteca de técnicas</h3>
-      <label class="visual-oculto" for="busca-bib">Buscar técnica</label>
-      <input id="busca-bib" type="search" placeholder="Como sair de uma americana?" maxlength="400" autocomplete="off">
+      <details class="rapidas"><summary>Buscas rápidas</summary>
       <div class="chips mt-2" aria-label="Buscas rápidas">
         ${['Defesa de single leg', 'Defesa de double leg', 'Ezequiel'].map(q =>
           `<button type="button" class="chip" data-busca-rapida>${q}</button>`).join('')}
       </div>
       <p class="apoio">Descreva o que aconteceu ou procure por nome, posição, código ou link do YouTube.</p>
-      <button type="button" class="botao discreto largo" data-perguntar>Perguntar ao professor</button>
+      </details>
       <p class="apoio" data-resumo-busca role="status"></p>
       <div data-pedidos></div>
       <ul class="lista" data-bib></ul>
     </section>
-    ${mapa && base.posicoes.length ? `<section class="cartao mapa-estudo">
-      <div class="cartao-cabeca"><h3>Mapa de posições</h3><span class="sutil">${esc(mapa.id)}</span></div>
+    ${mapa ? `<section class="cartao destaque">
+      <span class="etiqueta">${esc(mapa.id)}</span>
+      <h3 class="nome-plano">${esc(mapa.nome)}</h3>
+      <a hidden class="capa" aria-label="Abrir vídeo da técnica" href="#/tecnica/${mapa.id}"></a>
+      <p class="rota">${esc(mapa.posicao_partida)} → ${esc(mapa.posicao_chegada)}</p>
+      <a class="botao" href="#/tecnica/${mapa.id}">Ver vídeo e estudar ${ICONES.seta}</a>
+    </section>` : ''}
+    <h3 class="titulo-trilhas">Trilhas</h3>
+    ${trilhas.slice(0,2).map(tr => `<a class="atalho-trilha" href="#/trilha/${tr.id}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+      ${esc(tr.nome)}${ICONES.seta}</a>`).join('')}
+    <details class="cartao" id="trilhas" ${trilhasAbertas ? 'open' : ''}>
+      <summary>Explorar todas as trilhas</summary>
+      <div class="chips rotulado" role="group" aria-label="Tipo de trilha">
+        ${[['sequencia', 'Por sequência'], ['principio', 'Por princípio'], ['bloco', 'Por bloco']].map(([k, r]) => `<button type="button" class="chip" data-aba-trilha="${k}" aria-pressed="${abaTrilhas === k}">${r}</button>`).join('')}
+      </div>
+      <ul class="lista">
+        ${trilhas.map((tr, i) => {
+          const feitas = progressoTrilha(tr);
+          const titulo = tr.fase && (i === 0 || trilhas[i - 1].fase !== tr.fase)
+            ? `<li><h4 class="fase-titulo" ${tr.fase === 'evolucao' ? 'id="trilhas-evo"' : tr.fase === 'nogi' ? 'id="trilhas-nogi"' : ''}>${esc(base.fases.find((f) => f.id === tr.fase)?.nome ?? '')}</h4></li>` : '';
+          return `${titulo}<li><a class="item" href="#/trilha/${tr.id}"><span class="corpo"><span class="nome">${esc(tr.nome)}</span><br><span class="meta">${esc(tr.descricao)}</span>
+            <span class="barra" aria-hidden="true"><span style="width:${(feitas / tr.ids.length) * 100}%"></span></span></span>
+            <span class="sutil pequeno">${feitas}/${tr.ids.length}</span></a></li>`;
+        }).join('')}
+      </ul>
+    </details>
+    <button type="button" class="botao texto largo" data-perguntar>Perguntar ao professor ${ICONES.seta}</button>
+    <h3 class="titulo-trilhas">Prática</h3>
+    ${mapa && base.posicoes.length ? `<details class="cartao mapa-estudo"><summary>Mapa de posições</summary>
+
       <h4 class="mapa-titulo">${esc(mapa.nome)}</h4>
       <div class="mapa-transicao">${posicoesFichaHtml(mapa, true)}</div>
       <ol class="mapa-passos">${mapa.passos.map(p => `<li>${esc(p)}</li>`).join('')}</ol>
       <a class="botao fita largo" href="#/tecnica/${mapa.id}">Ver vídeo e estudar ${ICONES.seta}</a>
       <a class="botao discreto largo mt-2" href="#/posicoes">Explorar todas as posições</a>
-    </section>` : ''}
+    </details>` : ''}
     <div class="cartao">
       <div class="cartao-cabeca"><h3>Sequência de análises</h3><span class="sutil">${E.tamanhoSequencia()} por sequência</span></div>
       <div class="linha sem-quebra">${pontaHtml({ graus: seq.progresso, total: E.tamanhoSequencia(), rotulo: `${seq.progresso} de ${E.tamanhoSequencia()} análises aprovadas` })}
@@ -110,25 +143,11 @@ export function renderEstudar(el, irPara) {
       <a class="botao discreto largo" href="#/lutas">Ver as lutas</a>
     </div>` : ''}
 
-    <div class="cartao mt-4" id="trilhas">
-      <h3>Trilhas</h3>
-      <div class="chips rotulado" role="group" aria-label="Tipo de trilha">
-        ${[['sequencia', 'Por sequência'], ['principio', 'Por princípio'], ['bloco', 'Por bloco']].map(([k, r]) => `<button type="button" class="chip" data-aba-trilha="${k}" aria-pressed="${abaTrilhas === k}">${r}</button>`).join('')}
-      </div>
-      <ul class="lista">
-        ${trilhas.map((tr, i) => {
-          const feitas = progressoTrilha(tr);
-          const titulo = tr.fase && (i === 0 || trilhas[i - 1].fase !== tr.fase)
-            ? `<li><h4 class="fase-titulo" ${tr.fase === 'evolucao' ? 'id="trilhas-evo"' : tr.fase === 'nogi' ? 'id="trilhas-nogi"' : ''}>${esc(base.fases.find((f) => f.id === tr.fase)?.nome ?? '')}</h4></li>` : '';
-          return `${titulo}<li><a class="item" href="#/trilha/${tr.id}"><span class="corpo"><span class="nome">${esc(tr.nome)}</span><br><span class="meta">${esc(tr.descricao)}</span>
-            <span class="barra" aria-hidden="true"><span style="width:${(feitas / tr.ids.length) * 100}%"></span></span></span>
-            <span class="sutil pequeno">${feitas}/${tr.ids.length}</span></a></li>`;
-        }).join('')}
-      </ul>
-    </div>
+
 
 `;
 
+  if (mapa) montarCapa(el.querySelector('.capa'), mapa);
   montarDesenhos(el);
   el.querySelector('[data-continuar]')?.addEventListener('click', () => {
     const idx = atual.indice < trAtual.ids.length ? atual.indice : 0;
@@ -142,6 +161,7 @@ export function renderEstudar(el, irPara) {
   }));
   el.querySelector('[data-trilhas-evo]').addEventListener('click', () => {
     if (abaTrilhas === 'principio') { abaTrilhas = 'sequencia'; renderEstudar(el, irPara); }
+    el.querySelector('#trilhas').open = true;
     const alvo = el.querySelector('#trilhas-evo');
     alvo?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   });

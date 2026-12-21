@@ -1,11 +1,12 @@
 import { lerLocal, gravarLocal } from '../armazenamento.js';
+import { montarCapa } from '../video.js';
 import { montarMissoes } from './missoes.js';
 import { professorSemanal } from '../professor.js';
 import { orientar } from '../evolucao.js';
-import { base, tecnica, nomeBloco, serveNoFoco, posicaoDoTexto } from '../dados.js';
+import { base, tecnica, nomeBloco, serveNoFoco } from '../dados.js';
 import * as E from '../estado.js';
 import { hoje, dataLonga, dataCurta, rodizioDiario } from '../datas.js';
-import { esc, escolherTecnica, toast, pontaHtml, ICONES, desenhoPosicaoHtml, montarDesenhos } from '../ui.js';
+import { esc, escolherTecnica, toast, pontaHtml, ICONES } from '../ui.js';
 import { estudar } from './analise.js';
 import { abrirTreino } from './treino.js';
 import { abrirModoTatame } from './tatame.js';
@@ -187,7 +188,7 @@ export function renderHoje(el, irPara) {
   const tamanhoQuiz = faltam || metaAnalises;
 
   const { destaque, sugestoes: relacionadas } = selecaoDoDia(plano.tecnicaId, data);
-  const desenho = texto => desenhoPosicaoHtml(posicaoDoTexto(texto)?.id, 'arte-plano');
+
 
   // Só o marco manual fica na tela: as análises aparecem na ponta da meta e o treino no botão de registrar.
   const marcos = planejada ? [{ id: 'tentar3', texto: `Tentar ${planejada.nome} 3 vezes no rola`, feito: !!plano.tentar3 }] : [];
@@ -202,16 +203,15 @@ export function renderHoje(el, irPara) {
   el.innerHTML = `
     <div class="cabeca-tela" data-dia-hoje="${data}"><h2 class="titulo-tela">Hoje</h2><span class="apoio">${esc(dataLonga(data))}</span></div>
 
-    <div class="hoje-colunas">
-    <div>
-      <section class="ficha-plano" aria-labelledby="t-plano">
+
+      <section class="ficha-plano destaque" aria-labelledby="t-plano">
         <div class="linha sem-quebra">
           <h3 id="t-plano">${planejada ? 'Plano do dia' : 'Sugestão do dia'}</h3>
           <span class="espaco"></span>
           <button type="button" class="botao texto" data-escolher-plano>${planejada ? 'Trocar' : 'Escolher técnica'}</button>
         </div>
         <h4 class="nome-plano"><a href="#/tecnica/${destaque.id}">${esc(destaque.nome)}</a></h4>
-        ${desenho(destaque.posicao_chegada) || desenho(destaque.posicao_partida)}
+        <a hidden class="capa" aria-label="Abrir vídeo da técnica" href="#/tecnica/${destaque.id}"></a>
         <p class="rota">${esc(destaque.posicao_partida)} <span class="seta" aria-label="leva a">→</span> ${esc(destaque.posicao_chegada)}</p>
         <button type="button" class="botao fita largo alto" data-quiz-dia>Iniciar quiz · 5 perguntas ${ICONES.seta}</button>
         ${planejada ? `
@@ -222,6 +222,8 @@ export function renderHoje(el, irPara) {
         <button type="button" class="botao secundario largo mt-2" data-na-aula>${ICONES.expandir}Na aula: passo a passo</button>` : ''}
       </section>
 
+    <div class="hoje-colunas">
+    <div>
       <section class="secao" aria-labelledby="t-meta">
         <div class="secao-cabeca"><h3 id="t-meta">Meta do dia</h3><span class="espaco"></span>
           ${pontaHtml({ graus: Math.min(feitasHoje, metaAnalises), total: metaAnalises, rotulo: `${Math.min(feitasHoje, metaAnalises)} de ${metaAnalises} análises` })}
@@ -284,7 +286,7 @@ export function renderHoje(el, irPara) {
     </div>`;
 
   montarMissoes(el.querySelector('[data-missoes-hoje]'));
-  montarDesenhos(el);
+  montarCapa(el.querySelector('.capa'), destaque);
   el.querySelector('[data-quiz-dia]').addEventListener('click', () => estudar('avulsa', { tecnicaId: destaque.id }, irPara));
   el.querySelector('[data-quiz-professor]')?.addEventListener('click', () =>
     estudar('avulsa', { tecnicaId: professor.id }, irPara));

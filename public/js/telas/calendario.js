@@ -40,6 +40,7 @@ export function renderCalendario(el, irPara) {
 
   el.innerHTML = `
     <h2 class="titulo-tela">Calendário</h2>
+    <p class="subtitulo">Seu ritmo no tatame.</p>
     <div class="cartao">
       <div class="cal-cabeca">
         <button type="button" class="icone-botao" data-mes="-1" aria-label="Mês anterior">${ICONES.voltar}</button>
@@ -56,7 +57,7 @@ export function renderCalendario(el, irPara) {
         }).join('')}
       </div>
       <div class="legenda"><span><i class="m-treino" aria-hidden="true"></i>Treino</span><span><i class="m-estudo" aria-hidden="true"></i>Estudo</span><span><i class="m-mob" aria-hidden="true"></i>Mobilidade</span><span><i class="m-ofensiva" aria-hidden="true"></i>Contou na sequência</span>
-        <span>No mês: ${treinosMes} treino(s), ${estudosMes} dia(s) de estudo, ${mobMes} sessão(ões) de mobilidade</span></div>
+        <span>No mês · Treinos ${treinosMes} · Dias de estudo ${estudosMes} · Mobilidade ${mobMes}</span></div>
     </div>
     <div data-dia-detalhe></div>`;
 
@@ -111,7 +112,7 @@ function detalhe(caixa, el, irPara) {
         </div>`).join('') : `<p class="sutil">${futuro ? 'Dia futuro.' : 'Nenhum treino registrado.'}</p>`}
       ${analises.length ? `<p class="sutil mt-3">Estudo: ${E.analisesFeitasNoDia(d)} de ${E.metaAnalisesDoDia(d)} análises da meta${E.analisesFeitasNoDia(d) >= E.metaAnalisesDoDia(d) ? ' (cumprida)' : ''} — ${analises.filter((a) => a.aprovada).length} aprovada(s).</p>` : ''}
       ${E.mobilidadeDoDia(d).map((s) => `<p class="sutil mt-2">Mobilidade: nível ${s.nivel}, ${s.feitos}/${s.total} exercícios, ${s.minutos} min.</p>`).join('')}
-      ${futuro ? '' : `<button type="button" class="botao largo mt-3" data-novo>Registrar treino neste dia</button>`}
+      ${futuro ? '' : `<button type="button" class="botao largo mt-3" data-novo>${ICONES.mais} Registrar treino</button>`}
     </div>`;
   caixa.querySelector('[data-novo]')?.addEventListener('click', () => abrirTreino(d, null, () => renderCalendario(el, irPara)));
   caixa.querySelectorAll('[data-editar]').forEach((b) => b.addEventListener('click', () => {

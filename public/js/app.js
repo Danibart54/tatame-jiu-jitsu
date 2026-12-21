@@ -37,6 +37,7 @@ function desenhar() {
   const aba = { hoje: 'hoje', mobilidade: 'hoje', estudar: 'estudar', professor: 'estudar', trilha: 'estudar', tecnica: 'estudar', analise: 'estudar', cadeia: 'estudar', simulador: 'estudar', lutas: 'estudar', posicoes: 'estudar', posicao: 'estudar', calendario: 'calendario', progresso: 'progresso' }[rota] ?? 'hoje';
   document.querySelectorAll('.abas a').forEach((a) => (a.dataset.aba === aba ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
 
+  main.dataset.tela = rota;
   const telas = {
     hoje: () => renderHoje(main, irPara),
     mobilidade: () => renderMobilidade(main, irPara),

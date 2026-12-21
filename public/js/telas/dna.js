@@ -43,9 +43,14 @@ export function montarDNA(el) {
   const { eixos, perfil } = calcularDNA(obter(), base.tecnicas, hoje());
   el.classList.add('dna');
   const inicio = eixos.findIndex(e => e.perguntas || e.relatos);
-  el.innerHTML = `<h3 id="t-dna">DNA do lutador</h3>
+  el.innerHTML = `<h3 id="t-dna">Meu jogo</h3>
     <p class="dna-estilo"><strong>${perfil.nome}</strong><span class="apoio">Últimos 90 dias</span></p>
     <p class="apoio">${leitura(perfil)}</p>
+    <div class="linha">
+      <button type="button" class="botao secundario" data-registrar>Registrar treino</button>
+      <button type="button" class="botao texto" data-abrir-jogo>Ver mapa de conhecimento →</button>
+    </div>
+    <details class="mt-3" ${inicio >= 0 ? 'open' : ''}><summary>DNA do lutador</summary>
     <div class="dna-mapa">${inicio >= 0 ? '<div data-radar></div>' : ''}
       <div role="group" aria-label="Escolha uma área para conferir a amostra">
         <div class="dna-linha apoio" aria-hidden="true"><span>Área</span><span class="dna-teoria">● Quiz</span><span class="dna-pratica">■ Treino</span></div>
@@ -62,7 +67,7 @@ export function montarDNA(el) {
       <p class="apoio">Quiz mostra acertos de todo o histórico. Treino estima a execução nos últimos 90 dias. Vale um ponto se saiu, meio se quase saiu e zero na falha. Sem tentativa registrada, o placar pode destacar apenas os acertos.</p>
       <p class="apoio">Por técnica e treino, usamos primeiro o total de tentativas com o placar, depois os eventos detalhados, o plano, a falha marcada ou o placar simples. Controles entram em transições. Sofrer um golpe não reduz a nota de ataque.</p>
       <p class="apoio">O estilo estima a ação mais frequente a partir de três treinos. Contamos raspagens, passagens, finalizações, defesas ou recuperações, costas e quedas. Empate ou liderança abaixo de 40% indica jogo versátil. Pressão e contra-ataque são hipóteses a conferir com o professor.</p>
-    </details>`;
+    </details></details>`;
   const botoes = el.querySelectorAll('[data-eixo]');
   function selecionar(i) {
     const e = eixos[i];

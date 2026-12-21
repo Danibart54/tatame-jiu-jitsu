@@ -1,6 +1,24 @@
 # Tokens do Tatame
 
-Versão 1.0, **v3-A "fita vermelha + amarelo-sol"**, aprovada pelo dono em 16/12/2026 e implementada em `public/css/app.css`. O código usa só estas variáveis CSS. Quando surgir um valor solto (`style="..."`, `#hex` dentro do JS), ele vira token ou classe.
+## Interface v50
+
+O arquivo `public/css/app.css` define os temas, os controles e as regras responsivas. As fontes são servidas localmente e incluídas no cache offline. Fraunces compõe os títulos, DM Sans os textos e Permanent Marker a marca.
+
+| Uso | Claro | Escuro |
+|---|---|---|
+| Fundo | #FCF9F2 | #101C2F |
+| Superfície | #FFFDF9 | #192941 |
+| Texto | #102B50 | #FFF9EE |
+| Ação principal | #AF3725 | #FFAB89 |
+| Texto da ação | #FFFFFF | #102B50 |
+| Etiqueta e filtro ativo | #FFB470 | #FFB470 |
+| Fita | #B54018 | #B54018 |
+
+A navegação fica no cabeçalho e ocupa sua própria linha até 860 px. Hoje e Estudar usam a miniatura do vídeo da técnica quando disponível. A capa é opcional e não integra o cache do aplicativo.
+
+## Histórico da versão 1.0
+
+**v3-A "fita vermelha + amarelo-sol"**, aprovada pelo dono em 16/12/2026 e implementada em `public/css/app.css`. O código usa só estas variáveis CSS. Quando surgir um valor solto (`style="..."`, `#hex` dentro do JS), ele vira token ou classe.
 
 **Histórico**
 - v1 (ponta preta, creme com textura de lona): não aprovada ("Quero algo mais vivo com cores mais vibrantes e quentes, não escuro e sem vida").
