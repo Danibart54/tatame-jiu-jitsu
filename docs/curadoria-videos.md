@@ -240,3 +240,9 @@ Em **Quizzes** na central local, filtre por prioridade pedagógica e abra **Conf
 Em **Reportar problema**, o aluno escolhe um motivo e pode copiar, compartilhar ou baixar o JSON. O envio ao responsável é manual. Na aba **Quizzes**, carregue o arquivo em **Localizar relato de aluno**. A central localiza a pergunta ou mostra o botão para conferir o vídeo. Se houver diferença de versão, compare a ficha antes de decidir. Não publique relatos no Git.
 
 Em **Revisões → Ampliação do acervo**, assista a todos os intervalos. Com o Actions ativo, a cópia é somente leitura. Registre o parecer em separado até a revisão no executor autorizado. O objetivo de expansão é cobrir **novas técnicas**, com uma ou duas demonstrações por ficha. Vídeos alternativos podem substituir fontes inadequadas após aprovação.
+
+### Guias de estudo da v52
+
+Os guias de leitura em `data/guias.json` têm IDs próprios. Eles entram na busca e no plano de jogo, permanecendo fora do exame, dos quizzes e das metas de domínio. A biblioteca os distingue das aulas com fontes validadas.
+
+O executor agendado alterna pesquisas de substituição e guias sem demonstração. Para cada guia seleciona até um candidato inédito e disponível. As pesquisas e janelas de análise usam os mesmos limites diários do acervo. Os resultados ficam no cofre privado e nenhuma dessas ações publica vídeos. Uma pesquisa sem candidato fica registrada para evitar repetições. A passagem para aula exige validação técnica e aprovação da fonte.

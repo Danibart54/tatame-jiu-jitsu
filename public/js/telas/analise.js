@@ -23,6 +23,12 @@ const MODOS = {
   avulsa: 'Análise',
 };
 
+/** ids indexa o progresso salvo. Só os percursos definem o avanço automático.
+ * Se o cache ainda tiver a base antiga, cada item temático fica independente. */
+export function percursosDe(tr) {
+  return tr.tipo === 'sequencia' ? [tr.ids] : tr.percursos ?? tr.ids.map(id => [id]);
+}
+
 /** Começa uma sessão e devolve a primeira técnica (ou null se não houver). */
 export function iniciarSessao(modo, opcoes = {}) {
   sessao = { modo, feitas: [], ...opcoes };
@@ -30,6 +36,9 @@ export function iniciarSessao(modo, opcoes = {}) {
     const tr = base.trilhaPorId.get(opcoes.trilhaId);
     sessao.indice = opcoes.indice ?? 0;
     sessao.atual = tr.ids[sessao.indice];
+    sessao.percurso = percursosDe(tr).find(p => p.includes(sessao.atual));
+    if (!sessao.percurso) return null;
+    sessao.passo = sessao.percurso.indexOf(sessao.atual);
     E.definirTrilhaAtual(tr.id, sessao.indice);
   } else {
     sessao.atual = opcoes.tecnicaId ?? sortear();
@@ -60,9 +69,12 @@ function avancar() {
   sessao.youtubeId = null;
   if (sessao.modo === 'trilha') {
     const tr = base.trilhaPorId.get(sessao.trilhaId);
-    sessao.indice += 1;
-    sessao.atual = tr.ids[sessao.indice] ?? null;
-    if (sessao.atual) E.definirTrilhaAtual(tr.id, sessao.indice);
+    sessao.passo += 1;
+    sessao.atual = sessao.percurso[sessao.passo] ?? null;
+    if (sessao.atual) {
+      sessao.indice = tr.ids.indexOf(sessao.atual);
+      E.definirTrilhaAtual(tr.id, sessao.indice);
+    } else E.definirTrilhaAtual(null);
   } else {
     sessao.atual = sortear();
   }
@@ -96,7 +108,7 @@ function cabecalho(t) {
   if (foco && foco !== 'todas' && /aleatoria|desafio/.test(s.modo)) onde += ` · foco: ${NOMES_FOCO[foco]}`;
   if (s.modo === 'trilha') {
     const tr = base.trilhaPorId.get(s.trilhaId);
-    onde = `Trilha: ${tr.nome} · ${s.indice + 1} de ${tr.ids.length}`;
+    onde = `${tr.nome} · ${s.percurso.length === 1 ? 'Estudo individual' : `${s.passo + 1} de ${s.percurso.length}`}`;
   } else if (s.modo === 'pre-aula') {
     onde = `Quiz pré-aula · ${s.feitas.length + 1} de ${s.fila.length}`;
   }
@@ -254,10 +266,13 @@ function renderPergunta(el, t, irPara) {
       ${pontaHtml({ estados, tamanho: 'quiz', rotulo, nova: resp ? quiz.i : -1 })}
       <span class="num" aria-hidden="true">${quiz.i + 1}<span class="de"> de 5</span></span>
       <span class="espaco"></span>
-      <span class="apoio">aprova com 4</span>
+      <span class="apoio">Meta de 4 acertos</span>
     </div>
+    <div class="quiz-rodada">
+    <div class="quiz-enunciado">
     ${p.vizinha ? `<p class="selo vizinha">Técnica vizinha: ${esc(tecnica(p.vizinha)?.nome ?? '')}</p>` : ''}
-    <p class="pergunta" id="enunciado">${esc(p.enunciado)}</p>
+    <h3 class="pergunta" tabindex="-1" id="enunciado">${esc(p.enunciado)}</h3>
+    </div>
     <div class="alternativas${resp != null ? ' respondida' : ''}" role="group" aria-labelledby="enunciado">
       ${p.ordem.map((a, i) => {
         const estado = resp == null ? '' : a.certa ? 'certa' : quiz.escolha === i ? 'errada' : '';
@@ -265,7 +280,7 @@ function renderPergunta(el, t, irPara) {
         return `<button type="button" class="alternativa" data-alt="${i}" ${resp != null ? 'disabled' : ''} data-estado="${estado}">
           <span class="letra">${letra}</span><span>${esc(a.texto)}${estado === 'certa' ? ' <span class="visual-oculto">(resposta certa)</span>' : estado === 'errada' ? ' <span class="visual-oculto">(sua resposta, errada)</span>' : ''}</span></button>`;
       }).join('')}
-    </div>
+    </div></div>
     ${resp != null ? `
       <div class="explicacao ${resp ? '' : 'errou'}" role="status">
         ${explicacaoHtml(p, resp)}
@@ -304,7 +319,8 @@ function renderPergunta(el, t, irPara) {
     quiz.escolha = null;
     if (quiz.i < 4) quiz.i += 1; else fase = 'resultado';
     renderAnalise(el, irPara);
-    el.querySelector('.pergunta, .resultado')?.scrollIntoView({ block: 'start' });
+    el.querySelector('.pergunta')?.focus({ preventScroll: true });
+    el.querySelector('.progresso-quiz, .resultado')?.scrollIntoView({ block: 'start' });
   });
 }
 
@@ -321,7 +337,9 @@ function renderResultado(el, t, irPara) {
   const { aprovada, eventos, contaSequencia } = registrado;
   const resposta = aprovada && E.dominada(t.id) && t.reacao_parceiro && tecnica(t.continuacao);
   const erradas = quiz.perguntas.filter((_, i) => !quiz.respostas[i]);
-  const proximoTexto = sessao.modo === 'trilha' ? 'Próxima posição da trilha' : sessao.modo === 'pre-aula' ? 'Próxima posição' : 'Próxima posição';
+  const fimPercurso = sessao.modo === 'trilha' && sessao.passo + 1 === sessao.percurso.length;
+  const proximoTexto = fimPercurso ? 'Encerrar estudo' : !aprovada ? 'Pular para a próxima' :
+    sessao.modo === 'trilha' ? 'Próxima posição do percurso' : 'Próxima posição';
   el.innerHTML = `
     ${cabecalho(t)}
     <section class="resultado" aria-label="Resultado">
@@ -334,7 +352,7 @@ function renderResultado(el, t, irPara) {
       ${contaSequencia ? '' : `<p class="sutil sem-margem">Treino: esta tentativa não soma na sequência de análises. Só a 1ª análise do dia de cada posição soma${aprovada ? '' : '; amanhã ela volta na revisão e aí conta'}.</p>`}
       <div class="grade-2">
         <button type="button" class="botao empilhado ${aprovada ? 'discreto' : ''}" data-refazer>Refazer para treinar<span class="apoio-botao">não soma na sequência</span></button>
-        <button type="button" class="botao ${aprovada ? '' : 'discreto'}" data-seguir>${aprovada ? proximoTexto : 'Pular para a próxima'}</button>
+        <button type="button" class="botao ${aprovada ? '' : 'discreto'}" data-seguir>${proximoTexto}</button>
       </div>
     </section>
     ${erradas.length ? `<div class="cartao mt-4"><h3>Revise o que errou</h3>${erradas.map((p) => `
@@ -366,7 +384,9 @@ function renderFimSessao(el, irPara) {
   const s = sessao;
   const feitas = s.feitas.map((id) => tecnica(id)).filter(Boolean);
   const preAula = s.modo === 'pre-aula';
-  const titulo = s.modo === 'trilha' ? 'Trilha concluída!' : preAula ? 'Quiz pré-aula concluído' : 'Nada mais por aqui';
+  const trilha = s.modo === 'trilha' && base.trilhaPorId.get(s.trilhaId);
+  const titulo = trilha ? (s.percurso.length === 1 ? 'Estudo individual encerrado' : 'Fim do percurso') :
+    preAula ? 'Quiz pré-aula concluído' : 'Nada mais por aqui';
   el.innerHTML = `
     <h2 class="titulo-tela">${titulo}</h2>
     <div class="cartao">
@@ -375,7 +395,8 @@ function renderFimSessao(el, irPara) {
         : `<p>${feitas.length ? `Você analisou ${feitas.length} posição(ões) nesta sessão.` : 'Não há posições disponíveis neste modo agora.'}</p>`}
       <div class="linha mt-4">
         <a class="botao" href="#/hoje">Ir para Hoje</a>
-        <a class="botao discreto" href="#/estudar">Estudar mais</a>
+        ${trilha ? `<a class="botao discreto" href="#/trilha/${esc(trilha.id)}">Voltar à trilha</a>` :
+          '<a class="botao discreto" href="#/estudar">Estudar mais</a>'}
       </div>
     </div>`;
   el.querySelectorAll('[data-plano]').forEach((b) => b.addEventListener('click', () => {

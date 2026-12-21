@@ -1,0 +1,29 @@
+/* Faixas de estudo. O indicador de cor sempre vem acompanhado do texto. */
+#resumo .faixas-resumo { grid-column: 1/-1; }
+.faixas-painel { border-block: 1px solid var(--costura); margin-block: 18px; padding-block: 18px; }
+.faixas-nivel { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,270px),1fr)); gap: 16px 36px; align-items: center; }
+.faixas-nivel p { margin: 3px 0; }
+.faixas-cinto {
+  background: var(--tom-faixa);
+  height: 36px; border: 1px solid var(--borda-campo); border-radius: 4px;
+  position: relative; margin-top: 12px;
+}
+.faixas-cinto::before {
+  content: ""; position: absolute; inset: 5px 0; border-block: 1px dashed var(--borda-campo);
+}
+.faixas-cinto > span {
+  position: absolute; inset: 0 16px 0 auto; display: flex; gap: 8px; padding-inline: 14px;
+  background: var(--fita);
+}
+.faixas-cinto i { width: 8px; border: 1px solid var(--grau); }
+.faixas-cinto .atingiu { background: var(--grau); }
+.faixas-painel summary { cursor: pointer; font-weight: 650; padding-block: 12px; color: var(--primaria-texto); }
+.faixas-painel h4 { margin-top: 18px; }
+.faixas-painel ol, .faixas-painel ul { padding: 0; margin: 0; list-style: none; }
+.faixas-painel li { display: grid; gap: 6px; align-items: center; font-size: .925rem; }
+.faixas-painel ol li { grid-template-columns: 7rem 1fr; border-top: 1px solid var(--costura); padding-block: 10px; overflow-wrap: anywhere; }
+.faixas-painel time { color: var(--texto-2); }
+.faixas-painel ul { max-width: 500px; margin-block: 12px; }
+.faixas-painel ul li { text-transform: capitalize; grid-template-columns: 4.2rem repeat(5,1fr); padding-block: 3px; gap: 3px; }
+.faixas-painel li > span.atingiu { background: var(--certo-suave); color: var(--certo); font-weight: 700; box-shadow: inset 0 -2px currentColor; }
+.faixas-painel ul li > span { background: var(--superficie-2); border-radius: 4px; text-align: center; padding: 6px 0; font-size: .82rem; }

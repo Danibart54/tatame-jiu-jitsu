@@ -1,3 +1,4 @@
+import { marcosDominio } from './faixas.js';
 import { marcosJogo } from './conquistas-jogo.js';
 import { FAIXAS, POSICOES_FINAL, normalizarRolas } from './rolas.js';
 export { FAIXAS, POSICOES_FINAL };
@@ -555,11 +556,24 @@ function remapear(e) {
   };
 }
 
+// Em perfis anteriores à faixa de estudo, preserve os graus antes de uma
+// possível reprovação. Só retrodate com todas as datas de domínio conhecidas.
+function reconhecerFaixas() {
+  const datas = base.tecnicas.map(t => estado.progresso[t.id]).filter(p => p?.dominada === true)
+    .map(p => p.dominadaEm).filter(d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= hoje()).sort();
+  for (const marco of marcosDominio(estado, base.tecnicas)) {
+    if (marco.teste() && !estado.conquistas[marco.id]) {
+      estado.conquistas[marco.id] = datas.length === marco.atual ? datas[marco.meta - 1] : hoje();
+    }
+  }
+}
+
 /** Chamado depois de carregar a base: aplica os redirecionamentos ao progresso salvo. */
 export function aplicarRedirecionamentos(mapa = {}) {
   redirecionamentos = mapa;
   const antes = JSON.stringify(estado);
   estado = remapear(estado);
+  reconhecerFaixas();
   if (JSON.stringify(estado) !== antes) salvar();
 }
 
@@ -568,6 +582,7 @@ export function receberDeFora(remoto) {
   const antes = JSON.stringify(estado);
   try {
     estado = mesclar(estado, remoto);
+    reconhecerFaixas();
   } catch (e) {
     if (e.code === 'versao-nova') return false; // a sincronização mostra o aviso
     throw e;
@@ -1146,7 +1161,7 @@ export function adicionarPeso(data, kg) {
   salvar();
 }
 export function definirTrilhaAtual(id, indice) {
-  estado.trilhaAtual = { id, indice };
+  estado.trilhaAtual = id ? { id, indice } : null;
   salvar();
 }
 
@@ -1471,6 +1486,7 @@ export function etapasBloco(blocoId) {
 export function definicoesConquistas() {
   return [
     ...marcosJogo(estado, hoje()),
+    ...marcosDominio(estado, base.tecnicas),
     ...marcos([10, 50, 100, 250], 'treinos', (n) => `${n} treinos`, (n) => `Registrou ${n} treinos.`, () => estado.treinos.length),
     // Conta posições diferentes aprovadas (quem já ganhou pela regra antiga mantém a conquista).
     ...marcos([10, 50, 100], 'analises', (n) => `${n} análises`, (n) => `Aprovou ${n} posições diferentes.`, posicoesAprovadas),
@@ -1504,7 +1520,9 @@ function verificarConquistas() {
   }
   if (novas.length) armazenamento?.salvar(estado);
   verificando = false;
-  novas.forEach((c) => ouvintes.forEach((fn) => fn(c)));
+  // Perfis antigos podem receber vários graus de uma vez. Anuncie só o mais alto.
+  const maior = novas.filter(c => c.grupo === 'dominio').at(-1);
+  for (const c of novas) if (c.grupo !== 'dominio' || c === maior) ouvintes.forEach(fn => fn(c));
 }
 
 // ---------- backup (item 20: importar = voltar àquele ponto, com "Desfazer importação") ----------

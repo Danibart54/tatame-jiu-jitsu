@@ -11,23 +11,25 @@ export function renderSimulador(el) {
   const acertos = () => jogadas.filter(j => j.acertou).length;
   const topo = '<a class="botao texto" href="#/estudar">← Estudar</a>';
   function mostrar(html) {
+    const primeiraTela = !tela.firstElementChild;
     tela.innerHTML = topo + html;
     const titulo = buscar('h2');
     titulo.tabIndex = -1;
     titulo.focus({ preventScroll: true });
-    tela.scrollIntoView({ block: 'start' });
+    if (!primeiraTela) tela.scrollIntoView({ block: 'start' });
     montarDesenhos(tela);
   }
   function configurar() {
     const historico = obter().simulacoes ?? [];
-    mostrar(`<h2>Simulador de combate</h2>
+    mostrar(`<h2 class="titulo-tela">Simulador de combate</h2>
       <p class="apoio">Leia a reação do parceiro e decida como seguir. Cada erro abre um desafio de recuperação na mesma técnica.</p>
-      <form class="cartao">
+      <form class="cartao sim-config">
         <fieldset><legend>Escolha seu adversário</legend>
         ${Object.entries(estilos).map(([id, e]) => `<label class="sim-rival">
           <input type="radio" name="estilo" value="${id}" ${id === estilo ? 'checked' : ''}>
           <span><strong>${e.nome}</strong><span class="apoio">${e.plano}</span></span></label>`).join('')}
         </fieldset>
+        <div class="sim-ajustes">
         <label>Ritmo da sequência
           <select name="nivel">${Object.entries(niveis).map(([i,n]) => `<option value="${i}">${n.nome} · ${n.total} decisões</option>`).join('')}</select>
         </label>
@@ -35,6 +37,7 @@ export function renderSimulador(el) {
         <p class="apoio" data-historico></p>
         <button class="botao largo alto">Começar combate</button>
         <p class="apoio" role="status"></p>
+        </div>
       </form>
       <p class="apoio">Ao acertar pelo menos 75%, você recebe a sugestão de subir de nível. A simulação tem placar próprio e não altera seu domínio técnico.</p>`);
     const form = buscar('form');
@@ -78,15 +81,18 @@ export function renderSimulador(el) {
     const { t, pergunta: q } = atual;
     const posicao = posicaoDoTexto(t.posicao_partida);
     const ordem = embaralhar([q.correta, ...embaralhar([0,1,2,3].filter(i => i !== q.correta)).slice(0, nivel === 1 ? 2 : 3)]);
-    mostrar(`${placar()}<div class="cartao">
+    mostrar(`${placar()}<div class="cartao sim-rodada">
+      <div class="sim-posicao">
       <div class="sim-contexto">
         <div><p class="apoio">${atual.recuperacao ? 'Recuperação' : 'Decisão'} ${jogadas.length+1} de ${passos.length}</p>
         <h2>${esc(t.posicao_partida)}</h2><p>${esc(t.nome)}</p></div>
         ${desenhoPosicaoHtml(posicao?.id)}</div>
       ${cronometrado ? '<strong role="timer"></strong>' : ''}
+      </div>
+      <div class="sim-acoes">
       <h3>${esc(q.enunciado)}</h3>
       ${ordem.map((i,k) => `<button class="sim-escolha" data-escolha="${i}"><b>${'ABCD'[k]}</b>${esc(q.alternativas[i])}</button>`).join('')}
-      </div><button class="botao texto" data-sair>Abandonar sequência</button>`);
+      </div></div><button class="botao texto" data-sair>Abandonar sequência</button>`);
     const fim = performance.now() + niveis[nivel].segundos * 1000;
     let intervalo, respondida = false;
     function responder(i) {
@@ -123,7 +129,7 @@ export function renderSimulador(el) {
   function resultado() {
     mostrar(`${placar()}<h2>${acertos()} de ${jogadas.length} decisões certas</h2>
       <p>${acertos()/jogadas.length >= 0.75 && nivel < 3 ? 'Experimente o próximo nível.' : 'Explore outra sequência ou reveja as decisões.'}</p>
-      <button class="botao largo" data-nova>Novo combate</button>
+      <button class="botao" data-nova>Novo combate</button>
       <h3>Seu caminho</h3>
       ${jogadas.map((j,i) => `<details class="cartao">
       <summary>${i+1}. ${esc(j.t.nome)} · ${j.acertou ? 'Acerto' : 'Rever'}</summary>

@@ -696,6 +696,39 @@ const trilhas = {
   })),
 };
 
+// Mantemos ids na ordem histórica para os índices já salvos. A ordem de estudo
+// é uma partição em percursos. Só extensões nas pontas, sem ciclos ou repetições.
+function percursosDaTrilha(ids) {
+  const grupos = new Map(ids.map(id => [id, [id]]));
+  const pares = [];
+  const ordem = ['continuacao', 'defesa', 'variacao', 'vizinho'];
+  for (const de of ids) {
+    const t = mapa.get(de);
+    for (const { id: para, tipo } of ligacoesPublicadas.get(de)) {
+      if (!grupos.has(para) || !conexoes.get(de).has(para) || !ordem.includes(tipo)) continue;
+      if (LIGACOES?.[de]?.some?.(l => l?.id === para && l.revisao_professor) ||
+          LIGACOES?.[para]?.some?.(l => l?.id === de && l.revisao_professor)) continue;
+      const salto = mapa.get(para).nivel - t.nivel;
+      if (salto < 0 || salto > 1) continue;
+      pares.push({ de, para, prioridade: ordem.indexOf(tipo), salto });
+    }
+  }
+  pares.sort((a,b) => a.prioridade - b.prioridade || a.salto - b.salto);
+  for (const { de, para } of pares) {
+    const a = grupos.get(de), b = grupos.get(para);
+    if (a === b || a.at(-1) !== de || b[0] !== para || a.length + b.length > 6) continue;
+    const percurso = [...a, ...b];
+    const modalidades = new Set(percurso.map(id => mapa.get(id).modalidade));
+    if (modalidades.has('gi') && modalidades.has('nogi')) continue;
+    for (const id of percurso) grupos.set(id, percurso);
+  }
+  const percursos = [...new Set(grupos.values())];
+  return percursos.filter(p => p.length > 1).concat(percursos.filter(p => p.length === 1));
+}
+for (const tr of [...trilhas.principio, ...trilhas.bloco]) {
+  tr.percursos = percursosDaTrilha(tr.ids);
+}
+
 // ---------- posições (item 17): data/posicoes.json → public/data/posicoes.json ----------
 // Catálogo fechado de posições. Todo texto de posição da base precisa cair em exatamente uma posição.
 let posicoesPublicadas = null;
@@ -718,6 +751,23 @@ if (existsSync(arqPosicoes)) {
   };
 }
 
+// Guias de leitura não participam de sorteios, revisões e cálculos do exame.
+const guias = lerJson('guias.json', []);
+const codigos = new Set([...saidaTecnicas.map(t => t.id), ...Object.keys(REDIRECIONADOS)]);
+const nomesGuias = new Set(saidaTecnicas.map(t => t.nome.toLowerCase()));
+const textoGuia = s => typeof s === 'string' && s.trim().length >= 3 && s.length <= 320;
+for (const g of guias) {
+  if (!/^[A-Z]{2}\d{2}$/.test(g.id) || codigos.has(g.id) ||
+      ![g.nome, g.posicao_partida, g.posicao_chegada, g.cuidado, g.grupo].every(textoGuia) ||
+      nomesGuias.has(g.nome.toLowerCase()) || !Array.isArray(g.passos) || g.passos.length !== 3 ||
+      !g.passos.every(textoGuia) || new Set(g.passos).size !== 3 ||
+      Object.keys(g).some(k => !['id','nome','grupo','posicao_partida','posicao_chegada','passos','cuidado'].includes(k))) {
+    erros.push('Guia inválido ou duplicado ' + g.id);
+  }
+  codigos.add(g.id);
+  nomesGuias.add(String(g.nome).toLowerCase());
+}
+
 if (avisos.length) console.warn(`Avisos (${avisos.length}):\n  ` + avisos.join('\n  '));
 if (avisosOrg.length) console.warn(`Organização – avisos (${avisosOrg.length}):\n  ` + avisosOrg.join('\n  '));
 if (erros.length) {
@@ -726,7 +776,7 @@ if (erros.length) {
 }
 
 // versao = hash do conteúdo: gerar duas vezes sem mudança dá o mesmo arquivo.
-const conteudo = { blocos: BLOCOS.map(({ id, nome, fase }) => ({ id, nome, fase })), fases: FASES, modalidades: MODALIDADES, principios: PRINCIPIOS, redirecionados: REDIRECIONADOS, tecnicas: saidaTecnicas };
+const conteudo = { blocos: BLOCOS.map(({ id, nome, fase }) => ({ id, nome, fase })), fases: FASES, modalidades: MODALIDADES, principios: PRINCIPIOS, redirecionados: REDIRECIONADOS, tecnicas: saidaTecnicas, guias };
 const versao = createHash('sha1').update(JSON.stringify([conteudo, trilhas])).digest('hex').slice(0, 10);
 if (process.argv.includes('--verificar')) {
   console.log(`OK (só verificação, nada foi escrito): ${saidaTecnicas.length} técnicas, ${lutasPublicadas.length} lutas, ${novidadesPublicadas.length} novidades, versão ${versao}.`);

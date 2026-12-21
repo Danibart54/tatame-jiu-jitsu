@@ -171,10 +171,27 @@ for (const tr of trilhas.principio ?? []) {
   if (JSON.stringify([...tr.ids].sort()) !== JSON.stringify(esperado)) add('importante', ARQ_TR, `${tr.id}.ids`, 'não bate com as técnicas que têm esse princípio', AG.ger);
 }
 for (const k of ['principio', 'bloco']) {
-  let saltos = 0, tot = 0;
-  for (const tr of trilhas[k] ?? []) for (let i = 1; i < tr.ids.length; i++) { tot++; if (!porId.get(tr.ids[i - 1])?.conexoes.includes(tr.ids[i])) saltos++; }
+  let saltos = 0, tot = 0, isoladas = 0;
+  for (const tr of trilhas[k] ?? []) {
+    if (!Array.isArray(tr.percursos) || tr.percursos.some(p => !Array.isArray(p) || !p.length) ||
+        JSON.stringify(tr.percursos.flat().sort()) !== JSON.stringify([...tr.ids].sort())) {
+      add('bloqueante', ARQ_TR, tr.id, 'percursos precisam cobrir cada técnica da trilha uma única vez', AG.org);
+      continue;
+    }
+    for (const percurso of tr.percursos) {
+      if (percurso.length === 1) isoladas++;
+      for (let i = 1; i < percurso.length; i++) {
+        tot++;
+        const origem = porId.get(percurso[i-1]), destino = percurso[i];
+        if (!origem?.conexoes.includes(destino)) saltos++;
+        if (!origem?.ligacoes?.some(l => l.id === destino && ['continuacao','defesa','variacao','vizinho'].includes(l.tipo)))
+          add('bloqueante', ARQ_TR, tr.id, `passo sem relação de estudo válida ${percurso[i-1]} → ${destino}`, AG.org);
+      }
+    }
+  }
+  stats[`estudosIndividuais_${k}`] = isoladas;
   stats[`saltosSemConexao_${k}`] = `${saltos}/${tot}`;
-  if (saltos) add('importante', ARQ_TR, k, `trilhas por ${k} são percorridas em ordem no modo trilha, mas ${saltos} de ${tot} passos ligam técnicas sem conexão`, AG.org);
+  if (saltos) add('bloqueante', ARQ_TR, k, `percursos por ${k} têm ${saltos} de ${tot} passos sem conexão`, AG.org);
 }
 const emSequencia = new Set((trilhas.sequencia ?? []).flatMap((t) => t.ids));
 for (const b of blocos.values()) {

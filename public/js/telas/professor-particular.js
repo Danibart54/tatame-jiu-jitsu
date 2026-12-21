@@ -21,9 +21,11 @@ function respostaHtml(pergunta, r) {
 
 export function renderProfessor(el, irPara, perguntaInicial = '') {
   el.innerHTML = `<section class="prof-particular">
-    <h1 class="titulo-tela">Professor particular</h1>
+    <a class="voltar" href="#/estudar">← Estudar</a>
+    <h2 class="titulo-tela">Professor particular</h2>
     <p class="apoio">Respostas locais com as fichas do Tatame e seus registros. A conversa é apagada ao sair desta tela.</p>
-    <div class="prof-log" role="log" aria-label="Conversa com o professor"></div>
+    <div class="prof-consulta">
+    <div class="prof-log" tabindex="0" role="log" aria-label="Conversa com o professor"></div>
     <form>
       <label for="prof-duvida">O que aconteceu no treino?</label>
       <div class="prof-envio">
@@ -31,8 +33,12 @@ export function renderProfessor(el, irPara, perguntaInicial = '') {
         <button class="botao" type="submit">Enviar</button>
       </div>
     </form>
-    <div class="chips">${atalhos(exemplos)}</div>
+    </div>
+    <aside class="prof-atalhos">
+      <h3>Perguntas rápidas</h3>
+      <div class="chips">${atalhos(exemplos)}</div>
     <button hidden class="botao discreto prof-reset" type="button">Limpar conversa</button>
+    </aside>
   </section>`;
   const tela = el.querySelector('.prof-particular');
   const log = tela.querySelector('.prof-log');
@@ -49,6 +55,7 @@ export function renderProfessor(el, irPara, perguntaInicial = '') {
     const proximas = ['Passo a passo', 'Erro comum', 'E depois?'];
     if (contexto?.opcoes.length) proximas.push('Outra opção');
     if (contexto?.id === contexto?.ataque) proximas.push('Como defender?');
+    tela.querySelector('.prof-atalhos h3').textContent = contexto ? 'Continue o estudo' : 'Perguntas rápidas';
     chips.innerHTML = atalhos(contexto ? proximas : exemplos);
     limpar.hidden = false;
     campo.value = '';
@@ -64,6 +71,7 @@ export function renderProfessor(el, irPara, perguntaInicial = '') {
   limpar.onclick = () => {
     contexto = undefined;
     log.replaceChildren();
+    tela.querySelector('.prof-atalhos h3').textContent = 'Perguntas rápidas';
     chips.innerHTML = atalhos(exemplos);
     limpar.hidden = true;
     campo.value = '';

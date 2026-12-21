@@ -66,3 +66,18 @@ test('defesa inédita fica privada, exige ataque válido e respeita duas fontes'
   assert.equal(await inserir({...item,youtube_id:'abcdefghij2'}),1);
   await assert.rejects(inserir({...item,youtube_id:'abcdefghij3'}));
 });
+
+test('guias de leitura são localizáveis e ficam fora do sorteio do quiz',async()=>{
+  const {buscarGuias}=await import('../../public/js/dados.js');
+  const {guias,tecnicas,redirecionados}=JSON.parse(readFileSync(new URL('../../public/data/tecnicas.json',import.meta.url)));
+  const ids=new Set([...tecnicas.map(t=>t.id),...Object.keys(redirecionados)]);
+  assert.ok(guias.length>=200);
+  for(const g of guias) {
+    assert.ok(!ids.has(g.id));
+    ids.add(g.id);
+    assert.equal(g.passos.length,3);
+    assert.ok(!g.videos && !g.perguntas);
+    assert.deepEqual(buscarGuias(g.id,guias).map(x=>x.id),[g.id]);
+  }
+  assert.ok(buscarGuias('guarda polvo',guias).some(g=>g.id==='GU01'));
+});

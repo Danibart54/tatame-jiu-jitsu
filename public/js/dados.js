@@ -7,6 +7,7 @@ export const base = {
   fases: [],
   principios: [],
   tecnicas: [],
+  guias: [],
   porId: new Map(),
   trilhas: { sequencia: [], principio: [], bloco: [] },
   trilhaPorId: new Map(),
@@ -171,6 +172,17 @@ const textoBusca = s => normalizar(s).replace(/[-‐-―_]/g, ' ')
   .replace(/\b(?:defender|defesas|defense|defence)\b/g, 'defesa')
   .replace(/\b(?:de|da|do|dos|das|a|o|contra|como|the|takedown|para|no|na|video|videos)\b/g, ' ')
   .replace(/\s+/g, ' ').trim();
+
+// O aluno encontra guias pelo mesmo vocabulário das aulas, sem incluí-los no quiz.
+export function buscarGuias(termo, guias = base.guias) {
+  const q = textoBusca(termo);
+  if (!q) return termo.trim() ? [] : guias;
+  const partes = q.split(' ');
+  return guias.filter(g => {
+    const texto = textoBusca([g.id, g.nome, g.grupo, g.posicao_partida, g.posicao_chegada].join(' '));
+    return partes.every(p => texto.includes(p));
+  });
+}
 
 /* A interface fornece os vídeos pessoais do aluno. A busca de catálogo funciona sem estado. */
 export function buscar(termo, limite = 30, videosCustom = {}) {

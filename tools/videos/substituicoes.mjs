@@ -43,13 +43,22 @@ function proxima(lista,lote) {
   return necessidades(lista,lote).find(a=>!lote.pesquisas?.some(p=>p.tecnica_id===a.tecnica_id));
 }
 
-export function temExtras(lista,lote) {
-  return !!(pendentes(lista,lote).length || proxima(lista,lote));
+// Guias não têm vídeo original. A primeira demonstração fica no cofre,
+// sujeita à mesma análise e aprovação das demais ampliações.
+function guiaPendente(lista,lote,guias) {
+  const conhecidos = new Set(lista.flatMap(v => v.tecnicas.map(t => t.id)));
+  for (const p of lote.pesquisas ?? []) conhecidos.add(p.tecnica_id);
+  const g = guias.find(g => !conhecidos.has(g.id));
+  return g && {guia:true, tecnica_id:g.id, nome:g.nome, motivo:'Guia sem demonstração'};
+}
+
+export function temExtras(lista,lote,guias=[]) {
+  return !!(pendentes(lista,lote).length || proxima(lista,lote) || guiaPendente(lista,lote,guias));
 }
 
 // Até uma busca e três janelas extras por dia enquanto a fila original estiver ativa.
 // Uma pesquisa serve a todos os vídeos problemáticos da mesma técnica.
-export async function complementarFila(banco,lote,dir,checkpoint,buscar=pesquisar,equipe={}) {
+export async function complementarFila(banco,lote,dir,checkpoint,buscar=pesquisar,equipe={},guias=[]) {
   const cota=controle(dir);
   const {renova,ate,limites,modelo}=cota.resumo();
   if(ate || !limites || modelo!=='gemini-3.6-flash') return;
@@ -57,7 +66,11 @@ export async function complementarFila(banco,lote,dir,checkpoint,buscar=pesquisa
   const lista=banco.listar();
   const prioridades=equipe.revisar?.(lista).filter(r=>r.proxima==='Pesquisar substituição')??[];
   const ativos=necessidades(lista,lote).filter(a=>!lote.pesquisas?.some(p=>p.tecnica_id===a.tecnica_id));
-  const alvo=ativos.find(a=>prioridades.some(r=>r.video===a.youtube_id && r.tecnicas.includes(a.tecnica_id)))??ativos[0];
+  const trocaPrioritaria=ativos.find(a=>prioridades.some(r=>r.video===a.youtube_id && r.tecnicas.includes(a.tecnica_id)))??ativos[0];
+  const guia=guiaPendente(lista,lote,guias);
+  // Revezamento por pesquisa concluída, sem ampliar o limite diário.
+  const ultima=lote.pesquisas?.at(-1);
+  const alvo=guia && (!trocaPrioritaria || (ultima && !ultima.guia)) ? guia : trocaPrioritaria;
   if(!alvo && !pendentes(lista,lote).length) return;
   if(lote.extras?.renova!==renova) lote.extras={renova,pedidos:0,buscas:0};
   const extra=lote.extras;
@@ -74,8 +87,10 @@ export async function complementarFila(banco,lote,dir,checkpoint,buscar=pesquisa
     }
     if(fontes) {
       const candidatos=[];
-      for(const meta of fontes.slice(0,2)) {
-        banco.candidato(meta.youtube_id,alvo.tecnica_id);
+      for(const meta of fontes.slice(0,alvo.guia ? 1 : 2)) {
+        if (!meta.disponivel || lista.some(v => v.youtube_id === meta.youtube_id)) continue;
+        banco.candidato(meta.youtube_id,alvo.tecnica_id,alvo.guia ? alvo.nome : undefined);
+        if (alvo.guia) (lote.expansao??=[]).push(meta.youtube_id);
         banco.verificar([banco.obter(meta.youtube_id)],[meta]);
         candidatos.push(meta.youtube_id);
       }

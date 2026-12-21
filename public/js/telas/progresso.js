@@ -1,3 +1,5 @@
+import { faixasHtml } from './faixas.js';
+import { montarCriador } from './criador.js';
 import { abrirTreino } from './treino.js';
 import { montarDNA } from './dna.js';
 import { montarPadroes } from './padroes.js';
@@ -196,7 +198,7 @@ export function renderProgresso(el, irPara) {
   const ganhas = conquistas.filter((c) => est.conquistas[c.id]).length;
   const { metaTreinos, metaEstudos, tema } = est.config;
   const jogo = conquistas.filter(c => c.grupo === 'jogo');
-  const outras = conquistas.filter(c => c.grupo !== 'bloco' && c.grupo !== 'jogo');
+  const outras = conquistas.filter(c => c.grupo !== 'dominio' && c.grupo !== 'bloco' && c.grupo !== 'jogo');
   // Conquista de bloco: um patch por bloco com as 3 fitas (Estudou → Levou ao tatame → Dominou).
   const NOMES_ETAPA = ['Estudou', 'Levou ao tatame', 'Dominou'];
   const patchBloco = (b) => {
@@ -225,6 +227,7 @@ export function renderProgresso(el, irPara) {
     <div id="resumo">
     ${placarTreino()}
     <section class="cartao" id="jogo-dna" aria-labelledby="t-dna" data-dna></section>
+    ${faixasHtml(est, base.tecnicas, conquistas, true)}
 
     <section class="cartao" aria-labelledby="t-exame">
       <div class="cartao-cabeca"><h3 id="t-exame">Prontidão para o exame</h3><span class="selo ${pr.pronto ? 'certo' : 'sol'}">${pr.pronto ? 'Pronto pela regra do roteiro' : 'Em preparação'}</span></div>
@@ -308,6 +311,7 @@ export function renderProgresso(el, irPara) {
 
     </div>
     <div id="meu-jogo">
+    <section class="cartao" aria-labelledby="t-criador" data-criador></section>
     ${meuJogoHtml()}
     <nav class="atalhos-jogo" aria-label="Atalhos do jogo">
       <button type="button" data-saltar="jogo-padroes">Parceiros e padrões</button>
@@ -324,6 +328,7 @@ export function renderProgresso(el, irPara) {
     </div>
     <section class="cartao" id="jogo-medalhas" aria-labelledby="t-conq">
       <div class="cartao-cabeca"><h3 id="t-conq">Conquistas</h3><span class="sutil">${ganhas} de ${conquistas.length}</span></div>
+      ${faixasHtml(est, base.tecnicas, conquistas)}
       <h4 class="titulo-grafico">No tatame e no simulador</h4>
       <p class="apoio">Marque as ações em Rolas e tentativas. Identifique a técnica para acompanhar variedade e retomadas. Respeite o sinal de desistência e encerre o movimento imediatamente.</p>
       <div class="conquistas">${jogo.map(c => {
@@ -379,7 +384,7 @@ ${backupHtml(usuario)}
       <h4 class="titulo-grafico">Trechos marcados</h4>
       <p class="sutil pequeno">${E.totalTrechos() ? `${E.totalTrechos()} trecho(s) marcado(s) no player.` : 'Nenhum trecho marcado ainda: na página da técnica, toque em "Marcar trecho" embaixo do vídeo.'} O arquivo leva os trechos para a base de técnicas.</p>
       <button type="button" class="botao discreto largo" data-exportar-trechos>Exportar trechos marcados</button>
-      <p class="sutil pequeno mt-4">Base de técnicas: ${base.tecnicas.length} técnicas (${pr.total} do exame, ${evo.total} de evolução e ${base.tecnicas.length - pr.total - evo.total} de sem kimono; ${mod.tecnicas.gi.total} dependem do kimono, ${mod.tecnicas.nogi.total} são de sem kimono e ${mod.tecnicas.ambos.total} servem para os dois), versão ${esc(base.versao)}. Vídeos tocam dentro do app pelo player do YouTube.</p>
+      <p class="sutil pequeno mt-4">Biblioteca com ${base.guias.length} guias e ${base.tecnicas.length} técnicas com quiz (${pr.total} do exame, ${evo.total} de evolução e ${base.tecnicas.length - pr.total - evo.total} de sem kimono; ${mod.tecnicas.gi.total} dependem do kimono, ${mod.tecnicas.nogi.total} são de sem kimono e ${mod.tecnicas.ambos.total} servem para os dois), versão ${esc(base.versao)}. Vídeos tocam dentro do app pelo player do YouTube.</p>
     </section>`;
 
   // Mantém formulários e o vídeo local montados ao trocar de seção.
@@ -417,6 +422,7 @@ ${backupHtml(usuario)}
       alvo.scrollIntoView({ block: 'start' });
     };
   }
+  montarCriador(el.querySelector('[data-criador]'));
   montarRolas(el.querySelector('[data-rolas]'));
   montarMapaJogo(el.querySelector('[data-mapa-jogo]'));
   montarRevisaoRola(el.querySelector('[data-revisao-rola]'));

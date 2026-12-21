@@ -1,8 +1,9 @@
+import { listaGuias } from './guias.js';
 import { montarBuscas } from './buscas.js';
-import { base, tecnica, nomeBloco, buscar, faseDe, baseDoExame, serveNoFoco, NOMES_FOCO, NOMES_MODALIDADE } from '../dados.js';
+import { buscarGuias, base, tecnica, nomeBloco, buscar, faseDe, baseDoExame, serveNoFoco, NOMES_FOCO, NOMES_MODALIDADE } from '../dados.js';
 import * as E from '../estado.js';
 import { esc, nivelHtml, modalidadeHtml, pontaHtml, pontaTecnicaHtml, ICONES, montarDesenhos } from '../ui.js';
-import { estudar, fichaHtml, posicoesFichaHtml } from './analise.js';
+import { estudar, percursosDe, fichaHtml, posicoesFichaHtml } from './analise.js';
 import { montarVideo, montarCapa } from '../video.js';
 import { abrirModoTatame } from './tatame.js';
 
@@ -54,6 +55,7 @@ export function renderEstudar(el, irPara) {
       </details>
       <p class="apoio" data-resumo-busca role="status"></p>
       <div data-pedidos></div>
+      <div data-guias></div>
       <ul class="lista" data-bib></ul>
     </section>
     ${mapa ? `<section class="cartao destaque">
@@ -64,6 +66,7 @@ export function renderEstudar(el, irPara) {
       <a class="botao" href="#/tecnica/${mapa.id}">Ver vídeo e estudar ${ICONES.seta}</a>
     </section>` : ''}
     <div class="estudo-trilhas">
+    <a class="atalho-trilha" href="#/guias">Explorar ${base.guias.length} guias de estudo ${ICONES.seta}</a>
     <h3 class="titulo-trilhas">Trilhas</h3>
     ${trilhas.slice(0,2).map(tr => `<a class="atalho-trilha" href="#/trilha/${tr.id}">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
@@ -178,10 +181,12 @@ export function renderEstudar(el, irPara) {
     const dentro = todas.filter(t => serveNoFoco(t, foco));
     const fora = todas.filter(t => !serveNoFoco(t, foco));
     const r = [...dentro, ...fora].slice(0, 30);
-    pedidos(todas.length ? '' : input.value.trim());
+    const guias = input.value.trim() ? buscarGuias(input.value) : [];
+    el.querySelector('[data-guias]').innerHTML = listaGuias(guias, 4);
+    pedidos(todas.length || guias.length ? '' : input.value.trim());
     const resumo = el.querySelector('[data-resumo-busca]');
     const quantidade = new Set(r.flatMap(t => t.videos.map(v => v.youtube_id))).size;
-    resumo.textContent = !input.value.trim() ? '' : !r.length ? 'Nenhuma técnica encontrada.' :
+    resumo.textContent = !input.value.trim() ? '' : !r.length ? (guias.length ? 'Resultados em guias de estudo' : 'Nenhuma técnica encontrada.') :
       `${r.length === todas.length ? r.length : r.length + ' de ' + todas.length} técnica${todas.length === 1 ? '' : 's'} · ${quantidade} vídeo${quantidade === 1 ? '' : 's distintos'}`;
     lista.innerHTML = r.map((t, i) => `
       ${i === dentro.length ? `<li class="apoio mt-3">Fora do foco “${esc(NOMES_FOCO[foco])}”</li>` : ''}
@@ -202,19 +207,35 @@ export function renderTrilha(el, id, irPara) {
   if (!tr) return irPara('#/estudar');
   const atual = E.obter().trilhaAtual;
   const idxAtual = atual?.id === id ? atual.indice : -1;
-  const primeiraPendente = tr.ids.findIndex((x) => !E.progresso(x).aprovacoes);
-  const inicio = idxAtual >= 0 && idxAtual < tr.ids.length ? idxAtual : Math.max(0, primeiraPendente);
+  const percursos = percursosDe(tr);
+  const ligados = percursos.filter(p => p.length > 1);
+  const individuais = percursos.filter(p => p.length === 1).flat();
+  const ordem = percursos.flat();
+  const retomar = tr.ids[idxAtual];
+  const inicio = tr.ids.indexOf(retomar ?? ordem.find(x => !E.progresso(x).aprovacoes) ?? ordem[0]);
+  const relacoes = { continuacao: 'Continuação', defesa: 'Defesa do parceiro', variacao: 'Variação', vizinho: 'Técnica relacionada' };
+  function lista(ids, avulsas = false) {
+    return ids.map((tid, passo) => {
+      const t = tecnica(tid), i = tr.ids.indexOf(tid);
+      const anterior = !avulsas && passo && tecnica(ids[passo - 1]);
+      const tipo = anterior && anterior.ligacoes?.find(l => l.id === tid && relacoes[l.tipo])?.tipo;
+      return `<li><button type="button" class="item" data-i="${i}">${estadoIcone(tid, i === inicio)}
+        <span class="corpo">${tipo ? `<span class="meta">${relacoes[tipo]}</span><br>` : ''}
+          <span class="nome">${avulsas ? '' : (passo + 1) + '. '}${esc(t.nome)}</span><br>
+          <span class="meta">${esc(t.posicao_partida)} → ${esc(t.posicao_chegada)}</span></span>${nivelHtml(t.nivel)}</button></li>`;
+    }).join('');
+  }
   el.innerHTML = `
     <a class="voltar" href="#/estudar">${ICONES.voltar}Estudar</a>
     <h2 class="titulo-tela">${esc(tr.nome)}</h2>
-    <p class="sutil">${esc(tr.descricao)} As posições seguem a ordem da trilha, ligadas entre si — nunca são sorteadas.</p>
-    <button type="button" class="botao fita largo" data-iniciar>${idxAtual > 0 ? 'Continuar' : 'Começar'} pela ${inicio + 1}ª: ${esc(tecnica(tr.ids[inicio]).nome)}</button>
-    <div class="cartao mt-4"><ol class="lista">
-      ${tr.ids.map((tid, i) => {
-        const t = tecnica(tid);
-        return `<li><button type="button" class="item" data-i="${i}">${estadoIcone(tid, i === inicio)}<span class="corpo"><span class="nome">${i + 1}. ${esc(t.nome)}</span><br><span class="meta">${esc(t.posicao_partida)} → ${esc(t.posicao_chegada)}</span></span>${nivelHtml(t.nivel)}</button></li>`;
-      }).join('')}
-    </ol></div>`;
+    <p class="sutil">${esc(tr.descricao)}</p>
+    ${tr.tipo !== 'sequencia' ? '<p>Escolha um percurso para treinar posições relacionadas. No fim, volte aqui para escolher o próximo. Os estudos individuais terminam após uma técnica.</p>' : ''}
+    <button type="button" class="botao fita largo" data-iniciar>${retomar ? 'Continuar' : 'Começar'} · ${esc(tecnica(tr.ids[inicio]).nome)}</button>
+    ${ligados.map((p, i) => `<div class="cartao mt-4">
+      <div class="cartao-cabeca"><h3>Percurso ${i + 1}</h3><span class="sutil">${p.filter(id => E.progresso(id).aprovacoes).length} de ${p.length} aprovadas</span></div>
+      <ol class="lista">${lista(p)}</ol></div>`).join('')}
+    ${individuais.length ? `<div class="cartao mt-4"><h3>Estudos individuais</h3>
+      <ul class="lista">${lista(individuais, true)}</ul></div>` : ''}`;
   el.querySelector('[data-iniciar]').addEventListener('click', () => estudar('trilha', { trilhaId: id, indice: inicio }, irPara));
   el.querySelectorAll('[data-i]').forEach((b) => b.addEventListener('click', () => estudar('trilha', { trilhaId: id, indice: Number(b.dataset.i) }, irPara)));
 }

@@ -40,7 +40,8 @@ function canaisDeReferencia(lista) {
 }
 
 export async function pesquisar(alvo, lista, verificar=consultarVideos) {
-  if (!idVideo(alvo?.youtube_id) || typeof alvo.nome !== 'string' || !alvo.nome.trim() || alvo.nome.length > 200)
+  const guia = alvo?.guia === true && /^[A-Z]{2}\d{2}$/.test(alvo.tecnica_id);
+  if ((!guia && !idVideo(alvo?.youtube_id)) || typeof alvo.nome !== 'string' || !alvo.nome.trim() || alvo.nome.length > 200)
     throw Error('Informe o vídeo original e o nome da técnica.');
   const url = new URL('https://www.googleapis.com/youtube/v3/search');
   url.search = new URLSearchParams({

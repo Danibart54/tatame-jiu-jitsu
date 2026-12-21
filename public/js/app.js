@@ -5,6 +5,7 @@ import { criarArmazenamento, registrarErro } from './armazenamento.js';
 import { aplicarTema } from './tema.js';
 import { toast, pontaHtml } from './ui.js';
 import { renderProfessor } from './telas/professor-particular.js';
+import { renderGuia, renderGuias } from './telas/guias.js';
 import { renderHoje } from './telas/hoje.js';
 import { renderEstudar, renderTrilha, renderTecnica } from './telas/estudar.js';
 import { renderAnalise } from './telas/analise.js';
@@ -34,7 +35,7 @@ function irPara(destino, pergunta = '') {
 
 function desenhar() {
   const [rota, param] = (location.hash.replace(/^#\/?/, '').split('#')[0] || 'hoje').split('/');
-  const aba = { hoje: 'hoje', mobilidade: 'hoje', estudar: 'estudar', professor: 'estudar', trilha: 'estudar', tecnica: 'estudar', analise: 'estudar', cadeia: 'estudar', simulador: 'estudar', lutas: 'estudar', posicoes: 'estudar', posicao: 'estudar', calendario: 'calendario', progresso: 'progresso' }[rota] ?? 'hoje';
+  const aba = { hoje: 'hoje', mobilidade: 'hoje', estudar: 'estudar', guia: 'estudar', guias: 'estudar', professor: 'estudar', trilha: 'estudar', tecnica: 'estudar', analise: 'estudar', cadeia: 'estudar', simulador: 'estudar', lutas: 'estudar', posicoes: 'estudar', posicao: 'estudar', calendario: 'calendario', progresso: 'progresso' }[rota] ?? 'hoje';
   document.querySelectorAll('.abas a').forEach((a) => (a.dataset.aba === aba ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
 
   main.dataset.tela = rota;
@@ -46,6 +47,8 @@ function desenhar() {
       perguntaProfessor = '';
       renderProfessor(main, irPara, inicial);
     },
+    guias: () => renderGuias(main, param),
+    guia: () => renderGuia(main, param, irPara),
     estudar: () => renderEstudar(main, irPara),
     trilha: () => renderTrilha(main, param, irPara),
     tecnica: () => renderTecnica(main, param, irPara),

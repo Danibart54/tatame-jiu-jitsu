@@ -62,3 +62,32 @@ test('histórico respeita a meia-noite do Pacífico e distingue tokens sem medi�
     {dia:'2026-12-19',pedidos:1,tokens:12,semMedicao:0},
     {dia:'2026-12-18',pedidos:1,tokens:0,semMedicao:1}]);
 });
+
+test('guias compartilham o limite de pesquisa e não publicam candidatos',async t=>{
+  const dir=mkdtempSync(join(tmpdir(),'guia-'));
+  const ambiente=process.env;
+  process.env={...ambiente,GEMINI_MODEL:'gemini-3.6-flash',GEMINI_API_KEY:'teste'};
+  t.after(()=>{process.env=ambiente;rmSync(dir,{recursive:true,force:true});});
+  const c=controle(dir);
+  c.configurar({gratuito:true,rpd:20,rpm:5,tpm:250000});
+  const agora=Date.now()+86400000;
+  t.mock.method(Date,'now',()=>agora);
+  const guias=[{id:'GU01',nome:'Guarda polvo'},{id:'ES01',nome:'Saída da montada alta'}];
+  const lista=[];
+  const b={listar:()=>lista,candidato:(youtube_id,id,nome)=>lista.push({youtube_id,tecnicas:[{id,nome}],oficial:false}),
+    obter:id=>lista.find(v=>v.youtube_id===id),verificar:([v],[meta])=>Object.assign(v,meta)};
+  const lote={pendentes:['outro'],extras:{renova:controle(dir).resumo().renova,pedidos:3,buscas:0}};
+  let buscas=0;
+  const buscar=async a=>{
+    buscas++;
+    assert.equal(a.guia,true);
+    return ['abcdefghija','abcdefghijb'].map(youtube_id=>({youtube_id,disponivel:true}));
+  };
+  assert.ok(temExtras(lista,lote,guias));
+  for(let i=0;i<2;i++) await complementarFila(b,lote,dir,()=>{},buscar,{},guias);
+  assert.equal(buscas,1);
+  assert.equal(lista.length,1);
+  assert.deepEqual(lista[0].tecnicas,[guias[0]]);
+  assert.deepEqual(lote.expansao,['abcdefghija']);
+  assert.equal(c.resumo().uso.rpd,0);
+});

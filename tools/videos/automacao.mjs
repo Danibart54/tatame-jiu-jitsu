@@ -93,7 +93,7 @@ async function executar() {
     if(ms>125000 || Date.now()+ms>fim) throw pausa;
     await new Promise(resolve=>setTimeout(resolve,ms));
   });
-  const tecnicas=lerEstado(join(raiz,'public/data/tecnicas.json')).tecnicas;
+  const {tecnicas,guias=[]}=lerEstado(join(raiz,'public/data/tecnicas.json'));
   const equipe=coordenador({dir:pasta,tecnicas});
   if(process.env.TATAME_RELATORIO) equipe.registrarProjeto(lerEstado(process.env.TATAME_RELATORIO));
   const checkpoint=()=>{equipe.salvar(); salvar(chave,origem);};
@@ -104,7 +104,7 @@ async function executar() {
   if(!estado.limites) throw Error('Sem cota.');
   const lote=tarefas.ler();
   const lista=banco.listar();
-  if(!estado.ate && (lote.pendentes.length || temExtras(lista,lote))) {
+  if(!estado.ate && (lote.pendentes.length || temExtras(lista,lote,guias))) {
     const persistir=()=>{checkpoint(); if(Date.now()>fim) throw pausa;};
     try {
       // Mantém evidências de vídeos já processados disponíveis durante filas longas.
@@ -113,7 +113,7 @@ async function executar() {
         banco.verificar(vencidos,await equipe.verificar(vencidos.map(v=>v.youtube_id)));
         persistir();
       }
-      await complementarFila(banco,lote,pasta,persistir,equipe.buscar,equipe);
+      await complementarFila(banco,lote,pasta,persistir,equipe.buscar,equipe,guias);
       if(lote.pendentes.length) await tarefas.rodar(true,persistir,equipe);
     }
     catch(e) { if(e!==pausa) throw e; }
@@ -129,7 +129,7 @@ async function executar() {
   equipe.registrarConselho(p);
   if(equipe.salvar()) salvar(chave,origem);
   const notas=atual.reduce((n,v)=>n+Object.keys(v.qualidade??{}).length,0);
-  const extras=temExtras(atual,filaAtual)?'Há complementos ou pesquisas pendentes.':'Sem complementos ou pesquisas pendentes.';
+  const extras=temExtras(atual,filaAtual,guias)?'Há complementos ou pesquisas pendentes.':'Sem complementos ou pesquisas pendentes.';
   const resumo=`### Curadoria gratuita\n${pareceres.length} vídeos triados · ${equipe.tarefas.length} tarefas registradas (inclui verificações e simulações)\n\n${p.processados}/${p.videos} vídeos · ${p.avaliadas}/${p.tecnicas} técnicas avaliadas · ${p.pendentes} pendentes · ${p.falhas} falhas\n\n${notas} avaliações de qualidade · ${filaAtual.pesquisas?.length??0} pesquisas registradas. ${extras}\n\nHoje, ${uso.rpd}/18 solicitações · ${uso.tokens} tokens informados · ${uso.semMedicao} sem medição. ${ate?'Pausa até '+new Date(ate).toISOString():''}\n`;
   if(process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY,resumo+
     `\n### Conselho de ${p.inicio} a ${p.fim} (Pacífico)\n`+
