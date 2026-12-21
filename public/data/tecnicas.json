@@ -1,5 +1,5 @@
 {
- "versao": "02ccb96d6b",
+ "versao": "d0b3da6d55",
  "blocos": [
   {
    "id": 1,
@@ -5403,10 +5403,10 @@
       "Baixar a base e girar para dentro, ainda em pé"
      ],
      "correta": 1,
-     "explicacao": "Certo: é a defesa da guilhotina no chão (S20), para o lado do braço.",
+     "explicacao": "Certo: é a defesa da guilhotina no chão (S20), para o lado oposto ao da sua cabeça.",
      "explicacoes": [
       "Essa é a defesa do mata-leão no chão (S21), com ele nas suas costas.",
-      "Certo: é a defesa da guilhotina no chão (S20), para o lado do braço.",
+      "Certo: é a defesa da guilhotina no chão (S20), para o lado oposto ao da sua cabeça.",
       "Repor a guarda é da gravata lateral no chão (D05); aqui você está por cima.",
       "Girar em pé é a defesa do mata-leão em pé (D13); vocês já estão no chão."
      ]
@@ -6278,7 +6278,7 @@
      "tipo": "continuacao",
      "enunciado": "Ele pula nas suas costas e vocês vão ao chão, com o braço dele ainda no pescoço. O que continua daqui?",
      "alternativas": [
-      "Puxar o antebraço e passar a guarda para o lado do braço",
+      "Puxar o antebraço e passar a guarda para o lado livre",
       "Puxar o braço e escorregar para o lado do braço de baixo",
       "Fugir o quadril e repor a guarda, como na gravata lateral",
       "Baixar o quadril e abrir os cotovelos, como no abraço"
@@ -7101,7 +7101,8 @@
     }
    ],
    "sugestoesJogo": [
-    "S01"
+    "S01",
+    "S11"
    ],
    "videos": [
     {
@@ -8028,7 +8029,9 @@
      "tipo": "ataque"
     }
    ],
-   "sugestoesJogo": [],
+   "sugestoesJogo": [
+    "S19"
+   ],
    "videos": [
     {
      "youtube_id": "N6MRoGRZSnM",
@@ -10998,7 +11001,9 @@
      "tipo": "ataque"
     }
    ],
-   "sugestoesJogo": [],
+   "sugestoesJogo": [
+    "R13"
+   ],
    "videos": [
     {
      "youtube_id": "k26bhbE2ScQ",
@@ -11179,12 +11184,12 @@
    "passos": [
     "Puxar o antebraço",
     "Ombro no pescoço dele",
-    "Passar a guarda para o lado do braço",
+    "Passar a guarda para o lado oposto ao da sua cabeça",
     "Pressionar no 100 kg"
    ],
    "pontos_atencao": [
     "Aliviar antes de mover",
-    "Ir para o lado do braço",
+    "Ir para o lado oposto ao da cabeça presa",
     "Ombro contra o pescoço"
    ],
    "erro_comum": "Empurrar para trás com força",
@@ -11915,7 +11920,9 @@
      "tipo": "ataque"
     }
    ],
-   "sugestoesJogo": [],
+   "sugestoesJogo": [
+    "S19"
+   ],
    "videos": [
     {
      "youtube_id": "zWSncdvIBoc",
@@ -12348,7 +12355,9 @@
      "tipo": "ataque"
     }
    ],
-   "sugestoesJogo": [],
+   "sugestoesJogo": [
+    "R15"
+   ],
    "videos": [
     {
      "youtube_id": "zvGv7gYjBFU",
@@ -18538,7 +18547,8 @@
     "G05",
     "S15",
     "R16",
-    "G18"
+    "G18",
+    "G23"
    ],
    "videos": [
     {
@@ -19314,6 +19324,7 @@
     "S17",
     "S18",
     "G17",
+    "G23",
     "G25"
    ],
    "videos": [
@@ -19562,7 +19573,8 @@
    "sugestoesJogo": [
     "R15",
     "S25",
-    "G14"
+    "G14",
+    "G23"
    ],
    "videos": [
     {
@@ -19838,6 +19850,7 @@
    ],
    "sugestoesJogo": [
     "G22",
+    "D09",
     "S20",
     "NC08",
     "NC05",
@@ -20299,7 +20312,8 @@
     }
    ],
    "sugestoesJogo": [
-    "G04"
+    "G04",
+    "FA12"
    ],
    "videos": [
     {
@@ -20867,7 +20881,7 @@
     {
      "id": "G11-Q4",
      "tipo": "erro",
-     "enunciado": "Você vai arquear para finalizar o tornozelo. Que cuidado com as suas pernas a ficha pede?",
+     "enunciado": "Você vai arquear para finalizar o tornozelo. Que cuidado com as suas pernas protege o joelho dele?",
      "alternativas": [
       "Não cruzar as pernas por dentro",
       "Cruzar as pernas por dentro, travando",
@@ -31122,7 +31136,8 @@
     }
    ],
    "sugestoesJogo": [
-    "L08"
+    "L08",
+    "L14"
    ],
    "videos": [
     {
@@ -43984,6 +43999,7 @@
     }
    ],
    "sugestoesJogo": [
+    "G07",
     "D09",
     "NC07"
    ],
@@ -44076,7 +44092,7 @@
     {
      "id": "Q12-Q5",
      "tipo": "continuacao",
-     "enunciado": "Você encaixou a guilhotina em pé e ele está te derrubando. Qual a continuação da ficha?",
+     "enunciado": "Você encaixou a guilhotina em pé e ele já está te derrubando. Como aproveitar a pegada?",
      "alternativas": [
       "Soltar o pescoço e tentar o sprawl, já atrasado",
       "Fechar a guarda e terminar como guilhotina da guarda",
@@ -50564,7 +50580,8 @@
     }
    ],
    "sugestoesJogo": [
-    "PE02"
+    "PE02",
+    "PA13"
    ],
    "videos": [
     {
@@ -61181,7 +61198,8 @@
     }
    ],
    "sugestoesJogo": [
-    "FA01"
+    "FA01",
+    "NE13"
    ],
    "videos": [
     {
@@ -61422,7 +61440,8 @@
     }
    ],
    "sugestoesJogo": [
-    "FA02"
+    "FA02",
+    "NE13"
    ],
    "videos": [
     {
@@ -62105,7 +62124,8 @@
     }
    ],
    "sugestoesJogo": [
-    "G05"
+    "G05",
+    "S17"
    ],
    "videos": [
     {
@@ -65962,6 +65982,7 @@
    "sugestoesJogo": [
     "S20",
     "NC08",
+    "NC06",
     "NC09"
    ],
    "videos": [
@@ -66440,7 +66461,8 @@
     }
    ],
    "sugestoesJogo": [
-    "FA01"
+    "FA01",
+    "NE13"
    ],
    "videos": [
     {

@@ -61,7 +61,7 @@ Os arquivos em `.claude/agents/` seguem o formato de subagente do Claude Code; o
           [5 Verificador de integridade] ── valida schema, vídeos, grafo, perguntas
                      |
                      v
-          Revisão humana (professor) ── aprova o conteúdo e move para data/
+          Sessão principal ── confere com fontes e move para data/
                      |
                      v
                   App publicado
@@ -120,14 +120,14 @@ state/                       # ponto onde cada agente parou (regra 12)
 
 ## Regras comuns a todos os agentes
 
-1. **Nunca escrever direto em `data/`.** Tudo entra por `inbox/` ou `proposals/` e só vai para a base depois da validação (agente 5) e da aprovação humana do professor. **Quiz:** a sessão principal revisa e aplica sem mostrar as perguntas ao dono, que é o aluno; o professor confere as marcadas.
+1. **Nunca escrever direto em `data/`.** Tudo entra por `inbox/` ou `proposals/` e só vai para a base depois da validação (agente 5) e da conferência da sessão principal, com fontes nas dúvidas. Não há aprovação humana de conteúdo (regra do dono, 21/12/2026). As perguntas de quiz não são mostradas ao dono, que é o aluno.
 2. **Nunca inventar links, IDs de vídeo, datas, resultados ou nomes de atletas.** Só usar o que foi encontrado em fonte aberta e citar a fonte (URL) em cada item. Sem fonte, o item não entra.
 3. **Vídeos:** no app, apenas incorporar (embed) do YouTube; nunca re-hospedar. Usar `inicio_seg`/`fim_seg` para apontar o trecho. A única exceção é o analista de vídeo (12), que baixa temporariamente (e apaga) **só vídeos do próprio dono do app ou com autorização/licença do autor**, para tirar fotos e legenda; os Termos do YouTube não permitem baixar sem autorização. Para vídeos públicos compatíveis, use a URL nas APIs oficiais quando permitido. Se o processamento não for permitido, limite-se à página e à descrição, sem alegar que assistiu. Fotos e legendas ficam em `videos/` e `reports/videos/`, fora do repositório público.
 4. **Português do Brasil**, com os nomes do `data/glossario.json` (nome em inglês/japonês entre parênteses quando ajudar).
 5. Seguir o modelo de dados do prompt do app (campos da técnica, princípios fundamentais, conexões do grafo).
 6. Usar a skill `jiu-jitsu-tecnicas` (ficha da técnica, princípios, tipos de pergunta) quando ela estiver disponível.
-7. **Mudanças nos prompts dos agentes** passam pelo supervisor (propõe) e pelo diretor (decide e aplica). O diretor escala para uma pessoa quando a mudança afeta regras do produto, as regras comuns, a aprovação humana do conteúdo, o próprio prompt do diretor, ou cria/desliga um agente.
-8. Cada execução termina com um resumo curto: o que foi feito, quantos itens, o que ficou pendente e dúvidas para o professor.
+7. **Mudanças nos prompts dos agentes** passam pelo supervisor (propõe) e pelo diretor (decide e aplica). O diretor escala para uma pessoa quando a mudança afeta regras do produto, as regras comuns, a conferência do conteúdo, o próprio prompt do diretor, ou cria/desliga um agente.
+8. Cada execução termina com um resumo curto: o que foi feito, quantos itens, o que ficou pendente e dúvidas técnicas com as fontes procuradas.
 9. **Correção antes de crescer.** Enquanto o último relatório em `reports/integridade/` tiver erro bloqueante aberto, o curador (1) e o analista de lutas (2) só atendem pedidos de correção (ex.: vídeo substituto, ficha errada) e não propõem técnica nem luta nova. A regra deixa de valer quando o verificador passar um ciclo sem bloqueante.
 10. **Código:** todo agente que altera código trabalha em branch própria e abre PR no GitHub (https://github.com/Danibart54/tatame-jiu-jitsu), segue a estrutura do arquiteto (11) e os tokens do design system (10), e só é publicado depois de passar pelo verificador (5).
 11. **Registro de uso:** ao terminar, cada agente adiciona uma linha em `reports/uso/execucoes.csv` com `data,agente,acoes,tokens,itens_produzidos,observacao` (tokens quando a ferramenta informar; senão deixe vazio). O otimizador de eficiência (13) usa esse registro.
@@ -162,7 +162,7 @@ state/                       # ponto onde cada agente parou (regra 12)
 | 16 a 23 Equipe de treino | a cada revisão de projeto e execução da curadoria | cenário fictício local, sem dados de alunos |
 | 24 Fiscal de qualidade | a cada revisão e publicação | [confere a entrega](docs/fiscal-qualidade.md) sem consumir a cota do Gemini |
 
-Ajuste o ritmo à capacidade de revisão do professor: se a fila de aprovação humana passar de uma semana de trabalho, diminua a frequência dos agentes 1 e 2.
+Ajuste o ritmo à fila: se a conferência da sessão principal passar de um lote pendente, diminua a frequência dos agentes 1 e 2.
 
 ## Scripts de vídeo (usados pelo analista de vídeo)
 

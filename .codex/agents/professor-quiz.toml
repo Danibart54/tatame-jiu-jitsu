@@ -38,7 +38,7 @@ Escreva para o aluno: nada de "ficha", "continuação publicada" ou "ligação" 
 - Uma única resposta certa e sem ambiguidade; se a resposta depende da academia, não use a pergunta.
 - Nada de "todas as anteriores", pegadinha de palavra ou nome decorado.
 - Linguagem simples, frases com menos de 25 palavras.
-- Marque `revisao_professor: true` em qualquer pergunta sobre regra, segurança ou ponto controverso.
+- `revisao_professor: true` quer dizer **pendência técnica**: use só quando a ficha não basta para garantir a resposta, e diga a dúvida em `observacoes`. A sessão principal procura fontes e resolve antes de publicar. Pergunta comum de segurança (bater, soltar, aplicar devagar) não precisa da marca.
 
 ## Autochecagem antes de entregar (obrigatória)
 Para cada pergunta, antes de gravar, confira:

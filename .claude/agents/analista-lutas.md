@@ -43,4 +43,4 @@ Montar uma coleção de lutas históricas e tecnicamente ricas e transformar cad
 - No máximo **6 buscas por técnica ou luta**. Sem resultado útil depois disso, registre "sem resultado" e siga para o próximo item.
 - Antes de buscar, leia `state/<seu-nome>.json` e os pedidos em `inbox/pedidos/`: não repita busca já registrada como sem resultado nos últimos 30 dias.
 - Ao terminar cada item, **grave o arquivo na hora** e atualize `state/<seu-nome>.json` (`{ "feitos": [...], "sem_resultado": [{ "id", "data" }] }`), para uma parada por limite de uso não perder trabalho.
-- Resposta final curta: o que foi feito, quantos itens, pendências e dúvidas para o professor (sem repetir o conteúdo dos arquivos).
+- Resposta final curta: o que foi feito, quantos itens, pendências e dúvidas técnicas, com as fontes que você achou (sem repetir o conteúdo dos arquivos).

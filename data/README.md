@@ -1,6 +1,6 @@
 # data/ – conteúdo aprovado (a única fonte)
 
-Tudo aqui foi aprovado pelo dono do app. Os agentes nunca escrevem nesta pasta.
+Tudo aqui passou pela conferência da sessão principal (até 20/12/2026, pela aprovação do dono). Os agentes nunca escrevem nesta pasta.
 Desde 2026-12-16, `data/` é a **única fonte** da base (ADR 005): `node tools/gerar-dados.mjs` lê só esta pasta
 e gera `public/data/` (`tecnicas.json`, `trilhas.json`, `lutas.json` e `novidades.json`). `tools/fonte-congelada/` é só histórico e não é lido.
 
@@ -18,7 +18,7 @@ e gera `public/data/` (`tecnicas.json`, `trilhas.json`, `lutas.json` e `novidade
 | `ids_redirecionados.json` | Técnicas unidas ou renomeadas: `[{ id_antigo, id_atual, motivo, data, resumo?, origem }]`. O app passa o progresso salvo do id antigo para o atual. |
 | `lutas/<ano>-<slug>.json` | Luta aprovada (item 13 do conselho): a análise do `inbox/lutas/` com `aprovado_em` e `origem`. O nome do arquivo é o id da luta. Ver abaixo. |
 | `ligacoes.json` (opcional) | Ligações com tipo, direcionais: `{ "<id>": [{ id, tipo, revisao_professor? }] }`, `tipo` = `continuacao`, `defesa`, `variacao` ou `vizinho`. Ver abaixo. Sem o arquivo, nada muda. |
-| `guias.json` (opcional) | Guias de leitura: `[{ id, nome, grupo, posicao_partida, posicao_chegada, passos[3], cuidado, tecnica_id?, revisao_professor? }]`. `tecnica_id` aponta a técnica da base mais próxima, só quando a relação é clara. `revisao_professor: true` põe o guia na lista do professor e não é publicado. |
+| `guias.json` (opcional) | Guias de leitura: `[{ id, nome, grupo, posicao_partida, posicao_chegada, passos[3], cuidado, tecnica_id?, revisao_professor? }]`. `tecnica_id` aponta a técnica da base mais próxima, só quando a relação é clara. `revisao_professor: true` marca uma pendência técnica (falta fonte) e não é publicado. |
 
 ## Rastreio: `origem` e `fonte`
 

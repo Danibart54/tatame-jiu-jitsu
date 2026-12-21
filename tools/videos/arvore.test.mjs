@@ -34,7 +34,10 @@ test('rotas não permitem ciclos, saltos arbitrários ou vínculos em revisão',
   assert.deepEqual(caminho('G02~G05~G02'),['G02','G05']);
   assert.deepEqual(caminho('G02~S15'),['G02','S15']);
   assert.deepEqual(caminho('G02~F01'),['G02']);
-  assert.deepEqual(caminho('G02~G23'),['G02']);
+  assert.deepEqual(caminho('G02~G23'),['G02','G23']);
+  // Vínculo pendente fica fora de sugestoesJogo e não abre caminho.
+  const pendente = id => id==='G02' ? {...resolver(id), sugestoesJogo:resolver(id).sugestoesJogo.filter(x=>x!=='G23')} : resolver(id);
+  assert.deepEqual(caminhoArvore('G02~G23','todas',pendente).map(t=>t.id),['G02']);
 });
 
 test('o catálogo compacto permite navegar todos os ramos sem duplicar nós e respeita o foco', () => {

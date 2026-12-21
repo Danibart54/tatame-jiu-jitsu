@@ -10,7 +10,7 @@ PWA em português do Brasil, JavaScript puro (módulos ES, sem build), publicado
 | --- | --- |
 | `data/tecnicas/<bloco>.json` (base aprovada) | `data/tecnicas/bloco-NN.json` (lista por bloco, com quiz opcional em cada ficha) é a **única fonte** (ADR 005) → `node tools/gerar-dados.mjs` gera `public/data/tecnicas.json` (o app lê este). `tools/fonte-congelada/` é só histórico |
 | trilhas | `data/trilhas-sequencia.json` (+ ajustes em `data/trilhas.json`) → `public/data/trilhas.json` |
-| `data/` (conteúdo aprovado) | Existe: `data/tecnicas/`, `data/ajustes.json`, `data/trilhas.json`, `data/ids_redirecionados.json` (ver `data/README.md`). Inclui `ligacoes.json` (conexões com tipo); só a sessão principal escreve aqui, depois da aprovação do dono |
+| `data/` (conteúdo aprovado) | Existe: `data/tecnicas/`, `data/ajustes.json`, `data/trilhas.json`, `data/ids_redirecionados.json` (ver `data/README.md`). Inclui `ligacoes.json` (conexões com tipo); só a sessão principal escreve aqui, depois de conferir |
 | `data/glossario.json` | Ainda não aprovado; a proposta está em `inbox/organizacao/glossario-proposto.json` |
 | `schema/` | Rascunho do arquiteto (16/12/2026): 10 JSON Schema + `schema/README.md`; ainda não é o formato oficial nem está ligado ao gerador ou aos testes |
 | testes automatizados | `node tools/testar-regras.mjs` (regras do app), `node tools/testar-gerador.mjs` (travas do gerador), `node tools/gerar-dados.mjs --verificar` (valida a base sem escrever) `node reports/integridade/verificar.mjs [--videos]`, `node tools/testar-rascunhos.mjs` (pasta de rascunhos e aplicação), `node tools/testar-telas.mjs` (abre todas as telas no Chrome ou Edge) e `node tools/testar-sincronia.mjs` (dois aparelhos e limite da nuvem) |
@@ -21,12 +21,15 @@ PWA em português do Brasil, JavaScript puro (módulos ES, sem build), publicado
 | branch própria | Repositório git público em https://github.com/Danibart54/tatame-jiu-jitsu (branch `main`). Cada agente que mexe em código trabalha em branch própria e abre PR; a sessão principal revisa, testa e publica |
 
 Nenhum agente escreve em `data/` nem em `public/`: tudo entra por `inbox/` ou `proposals/`
-e só vai para a base com aprovação humana (o dono do app). Quem aplica na base é a sessão principal.
+e só vai para a base depois da conferência da sessão principal, que é quem aplica.
 
-**Exceção, quiz (regra do dono, 21/12/2026):** o dono é o aluno e não quer ver as perguntas antes. A sessão principal lê todos os
-rascunhos, corrige, aplica com `node tools/aplicar-quiz.mjs <bloco>` e manda ao dono só números e alertas, **sem enunciado,
-alternativa, resposta ou exemplo**. O professor confere depois as perguntas marcadas (`node tools/lista-professor.mjs`; essa lista
-tem as respostas). Rascunhos ficam em `inbox/quiz/bloco-NN.json`, um arquivo por bloco, só enquanto esperam a revisão.
+**Conteúdo não tem aprovação humana (regra do dono, 21/12/2026).** O dono é o único aluno e estuda sozinho: nem ele nem um professor
+aprovam técnica, quiz, guia ou ligação. A sessão principal:
+- lê tudo, roda os checadores e corrige; na dúvida técnica procura **duas fontes** que concordem e registra em `decisions/`;
+- sem fonte suficiente, não publica a afirmação (reescreve ou deixa de fora) e guarda a dúvida em `observacoes`;
+- ao dono manda só números e alertas de quiz, **sem enunciado, alternativa, resposta ou exemplo**, porque ele vai responder.
+Continuam sendo decisão do dono: publicar, visual, regras do produto e o roteiro do exame.
+Rascunhos de quiz ficam em `inbox/quiz/bloco-NN.json` (um por bloco) e entram com `node tools/aplicar-quiz.mjs <bloco>`.
 
 ## Base atual
 - 300 técnicas (F08 → P01 e C10 → C07 unidas), ids como `F01`, `S01`, `G05`, `GM11`, `NE01`. Fases: `exame` (blocos 1-10, níveis 1-3),

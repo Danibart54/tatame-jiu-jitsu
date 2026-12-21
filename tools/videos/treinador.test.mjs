@@ -45,16 +45,16 @@ test('lacunas exigem domínio nas revisões ou sucesso em dois treinos distintos
 });
 
 test('separa ausência na biblioteca, modalidade e relações pendentes de aprovação', () => {
-  const progresso = {G01:{dominada:true},Q07:{dominada:true},FA07:{dominada:true}};
+  const progresso = {G01:{dominada:true},Q07:{dominada:true},FA03:{dominada:true}};
   const todas = orientar({progresso});
   assert.equal(todas.lacunas.find(x=>x.ataqueId==='G01').defesaId,null);
-  assert.equal(todas.lacunas.find(x=>x.ataqueId==='FA07').defesaId,null);
+  assert.equal(todas.lacunas.find(x=>x.ataqueId==='FA03').defesaId,null);
   assert.equal(todas.lacunas.find(x=>x.ataqueId==='Q07').defesaId,'NE08');
   assert.equal(orientar({progresso,config:{foco:'gi'}}).lacunas.find(x=>x.ataqueId==='Q07').defesaId,null);
   assert.ok(!orientar({progresso,config:{foco:'nogi'}}).lacunas.some(x=>x.ataqueId==='G01'));
-  const r = orientar({treinos:[{data:dia,placar:{sofri:[golpe('FA07')]}}]});
+  const r = orientar({treinos:[{data:dia,placar:{sofri:[golpe('FA03')]}}]});
   assert.equal(r.sugestoes[0].tipo,'orientacao');
-  assert.equal(r.sugestoes[0].id,'FA07');
+  assert.equal(r.sugestoes[0].id,'FA03');
   assert.match(r.sugestoes[0].acao,/professor/);
 });
 

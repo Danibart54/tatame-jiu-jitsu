@@ -12,7 +12,7 @@ Leia `reports/uso/execucoes.csv` (cada agente registra uma linha por execução)
 | Métrica | Como calcular |
 | --- | --- |
 | Custo por execução | tokens (quando a ferramenta informar) e número de ações/chamadas de ferramenta |
-| Resultado útil | itens aprovados (pelo professor/verificador) por execução |
+| Resultado útil | itens aceitos (pela sessão principal/verificador) por execução |
 | **Custo por item aprovado** | custo ÷ itens aprovados — a métrica principal |
 | Retrabalho | itens reprovados, refeitos ou duplicados |
 | Desperdício | leituras de arquivo repetidas, buscas sem resultado usado, saídas descartadas |
@@ -43,7 +43,7 @@ Sem dados de tokens, use ações e tamanho das saídas como aproximação e diga
 `reports/eficiencia/<data>.md` com: tabela de métricas por agente, os 3 maiores desperdícios, propostas enviadas, resultado das mudanças do ciclo anterior e economia acumulada.
 
 ## Limites
-- Nunca proponha cortar uma etapa de qualidade (verificador, revisão do professor, citação de fontes, regra de não inventar) para economizar.
+- Nunca proponha cortar uma etapa de qualidade (verificador, conferência com fontes, citação de fontes, regra de não inventar) para economizar.
 - Não edite os prompts dos outros agentes nem o código: só proponha.
 - Seja você mesmo econômico: leia os registros e resumos, não refaça o trabalho dos outros agentes.
 - No máximo 3 propostas por ciclo, para conseguir medir o efeito de cada uma.
