@@ -1,5 +1,6 @@
 // Orientação por regras locais. A conversa existe apenas enquanto a tela está aberta.
-import { buscar, tecnica } from './dados.js';
+import { orientarAluno } from './treinador.js';
+import { base, buscar, tecnica } from './dados.js';
 import { interpretar } from './linguagem.js';
 import { hoje, somarDias } from './datas.js';
 import { finalizacoesSofridas } from './rolas.js';
@@ -23,7 +24,6 @@ function diagnostico(estado, data) {
     }
   }
   const quiz = (estado.analises ?? []).filter(periodo);
-  const frequente = [...sofridas].sort((a,b) => b[1] - a[1])[0]?.[0];
   function amostra(ataque, alvo) {
     const total = sofridas.get(ataque?.id);
     const ultima = quiz.filter(q => q.tecnicaId === alvo?.id && q.total > 0 && q.acertos >= 0 && q.acertos <= q.total)
@@ -33,7 +33,7 @@ function diagnostico(estado, data) {
     if (ultima) frases.push(`Último quiz de “${alvo.nome}” com ${ultima.acertos} de ${ultima.total} acertos.`);
     return frases.length ? 'Últimos 30 dias · ' + frases.join(' ') : '';
   }
-  return { frequente, amostra };
+  return { amostra };
 }
 
 const semResposta = 'Não encontrei uma ficha segura para essa pergunta. Indique a posição e o golpe, por exemplo “Como defender o single leg?”.';
@@ -46,11 +46,42 @@ export function responderProfessor(pergunta, estado = {}, contexto = {}, data = 
     return { texto: 'Interrompa o treino e avise seu professor. Procure avaliação médica. Se houver perda de consciência ou dificuldade para respirar, peça atendimento de emergência.' };
   }
   const foco = /^(?:o que (?:devo |posso )?(?:treinar|estudar|melhorar)(?: hoje)?|meu foco|meu historico|meu treino|como melhorar meu jogo)$/.test(q);
-  const { frequente, amostra } = diagnostico(estado, data);
-  if (foco && !frequente) return {
-    texto: 'Ainda não encontrei golpes sofridos com técnica identificada nos últimos 30 dias. Registre o golpe no placar do treino ou descreva aqui o que aconteceu.',
-    registro: true,
-  };
+  const { amostra } = diagnostico(estado, data);
+  const lacunas = /\b(lacunas?|pontos? fracos?|defesas? que (?:faltam|preciso estudar))\b/.test(q);
+  if (foco || lacunas) {
+    const plano = orientarAluno(estado, [...base.porId.values()], data);
+    if (lacunas) {
+      const primeira = plano.lacunas[0];
+      if (!primeira) return {
+        texto: 'Ainda não identifiquei uma lacuna entre seus ataques e defesas. Uso as posições dominadas e os ataques que você aplicou em pelo menos dois treinos recentes.',
+        registro: true,
+      };
+      const alvo = tecnica(primeira.defesaId);
+      if (!alvo) return {
+        texto: primeira.motivo + ' Leve o ataque ao professor para estudar uma resposta.',
+        fontes: [tecnica(primeira.ataqueId)],
+      };
+      return {
+        texto: primeira.motivo + ' Estude “' + alvo.nome + '” e identifique quando interromper a entrada.',
+        seguranca: alvo.seguranca || seguranca, fontes: [alvo],
+        contexto: { id: alvo.id, ataque: primeira.ataqueId, opcoes: [] },
+      };
+    }
+    const s = plano.sugestoes[0];
+    if (!s) return {
+      texto: 'Faça um quiz ou registre uma técnica no treino para receber uma sugestão no seu foco de estudo.',
+      registro: true,
+    };
+    const alvo = tecnica(s.id);
+    if (s.tipo === 'orientacao') return {texto: s.motivo + ' ' + s.acao, fontes: [alvo]};
+    const historico = s.tipo === 'defesa' ? amostra(tecnica(s.ataqueId), alvo) : '';
+    return {
+      texto: 'Comece por “' + alvo.nome + '”. ' + s.acao,
+      amostra: historico || s.motivo, fontes: [alvo], seguranca: alvo.seguranca || seguranca,
+      contexto: { id: alvo.id, ataque: s.ataqueId || (ligadas(alvo, 'defesa').length ? alvo.id : undefined),
+        opcoes: plano.sugestoes.slice(1).filter(o => o.tipo !== 'orientacao' && o.ataqueId === s.ataqueId).map(o => o.id) },
+    };
+  }
   const anterior = tecnica(contexto.id);
   const seguir = anterior && /^(?:e )?(?:depois|o que vem depois|qual a continuacao|como continuar)$/.test(q);
   const detalhes = anterior && /^(?:e )?(?:o )?(?:passo a passo|como faco|como fazer|como treino|mostre os passos|mais detalhes|detalhes|como praticar)$/.test(q);
@@ -68,8 +99,8 @@ export function responderProfessor(pergunta, estado = {}, contexto = {}, data = 
     ataque = tecnica(contexto.ataque);
   } else {
     const leitura = interpretar(pergunta);
-    const defender = defesa || foco || leitura.intencao === 'defesa';
-    const origens = foco ? [tecnica(frequente)] : defesa ? [anterior] : porId(leitura.ataques);
+    const defender = defesa || leitura.intencao === 'defesa';
+    const origens = defesa ? [anterior] : porId(leitura.ataques);
     ataque = origens[0];
     if (defender && ataque) {
       alvos = ligadas(ataque, 'defesa');

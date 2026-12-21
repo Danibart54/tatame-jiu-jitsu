@@ -91,6 +91,10 @@ export function renderEstudar(el, irPara) {
     </div>
     <div class="estudo-pratica">
     <h3 class="titulo-trilhas">Prática</h3>
+    <nav class="pratica-caminhos" aria-label="Explorar e praticar">
+      <a href="#/arvore"><strong>Árvore de decisões</strong><span>Explore reações e defesas a partir de uma técnica.</span>${ICONES.seta}</a>
+      <a href="#/laboratorio"><strong>Laboratório de posições</strong><span>Escolha uma posição e teste sua próxima ação.</span>${ICONES.seta}</a>
+    </nav>
     ${mapa && base.posicoes.length ? `<details class="cartao mapa-estudo"><summary>Mapa de posições</summary>
 
       <h4 class="mapa-titulo">${esc(mapa.nome)}</h4>
@@ -270,6 +274,10 @@ export function renderTecnica(el, id, irPara) {
       ${p.revisao ? ` Próxima revisão: ${p.revisao.proxima.split('-').reverse().join('/')} (${p.revisao.etapa}ª de 3).` : ''}</p></div>
     <button type="button" class="botao fita largo mt-3" data-analisar>Analisar esta posição (5 perguntas)</button>
     <button type="button" class="botao secundario largo mt-2" data-na-aula>${ICONES.expandir}Na aula: passo a passo</button>
+    <nav class="treinador-links" aria-label="Praticar esta técnica">
+      <a href="#/arvore/${esc(t.id)}">Árvore de decisões</a>
+      <a href="#/laboratorio/${esc(t.id)}">Laboratório de posições</a>
+    </nav>
     ${baseHtml(t)}
     ${fichaHtml(t, true, { links: true })}
     </div></div>`;

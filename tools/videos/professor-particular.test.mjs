@@ -53,3 +53,24 @@ test('professor não improvisa uma técnica diante de dor ou de uma pergunta des
   assert.equal(r.fontes, undefined);
   for (const q of ['???','xyzwq123']) assert.match(responder(q).texto, /Não encontrei/);
 });
+
+test('orientação personalizada explica erros do quiz e mantém o contexto da técnica', () => {
+  const estado = { analises: [{ data, tecnicaId:'G05', acertos:2, total:5 }] };
+  const r = responder('O que estudar hoje?', estado);
+  assert.equal(r.contexto.id, 'G05');
+  assert.match(r.amostra, /2 de 5/);
+  assert.deepEqual(responder('Passo a passo', estado, r.contexto).passos, tecnica('G05').passos);
+});
+
+test('professor distingue ausência de defesa no catálogo e defesa a estudar', () => {
+  const estado = { progresso: {G05:{dominada:true}, G01:{dominada:true}} };
+  const r = responder('Quais são minhas lacunas?', estado);
+  assert.equal(r.contexto.ataque,'G05');
+  assert.equal(r.contexto.id,'S17');
+  assert.deepEqual(responder('Erro comum', estado, r.contexto).fontes,[tecnica('S17')]);
+  delete estado.progresso.G05;
+  const falta = responder('Meu ponto fraco', estado);
+  assert.equal(falta.contexto, undefined);
+  assert.match(falta.texto,/biblioteca/i);
+  assert.match(responder('Sinto dor, quais são minhas lacunas?', estado).texto,/avaliação médica/);
+});

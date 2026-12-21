@@ -4,6 +4,8 @@ import * as E from './estado.js';
 import { criarArmazenamento, registrarErro } from './armazenamento.js';
 import { aplicarTema } from './tema.js';
 import { toast, pontaHtml } from './ui.js';
+import { renderArvore } from './telas/arvore.js';
+import { renderLaboratorio } from './telas/laboratorio.js';
 import { renderProfessor } from './telas/professor-particular.js';
 import { renderGuia, renderGuias } from './telas/guias.js';
 import { renderHoje } from './telas/hoje.js';
@@ -35,7 +37,7 @@ function irPara(destino, pergunta = '') {
 
 function desenhar() {
   const [rota, param] = (location.hash.replace(/^#\/?/, '').split('#')[0] || 'hoje').split('/');
-  const aba = { hoje: 'hoje', mobilidade: 'hoje', estudar: 'estudar', guia: 'estudar', guias: 'estudar', professor: 'estudar', trilha: 'estudar', tecnica: 'estudar', analise: 'estudar', cadeia: 'estudar', simulador: 'estudar', lutas: 'estudar', posicoes: 'estudar', posicao: 'estudar', calendario: 'calendario', progresso: 'progresso' }[rota] ?? 'hoje';
+  const aba = { hoje: 'hoje', mobilidade: 'hoje', estudar: 'estudar', guia: 'estudar', guias: 'estudar', professor: 'estudar', arvore: 'estudar', laboratorio: 'estudar', trilha: 'estudar', tecnica: 'estudar', analise: 'estudar', cadeia: 'estudar', simulador: 'estudar', lutas: 'estudar', posicoes: 'estudar', posicao: 'estudar', calendario: 'calendario', progresso: 'progresso' }[rota] ?? 'hoje';
   document.querySelectorAll('.abas a').forEach((a) => (a.dataset.aba === aba ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
 
   main.dataset.tela = rota;
@@ -45,7 +47,7 @@ function desenhar() {
     professor: () => {
       const inicial = perguntaProfessor;
       perguntaProfessor = '';
-      renderProfessor(main, irPara, inicial);
+      renderProfessor(main, irPara, inicial, param === 'lacunas');
     },
     guias: () => renderGuias(main, param),
     guia: () => renderGuia(main, param, irPara),
@@ -53,6 +55,8 @@ function desenhar() {
     trilha: () => renderTrilha(main, param, irPara),
     tecnica: () => renderTecnica(main, param, irPara),
     analise: () => renderAnalise(main, irPara),
+    arvore: () => renderArvore(main, irPara, param),
+    laboratorio: () => renderLaboratorio(main, irPara, param),
     simulador: () => renderSimulador(main, irPara),
     cadeia: () => renderCadeia(main, irPara),
     lutas: () => renderLutas(main, irPara),
@@ -153,7 +157,7 @@ async function iniciar() {
     if (uid !== ultimoUid) {
       ultimoUid = uid;
       const rota = location.hash.replace(/^#\/?/, '').split(/[#/]/)[0] || 'hoje';
-      if (rota === 'progresso' || rota === 'hoje') desenhar();
+      if (rota === 'progresso' || rota === 'hoje' || rota === 'professor') desenhar();
     }
   });
   // O link já leva a Hoje. Quando a tela já é Hoje, o endereço não muda: só volta ao começo.
@@ -190,7 +194,7 @@ async function iniciar() {
   E.aoMudarDeFora(() => {
     hojeContava = E.sequenciaDias().hojeFeito;
     aplicarTema(E.obter().config.tema);
-    const ocupado = document.getElementById('folha')?.open || /analise|mobilidade|cadeia|simulador|professor|tecnica/.test(location.hash) || !!document.querySelector('dialog.modo-tatame[open]');
+    const ocupado = document.getElementById('folha')?.open || /analise|mobilidade|cadeia|simulador|arvore|laboratorio|professor|tecnica/.test(location.hash) || !!document.querySelector('dialog.modo-tatame[open]');
     if (ocupado) atualizarTopo(); else desenhar();
     toast('Progresso atualizado com o de outro aparelho.');
   });

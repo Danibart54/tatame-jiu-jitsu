@@ -1,6 +1,7 @@
 import { lerLocal, gravarLocal } from '../armazenamento.js';
 import { montarCapa } from '../video.js';
 import { montarMissoes } from './missoes.js';
+import { orientarAluno } from '../treinador.js';
 import { professorSemanal } from '../professor.js';
 import { orientar } from '../evolucao.js';
 import { base, tecnica, nomeBloco, serveNoFoco } from '../dados.js';
@@ -177,6 +178,8 @@ export function renderHoje(el, irPara) {
   const seqSem = E.sequenciaSemanas();
   const treinouHoje = E.treinosDoDia(data);
   const { treinos, analises, progresso } = E.obter();
+  const { sugestoes } = orientarAluno(E.obter(), base.tecnicas, data);
+  const focoProfessor = tecnica(sugestoes[0]?.id);
   const professor = professorSemanal(E.obter(), base.tecnicas, data);
   const orientacao = orientar({ treinos, analises, progresso, tecnicas: base.tecnicas, lutas: base.lutas, data });
   const seq = E.obter().sequencia;
@@ -248,7 +251,12 @@ export function renderHoje(el, irPara) {
       <button type="button" class="botao secundario largo mt-3" data-pre-aula>${ICONES.pergunta}Quiz pré-aula · ${pos(tamanhoQuiz)}</button>
       <p class="apoio mt-2">O pré-aula e as sugestões mudam à meia-noite no horário local.</p>
 
-      <a class="botao discreto largo mt-2" href="#/professor">Professor particular</a>
+      ${focoProfessor ? `<a class="foco-professor" href="#/professor">
+        <span>Professor particular · seu foco</span>
+        <strong>${esc(focoProfessor.nome)}</strong>
+        <span>${esc(sugestoes[0].motivo)}</span>
+      </a>` : ''}
+      <a class="botao discreto largo mt-2" href="#/professor">${focoProfessor ? 'Ver orientações' : 'Professor particular'}</a>
       <a class="botao discreto largo mt-2" href="#/simulador">${ICONES.elos}Simulador de combate</a>
       </div>
       ${pend.length ? `<section class="secao" aria-labelledby="t-rev">

@@ -26,7 +26,7 @@ export function simularAluno() {
   const versao=createHash('sha256').update(ler('js/evolucao.js')).update(ler('js/datas.js')).digest('hex');
   const versoes={
     explorarLacunas:ler('js/explorador.js'),
-    orientarAluno:versao+ler('js/professor-particular.js')+ler('js/linguagem.js')
+    orientarAluno:versao+ler('js/treinador.js')+ler('js/professor-particular.js')+ler('js/linguagem.js')
   };
   const equipe=simularEquipe(tecnicas,plano.jogo,'2026-12-18');
   return [...plano.tarefas,...equipe].map(({agente,etapa,resultado,proxima,duracaoMs})=>({

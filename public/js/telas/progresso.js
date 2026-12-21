@@ -312,6 +312,11 @@ export function renderProgresso(el, irPara) {
     </div>
     <div id="meu-jogo">
     <section class="cartao" aria-labelledby="t-criador" data-criador></section>
+    <nav class="treinador-links" aria-label="Aprofundar meu jogo">
+      <a href="#/professor/lacunas">Minhas lacunas técnicas</a>
+      <a href="#/arvore">Árvore de decisões</a>
+      <a href="#/laboratorio">Laboratório de posições</a>
+    </nav>
     ${meuJogoHtml()}
     <nav class="atalhos-jogo" aria-label="Atalhos do jogo">
       <button type="button" data-saltar="jogo-padroes">Parceiros e padrões</button>
