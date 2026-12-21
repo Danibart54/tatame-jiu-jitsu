@@ -1,6 +1,6 @@
 import {join} from 'node:path';
 import {setTimeout as esperar} from 'node:timers/promises';
-import {ordenar,processar} from './acervo.mjs';
+import {ordenar,processar,falhaTemporaria,pausarServico} from './acervo.mjs';
 import {analisarVideo} from './apis.mjs';
 import {controle,bloquear,lerEstado,gravarEstado,modeloAtual,pasta} from './cota.mjs';
 
@@ -47,7 +47,7 @@ export function fila(banco,dir=pasta,dormir=esperar) {
         let ate;
         try {
           const lote=ler(),id=lote.pendentes[0];
-          if(!id) return;
+          if(!id || lote.servicoAte>Date.now()) return;
           if(lote.modelo!==modeloAtual()) throw Error('Use o modelo da fila ou cancele o lote.');
           if(lote.acervo) {
             const salvar=()=>{ gravarEstado(arquivo,lote); checkpoint(); };
@@ -65,13 +65,16 @@ export function fila(banco,dir=pasta,dormir=esperar) {
                   // A cota pode ser compartilhada com clientes fora desta instalação.
                   ate=Math.max(ate,controle(dir).resumo().renova+2000);
                 }
-              } else if([500,502,503,504].includes(e.status)) {
+              } else if(falhaTemporaria(e)) {
                 const n=lote.tentativas[id]=(lote.tentativas[id]||0)+1;
-                if(n<=2) ate=Date.now()+60000*n;
+                if(n===1) ate=Date.now()+60000;
                 else {
-                  lote.falhas[id]='Serviço indisponível após três tentativas';
-                  lote.pendentes.shift();
-                  ate=controle(dir).resumo().renova+2000;
+                  // Interromper a rodada, preservando os recortes já pagos com cota.
+                  lote.pendentes.push(lote.pendentes.shift());
+                  delete lote.tentativas[id];
+                  pausarServico(lote);
+                  salvar();
+                  return;
                 }
                 salvar();
               } else if(e.respostaInvalida) {

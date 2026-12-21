@@ -5,7 +5,7 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {controle,bloquear} from './cota.mjs';
 import {fila} from './fila.mjs';
-import {ordenar,janelas,progresso} from './acervo.mjs';
+import {ordenar,janelas,progresso,recuperarServico} from './acervo.mjs';
 
 function preparar(t) {
   const dir=mkdtempSync(join(tmpdir(),'acervo-'));
@@ -114,4 +114,38 @@ test('atravessa vários dias de cota sem exceder pedidos, tokens ou tempo de mí
   assert.equal(f.mock.callCount(),40);
   assert.equal(dias.size,3);
   assert.equal(a.ler().pendentes.length,0);
+});
+
+test('recupera falhas antigas uma vez e respeita decisões e vídeos indisponíveis',()=>{
+  const motivo='Serviço indisponível após três tentativas';
+  const lote={pendentes:['a'],falhas:{b:motivo,c:motivo,d:'YouTube indisponível'},tentativas:{b:3}};
+  const lista=['a','b','c','d'].map(id=>video(id,['F01']));
+  lista[2].revisado=true;
+  assert.equal(recuperarServico(lote,lista),1);
+  assert.equal(recuperarServico(lote,lista),0);
+  assert.deepEqual(lote.pendentes,['a','b']);
+  assert.deepEqual(lote.falhas,{c:motivo,d:'YouTube indisponível'});
+});
+
+test('503 persistente pausa a rodada e conserva a parte processada ao retomar',async t=>{
+  const {dir,avancar,c}=preparar(t);
+  const v=video('1234567890a',['F01'],1812);
+  const b={listar:()=>[v],obter:()=>v,analisar:(v,r)=>Object.assign(v,r,{status:'analisado'})};
+  let n=0;
+  t.mock.method(globalThis,'fetch',async()=>{
+    n++;
+    return n===1 ? simular() : n<=3 ? new Response('',{status:503}) : simular(1450);
+  });
+  const a=fila(b,dir,avancar);
+  a.acervo();
+  await a.rodar(true);
+  await a.rodar(true);
+  assert.equal(n,3);
+  assert.equal(a.ler().parciais[v.youtube_id].resultados.length,1);
+  assert.deepEqual(a.ler().pendentes,[v.youtube_id]);
+  avancar(3600001);
+  await a.rodar(true);
+  assert.equal(c.resumo().uso.rpd,4);
+  assert.equal(a.ler().pendentes.length,0);
+  assert.equal(v.trechos.length,2);
 });

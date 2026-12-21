@@ -111,3 +111,23 @@ export function consolidarResultados(resultados) {
   const quizGuia=resultados.flatMap(r=>r.quizGuia??[]);
   return {trechos,avisos,uso,qualidade,auditoria,modelo:modeloAtual(),...(quizGuia.length?{quizGuia}:{})};
 }
+
+
+// Recupera somente falhas de infraestrutura da fila antiga. Uma rejeição,
+// indisponibilidade do YouTube ou decisão de revisão nunca volta à fila.
+export function recuperarServico(lote,lista) {
+  const ids = new Set(lista.filter(v=>v.oficial && !v.revisado && !v.modelo && !v.trechos.length &&
+    ['disponivel','candidato'].includes(v.status)).map(v=>v.youtube_id));
+  let n=0;
+  for(const [id,motivo] of Object.entries(lote.falhas??{})) {
+    if(motivo!=='Serviço indisponível após três tentativas' || !ids.has(id)) continue;
+    if(!lote.pendentes.includes(id)) lote.pendentes.push(id);
+    delete lote.falhas[id];
+    delete lote.tentativas[id];
+    n++;
+  }
+  return n;
+}
+
+export const falhaTemporaria = e => [500,502,503,504].includes(e.status);
+export const pausarServico = lote => lote.servicoAte=Date.now()+3600000;

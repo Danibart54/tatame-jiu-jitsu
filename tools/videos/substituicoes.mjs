@@ -3,7 +3,7 @@ import {join} from 'node:path';
 import {alvos,pesquisar} from './pesquisador.mjs';
 import {controle,gravarEstado} from './cota.mjs';
 import {analisarVideo,consultarVideos} from './apis.mjs';
-import {janelas,consolidarResultados} from './acervo.mjs';
+import {janelas,consolidarResultados,falhaTemporaria,pausarServico} from './acervo.mjs';
 
 function necessidades(lista,lote) {
   return alvos(lista.map(v=>lote.falhas?.[v.youtube_id]==='YouTube indisponível'
@@ -76,7 +76,7 @@ export function temExtras(lista,lote,guias=[]) {
 export async function complementarFila(banco,lote,dir,checkpoint,buscar=pesquisar,equipe={},guias=[]) {
   const cota=controle(dir);
   const {renova,ate,limites,modelo}=cota.resumo();
-  if(ate || !limites || modelo!=='gemini-3.6-flash') return;
+  if(lote.servicoAte>Date.now() || ate || !limites || modelo!=='gemini-3.6-flash') return;
   const salvar=()=>{gravarEstado(join(dir,'fila.json'),lote); checkpoint();};
   const lista=banco.listar();
   const prioridades=equipe.revisar?.(lista).filter(r=>r.proxima==='Pesquisar substituição')??[];
@@ -152,6 +152,11 @@ export async function complementarFila(banco,lote,dir,checkpoint,buscar=pesquisa
       salvar();
     } catch(e) {
       if(e.ate) return;
+      if(falhaTemporaria(e)) {
+        pausarServico(lote);
+        salvar();
+        return;
+      }
       if(!e.respostaInvalida && !Number.isInteger(e.status)) throw e;
       const n=(lote.tentativasExtras??={})[id]=(lote.tentativasExtras[id]??0)+1;
       if(n>=3 || e.respostaInvalida) (lote.errosExtras??={})[id]='Análise inconclusiva, revisar';

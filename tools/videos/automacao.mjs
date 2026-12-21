@@ -1,3 +1,4 @@
+import {recuperarServico} from './acervo.mjs';
 import {ampliar} from './expansao.mjs';
 import {baixar,gravarRemoto,destinoOcupado} from './estado-remoto.mjs';
 import {createECDH} from 'node:crypto';
@@ -104,7 +105,11 @@ async function executar() {
   if(!estado.limites) throw Error('Sem cota.');
   const lote=tarefas.ler();
   const lista=banco.listar();
-  if(!estado.ate && (lote.pendentes.length || temExtras(lista,lote,guias))) {
+  if(recuperarServico(lote,lista)) {
+    gravarEstado(join(pasta,'fila.json'),lote);
+    checkpoint();
+  }
+  if(!estado.ate && !(lote.servicoAte>Date.now()) && (lote.pendentes.length || temExtras(lista,lote,guias))) {
     const persistir=()=>{checkpoint(); if(Date.now()>fim) throw pausa;};
     try {
       // Mantém evidências de vídeos já processados disponíveis durante filas longas.
@@ -119,8 +124,9 @@ async function executar() {
     catch(e) { if(e!==pausa) throw e; }
     finally { checkpoint(); }
   }
-  const {uso,ate}=cota.resumo();
+  const {uso,ate:limite}=cota.resumo();
   const atual=banco.listar(),filaAtual=tarefas.ler();
+  const ate=Math.max(limite??0,filaAtual.servicoAte>Date.now()?filaAtual.servicoAte:0);
   // Pareceres locais também podem avançar em dias sem orçamento de API.
   const pareceres=equipe.revisar(atual);
   const reservas=lerEstado(join(pasta,'cota.json')).historico;

@@ -254,3 +254,9 @@ Nas próximas análises de candidatos de guia, o Gemini recebe também a ficha d
 O painel mostra o gabarito sugerido, a fonte e as explicações. A resposta correta precisa aparecer no guia ou, na questão de vídeo, na evidência do trecho indicado. Questões com alternativas ambíguas por coincidência literal, explicações repetidas ou alertas pedagógicos ficam de fora. Uma mudança no guia invalida as propostas antigas. Alterar o trecho invalida a questão específica que dependia dele.
 
 Essa verificação textual não garante a correção técnica das alternativas ou explicações. As propostas ficam no cofre. Aprovar o trecho não aprova o quiz e o comando `exportar` ignora candidatos privados. A passagem de guia para aula exige revisão técnica e inclusão explícita no catálogo oficial.
+
+### Indisponibilidade temporária
+
+Na fila principal, erros HTTP 500, 502, 503 e 504 permitem uma nova tentativa após um minuto. Se o erro persistir, o vídeo volta ao fim da fila e a rodada termina. Nos complementos, a primeira falha temporária já interrompe a rodada. A automação espera pelo menos uma hora e respeita as pausas de cota antes de retomar na próxima execução. As janelas concluídas ficam salvas. As reservas das chamadas com erro continuam contabilizadas.
+
+A automação recupera falhas antigas marcadas como serviço indisponível após três tentativas somente para vídeos oficiais ainda elegíveis, sem análise nem revisão.
