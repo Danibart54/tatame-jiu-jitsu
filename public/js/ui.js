@@ -97,11 +97,12 @@ export function abrirFolha(titulo, html, aoFechar) {
 export const fecharFolha = () => document.getElementById('folha').close();
 
 /** Seletor de técnica com busca por nome (a posição é sempre ligada ao id). */
-export function escolherTecnica(titulo, aoEscolher) {
+export function escolherTecnica(titulo, aoEscolher, aoCancelar) {
+  let escolheu = false;
   const corpo = abrirFolha(titulo, `
     <label class="campo" for="busca-tecnica">Buscar por nome, ID, posição ou vídeo</label>
     <input id="busca-tecnica" type="search" autocomplete="off" placeholder="Ex.: armlock ou link do YouTube…">
-    <ul class="lista" id="resultado-busca" aria-live="polite"></ul>`);
+    <ul class="lista" id="resultado-busca" aria-live="polite"></ul>`, () => { if (!escolheu) aoCancelar?.(); });
   const input = corpo.querySelector('input');
   const lista = corpo.querySelector('#resultado-busca');
   const desenhar = () => {
@@ -114,6 +115,7 @@ export function escolherTecnica(titulo, aoEscolher) {
   lista.addEventListener('click', (e) => {
     const b = e.target.closest('[data-id]');
     if (!b) return;
+    escolheu = true;
     fecharFolha();
     aoEscolher(b.dataset.id);
   });

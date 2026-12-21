@@ -10,6 +10,7 @@ import { hoje, dataLonga, dataCurta, rodizioDiario } from '../datas.js';
 import { esc, escolherTecnica, toast, pontaHtml, ICONES } from '../ui.js';
 import { estudar } from './analise.js';
 import { abrirTreino } from './treino.js';
+import { rascunhoNovo } from '../rascunho-treino.js';
 import { abrirModoTatame } from './tatame.js';
 import * as S from '../sincronizacao.js';
 
@@ -241,7 +242,7 @@ export function renderHoje(el, irPara) {
       <div data-missoes-hoje></div>
       <section class="registrar" aria-labelledby="t-treino">
         <h3 id="t-treino" class="visual-oculto">Depois do treino</h3>
-        <button type="button" class="botao ${treinouHoje.length ? 'discreto' : ''} largo alto" data-treino>${ICONES.mais}${treinouHoje.length ? 'Registrar outro treino' : 'Registrar treino de hoje'}</button>
+        <button type="button" class="botao ${treinouHoje.length ? 'discreto' : ''} largo alto" data-treino>${rascunhoNovo(data) ? 'Continuar treino não terminado' : `${ICONES.mais}${treinouHoje.length ? 'Registrar outro treino' : 'Registrar treino de hoje'}`}</button>
         <p class="apoio">${treinouHoje.length ? 'Treino de hoje registrado. Hoje já conta na sequência.' : `Aula + rola, ${kimonoPadrao}, média, 1 h já vêm marcados.`}</p>
       </section>
     </div>

@@ -4,6 +4,7 @@ import * as E from '../estado.js';
 import { hoje, paraChave, deChave, nomeMes, dataLonga } from '../datas.js';
 import { esc, ICONES } from '../ui.js';
 import { abrirTreino, resumoPlacar, ladoPlacarTexto } from './treino.js';
+import { diasComRascunho, rascunhoDoTreino, rascunhoNovo } from '../rascunho-treino.js';
 
 const ROTULOS = {
   tipo: { aula: 'Aula', rola: 'Rola', drill: 'Drill' },
@@ -33,6 +34,7 @@ export function renderCalendario(el, irPara) {
   // Inclui os anos já arquivados (formato v2): analisesFeitasNoDia soma o resumo anual.
   const diasEstudo = new Set(celulas.filter((c) => E.analisesFeitasNoDia(c) > 0));
   const diasMob = new Set(est.mobilidade.sessoes.map((s) => s.data));
+  const diasRascunho = diasComRascunho();
   const doMes = (c) => c.startsWith(mesVisto.slice(0, 7));
   const treinosMes = est.treinos.filter((t) => doMes(t.data)).length;
   const estudosMes = celulas.filter((c) => doMes(c) && diasEstudo.has(c)).length;
@@ -51,12 +53,12 @@ export function renderCalendario(el, irPara) {
         ${['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'].map((d) => `<div class="cal-semana" aria-hidden="true">${d}</div>`).join('')}
         ${celulas.map((c) => {
           const t = diasTreino.has(c), s = diasEstudo.has(c), m = diasMob.has(c), o = c <= h && E.diaCumprido(c);
-          const rot = `${dataLonga(c)}${t ? ', treino' : ''}${s ? ', estudo' : ''}${m ? ', mobilidade' : ''}${o ? ', contou na sequência' : ''}`;
+          const rot = `${dataLonga(c)}${t ? ', treino' : ''}${s ? ', estudo' : ''}${m ? ', mobilidade' : ''}${o ? ', contou na sequência' : ''}${diasRascunho.has(c) ? ', treino não terminado' : ''}`;
           return `<button type="button" class="cal-dia${doMes(c) ? '' : ' fora'}${c === h ? ' hoje' : ''}${o ? ' ofensiva-dia' : ''}" data-dia="${c}" aria-pressed="${c === diaSelecionado}" aria-label="${esc(rot)}">
-            <span>${Number(c.slice(8))}</span><span class="marcas" aria-hidden="true">${t ? '<i class="m-treino"></i>' : ''}${s ? '<i class="m-estudo"></i>' : ''}${m ? '<i class="m-mob"></i>' : ''}</span></button>`;
+            <span>${Number(c.slice(8))}</span><span class="marcas" aria-hidden="true">${t ? '<i class="m-treino"></i>' : ''}${s ? '<i class="m-estudo"></i>' : ''}${m ? '<i class="m-mob"></i>' : ''}${diasRascunho.has(c) ? '<i class="m-rascunho"></i>' : ''}</span></button>`;
         }).join('')}
       </div>
-      <div class="legenda"><span><i class="m-treino" aria-hidden="true"></i>Treino</span><span><i class="m-estudo" aria-hidden="true"></i>Estudo</span><span><i class="m-mob" aria-hidden="true"></i>Mobilidade</span><span><i class="m-ofensiva" aria-hidden="true"></i>Contou na sequência</span>
+      <div class="legenda"><span><i class="m-treino" aria-hidden="true"></i>Treino</span><span><i class="m-estudo" aria-hidden="true"></i>Estudo</span><span><i class="m-mob" aria-hidden="true"></i>Mobilidade</span><span><i class="m-ofensiva" aria-hidden="true"></i>Contou na sequência</span>${diasRascunho.size ? '<span><i class="m-rascunho" aria-hidden="true"></i>Não terminado</span>' : ''}
         <span class="cal-compacto">No mês · Treinos ${treinosMes} · Dias de estudo ${estudosMes} · Mobilidade ${mobMes}</span>
       </div>
     </div>
@@ -103,6 +105,12 @@ function detalhe(caixa, el, irPara) {
   const analises = E.analisesDoDia(d);
   const plano = E.plano(d);
   const futuro = d > hoje();
+  const rascunho = futuro ? null : rascunhoNovo(d);
+  // O treino pode ter mudado de dia: o calendário acompanha.
+  const depois = (data) => {
+    if (data) { diaSelecionado = data; mesVisto = data.slice(0, 8) + '01'; }
+    renderCalendario(el, irPara);
+  };
   caixa.innerHTML = `
     <div class="cartao">
       <div class="cartao-cabeca"><h3>${esc(inicial(dataLonga(d)))}</h3></div>
@@ -110,7 +118,8 @@ function detalhe(caixa, el, irPara) {
       ${treinos.length ? treinos.map((t) => `
         <div class="dominio-linha dia-registro">
           <div class="linha"><strong>${esc(t.tipos.map((x) => ROTULOS.tipo[x] ?? x).join(' + '))}</strong><span class="sutil">${esc(ROTULOS.kimono[t.kimono] ?? '')} · ${esc(ROTULOS.intensidade[t.intensidade] ?? '')} · ${Number(t.duracaoMin) || 0} min</span>
-            <span class="espaco"></span><button type="button" class="botao discreto" data-editar="${t.id}">Editar</button></div>
+            <span class="espaco"></span><button type="button" class="botao discreto" data-editar="${t.id}">${rascunhoDoTreino(t.id) ? 'Continuar edição' : 'Editar'}</button></div>
+          ${rascunhoDoTreino(t.id) ? '<p class="sutil pequeno">Há alterações não salvas neste aparelho.</p>' : ''}
           ${t.tecnicaIds.length ? `<p>${t.tecnicaIds.length > 1 ? 'Posições' : 'Posição'} do dia: ${t.tecnicaIds.filter(tecnica).map((id) => `<a href="#/tecnica/${id}">${esc(tecnica(id).nome)}</a>`).join(', ')}</p>` : ''}
           ${t.funcionouRola ? `<p><span class="marca-txt ok">${ICONES.check}</span>No rola: ${esc(t.funcionouRola)}</p>` : ''}
           ${t.placar ? placarHtml(t.placar) : ''}
@@ -123,11 +132,11 @@ function detalhe(caixa, el, irPara) {
         </div>`).join('') : `<p class="sutil">${futuro ? 'Dia futuro.' : 'Nenhum treino registrado.'}</p>`}
       ${analises.length ? `<p class="sutil mt-3">Estudo: ${E.analisesFeitasNoDia(d)} de ${E.metaAnalisesDoDia(d)} análises da meta${E.analisesFeitasNoDia(d) >= E.metaAnalisesDoDia(d) ? ' (cumprida)' : ''} — ${analises.filter((a) => a.aprovada).length} aprovada(s).</p>` : ''}
       ${E.mobilidadeDoDia(d).map((s) => `<p class="sutil mt-2">Mobilidade: nível ${s.nivel}, ${s.feitos}/${s.total} exercícios, ${s.minutos} min.</p>`).join('')}
-      ${futuro ? '' : `<button type="button" class="botao largo mt-3" data-novo>${ICONES.mais} Registrar treino</button>`}
+      ${futuro ? '' : `<button type="button" class="botao largo mt-3" data-novo>${rascunho ? 'Continuar treino não terminado' : `${ICONES.mais} Registrar treino`}</button>`}
     </div>`;
-  caixa.querySelector('[data-novo]')?.addEventListener('click', () => abrirTreino(d, null, () => renderCalendario(el, irPara)));
+  caixa.querySelector('[data-novo]')?.addEventListener('click', () => abrirTreino(d, null, depois));
   caixa.querySelectorAll('[data-editar]').forEach((b) => b.addEventListener('click', () => {
     const t = E.obter().treinos.find((x) => x.id === b.dataset.editar);
-    abrirTreino(d, t, () => renderCalendario(el, irPara));
+    abrirTreino(d, t, depois);
   }));
 }

@@ -843,8 +843,9 @@ export function salvarTreino(dados) {
   const i = estado.treinos.findIndex((t) => t.id === treino.id);
   if (i >= 0) estado.treinos[i] = treino; else estado.treinos.push(treino);
   // O que não funcionou entra na fila de revisão do quiz.
-  const paraRevisar = new Set(treino.naoFuncionouIds ?? []);
-  if (treino.plano?.tecnicaId && treino.plano.funcionou === 'nao') paraRevisar.add(treino.plano.tecnicaId);
+  // Só o que entrou agora: corrigir a data ou um texto não reinicia a revisão do que já estava marcado.
+  const paraRevisar = new Set((treino.naoFuncionouIds ?? []).filter((id) => !anterior?.naoFuncionouIds?.includes(id)));
+  if (treino.plano?.tecnicaId && treino.plano.funcionou === 'nao' && anterior?.plano?.funcionou !== 'nao') paraRevisar.add(treino.plano.tecnicaId);
   paraRevisar.forEach((id) => agendarRevisao(id, treino.data));
   // "Quase" agenda a revisão para amanhã (só quando a resposta muda para "Quase", não a cada edição).
   if (treino.plano?.tecnicaId && treino.plano.testou === 'quase' && anterior?.plano?.testou !== 'quase') revisarAmanha(treino.plano.tecnicaId, treino.data);

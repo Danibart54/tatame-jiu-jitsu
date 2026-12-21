@@ -1,7 +1,7 @@
 // Service worker: app instalável e utilizável offline (os vídeos precisam de internet).
 const VERSAO = 'tatame-v56';
 const ARQUIVOS = [
-  'js/treinador.js', 'js/telas/arvore.js', 'js/telas/laboratorio.js',
+  'js/rascunho-treino.js', 'js/treinador.js', 'js/telas/arvore.js', 'js/telas/laboratorio.js',
   'css/treinador.css', 'css/arvore.css', 'css/laboratorio.css',
   'js/faixas.js', 'js/telas/faixas.js', 'js/telas/criador.js', 'js/telas/guias.js', 'css/faixas.css', 'css/criador.css',
   './', 'index.html', 'css/app.css', 'fonts/fraunces.woff2', 'fonts/dm-sans.woff2', 'fonts/permanent-marker.woff2', 'icons/icone-512.png', 'manifest.webmanifest', 'icons/icone.svg', 'icons/icone-192.png',

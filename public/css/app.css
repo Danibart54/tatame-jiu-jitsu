@@ -1234,3 +1234,8 @@ h2,h3,h4 { letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere;
   .guia-corpo { grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); }
   .estudo-trilhas:has(#trilhas[open]) > [href="#/guias"] { grid-column: 2; }
 }
+
+/* Treino não terminado (rascunho deste aparelho) */
+.m-rascunho { display: inline-block; width: 8px; height: 8px; border-radius: 2px; border: 2px dashed var(--primaria-linha); box-sizing: border-box; }
+.rascunho-treino { margin-bottom: var(--e-3); }
+#dia-treino { width: 100%; max-width: 16rem; }
