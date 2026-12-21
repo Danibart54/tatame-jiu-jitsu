@@ -704,6 +704,20 @@ function preencher() {
       v.status,Number.isFinite(v.nota) ? numero(v.nota)+'/100' : '');
     mostrarTrechos(el,v.trechos,'Trechos em avaliação');
     linkVideo(el,v.candidato,'Ver candidato');
+    if (v.aula) {
+      const {perguntas,completo,trechoAprovado}=v.aula;
+      const grupo=criar('details');
+      grupo.append(criar('summary','Proposta privada · '+perguntas.length+'/6 questões'),
+        criar('p',(completo ? 'Conjunto completo.' : 'Conjunto parcial.')+
+          (trechoAprovado ? ' Trecho aprovado.' : ' Trecho sem aprovação.')+' Quiz ainda sem aprovação.'));
+      for (const {pergunta:p,apoio,fim_seg} of perguntas) {
+        grupo.append(criar('h4',p.enunciado),criar('p',(fim_seg ? p.timestamp_seg+'–'+fim_seg+'s · ' : 'Guia · ')+apoio));
+        const itens=criar('ol');
+        p.alternativas.forEach((op,i)=>itens.append(criar('li',(i===p.correta?'Gabarito sugerido · ':'')+op+' — '+p.explicacoes[i])));
+        grupo.append(itens);
+      }
+      el.append(grupo);
+    }
   }
   for (const v of propostas) {
     const el = artigo($('propostas'),[v.tecnica_id,v.nome].filter(Boolean).join(' · '),v.motivo,v.titulo,v.canal,

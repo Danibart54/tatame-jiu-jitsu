@@ -245,4 +245,12 @@ Em **Revisões → Ampliação do acervo**, assista a todos os intervalos. Com o
 
 Os guias de leitura em `data/guias.json` têm IDs próprios. Eles entram na busca e no plano de jogo, permanecendo fora do exame, dos quizzes e das metas de domínio. A biblioteca os distingue das aulas com fontes validadas.
 
-O executor agendado alterna pesquisas de substituição e guias sem demonstração. Para cada guia seleciona até um candidato inédito e disponível. As pesquisas e janelas de análise usam os mesmos limites diários do acervo. Os resultados ficam no cofre privado e nenhuma dessas ações publica vídeos. Uma pesquisa sem candidato fica registrada para evitar repetições. A passagem para aula exige validação técnica e aprovação da fonte.
+O executor agendado alterna pesquisas de substituição e guias sem demonstração. Seleciona até um candidato inédito e disponível por busca. As pesquisas e janelas de análise usam os mesmos limites diários do acervo. Os resultados ficam no cofre privado e nenhuma dessas ações publica vídeos. Depois de passar por todos os guias, pode pesquisar uma segunda vez com outros termos se a primeira busca não encontrou candidato, o vídeo ficou indisponível, recebeu nota abaixo de 70 ou não apresentou trecho curto com alta confiança. Uma decisão humana impede essa repetição.
+
+### Propostas privadas de aula
+
+Nas próximas análises de candidatos de guia, o Gemini recebe também a ficha de leitura na mesma chamada. O orçamento inclui o texto adicional. Vídeos já analisados não consomem nova chamada para gerar perguntas. A proposta pode conter cinco questões gerais e uma específica do vídeo. Para aparecer em **Revisões → Ampliação do acervo**, precisa ter nota geral, compatibilidade e segurança de pelo menos 85, com trecho de alta confiança de até 30 segundos.
+
+O painel mostra o gabarito sugerido, a fonte e as explicações. A resposta correta precisa aparecer no guia ou, na questão de vídeo, na evidência do trecho indicado. Questões com alternativas ambíguas por coincidência literal, explicações repetidas ou alertas pedagógicos ficam de fora. Uma mudança no guia invalida as propostas antigas. Alterar o trecho invalida a questão específica que dependia dele.
+
+Essa verificação textual não garante a correção técnica das alternativas ou explicações. As propostas ficam no cofre. Aprovar o trecho não aprova o quiz e o comando `exportar` ignora candidatos privados. A passagem de guia para aula exige revisão técnica e inclusão explícita no catálogo oficial.

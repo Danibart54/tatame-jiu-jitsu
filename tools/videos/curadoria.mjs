@@ -137,7 +137,8 @@ export function curadoria(raiz,dir=join(raiz,'videos')) {
     const qualidade=resultado.qualidade??{};
     const auditoria=resultado.auditoria??[];
     const revisarQualidade=Object.values(qualidade).some(q=>q.classe!=='excelente');
-    return salvar(v,{trechos,avisos,qualidade,auditoria,modelo:resultado.modelo,uso:resultado.uso,
+    return salvar(v,{trechos,avisos,qualidade,auditoria,
+      ...(!v.oficial && (resultado.quizGuia || v.quizGuia) ? {quizGuia:resultado.quizGuia??[]} : {}),modelo:resultado.modelo,uso:resultado.uso,
       avaliadoEm:new Date().toISOString(),
       status:!revisarQualidade && !avisos.length && trechos.length && trechos.every(t => t.confianca === 'alta') ? 'analisado' : 'revisao'});
   }
@@ -167,6 +168,7 @@ export function curadoria(raiz,dir=join(raiz,'videos')) {
   function exportar() {
     const saida = ler(publicado);
     for (const v of listar()) {
+      if (!v.oficial) continue; // Aprovação do trecho não inclui a promoção do candidato.
       if (v.status === 'aprovado') {
         elegivel(v);
         saida[v.youtube_id] = {status:v.status,revisado:v.revisado,trechos:validar(v,v.trechos)};

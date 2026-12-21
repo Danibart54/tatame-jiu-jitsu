@@ -1,4 +1,4 @@
-import { base, posicaoDoTexto } from '../dados.js';
+import { base, carregarPerguntas, posicaoDoTexto } from '../dados.js';
 import { obter, registrarSimulacao } from '../estado.js';
 import { esc, embaralhar, desenhoPosicaoHtml, montarDesenhos } from '../ui.js';
 import { estilos, niveis, nivelSugerido, roteiro, decisao, avaliar } from '../simulador.js';
@@ -57,10 +57,30 @@ export function renderSimulador(el) {
     trocar();
     form.querySelectorAll('[name=estilo]').forEach(r => r.onchange = trocar);
     form.elements.nivel.onchange = atualizarTempo;
-    form.onsubmit = e => {
+    form.onsubmit = async e => {
       e.preventDefault();
       cronometrado = form.elements.tempo.checked;
       const inicios = estilos[estilo].inicios;
+      const fichas = [];
+      for (const id of inicios) {
+        let t = base.porId.get(id);
+        for (let i = 0; t && i < niveis[nivel].total; i++) {
+          fichas.push(t);
+          t = base.porId.get(t.continuacao);
+        }
+      }
+      const controles = form.querySelectorAll('input, select, button');
+      controles.forEach(c => c.disabled = true);
+      const status = buscar('[role=status]');
+      status.textContent = 'Preparando combate…';
+      try { await carregarPerguntas(fichas); }
+      catch {
+        status.textContent = 'Não foi possível carregar as perguntas. Tente novamente.';
+        return;
+      } finally {
+        controles.forEach(c => c.disabled = false);
+      }
+      if (!form.isConnected) return;
       const conta = id => historico.filter(s => s.estilo === estilo && s.tecnicaId === id).length;
       passos = [...inicios].sort((a,b) => conta(a) - conta(b)).map(id => roteiro(base.porId, id, nivel)).find(r => r.length);
       if (!passos) {

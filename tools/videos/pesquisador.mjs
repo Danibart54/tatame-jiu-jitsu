@@ -46,7 +46,7 @@ export async function pesquisar(alvo, lista, verificar=consultarVideos) {
   const url = new URL('https://www.googleapis.com/youtube/v3/search');
   url.search = new URLSearchParams({
     key: chave('YOUTUBE_API_KEY'), part: 'snippet', type: 'video',
-    q: 'jiu jitsu aula ' + alvo.nome.trim(), videoEmbeddable: 'true',
+    q: (guia && alvo.segunda ? 'BJJ technique ' : 'jiu jitsu aula ') + alvo.nome.trim(), videoEmbeddable: 'true',
     relevanceLanguage: 'pt', regionCode: 'BR', order: 'relevance', maxResults: '20',
     fields: 'items(id(videoId),snippet(liveBroadcastContent))'
   });

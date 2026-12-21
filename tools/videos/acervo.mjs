@@ -108,5 +108,6 @@ export function consolidarResultados(resultados) {
   }
   const qualidade=consolidarQualidade(resultados);
   const auditoria=resultados.flatMap(r=>r.auditoria??[]);
-  return {trechos,avisos,uso,qualidade,auditoria,modelo:modeloAtual()};
+  const quizGuia=resultados.flatMap(r=>r.quizGuia??[]);
+  return {trechos,avisos,uso,qualidade,auditoria,modelo:modeloAtual(),...(quizGuia.length?{quizGuia}:{})};
 }

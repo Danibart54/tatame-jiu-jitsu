@@ -49,7 +49,22 @@ function guiaPendente(lista,lote,guias) {
   const conhecidos = new Set(lista.flatMap(v => v.tecnicas.map(t => t.id)));
   for (const p of lote.pesquisas ?? []) conhecidos.add(p.tecnica_id);
   const g = guias.find(g => !conhecidos.has(g.id));
-  return g && {guia:true, tecnica_id:g.id, nome:g.nome, motivo:'Guia sem demonstração'};
+  if (g) return {guia:true, tecnica_id:g.id, nome:g.nome, motivo:'Guia sem demonstração'};
+  // Dê uma chance a cada guia antes da segunda busca. Não refaça análise
+  // anterior nem substitua decisões humanas ou vídeos que aguardam análise.
+  const porId = new Map(lista.map(v=>[v.youtube_id,v]));
+  for (const guia of guias) {
+    const pesquisas=(lote.pesquisas??[]).filter(p=>p.tecnica_id===guia.id);
+    if (pesquisas.length!==1 || !pesquisas[0].guia || pesquisas[0].erro) continue;
+    const [id]=pesquisas[0].candidatos??[];
+    const v=porId.get(id);
+    const fontes=lista.filter(x=>x.tecnicas.some(t=>t.id===guia.id));
+    if (fontes.length!==(id?1:0) || (id && (!v || fontes[0]!==v || v.oficial || v.revisado || ['aprovado','rejeitado'].includes(v.status)))) continue;
+    if (!id || v.status==='indisponivel' || (v.modelo && (v.qualidade?.[guia.id]?.nota<70 ||
+        !v.trechos.some(t=>t.tecnica_id===guia.id && t.confianca==='alta' && t.fim_seg-t.inicio_seg<=30)))) {
+      return {guia:true, tecnica_id:guia.id, nome:guia.nome, segunda:true, motivo:'Guia sem demonstração compatível'};
+    }
+  }
 }
 
 export function temExtras(lista,lote,guias=[]) {

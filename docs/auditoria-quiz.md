@@ -1,0 +1,25 @@
+# Auditoria local das perguntas
+
+Execute na raiz do projeto. A triagem lê as fichas locais, preserva o conteúdo publicado e dispensa chaves e chamadas ao Gemini.
+
+```sh
+node tools/videos/pedagogia.mjs
+node tools/videos/pedagogia.mjs --json
+node reports/integridade/verificar.mjs --json
+node tools/videos/desenvolvimento.mjs --ci
+```
+
+O segundo comando identifica cada pergunta por técnica e ID. Em `contexto`, os índices de `semelhantes` começam em zero, como o gabarito. O relatório de integridade também mostra sugestões de vocabulário e numera as opções a partir de 1.
+
+## Como interpretar
+
+- **Erros** bloqueiam a integração. Os modelos de ficha têm resposta de referência. Nas perguntas de ordem, a resposta deve seguir os três primeiros passos e todas as opções devem usar os mesmos movimentos. Quando há explicação geral e explicações individuais, a geral deve coincidir com a da resposta marcada.
+- **Sinais** indicam possíveis ambiguidades. A análise compara termos equivalentes como pulso e punho, mantém negações e confronta as opções com instruções, erros comuns, conexões e explicações. Uma continuação válida pode depender da reação do parceiro.
+- **Vocabulário semelhante** indica que pelo menos metade das palavras distintas da opção mais curta em vocabulário aparece na outra. A comparação considera termos de três ou mais caracteres. As permutações verificadas entram na contagem bruta e ficam fora das sugestões de vocabulário.
+- **Origem distante** requer correspondência textual das três respostas incorretas em outras fichas, todas fora do bloco e das conexões. Se uma das fontes possíveis é vizinha, a origem é próxima. Sem vizinhas e com alguma fonte desconhecida, a origem é inconclusiva. Isso evita penalizar textos autorais por falta de correspondência literal.
+
+## Resultado da primeira execução
+
+Das 2.222 perguntas, 406 compartilharam vocabulário entre opções. Dessas, 87 eram permutações verificadas, restando 319 sugestões de contraste. A origem foi inconclusiva em 1.004 perguntas. O relatório de integridade manteve outras 20 sugestões de quiz e 10 do restante do acervo. Nenhum erro bloqueante foi identificado.
+
+As regras têm vocabulário limitado. Podem deixar passar paráfrases e alternativas plausíveis em situações diferentes. A triagem não certifica a execução técnica nem comprova o que foi mostrado em vídeo.

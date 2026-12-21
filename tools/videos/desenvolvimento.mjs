@@ -2,6 +2,8 @@
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {auditarPedagogia} from './pedagogia.mjs';
+import {resumoContexto} from './pedagogia-contexto.mjs';
 import {inspecionar} from './projeto.mjs';
 import {simularEquipe} from './equipe-treino.mjs';
 import {orientar} from '../../public/js/evolucao.js';
@@ -41,11 +43,22 @@ export function revisarProjeto() {
 
 if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
   const tarefas=revisarProjeto();
-  const bloqueios=tarefas.reduce((n,t)=>n+(t.resultado.bloqueantes??0),0);
+  // O relatório do coordenador mantém seu contrato de tarefas e só o CI
+  // recebe estas contagens. Não há acesso ao cofre, ao aluno ou a APIs.
+  const {tecnicas,principios}=JSON.parse(ler('data/tecnicas.json'));
+  const itens=auditarPedagogia(tecnicas,principios);
+  const c=resumoContexto(itens);
+  const bloqueios=tarefas.reduce((n,t)=>n+(t.resultado.bloqueantes??0),0)+c.invalidas+c.erros;
+  const pedagogia=[
+    '- Quiz · '+c.avaliadas+' questões avaliadas, '+c.invalidas+' inválidas, '+c.erros+' com inconsistência de gabarito ou explicação, '+c.sinais+' com indícios contextuais.',
+    '- '+c.semelhantes+' com vocabulário semelhante, incluindo '+c.permutacoes+' permutações verificadas. Origem inconclusiva em '+c.origemInconclusiva+' e distante em '+c.origemDistante+'.'
+  ];
   const resumo=['### Revisão do Tatame','',...tarefas.map(t=>
     '- '+t.agente+' · '+(t.entrada.escopo==='simulacao'?'simulação concluída':
-      t.resultado.total+' alertas, '+t.resultado.bloqueantes+' bloqueios')),''].join('\n');
+      t.resultado.total+' alertas, '+t.resultado.bloqueantes+' bloqueios')),...pedagogia,''].join('\n');
   console.log(resumo);
+  for(const p of itens) if(!p.contexto || p.contexto.erros.length || p.contexto.sinais.length)
+    console.log('  • '+JSON.stringify([p.tecnica_id,p.pergunta_id,p.alertas]));
   for(const t of tarefas) for(const aviso of t.resultado.alertas??[]) console.log('  • '+JSON.stringify(aviso));
   if(process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY,resumo);
   if(process.env.TATAME_RELATORIO) writeFileSync(process.env.TATAME_RELATORIO,JSON.stringify(tarefas),{mode:0o600});

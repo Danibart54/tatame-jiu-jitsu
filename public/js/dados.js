@@ -25,7 +25,7 @@ export async function carregarBase() {
   const opcional = (url) => fetch(url).then((r) => (r.ok ? r.json() : [])).then((x) => (Array.isArray(x) ? x : [])).catch(() => []);
   const objeto = (url) => fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const [t, tr, lutas, novidades, posicoes] = await Promise.all([
-    fetch('data/tecnicas.json').then((r) => r.json()),
+    objeto('data/biblioteca.json').then(t => t?.tecnicas ? t : fetch('data/tecnicas.json').then(r => r.json())),
     fetch('data/trilhas.json').then((r) => r.json()),
     opcional('data/lutas.json'),
     opcional('data/novidades.json'),
@@ -38,6 +38,38 @@ export async function carregarBase() {
   definirLutas(lutas);
   base.novidades = novidades;
   definirPosicoes(posicoes);
+}
+
+// Requisições simultâneas compartilham o mesmo pacote. Só anexar perguntas
+// depois de conferir todas as fichas e a versão, inclusive após atualização da PWA.
+const pendentes = new Map();
+export async function carregarPerguntas(fichas) {
+  const versao = base.versao;
+  const pacotes = new Set(fichas.filter(t => t && !t.perguntas).map(t => t.pacote));
+  await Promise.all([...pacotes].map(pacote => {
+    const chave = versao + ':' + pacote;
+    if (!pendentes.has(chave)) {
+      const requisicao = fetch('data/quiz-' + pacote + '.json').then(async r => {
+        if (!r.ok) throw Error('Pacote indisponível');
+        const banco = await r.json();
+        const itens = base.tecnicas.filter(t => t.pacote === pacote);
+        if (versao !== base.versao || banco.versao !== versao ||
+            itens.some(t => !Array.isArray(banco.perguntas?.[t.id]) || banco.perguntas[t.id].length < 5))
+          throw Error('Pacote incompatível');
+        for (const t of itens) t.perguntas = banco.perguntas[t.id];
+      }).finally(() => pendentes.delete(chave));
+      pendentes.set(chave, requisicao);
+    }
+    return pendentes.get(chave);
+  }));
+}
+
+export async function prepararQuiz(t, revisaoFinal) {
+  await carregarPerguntas([t]);
+  if (revisaoFinal) {
+    const ids = [...t.perguntas.map(p => p.tecnica_relacionada), t.continuacao, ...t.conexoes];
+    await carregarPerguntas(ids.filter(Boolean).map(tecnica));
+  }
 }
 
 // ---------- Posições (item 17: "Estou em…" / mapa) ----------

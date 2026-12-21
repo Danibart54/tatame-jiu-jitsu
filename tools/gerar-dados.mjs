@@ -2,7 +2,7 @@
 // Uso: node tools/gerar-dados.mjs            -> valida e escreve public/data/
 //      node tools/gerar-dados.mjs --verificar -> só valida, não escreve nada
 // tools/fonte-congelada/ é só histórico: este gerador não lê nada de lá.
-import { lerAnalises, perguntaGeral, erroEvidencia } from './videos/evidencia.mjs';
+import { lerAnalises, perguntaGeral, erroEvidencia, revisoesVideo, errosRevisoes } from './videos/evidencia.mjs';
 import { writeFileSync, mkdirSync, readFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
@@ -582,7 +582,15 @@ const saidaTecnicas = tecnicas.map((t) => {
     reacao_parceiro: t.reacao_parceiro,
     continuacao: t.continuacao,
     conexoes: [...conexoes.get(t.id)].sort(),
-    ...(LIGACOES ? { ligacoes: ligacoesPublicadas.get(t.id) } : {}),
+    ...(LIGACOES ? {
+      ligacoes: ligacoesPublicadas.get(t.id),
+      // O plano pessoal só sugere relações diretas, sem pendência em qualquer sentido.
+      sugestoesJogo: ligacoesPublicadas.get(t.id)
+        .filter(({ id, tipo }) => ['continuacao', 'defesa', 'variacao'].includes(tipo) &&
+          !LIGACOES[t.id]?.some?.(l => l?.id === id && l.revisao_professor) &&
+          !LIGACOES[id]?.some?.(l => l?.id === t.id && l.revisao_professor))
+        .map(l => l.id),
+    } : {}),
     // fonte e legado são rastreio de data/ e não vão para o app (ADR 005).
     videos: t.videos.map(({ fonte, legado, ...v }) => v),
     ...(lutasPorTecnica.has(t.id) ? { lutas: lutasPorTecnica.get(t.id) } : {}),
@@ -617,7 +625,12 @@ const saidaTecnicas = tecnicas.map((t) => {
     }
     const erro = erroEvidencia(p, t.id, analises);
     if (erro) erros.push(`${onde}: ${erro}`);
+    // Nunca aceitar intervalos derivados vindos diretamente de um rascunho.
+    delete p.revisoes_video;
+    const revisoes = revisoesVideo(p, t, analises, i);
+    if (revisoes.length) p.revisoes_video = revisoes;
   }
+  erros.push(...errosRevisoes(t, perguntas, analises));
   const gerais = perguntas.filter(perguntaGeral);
   exigir(gerais.length >= 5, `${localFicha(t)}: precisa de 5 perguntas independentes de vídeo, encontradas ${gerais.length}`);
   exigir(!t.continuacao || mapa.has(t.continuacao), `${t.id}: continuação inexistente ${t.continuacao}`);
@@ -784,6 +797,16 @@ if (process.argv.includes('--verificar')) {
 }
 mkdirSync(saida, { recursive: true });
 writeFileSync(join(saida, 'tecnicas.json'), JSON.stringify({ versao, ...conteudo }, null, 1));
+// Catálogo compacto para o navegador. A versão completa continua disponível
+// para auditoria, curadoria e clientes anteriores. Não há segunda fonte de autoria.
+const pacotes = Array.from({ length: 6 }, () => ({}));
+const fichas = saidaTecnicas.map(({ perguntas, ...t }) => {
+  const pacote = Math.floor((t.bloco - 1) / 3);
+  pacotes[pacote][t.id] = perguntas;
+  return { ...t, pacote };
+});
+writeFileSync(join(saida, 'biblioteca.json'), JSON.stringify({ versao, ...conteudo, tecnicas: fichas }));
+pacotes.forEach((perguntas, i) => writeFileSync(join(saida, 'quiz-' + i + '.json'), JSON.stringify({ versao, perguntas })));
 writeFileSync(join(saida, 'trilhas.json'), JSON.stringify(trilhas, null, 1));
 writeFileSync(join(saida, 'lutas.json'), JSON.stringify(lutasPublicadas, null, 1));
 writeFileSync(join(saida, 'novidades.json'), JSON.stringify(novidadesPublicadas, null, 1));

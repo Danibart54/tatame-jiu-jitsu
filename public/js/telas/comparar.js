@@ -1,3 +1,4 @@
+import { carregarPerguntas } from '../dados.js';
 import { montarRelato } from '../relatar.js';
 import { outrosVideos, intervaloRecente, selecionarPratica, priorizarEtapa } from '../comparar.js';
 import { trechosDoVideo, videoFalhando } from '../estado.js';
@@ -61,7 +62,15 @@ export function montarComparacao(el, { t, videos, atual, trecho, lerSegundo, pau
     seletor.onchange();
   }
 
-  function praticar(intervalo) {
+  async function praticar(intervalo) {
+    painel.textContent = 'Carregando perguntas…';
+    const ativo = () => painel.isConnected && el.querySelector('[data-pratica]')?.getAttribute('aria-expanded') === 'true';
+    try { await carregarPerguntas([t]); }
+    catch {
+      if (ativo()) painel.textContent = 'Não foi possível abrir a prática. Feche e tente novamente.';
+      return;
+    }
+    if (!ativo()) return;
     const { especifica, perguntas } = selecionarPratica(t, video, intervalo);
     if (!perguntas.length) {
       painel.textContent = 'Ainda não há perguntas disponíveis para esta prática.';

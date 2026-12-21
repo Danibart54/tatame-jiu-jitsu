@@ -1,12 +1,12 @@
 import { montarRelato } from '../relatar.js';
 import { hoje } from '../datas.js';
 // Análise de uma posição: vídeo + ficha (recolhida) → 5 perguntas → resultado.
-import { base, tecnica, nomeBloco, nomePrincipio, tecnicasDaFase, serveNoFoco, NOMES_FOCO } from '../dados.js';
+import { base, prepararQuiz, tecnica, nomeBloco, nomePrincipio, tecnicasDaFase, serveNoFoco, NOMES_FOCO } from '../dados.js';
 import * as E from '../estado.js';
 import { perfilQuiz } from '../adaptativo.js';
 import { esc, nivelHtml, modalidadeHtml, toast, embaralhar, pontaHtml, ICONES, montarDesenhos, desenhoPosicaoHtml } from '../ui.js';
 import { posicaoDoTexto } from '../dados.js';
-import { montarVideo, montarTrechoIframe, formatarTempo } from '../video.js';
+import { montarVideo, montarTrechoIframe, textoTrecho } from '../video.js';
 import { lutasHtml } from './lutas.js';
 
 // ---------- sessão de estudo (fica na memória enquanto o app está aberto) ----------
@@ -214,7 +214,19 @@ function renderEstudo(el, t, irPara) {
       comecar.textContent = id ? 'Já assisti — responder' : 'Responder sem vídeo';
     },
   });
-  comecar.addEventListener('click', () => {
+  comecar.addEventListener('click', async () => {
+    comecar.disabled = true;
+    comecar.setAttribute('aria-busy', 'true');
+    try {
+      await prepararQuiz(t, E.ehRevisaoFinal(t.id));
+    } catch {
+      if (comecar.isConnected) toast('Não foi possível abrir o quiz. Tente novamente ou atualize a página.');
+      return;
+    } finally {
+      comecar.disabled = false;
+      comecar.removeAttribute('aria-busy');
+    }
+    if (!comecar.isConnected || sessao !== estudo || sessao.atual !== t.id) return;
     const youtubeId = navigator.onLine ? estudo.youtubeId : null;
     // 5 perguntas: as erradas da última vez primeiro; na revisão de 7 dias, 1 de técnica vizinha.
     // As alternativas são embaralhadas a cada tentativa.
@@ -247,6 +259,54 @@ function explicacaoHtml(p, acertou) {
     <br><strong>A certa:</strong> ${esc(p.alternativas[p.correta])}. ${esc(limpa(certa))}`;
 }
 
+function revisaoHtml(trecho, i) {
+  if (!trecho) return '';
+  const acao = trecho.origem === 'aprovado'
+    ? `Rever trecho confirmado${trecho.outraAula ? ' em outra aula' : ''} · ${textoTrecho(trecho)}`
+    : trecho.origem === 'pessoal' ? `Rever minha marcação · ${textoTrecho(trecho)}`
+      : 'Rever aula completa';
+  return `<div class="mt-3">
+    <button type="button" class="botao secundario largo" data-ver-trecho="${i}" aria-expanded="false"
+      aria-controls="trecho-${i}">${esc(acao)}</button>
+    <div class="trecho-alvo" data-trecho-quiz id="trecho-${i}"></div>
+  </div>`;
+}
+
+// Um único player de revisão por vez. Fechar o painel interrompe o áudio.
+function ligarRevisoes(el, trechos, det) {
+  const botoes = el.querySelectorAll('[data-ver-trecho]');
+  function fechar() {
+    for (const b of botoes) {
+      if (b.getAttribute('aria-expanded') !== 'true') continue;
+      b.setAttribute('aria-expanded', 'false');
+      b.nextElementSibling.replaceChildren();
+    }
+  }
+  for (const b of botoes) b.onclick = () => {
+    const aberto = b.getAttribute('aria-expanded') === 'true';
+    fechar();
+    if (aberto) return;
+    if (det?.open) det.open = false;
+    const trecho = trechos[b.dataset.verTrecho];
+    const caixa = b.nextElementSibling;
+    montarTrechoIframe(caixa, { ...trecho, titulo: `Revisão de ${tecnica(trecho.tecnicaId).nome}` });
+    b.setAttribute('aria-expanded', 'true');
+    if (navigator.onLine === false) {
+      caixa.insertAdjacentHTML('beforeend', '<button type="button" class="botao texto">Tentar novamente</button>');
+      caixa.querySelector('button').onclick = () => { fechar(); b.focus(); b.click(); };
+    } else {
+      const link = document.createElement('a');
+      link.className = 'botao texto';
+      link.href = `https://www.youtube.com/watch?v=${trecho.youtube_id}&t=${trecho.inicio_seg}s`;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Abrir no YouTube';
+      caixa.append(link);
+    }
+  };
+  det?.addEventListener('toggle', () => { if (det.open) fechar(); });
+}
+
 function renderPergunta(el, t, irPara) {
   const p = quiz.perguntas[quiz.i];
   const resp = quiz.respostas[quiz.i];
@@ -259,7 +319,7 @@ function renderPergunta(el, t, irPara) {
   const erros = quiz.respostas.filter((r) => r === false).length;
   const rotulo = `Pergunta ${quiz.i + 1} de 5. Acertou ${acertos}, errou ${erros}.`;
   // Após responder, o aluno pode rever o momento confirmado mesmo que tenha acertado.
-  const trecho = resp === false || (resp === true && p.timestamp_seg != null) ? E.trechoDaPergunta(p, t, quiz.youtubeId) : null;
+  const trecho = resp === false || (resp === true && p.revisoes_video?.length) ? E.revisaoQuiz(p, t, quiz.youtubeId) : null;
   el.innerHTML = `
     ${cabecalho(t)}
     <div class="progresso-quiz">
@@ -286,8 +346,7 @@ function renderPergunta(el, t, irPara) {
         ${explicacaoHtml(p, resp)}
       </div>
       ${resp === false ? `<div class="mapa-transicao">${posicoesFichaHtml((p.vizinha && tecnica(p.vizinha)) || t, true, false)}</div>` : ''}
-      ${trecho ? `<button type="button" class="botao secundario largo mt-3" data-ver-trecho>Ver o trecho no vídeo (${formatarTempo(trecho.inicio_seg)})</button>
-      <div class="trecho-alvo" data-trecho-quiz></div>` : ''}
+      ${revisaoHtml(trecho, 0)}
       <button type="button" class="botao largo alto" data-proxima>${quiz.i < 4 ? 'Próxima pergunta' : 'Ver resultado'}</button>` : ''}
     <button type="button" class="botao texto" data-relatar-pergunta>Reportar problema na pergunta</button>
     <details class="ficha"><summary>Rever o vídeo</summary><div data-video class="video-rever"></div></details>`;
@@ -296,8 +355,13 @@ function renderPergunta(el, t, irPara) {
   if (resp === false) montarDesenhos(el);
   const det = el.querySelector('details.ficha');
   det.addEventListener('toggle', () => {
-    if (!det.open || !det.isConnected || det.dataset.montado) return;
-    det.dataset.montado = '1';
+    if (!det.isConnected) return;
+    if (!det.open) {
+      desmontarVideo?.();
+      desmontarVideo = null;
+      det.querySelector('[data-video]').replaceChildren();
+      return;
+    }
     const alvo = (p.vizinha && tecnica(p.vizinha)) || t;
     const youtubeId = p.youtube_id ?? (p.vizinha ? null : quiz.youtubeId);
     desmontarVideo = montarVideo(det.querySelector('[data-video]'), alvo, { youtubeId });
@@ -310,11 +374,7 @@ function renderPergunta(el, t, irPara) {
     renderAnalise(el, irPara);
     el.querySelector('[data-proxima]')?.focus();
   }));
-  el.querySelector('[data-ver-trecho]')?.addEventListener('click', (e) => {
-    const alvoT = (p.vizinha && tecnica(p.vizinha)) || t;
-    montarTrechoIframe(el.querySelector('[data-trecho-quiz]'), { ...trecho, titulo: `Trecho: ${alvoT.nome}` });
-    e.currentTarget.hidden = true;
-  });
+  ligarRevisoes(el, [trecho], det);
   el.querySelector('[data-proxima]')?.addEventListener('click', () => {
     quiz.escolha = null;
     if (quiz.i < 4) quiz.i += 1; else fase = 'resultado';
@@ -337,6 +397,7 @@ function renderResultado(el, t, irPara) {
   const { aprovada, eventos, contaSequencia } = registrado;
   const resposta = aprovada && E.dominada(t.id) && t.reacao_parceiro && tecnica(t.continuacao);
   const erradas = quiz.perguntas.filter((_, i) => !quiz.respostas[i]);
+  const trechos = erradas.map(p => E.revisaoQuiz(p, t, quiz.youtubeId));
   const fimPercurso = sessao.modo === 'trilha' && sessao.passo + 1 === sessao.percurso.length;
   const proximoTexto = fimPercurso ? 'Encerrar estudo' : !aprovada ? 'Pular para a próxima' :
     sessao.modo === 'trilha' ? 'Próxima posição do percurso' : 'Próxima posição';
@@ -355,8 +416,9 @@ function renderResultado(el, t, irPara) {
         <button type="button" class="botao ${aprovada ? '' : 'discreto'}" data-seguir>${proximoTexto}</button>
       </div>
     </section>
-    ${erradas.length ? `<div class="cartao mt-4"><h3>Revise o que errou</h3>${erradas.map((p) => `
-      <p>${p.vizinha ? `<span class="apoio">De ${esc(tecnica(p.vizinha)?.nome ?? '')}</span><br>` : ''}<strong>${esc(p.enunciado)}</strong><br>Resposta certa: ${esc(p.alternativas[p.correta])}<br><span class="sutil">${esc(p.explicacao)}</span></p>`).join('')}</div>` : ''}
+    ${erradas.length ? `<div class="cartao mt-4"><h3>Revise o que errou</h3>${erradas.map((p,i) => `
+      <p>${p.vizinha ? `<span class="apoio">De ${esc(tecnica(p.vizinha)?.nome ?? '')}</span><br>` : ''}<strong>${esc(p.enunciado)}</strong><br>Resposta certa: ${esc(p.alternativas[p.correta])}<br><span class="sutil">${esc(p.explicacao)}</span></p>
+      ${revisaoHtml(trechos[i],i)}`).join('')}</div>` : ''}
     ${resposta ? `<section class="cartao mt-4">
       <h3>Desafio de transição · sem nota</h3>
       <p>${esc(t.reacao_parceiro)}</p>
@@ -367,6 +429,7 @@ function renderResultado(el, t, irPara) {
     </section>` : ''}
     ${fichaHtml(t, !aprovada)}`;
   ligarSair(el, irPara);
+  ligarRevisoes(el, trechos);
   el.querySelector('[data-refazer]').addEventListener('click', () => {
     fase = 'estudo';
     renderAnalise(el, irPara);

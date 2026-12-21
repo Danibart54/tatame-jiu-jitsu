@@ -4,6 +4,7 @@
 //   node reports/integridade/verificar.mjs --json     -> mesma coisa, saída em JSON
 //   node reports/integridade/verificar.mjs --videos   -> também consulta o oEmbed do YouTube (sequencial, com pausa)
 // Sai com código 1 se houver erro bloqueante.
+import { criarContexto, resumoContexto } from '../../tools/videos/pedagogia-contexto.mjs';
 import { lerAnalises, perguntaGeral, erroEvidencia } from '../../tools/videos/evidencia.mjs';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -50,14 +51,6 @@ const porId = new Map();
 const nomes = new Map();
 const texto = (v) => typeof v === 'string' && v.trim().length > 0;
 const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
-const palavras = (s) => new Set(norm(s).match(/[a-z0-9]{3,}/g) ?? []);
-const parecido = (a, b) => {
-  const A = palavras(a), B = palavras(b);
-  if (!A.size || !B.size) return norm(a) === norm(b);
-  let i = 0; for (const w of A) if (B.has(w)) i++;
-  return i / Math.min(A.size, B.size) >= 0.5;
-};
-
 for (const t of T) {
   const c = (campo) => `${t.id}.${campo}`;
   if (!RE_ID.test(t.id ?? '')) add('importante', ARQ_T, c('id'), `id fora do padrão: ${t.id}`, AG.org);
@@ -211,9 +204,10 @@ stats.coberturaSequenciaPorBloco = Object.fromEntries([...blocos.values()].map((
 
 // ---------- perguntas ----------
 const enunciados = new Map(); const pares = new Map();
-let nPerg = 0; const porTipo = {}; let ambiguas = 0; let semDistratorProximo = 0;
+let nPerg = 0; const porTipo = {}; let ambiguas = 0;
 const analises = lerAnalises();
-const campoDoTipo = { objetivo: 'objetivo', prerequisito: 'prerequisito', erro: 'erro_comum' };
+const comparar = criarContexto(T,dados.principios);
+const contextos = [];
 for (const t of T) {
   const c = (campo) => `${t.id}.${campo}`;
   const P = t.perguntas ?? [];
@@ -236,12 +230,10 @@ for (const t of T) {
     if (new Set(p.alternativas.map(norm)).size !== 4) add('bloqueante', ARQ_T, `${cp}.alternativas`, 'alternativas repetidas', AG.quiz);
     if (!Number.isInteger(p.correta) || p.correta < 0 || p.correta > 3) { add('bloqueante', ARQ_T, `${cp}.correta`, `índice inválido ${p.correta}`, AG.quiz); return; }
     const certa = p.alternativas[p.correta];
-    // A resposta certa deve bater com o campo da ficha (garante exatamente 1 correta).
-    const esperado = p.tipo === 'continuacao' ? porId.get(t.continuacao)?.nome
-      : p.tipo === 'principio' ? dados.principios.find((x) => x.id === t.principios.find((y) => y.principal)?.id)?.nome
-      : p.tipo === 'detalhe' ? t.pontos_atencao[0] : t[campoDoTipo[p.tipo]];
-    // Só vale para perguntas de template; as aprovadas (com explicacoes[]) não copiam a ficha.
-    if (!p.explicacoes && esperado && certa !== esperado) add('bloqueante', ARQ_T, `${cp}.correta`, `alternativa marcada “${certa}” não é a da ficha “${esperado}”`, AG.quiz);
+    const contexto = comparar(t,p);
+    if (!contexto) return; // A alternativa inválida já foi sinalizada acima.
+    contextos.push({contexto});
+    for (const erro of contexto.erros) add('bloqueante', ARQ_T, cp, erro, AG.quiz);
     // Mais de uma alternativa defensável: distrator igual a outro campo da própria ficha.
     const daFicha = [t.objetivo, t.prerequisito, t.erro_comum, ...t.pontos_atencao, ...t.passos].map(norm);
     const erradas = p.alternativas.filter((_, j) => j !== p.correta);
@@ -250,14 +242,12 @@ for (const t of T) {
       const conexNomes = t.conexoes.map((id) => norm(porId.get(id)?.nome ?? ''));
       if (erradas.some((e) => conexNomes.includes(norm(e)))) { ambiguas++; add('importante', ARQ_T, cp, 'distrator é uma conexão da técnica (também seria continuação válida)', AG.quiz); }
     }
-    if (erradas.some((e) => parecido(e, certa))) add('melhoria', ARQ_T, cp, 'distrator muito parecido com a resposta certa', AG.quiz);
-    // Distratores do mesmo bloco/trilha (só dá para rastrear nos tipos tirados de outras fichas).
-    const campo = campoDoTipo[p.tipo] ?? (p.tipo === 'continuacao' ? 'nome' : null);
-    if (campo) {
-      const vizinhos = new Set([...T.filter((o) => o.bloco === t.bloco).map((o) => o.id), ...t.conexoes]);
-      const origem = erradas.map((e) => T.find((o) => o.id !== t.id && norm(o[campo]) === norm(e))?.id);
-      if (!origem.some((id) => id && vizinhos.has(id))) { semDistratorProximo++; add('melhoria', ARQ_T, cp, 'nenhum distrator vem do mesmo bloco ou das conexões', AG.quiz); }
+    // Em permutações já verificadas, todas as opções devem conter as mesmas palavras.
+    if (contexto.semelhantes.length && !(contexto.sequencia && !contexto.erros.length)) {
+      const opcoes = contexto.semelhantes.map(j=>j+1).join(', ');
+      add('melhoria', ARQ_T, cp, 'vocabulário compartilhado com a resposta nas opções ' + opcoes + '. Conferir o contraste entre as ações.', AG.quiz);
     }
+    if (contexto.origem === 'distante') add('melhoria', ARQ_T, cp, 'as três opções incorretas reproduzem fichas de fora do bloco e das conexões', AG.quiz);
     const e = norm(p.enunciado);
     if (enunciados.has(e)) add('importante', ARQ_T, `${cp}.enunciado`, `enunciado igual ao de ${enunciados.get(e)}`, AG.quiz); else enunciados.set(e, cp);
     // continuação e princípio repetem a resposta por natureza (várias técnicas levam à mesma); não contam.
@@ -275,7 +265,9 @@ for (const [par, ids] of pares) if (ids.length > 1) {
 for (const [k, n] of paresTecnicas) if (n >= 2) add('importante', ARQ_T, k.replace('|', ' / '), `${n} perguntas com a mesma resposta certa: fichas quase iguais (possível duplicata ou ficha copiada)`, AG.org);
 stats.perguntas = nPerg; stats.perguntasPorTipo = porTipo;
 stats.perguntasComDistratorSuspeito = ambiguas;
-stats.perguntasSemDistratorProximo = semDistratorProximo;
+stats.contextoQuiz = resumoContexto(contextos);
+stats.contextoQuiz.invalidas = nPerg - contextos.length;
+stats.perguntasSemDistratorProximo = stats.contextoQuiz.origemDistante;
 stats.tecnicasComMenosDe6 = T.filter((t) => t.perguntas.length < 6).length;
 stats.perguntasVideoSemTrecho = T.filter(t => t.perguntas.some(p => !perguntaGeral(p) && p.timestamp_seg == null)).length;
 stats.perguntasVideoEmVideoDeRevisao = T.filter(t => t.perguntas.some(p =>

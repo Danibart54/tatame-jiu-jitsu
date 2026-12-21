@@ -1122,6 +1122,33 @@ export function trechoDaPergunta(p, t, youtubeId) {
   return trechoDaTecnica(alvo);
 }
 
+/**
+ * A revisão do erro só chama de confirmado o intervalo derivado pelo gerador.
+ * Marcações pessoais e aulas completas continuam disponíveis com rótulos distintos.
+ */
+export function revisaoQuiz(p, t, youtubeId) {
+  const alvo = p.vizinha ? tecnica(p.vizinha) : t;
+  if (!alvo) return null;
+  const ativo = p.vizinha ? undefined : youtubeId;
+  const valido = id => typeof id === 'string' && /^[\w-]{11}$/.test(id) && !videoFalhando(id);
+  const opcoes = videosDaTecnica(alvo).filter(v => valido(v.youtube_id));
+  const oficial = id => alvo.videos.some(v => v.youtube_id === id) && valido(id);
+  const cortes = (p.revisoes_video ?? []).filter(c => c.tecnica_id === alvo.id && oficial(c.youtube_id) &&
+    (!p.youtube_id || (p.youtube_id === c.youtube_id && p.timestamp_seg === c.inicio_seg)) &&
+    Number.isSafeInteger(c.inicio_seg) && Number.isSafeInteger(c.fim_seg) &&
+    c.inicio_seg >= 0 && c.fim_seg > c.inicio_seg && c.fim_seg - c.inicio_seg <= 30);
+  const aprovado = cortes.find(c => c.youtube_id === ativo) ?? cortes[0];
+  if (aprovado) return { ...aprovado, origem: 'aprovado', tecnicaId: alvo.id,
+    outraAula: !!ativo && aprovado.youtube_id !== ativo };
+
+  // Questões específicas nunca remetem a outra demonstração se a fonte falhar.
+  const id = p.youtube_id ?? opcoes.find(v => v.youtube_id === ativo)?.youtube_id ?? opcoes[0]?.youtube_id;
+  if (!opcoes.some(v => v.youtube_id === id) || (p.youtube_id && !oficial(id))) return null;
+  const pessoal = trechoPrincipal(id, alvo.id);
+  return { youtube_id:id, tecnicaId:alvo.id, inicio_seg:pessoal?.inicio_seg ?? 0,
+    fim_seg:pessoal?.fim_seg ?? null, origem:pessoal ? 'pessoal' : 'aula' };
+}
+
 // ---------- "Mudou no tatame" (item 15) ----------
 export const JANELA_NOVIDADES = 60; // dias
 export const chaveNovidade = (n) => `${n.tecnica_id}|${n.data}`;

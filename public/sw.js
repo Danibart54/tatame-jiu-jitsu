@@ -1,5 +1,5 @@
 // Service worker: app instalável e utilizável offline (os vídeos precisam de internet).
-const VERSAO = 'tatame-v52';
+const VERSAO = 'tatame-v53';
 const ARQUIVOS = [
   'js/faixas.js', 'js/telas/faixas.js', 'js/telas/criador.js', 'js/telas/guias.js', 'css/faixas.css', 'css/criador.css',
   './', 'index.html', 'css/app.css', 'fonts/fraunces.woff2', 'fonts/dm-sans.woff2', 'fonts/permanent-marker.woff2', 'icons/icone-512.png', 'manifest.webmanifest', 'icons/icone.svg', 'icons/icone-192.png',
@@ -12,12 +12,17 @@ const ARQUIVOS = [
   'js/telas/rolas.js', 'js/telas/mapa-jogo.js', 'js/telas/revisar-rola.js',
   'js/sincronizacao.js', 'js/firebase-config.js', 'js/mobilidade-dados.js',
   'js/telas/hoje.js', 'js/telas/estudar.js', 'js/telas/analise.js', 'js/telas/treino.js', 'js/telas/calendario.js', 'js/telas/progresso.js', 'js/telas/mapa-conhecimento.js', 'js/telas/mobilidade.js', 'js/telas/cadeia.js', 'js/telas/tatame.js', 'js/telas/lutas.js', 'js/telas/posicoes.js',
+  'data/biblioteca.json', 'data/quiz-0.json', 'data/quiz-1.json', 'data/quiz-2.json',
+  'data/quiz-3.json', 'data/quiz-4.json', 'data/quiz-5.json',
   'data/tecnicas.json', 'data/trilhas.json', 'data/lutas.json', 'data/novidades.json', 'data/posicoes.json',
   'img/posicoes/guarda-fechada.svg', 'img/posicoes/cem-kg.svg', 'img/posicoes/montada.svg',
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(
+    // O arquivo integral é apenas para ferramentas e clientes legados.
+    ARQUIVOS.filter(a => a !== 'data/tecnicas.json')
+  )).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -29,6 +34,11 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   // Só arquivos do próprio app; login e banco de dados (Firebase) nunca passam pelo cache.
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  // Pacotes da mesma instalação são atômicos com o índice e reutilizados offline.
+  if (/\/data\/(biblioteca|quiz-\d+)\.json$/.test(url.pathname)) {
+    e.respondWith(caches.open(VERSAO).then(async c => (await c.match(e.request)) ?? fetch(e.request)));
+    return;
+  }
   e.respondWith(
     fetch(e.request)
       .then((r) => {

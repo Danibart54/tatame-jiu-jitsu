@@ -1,3 +1,4 @@
+import {prepararGuia,proporQuiz} from './aulas-guias.mjs';
 import {controle,erroLimite,modeloAtual} from './cota.mjs';
 import {formatoQualidade,instrucaoQualidade,lerQualidade} from './qualidade.mjs';
 import {prepararAuditoria,lerAuditoria} from './auditoria.mjs';
@@ -90,7 +91,7 @@ function formato(tecnicas, duracao, inicio) {
   };
 }
 
-function lerTrechos(resposta, tecnicas, duracao_seg, inicio, perguntas) {
+function lerTrechos(resposta, tecnicas, duracao_seg, inicio, perguntas, guia, youtube_id) {
   const candidato = resposta?.candidates?.[0];
   if (candidato?.finishReason !== 'STOP') throw Error('Gemini não concluiu a análise do vídeo.');
   let dados;
@@ -119,10 +120,11 @@ function lerTrechos(resposta, tecnicas, duracao_seg, inicio, perguntas) {
   }
   const qualidade=lerQualidade(dados.qualidade,validos,avisos);
   const auditoria=lerAuditoria(dados.auditoria,perguntas,validos);
-  return { trechos: validos, avisos, qualidade, auditoria };
+  const quizGuia = proporQuiz(dados.quiz_guia,guia,youtube_id,validos,qualidade);
+  return { trechos: validos, avisos, qualidade, auditoria, ...(quizGuia.length?{quizGuia}:{}) };
 }
 
-export async function analisarVideo({ youtube_id, disponivel, duracao_seg, tecnicas }, dir, {inicio=0,fim=duracao_seg}={}) {
+export async function analisarVideo({ youtube_id, disponivel, duracao_seg, tecnicas, oficial }, dir, {inicio=0,fim=duracao_seg}={}) {
   if (!idValido(youtube_id) || disponivel !== true || !Number.isSafeInteger(duracao_seg) || duracao_seg <= 0)
     throw Error('Verifique a disponibilidade e a duração do vídeo antes de analisar.');
   if (!Array.isArray(tecnicas) || !tecnicas.length ||
@@ -151,6 +153,7 @@ export async function analisarVideo({ youtube_id, disponivel, duracao_seg, tecni
   };
   const key = chave('GEMINI_API_KEY');
   const perguntas=prepararAuditoria(pedido,youtube_id,tecnicas,inicio,fim);
+  const guia=prepararGuia(pedido,{tecnicas,oficial});
   const body = JSON.stringify(pedido);
   // Reserva conservadora a 1 fps, incluindo áudio e margem para instruções.
   const entrada = (fim-inicio) * 150 + Buffer.byteLength(body) + 4096;
@@ -163,6 +166,6 @@ export async function analisarVideo({ youtube_id, disponivel, duracao_seg, tecni
     const n = resposta?.usageMetadata?.[campo];
     if (Number.isSafeInteger(n) && n >= 0) uso[campo] = n;
   }
-  try { return { ...lerTrechos(resposta, tecnicas, fim, inicio, perguntas), modelo, uso }; }
+  try { return { ...lerTrechos(resposta, tecnicas, fim, inicio, perguntas, guia, youtube_id), modelo, uso }; }
   catch(e) { throw Object.assign(e,{respostaInvalida:true}); }
 }

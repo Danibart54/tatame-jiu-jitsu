@@ -60,3 +60,56 @@ test('catálogo mantém explicações completas e distintas e passa na triagem p
   }
   assert.deepEqual(auditarPedagogia(tecnicas).filter(p=>p.alertas.length),[]);
 });
+
+test('verifica o gabarito de modelos com explicações e distingue questões autorais',()=>{
+  const avaliar = p=>auditarPedagogia([{id:'X',prerequisito:'Deslocar o quadril para o lado',
+    perguntas:[{...base,tipo:'prerequisito',...p}]}])[0].contexto;
+  assert.deepEqual(avaliar({}).erros,[]);
+  assert.match(avaliar({correta:2}).erros[0],/gabarito/);
+  assert.deepEqual(avaliar({id:'X-Q1',correta:2}).erros,[]);
+  assert.match(avaliar({explicacao:base.explicacoes[1]}).erros[0],/explicação geral/);
+});
+
+test('a origem de alternativas só é distante quando todas são rastreáveis, sem nenhuma vizinha',()=>{
+  const t={id:'X',bloco:1,perguntas:[{...base,tipo:'objetivo',id:'X-Q1'}]};
+  const outras=base.alternativas.slice(1).map((objetivo,i)=>({objetivo,id:'A'+i,bloco:2}));
+  const origem = (...ts)=>auditarPedagogia([t,...ts])[0].contexto.origem;
+  assert.equal(origem(),'inconclusiva');
+  assert.equal(origem(outras[0]),'inconclusiva');
+  assert.equal(origem(...outras),'distante');
+  assert.equal(origem(...outras,{...outras[2],id:'B',bloco:1}),'proxima');
+  t.conexoes=['A1'];
+  assert.equal(origem(...outras),'proxima');
+});
+
+test('reconhece termos equivalentes sem apagar negações nem a ordem das ações',()=>{
+  const q={...base,alternativas:['Puxar o pulso do parceiro','Puxar o punho do oponente',
+    'Não puxar o punho do parceiro','Puxar o braço do parceiro']};
+  const s=conferir(q).contexto.sinais;
+  assert.equal(s.length,1);
+  assert.match(s[0],/1 e 2/);
+  assert.deepEqual(conferir({...q,alternativas:['Da montada para as costas','Das costas para a montada',
+    'Puxar o punho do parceiro','Não puxar o punho do parceiro']}).contexto.sinais,[]);
+  assert.match(conferir({...base,explicacoes:['Errado!','Correto.','Teste A','Teste B']}).contexto.sinais.join(' '),/negar.*confirmar/);
+});
+
+test('a sequência só é permutação válida se usa os três passos e a ordem da ficha',()=>{
+  const passos=['Abraçar a perna','Controlar o pulso','Levantar em base'];
+  const alternativas=[[0,1,2],[0,2,1],[2,1,0],[1,2,0]].map(ordem=>ordem.map(i=>passos[i]).join(' → '));
+  const comparar = (correta=0)=>auditarPedagogia([{id:'X',passos,perguntas:[{...base,tipo:'situacao',
+    enunciado:'Em que ordem entram os três primeiros movimentos?',alternativas,correta}]}])[0].contexto;
+  assert.deepEqual(comparar().semelhantes,[1,2,3]);
+  assert.equal(comparar().sequencia,true);
+  assert.deepEqual(comparar().erros,[]);
+  assert.match(comparar(1).erros[0],/gabarito/);
+  alternativas[2]='Soltar a perna → Controlar o pulso → Levantar em base';
+  assert.match(comparar().erros[0],/muda os movimentos/);
+});
+
+test('confronta opções com instruções e continuações da técnica',()=>{
+  const q={...base,id:'X-Q1',tipo:'continuacao'};
+  const ts=[{id:'X',continuacao:'Y',passos:[q.alternativas[2]],perguntas:[q]},
+    {id:'Y',nome:q.alternativas[3]}];
+  const contexto=auditarPedagogia(ts)[0].contexto;
+  assert.match(contexto.sinais.join(' '),/opção 4.*ligada.*opção 3.*válida/);
+});

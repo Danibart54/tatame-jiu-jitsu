@@ -1,4 +1,5 @@
 // Triagem editorial local. Cada sinal é uma hipótese para o professor conferir.
+import { criarContexto, resumoContexto } from './pedagogia-contexto.mjs';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
@@ -8,7 +9,7 @@ const comuns = new Set('para pela pelo pelas pelos voce como qual quais quando o
 const termos = texto => new Set(normalizar(texto).split(' ').filter(t => (t.length >= 4 || /^\d+$/.test(t)) && !comuns.has(t)));
 const niveis = ['sem_alertas','baixa','media','alta'];
 
-function analisar(t, q, i, frequencias, campos) {
+function analisar(t, q, i, frequencias, campos, comparar) {
   const alertas = [];
   let nivel = 0;
   function marcar(peso, mensagem) {
@@ -58,11 +59,15 @@ function analisar(t, q, i, frequencias, campos) {
       marcar(1, 'Há explicações idênticas para alternativas diferentes.');
     }
   }
+  const contexto = comparar(t,q);
+  for (const motivo of contexto?.erros ?? []) marcar(3,motivo);
+  for (const motivo of contexto?.sinais ?? []) marcar(2,motivo);
   return {tecnica_id:t.id, pergunta_id:q.id ?? t.id+'#'+i, enunciado:q.enunciado ?? '',
-    alertas, prioridade:niveis[nivel]};
+    contexto, alertas, prioridade:niveis[nivel]};
 }
 
-export function auditarPedagogia(tecnicas) {
+export function auditarPedagogia(tecnicas, principios = []) {
+  const comparar = criarContexto(tecnicas, principios);
   const frequencias = new Map(), campos = new Map();
   for (const t of tecnicas) {
     for (const p of t.perguntas ?? []) {
@@ -76,14 +81,15 @@ export function auditarPedagogia(tecnicas) {
       campos.get(chave).add(t.id);
     }
   }
-  return tecnicas.flatMap(t => (t.perguntas ?? []).map((q,i) => analisar(t,q,i,frequencias,campos)));
+  return tecnicas.flatMap(t => (t.perguntas ?? []).map((q,i) => analisar(t,q,i,frequencias,campos,comparar)));
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
-  const {tecnicas} = JSON.parse(readFileSync(new URL('../../public/data/tecnicas.json',import.meta.url)));
-  const itens = auditarPedagogia(tecnicas);
+  const {tecnicas,principios} = JSON.parse(readFileSync(new URL('../../public/data/tecnicas.json',import.meta.url)));
+  const itens = auditarPedagogia(tecnicas,principios);
   const contagem = Object.fromEntries(niveis.map(n => [n,itens.filter(p=>p.prioridade===n).length]));
   const resumo = {tecnicas:tecnicas.length, perguntas:itens.length, prioridades:contagem,
-    aviso:'Triagem automática. Confira os sinais com o professor antes de editar a base.'};
+    contexto:resumoContexto(itens),
+    aviso:'Triagem local por regras e vocabulário. Não certifica a execução técnica ou a correspondência com vídeos.'};
   console.log(JSON.stringify(process.argv.includes('--json') ? itens : resumo,null,2));
 }

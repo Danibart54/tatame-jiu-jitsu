@@ -37,7 +37,7 @@ export function central(banco,tarefas,controle,dir,somenteLeitura) {
   const integridade=verificar();
   return ()=>{
     const lista=banco.listar(),lote=tarefas.ler(),cota=controle.resumo();
-    const {tecnicas,versao}=lerEstado(join(raiz,'public/data/tecnicas.json'));
+    const {tecnicas,versao,guias}=lerEstado(join(raiz,'public/data/tecnicas.json'));
     const reservas=lerEstado(join(dir,'cota.json'),{historico:[]}).historico;
     const historico=consumo(reservas);
     const registros=historicoAgentes(dir);
@@ -55,6 +55,6 @@ export function central(banco,tarefas,controle,dir,somenteLeitura) {
       agentes:perfis().map(p=>({...p,ativo:Object.values(responsaveis).includes(p.nome)})),tarefas:registros,
       indicadores:indicadores(responsaveis,registros,reservas),eficiencia:eficiencia(reservas,lista,registros),
       memoria:memoria(lista,lote,'',dir),historico,
-      expansao:expansao(lista,lote),somenteLeitura};
+      expansao:expansao(lista,lote,guias),somenteLeitura};
   };
 }
