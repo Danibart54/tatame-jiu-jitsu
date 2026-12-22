@@ -1,9 +1,9 @@
 // Congela e conserta: achar a parte errada e arrastar até o lugar. Dedo, botões ou teclado.
-import { desenhar, desenharCima, interpolar } from '../boneco.js';
-import * as C from '../conserta.js';
-import { tecnica } from '../dados.js';
-import * as E from '../estado.js';
-import { esc, ICONES } from '../ui.js';
+import { desenhar, desenharCima, interpolar } from '../jogos/boneco.js';
+import * as C from '../jogos/conserta.js';
+import { tecnica } from '../nucleo/dados.js';
+import * as E from '../nucleo/estado.js';
+import { esc, ICONES } from '../nucleo/ui.js';
 
 let jogo = null; // { filtro, lista, i, resultados, pose, ativo, tentativas, fim }
 let banco = null;

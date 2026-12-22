@@ -1,9 +1,9 @@
-import { acompanharVirada, hoje } from './datas.js';
-import { carregarBase, base } from './dados.js';
-import * as E from './estado.js';
-import { criarArmazenamento, registrarErro } from './armazenamento.js';
-import { aplicarTema } from './tema.js';
-import { toast, pontaHtml } from './ui.js';
+import { acompanharVirada, hoje } from './nucleo/datas.js';
+import { carregarBase, base } from './nucleo/dados.js';
+import * as E from './nucleo/estado.js';
+import { criarArmazenamento, registrarErro } from './nucleo/armazenamento.js';
+import { aplicarTema } from './nucleo/tema.js';
+import { toast, pontaHtml } from './nucleo/ui.js';
 import { renderArvore } from './telas/arvore.js';
 import { renderLaboratorio } from './telas/laboratorio.js';
 import { renderProfessor } from './telas/professor-particular.js';
@@ -26,7 +26,7 @@ import { renderPlanejamento } from './telas/planejamento.js';
 import { renderFilme } from './telas/filme.js';
 import { renderLutas } from './telas/lutas.js';
 import { renderPosicoes, renderPosicao } from './telas/posicoes.js';
-import * as S from './sincronizacao.js';
+import * as S from './nucleo/sincronizacao.js';
 
 const main = document.getElementById('conteudo');
 

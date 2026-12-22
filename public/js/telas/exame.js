@@ -1,9 +1,9 @@
 // Plano do exame: painel em Planejamento e cartão em Hoje.
-import * as E from '../estado.js';
-import { base, nomeBloco } from '../dados.js';
-import { dataCurta, dataLonga, hoje } from '../datas.js';
-import { planoExame } from '../exame.js';
-import { esc } from '../ui.js';
+import * as E from '../nucleo/estado.js';
+import { base, nomeBloco } from '../nucleo/dados.js';
+import { dataCurta, dataLonga, hoje } from '../nucleo/datas.js';
+import { planoExame } from '../regras/exame.js';
+import { esc } from '../nucleo/ui.js';
 import { estudar } from './analise.js';
 import { simuladoHtml } from './simulado.js';
 

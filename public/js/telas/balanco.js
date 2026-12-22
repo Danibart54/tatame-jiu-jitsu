@@ -1,8 +1,8 @@
-import { balanco, compararMeses, feitas } from '../balanco.js';
-import { dataCurta } from '../datas.js';
-import { tecnica, guiasDefesa } from '../dados.js';
-import { finalizacoesSofridas } from '../rolas.js';
-import { abrirFolha, fecharFolha, esc } from '../ui.js';
+import { balanco, compararMeses, feitas } from '../regras/balanco.js';
+import { dataCurta } from '../nucleo/datas.js';
+import { tecnica, guiasDefesa } from '../nucleo/dados.js';
+import { finalizacoesSofridas } from '../regras/rolas.js';
+import { abrirFolha, fecharFolha, esc } from '../nucleo/ui.js';
 
 const taxa = x => x.tentativas ? Math.round(100 * x.sucessos / x.tentativas) + '%' : '—';
 

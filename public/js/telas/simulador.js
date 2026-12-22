@@ -1,8 +1,8 @@
-import { base, carregarPerguntas, posicaoDoTexto } from '../dados.js';
-import { obter, registrarSimulacao } from '../estado.js';
-import { esc, embaralhar, desenhoPosicaoHtml, montarDesenhos } from '../ui.js';
-import { hoje } from '../datas.js';
-import { partidas, estilos, niveis, nivelSugerido, roteiro, decisao, avaliar } from '../simulador.js';
+import { base, carregarPerguntas, posicaoDoTexto } from '../nucleo/dados.js';
+import { obter, registrarSimulacao } from '../nucleo/estado.js';
+import { esc, embaralhar, desenhoPosicaoHtml, montarDesenhos } from '../nucleo/ui.js';
+import { hoje } from '../nucleo/datas.js';
+import { partidas, estilos, niveis, nivelSugerido, roteiro, decisao, avaliar } from '../jogos/simulador.js';
 
 export function renderSimulador(el) {
   el.innerHTML = '<section class="sim41" aria-label="Simulador de combate"></section>';

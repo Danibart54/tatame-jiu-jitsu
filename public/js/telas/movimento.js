@@ -1,4 +1,4 @@
-import { desenhar, desenharCima, esqueleto, interpolar, projetar, projetarCima } from '../boneco.js';
+import { desenhar, desenharCima, esqueleto, interpolar, projetar, projetarCima } from '../jogos/boneco.js';
 
 // caminho: a junta que a seta segue em cada quadro, do quadro anterior até ele.
 const dicas={

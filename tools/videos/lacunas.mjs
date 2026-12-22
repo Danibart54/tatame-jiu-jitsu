@@ -1,4 +1,4 @@
-import {explorar} from '../../public/js/explorador.js';
+import {explorar} from '../../public/js/regras/explorador.js';
 // Triagem por vínculos publicados. Uma lacuna pede revisão humana e nunca cria uma técnica.
 import {alvos} from './pesquisador.mjs';
 

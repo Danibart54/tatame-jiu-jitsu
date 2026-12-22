@@ -7,7 +7,7 @@ import {resumoContexto} from './pedagogia-contexto.mjs';
 import {fiscalizar} from './fiscal.mjs';
 import {inspecionar} from './projeto.mjs';
 import {simularEquipe} from './equipe-treino.mjs';
-import {orientar} from '../../public/js/evolucao.js';
+import {orientar} from '../../public/js/regras/evolucao.js';
 
 const raiz=fileURLToPath(new URL('../../',import.meta.url));
 const ler=p=>readFileSync(new URL('../../public/'+p,import.meta.url),'utf8');
@@ -23,10 +23,10 @@ export function simularAluno() {
   const plano=orientar({treinos,tecnicas,lutas,data:'2026-12-18',medir:true});
   if(!plano.jogo?.defesaId || !plano.missao || plano.missao.concluida)
     throw Error('A simulação não produziu uma missão de defesa pendente.');
-  const versao=createHash('sha256').update(ler('js/evolucao.js')).update(ler('js/datas.js')).digest('hex');
+  const versao=createHash('sha256').update(ler('js/regras/evolucao.js')).update(ler('js/nucleo/datas.js')).digest('hex');
   const versoes={
-    explorarLacunas:ler('js/explorador.js'),
-    orientarAluno:versao+ler('js/treinador.js')+ler('js/professor-particular.js')+ler('js/linguagem.js')
+    explorarLacunas:ler('js/regras/explorador.js'),
+    orientarAluno:versao+ler('js/regras/treinador.js')+ler('js/regras/professor-particular.js')+ler('js/nucleo/linguagem.js')
   };
   const equipe=simularEquipe(tecnicas,plano.jogo,'2026-12-18');
   return [...plano.tarefas,...equipe].map(({agente,etapa,resultado,proxima,duracaoMs})=>({

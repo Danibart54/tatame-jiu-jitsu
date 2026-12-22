@@ -1,6 +1,6 @@
-import { baixarArquivo, esc } from '../ui.js';
-import { agruparPedidos, arquivoPedidos, lerPedidos, termoValido } from '../buscas.js';
-import { explorar } from '../explorador.js';
+import { baixarArquivo, esc } from '../nucleo/ui.js';
+import { agruparPedidos, arquivoPedidos, lerPedidos, termoValido } from '../regras/buscas.js';
+import { explorar } from '../regras/explorador.js';
 
 const chave = 'tatame.pedidos.v1';
 

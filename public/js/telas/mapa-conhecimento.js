@@ -1,6 +1,6 @@
-import { posicaoDoTexto } from '../dados.js';
-import { mapaConhecimento } from '../estado.js';
-import { esc } from '../ui.js';
+import { posicaoDoTexto } from '../nucleo/dados.js';
+import { mapaConhecimento } from '../nucleo/estado.js';
+import { esc } from '../nucleo/ui.js';
 
 const FAIXAS = { reforcar: 'Reforçar', curso: 'Em evolução', forte: 'Ponto forte', novo: 'Sem quiz' };
 const normalizar = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');

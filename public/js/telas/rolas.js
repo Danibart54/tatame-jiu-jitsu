@@ -1,7 +1,7 @@
-import { obter } from '../estado.js';
-import { tecnica } from '../dados.js';
-import { esc, ICONES, toast } from '../ui.js';
-import { EVENTOS_ROLA, FAIXAS, POSICOES_FINAL, resumoRolas, sucessosDe } from '../rolas.js';
+import { obter } from '../nucleo/estado.js';
+import { tecnica } from '../nucleo/dados.js';
+import { esc, ICONES, toast } from '../nucleo/ui.js';
+import { EVENTOS_ROLA, FAIXAS, POSICOES_FINAL, resumoRolas, sucessosDe } from '../regras/rolas.js';
 
 // Uma edição por vez evita renderizar centenas de técnicas para cada evento.
 function sequencia(detalhe, i, editando, catalogo, golpes) {

@@ -1,8 +1,8 @@
 // Modo tatame: a técnica legível a 1,5 m, um passo por vez, com a tela acesa.
 // Abre da ficha do plano (Hoje) e da página da técnica. Toque à direita avança, à esquerda volta;
 // setas do teclado também. No fim, "Registrar treino" abre o formulário com a técnica marcada.
-import { hoje } from '../datas.js';
-import { esc, pontaHtml, ICONES } from '../ui.js';
+import { hoje } from '../nucleo/datas.js';
+import { esc, pontaHtml, ICONES } from '../nucleo/ui.js';
 import { abrirTreino } from './treino.js';
 
 const PARADO_MS = 15 * 60 * 1000; // sem toque por 15 min: solta a tela (poupa bateria)

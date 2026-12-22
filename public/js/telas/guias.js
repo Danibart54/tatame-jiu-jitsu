@@ -1,6 +1,6 @@
-import { montarTrechoIframe, formatarTempo } from '../video.js';
-import { buscarGuias, base, guiasDefesa, tecnica } from '../dados.js';
-import { esc, ICONES } from '../ui.js';
+import { montarTrechoIframe, formatarTempo } from '../nucleo/video.js';
+import { buscarGuias, base, guiasDefesa, tecnica } from '../nucleo/dados.js';
+import { esc, ICONES } from '../nucleo/ui.js';
 
 const linha = g => `<li><a class="item" href="#/guia/${g.id}">
   <span class="corpo"><span class="nome">${esc(g.nome)}</span><br>

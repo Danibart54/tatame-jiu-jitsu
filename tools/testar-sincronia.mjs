@@ -4,10 +4,10 @@
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
-const { base } = await import('../public/js/dados.js');
+const { base } = await import('../public/js/nucleo/dados.js');
 const t = JSON.parse(readFileSync(new URL('../public/data/tecnicas.json', import.meta.url)));
 Object.assign(base, t, { porId: new Map(t.tecnicas.map((x) => [x.id, x])), trilhas: { sequencia: [], principio: [], bloco: [] }, trilhaPorId: new Map() });
-const E = await import('../public/js/estado.js');
+const E = await import('../public/js/nucleo/estado.js');
 const ok = (m) => console.log('  ✓ ' + m);
 const copia = (x) => JSON.parse(JSON.stringify(x));
 const novo = () => { let s = null; E.iniciar({ carregar: () => s, salvar: (e) => { s = copia(e); return true; } }); return copia(E.obter()); };

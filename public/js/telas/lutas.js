@@ -1,8 +1,8 @@
 // "Na luta de verdade" (item 13 do conselho): o bloco da ficha da técnica e a lista das lutas aprovadas.
 // O vídeo da luta só carrega quando o aluno toca em "Ver o trecho da luta".
-import { base, tecnica, lutasDaTecnica, nomePrincipio } from '../dados.js';
-import { esc, ICONES } from '../ui.js';
-import { montarTrechoIframe, formatarTempo } from '../video.js';
+import { base, tecnica, lutasDaTecnica, nomePrincipio } from '../nucleo/dados.js';
+import { esc, ICONES } from '../nucleo/ui.js';
+import { montarTrechoIframe, formatarTempo } from '../nucleo/video.js';
 
 const NOMES_MODALIDADE_LUTA = { gi: 'Kimono', nogi: 'Sem kimono' };
 

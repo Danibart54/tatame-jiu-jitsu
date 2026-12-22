@@ -1,9 +1,9 @@
-import { sugestoesComFoco } from '../foco.js';
-import { base, tecnica } from '../dados.js';
-import { hoje } from '../datas.js';
-import { obter } from '../estado.js';
-import { esc, modalidadeHtml } from '../ui.js';
-import { responderProfessor } from '../professor-particular.js';
+import { sugestoesComFoco } from '../regras/foco.js';
+import { base, tecnica } from '../nucleo/dados.js';
+import { hoje } from '../nucleo/datas.js';
+import { obter } from '../nucleo/estado.js';
+import { esc, modalidadeHtml } from '../nucleo/ui.js';
+import { responderProfessor } from '../regras/professor-particular.js';
 
 const exemplos = ['O que treinar hoje?', 'Quais são minhas lacunas?', 'O que estudar para o exame?', 'Estou tomando muito single leg', 'Sempre tomo americana nos 100 kg', 'Como passar a guarda?'];
 const atalhos = perguntas => perguntas.map(p => `<button class="chip" type="button">${esc(p)}</button>`).join('');

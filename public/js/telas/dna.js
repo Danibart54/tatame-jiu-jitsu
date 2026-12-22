@@ -1,7 +1,7 @@
-import { base } from '../dados.js';
-import { hoje } from '../datas.js';
-import { calcularDNA } from '../dna.js';
-import { obter } from '../estado.js';
+import { base } from '../nucleo/dados.js';
+import { hoje } from '../nucleo/datas.js';
+import { calcularDNA } from '../regras/dna.js';
+import { obter } from '../nucleo/estado.js';
 
 const pct = n => n === null ? '<span aria-label="Sem dados">—</span>' : n + '%';
 const ponto = (i, r) => [144 + Math.sin(i * Math.PI / 3) * r, 126 - Math.cos(i * Math.PI / 3) * r];

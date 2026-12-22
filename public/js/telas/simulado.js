@@ -1,11 +1,11 @@
 // Exame simulado: o app chama a técnica, o aluno demonstra, confere os passos e diz como foi.
-import { gravarLocal, lerLocal } from '../armazenamento.js';
-import { base, nomeBloco, tecnica } from '../dados.js';
-import { dataCurta } from '../datas.js';
-import * as E from '../estado.js';
-import * as S from '../simulado.js';
-import { usuarioAtual } from '../sincronizacao.js';
-import { esc, ICONES } from '../ui.js';
+import { gravarLocal, lerLocal } from '../nucleo/armazenamento.js';
+import { base, nomeBloco, tecnica } from '../nucleo/dados.js';
+import { dataCurta } from '../nucleo/datas.js';
+import * as E from '../nucleo/estado.js';
+import * as S from '../regras/simulado.js';
+import { usuarioAtual } from '../nucleo/sincronizacao.js';
+import { esc, ICONES } from '../nucleo/ui.js';
 import { estudar } from './analise.js';
 
 // O celular pode fechar a página no meio da demonstração: o simulado aberto fica só neste aparelho.

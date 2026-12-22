@@ -69,7 +69,7 @@ function arquitetura(arquivos,{ler,indicar,registrar}) {
     for(const m of codigo.matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)['"](\.{1,2}\/[^'"]+)['"]/g)) {
       const destino=posix.join(posix.dirname(arq),m[1].split(/[?#]/)[0]);
       if(!presentes.has(destino)) indicar(arq,'Corrija a referência a '+destino+'.',true);
-      else if(/^public\/js\/(estado|dados|evolucao|datas)\.js$/.test(arq) && /^public\/js\/(telas\/|ui\.js)/.test(destino))
+      else if(/^public\/js\/(?:(?:nucleo|regras)\/)?(estado|dados|evolucao|datas)\.js$/.test(arq) && /^public\/js\/(telas\/|(?:nucleo\/)?ui\.js)/.test(destino))
         indicar(arq,'Remova a dependência da interface em '+destino+'.');
     }
   }

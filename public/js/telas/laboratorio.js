@@ -1,7 +1,7 @@
-import { obter } from '../estado.js';
+import { obter } from '../nucleo/estado.js';
 import { ramosArvore, planoBHtml } from './arvore.js';
-import { base, guiasDefesa, buscar, carregarPerguntas, posicao, posicaoDoTexto, tecnica } from '../dados.js';
-import { desenhoPosicaoHtml, embaralhar, esc, modalidadeHtml, montarDesenhos } from '../ui.js';
+import { base, guiasDefesa, buscar, carregarPerguntas, posicao, posicaoDoTexto, tecnica } from '../nucleo/dados.js';
+import { desenhoPosicaoHtml, embaralhar, esc, modalidadeHtml, montarDesenhos } from '../nucleo/ui.js';
 
 const modos = { situacao: 'Leia a situação', erro: 'Identifique o erro', continuacao: 'Escolha a continuação' };
 

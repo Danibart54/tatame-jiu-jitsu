@@ -3,7 +3,7 @@
   "$id": "estado.schema.json",
   "$comment": "RASCUNHO do arquiteto-projeto (11), 2026-12-16. Ainda não é formato oficial: depende da aprovação da proposta proposals/arquitetura/2026-12-16-schemas-e-migracao-do-estado.md.",
   "title": "Estado salvo do aluno (localStorage 'tatame.progresso.v1', Firestore usuarios/{uid}.estado, backup exportado)",
-  "description": "Versão 1 (VERSAO_ESTADO em public/js/estado.js). Campos extras são permitidos: versões futuras do app não podem ter seus campos apagados por esta. Toda mudança neste schema exige nova versão, migração em estado.js e teste com fixture da versão anterior.",
+  "description": "Versão 1 (VERSAO_ESTADO em public/js/nucleo/estado.js). Campos extras são permitidos: versões futuras do app não podem ter seus campos apagados por esta. Toda mudança neste schema exige nova versão, migração em estado.js e teste com fixture da versão anterior.",
   "type": "object",
   "required": ["versao", "config", "progresso", "analises", "sequencia", "treinos", "planos", "conquistas", "mobilidade", "excluidos"],
   "$defs": {

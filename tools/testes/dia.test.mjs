@@ -1,0 +1,102 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { base, tecnica, serveNoFoco } from '../../public/js/nucleo/dados.js';
+import * as E from '../../public/js/nucleo/estado.js';
+import { acompanharVirada, somarDias } from '../../public/js/nucleo/datas.js';
+import { selecaoDoDia, filaPreAula } from '../../public/js/telas/hoje.js';
+
+Object.assign(base, JSON.parse(readFileSync(new URL('../../public/data/tecnicas.json', import.meta.url))));
+base.porId = new Map(base.tecnicas.map(t => [t.id, t]));
+const iniciar = () => E.iniciar({carregar: () => null, salvar() {}});
+const dia = '2026-12-31', amanha = somarDias(dia, 1);
+
+test('pré-aula e sugestões estáveis durante o dia e renovados na virada em cada foco', () => {
+  iniciar();
+  for (const foco of ['gi','nogi','todas']) {
+    E.obter().config.foco = foco;
+    let anterior;
+    for (let n = 0; n < 366; n++) {
+      const data = somarDias(dia,n);
+      const atual = selecaoDoDia(null,data);
+      assert.equal(atual.fila[0], atual.destaque.id);
+      assert.equal(atual.sugestoes.length, 4);
+      assert.ok(atual.fila.slice(0,7).every(id => serveNoFoco(tecnica(id),foco)));
+      if (anterior) assert.ok(atual.fila.slice(0,7).every(id => !anterior.includes(id)));
+      anterior = atual.fila.slice(0,7);
+    }
+    for (const n of [3,5,7]) {
+      const fila = filaPreAula(null,n,dia);
+      assert.equal(new Set(fila).size,n);
+      assert.deepEqual(filaPreAula(null,n,dia),fila);
+    }
+  }
+});
+
+test('mantém plano manual, revisões e trilha, retirando posições já analisadas', () => {
+  iniciar();
+  const e = E.obter();
+  // A posição manual deve ser distinta da que será marcada como já analisada.
+  const [trilha, pendente] = filaPreAula(null,7,dia).filter(id=>id!=='M01').slice(-2);
+  e.progresso[pendente] = {revisao:{proxima:dia,etapa:1}};
+  e.trilhaAtual = {id:'exemplo',indice:0};
+  base.trilhaPorId.set('exemplo',{ids:[trilha], nome:'Teste'});
+  assert.deepEqual(filaPreAula(null,3,dia).slice(1),[trilha,pendente]);
+  e.analises.push({tecnicaId:pendente,data:dia});
+  assert.ok(!selecaoDoDia(null,dia).fila.includes(pendente));
+  assert.ok(!filaPreAula(pendente,3,dia).includes(pendente));
+  assert.ok(selecaoDoDia(null,amanha).fila.includes(pendente));
+  for (const data of [dia,amanha]) {
+    assert.equal(selecaoDoDia('M01',data).destaque.id,'M01');
+    assert.equal(filaPreAula('M01',3,data)[0],'M01');
+  }
+  assert.notDeepEqual(filaPreAula('M01',3,dia),filaPreAula('M01',3,amanha));
+});
+
+test('pré-aula alterna perguntas de uma mesma posição e mantém erros prioritários', () => {
+  iniciar();
+  const t = base.tecnicas.find(t => t.perguntas.length > 6);
+  const perguntas = diaPreAula => E.montarQuiz(t,{diaPreAula,semVideo:true}).map(p => p.chave);
+  const primeira = perguntas(dia);
+  assert.deepEqual(perguntas(dia), primeira);
+  assert.notDeepEqual(perguntas(amanha), primeira);
+  E.obter().analises.push({tecnicaId:t.id, data:dia, erradas:[primeira[3]]});
+  assert.equal(perguntas(amanha)[0],primeira[3]);
+});
+
+test('vira uma vez à meia-noite local e recupera a data ao retomar a aba', t => {
+  const eventos = new EventTarget();
+  globalThis.document = globalThis.window = eventos;
+  t.after(() => { delete globalThis.document; delete globalThis.window; });
+  const inicio = new Date(2026, 11, 31, 23, 59, 59, 999);
+  t.mock.timers.enable({apis:['Date','setTimeout'], now:inicio.getTime()});
+  let trocas = 0;
+  acompanharVirada(() => trocas++);
+  assert.equal(trocas,0);
+  t.mock.timers.tick(1);
+  assert.equal(trocas,1);
+  eventos.dispatchEvent(new Event('focus'));
+  assert.equal(trocas,1);
+  t.mock.timers.setTime(new Date(2027, 0, 4, 11).getTime());
+  eventos.dispatchEvent(new Event('visibilitychange'));
+  eventos.dispatchEvent(new Event('pageshow'));
+  assert.equal(trocas,2);
+  t.mock.timers.tick(13 * 3600000);
+  assert.equal(trocas,3);
+});
+
+test('a mesma conta reproduz a fila e contas diferentes têm rodízios pessoais', () => {
+  iniciar();
+  const antes = base.tecnicas.map(t => t.id);
+  const a = selecaoDoDia(null,dia,'conta-ana');
+  const b = selecaoDoDia(null,dia,'conta-bruno');
+  assert.notEqual(a.destaque.id,b.destaque.id);
+  assert.notDeepEqual(a.sugestoes,b.sugestoes);
+  assert.deepEqual(selecaoDoDia(null,dia,'conta-ana'),a);
+  assert.equal(selecaoDoDia('M01',dia,'conta-ana').destaque.id,'M01');
+  assert.equal(selecaoDoDia('M01',dia,'conta-bruno').destaque.id,'M01');
+  assert.deepEqual(base.tecnicas.map(t => t.id),antes);
+  const lotes = new Set(Array.from({length:100},(_,i) =>
+    selecaoDoDia(null,dia,'conta-'+i).fila.slice(0,7).join(',')));
+  assert.equal(lotes.size,100);
+});

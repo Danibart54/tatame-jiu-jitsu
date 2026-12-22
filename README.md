@@ -1,6 +1,6 @@
 # Agentes do projeto de jiu-jitsu
 
-[Guia da v43](docs/v43.md) · [Guia da v41](docs/v41.md) · [Guia da v40 para alunos e equipe](docs/v40.md) · [Publicação e restauração](docs/publicar.md)
+[Guias por versão](docs/versoes.md) · [Publicação e restauração](docs/publicar.md)
 
 O Tatame reúne 24 perfis para curadoria, revisão de projeto, eficiência e orientação técnica.
 Os arquivos em `.claude/agents/` seguem o formato de subagente do Claude Code; o texto abaixo do cabeçalho também funciona como prompt em qualquer outra ferramenta.

@@ -1,8 +1,8 @@
-import { hoje, somarDias } from '../datas.js';
-import { finalizacoesSofridas } from '../rolas.js';
-import { base, buscar, buscarGuias, tecnica, serveNoFoco } from '../dados.js';
-import { obter, definirConfig } from '../estado.js';
-import { abrirFolha, fecharFolha, esc, toast, ICONES } from '../ui.js';
+import { hoje, somarDias } from '../nucleo/datas.js';
+import { finalizacoesSofridas } from '../regras/rolas.js';
+import { base, buscar, buscarGuias, tecnica, serveNoFoco } from '../nucleo/dados.js';
+import { obter, definirConfig } from '../nucleo/estado.js';
+import { abrirFolha, fecharFolha, esc, toast, ICONES } from '../nucleo/ui.js';
 
 const consultar = id => tecnica(id) ?? base.guias?.find(g => g.id === id);
 const link = id => '#/' + (tecnica(id) ? 'tecnica/' : 'guia/') + encodeURIComponent(id);

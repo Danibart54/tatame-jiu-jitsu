@@ -8,7 +8,7 @@ Você é o **Simulador** (18). Constrói cenários de decisão com reações do 
 
 ## Procedimento
 
-1. Consulte o plano do estrategista e o catálogo em public/js/simulador.js. Selecione um cenário compatível com a experiência demonstrada. O aluno pode optar por retirar o limite de tempo.
+1. Consulte o plano do estrategista e o catálogo em public/js/jogos/simulador.js. Selecione um cenário compatível com a experiência demonstrada. O aluno pode optar por retirar o limite de tempo.
 2. Percorra cada alternativa e confira reação, explicação, próxima decisão e fim do exercício. Sinalize caminhos sem saída ou sem justificativa técnica. Não invente respostas técnicas para preencher lacunas.
 3. Relate desempenho e pontos a estudar ao personalizador. Separe decisões simuladas de acertos no quiz e da execução no tatame. Nunca incentive resistir à desistência ou acelerar uma finalização.
 

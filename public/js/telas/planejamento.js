@@ -1,13 +1,13 @@
-import { obter, definirConfig } from '../estado.js';
-import { exameAtivo } from '../exame.js';
+import { obter, definirConfig } from '../nucleo/estado.js';
+import { exameAtivo } from '../regras/exame.js';
 import { mostrarPlanoExame } from './exame.js';
-import { base, NOMES_FOCO } from '../dados.js';
-import { dataCurta, dataLonga, hoje, somarDias } from '../datas.js';
-import { FAIXAS } from '../rolas.js';
-import { esc } from '../ui.js';
-import { usuarioAtual } from '../sincronizacao.js';
-import { lerLocal, gravarLocal } from '../armazenamento.js';
-import { agendaSemanal, chavePlano, mapaVulneravel, metas, preferencias } from '../planejamento.js';
+import { base, NOMES_FOCO } from '../nucleo/dados.js';
+import { dataCurta, dataLonga, hoje, somarDias } from '../nucleo/datas.js';
+import { FAIXAS } from '../regras/rolas.js';
+import { esc } from '../nucleo/ui.js';
+import { usuarioAtual } from '../nucleo/sincronizacao.js';
+import { lerLocal, gravarLocal } from '../nucleo/armazenamento.js';
+import { agendaSemanal, chavePlano, mapaVulneravel, metas, preferencias } from '../regras/planejamento.js';
 
 const opcoes = (tabela, atual) => Object.entries(tabela).map(([k,v]) =>
   `<option value="${esc(k)}" ${k===atual?'selected':''}>${esc(v)}</option>`).join('');

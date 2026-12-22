@@ -1,10 +1,10 @@
 import { listaGuias } from './guias.js';
 import { montarBuscas } from './buscas.js';
-import { buscarGuias, base, tecnica, nomeBloco, buscar, faseDe, baseDoExame, serveNoFoco, NOMES_FOCO, NOMES_MODALIDADE } from '../dados.js';
-import * as E from '../estado.js';
-import { esc, nivelHtml, modalidadeHtml, pontaHtml, pontaTecnicaHtml, ICONES, montarDesenhos } from '../ui.js';
+import { buscarGuias, base, tecnica, nomeBloco, buscar, faseDe, baseDoExame, serveNoFoco, NOMES_FOCO, NOMES_MODALIDADE } from '../nucleo/dados.js';
+import * as E from '../nucleo/estado.js';
+import { esc, nivelHtml, modalidadeHtml, pontaHtml, pontaTecnicaHtml, ICONES, montarDesenhos } from '../nucleo/ui.js';
 import { estudar, percursosDe, fichaHtml, posicoesFichaHtml } from './analise.js';
-import { montarVideo, montarCapa } from '../video.js';
+import { montarVideo, montarCapa } from '../nucleo/video.js';
 import { abrirModoTatame } from './tatame.js';
 
 let abaTrilhas = 'sequencia';

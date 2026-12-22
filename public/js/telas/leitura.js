@@ -1,9 +1,9 @@
 // Sombra, Três segundos antes e Onde está o peso?: ler a posição, o movimento e os apoios. Tudo com botões; nada de arrastar.
-import { desenhar, interpolar } from '../boneco.js';
-import { base, tecnica } from '../dados.js';
-import * as E from '../estado.js';
-import * as L from '../leitura.js';
-import { esc, ICONES } from '../ui.js';
+import { desenhar, interpolar } from '../jogos/boneco.js';
+import { base, tecnica } from '../nucleo/dados.js';
+import * as E from '../nucleo/estado.js';
+import * as L from '../jogos/leitura.js';
+import { esc, ICONES } from '../nucleo/ui.js';
 
 const TEMPO_SOMBRA = 2000, TEMPO_QUADRO = 900;
 const AZUIS = ['#285c96', '#6484a5', '#0b274c', '#fffdf9'], LARANJAS = ['#ffb470', '#dc946a', '#792d16'];

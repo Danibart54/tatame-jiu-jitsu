@@ -1,6 +1,6 @@
-import { base } from '../dados.js';
-import { esc } from '../ui.js';
-import { tipos, lerMomentos, marcar, diferenca, destaques } from '../revisar-rola.js';
+import { base } from '../nucleo/dados.js';
+import { esc } from '../nucleo/ui.js';
+import { tipos, lerMomentos, marcar, diferenca, destaques } from '../regras/revisar-rola.js';
 
 function tempo(s) {
   return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');

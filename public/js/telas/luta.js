@@ -1,10 +1,10 @@
 // A luta do baralho na tela. As regras ficam em baralho.js; aqui só as fases:
 // escolher → pergunta → retorno → ataque → (socorro) → defesa → escolher … → fim.
-import * as B from '../baralho.js';
-import { carregarPerguntas, posicao, serveNoFoco, tecnica } from '../dados.js';
-import { hoje } from '../datas.js';
-import * as E from '../estado.js';
-import { desenhoPosicaoHtml, esc, ICONES, montarDesenhos, toast } from '../ui.js';
+import * as B from '../jogos/baralho.js';
+import { carregarPerguntas, posicao, serveNoFoco, tecnica } from '../nucleo/dados.js';
+import { hoje } from '../nucleo/datas.js';
+import * as E from '../nucleo/estado.js';
+import { desenhoPosicaoHtml, esc, ICONES, montarDesenhos, toast } from '../nucleo/ui.js';
 import { baralhoAtual, chefeHtml, forcaHtml, listaTecnicas, tipoCarta } from './jogar.js';
 import { alternativasHtml } from './principio.js';
 

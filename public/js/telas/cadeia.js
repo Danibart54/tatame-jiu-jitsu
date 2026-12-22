@@ -1,8 +1,8 @@
 // Desafio "Cadeia do parceiro": o app narra a reação do parceiro e você escolhe a continuação.
 // Até 5 elos. Não conta para a meta do dia nem para a sequência; elo errado só sugere revisão.
-import { tecnica, nomeBloco, serveNoFoco } from '../dados.js';
-import * as E from '../estado.js';
-import { esc, pontaHtml, ICONES } from '../ui.js';
+import { tecnica, nomeBloco, serveNoFoco } from '../nucleo/dados.js';
+import * as E from '../nucleo/estado.js';
+import { esc, pontaHtml, ICONES } from '../nucleo/ui.js';
 import { estudar } from './analise.js';
 
 let jogo = null; // { inicio, atual, elo, elos: [], escolha, fim, motivo, partida, recordeAntes }

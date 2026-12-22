@@ -1,9 +1,9 @@
-import { obter } from '../estado.js';
-import { tecnica } from '../dados.js';
-import { esc } from '../ui.js';
-import { hoje, somarDias } from '../datas.js';
-import { FAIXAS, EVENTOS_ROLA } from '../rolas.js';
-import { historicoRolas, lerPadroes, padroesPositivos } from '../padroes.js';
+import { obter } from '../nucleo/estado.js';
+import { tecnica } from '../nucleo/dados.js';
+import { esc } from '../nucleo/ui.js';
+import { hoje, somarDias } from '../nucleo/datas.js';
+import { FAIXAS, EVENTOS_ROLA } from '../regras/rolas.js';
+import { historicoRolas, lerPadroes, padroesPositivos } from '../regras/padroes.js';
 
 const foco = {
   perda: 'Combine com o professor um exercício de manutenção da posição que você perdeu.',

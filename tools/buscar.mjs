@@ -1,6 +1,6 @@
 // Usa a mesma busca do app sobre a última base gerada.
 import { readFileSync } from 'node:fs';
-import { base, buscar } from '../public/js/dados.js';
+import { base, buscar } from '../public/js/nucleo/dados.js';
 
 const termo = process.argv.slice(2).join(' ').trim();
 if (!termo) {

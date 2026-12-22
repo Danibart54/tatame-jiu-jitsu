@@ -1,6 +1,6 @@
-import { base, guiasDefesa, tecnica } from '../dados.js';
-import { esc } from '../ui.js';
-import { formatarTempo } from '../video.js';
+import { base, guiasDefesa, tecnica } from '../nucleo/dados.js';
+import { esc } from '../nucleo/ui.js';
+import { formatarTempo } from '../nucleo/video.js';
 
 export function renderFilme(el) {
   el.innerHTML = `<a href="#/lutas" class="voltar">← Lutas</a>

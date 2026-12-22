@@ -1,9 +1,9 @@
 // Princípio secreto: três técnicas, um princípio em comum e, depois, uma quarta técnica que usa o mesmo.
-import { base, nomePrincipio, tecnica } from '../dados.js';
-import { hoje } from '../datas.js';
-import * as E from '../estado.js';
-import { pistas, rodada } from '../principio-secreto.js';
-import { esc, ICONES } from '../ui.js';
+import { base, nomePrincipio, tecnica } from '../nucleo/dados.js';
+import { hoje } from '../nucleo/datas.js';
+import * as E from '../nucleo/estado.js';
+import { pistas, rodada } from '../jogos/principio-secreto.js';
+import { esc, ICONES } from '../nucleo/ui.js';
 
 let jogo = null; // { dia (null na rodada extra), r, e1, e2 }
 const novo = (chave, dia = null) => ({ dia, r: rodada(base.tecnicas, base.principios, chave), e1: null, e2: null });

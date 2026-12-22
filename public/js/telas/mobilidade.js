@@ -1,8 +1,8 @@
 // Rotina de flexibilidade e mobilidade: escolher o nível, fazer a sessão guiada
 // (com timer nos itens por tempo) e registrar como foi.
-import * as E from '../estado.js';
-import { esc, toast, pontaHtml, ICONES } from '../ui.js';
-import { EXERCICIOS, NIVEIS_MOBILIDADE, SESSOES_PARA_SUBIR, CUIDADO_GERAL, doseTexto, duracaoItem } from '../mobilidade-dados.js';
+import * as E from '../nucleo/estado.js';
+import { esc, toast, pontaHtml, ICONES } from '../nucleo/ui.js';
+import { EXERCICIOS, NIVEIS_MOBILIDADE, SESSOES_PARA_SUBIR, CUIDADO_GERAL, doseTexto, duracaoItem } from '../regras/mobilidade-dados.js';
 
 const NOMES_DIFICULDADE = { facil: 'Fácil', ok: 'Na medida', dificil: 'Difícil' };
 

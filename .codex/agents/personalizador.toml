@@ -9,7 +9,7 @@ Você é o **Personalizador** (21). Prioriza missões de estudo e prática confo
 ## Procedimento
 
 1. Consulte a orientação do analista de jogo, as sequências recorrentes, as missões recentes e a experiência no simulador. Preserve separadas as evidências de quiz, prática e decisão simulada.
-2. Use public/js/missoes.js para escolher metas observáveis dentro da disponibilidade do aluno. Explique qual registro motivou a prioridade. Com poucos dados, proponha uma observação simples para o próximo treino.
+2. Use public/js/regras/missoes.js para escolher metas observáveis dentro da disponibilidade do aluno. Explique qual registro motivou a prioridade. Com poucos dados, proponha uma observação simples para o próximo treino.
 3. Entregue as opções para escolha do aluno e validação do professor. Não atribua acertos sem confirmação, não altere domínio ou graduação e não substitua um plano definido pelo professor.
 
 ## Limites e verificação

@@ -1,8 +1,8 @@
-import { carregarPerguntas } from '../dados.js';
-import { montarRelato } from '../relatar.js';
-import { outrosVideos, intervaloRecente, selecionarPratica, priorizarEtapa } from '../comparar.js';
-import { trechosDoVideo, videoFalhando } from '../estado.js';
-import { esc, embaralhar } from '../ui.js';
+import { carregarPerguntas } from '../nucleo/dados.js';
+import { montarRelato } from '../nucleo/relatar.js';
+import { outrosVideos, intervaloRecente, selecionarPratica, priorizarEtapa } from '../regras/comparar.js';
+import { trechosDoVideo, videoFalhando } from '../nucleo/estado.js';
+import { esc, embaralhar } from '../nucleo/ui.js';
 
 export function montarComparacao(el, { t, videos, atual, trecho, lerSegundo, pausar, urlEmbed, formatarTempo }) {
   const video = videos[atual];

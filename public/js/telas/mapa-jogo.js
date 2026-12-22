@@ -1,8 +1,8 @@
-import { tecnica } from '../dados.js';
-import { hoje } from '../datas.js';
-import { mapaConhecimento, obter } from '../estado.js';
-import { grafoJogo, partidas } from '../mapa-jogo.js';
-import { esc } from '../ui.js';
+import { tecnica } from '../nucleo/dados.js';
+import { hoje } from '../nucleo/datas.js';
+import { mapaConhecimento, obter } from '../nucleo/estado.js';
+import { grafoJogo, partidas } from '../regras/mapa-jogo.js';
+import { esc } from '../nucleo/ui.js';
 
 const niveis = { forte: 'Ponto forte', curso: 'Em evolução', reforcar: 'Reforçar', novo: 'Sem quiz' };
 const ramos = { continuacao: 'Continuações', defesa: 'Defesas contra a técnica' };

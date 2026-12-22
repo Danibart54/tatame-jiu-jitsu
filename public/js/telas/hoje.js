@@ -1,20 +1,20 @@
-import { lerLocal, gravarLocal } from '../armazenamento.js';
+import { lerLocal, gravarLocal } from '../nucleo/armazenamento.js';
 import { montarMissoes } from './missoes.js';
 import { montarRegra } from './regra.js';
 import { exameLinhaHtml, ligarExame } from './exame.js';
-import { planoExame } from '../exame.js';
-import { focoDoDia } from '../foco.js';
-import { professorSemanal } from '../professor.js';
-import { contextualizar } from '../evolucao.js';
-import { base, guiasDefesa, tecnica, nomeBloco, serveNoFoco } from '../dados.js';
-import * as E from '../estado.js';
-import { hoje, dataLonga, dataCurta, rodizioDiario, somarDias } from '../datas.js';
-import { esc, escolherTecnica, toast, pontaHtml, ICONES } from '../ui.js';
+import { planoExame } from '../regras/exame.js';
+import { focoDoDia } from '../regras/foco.js';
+import { professorSemanal } from '../regras/professor.js';
+import { contextualizar } from '../regras/evolucao.js';
+import { base, guiasDefesa, tecnica, nomeBloco, serveNoFoco } from '../nucleo/dados.js';
+import * as E from '../nucleo/estado.js';
+import { hoje, dataLonga, dataCurta, rodizioDiario, somarDias } from '../nucleo/datas.js';
+import { esc, escolherTecnica, toast, pontaHtml, ICONES } from '../nucleo/ui.js';
 import { estudar } from './analise.js';
 import { abrirTreino } from './treino.js';
-import { rascunhoNovo } from '../rascunho-treino.js';
+import { rascunhoNovo } from '../regras/rascunho-treino.js';
 import { abrirModoTatame } from './tatame.js';
-import * as S from '../sincronizacao.js';
+import * as S from '../nucleo/sincronizacao.js';
 
 let visitante;
 function perfilDiario() {

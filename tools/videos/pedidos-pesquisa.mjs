@@ -1,8 +1,8 @@
 // Entrada privada do pesquisador. Não modifica a curadoria nem chama APIs.
 import { readFileSync, statSync } from 'node:fs';
-import { base, buscar } from '../../public/js/dados.js';
-import { lerPedidos } from '../../public/js/buscas.js';
-import { explorar } from '../../public/js/explorador.js';
+import { base, buscar } from '../../public/js/nucleo/dados.js';
+import { lerPedidos } from '../../public/js/regras/buscas.js';
+import { explorar } from '../../public/js/regras/explorador.js';
 
 try {
   const caminho = process.argv[2];

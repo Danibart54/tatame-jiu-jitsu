@@ -18,7 +18,7 @@ Use Node.js 24 na raiz.
 node tools/videos/fiscal.mjs
 node reports/integridade/verificar.mjs
 node tools/videos/desenvolvimento.mjs --ci
-node --test tools/videos/fiscal.test.mjs
+node --test tools/testes/fiscal.test.mjs
 ```
 
 O primeiro comando copia as fontes editoriais e o gerador para uma pasta temporária, executa o gerador e compara os arquivos sem sobrescrever a entrega. Se houver divergência, confira as fontes e execute `node tools/gerar-dados.mjs` após a correção. Rode a revisão novamente.

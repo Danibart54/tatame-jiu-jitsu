@@ -1,6 +1,6 @@
 # Boneco articulado: plano
 
-Etapas 3 e 4 implementadas: a 4 é o Congela e conserta, com 12 exercícios na área Jogar. Falta o dono testar com o dedo no celular. A etapa 5 está pronta: Sombra, Três segundos antes e Onde está o peso? (`public/js/leitura.js`). As seis fichas do exame têm execução e erro comum. [Ver a animação e baixar a oficina](../tools/boneco/README.md). A conferência técnica e os limites das referências estão no [registro de decisões](../decisions/2026-12-22.md).
+Etapas 3 e 4 implementadas: a 4 é o Congela e conserta, com 12 exercícios na área Jogar. Falta o dono testar com o dedo no celular. A etapa 5 está pronta: Sombra, Três segundos antes e Onde está o peso? (`public/js/jogos/leitura.js`). As seis fichas do exame têm execução e erro comum. [Ver a animação e baixar a oficina](../tools/boneco/README.md). A conferência técnica e os limites das referências estão no [registro de decisões](../decisions/2026-12-22.md).
 
 ## O que é
 
@@ -100,7 +100,7 @@ São treino livre: não contam para a meta do dia nem para os dias seguidos. Fic
 | Etapa | Entrega | Só avança se |
 | --- | --- | --- |
 | 1. Teste | Barrigada animada com o certo e o erro, fora do site | O dono entender o movimento sem ler |
-| 2. Base | Formato, validação no gerador, desenho em `public/js/boneco.js` e editor | Refazer a barrigada só com o editor |
+| 2. Base | Formato, validação no gerador, desenho em `public/js/jogos/boneco.js` e editor | Refazer a barrigada só com o editor |
 | 3. Obrigatórias | As 6 técnicas do exame na ficha, com Ver o erro | Cada pose conferida com duas fontes |
 | 4. Exercício | Congela e conserta | Funcionar com o dedo no celular e com teclado |
 | 5. Mais jogo | Peso, Sombra, Três segundos antes | Ter poses de pelo menos 8 posições |

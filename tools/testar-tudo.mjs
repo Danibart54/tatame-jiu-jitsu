@@ -7,7 +7,7 @@ import { readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const raiz = fileURLToPath(new URL('..', import.meta.url));
-const unidade = readdirSync(new URL('videos/', import.meta.url)).filter(n => n.endsWith('.test.mjs')).map(n => 'tools/videos/' + n);
+const unidade = readdirSync(new URL('testes/', import.meta.url)).filter(n => n.endsWith('.test.mjs')).map(n => 'tools/testes/' + n);
 export const ETAPAS = [
   ['Arquivos do app', ['tools/checar-app.mjs']],
   ['Base de técnicas', ['tools/gerar-dados.mjs', '--verificar']],

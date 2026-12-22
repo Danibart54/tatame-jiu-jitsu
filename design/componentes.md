@@ -1,6 +1,6 @@
 # Componentes do Tatame
 
-Versão 1.0, **v3-A** (aprovada e implementada em 16/12/2026). Usa só os tokens de `design/tokens.md`. Estilos em `public/css/app.css`; auxiliares em `public/js/ui.js`. Capturas do implementado: `proposals/design/capturas/implementado-*.png`.
+Versão 1.0, **v3-A** (aprovada e implementada em 16/12/2026). Usa só os tokens de `design/tokens.md`. Estilos em `public/css/app.css`; auxiliares em `public/js/nucleo/ui.js`. Capturas do implementado: `proposals/design/capturas/implementado-*.png`.
 
 ---
 

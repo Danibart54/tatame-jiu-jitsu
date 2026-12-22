@@ -1,7 +1,7 @@
 // "Estou em…": mapa de posições em faixas (item 17) e o que fazer a partir de cada posição.
-import { base, posicao, posicaoDoTexto, posicoesPorFaixa, tecnicasPartindo, tecnicasDaPosicao, defesasContra, GRUPOS_POSICAO, FAIXAS_MAPA } from '../dados.js';
-import * as E from '../estado.js';
-import { esc, pontaTecnicaHtml, ICONES, desenhoPosicaoHtml, montarDesenhos } from '../ui.js';
+import { base, posicao, posicaoDoTexto, posicoesPorFaixa, tecnicasPartindo, tecnicasDaPosicao, defesasContra, GRUPOS_POSICAO, FAIXAS_MAPA } from '../nucleo/dados.js';
+import * as E from '../nucleo/estado.js';
+import { esc, pontaTecnicaHtml, ICONES, desenhoPosicaoHtml, montarDesenhos } from '../nucleo/ui.js';
 
 const aprovada = (id) => E.progresso(id).aprovacoes > 0;
 let faixaAberta = null; // a faixa aberta no mapa (uma por vez)

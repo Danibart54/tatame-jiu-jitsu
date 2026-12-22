@@ -1,10 +1,10 @@
 // "Só uma regra hoje": o convite em Hoje e em Jogar. O resultado é marcado no registro do treino.
-import { base, tecnica } from '../dados.js';
-import { hoje } from '../datas.js';
-import * as E from '../estado.js';
-import { focoDoDia } from '../foco.js';
-import { CUMPRIU, comDor, filaRegras, regra } from '../regra-do-dia.js';
-import { esc } from '../ui.js';
+import { base, tecnica } from '../nucleo/dados.js';
+import { hoje } from '../nucleo/datas.js';
+import * as E from '../nucleo/estado.js';
+import { focoDoDia } from '../regras/foco.js';
+import { CUMPRIU, comDor, filaRegras, regra } from '../jogos/regra-do-dia.js';
+import { esc } from '../nucleo/ui.js';
 
 /** A regra aceita para o dia, pronta para o registro do treino. */
 export const regraAceita = (data) => {

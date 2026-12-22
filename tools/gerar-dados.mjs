@@ -1,6 +1,6 @@
-import { validarAcervo } from '../public/js/boneco.js';
-import { validarConsertos } from '../public/js/conserta.js';
-import { validarPesos, validarSombras } from '../public/js/leitura.js';
+import { validarAcervo } from '../public/js/jogos/boneco.js';
+import { validarConsertos } from '../public/js/jogos/conserta.js';
+import { validarPesos, validarSombras } from '../public/js/jogos/leitura.js';
 // Gera public/data/tecnicas.json, trilhas.json, lutas.json e novidades.json a partir de data/ (a única fonte, ADR 005).
 // Uso: node tools/gerar-dados.mjs            -> valida e escreve public/data/
 //      node tools/gerar-dados.mjs --verificar -> só valida, não escreve nada
@@ -881,7 +881,7 @@ if (process.argv.includes('--verificar')) {
   process.exit(0);
 }
 mkdirSync(saida, { recursive: true });
-writeFileSync(join(saida, 'tecnicas.json'), JSON.stringify({ versao, ...conteudo }, null, 1));
+writeFileSync(join(saida, 'tecnicas.json'), JSON.stringify({ versao, ...conteudo }));
 // Catálogo compacto para o navegador. A versão completa continua disponível
 // para auditoria, curadoria e clientes anteriores. Não há segunda fonte de autoria.
 const pacotes = Array.from({ length: 6 }, () => ({}));
@@ -893,10 +893,10 @@ const fichas = saidaTecnicas.map(({ perguntas, ...t }) => {
 writeFileSync(join(saida, 'bonecos.json'), JSON.stringify(bonecos));
 writeFileSync(join(saida, 'biblioteca.json'), JSON.stringify({ versao, ...conteudo, tecnicas: fichas }));
 pacotes.forEach((perguntas, i) => writeFileSync(join(saida, 'quiz-' + i + '.json'), JSON.stringify({ versao, perguntas })));
-writeFileSync(join(saida, 'trilhas.json'), JSON.stringify(trilhas, null, 1));
-writeFileSync(join(saida, 'lutas.json'), JSON.stringify(lutasPublicadas, null, 1));
-writeFileSync(join(saida, 'novidades.json'), JSON.stringify(novidadesPublicadas, null, 1));
-if (posicoesPublicadas) writeFileSync(join(saida, 'posicoes.json'), JSON.stringify(posicoesPublicadas, null, 1));
+writeFileSync(join(saida, 'trilhas.json'), JSON.stringify(trilhas));
+writeFileSync(join(saida, 'lutas.json'), JSON.stringify(lutasPublicadas));
+writeFileSync(join(saida, 'novidades.json'), JSON.stringify(novidadesPublicadas));
+if (posicoesPublicadas) writeFileSync(join(saida, 'posicoes.json'), JSON.stringify(posicoesPublicadas));
 
 const nPerg = saidaTecnicas.reduce((s, t) => s + t.perguntas.length, 0);
 const nVideos = new Set(saidaTecnicas.flatMap((t) => t.videos.map((v) => v.youtube_id))).size;

@@ -15,12 +15,12 @@ const avancarDias = (n) => { agora += n * 86400000; };
 let salvo = null;
 const arm = { carregar: () => salvo, salvar: (e) => { salvo = JSON.parse(JSON.stringify(e)); return true; } };
 
-const { base, buscar, guiasDefesa } = await import('../public/js/dados.js');
+const { base, buscar, guiasDefesa } = await import('../public/js/nucleo/dados.js');
 const t = JSON.parse(readFileSync(new URL('../public/data/tecnicas.json', import.meta.url)));
 const tr = JSON.parse(readFileSync(new URL('../public/data/trilhas.json', import.meta.url)));
 Object.assign(base, t, { porId: new Map(t.tecnicas.map((x) => [x.id, x])), trilhas: tr, trilhaPorId: new Map([...tr.sequencia, ...tr.principio, ...tr.bloco].map((x) => [x.id, x])) });
 
-const E = await import('../public/js/estado.js');
+const E = await import('../public/js/nucleo/estado.js');
 E.iniciar(arm);
 const conquistas = [];
 E.aoConquistar((c) => conquistas.push(c.id));
@@ -159,7 +159,7 @@ assert.equal(E.prontidaoExame().acerto, 1);
 assert.equal(E.prontidaoExame().estudadas, 1);
 assert.equal(E.resumoEvolucao().estudadas, 1);
 ok('erros na fase de evolução não derrubam o acerto do exame');
-const { baseDoExame, faseDe } = await import('../public/js/dados.js');
+const { baseDoExame, faseDe } = await import('../public/js/nucleo/dados.js');
 for (const tt of base.tecnicas.filter((x) => faseDe(x) === 'evolucao')) assert.ok(baseDoExame(tt).length >= 1, tt.id);
 ok('todas as técnicas de evolução têm base no exame');console.log('Mobilidade');
 salvo = null; E.iniciar(arm);
@@ -183,7 +183,7 @@ ok('conquista de 5 sessões de mobilidade');
 console.log('Kimono e sem kimono');
 const mods = new Set(base.tecnicas.map((x) => x.modalidade));
 assert.deepEqual([...mods].sort(), ['ambos', 'gi', 'nogi']);
-const { serveNoFoco } = await import('../public/js/dados.js');
+const { serveNoFoco } = await import('../public/js/nucleo/dados.js');
 assert.equal(serveNoFoco(base.porId.get('G01'), 'nogi'), false);
 assert.equal(serveNoFoco(base.porId.get('NE03'), 'gi'), false);
 assert.equal(serveNoFoco(base.porId.get('S01'), 'nogi'), true);
@@ -244,7 +244,7 @@ ok('3 análises de qualquer modo contam o dia (refazer a mesma não conta duas v
 // Dia 2: só uma aula registrada
 avancarDias(1);
 assert.deepEqual([E.sequenciaDias().atual, E.sequenciaDias().emRisco], [1, true]);
-E.salvarTreino({ data: (await import('../public/js/datas.js')).hoje(), tipos: ['aula'], naoFuncionouIds: [] });
+E.salvarTreino({ data: (await import('../public/js/nucleo/datas.js')).hoje(), tipos: ['aula'], naoFuncionouIds: [] });
 assert.equal(E.sequenciaDias().atual, 2);
 ok('registrar uma aula também conta; antes disso a sequência fica "em risco", sem zerar');
 // Pula um dia: zera, mas o recorde fica
@@ -253,7 +253,7 @@ analisar('F02', 'desafio');
 assert.deepEqual([E.sequenciaDias().atual, E.sequenciaDias().recorde], [0, 2]);
 ok('um dia sem nada zera a sequência e o recorde continua 2');
 // Registrar treino no dia que passou não recupera a sequência (sem escudo)
-const { hoje: hojeT, somarDias: somarT } = await import('../public/js/datas.js');
+const { hoje: hojeT, somarDias: somarT } = await import('../public/js/nucleo/datas.js');
 const ontem = somarT(hojeT(), -1);
 const retro = E.salvarTreino({ data: ontem, tipos: ['aula'], naoFuncionouIds: [] });
 assert.equal(E.contaNaSequencia(retro), false);
@@ -299,7 +299,7 @@ for (const s of tr.sequencia) for (let i = 1; i < s.ids.length; i++) assert.ok(b
 ok(`${tr.sequencia.length} trilhas por sequência sem saltos sem conexão`);
 
 // ---------- Onda 1 do conselho (itens 1 a 6) ----------
-const { hoje: hojeO, somarDias: somarO } = await import('../public/js/datas.js');
+const { hoje: hojeO, somarDias: somarO } = await import('../public/js/nucleo/datas.js');
 
 console.log('Item 1: revisão volta no que você errou');
 {
@@ -771,7 +771,7 @@ console.log('Item 11: trechos marcados pelo dono');
 
 console.log('Item 13: lutas na ficha');
 {
-  const { definirLutas, lutasDaTecnica } = await import('../public/js/dados.js');
+  const { definirLutas, lutasDaTecnica } = await import('../public/js/nucleo/dados.js');
   const lutas = JSON.parse(readFileSync(new URL('../public/data/lutas.json', import.meta.url)));
   definirLutas(lutas);
   const lp = lutasDaTecnica(base.porId.get('P17'));
@@ -835,7 +835,7 @@ console.log('Item 15: "Mudou no tatame"');
 
 console.log('Item 17: posições ("Estou em…")');
 {
-  const D = await import('../public/js/dados.js');
+  const D = await import('../public/js/nucleo/dados.js');
   const cat = JSON.parse(readFileSync(new URL('../public/data/posicoes.json', import.meta.url)));
   D.definirPosicoes(cat);
   // posicaoDoTexto
@@ -896,7 +896,7 @@ globalThis.localStorage = {
   setItem: (k, v) => memoria.set(k, String(v)),
   removeItem: (k) => memoria.delete(k),
 };
-const A = await import('../public/js/armazenamento.js');
+const A = await import('../public/js/nucleo/armazenamento.js');
 // Adaptador como o do app: estado numa chave, cópias e arquivo em chaves próprias (fora da sincronização).
 const armCompleto = {
   carregar: () => salvo,
@@ -905,7 +905,7 @@ const armCompleto = {
 };
 const copia = (x) => JSON.parse(JSON.stringify(x));
 const idsDe = (e) => [...e.analises, ...e.treinos, ...e.mobilidade.sessoes, ...e.cadeia.partidas].map((x) => x.id).sort();
-const { deChave, somarDias: somarD, hoje: hojeD } = await import('../public/js/datas.js');
+const { deChave, somarDias: somarD, hoje: hojeD } = await import('../public/js/nucleo/datas.js');
 const irPara = (ano, mes, dia) => { agora = new DataReal(ano, mes - 1, dia, 10).getTime(); };
 /** Retrato do que as telas e as regras calculam a partir das análises (deve ser igual antes e depois de arquivar). */
 function retrato(datas) {
@@ -1066,7 +1066,7 @@ console.log('Formato v2: migração v1 → v2 (item 21)');
   const { join } = await import('node:path');
   const { pathToFileURL } = await import('node:url');
   const pasta = mkdtempSync(join(tmpdir(), 'tatame-v1-'));
-  const raiz = new URL('../public/js/', import.meta.url).href;
+  const raiz = new URL('../public/js/nucleo/', import.meta.url).href;
   const codigo = readFileSync(new URL('./fixtures/estado-v1.js.txt', import.meta.url), 'utf8')
     .replace(/from '\.\/(dados|datas)\.js'/g, (_, m) => `from '${raiz}${m}.js'`);
   writeFileSync(join(pasta, 'estado-v1.mjs'), codigo);
@@ -1237,7 +1237,7 @@ console.log('Mapa de conhecimento');
 
 console.log('Orientação privada após o rola');
 {
-  const { orientar } = await import('../public/js/evolucao.js');
+  const { orientar } = await import('../public/js/regras/evolucao.js');
   const lutas = JSON.parse(readFileSync(new URL('../public/data/lutas.json', import.meta.url)));
   const data = '2026-12-18';
   const golpe = tecnicaId => ({ resultado: 'finalizacao', tecnicaId });

@@ -195,4 +195,4 @@ Com `prefers-reduced-motion: reduce` nada se mexe (regra global no fim do `app.c
 
 ## 8. Ícones
 
-Traço de 2 a 2,5 px, `currentColor`, grade 24×24, `aria-hidden="true"`; conjunto em `ICONES` (`public/js/ui.js`): `check`, `x`, `mais`, `voltar`, `seta`, `pergunta`. **Sem emoji** como ícone ou marcador (🔥, 🔒, ★, ✓, ✗ saíram das telas).
+Traço de 2 a 2,5 px, `currentColor`, grade 24×24, `aria-hidden="true"`; conjunto em `ICONES` (`public/js/nucleo/ui.js`): `check`, `x`, `mais`, `voltar`, `seta`, `pergunta`. **Sem emoji** como ícone ou marcador (🔥, 🔒, ★, ✓, ✗ saíram das telas).

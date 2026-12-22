@@ -1,11 +1,11 @@
 const inicial = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-import { tecnica } from '../dados.js';
+import { tecnica } from '../nucleo/dados.js';
 import { linksGuiasDefesa } from './guias.js';
-import * as E from '../estado.js';
-import { hoje, paraChave, deChave, nomeMes, dataLonga } from '../datas.js';
-import { esc, ICONES } from '../ui.js';
+import * as E from '../nucleo/estado.js';
+import { hoje, paraChave, deChave, nomeMes, dataLonga } from '../nucleo/datas.js';
+import { esc, ICONES } from '../nucleo/ui.js';
 import { abrirTreino, resumoPlacar, ladoPlacarTexto } from './treino.js';
-import { diasComRascunho, rascunhoDoTreino, rascunhoNovo } from '../rascunho-treino.js';
+import { diasComRascunho, rascunhoDoTreino, rascunhoNovo } from '../regras/rascunho-treino.js';
 
 const ROTULOS = {
   tipo: { aula: 'Aula', rola: 'Rola', drill: 'Drill' },

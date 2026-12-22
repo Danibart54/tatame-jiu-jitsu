@@ -1,11 +1,11 @@
 // A central recebe só resultados de um ensaio fixo. Nenhuma leitura de backups ou vídeo.
-import {base} from '../../public/js/dados.js';
-import {explorar} from '../../public/js/explorador.js';
-import {responderProfessor} from '../../public/js/professor-particular.js';
-import {lerPadroes} from '../../public/js/padroes.js';
-import {proximasMissoes} from '../../public/js/missoes.js';
-import {roteiro,decisao,avaliar,estilos} from '../../public/js/simulador.js';
-import {somarDias,diferencaDias} from '../../public/js/datas.js';
+import {base} from '../../public/js/nucleo/dados.js';
+import {explorar} from '../../public/js/regras/explorador.js';
+import {responderProfessor} from '../../public/js/regras/professor-particular.js';
+import {lerPadroes} from '../../public/js/regras/padroes.js';
+import {proximasMissoes} from '../../public/js/regras/missoes.js';
+import {roteiro,decisao,avaliar,estilos} from '../../public/js/jogos/simulador.js';
+import {somarDias,diferencaDias} from '../../public/js/nucleo/datas.js';
 import {especialidades} from './desempenho.mjs';
 
 export function estrategia(golpe,porId,preferida) {

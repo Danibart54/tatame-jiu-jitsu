@@ -121,7 +121,7 @@ node tools/videos.mjs catalogar
 node reports/integridade/verificar.mjs
 node tools/testar-regras.mjs
 node tools/testar-gerador.mjs
-node --test tools/videos/*.test.mjs
+node --test tools/testes/*.test.mjs
 ```
 
 Os comandos de curadoria não publicam no Firebase. O catálogo é derivado das fichas públicas já geradas, com uma entrada por ID. Os vínculos históricos permanecem legíveis sem alegar validação visual. Os metadados de trabalho e rascunhos ficam em `videos/curadoria.json`, ignorado pelo Git. A verificação expira após sete dias ou mudança de vínculos. Repita verificar antes de novas decisões. A reconsulta preserva revisões quando título, duração e vínculos são iguais. Esses campos não detectam toda edição do vídeo. Confira novamente se suspeitar de mudança. Use uma cópia local por operador e não rode duas escritas em paralelo.

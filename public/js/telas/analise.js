@@ -1,12 +1,12 @@
-import { montarRelato } from '../relatar.js';
-import { hoje } from '../datas.js';
+import { montarRelato } from '../nucleo/relatar.js';
+import { hoje } from '../nucleo/datas.js';
 // Análise de uma posição: vídeo + ficha (recolhida) → 5 perguntas → resultado.
-import { base, prepararQuiz, tecnica, nomeBloco, nomePrincipio, tecnicasDaFase, serveNoFoco, NOMES_FOCO } from '../dados.js';
-import * as E from '../estado.js';
-import { perfilQuiz } from '../adaptativo.js';
-import { esc, nivelHtml, modalidadeHtml, toast, embaralhar, pontaHtml, ICONES, montarDesenhos, desenhoPosicaoHtml } from '../ui.js';
-import { posicaoDoTexto } from '../dados.js';
-import { montarVideo, montarTrechoIframe, textoTrecho } from '../video.js';
+import { base, prepararQuiz, tecnica, nomeBloco, nomePrincipio, tecnicasDaFase, serveNoFoco, NOMES_FOCO } from '../nucleo/dados.js';
+import * as E from '../nucleo/estado.js';
+import { perfilQuiz } from '../regras/adaptativo.js';
+import { esc, nivelHtml, modalidadeHtml, toast, embaralhar, pontaHtml, ICONES, montarDesenhos, desenhoPosicaoHtml } from '../nucleo/ui.js';
+import { posicaoDoTexto } from '../nucleo/dados.js';
+import { montarVideo, montarTrechoIframe, textoTrecho } from '../nucleo/video.js';
 import { lutasHtml } from './lutas.js';
 
 // ---------- sessão de estudo (fica na memória enquanto o app está aberto) ----------

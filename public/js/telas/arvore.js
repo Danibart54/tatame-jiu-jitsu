@@ -1,6 +1,6 @@
-import { guiasDefesa, tecnica, serveNoFoco, NOMES_MODALIDADE } from '../dados.js';
-import { obter } from '../estado.js';
-import { esc, escolherTecnica, modalidadeHtml, nivelHtml } from '../ui.js';
+import { guiasDefesa, tecnica, serveNoFoco, NOMES_MODALIDADE } from '../nucleo/dados.js';
+import { obter } from '../nucleo/estado.js';
+import { esc, escolherTecnica, modalidadeHtml, nivelHtml } from '../nucleo/ui.js';
 
 const rotulos = {
   continuacao: 'Continuar a sequência',

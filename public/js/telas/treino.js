@@ -1,16 +1,16 @@
 import { editarMissoes } from './missoes.js';
 ﻿// Registro de treino em ~30 segundos: quase tudo por toques.
 import { editarRolas } from './rolas.js';
-import { normalizarRolas } from '../rolas.js';
-import { base, guiasDefesa, tecnica } from '../dados.js';
-import * as E from '../estado.js';
-import { abrirFolha, fecharFolha, esc, escolherTecnica, toast, ICONES } from '../ui.js';
-import { dataLonga, dataCurta, hoje } from '../datas.js';
+import { normalizarRolas } from '../regras/rolas.js';
+import { base, guiasDefesa, tecnica } from '../nucleo/dados.js';
+import * as E from '../nucleo/estado.js';
+import { abrirFolha, fecharFolha, esc, escolherTecnica, toast, ICONES } from '../nucleo/ui.js';
+import { dataLonga, dataCurta, hoje } from '../nucleo/datas.js';
 import { regraAceita } from './regra.js';
-import { CUMPRIU, normalizarRegra, regra } from '../regra-do-dia.js';
+import { CUMPRIU, normalizarRegra, regra } from '../jogos/regra-do-dia.js';
 import { mostrarBalanco } from './balanco.js';
-import { aoMudarSituacao } from '../sincronizacao.js';
-import { escopoRascunho, novaChave, guardarRascunho, apagarRascunho, rascunhoDoTreino, rascunhoNovo } from '../rascunho-treino.js';
+import { aoMudarSituacao } from '../nucleo/sincronizacao.js';
+import { escopoRascunho, novaChave, guardarRascunho, apagarRascunho, rascunhoDoTreino, rascunhoNovo } from '../regras/rascunho-treino.js';
 // Ao trocar de conta, remova a folha antes que dados do perfil anterior
 // possam ser vistos ou gravados pelo novo usuário.
 let escopoAtivo = escopoRascunho();

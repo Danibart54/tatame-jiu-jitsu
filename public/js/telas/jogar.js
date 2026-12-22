@@ -1,10 +1,10 @@
 // Área Jogar: regra do dia, princípio secreto, chefão da semana e baralho. Tudo é treino livre.
-import * as B from '../baralho.js';
-import { base, posicaoDoTexto, serveNoFoco, tecnica } from '../dados.js';
-import { dataCurta, hoje } from '../datas.js';
-import * as E from '../estado.js';
-import { descobertas } from '../regra-do-dia.js';
-import { esc, ICONES, toast } from '../ui.js';
+import * as B from '../jogos/baralho.js';
+import { base, posicaoDoTexto, serveNoFoco, tecnica } from '../nucleo/dados.js';
+import { dataCurta, hoje } from '../nucleo/datas.js';
+import * as E from '../nucleo/estado.js';
+import { descobertas } from '../jogos/regra-do-dia.js';
+import { esc, ICONES, toast } from '../nucleo/ui.js';
 import { montarRegra } from './regra.js';
 
 const NOMES_TIPO = { proteger: 'Proteger', sair: 'Sair', controlar: 'Controlar', derrubar: 'Derrubar', inverter: 'Raspar', finalizar: 'Finalizar', passar: 'Passar' };

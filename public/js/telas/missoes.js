@@ -1,8 +1,8 @@
-import { base, tecnica } from '../dados.js';
-import { dataCurta } from '../datas.js';
-import { obter } from '../estado.js';
-import { esc } from '../ui.js';
-import { proximasMissoes, historicoMissoes, registrosMissoes } from '../missoes.js';
+import { base, tecnica } from '../nucleo/dados.js';
+import { dataCurta } from '../nucleo/datas.js';
+import { obter } from '../nucleo/estado.js';
+import { esc } from '../nucleo/ui.js';
+import { proximasMissoes, historicoMissoes, registrosMissoes } from '../regras/missoes.js';
 
 const concluidas = itens => itens.filter(m => m.feito === m.meta).length;
 const metaTexto = m => m.meta + '×';

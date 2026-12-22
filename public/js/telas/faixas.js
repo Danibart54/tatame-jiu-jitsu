@@ -1,6 +1,6 @@
-import { faixaAtual, FAIXAS_ESTUDO } from '../faixas.js';
-import { dataCurta, deChave, hoje, paraChave } from '../datas.js';
-import { esc } from '../ui.js';
+import { faixaAtual, FAIXAS_ESTUDO } from '../regras/faixas.js';
+import { dataCurta, deChave, hoje, paraChave } from '../nucleo/datas.js';
+import { esc } from '../nucleo/ui.js';
 
 export function jornada(estado, tecnicas, conquistas, limite = hoje()) {
   const eventos = [];
