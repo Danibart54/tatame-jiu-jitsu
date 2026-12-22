@@ -1058,6 +1058,14 @@ export function excluirNota(id) {
   estado.excluidos[id] = new Date().toISOString();
   salvar();
 }
+/** Marca (ou desmarca) a dúvida do treino como já perguntada ao professor. */
+export function marcarDuvida(treinoId, perguntada) {
+  const t = estado.treinos.find((x) => x.id === treinoId);
+  if (!t) return;
+  t.duvidaPerguntada = perguntada ? String(t.duvidas ?? '').trim() : '';
+  t.editadoEm = new Date().toISOString();
+  salvar();
+}
 export const notaDoTreino = (treinoId) => (treinoId ? estado.caderno.find((n) => n.treinoId === treinoId) : undefined);
 /** O campo do caderno no registro de treino. `antes`: técnicas do treino antes desta edição. */
 export function anotarTreino(treino, texto, antes = []) {

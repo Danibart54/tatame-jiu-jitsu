@@ -15,6 +15,9 @@ export function normalizarCaderno(lista) {
     .sort((a, b) => a.data.localeCompare(b.data) || a.criadoEm.localeCompare(b.criadoEm) || a.id.localeCompare(b.id));
 }
 
+/** Dúvida do treino ainda não perguntada. Guarda o texto perguntado: se o aluno mudar a dúvida, ela reabre. */
+export const duvidaAberta = (t) => { const d = String(t?.duvidas ?? '').trim(); return !!d && t.duvidaPerguntada !== d; };
+
 /** Anotações ligadas à técnica, da mais nova para a mais antiga. */
 export const daTecnica = (notas, id) => notas.filter((n) => n.tecnicaIds.includes(id)).reverse();
 
@@ -31,7 +34,7 @@ const simples = (s) => String(s ?? '').normalize('NFD').replace(/\p{M}/gu, '').t
 export function linhaDoTempo(notas, treinos, { busca = '', duvidas = false, nome = () => '' } = {}) {
   const itens = [
     ...(duvidas ? [] : notas.map((n) => ({ tipo: 'nota', ...n }))),
-    ...treinos.filter((t) => String(t.duvidas ?? '').trim()).map((t) => ({ tipo: 'duvida', id: t.id, data: t.data, texto: t.duvidas.trim(), tecnicaIds: t.tecnicaIds ?? [], criadoEm: t.criadoEm ?? '' })),
+    ...treinos.filter((t) => (duvidas ? duvidaAberta(t) : String(t.duvidas ?? '').trim())).map((t) => ({ tipo: 'duvida', aberta: duvidaAberta(t), id: t.id, data: t.data, texto: t.duvidas.trim(), tecnicaIds: t.tecnicaIds ?? [], criadoEm: t.criadoEm ?? '' })),
   ];
   const palavras = simples(busca).split(/\s+/).filter(Boolean);
   return itens.filter((x) => {

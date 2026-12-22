@@ -109,7 +109,7 @@ export function abrirNota({ nota, tecnicaId, aoMudar, dados, aviso = '' } = {}) 
 let busca = '', soDuvidas = false;
 export function renderCaderno(el) {
   const estado = E.obter();
-  const temDuvida = estado.treinos.some((t) => String(t.duvidas ?? '').trim()), vazio = !estado.caderno.length && !temDuvida;
+  const temDuvida = estado.treinos.some(C.duvidaAberta), vazio = !estado.caderno.length && !estado.treinos.some((t) => String(t.duvidas ?? '').trim());
   if (!temDuvida) soDuvidas = false;
   const refazer = () => { if (el.querySelector('.caderno')) renderCaderno(el); };
   el.innerHTML = `<div class="caderno">
@@ -132,11 +132,16 @@ export function renderCaderno(el) {
       const titulo = x.data === dia ? '' : `<h3>${esc(dataLonga(x.data))}${x.data.slice(0, 4) === hoje().slice(0, 4) ? '' : ` de ${x.data.slice(0, 4)}`}</h3>`;
       dia = x.data;
       const ligadas = nomes(x.tecnicaIds, true);
-      return `${titulo}<article class="cartao">${x.tipo === 'duvida' ? '<span class="selo sol">Dúvida do treino</span>' : ''}
+      return `${titulo}<article class="cartao">${x.tipo === 'duvida' ? `<span class="selo ${x.aberta ? 'sol' : ''}">${x.aberta ? 'Dúvida do treino' : 'Dúvida já perguntada'}</span>` : ''}
         <p class="nota-texto">${esc(x.texto)}</p>${ligadas ? `<p class="apoio">${ligadas}</p>` : ''}
-        ${x.tipo === 'nota' ? `<button type="button" class="botao texto" data-nota="${esc(x.id)}">Editar</button>` : ''}</article>`;
+        ${x.tipo === 'nota' ? `<button type="button" class="botao texto" data-nota="${esc(x.id)}">Editar</button>` : `<button type="button" class="botao texto" data-duvida="${esc(x.id)}" data-aberta="${x.aberta}">${x.aberta ? 'Já perguntei' : 'Ainda não perguntei'}</button>`}</article>`;
     }).join('') || '<p class="vazio">Nada encontrado com essa busca.</p>';
     ligarNotas(caixa, null, refazer);
+    caixa.querySelectorAll('[data-duvida]').forEach((b) => b.addEventListener('click', () => {
+      E.marcarDuvida(b.dataset.duvida, b.dataset.aberta === 'true');
+      refazer();
+      el.querySelector(`[data-duvida="${CSS.escape(b.dataset.duvida)}"]`)?.focus();
+    }));
   };
   listar();
   el.querySelector('#busca-caderno').addEventListener('input', ({ target }) => { busca = target.value; listar(); });

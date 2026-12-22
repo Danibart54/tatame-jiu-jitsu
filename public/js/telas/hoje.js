@@ -246,7 +246,8 @@ export function renderHoje(el, irPara) {
         ${exame ? '' : '<a class="botao texto" href="#/planejamento/exame">Marcar a data do exame</a>'}
       </section>
       <section class="registrar" aria-labelledby="t-treino">
-        <h3 id="t-treino" class="visual-oculto">Depois do treino</h3>
+        <h3 id="t-treino" class="visual-oculto">Treino</h3>
+        <a class="botao secundario largo mb-pre" href="#/pretreino">Ler antes do treino · 1 minuto</a>
         <button type="button" class="botao ${treinouHoje.length ? 'discreto' : ''} largo alto" data-treino>${rascunhoNovo(data) ? 'Continuar treino não terminado' : `${ICONES.mais}${treinouHoje.length ? 'Registrar outro treino' : 'Registrar treino de hoje'}`}</button>
         ${treinouHoje.length ? '<p class="apoio">Treino de hoje registrado. Hoje já conta na sequência.</p>' : ''}
       </section>
