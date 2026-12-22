@@ -24,7 +24,7 @@ Antes de abrir as instruções, tente identificar o que você prende, para onde 
 
 ## Limites do teste
 
-A sequência segue os quatro passos e o erro comum da ficha S01. A animação é um esquema para avaliar legibilidade. A validação técnica das poses com duas fontes ainda está pendente. O protótipo não faz parte do app nem salva progresso.
+A sequência segue os quatro passos e o erro comum da ficha S01. A animação é um esquema para avaliar legibilidade. A ficha S01 incorpora a sequência em um visualizador separado. O protótipo não faz parte do app nem salva progresso.
 
 O modelo calcula as posições das articulações no espaço e as projeta em SVG. Os alvos de mãos e pés e os ângulos dos troncos são próprios deste teste. O teste original permanece independente do editor para comparação.
 
@@ -34,6 +34,6 @@ Execute `node tools/boneco/testar.mjs` na raiz para conferir o texto da ficha, a
 
 A fonte da biblioteca é `data/boneco/acervo.json`. O editor usa sete poses de execução e cinco de erro. O motor `public/js/boneco.js` usa direção, alcance e direção de dobra para reconstruir braços e pernas de comprimento fixo em três dimensões e desenhá-los em SVG. A lista de camadas muda na metade da transição.
 
-O gerador verifica o catálogo, as articulações, as fontes distintas e os passos. Só inclui sequências marcadas como validadas e as poses que elas usam em `public/data/bonecos.json`. As URLs de S01 vêm da ficha e ainda precisam de conferência por pose. O arquivo público está vazio enquanto a sequência for experimental.
+O gerador verifica o catálogo, as articulações, as fontes distintas e os passos. Só inclui sequências marcadas como validadas e as poses que elas usam em `public/data/bonecos.json`. S01 é a primeira ficha com visualização. As referências técnicas estão em `decisions/2026-12-22.md`.
 
 Altere `oficina.html` para editar a interface. Execute `node tools/boneco/editor.mjs` para incorporar o motor, as poses e o texto da ficha em `editor.html`. O editor desta etapa trabalha apenas com S01. Para conferir, execute `node --test tools/videos/boneco.test.mjs` e `node tools/testar-gerador.mjs`.

@@ -267,8 +267,11 @@ export function renderTecnica(el, id, irPara) {
     ${t.apelidos?.length ? `<p class="apoio">Também chamada de ${esc(t.apelidos.slice(0, 4).join(', '))}</p>` : ''}
     <div class="linha mt-2">${nivelHtml(t.nivel)}<span class="selo">${esc(nomeBloco(t.bloco))}</span>${modalidadeHtml(t)}
       ${t.obrigatoria ? '<span class="selo obrigatoria">Obrigatória do exame</span>' : ''}${p.dominada ? '<span class="selo certo">Dominada</span>' : ''}</div>
+    ${t.id==='S01'?'<button type="button" class="botao secundario mt-2" data-ver-movimento>Ver movimento com bonecos ↓</button>':''}
     <div class="estudo-video">
-    <div data-video></div>
+    <div class="estudo-fontes"><div data-video></div>
+      ${t.id==='S01'?'<section class="cartao upa" id="movimento" tabindex="-1" aria-label="Bonecos articulados">Carregando movimento…</section>':''}
+    </div>
     <div class="estudo-ficha">
     <div class="linha sem-quebra mt-3">${pontaTecnicaHtml(p, { tamanho: 'm' })}<p class="sutil pequeno sem-margem">${p.tentativas ? `${p.tentativas} análise(s), ${p.perguntas ? Math.round((p.acertos / p.perguntas) * 100) : 0}% de acerto.` : 'Ainda não estudada.'}
       ${p.revisao ? ` Próxima revisão: ${p.revisao.proxima.split('-').reverse().join('/')} (${p.revisao.etapa}ª de 3).` : ''}</p></div>
@@ -288,4 +291,23 @@ export function renderTecnica(el, id, irPara) {
   el.querySelector('[data-analisar]').addEventListener('click', () => estudar('avulsa', { tecnicaId: id, youtubeId }, irPara));
   el.querySelector('[data-na-aula]').addEventListener('click', () => abrirModoTatame(t));
   montarDesenhos(el);
+  const alvo=el.querySelector('#movimento');
+  if(alvo){
+    el.querySelector('[data-ver-movimento]').onclick=()=>{
+      alvo.focus({preventScroll:true});
+      alvo.scrollIntoView({block:'center'});
+    };
+    const abrir=async()=>{
+      try{
+        const [{montarBarrigada},banco]=await Promise.all([
+          import('./barrigada.js'),fetch('data/bonecos.json').then(r=>r.json())
+        ]);
+        if(alvo.isConnected)montarBarrigada(alvo,t,banco);
+      }catch{
+        alvo.innerHTML='<p>Não foi possível carregar a animação.</p><button type="button" class="botao secundario">Tentar novamente</button>';
+        alvo.querySelector('button').onclick=abrir;
+      }
+    };
+    abrir();
+  }
 }

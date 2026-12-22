@@ -1,7 +1,7 @@
 // Service worker: app instalável e utilizável offline (os vídeos precisam de internet).
-const VERSAO = 'tatame-v61';
+const VERSAO = 'tatame-v62';
 const ARQUIVOS = [
-  'js/boneco.js','data/bonecos.json',
+  'js/boneco.js','js/telas/barrigada.js','data/bonecos.json',
   'js/baralho.js', 'js/sorteio.js', 'js/principio-secreto.js', 'js/regra-do-dia.js', 'js/telas/jogar.js', 'js/telas/luta.js', 'js/telas/principio.js', 'js/telas/regra.js', 'css/jogar.css',
   'js/balanco.js','js/telas/balanco.js','css/balanco.css',
   'js/planejamento.js','js/telas/planejamento.js','css/planejamento.css',
@@ -60,7 +60,7 @@ self.addEventListener('message', (e) => {
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(
     // O arquivo integral é apenas para ferramentas e clientes legados.
-    ARQUIVOS.filter(a => a !== 'data/bonecos.json' && a !== 'js/boneco.js' && a !== 'data/tecnicas.json' && !PACOTES.includes(a))
+    ARQUIVOS.filter(a => a !== 'js/telas/barrigada.js' && a !== 'data/bonecos.json' && a !== 'js/boneco.js' && a !== 'data/tecnicas.json' && !PACOTES.includes(a))
   ).then(() => herdarPacotes(c))).then(() => self.skipWaiting()));
 });
 

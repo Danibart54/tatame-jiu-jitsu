@@ -1239,3 +1239,18 @@ h2,h3,h4 { letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere;
 .m-rascunho { display: inline-block; width: 8px; height: 8px; border-radius: 2px; border: 2px dashed var(--primaria-linha); box-sizing: border-box; }
 .rascunho-treino { margin-bottom: var(--e-3); }
 #dia-treino { width: 100%; max-width: 16rem; }
+
+/* Barrigada · o desenho é carregado somente na ficha S01. */
+.estudo-fontes { min-width: 0; }
+.upa { margin-top: var(--e-4); padding: clamp(10px,2vw,20px); }
+.upa-cabeca, .upa-acoes { display:flex; align-items:center; gap:8px; justify-content:space-between; flex-wrap:wrap; }
+.upa-cabeca { font-size: .85rem; font-weight: 650; }
+.upa-cabeca h3 { margin: 0; font-size: 1.12rem; }
+.upa-cabeca b { margin-left:auto; }
+.upa-cabeca span::before { content:''; display:inline-block; width:14px; height:14px; margin-right:5px; vertical-align:-2px; }
+.upa-eu::before { background:#285c96; border:2px solid #0b274c; border-radius:50%; }
+.upa-par::before { background:var(--sol); border:2px dashed #792d16; border-radius:4px; }
+.upa svg { width:100%; display:block; margin-block:12px; border-radius:12px; }
+.upa input[type=range] { width:100%; min-height:44px; accent-color:var(--primaria); margin:0; padding:0; cursor:ew-resize; }
+.upa-acoes .botao { min-height:44px; font-size:.875rem; padding:8px; flex:1; }
+.upa p { margin-top:12px; margin-bottom:0; min-height:3em; }
