@@ -46,7 +46,7 @@ export async function pesquisar(alvo, lista, verificar=consultarVideos) {
   const url = new URL('https://www.googleapis.com/youtube/v3/search');
   url.search = new URLSearchParams({
     key: chave('YOUTUBE_API_KEY'), part: 'snippet', type: 'video',
-    q: (guia && alvo.segunda ? 'BJJ technique ' : 'jiu jitsu aula ') + alvo.nome.trim(), videoEmbeddable: 'true',
+    q: (alvo.portugues ? 'jiu jitsu aula em português ' : guia && alvo.segunda ? 'BJJ technique ' : 'jiu jitsu aula ') + alvo.nome.trim(), videoEmbeddable: 'true',
     relevanceLanguage: 'pt', regionCode: 'BR', order: 'relevance', maxResults: '20',
     fields: 'items(id(videoId),snippet(liveBroadcastContent))'
   });
@@ -63,9 +63,9 @@ export async function pesquisar(alvo, lista, verificar=consultarVideos) {
   // pelo canal como prova de identidade. Empates mantêm a relevância do YouTube.
   const canais = canaisDeReferencia(lista);
   const videos = await verificar([...ids]);
-  return videos.filter(v => v.disponivel).map(v => {
+  return videos.filter(v => v.disponivel && (!alvo.portugues || /^pt(-|$)/i.test(v.idioma))).map(v => {
     const confiavel = canais.has(v.canal_id);
-    const prioridade = (confiavel ? 4 : 0) + (/^pt(-|$)/i.test(v.idioma) ? 2 : 0)
+    const prioridade = (confiavel ? 4 : 0) + (/^pt(-|$)/i.test(v.idioma) ? (guia ? 6 : 2) : 0)
       + (v.duracao_seg >= 30 && v.duracao_seg <= 600 ? 1 : 0);
     return {...v, canal: v.canal ?? '', canal_id: v.canal_id ?? '', confiavel, prioridade,
       url_fonte: 'https://www.youtube.com/watch?v=' + v.youtube_id};

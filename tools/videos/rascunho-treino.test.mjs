@@ -29,10 +29,10 @@ test('edição não salva fica no treino e não aparece como treino novo; dado e
   assert.equal(R.rascunhoDoTreino('id-1').dados.data, '2026-12-10');
   assert.equal(R.rascunhoNovo('2026-12-10'), null);
   assert.equal(R.diasComRascunho().size, 0);
-  mem.set('tatame.treino.rascunhos', '{"id-1":{"dados":null},"novo-a":7}');
+  mem.set(R.escopoRascunho(), '{"id-1":{"dados":null},"novo-a":7}');
   assert.equal(R.rascunhoDoTreino('id-1'), null);
   assert.equal(R.diasComRascunho().size, 0);
-  mem.set('tatame.treino.rascunhos', 'quebrado');
+  mem.set(R.escopoRascunho(), 'quebrado');
   assert.equal(R.rascunhoNovo('2026-12-10'), null);
 });
 
@@ -48,4 +48,15 @@ test('mudar o treino de dia move o mesmo registro e não reinicia revisões já 
   E.salvarTreino({ ...t, data: '2026-12-12', naoFuncionouIds: ['G05', 'G06'] });
   assert.equal(E.obter().progresso.G06.revisao.etapa, 1);
   assert.deepEqual(E.obter().progresso.G05.revisao, andamento);
+});
+
+test('rascunhos não passam entre visitante, contas e armazenamento antigo sem autor', () => {
+  const data = '2027-06-15';
+  const chaves = [R.escopoRascunho(), R.escopoRascunho('a'), R.escopoRascunho('b'), 'tatame.treino.rascunhos'];
+  assert.equal(new Set(chaves).size, 4);
+  for (const k of chaves.slice(1)) mem.set(k, JSON.stringify({ 'novo-x': registro(data) }));
+  assert.equal(R.rascunhoNovo(data), null);
+  R.guardarRascunho('novo-y', registro(data));
+  assert.equal(R.rascunhoNovo(data).chave, 'novo-y');
+  for (const k of chaves.slice(1)) assert.deepEqual(Object.keys(JSON.parse(mem.get(k))), ['novo-x']);
 });

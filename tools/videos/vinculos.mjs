@@ -8,7 +8,7 @@ function elegivel(v,f) {
   const q=v?.qualidade?.[f.tecnica_id];
   return v?.oficial===true && v.disponivel===true && /^[\w-]{11}$/.test(v.youtube_id) &&
     Number.isSafeInteger(v.duracao_seg) && f.fim_seg<=v.duracao_seg &&
-    f.fim_seg-f.inicio_seg<30 && boa(q?.nota) && boa(q.criterios?.seguranca) &&
+    f.fim_seg-f.inicio_seg<=30 && boa(q?.nota) && boa(q.criterios?.seguranca) &&
     boa(q.criterios?.compatibilidade);
 }
 

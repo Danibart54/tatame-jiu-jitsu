@@ -4,6 +4,7 @@ import { abrirTreino } from './treino.js';
 import { montarDNA } from './dna.js';
 import { montarPadroes } from './padroes.js';
 import { montarMapaJogo } from './mapa-jogo.js';
+import { painelMensal } from './balanco.js';
 import { montarRolas } from './rolas.js';
 import { montarRevisaoRola } from './revisar-rola.js';
 import { montarMapaConhecimento } from './mapa-conhecimento.js';
@@ -227,6 +228,7 @@ export function renderProgresso(el, irPara) {
     </nav>
     <div id="resumo">
     ${placarTreino()}
+    ${painelMensal(est, hoje())}
     <section class="cartao" id="jogo-dna" aria-labelledby="t-dna" data-dna></section>
     ${faixasHtml(est, base.tecnicas, conquistas, true)}
 

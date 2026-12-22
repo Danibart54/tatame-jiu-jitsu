@@ -8,7 +8,19 @@ import { abrirFolha, fecharFolha, esc, escolherTecnica, toast, ICONES } from '..
 import { dataLonga, dataCurta, hoje } from '../datas.js';
 import { regraAceita } from './regra.js';
 import { CUMPRIU, normalizarRegra, regra } from '../regra-do-dia.js';
-import { novaChave, guardarRascunho, apagarRascunho, rascunhoDoTreino, rascunhoNovo } from '../rascunho-treino.js';
+import { mostrarBalanco } from './balanco.js';
+import { aoMudarSituacao } from '../sincronizacao.js';
+import { escopoRascunho, novaChave, guardarRascunho, apagarRascunho, rascunhoDoTreino, rascunhoNovo } from '../rascunho-treino.js';
+// Ao trocar de conta, remova a folha antes que dados do perfil anterior
+// possam ser vistos ou gravados pelo novo usuário.
+let escopoAtivo = escopoRascunho();
+aoMudarSituacao(() => {
+  const agora = escopoRascunho();
+  if (escopoAtivo === agora) return;
+  escopoAtivo = agora;
+  const folha = document.getElementById('folha');
+  if (folha?.open && folha.querySelector('[data-form-treino], [data-balanco-treino]')) fecharFolha();
+});
 const nomesGuias = (id) => guiasDefesa(id).map((g) => g.nome).join(', ');
 
 const OPCOES = {
@@ -75,6 +87,7 @@ const quando = (iso) => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', 
  * aoSalvar(data): recebe o dia do treino salvo, ou nada quando a folha fechou com rascunho.
  */
 export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
+  if (opcoes.sessao && opcoes.sessao.escopo !== escopoRascunho()) return;
   const plano = planoDoDia(data);
   const marcadas = [...new Set([plano?.tecnicaId, opcoes.tecnicaId].filter(Boolean))];
   const t = existente ? E.normalizarTreino(existente) : {
@@ -94,7 +107,7 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
   if (salvo && opcoes.tecnicaId && !dados.tecnicaIds.includes(opcoes.tecnicaId)) dados.tecnicaIds.push(opcoes.tecnicaId);
   // `base` é o formulário como abriu: igual a ela, não há o que guardar.
   const sessao = opcoes.sessao ?? {
-    chave: salvo?.chave ?? (ehEdicao ? existente.id : novaChave()), base: salvo?.base ?? null,
+    escopo: escopoRascunho(), chave: salvo?.chave ?? (ehEdicao ? existente.id : novaChave()), base: salvo?.base ?? null,
     editadoEm: salvo ? salvo.editadoEm : existente?.editadoEm ?? null, retomadoEm: salvo?.em ?? null,
     mudouFora: !!salvo && ehEdicao && (existente.editadoEm ?? null) !== salvo.editadoEm,
   };
@@ -103,7 +116,7 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
   const reabrir = (extra) => abrirTreino(dados.data, { ...dados, _novo: !ehEdicao }, aoSalvar, { ...extra, sessao });
 
   const corpo = abrirFolha(ehEdicao ? 'Editar treino' : 'Registrar treino', `
-    <form data-form>
+    <form data-form data-form-treino>
       ${sessao.retomadoEm ? `<div class="aviso-ajustes rascunho-treino"><p class="sem-margem">Continuando de onde você parou (${esc(quando(sessao.retomadoEm))}).${sessao.mudouFora ? ' <strong>Este treino mudou depois disso, em outro aparelho.</strong> Salvar aqui substitui aquela versão.' : ''}</p>
         <button type="button" class="botao discreto" data-descartar>${ehEdicao ? 'Descartar alterações' : 'Começar do zero'}</button></div>` : ''}
       <label class="campo" for="dia-treino">Dia do treino</label>
@@ -151,7 +164,7 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
       <p class="apoio" data-guardado></p>
     </form>`, () => {
     // Fechou sem salvar: o rascunho já está guardado.
-    if (encerrado) return;
+    if (encerrado || sessao.escopo !== escopoRascunho()) return;
     if (temRascunho) toast('Rascunho guardado. Abra este dia para continuar.');
     if (location.hash === rota) aoSalvar?.();
   });
@@ -251,7 +264,7 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
   });
   /** Guarda o que está na tela, se algo mudou desde que o formulário abriu. */
   function guardar() {
-    if (encerrado || !corpo.isConnected || !corpo.querySelector('[data-form]')) return;
+    if (encerrado || sessao.escopo !== escopoRascunho() || !corpo.isConnected || !corpo.querySelector('[data-form]')) return;
     const { _novo, ...foto } = { ...dados, ...lerTextos() };
     const agora = JSON.stringify(foto);
     sessao.base ??= agora;
@@ -281,6 +294,7 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
     corpo.querySelector('#dia-por-extenso').textContent = dataLonga(novo);
   });
   corpo.querySelector('[data-descartar]')?.addEventListener('click', () => {
+    if (sessao.escopo !== escopoRascunho()) return;
     if (!confirm(ehEdicao ? 'Descartar as alterações não salvas deste treino?' : 'Apagar este rascunho e começar do zero?')) return;
     encerrado = true;
     apagarRascunho(sessao.chave);
@@ -363,6 +377,7 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
   });
 
   corpo.querySelector('[data-excluir]')?.addEventListener('click', () => {
+    if (sessao.escopo !== escopoRascunho()) return;
     if (!confirm('Excluir este treino?')) return;
     encerrado = true;
     apagarRascunho(sessao.chave);
@@ -373,6 +388,7 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
   });
   corpo.querySelector('[data-form]').addEventListener('submit', (e) => {
     e.preventDefault();
+    if (sessao.escopo !== escopoRascunho()) return;
     Object.assign(dados, lerTextos());
     if (dados.tipos.includes('rola') && !validarRolas()) return;
     if (!dados.tipos.includes('rola')) dados.funcionouRola = '';
@@ -391,7 +407,7 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
     const novas = sofridas.filter((id) => { const k = antes.indexOf(id); if (k >= 0) { antes.splice(k, 1); return false; } return true; });
     encerrado = true;
     const diaAntes = novo ? data : E.obter().treinos.find((x) => x.id === dados.id)?.data;
-    E.salvarTreino(dados);
+    const registrado = E.salvarTreino(dados);
     apagarRascunho(sessao.chave);
     fecharFolha();
     const comDefesa = novas.filter((id) => E.defesasDe(id).length);
@@ -407,5 +423,6 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
     toast(`${salvoEm}${dados.naoFuncionouIds.length || dados.plano?.funcionou === 'nao' ? ' O que não funcionou foi para a revisão.'
       : dados.plano?.testou === 'quase' ? ' A técnica volta na revisão de amanhã.' : ''}${extra ? ` ${extra}` : ''}`);
     aoSalvar?.(dados.data);
+    if (novo && sessao.escopo === escopoRascunho()) mostrarBalanco(registrado);
   });
 }

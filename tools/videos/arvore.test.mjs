@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { caminhoArvore, ramosArvore } from '../../public/js/telas/arvore.js';
+import { planoB, caminhoArvore, ramosArvore } from '../../public/js/telas/arvore.js';
 
 const dados = JSON.parse(readFileSync(new URL('../../public/data/biblioteca.json', import.meta.url)));
 const fichas = new Map(dados.tecnicas.map(t => [t.id,t]));
@@ -49,4 +49,15 @@ test('o catálogo compacto permite navegar todos os ramos sem duplicar nós e re
       assert.ok(ramosArvore(t, foco, resolver).every(r => [foco,'ambos'].includes(r.alvo.modalidade)));
     }
   }
+});
+
+test('plano B exige reação explicitamente ligada ou variação compatível do mesmo lado',()=>{
+  const t=resolver('G05'),ramos=ramosArvore(t,'todas',resolver);
+  const p=planoB(t,ramos);
+  assert.equal(p.alvo.id,t.continuacao);
+  assert.ok(p.motivo.includes(t.reacao_parceiro));
+  assert.equal(planoB(t,ramos.filter(r=>r.tipo==='defesa')),null);
+  const alvo={...t,id:'X'};
+  assert.equal(planoB(t,[{tipo:'variacao',alvo}]).alvo.id,'X');
+  assert.equal(planoB(t,[{tipo:'variacao',alvo:{...alvo,posicao_partida:'outra'}}]),null);
 });

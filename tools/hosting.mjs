@@ -14,9 +14,11 @@ export function validar(acao, sha, atual) {
 }
 
 export function conferirRevisao(sha, revisao) {
+  // O push feito pelo GITHUB_TOKEN não gera evento push para outros workflows.
+  const automatica = revisao?.event === 'workflow_dispatch' && revisao?.actor === 'github-actions[bot]';
   if (revisao?.headSha !== sha || revisao.headBranch !== 'main' ||
-      revisao.event !== 'push' || revisao.conclusion !== 'success') {
-    throw Error('Falta uma Revisão do Tatame bem-sucedida desse push na main.');
+      (revisao.event !== 'push' && !automatica) || revisao.conclusion !== 'success') {
+    throw Error('Falta uma Revisão do Tatame bem-sucedida desse commit na main.');
   }
 }
 
@@ -26,9 +28,13 @@ function conferirGitHub(sha) {
   if (main !== process.env.GITHUB_SHA || main !== git('rev-parse', 'HEAD').toString().trim()) {
     throw Error('A main mudou. Inicie uma nova execução.');
   }
-  const [revisao] = JSON.parse(gh('run', 'list', '--repo', projeto, '--workflow', 'revisao.yml',
+  let [revisao] = JSON.parse(gh('run', 'list', '--repo', projeto, '--workflow', 'revisao.yml',
     '--branch', 'main', '--event', 'push', '--commit', sha, '--limit', '1',
     '--json', 'headSha,headBranch,event,conclusion'));
+  if (!revisao) {
+    [revisao] = JSON.parse(gh('api', 'repos/' + projeto + '/actions/workflows/revisao.yml/runs?branch=main&event=workflow_dispatch&head_sha=' + sha,
+      '--jq', '[.workflow_runs[] | select(.actor.login=="github-actions[bot]") | {headSha:.head_sha,headBranch:.head_branch,event,conclusion,actor:.actor.login}]'));
+  }
   conferirRevisao(sha, revisao);
 }
 

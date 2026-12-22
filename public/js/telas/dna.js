@@ -44,8 +44,9 @@ export function montarDNA(el) {
   el.classList.add('dna');
   const inicio = eixos.findIndex(e => e.perguntas || e.relatos);
   el.innerHTML = `<h3 id="t-dna">Meu jogo</h3>
-    <p class="dna-estilo"><strong>${perfil.nome}</strong><span class="apoio">Últimos 90 dias</span></p>
+    <p class="dna-estilo"><strong>${perfil.nome}</strong><span class="apoio">${perfil.amostra} · Últimos 90 dias</span></p>
     <p class="apoio">${leitura(perfil)}</p>
+    ${perfil.passagens ? `<p class="apoio">Passagens por família · ${perfil.passagens.pressao} de pressão, ${perfil.passagens.movimento} de movimento e ${perfil.passagens.outras} sem classificação.</p>` : ''}
     <div class="linha">
       <button type="button" class="botao secundario" data-registrar>Registrar treino</button>
       <button type="button" class="botao texto" data-abrir-jogo>Ver mapa de conhecimento →</button>
@@ -66,7 +67,8 @@ export function montarDNA(el) {
       <p class="apoio">Cada anel vale 25 pontos. O centro representa 0% e a borda, 100%. Traços na lista indicam falta de dados.</p>
       <p class="apoio">Quiz mostra acertos de todo o histórico. Treino estima a execução nos últimos 90 dias. Vale um ponto se saiu, meio se quase saiu e zero na falha. Sem tentativa registrada, o placar pode destacar apenas os acertos.</p>
       <p class="apoio">Por técnica e treino, usamos primeiro o total de tentativas com o placar, depois os eventos detalhados, o plano, a falha marcada ou o placar simples. Controles entram em transições. Sofrer um golpe não reduz a nota de ataque.</p>
-      <p class="apoio">O estilo estima a ação mais frequente a partir de três treinos. Contamos raspagens, passagens, finalizações, defesas ou recuperações, costas e quedas. Empate ou liderança abaixo de 40% indica jogo versátil. Pressão e contra-ataque são hipóteses a conferir com o professor.</p>
+      <p class="apoio">O estilo estima a ação mais frequente a partir de três treinos. Contamos raspagens, passagens, finalizações, defesas ou recuperações, costas e quedas. Empate ou liderança abaixo de 40% indica jogo versátil. Entre três e sete treinos o perfil é preliminar. A partir de oito, indica uma tendência recorrente.</p>
+      <p class="apoio">O subtipo de passador exige técnicas identificáveis em pelo menos três treinos e 60% das passagens na mesma família. O toreando conta como movimento e o body lock como pressão. A classificação usa a técnica registrada e não mede a velocidade real.</p>
     </details></details>`;
   const botoes = el.querySelectorAll('[data-eixo]');
   function selecionar(i) {

@@ -1,4 +1,4 @@
-import { tecnica, serveNoFoco, NOMES_MODALIDADE } from '../dados.js';
+import { guiasDefesa, tecnica, serveNoFoco, NOMES_MODALIDADE } from '../dados.js';
 import { obter } from '../estado.js';
 import { esc, escolherTecnica, modalidadeHtml, nivelHtml } from '../ui.js';
 
@@ -48,6 +48,32 @@ export function caminhoArvore(param, foco, resolver = tecnica) {
   return caminho;
 }
 
+// Não tratar uma defesa do parceiro ou a entrada de outra posição como
+// alternativa de quem iniciou o golpe. Só a reação explícita autoriza encadear.
+export function planoB(t, ramos, progresso = {}) {
+  if (t.reacao_parceiro?.trim()) {
+    const resposta = ramos.find(r => r.tipo === 'continuacao' && r.alvo.id === t.continuacao &&
+      r.reacao === t.reacao_parceiro && serveNoFoco(r.alvo, t.modalidade));
+    if (resposta) return { alvo: resposta.alvo, motivo: 'Se o parceiro reagir assim · ' + resposta.reacao };
+  }
+  const estudada = alvo => Number(!!progresso[alvo.id]?.aprovacoes);
+  const opcao = ramos.filter(r => r.tipo === 'variacao' && r.alvo.posicao_partida === t.posicao_partida &&
+    r.alvo.objetivo_tipo === t.objetivo_tipo && serveNoFoco(r.alvo, t.modalidade) && r.alvo.nivel <= t.nivel)
+    .sort((a,b) => estudada(b.alvo) - estudada(a.alvo) || a.alvo.nivel - b.alvo.nivel)[0];
+  return opcao ? { alvo: opcao.alvo, motivo: 'Recomece na mesma posição e compare esta variação.' } : null;
+}
+
+export function planoBHtml(t, ramos) {
+  const alternativa = planoB(t, ramos, obter().progresso);
+  if (!alternativa) return '';
+  return `<div class="arv-plano">
+    <strong>Plano B</strong>
+    <p>${esc(alternativa.motivo)}</p>
+    <a href="#/laboratorio/${esc(alternativa.alvo.id)}">Ensaiar · ${esc(alternativa.alvo.nome)} →</a>
+    <p class="apoio">Só antes do encaixe final. Pare ao primeiro sinal de desistência ou desconforto.</p>
+  </div>`;
+}
+
 const rota = caminho => '#/arvore/' + caminho.map(t => encodeURIComponent(t.id)).join('~');
 
 function ramoHtml(r, caminho) {
@@ -68,7 +94,12 @@ export function renderArvore(el, irPara, id = 'G02') {
   const caminho = caminhoArvore(id, foco);
   const atual = caminho.at(-1);
   const ramos = atual ? ramosArvore(atual, foco) : [];
-  const grupos = Object.entries(rotulos).map(([tipo, titulo]) => {
+  const guias = atual ? guiasDefesa(atual.id) : [];
+  const grupoGuias = guias.length ? `<section class="arv-grupo" data-ramo="guia">
+    <h4>Defesa em três passos</h4><div>${guias.map(g => `<a class="arv-no" href="#/guia/${esc(g.id)}">
+      <strong>${esc(g.nome)}</strong><span>${esc(g.posicao_partida)}</span><b aria-hidden="true">→</b></a>`).join('')}</div>
+  </section>` : '';
+  const grupos = grupoGuias + Object.entries(rotulos).map(([tipo, titulo]) => {
     const opcoes = ramos.filter(r => r.tipo === tipo);
     return opcoes.length ? `<section class="arv-grupo" data-ramo="${tipo}">
       <h4>${titulo}</h4><div>${opcoes.map(r => ramoHtml(r, caminho)).join('')}</div>
@@ -102,6 +133,7 @@ export function renderArvore(el, irPara, id = 'G02') {
             <a class="botao" href="#/laboratorio/${encodeURIComponent(atual.id)}">Praticar no laboratório</a>
             <a class="botao texto" href="#/tecnica/${encodeURIComponent(atual.id)}">Estudar técnica →</a>
           </div>
+          ${planoBHtml(atual, ramos)}
         </article>
         <div class="arv-ramos">${grupos || '<p>Sem ramificações verificadas neste foco. Busque outra técnica para explorar.</p>'}</div>
       </div>`}

@@ -133,3 +133,33 @@ test('o complemento privado só roda uma vez e preserva a revisão, o uso e os t
   assert.deepEqual(ler(arquivo)[youtube_id].trechos,[trecho]);
   assert.equal(ler(arquivo)[youtube_id].complemento,undefined);
 });
+
+test('monitor retira análise desatualizada, identifica substituição e recupera a fonte sem Gemini', async t=>{
+  const {monitorarVideos}=await import('./monitor.mjs');
+  const {alvos}=await import('./pesquisador.mjs');
+  const {b,arquivo}=preparar(t);
+  const lote={pendentes:[],falhas:{},parciais:{}};
+  const salvar=t.mock.fn();
+  const monitor=dados=>monitorarVideos(b,lote,join(arquivo,'..'),salvar,async()=>dados);
+  b.verificar(b.listar(),[meta]);
+  b.analisar(b.obter(youtube_id),{modelo:'teste',qualidade:{G01:nota(95)},trechos:[trecho]});
+  assert.equal(b.exportarAutomatico().videos,1);
+  assert.equal((await monitor([])).verificados,0);
+  const agora=Date.now();
+  t.mock.method(Date,'now',()=>agora+86401000);
+  assert.equal((await monitor([])).falhas,1);
+  assert.equal(salvar.mock.callCount(),0);
+  assert.equal(b.exportarAutomatico().videos,1);
+  await monitor([{...meta,titulo:'Alterado'}]);
+  assert.equal(b.exportarAutomatico().retirados,1);
+  assert.equal(b.obter(youtube_id).status,'disponivel');
+  assert.deepEqual(lote.pendentes,[youtube_id]);
+  assert.equal((await monitor([{...meta,disponivel:false}])).indisponiveis,1);
+  assert.ok(alvos(b.listar()).every(a=>a.motivo==='Vídeo indisponível'));
+  assert.equal(alvos(b.listar()).length,2);
+  assert.equal(lote.falhas[youtube_id],'YouTube indisponível');
+  assert.deepEqual(lote.pendentes,[]);
+  assert.equal((await monitor([meta])).recuperados,1);
+  assert.deepEqual(lote.pendentes,[youtube_id]);
+  assert.equal(lote.falhas[youtube_id],undefined);
+});

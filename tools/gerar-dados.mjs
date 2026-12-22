@@ -2,7 +2,7 @@
 // Uso: node tools/gerar-dados.mjs            -> valida e escreve public/data/
 //      node tools/gerar-dados.mjs --verificar -> só valida, não escreve nada
 // tools/fonte-congelada/ é só histórico: este gerador não lê nada de lá.
-import { lerAnalises, perguntaGeral, erroEvidencia, revisoesVideo, errosRevisoes } from './videos/evidencia.mjs';
+import { lerAnalises, perguntaGeral, erroEvidencia, revisoesVideo, errosRevisoes, lerQuizAutomatico, aplicarQuizAutomatico } from './videos/evidencia.mjs';
 import { writeFileSync, mkdirSync, readFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const saida = join(raiz, 'public', 'data');
 const analises = lerAnalises();
+const quizAuto = lerQuizAutomatico();
 // Catálogo da versão anterior. Um vínculo novo passa primeiro pela curadoria.
 const conhecidos = JSON.parse(readFileSync(join(raiz, 'data/videos/catalogo.json'), 'utf8'));
 
@@ -560,6 +561,18 @@ function perguntasAprovadas(q) {
   });
 }
 
+const aulas = lerJson('videos/aulas.json', {});
+const extras = lerJson('videos/alternativas.json', {});
+const valido = v => /^[a-zA-Z0-9_-]{11}$/.test(v.youtube_id) && Number.isSafeInteger(v.inicio_seg) &&
+  Number.isSafeInteger(v.fim_seg) && v.inicio_seg>=0 && v.inicio_seg<v.fim_seg && v.fim_seg-v.inicio_seg<=30;
+const janela = x => ({id:'aula-'+x.inicio_seg,curado:true,inicio_seg:x.inicio_seg,fim_seg:x.fim_seg});
+function videoPublicado({youtube_id, idioma, ...outros}, id) {
+  const {fonte,legado,...resto}=outros;
+  const a=analises[youtube_id];
+  const recortes=a?.status==='aprovado' ? a.trechos.filter(x=>x.tecnica_id===id && valido({...x,youtube_id}) &&
+    !erroEvidencia({youtube_id,timestamp_seg:x.inicio_seg},id,analises)).map(janela) : [];
+  return {youtube_id, idioma, ...resto, ...(recortes.length ? {recortes} : {})};
+}
 const saidaTecnicas = tecnicas.map((t) => {
   const quiz = QUIZ_APROVADO.get(t.id);
   const perguntas = quiz ? perguntasAprovadas(quiz) : gerarPerguntas(t);
@@ -592,7 +605,7 @@ const saidaTecnicas = tecnicas.map((t) => {
         .map(l => l.id),
     } : {}),
     // fonte e legado são rastreio de data/ e não vão para o app (ADR 005).
-    videos: t.videos.map(({ fonte, legado, ...v }) => v),
+    videos: t.videos.map(v => videoPublicado(v,t.id)),
     ...(lutasPorTecnica.has(t.id) ? { lutas: lutasPorTecnica.get(t.id) } : {}),
     seguranca: t.seguranca ?? SEGURANCA[t.objetivo_tipo] ?? null,
     ...(quiz?.ancora_memoria ? { ancora_memoria: quiz.ancora_memoria } : {}),
@@ -631,6 +644,16 @@ const saidaTecnicas = tecnicas.map((t) => {
     if (revisoes.length) p.revisoes_video = revisoes;
   }
   erros.push(...errosRevisoes(t, perguntas, analises));
+  aplicarQuizAutomatico(t,perguntas,analises,quizAuto);
+  if (extras[t.id]?.length) {
+    const ativos = new Set(t.videos.map(v=>v.youtube_id));
+    registro.fontesExtras = extras[t.id].map(v=>{
+      if(v.substitui) exigir(ativos.delete(v.substitui),t.id+' substituição sem origem');
+      exigir(valido(v) && !ativos.has(v.youtube_id) && ativos.size<2,t.id+' alternativa inválida');
+      ativos.add(v.youtube_id);
+      return {youtube_id:v.youtube_id, idioma:v.idioma, ...(v.substitui ? {substitui:v.substitui} : {}), recortes:[janela(v)]};
+    });
+  }
   const gerais = perguntas.filter(perguntaGeral);
   exigir(gerais.length >= 5, `${localFicha(t)}: precisa de 5 perguntas independentes de vídeo, encontradas ${gerais.length}`);
   exigir(!t.continuacao || mapa.has(t.continuacao), `${t.id}: continuação inexistente ${t.continuacao}`);
@@ -794,6 +817,18 @@ for (const g of guias) {
   if ('defende' in g && (!Array.isArray(g.defende) || !g.defende.length || new Set(g.defende).size !== g.defende.length ||
       !g.defende.every(id => saidaTecnicas.some(t => t.id === id)))) erros.push(`Guia ${g.id}: defende inválido`);
   if ('revisao_professor' in g && g.revisao_professor !== true) erros.push(`Guia ${g.id}: revisao_professor só aceita true`);
+  const aula=aulas[g.id];
+  if(aula) {
+    exigir(aula.videos.length>0 && aula.videos.length<=2 && aula.videos.every(valido) &&
+      new Set(aula.videos.map(v=>v.youtube_id)).size===aula.videos.length, g.id+' vídeos inválidos');
+    exigir(aula.perguntas.length===5+aula.videos.length &&
+      aula.perguntas.filter(perguntaGeral).length===5 && aula.videos.every(v=>aula.perguntas.some(p=>
+        p.youtube_id===v.youtube_id && p.timestamp_seg===v.inicio_seg)),g.id+' quiz sem trecho');
+    for (const p of aula.perguntas) exigir(textoGuia(p.enunciado) && Number.isInteger(p.correta) &&
+      p.correta>=0 && p.correta<4 && [p.alternativas,p.explicacoes].every(arr=>
+        arr.length===4 && arr.every(textoGuia) && new Set(arr).size===4),g.id+' pergunta inválida');
+    g.aula=aula;
+  }
   codigos.add(g.id);
   nomesGuias.add(String(g.nome).toLowerCase());
 }

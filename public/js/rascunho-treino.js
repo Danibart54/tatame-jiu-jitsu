@@ -2,12 +2,17 @@
 // Fica fora do progresso sincronizado: um rascunho não conta na sequência, nas metas nem nas revisões.
 import { lerLocal, gravarLocal } from './armazenamento.js';
 
-const CHAVE = 'tatame.treino.rascunhos';
+import { usuarioAtual } from './sincronizacao.js';
+
+// A chave antiga não registra o autor. Não atribua seu conteúdo à primeira
+// pessoa que fizer login. O conteúdo legado continua intacto no dispositivo.
+export const escopoRascunho = (uid = usuarioAtual()?.uid) =>
+  'tatame.treino.rascunhos.v2.' + (uid ? 'conta.' + encodeURIComponent(uid) : 'visitante');
 const ler = () => {
-  const x = lerLocal(CHAVE);
+  const x = lerLocal(escopoRascunho());
   return x && typeof x === 'object' && !Array.isArray(x) ? x : {};
 };
-const gravar = (r) => gravarLocal(CHAVE, Object.keys(r).length ? r : null);
+const gravar = (r) => gravarLocal(escopoRascunho(), Object.keys(r).length ? r : null);
 
 export const novaChave = () => 'novo-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 

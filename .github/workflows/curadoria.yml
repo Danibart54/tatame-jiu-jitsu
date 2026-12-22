@@ -20,6 +20,8 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.repository == 'Danibart54/tatame-jiu-jitsu' && (github.event_name == 'workflow_dispatch' || vars.CURADORIA_ATIVA == 'sim')
     runs-on: ubuntu-latest
     timeout-minutes: 35
+    outputs:
+      integrado: ${{ steps.integrar.outputs.integrado }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
@@ -41,6 +43,41 @@ jobs:
           CURADORIA_CHAVE: ${{ secrets.CURADORIA_CHAVE }}
           TATAME_RELATORIO: ${{ runner.temp }}/projeto-tatame.json
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CURADORIA_AUTONOMA: "sim"
+          GEMINI_ALTERNATIVA_GRATUITA: ${{ vars.GEMINI_ALTERNATIVA_GRATUITA }}
           YOUTUBE_CANAIS_CONFIAVEIS: ${{ vars.YOUTUBE_CANAIS_CONFIAVEIS }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: node tools/videos/automacao.mjs executar
+      - name: Validar e integrar somente conteúdo público
+        id: integrar
+        if: "!inputs.preparar && vars.CURADORIA_ATIVA == 'sim'"
+        run: |
+          set -euo pipefail
+          for arquivo in data/videos/{analises,aulas,alternativas,quiz-automatico}.json; do
+            if [[ -f "$arquivo" ]]; then git add -- "$arquivo"; fi
+          done
+          if git diff --cached --quiet; then exit 0; fi
+          node tools/gerar-dados.mjs
+          versao=$(node -p "require('./public/data/biblioteca.json').versao")
+          [[ "$versao" =~ ^[0-9a-f]{10}$ ]]
+          sed -i -E "s/^(const VERSAO = 'tatame-v[0-9]+)(-[0-9a-f]+)?';/\1-$versao';/" public/sw.js
+          grep -q -- "-$versao';" public/sw.js
+          node tools/testar-tudo.mjs
+          git add -- public/sw.js public/data/{biblioteca,tecnicas,quiz-[0-5]}.json
+          if git diff --cached --name-only | grep -Ev '^(data/videos/(analises|aulas|alternativas|quiz-automatico)\.json|public/(sw\.js|data/(biblioteca|tecnicas|quiz-[0-5])\.json))$'; then exit 1; fi
+          git diff --cached --check
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Curadoria automática do acervo $versao"
+          git push origin HEAD:main
+          echo 'integrado=sim' >> "$GITHUB_OUTPUT"
+
+  revisao:
+    needs: acervo
+    if: needs.acervo.outputs.integrado == 'sim'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Solicitar revisão do commit automático
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run revisao.yml --ref main --repo "$GITHUB_REPOSITORY"

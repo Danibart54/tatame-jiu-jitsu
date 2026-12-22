@@ -3,7 +3,7 @@ import { tecnica } from '../dados.js';
 import { esc } from '../ui.js';
 import { hoje, somarDias } from '../datas.js';
 import { FAIXAS, EVENTOS_ROLA } from '../rolas.js';
-import { historicoRolas, lerPadroes } from '../padroes.js';
+import { historicoRolas, lerPadroes, padroesPositivos } from '../padroes.js';
 
 const foco = {
   perda: 'Combine com o professor um exercício de manutenção da posição que você perdeu.',
@@ -48,6 +48,9 @@ function painel(rolas) {
   ${principal ? `<h4>Dificuldades registradas</h4>
     <p>${r.dificuldades.map(([tipo, n]) => esc(EVENTOS_ROLA[tipo]) + ' · ' + n + '×').join(' &nbsp; ')}</p>
     ${r.ataques.some(a => a.padrao?.serie[0] === principal[0]) ? '' : `<p>${foco[principal[0]]}</p>`}` : ''}
+  <h4>Sequências que deram certo</h4>
+  ${padroesPositivos(rolas).slice(0, 3).map(({serie, n}) => `<p><strong>${n} rolas</strong> · ${serie.map(([tipo, id]) => [EVENTOS_ROLA[tipo], tecnica(id)?.nome].filter(Boolean).map(esc).join(' · ')).join(' → ')}</p>`).join('') ||
+    '<p class="apoio">Registre a mesma sequência de ações antes de finalizar em dois rolas diferentes para ver um padrão aqui.</p>'}
   <h4>Antes das finalizações sofridas</h4>
   ${r.ataques.map(ataque).join('') || '<p>Nenhuma finalização sofrida nos detalhes dos rolas deste filtro.</p>'}
   <p class="apoio">Procuramos repetições em até quatro lances de dificuldade consecutivos antes de cada finalização sofrida. Duas ocorrências já geram uma pista para investigar com o professor. A ordem dos registros não comprova a causa.</p>
@@ -64,7 +67,7 @@ export function montarPadroes(el) {
   for (const r of todos) if (r.chave && !parceiros.has(r.chave)) parceiros.set(r.chave, r.apelido);
   const nomes = [...parceiros].sort((a,b) => a[1].localeCompare(b[1], 'pt-BR'));
   el.innerHTML = `<details class="cartao padroes-rola">
-    <summary>Parceiros e padrões de derrota</summary>
+    <summary>Parceiros e padrões do jogo</summary>
     <p class="apoio">No registro de treino, adicione os eventos de cada rola na ordem em que aconteceram. Use um apelido diferente para cada parceiro e evite nomes reais.</p>
     ${todos.length ? `<div class="padrao-filtros">
       <label>Parceiro<select data-parceiro>

@@ -121,7 +121,9 @@ function criarPlayer(el, t, preferido, aoSelecionar, trocar) {
   function trechoDe(v) {
     if (!v) return null;
     const id = selecionados.get(v.youtube_id);
-    return (id && trechosDoVideo(v.youtube_id, t.id).find(x => x.id === id)) ?? trechoPrincipal(v.youtube_id, t.id);
+    const recorte = v.recortes?.find(x=>x.id === id);
+    if (recorte) return recorte;
+    return (id && trechosDoVideo(v.youtube_id, t.id).find(x => x.id === id)) ?? trechoPrincipal(v.youtube_id, t.id) ?? v.recortes?.[0];
   }
 
   el.innerHTML = `
@@ -150,7 +152,7 @@ function criarPlayer(el, t, preferido, aoSelecionar, trocar) {
   function desenharEtapas(v) {
     const tr = inteiro ? null : trechoDe(v);
     etapas.replaceChildren();
-    for (const x of trechosDoVideo(v.youtube_id, t.id).slice().sort((a,b) => a.inicio_seg - b.inicio_seg)) {
+    for (const x of [...(v.recortes ?? []), ...trechosDoVideo(v.youtube_id, t.id)].sort((a,b) => a.inicio_seg - b.inicio_seg)) {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'chip';
@@ -223,11 +225,11 @@ function criarPlayer(el, t, preferido, aoSelecionar, trocar) {
     faixaTrecho.hidden = !v;
     if (!v) return;
     faixaTrecho.innerHTML = `
-      ${x ? `<p class="apoio sem-margem">${inteiro ? 'Vídeo inteiro. ' : 'Abrindo no '}trecho marcado: <strong>${esc(textoTrecho(x))}</strong>${x.nota ? ` · ${esc(x.nota)}` : ''}</p>` : ''}
+      ${x ? `<p class="apoio sem-margem">${inteiro ? 'Vídeo inteiro. ' : 'Abrindo no '}${x.curado ? 'trecho da aula' : 'trecho marcado'} · <strong>${esc(textoTrecho(x))}</strong>${x.nota ? ` · ${esc(x.nota)}` : ''}</p>` : ''}
       <div class="linha">
         ${x ? `<button type="button" class="botao discreto" data-inteiro>${inteiro ? 'Ver só o trecho' : 'Ver vídeo inteiro'}</button>` : ''}
-        ${x && !marcando ? '<button type="button" class="botao discreto" data-novo-trecho>Novo trecho</button>' : ''}
-        <button type="button" class="botao texto" data-marcar aria-expanded="${marcando}">${marcando ? 'Fechar marcação' : x ? 'Corrigir trecho' : 'Marcar trecho'}</button>
+        ${x && !x.curado && !marcando ? '<button type="button" class="botao discreto" data-novo-trecho>Novo trecho</button>' : ''}
+        <button type="button" class="botao texto" data-marcar aria-expanded="${marcando}">${marcando ? 'Fechar marcação' : x && !x.curado ? 'Corrigir trecho' : 'Marcar trecho'}</button>
       </div>`;
     faixaTrecho.querySelector('[data-inteiro]')?.addEventListener('click', () => { inteiro = !inteiro; tocar(atual); });
     faixaTrecho.querySelectorAll('[data-marcar], [data-novo-trecho]').forEach(b => b.onclick = () => {
@@ -245,7 +247,7 @@ function criarPlayer(el, t, preferido, aoSelecionar, trocar) {
   function desenharMarcacao() {
     if (!marcando) { areaMarcar.innerHTML = ''; return; }
     const v = videos[atual];
-    const x = novo ? null : trechoDe(v);
+    const x = novo || trechoDe(v)?.curado ? null : trechoDe(v);
     const pid = `${t.id}-${atual}`;
     areaMarcar.innerHTML = `
       <form class="marcar-trecho" data-form-trecho aria-label="Marcar trecho do vídeo">

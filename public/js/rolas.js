@@ -29,18 +29,21 @@ export function normalizarRolas(r, atualizarId = id => id) {
   const faixas = lista(r?.faixas).map(f => typeof f === 'string' && Object.hasOwn(FAIXAS, f) ? f : '');
   const detalhes = faixas.map((_, i) => normalizarDetalhe(r.detalhes?.[i], atualizarId));
   const dificuldades = [...new Set(lista(r?.dificuldades).filter(p => POSICOES_FINAL.includes(p)))];
-  const totais = new Map();
+  const totais = new Map(), resultados = new Map();
   for (const x of lista(r?.tentativas)) {
     if (!Number.isSafeInteger(x?.total) || x.total <= 0 || typeof x.tecnicaId !== 'string' || !x.tecnicaId.trim()) continue;
     const id = atualizarId(x.tecnicaId);
     totais.set(id, (totais.get(id) ?? 0) + x.total);
+    if (['raspagem', 'passagem', 'queda'].includes(x.resultado)) resultados.set(id, x.resultado);
   }
-  const tentativas = Array.from(totais, ([tecnicaId, total]) => ({ tecnicaId, total }));
+  const tentativas = Array.from(totais, ([tecnicaId, total]) => ({
+    tecnicaId, total, ...(resultados.has(tecnicaId) ? { resultado: resultados.get(tecnicaId) } : {}),
+  }));
   return faixas.length || dificuldades.length || tentativas.length ? { faixas, detalhes, dificuldades, tentativas } : null;
 }
 
-export function sucessosDe(placar, id) {
-  return (placar?.eu ?? []).filter(x => x.resultado === 'finalizacao' && x.tecnicaId === id).length;
+export function sucessosDe(placar, id, resultado = 'finalizacao') {
+  return (placar?.eu ?? []).filter(x => x.resultado === resultado && x.tecnicaId === id).length;
 }
 
 export function resumoRolas(treinos) {
@@ -65,8 +68,8 @@ export function resumoRolas(treinos) {
       }
     }
     // Sem total informado para esse golpe neste treino, não há denominador.
-    for (const { tecnicaId, total } of r?.tentativas ?? []) {
-      const sucessos = sucessosDe(t.placar, tecnicaId);
+    for (const { tecnicaId, total, resultado } of r?.tentativas ?? []) {
+      const sucessos = sucessosDe(t.placar, tecnicaId, resultado);
       if (sucessos > total) continue;
       const linha = porGolpe.get(tecnicaId) ?? { tecnicaId, tentativas: 0, sucessos: 0, treinos: 0 };
       linha.tentativas += total;

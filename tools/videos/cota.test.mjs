@@ -101,3 +101,49 @@ test('sincronizar o contador do projeto não reduz o saldo usado nem duplica ten
   avancar(86400000);
   assert.equal(c.resumo().uso.rpd,0);
 });
+
+test('alternativa gratuita confirmada exige dois 503 e dia completo, sem duplicar nem ampliar o orçamento',async t=>{
+  const {dir,c,avancar,agora}=ambiente(t);
+  const anterior=process.env;
+  t.after(()=>{process.env=anterior;});
+  const principal='gemini-3.6-flash',modelo='gemini-3.8-flash';
+  const alternativa={modelo,gratuito:true,videoConfirmado:true,rpm:4,tpm:200000,rpd:2};
+  process.env={...anterior,GEMINI_MODEL:principal,GEMINI_API_KEY:'teste',
+    GEMINI_ALTERNATIVA_GRATUITA:JSON.stringify(alternativa)};
+  t.mock.method(Date,'now',agora);
+  c.configurar({gratuito:true,rpm:5,rpd:20,tpm:250000});
+  avancar(86400000);
+  const falha=async m=>{
+    assert.equal(m,principal);
+    throw Object.assign(Error('indisponível'),{status:503});
+  };
+  for(let i=0;i<3;i++) await assert.rejects(c.executar('x',50,falha,10),{status:503});
+  avancar(18*3600000);
+  const {analisarVideo}=await import('./apis.mjs');
+  const chamada=t.mock.method(globalThis,'fetch',async url=>{
+    assert.ok(url.endsWith('/'+modelo+':generateContent'));
+    return Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:'{"trechos":[]}'}]}}]});
+  });
+  const r=await analisarVideo({youtube_id:'1234567890a',disponivel:true,duracao_seg:30,
+    tecnicas:[{id:'G01',nome:'teste'}]},dir);
+  assert.equal(r.modelo,modelo);
+  assert.equal(chamada.mock.callCount(),1);
+  assert.equal(c.resumo().uso.rpd,1);
+  assert.equal(c.resumo().videoSeg,60);
+  await assert.rejects(c.executar('x',50,falha,10),{status:503});
+  assert.equal(c.resumo().uso.rpd,2);
+});
+
+test('503 com Retry-After persiste a pausa do provedor mesmo após reinício',async t=>{
+  const {dir,c,avancar,agora}=ambiente(t);
+  t.mock.method(Date,'now',agora);
+  c.configurar(limites);
+  avancar(86400000);
+  const {requisitar}=await import('./apis.mjs');
+  const chamada=t.mock.method(globalThis,'fetch',async()=>new Response(null,{status:503,headers:{'retry-after':'7200'}}));
+  const consulta=()=>requisitar('Gemini','https://example.invalid',10000);
+  await assert.rejects(c.executar('x',50,consulta,10),{status:503,ate:agora()+7200000});
+  avancar(3600000);
+  await assert.rejects(controle(dir,agora).executar('x',50,consulta,10),/503/);
+  assert.equal(chamada.mock.callCount(),1);
+});

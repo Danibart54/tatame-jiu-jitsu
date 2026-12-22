@@ -21,21 +21,34 @@ export function eixoDNA(t) {
 
 const perfis = new Map([
   ['raspagem', ['Guardeiro ofensivo', 'raspagens']],
-  ['passagem', ['Passador de pressão', 'passagens']],
+  ['passagem', ['Passador', 'passagens']],
   ['finalizacao', ['Finalizador', 'finalizações']],
   ['defesa', ['Contra-atacante', 'defesas ou recuperações']],
   ['costas', ['Especialista em costas', 'pegadas de costas']],
   ['queda', ['Quedista', 'quedas']],
 ]);
 
-function estilo(acoes, sessoes) {
+// Só classificamos entradas inequívocas do acervo. O tipo da passagem não
+// mede a velocidade do movimento nem o peso que a pessoa aplicou.
+const familias = new Map([
+  ...['P05','P11','P14','PA02','PA10'].map(id => [id,'pressao']),
+  ...['P03','P15','PA01','NC03'].map(id => [id,'movimento']),
+]);
+
+function estilo(acoes, sessoes, passagens) {
   const ordem = [...acoes].sort((a, b) => b[1] - a[1]);
   const total = ordem.reduce((s, [, n]) => s + n, 0);
   const [tipo, n] = ordem[0] ?? [];
   if (sessoes < 3) return { sessoes, total, nome: 'Perfil em formação' };
   if (n === ordem[1]?.[1] || n / total < 0.4) return { sessoes, total, nome: 'Lutador versátil' };
   const [nome, motivo] = perfis.get(tipo);
-  return { sessoes, total, nome, motivo, n };
+  const perfil = { sessoes, total, nome, motivo, n };
+  if (tipo === 'passagem') {
+    perfil.passagens = { ...passagens, outras: n - passagens.pressao - passagens.movimento };
+    if (passagens.sessoes >= 3 && passagens.pressao / n >= 0.6) perfil.nome = 'Passador de pressão';
+    if (passagens.sessoes >= 3 && passagens.movimento / n >= 0.6) perfil.nome = 'Passador de movimento';
+  }
+  return perfil;
 }
 
 export function calcularDNA({ treinos = [], progresso = {} }, tecnicas, data) {
@@ -54,6 +67,7 @@ export function calcularDNA({ treinos = [], progresso = {} }, tecnicas, data) {
   }
   const inicio = somarDias(data, -89);
   const acoes = new Map();
+  const passagens = { pressao: 0, movimento: 0, sessoes: 0 };
   let sessoes = 0;
   for (const t of treinos) {
     if (!(t.data >= inicio && t.data <= data)) continue;
@@ -64,14 +78,19 @@ export function calcularDNA({ treinos = [], progresso = {} }, tecnicas, data) {
     for (const x of t.placar?.eu ?? []) {
       if (!tipos.has(x.resultado) && porEvento.has(x.resultado)) feitos.push({ tipo: x.resultado, tecnicaId: x.tecnicaId });
     }
-    let temEstilo = false;
+    let temEstilo = false, identificada = false;
     for (const x of feitos) {
       const tipo = x.tipo === 'recuperacao' ? 'defesa' : x.tipo;
       if (!perfis.has(tipo)) continue;
       temEstilo = true;
+      if (tipo === 'passagem' && porId.get(x.tecnicaId) === eixos[1] && familias.has(x.tecnicaId)) {
+        passagens[familias.get(x.tecnicaId)]++;
+        identificada = true;
+      }
       acoes.set(tipo, (acoes.get(tipo) ?? 0) + 1);
     }
     if (temEstilo) sessoes++;
+    if (identificada) passagens.sessoes++;
 
     const registrar = (eixo, pontos, relatos = 1) => {
       if (!eixo) return;
@@ -111,5 +130,7 @@ export function calcularDNA({ treinos = [], progresso = {} }, tecnicas, data) {
     e.teoria = e.perguntas ? Math.round(100 * e.acertos / e.perguntas) : null;
     e.pratica = e.relatos ? Math.round(100 * e.pontos / e.relatos) : null;
   }
-  return { eixos, perfil: estilo(acoes, sessoes) };
+  const perfil = estilo(acoes, sessoes, passagens);
+  perfil.amostra = sessoes < 3 ? 'Em formação' : sessoes < 8 ? 'Preliminar' : 'Recorrente';
+  return { eixos, perfil };
 }

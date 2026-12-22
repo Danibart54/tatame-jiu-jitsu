@@ -1,3 +1,6 @@
+import {aulasAutomaticas,exportarAlternativas} from './aulas-auto.mjs';
+import {ampliar} from './expansao.mjs';
+import {portuguesPendente} from './substituicoes.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,mkdtempSync,rmSync,mkdirSync} from 'node:fs';
@@ -121,4 +124,73 @@ test('combina duas propostas parciais sem reanalisar e sem misturar versões do 
   assert.equal(antiga.demonstracoes.length,1);
   assert.equal(antiga.quiz.perguntas.length,0);
   assert.equal(semRede.mock.callCount(),0);
+});
+
+test('aula automática exige quiz completo, versão atual e trecho de alta qualidade',()=>{
+  const g={...guia,defende:['G01']};
+  const perguntas=[
+    ['objetivo','Aonde conduzir o peito no fim da sequência?','junto às costas'],
+    ['prerequisito','Que mudança do passador permite iniciar a entrada?','virar o tronco para suas pernas'],
+    ['detalhe','Qual apoio utilizar durante a transição?','Apoie o antebraço livre no chão'],
+    ['erro','Como agir se o parceiro já voltou a ficar de frente?','recomponha o escudo'],
+    ['situacao','Como manter a conexão após sentar?','Abrace a cintura'],
+  ].map(([tipo,enunciado,resposta])=>({...q,tipo,enunciado,inicio_seg:-1,alternativas:[resposta,...q.alternativas.slice(1)]}));
+
+  for(const k of ['alternativas','explicacoes']) perguntas[1][k]=[...perguntas[1][k]].reverse();
+  perguntas[1].correta=3;
+  const v={youtube_id,oficial:false,modelo:'teste',status:'analisado',disponivel:true,duracao_seg:60,
+    idioma:'pt-BR',verificado:new Date().toISOString(),tecnicas:[g],qualidade,trechos:[trecho],
+    quizGuia:proporQuiz([q,...perguntas],g,youtube_id,[trecho],qualidade)};
+  const lote={expansao:[youtube_id]};
+  const aula=aulasAutomaticas([v],lote,[g])[g.id];
+  assert.equal(aula?.perguntas.length,6);
+  assert.deepEqual(aula.videos,[{youtube_id,inicio_seg:8,fim_seg:19,idioma:'pt'}]);
+  assert.deepEqual(aulasAutomaticas([v],lote,[{...g,cuidado:'Alterado'}]),{});
+  for (const patch of [{avisos:['Dúvida']},{status:'rejeitado'},{duracao_seg:10},{verificado:'2020-01-01'},
+      {quizGuia:v.quizGuia.slice(1)},{qualidade:{}},{trechos:[{...trecho,confianca:'baixa'}]}])
+    assert.deepEqual(aulasAutomaticas([{...v,...patch}],lote,[g]),{});
+});
+
+test('alternativas priorizam português e respeitam duas vagas, exceto reposição',()=>{
+  const v={youtube_id,oficial:false,modelo:'teste',status:'analisado',disponivel:true,duracao_seg:60,
+    idioma:'pt-BR',verificado:new Date().toISOString(),tecnicas:[guia],qualidade,trechos:[trecho]};
+  const t={...guia,videos:[{youtube_id:'12345678901',idioma:'en'}]};
+  assert.equal(portuguesPendente([],{},[t]).tecnica_id,t.id);
+  const lote={pesquisas:[{tecnica_id:t.id,candidatos:[youtube_id]}]};
+  assert.equal(portuguesPendente([v],lote,[t]),undefined);
+  const esperado={youtube_id,inicio_seg:8,fim_seg:19,idioma:'pt'};
+  assert.deepEqual(exportarAlternativas([v],lote,[t]),{[t.id]:[esperado]});
+  assert.deepEqual(exportarAlternativas([{...v,idioma:'en'}],lote,[t]),{});
+  t.videos.push({youtube_id:'23456789012',idioma:'pt'});
+  assert.deepEqual(exportarAlternativas([v],lote,[t]),{});
+  const ausente={...t.videos[0],oficial:true,status:'indisponivel',tecnicas:[guia]};
+  for(const fonte of [{...ausente,status:'indisponivel'}, {...ausente,status:'analisado',trechos:[],qualidade:{[t.id]:{nota:45}}}]) {
+    assert.deepEqual(exportarAlternativas([v,fonte],lote,[t]),{[t.id]:[{...esperado,substitui:ausente.youtube_id}]});
+  }
+});
+
+test('lote de defesas associa os IDs provisórios aos guias da biblioteca',async()=>{
+  const ler=nome=>JSON.parse(readFileSync(new URL('../../'+nome,import.meta.url)));
+  const pedidos=ler('inbox/pedidos/2026-12-21-lote-defesas.json');
+  const videos=Object.values(ler('data/videos/catalogo.json')).map(x=>({...x,oficial:true}));
+  const lote={};
+  const banco={listar:()=>videos,candidato:(youtube_id,id,nome)=>videos.push({youtube_id,tecnicas:[{id,nome}]}),verificar:()=>{}};
+  await ampliar(banco,lote,pedidos,async ids=>ids.map(youtube_id=>({youtube_id,disponivel:true})));
+  assert.equal(Object.keys(lote.defesas).length,14);
+  assert.ok(Object.keys(lote.defesas).every(id=>id.startsWith('ES')));
+});
+
+test('migração de defesa não duplica nem reaproveita parecer de outro código',async()=>{
+  const {vincularDefesas}=await import('./expansao.mjs');
+  const guia={id:'ES34',nome:'Defesa',defende:['F01']};
+  const dados={curadoria:{a:{youtube_id:'a',candidato:{tecnicas:[{id:'DF01'}]},vinculo:'velho'}},
+    fila:{defesas:{DF01:'F01'},expansao:['a']}};
+  assert.equal(vincularDefesas(dados,[guia,guia]),0);
+  const avaliado=structuredClone(dados);
+  avaliado.curadoria.a.modelo='teste';
+  assert.equal(vincularDefesas(avaliado,[guia]),0);
+  assert.equal(vincularDefesas(dados,[guia]),1);
+  assert.deepEqual(dados.fila.defesas,{ES34:'F01'});
+  assert.equal(dados.curadoria.a.vinculo,undefined);
+  assert.equal(vincularDefesas(dados,[guia]),0);
 });

@@ -61,3 +61,26 @@ export function lerPadroes(rolas) {
   }).sort((a, b) => b.total - a.total);
   return { feitas, sofridas, comEventos, ataques, dificuldades: frequentes(problemas) };
 }
+
+// Cada sequência conta no máximo uma vez por rola, mesmo com repetições.
+export function padroesPositivos(rolas) {
+  const totais = new Map();
+  for (const { eventos } of rolas) {
+    const vistos = new Set();
+    const anteriores = [];
+    for (const { tipo, tecnicaId } of eventos) {
+      if (['defesa','recuperacao','raspagem','passagem','combinacao'].includes(tipo)) {
+        anteriores.push([tipo, tecnicaId]);
+        if (anteriores.length > 3) anteriores.shift();
+        continue;
+      }
+      if (tipo === 'finalizacao' && anteriores.length) {
+        vistos.add(JSON.stringify([...anteriores, [tipo, tecnicaId]]));
+      }
+      anteriores.length = 0;
+    }
+    for (const chave of vistos) totais.set(chave, (totais.get(chave) ?? 0) + 1);
+  }
+  return [...totais].filter(([, n]) => n >= 2).sort((a,b) => b[1] - a[1])
+    .map(([chave, n]) => ({ serie: JSON.parse(chave), n }));
+}

@@ -50,7 +50,7 @@ test('transferência cifrada, reserva durável, retomada e consulta sem duplicar
   };
   assert.throws(()=>local('concluir'));
   rodar();
-  const reserva=git('rev-list','--reverse','estado-curadoria').split('\n')[1];
+  const reserva=git('rev-list','--reverse','estado-curadoria').split('\n').find(ref=>ver(ref).cota.historico.length);
   const durante=ver(reserva);
   assert.equal(durante.cota.historico[0].estado,'reservado');
   assert.equal(durante.agentes.tarefas.find(t=>t.etapa==='analisar').estado,'executando');

@@ -588,8 +588,9 @@ function remapear(e) {
     trechos,
     analisesArquivadas,
     analises: e.analises.map((a) => (redirecionamentos[a.tecnicaId] ? { ...a, tecnicaId: atual(a.tecnicaId) } : a)),
-    simulacoes: e.simulacoes.map(s => ({ ...s, tecnicaId: atual(s.tecnicaId) })),
     jogos: { ...e.jogos, baralho: { ...e.jogos.baralho, ids: [...new Set(e.jogos.baralho.ids.map(atual))] }, partidas: e.jogos.partidas.map((p) => ({ ...p, erros: p.erros.map(atual) })) },
+    simulacoes: e.simulacoes.map(s => ({ ...s, tecnicaId: atual(s.tecnicaId),
+      ...(Array.isArray(s.errosIds) ? { errosIds: s.errosIds.filter(x=>typeof x==='string').map(atual) } : {}) })),
     treinos: e.treinos.map((t) => ({
       ...t,
       tecnicaIds: [...new Set((t.tecnicaIds ?? []).map(atual))],
@@ -748,8 +749,12 @@ export function montarQuiz(t, { data = hoje(), total = 5, semVideo = false, yout
     ...(estado.analisesArquivadas?.tecnicas?.[t.id]?.vistas ?? []),
   ]);
   // O índice na ficha original faz parte do histórico das perguntas sem id.
-  const itens = t.perguntas.map((p, i) => ({ ...p, chave: chavePergunta(t, i) }))
+  const disponiveis = t.perguntas.map((p, i) => ({ ...p, chave: chavePergunta(t, i) }))
     .filter(p => oficial ? !p.youtube_id || p.youtube_id === ativo : perguntaGeral(p));
+  // Uma versão de vídeo e sua questão de origem contam como uma decisão.
+  const substituidas = new Set(disponiveis.map(p => p.origem_quiz).filter(Boolean));
+  const itens = disponiveis.filter(p => p.origem_quiz ? !erradas.has(p.origem_quiz) :
+    !substituidas.has(p.chave) || erradas.has(p.chave));
   const erros = ordenar(itens.filter(p => erradas.has(p.chave)));
   const demais = [
     ...ordenar(itens.filter(p => !erradas.has(p.chave) && !vistas.has(p.chave))),
@@ -1065,7 +1070,13 @@ export function videoFalhando(youtubeId) {
 /** Vídeos da técnica na ordem do player (o escolhido pelo aluno primeiro). */
 export function videosDaTecnica(t) {
   const custom = estado.videosCustom[t.id];
-  return custom ? [{ youtube_id: custom, idioma: 'pt', custom: true }, ...(t.videos ?? [])] : (t.videos ?? []);
+  const fontes = [...(t.videos ?? [])];
+  for (const v of t.fontesExtras ?? []) {
+    const i = fontes.findIndex(x => x.youtube_id === v.substitui);
+    if (i >= 0) fontes[i] = v;
+    else if (fontes.length < 2) fontes.unshift(v);
+  }
+  return custom ? [{ youtube_id: custom, idioma: 'pt', custom: true }, ...fontes] : fontes;
 }
 /** Nenhum vídeo da técnica toca (ou ela não tem vídeo). */
 export const tecnicaSemVideo = (t) => videosDaTecnica(t).every((v) => videoFalhando(v.youtube_id));
@@ -1555,9 +1566,10 @@ function simulacaoValida(s) {
     s.acertos <= s.total && typeof s.tecnicaId === 'string';
 }
 
-export function registrarSimulacao({ estilo, nivel, acertos, total, tecnicaId }) {
+export function registrarSimulacao({ estilo, nivel, acertos, total, tecnicaId, errosIds = [] }) {
   const s = { id: novoId(), data: hoje(), ts: Date.now(), estilo, nivel, acertos, total, tecnicaId };
   if (!simulacaoValida(s)) throw Error('Resultado de simulação inválido.');
+  if (Array.isArray(errosIds) && errosIds.length) s.errosIds = [...new Set(errosIds.filter(x => typeof x === 'string' && tecnica(x)))].slice(0,total);
   estado.simulacoes.push(s);
   salvar();
   return s;

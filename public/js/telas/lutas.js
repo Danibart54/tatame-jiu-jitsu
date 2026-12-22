@@ -13,7 +13,7 @@ const atletasTexto = (l) => (l.atletas ?? []).map((a) => a.nome).join(' x ');
 /** Botão que abre o vídeo da luta no trecho do momento (ou no início, se o trecho ainda não foi localizado). */
 function botaoTrecho(l, m, rotuloInteira = 'Ver a luta desde o início') {
   if (!l.video?.youtube_id) return '';
-  const temJanela = m?.inicio_seg != null;
+  const temJanela = m?.inicio_seg != null && !m.tempo_a_confirmar;
   const rotulo = temJanela
     ? `Ver o trecho da luta (${formatarTempo(m.inicio_seg)}${m.fim_seg != null ? ` a ${formatarTempo(m.fim_seg)}` : ''})`
     : rotuloInteira;
@@ -67,6 +67,10 @@ export function renderLutas(el) {
     <a class="voltar" href="#/estudar">${ICONES.voltar}Estudar</a>
     <h2 class="titulo-tela">Lutas de verdade</h2>
     <p class="sutil">Lutas analisadas lance a lance. Cada lance liga a uma técnica da base: toque no nome para abrir a ficha.</p>
+    <a class="botao secundario" href="#/filme">Analisar meu rola</a>
+    <label class="mt-3">Buscar atleta, evento, posição ou técnica<input type="search" data-busca-luta></label>
+    <label>Modalidade <select data-modalidade><option value="">Todas</option><option value="gi">Kimono</option><option value="nogi">Sem kimono</option></select></label>
+    <p role="status"></p>
     ${lutas.length ? '' : '<div class="cartao"><p class="sem-margem">Nenhuma luta aprovada ainda.</p></div>'}
     ${lutas.map((l) => `
       <article class="cartao luta">
@@ -84,12 +88,34 @@ export function renderLutas(el) {
                 <p class="sem-margem">${t ? `<a href="#/tecnica/${esc(t.id)}"><strong>${esc(t.nome)}</strong></a>` : `<strong>${esc(m.tecnica_proposta ?? 'Lance')}</strong> <span class="apoio">(ainda fora da base)</span>`}</p>
                 <p class="sem-margem">${esc(m.descricao)}</p>
                 <div class="linha mt-1"><span class="selo">Princípio: ${esc(nomePrincipio(m.principio))}</span>${seloConfirmar(m)}${m.inicio_seg != null ? `<span class="apoio">${formatarTempo(m.inicio_seg)}${m.fim_seg != null ? ` a ${formatarTempo(m.fim_seg)}` : ''}</span>` : ''}</div>
+                ${m.inicio_seg!=null && !m.tempo_a_confirmar ? botaoTrecho(l,m) : ''}
               </li>`;
             }).join('')}
           </ol>
         </details>
         ${botaoTrecho(l, null, 'Ver a luta')}
       </article>`).join('')}`;
+  const busca=el.querySelector('[data-busca-luta]'), modalidade=el.querySelector('[data-modalidade]');
+  const normalizar=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const cards=el.querySelectorAll('.luta');
+  const textos=lutas.map((l,i)=>normalizar([cards[i].textContent,...(l.momentos??[]).flatMap(m=>{
+    const t=tecnica(m.tecnica_id);
+    return [m.tecnica_id,t?.posicao_partida,t?.posicao_chegada];
+  })].join(' ')));
+  function filtrar(){
+    let total=0;
+    const palavras=normalizar(busca.value.trim()).split(/\s+/);
+    cards.forEach((card,i)=>{
+      card.hidden=!!(modalidade.value && lutas[i].modalidade!==modalidade.value) || !palavras.every(x=>textos[i].includes(x));
+      if(card.hidden) {
+        for(const alvo of card.querySelectorAll('[data-trecho-alvo]')) alvo.replaceChildren();
+        for(const b of card.querySelectorAll('[data-abrir-trecho]')) b.hidden=false;
+      } else total++;
+    });
+    el.querySelector('[role=status]').textContent=total===1?'1 luta':total+' lutas';
+  }
+  busca.oninput=modalidade.onchange=filtrar;
+  filtrar();
 }
 
 // Um ouvinte só para todos os botões "Ver o trecho da luta" (ficha, análise e lista).

@@ -33,3 +33,6 @@ main[data-tela="arvore"] { max-width: min(96vw,1320px); }
   .arv-grupo:first-child::after { top:0; }
   .arv-caminho { gap:6px; }
 }
+.arv-plano { margin-top:var(--e-4); padding:var(--e-3) var(--e-4); background:var(--superficie); border-radius:var(--raio-controle); border-left:4px solid var(--primaria-linha); }
+.arv-plano p { margin:var(--e-1) 0; }
+.arv-plano a { display:inline-flex; align-items:center; min-height:44px; font-weight:700; }

@@ -1,0 +1,6 @@
+.balanco table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.balanco caption { text-align: left; margin: 1rem 0 .5rem; }
+.balanco :is(td,th) { padding: .45rem .2rem; text-align: right; border-bottom: 1px solid #8884; }
+.balanco th:first-child { text-align: left; }
+.balanco summary { cursor: pointer; font-weight: 700; }
+.taxa-rola .amostra { grid-column: 1 / -1; }

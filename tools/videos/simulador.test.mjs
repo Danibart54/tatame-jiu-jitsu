@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { estilos, niveis, roteiro, decisao, avaliar, nivelSugerido } from '../../public/js/simulador.js';
+import { partidas, estilos, niveis, roteiro, decisao, avaliar, nivelSugerido } from '../../public/js/simulador.js';
 
 const { tecnicas } = JSON.parse(readFileSync(new URL('../../public/data/tecnicas.json', import.meta.url)));
 const porId = new Map(tecnicas.map(t => [t.id, t]));
@@ -44,4 +44,35 @@ test('ficha removida ou substituída por questão de vídeo bloqueia caminho inc
   const t = mapa.get('S03');
   mapa.set('S03', { ...t, perguntas:t.perguntas.map(q => ({...q, youtube_id:'exemplo'})) });
   assert.deepEqual(roteiro(mapa, 'S03', 1), []);
+});
+
+test('adaptação prioriza erros reais e evita repetir a partida anterior', () => {
+  const data='2026-12-22';
+  const estado={simulacoes:[{data,estilo:'guardeiro',tecnicaId:'P01',errosIds:['P11']}]};
+  const escolher = () => partidas(porId,estado,'guardeiro',1,data)[0];
+  assert.equal(escolher().t.id,'P11');
+  estado.simulacoes.push({data,estilo:'guardeiro',tecnicaId:'P11',errosIds:[]});
+  assert.notEqual(escolher().t.id,'P11');
+  estado.simulacoes=[];
+  estado.treinos=[{data,naoFuncionouIds:['P11']}];
+  assert.equal(escolher().t.id,'P11');
+  estado.treinos=[];
+  estado.analises=[{data,tecnicaId:'P11',total:5,acertos:1}];
+  assert.equal(escolher().t.id,'P11');
+  estado.analises[0].data='2026-11-22';
+  assert.notEqual(escolher().t.id,'P11');
+});
+test('cada combinação de rival, ritmo e foco oferece cadeias verificadas, sem repetição',()=>{
+  for(const foco of ['todas','gi','nogi']) for(const estilo in estilos) for(const nivel of [1,2,3]){
+    const opcoes=partidas(porId,{config:{foco}},estilo,nivel,'2026-12-22');
+    assert.ok(opcoes.length>3);
+    for(const {t,fichas} of opcoes){
+      assert.equal(roteiro(porId,t.id,nivel).length,niveis[nivel].total);
+      assert.equal(new Set(fichas).size,fichas.length);
+      for(const x of fichas){
+        assert.ok(x.sugestoesJogo.includes(x.continuacao));
+        assert.ok(foco==='todas'||x.modalidade==='ambos'||x.modalidade===foco);
+      }
+    }
+  }
 });

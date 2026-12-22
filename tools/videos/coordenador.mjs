@@ -132,7 +132,7 @@ export function coordenador({dir,tecnicas,conectores={}}) {
     if(!v.disponivel || v.status==='rejeitado' || v.status==='aprovado')
       throw Object.assign(Error('Análise não autorizada para este vídeo.'),{respostaInvalida:true});
     const entrada={video:v.youtube_id,tecnicas:v.tecnicas.map(t=>t.id),janela,modelo:modeloAtual()};
-    return externo('analisar',entrada,[v.vinculo,v.titulo,v.duracao_seg],'avaliar',
+    return externo('analisar',entrada,v.analiseVencida ? [v.vinculo,v.titulo,v.duracao_seg,v.revalidarDesde] : [v.vinculo,v.titulo,v.duracao_seg],'avaliar',
       ()=>(conectores.analisar??analisarVideo)(v,pasta,janela),
       r=>({trechos:r.trechos.length,tokens:r.uso?.totalTokenCount??null,pareceres:r.auditoria?.length??0}));
   };

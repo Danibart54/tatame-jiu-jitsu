@@ -46,6 +46,8 @@ function sequencia(detalhe, i, editando, catalogo, golpes) {
 
 export function editarRolas(el, dados, golpes, tecnicas) {
   const catalogo = [...tecnicas].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  const resultados = { derrubar:'queda', inverter:'raspagem', passar:'passagem', finalizar:'finalizacao' };
+  const mediveis = catalogo.filter(t => resultados[t.objetivo_tipo]);
   const apelidos = new Set(obter().treinos.flatMap(t => (t.rolas?.detalhes ?? []).map(d => d.apelido)).filter(Boolean));
   let editando = '';
 
@@ -56,7 +58,7 @@ export function editarRolas(el, dados, golpes, tecnicas) {
     el.innerHTML = `
       <summary>Rolas e tentativas <span class="apoio">· ${r.faixas.length || 'opcional'}</span></summary>
       <p class="apoio">Adicione cada rola na ordem em que aconteceu. Faixa e apelido são opcionais. Use um apelido exclusivo, sem nome real. Ao ativar a sincronização, os apelidos também ficam salvos na sua conta.</p>
-      <p class="apoio">Registre a sequência para analisar parceiros e derrotas. Indique a técnica de cada ação para acompanhar conquistas. Preencha o placar do dia à parte. Ele não soma os eventos daqui.</p>
+      <p class="apoio">Registre a sequência para analisar parceiros e padrões do jogo. Indique a técnica de cada ação para acompanhar conquistas. Preencha o placar do dia à parte. Ele não soma os eventos daqui.</p>
       <datalist id="apelidos-rola">${[...apelidos].map(a => `<option value="${esc(a)}"></option>`).join('')}</datalist>
       ${r.faixas.map((faixa, i) => `<div class="linha-rola">
         <label for="parceiro-${i}">Rola ${i + 1}</label>
@@ -65,10 +67,10 @@ export function editarRolas(el, dados, golpes, tecnicas) {
         <button type="button" class="icone-botao" data-tirar-rola="${i}" aria-label="Excluir rola ${i + 1}">${ICONES.x}</button></div>
         ${sequencia(r.detalhes[i], i, editando, catalogo, golpes)}`).join('')}
       <button type="button" class="botao discreto largo mt-2" data-novo-rola>${ICONES.mais}Adicionar rola</button>
-      <label class="campo" for="tentativa-golpe">Tentativas de finalização</label>
-      <p class="apoio">Inclua os acertos no total. Marque cada acerto com o mesmo golpe em “Finalizações do dia”.</p>
-      <select id="tentativa-golpe"><option value="">Adicionar golpe…</option>
-      ${golpes.filter(t => !r.tentativas.some(x => x.tecnicaId === t.id)).map(t => `<option value="${esc(t.id)}">${esc(t.nome)} · ${esc(t.posicao_partida ?? t.id)}</option>`).join('')}</select>
+      <label class="campo" for="tentativa-golpe">Tentativas por técnica</label>
+      <p class="apoio">Inclua os acertos no total e marque cada sucesso no placar do dia com a mesma técnica. Sem acertos no placar, a taxa será zero.</p>
+      <select id="tentativa-golpe"><option value="">Adicionar técnica…</option>
+      ${mediveis.filter(t => !r.tentativas.some(x => x.tecnicaId === t.id)).map(t => `<option value="${esc(t.id)}">${esc(t.nome)} · ${esc(t.posicao_partida ?? t.id)}</option>`).join('')}</select>
       ${r.tentativas.map(({ tecnicaId, total }, i) => `<div class="linha-rola tentativa-rola">
         <label for="tentativa-${i}">${nome(tecnicaId)}</label>
         <input type="number" inputmode="numeric" min="1" step="1" value="${total}" id="tentativa-${i}" data-total-rola="${i}" aria-label="Total de tentativas de ${nome(tecnicaId)}">
@@ -110,7 +112,8 @@ export function editarRolas(el, dados, golpes, tecnicas) {
     if (target.hasAttribute('data-faixa-rola')) r.faixas[target.dataset.faixaRola] = target.value;
     if (target.id !== 'tentativa-golpe' || !target.value) return;
     const tecnicaId = target.value;
-    r.tentativas.push({ tecnicaId, total: Math.max(1, sucessosDe(dados.placar, tecnicaId)) });
+    const resultado = resultados[tecnica(tecnicaId)?.objetivo_tipo];
+    r.tentativas.push({ tecnicaId, resultado, total: Math.max(1, sucessosDe(dados.placar, tecnicaId, resultado)) });
     render();
     const campo = el.querySelector('#tentativa-' + (r.tentativas.length - 1));
     campo.focus();
@@ -162,13 +165,22 @@ export function editarRolas(el, dados, golpes, tecnicas) {
     el.querySelector(tirarGolpe !== undefined ? '#tentativa-golpe' : '[data-novo-rola]').focus();
   });
   return () => {
-    const i = r.tentativas.findIndex(x => !Number.isSafeInteger(x.total) || x.total < Math.max(1, sucessosDe(dados.placar, x.tecnicaId)));
+    const i = r.tentativas.findIndex(x => !Number.isSafeInteger(x.total) || x.total < Math.max(1, sucessosDe(dados.placar, x.tecnicaId, x.resultado)));
     if (i === -1) return true;
     el.open = true;
     el.querySelector('#tentativa-' + i).focus();
-    toast('Informe pelo menos uma tentativa e inclua todas as finalizações que você fez com esse golpe.');
+    toast('Informe pelo menos uma tentativa e inclua todos os acertos que registrou com essa técnica.');
     return false;
   };
+}
+
+function amostra(x) {
+  const q = obter().progresso[x.tecnicaId];
+  const quiz = q?.perguntas ? Math.round(100 * q.acertos / q.perguntas) : null;
+  const praticar = x.tentativas >= 5 && x.percentual < 50 && q?.perguntas >= 5 && quiz >= 80 && tecnica(x.tecnicaId);
+  return `<div class="apoio amostra">Prática em ${x.treinos} treino${x.treinos === 1 ? '' : 's'}${x.tentativas < 5 ? ' · amostra pequena' : ''}
+    · Quiz: ${quiz == null ? 'sem dados' : `${q.acertos}/${q.perguntas} (${quiz}%)`}
+    ${praticar ? `<a href="#/laboratorio/${esc(x.tecnicaId)}">Levar a teoria ao treino</a>` : ''}</div>`;
 }
 
 export function montarRolas(el) {
@@ -184,7 +196,7 @@ export function montarRolas(el) {
     ${contagens('Treinos com dificuldade por posição', r.dificuldades)}
     ${r.eficiencia.length ? `<h4>Acertos por tentativa</h4>
     ${r.eficiencia.map(x => `<div class="taxa-rola"><span>${esc(tecnica(x.tecnicaId)?.nome ?? x.tecnicaId)}</span>
-      <strong>${x.sucessos}/${x.tentativas} · ${x.percentual}%</strong><progress value="${x.sucessos}" max="${x.tentativas}" aria-label="Taxa de sucesso em ${esc(tecnica(x.tecnicaId)?.nome ?? x.tecnicaId)}"></progress></div>`).join('')}
+      <strong>${x.sucessos}/${x.tentativas} · ${x.percentual}%</strong><progress value="${x.sucessos}" max="${x.tentativas}" aria-label="Taxa de sucesso em ${esc(tecnica(x.tecnicaId)?.nome ?? x.tecnicaId)}"></progress>${amostra(x)}</div>`).join('')}
     <p class="apoio">Cada taxa considera apenas os treinos com tentativas registradas para aquele golpe.</p>` :
     '<p class="apoio">Em Registrar treino, abra Rolas e tentativas para acompanhar sua eficiência por golpe.</p>'}
   </details>`;

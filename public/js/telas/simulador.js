@@ -1,7 +1,8 @@
 import { base, carregarPerguntas, posicaoDoTexto } from '../dados.js';
 import { obter, registrarSimulacao } from '../estado.js';
 import { esc, embaralhar, desenhoPosicaoHtml, montarDesenhos } from '../ui.js';
-import { estilos, niveis, nivelSugerido, roteiro, decisao, avaliar } from '../simulador.js';
+import { hoje } from '../datas.js';
+import { partidas, estilos, niveis, nivelSugerido, roteiro, decisao, avaliar } from '../simulador.js';
 
 export function renderSimulador(el) {
   el.innerHTML = '<section class="sim41" aria-label="Simulador de combate"></section>';
@@ -33,6 +34,10 @@ export function renderSimulador(el) {
         <label>Ritmo da sequência
           <select name="nivel">${Object.entries(niveis).map(([i,n]) => `<option value="${i}">${n.nome} · ${n.total} decisões</option>`).join('')}</select>
         </label>
+        <label>Posição de partida
+          <select name="partida"></select>
+        </label>
+        <p class="apoio" data-motivo></p>
         <label class="sim-tempo"><input type="checkbox" name="tempo" ${cronometrado ? 'checked' : ''}> <span data-tempo></span></label>
         <p class="apoio" data-historico></p>
         <button class="botao largo alto">Começar combate</button>
@@ -41,8 +46,20 @@ export function renderSimulador(el) {
       </form>
       <p class="apoio">Ao acertar pelo menos 75%, você recebe a sugestão de subir de nível. A simulação tem placar próprio e não altera seu domínio técnico.</p>`);
     const form = buscar('form');
+    const campo = form.elements.partida;
+    let opcoes;
+    campo.onchange = () => {
+      const opcao = opcoes.find(o=>o.t.id===campo.value) ?? opcoes[0];
+      buscar('[data-motivo]').textContent = opcao ?
+        (campo.value ? opcao.t.posicao_partida : opcao.motivo) : 'Escolha outro estilo ou ritmo para seu foco.';
+    };
     const atualizarTempo = () => {
       nivel = Number(form.elements.nivel.value);
+      opcoes = partidas(base.porId, obter(), estilo, nivel, hoje());
+      campo.innerHTML = opcoes.length ? `<option value="">Adaptativa · ${esc(opcoes[0].t.nome)}</option>` +
+        opcoes.map(o=>`<option value="${esc(o.t.id)}">${esc(o.t.nome)}</option>`).join('') : '';
+      campo.disabled = buscar('button').disabled = !opcoes.length;
+      campo.onchange();
       buscar('[data-tempo]').textContent = 'Cronômetro de ' + niveis[nivel].segundos + ' s por decisão';
     };
     const trocar = () => {
@@ -60,20 +77,20 @@ export function renderSimulador(el) {
     form.onsubmit = async e => {
       e.preventDefault();
       cronometrado = form.elements.tempo.checked;
-      const inicios = estilos[estilo].inicios;
-      const fichas = [];
-      for (const id of inicios) {
-        let t = base.porId.get(id);
-        for (let i = 0; t && i < niveis[nivel].total; i++) {
-          fichas.push(t);
-          t = base.porId.get(t.continuacao);
-        }
-      }
+      const candidatas = campo.value ? opcoes.filter(o=>o.t.id===campo.value) : opcoes;
       const controles = form.querySelectorAll('input, select, button');
       controles.forEach(c => c.disabled = true);
       const status = buscar('[role=status]');
       status.textContent = 'Preparando combate…';
-      try { await carregarPerguntas(fichas); }
+      passos = [];
+      try {
+        for (const { t, fichas } of candidatas) {
+          await carregarPerguntas(fichas);
+          if (!form.isConnected) return;
+          passos = roteiro(base.porId, t.id, nivel);
+          if (passos.length) break;
+        }
+      }
       catch {
         status.textContent = 'Não foi possível carregar as perguntas. Tente novamente.';
         return;
@@ -81,9 +98,7 @@ export function renderSimulador(el) {
         controles.forEach(c => c.disabled = false);
       }
       if (!form.isConnected) return;
-      const conta = id => historico.filter(s => s.estilo === estilo && s.tecnicaId === id).length;
-      passos = [...inicios].sort((a,b) => conta(a) - conta(b)).map(id => roteiro(base.porId, id, nivel)).find(r => r.length);
-      if (!passos) {
+      if (!passos.length) {
         buscar('[role=status]').textContent = 'Sem sequência disponível. Escolha outro estilo ou nível.';
         return;
       }
@@ -122,7 +137,8 @@ export function renderSimulador(el) {
       const j = avaliar(atual, cronometrado && performance.now() >= fim ? null : i);
       jogadas.push(j);
       const acabou = jogadas.length === passos.length;
-      if (acabou) registrarSimulacao({ estilo, nivel, acertos: acertos(), total: passos.length, tecnicaId: passos[0].t.id });
+      if (acabou) registrarSimulacao({ estilo, nivel, acertos: acertos(), total: passos.length, tecnicaId: passos[0].t.id,
+        errosIds: jogadas.filter(x=>!x.acertou).map(x=>x.t.id) });
       mostrar(`${placar()}<div class="cartao">
         <h2>${j.acertou ? 'Boa leitura!' : j.escolha === null ? 'Tempo esgotado' : 'Reveja a decisão'}</h2>
         ${j.escolha === null ? '' : `<p>Você escolheu <strong>${esc(q.alternativas[i])}</strong></p>`}
@@ -147,9 +163,12 @@ export function renderSimulador(el) {
   }
 
   function resultado() {
+    const erros = [...new Set(jogadas.filter(j=>!j.acertou).map(j=>j.t))];
     mostrar(`${placar()}<h2>${acertos()} de ${jogadas.length} decisões certas</h2>
       <p>${acertos()/jogadas.length >= 0.75 && nivel < 3 ? 'Experimente o próximo nível.' : 'Explore outra sequência ou reveja as decisões.'}</p>
       <button class="botao" data-nova>Novo combate</button>
+      ${erros.length ? `<section class="cartao mt-3"><h3>Decisões para praticar</h3>
+        ${erros.map(t=>`<a class="botao texto" href="#/laboratorio/${esc(t.id)}">${esc(t.nome)} →</a>`).join('')}</section>` : ''}
       <h3>Seu caminho</h3>
       ${jogadas.map((j,i) => `<details class="cartao">
       <summary>${i+1}. ${esc(j.t.nome)} · ${j.acertou ? 'Acerto' : 'Rever'}</summary>

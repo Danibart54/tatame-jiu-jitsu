@@ -1,13 +1,13 @@
 // Triagem privada. A auditoria não altera a autoria nem o vínculo de publicação (ADR 007).
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
-import {perguntaGeral} from './evidencia.mjs';
+import {perguntaGeral,versaoPergunta} from './evidencia.mjs';
 
 const juizos = ['confirmada','parcial','contraditoria'];
 const conceituais = new Set(['objetivo','principio','comparacao','continuacao']);
 const geral = q => perguntaGeral(q) && conceituais.has(q.tipo);
 const hash = x => createHash('sha256').update(JSON.stringify(x)).digest('hex');
-const versao = (id,q) => hash([id,q]);
+const versao = versaoPergunta;
 const assinatura = t => hash([t.tecnica_id,t.inicio_seg,t.fim_seg,t.evidencia,t.confianca]);
 
 function vinculada(q,id,inicio,fim) {
@@ -32,7 +32,7 @@ export function prepararAuditoria(pedido,youtube_id,tecnicas,inicio,fim,fichas=t
     const ficha=fichas.find(t=>t.id===id);
     if(!ficha?.videos?.some(v=>v.youtube_id===youtube_id)) continue;
     for(const q of ficha.perguntas??[]) {
-      if(geral(q) || !vinculada(q,youtube_id,inicio,fim) || !q.alternativas?.[q.correta]) continue;
+      if(q.origem_quiz || geral(q) || !vinculada(q,youtube_id,inicio,fim) || !q.alternativas?.[q.correta]) continue;
       perguntas.push({id,q,youtube_id,versao:versao(id,q)});
     }
   }
@@ -106,7 +106,7 @@ export function auditar(tecnicas,lista) {
     const pendente=fontes.some(f=>!f.aprovada || f.confianca!=='alta');
     const fonte=fontes.find(f=>f.status==='contraditoria')??fontes[0];
     const motivo=conflito ? 'Pareceres divergentes. Revise as demonstrações.' :
-      (pendente ? 'Revisão humana pendente ou confiança limitada. ' : '')+fonte.motivo;
+      (pendente ? 'Aguardando validação do trecho ou confiança limitada. ' : '')+fonte.motivo;
     return {...item,fontes,youtube_id:fonte.youtube_id,status:conflito||pendente?'parcial':fonte.status,
       sugestao:fonte.status,motivo};
   }));

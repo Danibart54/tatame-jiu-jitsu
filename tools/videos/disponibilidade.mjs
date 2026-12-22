@@ -1,7 +1,7 @@
 // Este diagnóstico usa somente as reservas já contabilizadas. Não solicita
 // testes de saúde ao provedor e nunca escolhe um modelo para a fila.
 import {join} from 'node:path';
-import {controle,lerEstado,pasta} from './cota.mjs';
+import {alternativaGratuita,controle,lerEstado,pasta} from './cota.mjs';
 
 const hora=3600000;
 const modelo='gemini-3.6-flash';
@@ -55,7 +55,10 @@ export function disponibilidade(lote,cota,historico,agora=Date.now()) {
     linhas.push(ate?'Próxima rodada elegível a partir de '+new Date(ate).toISOString()+', sujeita à agenda e ao orçamento do vídeo.':
       'Sem pausa registrada. Cada janela ainda depende da reserva de cota.');
   }
-  if(n>=2) linhas.push('Para avaliação após confirmação das cotas e do conector · Gemini 3.8 Flash e 3.5 Flash-Lite. Troca automática desativada.');
+  const alternativa=alternativaGratuita();
+  if(alternativa) linhas.push('Alternativa confirmada · '+alternativa.modelo+
+    '. Uso condicionado à janela de medição e ao teto compartilhado.');
+  else if(n>=2) linhas.push('Para avaliação após confirmação das cotas e do conector · Gemini 3.8 Flash e 3.5 Flash-Lite. Troca automática desativada.');
   return linhas.join('\n\n')+'\n';
 }
 

@@ -40,7 +40,7 @@ export function consolidar({lista,progresso,quizzes,propostas,lacunas,tarefas,re
   const [semana,...historico]=semanas(tarefas,reservas,agora);
   const aprovacoes={
     videos:lista.filter(v=>v.oficial && ['analisado','revisao'].includes(v.status)).length,
-    propostas:propostas.filter(p=>['Aprovação pendente','Trecho aprovado, aguarda decisão do dono'].includes(p.status)).length,
+    propostas:propostas.filter(p=>['Aprovação pendente','Trecho aprovado, aguarda decisão do dono','Verificar critérios automáticos','Abaixo da nota automática'].includes(p.status)).length,
     quizzes:quizzes.filter(q=>['parcial','contraditoria'].includes(q.status)).length
   };
   const totais={alta:0,media:0,baixa:0};
@@ -49,8 +49,8 @@ export function consolidar({lista,progresso,quizzes,propostas,lacunas,tarefas,re
   if(semana.semMedicao) recomendacoes.push('Conferir o consumo no AI Studio antes de qualquer reenvio.');
   if(!cota.limites) recomendacoes.push('Confirmar a cota gratuita antes de analisar.');
   else if(cota.ate) recomendacoes.push('Manter a pausa da fila até '+new Date(cota.ate).toISOString()+'.');
-  if(aprovacoes.quizzes) recomendacoes.push('Revisar as respostas parciais e contraditórias com o professor.');
-  if(aprovacoes.videos || aprovacoes.propostas) recomendacoes.push('Conferir trechos e propostas antes da aprovação.');
+  if(aprovacoes.quizzes) recomendacoes.push('Excluir respostas parciais e contraditórias dos vínculos automáticos.');
+  if(aprovacoes.videos || aprovacoes.propostas) recomendacoes.push('Aplicar os critérios automáticos de qualidade e segurança.');
   for(const tipo of new Set(lacunas.map(l=>l.tipo))) {
     const l=lacunas.find(x=>x.tipo===tipo);
     recomendacoes.push(l.agente+' • '+l.tecnica_id+' • '+l.acao);

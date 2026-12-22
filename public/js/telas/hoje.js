@@ -245,6 +245,8 @@ export function renderHoje(el, irPara) {
 
     <div>
       <div class="hoje-atalhos">
+      <a class="botao secundario largo" href="#/planejamento">Planejar semana</a>
+      <a class="botao discreto largo" href="#/filme">Analisar meu rola</a>
       <button type="button" class="botao secundario largo mt-3" data-pre-aula>${ICONES.pergunta}Quiz pré-aula · ${pos(tamanhoQuiz)}</button>
       <p class="apoio mt-2">O pré-aula e as sugestões mudam à meia-noite no horário local.</p>
 

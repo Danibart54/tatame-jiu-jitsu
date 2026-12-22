@@ -69,3 +69,14 @@ test('pesquisa vazia não gasta verificação e falha de cota não é ausência 
   await assert.rejects(pesquisar({...alvo,nome:''},[]),/nome/);
   assert.equal(chamadas.mock.callCount(),2);
 });
+
+test('busca específica em português exige idioma identificado e aceita pt-BR',async t=>{
+  simular(t,async url=>{
+    assert.match(url.searchParams.get('q'),/em português/);
+    return Response.json({items:[5,6,7].map(n=>({id:{videoId:video(n)}}))});
+  });
+  const r=await pesquisar({...alvo,portugues:true},[],async ids=>ids.map((youtube_id,i)=>({
+    youtube_id,disponivel:true,idioma:['en','pt-BR',''][i],canal_id:canal(5+i)
+  })));
+  assert.deepEqual(r.map(v=>v.youtube_id),[video(6)]);
+});

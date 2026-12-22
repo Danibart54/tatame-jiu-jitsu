@@ -44,3 +44,10 @@ test('Hosting compara bytes de cada arquivo, inclusive subpastas, e falha se um 
   await assert.rejects(verificar(pasta, obter(new Response('antigo')), 1), /js\/app\.js/);
   await assert.rejects(verificar(pasta, obter(new Response('app', { status: 404 })), 1), /js\/app\.js/);
 });
+
+test('revisão da curadoria exige o bot, o commit e a main',()=>{
+  const r={headSha:atual,headBranch:'main',event:'workflow_dispatch',actor:'github-actions[bot]',conclusion:'success'};
+  conferirRevisao(atual,r);
+  for(const mod of [{actor:'outro'},{headSha:anterior},{headBranch:'dev'},{conclusion:'failure'}])
+    assert.throws(()=>conferirRevisao(atual,{...r,...mod}));
+});

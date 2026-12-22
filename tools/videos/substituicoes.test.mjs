@@ -51,7 +51,7 @@ test('complemento e alternativas preservam o original, usam a mesma cota e não 
   assert.deepEqual(b.obter(youtube_id).trechos,[]);
   assert.equal(b.obter(youtube_id).complemento.trechos.length,1);
   assert.deepEqual(propostas(b.listar(),gravado).map(v=>[v.nota,v.status]),
-    [[91,'Aprovação pendente'],[58,'Buscar outra fonte']]);
+    [[91,'Verificar critérios automáticos'],[58,'Buscar outra fonte']]);
   assert.equal(b.exportar(),0);
   assert.deepEqual(gravado.pendentes,['outro']);
 });

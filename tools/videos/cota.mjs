@@ -60,6 +60,36 @@ export const tetoVideo = 8*3600*0.9;
 const janela = 86400000;
 const inteiro = n=>Number.isSafeInteger(n) && n>0;
 const teto = n=>Math.max(1,Math.floor(n*0.9));
+// O modelo alternativo não amplia o orçamento do projeto. Exige confirmação
+// explícita do plano, dos limites e do suporte a vídeo com a estrutura do conector.
+export function alternativaGratuita() {
+  let a;
+  try { a=JSON.parse(process.env.GEMINI_ALTERNATIVA_GRATUITA); } catch { return null; }
+  if(!['gemini-3.8-flash','gemini-3.5-flash-lite'].includes(a?.modelo) ||
+    a.gratuito!==true || a.videoConfirmado!==true || ![a.rpm,a.tpm,a.rpd].every(inteiro)) return null;
+  return {modelo:a.modelo,rpm:a.rpm,tpm:a.tpm,rpd:a.rpd};
+}
+
+// Dois 503 consecutivos permitem desviar a próxima reserva. Nunca repetimos
+// uma chamada aqui. Após sucesso, tentar voltar ao principal em uma hora.
+function escolherModelo(d,agora,uso,entrada) {
+  const principal=modeloAtual();
+  const a=alternativaGratuita();
+  if(!a || principal!=='gemini-3.6-flash') { delete d.alternativa; return principal; }
+  const assinatura=JSON.stringify(a);
+  if(d.alternativa?.assinatura!==assinatura) d.alternativa={assinatura,inicio:renovacao(agora)};
+  if(!(d.alternativa.inicio<=agora) || uso.rpd>=teto(a.rpd) || uso.rpm>=teto(a.rpm) ||
+      uso.tpm+entrada>teto(a.tpm)) return principal;
+  const recentes=d.historico.filter(h=>h.em>agora-janela);
+  const ultima=recentes.findLast(h=>h.modelo===a.modelo);
+  if(ultima && ultima.estado!=='recebido') return principal;
+  const principais=recentes.filter(h=>h.modelo===principal);
+  const falha=principais.at(-1);
+  if(falha?.estado!==503 || principais.at(-2)?.estado!==503) return principal;
+  return agora-falha.em<hora || !ultima || ultima.em<falha.em ? a.modelo : principal;
+}
+const hora=3600000;
+
 export function pausa(motivo,ate) {
   return Object.assign(Error(motivo),{ate});
 }
@@ -140,7 +170,7 @@ export function controle(dir=pasta,relogio=Date.now) {
   }
   async function executar(id,estimativa,consulta,videoSeg=0) {
     if(lerEstado(join(dir,'transferencia.json'),null)) throw Error('A fila foi transferida para o Actions.');
-    const indice=alterar(d=>{
+    const {indice,modelo}=alterar(d=>{
       const {limites,uso,ate,motivo,videoSeg:reservado}=resumo(d);
       if(!limites) throw Error(motivo);
       if(!inteiro(estimativa) || estimativa>limites.tpm)
@@ -154,11 +184,13 @@ export function controle(dir=pasta,relogio=Date.now) {
       }
       if(uso.tpm+estimativa>limites.tpm)
         throw pausa('Reserva de tokens do minuto esgotada.',d.historico.at(-1).em+60001);
-      return d.historico.push({em:relogio(),id,videoSeg,modelo:modeloAtual(),entrada:estimativa,estado:'reservado'})-1;
+      const em=relogio(), modelo=videoSeg ? escolherModelo(d,em,uso,estimativa) : modeloAtual();
+      const indice=d.historico.push({em,id,videoSeg,modelo,entrada:estimativa,estado:'reservado'})-1;
+      return {indice,modelo};
     });
     registrarReserva();
     let resposta,erro;
-    try { resposta=await consulta(); }
+    try { resposta=videoSeg ? await consulta(modelo) : await consulta(); }
     catch(e) { erro=e; }
     alterar(d=>{
       const h=d.historico[indice], u=resposta?.usageMetadata;

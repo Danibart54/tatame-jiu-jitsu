@@ -81,7 +81,11 @@ Substitua ID_YOUTUBE pelo código de 11 caracteres. Para técnica inédita infor
 
 ## Liberação automática de trechos
 
-Desde 21/12/2026, por decisão do dono, um trecho não depende mais do clique no painel. O executor do Actions faz isso no fim de cada execução e envia só `data/videos/analises.json` para a branch `trechos-liberados`, refeita sobre a main. A sessão principal confere e traz para a main; a automação nunca escreve na main. O resumo da execução mostra só contagens.
+O workflow Curadoria gratuita integra os resultados à main sem aprovação humana. O monitor do YouTube consulta fontes novas ou com pelo menos 24 horas desde a verificação, até 500 por rodada. Uma falha da API não equivale a vídeo removido. A pausa do Gemini não impede o monitoramento.
+
+A geração usa apenas quatro arquivos em data/videos, quando aplicáveis. São analises.json, quiz-automatico.json, aulas.json e alternativas.json. O segundo passo roda sem as chaves das APIs, regenera os dados públicos, atualiza a versão do cache e roda a suíte completa antes do push. Se a main avançar, o push falha sem sobrescrever a outra versão. O próximo ciclo reprocessa os resultados preservados no cofre. A revisão do commit automático é disparada pelo bot para o mesmo workflow de testes. O Firebase continua com o fluxo separado do proprietário.
+
+O modelo padrão continua sendo Gemini 3.6 Flash. O teto interno é de 18 pedidos diários. A variável opcional GEMINI_ALTERNATIVA_GRATUITA deve ficar vazia até confirmar no projeto um segundo modelo com vídeo e cota gratuita. A configuração JSON requer modelo, gratuito e videoConfirmado verdadeiros, rpm, tpm e rpd. O teto diário compartilhado permanece.
 
 O executor também recebe os lotes `inbox/pedidos/AAAA-MM-DD-lote-<nome>.json` (mesmo formato do comando `ampliar`). Vídeo já conhecido é ignorado, e um lote inválido é recusado sem parar a fila.
 
@@ -91,14 +95,14 @@ Para fazer o mesmo à mão, na máquina de origem da fila:
 node tools/videos/automacao.mjs trechos
 ```
 
-O comando atualiza a cópia de leitura e grava em `data/videos/analises.json` só os trechos que cumprem todos os itens. O estado da fila não muda e nada consome cota do Gemini.
+A execução local atualiza a cópia de leitura e os arquivos de conteúdo elegível. Não envia commits nem consome cota do Gemini.
 
 - vídeo oficial (ou de uma defesa inédita do lote de ampliação), disponível, com análise e consulta de até sete dias;
 - nenhum aviso na análise;
 - trecho de até 30 segundos com confiança alta;
 - nota geral, compatibilidade e segurança de pelo menos 85 para aquela técnica.
 
-A decisão humana no painel continua possível e sempre vence. Uma rejeição retira o trecho na execução seguinte. As entradas automáticas levam `origem: "automatica"`. Trecho liberado não vira pergunta sozinho: a pergunta ainda passa pela sessão principal. Onde este documento fala em trecho aprovado, valem as duas origens.
+A decisão humana no painel continua possível e sempre vence. Uma rejeição retira o trecho na execução seguinte. As entradas automáticas levam `origem: "automatica"`. A vinculação exige auditoria compatível com o trecho e a versão da pergunta. As variantes preservam alternativas e gabarito e não aparecem junto com a original. Onde este documento fala em trecho aprovado, valem as duas origens.
 
 ## Entregar aos agentes e publicar
 
@@ -187,7 +191,7 @@ O piloto roda no mesmo workflow e mantém a fila, a cota, a trava de execução 
 | Verificador de integridade | Cruza intervalos, cobertura, notas e evidências do quiz |
 | Diretor | Encaminha pendências para pesquisa ou revisão humana e preserva decisões existentes |
 
-O professor humano confere os resultados. O coordenador não altera a autoria nem publica conteúdo. A classificação na aba Quizzes considera todas as fontes, enquanto cada tarefa do professor avalia um vídeo. Por isso, um parecer isolado pode divergir do consolidado.
+A conferência humana é opcional. O coordenador não altera a autoria nem publica conteúdo. A classificação na aba Quizzes considera todas as fontes, enquanto cada tarefa do professor avalia um vídeo. Por isso, um parecer isolado pode divergir do consolidado.
 
 Na instalação de origem, execute `node tools/videos/automacao.mjs consultar` para atualizar a cópia privada. Use `node tools/videos.mjs agentes` com um ID de técnica, vídeo ou nome de perfil opcional. No painel, a aba Agentes mostra tarefas, responsáveis, tentativas, entradas, resultados e próximos passos. A memória detalhada por vídeo também inclui as tarefas.
 
@@ -262,13 +266,13 @@ Em **Quizzes** na central local, filtre por prioridade pedagógica e abra **Conf
 
 Em **Reportar problema**, o aluno escolhe um motivo e pode copiar, compartilhar ou baixar o JSON. O envio ao responsável é manual. Na aba **Quizzes**, carregue o arquivo em **Localizar relato de aluno**. A central localiza a pergunta ou mostra o botão para conferir o vídeo. Se houver diferença de versão, compare a ficha antes de decidir. Não publique relatos no Git.
 
-Em **Revisões → Ampliação do acervo**, assista a todos os intervalos. Com o Actions ativo, a cópia é somente leitura. Registre o parecer em separado até a revisão no executor autorizado. O objetivo de expansão é cobrir **novas técnicas**, com uma ou duas demonstrações por ficha. Vídeos alternativos podem substituir fontes inadequadas após aprovação.
+A tela de ampliação permite inspecionar as evidências. O objetivo é cobrir novas técnicas com uma ou duas demonstrações por ficha. A automação prioriza fontes em português e substitui fontes indisponíveis, sem demonstração ou de baixa qualidade quando há uma alternativa elegível.
 
 ### Guias de estudo da v52
 
 Os guias de leitura em `data/guias.json` têm IDs próprios. Eles entram na busca e no plano de jogo, permanecendo fora do exame, dos quizzes e das metas de domínio. A biblioteca os distingue das aulas com fontes validadas.
 
-O executor agendado alterna pesquisas de substituição e guias sem demonstração. Seleciona até um candidato inédito e disponível por busca. As pesquisas e janelas de análise usam os mesmos limites diários do acervo. Os resultados ficam no cofre privado e nenhuma dessas ações publica vídeos. Depois de passar por todos os guias, pode pesquisar uma segunda vez com outros termos se a primeira busca não encontrou candidato, o vídeo ficou indisponível, recebeu nota abaixo de 70 ou não apresentou trecho curto com alta confiança. Uma decisão humana impede essa repetição.
+O executor agendado alterna pesquisas de substituição e guias sem demonstração. Seleciona até um candidato inédito e disponível por busca. As pesquisas e janelas de análise usam os mesmos limites diários do acervo. Candidatos permanecem no cofre. Guias de defesa com evidência validada, cinco questões gerais e uma questão por vídeo recebem prática livre sem nota. Depois de passar por todos os guias, pode pesquisar uma segunda vez com outros termos se a primeira busca não encontrou candidato, o vídeo ficou indisponível, recebeu nota abaixo de 70 ou não apresentou trecho curto com alta confiança. Uma decisão humana impede essa repetição.
 
 ### Propostas privadas de aula
 

@@ -32,9 +32,22 @@ test('DNA evita duplicar placar e eventos de rolas, prioriza tentativas de final
 
 test('DNA só atribui um perfil após três sessões e mostra versatilidade em empates', () => {
   const treino = tipo => ({ data, rolas: { detalhes: [{ eventos: [{ tipo }] }] } });
-  for (const [tipo, nome] of Object.entries({ raspagem:'Guardeiro ofensivo', passagem:'Passador de pressão',
+  for (const [tipo, nome] of Object.entries({ raspagem:'Guardeiro ofensivo', passagem:'Passador',
     finalizacao:'Finalizador', defesa:'Contra-atacante', costas:'Especialista em costas', queda:'Quedista' })) {
     assert.equal(calcular(Array(3).fill({ data, placar: { eu: [{ resultado: tipo }] } })).perfil.nome, nome);
   }
   assert.equal(calcular(['raspagem', 'passagem', 'recuperacao'].map(treino)).perfil.nome, 'Lutador versátil');
+});
+
+test('DNA reconhece famílias de passagem sem inferir estilo por uma só sessão', () => {
+  const fichas = ['P03','PA02','P16'].map(id=>({id,objetivo_tipo:'passar'}));
+  const treino = tecnicaId => ({data,placar:{eu:[{resultado:'passagem',tecnicaId}]}});
+  const perfil = ids => calcularDNA({treinos:ids.map(treino)},fichas,data).perfil;
+  assert.equal(perfil(['P03','P03','P03']).nome,'Passador de movimento');
+  assert.equal(perfil(['PA02','PA02','PA02']).nome,'Passador de pressão');
+  assert.equal(perfil(['PA02','PA02','P16']).nome,'Passador');
+  assert.equal(perfil(['P03','PA02','PA02','P03']).nome,'Passador');
+  assert.equal(perfil(Array(7).fill('P03')).amostra,'Preliminar');
+  assert.equal(perfil(Array(8).fill('PA02')).amostra,'Recorrente');
+  assert.deepEqual(perfil(['P16','P16','P16']).passagens,{pressao:0,movimento:0,sessoes:0,outras:3});
 });

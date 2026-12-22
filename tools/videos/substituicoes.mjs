@@ -1,4 +1,5 @@
 // A extensão da fila usa o mesmo executor, histórico e reserva prévia do acervo.
+import {propostaAula} from './aulas-guias.mjs';
 import {join} from 'node:path';
 import {alvos,pesquisar} from './pesquisador.mjs';
 import {controle,gravarEstado} from './cota.mjs';
@@ -13,7 +14,7 @@ function necessidades(lista,lote) {
 export function propostas(lista,lote) {
   const indice=new Map(lista.map(v=>[v.youtube_id,v]));
   return necessidades(lista,lote).flatMap(alvo=>{
-    const busca=lote.pesquisas?.find(p=>p.tecnica_id===alvo.tecnica_id);
+    const busca=lote.pesquisas?.find(p=>!p.portugues && p.tecnica_id===alvo.tecnica_id);
     if(!busca?.candidatos?.length) return [{...alvo,status:busca?.erro??(busca?'Sem alternativa elegível':'A pesquisar')}];
     return busca.candidatos.map(candidato=>{
       const v=indice.get(candidato);
@@ -25,7 +26,7 @@ export function propostas(lista,lote) {
         !v.modelo?'A analisar':
         !trechos.length || qualidade?.nota<70?'Buscar outra fonte':
         !qualidade?'Sem nota':
-        v.status==='aprovado'?'Trecho aprovado, aguarda decisão do dono':'Aprovação pendente');
+        qualidade.nota<85?'Abaixo da nota automática':'Verificar critérios automáticos');
       return {...alvo,candidato,titulo:v?.titulo,canal:v?.canal,url:'https://www.youtube.com/watch?v='+candidato,
         nota:qualidade?.nota,qualidade,trechos,status};
     }).sort((a,b)=>(b.nota??-1)-(a.nota??-1));
@@ -40,12 +41,17 @@ function pendentes(lista,lote) {
 }
 
 function proxima(lista,lote) {
-  return necessidades(lista,lote).find(a=>!lote.pesquisas?.some(p=>p.tecnica_id===a.tecnica_id));
+  return necessidades(lista,lote).find(a=>!lote.pesquisas?.some(p=>!p.portugues && p.tecnica_id===a.tecnica_id));
 }
 
 // Guias não têm vídeo original. A primeira demonstração fica no cofre,
 // sujeita à mesma análise e aprovação das demais ampliações.
 function guiaPendente(lista,lote,guias) {
+  return proximoGuia(lista,lote,guias.filter(g=>g.defende?.length)) ??
+    proximoGuia(lista,lote,guias.filter(g=>!g.defende?.length));
+}
+
+function proximoGuia(lista,lote,guias) {
   const conhecidos = new Set(lista.flatMap(v => v.tecnicas.map(t => t.id)));
   for (const p of lote.pesquisas ?? []) conhecidos.add(p.tecnica_id);
   const g = guias.find(g => !conhecidos.has(g.id));
@@ -55,33 +61,45 @@ function guiaPendente(lista,lote,guias) {
   const porId = new Map(lista.map(v=>[v.youtube_id,v]));
   for (const guia of guias) {
     const pesquisas=(lote.pesquisas??[]).filter(p=>p.tecnica_id===guia.id);
-    if (pesquisas.length!==1 || !pesquisas[0].guia || pesquisas[0].erro) continue;
+    // O primeiro vídeo também pode ter vindo do lote DF e não de uma pesquisa.
+    if (!pesquisas.length && lote.defesas?.[guia.id]) pesquisas.push({guia:true,
+      candidatos:lista.filter(v=>v.tecnicas.some(t=>t.id===guia.id)).map(v=>v.youtube_id)});
+    if (pesquisas.length!==1 || !pesquisas[0].guia || pesquisas[0].segunda || pesquisas[0].erro) continue;
     const [id]=pesquisas[0].candidatos??[];
     const v=porId.get(id);
     const fontes=lista.filter(x=>x.tecnicas.some(t=>t.id===guia.id));
     if (fontes.length!==(id?1:0) || (id && (!v || fontes[0]!==v || v.oficial || v.revisado || ['aprovado','rejeitado'].includes(v.status)))) continue;
-    if (!id || v.status==='indisponivel' || (v.modelo && (v.qualidade?.[guia.id]?.nota<70 ||
+    if (!id || v.status==='indisponivel' || (v.modelo && (v.qualidade?.[guia.id]?.nota<70 || (guia.defende?.length && !propostaAula(v,guia)?.completo) ||
         !v.trechos.some(t=>t.tecnica_id===guia.id && t.confianca==='alta' && t.fim_seg-t.inicio_seg<=30)))) {
       return {guia:true, tecnica_id:guia.id, nome:guia.nome, segunda:true, motivo:'Guia sem demonstração compatível'};
     }
   }
 }
 
-export function temExtras(lista,lote,guias=[]) {
-  return !!(pendentes(lista,lote).length || proxima(lista,lote) || guiaPendente(lista,lote,guias));
+export function portuguesPendente(lista,lote,tecnicas) {
+  const ocupadas=new Set((lote.pesquisas??[]).filter(p=>p.portugues).map(p=>p.tecnica_id));
+  for (const v of lista) if (v.oficial ? v.status==='indisponivel' : !['rejeitado','indisponivel'].includes(v.status))
+    for (const t of v.tecnicas) ocupadas.add(t.id);
+  const t=tecnicas.filter(t=>t.videos?.length===1 && !/^pt(-|$)/i.test(t.videos[0].idioma) &&
+    !ocupadas.has(t.id)).sort((a,b)=>a.nivel-b.nivel)[0];
+  if(t) return {portugues:true,tecnica_id:t.id,nome:t.nome,youtube_id:t.videos[0].youtube_id,motivo:'Aula sem vídeo em português'};
+}
+
+export function temExtras(lista,lote,guias=[],tecnicas=[]) {
+  return !!(pendentes(lista,lote).length || proxima(lista,lote) || guiaPendente(lista,lote,guias) || portuguesPendente(lista,lote,tecnicas));
 }
 
 // Até uma busca e três janelas extras por dia enquanto a fila original estiver ativa.
 // Uma pesquisa serve a todos os vídeos problemáticos da mesma técnica.
-export async function complementarFila(banco,lote,dir,checkpoint,buscar=pesquisar,equipe={},guias=[]) {
+export async function complementarFila(banco,lote,dir,checkpoint,buscar=pesquisar,equipe={},guias=[],tecnicas=[]) {
   const cota=controle(dir);
   const {renova,ate,limites,modelo}=cota.resumo();
   if(lote.servicoAte>Date.now() || ate || !limites || modelo!=='gemini-3.6-flash') return;
   const salvar=()=>{gravarEstado(join(dir,'fila.json'),lote); checkpoint();};
   const lista=banco.listar();
   const prioridades=equipe.revisar?.(lista).filter(r=>r.proxima==='Pesquisar substituição')??[];
-  const ativos=necessidades(lista,lote).filter(a=>!lote.pesquisas?.some(p=>p.tecnica_id===a.tecnica_id));
-  const trocaPrioritaria=ativos.find(a=>prioridades.some(r=>r.video===a.youtube_id && r.tecnicas.includes(a.tecnica_id)))??ativos[0];
+  const ativos=necessidades(lista,lote).filter(a=>!lote.pesquisas?.some(p=>!p.portugues && p.tecnica_id===a.tecnica_id));
+  const trocaPrioritaria=ativos.find(a=>prioridades.some(r=>r.video===a.youtube_id && r.tecnicas.includes(a.tecnica_id)))??ativos[0]??portuguesPendente(lista,lote,tecnicas);
   const guia=guiaPendente(lista,lote,guias);
   // Revezamento por pesquisa concluída, sem ampliar o limite diário.
   const ultima=lote.pesquisas?.at(-1);
@@ -102,8 +120,8 @@ export async function complementarFila(banco,lote,dir,checkpoint,buscar=pesquisa
     }
     if(fontes) {
       const candidatos=[];
-      for(const meta of fontes.slice(0,alvo.guia ? 1 : 2)) {
-        if (!meta.disponivel || lista.some(v => v.youtube_id === meta.youtube_id)) continue;
+      for(const meta of fontes.slice(0,alvo.guia || alvo.portugues ? 1 : 2)) {
+        if (!meta.disponivel || (alvo.portugues && !/^pt(-|$)/i.test(meta.idioma)) || lista.some(v => v.youtube_id === meta.youtube_id)) continue;
         banco.candidato(meta.youtube_id,alvo.tecnica_id,alvo.guia ? alvo.nome : undefined);
         if (alvo.guia) (lote.expansao??=[]).push(meta.youtube_id);
         banco.verificar([banco.obter(meta.youtube_id)],[meta]);
@@ -118,6 +136,8 @@ export async function complementarFila(banco,lote,dir,checkpoint,buscar=pesquisa
   // Priorize o primeiro candidato de guia dentro da vaga de ampliação.
   const novos=new Set(lote.expansao??[]);
   const expansao=fila.filter(v=>!v.oficial && novos.has(v.youtube_id));
+  const defesas=new Set(guias.filter(g=>g.defende?.length).map(g=>g.id));
+  expansao.sort((a,b)=>Number(defesas.has(b.tecnicas[0]?.id))-Number(defesas.has(a.tecnicas[0]?.id)));
   const catalogo=new Map(guias.map(g=>[g.id,g.nome]));
   const i=expansao.findIndex(v=>v.tecnicas.length===1 && catalogo.has(v.tecnicas[0].id) &&
     catalogo.get(v.tecnicas[0].id)===v.tecnicas[0].nome);

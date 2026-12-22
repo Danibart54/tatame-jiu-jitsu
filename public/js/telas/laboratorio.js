@@ -1,6 +1,6 @@
 import { obter } from '../estado.js';
-import { ramosArvore } from './arvore.js';
-import { base, buscar, carregarPerguntas, posicao, posicaoDoTexto, tecnica } from '../dados.js';
+import { ramosArvore, planoBHtml } from './arvore.js';
+import { base, guiasDefesa, buscar, carregarPerguntas, posicao, posicaoDoTexto, tecnica } from '../dados.js';
 import { desenhoPosicaoHtml, embaralhar, esc, modalidadeHtml, montarDesenhos } from '../ui.js';
 
 const modos = { situacao: 'Leia a situação', erro: 'Identifique o erro', continuacao: 'Escolha a continuação' };
@@ -118,13 +118,17 @@ export function renderLaboratorio(el, irPara, id) {
 
   // O aluno pode continuar na mesma perspectiva ou praticar a resposta
   // do parceiro. Só ofereça caminhos já verificados na árvore.
-  function proximos(t, q) {
+  function proximos(t, q, errou) {
     const ramos = ramosArvore(t, obter().config?.foco);
     const seguir = ramos.find(r => r.tipo === 'continuacao' && r.alvo.id === t.continuacao);
     const troca = ramos.filter(r => r.tipo === 'defesa' || r.tipo === 'ataque');
-    if (!troca.length && (!seguir || q.tipo !== 'continuacao')) return '';
-    return `<nav class="lab-caminhos" aria-label="Desdobramentos da posição">
-      ${seguir && q.tipo === 'continuacao' ? `<a href="#/laboratorio/${esc(seguir.alvo.id)}">Continuar em ${esc(seguir.alvo.nome)} →</a>` : ''}
+    const plano = errou ? planoBHtml(t, ramos) : '';
+    const guias = guiasDefesa(t.id);
+    const avanca = seguir && q.tipo === 'continuacao' && !plano;
+    if (!troca.length && !avanca && !guias.length) return plano;
+    return `${plano}<nav class="lab-caminhos" aria-label="Desdobramentos da posição">
+      ${avanca ? `<a href="#/laboratorio/${esc(seguir.alvo.id)}">Continuar em ${esc(seguir.alvo.nome)} →</a>` : ''}
+      ${guias.map(g => `<a href="#/guia/${esc(g.id)}">Guia de defesa · ${esc(g.nome)} →</a>`).join('')}
       ${troca.map(r => `<a href="#/laboratorio/${esc(r.alvo.id)}">Trocar de papel · ${esc(r.alvo.nome)} →</a>`).join('')}
     </nav>`;
   }
@@ -174,7 +178,7 @@ export function renderLaboratorio(el, irPara, id) {
           ${lista.length > 1 ? `<button type="button" class="botao" data-prosseguir>${i+1 < lista.length ? 'Próximo cenário' : 'Voltar ao primeiro cenário'}</button>` : ''}
           <button type="button" class="botao secundario" data-repetir>Tentar de novo</button>
         </div>
-        ${proximos(t, q)}`;
+        ${proximos(t, q, !r.acertou)}`;
       ver('[data-repetir]').onclick = () => mostrar(t,lista,i);
       if (lista.length > 1) ver('[data-prosseguir]').onclick = () => mostrar(t,lista,(i+1)%lista.length);
       retorno.focus({preventScroll:true});

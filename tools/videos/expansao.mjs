@@ -16,7 +16,15 @@ export async function ampliar(banco,lote,itens,consultar=consultarVideos) {
     if(v.oficial || !['rejeitado','indisponivel'].includes(v.status))
       quantidades.set(t.id,(quantidades.get(t.id)??0)+1);
   }
-  for(const {id,youtube_id,nova,nome,ataque_id} of itens) {
+  for(const item of itens) {
+    let {id,youtube_id,nova,nome,ataque_id}=item;
+    // Os códigos DF do lote são provisórios. Só converta quando o ataque
+    // identifica um guia de defesa de forma inequívoca. Use a ficha, jamais
+    // o título do vídeo, como fonte para o nome enviado à análise.
+    if(nova===true && /^DF\d{2}$/.test(id)) {
+      const guias=fonteGuias().filter(g=>g.defende?.includes(ataque_id));
+      if(guias.length===1) ({id,nome}=guias[0]);
+    }
     if(nova===true) {
       if(typeof id!=='string' || !/^[A-Z]{1,2}\d{2}$/.test(id) || tecnicas.has(id) ||
          !tecnicas.has(ataque_id) || typeof nome!=='string' || !/^[\p{L}\p{M}0-9 /()–-]{5,110}$/u.test(nome) ||
@@ -69,7 +77,7 @@ export function expansao(lista,lote,guias=fonteGuias()) {
         ['rejeitado','indisponivel'].includes(v.status)?'Descartado':
         !v.modelo?'Na fila de análise':
         !trechos.length || nota<70?'Conferir alternativa':
-        v.status==='aprovado'?'Trecho aprovado, aguarda decisão do dono':'Revisão pendente');
+        v.status==='aprovado'?'Trecho aprovado':'Verificar critérios automáticos');
       const guia=guias.find(g=>g.id===t.id && g.nome===t.nome);
       const aula=!lote.errosExtras?.[id] && propostaAula(v,guia);
       if (aula && !propostas.has(t.id)) {
@@ -80,4 +88,31 @@ export function expansao(lista,lote,guias=fonteGuias()) {
         url:'https://www.youtube.com/watch?v='+id};
     });
   });
+}
+
+// Migração atômica no estado privado, antes da primeira análise dos lotes antigos.
+export function vincularDefesas(dados,guias) {
+  const {fila,curadoria}=dados;
+  let total=0;
+  const registros=Object.values(curadoria);
+  for(const [id,ataque] of Object.entries(fila.defesas??{})) {
+    if(!/^DF\d{2}$/.test(id)) continue;
+    const opcoes=guias.filter(g=>g.defende?.includes(ataque));
+    if(opcoes.length!==1) continue;
+    const g=opcoes[0];
+    const fontes=registros.filter(v=>v.candidato?.tecnicas.some(t=>t.id===id));
+    if(!fontes.length || fontes.length>2 || fila.defesas[g.id] ||
+      registros.some(v=>v.candidato?.tecnicas.some(t=>t.id===g.id)) ||
+      fontes.some(v=>v.candidato.tecnicas.length!==1 || v.modelo || v.revisado || v.decisoes?.length ||
+        v.trechos?.length || !fila.expansao?.includes(v.youtube_id) || fila.janelasExtras?.[v.youtube_id]?.resultados?.length)) continue;
+    for(const v of fontes) {
+      v.candidato.tecnicas=[{id:g.id,nome:g.nome}];
+      delete v.vinculo; // obriga nova consulta de disponibilidade
+      delete fila.janelasExtras?.[v.youtube_id];
+      total++;
+    }
+    fila.defesas[g.id]=ataque;
+    delete fila.defesas[id];
+  }
+  return total;
 }

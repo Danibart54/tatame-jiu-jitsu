@@ -1,0 +1,7 @@
+.filme {display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:1rem;align-items:start}
+.filme video {display:block;width:100%;max-height:58vh;background:#0d2140;border-radius:12px;margin:1rem 0}
+.filme :is(input,select,fieldset,.cartao) {max-width:100%;min-width:0}
+.filme fieldset {border:0;padding:1rem 0}
+.filme li {margin-block:.65rem}
+.filme ol {padding-left:1.4rem}
+@media(max-width:800px){.filme{grid-template-columns:minmax(0,1fr)}}

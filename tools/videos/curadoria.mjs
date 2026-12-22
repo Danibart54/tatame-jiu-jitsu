@@ -137,7 +137,18 @@ export function curadoria(raiz,dir=join(raiz,'videos')) {
       antigo.titulo === meta.titulo && antigo.vinculo === hash(v.tecnicas);
     const status = !meta.disponivel ? 'indisponivel' : igual ? antigo.status :
       v.trechos.length ? 'revisao' : 'disponivel';
-    return {...antigo,...meta,status,vinculo:hash(v.tecnicas),verificado:new Date().toISOString()};
+    const atualizado={...antigo,...meta,status,vinculo:hash(v.tecnicas),verificado:new Date().toISOString()};
+    if(!igual && antigo && !antigo.revisado && (antigo.modelo || antigo.trechos?.length)) {
+      // Título, duração, disponibilidade ou vínculos mudaram. O trecho e suas notas
+      // não provam mais nada sobre a versão nova. Conservar a medição em cota.json.
+      for(const campo of ['modelo','qualidade','auditoria','complemento','quizGuia','avaliadoEm','avisos','uso'])
+        delete atualizado[campo];
+      atualizado.trechos=[];
+      atualizado.analiseVencida=true;
+      atualizado.revalidarDesde=atualizado.verificado;
+      if(meta.disponivel) atualizado.status='disponivel';
+    }
+    return atualizado;
   }
   function elegivel(v) {
     exigir(v.disponivel && v.duracao_seg > 0 && v.vinculo === hash(v.tecnicas),
@@ -151,7 +162,7 @@ export function curadoria(raiz,dir=join(raiz,'videos')) {
     const qualidade=resultado.qualidade??{};
     const auditoria=resultado.auditoria??[];
     const revisarQualidade=Object.values(qualidade).some(q=>q.classe!=='excelente');
-    return salvar(v,{trechos,avisos,qualidade,auditoria,
+    return salvar(v,{trechos,avisos,qualidade,auditoria,analiseVencida:false,
       ...(!v.oficial && (resultado.quizGuia || v.quizGuia) ? {quizGuia:resultado.quizGuia??[]} : {}),modelo:resultado.modelo,uso:resultado.uso,
       avaliadoEm:new Date().toISOString(),
       status:!revisarQualidade && !avisos.length && trechos.length && trechos.every(t => t.confianca === 'alta') ? 'analisado' : 'revisao'});
@@ -201,7 +212,7 @@ export function curadoria(raiz,dir=join(raiz,'videos')) {
       if (!v.oficial && !v.tecnicas.every(t => defesas[t.id])) continue;
       const id = v.youtube_id, anterior = saida[id];
       const retirar = () => { if (anterior) { delete saida[id]; r.retirados++; } };
-      if (['rejeitado','indisponivel'].includes(v.status)) { retirar(); continue; }
+      if (v.analiseVencida || ['rejeitado','indisponivel'].includes(v.status)) { retirar(); continue; }
       // Sem análise ou com a consulta vencida: não entra nada novo e o que já estava liberado fica.
       if (v.status === 'candidato' || !v.disponivel || !v.modelo || v.vinculo !== hash(v.tecnicas)) { r.semVerificacao++; continue; }
       if (v.revisado) {

@@ -1,6 +1,9 @@
+import {monitorarVideos} from './monitor.mjs';
+import {aulasAutomaticas,exportarAlternativas} from './aulas-auto.mjs';
+import {gerarQuizAutomatico} from './quiz-auto.mjs';
 import {disponibilidade,prolongarPausa} from './disponibilidade.mjs';
 import {recuperarServico} from './acervo.mjs';
-import {ampliar} from './expansao.mjs';
+import {ampliar,vincularDefesas} from './expansao.mjs';
 import {baixar,gravarRemoto,destinoOcupado,publicarTrechos} from './estado-remoto.mjs';
 import {createECDH} from 'node:crypto';
 import {mkdtempSync,rmSync,mkdirSync,writeFileSync,appendFileSync,existsSync,renameSync,readdirSync,readFileSync} from 'node:fs';
@@ -81,7 +84,7 @@ async function trechos() {
   const transferida=existsSync(local);
   if(transferida) await consultar();
   const dir=transferida?join(pasta,'remoto'):pasta;
-  const r=curadoria(raiz,dir).exportarAutomatico(lerEstado(join(dir,'fila.json')).defesas);
+  const r=liberarTrechos(curadoria(raiz,dir),lerEstado(join(dir,'fila.json')),false);
   console.log(`${r.trechos} trechos liberados em ${r.videos} vídeos, para ${r.tecnicas} técnicas.`);
   console.log(`${r.naoPassaram} vídeos não passaram na regra · ${r.semVerificacao} sem análise ou com consulta vencida · ${r.retirados} retirados.`);
 }
@@ -100,12 +103,25 @@ async function receberLotes(banco) {
   }
   return r;
 }
-// Grava os trechos liberados e envia só esse arquivo para a branch trechos-liberados.
-function liberarTrechos(banco,lote) {
-  const arquivo=join(raiz,'data/videos/analises.json');
-  const antes=JSON.stringify(JSON.parse(readFileSync(arquivo,'utf8')));
-  const r=banco.exportarAutomatico(lote.defesas);
-  if(JSON.stringify(JSON.parse(readFileSync(arquivo,'utf8')))!==antes) publicarTrechos();
+// Somente os dados públicos derivados entram na geração. Consulta local nunca faz push.
+function liberarTrechos(banco,lote,legado) {
+  const dir=join(raiz,'data/videos');
+  const arquivo=join(dir,'analises.json');
+  const antes=JSON.stringify(lerEstado(arquivo));
+  const {tecnicas}=lerEstado(join(raiz,'public/data/tecnicas.json'));
+  const guias=lerEstado(join(raiz,'data/guias.json'),[]);
+  const ids=new Set(guias.map(g=>g.id));
+  const r=banco.exportarAutomatico(Object.fromEntries(Object.entries(lote.defesas??{}).filter(([id])=>!ids.has(id))));
+  const lista=banco.listar(),analises=lerEstado(arquivo);
+  const salvarPublico=(nome,obj)=>{
+    const arq=join(dir,nome+'.json');
+    if(Object.keys(obj).length || existsSync(arq)) writeFileSync(arq,JSON.stringify(obj,null,2)+'\n');
+    return Object.keys(obj).length;
+  };
+  r.aulas=salvarPublico('aulas',aulasAutomaticas(lista,lote,guias));
+  r.alternativas=salvarPublico('alternativas',exportarAlternativas(lista,lote,tecnicas));
+  r.quizzes=salvarPublico('quiz-automatico',gerarQuizAutomatico(tecnicas.filter(t=>t.perguntas?.length),lista,analises));
+  if(legado && JSON.stringify(analises)!==antes) publicarTrechos();
   return r;
 }
 async function executar() {
@@ -118,6 +134,8 @@ async function executar() {
   const l=dados.cota.limites;
   if(!l?.gratuito || l.modelo!==process.env.GEMINI_MODEL || l.rpm!==5 || l.tpm!==250000 || l.rpd!==20 ||
     dados.fila.modelo!==l.modelo) throw Error('Limites não confirmados.');
+  const guias=lerEstado(join(raiz,'data/guias.json'),[]);
+  const migrados=vincularDefesas(dados,guias);
   restaurar(dados,pasta);
   const banco=curadoria(raiz);
   const cota=controle();
@@ -127,7 +145,7 @@ async function executar() {
     if(ms>125000 || Date.now()+ms>fim) throw pausa;
     await new Promise(resolve=>setTimeout(resolve,ms));
   });
-  const {tecnicas,guias=[]}=lerEstado(join(raiz,'public/data/tecnicas.json'));
+  const {tecnicas}=lerEstado(join(raiz,'public/data/tecnicas.json'));
   const equipe=coordenador({dir:pasta,tecnicas});
   if(process.env.TATAME_RELATORIO) equipe.registrarProjeto(lerEstado(process.env.TATAME_RELATORIO));
   const checkpoint=()=>{equipe.salvar(); salvar(chave,origem);};
@@ -135,25 +153,20 @@ async function executar() {
   // Não enviar textos, IDs de vídeo ou mensagens externas para logs públicos.
   console.log=console.warn=()=>{};
   const recebidos=await receberLotes(banco);
-  if(recebidos.novos) checkpoint();
+  if(migrados || recebidos.novos) checkpoint();
   const estado=cota.resumo();
   if(!estado.limites) throw Error('Sem cota.');
   const lote=tarefas.ler();
+  const monitor=await monitorarVideos(banco,lote,pasta,checkpoint,equipe.verificar);
   const lista=banco.listar();
   if(recuperarServico(lote,lista)) {
     gravarEstado(join(pasta,'fila.json'),lote);
     checkpoint();
   }
-  if(!estado.ate && !(lote.servicoAte>Date.now()) && (lote.pendentes.length || temExtras(lista,lote,guias))) {
+  if(!estado.ate && !(lote.servicoAte>Date.now()) && (lote.pendentes.length || temExtras(lista,lote,guias,tecnicas))) {
     const persistir=()=>{checkpoint(); if(Date.now()>fim) throw pausa;};
     try {
-      // Mantém evidências de vídeos já processados disponíveis durante filas longas.
-      const vencidos=lista.filter(v=>v.modelo && v.status==='candidato' && v.motivo==='Verificação expirada').slice(0,50);
-      if(vencidos.length) {
-        banco.verificar(vencidos,await equipe.verificar(vencidos.map(v=>v.youtube_id)));
-        persistir();
-      }
-      await complementarFila(banco,lote,pasta,persistir,equipe.buscar,equipe,guias);
+      await complementarFila(banco,lote,pasta,persistir,equipe.buscar,equipe,guias,tecnicas);
       if(lote.pendentes.length) await tarefas.rodar(true,persistir,equipe);
     }
     catch(e) { if(e!==pausa) throw e; }
@@ -173,17 +186,17 @@ async function executar() {
   const {conselho:p}=relatorio({tecnicas,lista:atual,lote:filaAtual,cota:cota.resumo(),tarefas:equipe.tarefas,reservas});
   equipe.registrarConselho(p);
   if(equipe.salvar()) salvar(chave,origem);
-  const t=liberarTrechos(banco,filaAtual);
+  const t=liberarTrechos(banco,filaAtual,process.env.CURADORIA_AUTONOMA!=='sim');
   const notas=atual.reduce((n,v)=>n+Object.keys(v.qualidade??{}).length,0);
-  const extras=temExtras(atual,filaAtual,guias)?'Há complementos ou pesquisas pendentes.':'Sem complementos ou pesquisas pendentes.';
+  const extras=temExtras(atual,filaAtual,guias,tecnicas)?'Há complementos ou pesquisas pendentes.':'Sem complementos ou pesquisas pendentes.';
   const resumo=`### Curadoria gratuita\n${pareceres.length} vídeos triados · ${equipe.tarefas.length} tarefas registradas (inclui verificações e simulações)\n\n${p.processados}/${p.videos} vídeos · ${p.avaliadas}/${p.tecnicas} técnicas avaliadas · ${p.pendentes} pendentes · ${p.falhas} falhas\n\n${notas} avaliações de qualidade · ${filaAtual.pesquisas?.length??0} pesquisas registradas. ${extras}\n\nHoje, ${uso.rpd}/18 solicitações · ${uso.tokens} tokens informados · ${uso.semMedicao} sem medição.\n\n`+
     `Regra automática: ${t.trechos} trechos em ${t.videos} vídeos, para ${t.tecnicas} técnicas · ${t.naoPassaram} vídeos não passaram · ${t.semVerificacao} sem análise ou com consulta vencida\n\n`+
-    `Lotes: ${recebidos.novos} candidatos novos · ${recebidos.recusados} lotes recusados\n`;
+    `Lotes: ${migrados} vínculos migrados · ${recebidos.novos} candidatos novos · ${recebidos.recusados} lotes recusados\n`;
   if(process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY,resumo+
     '\n'+disponibilidade(filaAtual,extrato,reservas)+
     `\n### Conselho de ${p.inicio} a ${p.fim} (Pacífico)\n`+
     `${p.tarefas} tarefas concluídas · ${p.agentes} agentes · ${p.pedidos} pedidos · ${p.tokens} tokens informados · ${p.semMedicao} sem medição\n\n`+
-    `Base atual com ${p.perguntas} perguntas e ${p.lacunas.alta} lacunas de prioridade alta. Revisão humana de ${p.aprovacoes.videos} vídeos, ${p.aprovacoes.propostas} propostas e ${p.aprovacoes.quizzes} perguntas.\n`);
+    `Base atual com ${p.perguntas} perguntas e ${p.lacunas.alta} lacunas de prioridade alta.\n\nYouTube · ${monitor.verificados} verificados · ${monitor.indisponiveis} indisponíveis · ${monitor.recuperados} recuperados · ${monitor.falhas} lotes com falha\n\n${t.aulas} guias com aula · ${t.alternativas} técnicas com alternativas · ${t.quizzes} técnicas com vínculo automático.\n`);
 }
 try {
   const [, ,acao,arg]=process.argv;
