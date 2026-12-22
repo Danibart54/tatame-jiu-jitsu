@@ -979,7 +979,8 @@ h2,h3,h4 { letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere;
 .dobra[open] > summary::after { transform: rotate(-135deg); margin-bottom: -4px; }
 .dobra-corpo { padding-bottom: var(--e-4); }
 .dobra-corpo > :first-child { margin-top: 0; }
-.dobra-corpo .missoes-jogo { border: 0; padding: 0; margin: 0 0 var(--e-4); background: none; box-shadow: none; }
+.hoje-mais > *, .hoje-treino > * { min-width: 0; margin-block: 0 var(--e-4); }
+.hoje-treino > :last-child { margin-bottom: 0; }
 .hoje-atalhos { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
 .hoje-atalhos > * { margin: 0; padding-inline: 8px; }
 .hoje-atalhos .largo { grid-column: 1/-1; }
@@ -1087,7 +1088,10 @@ h2,h3,h4 { letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere;
 
   /* Hoje: foco à esquerda, meta e treino à direita, o resto recolhido embaixo. */
   .hoje-dia { display: grid; align-content: start; }
-  .hoje-mais { grid-column: 1/-1; }
+  .hoje-mais { grid-column: 1/-1; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--intervalo); align-items: start; margin-top: var(--intervalo); }
+  .hoje-mais > * { margin: 0; }
+  .hoje-mais > :is(.hoje-atalhos, .painel-coral, .rodape-login) { grid-column: 1/-1; }
+  .hoje-atalhos { grid-template-columns: repeat(3, minmax(0,1fr)); }
 
   /* Estudar: pesquisa e filtros em linha. Resultados podem ocupar toda a largura. */
   .biblioteca { grid-template-columns: 1fr auto auto; gap: 0 16px; }

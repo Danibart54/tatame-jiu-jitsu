@@ -1,6 +1,7 @@
 import { lerLocal, gravarLocal } from '../nucleo/armazenamento.js';
 import { montarMissoes } from './missoes.js';
 import { montarRegra } from './regra.js';
+import { montarCapa } from '../nucleo/video.js';
 import { exameLinhaHtml, ligarExame } from './exame.js';
 import { planoExame } from '../regras/exame.js';
 import { focoDoDia } from '../regras/foco.js';
@@ -217,6 +218,7 @@ export function renderHoje(el, irPara) {
         <p class="apoio mt-3 sem-margem">Para o quiz de hoje</p>` : ''}
         <h4 class="nome-plano"><a href="#/tecnica/${destaque.id}">${esc(destaque.nome)}</a></h4>
         ${guia ? '' : `<p class="apoio">${esc(porque)}</p>`}
+        <a hidden class="capa" aria-label="Abrir vídeo da técnica" href="#/tecnica/${destaque.id}"></a>
         <p class="rota">${esc(destaque.posicao_partida)} <span class="seta" aria-label="leva a">→</span> ${esc(destaque.posicao_chegada)}</p>
         <button type="button" class="botao fita largo alto" data-quiz-dia>Iniciar quiz · 5 perguntas ${ICONES.seta}</button>
         ${foco?.tipo === 'defesa' ? etapasDefesaHtml(foco, luta) : ''}
@@ -251,10 +253,23 @@ export function renderHoje(el, irPara) {
     </div>
 
     <div class="hoje-mais">
-      ${dobra('revisoes', 'Revisões', `${pend.length} para hoje`, pend.length && `<p class="apoio">Posições com erro ou que não funcionaram no treino voltam após 1, 3 e 7 dias.</p>
-        <button type="button" class="botao secundario largo" data-revisar>Revisar agora</button>` || '')}
-      ${dobra('treino', 'Próximo treino', 'missões e regra do dia', '<div data-missoes-hoje></div><div data-regra></div>')}
-      ${dobra('semana', 'Semana', semana.pausa ? 'em pausa' : `${semana.treinos} de ${semana.metaTreinos} treinos`, `<p><span class="selo sol">${seqSem} ${seqSem === 1 ? 'semana seguida' : 'semanas seguidas'}</span></p>
+      <nav class="hoje-atalhos" aria-label="Atalhos">
+        ${exameAgora || !faltam ? preAula('discreto') : ''}
+        <a class="botao discreto" href="#/jogar">Jogar</a>
+        <a class="botao discreto" href="#/simulado">Exame simulado</a>
+        <a class="botao discreto" href="#/professor">Professor particular</a>
+        <a class="botao discreto" href="#/filme">Analisar meu rola</a>
+        <a class="botao discreto" href="#/planejamento">Planejar semana</a>
+        <a class="botao discreto" href="#/mobilidade">Mobilidade · nível ${E.nivelMobilidade()}</a>
+      </nav>
+      ${pend.length ? `<section class="painel-coral" aria-labelledby="t-rev">
+        <div class="secao-cabeca"><h3 id="t-rev">Revisões</h3><span class="espaco"></span><span class="num num-m">${pend.length}</span></div>
+        <p class="apoio">Posições com erro ou que não funcionaram no treino voltam após 1, 3 e 7 dias.</p>
+        <button type="button" class="botao secundario largo" data-revisar>Revisar agora</button>
+      </section>` : ''}
+      <div class="hoje-treino"><div data-missoes-hoje></div><div class="cartao" data-regra></div></div>
+      <div class="hoje-semana"><section class="cartao" aria-labelledby="t-semana">
+        <div class="linha"><h3 id="t-semana">Semana</h3><span class="espaco"></span><span class="selo sol">${seqSem} ${seqSem === 1 ? 'semana seguida' : 'semanas seguidas'}</span></div>
         <div class="metricas">
           ${metrica(semana.treinos, semana.metaTreinos, 'treinos')}
           ${metrica(semana.estudos, semana.metaEstudos, 'dias de estudo')}
@@ -262,19 +277,14 @@ export function renderHoje(el, irPara) {
         </div>
         <p class="apoio mt-3 sem-margem">${semana.cumprida ? 'Meta cumprida nesta semana!' : semana.pausa ? 'Semana em pausa. A sequência está guardada.' : 'A sequência conta semanas cumpridas, não dias seguidos.'}
           ${E.mobilidadeDoDia(data).length ? 'Mobilidade de hoje feita.' : 'Mobilidade: 1 a 2 sessões por semana, 15 a 30 minutos.'}</p>
-        <div class="linha mt-2"><a class="botao discreto" href="#/mobilidade">${E.mobilidadeDoDia(data).length ? 'Ver a rotina' : 'Mobilidade'} · nível ${E.nivelMobilidade()}</a><a class="botao texto" href="#/progresso#ajustes">Ajustar meta</a></div>
+        <a class="botao texto" href="#/progresso#ajustes">Ajustar meta</a>
         ${golpesDaSemana(professor)}
-        ${pausaHtml(semana, data)}`)}
+        ${pausaHtml(semana, data)}
+      </section>
+      <div class="hoje-dobras">
       ${dobra('novidades', 'Mudou no tatame', novidades.length === 1 ? '1 novidade' : `${novidades.length} novidades`, novidadesHtml(novidades))}
       ${dobra('sugestoes', planejada ? 'Ligadas ao plano' : 'Se sobrar tempo', relacionadas.length === 1 ? '1 técnica' : `${relacionadas.length} técnicas`, relacionadas.length ? `<ul class="lista">${relacionadas.map((s) => `<li><a class="item" href="#/tecnica/${s.id}"><span class="corpo"><span class="nome">${esc(tecnica(s.id).nome)}</span><br><span class="meta">${esc(s.motivo)}</span></span><span class="seta">${ICONES.seta}</span></a></li>`).join('')}</ul>` : '')}
-      ${dobra('atalhos', 'Mais opções', 'planejar, analisar, jogar', `<div class="hoje-atalhos">
-        ${exameAgora || !faltam ? preAula('discreto') : ''}
-        <a class="botao discreto" href="#/planejamento">Planejar semana</a>
-        <a class="botao discreto" href="#/filme">Analisar meu rola</a>
-        <a class="botao discreto" href="#/professor">Professor particular</a>
-        <a class="botao discreto" href="#/simulado">Exame simulado</a>
-        <a class="botao discreto" href="#/jogar">Jogar</a></div>
-        <p class="apoio mt-2 sem-margem">O pré-aula e as sugestões mudam à meia-noite.</p>`)}
+      </div></div>
       ${login ? `<div class="rodape-login">
         <p class="apoio">O progresso está só neste aparelho. Entre com sua conta Google para ter o mesmo progresso no celular e no computador.</p>
         <button type="button" class="botao discreto" data-entrar-google>Entrar com Google</button>
@@ -282,6 +292,7 @@ export function renderHoje(el, irPara) {
     </div>`;
 
   el.querySelectorAll('[data-dobra]').forEach((d) => d.addEventListener('toggle', () => (d.open ? abertas.add(d.dataset.dobra) : abertas.delete(d.dataset.dobra))));
+  montarCapa(el.querySelector('.capa'), destaque);
   ligarExame(el, exame, irPara);
   montarMissoes(el.querySelector('[data-missoes-hoje]'));
   montarRegra(el.querySelector('[data-regra]'));
