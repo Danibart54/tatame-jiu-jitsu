@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {esqueleto,interpolar,espelhar,trocar,mover,desenhar} from '../../public/js/boneco.js';
+import {esqueleto,interpolar,espelhar,trocar,mover,desenhar,desenharCima} from '../../public/js/boneco.js';
 
 const {poses,sequencias}=JSON.parse(readFileSync(new URL('../../data/boneco/acervo.json',import.meta.url)));
 const distancia=(a,b)=>Math.hypot(...a.map((n,i)=>n-b[i]));
@@ -41,6 +41,23 @@ test('espelhar e trocar papéis são reversíveis e uma cópia pode ser ajustada
   }
 });
 
+test('na fuga, o quadril sai para longe do parceiro e o ombro quase não anda',()=>{
+  for(const [a,b] of [['s02-1','s02-2'],['d05-1','d05-2'],['s04-0','s04-1']]){
+    const x=esqueleto(poses[a]),y=esqueleto(poses[b]);
+    assert.ok(Math.abs(y.azul.quadril[2]-x.azul.quadril[2])>=45,b+' · o quadril não saiu para o lado');
+    assert.ok(distancia(x.azul.ombro,y.azul.ombro)<25,b+' · o corpo inteiro deslizou');
+    // Nos 100 kg e no kesa o parceiro está do outro lado; na montada, a perna que sai é a de perto.
+    if(b!=='s02-2')assert.ok(Math.abs(y.azul.quadril[2]-x.laranja.quadril[2])>Math.abs(x.azul.quadril[2]-x.laranja.quadril[2])+40,b);
+    else assert.ok(y.azul.quadril[2]<x.azul.quadril[2]);
+  }
+});
+test('o destaque clareia o resto do corpo e a vista de cima desenha todas as poses',()=>{
+  for(const p of Object.values(poses)){
+    assert.doesNotMatch(desenharCima(p,['voce.tronco']),/NaN|undefined|Infinity/);
+    assert.notEqual(desenhar(p,['voce.braco_e']),desenhar(p));
+  }
+  for(const s of sequencias)for(const {quadros} of [s,s.erro])for(const q of quadros)assert.ok(q.destaque?.length,s.tecnica_id+' sem destaque');
+});
 test('as seis fichas do exame têm execução completa, erro distinto e posições compatíveis',()=>{
   const ler=nome=>JSON.parse(readFileSync(new URL('../../public/data/'+nome+'.json',import.meta.url)));
   const banco=ler('bonecos'),base=ler('tecnicas'),cat=ler('posicoes');

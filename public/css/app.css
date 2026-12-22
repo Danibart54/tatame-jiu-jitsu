@@ -1251,6 +1251,8 @@ h2,h3,h4 { letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere;
 .upa-eu::before { background:#285c96; border:2px solid #0b274c; border-radius:50%; }
 .upa-par::before { background:var(--sol); border:2px dashed #792d16; border-radius:4px; }
 .upa svg { width:100%; display:block; margin-block:12px; border-radius:12px; }
+.upa-cima { position:relative; max-width:460px; margin-inline:auto; }
+.upa-cima span { position:absolute; left:10px; bottom:18px; font-size:.8rem; font-weight:650; color:var(--texto-2); }
 .upa input[type=range] { width:100%; min-height:44px; accent-color:var(--primaria); margin:0; padding:0; cursor:ew-resize; }
 .upa-acoes .botao { min-height:44px; font-size:.875rem; padding:8px; flex:1; }
 .upa p { margin-top:12px; margin-bottom:0; min-height:3em; }

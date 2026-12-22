@@ -104,54 +104,88 @@ export function mover(pose,p,nome,ponto,dx,dy){
     a.cabeca=interpolarAngulo(0,a.cabeca+a.tronco-antigo,1);
     return;
   }
-  const [r,j,f]=esqueleto(pose).membros.find(m=>m.id===p+'.'+nome).pontos;
-  const local=v=>girar(sub(v,r),-(a.rumo??0));
-  const [l1,l2]=ossos(nome);
-  const alvo=ponto===2?add(f,delta):f;
-  alvo[1]=Math.max(14,alvo[1]);
-  const polo=sub(ponto===1?add(j,delta):j,r);
-  a[nome]=codificar(dobrar(r,alvo,polo,l1,l2).map(local));
+  const [,j,f]=esqueleto(pose).membros.find(m=>m.id===p+'.'+nome).pontos;
+  colocar(pose,p,nome,ponto===1?add(j,delta):j,ponto===2?add(f,delta):f);
+}
+// Leva a ponta de um membro a um ponto do tatame. A junta indica só o lado da dobra.
+export function colocar(pose,p,nome,junta,fim){
+  const a=pose[p].angulos;
+  const r=esqueleto(pose).membros.find(m=>m.id===p+'.'+nome).pontos[0];
+  const alvo=[fim[0],Math.max(14,fim[1]),fim[2]];
+  a[nome]=codificar(dobrar(r,alvo,sub(junta,r),...ossos(nome)).map(v=>girar(sub(v,r),-(a.rumo??0))));
 }
 export const projetar=([x,y,z])=>[308+x*1.19+z*.21,338-y*1.07+z*.34];
+// De cima: a cabeça fica do mesmo lado da vista principal e a câmera, embaixo.
+export const projetarCima=([x,,z])=>[308+x*1.19,240+z*1.05];
 const caminho=(p,q)=>'M'+p+'L'+q;
 const linha=(d,cor,n,extra='')=>`<path d="${d}" fill="none" stroke="${cor}" stroke-width="${n}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
-export function desenhar(pose){
+// Cores: membro perto, membro longe e contorno. Com destaque, o resto do corpo fica claro.
+const cores={voce:['#285c96','#6484a5','#0b274c'],parceiro:['#ffb470','#dc946a','#792d16']};
+const claras={voce:['#8fabc9','#a9bdd2','#5d7a9c'],parceiro:['#f8dcc2','#eccdb3','#b98a72']};
+export function desenhar(pose,destaque=[]){
   const {azul,laranja,membros}=esqueleto(pose);
   const pecas=[];
-  function osso(p,q,n,eu,camada,distante=false){
+  const tons=(eu,parte)=>{const p=eu?'voce':'parceiro';return (destaque.length&&!destaque.includes(p+'.'+parte)?claras:cores)[p]};
+  function osso(p,q,n,eu,parte,camada,distante=false){
+    const [perto,longe,borda]=tons(eu,parte);
     const d=caminho(projetar(p),projetar(q));
-    const cor=eu?(distante?'#6484a5':'#285c96'):(distante?'#dc946a':'#ffb470');
-    pecas.push([camada,linha(d,eu?'#0b274c':'#792d16',n+5)+linha(d,cor,n)+
-      (eu?'':linha(d,'#983915',2.6,'stroke-dasharray="6 7"'))]);
+    pecas.push([camada,linha(d,borda,n+5)+linha(d,distante?longe:perto,n)+
+      (eu?'':linha(d,borda,2.6,'stroke-dasharray="6 7"'))]);
   }
   for(const eu of [true,false]){
     const c=eu?azul:laranja;
     const {quadril:q,ombro:o,cabeca:h}=c;
     const z=pose.ordem.indexOf((eu?'voce':'parceiro')+'.tronco');
-    osso(q,mix(q,o,.68),54,eu,z);
-    osso(mix(q,o,.60),o,67,eu,z+.2);
-    osso(o,h,25,eu,z+.4);
-    const [hx,hy]=projetar(h);
-    pecas.push([z+.6,`<ellipse cx="${hx}" cy="${hy}" rx="30" ry="31" stroke-width="3" stroke="${eu?'#0b274c':'#792d16'}" fill="${eu?'#285c96':'#ffb470'}"/>`]);
+    osso(q,mix(q,o,.68),54,eu,'tronco',z);
+    osso(mix(q,o,.60),o,67,eu,'tronco',z+.2);
+    osso(o,h,25,eu,'tronco',z+.4);
+    const [hx,hy]=projetar(h),[tom,,borda]=tons(eu,'tronco');
+    pecas.push([z+.6,`<ellipse cx="${hx}" cy="${hy}" rx="30" ry="31" stroke-width="3" stroke="${borda}" fill="${tom}"/>`]);
     const centro=mix(q,o,.18);
     const eixo=unit(sub(o,q));
     const v=[-eixo[1],eixo[0],0];
     const faixa=caminho(projetar(add(centro,mul(v,24))),projetar(sub(centro,mul(v,24))));
-    pecas.push([z+.8,linha(faixa,eu?'#fffdf9':'#792d16',9)]);
+    pecas.push([z+.8,linha(faixa,eu?'#fffdf9':borda,9)]);
   }
   for(const m of membros){
     const [p,j,f]=m.pontos;
     const z=(p[2]+2*j[2]+f[2])/4;
-    const longe=z<0, indice=pose.ordem.indexOf(m.id);
-    osso(p,j,m.braco?29:39,m.azul,indice,longe);
-    osso(j,f,m.braco?23:30,m.azul,indice+.1,longe);
-    if(m.braco)osso(f,add(f,[0,.2,0]),28,m.azul,indice+.2,longe);
+    const longe=z<0, indice=pose.ordem.indexOf(m.id), parte=m.id.split('.')[1];
+    osso(p,j,m.braco?29:39,m.azul,parte,indice,longe);
+    osso(j,f,m.braco?23:30,m.azul,parte,indice+.1,longe);
+    if(m.braco)osso(f,add(f,[0,.2,0]),28,m.azul,parte,indice+.2,longe);
     else {
       const dir=pose[m.azul?"voce":"parceiro"].pe;
-      osso(f,add(f,[dir*24,0,0]),21,m.azul,indice+.2,longe);
+      osso(f,add(f,[dir*24,0,0]),21,m.azul,parte,indice+.2,longe);
     }
   }
   return pecas.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('');
+}
+
+// Vista de cima. Quem está por cima fica translúcido para não esconder o outro.
+export function desenharCima(pose,destaque=[]){
+  const {azul,laranja,membros}=esqueleto(pose);
+  const acima=azul.ombro[1]+azul.quadril[1]>laranja.ombro[1]+laranja.quadril[1];
+  const corpo=eu=>{
+    const p=eu?'voce':'parceiro',c=eu?azul:laranja,pecas=[];
+    const tons=parte=>(destaque.length&&!destaque.includes(p+'.'+parte)?claras:cores)[p];
+    const meus=membros.filter(m=>m.azul===eu);
+    for(const m of meus){
+      const [perto,,borda]=tons(m.id.split('.')[1]),[r,j,f]=m.pontos;
+      const d='M'+[r,j,f].map(projetarCima).join('L');
+      const n=m.braco?21:28;
+      pecas.push([(r[1]+2*j[1]+f[1])/4,linha(d,borda,n+5)+linha(d,perto,n)+(eu?'':linha(d,borda,2.6,'stroke-dasharray="6 7"'))]);
+    }
+    const [perto,,borda]=tons('tronco');
+    const raiz=nome=>projetarCima(meus.find(m=>m.id===p+'.'+nome).pontos[0]);
+    const d='M'+['braco_e','braco_d','perna_d','perna_e'].map(raiz).join('L')+'Z';
+    const [hx,hy]=projetarCima(c.cabeca);
+    pecas.push([(c.quadril[1]+c.ombro[1])/2,`<path d="${d}" fill="${perto}" stroke="${borda}" stroke-width="33" stroke-linejoin="round"/><path d="${d}" fill="${perto}" stroke="${perto}" stroke-width="28" stroke-linejoin="round"/>`+
+      linha('M'+raiz('perna_e')+'L'+raiz('perna_d'),eu?'#fffdf9':borda,8)]);
+    pecas.push([c.cabeca[1],`<circle cx="${hx}" cy="${hy}" r="28" stroke-width="3" stroke="${borda}" fill="${perto}"/>`]);
+    return `<g${eu===acima?' opacity=".74"':''}>${pecas.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')}</g>`;
+  };
+  return acima?corpo(false)+corpo(true):corpo(true)+corpo(false);
 }
 
 // Trocar os papéis preserva exatamente a estrutura dos dois corpos.

@@ -34,7 +34,7 @@ Execute `node tools/boneco/testar.mjs` na raiz para conferir o texto da ficha, a
 
 ## Manutenção
 
-A fonte da biblioteca é `data/boneco/acervo.json`. As seis fichas compartilham uma biblioteca de 47 poses. Ao editar uma pose compartilhada, a oficina cria uma cópia para o quadro atual. O motor `public/js/boneco.js` usa direção, alcance e direção de dobra para reconstruir braços e pernas de comprimento fixo em três dimensões e desenhá-los em SVG. A lista de camadas muda na metade da transição.
+A fonte da biblioteca é `data/boneco/acervo.json`. As seis fichas compartilham uma biblioteca de 49 poses. Ao editar uma pose compartilhada, a oficina cria uma cópia para o quadro atual. O motor `public/js/boneco.js` usa direção, alcance e direção de dobra para reconstruir braços e pernas de comprimento fixo em três dimensões e desenhá-los em SVG. A lista de camadas muda na metade da transição.
 
 O gerador verifica o catálogo, as articulações, as fontes distintas e os passos. Só inclui sequências marcadas como validadas e as poses que elas usam em `public/data/bonecos.json`. S01 é a primeira ficha com visualização. As referências técnicas estão em `decisions/2026-12-22.md`.
 
