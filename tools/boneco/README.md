@@ -1,5 +1,17 @@
 # Tatame · Barrigada
 
+## Editor local · etapa 2
+
+[Baixe o editor portátil](https://github.com/Danibart54/tatame-jiu-jitsu/raw/refs/heads/main/tools/boneco/editor.html) e abra o HTML no navegador. Funciona sem instalar dependências ou iniciar servidor.
+
+1. Escolha Execução ou Erro e toque em uma miniatura.
+2. Selecione o atleta e arraste um ponto. Para ajustar com precisão, escolha a articulação na lista e use os botões de direção. Também é possível focar no desenho e usar as setas do teclado.
+3. Duplique um quadro antes de experimentar. Use Espelhar, Trocar papéis e os controles de camada quando um membro ficar escondido.
+4. A biblioteca mantém as poses disponíveis mesmo ao remover um quadro. Para refazer a sequência, insira cópias na ordem desejada e associe os passos da ficha.
+5. Confira a transição com Assistir. Exporte o JSON antes de fechar e use Importar para continuar depois. A foto de referência fica só na memória dessa janela.
+
+## Comparação · etapa 1
+
 Primeiro teste do [boneco articulado](../../docs/plano-boneco.md). O azul representa você. O laranja representa seu parceiro.
 
 ![Duas sequências animadas da barrigada, com o erro à direita](barrigada.gif)
@@ -14,6 +26,14 @@ Antes de abrir as instruções, tente identificar o que você prende, para onde 
 
 A sequência segue os quatro passos e o erro comum da ficha S01. A animação é um esquema para avaliar legibilidade. A validação técnica das poses com duas fontes ainda está pendente. O protótipo não faz parte do app nem salva progresso.
 
-O modelo calcula as posições das articulações no espaço e as projeta em SVG. Os alvos de mãos e pés e os ângulos dos troncos são próprios deste teste. O formato definitivo da biblioteca de poses e o editor ficam para a próxima etapa.
+O modelo calcula as posições das articulações no espaço e as projeta em SVG. Os alvos de mãos e pés e os ângulos dos troncos são próprios deste teste. O teste original permanece independente do editor para comparação.
 
 Execute `node tools/boneco/testar.mjs` na raiz para conferir o texto da ficha, as medidas dos segmentos, a continuidade do movimento e os apoios em 301 instantes de cada sequência.
+
+## Manutenção
+
+A fonte da biblioteca é `data/boneco/acervo.json`. O editor usa sete poses de execução e cinco de erro. O motor `public/js/boneco.js` usa direção, alcance e direção de dobra para reconstruir braços e pernas de comprimento fixo em três dimensões e desenhá-los em SVG. A lista de camadas muda na metade da transição.
+
+O gerador verifica o catálogo, as articulações, as fontes distintas e os passos. Só inclui sequências marcadas como validadas e as poses que elas usam em `public/data/bonecos.json`. As URLs de S01 vêm da ficha e ainda precisam de conferência por pose. O arquivo público está vazio enquanto a sequência for experimental.
+
+Altere `oficina.html` para editar a interface. Execute `node tools/boneco/editor.mjs` para incorporar o motor, as poses e o texto da ficha em `editor.html`. O editor desta etapa trabalha apenas com S01. Para conferir, execute `node --test tools/videos/boneco.test.mjs` e `node tools/testar-gerador.mjs`.

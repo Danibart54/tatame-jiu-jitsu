@@ -1,0 +1,213 @@
+// Esqueleto em três eixos, projeção lateral em SVG. Ângulos em graus.
+const add=(a,b)=>a.map((v,i)=>v+b[i]), mul=(a,k)=>a.map(v=>v*k), sub=(a,b)=>add(a,mul(b,-1));
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0), norm=a=>Math.sqrt(dot(a,a)), unit=a=>mul(a,1/(norm(a)||1));
+const mix=(a,b,t)=>typeof a==='number'?a+(b-a)*t:a.map((v,i)=>mix(v,b[i],t));
+const rad=Math.PI/180, sin=x=>Math.sin(rad*x), cos=x=>Math.cos(rad*x);
+// x no comprimento do tatame, y altura, z em direção à câmera.
+// A junta intermediária fica na interseção das duas esferas dos ossos.
+function dobrar(origem,alvo,polo,a,b){
+  const eixo=norm(sub(alvo,origem))<1e-6?[1,0,0]:unit(sub(alvo,origem));
+  const d=Math.max(Math.abs(a-b)+18,Math.min(a+b-.3,norm(sub(alvo,origem))));
+  const x=(a*a+d*d-b*b)/(2*d);
+  const perpendicular=v=>unit(sub(v,mul(eixo,dot(eixo,v))));
+  let lado=perpendicular(polo);
+  if(norm(lado)<1e-6) lado=perpendicular(Math.abs(eixo[1])<.9?[0,1,0]:[0,0,1]);
+  const centro=add(origem,mul(eixo,x)), raio=Math.sqrt(Math.max(0,a*a-x*x));
+  const piso=a===68?14:20;
+  if(centro[1]+lado[1]*raio<piso && Math.abs(eixo[1])<.999999){
+    const cima=perpendicular([0,1,0]);
+    const plano=unit([-eixo[2],0,eixo[0]]);
+    const altura=Math.min(1,(piso-centro[1])/(raio*cima[1]));
+    lado=add(mul(cima,altura),mul(plano,Math.sqrt(1-altura*altura)*(dot(lado,plano)<0?-1:1)));
+  }
+  return [origem,add(centro,mul(lado,raio)),add(origem,mul(eixo,d))];
+}
+export const partes=['perna_e','perna_d','braco_e','braco_d'];
+export const pessoas=['voce','parceiro'];
+export const camadas=pessoas.flatMap(p=>['tronco',...partes].map(m=>p+'.'+m));
+const ossos=m=>m.startsWith('braco')?[68,62]:[92,87];
+const graus=v=>[Math.atan2(v[1],v[0])/rad,Math.atan2(v[2],Math.hypot(v[0],v[1]))/rad];
+const vetor=([a,b],n)=>mul([cos(a)*cos(b),sin(a)*cos(b),sin(b)],n);
+// Direção do extremo, distância e direção de dobra (polo da junta).
+function codificar([raiz,junta,fim]){
+  const d=sub(fim,raiz),eixo=unit(d),meio=sub(junta,raiz);
+  return [...graus(d),norm(d),...graus(sub(meio,mul(eixo,dot(meio,eixo))))];
+}
+export function capturar(modelo,giro){
+  const pose={ordem:[]}, ordem=[];
+  for(const p of pessoas){
+    const eu=p==='voce',c=eu?modelo.azul:modelo.laranja;
+    const a={tronco:graus(sub(c.ombro,c.quadril))[0],giro,cabeca:graus(sub(c.cabeca,c.ombro))[0]};
+    pose[p]={quadril:c.quadril,angulos:a,pe:(eu?-1:1)*cos(giro)};
+    ordem.push([(c.ombro[2]+c.quadril[2])/2,p+'.tronco']);
+    for(const m of modelo.membros.filter(m=>m.azul===eu)){
+      const nome=(m.braco?'braco':'perna')+(m.perto?'_e':'_d');
+      a[nome]=codificar(m.pontos);
+      const [r,j,f]=m.pontos;
+      ordem.push([(r[2]+2*j[2]+f[2])/4+(m.braco?4:0)+(eu&&m.perto&&giro<60?28:0),p+'.'+nome]);
+    }
+  }
+  pose.ordem=ordem.sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  return pose;
+}
+export function esqueleto(pose){
+  const membros=[],saida={membros};
+  for(const p of pessoas){
+    const {quadril,angulos:a}=pose[p],azul=p==='voce';
+    const ombro=add(quadril,vetor([a.tronco,0],130));
+    const cabeca=add(ombro,vetor([a.cabeca,0],47));
+    const lateral=[-sin(a.tronco)*sin(a.giro),cos(a.tronco)*sin(a.giro),cos(a.giro)];
+    saida[azul?'azul':'laranja']={quadril,ombro,cabeca};
+    for(const nome of partes){
+      const braco=nome.startsWith('braco'),perto=nome.endsWith('_e');
+      const raiz=add(braco?ombro:quadril,mul(lateral,(braco?40:30)*(perto?1:-1)));
+      const dados=a[nome],alvo=add(raiz,vetor(dados,dados[2]));
+      alvo[1]=Math.max(14,alvo[1]);
+      const pontos=dobrar(raiz,alvo,vetor(dados.slice(3),1),...ossos(nome));
+      membros.push({id:p+'.'+nome,azul,braco,perto,pontos});
+    }
+  }
+  return saida;
+}
+const interpolarAngulo=(a,b,t)=>a+t*((b-a+540)%360-180);
+export function interpolar(a,b,t){
+  if(t<=0)return a;
+  if(t>=1)return b;
+  const pose=structuredClone(t<.5?a:b);
+  for(const p of pessoas){
+    const x=a[p],y=b[p];
+    pose[p].quadril=mix(x.quadril,y.quadril,t);
+    pose[p].pe=mix(x.pe,y.pe,t);
+    for(const k of ['tronco','cabeca','giro',...partes]){
+      const u=x.angulos[k],v=y.angulos[k];
+      pose[p].angulos[k]=Array.isArray(u)?u.map((n,i)=>(i===0||i===3?interpolarAngulo:mix)(n,v[i],t)):interpolarAngulo(u,v,t);
+    }
+  }
+  return pose;
+}
+export function mover(pose,p,nome,ponto,dx,dy){
+  const c=pose[p],delta=[dx/1.19,-dy/1.07,0];
+  if(nome==='quadril'){
+    c.quadril=add(c.quadril,delta);
+    return;
+  }
+  const a=c.angulos;
+  if(nome==='ombro'){
+    const antigo=a.tronco;
+    a.tronco=graus(add(vetor([antigo,0],130),delta))[0];
+    a.cabeca=interpolarAngulo(0,a.cabeca+a.tronco-antigo,1);
+    return;
+  }
+  const [r,j,f]=esqueleto(pose).membros.find(m=>m.id===p+'.'+nome).pontos;
+  const [l1,l2]=ossos(nome);
+  const alvo=ponto===2?add(f,delta):f;
+  alvo[1]=Math.max(14,alvo[1]);
+  const polo=sub(ponto===1?add(j,delta):j,r);
+  a[nome]=codificar(dobrar(r,alvo,polo,l1,l2));
+}
+export const projetar=([x,y,z])=>[308+x*1.19+z*.21,338-y*1.07+z*.34];
+const caminho=(p,q)=>'M'+p+'L'+q;
+const linha=(d,cor,n,extra='')=>`<path d="${d}" fill="none" stroke="${cor}" stroke-width="${n}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
+export function desenhar(pose){
+  const {azul,laranja,membros}=esqueleto(pose);
+  const pecas=[];
+  function osso(p,q,n,eu,camada,distante=false){
+    const d=caminho(projetar(p),projetar(q));
+    const cor=eu?(distante?'#6484a5':'#285c96'):(distante?'#dc946a':'#ffb470');
+    pecas.push([camada,linha(d,eu?'#0b274c':'#792d16',n+5)+linha(d,cor,n)+
+      (eu?'':linha(d,'#983915',2.6,'stroke-dasharray="6 7"'))]);
+  }
+  for(const eu of [true,false]){
+    const c=eu?azul:laranja;
+    const {quadril:q,ombro:o,cabeca:h}=c;
+    const z=pose.ordem.indexOf((eu?'voce':'parceiro')+'.tronco');
+    osso(q,mix(q,o,.68),54,eu,z);
+    osso(mix(q,o,.60),o,67,eu,z+.2);
+    osso(o,h,25,eu,z+.4);
+    const [hx,hy]=projetar(h);
+    pecas.push([z+.6,`<ellipse cx="${hx}" cy="${hy}" rx="30" ry="31" stroke-width="3" stroke="${eu?'#0b274c':'#792d16'}" fill="${eu?'#285c96':'#ffb470'}"/>`]);
+    const centro=mix(q,o,.18);
+    const eixo=unit(sub(o,q));
+    const v=[-eixo[1],eixo[0],0];
+    const faixa=caminho(projetar(add(centro,mul(v,24))),projetar(sub(centro,mul(v,24))));
+    pecas.push([z+.8,linha(faixa,eu?'#fffdf9':'#792d16',9)]);
+  }
+  for(const m of membros){
+    const [p,j,f]=m.pontos;
+    const z=(p[2]+2*j[2]+f[2])/4;
+    const longe=z<0, indice=pose.ordem.indexOf(m.id);
+    osso(p,j,m.braco?29:39,m.azul,indice,longe);
+    osso(j,f,m.braco?23:30,m.azul,indice+.1,longe);
+    if(m.braco)osso(f,add(f,[0,.2,0]),28,m.azul,indice+.2,longe);
+    else {
+      const dir=pose[m.azul?"voce":"parceiro"].pe;
+      osso(f,add(f,[dir*24,0,0]),21,m.azul,indice+.2,longe);
+    }
+  }
+  return pecas.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('');
+}
+
+// Trocar os papéis preserva exatamente a estrutura dos dois corpos.
+export function trocar(pose){
+  [pose.voce,pose.parceiro]=[pose.parceiro,pose.voce];
+  pose.ordem=pose.ordem.map(id=>id.replace(/^(voce|parceiro)/,p=>p==='voce'?'parceiro':'voce'));
+}
+export function espelhar(pose){
+  for(const p of pessoas){
+    const c=pose[p],a=c.angulos;
+    c.quadril[0]*=-1;
+    c.pe*=-1;
+    const inverter=v=>v>=0?180-v:-180-v;
+    a.tronco=inverter(a.tronco);
+    a.cabeca=inverter(a.cabeca);
+    a.giro=-a.giro;
+    for(const k of partes){
+      a[k][0]=inverter(a[k][0]);
+      a[k][3]=inverter(a[k][3]);
+    }
+  }
+}
+
+// Validação compartilhada entre a importação local e a geração do app.
+export function validarAcervo(banco,tecnicas,posicoes){
+  const exigir=(ok,texto)=>{if(!ok)throw Error('Boneco · '+texto)};
+  const vetorOk=(v,n)=>Array.isArray(v)&&v.length===n&&v.every(Number.isFinite);
+  const ids=new Set(posicoes.map(p=>p.id));
+  const nomes=new Set();
+  const lista=banco?.sequencias;
+  exigir(banco?.poses && !Array.isArray(banco.poses) && Array.isArray(lista),'formato inválido');
+  for(const [id,pose] of Object.entries(banco.poses)){
+    exigir(/^[a-z][a-z0-9-]{0,64}$/.test(id)&&ids.has(pose?.posicao)&&pose.vista==='lado',id+' · posição inválida');
+    exigir(Array.isArray(pose.ordem)&&pose.ordem.length===camadas.length&&camadas.every(x=>pose.ordem.includes(x)),id+' · camada inválida');
+    for(const p of pessoas){
+      const c=pose[p],a=c?.angulos;
+      exigir(vetorOk(c?.quadril,3)&&c.quadril.every(x=>Math.abs(x)<=400)&&Number.isFinite(c.pe)&&Math.abs(c.pe)<=1,id+' · corpo inválido');
+      exigir(['giro','tronco','cabeca'].every(x=>Number.isFinite(a?.[x])&&Math.abs(a[x])<=180),id+' · inclinação inválida');
+      for(const m of partes){
+        const v=a[m],[l1,l2]=ossos(m);
+        exigir(vetorOk(v,5)&&Math.abs(v[0])<=180&&Math.abs(v[1])<=90&&Math.abs(v[3])<=180&&Math.abs(v[4])<=90&&
+          v[2]>=Math.abs(l1-l2)+18-1e-5&&v[2]<=l1+l2-.3+1e-5,id+' · articulação inválida em '+m);
+      }
+    }
+    const esq=esqueleto(pose);
+    exigir([esq.azul,esq.laranja].every(c=>c.cabeca[1]>=29 && c.quadril[1]>=20 && c.ombro[1]>=20)&&
+      esq.membros.every(m=>m.pontos.every(p=>p[1]>=12)),id+' · corpo abaixo do tatame');
+  }
+  for(const s of lista){
+    const t=tecnicas.find(t=>t.id===s.tecnica_id);
+    exigir(t&&!nomes.has(t.id),'técnica desconhecida ou repetida');
+    nomes.add(t.id);
+    exigir(['rascunho','validado'].includes(s.estado),t.id+' · estado inválido');
+    const fontes=Array.isArray(s.fontes)?s.fontes.map(x=>typeof x==='string'&&/^https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})$/.exec(x)?.[1]):[];
+    exigir(new Set(fontes.filter(Boolean)).size>=2&&fontes.every(Boolean),t.id+' · informe duas fontes distintas');
+    for(const seq of [s,s.erro]){
+      exigir(Array.isArray(seq?.quadros)&&seq.quadros.length>=2&&seq.quadros.length<=100,t.id+' · sequência incompleta');
+      for(const q of seq.quadros){
+        exigir(typeof q.pose==='string'&&Object.hasOwn(banco.poses,q.pose),t.id+' · pose inexistente');
+        exigir(Number.isInteger(q.passo)&&q.passo>=0&&q.passo<t.passos.length,t.id+' · passo fora da ficha');
+        exigir(!q.destaque||Array.isArray(q.destaque)&&q.destaque.every(x=>camadas.includes(x)),t.id+' · membro desconhecido');
+      }
+    }
+  }
+  return banco;
+}

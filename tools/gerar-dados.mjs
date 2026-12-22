@@ -1,3 +1,4 @@
+import { validarAcervo } from '../public/js/boneco.js';
 // Gera public/data/tecnicas.json, trilhas.json, lutas.json e novidades.json a partir de data/ (a única fonte, ADR 005).
 // Uso: node tools/gerar-dados.mjs            -> valida e escreve public/data/
 //      node tools/gerar-dados.mjs --verificar -> só valida, não escreve nada
@@ -835,6 +836,22 @@ for (const g of guias) {
 
 if (avisos.length) console.warn(`Avisos (${avisos.length}):\n  ` + avisos.join('\n  '));
 if (avisosOrg.length) console.warn(`Organização – avisos (${avisosOrg.length}):\n  ` + avisosOrg.join('\n  '));
+// A oficina guarda poses experimentais. Publicar só o subconjunto usado por
+// sequências conferidas, sem metadados do editor, fotos ou fontes privadas.
+const bonecos={poses:{},sequencias:[]};
+try {
+  const banco=validarAcervo(lerJson('boneco/acervo.json',bonecos),saidaTecnicas,posicoesPublicadas?.posicoes??[]);
+  for(const s of banco.sequencias.filter(x=>x.estado==='validado')){
+    const extrair=seq=>seq.quadros.map(({pose,passo,destaque})=>{
+      const {posicao,vista,ordem,voce,parceiro}=banco.poses[pose];
+      const corpo=({quadril,angulos,pe})=>({quadril,pe,angulos:Object.fromEntries(
+        ['giro','tronco','cabeca','braco_e','braco_d','perna_e','perna_d'].map(k=>[k,angulos[k]]))});
+      bonecos.poses[pose]={posicao,vista,ordem,voce:corpo(voce),parceiro:corpo(parceiro)};
+      return {pose,passo,...(destaque?{destaque}:{})};
+    });
+    bonecos.sequencias.push({tecnica_id:s.tecnica_id,quadros:extrair(s),erro:{quadros:extrair(s.erro)}});
+  }
+} catch(e){erros.push(e.message);}
 if (erros.length) {
   console.error(`ERROS (${erros.length}):\n  ` + erros.join('\n  '));
   process.exit(1);
@@ -860,6 +877,7 @@ const fichas = saidaTecnicas.map(({ perguntas, ...t }) => {
   pacotes[pacote][t.id] = perguntas;
   return { ...t, pacote };
 });
+writeFileSync(join(saida, 'bonecos.json'), JSON.stringify(bonecos));
 writeFileSync(join(saida, 'biblioteca.json'), JSON.stringify({ versao, ...conteudo, tecnicas: fichas }));
 pacotes.forEach((perguntas, i) => writeFileSync(join(saida, 'quiz-' + i + '.json'), JSON.stringify({ versao, perguntas })));
 writeFileSync(join(saida, 'trilhas.json'), JSON.stringify(trilhas, null, 1));

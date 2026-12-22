@@ -76,7 +76,7 @@ export function fiscalizar(publicados=join(raiz,'public/data')) {
   const inicio=performance.now();
   const dir=mkdtempSync(join(tmpdir(),'fiscal-tatame-'));
   try {
-    for(const caminho of ['tools/gerar-dados.mjs','tools/catalogo.mjs','tools/videos/evidencia.mjs','data'])
+    for(const caminho of ['public/js/boneco.js','tools/gerar-dados.mjs','tools/catalogo.mjs','tools/videos/evidencia.mjs','data'])
       cpSync(join(raiz,caminho),join(dir,caminho),{recursive:true});
     // O processo não recebe as variáveis de ambiente do executor de curadoria.
     execFileSync(process.execPath,['tools/gerar-dados.mjs'],{cwd:dir,env:{},stdio:'pipe'});

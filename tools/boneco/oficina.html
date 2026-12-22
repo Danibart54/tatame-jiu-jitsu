@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src blob:">
+<title>Tatame · Oficina de posições</title>
+<style>
+:root{color-scheme:light dark;--papel:#fffdf9;--fundo:#fcf9f2;--ink:#102b50;--acao:#af3725;--on:#fff;--borda:#102b5029;--piso:#e9e6de}
+@media(prefers-color-scheme:dark){:root{--papel:#192941;--fundo:#101c2f;--ink:#fff9ee;--acao:#ffab89;--on:#102b50;--borda:#ffffff38;--piso:#304760}}
+*{box-sizing:border-box}
+body{background:var(--fundo);color:var(--ink);font:15px/1.45 system-ui,sans-serif;margin:0 auto;max-width:1200px;padding:clamp(10px,2vw,28px)}
+header,.linha,.abas{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+header{justify-content:space-between;margin-bottom:16px}
+h1,h2{font-family:Georgia;margin:0;line-height:1.17}
+h1{font-size:clamp(28px,4vw,42px);margin-top:6px}
+h2{font-size:21px;margin-bottom:9px}
+small{font-weight:750;letter-spacing:.1em;color:var(--acao)}
+main{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(305px,1fr);gap:14px}
+section,aside{background:var(--papel);border:1px solid var(--borda);border-radius:18px;padding:clamp(10px,1.6vw,20px);min-width:0}
+button,select,.arquivo{font:inherit;font-weight:600;cursor:pointer;min-height:44px;border:1px solid var(--borda);color:inherit;background:var(--papel);padding:9px 12px;border-radius:10px;max-width:100%;font-size:14px}
+button:hover,.arquivo:hover{border-color:var(--acao)}
+.primario,button[aria-pressed=true]{background:var(--acao);color:var(--on)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible,.arquivo:focus-within{outline:3px solid #ffb470;outline-offset:1px}
+.arquivo input{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+select,input[type=range]{width:100%;min-height:44px;accent-color:var(--acao);margin:0}
+.abas{justify-content:space-between}
+#area{position:relative;margin:12px 0;background:linear-gradient(transparent 82%,var(--piso) 82%);border-radius:14px;overflow:hidden}
+svg{display:block;width:100%;touch-action:none;position:relative;outline-offset:-4px!important}
+#foto{position:absolute;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#fita{display:flex;gap:7px;overflow-x:auto;padding:5px 2px}
+#fita button{flex:none;width:64px;padding:2px}
+#fita svg{pointer-events:none}
+#passo{min-height:46px;font-size:17px}
+#aviso{min-height:23px;color:var(--acao);font-weight:600}
+p{margin:9px 0}
+hr{border:0;border-top:1px solid var(--borda);margin:16px 0}
+aside label{display:block;margin:7px 0}
+.linha>*{flex:1 1 auto}
+aside button{padding-inline:9px}
+#ajuste button{min-width:44px}
+summary{cursor:pointer;font-weight:650;min-height:44px;padding:9px 0}
+@media(max-width:830px){main{grid-template-columns:100%}header .linha{width:100%}#passo{font-size:15px}button,select,.arquivo{font-size:13px;padding-inline:9px}}
+</style>
+<header><div><small>TATAME &nbsp; / &nbsp; S01 · BARRIGADA</small><h1>Oficina de posições</h1></div>
+<div class="linha"><button id="undo">Desfazer</button><label class="arquivo">Importar<input type="file" id="importar" accept=".json"></label><button class="primario" id="exportar">Exportar JSON</button></div></header>
+<main>
+<section>
+<div class="abas"><div><button id="certo" aria-pressed="true">Execução</button> <button id="erro" aria-pressed="false">Erro</button></div><b id="numero"></b></div>
+<div id="area"><img id="foto" hidden alt=""><svg id="tela" tabindex="0" role="group" aria-label="Pose. Use as setas para ajustar a articulação selecionada" viewBox="0 0 640 404"></svg></div>
+<div class="linha"><button id="voltar">← Anterior</button><button id="tocar" class="primario">▶︎ Assistir</button><button id="avancar">Próximo →</button></div>
+<input id="tempo" type="range" min="0" step=".01" aria-label="Movimento entre poses">
+<div id="fita" aria-label="Quadros da sequência"></div>
+<p id="passo"></p><div id="aviso" role="status"></div>
+<hr>
+<h2>Sequência</h2>
+<label>Adicionar uma pose da biblioteca<select id="biblioteca"></select></label>
+<div class="linha"><button id="incluir">Inserir após</button><button id="copiar">Duplicar</button><button id="remover">Remover</button></div>
+</section>
+<aside>
+<h2>Ajustar pose</h2>
+<p>Arraste os pontos ou selecione uma articulação e use as setas.</p>
+<div class="linha"><button id="voce" aria-pressed="true">Você · azul</button><button id="parceiro" aria-pressed="false">Parceiro · laranja</button></div>
+<label>Articulação<select id="junta"></select></label>
+<div id="ajuste" class="linha"><button data-x="-4" aria-label="Esquerda">←</button><button data-y="-4" aria-label="Cima">↑</button><button data-y="4" aria-label="Baixo">↓</button><button data-x="4" aria-label="Direita">→</button></div>
+<div class="linha"><button id="frente">Trazer à frente</button><button id="tras">Enviar atrás</button></div>
+<label>Giro do corpo<input type="range" id="giro" min="-180" max="180"></label>
+<div class="linha"><button id="espelho">Espelhar</button><button id="trocar">Trocar papéis</button></div>
+<hr>
+<label>Posição<select id="posicao"></select></label>
+<label>Passo da ficha<select id="etapa"></select></label>
+<details><summary>Foto de referência</summary>
+<p>A foto fica apenas nesta janela. Use uma imagem autorizada.</p>
+<div class="linha"><label class="arquivo">Abrir foto<input type="file" id="imagem" accept="image/png,image/jpeg,image/webp"></label><button id="limpar">Retirar</button></div>
+<label>Visibilidade dos bonecos<input type="range" id="opacidade" min="10" max="100" value="100"></label></details>
+</aside></main>
+<p>Rascunho local · Exporte antes de fechar. As alterações ficam fora do site.</p>
+<script>
+'use strict';
+/* MOTOR */
+/* DADOS */
+const $=id=>document.getElementById(id),tela=$('tela'),barra=$('tempo');
+let banco=inicial,ramo=false,ind=0,pessoa='voce',anim=0,arrasto=null,foto;
+const historico=[],reduzido=matchMedia('(prefers-reduced-motion: reduce)');
+const seq=()=>banco.sequencias[0];
+const quadros=()=>ramo?seq().erro.quadros:seq().quadros;
+const atual=()=>quadros()[ind];
+const pose=()=>banco.poses[atual().pose];
+const juntas=[['quadril',0,'Quadril'],['ombro',0,'Ombros']];
+for(const m of partes){
+  const lado=m.endsWith('_e')?'E':'D',braco=m.startsWith('braco');
+  juntas.push([m,1,(braco?'Cotovelo':'Joelho')+' · '+lado],[m,2,(braco?'Mão':'Pé')+' · '+lado]);
+}
+const opcoes=(el,lista)=>el.replaceChildren(...lista.map(([valor,nome])=>new Option(nome,valor)));
+opcoes($('junta'),juntas.map((x,i)=>[i,x[2]]));
+opcoes($('posicao'),posicoes.map(x=>[x.id,x.nome]));
+opcoes($('etapa'),ficha.passos.map((x,i)=>[i,(i+1)+' · '+x]));
+function avisar(msg){$('aviso').textContent=msg}
+function parar(){cancelAnimationFrame(anim);anim=0;$('tocar').textContent='▶︎ Assistir'}
+function lembrar(){
+  parar();avisar('');
+  historico.push(structuredClone({banco,ramo,ind}));
+  if(historico.length>40)historico.shift();
+  $('undo').disabled=false;
+}
+function editar(fn){lembrar();fn();mostrar()}
+function desenharAtual(){
+  const p=pose(),s=esqueleto(p),c=pessoa==='voce'?s.azul:s.laranja;
+  const alvos=juntas.map(([m,n],i)=>{
+    const ponto=n?s.membros.find(x=>x.id===pessoa+'.'+m).pontos[n]:c[m];
+    const [x,y]=projetar(ponto);
+    return `<circle cx="${x}" cy="${y}" r="${i===$('junta').selectedIndex?11:8}" stroke="#102b50" stroke-width="3" fill="${i===$('junta').selectedIndex?'#ffb470':'white'}" data-i="${i}" style="cursor:grab"/>`;
+  });
+  const ativo=alvos.splice($('junta').selectedIndex,1);
+  tela.innerHTML=desenhar(p)+alvos.join('')+ativo[0];
+}
+function mostrar(){
+  parar();
+  const lista=quadros();
+  barra.max=lista.length-1;barra.value=ind;
+  $('undo').disabled=!historico.length;
+  $('giro').value=pose()[pessoa].angulos.giro;
+  $('etapa').value=atual().passo;
+  $('posicao').value=pose().posicao;
+  $('certo').setAttribute('aria-pressed',!ramo);
+  $('erro').setAttribute('aria-pressed',ramo);
+  for(const p of pessoas)$(p).setAttribute('aria-pressed',p===pessoa);
+  $('voltar').disabled=ind===0;
+  $('avancar').disabled=ind===lista.length-1;
+  $('remover').disabled=lista.length<=2;
+  $('copiar').disabled=$('incluir').disabled=lista.length>=100;
+  $('numero').textContent=(ind+1)+' / '+lista.length;
+  $('passo').textContent=ramo?ficha.erro_comum:ficha.passos[atual().passo];
+  const anterior=$('biblioteca').value;
+  opcoes($('biblioteca'),Object.keys(banco.poses).map(id=>[id,id]));
+  $('biblioteca').value=anterior in banco.poses?anterior:atual().pose;
+  const fita=$('fita');
+  fita.replaceChildren(...lista.map((q,i)=>{
+    const b=document.createElement('button');
+    b.setAttribute('aria-pressed',i===ind);
+    b.setAttribute('aria-label','Quadro '+(i+1));
+    b.innerHTML=`<svg viewBox="0 0 640 404">${desenhar(banco.poses[q.pose])}</svg>`+(i+1);
+    b.onclick=()=>ir(i);
+    return b;
+  }));
+  fita.scrollLeft=Math.max(0,ind*71-fita.clientWidth/2);
+  desenharAtual();
+}
+function ir(i){ind=Math.max(0,Math.min(quadros().length-1,i));mostrar()}
+$('undo').onclick=()=>{if(historico.length){({banco,ramo,ind}=historico.pop());mostrar();avisar('Alteração desfeita.')}};
+$('voltar').onclick=()=>ir(ind-1);
+$('avancar').onclick=()=>ir(ind+1);
+$('certo').onclick=()=>{ramo=false;ir(0)};
+$('erro').onclick=()=>{ramo=true;ir(0)};
+for(const p of pessoas)$(p).onclick=()=>{pessoa=p;mostrar()};
+$('junta').onchange=mostrar;
+$('etapa').onchange=e=>editar(()=>atual().passo=Number(e.target.value));
+$('posicao').onchange=e=>editar(()=>pose().posicao=e.target.value);
+$('giro').oninput=e=>editar(()=>pose()[pessoa].angulos.giro=Number(e.target.value));
+$('espelho').onclick=()=>editar(()=>espelhar(pose()));
+$('trocar').onclick=()=>editar(()=>{
+  trocar(pose());
+  pose().posicao=posicoes.find(x=>x.id===pose().posicao)?.par??pose().posicao;
+});
+function camada(frente){
+  editar(()=>{
+    const nome=juntas[$('junta').selectedIndex][0];
+    const id=pessoa+'.'+(partes.includes(nome)?nome:'tronco');
+    const ordem=pose().ordem;
+    ordem.splice(ordem.indexOf(id),1);
+    if(frente)ordem.push(id);else ordem.unshift(id);
+  });
+}
+$('frente').onclick=()=>camada(true);
+$('tras').onclick=()=>camada(false);
+function inserir(id){
+  editar(()=>{
+    let n=1;
+    while(Object.hasOwn(banco.poses,'pose-'+n))n++;
+    const nova='pose-'+n;
+    banco.poses[nova]=structuredClone(banco.poses[id]);
+    const origem=[...seq().quadros,...seq().erro.quadros].find(q=>q.pose===id);
+    quadros().splice(ind+1,0,{pose:nova,passo:origem?.passo??atual().passo});
+    ind++;
+  });
+}
+$('incluir').onclick=()=>inserir($('biblioteca').value);
+$('copiar').onclick=()=>inserir(atual().pose);
+$('remover').onclick=()=>editar(()=>{quadros().splice(ind,1);ind=Math.min(ind,quadros().length-1)});
+function deslocar(dx,dy){
+  const [nome,n]=juntas[$('junta').selectedIndex];
+  mover(pose(),pessoa,nome,n,dx,dy);
+  desenharAtual();
+}
+for(const b of document.querySelectorAll('#ajuste button'))b.onclick=()=>editar(()=>deslocar(+b.dataset.x||0,+b.dataset.y||0));
+tela.onkeydown=e=>{
+  const d={ArrowUp:[0,-4],ArrowDown:[0,4],ArrowLeft:[-4,0],ArrowRight:[4,0]}[e.key];
+  if(d){e.preventDefault();editar(()=>deslocar(...d))}
+};
+const xy=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(tela.getScreenCTM().inverse());
+tela.onpointerdown=e=>{
+  if(anim||arrasto)return;
+  const r=xy(e);
+  let distancia=22*640/tela.clientWidth,indice=-1;
+  for(const c of tela.querySelectorAll('circle[data-i]')){
+    const d=Math.hypot(c.cx.baseVal.value-r.x,c.cy.baseVal.value-r.y);
+    if(d<=distancia){distancia=d;indice=+c.dataset.i}
+  }
+  if(indice<0)return;
+  lembrar();$('junta').selectedIndex=indice;
+  arrasto={r,id:e.pointerId};tela.setPointerCapture(e.pointerId);
+  desenharAtual();
+};
+tela.onpointermove=e=>{
+  if(arrasto?.id!==e.pointerId)return;
+  const p=xy(e);deslocar(p.x-arrasto.r.x,p.y-arrasto.r.y);arrasto.r=p;
+};
+tela.onlostpointercapture=()=>{arrasto=null;mostrar()};
+function previa(t){
+  const lista=quadros(),i=Math.floor(t),j=Math.min(i+1,lista.length-1);
+  barra.value=t;
+  ind=Math.round(t);
+  const a=banco.poses[lista[i].pose],b=banco.poses[lista[j].pose];
+  tela.innerHTML=desenhar(interpolar(a,b,reduzido.matches?Math.round(t-i):t-i));
+  $('numero').textContent=(Math.round(t)+1)+' / '+lista.length;
+  $('passo').textContent=ramo?ficha.erro_comum:ficha.passos[lista[Math.round(t)].passo];
+}
+barra.oninput=()=>{parar();previa(+barra.value)};
+barra.onchange=()=>ir(Math.round(+barra.value));
+$('tocar').onclick=()=>{
+  if(anim)return ir(Math.round(+barra.value));
+  const inicio=performance.now(),de=ind===quadros().length-1?0:ind;
+  function passo(agora){
+    const t=de+(agora-inicio)/1150;
+    if(t>=quadros().length-1)return ir(quadros().length-1);
+    previa(Math.max(de,t));anim=requestAnimationFrame(passo);
+  }
+  $('tocar').textContent='Ⅱ Pausar';anim=requestAnimationFrame(passo);
+};
+$('opacidade').oninput=e=>tela.style.opacity=e.target.value/100;
+function limpar(){
+  if(foto)URL.revokeObjectURL(foto);
+  foto=null;$('foto').hidden=true;$('foto').removeAttribute('src');
+  $('opacidade').value=100;tela.style.opacity=1;
+}
+$('limpar').onclick=()=>{limpar();$('imagem').value=''};
+$('imagem').onchange=e=>{
+  const f=e.target.files[0];
+  if(!f||!['image/jpeg','image/webp','image/png'].includes(f.type))return;
+  limpar();foto=URL.createObjectURL(f);$('foto').src=foto;$('foto').hidden=false;
+  $('opacidade').value=60;tela.style.opacity=.6;
+};
+function validar(d){
+  if(d.sequencias?.length!==1||d.sequencias[0].tecnica_id!==ficha.id)throw Error('Use o acervo S01.');
+  validarAcervo(d,[ficha],posicoes);
+  d.sequencias[0].estado='rascunho';
+}
+$('exportar').onclick=()=>{
+  try{
+    validar(banco);
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([JSON.stringify(banco,null,2)],{type:'application/json'}));
+    link.download='barrigada.json';link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+    avisar('Rascunho exportado sem foto.');
+  }catch(e){avisar(e.message)}
+};
+$('importar').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    if(f.size>2000000)throw Error('Arquivo acima de 2 MB.');
+    const d=JSON.parse(await f.text());validar(d);lembrar();banco=d;ramo=false;ir(0);avisar('Rascunho carregado.');
+  }catch(e){avisar(e.message)}
+  e.target.value='';
+};
+mostrar();
+</script>
+</html>

@@ -19,11 +19,12 @@ function rodar(mudar = () => {}, args = ['--verificar']) {
     cpSync(join(raiz, 'tools', 'gerar-dados.mjs'), join(dir, 'tools', 'gerar-dados.mjs'));
     cpSync(join(raiz, 'tools', 'catalogo.mjs'), join(dir, 'tools', 'catalogo.mjs'));
     cpSync(join(raiz, 'tools/videos/evidencia.mjs'), join(dir, 'tools/videos/evidencia.mjs'));
+    cpSync(join(raiz, 'public/js/boneco.js'), join(dir, 'public/js/boneco.js'));
     cpSync(join(raiz, 'data'), join(dir, 'data'), { recursive: true });
     mudar(dir);
     const r = spawnSync(process.execPath, [join(dir, 'tools', 'gerar-dados.mjs'), ...args], { encoding: 'utf8' });
     const pub = (arq) => (existsSync(join(dir, 'public', 'data', arq)) ? JSON.parse(readFileSync(join(dir, 'public', 'data', arq), 'utf8')) : null);
-    return { codigo: r.status, saida: r.stdout + r.stderr, publicado: pub('tecnicas.json'), lutas: pub('lutas.json'), novidades: pub('novidades.json') };
+    return { bonecos: pub('bonecos.json'), codigo: r.status, saida: r.stdout + r.stderr, publicado: pub('tecnicas.json'), lutas: pub('lutas.json'), novidades: pub('novidades.json') };
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -46,6 +47,25 @@ console.log('Gerador: uma só fonte (ADR 005)');
   const versaoPublicada = JSON.parse(readFileSync(join(raiz, 'public', 'data', 'tecnicas.json'), 'utf8')).versao;
   assert.ok(r.saida.includes(`versão ${versaoPublicada}`), `data/ e public/data estão diferentes (rode node tools/gerar-dados.mjs):\n${r.saida.split('\n').at(-2)}`);
   ok(`data/ gera exatamente a base publicada (versão ${versaoPublicada})`);
+}
+
+console.log('Bonecos · biblioteca e isolamento dos rascunhos');
+{
+  const testar=(fn,args)=>rodar(editar('boneco/acervo.json',b=>fn(b.sequencias[0],b)),args);
+  falhaCom(testar(s=>s.quadros[0].pose='nao-existe'),'pose inexistente');
+  falhaCom(testar(s=>s.erro.quadros[0].passo=1000),'passo fora da ficha');
+  falhaCom(testar(s=>s.quadros[0].destaque=['voce.inexistente']),'membro desconhecido');
+  falhaCom(testar(s=>s.fontes=[s.fontes[0],s.fontes[0]]),'duas fontes distintas');
+  const r=testar((s,b)=>{
+    s.estado='validado';
+    b.poses.descartada=b.poses[s.quadros[0].pose];
+    b.poses[s.quadros[0].pose].referencia='dado de teste';
+  },[]);
+  assert.equal(r.codigo,0,r.saida);
+  assert.ok(r.bonecos.sequencias.some(s=>s.tecnica_id==='S01'));
+  assert.ok(!r.bonecos.poses.descartada && !JSON.stringify(r.bonecos).includes('dado de teste'));
+  assert.ok(!testar(s=>s.estado='rascunho',[]).bonecos.sequencias.some(s=>s.tecnica_id==='S01'));
+  ok('referências, fontes e publicação de poses');
 }
 
 console.log('Ids e redirecionamentos (erros)');
