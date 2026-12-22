@@ -1,6 +1,6 @@
 // Orientação por regras locais. A conversa existe apenas enquanto a tela está aberta.
 import { orientarAluno } from './treinador.js';
-import { base, buscar, tecnica } from './dados.js';
+import { base, buscar, guiasDefesa, tecnica } from './dados.js';
 import { interpretar } from './linguagem.js';
 import { hoje, somarDias } from './datas.js';
 import { finalizacoesSofridas } from './rolas.js';
@@ -58,7 +58,8 @@ export function responderProfessor(pergunta, estado = {}, contexto = {}, data = 
       };
       const alvo = tecnica(primeira.defesaId);
       if (!alvo) return {
-        texto: primeira.motivo + ' Leve o ataque ao professor para estudar uma resposta.',
+        texto: primeira.motivo + (primeira.guiaId ? ' Leia os três passos antes do próximo treino.' : ' Leve o ataque ao professor para estudar uma resposta.'),
+        guia: guiasDefesa(primeira.ataqueId)[0],
         fontes: [tecnica(primeira.ataqueId)],
       };
       return {
@@ -73,7 +74,7 @@ export function responderProfessor(pergunta, estado = {}, contexto = {}, data = 
       registro: true,
     };
     const alvo = tecnica(s.id);
-    if (s.tipo === 'orientacao') return {texto: s.motivo + ' ' + s.acao, fontes: [alvo]};
+    if (s.tipo === 'orientacao') return {texto: s.motivo + ' ' + s.acao, guia: s.guiaId ? guiasDefesa(s.id)[0] : undefined, fontes: [alvo]};
     const historico = s.tipo === 'defesa' ? amostra(tecnica(s.ataqueId), alvo) : '';
     return {
       texto: 'Comece por “' + alvo.nome + '”. ' + s.acao,
@@ -104,6 +105,11 @@ export function responderProfessor(pergunta, estado = {}, contexto = {}, data = 
     ataque = origens[0];
     if (defender && ataque) {
       alvos = ligadas(ataque, 'defesa');
+      const guia = alvos.length ? undefined : guiasDefesa(ataque.id)[0];
+      if (guia) return {
+        texto: `Para se defender de “${ataque.nome}”, siga o guia “${guia.nome}”.`,
+        amostra: amostra(ataque), passos: guia.passos, guia, fontes: [ataque], seguranca: guia.cuidado,
+      };
       if (!alvos.length) return {
         texto: `A ficha “${ataque.nome}” não tem defesa vinculada. Mostre essa situação ao professor antes de experimentar uma resposta.`,
         amostra: amostra(ataque), fontes: [ataque], seguranca,

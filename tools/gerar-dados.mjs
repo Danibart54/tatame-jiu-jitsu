@@ -774,11 +774,14 @@ for (const g of guias) {
       ![g.nome, g.posicao_partida, g.posicao_chegada, g.cuidado, g.grupo].every(textoGuia) ||
       nomesGuias.has(g.nome.toLowerCase()) || !Array.isArray(g.passos) || g.passos.length !== 3 ||
       !g.passos.every(textoGuia) || new Set(g.passos).size !== 3 ||
-      Object.keys(g).some(k => !['id','nome','grupo','posicao_partida','posicao_chegada','passos','cuidado','tecnica_id','revisao_professor'].includes(k))) {
+      Object.keys(g).some(k => !['id','nome','grupo','posicao_partida','posicao_chegada','passos','cuidado','tecnica_id','defende','revisao_professor'].includes(k))) {
     erros.push('Guia inválido ou duplicado ' + g.id);
   }
   // Técnica da base mais próxima do guia (opcional). Só entra quando a relação é clara.
   if ('tecnica_id' in g && !saidaTecnicas.some(t => t.id === g.tecnica_id)) erros.push(`Guia ${g.id}: tecnica_id inexistente ${g.tecnica_id}`);
+  // Ataques que o guia ensina a defender (opcional). O app usa quando não há técnica de defesa ligada.
+  if ('defende' in g && (!Array.isArray(g.defende) || !g.defende.length || new Set(g.defende).size !== g.defende.length ||
+      !g.defende.every(id => saidaTecnicas.some(t => t.id === id)))) erros.push(`Guia ${g.id}: defende inválido`);
   if ('revisao_professor' in g && g.revisao_professor !== true) erros.push(`Guia ${g.id}: revisao_professor só aceita true`);
   codigos.add(g.id);
   nomesGuias.add(String(g.nome).toLowerCase());

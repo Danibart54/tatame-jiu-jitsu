@@ -1,5 +1,5 @@
 {
- "versao": "d0b3da6d55",
+ "versao": "72e866a640",
  "blocos": [
   {
    "id": 1,
@@ -8238,6 +8238,7 @@
    "continuacao": "S02",
    "conexoes": [
     "L15",
+    "L16",
     "S02"
    ],
    "ligacoes": [
@@ -8247,6 +8248,10 @@
     },
     {
      "id": "L15",
+     "tipo": "ataque"
+    },
+    {
+     "id": "L16",
      "tipo": "ataque"
     }
    ],
@@ -8459,6 +8464,7 @@
    "continuacao": "S21",
    "conexoes": [
     "C06",
+    "C07",
     "C12",
     "S14",
     "S21",
@@ -8483,6 +8489,10 @@
     },
     {
      "id": "C06",
+     "tipo": "ataque"
+    },
+    {
+     "id": "C07",
      "tipo": "ataque"
     },
     {
@@ -9391,6 +9401,7 @@
     "FA09",
     "GM08",
     "GM09",
+    "L12",
     "P23",
     "R17",
     "S03"
@@ -9415,6 +9426,10 @@
     {
      "id": "S03",
      "tipo": "vizinho"
+    },
+    {
+     "id": "L12",
+     "tipo": "ataque"
     },
     {
      "id": "FA09",
@@ -10071,7 +10086,12 @@
    "conexoes": [
     "G02",
     "G03",
+    "G13",
+    "G18",
+    "G21",
+    "G23",
     "PE11",
+    "R16",
     "S17",
     "S18"
    ],
@@ -10094,6 +10114,26 @@
     },
     {
      "id": "G03",
+     "tipo": "ataque"
+    },
+    {
+     "id": "G13",
+     "tipo": "ataque"
+    },
+    {
+     "id": "G18",
+     "tipo": "ataque"
+    },
+    {
+     "id": "R16",
+     "tipo": "ataque"
+    },
+    {
+     "id": "G21",
+     "tipo": "ataque"
+    },
+    {
+     "id": "G23",
      "tipo": "ataque"
     }
    ],
@@ -10302,7 +10342,11 @@
    "reacao_parceiro": "Abre as pernas",
    "continuacao": "S01",
    "conexoes": [
+    "C09",
+    "L03",
+    "L17",
     "M07",
+    "M13",
     "S01",
     "S22"
    ],
@@ -10316,7 +10360,23 @@
      "tipo": "vem_antes"
     },
     {
+     "id": "L03",
+     "tipo": "ataque"
+    },
+    {
+     "id": "L17",
+     "tipo": "ataque"
+    },
+    {
      "id": "M07",
+     "tipo": "ataque"
+    },
+    {
+     "id": "C09",
+     "tipo": "ataque"
+    },
+    {
+     "id": "M13",
      "tipo": "ataque"
     }
    ],
@@ -10527,6 +10587,9 @@
    "conexoes": [
     "FA11",
     "G05",
+    "G17",
+    "G23",
+    "G25",
     "S15",
     "S18"
    ],
@@ -10544,7 +10607,19 @@
      "tipo": "ataque"
     },
     {
+     "id": "G17",
+     "tipo": "ataque"
+    },
+    {
      "id": "FA11",
+     "tipo": "ataque"
+    },
+    {
+     "id": "G23",
+     "tipo": "ataque"
+    },
+    {
+     "id": "G25",
      "tipo": "ataque"
     }
    ],
@@ -10979,6 +11054,7 @@
    "continuacao": "R13",
    "conexoes": [
     "G04",
+    "G22",
     "R13",
     "S06",
     "S23"
@@ -10998,6 +11074,10 @@
     },
     {
      "id": "G04",
+     "tipo": "ataque"
+    },
+    {
+     "id": "G22",
      "tipo": "ataque"
     }
    ],
@@ -11211,6 +11291,7 @@
     "G07",
     "L18",
     "NC05",
+    "NC06",
     "NC08"
    ],
    "ligacoes": [
@@ -11236,6 +11317,10 @@
     },
     {
      "id": "NC05",
+     "tipo": "ataque"
+    },
+    {
+     "id": "NC06",
      "tipo": "ataque"
     }
    ],
@@ -11445,6 +11530,7 @@
    "continuacao": "S08",
    "conexoes": [
     "C06",
+    "CA07",
     "D13",
     "S08"
    ],
@@ -11463,6 +11549,10 @@
     },
     {
      "id": "C06",
+     "tipo": "ataque"
+    },
+    {
+     "id": "CA07",
      "tipo": "ataque"
     }
    ],
@@ -11675,6 +11765,7 @@
    "continuacao": "S16",
    "conexoes": [
     "M05",
+    "M14",
     "S01",
     "S16"
    ],
@@ -11689,6 +11780,10 @@
     },
     {
      "id": "M05",
+     "tipo": "ataque"
+    },
+    {
+     "id": "M14",
      "tipo": "ataque"
     }
    ],
@@ -12343,6 +12438,8 @@
    "continuacao": "R15",
    "conexoes": [
     "G06",
+    "G14",
+    "G23",
     "R15"
    ],
    "ligacoes": [
@@ -12352,6 +12449,14 @@
     },
     {
      "id": "G06",
+     "tipo": "ataque"
+    },
+    {
+     "id": "G14",
+     "tipo": "ataque"
+    },
+    {
+     "id": "G23",
      "tipo": "ataque"
     }
    ],
@@ -15955,9 +16060,14 @@
    "continuacao": "G02",
    "conexoes": [
     "G02",
-    "R01"
+    "R01",
+    "S15"
    ],
    "ligacoes": [
+    {
+     "id": "S15",
+     "tipo": "defesa"
+    },
     {
      "id": "R01",
      "tipo": "vem_antes"
@@ -15967,7 +16077,9 @@
      "tipo": "familia"
     }
    ],
-   "sugestoesJogo": [],
+   "sugestoesJogo": [
+    "S15"
+   ],
    "videos": [
     {
      "youtube_id": "CEtbIrXUd24",
@@ -21239,7 +21351,8 @@
     "G24",
     "G25",
     "R05",
-    "R19"
+    "R19",
+    "S15"
    ],
    "ligacoes": [
     {
@@ -21255,6 +21368,10 @@
      "tipo": "vizinho"
     },
     {
+     "id": "S15",
+     "tipo": "defesa"
+    },
+    {
      "id": "R05",
      "tipo": "vizinho"
     },
@@ -21265,7 +21382,8 @@
    ],
    "sugestoesJogo": [
     "G14",
-    "G24"
+    "G24",
+    "S15"
    ],
    "videos": [
     {
@@ -21471,12 +21589,17 @@
     "G06",
     "G13",
     "R15",
-    "R19"
+    "R19",
+    "S25"
    ],
    "ligacoes": [
     {
      "id": "R15",
      "tipo": "continuacao"
+    },
+    {
+     "id": "S25",
+     "tipo": "defesa"
     },
     {
      "id": "R19",
@@ -21492,7 +21615,8 @@
     }
    ],
    "sugestoesJogo": [
-    "R15"
+    "R15",
+    "S25"
    ],
    "videos": [
     {
@@ -22163,7 +22287,8 @@
    "continuacao": "R20",
    "conexoes": [
     "G05",
-    "R20"
+    "R20",
+    "S17"
    ],
    "ligacoes": [
     {
@@ -22171,12 +22296,17 @@
      "tipo": "continuacao"
     },
     {
+     "id": "S17",
+     "tipo": "defesa"
+    },
+    {
      "id": "G05",
      "tipo": "familia"
     }
    ],
    "sugestoesJogo": [
-    "R20"
+    "R20",
+    "S17"
    ],
    "videos": [
     {
@@ -22380,7 +22510,8 @@
    "continuacao": "G05",
    "conexoes": [
     "G02",
-    "G05"
+    "G05",
+    "S15"
    ],
    "ligacoes": [
     {
@@ -22388,12 +22519,17 @@
      "tipo": "continuacao"
     },
     {
+     "id": "S15",
+     "tipo": "defesa"
+    },
+    {
      "id": "G02",
      "tipo": "familia"
     }
    ],
    "sugestoesJogo": [
-    "G05"
+    "G05",
+    "S15"
    ],
    "videos": [
     {
@@ -23043,9 +23179,14 @@
    "continuacao": "G05",
    "conexoes": [
     "G05",
-    "G20"
+    "G20",
+    "S15"
    ],
    "ligacoes": [
+    {
+     "id": "S15",
+     "tipo": "defesa"
+    },
     {
      "id": "G05",
      "tipo": "vem_antes"
@@ -23055,7 +23196,9 @@
      "tipo": "vem_antes"
     }
    ],
-   "sugestoesJogo": [],
+   "sugestoesJogo": [
+    "S15"
+   ],
    "videos": [
     {
      "youtube_id": "HAZyWEEfQxE",
@@ -23260,7 +23403,8 @@
    "conexoes": [
     "CA04",
     "G04",
-    "G07"
+    "G07",
+    "S19"
    ],
    "ligacoes": [
     {
@@ -23272,12 +23416,17 @@
      "tipo": "vizinho"
     },
     {
+     "id": "S19",
+     "tipo": "defesa"
+    },
+    {
      "id": "G07",
      "tipo": "vem_antes"
     }
    ],
    "sugestoesJogo": [
-    "G04"
+    "G04",
+    "S19"
    ],
    "videos": [
     {
@@ -23484,9 +23633,24 @@
     "G02",
     "G05",
     "G06",
-    "R14"
+    "R14",
+    "S15",
+    "S17",
+    "S25"
    ],
    "ligacoes": [
+    {
+     "id": "S15",
+     "tipo": "defesa"
+    },
+    {
+     "id": "S17",
+     "tipo": "defesa"
+    },
+    {
+     "id": "S25",
+     "tipo": "defesa"
+    },
     {
      "id": "R14",
      "tipo": "vizinho"
@@ -23504,7 +23668,11 @@
      "tipo": "familia"
     }
    ],
-   "sugestoesJogo": [],
+   "sugestoesJogo": [
+    "S15",
+    "S17",
+    "S25"
+   ],
    "videos": [
     {
      "youtube_id": "o19rqcjGgeY",
@@ -23939,9 +24107,14 @@
    "continuacao": "G05",
    "conexoes": [
     "G05",
-    "G13"
+    "G13",
+    "S17"
    ],
    "ligacoes": [
+    {
+     "id": "S17",
+     "tipo": "defesa"
+    },
     {
      "id": "G05",
      "tipo": "familia"
@@ -23951,7 +24124,9 @@
      "tipo": "vizinho"
     }
    ],
-   "sugestoesJogo": [],
+   "sugestoesJogo": [
+    "S17"
+   ],
    "videos": [
     {
      "youtube_id": "ZyhWzt4Yvls",
@@ -30421,12 +30596,17 @@
    "conexoes": [
     "L01",
     "L04",
-    "L07"
+    "L07",
+    "S16"
    ],
    "ligacoes": [
     {
      "id": "L04",
      "tipo": "continuacao"
+    },
+    {
+     "id": "S16",
+     "tipo": "defesa"
     },
     {
      "id": "L01",
@@ -30442,7 +30622,8 @@
     }
    ],
    "sugestoesJogo": [
-    "L04"
+    "L04",
+    "S16"
    ],
    "videos": [
     {
@@ -32443,7 +32624,8 @@
    "continuacao": "L13",
    "conexoes": [
     "L05",
-    "L13"
+    "L13",
+    "S12"
    ],
    "ligacoes": [
     {
@@ -32451,12 +32633,17 @@
      "tipo": "continuacao"
     },
     {
+     "id": "S12",
+     "tipo": "defesa"
+    },
+    {
      "id": "L05",
      "tipo": "vizinho"
     }
    ],
    "sugestoesJogo": [
-    "L13"
+    "L13",
+    "S12"
    ],
    "videos": [
     {
@@ -33355,7 +33542,8 @@
    "conexoes": [
     "L15",
     "L17",
-    "L19"
+    "L19",
+    "S07"
    ],
    "ligacoes": [
     {
@@ -33367,6 +33555,10 @@
      "tipo": "vizinho"
     },
     {
+     "id": "S07",
+     "tipo": "defesa"
+    },
+    {
      "id": "L15",
      "tipo": "vem_antes"
     },
@@ -33376,7 +33568,8 @@
     }
    ],
    "sugestoesJogo": [
-    "L15"
+    "L15",
+    "S07"
    ],
    "videos": [
     {
@@ -33580,7 +33773,8 @@
    "continuacao": "L15",
    "conexoes": [
     "L15",
-    "L16"
+    "L16",
+    "S16"
    ],
    "ligacoes": [
     {
@@ -33588,12 +33782,17 @@
      "tipo": "continuacao"
     },
     {
+     "id": "S16",
+     "tipo": "defesa"
+    },
+    {
      "id": "L16",
      "tipo": "vizinho"
     }
    ],
    "sugestoesJogo": [
-    "L15"
+    "L15",
+    "S16"
    ],
    "videos": [
     {
@@ -37348,9 +37547,14 @@
    "continuacao": "M07",
    "conexoes": [
     "M06",
-    "M07"
+    "M07",
+    "S16"
    ],
    "ligacoes": [
+    {
+     "id": "S16",
+     "tipo": "defesa"
+    },
     {
      "id": "M06",
      "tipo": "vem_antes"
@@ -37360,7 +37564,9 @@
      "tipo": "familia"
     }
    ],
-   "sugestoesJogo": [],
+   "sugestoesJogo": [
+    "S16"
+   ],
    "videos": [
     {
      "youtube_id": "Hh5oO3qjmYE",
@@ -37564,7 +37770,8 @@
    "continuacao": "M05",
    "conexoes": [
     "G08",
-    "M05"
+    "M05",
+    "S22"
    ],
    "ligacoes": [
     {
@@ -37572,12 +37779,17 @@
      "tipo": "continuacao"
     },
     {
+     "id": "S22",
+     "tipo": "defesa"
+    },
+    {
      "id": "G08",
      "tipo": "familia"
     }
    ],
    "sugestoesJogo": [
-    "M05"
+    "M05",
+    "S22"
    ],
    "videos": [
     {
@@ -39507,7 +39719,8 @@
    "conexoes": [
     "C06",
     "C08",
-    "CA02"
+    "CA02",
+    "S08"
    ],
    "ligacoes": [
     {
@@ -39519,6 +39732,10 @@
      "tipo": "vizinho"
     },
     {
+     "id": "S08",
+     "tipo": "defesa"
+    },
+    {
      "id": "C06",
      "tipo": "vem_antes"
     },
@@ -39528,7 +39745,8 @@
     }
    ],
    "sugestoesJogo": [
-    "C08"
+    "C08",
+    "S08"
    ],
    "videos": [
     {
@@ -39974,7 +40192,8 @@
    "conexoes": [
     "C06",
     "C08",
-    "C12"
+    "C12",
+    "S16"
    ],
    "ligacoes": [
     {
@@ -39986,12 +40205,17 @@
      "tipo": "vizinho"
     },
     {
+     "id": "S16",
+     "tipo": "defesa"
+    },
+    {
      "id": "C08",
      "tipo": "vem_antes"
     }
    ],
    "sugestoesJogo": [
-    "C06"
+    "C06",
+    "S16"
    ],
    "videos": [
     {
@@ -58382,6 +58606,7 @@
    "conexoes": [
     "CA01",
     "CA02",
+    "CA10",
     "FA10",
     "L02"
    ],
@@ -58389,6 +58614,10 @@
     {
      "id": "FA10",
      "tipo": "continuacao"
+    },
+    {
+     "id": "CA10",
+     "tipo": "defesa"
     },
     {
      "id": "L02",
@@ -58404,7 +58633,8 @@
     }
    ],
    "sugestoesJogo": [
-    "FA10"
+    "FA10",
+    "CA10"
    ],
    "videos": [
     {
@@ -58840,7 +59070,8 @@
     "C05",
     "C06",
     "C08",
-    "NC04"
+    "NC04",
+    "S21"
    ],
    "ligacoes": [
     {
@@ -58852,6 +59083,10 @@
      "tipo": "vizinho"
     },
     {
+     "id": "S21",
+     "tipo": "defesa"
+    },
+    {
      "id": "C05",
      "tipo": "vizinho"
     },
@@ -58861,7 +59096,8 @@
     }
    ],
    "sugestoesJogo": [
-    "C08"
+    "C08",
+    "S21"
    ],
    "videos": [
     {
@@ -59534,6 +59770,7 @@
    "conexoes": [
     "CA01",
     "CA02",
+    "CA05",
     "S09"
    ],
    "ligacoes": [
@@ -59547,6 +59784,10 @@
     },
     {
      "id": "CA02",
+     "tipo": "ataque"
+    },
+    {
+     "id": "CA05",
      "tipo": "ataque"
     }
    ],
@@ -66193,12 +66434,17 @@
     "FA01",
     "G07",
     "NC05",
-    "NC07"
+    "NC07",
+    "S20"
    ],
    "ligacoes": [
     {
      "id": "NC07",
      "tipo": "variacao"
+    },
+    {
+     "id": "S20",
+     "tipo": "defesa"
     },
     {
      "id": "G07",
@@ -66214,7 +66460,8 @@
     }
    ],
    "sugestoesJogo": [
-    "NC07"
+    "NC07",
+    "S20"
    ],
    "videos": [
     {
@@ -72297,7 +72544,10 @@
     "Deslize o ombro para longe da coxa e recupere as duas mãos no peito."
    ],
    "cuidado": "Desista se o cotovelo começar a ficar estendido sob carga.",
-   "tecnica_id": "C09"
+   "tecnica_id": "C09",
+   "defende": [
+    "C09"
+   ]
   },
   {
    "id": "ES20",
@@ -72395,7 +72645,10 @@
     "Mova os joelhos acompanhando o parceiro para impedir o ângulo lateral."
    ],
    "cuidado": "Bata se houver pressão no pescoço ou se perder a pegada.",
-   "tecnica_id": "FA04"
+   "tecnica_id": "FA04",
+   "defende": [
+    "FA04"
+   ]
   },
   {
    "id": "ES27",
@@ -72409,7 +72662,10 @@
     "Feche os cotovelos sobre o peito e recupere o controle do antebraço alto."
    ],
    "cuidado": "Se já houver estrangulamento, sinalize a desistência.",
-   "tecnica_id": "C07"
+   "tecnica_id": "C07",
+   "defende": [
+    "C07"
+   ]
   },
   {
    "id": "ES28",
@@ -72423,7 +72679,10 @@
     "Mantenha o antebraço abaixo das clavículas enquanto recoloca os cotovelos por dentro."
    ],
    "cuidado": "Não use a mandíbula para aguentar pressão.",
-   "tecnica_id": "CA07"
+   "tecnica_id": "CA07",
+   "defende": [
+    "CA07"
+   ]
   },
   {
    "id": "ES29",
@@ -72465,7 +72724,10 @@
     "Gire para o parceiro e recupere o antebraço na clavícula antes do abraço na cabeça."
    ],
    "cuidado": "Não empurre o próprio braço contra a garganta.",
-   "tecnica_id": "NC10"
+   "tecnica_id": "NC10",
+   "defende": [
+    "NC10"
+   ]
   },
   {
    "id": "ES32",
@@ -72479,7 +72741,10 @@
     "Leve esse punho para baixo de modo que os antebraços não se encontrem no pescoço."
    ],
    "cuidado": "Bata cedo se o antebraço já comprimir a garganta.",
-   "tecnica_id": "M08"
+   "tecnica_id": "M08",
+   "defende": [
+    "M08"
+   ]
   },
   {
    "id": "ES33",
@@ -72493,7 +72758,10 @@
     "Recupere a altura do tronco sobre os joelhos antes que as mãos dele se conectem."
    ],
    "cuidado": "Não tente vencer um estrangulamento encaixado levantando a cabeça.",
-   "tecnica_id": "G10"
+   "tecnica_id": "G10",
+   "defende": [
+    "G10"
+   ]
   },
   {
    "id": "ES34",
@@ -72507,7 +72775,10 @@
     "Recupere o outro cotovelo por dentro do braço que controla sua nuca."
    ],
    "cuidado": "Não espere o cotovelo dele descer ao chão para desistir.",
-   "tecnica_id": "FA05"
+   "tecnica_id": "FA05",
+   "defende": [
+    "FA05"
+   ]
   },
   {
    "id": "ES35",
@@ -72549,7 +72820,10 @@
     "Recue os joelhos e mantenha a cabeça acima da dobra do braço."
    ],
    "cuidado": "Não mergulhe a cabeça sob a laçada.",
-   "tecnica_id": "FA03"
+   "tecnica_id": "FA03",
+   "defende": [
+    "FA03"
+   ]
   },
   {
    "id": "ES38",
@@ -72591,7 +72865,10 @@
     "Retire a cabeça da linha da perna antes que ele abrace o próprio joelho."
    ],
    "cuidado": "Não empilhe o parceiro nem tente levantá-lo pelo pescoço.",
-   "tecnica_id": "FA09"
+   "tecnica_id": "FA09",
+   "defende": [
+    "FA09"
+   ]
   },
   {
    "id": "ES41",
@@ -72605,7 +72882,10 @@
     "Recupere a postura e reinsira o cotovelo entre a perna dele e seu peito."
    ],
    "cuidado": "Não empurre a canela diretamente contra o joelho dobrado.",
-   "tecnica_id": "FA06"
+   "tecnica_id": "FA06",
+   "defende": [
+    "FA06"
+   ]
   },
   {
    "id": "ES42",
@@ -72619,7 +72899,12 @@
     "Recue a bacia sobre os calcanhares e mantenha a segunda mão longe da sua gola."
    ],
    "cuidado": "Evite inclinar a cabeça para o lado da segunda pegada.",
-   "tecnica_id": "G01"
+   "tecnica_id": "G01",
+   "defende": [
+    "G01",
+    "G08",
+    "G19"
+   ]
   },
   {
    "id": "ES43",
@@ -72633,7 +72918,10 @@
     "Leve a mão à frente do tórax dele e recupere a moldura na clavícula."
    ],
    "cuidado": "Não segure a cabeça quando o ombro dele comprimir o pescoço.",
-   "tecnica_id": "NC08"
+   "tecnica_id": "NC08",
+   "defende": [
+    "NC08"
+   ]
   },
   {
    "id": "ES44",
@@ -72661,7 +72949,10 @@
     "Alinhe os dois cotovelos ao lado das costelas e mantenha o queixo protegido."
    ],
    "cuidado": "Não estenda os braços contra a perna que avança.",
-   "tecnica_id": "M12"
+   "tecnica_id": "M12",
+   "defende": [
+    "M12"
+   ]
   },
   {
    "id": "ES46",
@@ -72703,7 +72994,11 @@
     "Deslize o cotovelo para trás e retire a mão pela lateral do tronco."
    ],
    "cuidado": "Qualquer dobra sob carga exige desistência imediata.",
-   "tecnica_id": "FA12"
+   "tecnica_id": "FA12",
+   "defende": [
+    "G09",
+    "FA12"
+   ]
   },
   {
    "id": "ES49",
@@ -72759,7 +73054,11 @@
     "Recupere os cotovelos junto ao peito antes que o parceiro suba para a axila."
    ],
    "cuidado": "Esticar o braço sem apoio oferece a segunda chave.",
-   "tecnica_id": "M13"
+   "tecnica_id": "M13",
+   "defende": [
+    "M06",
+    "M13"
+   ]
   },
   {
    "id": "ES53",
@@ -72773,7 +73072,10 @@
     "Recue o ombro junto com o cotovelo antes que ele eleve o braço capturado."
    ],
    "cuidado": "Não gire o tronco contra o braço imobilizado.",
-   "tecnica_id": "FA13"
+   "tecnica_id": "FA13",
+   "defende": [
+    "FA13"
+   ]
   },
   {
    "id": "ES54",
@@ -72787,7 +73089,10 @@
     "Deslize o cotovelo ameaçado para o tronco antes que a perna o prenda."
    ],
    "cuidado": "Se a mão sair das costas sob rotação, bata imediatamente.",
-   "tecnica_id": "FA10"
+   "tecnica_id": "FA10",
+   "defende": [
+    "FA10"
+   ]
   },
   {
    "id": "ES55",
@@ -72801,7 +73106,10 @@
     "Afaste a dobra do braço da canela e retire a mão com o cotovelo flexível."
    ],
    "cuidado": "Pare se surgir pressão no bíceps ou na articulação.",
-   "tecnica_id": "G20"
+   "tecnica_id": "G20",
+   "defende": [
+    "G20"
+   ]
   },
   {
    "id": "ES56",
@@ -72815,7 +73123,10 @@
     "Recue a bacia até que o joelho saia de entre as coxas antes que ele abrace o tornozelo."
    ],
    "cuidado": "Não tente dobrar um joelho já estendido sob carga.",
-   "tecnica_id": "PE03"
+   "tecnica_id": "PE03",
+   "defende": [
+    "PE03"
+   ]
   },
   {
    "id": "ES57",
@@ -72829,7 +73140,10 @@
     "Use o outro pé no quadril dele para afastar o corpo e recolher o pé ameaçado."
    ],
    "cuidado": "Ao sentir torção, bata sem esperar dor.",
-   "tecnica_id": "PE04"
+   "tecnica_id": "PE04",
+   "defende": [
+    "PE04"
+   ]
   },
   {
    "id": "ES58",
@@ -72941,6 +73255,115 @@
     "Com a axila aberta, retire o pé em linha reta sem mudar a direção do joelho."
    ],
    "cuidado": "Não tente puxar se a ponta do pé estiver presa ou houver torção."
+  },
+  {
+   "id": "ES66",
+   "nome": "Defesa da kimura por baixo no cem quilos",
+   "grupo": "Escapes e defesas",
+   "posicao_partida": "Cem quilos por baixo com punho capturado",
+   "posicao_chegada": "Meia guarda por baixo",
+   "passos": [
+    "Prenda a mão ameaçada na própria faixa, na calça ou na outra mão, com o cotovelo colado às costelas.",
+    "Vire de frente para ele, levando o quadril na direção das pernas dele, antes que o cotovelo saia do chão.",
+    "Com o braço ainda junto do corpo, coloque o joelho entre vocês e recupere a meia guarda."
+   ],
+   "cuidado": "Se a mão já estiver indo para trás das suas costas, bata cedo em vez de girar contra a chave.",
+   "tecnica_id": "L02",
+   "defende": [
+    "L02",
+    "L11"
+   ]
+  },
+  {
+   "id": "ES67",
+   "nome": "Defesa do Ezequiel por baixo no cem quilos",
+   "grupo": "Escapes e defesas",
+   "posicao_partida": "Cem quilos por baixo com braço sob a cabeça",
+   "posicao_chegada": "Meia guarda por baixo",
+   "passos": [
+    "Perceba a mão que passou por trás da sua cabeça entrando na manga do outro braço: é o primeiro sinal do ataque.",
+    "Baixe o queixo e controle com as duas mãos o punho que vem pela frente, antes que o antebraço cruze sua garganta.",
+    "Aproveite que ele aliviou o controle para fugir o quadril e recolocar o joelho por dentro."
+   ],
+   "cuidado": "Bata cedo se o antebraço já comprimir a garganta.",
+   "tecnica_id": "L09",
+   "defende": [
+    "L09"
+   ]
+  },
+  {
+   "id": "ES68",
+   "nome": "Defesa dos estrangulamentos de gola no cem quilos",
+   "grupo": "Escapes e defesas",
+   "posicao_partida": "Cem quilos por baixo com pegada na gola",
+   "posicao_chegada": "Meia guarda por baixo",
+   "passos": [
+    "Desfaça a primeira pegada com as duas mãos no punho dele, antes que a segunda mão chegue à gola.",
+    "Se o braço já vem cruzando a garganta, apoie o antebraço nele e empurre o cotovelo para longe, sem deixar que encoste no chão.",
+    "Vire de frente para ele, fuja o quadril e coloque o joelho por dentro para recuperar a meia guarda."
+   ],
+   "cuidado": "Com as duas pegadas fundas, virar de frente pode apertar ainda mais. Nesse caso, bata cedo.",
+   "tecnica_id": "L14",
+   "defende": [
+    "L05",
+    "L06",
+    "L07",
+    "L08",
+    "L14"
+   ]
+  },
+  {
+   "id": "ES69",
+   "nome": "Defesa do triângulo aplicado por cima",
+   "grupo": "Escapes e defesas",
+   "posicao_partida": "Cem quilos por baixo com a perna dele passando pela nuca",
+   "posicao_chegada": "Guarda recuperada",
+   "passos": [
+    "Dobre o braço ameaçado e segure a própria gola ou a outra mão, com o cotovelo colado às costelas, antes que a perna passe pela sua nuca.",
+    "Baixe o queixo e vire a cabeça para o lado do braço preso.",
+    "Apoie o outro antebraço no quadril dele e fuja o quadril de lado, em vez de tentar levantar o peso dele."
+   ],
+   "cuidado": "Com o triângulo fechado há poucas saídas. Bata cedo e não estique o braço preso.",
+   "tecnica_id": "L10",
+   "defende": [
+    "L10",
+    "L11"
+   ]
+  },
+  {
+   "id": "ES70",
+   "nome": "Soltar o braço preso por cima na guarda fechada",
+   "grupo": "Escapes e defesas",
+   "posicao_partida": "Guarda fechada com braço abraçado por cima",
+   "posicao_chegada": "Guarda fechada com postura",
+   "passos": [
+    "Abra os joelhos para firmar a base e leve a cabeça para o lado oposto ao do braço preso.",
+    "Com a mão livre, controle o punho do braço que abraça o seu e não deixe que ele chegue à sua gola.",
+    "Suba a postura levando o quadril à frente e gire o cotovelo em círculo, junto ao corpo, para soltar o braço."
+   ],
+   "cuidado": "Puxar reto para trás luta contra a parte mais forte do abraço. Bata se a gola já apertar.",
+   "tecnica_id": "G12",
+   "defende": [
+    "G12"
+   ]
+  },
+  {
+   "id": "ES71",
+   "nome": "Defesa do katagatame no cem quilos e na montada",
+   "grupo": "Escapes e defesas",
+   "posicao_partida": "Por baixo com o braço empurrado contra o pescoço",
+   "posicao_chegada": "Por baixo com moldura no peito",
+   "passos": [
+    "Puxe o cotovelo de volta para a frente do peito assim que ele empurrar seu braço para cruzar o pescoço.",
+    "Se ele já abraçou a cabeça e o braço, vire de frente para ele em vez de virar para o outro lado.",
+    "Faça ponte para o lado do braço preso e use o espaço para recuperar a moldura no peito."
+   ],
+   "cuidado": "Segurar a mão na orelha só ganha tempo. Com o aperto encaixado, bata cedo.",
+   "tecnica_id": "L04",
+   "defende": [
+    "L04",
+    "M09"
+   ]
   }
  ]
 }

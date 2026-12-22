@@ -1,4 +1,4 @@
-import { buscarGuias, base, tecnica } from '../dados.js';
+import { buscarGuias, base, guiasDefesa, tecnica } from '../dados.js';
 import { esc, ICONES } from '../ui.js';
 
 const linha = g => `<li><a class="item" href="#/guia/${g.id}">
@@ -11,6 +11,9 @@ export function listaGuias(guias, limite = guias.length) {
   return lista(guias.slice(0, limite)) + (guias.length > limite
     ? `<details><summary>Mais ${guias.length - limite} guias</summary>${lista(guias.slice(limite))}</details>` : '');
 }
+
+/** Links dos guias que ensinam a defender um ataque (vazio quando não há). */
+export const linksGuiasDefesa = (id) => guiasDefesa(id).map(g => `<a href="#/guia/${g.id}">${esc(g.nome)}</a>`).join(', ');
 
 export function renderGuias(el, id) {
   const grupos = [...new Set(base.guias.map(g => g.grupo))];
@@ -45,6 +48,7 @@ export function renderGuia(el, id, irPara) {
   const g = base.guias.find(item => item.id === id);
   if (!g) return irPara('#/guias');
   const ligada = g.tecnica_id && tecnica(g.tecnica_id);
+  const ataques = (g.defende ?? []).filter(x => x !== ligada?.id).map(tecnica).filter(Boolean);
   const proximos = base.guias.filter(x => x.id !== id && x.posicao_partida.toLowerCase() === g.posicao_chegada.toLowerCase());
   el.innerHTML = `
     <a href="#/guias/${id}" class="voltar">${ICONES.voltar}${esc(g.grupo)}</a>
@@ -63,6 +67,8 @@ export function renderGuia(el, id, irPara) {
     ${ligada ? `<h3>Técnica relacionada</h3>
       <ul class="lista"><li><a class="item" href="#/tecnica/${esc(ligada.id)}"><span class="corpo"><span class="nome">${esc(ligada.nome)}</span><br>
       <span class="meta">${esc(ligada.id)} · Com vídeo e quiz</span></span>${ICONES.seta}</a></li></ul>` : ''}
+    ${ataques.length ? `<h3>Também defende</h3>
+      <ul class="lista">${ataques.map(t => `<li><a class="item" href="#/tecnica/${esc(t.id)}"><span class="corpo"><span class="nome">${esc(t.nome)}</span></span>${ICONES.seta}</a></li>`).join('')}</ul>` : ''}
     ${proximos.length ? `<h3>Outros guias que partem dessa posição</h3>${listaGuias(proximos,4)}` : ''}
     <p class="apoio mt-3">Guia em texto · Sem vídeo validado ou nota de quiz.</p>`;
 }

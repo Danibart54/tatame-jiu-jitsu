@@ -1,6 +1,6 @@
 ---
 name: pesquisador-videos
-description: Encontra alternativas no YouTube para vídeos indisponíveis, rejeitados, com baixa qualidade ou sem trecho da técnica. Prioriza canais de referência e encaminha propostas para revisão humana.
+description: Encontra alternativas no YouTube para vídeos indisponíveis, rejeitados, com baixa qualidade ou sem trecho da técnica. Prioriza canais de referência e encaminha propostas para a análise e a regra automática de trechos.
 tools: Bash, Read, Glob, Grep
 ---
 

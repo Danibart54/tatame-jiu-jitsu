@@ -1,5 +1,6 @@
 // Metas de prática opcionais. Não alteram pontuação, domínio nem revisão do quiz.
 import { hoje, somarDias } from './datas.js';
+import { guiasDefesa } from './dados.js';
 import { historicoRolas, lerPadroes } from './padroes.js';
 import { diagnosticar } from './evolucao.js';
 
@@ -38,8 +39,9 @@ export function proximasMissoes(estado, tecnicas, data = hoje()) {
     propor('defesa-' + jogo.defesaId, 'Ensaiar ' + porId.get(jogo.defesaId).nome,
       'Para trabalhar a defesa contra ' + porId.get(jogo.ataqueId).nome, 1, jogo.defesaId);
   } else if (jogo) {
-    propor('orientacao-' + jogo.ataqueId, 'Pedir orientação sobre como evitar ' + porId.get(jogo.ataqueId).nome,
-      'Esse ataque ainda não tem uma defesa vinculada', 1, jogo.ataqueId);
+    const guia = guiasDefesa(jogo.ataqueId)[0];
+    propor('orientacao-' + jogo.ataqueId, guia ? 'Ler e ensaiar ' + guia.nome : 'Pedir orientação sobre como evitar ' + porId.get(jogo.ataqueId).nome,
+      guia ? 'Para trabalhar a defesa contra ' + porId.get(jogo.ataqueId).nome : 'Esse ataque ainda não tem uma defesa vinculada', 1, jogo.ataqueId);
     missoes[0].meta = 1;
   } else {
     propor('recuperar', 'Praticar recuperação da guarda', 'Trabalho de defesa', 2);

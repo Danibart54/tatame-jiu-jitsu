@@ -205,6 +205,9 @@ const textoBusca = s => normalizar(s).replace(/[-‐-―_]/g, ' ')
   .replace(/\b(?:de|da|do|dos|das|a|o|contra|como|the|takedown|para|no|na|video|videos)\b/g, ' ')
   .replace(/\s+/g, ' ').trim();
 
+/** Guias em texto que ensinam a defender um ataque. Complementam as técnicas de defesa ligadas. */
+export const guiasDefesa = (id) => (base.guias ?? []).filter(g => g.defende?.includes(tecnica(id)?.id ?? id));
+
 // O aluno encontra guias pelo mesmo vocabulário das aulas, sem incluí-los no quiz.
 export function buscarGuias(termo, guias = base.guias) {
   const q = textoBusca(termo);

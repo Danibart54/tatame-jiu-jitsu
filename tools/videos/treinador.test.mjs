@@ -2,8 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { orientarAluno } from '../../public/js/treinador.js';
+import { base } from '../../public/js/dados.js';
 
-const { tecnicas } = JSON.parse(readFileSync(new URL('../../public/data/biblioteca.json', import.meta.url)));
+const { tecnicas, guias } = JSON.parse(readFileSync(new URL('../../public/data/biblioteca.json', import.meta.url)));
+base.guias = guias;
 const dia = '2026-04-30';
 const orientar = estado => orientarAluno(estado, tecnicas, dia);
 const golpe = tecnicaId => ({ tecnicaId, resultado: 'finalizacao' });
@@ -55,7 +57,9 @@ test('separa ausência na biblioteca, modalidade e relações pendentes de aprov
   const r = orientar({treinos:[{data:dia,placar:{sofri:[golpe('FA03')]}}]});
   assert.equal(r.sugestoes[0].tipo,'orientacao');
   assert.equal(r.sugestoes[0].id,'FA03');
-  assert.match(r.sugestoes[0].acao,/professor/);
+  assert.equal(r.sugestoes[0].guiaId,'ES37');
+  assert.match(r.sugestoes[0].motivo,/Bloquear a laçada/);
+  assert.equal(todas.lacunas.find(x=>x.ataqueId==='G01').guiaId,'ES42');
 });
 
 test('plano e técnica marcada contam uma vez e o quiz mais recente vence', () => {

@@ -76,6 +76,15 @@ async function consultar(concluir=false,arquivo) {
   }
   console.log('Cópia local atualizada. Use node tools/videos.mjs memoria para consultar.');
 }
+// Atualiza a cópia de leitura e grava em data/videos/analises.json só o que passa na regra automática.
+async function trechos() {
+  const transferida=existsSync(local);
+  if(transferida) await consultar();
+  const dir=transferida?join(pasta,'remoto'):pasta;
+  const r=curadoria(raiz,dir).exportarAutomatico(lerEstado(join(dir,'fila.json')).defesas);
+  console.log(`${r.trechos} trechos liberados em ${r.videos} vídeos, para ${r.tecnicas} técnicas.`);
+  console.log(`${r.naoPassaram} vídeos não passaram na regra · ${r.semVerificacao} sem análise ou com consulta vencida · ${r.retirados} retirados.`);
+}
 async function executar() {
   if(!process.env.GEMINI_API_KEY || !process.env.YOUTUBE_API_KEY || existsSync(join(pasta,'fila.json')))
     throw Error('Exige runner limpo e chaves das APIs.');
@@ -154,6 +163,7 @@ try {
   else if(acao==='transferir' && /^04[0-9a-f]{128}$/.test(arg)) transferir(arg);
   else if(acao==='ampliar' && arg) await consultar(false,arg);
   else if(acao==='consultar' || acao==='concluir') await consultar(acao==='concluir');
+  else if(acao==='trechos') await trechos();
   else if(acao==='executar') await executar();
   else throw Error('Ação inválida.');
 } catch {

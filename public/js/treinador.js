@@ -1,5 +1,5 @@
 // Leitura local do histórico. Não muda metas, notas ou o calendário de revisões.
-import { serveNoFoco } from './dados.js';
+import { guiasDefesa, serveNoFoco } from './dados.js';
 import { diferencaDias, somarDias } from './datas.js';
 import { finalizacoesSofridas } from './rolas.js';
 
@@ -88,8 +88,8 @@ export function orientarAluno(estado, tecnicas, dia) {
   };
 
   const opcoes = [], lacunas = [];
-  function sugerir(prioridade, peso, tipo, id, motivo, acao, ataqueId) {
-    opcoes.push({ prioridade, peso, item: { tipo, id, motivo, acao, ...(ataqueId ? { ataqueId } : {}) } });
+  function sugerir(prioridade, peso, tipo, id, motivo, acao, ataqueId, guiaId) {
+    opcoes.push({ prioridade, peso, item: { tipo, id, motivo, acao, ...(ataqueId ? { ataqueId } : {}), ...(guiaId ? { guiaId } : {}) } });
   }
   for (const t of porId.values()) {
     const { id, nome } = t;
@@ -99,7 +99,9 @@ export function orientarAluno(estado, tecnicas, dia) {
     const forte = p.dominada || treinosComSucesso >= 2;
     const respostas = defesas(t, porId);
     const alvo = respostas.find(x => !coberta(x)) ?? respostas[0];
-    const semDefesa = t.ligacoes?.some(l => l.tipo === 'defesa')
+    // Sem técnica com vídeo e quiz, um guia em texto já ensina a primeira reação.
+    const guia = alvo ? undefined : guiasDefesa(id)[0];
+    const semDefesa = guia ? 'A defesa está no guia “' + guia.nome + '”.' : t.ligacoes?.some(l => l.tipo === 'defesa')
       ? 'Não há defesa liberada para essa técnica no foco selecionado.'
       : 'A biblioteca ainda não tem defesa vinculada a esse ataque.';
 
@@ -110,7 +112,8 @@ export function orientarAluno(estado, tecnicas, dia) {
       if (alvo) sugerir(0, sessoes, 'defesa', alvo.id, motivo,
         'Estude a primeira reação e peça ao professor para conferir o momento de agir.', id);
       else sugerir(1, sessoes, 'orientacao', id, motivo + ' ' + semDefesa,
-        'Mostre a situação ao seu professor e peça uma opção de defesa.', id);
+        guia ? 'Leia os três passos do guia e teste devagar no próximo treino.' :
+          'Mostre a situação ao seu professor e peça uma opção de defesa.', id, guia?.id);
     }
 
     if (dificuldades.has(id)) sugerir(2, dificuldades.get(id), 'dificuldade', id,
@@ -127,11 +130,12 @@ export function orientarAluno(estado, tecnicas, dia) {
       const status = estudada ? 'A defesa vinculada ainda precisa de revisão.' :
         'Ainda não há estudo registrado para esta defesa.';
       const motivo = contexto + ' ' + (alvo ? status : semDefesa);
-      lacunas.push({ ataqueId: id, defesaId: alvo?.id ?? null, motivo });
+      lacunas.push({ ataqueId: id, defesaId: alvo?.id ?? null, ...(guia ? { guiaId: guia.id } : {}), motivo });
       if (alvo) sugerir(4, treinosComSucesso, 'lacuna', alvo.id, motivo,
         'Inverta os papéis e identifique como a defesa interrompe a entrada.', id);
       else sugerir(7, treinosComSucesso, 'orientacao', id, motivo,
-        'Leve o ataque ao professor para estudar uma resposta adequada à sua posição.', id);
+        guia ? 'Leia o guia e identifique como a defesa interrompe a entrada.' :
+          'Leve o ataque ao professor para estudar uma resposta adequada à sua posição.', id, guia?.id);
     }
     if (!p.dominada && p.revisao?.proxima && p.revisao.proxima <= dia)
       sugerir(5, diferencaDias(p.revisao.proxima, dia), 'revisao', id,

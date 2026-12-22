@@ -5,6 +5,7 @@ import { orientarAluno } from '../treinador.js';
 import { professorSemanal } from '../professor.js';
 import { orientar } from '../evolucao.js';
 import { base, tecnica, nomeBloco, serveNoFoco } from '../dados.js';
+import { linksGuiasDefesa } from './guias.js';
 import * as E from '../estado.js';
 import { hoje, dataLonga, dataCurta, rodizioDiario } from '../datas.js';
 import { esc, escolherTecnica, toast, pontaHtml, ICONES } from '../ui.js';
@@ -134,7 +135,7 @@ function professorHtml(p, orientacao) {
     ${golpe ? `<p>${esc(golpe.nome)} apareceu em <strong>${p.participacao}%</strong> das finalizações sofridas (${p.jogo.vezes} de ${p.sofridas}).</p>` : ''}
     ${t ? `<a href="#/tecnica/${esc(t.id)}"><strong>${esc(t.nome)}</strong></a>` : ''}
     ${p.quiz ? `<p class="apoio mt-1">${p.quiz.acertos} de ${p.quiz.total} acertos nesta posição na semana</p>` : ''}
-    <p class="sem-margem mt-2">${esc(dicas[p.foco])}</p>
+    <p class="sem-margem mt-2">${p.foco === 'orientacao' && linksGuiasDefesa(p.id) ? `Leia como se defender: ${linksGuiasDefesa(p.id)}.` : esc(dicas[p.foco])}</p>
     ${t && !quizNaMissao && p.foco !== 'orientacao' ? '<button type="button" class="botao secundario largo mt-3" data-quiz-professor>Praticar no quiz</button>' : ''}
   </section>`;
 }
@@ -161,7 +162,8 @@ function defesaHtml({ jogo, luta, missao }, planejada) {
       ${!missao.pratica && !planejada ? '<button type="button" class="botao discreto largo mt-2" data-plano-defesa>Usar no plano de hoje</button>' : ''}
       ${!missao.pratica && planejada && planejada.id !== defesa.id ? '<p class="apoio">Você já escolheu outra técnica. Para mudar, toque em “Trocar” no plano do dia.</p>' : ''}
       <p class="apoio">A missão considera o que você fez desde o último registro desse golpe. Uma nova revisão vencida reabre a etapa do quiz.</p>
-    ` : '<p>Esse golpe ainda não tem uma defesa vinculada. Peça ao professor que mostre como se proteger.</p>'}
+    ` : linksGuiasDefesa(ataque.id) ? `<p>Leia como se defender: ${linksGuiasDefesa(ataque.id)}. Depois, teste devagar no treino.</p>`
+      : '<p>Esse golpe ainda não tem uma defesa vinculada. Peça ao professor que mostre como se proteger.</p>'}
     ${exemplo ? `<details><summary>Exemplo de ${luta.tecnicaId === jogo.defesaId ? 'defesa' : 'ataque'} em luta</summary>
       <p>${esc(exemplo.atletas.map(a => a.nome).join(' × '))} · ${esc(exemplo.ano)}</p>
       <p>${esc(exemplo.momentos.find(m => m.ordem === luta.ordem).descricao)}</p>

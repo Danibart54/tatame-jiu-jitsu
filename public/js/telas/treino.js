@@ -2,11 +2,12 @@ import { editarMissoes } from './missoes.js';
 ﻿// Registro de treino em ~30 segundos: quase tudo por toques.
 import { editarRolas } from './rolas.js';
 import { normalizarRolas } from '../rolas.js';
-import { base, tecnica } from '../dados.js';
+import { base, guiasDefesa, tecnica } from '../dados.js';
 import * as E from '../estado.js';
 import { abrirFolha, fecharFolha, esc, escolherTecnica, toast, ICONES } from '../ui.js';
 import { dataLonga, dataCurta, hoje } from '../datas.js';
 import { novaChave, guardarRascunho, apagarRascunho, rascunhoDoTreino, rascunhoNovo } from '../rascunho-treino.js';
+const nomesGuias = (id) => guiasDefesa(id).map((g) => g.nome).join(', ');
 
 const OPCOES = {
   tipos: [['aula', 'Aula'], ['rola', 'Rola'], ['drill', 'Drill']],
@@ -193,14 +194,14 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
               ${E.POSICOES_FINAL.map((v) => `<option ${v === posicao ? 'selected' : ''}>${v}</option>`).join('')}
             </select>
             <button type="button" class="icone-botao" data-rem="${lado}:${i}" aria-label="Remover ${nome}">${ICONES.x}</button>
-          </div>${lado === 'sofri' && tec ? `<p class="apoio">${defesas.length ? 'Revisar amanhã · ' + esc(defesas.map((id) => tecnica(id).nome).join(', ')) : 'Sem defesa vinculada. Peça orientação ao professor.'}</p>` : ''}`;
+          </div>${lado === 'sofri' && tec ? `<p class="apoio">${defesas.length ? 'Revisar amanhã · ' + esc(defesas.map((id) => tecnica(id).nome).join(', ')) : nomesGuias(tec.id) ? 'Leia a defesa depois · ' + esc(nomesGuias(tec.id)) : 'Sem defesa vinculada. Peça orientação ao professor.'}</p>` : ''}`;
         }).join('')}`;
     }).join('');
     const itens = (lado) => p[lado].map((x, i) => {
       if (x.resultado === 'finalizacao') return '';
       const tec = x.tecnicaId && tecnica(x.tecnicaId);
       const defesas = lado === 'sofri' && tec ? E.defesasDe(tec.id) : [];
-      const nota = lado === 'sofri' && tec ? `<span class="apoio placar-nota">${defesas.length ? `Revisão da defesa: ${esc(defesas.map((d) => tecnica(d).nome).join(', '))}` : 'Defesa em breve na base'}</span>` : '';
+      const nota = lado === 'sofri' && tec ? `<span class="apoio placar-nota">${defesas.length ? `Revisão da defesa: ${esc(defesas.map((d) => tecnica(d).nome).join(', '))}` : nomesGuias(tec.id) ? `Guia da defesa: ${esc(nomesGuias(tec.id))}` : 'Defesa em breve na base'}</span>` : '';
       return `<li><span class="placar-res">${esc(E.RESULTADOS_ROLA[x.resultado][lado])}</span>
         <button type="button" class="chip tecnica" data-tec="${lado}:${i}">${tec ? esc(tec.nome) : '+ Técnica'}</button>
         <button type="button" class="icone-botao" data-rem="${lado}:${i}" aria-label="Remover ${esc(E.RESULTADOS_ROLA[x.resultado][lado])}">${ICONES.x}</button>${nota}</li>`;
@@ -371,9 +372,12 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
     apagarRascunho(sessao.chave);
     fecharFolha();
     const comDefesa = novas.filter((id) => E.defesasDe(id).length);
-    const semDefesa = novas.filter((id) => !E.defesasDe(id).length);
+    const semTecnica = [...new Set(novas)].filter((id) => !E.defesasDe(id).length);
+    const comGuia = [...new Set(semTecnica.map(nomesGuias).filter(Boolean))];
+    const semDefesa = semTecnica.filter((id) => !nomesGuias(id));
     const extra = [
       comDefesa.length ? `Revisão da defesa: ${[...new Set(comDefesa.flatMap(E.defesasDe))].map((d) => tecnica(d).nome).join(', ')}.` : '',
+      comGuia.length ? `Leia em Guias: ${comGuia.join(', ')}.` : '',
       semDefesa.length ? `Defesa de ${[...new Set(semDefesa)].map((d) => tecnica(d).nome).join(', ')} em breve na base.` : '',
     ].filter(Boolean).join(' ');
     const salvoEm = dados.data === diaAntes ? 'Treino salvo.' : `Treino salvo em ${dataCurta(dados.data)}.`;

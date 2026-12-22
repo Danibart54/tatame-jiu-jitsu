@@ -61,6 +61,11 @@ calculado (`continuacao` ↔ `vem_antes`, `defesa` ↔ `ataque`, `variacao` ↔ 
 `conexoes` continua igual. Erros: técnica inexistente ou redirecionada, tipo fora da lista, ligação para si mesma,
 ligação repetida. Avisos: ligação fora das conexões e par declarado dos dois lados.
 
+### Guias que defendem um ataque
+
+Em `guias.json`, `defende: ["<id do ataque>"]` marca o guia em texto que ensina a defesa. O app mostra a técnica ligada
+(`tipo: "defesa"`) e, quando não há nenhuma, o guia. `node tools/testar-regras.mjs` falha se uma finalização ficar sem os dois.
+
 ## Avisos de organização (não bloqueiam)
 
 O `--verificar` imprime um bloco "Organização – avisos (n)": possível duplicata (mesmo vídeo que não é de revisão +

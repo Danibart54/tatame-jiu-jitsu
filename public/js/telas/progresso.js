@@ -8,6 +8,7 @@ import { montarRolas } from './rolas.js';
 import { montarRevisaoRola } from './revisar-rola.js';
 import { montarMapaConhecimento } from './mapa-conhecimento.js';
 import { base, tecnica } from '../dados.js';
+import { linksGuiasDefesa } from './guias.js';
 import * as E from '../estado.js';
 import { hoje, dataCurta } from '../datas.js';
 import { esc, pct, toast, baixarArquivo, pontaHtml, ICONES } from '../ui.js';
@@ -152,7 +153,7 @@ function painelFinais() {
     <ul class="lista-jogo">${golpes.map(([id, n]) => {
       const links = defesa && id ? E.defesasDe(id).map(linkTec) : [];
       return `<li><span>${id ? linkTec(id) : 'Golpe não informado'} · ${vezes(n)}</span>
-        ${defesa && id ? `<span class="apoio">${links.length ? 'Treine a defesa · ' + links.join(', ') : 'Sem defesa vinculada. Consulte seu professor.'}</span>` : ''}</li>`;
+        ${defesa && id ? `<span class="apoio">${links.length ? 'Treine a defesa · ' + links.join(', ') : linksGuiasDefesa(id) ? 'Leia a defesa · ' + linksGuiasDefesa(id) : 'Sem defesa vinculada. Consulte seu professor.'}</span>` : ''}</li>`;
     }).join('')}</ul>`;
   return `<section class="cartao meu-jogo" aria-labelledby="t-finais">
     <h3 id="t-finais">Finalizações</h3>

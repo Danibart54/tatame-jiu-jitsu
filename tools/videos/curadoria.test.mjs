@@ -54,6 +54,39 @@ test('um vídeo para duas técnicas, rascunho isolado, aprovação humana, expor
   assert.equal(b.obter(youtube_id).status,'revisao');
   assert.equal(b.exportar(),0);
 });
+const nota = (n,extra={}) => ({nota:n,classe:n>=85?'excelente':'revisao',justificativa:'Teste',
+  criterios:{compatibilidade:n,clareza:n,explicacao:n,detalhes:n,seguranca:n,audio:n,...extra}});
+test('regra automática libera só trecho curto, confiante e sem aviso, e a decisão humana vence', t=>{
+  const {b,arquivo} = preparar(t);
+  assert.equal(b.exportarAutomatico().semVerificacao,1);
+  b.verificar(b.listar(),[meta]);
+  const g2 = {...trecho,tecnica_id:'G02'};
+  b.analisar(b.obter(youtube_id),{modelo:'teste',qualidade:{G01:nota(90),G02:nota(90,{seguranca:80})},
+    trechos:[trecho,{...trecho,inicio_seg:10,fim_seg:50},{...trecho,inicio_seg:60,fim_seg:70,confianca:'media'},g2]});
+  const r = b.exportarAutomatico();
+  assert.deepEqual([r.videos,r.trechos,r.tecnicas],[1,1,1]);
+  const salvo = ler(arquivo)[youtube_id];
+  assert.equal(salvo.origem,'automatica');
+  assert.deepEqual(salvo.trechos,[trecho]);
+  assert.equal(erroEvidencia({tipo:'video',youtube_id,timestamp_seg:0},'G01',ler(arquivo)),null);
+  assert.equal(b.exportar(),1); // a exportação das decisões humanas não apaga a automática
+  b.revisar({...b.obter(youtube_id),status:'rejeitado',nota:'Outra variação'});
+  assert.equal(b.exportarAutomatico().retirados,1);
+  assert.deepEqual(ler(arquivo),{});
+});
+test('regra automática recusa vídeo com aviso e candidato fora do lote de defesas', t=>{
+  const {b,arquivo} = preparar(t);
+  b.verificar(b.listar(),[meta]);
+  b.analisar(b.obter(youtube_id),{modelo:'teste',avisos:['Trecho 2 descartado'],qualidade:{G01:nota(95)},trechos:[trecho]});
+  assert.equal(b.exportarAutomatico().naoPassaram,1);
+  const id = '1234567890b', novo = {...trecho,tecnica_id:'DF01'};
+  b.candidato(id,'DF01','Defesa nova');
+  b.verificar([b.obter(id)],[{...meta,youtube_id:id}]);
+  b.analisar(b.obter(id),{modelo:'teste',qualidade:{DF01:nota(95)},trechos:[novo]});
+  assert.equal(b.exportarAutomatico().videos,0);
+  assert.equal(b.exportarAutomatico({DF01:'G01'}).videos,1);
+  assert.deepEqual(Object.keys(ler(arquivo)),[id]);
+});
 test('candidato externo não altera catálogo e não pode aprovar intervalos inválidos', t=>{
   const {b} = preparar(t);
   const id = '1234567890b';

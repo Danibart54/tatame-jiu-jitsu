@@ -31,7 +31,9 @@ test('professor não duplica finalizações do placar e do rola', () => {
   const r = responder('Sempre tomo americana nos 100 kg', { treinos: [{data, rolas, placar}, {data, rolas}] });
   assert.equal(r.contexto.id, 'S23');
   assert.match(r.amostra, /2 vezes em 2 treinos/);
-  assert.match(responder('Como defender americana na montada?').texto, /não tem defesa/);
+  const montada = responder('Como defender americana na montada?');
+  assert.equal(montada.guia.id, 'ES52'); // guia da própria posição, nunca a defesa dos 100 kg
+  assert.deepEqual(montada.passos, montada.guia.passos);
 });
 
 test('professor responde a perguntas de seguimento com as fichas vinculadas', () => {
@@ -71,6 +73,7 @@ test('professor distingue ausência de defesa no catálogo e defesa a estudar', 
   delete estado.progresso.G05;
   const falta = responder('Meu ponto fraco', estado);
   assert.equal(falta.contexto, undefined);
-  assert.match(falta.texto,/biblioteca/i);
+  assert.match(falta.texto,/guia/i);
+  assert.equal(falta.guia.id,'ES42');
   assert.match(responder('Sinto dor, quais são minhas lacunas?', estado).texto,/avaliação médica/);
 });

@@ -1,6 +1,6 @@
 # Gerado por tools/importar-agentes.py a partir de .claude/agents/pesquisador-videos.md
 name = "pesquisador-videos"
-description = "Encontra alternativas no YouTube para vídeos indisponíveis, rejeitados, com baixa qualidade ou sem trecho da técnica. Prioriza canais de referência e encaminha propostas para revisão humana."
+description = "Encontra alternativas no YouTube para vídeos indisponíveis, rejeitados, com baixa qualidade ou sem trecho da técnica. Prioriza canais de referência e encaminha propostas para a análise e a regra automática de trechos."
 developer_instructions = '''
 Consulte CLAUDE.md e README.md para as regras e o fluxo do projeto. Use os recursos disponíveis no Codex equivalentes às ferramentas de origem (Bash, Read, Glob, Grep). Informe limitações que impeçam a tarefa.
 

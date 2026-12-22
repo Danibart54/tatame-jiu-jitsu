@@ -17,13 +17,14 @@ function respostaHtml(pergunta, r) {
       ${r.passos?.length ? `<ol>${r.passos.map(p => `<li>${esc(p)}</li>`).join('')}</ol>` : ''}
       ${r.seguranca ? `<p class="apoio">${esc(r.seguranca)}</p>` : ''}
       ${r.registro ? '<a href="#/hoje">Registrar treino do dia →</a>' : ''}
+      ${r.guia ? `<a class="prof-ficha" href="#/guia/${esc(r.guia.id)}"><span>${esc(r.guia.nome)} →</span></a>` : ''}
       ${(r.fontes ?? []).map(t => `<a class="prof-ficha" href="#/tecnica/${esc(t.id)}">
         <span>${esc(t.nome)} →</span>${modalidadeHtml(t)}</a>`).join('')}
     </article>`;
 }
 
 const etiquetas = {
-  defesa: 'Defesa', orientacao: 'Converse no treino', dificuldade: 'Dificuldade no treino',
+  defesa: 'Defesa', orientacao: 'Converse no treino', guia: 'Defesa em guia', dificuldade: 'Dificuldade no treino',
   quiz: 'Reforço do quiz', lacuna: 'Defesa para estudar', revisao: 'Revisão', aplicacao: 'Levar ao tatame',
 };
 
@@ -31,13 +32,14 @@ function sugestaoHtml(s) {
   const t = tecnica(s.id);
   if (!t) return '';
   return `<article class="prof-foco">
-    <span class="selo sol">${esc(etiquetas[s.tipo] ?? 'Estudo')}</span>
+    <span class="selo sol">${esc(etiquetas[s.guiaId ? 'guia' : s.tipo] ?? 'Estudo')}</span>
     <h4>${esc(t.nome)}</h4>
     <p>${esc(s.motivo)}</p>
     <p class="prof-acao">${esc(s.acao)}</p>
     <div class="treinador-links">
       <a href="#/tecnica/${esc(t.id)}">${s.tipo === 'orientacao' ? 'Consultar ataque' : 'Estudar técnica'}</a>
       ${s.tipo !== 'orientacao' ? `<a href="#/laboratorio/${esc(t.id)}">Praticar</a>` : ''}
+      ${s.guiaId ? `<a href="#/guia/${esc(s.guiaId)}">Ler a defesa</a>` : ''}
       <a href="#/arvore/${esc(s.ataqueId ?? t.id)}">Ver árvore</a>
     </div>
   </article>`;
@@ -52,6 +54,7 @@ function lacunasHtml(lacunas, aberto) {
       return `<li><a href="#/arvore/${esc(ataque.id)}">${esc(ataque.nome)} →</a>
         <p>${esc(l.motivo)}</p>
         ${defesa ? `<a href="#/tecnica/${esc(defesa.id)}">Estudar · ${esc(defesa.nome)}</a>` :
+          l.guiaId ? `<a href="#/guia/${esc(l.guiaId)}">Ler o guia da defesa</a>` :
           '<span class="apoio">Peça uma defesa ao professor no próximo treino.</span>'}
       </li>`;
     }).join('')}</ul>` : '<p>Nenhuma lacuna identificada com os registros atuais. Registre as técnicas que aplicou e estude as defesas para acompanhar os dois lados.</p>'}

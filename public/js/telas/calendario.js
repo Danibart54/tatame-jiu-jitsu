@@ -1,5 +1,6 @@
 const inicial = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 import { tecnica } from '../dados.js';
+import { linksGuiasDefesa } from './guias.js';
 import * as E from '../estado.js';
 import { hoje, paraChave, deChave, nomeMes, dataLonga } from '../datas.js';
 import { esc, ICONES } from '../ui.js';
@@ -95,7 +96,7 @@ function placarHtml(p) {
     <p class="sem-margem"><strong>Placar do rola:</strong> ${esc(resumoPlacar(p))}</p>
     ${p.eu.length ? `<p class="sem-margem"><span class="marca-txt ok">${ICONES.check}</span>${esc(ladoPlacarTexto(p.eu, 'eu'))}</p>` : ''}
     ${p.sofri.length ? `<p class="sem-margem"><span class="marca-txt nao">${ICONES.x}</span>${esc(ladoPlacarTexto(p.sofri, 'sofri'))}</p>` : ''}
-    ${semDefesa.length ? `<p class="apoio sem-margem">Defesa de ${esc(semDefesa.map((id) => tecnica(id).nome).join(', '))}: em breve na base.</p>` : ''}
+    ${semDefesa.map((id) => `<p class="apoio sem-margem">Defesa de ${esc(tecnica(id).nome)}: ${linksGuiasDefesa(id) || 'em breve na base'}.</p>`).join('')}
   </div>`;
 }
 

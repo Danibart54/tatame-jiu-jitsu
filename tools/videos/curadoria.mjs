@@ -50,6 +50,20 @@ export function cobertura(tecnicas,trechos) {
   return {longos,faltam,comRecorte:curtos.size};
 }
 
+// Regra automática (decisão do dono, 21/12/2026): o trecho entra sem clique humano só quando a triagem não deixou
+// nenhuma dúvida. Vídeo sem avisos, trecho de até 30 s com confiança alta e nota, compatibilidade e segurança >= 85.
+export const NOTA_AUTOMATICA = 85;
+export function trechosAutomaticos(v) {
+  // Nas análises antigas, as notas e os avisos pertencem ao complemento.
+  const {trechos=[],avisos=[]} = v.complemento ?? v;
+  if (!v.disponivel || avisos.length || (v.avisos ?? []).length) return [];
+  const boa = id => {
+    const q = v.qualidade?.[id];
+    return [q?.nota,q?.criterios?.compatibilidade,q?.criterios?.seguranca].every(n => n >= NOTA_AUTOMATICA);
+  };
+  return trechos.filter(t => t.confianca === 'alta' && t.fim_seg-t.inicio_seg <= 30 && boa(t.tecnica_id));
+}
+
 export function curadoria(raiz,dir=join(raiz,'videos')) {
   const arquivo = join(dir,'curadoria.json');
   const publicado = join(raiz,'data/videos/analises.json');
@@ -168,6 +182,7 @@ export function curadoria(raiz,dir=join(raiz,'videos')) {
   function exportar() {
     const saida = ler(publicado);
     for (const v of listar()) {
+      if (saida[v.youtube_id]?.origem === 'automatica' && !v.revisado) continue; // Só exportarAutomatico revê estas.
       if (!v.oficial) continue; // Aprovação do trecho não inclui a promoção do candidato.
       if (v.status === 'aprovado') {
         elegivel(v);
@@ -176,6 +191,37 @@ export function curadoria(raiz,dir=join(raiz,'videos')) {
     }
     gravar(publicado,saida);
     return Object.keys(saida).length;
+  }
+  // Lê a fila e escreve só o arquivo de autoria. A decisão humana, quando existe, sempre vence.
+  // `defesas` traz as técnicas inéditas do lote de ampliação: o trecho libera a futura ficha, sem criá-la.
+  function exportarAutomatico(defesas = {}) {
+    const saida = ler(publicado);
+    const r = {videos:0,trechos:0,tecnicas:new Set(),retirados:0,semVerificacao:0,naoPassaram:0};
+    for (const v of listar()) {
+      if (!v.oficial && !v.tecnicas.every(t => defesas[t.id])) continue;
+      const id = v.youtube_id, anterior = saida[id];
+      const retirar = () => { if (anterior) { delete saida[id]; r.retirados++; } };
+      if (['rejeitado','indisponivel'].includes(v.status)) { retirar(); continue; }
+      // Sem análise ou com a consulta vencida: não entra nada novo e o que já estava liberado fica.
+      if (v.status === 'candidato' || !v.disponivel || !v.modelo || v.vinculo !== hash(v.tecnicas)) { r.semVerificacao++; continue; }
+      if (v.revisado) {
+        if (v.status !== 'aprovado') retirar();
+        else if (v.oficial) saida[id] = {status:'aprovado',revisado:v.revisado,trechos:validar(v,v.trechos)};
+        continue;
+      }
+      const trechos = validar(v,trechosAutomaticos(v));
+      if (!trechos.length) {
+        r.naoPassaram++;
+        if (anterior?.origem === 'automatica') retirar();
+        continue;
+      }
+      saida[id] = {status:'aprovado',origem:'automatica',revisado:v.avaliadoEm,trechos};
+      r.videos++;
+      r.trechos += trechos.length;
+      for (const t of trechos) r.tecnicas.add(t.tecnica_id);
+    }
+    gravar(publicado,saida);
+    return {...r,tecnicas:r.tecnicas.size};
   }
   function candidato(youtube_id,tecnica,nome) {
     const t = base().find(x => x.id === tecnica) ??
@@ -189,5 +235,5 @@ export function curadoria(raiz,dir=join(raiz,'videos')) {
     proposta.tecnicas.push({id:t.id,nome:t.nome});
     gravar(arquivo,local);
   }
-  return {gerar,listar,obter,verificar,analisar,complementar,revisar,exportar,candidato};
+  return {gerar,listar,obter,verificar,analisar,complementar,revisar,exportar,exportarAutomatico,candidato};
 }

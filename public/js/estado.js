@@ -4,7 +4,7 @@ import { FAIXAS, POSICOES_FINAL, normalizarRolas } from './rolas.js';
 export { FAIXAS, POSICOES_FINAL };
 // Progresso do aluno: estado, regras (revisão espaçada, sequências, metas,
 // conquistas) e estatísticas derivadas. Tudo salvo localmente.
-import { base, tecnica, nomeBloco, tecnicasDaFase } from './dados.js';
+import { base, guiasDefesa, tecnica, nomeBloco, tecnicasDaFase } from './dados.js';
 import { hoje, somarDias, inicioSemana, paraChave, diferencaDias, rodizioDiario } from './datas.js';
 
 // v1 → v2 (ADR 006): análises de anos encerrados viram resumo em `analisesArquivadas`; o detalhe vai para o arquivo anual.
@@ -850,11 +850,11 @@ export function salvarTreino(dados) {
   // "Quase" agenda a revisão para amanhã (só quando a resposta muda para "Quase", não a cada edição).
   if (treino.plano?.tecnicaId && treino.plano.testou === 'quase' && anterior?.plano?.testou !== 'quase') revisarAmanha(treino.plano.tecnicaId, treino.data);
   // "Fizeram comigo" com técnica: revisa a defesa ligada a ela (não o ataque).
-  // Sem defesa na base, conta em defesasFaltando. Só o que entrou agora (editar não conta de novo).
+  // Sem técnica nem guia de defesa na base, conta em defesasFaltando. Só o que entrou agora (editar não conta de novo).
   for (const id of tecnicasNovas(treino.placar?.sofri, anterior?.placar?.sofri)) {
     const defesas = defesasDe(id);
     if (defesas.length) defesas.forEach((d) => revisarAmanha(d, treino.data));
-    else { const k = tecnica(id)?.id ?? id; estado.defesasFaltando[k] = (estado.defesasFaltando[k] ?? 0) + 1; }
+    else if (!guiasDefesa(id).length) { const k = tecnica(id)?.id ?? id; estado.defesasFaltando[k] = (estado.defesasFaltando[k] ?? 0) + 1; }
   }
   salvar();
   return treino;

@@ -79,6 +79,23 @@ node tools/videos.mjs painel
 
 Substitua ID_YOUTUBE pelo código de 11 caracteres. Para técnica inédita informe também o nome entre aspas depois do código da técnica. Cadastre todas as associações antes da consulta. Para marcar à mão, pule o comando analisar e use o painel após verificar. Para mídia local autorizada veja [análise local](../scripts/LOCAL.md). Importe um rascunho correspondente ao mesmo vídeo e à mesma edição com `node tools/videos.mjs importar caminho.json` após verificar. O rascunho passa pela mesma revisão humana.
 
+## Liberação automática de trechos
+
+Desde 21/12/2026, por decisão do dono, um trecho não depende mais do clique no painel. Na máquina de origem da fila:
+
+```powershell
+node tools/videos/automacao.mjs trechos
+```
+
+O comando atualiza a cópia de leitura e grava em `data/videos/analises.json` só os trechos que cumprem todos os itens. O estado da fila não muda e nada consome cota do Gemini.
+
+- vídeo oficial (ou de uma defesa inédita do lote de ampliação), disponível, com análise e consulta de até sete dias;
+- nenhum aviso na análise;
+- trecho de até 30 segundos com confiança alta;
+- nota geral, compatibilidade e segurança de pelo menos 85 para aquela técnica.
+
+A decisão humana no painel continua possível e sempre vence. Uma rejeição retira o trecho na execução seguinte. As entradas automáticas levam `origem: "automatica"`. Trecho liberado não vira pergunta sozinho: a pergunta ainda passa pela sessão principal. Onde este documento fala em trecho aprovado, valem as duas origens.
+
 ## Entregar aos agentes e publicar
 
 1. Após as decisões do dono, execute `node tools/videos.mjs exportar`. Confira o diff de `data/videos/analises.json`. O arquivo contém apenas as evidências aprovadas, com segundos absolutos, e não deve conter informações pessoais. Revisão, rejeição e indisponibilidade retiram a autorização na próxima exportação. Resolva eventuais perguntas dependentes antes de publicar.
