@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barrigada · Tatame</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--bg:#fcf9f2;--paper:#fffdf9;--ink:#102b50;--action:#af3725;--on:#fff;--mat:#efece3;--line:#102b5025;--halo:#fffdf9;--accent:#ffb470}
+@media(prefers-color-scheme:dark){:root{--bg:#101c2f;--paper:#192941;--ink:#fff9ee;--action:#ffab89;--on:#102b50;--mat:#283c54;--line:#ffffff35;--halo:#101c2f}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+main{width:min(94%,840px);margin:clamp(10px,3vh,30px) auto}
+header,nav,.row,footer{display:flex;align-items:center;gap:10px;justify-content:space-between}
+header{padding:0 3px 12px}
+strong{font:bold italic 21px Georgia;letter-spacing:-1px}
+small{font-weight:700;font-size:12px;letter-spacing:.08em}
+h1{font:700 clamp(29px,5vw,42px)/1 Georgia;margin:0}
+section{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 8px 24px #102b5008}
+nav,.panel{padding:clamp(10px,2vw,20px)}
+button{font:inherit;font-weight:650;font-size:14px;color:inherit;background:transparent;padding:0 15px;border-radius:12px;min-height:44px;cursor:pointer;border:1px solid var(--line)}
+button:hover{border-color:var(--action)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+#play,button[aria-pressed=true]{background:var(--action);color:var(--on)}
+#play{flex:1;max-width:230px}
+#scene{display:block;width:100%;max-height:51vh;overflow:visible}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:650}
+.legend span:before{content:'';display:inline-block;width:14px;height:14px;border-radius:50%;background:#29588d;border:2px solid #102b50;margin-right:6px;vertical-align:-4px}
+.legend span+span:before{background:#ffb470;border-radius:4px;border:2px dashed #762619}
+.panel{border-top:1px solid var(--line)}
+input{width:100%;margin:0;display:block;cursor:ew-resize;accent-color:var(--action);height:44px}
+.ticks{display:flex;justify-content:space-between;margin:-6px 3px 13px;font-weight:650;font-size:12px}
+footer{flex-wrap:wrap;margin:8px 0}
+footer button{border:none;text-decoration:underline;text-underline-offset:4px;padding:0}
+label{font-size:14px;display:flex;align-items:center;gap:7px}
+select{font:inherit;min-height:44px;background:var(--paper);color:inherit;border:1px solid var(--line);border-radius:9px;padding:4px}
+#description{font-size:17px;padding:13px;border-left:4px solid var(--accent);background:var(--paper);margin:0}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:480px){.legend{gap:6px;font-size:12px}button{padding:0 9px;font-size:13px}.row{gap:5px}main{margin-top:18px}header{flex-wrap:wrap}nav{gap:4px}#scene{min-height:210px}footer{gap:3px}}
+</style>
+<main>
+<header><strong>TATAME</strong><small>S01 &nbsp; / &nbsp; ESTUDO VISUAL</small></header>
+<section>
+<nav><h1>Barrigada</h1><button id="errorMode" aria-pressed="false">Ver o erro</button></nav>
+<div id="drawing"><svg id="scene" role="img" aria-label="Barrigada vista de lado" aria-describedby="spoken" viewBox="0 0 640 404"></svg></div>
+<div class="panel">
+<div class="row"><div class="legend"><span>Você</span><span>Parceiro</span></div><small id="count"></small></div>
+<input type="range" aria-label="Etapa do movimento" min="0" max="300" value="0" id="timeline">
+<div class="ticks" aria-hidden="true"><span>01</span><span>02</span><span>03</span><span>04</span></div>
+<div class="row"><button id="prev">← Anterior</button><button id="play">▶︎ Assistir</button><button id="next">Próximo →</button></div>
+</div>
+</section>
+<footer><button id="explain" aria-expanded="false" aria-controls="description">Mostrar instruções</button>
+<label>Velocidade<select id="rate"><option value=".5">0,5×</option><option selected value="1">1×</option><option value="1.5">1,5×</option></select></label></footer>
+<p id="description" hidden></p><span class="sr" id="spoken" aria-live="polite"></span>
+</main>
+<script>
+'use strict';
+// S01. Ficha local reproduzida para que o teste funcione sem rede.
+const passos=['Prender o braço dele e travar o pé do mesmo lado','Trazer os pés perto do quadril','Ponte para cima e por cima do ombro','Virar e terminar na guarda dele com postura'];
+const erro='Fazer a ponte sem prender o braço, e ele apoia a mão';
+const add=(a,b)=>a.map((v,i)=>v+b[i]), mul=(a,k)=>a.map(v=>v*k), sub=(a,b)=>add(a,mul(b,-1));
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0), norm=a=>Math.sqrt(dot(a,a)), unit=a=>mul(a,1/(norm(a)||1));
+const mix=(a,b,t)=>typeof a==='number'?a+(b-a)*t:a.map((v,i)=>mix(v,b[i],t));
+const rad=Math.PI/180, sin=x=>Math.sin(rad*x), cos=x=>Math.cos(rad*x);
+// x no comprimento do tatame, y altura, z em direção à câmera.
+// A junta intermediária fica na interseção das duas esferas dos ossos.
+function dobrar(origem,alvo,polo,a,b){
+  const eixo=unit(sub(alvo,origem));
+  const d=Math.max(Math.abs(a-b)+18,Math.min(a+b-.3,norm(sub(alvo,origem))));
+  const x=(a*a+d*d-b*b)/(2*d);
+  const perpendicular=v=>unit(sub(v,mul(eixo,dot(eixo,v))));
+  let lado=perpendicular(polo);
+  const centro=add(origem,mul(eixo,x)), raio=Math.sqrt(Math.max(0,a*a-x*x));
+  const piso=a===68?14:20;
+  if(centro[1]+lado[1]*raio<piso){
+    const cima=perpendicular([0,1,0]);
+    const plano=unit([-eixo[2],0,eixo[0]]);
+    const altura=Math.min(1,(piso-centro[1])/(raio*cima[1]));
+    lado=add(mul(cima,altura),mul(plano,Math.sqrt(1-altura*altura)*(dot(lado,plano)<0?-1:1)));
+  }
+  return [origem,add(centro,mul(lado,raio)),add(origem,mul(eixo,d))];
+}
+// Cada tronco gira em torno do próprio eixo. A referência azul é o ombro,
+// a laranja é a bacia. Os pés e pulsos são alvos de cinemática inversa.
+// tempo, ombro, inclinação, rotação, quadril parceiro, inclinação,
+// pé azul próximo/distante, pé laranja próximo/distante, punho preso.
+const poses=[
+[0,[-115,35,0],0,0,[24,105,0],40,[137,14,99],[173,14,-38],[119,16,72],[119,16,-72],[-111,89,66]],
+[1,[-115,35,0],0,0,[24,105,0],40,[101,14,99],[68,14,-39],[91,16,72],[119,16,-72],[-111,89,66]],
+[1.65,[-115,36,0],30,0,[0,162,0],27,[101,14,99],[68,14,-39],[91,16,72],[119,16,-72],[-111,89,66]],
+[2,[-116,54,-5],32,30,[-9,174,44],18,[101,14,99],[68,14,-39],[91,16,72],[115,61,-48],[-116,61,74]],
+[2.32,[-106,64,-34],23,87,[-36,102,79],-9,[113,24,56],[100,90,-70],[80,26,61],[66,140,37],[-129,20,25]],
+[2.62,[-50,116,-18],5,144,[-20,60,47],-7,[140,16,77],[144,60,-100],[100,86,32],[61,131,10],[-133,41,-25]],
+[3,[48,233,0],-68,180,[0,35,0],0,[173,15,59],[173,15,-59],[111,150,-12],[116,138,19],[-11,91,-60]]
+];
+const faltas=[poses[0],poses[1],[1.65,[-115,37,0],26,0,[0,147,0],-18,...poses[1].slice(6)],[2,[-115,38,0],30,6,[0,162,11],-20,[101,14,99],[68,14,-39],[91,16,72],[119,16,-72],[-111,89,66]],[3,...poses[1].slice(1,5),-3,...poses[1].slice(6)]];
+function amostra(lista,t){
+  const i=lista.findIndex((p,i)=>i && p[0]>=t);
+  const a=lista[i-1],b=lista[i],u=(t-a[0])/(b[0]-a[0]);
+  return mix(a,b,u*u*(3-2*u));
+}
+function corpo(ref,angulo,giro,azul){
+  const eixo=[cos(angulo),azul?sin(angulo):-sin(angulo),0];
+  const quadril=azul?add(ref,mul(eixo,130)):ref;
+  const ombro=azul?ref:sub(ref,mul(eixo,130));
+  const lateral=[eixo[1]*sin(giro),-eixo[0]*sin(giro),cos(giro)];
+  const direcao=mul(eixo,-47);
+  direcao[1]=Math.max(32-ombro[1],direcao[1]);
+  const cabeca=add(ombro,mul(unit(direcao),47));
+  return {quadril,ombro,cabeca,lateral};
+}
+function modelo(t,erroAtivo){
+  const [,o,a,g,q,b,p1,p2,l1,l2,w]=amostra(erroAtivo?faltas:poses,t);
+  const azul=corpo(o,a,g,true),laranja=corpo(q,b,g,false);
+  const final=erroAtivo?0:Math.min(1,Math.max(0,(t-2.32)/.68));
+  const soltar=erroAtivo?0:Math.min(1,Math.max(0,(t-2.62)/.38));
+  const membros=[];
+  for(const s of [1,-1]){
+    const perto=s===1;
+    const origem=(c,braco)=>add(braco?c.ombro:c.quadril,mul(c.lateral,(braco?40:30)*s));
+    const novo=(c,braco,alvo,polo)=>{
+      const raiz=origem(c,braco);
+      const pontos=braco?dobrar(raiz,alvo,polo,68,62):dobrar(raiz,alvo,polo,92,87);
+      membros.push({azul:c===azul,braco,perto,pontos});
+      return pontos;
+    };
+    novo(laranja,false,perto?l1:l2,mix([-1,-.7,s*.8],[-.6,1,s*(1.3-3*soltar)],final));
+    novo(azul,false,perto?p1:p2,mix([.35,1,s*.1],[-1,-.55,s*.22],final));
+    const maoLivre=erroAtivo && perto;
+    const alvo=maoLivre?mix([-167,91,88],[-190,14,89],Math.min(1,Math.max(0,(t-1)*1.5))):
+      perto?w:mix([-120,80,-62],[-18,89,59],Math.min(1,Math.max(0,(t-2)/.62)));
+    const braco=novo(laranja,true,alvo,maoLivre?[.2,-.2,1]:[1,-.1,s*.8]);
+    const pegada=perto?braco[2]:membros[2].pontos[1];
+    const segurar=perto?pegada:pegada;
+    const mao=erroAtivo?[-47,78,s*33]:mix(segurar,[8,111,-s*40],soltar);
+    novo(azul,true,mao,[1,-.5,s*.72]);
+  }
+  return {azul,laranja,membros};
+}
+const $=id=>document.getElementById(id);
+const projetar=([x,y,z])=>[308+x*1.19+z*.21,338-y*1.07+z*.34];
+const caminho=(p,q)=>'M'+p+'L'+q;
+const linha=(d,cor,n,extra='')=>`<path d="${d}" fill="none" stroke="${cor}" stroke-width="${n}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
+function anel(p,r,cor){
+  const [x,y]=projetar(p);
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="var(--halo)" stroke-width="8"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${cor}" stroke-width="4" stroke-dasharray="7 4"/>`;
+}
+function seta(d){
+  return linha(d,'var(--halo)',13)+linha(d,'var(--action)',6,'marker-end="url(#ponta)"');
+}
+function desenhar(t,err){
+  const {azul,laranja,membros}=modelo(t,err);
+  const pecas=[];
+  function osso(p,q,n,eu,camada,distante=false){
+    const d=caminho(projetar(p),projetar(q));
+    const cor=eu?(distante?'#6484a5':'#285c96'):(distante?'#dc946a':'#ffb470');
+    pecas.push([camada,linha(d,eu?'#0b274c':'#792d16',n+5)+linha(d,cor,n)+
+      (eu?'':linha(d,'#983915',2.6,'stroke-dasharray="6 7"'))]);
+  }
+  for(const eu of [true,false]){
+    const c=eu?azul:laranja;
+    const {quadril:q,ombro:o,cabeca:h}=c;
+    const z=(o[2]+q[2])/2;
+    osso(q,mix(q,o,.68),54,eu,z);
+    osso(mix(q,o,.60),o,67,eu,z+.2);
+    osso(o,h,25,eu,z+.4);
+    const [hx,hy]=projetar(h);
+    pecas.push([z+.6,`<ellipse cx="${hx}" cy="${hy}" rx="30" ry="31" stroke-width="3" stroke="${eu?'#0b274c':'#792d16'}" fill="${eu?'#285c96':'#ffb470'}"/>`]);
+    const centro=mix(q,o,.18);
+    const eixo=unit(sub(o,q));
+    const v=[-eixo[1],eixo[0],0];
+    const faixa=caminho(projetar(add(centro,mul(v,24))),projetar(sub(centro,mul(v,24))));
+    pecas.push([z+.8,linha(faixa,eu?'#fffdf9':'#792d16',9)]);
+  }
+  for(const m of membros){
+    const [p,j,f]=m.pontos;
+    const z=(p[2]+2*j[2]+f[2])/4;
+    const longe=z<0, indice=z+(m.braco?4:0)+(m.azul && m.perto && (err||t<2.16)?28:0);
+    osso(p,j,m.braco?29:39,m.azul,indice,longe);
+    osso(j,f,m.braco?23:30,m.azul,indice+.1,longe);
+    if(m.braco)osso(f,add(f,[0,.2,0]),28,m.azul,indice+.2,longe);
+    else {
+      const dir=(m.azul?-1:1)*(err?1:cos(180*Math.min(1,Math.max(0,(t-2.1)/.6))));
+      osso(f,add(f,[dir*24,0,0]),21,m.azul,indice+.2,longe);
+    }
+  }
+  const a=membros.find(m=>m.braco&&!m.azul&&m.perto).pontos[2];
+  const p=membros.find(m=>!m.braco&&!m.azul&&m.perto).pontos[2];
+  const base=err && t>1.5?a:t<1.4?azul.quadril:t<2.6?azul.ombro:laranja.ombro;
+  const [x,y]=projetar([base[0],0,base[2]]);
+  let guias='';
+  if(err) guias=anel(a,28,'var(--action)')+(t<1.6?seta('M60 246 Q35 312 64 351'):'');
+  else if(t<.62) guias=anel(a,29,'var(--action)')+anel(p,36,'var(--action)');
+  else if(t<1.25) guias=seta('M553 368 Q507 385 440 373');
+  else if(t<2.32) guias=seta('M456 233 Q461 42 260 31 Q133 18 75 65');
+  else if(t<2.8) guias=seta('M430 97 Q295 9 178 161');
+  else guias=seta('M501 181 Q495 120 459 66');
+  $('scene').innerHTML=`<defs><marker id="ponta" orient="auto" markerWidth="5" markerHeight="5" refX="3" refY="2.5"><path fill="var(--action)" d="M0 0L4 2.5L0 5 1 2.5Z"/></marker></defs>
+  <path fill="var(--mat)" d="M0 286H640V404H0Z"/>
+  <path stroke="var(--line)" fill="none" d="M0 286H640M0 338H640M135 286L48 404M505 286L592 404"/>
+  <ellipse cx="318" cy="344" rx="227" ry="33" fill="#102b50" opacity=".09"/>
+  <ellipse cx="${x}" cy="${y}" rx="65" ry="16" fill="var(--action)" opacity=".32"/>
+  ${pecas.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')}${guias}`;
+}
+const barra=$('timeline'),play=$('play'),reduzido=matchMedia('(prefers-reduced-motion: reduce)');
+let t=0,err=false,animacao=0,anterior,tempo;
+function atualizar(valor){
+  t=Math.min(3,Math.max(0,valor));
+  barra.value=Math.round(t*100);
+  const i=Math.round(t);
+  desenhar(reduzido.matches?i:t,err);
+  const texto=err?['Braço livre', 'O parceiro pode buscar apoio.',erro,'O parceiro mantém a montada.'][i]:passos[i];
+  $('count').textContent=(err?'Erro':'Passo')+' '+(i+1)+' / 4';
+  barra.setAttribute('aria-valuetext',$('count').textContent+' · '+texto);
+  if($('spoken').textContent!==texto) $('spoken').textContent=$('description').textContent=texto;
+  $('prev').disabled=t===0;
+  $('next').disabled=t===3;
+  play.textContent=animacao?'Ⅱ Pausar':t===3?'↻ Repetir':'▶︎ Assistir';
+}
+function parar(){cancelAnimationFrame(animacao);animacao=0}
+function ir(v){parar();atualizar(v)}
+function rodar(agora){
+  tempo+=Math.min(80,agora-anterior)*Number($('rate').value)*(tempo>5440 ? .55 : 1);
+  anterior=agora;
+  const etapa=Math.floor(tempo/2300);
+  const pos=etapa+Math.max(0,tempo%2300-840)/1460;
+  if(pos>=3)return ir(3);
+  animacao=requestAnimationFrame(rodar);
+  atualizar(pos);
+}
+play.onclick=()=>{
+  if(animacao)return ir(t);
+  if(t>=3)ir(0);
+  tempo=Math.floor(t)*2300+(t%1?840+(t%1)*1460:0);
+  anterior=performance.now();
+  animacao=requestAnimationFrame(rodar);
+};
+$('prev').onclick=()=>ir(Math.ceil(t)-1);
+$('next').onclick=()=>ir(Math.floor(t)+1);
+barra.oninput=()=>ir(Number(barra.value)/100);
+$('errorMode').onclick=()=>{
+  err=!err;
+  $('errorMode').setAttribute('aria-pressed',String(err));
+  $('errorMode').textContent=err?'Ver o certo':'Ver o erro';
+  ir(0);
+};
+$('explain').onclick=()=>{
+  const aberto=$('description').hidden;
+  $('description').hidden=!aberto;
+  $('explain').setAttribute('aria-expanded',String(aberto));
+  $('explain').textContent=aberto?'Ocultar instruções':'Mostrar instruções';
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)ir(t)});
+reduzido.onchange=()=>ir(Math.round(t));
+ir(0);
+</script>
+</html>

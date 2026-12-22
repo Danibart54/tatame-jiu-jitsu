@@ -56,7 +56,7 @@ Rascunhos de quiz ficam em `inbox/quiz/bloco-NN.json` (um por bloco) e entram co
 - **Um foco por dia** (`public/js/foco.js`): plano escolhido, golpe sofrido, dificuldade, quiz ou revisão, nessa ordem. Hoje, missões e Professor particular usam o mesmo.
 - **Área Jogar** (`#/jogar`, regras em `public/js/baralho.js`, `principio-secreto.js` e `regra-do-dia.js`): baralho de luta, chefão da semana, princípio secreto e regra do dia. É treino livre: não conta para meta, sequências, revisão ou domínio.
   Carta = técnica aprovada no quiz (ou emprestada); o chefão muda na segunda e luta de sexta a domingo, sem atleta real; perder não tira nada.
-- **Boneco articulado**: planejado em `docs/plano-boneco.md`; nada construído. A etapa 1 (barrigada) só segue se o dono entender o movimento sem ler.
+- **Boneco articulado**: plano em `docs/plano-boneco.md`, protótipo da etapa 1 em `tools/boneco/index.html`. Só avançar à etapa 2 quando o dono entender a barrigada sem ler.
 - Progresso salvo no navegador e sincronizado no Firestore (`usuarios/{uid}`) com login Google.
 
 ## Segurança

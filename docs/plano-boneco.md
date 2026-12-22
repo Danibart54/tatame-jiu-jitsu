@@ -1,6 +1,6 @@
 # Boneco articulado: plano
 
-Situação: planejado em 21/12/2026, nada construído. Pedido do dono: "O boneco articulado e bom, temos que achar uma forma mais facil de fazer que fique bem feito e de para entender."
+Etapa 1 em teste fora do site. [Ver a comparação animada e abrir o protótipo](../tools/boneco/README.md). Pedido do dono: "O boneco articulado e bom, temos que achar uma forma mais facil de fazer que fique bem feito e de para entender."
 
 ## O que é
 
