@@ -23,6 +23,7 @@ function estadoInicial() {
     // metaMobilidade só conta a partir de mobilidadeDesde, para não mudar semanas antigas.
     config: { metaTreinos: 3, metaEstudos: 4, metaMobilidade: 1, mobilidadeDesde: inicioSemana(hoje()), tema: 'auto', foco: 'todas' },
     mobilidade: { nivel: 1, sessoes: [] },
+    pausas: {}, // segunda-feira da semana → { motivo, ativa, editadoEm }; vale a edição mais recente
     excluidos: {}, // id → data da exclusão (para a sincronização não ressuscitar o que foi apagado)
     progresso: {},
     analises: [],
@@ -94,6 +95,7 @@ export function migrar(salvo) {
     config: { ...ini.config, ...salvo.config },
     sequencia: { ...ini.sequencia, ...salvo.sequencia },
     mobilidade: { ...ini.mobilidade, ...salvo.mobilidade },
+    pausas: normalizarPausas(salvo.pausas),
     cadeia: { ...ini.cadeia, ...salvo.cadeia, partidas: salvo.cadeia?.partidas ?? [] },
     excluidos: { ...salvo.excluidos },
     perfil: { ...ini.perfil, ...salvo.perfil, guardas: Array.isArray(salvo.perfil?.guardas) ? salvo.perfil.guardas : [] },
@@ -317,6 +319,7 @@ export function mesclar(local, remoto) {
     simulacoes: unir(velho.simulacoes, novo.simulacoes, 'id').sort((x, y) => x.ts - y.ts || x.id.localeCompare(y.id)),
     treinos: unir(velho.treinos, novo.treinos, 'id', maisNovo),
     pesos: unir(velho.pesos, novo.pesos, 'data').sort((x, y) => x.data.localeCompare(y.data)),
+    pausas: juntarPausas(velho.pausas, novo.pausas),
     videosCustom: { ...velho.videosCustom, ...novo.videosCustom },
     sequencia: velho.sequencia.totalCompletas > novo.sequencia.totalCompletas ? velho.sequencia : novo.sequencia,
     mobilidade: { ...novo.mobilidade, sessoes: unir(velho.mobilidade.sessoes, novo.mobilidade.sessoes, 'id').sort((x, y) => x.data.localeCompare(y.data)) },
@@ -331,6 +334,13 @@ function juntarConfig(velho, novo) {
     r.jogoPessoal = velho.jogoPessoal;
     r.jogoPessoalEm = velho.jogoPessoalEm;
   }
+  return r;
+}
+
+/** Em cada semana vale a edição mais recente da pausa. */
+function juntarPausas(velho, novo) {
+  const r = { ...velho };
+  for (const [seg, p] of Object.entries(novo)) if (!r[seg] || (p.editadoEm ?? '') >= (r[seg].editadoEm ?? '')) r[seg] = p;
   return r;
 }
 
@@ -1217,8 +1227,26 @@ export function resumoSemana(seg = inicioSemana(hoje())) {
   const metaMobilidade = seg >= (mobilidadeDesde ?? seg) ? estado.config.metaMobilidade : 0;
   return {
     seg, treinos, estudos, mobilidade, metaTreinos, metaEstudos, metaMobilidade,
+    pausa: pausaDaSemana(seg),
     cumprida: treinos >= metaTreinos && estudos >= metaEstudos && mobilidade >= metaMobilidade,
   };
+}
+
+// ---------- pausa da semana ----------
+/** Lesão, viagem ou descanso: a semana pausada não soma nem zera a sequência de semanas. Não mexe na sequência de dias. */
+export const MOTIVOS_PAUSA = { lesao: 'Lesão', viagem: 'Viagem', descanso: 'Descanso' };
+function normalizarPausas(p) {
+  return Object.fromEntries(Object.entries(p && typeof p === 'object' ? p : {}).filter(([seg, x]) =>
+    /^\d{4}-\d{2}-\d{2}$/.test(seg) && MOTIVOS_PAUSA[x?.motivo] && typeof x.ativa === 'boolean'));
+}
+export const pausaDaSemana = (seg = inicioSemana(hoje())) => (estado.pausas?.[seg]?.ativa ? estado.pausas[seg].motivo : null);
+/** Só a semana atual e a anterior podem mudar. motivo null retira a pausa. */
+export function pausarSemana(motivo, seg = inicioSemana(hoje())) {
+  const atual = inicioSemana(hoje());
+  if (![atual, somarDias(atual, -7)].includes(seg) || (motivo && !MOTIVOS_PAUSA[motivo])) return false;
+  estado.pausas[seg] = { motivo: motivo ?? estado.pausas[seg]?.motivo ?? 'descanso', ativa: !!motivo, editadoEm: new Date().toISOString() };
+  salvar();
+  return true;
 }
 
 /** Datas com análise nos anos arquivados. */
@@ -1236,7 +1264,11 @@ export function sequenciaSemanas() {
   if (resumoSemana(seg).cumprida) n++;
   seg = somarDias(seg, -7);
   const limite = primeiraSemana();
-  while (seg >= limite && resumoSemana(seg).cumprida) { n++; seg = somarDias(seg, -7); }
+  for (; seg >= limite; seg = somarDias(seg, -7)) {
+    const s = resumoSemana(seg);
+    if (s.cumprida) n++;
+    else if (!s.pausa) break; // semana pausada é pulada
+  }
   return n;
 }
 export function semanasCumpridas() {

@@ -21,7 +21,7 @@ Os arquivos em `.claude/agents/` seguem o formato de subagente do Claude Code; o
 | 12 | Analista de vídeo | `analista-video.md` | Propõe trechos com o Gemini para URLs públicas compatíveis ou analisa gravações próprias e autorizadas localmente |
 | 13 | Otimizador de eficiência | `otimizador-eficiencia.md` | Mede custo x resultado de cada agente e propõe cortes de desperdício ao diretor |
 | 14 | Verificador de vídeos | `verificador-videos.md` | Confere os candidatos com a YouTube Data API antes da coleta e separa falhas de consulta de vídeos indisponíveis |
-| 15 | Pesquisador de vídeos | `pesquisador-videos.md` | Procura aulas substitutas no YouTube, prioriza canais de referência e encaminha alternativas para avaliação e aprovação humana |
+| 15 | Pesquisador de vídeos | `pesquisador-videos.md` | Procura aulas substitutas no YouTube, prioriza canais de referência e encaminha alternativas para a análise e a regra automática de trechos |
 | 16 | Estrategista | `estrategista.md` | Constrói um plano de combate com opções de defesa sustentadas pela base aprovada. |
 | 17 | Analista de derrotas | `analista-derrotas.md` | Identifica sequências recorrentes antes de uma finalização sofrida e aponta oportunidades de prevenção. |
 | 18 | Simulador | `simulador.md` | Constrói cenários de decisão com reações do parceiro, feedback e dificuldade progressiva. |
@@ -130,7 +130,7 @@ state/                       # ponto onde cada agente parou (regra 12)
 8. Cada execução termina com um resumo curto: o que foi feito, quantos itens, o que ficou pendente e dúvidas técnicas com as fontes procuradas.
 9. **Correção antes de crescer.** Enquanto o último relatório em `reports/integridade/` tiver erro bloqueante aberto, o curador (1) e o analista de lutas (2) só atendem pedidos de correção (ex.: vídeo substituto, ficha errada) e não propõem técnica nem luta nova. A regra deixa de valer quando o verificador passar um ciclo sem bloqueante.
 10. **Código:** todo agente que altera código trabalha em branch própria e abre PR no GitHub (https://github.com/Danibart54/tatame-jiu-jitsu), segue a estrutura do arquiteto (11) e os tokens do design system (10), e só é publicado depois de passar pelo verificador (5).
-11. **Registro de uso:** ao terminar, cada agente adiciona uma linha em `reports/uso/execucoes.csv` com `data,agente,acoes,tokens,itens_produzidos,observacao` (tokens quando a ferramenta informar; senão deixe vazio). O otimizador de eficiência (13) usa esse registro.
+11. **Registro de uso:** ao terminar, a sessão principal registra a execução com `node tools/uso.mjs registrar` (tokens reais informados pela ferramenta; sem eles, `--estimado`), e com `avaliar` anota quantos itens foram aprovados e rejeitados. O script recusa execução repetida; ninguém edita `reports/uso/execucoes.csv` à mão. O otimizador de eficiência (13) usa esse registro.
 12. **Economia:** buscar antes de abrir arquivos, não reler o mesmo arquivo, processar só o que é novo desde a última execução (`state/<agente>.json`) e deixar trabalho mecânico para scripts (ex.: `tools/checar-quiz-inbox.mjs`, `tools/gerar-dados.mjs --verificar`).
 
 ## Ordem de criação

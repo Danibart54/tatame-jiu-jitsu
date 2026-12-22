@@ -1,7 +1,7 @@
 // Service worker: app instalável e utilizável offline (os vídeos precisam de internet).
-const VERSAO = 'tatame-v57';
+const VERSAO = 'tatame-v58';
 const ARQUIVOS = [
-  'js/rascunho-treino.js', 'js/treinador.js', 'js/telas/arvore.js', 'js/telas/laboratorio.js',
+  'js/rascunho-treino.js', 'js/treinador.js', 'js/foco.js', 'js/telas/arvore.js', 'js/telas/laboratorio.js',
   'css/treinador.css', 'css/arvore.css', 'css/laboratorio.css',
   'js/faixas.js', 'js/telas/faixas.js', 'js/telas/criador.js', 'js/telas/guias.js', 'css/faixas.css', 'css/criador.css',
   './', 'index.html', 'css/app.css', 'fonts/fraunces.woff2', 'fonts/dm-sans.woff2', 'fonts/permanent-marker.woff2', 'icons/icone-512.png', 'manifest.webmanifest', 'icons/icone.svg', 'icons/icone-192.png',
@@ -20,11 +20,43 @@ const ARQUIVOS = [
   'img/posicoes/guarda-fechada.svg', 'img/posicoes/cem-kg.svg', 'img/posicoes/montada.svg',
 ];
 
+// Perguntas: 1,6 MB que não precisam segurar a abertura. Entram depois, quando o app avisa que já abriu.
+const PACOTES = ARQUIVOS.filter(a => /^data\/quiz-\d+\.json$/.test(a));
+const lerVersao = async r => r ? (await r.clone().json().catch(() => ({}))).versao : undefined;
+
+/** Só guarda o pacote da mesma versão do índice instalado: misturar versões trocaria perguntas de lugar. */
+async function buscarPacote(c, pedido) {
+  const r = await fetch(pedido, { cache: 'no-cache' });
+  if (r.ok && await lerVersao(r) === await lerVersao(await c.match('data/biblioteca.json'))) await c.put(pedido, r.clone());
+  return r;
+}
+
+/** Uma atualização que não mexe no conteúdo reaproveita as perguntas já baixadas. */
+async function herdarPacotes(c) {
+  const versao = await lerVersao(await c.match('data/biblioteca.json'));
+  for (const nome of await caches.keys()) {
+    if (nome === VERSAO) continue;
+    const antigo = await caches.open(nome);
+    for (const p of PACOTES) {
+      const r = await antigo.match(p);
+      if (r && await lerVersao(r) === versao) await c.put(p, r);
+    }
+  }
+}
+
+self.addEventListener('message', (e) => {
+  if (e.data !== 'baixar-perguntas') return;
+  e.waitUntil(caches.open(VERSAO).then(async c => {
+    // Um por vez, para não disputar a rede com a tela.
+    for (const p of PACOTES) if (!await c.match(p)) await buscarPacote(c, p).catch(() => {});
+  }));
+});
+
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(
     // O arquivo integral é apenas para ferramentas e clientes legados.
-    ARQUIVOS.filter(a => a !== 'data/tecnicas.json')
-  )).then(() => self.skipWaiting()));
+    ARQUIVOS.filter(a => a !== 'data/tecnicas.json' && !PACOTES.includes(a))
+  ).then(() => herdarPacotes(c))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -38,7 +70,8 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   // Pacotes da mesma instalação são atômicos com o índice e reutilizados offline.
   if (/\/data\/(biblioteca|quiz-\d+)\.json$/.test(url.pathname)) {
-    e.respondWith(caches.open(VERSAO).then(async c => (await c.match(e.request)) ?? fetch(e.request)));
+    e.respondWith(caches.open(VERSAO).then(async c => (await c.match(e.request)) ??
+      (url.pathname.includes('/quiz-') ? buscarPacote(c, e.request.url) : fetch(e.request))));
     return;
   }
   e.respondWith(

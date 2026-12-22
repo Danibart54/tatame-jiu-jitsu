@@ -8,6 +8,7 @@ export const base = {
   principios: [],
   tecnicas: [],
   guias: [],
+  sinonimosPosicoes: [], // nomes estrangeiros das posições (data/glossario.json)
   porId: new Map(),
   trilhas: { sequencia: [], principio: [], bloco: [] },
   trilhaPorId: new Map(),
@@ -196,7 +197,17 @@ const sinonimos = {
   L09: 'ezequiel choke sode guruma jime estrangulamento cem quilos 100kg lateral',
   M08: 'ezequiel choke sode guruma jime estrangulamento mount montada',
 };
-const textoBusca = s => normalizar(s).replace(/[-‐-―_]/g, ' ')
+// Troca o nome estrangeiro da posição pelo da ficha, do mais longo para o mais curto.
+let trocas = { fonte: null };
+function nomearPosicoes(s) {
+  if (trocas.fonte !== base.sinonimosPosicoes) {
+    const mapa = new Map((base.sinonimosPosicoes ?? []).flatMap(p => p.sinonimos.map(x => [normalizar(x), normalizar(p.nome).replace(/-/g, ' ')])));
+    const termos = [...mapa.keys()].sort((a, b) => b.length - a.length);
+    trocas = { fonte: base.sinonimosPosicoes, mapa, padrao: termos.length ? new RegExp('\\b(?:' + termos.join('|') + ')\\b', 'g') : null };
+  }
+  return trocas.padrao ? s.replace(trocas.padrao, x => trocas.mapa.get(x)) : s;
+}
+export const textoBusca = s => nomearPosicoes(normalizar(s).replace(/[-‐-―_]/g, ' ').replace(/['’]/g, ''))
   .replace(/\bno gi\b/g, 'nogi')
   .replace(/\b(?:ezekiel|ezequiel|ezekyel)\b/g, 'ezequiel')
   .replace(/\b(single|double)leg\b/g, '$1 leg')
@@ -217,6 +228,25 @@ export function buscarGuias(termo, guias = base.guias) {
     const texto = textoBusca([g.id, g.nome, g.grupo, g.posicao_partida, g.posicao_chegada].join(' '));
     return partes.every(p => texto.includes(p));
   });
+}
+
+const apelidosBusca = t => (t.apelidos ?? []).map(textoBusca).join(' ');
+
+/** Ataque citado pelo nome ou apelido dentro de uma frase. O termo mais longo vence; em empate, a posição citada. */
+export function ataqueCitado(frase) {
+  const q = ' ' + textoBusca(frase) + ' ';
+  let melhor = null, nota = 0;
+  for (const t of base.tecnicas) {
+    if (t.objetivo_tipo !== 'finalizar') continue;
+    const nome = t.nome.replace(/\(.*?\)/g, '');
+    const termos = [nome, nome.replace(/^Estrangulamento (?:de |do |da )?/i, ''), ...[...t.nome.matchAll(/\((.*?)\)/g)].map(m => m[1]), ...(t.apelidos ?? [])]
+      .map(textoBusca).filter(x => x.length > 3);
+    const maior = Math.max(0, ...termos.filter(x => q.includes(' ' + x + ' ')).map(x => x.length));
+    if (!maior) continue;
+    const partida = textoBusca(t.posicao_partida).split(' ').filter(p => p.length > 3 && q.includes(' ' + p + ' ')).length;
+    if (maior * 10 + partida > nota) { nota = maior * 10 + partida; melhor = t; }
+  }
+  return melhor;
 }
 
 /* A interface fornece os vídeos pessoais do aluno. A busca de catálogo funciona sem estado. */
@@ -256,9 +286,10 @@ export function buscar(termo, limite = 30, videosCustom = {}) {
     if (t.id.toLowerCase() === q) return 100;
     const nome = textoBusca(t.nome);
     const extra = textoBusca(`${t.id} ${nomeBloco(t.bloco)} ${t.posicao_partida} ${t.posicao_chegada}`);
-    const termos = nome + ' ' + (sinonimos[t.id] ?? '');
+    const termos = nome + ' ' + (sinonimos[t.id] ?? '') + ' ' + apelidosBusca(t);
     const contem = (campo) => partes.every(p => campo.includes(p));
     if (nome === q) return 90;
+    if (t.apelidos?.some(a => textoBusca(a) === q)) return 60;
     if (contem(termos)) return 30 + (nome.startsWith(q) ? 4 : 0) + partes.filter(p => nome.includes(p)).length;
     const defesa = partes.includes('defesa');
     if (defesa && !partes.includes('x') && (partes.includes('single') || partes.includes('double'))) return -1;

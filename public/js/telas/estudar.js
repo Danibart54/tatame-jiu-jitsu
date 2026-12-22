@@ -270,6 +270,7 @@ export function renderTecnica(el, id, irPara) {
   el.innerHTML = `
     <button type="button" class="voltar" data-voltar>${ICONES.voltar}Voltar</button>
     <h2 class="titulo-tela junto">${esc(t.nome)}</h2>
+    ${t.apelidos?.length ? `<p class="apoio">Também chamada de ${esc(t.apelidos.slice(0, 4).join(', '))}</p>` : ''}
     <div class="linha mt-2">${nivelHtml(t.nivel)}<span class="selo">${esc(nomeBloco(t.bloco))}</span>${modalidadeHtml(t)}
       ${t.obrigatoria ? '<span class="selo obrigatoria">Obrigatória do exame</span>' : ''}${p.dominada ? '<span class="selo certo">Dominada</span>' : ''}</div>
     <div class="estudo-video">

@@ -63,7 +63,7 @@ function defesas(ataque, porId) {
     .sort((a,b) => a.nivel - b.nivel);
 }
 
-export function orientarAluno(estado, tecnicas, dia) {
+export function orientarAluno(estado, tecnicas, dia, limite = 3) {
   const inicio = somarDias(dia, -29);
   const recente = x => x.data >= inicio && x.data <= dia;
   const porId = new Map(tecnicas.filter(t => serveNoFoco(t, estado.config?.foco)).map(t => [t.id, t]));
@@ -148,7 +148,7 @@ export function orientarAluno(estado, tecnicas, dia) {
   const sugestoes = [];
   for (const { item } of opcoes.sort((a,b) => a.prioridade - b.prioridade || b.peso - a.peso)) {
     if (!sugestoes.some(s => s.id === item.id)) sugestoes.push(item);
-    if (sugestoes.length === 3) break;
+    if (sugestoes.length === limite) break;
   }
   lacunas.sort((a,b) => Number(!!b.defesaId) - Number(!!a.defesaId));
   return { sugestoes, lacunas };

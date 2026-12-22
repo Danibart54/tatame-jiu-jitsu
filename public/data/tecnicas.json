@@ -1,5 +1,5 @@
 {
- "versao": "72e866a640",
+ "versao": "c8f911226d",
  "blocos": [
   {
    "id": 1,
@@ -321,7 +321,7 @@
       "Nada: o rolamento só fica mais rápido",
       "Você termina mais perto do parceiro, com vantagem",
       "Você só perde o equilíbrio no fim, sem risco",
-      "O peso passa pelo pescoço e pode lesionar"
+      "O peso cai no pescoço e pode lesionar"
      ],
      "correta": 3,
      "explicacao": "Certo: é o erro mais comum e o mais perigoso do rolamento.",
@@ -427,6 +427,11 @@
       "Deitado, ele chega por cima sem resistência."
      ]
     }
+   ],
+   "apelidos": [
+    "back breakfall roll",
+    "back roll",
+    "rolamento para trás"
    ]
   },
   {
@@ -658,6 +663,11 @@
       "Pular de pés juntos te deixa sem base no meio do movimento."
      ]
     }
+   ],
+   "apelidos": [
+    "forward roll",
+    "zempo kaiten",
+    "rolamento por cima do ombro"
    ]
   },
   {
@@ -832,7 +842,7 @@
       "Dos braços esticados empurrando o parceiro",
       "Do pescoço apoiado no chão para girar",
       "Das costas arqueadas para cima, em ponte",
-      "Do pé empurrando o quadril para trás"
+      "Do pé apoiado, que empurra o chão"
      ],
      "correta": 3,
      "explicacao": "Certo: o pé empurra o chão e leva o quadril para longe.",
@@ -919,6 +929,13 @@
       "Prender os apoios do mesmo lado prepara a barrigada com ponte."
      ]
     }
+   ],
+   "apelidos": [
+    "shrimp",
+    "shrimping",
+    "camarão",
+    "hip escape",
+    "fuga de quadril sozinho"
    ]
   },
   {
@@ -1175,6 +1192,11 @@
       "A coluna se ajeita sozinha; o olhar é para o agressor."
      ]
     }
+   ],
+   "apelidos": [
+    "technical stand up",
+    "levantar em base",
+    "levantada em base"
    ]
   },
   {
@@ -1398,6 +1420,11 @@
       "O quadril alto é o objetivo; o erro é onde está o peso."
      ]
     }
+   ],
+   "apelidos": [
+    "upa sozinho",
+    "bridge",
+    "ponte no chão"
    ]
   },
   {
@@ -1524,7 +1551,7 @@
       "Você recua mais rápido, porque o quadril desliza",
       "Você acaba ficando em pé sem querer",
       "Nada muda: a mão de apoio é opcional",
-      "O quadril arrasta e você quase não sai"
+      "O corpo pesa no chão e você quase não sai"
      ],
      "correta": 3,
      "explicacao": "Certo: esse é o erro comum da fuga sentada.",
@@ -1630,6 +1657,11 @@
       "Entrar perto e elevar com o gancho prepara a raspagem borboleta."
      ]
     }
+   ],
+   "apelidos": [
+    "shrimp sentado",
+    "camarão sentado",
+    "seated hip escape"
    ]
   },
   {
@@ -1882,6 +1914,11 @@
       "Cotovelos e pés são pontos diferentes da base."
      ]
     }
+   ],
+   "apelidos": [
+    "combat base",
+    "standing stance",
+    "postura em pé"
    ]
   },
   {
@@ -2125,6 +2162,12 @@
       "Prender a cabeça é outra situação; a guarda puxada parte de gola e manga."
      ]
     }
+   ],
+   "apelidos": [
+    "collar and sleeve grip",
+    "pegada de gola",
+    "pegada de manga",
+    "grips"
    ]
   },
   {
@@ -2233,7 +2276,7 @@
     {
      "id": "F10-Q2",
      "tipo": "prerequisito",
-     "enunciado": "Antes de tocar o chão, o que já precisa estar pronto?",
+     "enunciado": "Antes de tocar o chão, o que você já deve ter feito?",
      "alternativas": [
       "Mão aberta e braço esticado para apoiar",
       "Olhar para o teto",
@@ -2363,6 +2406,12 @@
       "De bruços, você entrega as costas."
      ]
     }
+   ],
+   "apelidos": [
+    "yoko ukemi",
+    "ukemi lateral",
+    "side breakfall",
+    "queda de lado"
    ]
   },
   {
@@ -2442,7 +2491,7 @@
     {
      "id": "F11-Q1",
      "tipo": "objetivo",
-     "enunciado": "Você é empurrado e vai cair de costas. Para que serve o quebra-queda para trás?",
+     "enunciado": "Você é empurrado e perde o equilíbrio. Para que serve o quebra-queda para trás?",
      "alternativas": [
       "Rolar e terminar em pé na frente dele",
       "Evitar a queda jogando as pernas para trás",
@@ -2591,6 +2640,11 @@
       "Corpo duro e reto leva a pancada de uma vez."
      ]
     }
+   ],
+   "apelidos": [
+    "ushiro ukemi",
+    "back breakfall",
+    "amortecimento para trás"
    ]
   },
   {
@@ -2819,6 +2873,12 @@
       "Certo: braço curto e quadril que se move valem nas duas."
      ]
     }
+   ],
+   "apelidos": [
+    "frames",
+    "framing",
+    "moldura com os braços",
+    "quadro"
    ]
   },
   {
@@ -2890,7 +2950,7 @@
     {
      "id": "F13-Q1",
      "tipo": "objetivo",
-     "enunciado": "Ele abaixa e mergulha nas suas pernas. Para que serve o sprawl?",
+     "enunciado": "Ele abaixa e mergulha para te derrubar. Para que serve o sprawl?",
      "alternativas": [
       "Tirar as pernas e pesar o quadril nele",
       "Puxar ele para a sua guarda",
@@ -2952,7 +3012,7 @@
       "Ele desiste da queda",
       "Você fica por cima no 100 kg",
       "Seu quadril fica mais pesado nele",
-      "Suas pernas ficam no alcance dele"
+      "Seus pés ficam no alcance dele"
      ],
      "correta": 3,
      "explicacao": "Certo: esse é o erro comum do sprawl.",
@@ -2971,7 +3031,7 @@
       "Rolamento de frente (F02)",
       "Moldura por baixo (F12)",
       "Entrada de quadril (F15)",
-      "Sprawl contra a baiana (Q11)"
+      "Defesa contra a baiana (Q11)"
      ],
      "correta": 3,
      "explicacao": "Certo: é o mesmo movimento contra um parceiro de verdade.",
@@ -3025,7 +3085,7 @@
      "tipo": "prerequisito",
      "enunciado": "Por que a base em pé (F07) vem antes do sprawl?",
      "alternativas": [
-      "Joelhos dobrados já preparam o sprawl",
+      "Joelhos dobrados já deixam o quadril pronto",
       "Porque na base os pés ficam juntos",
       "Porque na base as pernas ficam esticadas",
       "Porque basta recuar o tronco se ele entrar"
@@ -3039,6 +3099,10 @@
       "Inclinar o tronco mantém as pernas ao alcance de quem entra na queda."
      ]
     }
+   ],
+   "apelidos": [
+    "sprawl",
+    "defesa de queda jogando o quadril"
    ]
   },
   {
@@ -3263,6 +3327,10 @@
       "A fuga é feita de lado, nunca chapado nem de bruços."
      ]
     }
+   ],
+   "apelidos": [
+    "guard recovery drill",
+    "exercício de reposição"
    ]
   },
   {
@@ -3335,7 +3403,7 @@
      "alternativas": [
       "Ganhar força nos braços para puxar o parceiro para dentro",
       "Treinar a queda de costas de quem vai ser projetado",
-      "Automatizar a entrada, para a queda sair rápida e certa na luta",
+      "Automatizar o movimento, para ele sair rápido e certo na luta",
       "Defender a baiana, abaixando o quadril na hora certa"
      ],
      "correta": 2,
@@ -3480,6 +3548,11 @@
       "Certo: é a regra de segurança da ficha."
      ]
     }
+   ],
+   "apelidos": [
+    "uchi komi",
+    "repetição de entrada",
+    "entrada de quadril"
    ]
   },
   {
@@ -3607,7 +3680,7 @@
      "tipo": "erro",
      "enunciado": "Você tenta girar para sair, mas o braço dele ainda aperta o pescoço. O que acontece?",
      "alternativas": [
-      "O aperto continua e a saída trava",
+      "O perigo continua e a saída trava",
       "O giro afrouxa o braço e solta o pescoço",
       "Ele perde a base e você termina de frente",
       "A gravata vira um abraço por cima dos braços"
@@ -3667,7 +3740,7 @@
       "As mãos: na puxada, elas soltam o braço dele",
       "O queixo: na puxada, ele fica alto e livre",
       "A base: na puxada, as pernas terminam retas",
-      "Os pés: na puxada, você anda para trás junto com ele"
+      "Os pés: na puxada, você acompanha os passos dele"
      ],
      "correta": 3,
      "explicacao": "Certo: o pescoço é protegido nas duas; mudam os passos.",
@@ -3697,6 +3770,10 @@
       "Girar antes de aliviar é o erro comum e força o pescoço."
      ]
     }
+   ],
+   "apelidos": [
+    "rear standing choke defense",
+    "gravata nas costas"
    ]
   },
   {
@@ -3787,7 +3864,7 @@
      "enunciado": "Na gravata por trás, o parceiro começa a recuar levando seu tronco com ele. Como recuperar a base?",
      "alternativas": [
       "Afastam-se e ficam firmes no lugar",
-      "Dão passos para trás, no ritmo do puxão",
+      "Recuam também, no ritmo do puxão",
       "Dão um passo largo para a frente",
       "Cruzam-se para girar o corpo de lado"
      ],
@@ -3914,6 +3991,9 @@
       "Pernas retas tiram a base que segura a saída."
      ]
     }
+   ],
+   "apelidos": [
+    "gravata por trás sendo puxado"
    ]
   },
   {
@@ -4004,7 +4084,7 @@
      "tipo": "prerequisito",
      "enunciado": "Na gravata lateral sem socos, você já virou o queixo. Para onde vai a mão de fora?",
      "alternativas": [
-      "Para o rosto dele, controlando o queixo",
+      "Para o rosto dele, controlando a cabeça",
       "Para o seu rosto, cobrindo contra golpes",
       "Para o chão, apoiando o peso do corpo",
       "Para o pescoço dele, fechando outra gravata"
@@ -4132,6 +4212,11 @@
       "Certo: a palma no queixo controla a cabeça sem ferir."
      ]
     }
+   ],
+   "apelidos": [
+    "headlock escape",
+    "headlock defense",
+    "defesa de headlock"
    ]
   },
   {
@@ -4347,6 +4432,9 @@
       "Cair preso leva à gravata no chão (D05), uma posição pior."
      ]
     }
+   ],
+   "apelidos": [
+    "headlock com soco"
    ]
   },
   {
@@ -4432,7 +4520,7 @@
      "enunciado": "O agressor caiu com você e mantém a gravata lateral, por cima. Qual é a sua meta nessa técnica?",
      "alternativas": [
       "Empurrar a cabeça dele até ele soltar",
-      "Escapar da gravata e repor a guarda",
+      "Livrar a cabeça e repor a guarda",
       "Levantar direto, ainda com a cabeça presa",
       "Pegar as costas dele de imediato"
      ],
@@ -4469,7 +4557,7 @@
      "tipo": "principio",
      "enunciado": "Qual princípio explica a regra \"pescoço protegido antes de qualquer fuga\"?",
      "alternativas": [
-      "Proteção (pescoço e braços)",
+      "Proteção",
       "Desequilíbrio (kuzushi)",
       "Posição antes da finalização",
       "Pegadas"
@@ -4578,6 +4666,11 @@
       "Certo: controle de quadril só funciona de lado; chapado, o peso dele prende."
      ]
     }
+   ],
+   "apelidos": [
+    "ground headlock escape",
+    "saída de headlock no chão",
+    "kesa gatame de rua"
    ]
   },
   {
@@ -4654,7 +4747,7 @@
      "enunciado": "Ele abraça você por trás e prende os seus braços. Qual é a meta da defesa?",
      "alternativas": [
       "Aliviar o braço dele no pescoço",
-      "Abrir espaço e escapar do abraço",
+      "Abrir espaço e escapar para o lado",
       "Pôr as mãos no quadril dele à frente",
       "Andar para trás no ritmo do puxão"
      ],
@@ -4749,7 +4842,7 @@
      "enunciado": "Você baixou a base e o abraço afrouxou. O que prepara o ataque à perna dele?",
      "alternativas": [
       "Subir o quadril e ficar de pé, reto",
-      "Levar o quadril para o lado, ainda baixo",
+      "Levar o quadril para o lado, sem subir",
       "Fechar os cotovelos e esperar a reação",
       "Empurrar o quadril reto contra o dele"
      ],
@@ -4800,6 +4893,11 @@
       "Cair em cima sem controle machuca quem está embaixo."
      ]
     }
+   ],
+   "apelidos": [
+    "bear hug por trás",
+    "rear bear hug over arms",
+    "abraço de urso por trás"
    ]
   },
   {
@@ -5022,6 +5120,11 @@
       "Pés juntos tiram a base; ele derruba você primeiro."
      ]
     }
+   ],
+   "apelidos": [
+    "bear hug pela frente",
+    "front bear hug over arms",
+    "abraço de urso pela frente"
    ]
   },
   {
@@ -5097,7 +5200,7 @@
      "alternativas": [
       "Arrancar as mãos dele das golas, uma por uma",
       "Abrir distância empurrando o quadril dele",
-      "Neutralizar as mãos e controlar quem agarrou",
+      "Neutralizar as mãos e controlar o parceiro",
       "Entrar por dentro e fechar o clinche nele"
      ],
      "correta": 2,
@@ -5242,6 +5345,11 @@
       "Certo: o punho é frágil; ele precisa de tempo para bater."
      ]
     }
+   ],
+   "apelidos": [
+    "double lapel grab defense",
+    "pegada no colarinho",
+    "segurou a gola"
    ]
   },
   {
@@ -5468,6 +5576,10 @@
       "Certo: bater cedo protege o pescoço e permite repetir a defesa."
      ]
     }
+   ],
+   "apelidos": [
+    "standing guillotine defense",
+    "defesa de guilhotina em pé"
    ]
   },
   {
@@ -5690,6 +5802,10 @@
       "Sem ameaça, a queda forte só cria risco de lesão para os dois."
      ]
     }
+   ],
+   "apelidos": [
+    "slap defense",
+    "defesa de soco aberto"
    ]
   },
   {
@@ -5766,7 +5882,7 @@
      "alternativas": [
       "Abrir os cotovelos para soltar os braços presos",
       "Tirar o braço dele do pescoço com as duas mãos",
-      "Desfazer o abraço com alavanca e girar para sair",
+      "Usar alavanca nas mãos e girar para sair",
       "Empurrar o queixo dele para trás e criar espaço"
      ],
      "correta": 2,
@@ -5822,7 +5938,7 @@
      "enunciado": "Você tenta abrir o abraço só com a força dos braços. O que tende a acontecer?",
      "alternativas": [
       "Ele solta, porque a pegada é mais fraca",
-      "Você cansa e o abraço continua travado",
+      "Você cansa e continua preso",
       "Ele cai, porque você tirou a base dele",
       "Você gira livre, mesmo sem baixar a base"
      ],
@@ -5911,6 +6027,10 @@
       "O dedo não dobra para o lado; a lesão pode vir antes da batida."
      ]
     }
+   ],
+   "apelidos": [
+    "bear hug por trás sem prender os braços",
+    "rear bear hug under arms"
    ]
   },
   {
@@ -6127,6 +6247,10 @@
       "Torcer o pescoço é perigoso; a direção da técnica é para trás."
      ]
     }
+   ],
+   "apelidos": [
+    "bear hug pela frente sem prender os braços",
+    "front bear hug under arms"
    ]
   },
   {
@@ -6203,7 +6327,7 @@
      "enunciado": "Em pé, o braço dele fecha no seu pescoço por trás. Qual é a meta?",
      "alternativas": [
       "Soltar as mãos dele, travadas na sua cintura",
-      "Impedir o aperto no pescoço e sair sem cair",
+      "Impedir o aperto e sair sem cair",
       "Passar o ombro por cima do braço dele",
       "Ir logo ao chão e começar a defesa por lá"
      ],
@@ -6349,6 +6473,10 @@
       "A queda pode apertar mais, e apagando você não se protege."
      ]
     }
+   ],
+   "apelidos": [
+    "standing rear naked choke defense",
+    "defesa de rnc em pé"
    ]
   },
   {
@@ -6567,6 +6695,10 @@
       "Joelho travado não absorve a força e pode se lesionar."
      ]
     }
+   ],
+   "apelidos": [
+    "push defense",
+    "empurraram meu peito"
    ]
   },
   {
@@ -6637,7 +6769,7 @@
      "enunciado": "Ele agarra o seu punho com uma mão. O que esta defesa busca?",
      "alternativas": [
       "Puxar o braço reto até vencer a mão dele",
-      "Soltar o punho pelo ponto fraco da pegada",
+      "Sair pelo ponto fraco da pegada",
       "Prender a mão dele no peito e levar ao chão",
       "Recuar um pé e absorver a força com a base"
      ],
@@ -6783,6 +6915,11 @@
       "Certo: distância e mãos à frente protegem se ele voltar a agarrar."
      ]
     }
+   ],
+   "apelidos": [
+    "wrist grab release",
+    "soltar o punho",
+    "seguraram meu punho"
    ]
   },
   {
@@ -6951,7 +7088,7 @@
     {
      "id": "S01-Q5",
      "tipo": "principio",
-     "enunciado": "Braço e pé presos. Para onde vai a ponte?",
+     "enunciado": "Você travou um braço e um pé dele. Para onde vai a ponte?",
      "alternativas": [
       "Para cima e por cima do ombro, do lado preso",
       "Reto para cima, sem direção",
@@ -7024,6 +7161,12 @@
       "Cabeça baixa e coluna curvada te expõem a triângulo e raspagem."
      ]
     }
+   ],
+   "apelidos": [
+    "upa",
+    "bridge and roll",
+    "trap and roll",
+    "virar a montada"
    ]
   },
   {
@@ -7130,7 +7273,7 @@
      "enunciado": "Você está por baixo da montada. Onde a saída de cotovelo deve te deixar?",
      "alternativas": [
       "Por cima, dentro da guarda dele",
-      "Por baixo, com a guarda reposta",
+      "Embaixo dele, com a guarda reposta",
       "Nas costas dele",
       "Em pé, longe dele"
      ],
@@ -7188,7 +7331,7 @@
      "alternativas": [
       "Ele se cansa e alivia a pressão",
       "Você cria espaço e repõe a guarda",
-      "Ele sobe a montada ou pega seu braço esticado",
+      "Ele sobe a montada ou ataca o armlock",
       "Ele perde a base e você inverte"
      ],
      "correta": 2,
@@ -7276,6 +7419,12 @@
       "É o contrário: a barrigada depende da ponte; a saída de cotovelo, da fuga de quadril."
      ]
     }
+   ],
+   "apelidos": [
+    "elbow escape",
+    "elbow knee escape",
+    "fuga de quadril da montada",
+    "cotovelo joelho"
    ]
   },
   {
@@ -7527,6 +7676,11 @@
       "Certo: o quadril se afasta e abre espaço para o joelho entrar (F03)."
      ]
     }
+   ],
+   "apelidos": [
+    "side control escape to guard",
+    "repor guarda do 100 kg",
+    "hip escape side control"
    ]
   },
   {
@@ -7663,12 +7817,12 @@
     {
      "id": "S04-Q4",
      "tipo": "erro",
-     "enunciado": "Você gira de costas para ele, sem proteger o pescoço. O que ele faz?",
+     "enunciado": "Você gira e mostra as costas, sem proteger o pescoço. O que ele faz?",
      "alternativas": [
       "Passa por cima e volta à montada",
       "Solta a pegada e se afasta de você",
       "Passa direto ao joelho na barriga",
-      "Pega suas costas e coloca os ganchos"
+      "Encaixa os ganchos e controla você por trás"
      ],
      "correta": 3,
      "explicacao": "Certo: é o erro comum e leva direto à pegada de costas (C01).",
@@ -7741,7 +7895,7 @@
      "tipo": "principio",
      "enunciado": "Por que o pescoço precisa estar protegido durante o giro?",
      "alternativas": [
-      "Porque o giro deixa suas costas expostas por um instante",
+      "Porque, por um instante, suas costas ficam expostas",
       "Porque a mão no pescoço ajuda a girar mais rápido",
       "Porque a mão no pescoço te dá base para terminar nos 4 apoios",
       "Porque assim ele solta o 100 kg"
@@ -7755,6 +7909,11 @@
       "Quem tira você do 100 kg é o quadril, não a mão no pescoço."
      ]
     }
+   ],
+   "apelidos": [
+    "side control escape to knees",
+    "ir para os 4 apoios",
+    "saída de quatro"
    ]
   },
   {
@@ -7831,7 +7990,7 @@
      "enunciado": "Embaixo do 100 kg, ele sobe o quadril para se ajustar. O que esta saída aproveita?",
      "alternativas": [
       "O peso colado dele para inverter por cima",
-      "O espaço sob o quadril dele para virar para fora",
+      "O espaço que abre embaixo dele para virar para fora",
       "A pegada dele na gola para estrangular de baixo",
       "O braço dele apoiado no chão para encaixar a kimura"
      ],
@@ -7977,6 +8136,10 @@
       "Cotovelo aberto deixa o gancho entrar."
      ]
     }
+   ],
+   "apelidos": [
+    "saída de quatro para fora",
+    "escape to knees outside"
    ]
   },
   {
@@ -8091,7 +8254,7 @@
      "alternativas": [
       "Um triângulo com as pernas",
       "Um mata-leão pelas costas",
-      "Uma kimura no braço esticado",
+      "Uma kimura",
       "Uma chave de calcanhar"
      ],
      "correta": 2,
@@ -8165,7 +8328,7 @@
      "tipo": "situacao",
      "enunciado": "No norte-sul, ele tenta passar o braço em volta do seu pescoço. O que você faz?",
      "alternativas": [
-      "Fecha mãos e cotovelos perto do pescoço e começa a girar",
+      "Fecha mãos e cotovelos junto ao queixo e começa a girar",
       "Estica os braços para afastar o peito dele de você",
       "Fica parado e espera ele soltar a pegada do estrangulamento",
       "Abre os braços no chão para ter mais base"
@@ -8185,7 +8348,7 @@
      "enunciado": "A kimura encaixou e você sente o ombro torcer, sem saída. O que fazer?",
      "alternativas": [
       "Aguentar a dor para não perder",
-      "Bater na hora, no parceiro ou no chão",
+      "Bater na hora, antes de o ombro ceder",
       "Tentar girar o tronco antes de sinalizar",
       "Puxar o braço com força"
      ],
@@ -8198,6 +8361,10 @@
       "Puxar contra a alavanca dele aumenta o risco de lesão."
      ]
     }
+   ],
+   "apelidos": [
+    "north south escape",
+    "saída do norte e sul"
    ]
   },
   {
@@ -8277,7 +8444,7 @@
      "tipo": "objetivo",
      "enunciado": "Ele colocou o joelho na sua barriga. Onde esta saída deve te deixar?",
      "alternativas": [
-      "Na guarda, fora da pressão do joelho",
+      "Na guarda, fora da pressão",
       "Por cima, montado nele",
       "Nos 4 apoios, de costas para ele",
       "Em pé, de costas para ele"
@@ -8294,7 +8461,7 @@
     {
      "id": "S07-Q2",
      "tipo": "prerequisito",
-     "enunciado": "O joelho dele afunda na sua barriga. Onde vão suas mãos primeiro?",
+     "enunciado": "Ele pressiona a sua barriga nessa posição. Onde vão suas mãos primeiro?",
      "alternativas": [
       "Na gola dele, puxando para baixo",
       "No peito dele, com os braços esticados",
@@ -8337,7 +8504,7 @@
       "Nada: você saiu da pressão",
       "Ele perde o equilíbrio e cai",
       "Ele precisa recomeçar a passagem",
-      "Suas costas, com espaço para os ganchos"
+      "A posição por trás, com espaço para os ganchos"
      ],
      "correta": 3,
      "explicacao": "Certo: é o erro comum desta técnica.",
@@ -8355,7 +8522,7 @@
      "alternativas": [
       "Girar para dentro até os 4 apoios, com moldura no quadril",
       "Cotovelos nos joelhos e cabeça alta, defendendo as costas",
-      "Cotovelos fechados e fuga de quadril: saída de cotovelo",
+      "Cotovelos fechados e fuga de quadril para repor a guarda",
       "Deixar a montada subir antes de fechar os cotovelos"
      ],
      "correta": 2,
@@ -8408,7 +8575,7 @@
     {
      "id": "S07-Q8",
      "tipo": "situacao",
-     "enunciado": "O joelho saiu da barriga e há espaço. O que você coloca entre vocês?",
+     "enunciado": "Você tirou a pressão da barriga e há espaço. O que você coloca entre vocês?",
      "alternativas": [
       "Os braços esticados no peito dele",
       "Seu joelho por dentro, e depois a guarda",
@@ -8424,6 +8591,10 @@
       "De costas, ele pega suas costas."
      ]
     }
+   ],
+   "apelidos": [
+    "knee on belly escape",
+    "knee ride escape"
    ]
   },
   {
@@ -8606,7 +8777,7 @@
      "alternativas": [
       "Continua escorregando para o mesmo lado, sem olhar o braço",
       "Solta as mãos do pescoço para tirar os ganchos de vez",
-      "Volta a defender o pescoço com as duas mãos no braço que estrangula",
+      "Refaz a defesa com as duas mãos no braço que estrangula",
       "Fica parado, segurando a posição, e espera ele cansar"
      ],
      "correta": 2,
@@ -8661,7 +8832,7 @@
      "tipo": "situacao",
      "enunciado": "Você escorregou, mas ele mantém o cinto de segurança e troca de lado. O que você faz?",
      "alternativas": [
-      "Mantém as mãos no pescoço e recomeça a saída do novo lado",
+      "Segue com as mãos no pescoço e recomeça a saída do novo lado",
       "Solta o pescoço e usa as duas mãos para empurrar o braço dele",
       "Desiste da saída e vira de barriga para baixo",
       "Tenta tirar os ganchos enquanto ele troca de lado"
@@ -8675,6 +8846,11 @@
       "Mexer nos ganchos tira as mãos do pescoço, o erro comum."
      ]
     }
+   ],
+   "apelidos": [
+    "back escape",
+    "rear mount escape",
+    "saída da pegada de costas"
    ]
   },
   {
@@ -8837,7 +9013,7 @@
      "alternativas": [
       "Para ficar mais alto e ele não alcançar suas costas",
       "Para empurrar ele para trás com a nuca e sair",
-      "Para manter a postura, sem ser achatado, e proteger o pescoço",
+      "Para segurar a postura, sem ser achatado, e proteger o pescoço",
       "Para que ele não alcance sua faixa por cima"
      ],
      "correta": 2,
@@ -8925,6 +9101,11 @@
       "Sem liberar o braço, você deixa o pescoço com uma defesa a menos."
      ]
     }
+   ],
+   "apelidos": [
+    "turtle defense",
+    "defesa da tartaruga",
+    "proteger a tartaruga"
    ]
   },
   {
@@ -9142,6 +9323,11 @@
       "Rolar para trás entrega as costas."
      ]
     }
+   ],
+   "apelidos": [
+    "turtle reversal",
+    "granby da tartaruga",
+    "virada da tartaruga"
    ]
   },
   {
@@ -9358,6 +9544,10 @@
       "Puxar o pescoço traz o peso dele de volta para cima de você."
      ]
     }
+   ],
+   "apelidos": [
+    "foot on hip mount escape",
+    "saída da montada com o pé"
    ]
   },
   {
@@ -9459,7 +9649,7 @@
      "enunciado": "Embaixo do 100 kg, você não consegue repor a guarda inteira. O que esta saída te dá?",
      "alternativas": [
       "Os 4 apoios, de frente para ele",
-      "A meia guarda, com uma perna dele presa",
+      "Uma perna dele presa entre as suas",
       "A montada, invertendo a posição por cima dele",
       "As costas dele, quando ele se levanta"
      ],
@@ -9517,7 +9707,7 @@
      "alternativas": [
       "Para girar o tronco dele antes de fazer a moldura",
       "Para os seus pés empurrarem o quadril dele para longe",
-      "Para ele não puxar a perna e passar",
+      "Para ele não se soltar e passar",
       "Para conseguir descansar o quadril no chão"
      ],
      "correta": 2,
@@ -9605,6 +9795,10 @@
       "A ponte não é passo desta técnica."
      ]
     }
+   ],
+   "apelidos": [
+    "side control to half guard",
+    "repor meia guarda"
    ]
   },
   {
@@ -9822,6 +10016,10 @@
       "Com a cabeça imobilizada, elevar o corpo pode sobrecarregar o pescoço. Se sentir dor, sinalize a desistência."
      ]
     }
+   ],
+   "apelidos": [
+    "scarf hold escape",
+    "saída do kesa gatame"
    ]
   },
   {
@@ -9939,7 +10137,7 @@
       "Você sai da montada e fica livre",
       "Ele perde o equilíbrio e cai para frente",
       "Ele volta para a montada normal",
-      "Ele encaixa os ganchos e pega suas costas"
+      "Ele encaixa os ganchos e controla você por trás"
      ],
      "correta": 3,
      "explicacao": "Certo: é o erro comum desta técnica.",
@@ -10045,6 +10243,9 @@
       "Abraçar com os braços abre os cotovelos e tira a proteção."
      ]
     }
+   ],
+   "apelidos": [
+    "technical mount escape"
    ]
   },
   {
@@ -10196,7 +10397,7 @@
      "alternativas": [
       "A tração desfaz a linha de pressão sobre o cotovelo",
       "Ele perde a guarda e você passa por cima",
-      "Você ajuda a esticar o braço e ele termina o armlock",
+      "Você ajuda no movimento e ele termina o armlock",
       "Ele solta e muda para a kimura no mesmo braço"
      ],
      "correta": 2,
@@ -10273,7 +10474,7 @@
       "Aguentar firme para não perder no treino",
       "Puxar o braço para fora com força",
       "Tentar girar para o polegar antes de bater",
-      "Bater na hora, no parceiro ou no chão"
+      "Bater logo, antes de o cotovelo esticar"
      ],
      "correta": 3,
      "explicacao": "Certo: bater cedo é a regra de segurança no treino; confirme o combinado com o professor.",
@@ -10303,6 +10504,11 @@
       "Braço esticado na guarda é convite a outro armlock."
      ]
     }
+   ],
+   "apelidos": [
+    "armbar defense from guard",
+    "defesa de armbar",
+    "defesa de chave de braço da guarda"
    ]
   },
   {
@@ -10546,6 +10752,10 @@
       "Puxar reto é o erro comum e estica o braço."
      ]
     }
+   ],
+   "apelidos": [
+    "armbar defense from mount",
+    "defesa de chave de braço da montada"
    ]
   },
   {
@@ -10722,7 +10932,7 @@
      "enunciado": "Para que serve levar o ombro para frente, contra o joelho dele?",
      "alternativas": [
       "Para colar o peito nele e tirar o espaço das pernas",
-      "Para a perna dele não passar por cima do seu ombro",
+      "Para a perna dele não passar por cima e fechar",
       "Para alcançar a faixa dele",
       "Para criar espaço e tirar a cabeça para trás"
      ],
@@ -10792,6 +11002,10 @@
       "Um braço dentro e outro fora é o encaixe do triângulo."
      ]
     }
+   ],
+   "apelidos": [
+    "triangle defense",
+    "postura no triângulo"
    ]
   },
   {
@@ -10982,7 +11196,7 @@
      "enunciado": "Qual é a diferença entre a defesa do triângulo (S17) e esta saída?",
      "alternativas": [
       "Nenhuma: nas duas você puxa a cabeça",
-      "Na S17 você impede o encaixe; aqui o triângulo já fechou",
+      "Na S17 você impede o encaixe; aqui ele já aconteceu",
       "Na S17 você está por baixo; aqui você está por cima",
       "A S17 termina no 100 kg; esta termina na guarda dele"
      ],
@@ -11014,6 +11228,11 @@
       "A carga sobre o pescoço dobrado deve ser retirada de imediato, mesmo que não haja sinal de desistência."
      ]
     }
+   ],
+   "apelidos": [
+    "triangle escape stacking",
+    "empilhar o triângulo",
+    "stack"
    ]
   },
   {
@@ -11247,6 +11466,10 @@
       "Certo: a gola serve como a faixa para travar o braço."
      ]
     }
+   ],
+   "apelidos": [
+    "kimura defense",
+    "defesa de chave de ombro"
    ]
   },
   {
@@ -11344,7 +11567,7 @@
      "enunciado": "Você está na guarda dele e ele fechou uma guilhotina no seu pescoço. Qual é sua meta?",
      "alternativas": [
       "Puxar a cabeça para trás com força",
-      "Aliviar o pescoço e passar para o 100 kg",
+      "Aliviar a pressão e passar para o 100 kg",
       "Levantar ele do chão e soltar de uma vez",
       "Deitar no peito dele e esperar ele cansar"
      ],
@@ -11419,7 +11642,7 @@
      "tipo": "principio",
      "enunciado": "Depois de aliviar, para que serve levar o ombro contra o pescoço dele?",
      "alternativas": [
-      "Tirar o ângulo dele e manter o pescoço aliviado",
+      "Tirar o ângulo dele e impedir novo aperto",
       "Levantar ele do chão, apoiado em cima do seu ombro",
       "Pegar as costas dele quando ele virar",
       "Abrir espaço para puxar a cabeça para trás"
@@ -11476,7 +11699,7 @@
      "tipo": "situacao",
      "enunciado": "No treino, a guilhotina apertou e você não consegue aliviar. O que fazer?",
      "alternativas": [
-      "Bater e recomeçar",
+      "Bater cedo e recomeçar a posição",
       "Levantar ele e soltar no chão",
       "Aguentar até o fim para não perder",
       "Empurrar para trás com toda a força"
@@ -11490,6 +11713,10 @@
       "Empurrar para trás aperta ainda mais."
      ]
     }
+   ],
+   "apelidos": [
+    "guillotine defense",
+    "guillotine escape"
    ]
   },
   {
@@ -11725,6 +11952,11 @@
       "A espera permite que ele ajuste a pressão no pescoço."
      ]
     }
+   ],
+   "apelidos": [
+    "rear naked choke defense",
+    "rnc defense",
+    "defesa de rnc"
    ]
   },
   {
@@ -11806,7 +12038,7 @@
      "tipo": "objetivo",
      "enunciado": "Por baixo da montada, ele enfiou uma mão funda na sua gola. Qual é sua meta?",
      "alternativas": [
-      "Impedir a segunda pegada e depois sair da montada",
+      "Impedir a segunda pegada e depois escapar",
       "Arrancar a primeira mão puxando com força",
       "Virar de costas para esconder o pescoço",
       "Esperar a segunda mão para defender as duas juntas"
@@ -11828,7 +12060,7 @@
       "Empurrar o peito dele com os braços esticados",
       "Fazer uma ponte reta, sem bloquear nada",
       "Segurar só o punho da primeira mão",
-      "Pôr a mão no pescoço, no caminho da segunda pegada"
+      "Pôr a mão no pescoço, bloqueando o caminho"
      ],
      "correta": 3,
      "explicacao": "Certo: proteger o pescoço antes da segunda pegada é o pré-requisito.",
@@ -11941,7 +12173,7 @@
      "alternativas": [
       "Aguentar até o fim para não perder",
       "Fazer uma ponte reta com toda a força",
-      "Bater e recomeçar",
+      "Bater antes de a gola apagar você",
       "Virar de costas para aliviar"
      ],
      "correta": 2,
@@ -11953,6 +12185,10 @@
       "Virar de costas não solta a gola e entrega as costas."
      ]
     }
+   ],
+   "apelidos": [
+    "cross collar choke defense mount",
+    "defesa de gola na montada"
    ]
   },
   {
@@ -12169,7 +12405,7 @@
       "Aguentar para não perder a luta",
       "Girar de costas com força",
       "Fazer uma ponte explosiva",
-      "Bater e recomeçar"
+      "Bater assim que o ombro incomodar"
      ],
      "correta": 3,
      "explicacao": "Certo: bater cedo protege o ombro; no treino você recomeça.",
@@ -12180,6 +12416,10 @@
       "Certo: bater cedo protege o ombro; no treino você recomeça."
      ]
     }
+   ],
+   "apelidos": [
+    "americana defense",
+    "keylock defense"
    ]
   },
   {
@@ -12252,7 +12492,7 @@
      "enunciado": "Ele está nas suas costas, com uma mão funda na gola e a outra na sua calça. Qual é sua meta?",
      "alternativas": [
       "Tirar os ganchos antes de cuidar da gola",
-      "Proteger a gola, soltar a calça e começar a sair",
+      "Proteger a gola, livrar a perna e começar a sair",
       "Esticar a perna para afastar ele de você",
       "Deitar de barriga para baixo mantendo a gola presa"
      ],
@@ -12309,7 +12549,7 @@
      "enunciado": "Você estica a perna que ele está segurando. O que acontece?",
      "alternativas": [
       "Ele perde a pegada da calça",
-      "Ele puxa a perna e a gola aperta",
+      "Ele puxa mais e a gola aperta",
       "Você escorrega e sai pelo lado",
       "Ele solta a gola e troca para o armlock"
      ],
@@ -12349,7 +12589,7 @@
       "Soltar a gola com as duas mãos para tirar a mão da calça",
       "Esticar a perna para afastar ele e soltar a calça",
       "Manter o tronco alinhado e esperar ele afrouxar a gola",
-      "Manter a gola protegida e fazer a saída das costas"
+      "Defender a gola e fazer a saída das costas"
      ],
      "correta": 3,
      "explicacao": "Certo: é a saída das costas (S08).",
@@ -12384,7 +12624,7 @@
      "tipo": "situacao",
      "enunciado": "No treino, o arco esticou e a gola está apertando forte. O que fazer?",
      "alternativas": [
-      "Bater e recomeçar",
+      "Bater logo e recomeçar das costas",
       "Aguentar até o fim para não perder",
       "Dar um chute forte para trás",
       "Esticar mais a perna para escapar"
@@ -12398,6 +12638,9 @@
       "Esticar a perna é o erro comum e aperta mais."
      ]
     }
+   ],
+   "apelidos": [
+    "bow and arrow defense"
    ]
   },
   {
@@ -12519,7 +12762,7 @@
      "alternativas": [
       "Porque rolando cedo você cai direto por cima dele",
       "Porque, rolando cedo, a perna dele sai sozinha do seu ombro",
-      "Porque, com a cintura travada, ele bloqueia o rolamento",
+      "Porque, com a cintura travada, ele bloqueia a saída",
       "Porque, se você esperar, ele solta sozinho"
      ],
      "correta": 2,
@@ -12576,7 +12819,7 @@
      "alternativas": [
       "Soltar seu braço e fechar a guarda de novo",
       "Esperar parado você cansar",
-      "Acompanhar o giro e terminar por cima, no 100 kg",
+      "Ir junto e terminar por cima, no 100 kg",
       "Te empurrar para longe e ficar de pé"
      ],
      "correta": 2,
@@ -12626,6 +12869,11 @@
       "Dar as costas entrega as costas para ele."
      ]
     }
+   ],
+   "apelidos": [
+    "omoplata defense",
+    "omoplata escape",
+    "rolamento da omoplata"
    ]
   },
   {
@@ -12759,7 +13007,7 @@
      "enunciado": "Por que puxar o peso dele para cima da canela antes de cortar?",
      "alternativas": [
       "Para encaixar um estrangulamento com a gola",
-      "Sem peso nos joelhos, a base não segura o corte",
+      "Com os joelhos leves, a base não segura o corte",
       "Para ele firmar os joelhos com força no chão",
       "Para esticar o braço dele e finalizar logo"
      ],
@@ -12867,6 +13115,10 @@
       "Pé no quadril empurrando é do galeio (R04); aqui a perna varre."
      ]
     }
+   ],
+   "apelidos": [
+    "scissor sweep",
+    "tesoura"
    ]
   },
   {
@@ -13088,6 +13340,12 @@
       "Puxar as pernas em pé é passagem, não o fim do pêndulo."
      ]
     }
+   ],
+   "apelidos": [
+    "flower sweep",
+    "pendulum sweep",
+    "bailarina",
+    "pêndulo"
    ]
   },
   {
@@ -13314,6 +13572,12 @@
       "Certo: sentar na hora em que ele sobe é o primeiro passo."
      ]
     }
+   ],
+   "apelidos": [
+    "hip bump",
+    "hip bump sweep",
+    "sit up sweep",
+    "raspagem sentando"
    ]
   },
   {
@@ -13541,6 +13805,11 @@
       "Longe dos pés fica mais fácil ele recuar."
      ]
     }
+   ],
+   "apelidos": [
+    "elevator sweep",
+    "elevador",
+    "levantada com gancho"
    ]
   },
   {
@@ -13656,7 +13925,7 @@
      "alternativas": [
       "Para ele soltar as pegadas das suas mangas",
       "Para afastar o quadril dele dos seus pés",
-      "Com o peso sobre você, as pernas o levantam",
+      "Com ele sobre você, o chute para cima tira ele do chão",
       "Para ele sentar e cair na sua guarda"
      ],
      "correta": 2,
@@ -13763,6 +14032,11 @@
       "Pés nos bíceps é outra guarda, não o balão."
      ]
     }
+   ],
+   "apelidos": [
+    "balloon sweep",
+    "overhead sweep",
+    "raspagem por cima da cabeça"
    ]
   },
   {
@@ -13979,7 +14253,7 @@
       "O peso para trás ajuda a jogar ele por cima",
       "Ele fica de joelhos e você fecha a guarda",
       "O peso sai do pé e libera um gancho em X",
-      "O peso dele já vai para a direção da tripé"
+      "O corpo dele já vai para a direção da queda"
      ],
      "correta": 3,
      "explicacao": "Certo: você soma o seu empurrão ao peso dele.",
@@ -13990,6 +14264,10 @@
       "Certo: você soma o seu empurrão ao peso dele."
      ]
     }
+   ],
+   "apelidos": [
+    "tripod sweep",
+    "tripé"
    ]
   },
   {
@@ -14138,7 +14416,7 @@
      "enunciado": "Ele desfaz a sua pegada na manga antes do corte. O que fazer?",
      "alternativas": [
       "Cortar logo, só com o tornozelo",
-      "Pegar a manga de novo antes de cortar",
+      "Refazer o controle do braço antes de cortar",
       "Soltar o tornozelo e fechar a guarda",
       "Pôr os dois pés no quadril dele"
      ],
@@ -14208,6 +14486,10 @@
       "Longe, você perde a posição por cima."
      ]
     }
+   ],
+   "apelidos": [
+    "scissor sweep standing",
+    "tesoura em pé"
    ]
   },
   {
@@ -14291,7 +14573,7 @@
     {
      "id": "R08-Q1",
      "tipo": "objetivo",
-     "enunciado": "Para que serve a raspagem de gancho De La Riva?",
+     "enunciado": "Para que serve essa raspagem da De La Riva?",
      "alternativas": [
       "Girar por baixo e pegar as costas",
       "Prender a perna para a chave de pé",
@@ -14351,7 +14633,7 @@
      "enunciado": "Seu gancho está raso, só com a ponta do pé. O que acontece?",
      "alternativas": [
       "Ele cai para trás com mais facilidade",
-      "Ele tira o gancho e escapa",
+      "Ele chuta a perna e escapa",
       "Ele fica preso e não consegue recuar",
       "Ele cai por cima e você monta"
      ],
@@ -14440,6 +14722,10 @@
       "Pés no quadril é o balão (R05), e solta o gancho."
      ]
     }
+   ],
+   "apelidos": [
+    "de la riva hook sweep",
+    "dlr sweep"
    ]
   },
   {
@@ -14637,7 +14923,7 @@
     {
      "id": "R09-Q7",
      "tipo": "principio",
-     "enunciado": "Você senta para o lado do braço preso, mas deixa o gancho parado. Por que ele não vira?",
+     "enunciado": "Você senta para o lado do braço preso, mas deixa o pé parado. Por que ele não vira?",
      "alternativas": [
       "Porque o gancho precisa erguer a coxa dele junto",
       "Porque faltou puxar a manga antes de sentar",
@@ -14672,6 +14958,10 @@
       "Voltar a sentar joga fora a posição que você acabou de ganhar."
      ]
     }
+   ],
+   "apelidos": [
+    "butterfly sweep",
+    "raspagem de gancho sentado"
    ]
   },
   {
@@ -14857,7 +15147,7 @@
      "tipo": "situacao",
      "enunciado": "Ele caiu de lado com a raspagem. Por que você precisa subir rápido?",
      "alternativas": [
-      "Para subir antes de ele refazer a base",
+      "Para ficar por cima antes de ele refazer a base",
       "Para ficar em pé longe da guarda dele",
       "Para puxar ele de volta para sua guarda",
       "Para soltar a manga e mudar de técnica"
@@ -14890,6 +15180,11 @@
       "Levantar o joelho é trabalho do gancho na borboleta (R09)."
      ]
     }
+   ],
+   "apelidos": [
+    "push sweep",
+    "knee push sweep",
+    "tesoura empurrando o joelho"
    ]
   },
   {
@@ -15111,6 +15406,9 @@
       "Certo: o último passo é virar e passar por cima."
      ]
     }
+   ],
+   "apelidos": [
+    "pezinho"
    ]
   },
   {
@@ -15351,6 +15649,10 @@
       "Certo: o último passo é virar e sair por cima."
      ]
     }
+   ],
+   "apelidos": [
+    "deep half sweep",
+    "raspagem da deep half"
    ]
   },
   {
@@ -15429,7 +15731,7 @@
      "alternativas": [
       "Força o braço dele até soltar a faixa",
       "Troca para o triângulo pelo braço preso",
-      "Usa a kimura como alavanca para montar",
+      "Aproveita a pegada como alavanca para montar",
       "Larga o braço e fecha a guarda de novo"
      ],
      "correta": 2,
@@ -15444,7 +15746,7 @@
     {
      "id": "R13-Q2",
      "tipo": "prerequisito",
-     "enunciado": "Qual cenário pede a raspagem da kimura?",
+     "enunciado": "Qual cenário pede esta raspagem?",
      "alternativas": [
       "Ele empilhando você no triângulo",
       "Ele rolando para a frente na omoplata",
@@ -15574,6 +15876,9 @@
       "Pés cruzados prendem você embaixo e impedem o giro."
      ]
     }
+   ],
+   "apelidos": [
+    "kimura sweep"
    ]
   },
   {
@@ -15792,6 +16097,10 @@
       "Virar junto passa por cima das pernas; você não cai na guarda."
      ]
     }
+   ],
+   "apelidos": [
+    "sweep from triangle defense",
+    "raspagem do triângulo"
    ]
   },
   {
@@ -15874,7 +16183,7 @@
      "enunciado": "Você encaixou a omoplata e ele rola para frente para escapar. O que essa raspagem faz?",
      "alternativas": [
       "Solta o braço e deixa ele sair",
-      "Rola junto e termina por cima dele",
+      "Acompanha o giro e termina por cima dele",
       "Puxa ele de volta para a guarda fechada",
       "Fica sentado esperando ele parar de rolar"
      ],
@@ -16020,6 +16329,9 @@
       "Certo: por isso controlar a cintura vem antes de tudo."
      ]
     }
+   ],
+   "apelidos": [
+    "omoplata sweep"
    ]
   },
   {
@@ -16211,7 +16523,7 @@
      "enunciado": "O armlock encaixou no treino. Como aplicar a pressão?",
      "alternativas": [
       "Subir o quadril de uma vez para ele não escapar",
-      "Subir o quadril devagar e soltar no tapinha",
+      "Subir o quadril aos poucos e parar quando ele bater",
       "Puxar o braço com força e esperar o tapinha",
       "Manter o quadril baixo e torcer o punho"
      ],
@@ -16243,6 +16555,9 @@
       "Pé no joelho é da raspagem empurrando o joelho (R10)."
      ]
     }
+   ],
+   "apelidos": [
+    "scissor sweep armbar combo"
    ]
   },
   {
@@ -16455,7 +16770,7 @@
      "alternativas": [
       "Fazer uma ponte reta para cima para tirar ele",
       "Empurrar o quadril dele com as duas mãos",
-      "Virar de lado e colar a cabeça no peito dele",
+      "Virar de lado e colar a cabeça no tronco dele",
       "Abraçar o pescoço dele e puxar para baixo"
      ],
      "correta": 2,
@@ -16486,6 +16801,11 @@
       "Empurrar o queixo solta o underhook e não vira ninguém."
      ]
     }
+   ],
+   "apelidos": [
+    "old school sweep",
+    "underhook half guard sweep",
+    "subir nas costas da meia guarda"
    ]
   },
   {
@@ -16688,7 +17008,7 @@
      "enunciado": "Na passagem contra a aranha (PA07), ele quebra uma pegada de manga. Por que isso para a raspagem?",
      "alternativas": [
       "Sem a manga, você é obrigado a fechar a guarda",
-      "Sem a manga, aquele pé perde o controle do braço",
+      "Sem a manga, aquele pé não segura mais o braço",
       "Sem a manga, ele fica sem base para se apoiar",
       "Sem a manga, seus pés escorregam do quadril dele"
      ],
@@ -16720,6 +17040,9 @@
       "Subir reto não gira ninguém; ele só acompanha."
      ]
     }
+   ],
+   "apelidos": [
+    "spider guard sweep"
    ]
   },
   {
@@ -16948,6 +17271,9 @@
       "Puxar para a guarda devolve a posição de cima a ele."
      ]
     }
+   ],
+   "apelidos": [
+    "collar sleeve sweep"
    ]
   },
   {
@@ -17147,7 +17473,7 @@
     {
      "id": "R20-Q8",
      "tipo": "situacao",
-     "enunciado": "Overhook firme, você sentou, mas ele não sobe: o gancho está na canela. O que ajustar?",
+     "enunciado": "Overhook firme, você sentou, mas ele não sobe: seu pé está na canela dele. O que ajustar?",
      "alternativas": [
       "Soltar o overhook e usar as duas mãos",
       "Deitar de costas para ganhar força",
@@ -17163,6 +17489,10 @@
       "Puxar o pescoço não resolve o gancho baixo."
      ]
     }
+   ],
+   "apelidos": [
+    "butterfly sweep overhook",
+    "borboleta com overhook"
    ]
   },
   {
@@ -17303,7 +17633,7 @@
       "Ele cai mais fácil, sem peso em você",
       "Ele fica preso e só pode sentar",
       "Você ganha espaço para levantar por trás",
-      "Os ganchos escapam e ele recupera a base"
+      "Ele se solta e recupera a base"
      ],
      "correta": 3,
      "explicacao": "Certo: ficar longe e os ganchos escaparem é o erro comum.",
@@ -17320,7 +17650,7 @@
      "enunciado": "Você estica as pernas, mas ele pisa para trás e tira o peso dos ganchos. O que segue?",
      "alternativas": [
       "Soltar a perna e deitar de costas no chão",
-      "Raspagem de gancho De La Riva, por fora",
+      "Raspagem De La Riva, por fora",
       "Raspagem da meia guarda funda, por baixo",
       "Puxar a guarda fechada de novo e esperar"
      ],
@@ -17390,6 +17720,9 @@
       "Mãos no chão deixam a perna dele livre."
      ]
     }
+   ],
+   "apelidos": [
+    "x guard sweep"
    ]
   },
   {
@@ -17622,6 +17955,11 @@
       "Se ele já sentou, não há base para derrubar; é hora de subir."
      ]
     }
+   ],
+   "apelidos": [
+    "heel sweep",
+    "double ankle sweep",
+    "raspagem segurando os calcanhares"
    ]
   },
   {
@@ -17770,7 +18108,7 @@
      "enunciado": "Você puxou a manga e chutou o escudo. Para que lado ele deve cair?",
      "alternativas": [
       "Para o lado da mão livre dele",
-      "No sentido da manga que você prende",
+      "No sentido do braço que você prende",
       "Para trás, por cima da sua cabeça",
       "Para a frente, em cima de você"
      ],
@@ -17840,6 +18178,10 @@
       "Sair pelas costas pede underhook (R17), não o chute."
      ]
     }
+   ],
+   "apelidos": [
+    "knee shield sweep",
+    "z guard sweep"
    ]
   },
   {
@@ -17933,7 +18275,7 @@
      "enunciado": "Você está sentado, com pegada na gola dele. O que essa raspagem busca?",
      "alternativas": [
       "Puxar ele para dentro da guarda fechada",
-      "Levantar com a pegada e derrubar ele",
+      "Levantar com o controle e derrubar ele",
       "Entrar por baixo dele nos ganchos em X",
       "Colar a canela na canela e esperar"
      ],
@@ -18079,6 +18421,10 @@
       "Puxar o pescoço traz ele para cima de você e para a guilhotina."
      ]
     }
+   ],
+   "apelidos": [
+    "seated guard sweep",
+    "sit up guard sweep"
    ]
   },
   {
@@ -18302,6 +18648,10 @@
       "Com a mão livre, ele ainda tem apoio."
      ]
     }
+   ],
+   "apelidos": [
+    "ankle hook sweep",
+    "gancho no tornozelo"
    ]
   },
   {
@@ -18487,7 +18837,7 @@
      "tipo": "continuacao",
      "enunciado": "Ele levanta a postura e estica os braços na sua gola. Qual ataque segue?",
      "alternativas": [
-      "Armlock, girando no braço que ele esticou",
+      "Armlock, girando para o lado do cotovelo dele",
       "Insistir na gola, puxando com mais força",
       "Gola paralela, trocando as duas pegadas",
       "Soltar a gola e só segurar a guarda fechada"
@@ -18504,7 +18854,7 @@
     {
      "id": "G01-Q6",
      "tipo": "comparacao",
-     "enunciado": "Na gola paralela (G08) as palmas ficam iguais. Como ficam as mãos na gola cruzada?",
+     "enunciado": "Na gola paralela (G08) as palmas ficam iguais. Como ficam as mãos nesta técnica?",
      "alternativas": [
       "As duas mãos pegam a mesma lapela dele",
       "Uma mão na gola e a outra segurando a manga",
@@ -18558,6 +18908,13 @@
       "Pegada rasa é justamente o erro comum."
      ]
     }
+   ],
+   "apelidos": [
+    "cross collar choke",
+    "x choke",
+    "juji jime",
+    "gola cruzada da guarda",
+    "estrangulamento cruzado"
    ]
   },
   {
@@ -18828,6 +19185,12 @@
       "Quadril baixo tira a alavanca; força de braço não compensa."
      ]
     }
+   ],
+   "apelidos": [
+    "armbar",
+    "arm bar from closed guard",
+    "juji gatame",
+    "chave de braço da guarda"
    ]
   },
   {
@@ -18905,7 +19268,7 @@
      "enunciado": "Braço dele preso no seu peito, você usa o antebraço. O que busca?",
      "alternativas": [
       "Torcer o punho dele contra o seu peito",
-      "Finalizar o cotovelo com pressão do antebraço",
+      "Finalizar o cotovelo com pressão contra a junta",
       "Hiperestender o braço passando a perna no rosto",
       "Torcer o ombro com a pegada em figura 4"
      ],
@@ -19051,6 +19414,11 @@
       "Certo: cotovelo para fora é o primeiro ponto de atenção."
      ]
     }
+   ],
+   "apelidos": [
+    "inverted armbar",
+    "reverse armbar",
+    "chave de braço invertida"
    ]
   },
   {
@@ -19235,7 +19603,7 @@
     {
      "id": "G04-Q5",
      "tipo": "continuacao",
-     "enunciado": "Ele agarra a própria faixa e trava a kimura. O que segue?",
+     "enunciado": "Ele agarra a própria faixa e trava o ataque. O que segue?",
      "alternativas": [
       "Puxar mais forte até ele soltar a faixa",
       "Raspagem da kimura, usando o braço preso",
@@ -19308,6 +19676,12 @@
       "Certo: mão dele para trás é ponto de atenção."
      ]
     }
+   ],
+   "apelidos": [
+    "double wristlock",
+    "chave de ombro",
+    "gyaku ude garami",
+    "kimura from guard"
    ]
   },
   {
@@ -19589,7 +19963,7 @@
     {
      "id": "G05-Q8",
      "tipo": "situacao",
-     "enunciado": "Pernas fechadas, mas o pé está solto, sem travar. Não aperta. O que ajustar?",
+     "enunciado": "Pernas fechadas, mas o pé está solto. Não aperta. O que ajustar?",
      "alternativas": [
       "Abrir as pernas e fechar de novo de frente",
       "Soltar a cabeça e empurrar ele para longe de você",
@@ -19605,6 +19979,11 @@
       "Quadril baixo afrouxa as pernas no pescoço."
      ]
     }
+   ],
+   "apelidos": [
+    "triangle choke",
+    "sankaku jime",
+    "triângulo da guarda"
    ]
   },
   {
@@ -19799,7 +20178,7 @@
      "alternativas": [
       "Soltar as pernas e voltar para a guarda",
       "Prender os pés no chão e esperar ele completar o giro",
-      "Rolar junto com ele e terminar por cima",
+      "Seguir o movimento dele e terminar por cima",
       "Deitar de costas e puxar o braço dele"
      ],
      "correta": 2,
@@ -19868,6 +20247,11 @@
       "O pé na cabeça não controla a cintura."
      ]
     }
+   ],
+   "apelidos": [
+    "shoulder lock with legs",
+    "ashi sankaku garami",
+    "omoplata from guard"
    ]
   },
   {
@@ -20024,7 +20408,7 @@
      "tipo": "principio",
      "enunciado": "Por que levar o quadril para trás e esticar ele com a guarda?",
      "alternativas": [
-      "Com ele esticado, o antebraço aperta o pescoço",
+      "Com o corpo dele alongado, o antebraço aperta o pescoço",
       "Assim você cria espaço para trocar de ataque",
       "Assim você levanta e finaliza de pé com ele",
       "Assim ele cai para o lado e você raspa"
@@ -20063,7 +20447,7 @@
      "enunciado": "Ele defende a guilhotina e apoia a mão no chão. O que segue?",
      "alternativas": [
       "Puxar o pescoço para cima com mais força",
-      "Kimura no braço que ele apoiou no chão",
+      "Kimura no braço que ele apoiou",
       "Soltar o pescoço e fechar a guarda de novo",
       "Gola cruzada, trocando o antebraço pela gola"
      ],
@@ -20101,7 +20485,7 @@
      "enunciado": "Guilhotina encaixada no treino. Como aplicar a pressão?",
      "alternativas": [
       "Puxar de uma vez para pegar ele de surpresa",
-      "Aplicar gradualmente e soltar ao primeiro sinal",
+      "Gradualmente, soltando ao primeiro sinal",
       "Torcer o pescoço para o lado para apertar",
       "Manter o aperto até ele parar de lutar"
      ],
@@ -20133,6 +20517,11 @@
       "Certo: quadril para trás e esticar são pontos de atenção."
      ]
     }
+   ],
+   "apelidos": [
+    "guillotine",
+    "guillotine choke",
+    "mae hadaka jime"
    ]
   },
   {
@@ -20216,7 +20605,7 @@
      "alternativas": [
       "Quebrar a postura dele e depois raspar",
       "Prender a cabeça para encaixar o triângulo",
-      "Estrangular, apertando a gola dos dois lados",
+      "Estrangular com os dois punhos no pescoço",
       "Puxar a gola para depois girar no armlock"
      ],
      "correta": 2,
@@ -20272,7 +20661,7 @@
      "enunciado": "Você aperta com as duas pegadas rasas. O que acontece?",
      "alternativas": [
       "O estrangulamento fecha mais rápido e forte",
-      "O aperto não chega no pescoço dele",
+      "A pressão não chega no pescoço dele",
       "Ele perde a postura e cai no seu peito",
       "Você ganha força para abrir os cotovelos"
      ],
@@ -20361,6 +20750,11 @@
       "Pegada rasa é o erro comum; não aperta."
      ]
     }
+   ],
+   "apelidos": [
+    "parallel collar choke",
+    "nami juji jime",
+    "gola paralela"
    ]
   },
   {
@@ -20537,7 +20931,7 @@
      "tipo": "situacao",
      "enunciado": "No treino, a mão de vaca encaixou e o punho dele começa a dobrar. Como você aperta?",
      "alternativas": [
-      "Devagar, soltando no primeiro tapinha",
+      "Aos poucos, soltando o punho no primeiro sinal",
       "Num tranco, antes que ele puxe a mão",
       "Com força, porque punho aguenta mais",
       "Só para depois de ele bater duas vezes"
@@ -20589,6 +20983,11 @@
       "Com uma mão só, o punho dele escapa do seu peito."
      ]
     }
+   ],
+   "apelidos": [
+    "wrist lock",
+    "wristlock",
+    "chave de punho da guarda"
    ]
   },
   {
@@ -20664,7 +21063,7 @@
      "tipo": "objetivo",
      "enunciado": "Na guarda fechada, você enfia a mão na própria manga. O que o Ezequiel busca?",
      "alternativas": [
-      "Estrangular fechando os antebraços no pescoço",
+      "Estrangular com os antebraços no pescoço",
       "Estrangular cruzando as mãos na gola dele",
       "Prender o braço dele por cima e puxar a gola oposta",
       "Torcer o punho dele preso contra o peito"
@@ -20721,7 +21120,7 @@
      "tipo": "erro",
      "enunciado": "Sua mão ficou rasa na manga. O que acontece quando você aperta?",
      "alternativas": [
-      "A pegada escapa e o aperto não fecha",
+      "A pegada escapa e a pressão some",
       "O estrangulamento entra mais rápido",
       "Ele perde a postura e cai na guarda",
       "O braço dele fica preso no seu peito"
@@ -20811,6 +21210,11 @@
       "Soltar a guarda dá espaço para ele levantar e passar."
      ]
     }
+   ],
+   "apelidos": [
+    "ezekiel choke from guard",
+    "sode guruma jime",
+    "estrangulamento com a manga"
    ]
   },
   {
@@ -21071,7 +21475,7 @@
      "tipo": "erro",
      "enunciado": "Seu antebraço ficou no meio da canela, longe do tendão. O que acontece ao arquear?",
      "alternativas": [
-      "A alavanca fica longe e a chave não aperta",
+      "A alavanca se perde e a chave não aperta",
       "A chave aperta mais e ele bate logo",
       "A pressão muda para o joelho e entra",
       "Ele perde a base e cai de costas"
@@ -21085,6 +21489,14 @@
       "Arquear com a pegada errada não tira a base dele."
      ]
     }
+   ],
+   "apelidos": [
+    "straight ankle lock",
+    "straight foot lock",
+    "achilles lock",
+    "chave de tornozelo",
+    "botinha",
+    "ashi hishigi"
    ]
   },
   {
@@ -21218,7 +21630,7 @@
      "tipo": "erro",
      "enunciado": "Seu overhook está solto quando você vai apertar. O que ele faz?",
      "alternativas": [
-      "Puxa o braço para fora e o aperto some",
+      "Puxa o braço para fora e escapa",
       "Fica mais preso e bate mais rápido ainda",
       "Perde a postura e cai no seu peito",
       "Levanta e passa a sua guarda direto"
@@ -21308,6 +21720,11 @@
       "Duas mãos na gola é a gola cruzada (G01), outra técnica."
      ]
     }
+   ],
+   "apelidos": [
+    "overhook choke",
+    "gola com overhook",
+    "estrangulamento com braço abraçado"
    ]
   },
   {
@@ -21547,6 +21964,10 @@
       "Com o pé no bíceps e a manga presa, passar direto é difícil."
      ]
     }
+   ],
+   "apelidos": [
+    "armbar from collar sleeve",
+    "armlock da gola e manga"
    ]
   },
   {
@@ -21728,7 +22149,7 @@
      "tipo": "situacao",
      "enunciado": "No treino, a omoplata encaixou e você inclina o tronco para frente. Como aperta?",
      "alternativas": [
-      "Devagar, soltando no primeiro tapinha",
+      "Inclinando devagar e parando no tapinha",
       "Num tranco do tronco, antes que ele role",
       "Com força, porque ombro aguenta mais",
       "Só solta quando ele bater duas vezes"
@@ -21780,6 +22201,9 @@
       "Segurar o pé não impede o tronco de rolar para frente."
      ]
     }
+   ],
+   "apelidos": [
+    "omoplata from collar sleeve"
    ]
   },
   {
@@ -22024,6 +22448,11 @@
       "Afastar pelo peito devolve a postura alta para ele."
      ]
     }
+   ],
+   "apelidos": [
+    "posture break",
+    "breaking posture",
+    "quebrar a postura"
    ]
   },
   {
@@ -22100,7 +22529,7 @@
      "tipo": "objetivo",
      "enunciado": "Na guarda fechada, você pega a manga do braço oposto. Para que serve?",
      "alternativas": [
-      "Controlar um braço dele e preparar ataques",
+      "Controlar um lado dele e preparar ataques",
       "Torcer o punho preso no seu peito",
       "Puxar a cabeça dele para baixo pela nuca",
       "Estrangular puxando a manga no pescoço"
@@ -22157,7 +22586,7 @@
      "tipo": "erro",
      "enunciado": "Sua pegada na manga está solta. O que ele faz?",
      "alternativas": [
-      "Gira o punho e desfaz a pegada fácil",
+      "Gira o punho e se solta fácil",
       "Fica preso e entrega o braço para a kimura",
       "Perde a postura e cai no seu peito",
       "Abre sua guarda pelo braço preso"
@@ -22247,6 +22676,11 @@
       "A kimura (G04) também pede ângulo; a pegada não substitui isso."
      ]
     }
+   ],
+   "apelidos": [
+    "cross sleeve control",
+    "dois na manga",
+    "manga cruzada"
    ]
   },
   {
@@ -22470,6 +22904,9 @@
       "Aqui o objetivo é finalizar; raspar é a continuação (R20)."
      ]
     }
+   ],
+   "apelidos": [
+    "triangle from butterfly"
    ]
   },
   {
@@ -22660,7 +23097,7 @@
      "tipo": "situacao",
      "enunciado": "O giro deu certo e o braço está esticado. Como finalizar no treino?",
      "alternativas": [
-      "Subir o quadril devagar e soltar no tapinha",
+      "Estabilizar e subir o quadril devagar até ele bater",
       "Subir o quadril de uma vez para não perder",
       "Torcer o punho junto para garantir",
       "Puxar o braço com força e esperar o tapinha"
@@ -22693,6 +23130,11 @@
       "Pé no bíceps e manga são do armlock da gola e manga (G13)."
      ]
     }
+   ],
+   "apelidos": [
+    "spinning armbar",
+    "armbar with full spin",
+    "armlock girando"
    ]
   },
   {
@@ -22793,7 +23235,7 @@
      "tipo": "prerequisito",
      "enunciado": "O que precisa estar pronto antes de passar a lapela pelo pescoço?",
      "alternativas": [
-      "Lapela solta e puxada para fora",
+      "Pano solto e puxado para fora",
       "Mão no fundo da gola do lado oposto",
       "Mão dentro da própria manga",
       "As duas mãos lado a lado dentro da gola"
@@ -22907,7 +23349,7 @@
      "tipo": "comparacao",
      "enunciado": "Gola cruzada (G01) e lapela usam o quimono. O que é próprio da lapela?",
      "alternativas": [
-      "A lapela dele dá a volta no pescoço",
+      "O pano do quimono dá a volta no pescoço",
       "As duas mãos cruzam fundo na gola",
       "A mão entra dentro da própria manga",
       "As pernas prendem braço e pescoço"
@@ -22921,6 +23363,10 @@
       "Pernas prendendo braço e pescoço são do triângulo (G05)."
      ]
     }
+   ],
+   "apelidos": [
+    "lapel choke",
+    "estrangulamento com a lapela"
    ]
   },
   {
@@ -22992,7 +23438,7 @@
      "tipo": "objetivo",
      "enunciado": "Você montou o triângulo, mas ele não aperta. O que a chave de bíceps faz?",
      "alternativas": [
-      "Finaliza o bíceps usando o braço preso",
+      "Finaliza apertando contra a canela",
       "Aperta o pescoço puxando a cabeça dele",
       "Estica o cotovelo dele com o quadril",
       "Vira ele usando o peso que ele empilha"
@@ -23031,7 +23477,7 @@
      "enunciado": "Na chave de bíceps, onde a sua canela precisa fazer pressão?",
      "alternativas": [
       "No cotovelo, travando a articulação",
-      "No bíceps dele, não no cotovelo",
+      "No músculo, não no cotovelo",
       "No pescoço, junto com a sua coxa",
       "No punho, dobrando a mão dele"
      ],
@@ -23087,7 +23533,7 @@
      "tipo": "continuacao",
      "enunciado": "Ele defende o triângulo e a chave de bíceps. Qual ataque segue sem soltar o braço?",
      "alternativas": [
-      "Armlock do triângulo, com o quadril",
+      "Armlock, com o quadril",
       "Omoplata da guarda gola e manga",
       "Estrangulamento de gola paralela",
       "Guilhotina com o antebraço no queixo"
@@ -23139,6 +23585,11 @@
       "Da borboleta é o triângulo da borboleta (G17); os dois aqui são da guarda fechada."
      ]
     }
+   ],
+   "apelidos": [
+    "bicep slicer",
+    "biceps slicer",
+    "esmaga bíceps"
    ]
   },
   {
@@ -23235,7 +23686,7 @@
      "enunciado": "Qual é o ponto de partida do armlock do triângulo?",
      "alternativas": [
       "Ele empilhando contra o armlock reto",
-      "Triângulo encaixado, braço dentro",
+      "Pernas fechadas, braço dele dentro",
       "Lapela dele solta e puxada para fora",
       "Pés nos bíceps e mangas controladas"
      ],
@@ -23329,7 +23780,7 @@
      "tipo": "situacao",
      "enunciado": "O armlock do triângulo encaixou no treino. Como finalizar?",
      "alternativas": [
-      "Subir o quadril devagar e soltar no tapinha",
+      "Erguer o quadril com calma e soltar no primeiro toque",
       "Subir o quadril de uma vez, sem aviso",
       "Torcer o punho dele junto para garantir",
       "Puxar o braço com força e esperar o tapinha"
@@ -23362,6 +23813,10 @@
       "Pressão no bíceps é a chave de bíceps do triângulo (G20)."
      ]
     }
+   ],
+   "apelidos": [
+    "triangle armbar",
+    "armbar from triangle"
    ]
   },
   {
@@ -23591,6 +24046,9 @@
       "Canela no bíceps é a chave de bíceps do triângulo (G20)."
      ]
     }
+   ],
+   "apelidos": [
+    "kimura from guillotine"
    ]
   },
   {
@@ -23839,6 +24297,10 @@
       "Certo: o mesmo braço liga armlock, triângulo e omoplata."
      ]
     }
+   ],
+   "apelidos": [
+    "armbar triangle omoplata chain",
+    "combinação de ataques da guarda"
    ]
   },
   {
@@ -24016,7 +24478,7 @@
      "enunciado": "Ele puxa um braço e sai da aranha; você troca para gola e manga. Qual finalização segue?",
      "alternativas": [
       "Triângulo da guarda borboleta",
-      "Armlock da guarda aberta (gola e manga)",
+      "Armlock com a gola e a outra mão no punho",
       "Chave de bíceps do triângulo",
       "Estrangulamento de gola paralela"
      ],
@@ -24034,7 +24496,7 @@
      "tipo": "situacao",
      "enunciado": "O armlock da aranha encaixou no treino. Como finalizar?",
      "alternativas": [
-      "Subir o quadril devagar e soltar no tapinha",
+      "Firmar os joelhos, subir o quadril devagar e soltar no tapinha",
       "Subir o quadril de uma vez, antes de ele defender",
       "Torcer o punho dele junto para garantir",
       "Manter a pressão até ele bater várias vezes"
@@ -24067,6 +24529,9 @@
       "Soltar os pés desmonta a aranha antes do ataque."
      ]
     }
+   ],
+   "apelidos": [
+    "spider guard armbar"
    ]
   },
   {
@@ -24257,7 +24722,7 @@
      "tipo": "situacao",
      "enunciado": "O triângulo da gola e manga encaixou no treino. Como você aperta?",
      "alternativas": [
-      "Ajustar o ângulo, apertar devagar e soltar no tapinha",
+      "Girar o quadril, fechar aos poucos e abrir no tapinha",
       "Apertar de uma vez, antes de ele defender",
       "Puxar a cabeça dele com força, sem ângulo",
       "Manter a força até ele bater várias vezes"
@@ -24290,6 +24755,9 @@
       "Da borboleta com ganchos é o triângulo da borboleta (G17)."
      ]
     }
+   ],
+   "apelidos": [
+    "triangle from collar sleeve"
    ]
   },
   {
@@ -24468,7 +24936,7 @@
     {
      "id": "P01-Q6",
      "tipo": "comparacao",
-     "enunciado": "O que marca a postura de joelhos, comparada à postura em pé (P02)?",
+     "enunciado": "O que marca esta postura, comparada à postura em pé (P02)?",
      "alternativas": [
       "Base larga com os pés e subir um de cada vez",
       "Joelhos afastados no chão e mãos no quadril dele",
@@ -24522,6 +24990,10 @@
       "Certo: sem a pegada dele, a coluna reta volta a valer."
      ]
     }
+   ],
+   "apelidos": [
+    "posture in closed guard",
+    "postura na guarda fechada"
    ]
   },
   {
@@ -24744,6 +25216,10 @@
       "Braço esticado no peito dele expõe o armlock da guarda (G02)."
      ]
     }
+   ],
+   "apelidos": [
+    "standing posture in closed guard",
+    "levantar na guarda fechada"
    ]
   },
   {
@@ -24922,7 +25398,7 @@
      "tipo": "continuacao",
      "enunciado": "Ele traz o joelho para dentro e recompõe a guarda. Qual passagem encaixa?",
      "alternativas": [
-      "Cruzando o joelho, cortando sobre a coxa",
+      "Corte, cruzando sobre a coxa",
       "Toreando de novo, para o mesmo lado",
       "Domínio da meia guarda com underhook",
       "Emborcando, abraçando as pernas"
@@ -24993,6 +25469,12 @@
       "Certo: calça na altura do joelho controla a perna inteira."
      ]
     }
+   ],
+   "apelidos": [
+    "toreando pass",
+    "toreada",
+    "bullfighter pass",
+    "torreando"
    ]
   },
   {
@@ -25217,7 +25699,7 @@
     {
      "id": "P04-Q7",
      "tipo": "situacao",
-     "enunciado": "Durante o corte, ele busca o underhook do seu lado. O que fazer?",
+     "enunciado": "Durante o corte, ele tenta passar o braço por baixo da sua axila. O que fazer?",
      "alternativas": [
       "Levantar o tronco para afastar o braço dele",
       "Voltar para a frente das pernas dele",
@@ -25252,6 +25734,12 @@
       "Parado no meio, ele trava sua perna e faz meia guarda."
      ]
     }
+   ],
+   "apelidos": [
+    "knee cut",
+    "knee slice",
+    "knee slide",
+    "corte de joelho"
    ]
   },
   {
@@ -25371,7 +25859,7 @@
      "alternativas": [
       "Deixa as costas dele firmes no chão",
       "Afasta as pernas dele do seu corpo",
-      "Sem apoio no quadril, ele não recompõe",
+      "Sem apoio no chão, ele não recompõe",
       "Libera você para ficar em pé longe"
      ],
      "correta": 2,
@@ -25478,6 +25966,11 @@
       "Pelo meio você bate nos joelhos dele; o caminho é pelo lado."
      ]
     }
+   ],
+   "apelidos": [
+    "stack pass",
+    "empilhando",
+    "emborcada"
    ]
   },
   {
@@ -25639,7 +26132,7 @@
      "tipo": "continuacao",
      "enunciado": "Você abriu e passou um braço por baixo da perna dele. Qual passagem segue?",
      "alternativas": [
-      "Passar o outro braço e empilhar com os dois",
+      "Pôr o outro braço também e empilhar",
       "Soltar a perna e voltar à postura de joelhos",
       "Ficar em pé e empurrar os joelhos dele",
       "Deixar o outro braço dentro e esperar"
@@ -25710,6 +26203,10 @@
       "Certo: ir para o lado e estabilizar termina a passagem (P17)."
      ]
     }
+   ],
+   "apelidos": [
+    "kneeling guard break",
+    "abrir a guarda de joelhos"
    ]
   },
   {
@@ -25861,7 +26358,7 @@
      "enunciado": "Guarda aberta, você controla os joelhos dele em pé. Qual passagem segue?",
      "alternativas": [
       "Voltar à guarda fechada e ajoelhar",
-      "Toreando: calças no joelho e volta rápida",
+      "Toreando: calças controladas e volta rápida",
       "Domínio da meia guarda com underhook",
       "Emborcar sem levantar o quadril dele"
      ],
@@ -25931,6 +26428,10 @@
       "Certo: base e postura recomeçam a abertura com as mãos."
      ]
     }
+   ],
+   "apelidos": [
+    "standing guard break",
+    "abrir a guarda em pé"
    ]
   },
   {
@@ -26136,7 +26637,7 @@
      "enunciado": "Você tem o underhook, mas seu quadril está alto. O que ajustar?",
      "alternativas": [
       "Levantar mais para soltar a perna presa",
-      "Baixar o quadril e pôr o peso no peito dele",
+      "Descer e pôr o peso no peito dele",
       "Ficar de joelhos com a coluna bem reta",
       "Soltar o underhook para apoiar a mão"
      ],
@@ -26168,6 +26669,10 @@
       "Certo: peito colado e underhook fecham o espaço dele."
      ]
     }
+   ],
+   "apelidos": [
+    "half guard top control",
+    "controle da meia guarda por cima"
    ]
   },
   {
@@ -26389,6 +26894,10 @@
       "As duas terminam no 100 kg."
      ]
     }
+   ],
+   "apelidos": [
+    "half guard pass knee free",
+    "tirar a perna da meia guarda"
    ]
   },
   {
@@ -26567,7 +27076,7 @@
      "tipo": "situacao",
      "enunciado": "Ele busca o underhook do seu lado. O que fazer antes de cortar?",
      "alternativas": [
-      "Vencer a disputa e ficar com o underhook",
+      "Vencer a disputa e ficar com a esgrima por dentro",
       "Cortar mesmo assim, o mais rápido possível",
       "Levantar a cabeça para ver o braço dele",
       "Soltar a cabeça dele e segurar a calça"
@@ -26638,6 +27147,10 @@
       "As duas usam underhook para segurar a parte de cima."
      ]
     }
+   ],
+   "apelidos": [
+    "half guard knee slice",
+    "corte de joelho da meia guarda"
    ]
   },
   {
@@ -26719,7 +27232,7 @@
      "tipo": "objetivo",
      "enunciado": "Na guarda aberta por cima, o que busca a passagem por pressão?",
      "alternativas": [
-      "Amassar as pernas juntas e passar por cima",
+      "Amassar as pernas juntas e avançar sobre elas",
       "Contornar as pernas sem encostar o peito",
       "Dar um passo largo para o lado e descer",
       "Empilhar ele com os braços sob as pernas"
@@ -26866,6 +27379,11 @@
       "As duas são passagens coladas, com pressão."
      ]
     }
+   ],
+   "apelidos": [
+    "over under pass",
+    "pressure pass",
+    "passagem de pressão"
    ]
   },
   {
@@ -26947,7 +27465,7 @@
      "tipo": "objetivo",
      "enunciado": "Ele está sentado na borboleta, com os dois ganchos. O que esta passagem busca?",
      "alternativas": [
-      "Neutralizar os ganchos e passar para o lado",
+      "Neutralizar os pés dele e avançar para o lado",
       "Empilhar ele com os dois braços por baixo",
       "Ficar na frente e disputar as pegadas",
       "Amassar as duas pernas juntas para baixo"
@@ -27023,7 +27541,7 @@
      "tipo": "principio",
      "enunciado": "Depois de afastar um gancho com a mão, para que lado você passa?",
      "alternativas": [
-      "Para o lado do gancho que você afastou",
+      "Para o lado que ficou livre",
       "Para o lado do gancho que segue ativo",
       "Reto, passando pelo meio das pernas dele",
       "Para trás, saindo da guarda dele"
@@ -27094,6 +27612,10 @@
       "Joelhos juntos estreitam a base e ajudam a raspagem."
      ]
     }
+   ],
+   "apelidos": [
+    "butterfly guard pass",
+    "passar a borboleta"
    ]
   },
   {
@@ -27300,7 +27822,7 @@
      "tipo": "situacao",
      "enunciado": "No leg drag, ele vira de costas para fugir da passagem. O que você faz?",
      "alternativas": [
-      "Pegar as costas controlando o quadril dele",
+      "Controlar o quadril e colocar os ganchos",
       "Soltar a perna e voltar para o toreando",
       "Esperar ele virar de frente para estabilizar",
       "Puxar ele de volta à força para o 100 kg"
@@ -27333,6 +27855,11 @@
       "Ficar parado na frente é o erro comum do toreando, não uma diferença."
      ]
     }
+   ],
+   "apelidos": [
+    "leg drag",
+    "arrastar a perna",
+    "puxada de perna"
    ]
   },
   {
@@ -27567,6 +28094,11 @@
       "As duas terminam no 100 kg."
      ]
     }
+   ],
+   "apelidos": [
+    "double under pass",
+    "double unders",
+    "stack duplo"
    ]
   },
   {
@@ -27784,6 +28316,10 @@
       "Aqui você controla os joelhos antes do passo."
      ]
     }
+   ],
+   "apelidos": [
+    "x pass",
+    "passo ao lado"
    ]
   },
   {
@@ -28001,6 +28537,10 @@
       "Aqui a técnica termina na guarda aberta; a P07 vai até o 100 kg."
      ]
     }
+   ],
+   "apelidos": [
+    "knee in tailbone guard break",
+    "joelho no cóccix"
    ]
   },
   {
@@ -28241,6 +28781,11 @@
       "Ficar em pé alto dá espaço; é o erro do controle do 100 kg."
      ]
     }
+   ],
+   "apelidos": [
+    "settle after pass",
+    "consolidar a passagem",
+    "estabilizar o 100 kg"
    ]
   },
   {
@@ -28498,6 +29043,10 @@
       "A quebra de postura (G15) é da guarda fechada, não da retenção."
      ]
     }
+   ],
+   "apelidos": [
+    "guard retention hip escape",
+    "retenção com fuga de quadril"
    ]
   },
   {
@@ -28637,7 +29186,7 @@
      "enunciado": "Você empurra o passador com os braços esticados. O que acontece?",
      "alternativas": [
       "Ele fica longe e desiste de passar",
-      "Seus braços cedem e ele passa",
+      "Seus cotovelos cedem e ele passa",
       "Você ganha espaço sem gastar força",
       "Ele perde a base e cai para o lado"
      ],
@@ -28726,6 +29275,10 @@
       "Certo: recompor rápido é ponto de atenção desta retenção."
      ]
     }
+   ],
+   "apelidos": [
+    "guard retention frames",
+    "retenção com moldura"
    ]
   },
   {
@@ -28949,6 +29502,10 @@
       "Certo: a retenção tem de acontecer antes do peito chegar."
      ]
     }
+   ],
+   "apelidos": [
+    "feet on hips and biceps",
+    "retenção com os pés"
    ]
   },
   {
@@ -29085,7 +29642,7 @@
       "Você gira mais rápido e recompõe a guarda",
       "Ele perde o controle e você raspa",
       "O giro fica mais baixo e seguro",
-      "O pescoço carrega o peso e pode lesionar"
+      "A coluna cervical carrega o peso e pode lesionar"
      ],
      "correta": 3,
      "explicacao": "Certo: é o erro comum; gire nos ombros, cabeça de lado.",
@@ -29172,6 +29729,11 @@
       "Certo: princípio do quadril; ele gira e as pernas voltam."
      ]
     }
+   ],
+   "apelidos": [
+    "granby retention",
+    "inverted guard retention",
+    "retenção invertida"
    ]
   },
   {
@@ -29395,6 +29957,10 @@
       "Pescoço protegido é pré-requisito da inversão (P21)."
      ]
     }
+   ],
+   "apelidos": [
+    "toreando defense",
+    "defesa do toreando"
    ]
   },
   {
@@ -29633,6 +30199,11 @@
       "Certo: com escudo e underhook, o quadril sai e a guarda volta."
      ]
     }
+   ],
+   "apelidos": [
+    "knee cut defense",
+    "knee slice defense",
+    "defesa do corte de joelho"
    ]
   },
   {
@@ -29712,7 +30283,7 @@
       "Pôr os pés no quadril e no bíceps",
       "Girar sobre os ombros para longe",
       "Montar o escudo de joelho",
-      "Voltar à guarda fechada"
+      "Cruzar os pés de novo atrás dele"
      ],
      "correta": 3,
      "explicacao": "Certo: com ele perto, as pernas fecham na cintura.",
@@ -29856,6 +30427,10 @@
       "Certo: quadril perto, pernas na cintura e pés fechados."
      ]
     }
+   ],
+   "apelidos": [
+    "recover closed guard",
+    "fechar a guarda de novo"
    ]
   },
   {
@@ -30006,7 +30581,7 @@
     {
      "id": "P25-Q5",
      "tipo": "situacao",
-     "enunciado": "Você trocou a base, mas ele prendeu a perna de novo. O que fazer?",
+     "enunciado": "Você trocou a base, mas ele voltou a prender a perna. O que fazer?",
      "alternativas": [
       "Puxar a perna com força para sair dali",
       "Voltar ao domínio e tentar de novo",
@@ -30028,7 +30603,7 @@
      "enunciado": "Você liberou a última perna e chegou ao controle lateral. Qual é a prioridade para consolidar a passagem?",
      "alternativas": [
       "Subir de imediato para a montada",
-      "Estabilização após a passagem",
+      "Estabilizar o 100 kg",
       "Afastar o peito para trocar as pegadas",
       "Trocar de lado antes de fixar o quadril"
      ],
@@ -30079,6 +30654,10 @@
       "Seu quadril virando não prende ele sem o peso no peito."
      ]
     }
+   ],
+   "apelidos": [
+    "half guard pass opposite side",
+    "backstep da meia guarda"
    ]
   },
   {
@@ -30225,7 +30804,7 @@
      "alternativas": [
       "A torção no ombro aumenta e ele bate antes",
       "O punho fica mais preso e firme no chão",
-      "A chave perde alavanca e ele puxa o braço",
+      "A chave perde alavanca e ele se solta",
       "O cotovelo dele fica mais perto do corpo"
      ],
      "correta": 2,
@@ -30283,7 +30862,7 @@
       "Com um tranco rápido, antes que ele defenda",
       "Firme, até ele bater pela segunda vez",
       "Forte no começo e aliviando depois",
-      "Devagar, soltando no primeiro tapinha"
+      "Subindo o cotovelo aos poucos até ele bater"
      ],
      "correta": 3,
      "explicacao": "Certo: pressão devagar e soltura no primeiro tapinha.",
@@ -30313,6 +30892,13 @@
       "Agarrar a faixa é a defesa dele contra a kimura, não a americana."
      ]
     }
+   ],
+   "apelidos": [
+    "americana from side control",
+    "keylock",
+    "ude garami",
+    "paintbrush",
+    "chave de ombro americana"
    ]
   },
   {
@@ -30482,7 +31068,7 @@
     {
      "id": "L02-Q5",
      "tipo": "continuacao",
-     "enunciado": "Ele segura a própria faixa para travar a kimura. Qual transição usa a figura quatro para colocar a perna por cima do ombro?",
+     "enunciado": "Ele segura a própria faixa para travar o ataque. Qual transição usa a figura quatro para colocar a perna por cima do ombro?",
      "alternativas": [
       "Armlock com o cotovelo estendido",
       "Estrangulamento baseball",
@@ -30555,6 +31141,11 @@
       "Certo: peso sobre o tronco é o que trava o giro dele."
      ]
     }
+   ],
+   "apelidos": [
+    "kimura from side control",
+    "double wristlock",
+    "chave de ombro"
    ]
   },
   {
@@ -30791,6 +31382,10 @@
       "Braço cruzado no pescoço é o katagatame (L04)."
      ]
     }
+   ],
+   "apelidos": [
+    "armbar from side control",
+    "chave de braço do 100 kg"
    ]
   },
   {
@@ -31023,6 +31618,12 @@
       "Triângulo de pernas é o triângulo do 100 kg (L10)."
      ]
     }
+   ],
+   "apelidos": [
+    "arm triangle",
+    "head and arm choke",
+    "kata gatame",
+    "triângulo de braço"
    ]
   },
   {
@@ -31184,7 +31785,7 @@
      "enunciado": "Você girou no baseball e ele virou para dentro. Já no norte-sul, qual ataque segue?",
      "alternativas": [
       "Armlock do 100 kg",
-      "Estrangulamento no norte-sul",
+      "Estrangulamento com o peito sobre a cabeça dele",
       "Katagatame (triângulo de mão)",
       "Estrangulamento com braço enrolado"
      ],
@@ -31205,7 +31806,7 @@
       "Puxar mais forte com os dois braços",
       "Trocar para uma gola só, mais rasa",
       "Soltar o quadril dele para girar livre",
-      "Apertar girando o corpo, sem puxar"
+      "Fechar girando o corpo, sem puxar"
      ],
      "correta": 3,
      "explicacao": "Certo: ponto de atenção; o aperto vem do giro.",
@@ -31223,7 +31824,7 @@
      "alternativas": [
       "Girar rápido para fechar antes da defesa",
       "Terminar o giro mesmo depois do tapinha",
-      "Girar devagar e soltar no primeiro tapinha",
+      "Girar sem pressa e parar no tapinha",
       "Apertar forte antes de começar a girar"
      ],
      "correta": 2,
@@ -31254,6 +31855,11 @@
       "Braço dele no pescoço com mãos fechadas é o katagatame (L04)."
      ]
     }
+   ],
+   "apelidos": [
+    "baseball bat choke",
+    "baseball choke",
+    "taco de beisebol"
    ]
   },
   {
@@ -31482,6 +32088,10 @@
       "Braço dele no pescoço e sair de lado é o katagatame (L04)."
      ]
     }
+   ],
+   "apelidos": [
+    "single collar choke",
+    "estrangulamento com uma mão na gola"
    ]
   },
   {
@@ -31592,7 +32202,7 @@
      "alternativas": [
       "Ela serve só para você se equilibrar",
       "A perna é que aperta; a gola é detalhe",
-      "Sem ela, a passada abre espaço e nada aperta",
+      "Sem ela, o movimento abre espaço e nada aperta",
       "Ela trava o braço dele para depois fazer o armlock"
      ],
      "correta": 2,
@@ -31699,6 +32309,11 @@
       "Certo: aqui a perna passa na cabeça e você senta."
      ]
     }
+   ],
+   "apelidos": [
+    "step over choke",
+    "estrangulamento passando a perna",
+    "cross collar choke"
    ]
   },
   {
@@ -31916,6 +32531,10 @@
       "O tapinha é o sinal; você não espera ninguém para soltar."
      ]
     }
+   ],
+   "apelidos": [
+    "arm wrapped choke",
+    "braço enrolado"
    ]
   },
   {
@@ -32138,6 +32757,10 @@
       "Peso no rosto machuca o parceiro e não termina o ezequiel."
      ]
     }
+   ],
+   "apelidos": [
+    "ezekiel choke from side control",
+    "sode guruma jime"
    ]
   },
   {
@@ -32276,7 +32899,7 @@
       "As pernas fecham e o triângulo aperta mais",
       "Ele trava e não consegue girar para nenhum lado",
       "Você ganha as costas dele na mesma hora",
-      "Ele tira o braço e gira para fora da posição"
+      "Ele se solta e gira para fora da posição"
      ],
      "correta": 3,
      "explicacao": "Certo: encaixar as pernas sem prender o braço é o erro comum.",
@@ -32363,6 +32986,11 @@
       "Certo: apertar devagar está nos pontos de atenção da técnica."
      ]
     }
+   ],
+   "apelidos": [
+    "side control triangle",
+    "triangle from top",
+    "triângulo por cima"
    ]
   },
   {
@@ -32584,6 +33212,10 @@
       "O sinal encerra toda a ação, mesmo quando duas posições se sobrepõem."
      ]
     }
+   ],
+   "apelidos": [
+    "kimura to triangle",
+    "da kimura para o triângulo"
    ]
   },
   {
@@ -32719,7 +33351,7 @@
      "alternativas": [
       "A faixa passa mais fácil pelo pescoço dele",
       "Ele fica parado esperando o seu aperto",
-      "Ele usa o espaço e escapa do 100 kg",
+      "Ele fecha a moldura e escapa do 100 kg",
       "Você ganha a montada sem fazer esforço"
      ],
      "correta": 2,
@@ -32807,6 +33439,10 @@
       "A mão pode ficar presa. Considere também pedidos verbais e outros sinais."
      ]
     }
+   ],
+   "apelidos": [
+    "belt choke",
+    "estrangulamento com a faixa"
    ]
   },
   {
@@ -32957,7 +33593,7 @@
       "Você chega mais rápido ao pescoço dele",
       "Ele fica preso com os braços para baixo",
       "O aperto fica mais forte no seu ombro",
-      "Ele usa o espaço e vira para fugir"
+      "Ele vira de lado e foge"
      ],
      "correta": 3,
      "explicacao": "Certo: abrir espaço na troca de posição é o erro comum.",
@@ -33044,6 +33680,10 @@
       "Esperar ele parar de se mexer é perigoso; o sinal é o tapinha."
      ]
     }
+   ],
+   "apelidos": [
+    "north south choke",
+    "estrangulamento norte sul"
    ]
   },
   {
@@ -33256,7 +33896,7 @@
      "enunciado": "As duas pegadas estão firmes no treino. Como você aperta?",
      "alternativas": [
       "De uma vez, com um tranco nas duas mãos",
-      "Devagar, soltando no primeiro tapinha",
+      "Aos poucos, e solta no tapinha",
       "Forte, e solta só no segundo tapinha",
       "Até ele reclamar, e então para"
      ],
@@ -33269,6 +33909,9 @@
       "O sinal é o tapinha; esperar ele reclamar é tarde."
      ]
     }
+   ],
+   "apelidos": [
+    "side control collar choke"
    ]
   },
   {
@@ -33354,7 +33997,7 @@
      "tipo": "objetivo",
      "enunciado": "No joelho na barriga, ele empurra o seu joelho com o braço esticado. O que este ataque busca?",
      "alternativas": [
-      "Finalizar o braço que empurra o seu joelho",
+      "Finalizar o braço que está empurrando",
       "Estrangular na gola sem sair do joelho",
       "Finalizar o braço mais próximo de você",
       "Montar passando o joelho sobre a barriga"
@@ -33433,7 +34076,7 @@
       "Estrangulamento no norte-sul, direto daqui",
       "Armlock no mesmo braço, puxando mais forte",
       "Gola cruzada passando a perna por cima",
-      "Estrangulamento na gola, mantendo o joelho"
+      "Estrangulamento na gola, sem mudar de posição"
      ],
      "correta": 3,
      "explicacao": "Certo: com o braço recolhido, a gola fica livre para a L16.",
@@ -33450,7 +34093,7 @@
      "enunciado": "Ele não empurra o seu joelho, mas o braço mais perto de você fica exposto. Qual ataque usar?",
      "alternativas": [
       "Esperar o empurrão para pegar o braço distante",
-      "Ataque surpresa, girando no braço próximo",
+      "Finalização surpresa, girando no braço próximo",
       "Estrangular na gola com a pegada rasa",
       "Voltar ao 100 kg e recomeçar o controle"
      ],
@@ -33501,6 +34144,11 @@
       "Depois do tapinha, qualquer pressão a mais é risco de lesão."
      ]
     }
+   ],
+   "apelidos": [
+    "far side armbar",
+    "knee on belly armbar",
+    "braço de longe"
    ]
   },
   {
@@ -33733,6 +34381,9 @@
       "Terminar o giro depois do tapinha mantém o aperto por mais tempo."
      ]
     }
+   ],
+   "apelidos": [
+    "knee on belly choke"
    ]
   },
   {
@@ -33872,7 +34523,7 @@
      "alternativas": [
       "O giro fica mais rápido e a chave encaixa",
       "Ele fica preso embaixo do seu peso",
-      "Você perde a base e cai para trás",
+      "Você perde a base e cai de costas",
       "Você chega à montada sem querer"
      ],
      "correta": 2,
@@ -33891,7 +34542,7 @@
      "alternativas": [
       "Insistir no braço próximo, puxando forte",
       "Estrangulamento no norte-sul, deitando",
-      "Armlock no braço distante, que empurra",
+      "Armlock no braço distante",
       "Americana, colando o punho dele no chão"
      ],
      "correta": 2,
@@ -33948,7 +34599,7 @@
      "alternativas": [
       "Joga o quadril com o mesmo embalo do giro",
       "Puxa o braço com força para não perder",
-      "Sobe o quadril devagar e solta no tapinha",
+      "Freia o embalo e só então sobe o quadril devagar",
       "Espera ele bater duas vezes para soltar"
      ],
      "correta": 2,
@@ -33960,6 +34611,9 @@
       "Solte no primeiro tapinha; esperar mais é risco de lesão."
      ]
     }
+   ],
+   "apelidos": [
+    "surprise attack knee on belly"
    ]
   },
   {
@@ -34298,6 +34952,11 @@
       "Certo: um braço bloqueia o quadril e os joelhos colam nele."
      ]
     }
+   ],
+   "apelidos": [
+    "side control",
+    "manter o 100 kg",
+    "segurar o 100 kg"
    ]
   },
   {
@@ -34402,7 +35061,7 @@
      "alternativas": [
       "O braço dele esticado no seu joelho",
       "Pegada funda na gola do lado de lá",
-      "Controle firme do 100 kg antes de subir",
+      "Controle firme do 100 kg",
       "Sua cabeça girando em volta da dele"
      ],
      "correta": 2,
@@ -34457,7 +35116,7 @@
      "tipo": "continuacao",
      "enunciado": "Você chegou ao joelho na barriga e ele empurra o seu joelho com o braço esticado. O que vem?",
      "alternativas": [
-      "Armlock no braço que empurra o seu joelho",
+      "Armlock no braço esticado",
       "Voltar ao 100 kg e recomeçar o controle",
       "Estrangulamento no norte-sul, deitando",
       "Kimura do 100 kg no braço que empurra"
@@ -34528,6 +35187,9 @@
       "Certo: a calça segura o quadril e o joelho segue o movimento."
      ]
     }
+   ],
+   "apelidos": [
+    "side control to knee on belly"
    ]
   },
   {
@@ -34673,7 +35335,7 @@
     {
      "id": "L20-Q5",
      "tipo": "continuacao",
-     "enunciado": "Você chegou ao norte-sul firme e ele vira para dentro. Qual ataque vem?",
+     "enunciado": "Você chegou firme à posição e ele vira para dentro. Qual ataque vem?",
      "alternativas": [
       "Armlock do joelho na barriga",
       "Estrangulamento no norte-sul",
@@ -34746,6 +35408,9 @@
       "Passar por baixo do braço tira o peso do peito dele."
      ]
     }
+   ],
+   "apelidos": [
+    "side control to north south"
    ]
   },
   {
@@ -34983,6 +35648,10 @@
       "Certo: posição mais dominante primeiro, finalização depois."
      ]
     }
+   ],
+   "apelidos": [
+    "side control to mount",
+    "chegar na montada"
    ]
   },
   {
@@ -35206,6 +35875,9 @@
       "Certo: a transição 100 kg para joelho na barriga (L19) vem antes."
      ]
     }
+   ],
+   "apelidos": [
+    "knee on belly to mount"
    ]
   },
   {
@@ -35293,7 +35965,7 @@
      "enunciado": "Você acabou de montar. Qual é a meta desta técnica?",
      "alternativas": [
       "Subir os joelhos até as axilas dele",
-      "Manter a montada sem ser invertido",
+      "Ficar por cima sem ser invertido",
       "Acompanhar quando ele vira de lado",
       "Encaixar logo a primeira mão na gola"
      ],
@@ -35369,7 +36041,7 @@
      "enunciado": "Montado, ele faz uma ponte forte para o lado. Como você reage?",
      "alternativas": [
       "Segura a gola com as duas mãos e aperta",
-      "Abre a mão no chão do lado da ponte",
+      "Abre a mão no chão do lado do giro",
       "Sobe os joelhos para as axilas na hora",
       "Fecha as pernas e junta os seus pés"
      ],
@@ -35439,6 +36111,11 @@
       "Certo: os pés presos firmam a base contra a ponte."
      ]
     }
+   ],
+   "apelidos": [
+    "mount control",
+    "segurar a montada",
+    "manter a montada"
    ]
   },
   {
@@ -35546,7 +36223,7 @@
      "alternativas": [
       "Um braço dele já entre as suas pernas",
       "A primeira mão já funda na gola dele",
-      "A montada estabilizada, sem ponte dele",
+      "Posição estabilizada, sem reação dele",
       "Um joelho perto da cabeça, pé no quadril"
      ],
      "correta": 2,
@@ -35672,6 +36349,10 @@
       "Certo: braço dentro das pernas abre o triângulo da montada (M12)."
      ]
     }
+   ],
+   "apelidos": [
+    "high mount",
+    "montada alta"
    ]
   },
   {
@@ -35851,7 +36532,7 @@
      "alternativas": [
       "Apertar mais forte a mesma gola cruzada",
       "Americana com o braço dele esticado",
-      "Armlock no braço que empurrou",
+      "Armlock no braço que ele ofereceu",
       "Soltar a gola e descer para o 100 kg"
      ],
      "correta": 2,
@@ -35920,6 +36601,10 @@
       "Depois do tapinha, qualquer pressão a mais é risco de lesão."
      ]
     }
+   ],
+   "apelidos": [
+    "cross collar choke from mount",
+    "juji jime da montada"
    ]
   },
   {
@@ -36001,7 +36686,7 @@
      "enunciado": "Montado, o braço dele está dobrado no chão. O que a americana busca?",
      "alternativas": [
       "Esticar o cotovelo dele girando por cima",
-      "Torcer o ombro com o punho dele no chão",
+      "Torcer o ombro com o punho dele preso",
       "Prender o braço junto ao pescoço e apertar",
       "Fechar as pernas no braço e na cabeça dele"
      ],
@@ -36079,7 +36764,7 @@
       "Insistir na americana puxando mais forte",
       "Soltar o braço e voltar à montada baixa",
       "Dobrar o braço dele de volta na força",
-      "Armlock no braço esticado, girando"
+      "Armlock, girando sobre o cotovelo"
      ],
      "correta": 3,
      "explicacao": "Certo: o braço esticado abre o armlock após americana (M13).",
@@ -36117,7 +36802,7 @@
       "A figura 4 passa por cima do braço dele",
       "O braço dele fica esticado, não dobrado",
       "O punho sai do chão para subir o cotovelo",
-      "Só a posição: aqui você está montado"
+      "Só a posição de quem ataca"
      ],
      "correta": 3,
      "explicacao": "Certo: a mecânica é a da L01; muda o lugar de onde você ataca.",
@@ -36147,6 +36832,11 @@
       "Depois do tapinha, qualquer pressão a mais é risco de lesão."
      ]
     }
+   ],
+   "apelidos": [
+    "americana from mount",
+    "keylock from mount",
+    "ude garami da montada"
    ]
   },
   {
@@ -36256,7 +36946,7 @@
       "Torcer o ombro com o punho dele no chão",
       "Prender o braço junto ao pescoço e descer",
       "Acompanhar quando ele vira de lado",
-      "Finalizar o braço girando da montada"
+      "Finalizar o cotovelo girando por cima"
      ],
      "correta": 3,
      "explicacao": "Certo: você gira da montada e estica o braço isolado.",
@@ -36388,7 +37078,7 @@
      "alternativas": [
       "Sobe o quadril rápido para ele não fugir",
       "Puxa o braço com força até ele bater",
-      "Sobe o quadril devagar e solta no tapinha",
+      "Junta os joelhos e sobe o quadril aos poucos",
       "Segura a pressão um pouco depois do tapinha"
      ],
      "correta": 2,
@@ -36400,6 +37090,10 @@
       "Depois do tapinha, qualquer pressão a mais é risco de lesão."
      ]
     }
+   ],
+   "apelidos": [
+    "armbar from mount",
+    "chave de braço da montada"
    ]
   },
   {
@@ -36622,6 +37316,10 @@
       "Depois do tapinha, qualquer pressão a mais é risco de lesão."
      ]
     }
+   ],
+   "apelidos": [
+    "ezekiel choke from mount",
+    "sode guruma jime da montada"
    ]
   },
   {
@@ -36691,7 +37389,7 @@
      "enunciado": "Na montada, você empurra o braço dele até cruzar o pescoço. O que você busca?",
      "alternativas": [
       "Esticar o braço dele girando para o lado",
-      "Usar o braço cruzado para fechar o estrangulamento",
+      "Fechar o estrangulamento com o ombro dele",
       "Torcer o ombro com o punho no chão",
       "Fechar as pernas em triângulo no pescoço"
      ],
@@ -36837,6 +37535,11 @@
       "Certo: a chave é a mesma; na M09 você parte da montada e desce."
      ]
     }
+   ],
+   "apelidos": [
+    "arm triangle from mount",
+    "triângulo de braço da montada",
+    "kata gatame da montada"
    ]
   },
   {
@@ -37027,7 +37730,7 @@
      "tipo": "situacao",
      "enunciado": "Na montada técnica, ele para de virar e estica o braço de cima para te empurrar. Que ataque aproveita isso?",
      "alternativas": [
-      "O armlock, isolando o braço esticado",
+      "O armlock, isolando esse braço",
       "A gola cruzada, com a mão funda",
       "A americana, com o punho no chão",
       "O mata-leão, com o braço no pescoço"
@@ -37060,6 +37763,9 @@
       "Da guarda para a montada é passagem, outro bloco."
      ]
     }
+   ],
+   "apelidos": [
+    "technical mount"
    ]
   },
   {
@@ -37290,6 +37996,10 @@
       "Certo: virando de bruços, ele entrega as costas."
      ]
     }
+   ],
+   "apelidos": [
+    "mount to back",
+    "da montada para as costas"
    ]
   },
   {
@@ -37475,7 +38185,7 @@
      "enunciado": "O triângulo aperta o pescoço do parceiro. Como apertar no treino?",
      "alternativas": [
       "De uma vez, antes de ele girar",
-      "Devagar, soltando no primeiro tapinha",
+      "Aos poucos, abrindo as pernas no primeiro tapinha",
       "Segurando um pouco após o tapinha",
       "Até ele bater duas vezes, para confirmar"
      ],
@@ -37507,6 +38217,10 @@
       "Descer para o lado oposto é o katagatame da montada (M09)."
      ]
     }
+   ],
+   "apelidos": [
+    "mounted triangle",
+    "triangle from mount"
    ]
   },
   {
@@ -37584,7 +38298,7 @@
      "enunciado": "Na montada, você ataca a americana e ele estica o braço para defender. O que buscar?",
      "alternativas": [
       "Insistir na americana com mais força",
-      "Usar o braço esticado para o armlock",
+      "Seguir para o armlock",
       "Soltar e voltar a estabilizar a montada",
       "Trocar para a gola cruzada da montada"
      ],
@@ -37679,7 +38393,7 @@
      "enunciado": "Você girou sem soltar o braço esticado. Como terminar a finalização?",
      "alternativas": [
       "Descer para o lado e fechar as mãos",
-      "Sentar, apertar os joelhos e finalizar",
+      "Sentar, apertar os joelhos e subir o quadril",
       "Levantar o cotovelo com o punho no chão",
       "Fazer o cinto e colocar os ganchos"
      ],
@@ -37730,6 +38444,10 @@
       "Certo: a chave é a mesma; muda o gatilho, a defesa da americana."
      ]
     }
+   ],
+   "apelidos": [
+    "armbar from americana",
+    "da americana para o armlock"
    ]
   },
   {
@@ -37954,6 +38672,9 @@
       "Um tapinha já basta; esperar outro é erro de segurança."
      ]
     }
+   ],
+   "apelidos": [
+    "parallel collar choke from mount"
    ]
   },
   {
@@ -38172,6 +38893,10 @@
       "Certo: é o pré-requisito da S01, o que você não pode entregar."
      ]
     }
+   ],
+   "apelidos": [
+    "mount retention against bridge",
+    "segurar o upa"
    ]
   },
   {
@@ -38432,6 +39157,10 @@
       "Braço solto longe do corpo deixa o cinto de segurança passar."
      ]
     }
+   ],
+   "apelidos": [
+    "back take from turtle",
+    "costas da tartaruga"
    ]
   },
   {
@@ -38602,7 +39331,7 @@
      "enunciado": "Você sobe pelas costas, mas sobra espaço entre o seu peito e ele. O que ajustar?",
      "alternativas": [
       "Soltar a guarda logo para ganhar velocidade",
-      "Colar o peito antes de soltar a guarda",
+      "Colar nele antes de soltar a guarda",
       "Puxar a gola para estrangular dali mesmo",
       "Afastar o quadril para enxergar os ganchos"
      ],
@@ -38653,6 +39382,9 @@
       "Certo: sem o braço na frente, ele não bloqueia a sua subida."
      ]
     }
+   ],
+   "apelidos": [
+    "back take from closed guard"
    ]
   },
   {
@@ -38729,7 +39461,7 @@
      "enunciado": "Por baixo da meia guarda, com o underhook, o que esta técnica busca?",
      "alternativas": [
       "Virar por cima e estabilizar na frente dele",
-      "Sair por baixo e subir pelas costas dele",
+      "Sair pelo lado e subir pelas costas dele",
       "Entrar fundo embaixo das pernas dele",
       "Fechar a guarda e atacar a gola dele"
      ],
@@ -38875,6 +39607,9 @@
       "Subir pela frente não tira o whizzer; ele pesa mais em você."
      ]
     }
+   ],
+   "apelidos": [
+    "back take from half guard"
    ]
   },
   {
@@ -39046,7 +39781,7 @@
      "alternativas": [
       "Soltar as pernas dele e se levantar",
       "Parar e firmar o 100 kg do lado",
-      "Colar o peito e seguir o giro dele",
+      "Colar o tronco e seguir o giro dele",
       "Puxar a perna dele para uma chave"
      ],
      "correta": 2,
@@ -39083,7 +39818,7 @@
      "enunciado": "Por que manter o peito colado durante o giro dele?",
      "alternativas": [
       "Para empurrar ele de volta para a guarda",
-      "Para seguir o giro dele sem abrir espaço",
+      "Para acompanhar o movimento sem abrir espaço",
       "Para segurar a cabeça dele no chão",
       "Para poder soltar as mãos das pernas"
      ],
@@ -39096,6 +39831,9 @@
       "O peito colado não serve para soltar as pegadas antes da hora."
      ]
     }
+   ],
+   "apelidos": [
+    "back take from stack"
    ]
   },
   {
@@ -39261,7 +39999,7 @@
      "enunciado": "Você acabou de chegar às costas dele. Qual é o objetivo desta técnica?",
      "alternativas": [
       "Estrangular com o braço em volta do pescoço",
-      "Controlar as costas com cinto e ganchos",
+      "Ficar nas costas com cinto e ganchos",
       "Travar o tronco com as pernas em triângulo",
       "Trocar de lado quando ele escorrega"
      ],
@@ -39407,6 +40145,12 @@
       "Certo: peito colado é ponto de atenção; o espaço dá a fuga."
      ]
     }
+   ],
+   "apelidos": [
+    "seat belt",
+    "hooks",
+    "seatbelt",
+    "ganchos nas costas"
    ]
   },
   {
@@ -39626,7 +40370,7 @@
      "enunciado": "Ele segura o seu braço do mata-leão com as duas mãos. O que tentar?",
      "alternativas": [
       "Insistir no mata-leão completo com força",
-      "Encurtar o braço no mata-leão curto",
+      "Encurtar a pegada no mata-leão curto",
       "Soltar os ganchos para ajudar com as pernas",
       "Largar o cinto e brigar pelos punhos dele"
      ],
@@ -39665,7 +40409,7 @@
      "alternativas": [
       "Fecha rápido para ele não ter tempo de defender",
       "Aperta forte de uma vez até ele bater",
-      "Fecha os cotovelos devagar e solta no tapinha",
+      "Aperta aos poucos e solta quando ele bater",
       "Mantém o aperto um pouco depois do tapinha"
      ],
      "correta": 2,
@@ -39677,6 +40421,12 @@
       "Depois do tapinha, qualquer pressão a mais é risco de lesão."
      ]
     }
+   ],
+   "apelidos": [
+    "rear naked choke",
+    "rnc",
+    "hadaka jime",
+    "mata leão das costas"
    ]
   },
   {
@@ -39806,7 +40556,7 @@
      "enunciado": "Por que puxar a gola para baixo com uma mão antes da pegada funda?",
      "alternativas": [
       "Para derrubar ele de costas no chão",
-      "Para a outra mão entrar mais funda na gola",
+      "Para a outra mão entrar mais fundo",
       "Para abrir espaço para o armlock das costas",
       "Para tirar a mão dele da sua própria gola"
      ],
@@ -39826,7 +40576,7 @@
      "alternativas": [
       "Aperta igual, só demora um pouco mais",
       "Ele bate rápido porque a gola corta mais",
-      "A gola não aperta e ele desfaz a pegada",
+      "A gola não aperta e ele se solta",
       "A outra mão compensa e fecha o aperto"
      ],
      "correta": 2,
@@ -39914,6 +40664,12 @@
       "Certo: pressão devagar dá tempo de bater; solte no primeiro tapinha."
      ]
     }
+   ],
+   "apelidos": [
+    "cross lapel choke from back",
+    "sliding collar choke",
+    "okuri eri jime",
+    "lapela das costas"
    ]
   },
   {
@@ -40151,6 +40907,10 @@
       "Pernas em triângulo no tronco é o triângulo de corpo (C11)."
      ]
     }
+   ],
+   "apelidos": [
+    "bow and arrow choke",
+    "estrangulamento arco e flecha"
    ]
   },
   {
@@ -40232,7 +40992,7 @@
      "tipo": "objetivo",
      "enunciado": "Nas costas, ele defende o pescoço com um braço só. O que o armlock das costas ataca?",
      "alternativas": [
-      "O braço que ele usa para defender o pescoço",
+      "O membro que ele usa como defesa",
       "O pescoço, puxando a gola e a calça dele",
       "O tronco, apertado com as pernas em triângulo",
       "O pescoço, com as duas mãos cruzadas na lapela"
@@ -40290,7 +41050,7 @@
      "enunciado": "No giro para o armlock, você perde o controle das costas. O que acontece?",
      "alternativas": [
       "O braço estica sozinho e a chave fica mais forte",
-      "Ele puxa o braço e escapa da posição de costas",
+      "Ele puxa o braço e escapa da posição",
       "Ele fica preso porque o seu quadril está de lado",
       "Ele perde a base e você monta sem esforço"
      ],
@@ -40309,7 +41069,7 @@
      "enunciado": "Você isolou o braço, mas ele puxa de volta e deixa o pescoço livre. O que atacar?",
      "alternativas": [
       "Trocar de lado e recolocar os dois ganchos",
-      "Voltar ao pescoço com o mata-leão",
+      "Fechar o mata-leão",
       "Soltar o gancho de baixo e subir na montada",
       "Rolar para o lado e pôr o segundo gancho"
      ],
@@ -40379,6 +41139,10 @@
       "Está invertido: o arco e flecha (C08) usa gola; o armlock vale com e sem kimono."
      ]
     }
+   ],
+   "apelidos": [
+    "armbar from back",
+    "chave de braço das costas"
    ]
   },
   {
@@ -40604,6 +41368,11 @@
       "Sair de lado e esticar é o arco e flecha (C08)."
      ]
     }
+   ],
+   "apelidos": [
+    "body triangle",
+    "triângulo no corpo",
+    "cadeado nas costas"
    ]
   },
   {
@@ -40689,7 +41458,7 @@
       "Atacar o braço que ficou longe do pescoço",
       "Soltar o cinto e segurar o quadril dele",
       "Fechar os pés na frente da barriga dele",
-      "Trocar de lado e manter as costas"
+      "Trocar de lado e seguir no controle"
      ],
      "correta": 3,
      "explicacao": "Certo: troca de lado, cinto mantido e ganchos de volta.",
@@ -40706,7 +41475,7 @@
      "enunciado": "Durante a troca de lado, o que precisa continuar firme?",
      "alternativas": [
       "O gancho do lado para onde ele escorrega",
-      "O cinto de segurança bem firme no tronco dele",
+      "O cinto de segurança no tronco dele",
       "A gola funda com uma mão no pescoço",
       "O triângulo de pernas travado no tronco"
      ],
@@ -40833,6 +41602,10 @@
       "Segurar a gola é defesa de estrangulamento, não fuga para o lado."
      ]
     }
+   ],
+   "apelidos": [
+    "back retention",
+    "recuperar o gancho"
    ]
   },
   {
@@ -40954,7 +41727,7 @@
      "tipo": "principio",
      "enunciado": "Por que manter o peso em cima dele durante a troca para a montada?",
      "alternativas": [
-      "Sem peso, ele cria espaço e vira de frente",
+      "Sem pressão, ele cria espaço e vira de frente",
       "Para soltar o cinto e girar mais rápido",
       "Para ele voltar aos 4 apoios por baixo",
       "Para ganhar tempo e recolocar os ganchos"
@@ -40993,7 +41766,7 @@
      "enunciado": "Você chegou à montada saindo das costas. O que fazer primeiro?",
      "alternativas": [
       "Atacar a gola cruzada antes que ele se mexa",
-      "Estabilizar a montada antes de atacar",
+      "Estabilizar por cima antes de atacar",
       "Subir os joelhos até as axilas na hora",
       "Deixar ele virar para voltar às costas"
      ],
@@ -41063,6 +41836,9 @@
       "Recuar devolve espaço para ele recuperar a guarda."
      ]
     }
+   ],
+   "apelidos": [
+    "back to mount"
    ]
   },
   {
@@ -41187,7 +41963,7 @@
      "tipo": "principio",
      "enunciado": "Por que girar para as costas sem tirar o peso de cima dele?",
      "alternativas": [
-      "Sem o peso, ele levanta e recompõe a postura",
+      "Sem pressão, ele levanta e recompõe a postura",
       "Para ficar leve e girar mais rápido em volta",
       "Para manter a cabeça dele colada no seu peito",
       "Para pôr os ganchos antes de fechar o cinto"
@@ -41296,6 +42072,9 @@
       "Sem quadril no chão não há sprawl; a base vem dele."
      ]
     }
+   ],
+   "apelidos": [
+    "back take from sprawl"
    ]
   },
   {
@@ -41405,7 +42184,7 @@
      "enunciado": "Por que fazer o cinto de segurança firme antes de rolar?",
      "alternativas": [
       "Para soltar o peso e rolar mais leve",
-      "Sem o cinto, ele escapa durante o rolamento",
+      "Sem ele, o parceiro escapa no rolamento",
       "Para cruzar os pés firmes na barriga dele",
       "Para ter uma mão livre e puxar a perna dele"
      ],
@@ -41424,7 +42203,7 @@
      "enunciado": "Você força o segundo gancho com ele firme na base, sem peso nas costas. O que acontece?",
      "alternativas": [
       "O gancho entra fácil pelo meio das pernas",
-      "Ele te derruba e você sai das costas",
+      "Ele te derruba e você perde a posição",
       "Ele vira de frente e você monta nele",
       "Ele fecha os cotovelos e você finaliza"
      ],
@@ -41513,6 +42292,10 @@
       "Ao conduzir o tronco pelo braço de baixo, você cria espaço para entrar com o segundo gancho."
      ]
     }
+   ],
+   "apelidos": [
+    "second hook",
+    "colocar o segundo gancho"
    ]
   },
   {
@@ -41775,6 +42558,11 @@
       "Força total tira o seu controle; no treino a projeção é controlada."
      ]
     }
+   ],
+   "apelidos": [
+    "major hip throw",
+    "queda de quadril",
+    "ogoshi"
    ]
   },
   {
@@ -41891,7 +42679,7 @@
       "Para apertar o pescoço e ele desistir da luta",
       "Para ele ficar de frente e você ir na perna",
       "Para você ficar de costas sem atravessar o quadril",
-      "Porque o corpo segue a cabeça e perde o equilíbrio"
+      "Porque o corpo segue junto e perde o equilíbrio"
      ],
      "correta": 3,
      "explicacao": "Certo: kuzushi; para onde a cabeça vai, o corpo dele vai junto.",
@@ -41997,6 +42785,11 @@
       "Cair por cima do pescoço é o que a ficha proíbe: risco grave."
      ]
     }
+   ],
+   "apelidos": [
+    "head and hip throw",
+    "queda de cabeça e quadril",
+    "koshiguruma"
    ]
   },
   {
@@ -42223,6 +43016,11 @@
       "Bater o braço no chão faz parte do ukemi e protege quem cai."
      ]
     }
+   ],
+   "apelidos": [
+    "sweeping hip throw",
+    "haraigoshi",
+    "varrida de quadril"
    ]
   },
   {
@@ -42400,7 +43198,7 @@
      "alternativas": [
       "Porque ele está com o peso nos calcanhares",
       "Porque ele está de costas para você, sem pegada",
-      "Porque o peso dele já está à frente, desequilibrado",
+      "Porque o tronco dele já está inclinado à frente",
       "Porque ele está com as duas pernas bem plantadas"
      ],
      "correta": 2,
@@ -42418,7 +43216,7 @@
      "enunciado": "Você projeta com Uchi-mata e cai junto, com um braço solto no chão. Qual o risco?",
      "alternativas": [
       "Ele levanta e volta a pegar a sua perna",
-      "Ele ataca o armlock no braço exposto",
+      "Ele ataca o armlock no lado exposto",
       "Ele pega a guilhotina pela sua cabeça baixa",
       "Ele faz o sprawl e trava o seu quadril"
      ],
@@ -42450,6 +43248,10 @@
       "Cair por cima é o que a ficha proíbe: risco para quem cai."
      ]
     }
+   ],
+   "apelidos": [
+    "inner thigh throw",
+    "uchimata"
    ]
   },
   {
@@ -42588,7 +43390,7 @@
      "alternativas": [
       "Ele sobe nas suas costas e cai mais fácil",
       "Você ganha alavanca, porque fica mais alto",
-      "Ele baixa o quadril e trava a sua entrada",
+      "Ele baixa o quadril e trava o seu giro",
       "Ele perde a base e cai para trás sozinho"
      ],
      "correta": 2,
@@ -42627,7 +43429,7 @@
       "Sim: o giro rápido compensa a falta de desequilíbrio",
       "Sim: basta entrar mais alto, de pernas esticadas",
       "Sim: o cotovelo na axila já faz o desequilíbrio",
-      "Não: sem o peso dele à frente, ele trava ou contra-ataca"
+      "Não: sem ele inclinado à frente, ele trava ou contra-ataca"
      ],
      "correta": 3,
      "explicacao": "Certo: kuzushi é o princípio principal; sem ele, a entrada vira contra.",
@@ -42676,6 +43478,12 @@
       "Torcer o braço preso na queda é o risco de lesão que a ficha cita."
      ]
     }
+   ],
+   "apelidos": [
+    "seoi nage",
+    "one arm shoulder throw",
+    "queda de ombro",
+    "ipponseoi"
    ]
   },
   {
@@ -42939,6 +43747,12 @@
       "Perto da parede, força total joga os dois contra o obstáculo: área livre."
      ]
     }
+   ],
+   "apelidos": [
+    "double leg",
+    "double leg takedown",
+    "queda de duas pernas",
+    "morote gari"
    ]
   },
   {
@@ -43113,7 +43927,7 @@
      "enunciado": "Você pega a perna com a cabeça longe e fica parado. O que ele ataca?",
      "alternativas": [
       "Um Uchi-mata, varrendo por dentro das suas pernas",
-      "Uma guilhotina, aproveitando a sua cabeça exposta",
+      "Uma guilhotina, aproveitando o pescoço exposto",
       "Um O-soto-gari, ceifando a sua perna de apoio",
       "Um armlock em pé no braço que segura a perna"
      ],
@@ -43151,7 +43965,7 @@
      "enunciado": "Ele pressiona sua nuca e adianta um pé para aumentar o alcance. Quando iniciar a queda de uma perna?",
      "alternativas": [
       "Esperar ele soltar a nuca para só então entrar",
-      "Entrar na perna adiantada enquanto ele se inclina",
+      "Atacar esse pé enquanto ele se inclina",
       "Recuar e lutar só para tirar a mão da sua nuca",
       "Ficar ereto e empurrar a mão dele com força"
      ],
@@ -43202,6 +44016,10 @@
       "Peso sobre o joelho preso força a articulação: risco de lesão."
      ]
     }
+   ],
+   "apelidos": [
+    "single leg takedown",
+    "queda de uma perna"
    ]
   },
   {
@@ -43330,7 +44148,7 @@
      "enunciado": "Por que jogar o peso dele para trás antes de ceifar?",
      "alternativas": [
       "Para ele avançar o pé e você varrer no meio do passo",
-      "Com o peso na perna de apoio, a ceifada tira a base dele",
+      "Com o apoio carregado, a ceifada tira a base dele",
       "Para baixar o quadril dele e entrar com o seu por baixo",
       "Para soltar as pegadas e ceifar com as mãos livres"
      ],
@@ -43368,7 +44186,7 @@
      "enunciado": "Ele bloqueia sua ceifada externa e transfere o apoio para o outro pé. Qual troca aproveita a distância curta e esse novo apoio?",
      "alternativas": [
       "Insistir na mesma ceifada, só que com mais força",
-      "Trocar para o O-uchi-gari e ceifar por dentro",
+      "Entrar no O-uchi-gari e ceifar por dentro",
       "Soltar as pegadas e recomeçar a luta de longe",
       "Largar a manga e empurrar o peito com as duas mãos"
      ],
@@ -43438,6 +44256,11 @@
       "A mão esticada atrás machuca punho e cotovelo; o ukemi bate o braço todo (F11)."
      ]
     }
+   ],
+   "apelidos": [
+    "major outer reap",
+    "osoto gari",
+    "ceifada por fora"
    ]
   },
   {
@@ -43567,7 +44390,7 @@
      "enunciado": "Por que empurrar o tronco dele junto com a ceifada?",
      "alternativas": [
       "Para ele recuar a perna e abrir espaço para a ceifada",
-      "Sem o empurrão, ele só levanta o pé e continua em pé",
+      "Sem isso, ele só levanta o pé e continua em pé",
       "Para ficar de costas para ele e entrar com o quadril",
       "Para ele cair de frente por cima da sua perna"
      ],
@@ -43675,6 +44498,10 @@
       "A mão esticada atrás machuca punho e cotovelo; o ukemi bate o braço todo (F11)."
      ]
     }
+   ],
+   "apelidos": [
+    "minor inner reap",
+    "kouchi gari"
    ]
   },
   {
@@ -43807,7 +44634,7 @@
      "enunciado": "Você ceifa a perna de trás, mas não empurra. O que acontece?",
      "alternativas": [
       "Ele cai igual, porque a ceifada sozinha tira a base",
-      "Ele se equilibra na outra perna e volta para a base",
+      "Ele se apoia no outro pé e volta para a base",
       "Ele cai de frente, por cima do seu quadril",
       "Ele perde o equilíbrio e você pega as costas"
      ],
@@ -43826,7 +44653,7 @@
      "enunciado": "Ele abre a base para defender o O-uchi-gari. Como combinar a próxima ceifada sem soltar as pegadas?",
      "alternativas": [
       "Insistir na mesma ceifada, agora com mais força",
-      "Trocar para o O-soto-gari, ceifando por fora a perna de apoio",
+      "Entrar no O-soto, ceifando por fora o pé de apoio",
       "Soltar as pegadas e recomeçar a luta de longe",
       "Manter a perna por dentro e alongar o alcance"
      ],
@@ -43845,7 +44672,7 @@
      "enunciado": "Você ceifa, mas há um palmo entre o seu peito e o dele. O que ajustar?",
      "alternativas": [
       "Afastar mais, para a perna ceifar com mais espaço",
-      "Colar o peito no dele para o empurrão virar queda",
+      "Colar o tronco nele para o empurrão virar queda",
       "Virar de costas e encaixar o quadril abaixo do dele",
       "Soltar a gola e empurrar só com a mão da manga"
      ],
@@ -43896,6 +44723,11 @@
       "Braço esticado atrás machuca punho e cotovelo; o ukemi bate o braço todo."
      ]
     }
+   ],
+   "apelidos": [
+    "major inner reap",
+    "ouchi gari",
+    "ceifada por dentro"
    ]
   },
   {
@@ -44027,7 +44859,7 @@
      "enunciado": "Por que jogar o quadril no chão, e não só recuar o corpo?",
      "alternativas": [
       "Para ficar mais leve e sair correndo da pegada dele",
-      "O peso do quadril esmaga a entrada e ele não te levanta",
+      "O peso esmaga a entrada e ele não te levanta",
       "Para deitar de costas e puxar ele para a guarda",
       "Para cair de joelhos e ter mais apoio no chão"
      ],
@@ -44046,7 +44878,7 @@
      "enunciado": "Você cai de joelhos em vez de jogar as pernas para trás. O que acontece?",
      "alternativas": [
       "Você ganha base e ele não consegue avançar",
-      "As pernas ficam no alcance e ele completa a baiana",
+      "Os pés ficam no alcance e ele completa a baiana",
       "Ele fica preso embaixo de você e você pega as costas dele",
       "Ele desiste da baiana e volta a ficar em pé"
      ],
@@ -44135,6 +44967,11 @@
       "Puxar a cabeça para cima com força torce o pescoço dele."
      ]
     }
+   ],
+   "apelidos": [
+    "sprawl defense",
+    "defesa de double leg",
+    "defesa da baiana"
    ]
   },
   {
@@ -44319,7 +45156,7 @@
      "enunciado": "Você encaixou a guilhotina em pé e ele já está te derrubando. Como aproveitar a pegada?",
      "alternativas": [
       "Soltar o pescoço e tentar o sprawl, já atrasado",
-      "Fechar a guarda e terminar como guilhotina da guarda",
+      "Fechar a guarda e terminar o ataque de baixo",
       "Soltar e virar de bruços para não cair de costas",
       "Segurar só a cabeça e cair sentado sem a guarda"
      ],
@@ -44389,6 +45226,9 @@
       "Cair sentado puxando a cabeça dá um tranco no pescoço dele."
      ]
     }
+   ],
+   "apelidos": [
+    "guillotine counter to double leg"
    ]
   },
   {
@@ -44620,6 +45460,10 @@
       "Velocidade e força deixam sem tempo de ajustar o peso na queda."
      ]
     }
+   ],
+   "apelidos": [
+    "valley drop",
+    "taniotoshi"
    ]
   },
   {
@@ -44852,6 +45696,11 @@
       "Agarrado ao seu pescoço, ele não faz o ukemi e cai com os dois."
      ]
     }
+   ],
+   "apelidos": [
+    "back suplex",
+    "suplê",
+    "suplex"
    ]
   },
   {
@@ -44936,7 +45785,7 @@
      "tipo": "objetivo",
      "enunciado": "Ele gira de costas para você, entrando com o quadril. O que esta técnica busca?",
      "alternativas": [
-      "Travar a entrada dele e levá-lo para baixo",
+      "Travar o giro dele e levá-lo para baixo",
       "Cair junto para o lado, com a perna atrás dele",
       "Abraçar e projetá-lo para trás, por cima de você",
       "Empurrar as costas dele e recompor a sua base"
@@ -44955,7 +45804,7 @@
      "tipo": "prerequisito",
      "enunciado": "Ele começa a girar para a entrada de quadril. Qual é a sua primeira ação?",
      "alternativas": [
-      "Baixar o quadril e o centro de gravidade",
+      "Descer a base e o centro de gravidade",
       "Abraçar a cintura dele com o corpo ereto",
       "Puxar a manga dele para a frente com força",
       "Passar a perna por trás das pernas dele"
@@ -44975,7 +45824,7 @@
      "enunciado": "Por que baixar o quadril antes de abraçar a cintura dele?",
      "alternativas": [
       "Assim você fica de frente e trava o tronco dele",
-      "Com a base baixa, o quadril dele não te levanta",
+      "Com a base firme, ele não consegue te levantar",
       "Assim ele desiste do giro e volta para a pegada",
       "Assim você puxa ele para a frente, ajudando a queda"
      ],
@@ -44995,7 +45844,7 @@
      "alternativas": [
       "Você ainda o levanta, só que com mais esforço",
       "Ele perde a base e cai de costas sozinho",
-      "Você é projetado por cima do quadril dele",
+      "Você é projetado por cima dele",
       "Você passa para o ura-nage sem perder nada"
      ],
      "correta": 2,
@@ -45083,6 +45932,10 @@
       "Força e velocidade tiram do parceiro o tempo de amortecer."
      ]
     }
+   ],
+   "apelidos": [
+    "hip throw counter",
+    "contra golpe de quadril"
    ]
   },
   {
@@ -45305,6 +46158,10 @@
       "Certo: a manga presa guia a queda; ele precisa saber amortecer."
      ]
     }
+   ],
+   "apelidos": [
+    "sasae",
+    "propping ankle throw"
    ]
   },
   {
@@ -45423,7 +46280,7 @@
      "tipo": "principio",
      "enunciado": "Por que varrer antes de o peso dele cair no pé?",
      "alternativas": [
-      "Pé sem peso desliza; com peso, ele fica preso",
+      "Pé leve desliza; pé carregado fica preso",
       "Assim a varrida sobe e pega o joelho dele",
       "Assim dá tempo de entrar com o quadril depois",
       "Assim ele cai para trás, longe de você"
@@ -45532,6 +46389,12 @@
       "Sem a manga ele cai sem apoio e pode bater ombro ou cabeça."
      ]
     }
+   ],
+   "apelidos": [
+    "foot sweep",
+    "rasteira",
+    "varrida de pé",
+    "deashi barai"
    ]
   },
   {
@@ -45648,7 +46511,7 @@
      "alternativas": [
       "Para ele dobrar o joelho e sentar no chão",
       "Para você entrar com o quadril em seguida",
-      "Com o peso à frente, o joelho travado vira eixo",
+      "Com ele inclinado, o joelho travado vira eixo",
       "Para o peso dele ir para o pé de trás"
      ],
      "correta": 2,
@@ -45755,6 +46618,10 @@
       "Empurrar o joelho até ceder machuca e não faz a queda."
      ]
     }
+   ],
+   "apelidos": [
+    "knee wheel",
+    "roda no joelho"
    ]
   },
   {
@@ -45885,7 +46752,7 @@
      "alternativas": [
       "Ele sobe igual, porque a faixa basta",
       "Ele cai para trás, por cima da sua perna",
-      "Só o braço puxa e ele fica firme em pé",
+      "Só o braço trabalha e ele fica firme em pé",
       "Vira um O-goshi sem perder força"
      ],
      "correta": 2,
@@ -45973,6 +46840,10 @@
       "Certo: manga presa guia a queda; ele precisa saber amortecer."
      ]
     }
+   ],
+   "apelidos": [
+    "lifting hip throw",
+    "queda de quadril pela faixa"
    ]
   },
   {
@@ -46137,7 +47008,7 @@
     {
      "id": "Q20-Q6",
      "tipo": "situacao",
-     "enunciado": "Você levanta a coxa dele com a mola, mas ele escorrega e não gira. O que faltou?",
+     "enunciado": "Você levanta a coxa dele, mas ele escorrega e não gira. O que faltou?",
      "alternativas": [
       "Esticar a perna e varrer mais longe",
       "Soltar a manga para girar mais livre",
@@ -46191,6 +47062,9 @@
       "Certo: manga presa e base firme controlam a queda dele."
      ]
     }
+   ],
+   "apelidos": [
+    "spring hip throw"
    ]
   },
   {
@@ -46307,7 +47181,7 @@
     {
      "id": "GM01-Q2",
      "tipo": "prerequisito",
-     "enunciado": "Sentado de frente para ele, qual é a primeira ação para montar a De La Riva?",
+     "enunciado": "Sentado diante dele, qual é a primeira ação para montar a De La Riva?",
      "alternativas": [
       "Pegar o tornozelo da perna da frente",
       "Enrolar a lapela atrás da perna dele",
@@ -46349,7 +47223,7 @@
      "alternativas": [
       "Senta no seu quadril e amassa o X",
       "Desfaz o laço com a mão livre",
-      "Chuta o gancho para fora e passa a guarda",
+      "Chuta a perna para fora e avança na guarda",
       "Troca de lado e tenta o passo longo"
      ],
      "correta": 2,
@@ -46437,6 +47311,10 @@
       "Isso é da worm guard (GM07)."
      ]
     }
+   ],
+   "apelidos": [
+    "dlr",
+    "de la riva guard"
    ]
   },
   {
@@ -46558,7 +47436,7 @@
      "tipo": "prerequisito",
      "enunciado": "Qual pegada acompanha o gancho por dentro da perna da frente?",
      "alternativas": [
-      "Calça ou manga do mesmo lado do gancho",
+      "Calça ou manga do mesmo lado",
       "Gola do lado oposto, puxada ao seu peito",
       "Faixa dele, na altura da cintura",
       "Lapela puxada atrás da perna"
@@ -46597,7 +47475,7 @@
      "enunciado": "Você fica de costas retas no chão. O que o passador faz?",
      "alternativas": [
       "Perde a base e cai para o lado do gancho",
-      "Amassa o seu peito e fecha a passagem",
+      "Amassa o seu peito e estabiliza por cima",
       "Fica preso, porque o gancho puxa a coxa",
       "Volta para trás e perde a pressão"
      ],
@@ -46686,6 +47564,11 @@
       "Isso pede outra defesa, como na guarda X (GM03)."
      ]
     }
+   ],
+   "apelidos": [
+    "rdlr",
+    "de la riva invertida",
+    "reverse de la riva guard"
    ]
   },
   {
@@ -46922,6 +47805,9 @@
       "Isso é da worm guard (GM07)."
      ]
     }
+   ],
+   "apelidos": [
+    "x guard"
    ]
   },
   {
@@ -47181,6 +48067,12 @@
       "Sem puxar, ele só gira e escapa."
      ]
     }
+   ],
+   "apelidos": [
+    "slx",
+    "single leg x guard",
+    "ashi garami da guarda",
+    "x de uma perna"
    ]
   },
   {
@@ -47326,7 +48218,7 @@
       "Ajoelha e passa pelo lado de fora do gancho",
       "Cai de lado preso pelo braço enrolado",
       "Fica preso, sem poder abaixar a base",
-      "Puxa o braço e escapa do laço"
+      "Puxa o braço e se solta"
      ],
      "correta": 3,
      "explicacao": "Certo: é o erro comum da guarda laço.",
@@ -47359,7 +48251,7 @@
     {
      "id": "GM05-Q6",
      "tipo": "situacao",
-     "enunciado": "Ele abaixa a base e tenta desfazer o laço com a mão livre. O que fazer?",
+     "enunciado": "Ele abaixa a base e tenta soltar o braço com a mão livre. O que fazer?",
      "alternativas": [
       "Soltar a manga e pegar o tornozelo dele",
       "Puxar a manga e deixar o laço mais fundo",
@@ -47413,6 +48305,10 @@
       "Pés no chão não prendem o braço dele."
      ]
     }
+   ],
+   "apelidos": [
+    "lasso guard",
+    "guarda lasso"
    ]
   },
   {
@@ -47456,6 +48352,7 @@
     "GM02",
     "GM04",
     "PE06",
+    "PE07",
     "PE11",
     "RA09",
     "RA10"
@@ -47467,6 +48364,10 @@
     },
     {
      "id": "PE06",
+     "tipo": "vizinho"
+    },
+    {
+     "id": "PE07",
      "tipo": "vizinho"
     },
     {
@@ -47590,7 +48491,7 @@
      "alternativas": [
       "Deita também e puxa o calcanhar para o peito",
       "Solta as pernas e recua sentado no chão",
-      "Senta, segura o pé dele e gira para a perna presa",
+      "Senta, controla o pé dele e gira para a perna presa",
       "Cruza os pés por fora e espera ele girar"
      ],
      "correta": 2,
@@ -47659,6 +48560,11 @@
       "Isso é de outros controles, e não da perna presa."
      ]
     }
+   ],
+   "apelidos": [
+    "fifty fifty",
+    "cinquenta cinquenta",
+    "50 50 guard"
    ]
   },
   {
@@ -47885,6 +48791,11 @@
       "Fora do alcance, você não controla a perna."
      ]
     }
+   ],
+   "apelidos": [
+    "lapel guard",
+    "guarda de lapela",
+    "guarda minhoca"
    ]
   },
   {
@@ -48066,7 +48977,7 @@
       "Solta a perna presa e estica os braços",
       "Tira a cabeça de baixo e abraça o tronco",
       "Empurra o joelho livre com as duas mãos",
-      "Levanta o pé apoiado e empurra a perna presa"
+      "Levanta esse pé e empurra a perna presa"
      ],
      "correta": 3,
      "explicacao": "Certo: sem o apoio do pé, não há onde ele se segurar (RA06).",
@@ -48134,6 +49045,10 @@
       "Certo: ombros embaixo do quadril seguram a posição."
      ]
     }
+   ],
+   "apelidos": [
+    "deep half guard",
+    "half profunda"
    ]
   },
   {
@@ -48257,7 +49172,7 @@
      "enunciado": "Por que esticar o lockdown quando ele pressiona?",
      "alternativas": [
       "Aproxima o peito dele e facilita o cross-face",
-      "Estica a perna dele, criando espaço e tirando a pressão",
+      "Alonga a perna dele, cria espaço e alivia o peso",
       "Solta os pés para você trocar de lado",
       "Deixa você de costas, mais seguro"
      ],
@@ -48365,6 +49280,10 @@
       "Sem o lockdown, a perna dele escapa."
      ]
     }
+   ],
+   "apelidos": [
+    "lockdown",
+    "half guard lockdown"
    ]
   },
   {
@@ -48608,6 +49527,10 @@
       "Certo: a perna de fora controla a distância."
      ]
     }
+   ],
+   "apelidos": [
+    "k guard",
+    "guarda k"
    ]
   },
   {
@@ -48760,7 +49683,7 @@
      "tipo": "erro",
      "enunciado": "Você rola em cima do pescoço. O que acontece?",
      "alternativas": [
-      "Machuca o pescoço e deixa a cabeça presa",
+      "Força a coluna cervical e deixa a cabeça presa",
       "Fica mais rápido e o gancho volta antes",
       "Perde só um pouco de distância",
       "O passador perde a base e cai"
@@ -48850,6 +49773,11 @@
       "Os joelhos ficam perto do peito, não esticados."
      ]
     }
+   ],
+   "apelidos": [
+    "inverted guard",
+    "tornado guard",
+    "inversão"
    ]
   },
   {
@@ -48932,7 +49860,7 @@
     {
      "id": "GM12-Q1",
      "tipo": "objetivo",
-     "enunciado": "Qual é a meta da canela na canela (shin-to-shin)?",
+     "enunciado": "Qual é a meta do shin-to-shin?",
      "alternativas": [
       "Prender o tornozelo com o gancho por fora",
       "Rolar sobre os ombros para recolocar a guarda",
@@ -49081,6 +50009,10 @@
       "Sobre o joelho, a canela não colada alcança."
      ]
     }
+   ],
+   "apelidos": [
+    "shin to shin guard",
+    "canela com canela"
    ]
   },
   {
@@ -49333,6 +50265,10 @@
       "Empurrar o queixo dele é pegada de risco e não ajuda o giro."
      ]
     }
+   ],
+   "apelidos": [
+    "berimbolo sweep",
+    "bolo"
    ]
   },
   {
@@ -49586,6 +50522,10 @@
       "Prender o pescoço dele não protege o seu e pode machucar o parceiro."
      ]
     }
+   ],
+   "apelidos": [
+    "kiss of the dragon",
+    "beijo do dragão"
    ]
   },
   {
@@ -49729,7 +50669,7 @@
      "alternativas": [
       "Ele cai por cima e você fica no 100 kg",
       "A perna dele sai sozinha e você sobe",
-      "Ele mantém a base e você gira sem varrer nada",
+      "Ele mantém a base e você roda sem varrer nada",
       "Você termina nas costas dele sem esforço"
      ],
      "correta": 2,
@@ -49817,6 +50757,9 @@
       "Soltar a perna acaba com a pegada e não protege nada."
      ]
     }
+   ],
+   "apelidos": [
+    "tornado sweep"
    ]
   },
   {
@@ -49957,7 +50900,7 @@
      "alternativas": [
       "Ele cai de lado e você sobe sem esforço",
       "Ele perde o braço e você fica no 100 kg",
-      "Ele recupera a base e a raspagem não termina",
+      "Ele recupera a base e fica em cima",
       "O pé fica livre e você chega às costas"
      ],
      "correta": 2,
@@ -50010,7 +50953,7 @@
     {
      "id": "RA04-Q7",
      "tipo": "comparacao",
-     "enunciado": "Laço e aranha (R18) são raspagens vizinhas. Qual a marca da raspagem laço?",
+     "enunciado": "Aranha (R18) e esta raspagem são vizinhas. Qual a marca desta?",
      "alternativas": [
       "Os dois pés nos bíceps, esticando as pernas",
       "Gancho por dentro da perna da frente",
@@ -50045,6 +50988,10 @@
       "Esperar devolve a base a ele."
      ]
     }
+   ],
+   "apelidos": [
+    "lasso sweep",
+    "raspagem do laço"
    ]
   },
   {
@@ -50276,6 +51223,9 @@
       "Voltar à worm guard desfaz a vantagem."
      ]
     }
+   ],
+   "apelidos": [
+    "worm guard sweep"
    ]
   },
   {
@@ -50508,6 +51458,10 @@
       "Puxar a calça na cintura não tira o apoio do pé."
      ]
     }
+   ],
+   "apelidos": [
+    "waiter sweep",
+    "raspagem do garçom"
    ]
   },
   {
@@ -50734,6 +51688,10 @@
       "Parar de resistir pode ser tarde demais para a virilha."
      ]
     }
+   ],
+   "apelidos": [
+    "electric chair sweep",
+    "cadeira elétrica"
    ]
   },
   {
@@ -50885,7 +51843,7 @@
      "alternativas": [
       "Ele cai sentado e você passa fácil",
       "Ele fica preso e você levanta rápido",
-      "Perde a vantagem e ele pode atacar sua perna",
+      "Você perde a vantagem e ele pode atacar o seu pé",
       "Você termina por cima com controle"
      ],
      "correta": 2,
@@ -50973,6 +51931,10 @@
       "A perna de dentro sobe no meio; soltar ali ainda é cedo."
      ]
     }
+   ],
+   "apelidos": [
+    "slx sweep",
+    "single leg x sweep"
    ]
   },
   {
@@ -51105,7 +52067,7 @@
      "tipo": "principio",
      "enunciado": "Por que puxar a perna de trás antes de empurrar a da frente?",
      "alternativas": [
-      "Tira a base de trás para a da frente cair",
+      "Tira o apoio que seguraria a queda",
       "Para ele pisar à frente e recuperar",
       "Para a perna da frente soltar o gancho",
       "Para você ficar longe e evitar a passagem"
@@ -51162,7 +52124,7 @@
      "tipo": "situacao",
      "enunciado": "Gancho por dentro e calça de trás presa. O que faz primeiro?",
      "alternativas": [
-      "Puxar a perna de trás com a mão",
+      "Puxar a calça com a mão",
       "Empurrar com o gancho antes de puxar",
       "Levar a cabeça sob o quadril dele",
       "Soltar a calça e sentar"
@@ -51214,6 +52176,9 @@
       "Ficar deitado, sem subir, deixa você embaixo dele."
      ]
     }
+   ],
+   "apelidos": [
+    "rdlr sweep"
    ]
   },
   {
@@ -51445,6 +52410,9 @@
       "Cruzar sobre o joelho dele expõe o seu joelho e o seu pé."
      ]
     }
+   ],
+   "apelidos": [
+    "fifty fifty sweep"
    ]
   },
   {
@@ -51681,6 +52649,11 @@
       "Passar sob o braço dele expõe você à reação dele."
      ]
     }
+   ],
+   "apelidos": [
+    "arm drag",
+    "arm drag back take",
+    "puxada de braço"
    ]
   },
   {
@@ -51803,7 +52776,7 @@
      "tipo": "principio",
      "enunciado": "Por que controlar o quadril dele ao sair por trás?",
      "alternativas": [
-      "Sem o giro do quadril dele, ele não volta de frente",
+      "Sem esse giro, ele não volta de frente",
       "Para ele afastar a perna presa",
       "Para você ficar embaixo do peso dele",
       "Para o gancho entrar sem agarrar a faixa"
@@ -51860,7 +52833,7 @@
      "tipo": "situacao",
      "enunciado": "Ele gira o quadril para ficar de frente. O que você faz?",
      "alternativas": [
-      "Controla o quadril e sai por trás",
+      "Trava esse movimento e sai por trás",
       "Sobe pela frente com a cabeça",
       "Solta a perna presa e levanta para passar",
       "Abre a guarda e fecha as pernas nele"
@@ -51912,6 +52885,9 @@
       "Fechar a guarda desfaz o ataque."
      ]
     }
+   ],
+   "apelidos": [
+    "deep half back take"
    ]
   },
   {
@@ -52073,7 +53049,7 @@
      "enunciado": "Você contornou a guarda com o passo e girou o quadril. O que vem agora?",
      "alternativas": [
       "Voltar para a guarda aberta e tentar de novo",
-      "Controlar o 100 kg com peito e quadril pesados",
+      "Estabilizar o 100 kg com o peito pesado",
       "Cortar o joelho sobre a coxa dele outra vez",
       "Girar de costas e passar a perna livre por cima"
      ],
@@ -52143,6 +53119,10 @@
       "Soltar o quadril tira o controle antes do passo."
      ]
     }
+   ],
+   "apelidos": [
+    "long step pass",
+    "passo longo"
    ]
   },
   {
@@ -52232,7 +53212,7 @@
      "tipo": "objetivo",
      "enunciado": "Qual é a meta do body lock ao passar a meia guarda?",
      "alternativas": [
-      "Colar o quadril dele no chão e passar",
+      "Colar o quadril dele no chão e avançar",
       "Soltar a cintura e atacar a perna presa",
       "Cortar o joelho sobre a coxa dele de lado",
       "Empurrar os joelhos dele para um lado só"
@@ -52379,6 +53359,10 @@
       "Sentar e puxar a perna não fecha a posição."
      ]
     }
+   ],
+   "apelidos": [
+    "body lock pass",
+    "passagem abraçando a cintura"
    ]
   },
   {
@@ -52517,7 +53501,7 @@
      "alternativas": [
       "Ele perde os ganchos e você passa",
       "Ele deita as pernas e você fecha o 100 kg",
-      "Os ganchos levantam você e ele raspa",
+      "Ele ergue você com as pernas e raspa",
       "Ele pega suas costas por trás do giro"
      ],
      "correta": 2,
@@ -52605,6 +53589,11 @@
       "Mãos no chão e peito afastado perdem o controle."
      ]
     }
+   ],
+   "apelidos": [
+    "float pass",
+    "floating pass",
+    "passagem flutuante"
    ]
   },
   {
@@ -52695,7 +53684,7 @@
      "tipo": "objetivo",
      "enunciado": "Contra a meia guarda, qual é a meta da passagem de costas?",
      "alternativas": [
-      "Girar de costas sobre a perna presa",
+      "Girar sobre a perna presa",
       "Abraçar a cintura e colar o quadril dele no chão",
       "Cortar o joelho por cima da coxa dele, de lado",
       "Passar o braço sob a perna de baixo dele, fundo"
@@ -52752,7 +53741,7 @@
      "tipo": "erro",
      "enunciado": "Você gira de costas, mas longe dele. O que ele faz?",
      "alternativas": [
-      "Aproveita as costas expostas e pega as suas costas",
+      "Aproveita o espaço e coloca os ganchos",
       "Prende o seu pescoço e puxa a guarda fechada para si",
       "Perde a perna presa e você fecha o 100 kg fácil",
       "Levanta a sua base e passa por baixo de você agora"
@@ -52842,6 +53831,10 @@
       "Soltar o quadril antes do fim perde o controle."
      ]
     }
+   ],
+   "apelidos": [
+    "backstep pass",
+    "back step"
    ]
   },
   {
@@ -53024,7 +54017,7 @@
     {
      "id": "PA05-Q6",
      "tipo": "situacao",
-     "enunciado": "Você soltou o tornozelo e virou o joelho para dentro. O que vem a seguir?",
+     "enunciado": "Você soltou o tornozelo e virou a perna para dentro. O que vem a seguir?",
      "alternativas": [
       "Levantar o quadril para ganhar espaço livre",
       "Segurar o joelho dele e baixar o quadril",
@@ -53078,6 +54071,10 @@
       "Puxar o gancho para fora mantém o gancho no lugar."
      ]
     }
+   ],
+   "apelidos": [
+    "de la riva pass",
+    "passar a dlr"
    ]
   },
   {
@@ -53314,6 +54311,10 @@
       "Peso para o gancho segue o plano dele."
      ]
     }
+   ],
+   "apelidos": [
+    "reverse de la riva pass",
+    "passar a rdlr"
    ]
   },
   {
@@ -53399,7 +54400,7 @@
      "tipo": "objetivo",
      "enunciado": "Ele segura suas mangas e põe os pés nos seus bíceps. Qual é a meta?",
      "alternativas": [
-      "Soltar os pés dos bíceps e passar a guarda",
+      "Soltar os pés dele e avançar na guarda",
       "Segurar os dois pés dele e atacar o joelho",
       "Sentar no chão e puxar as pernas dele",
       "Dar um passo longo e ignorar as mangas dele"
@@ -53473,7 +54474,7 @@
     {
      "id": "PA07-Q5",
      "tipo": "continuacao",
-     "enunciado": "Você soltou a manga e ele trocou para o laço. O que vem agora?",
+     "enunciado": "Você soltou a manga e ele enrolou a perna no seu braço. O que vem agora?",
      "alternativas": [
       "A passagem contra a guarda laço",
       "A passagem de costas sobre a perna presa",
@@ -53546,6 +54547,10 @@
       "Certo: pés nos bíceps é aranha; perna por cima do braço é laço."
      ]
     }
+   ],
+   "apelidos": [
+    "spider guard pass",
+    "passar a guarda aranha"
    ]
   },
   {
@@ -53630,7 +54635,7 @@
      "tipo": "objetivo",
      "enunciado": "Ele fez o laço no seu braço. Qual é a meta da passagem?",
      "alternativas": [
-      "Desfazer o laço sem deixar o braço preso",
+      "Soltar a perna enrolada sem deixar o braço preso",
       "Puxar o braço para trás com muita força",
       "Deitar sobre a perna para raspar",
       "Trocar para a guarda aranha dele"
@@ -53670,7 +54675,7 @@
      "alternativas": [
       "O braço preso solta sozinho com isso",
       "Os pés dele saem dos seus bíceps logo",
-      "A perna do laço fica presa e sem alavanca",
+      "A perna dele fica presa e sem alavanca",
       "O quadril dele fica alto e leve para raspar"
      ],
      "correta": 2,
@@ -53777,6 +54782,10 @@
       "Soltar o outro braço tira o seu apoio."
      ]
     }
+   ],
+   "apelidos": [
+    "lasso guard pass",
+    "passar o laço"
    ]
   },
   {
@@ -54008,6 +55017,10 @@
       "Peso nas mãos tira o peso do quadril."
      ]
     }
+   ],
+   "apelidos": [
+    "deep half pass",
+    "passar a meia guarda profunda"
    ]
   },
   {
@@ -54103,7 +55116,7 @@
      "tipo": "objetivo",
      "enunciado": "Qual é a meta da passagem amassando (smash pass)?",
      "alternativas": [
-      "Juntar as pernas dele de um lado e passar",
+      "Juntar as pernas dele de um lado e avançar",
       "Abraçar a cintura e colar o quadril dele",
       "Cortar o joelho por cima da coxa dele",
       "Girar de costas sobre a perna presa dele"
@@ -54163,7 +55176,7 @@
       "Ele perde as pernas e você fecha o 100 kg",
       "Ele gira de costas e você passa fácil",
       "Ele solta o quadril e fica preso embaixo",
-      "Ele coloca o escudo de joelho e refaz a guarda"
+      "Ele põe o joelho na frente e refaz a guarda"
      ],
      "correta": 3,
      "explicacao": "Certo: sem peso, ele recoloca o escudo de joelho.",
@@ -54250,6 +55263,10 @@
       "Quadril e joelhos não são o foco aqui."
      ]
     }
+   ],
+   "apelidos": [
+    "smash pass",
+    "passagem amassando"
    ]
   },
   {
@@ -54481,6 +55498,11 @@
       "Quadril alto e leve facilita a raspagem."
      ]
     }
+   ],
+   "apelidos": [
+    "hq position",
+    "headquarters pass",
+    "quartel general"
    ]
   },
   {
@@ -54707,6 +55729,10 @@
       "Montada já é uma posição depois da passagem."
      ]
     }
+   ],
+   "apelidos": [
+    "leg weave pass",
+    "trançar as pernas"
    ]
   },
   {
@@ -54964,6 +55990,11 @@
       "Bater só com dor é tarde: o dano vem antes da dor."
      ]
     }
+   ],
+   "apelidos": [
+    "leg entanglement",
+    "controle de perna",
+    "ashi"
    ]
   },
   {
@@ -55217,6 +56248,13 @@
       "Soltar puxando o pé de uma vez também machuca."
      ]
     }
+   ],
+   "apelidos": [
+    "straight ankle lock",
+    "straight foot lock",
+    "achilles lock",
+    "botinha",
+    "chave de tornozelo"
    ]
   },
   {
@@ -55415,7 +56453,7 @@
      "tipo": "situacao",
      "enunciado": "No ashi garami, ele estica a perna e a coxa fica livre. Como avança para o kneebar?",
      "alternativas": [
-      "Abraça a perna junto ao peito e sobe o quadril",
+      "Abraça contra o peito e sobe o quadril",
       "Gira o corpo e arqueia sem prender a coxa",
       "Solta o pé e foge para fora do ashi garami",
       "Arqueia só com o pé na axila, sem a coxa"
@@ -55467,6 +56505,12 @@
       "Esperar a batida com o joelho girando é tarde."
      ]
     }
+   ],
+   "apelidos": [
+    "knee bar",
+    "kneebar",
+    "leg bar",
+    "hiza juji gatame"
    ]
   },
   {
@@ -55710,6 +56754,12 @@
       "Tranco curto é o jeito mais comum de machucar o pé."
      ]
     }
+   ],
+   "apelidos": [
+    "toehold",
+    "toe hold",
+    "figura quatro no pé",
+    "americana no pé"
    ]
   },
   {
@@ -55806,7 +56856,7 @@
      "enunciado": "Você está no truck com a canela atrás do joelho dele. O que o calf slicer busca?",
      "alternativas": [
       "Hiperestender o joelho com o quadril acima dele",
-      "Esmagar a panturrilha usando a canela como cunha",
+      "Esmagar a panturrilha com uma cunha",
       "Torcer o pé para dentro em figura quatro",
       "Girar o calcanhar para dentro a partir do saddle"
      ],
@@ -55882,7 +56932,7 @@
      "enunciado": "Ele estica a perna para fugir. Qual é a sequência mais direta?",
      "alternativas": [
       "Chave de calcanhar externa, pelo ashi garami",
-      "Chave de joelho, abraçando a perna esticada",
+      "Kneebar, abraçando o joelho contra o peito",
       "Defesa da chave reta, sentando e pisando",
       "Entrada pela meia guarda, sentando com underhook"
      ],
@@ -55900,7 +56950,7 @@
      "tipo": "situacao",
      "enunciado": "Ele estica a perna quando você coloca a canela. O que faz?",
      "alternativas": [
-      "Prende o tornozelo e dobra a perna dele",
+      "Prende o tornozelo e dobra de volta",
       "Solta a canela e persegue o pé dele",
       "Gira o corpo para o lado do joelho dele",
       "Puxa rápido antes que ele estique"
@@ -55952,6 +57002,11 @@
       "Girar o corpo com a perna presa torce o joelho."
      ]
     }
+   ],
+   "apelidos": [
+    "calf slicer",
+    "calf crusher",
+    "esmagador de panturrilha"
    ]
   },
   {
@@ -56124,7 +57179,7 @@
      "enunciado": "Ele gira o corpo para aliviar a chave externa. Qual ataque vem em seguida, também de calcanhar?",
      "alternativas": [
       "Chave de pé reta, com antebraço no tendão",
-      "Chave de calcanhar interna, pelo saddle",
+      "Heel hook interno, pelo saddle",
       "Chave de joelho, abraçando a perna no peito",
       "Esmaga-panturrilha, com a canela de cunha"
      ],
@@ -56194,6 +57249,10 @@
       "Girar o corpo com o joelho preso aumenta o risco."
      ]
     }
+   ],
+   "apelidos": [
+    "outside heel hook",
+    "heel hook externo"
    ]
   },
   {
@@ -56234,6 +57293,7 @@
    "continuacao": "PE03",
    "conexoes": [
     "G11",
+    "GM06",
     "PE03",
     "PE06",
     "PE08",
@@ -56250,6 +57310,10 @@
     },
     {
      "id": "G11",
+     "tipo": "vizinho"
+    },
+    {
+     "id": "GM06",
      "tipo": "vizinho"
     },
     {
@@ -56339,7 +57403,7 @@
      "alternativas": [
       "A chave fecha mais rápido e fica mais segura",
       "O calcanhar sobe e vira kneebar",
-      "Ele escapa ou o joelho dele se machuca",
+      "Ele escapa ou se machuca",
       "Ele fica preso sem poder reagir"
      ],
      "correta": 2,
@@ -56397,7 +57461,7 @@
       "O saddle gira o calcanhar; a interna só prende",
       "São a mesma coisa, só muda a pegada das mãos",
       "A interna parte do ashi garami e o saddle, do truck",
-      "O saddle é o controle; a chave interna é a finalização"
+      "O saddle é o controle; a interna é a finalização"
      ],
      "correta": 3,
      "explicacao": "Certo: o saddle (PE08) é a posição; a chave interna sai dela.",
@@ -56427,6 +57491,10 @@
       "Tranco curto é o jeito comum de lesionar."
      ]
     }
+   ],
+   "apelidos": [
+    "inside heel hook",
+    "heel hook interno"
    ]
   },
   {
@@ -56577,7 +57645,7 @@
      "alternativas": [
       "Fica preso, pois o pé está controlado",
       "Passa para as suas costas na hora",
-      "Tira o joelho do triângulo e escapa",
+      "Tira o joelho e escapa",
       "Perde a base e cai de lado"
      ],
      "correta": 2,
@@ -56665,6 +57733,12 @@
       "Esperar a batida deixa o joelho cedendo sem dor."
      ]
     }
+   ],
+   "apelidos": [
+    "inside sankaku",
+    "honey hole",
+    "411",
+    "saddle"
    ]
   },
   {
@@ -56843,7 +57917,7 @@
       "Sentar e puxar para a sua guarda",
       "Recuar e recomeçar a passagem em pé",
       "Insistir na pegada do pé que já saiu",
-      "Passar cruzando o joelho (P04)"
+      "Passar cortando sobre a coxa (P04)"
      ],
      "correta": 3,
      "explicacao": "Certo: sem o pé no seu quadril, o caminho da passagem abriu.",
@@ -56911,6 +57985,10 @@
       "Certo: o tapa encerra a chave na hora."
      ]
     }
+   ],
+   "apelidos": [
+    "estima lock",
+    "chave estima"
    ]
   },
   {
@@ -57152,6 +58230,11 @@
       "Forçar contra o arqueio aumenta a pressão no tendão."
      ]
     }
+   ],
+   "apelidos": [
+    "straight ankle lock defense",
+    "defesa da botinha",
+    "ankle lock escape"
    ]
   },
   {
@@ -57242,7 +58325,7 @@
      "enunciado": "Ele fechou o saddle e procura o seu calcanhar. O que você precisa conseguir primeiro?",
      "alternativas": [
       "Girar forte para sair da chave de uma vez",
-      "Esconder o calcanhar e soltar o joelho",
+      "Esconder o pé e soltar o joelho",
       "Sentar e pisar no quadril para livrar o pé",
       "Prender o pé dele para atacar primeiro"
      ],
@@ -57282,7 +58365,7 @@
       "Quando a dor ficar forte no joelho",
       "Depois de ele girar o tronco um pouco",
       "Quando ele soltar o joelho preso",
-      "Antes de ele fechar o calcanhar no cotovelo"
+      "Antes de ele fechar a pegada no cotovelo"
      ],
      "correta": 3,
      "explicacao": "Certo: o momento é antes de o calcanhar fechar; o timing é o princípio.",
@@ -57388,6 +58471,11 @@
       "Ganhar tempo com a pegada fechada é como o joelho se machuca."
      ]
     }
+   ],
+   "apelidos": [
+    "heel hook defense",
+    "heel hook escape",
+    "defesa de heel hook"
    ]
   },
   {
@@ -57486,7 +58574,7 @@
      "tipo": "prerequisito",
      "enunciado": "O que precisa estar pronto na meia guarda antes de passar as pernas?",
      "alternativas": [
-      "Underhook feito e perna dele leve",
+      "Underhook feito e pouco peso nela",
       "Os dois pés cruzados atrás dele",
       "A gola dele na sua mão de fora",
       "O quadril dele colado no seu"
@@ -57614,6 +58702,9 @@
       "Puxar o joelho sem o pé perde o controle da perna."
      ]
     }
+   ],
+   "apelidos": [
+    "half guard to ashi garami"
    ]
   },
   {
@@ -57794,7 +58885,7 @@
      "enunciado": "Com os dois braços presos, você quer estrangular com a gola. O que vem depois?",
      "alternativas": [
       "Tarikoplata, prendendo o braço dele com a perna",
-      "Estrangulamento no crucifixo, pegando a gola funda",
+      "Estrangulamento no crucifixo, com a mão funda",
       "Kimura do crucifixo, torcendo o outro braço",
       "Truck, travando a perna de trás dele"
      ],
@@ -57812,7 +58903,7 @@
      "tipo": "situacao",
      "enunciado": "Ele senta e tenta puxar o braço preso. O que você faz antes de rolar?",
      "alternativas": [
-      "Pesa o peito nas costas dele antes de rolar",
+      "Pesa o peito nas costas dele",
       "Solta a tesoura para pegar a gola dele",
       "Rola rápido, sem terminar de prender o outro braço",
       "Dá espaço para ele sentar e ataca depois"
@@ -57864,6 +58955,10 @@
       "Empurrar o joelho solta a proteção e deixa a gola entrar."
      ]
     }
+   ],
+   "apelidos": [
+    "crucifix",
+    "posição do crucifixo"
    ]
   },
   {
@@ -58008,7 +59103,7 @@
      "alternativas": [
       "Ele vira de costas e fica preso de novo",
       "Você passa direto para as costas dele",
-      "Ele libera o braço e se defende",
+      "Ele se solta e se defende",
       "O aperto fica mais forte e mais rápido"
      ],
      "correta": 2,
@@ -58026,7 +59121,7 @@
      "enunciado": "Ele tenta liberar o braço preso pelas pernas. Qual é a sequência mais direta?",
      "alternativas": [
       "Entrar no cinto e nos ganchos nas costas dele",
-      "Trocar para a kimura do crucifixo, no braço livre",
+      "Trocar para a kimura do crucifixo, do outro lado",
       "Subir para a montada em S e buscar o armlock",
       "Travar a perna dele no truck, rolando de lado"
      ],
@@ -58096,6 +59191,9 @@
       "Esperar a gola entrar é o erro comum da saída: tarde demais."
      ]
     }
+   ],
+   "apelidos": [
+    "crucifix choke"
    ]
   },
   {
@@ -58241,7 +59339,7 @@
      "alternativas": [
       "A trava fica mais firme com o impulso do rolamento",
       "Ele fica preso e sem reação dentro do truck",
-      "Ele recupera a perna e gira para ficar de frente",
+      "Ele se solta e gira para ficar de frente",
       "Ele rola junto e você chega às costas mais rápido"
      ],
      "correta": 2,
@@ -58259,7 +59357,7 @@
      "enunciado": "No truck, você quer atacar a perna, esmagando a panturrilha. Qual a continuação?",
      "alternativas": [
       "Costas pelo crab ride, com ganchos invertidos",
-      "Esmaga-panturrilha, usando a canela atrás do joelho",
+      "Calf slicer, usando a canela atrás do joelho",
       "Kimura do crucifixo, prendendo o braço livre",
       "Estrangulamento no crucifixo, pela gola"
      ],
@@ -58329,6 +59427,10 @@
       "Terminar rápido aumenta o risco de lesão no quadril."
      ]
     }
+   ],
+   "apelidos": [
+    "truck position",
+    "caminhão"
    ]
   },
   {
@@ -58437,7 +59539,7 @@
      "tipo": "prerequisito",
      "enunciado": "O que você precisa ter antes de começar o kimura trap?",
      "alternativas": [
-      "A pegada de kimura no braço dele",
+      "A figura quatro no braço dele",
       "Os dois ganchos já fechados nas costas dele",
       "Os dois braços dele presos pelas pernas",
       "A perna de trás dele travada com a sua"
@@ -58565,6 +59667,10 @@
       "Trocar ao pegar o braço solta a alça cedo demais."
      ]
     }
+   ],
+   "apelidos": [
+    "kimura trap",
+    "kimura grip back take"
    ]
   },
   {
@@ -58656,7 +59762,7 @@
      "enunciado": "Você tem o crucifixo com um braço preso. O que esta técnica busca?",
      "alternativas": [
       "Travar a perna dele para esmagar a panturrilha",
-      "Prender o outro braço dele em kimura",
+      "Atacar em kimura o lado que está livre",
       "Estrangular com a gola, de trás do pescoço",
       "Pegar as costas com cinto e ganchos"
      ],
@@ -58714,7 +59820,7 @@
      "alternativas": [
       "Ele vira de costas e fica preso de novo",
       "O braço livre dele fica sem nenhuma defesa",
-      "O braço de perto se solta e ele se defende",
+      "O braço de perto escapa e ele se defende",
       "A figura quatro fecha com mais facilidade"
      ],
      "correta": 2,
@@ -58790,7 +59896,7 @@
      "alternativas": [
       "Com um tranco curto para surpreender",
       "Firme, até ele avisar com a voz",
-      "Devagar, soltando no primeiro tapinha",
+      "Aos poucos, e para no tapinha",
       "Rápido no início, depois mais devagar"
      ],
      "correta": 2,
@@ -58802,6 +59908,9 @@
       "Começar rápido já machuca o ombro antes do aviso."
      ]
     }
+   ],
+   "apelidos": [
+    "crucifix kimura"
    ]
   },
   {
@@ -58958,7 +60067,7 @@
      "enunciado": "Ele virou e você pôs o primeiro gancho. O que vem em seguida?",
      "alternativas": [
       "Subir para a montada em S para o armlock",
-      "Fechar o cinto de segurança e o segundo gancho",
+      "Fechar o cinto de segurança e completar as costas",
       "Trocar para o estrangulamento pela gola no crucifixo",
       "Torcer o ombro dele com a kimura do 100 kg"
      ],
@@ -59028,6 +60137,9 @@
       "Antes de prender o quadril, ele volta à guarda."
      ]
     }
+   ],
+   "apelidos": [
+    "leg drag back take"
    ]
   },
   {
@@ -59177,7 +60289,7 @@
      "alternativas": [
       "Ele solta as mãos e entrega o pescoço",
       "Você muda sozinho para o aperto curto",
-      "Cansa o braço e o aperto não avança",
+      "Você cansa e o aperto não avança",
       "O aperto fica mais forte e mais rápido"
      ],
      "correta": 2,
@@ -59265,6 +60377,10 @@
       "Apertar de uma vez tira o tempo de ele sinalizar."
      ]
     }
+   ],
+   "apelidos": [
+    "short choke",
+    "mata leão com uma mão"
    ]
   },
   {
@@ -59491,6 +60607,10 @@
       "Esticado no chão, ele se defende e o S perde função."
      ]
     }
+   ],
+   "apelidos": [
+    "s mount",
+    "s mount control"
    ]
   },
   {
@@ -59729,6 +60849,10 @@
       "O armlock da montada (M07) é finalização, não entrada de costas."
      ]
     }
+   ],
+   "apelidos": [
+    "crab ride position",
+    "crab hooks"
    ]
   },
   {
@@ -59960,6 +61084,9 @@
       "Segurar até ele soltar arrisca o pescoço sem necessidade."
      ]
     }
+   ],
+   "apelidos": [
+    "crucifix escape"
    ]
   },
   {
@@ -60088,7 +61215,7 @@
      "tipo": "prerequisito",
      "enunciado": "Qual é o pré-requisito para entrar no D'Arce?",
      "alternativas": [
-      "Gravata de frente com o braço dele dentro da sua gravata",
+      "Cabeça dele controlada de frente e um braço dentro do laço",
       "Costas já pegadas, com os dois ganchos fechados",
       "Guarda fechada, com a gola dele já cruzada no seu punho",
       "100 kg firme, com o joelho sobre a barriga dele"
@@ -60164,7 +61291,7 @@
      "tipo": "situacao",
      "enunciado": "O parceiro levanta a cabeça e esconde o braço. Qual ajuste mantém o D'Arce?",
      "alternativas": [
-      "Descer o ombro e passar o braço mais fundo sob a axila",
+      "Descer o ombro e entrar mais fundo sob a axila",
       "Soltar a pegada no bíceps para ganhar espaço",
       "Levantar o queixo dele com a mão livre para abrir espaço",
       "Ficar em pé e esperar ele baixar a cabeça de novo"
@@ -60216,6 +61343,12 @@
       "Manter o braço apertando segue estrangulando."
      ]
     }
+   ],
+   "apelidos": [
+    "darce",
+    "darce choke",
+    "brabo choke",
+    "estrangulamento brabo"
    ]
   },
   {
@@ -60400,7 +61533,7 @@
      "tipo": "situacao",
      "enunciado": "Você fechou a pegada e o braço preso dele está do seu lado direito. Para onde rola?",
      "alternativas": [
-      "Para o lado direito, onde está o braço preso",
+      "Para o mesmo lado do braço preso",
       "Para o lado esquerdo, para esticar o braço preso",
       "Para trás, por cima das costas dele",
       "Para lugar nenhum: aperta de pé, puxando o braço"
@@ -60452,6 +61585,10 @@
       "Um braço apertando ainda estrangula o pescoço dele."
      ]
     }
+   ],
+   "apelidos": [
+    "anaconda choke",
+    "anaconda"
    ]
   },
   {
@@ -60683,6 +61820,10 @@
       "Segurar a cabeça apertando mantém o risco para o pescoço."
      ]
     }
+   ],
+   "apelidos": [
+    "loop choke",
+    "estrangulamento em laço"
    ]
   },
   {
@@ -60862,7 +62003,7 @@
      "tipo": "situacao",
      "enunciado": "Você tem a gola funda nos 4 apoios, mas o braço dele está livre. O que você faz primeiro?",
      "alternativas": [
-      "Prende o braço dele com a outra mão ou com a perna",
+      "Trava esse braço com a outra mão ou com a perna",
       "Anda em círculo logo, sem prender nada",
       "Solta a gola e pega o pulso dele",
       "Levanta o peso para ele não sentir pressão"
@@ -60914,6 +62055,11 @@
       "Peso no pescoço depois do toque é arriscado."
      ]
     }
+   ],
+   "apelidos": [
+    "clock choke",
+    "koshi jime",
+    "relógio"
    ]
   },
   {
@@ -61145,6 +62291,13 @@
       "Mudar de posição sem soltar mantém o risco."
      ]
     }
+   ],
+   "apelidos": [
+    "paper cutter choke",
+    "papercutter",
+    "bread cutter",
+    "breadcutter",
+    "cortador de papel"
    ]
   },
   {
@@ -61376,6 +62529,10 @@
       "Segurar a cabeça com a canela ainda é risco."
      ]
     }
+   ],
+   "apelidos": [
+    "gogo plata",
+    "gogoplata choke"
    ]
   },
   {
@@ -61608,6 +62765,9 @@
       "Trocar de aperto depois do toque mantém o risco."
      ]
     }
+   ],
+   "apelidos": [
+    "japanese necktie"
    ]
   },
   {
@@ -61850,6 +63010,9 @@
       "Manter a nuca presa continua em risco."
      ]
     }
+   ],
+   "apelidos": [
+    "peruvian necktie"
    ]
   },
   {
@@ -62076,6 +63239,10 @@
       "Manter a cabeça presa continua em risco."
      ]
     }
+   ],
+   "apelidos": [
+    "buggy choke",
+    "buggy"
    ]
   },
   {
@@ -62302,6 +63469,10 @@
       "Esperar outro toque mantém o risco."
      ]
     }
+   ],
+   "apelidos": [
+    "tariko plata",
+    "tarikoplata lock"
    ]
   },
   {
@@ -62482,7 +63653,7 @@
      "tipo": "situacao",
      "enunciado": "O parceiro defende o triângulo, e o braço dele fica preso do seu lado direito. Para onde gira o quadril?",
      "alternativas": [
-      "Para o lado do braço preso, o direito",
+      "Para esse mesmo lado",
       "Para o lado oposto ao braço preso",
       "Para trás, deitando as costas no chão",
       "Para frente, empurrando o ombro dele"
@@ -62534,6 +63705,10 @@
       "Esperar outro toque mantém o risco."
      ]
     }
+   ],
+   "apelidos": [
+    "barato plata",
+    "baratoplata lock"
    ]
   },
   {
@@ -62695,7 +63870,7 @@
      "enunciado": "Ele solta a pegada. Que finalização da guarda usa as duas mãos cruzadas na gola?",
      "alternativas": [
       "Estrangulamento de gola paralela",
-      "Estrangulamento de gola cruzada",
+      "Estrangulamento cruzado (G01)",
       "Estrangulamento rodado",
       "Triângulo"
      ],
@@ -62765,6 +63940,11 @@
       "Mão presa e dobrada ainda mantém a pressão."
      ]
     }
+   ],
+   "apelidos": [
+    "wrist lock",
+    "wristlock",
+    "mão de vaca"
    ]
   },
   {
@@ -62911,7 +64091,7 @@
      "tipo": "erro",
      "enunciado": "Você segura só o punho, com os braços esticados. O que tende a acontecer?",
      "alternativas": [
-      "Ele gira a mão, solta o punho e puxa o cotovelo para trás",
+      "Ele gira a mão, se solta e puxa o cotovelo para trás",
       "Ele fica preso e não consegue reagir ao seu controle",
       "Você ganha o ângulo e chega às costas sem esforço",
       "O braço dele cola no seu peito e a queda fica pronta"
@@ -63001,6 +64181,13 @@
       "Ainda não há acesso atrás da nuca dele; isso só vem depois das costas."
      ]
     }
+   ],
+   "apelidos": [
+    "two on one",
+    "russian tie",
+    "russa",
+    "2 on 1",
+    "dois contra um"
    ]
   },
   {
@@ -63206,7 +64393,7 @@
      "tipo": "situacao",
      "enunciado": "Ele passa o braço por dentro e recupera o underhook. O que você faz?",
      "alternativas": [
-      "Gira o seu braço por dentro de novo, sem parar (pummel)",
+      "Faz o mesmo giro com o seu braço, sem parar (pummel)",
       "Solta tudo e recua alguns passos, deixando ele avançar",
       "Estica os dois braços e empurra o peito dele para longe",
       "Ergue a cabeça e espera ele soltar o braço"
@@ -63258,6 +64445,13 @@
       "Esticar o braço tira o cotovelo do alto e afrouxa o underhook."
      ]
     }
+   ],
+   "apelidos": [
+    "pummeling",
+    "pummel",
+    "underhook",
+    "overhook",
+    "esgrima"
    ]
   },
   {
@@ -63518,6 +64712,11 @@
       "Cair com o peso em cima dele pode ferir as costas e o pescoço."
      ]
     }
+   ],
+   "apelidos": [
+    "snap down",
+    "front headlock entry",
+    "puxar a cabeça"
    ]
   },
   {
@@ -63604,7 +64803,7 @@
      "tipo": "objetivo",
      "enunciado": "Qual é a meta do giro para as costas (go-behind), sem kimono?",
      "alternativas": [
-      "Contornar o parceiro de quatro apoios e chegar às costas",
+      "Contornar o parceiro de quatro apoios e chegar atrás dele",
       "Apertar a gravata de frente com força até ele bater",
       "Puxar a cabeça dele para baixo e fechar a gravata de frente",
       "Pegar o tornozelo da frente e derrubar por cima dele"
@@ -63751,6 +64950,11 @@
       "O peso sobre o pescoço comprime a região e é perigoso."
      ]
     }
+   ],
+   "apelidos": [
+    "go behind",
+    "spin behind",
+    "girar para as costas"
    ]
   },
   {
@@ -63935,7 +65139,7 @@
      "tipo": "situacao",
      "enunciado": "Você demora para entrar e ele vira de frente. O que você melhora no arm drag?",
      "alternativas": [
-      "Entrar logo, com a cabeça perto das costas dele",
+      "Atacar logo, com a cabeça perto das costas dele",
       "Esperar ele parar totalmente para só então puxar o braço",
       "Puxar o braço mais devagar, para segurar melhor o punho",
       "Manter a cabeça afastada das costas, por segurança"
@@ -63987,6 +65191,10 @@
       "Recuar e soltar desperdiça o braço esticado que ele ofereceu."
      ]
     }
+   ],
+   "apelidos": [
+    "standing arm drag",
+    "arm drag em pé"
    ]
   },
   {
@@ -64238,6 +65446,11 @@
       "Com os braços e o pescoço presos, a subida fica sem controle."
      ]
     }
+   ],
+   "apelidos": [
+    "wrestle up",
+    "wrestling up",
+    "levantar da guarda"
    ]
   },
   {
@@ -64332,7 +65545,7 @@
      "tipo": "objetivo",
      "enunciado": "Qual é a meta do body lock por trás com a volta ao chão (mat return)?",
      "alternativas": [
-      "Trazê-lo de volta ao chão com controle e chegar às costas dele",
+      "Derrubá-lo de novo com controle e chegar às costas dele",
       "Levantá-lo alto e jogá-lo de costas no chão",
       "Passar a cabeça por baixo do braço e travar a cintura de frente",
       "Pegar o calcanhar e cair por cima dele, de frente"
@@ -64479,6 +65692,11 @@
       "Cair de bruços com o peso todo sobre ele pode machucar."
      ]
     }
+   ],
+   "apelidos": [
+    "mat return",
+    "rear body lock",
+    "volta ao chão"
    ]
   },
   {
@@ -64642,7 +65860,7 @@
     {
      "id": "NE08-Q5",
      "tipo": "continuacao",
-     "enunciado": "Você defendeu e a perna soltou. A cabeça dele ficou baixa e você quer a gravata de frente. Qual é a sequência mais direta?",
+     "enunciado": "Você defendeu e a perna soltou. A cabeça dele ficou baixa. Qual é a sequência mais direta?",
      "alternativas": [
       "Puxar a cabeça e cair na gravata (snap down)",
       "Pegar o calcanhar da perna dele e empurrar com o ombro",
@@ -64715,6 +65933,11 @@
       "Girar a cabeça com força pode ferir o pescoço dele."
      ]
     }
+   ],
+   "apelidos": [
+    "whizzer",
+    "single leg defense",
+    "defesa do single leg"
    ]
   },
   {
@@ -64951,6 +66174,10 @@
       "Voltar de frente joga fora o passo que você ganhou."
      ]
     }
+   ],
+   "apelidos": [
+    "duck under",
+    "passar por baixo do braço"
    ]
   },
   {
@@ -65112,7 +66339,7 @@
      "tipo": "erro",
      "enunciado": "Você abaixa sem tirar o peso da perna dele. O que tende a acontecer?",
      "alternativas": [
-      "Ele levanta a perna, recua e você fica abaixado e exposto",
+      "Ele levanta a perna, recua e você fica exposto",
       "Ele cai de lado assim que você toca o tornozelo",
       "Você pega o calcanhar com facilidade e empurra o joelho",
       "A perna dele fica presa e ele para de reagir"
@@ -65150,7 +66377,7 @@
      "tipo": "situacao",
      "enunciado": "Você já pegou o calcanhar da perna da frente. Para onde empurra com o ombro?",
      "alternativas": [
-      "Contra o joelho dele, na direção da perna pega",
+      "Contra o joelho dele, do mesmo lado",
       "Contra o peito dele, para trás, soltando o calcanhar",
       "Contra a cabeça dele, para cima, levantando o corpo",
       "Contra a cintura dele, puxando o quadril para você"
@@ -65202,6 +66429,10 @@
       "Puxar o calcanhar para cima faz ele cair sem proteção."
      ]
     }
+   ],
+   "apelidos": [
+    "ankle pick",
+    "pegar o tornozelo"
    ]
   },
   {
@@ -65449,6 +66680,10 @@
       "A moldura do ombro e o joelho são partes do mesmo bloqueio."
      ]
     }
+   ],
+   "apelidos": [
+    "nogi guard retention",
+    "retenção nogi"
    ]
   },
   {
@@ -65638,7 +66873,7 @@
      "tipo": "situacao",
      "enunciado": "Seu joelho já passou por cima da coxa dele, mas a perna de trás continua presa. O que fazer?",
      "alternativas": [
-      "Soltar a perna de trás e fechar o 100 kg",
+      "Livrar o pé preso e fechar o 100 kg",
       "Sentar para dentro da meia guarda e esperar",
       "Levantar o tronco e puxar a perna com a mão",
       "Empurrar o joelho dele para o chão e recuar"
@@ -65690,6 +66925,11 @@
       "Levantar o braço é o começo do triângulo de braço, outra técnica."
      ]
     }
+   ],
+   "apelidos": [
+    "nogi knee cut",
+    "knee slice nogi",
+    "corte de joelho nogi"
    ]
   },
   {
@@ -65927,6 +67167,10 @@
       "O punho não impede o giro do quadril."
      ]
     }
+   ],
+   "apelidos": [
+    "nogi toreando",
+    "toreando nogi"
    ]
   },
   {
@@ -66101,7 +67345,7 @@
      "tipo": "situacao",
      "enunciado": "Ele troca as mãos para defender o pescoço. O que você faz?",
      "alternativas": [
-      "Prender o punho da mão que defende e puxar para o quadril, uma por vez",
+      "Prender o punho dessa mão e puxar para o quadril, uma por vez",
       "Soltar o cinto para pegar as duas mãos ao mesmo tempo",
       "Segurar só os dedos dele e puxar até abrir",
       "Mudar de lado e recomeçar o controle das costas"
@@ -66153,6 +67397,11 @@
       "Perguntar antes de soltar atrasa a soltura."
      ]
     }
+   ],
+   "apelidos": [
+    "hand fighting",
+    "briga de mãos",
+    "defesa das costas nogi"
    ]
   },
   {
@@ -66243,7 +67492,7 @@
     {
      "id": "NC05-Q1",
      "tipo": "objetivo",
-     "enunciado": "Guarda fechada, sem kimono, e o seu braço já está sob o queixo dele. O que a guilhotina de cotovelo alto busca?",
+     "enunciado": "Guarda fechada, sem kimono, e o seu braço já está sob o queixo dele. O que esta guilhotina busca?",
      "alternativas": [
       "Estrangular com o antebraço na garganta e o cotovelo acima do ombro dele",
       "Torcer o braço dele para trás, na altura do ombro, até ele bater",
@@ -66392,6 +67641,11 @@
       "Puxar rápido tira o tempo de ele avisar."
      ]
     }
+   ],
+   "apelidos": [
+    "high elbow guillotine",
+    "marcelotine",
+    "guilhotina marcelo garcia"
    ]
   },
   {
@@ -66545,7 +67799,7 @@
      "tipo": "erro",
      "enunciado": "O que acontece se a pegada ficar longe do pescoço, deixando espaço?",
      "alternativas": [
-      "Ele tira o braço e a cabeça pelo espaço e escapa",
+      "Ele tira o braço e a cabeça e escapa",
       "O aperto fecha mais rápido, porque o braço alonga",
       "Ele precisa bater, pois o braço preso dói mais",
       "Você prende o ombro e ele não consegue virar"
@@ -66635,6 +67889,10 @@
       "Esperar a voz demora; o toque é o aviso."
      ]
     }
+   ],
+   "apelidos": [
+    "arm in guillotine",
+    "guilhotina arm in"
    ]
   },
   {
@@ -66877,6 +68135,10 @@
       "Rolar sobre o pescoço dele aumenta o risco de lesão."
      ]
     }
+   ],
+   "apelidos": [
+    "ten finger guillotine",
+    "guilhotina dez dedos"
    ]
   },
   {
@@ -67113,6 +68375,10 @@
       "O balanço dá tranco no pescoço do parceiro."
      ]
     }
+   ],
+   "apelidos": [
+    "von flue choke",
+    "von flue"
    ]
   },
   {
@@ -67344,6 +68610,10 @@
       "O segundo toque é tarde demais para o pescoço."
      ]
     }
+   ],
+   "apelidos": [
+    "hip bump guillotine",
+    "sit up guillotine"
    ]
   },
   {
@@ -67568,6 +68838,10 @@
       "Confirmar demora; o toque já é o aviso."
      ]
     }
+   ],
+   "apelidos": [
+    "arm triangle from half guard",
+    "katagatame da meia guarda"
    ]
   },
   {
@@ -67779,7 +69053,7 @@
      "enunciado": "No treino, ele dobrou a sua perna sobre a canela e a panturrilha começa a apertar. O que faz?",
      "alternativas": [
       "Aguenta e tenta girar",
-      "Bate cedo, logo no aperto",
+      "Bate cedo, no primeiro incômodo",
       "Puxa a perna com força",
       "Espera para ver se dói mais"
      ],
@@ -67792,6 +69066,10 @@
       "Quando doer mais, o joelho pode já estar lesionado."
      ]
     }
+   ],
+   "apelidos": [
+    "truck escape",
+    "calf slicer defense"
    ]
   },
   {
@@ -67869,7 +69147,7 @@
      "enunciado": "Você está no crab ride, com os ganchos invertidos. Qual é o objetivo desta técnica?",
      "alternativas": [
       "Raspar pelo crab ride e cair por cima no 100 kg",
-      "Estender o corpo dele e trocar os ganchos nas costas",
+      "Estender o corpo dele e chegar às costas",
       "Estrangular pela gola na hora, sem chegar às costas",
       "Soltar as pernas e levantar para pegar distância dele"
      ],
@@ -67904,7 +69182,7 @@
     {
      "id": "CA12-Q3",
      "tipo": "principio",
-     "enunciado": "Levantar o seu quadril para estender o corpo dele aplica qual princípio principal?",
+     "enunciado": "Subir a cintura para estender o corpo dele aplica qual princípio principal?",
      "alternativas": [
       "Quadril (mover o quadril)",
       "Base (equilíbrio por cima)",
@@ -67963,7 +69241,7 @@
      "tipo": "situacao",
      "enunciado": "No crab ride, ele começa a sentar no seu quadril. O que faz?",
      "alternativas": [
-      "Levanta o quadril e estende ele antes de sentar",
+      "Sobe a cintura e estende ele antes",
       "Solta os ganchos para se ajeitar melhor atrás dele",
       "Espera ele parar de se mexer para então subir",
       "Puxa a guarda fechada para controlar o quadril"
@@ -68015,6 +69293,9 @@
       "A ordem é a contrária: o berimbolo vem antes."
      ]
     }
+   ],
+   "apelidos": [
+    "crab ride back take"
    ]
   },
   {
@@ -68208,7 +69489,7 @@
      "tipo": "comparacao",
      "enunciado": "Qual é a diferença entre esta técnica e o esmaga-panturrilha (PE05)?",
      "alternativas": [
-      "Esta vai às costas; o PE05 ataca a panturrilha",
+      "Esta vai às costas; o PE05 finaliza a perna",
       "As duas são chaves de perna que saem do truck",
       "O PE05 começa nas costas; esta, no truck",
       "Esta técnica é a defesa de quem sofre o PE05"
@@ -68241,6 +69522,10 @@
       "Certo: o gancho torce o joelho e a virilha; pare no primeiro aviso."
      ]
     }
+   ],
+   "apelidos": [
+    "truck roll",
+    "truck back take"
    ]
   },
   {
@@ -68445,7 +69730,7 @@
      "enunciado": "No treino, você encaixou o Mir lock e sente o ombro dele começar a girar. Como aperta?",
      "alternativas": [
       "Num tranco rápido, para ele não ter tempo de defender",
-      "Devagar, soltando no primeiro tapa",
+      "Aos poucos, soltando o ombro no primeiro tapa",
       "Só depois que ele bater duas vezes",
       "Com toda a força, já que é treino"
      ],
@@ -68496,6 +69781,10 @@
       "Com a postura alta, o braço dele tem espaço para escapar."
      ]
     }
+   ],
+   "apelidos": [
+    "mir lock",
+    "shoulder lock from closed guard"
    ]
   },
   {
@@ -68656,7 +69945,7 @@
       "Deitar de barriga para baixo e esperar",
       "Puxar o braço preso para trás com força",
       "Levantar só a cabeça e empurrar o peito dele com as mãos",
-      "Defesa de quatro apoios (S09) para voltar à guarda"
+      "Defesa de quatro apoios (S09) para repor a guarda"
      ],
      "correta": 3,
      "explicacao": "Certo: de quatro, a S09 recompõe a guarda antes de ele contornar.",
@@ -68724,6 +70013,11 @@
       "Você apaga muito antes de ele cansar."
      ]
     }
+   ],
+   "apelidos": [
+    "darce defense",
+    "anaconda defense",
+    "defesa do brabo"
    ]
   },
   {
@@ -69004,6 +70298,11 @@
       "Recuar sem as pegadas abre espaço para ele contornar as pernas."
      ]
     }
+   ],
+   "apelidos": [
+    "guard pull",
+    "puxar guarda",
+    "puxar para a guarda"
    ]
   },
   {
@@ -69266,6 +70565,10 @@
       "A entrada combina a condução do tronco com o bloqueio de um joelho."
      ]
     }
+   ],
+   "apelidos": [
+    "knee tap",
+    "batida no joelho"
    ]
   },
   {
@@ -69443,7 +70746,7 @@
       "Ele cai mais rápido, porque o seu abraço alto fica mais forte",
       "Nada muda, o abraço é o que importa",
       "Você ganha as costas dele na hora",
-      "Ele afasta o quadril, põe os braços no seu peito e escapa"
+      "Ele recua a cintura, põe os braços no seu peito e escapa"
      ],
      "correta": 3,
      "explicacao": "Certo: esse é o erro comum; quadril longe dá espaço para os frames dele.",
@@ -69530,6 +70833,10 @@
       "Sem o abraço, você perde o controle e ele cai sem proteção."
      ]
     }
+   ],
+   "apelidos": [
+    "front body lock takedown",
+    "queda abraçando a cintura"
    ]
   },
   {
@@ -69710,7 +71017,7 @@
      "tipo": "situacao",
      "enunciado": "Você levantou a postura, mas ele ainda abraça a sua cabeça com um braço. Qual é o próximo passo?",
      "alternativas": [
-      "Puxar o braço dele por cima e girar a cabeça para fora",
+      "Passar a mão dele por cima e girar a cabeça para fora",
       "Abaixar de novo a cabeça para proteger o pescoço",
       "Soltar o punho dele para empurrar o quadril com as mãos",
       "Pular para a guarda fechada com a cabeça presa"
@@ -69762,6 +71069,11 @@
       "Certo: com o aperto já no pescoço, bater é o seguro."
      ]
     }
+   ],
+   "apelidos": [
+    "sucker drag",
+    "front headlock escape",
+    "saída do front headlock"
    ]
   },
   {
@@ -69839,7 +71151,7 @@
      "tipo": "objetivo",
      "enunciado": "Ele te pegou na single-leg X e você está em pé. Qual é o objetivo desta passagem?",
      "alternativas": [
-      "Tirar o pé do quadril e passar o joelho",
+      "Tirar o pé do quadril e avançar o joelho",
       "Sentar no chão e atacar a perna dele",
       "Puxar a perna presa com força",
       "Ficar alto esperando ele cansar"
@@ -69986,6 +71298,10 @@
       "Certo: o pé encostado no seu quadril é o momento do Estima lock."
      ]
     }
+   ],
+   "apelidos": [
+    "slx pass",
+    "single leg x pass"
    ]
   },
   {
@@ -70205,6 +71521,9 @@
       "A single-leg X funciona com e sem kimono."
      ]
     }
+   ],
+   "apelidos": [
+    "estima lock defense"
    ]
   },
   {
@@ -70337,7 +71656,7 @@
      "alternativas": [
       "Usar a sua pegada firme como apoio para girar",
       "Ficar preso com o joelho entre as suas coxas",
-      "Retirar a perna e contornar a guarda",
+      "Soltar-se e contornar as suas pernas",
       "Cair sentado ao perder o apoio do pé preso"
      ],
      "correta": 2,
@@ -70425,6 +71744,146 @@
       "Certo: chave de perna lesiona antes de doer; devagar e soltar no tapa."
      ]
     }
+   ],
+   "apelidos": [
+    "k guard to ashi garami"
+   ]
+  }
+ ],
+ "sinonimosPosicoes": [
+  {
+   "nome": "100 kg",
+   "sinonimos": [
+    "cem quilos",
+    "controle lateral",
+    "side control",
+    "side mount",
+    "cross side"
+   ]
+  },
+  {
+   "nome": "Montada",
+   "sinonimos": [
+    "mount",
+    "full mount"
+   ]
+  },
+  {
+   "nome": "Montada técnica",
+   "sinonimos": [
+    "technical mount"
+   ]
+  },
+  {
+   "nome": "Montada em S",
+   "sinonimos": [
+    "s mount"
+   ]
+  },
+  {
+   "nome": "Joelho na barriga",
+   "sinonimos": [
+    "knee on belly",
+    "knee ride"
+   ]
+  },
+  {
+   "nome": "Norte-sul",
+   "sinonimos": [
+    "north south"
+   ]
+  },
+  {
+   "nome": "Kesa-gatame",
+   "sinonimos": [
+    "scarf hold"
+   ]
+  },
+  {
+   "nome": "Costas",
+   "sinonimos": [
+    "back control",
+    "back mount",
+    "rear mount"
+   ]
+  },
+  {
+   "nome": "4 apoios",
+   "sinonimos": [
+    "quatro apoios",
+    "tartaruga",
+    "turtle"
+   ]
+  },
+  {
+   "nome": "Guarda fechada",
+   "sinonimos": [
+    "closed guard",
+    "full guard"
+   ]
+  },
+  {
+   "nome": "Guarda aberta",
+   "sinonimos": [
+    "open guard"
+   ]
+  },
+  {
+   "nome": "Guarda sentada",
+   "sinonimos": [
+    "seated guard",
+    "sit up guard"
+   ]
+  },
+  {
+   "nome": "Guarda borboleta",
+   "sinonimos": [
+    "butterfly guard"
+   ]
+  },
+  {
+   "nome": "Guarda aranha",
+   "sinonimos": [
+    "spider guard"
+   ]
+  },
+  {
+   "nome": "Guarda gola e manga",
+   "sinonimos": [
+    "collar sleeve guard",
+    "collar and sleeve guard"
+   ]
+  },
+  {
+   "nome": "Meia guarda profunda",
+   "sinonimos": [
+    "deep half guard",
+    "deep half"
+   ]
+  },
+  {
+   "nome": "Meia guarda",
+   "sinonimos": [
+    "half guard"
+   ]
+  },
+  {
+   "nome": "Escudo de joelho",
+   "sinonimos": [
+    "knee shield",
+    "z guard"
+   ]
+  },
+  {
+   "nome": "Gravata de frente",
+   "sinonimos": [
+    "front headlock"
+   ]
+  },
+  {
+   "nome": "Crucifixo",
+   "sinonimos": [
+    "crucifix"
    ]
   }
  ],
@@ -73364,6 +74823,20 @@
     "L04",
     "M09"
    ]
+  },
+  {
+   "id": "ES72",
+   "nome": "Chave de calcanhar interna na guarda 50/50",
+   "grupo": "Chaves de perna",
+   "posicao_partida": "Guarda 50/50 sem kimono com a perna dele presa",
+   "posicao_chegada": "Finalização na perna com o joelho controlado",
+   "passos": [
+    "Prenda o joelho dele entre as suas coxas antes de procurar o pé. Com o joelho solto, ele gira e escapa.",
+    "Vire de lado, sem ficar deitado de costas, e prenda o calcanhar com a região do punho, com o cotovelo junto ao corpo.",
+    "Leve o quadril contra o joelho dele bem devagar. A pressão vem do quadril, nunca de um puxão com os braços."
+   ],
+   "cuidado": "O joelho lesiona antes de doer. Treine só com parceiro que aceitou, pare no controle do calcanhar e solte no primeiro toque.",
+   "tecnica_id": "GM06"
   }
  ]
 }

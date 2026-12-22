@@ -201,6 +201,10 @@ async function iniciar() {
   S.iniciarSincronizacao();
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    // Com o app já na tela, baixa as perguntas que faltam para estudar sem internet.
+    const completar = () => navigator.serviceWorker.ready.then((r) => r.active?.postMessage('baixar-perguntas'));
+    setTimeout(completar, 3000);
+    navigator.serviceWorker.addEventListener('controllerchange', completar);
     navigator.serviceWorker.register('sw.js').catch((e) => registrarErro(e, 'service worker'));
   }
 }

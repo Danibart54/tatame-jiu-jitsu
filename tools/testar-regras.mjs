@@ -109,6 +109,24 @@ ok('4 semanas cumpridas seguidas (3 treinos + 4 dias de estudo), conquistas de 4
 avancarDias(7);
 assert.equal(E.sequenciaSemanas(), 0);
 ok('uma semana sem cumprir zera a sequência');
+{
+  const passada = (() => { const x = new Date(); x.setDate(x.getDate() - 7); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; })();
+  const dias = JSON.stringify(E.sequenciaDias());
+  assert.ok(E.pausarSemana('viagem', passada));
+  assert.equal(E.sequenciaSemanas(), 4);
+  assert.equal(E.semanasCumpridas(), 4);
+  assert.equal(JSON.stringify(E.sequenciaDias()), dias);
+  assert.equal(E.pausarSemana('viagem', '2026-11-02'), false);
+  assert.equal(E.pausarSemana('preguica', passada), false);
+  const comPausa = JSON.parse(JSON.stringify(E.obter()));
+  const semPausa = { ...comPausa, pausas: {}, atualizadoEm: '2099-01-01T00:00:00Z' };
+  assert.deepEqual(E.mesclar(comPausa, semPausa).pausas, comPausa.pausas);
+  avancarDias(0.01);
+  E.pausarSemana(null, passada);
+  assert.equal(E.sequenciaSemanas(), 0);
+  assert.equal(E.mesclar(comPausa, E.obter()).pausas[passada].ativa, false);
+  ok('semana em pausa não soma nem zera, não mexe nos dias, e a retirada vale nos dois aparelhos');
+}
 
 console.log('Conquista por bloco e prontidão para o exame');
 salvo = null; E.iniciar(arm);

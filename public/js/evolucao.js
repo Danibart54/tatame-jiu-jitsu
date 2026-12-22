@@ -8,7 +8,7 @@ function posterior(jogo, dia, ts, data) {
   return dia <= data && (dia > jogo.ultima || (dia === jogo.ultima && jogo.instante > 0 && ts > jogo.instante));
 }
 
-export function diagnosticar({ treinos, tecnicas, progresso, analises, data }) {
+export function diagnosticar({ treinos, tecnicas, progresso, analises, data, ignorar = new Set() }) {
   if (!data) return null;
   const inicio = somarDias(data, -29);
   const porId = new Map(tecnicas.map(t => [t.id, t]));
@@ -16,7 +16,7 @@ export function diagnosticar({ treinos, tecnicas, progresso, analises, data }) {
   for (const t of treinos) {
     if (!t.data || t.data < inicio || t.data > data) continue;
     for (const x of finalizacoesSofridas(t)) {
-      if (x.resultado !== 'finalizacao' || !porId.has(x.tecnicaId)) continue;
+      if (x.resultado !== 'finalizacao' || !porId.has(x.tecnicaId) || ignorar.has(x.tecnicaId)) continue;
       const g = grupos.get(x.tecnicaId) ?? { ataqueId: x.tecnicaId, vezes: 0, ultima: '', instante: 0 };
       g.vezes++;
       const instante = Date.parse(t.criadoEm) || 0;
@@ -51,7 +51,7 @@ export function diagnosticar({ treinos, tecnicas, progresso, analises, data }) {
 }
 
 // Usa o índice das fichas publicadas e exige o mesmo código no lance da luta.
-function contextualizar(jogo, tecnicas, lutas) {
+export function contextualizar(jogo, tecnicas, lutas) {
   if (!jogo) return null;
   for (const id of [jogo.defesaId, jogo.ataqueId].filter(Boolean)) {
     const t = tecnicas.find(t => t.id === id);
@@ -65,7 +65,7 @@ function contextualizar(jogo, tecnicas, lutas) {
   return null;
 }
 
-function proporMissao(jogo, { treinos, analises, progresso, data }) {
+export function proporMissao(jogo, { treinos, analises, progresso, data }) {
   if (!jogo?.defesaId) return null;
   const id = jogo.defesaId;
   const revisao = progresso[id]?.revisao?.proxima;

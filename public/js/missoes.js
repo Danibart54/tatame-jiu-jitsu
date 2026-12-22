@@ -1,8 +1,8 @@
 // Metas de prática opcionais. Não alteram pontuação, domínio nem revisão do quiz.
 import { hoje, somarDias } from './datas.js';
-import { guiasDefesa } from './dados.js';
+import { guiasDefesa, serveNoFoco } from './dados.js';
 import { historicoRolas, lerPadroes } from './padroes.js';
-import { diagnosticar } from './evolucao.js';
+import { defesaPrioritaria } from './foco.js';
 
 export function registrosMissoes(lista) {
   if (!Array.isArray(lista)) return [];
@@ -24,7 +24,7 @@ export function proximasMissoes(estado, tecnicas, data = hoje()) {
   const treinos = (estado.treinos ?? []).filter(recente)
     .sort((a, b) => b.data.localeCompare(a.data) || (Date.parse(b.criadoEm) || 0) - (Date.parse(a.criadoEm) || 0));
   const analises = (estado.analises ?? []).filter(recente);
-  const jogo = diagnosticar({ treinos, analises, progresso: estado.progresso ?? {}, tecnicas, data });
+  const jogo = defesaPrioritaria(estado, tecnicas, data)?.jogo;
   const porId = new Map(tecnicas.map(t => [t.id, t]));
   const anteriores = historicoMissoes(treinos, data).flatMap(t => t.itens);
   const missoes = [];
@@ -33,6 +33,17 @@ export function proximasMissoes(estado, tecnicas, data = hoje()) {
     const meta = anterior ? Math.min(4, Math.max(1, anterior.meta + (anterior.feito === anterior.meta ? 1 : -1))) : inicial;
     missoes.push({ chave, texto, motivo, meta, feito: null, tecnicaId,
       anterior: anterior ? anterior.feito + '/' + anterior.meta : '' });
+  }
+
+  // Missão que não vem dos registros precisa dizer isso.
+  const motivoGeral = treinos.length || analises.length ? 'Missão geral, nenhum registro seu pediu outra'
+    : 'Poucos dados: missão geral até você registrar treinos';
+  // Técnica básica e menos estudada do tipo pedido, partindo da guarda, para a missão levar a uma ficha.
+  const concreta = tipo => tecnicas.filter(t => t.objetivo_tipo === tipo && /guarda/i.test(t.posicao_partida) && serveNoFoco(t, estado.config?.foco))
+    .sort((a, b) => (estado.progresso?.[a.id]?.aprovacoes ?? 0) - (estado.progresso?.[b.id]?.aprovacoes ?? 0) || a.nivel - b.nivel)[0];
+  function geral(chave, texto, tipo, inicial, motivo = motivoGeral) {
+    const t = concreta(tipo);
+    propor(chave, texto + (t ? ' · ' + t.nome : ''), motivo, inicial, t?.id ?? null);
   }
 
   if (jogo?.defesaId) {
@@ -44,7 +55,7 @@ export function proximasMissoes(estado, tecnicas, data = hoje()) {
       guia ? 'Para trabalhar a defesa contra ' + porId.get(jogo.ataqueId).nome : 'Esse ataque ainda não tem uma defesa vinculada', 1, jogo.ataqueId);
     missoes[0].meta = 1;
   } else {
-    propor('recuperar', 'Praticar recuperação da guarda', 'Trabalho de defesa', 2);
+    geral('recuperar', 'Praticar recuperação da guarda', 'proteger', 2);
   }
 
   const dificuldade = treinos.find(t => t.rolas?.dificuldades?.length)?.rolas.dificuldades[0];
@@ -63,9 +74,9 @@ export function proximasMissoes(estado, tecnicas, data = hoje()) {
     propor('posicao-' + dificuldade, 'Repetir uma saída orientada em ' + dificuldade,
       'Você marcou dificuldade nessa posição', 1);
   } else if (treinos.find(t => t.placar?.inicio)?.placar.inicio === 'cima') {
-    propor('passagem', 'Tentar uma passagem de guarda', 'Último início por cima', 2);
+    geral('passagem', 'Tentar uma passagem de guarda', 'passar', 2, 'Você começou por cima no último treino');
   } else {
-    propor('raspagem', 'Tentar uma raspagem', 'Trabalho de inversão', 2);
+    geral('raspagem', 'Tentar uma raspagem', 'inverter', 2);
   }
 
   const opcoes = [
@@ -75,6 +86,6 @@ export function proximasMissoes(estado, tecnicas, data = hoje()) {
   ];
   const alvo = opcoes.find(([id]) => porId.has(id) && id !== jogo?.defesaId && id !== jogo?.ataqueId);
   if (alvo) propor('estudo-' + alvo[0], 'Ensaiar a entrada de ' + porId.get(alvo[0]).nome, alvo[1], 1, alvo[0]);
-  else propor('estudo', 'Repetir uma entrada ensinada na aula', 'Aplicação da aula', 1);
+  else propor('estudo', 'Repetir uma entrada ensinada na aula', motivoGeral, 1);
   return missoes;
 }

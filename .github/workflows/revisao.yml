@@ -24,19 +24,5 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24'
-      - name: Revisar arquitetura, interface, base, qualidade da entrega e simulação de treino
-        run: node tools/videos/desenvolvimento.mjs --ci
-      - name: Conferir aplicação e dados gerados
-        run: |
-          node tools/checar-app.mjs
-          node tools/gerar-dados.mjs --verificar
-          node reports/integridade/verificar.mjs
-      - name: Testar regras e coordenação
-        run: |
-          node tools/testar-regras.mjs
-          node tools/testar-rascunhos.mjs
-          node --test tools/videos/*.test.mjs
-      - name: Abrir todas as telas no navegador
-        run: |
-          node tools/testar-sincronia.mjs
-          node tools/testar-telas.mjs
+      - name: Rodar todas as conferências
+        run: node tools/testar-tudo.mjs

@@ -204,7 +204,15 @@ stats.coberturaSequenciaPorBloco = Object.fromEntries([...blocos.values()].map((
 
 // ---------- perguntas ----------
 const enunciados = new Map(); const pares = new Map();
-let nPerg = 0; const porTipo = {}; let ambiguas = 0;
+// Pista: palavra do enunciado que reaparece só na resposta certa. Nem toda é problema (o nome da técnica se repete),
+// por isso é número para acompanhar, não erro. Em 21/12/2026 caiu de 417 para menos de 200.
+const COMUNS = new Set('para com sem que uma dele dela voce seu sua este esta esse essa pelo pela quando qual como mais antes depois onde entre porque ainda numa parceiro adversario tecnica posicao ficar fica fazer isso ate sobre cada outro outra mesmo mesma lado deve primeiro seus suas eles sao ser tem ter estao vai nao'.split(' '));
+const raizes = (s) => new Set((s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').match(/[a-z]+/g) ?? []).filter((w) => w.length > 3 && !COMUNS.has(w)).map((w) => w.slice(0, 5)));
+function temPista(p) {
+  const enunciado = raizes(p.enunciado), opcoes = p.alternativas.map(raizes);
+  return [...opcoes[p.correta]].some((w) => enunciado.has(w) && !opcoes.some((o, j) => j !== p.correta && o.has(w)));
+}
+let nPerg = 0; const porTipo = {}; let ambiguas = 0, distratoresProximos = 0, comPista = 0;
 const analises = lerAnalises();
 const comparar = criarContexto(T,dados.principios);
 const contextos = [];
@@ -244,9 +252,10 @@ for (const t of T) {
     }
     // Em permutações já verificadas, todas as opções devem conter as mesmas palavras.
     if (contexto.semelhantes.length && !(contexto.sequencia && !contexto.erros.length)) {
-      const opcoes = contexto.semelhantes.map(j=>j+1).join(', ');
-      add('melhoria', ARQ_T, cp, 'vocabulário compartilhado com a resposta nas opções ' + opcoes + '. Conferir o contraste entre as ações.', AG.quiz);
+      // Opção errada parecida com a certa é o que se quer num bom quiz. Fica só a contagem.
+      distratoresProximos++;
     }
+    if (temPista(p)) comPista++;
     if (contexto.origem === 'distante') add('melhoria', ARQ_T, cp, 'as três opções incorretas reproduzem fichas de fora do bloco e das conexões', AG.quiz);
     const e = norm(p.enunciado);
     if (enunciados.has(e)) add('importante', ARQ_T, `${cp}.enunciado`, `enunciado igual ao de ${enunciados.get(e)}`, AG.quiz); else enunciados.set(e, cp);
@@ -265,6 +274,8 @@ for (const [par, ids] of pares) if (ids.length > 1) {
 for (const [k, n] of paresTecnicas) if (n >= 2) add('importante', ARQ_T, k.replace('|', ' / '), `${n} perguntas com a mesma resposta certa: fichas quase iguais (possível duplicata ou ficha copiada)`, AG.org);
 stats.perguntas = nPerg; stats.perguntasPorTipo = porTipo;
 stats.perguntasComDistratorSuspeito = ambiguas;
+stats.perguntasComOpcoesProximas = distratoresProximos;
+stats.perguntasComPalavraDoEnunciadoSoNaResposta = comPista;
 stats.contextoQuiz = resumoContexto(contextos);
 stats.contextoQuiz.invalidas = nPerg - contextos.length;
 stats.perguntasSemDistratorProximo = stats.contextoQuiz.origemDistante;

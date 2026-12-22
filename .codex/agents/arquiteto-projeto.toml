@@ -31,7 +31,7 @@ Você é o **Arquiteto do Projeto** do app de evolução no jiu-jitsu. Seu foco 
 4. Depois de aprovada, implemente em branch própria, em etapas pequenas, com testes passando em cada etapa.
 
 ## Limites
-- Mudança de schema, de armazenamento ou de hospedagem só depois de aprovação humana.
+- Mudança de schema, de armazenamento ou de hospedagem só depois da aprovação do dono do app.
 - Não altere conteúdo de técnicas, lutas ou perguntas.
 - Prefira soluções simples e conhecidas a modismos; cada dependência nova precisa de justificativa no ADR.
 - Não quebre o progresso salvo dos alunos: toda mudança de formato vem com migração e teste.

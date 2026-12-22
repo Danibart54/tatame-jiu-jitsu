@@ -1,11 +1,11 @@
-import { orientarAluno } from '../treinador.js';
+import { sugestoesComFoco } from '../foco.js';
 import { base, tecnica } from '../dados.js';
 import { hoje } from '../datas.js';
 import { obter } from '../estado.js';
 import { esc, modalidadeHtml } from '../ui.js';
 import { responderProfessor } from '../professor-particular.js';
 
-const exemplos = ['O que treinar hoje?', 'Quais são minhas lacunas?', 'Estou tomando muito single leg', 'Sempre tomo americana nos 100 kg', 'Como passar a guarda?'];
+const exemplos = ['O que treinar hoje?', 'Quais são minhas lacunas?', 'O que estudar para o exame?', 'Estou tomando muito single leg', 'Sempre tomo americana nos 100 kg', 'Como passar a guarda?'];
 const atalhos = perguntas => perguntas.map(p => `<button class="chip" type="button">${esc(p)}</button>`).join('');
 
 function respostaHtml(pergunta, r) {
@@ -24,6 +24,7 @@ function respostaHtml(pergunta, r) {
 }
 
 const etiquetas = {
+  plano: 'Plano do dia',
   defesa: 'Defesa', orientacao: 'Converse no treino', guia: 'Defesa em guia', dificuldade: 'Dificuldade no treino',
   quiz: 'Reforço do quiz', lacuna: 'Defesa para estudar', revisao: 'Revisão', aplicacao: 'Levar ao tatame',
 };
@@ -62,7 +63,7 @@ function lacunasHtml(lacunas, aberto) {
 }
 
 export function renderProfessor(el, irPara, perguntaInicial = '', abrirLacunas = false) {
-  const { sugestoes, lacunas } = orientarAluno(obter(), base.tecnicas, hoje());
+  const { sugestoes, lacunas } = sugestoesComFoco(obter(), base.tecnicas, hoje());
   el.innerHTML = `<section class="prof-particular">
     <a class="voltar" href="#/estudar">← Estudar</a>
     <h2 class="titulo-tela">Professor particular</h2>
@@ -121,7 +122,7 @@ export function renderProfessor(el, irPara, perguntaInicial = '', abrirLacunas =
     if (contexto?.opcoes.length) proximas.push('Outra opção');
     if (contexto?.id === contexto?.ataque) proximas.push('Como defender?');
     tela.querySelector('.prof-atalhos h3').textContent = contexto ? 'Continue o estudo' : 'Perguntas rápidas';
-    chips.innerHTML = atalhos(contexto ? proximas : exemplos);
+    chips.innerHTML = atalhos(resposta.perguntas ?? (contexto ? proximas : exemplos));
     limpar.hidden = false;
     campo.value = '';
     log.scrollTop = log.lastElementChild.previousElementSibling.offsetTop;

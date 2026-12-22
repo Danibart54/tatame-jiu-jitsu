@@ -1,0 +1,73 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+
+const codigo = readFileSync(new URL('../../public/sw.js', import.meta.url), 'utf8');
+const versaoSw = codigo.match(/VERSAO = '([^']+)'/)[1];
+const chave = x => new URL(typeof x === 'string' ? x : x.url, 'https://app.test/').pathname;
+
+/** Service worker de mentira: caches em memória e uma rede que anota os pedidos. */
+function montar(rede, antigos = {}) {
+  const guardados = new Map(), eventos = {}, pedidos = [];
+  const abrir = nome => {
+    if (!guardados.has(nome)) guardados.set(nome, new Map());
+    const m = guardados.get(nome);
+    return {
+      match: async k => m.get(chave(k))?.clone(), put: async (k, r) => { m.set(chave(k), r); },
+      addAll: async l => { for (const k of l) m.set(chave(k), await fetch(k)); },
+    };
+  };
+  const fetch = async k => { pedidos.push(chave(k)); return rede(chave(k)); };
+  for (const [nome, itens] of Object.entries(antigos)) {
+    guardados.set(nome, new Map(Object.entries(itens).map(([k, v]) => [chave(k), Response.json(v)])));
+  }
+  vm.runInNewContext(codigo, { URL, Response, fetch, location: { origin: 'https://app.test' },
+    caches: { open: async n => abrir(n), keys: async () => [...guardados.keys()], delete: async n => guardados.delete(n), match: async () => undefined },
+    self: { addEventListener: (n, f) => { eventos[n] = f; }, skipWaiting() {}, clients: { claim() {} } } });
+  const disparar = async (nome, dados = {}) => {
+    let espera;
+    eventos[nome]({ ...dados, waitUntil: p => { espera = p; }, respondWith: p => { espera = p; } });
+    return espera;
+  };
+  return { disparar, pedidos, atual: () => guardados.get(versaoSw), quizzes: () => [...guardados.get(versaoSw).keys()].filter(k => k.includes('/quiz-')) };
+}
+const servir = versao => () => Response.json({ versao });
+
+test('a instalação não espera as perguntas e o aviso do app completa os seis pacotes uma vez', async () => {
+  const w = montar(servir('a'));
+  await w.disparar('install');
+  assert.ok(w.atual().has('/data/biblioteca.json'));
+  assert.ok(!w.pedidos.some(p => p.includes('quiz-') || p.includes('tecnicas.json')));
+  await w.disparar('message', { data: 'baixar-perguntas' });
+  assert.equal(w.quizzes().length, 6);
+  const antes = w.pedidos.length;
+  await w.disparar('message', { data: 'baixar-perguntas' });
+  assert.equal(w.pedidos.length, antes);
+});
+
+test('pacote de outra versão ou com falha não é guardado', async () => {
+  const w = montar(p => p.endsWith('quiz-0.json') ? Response.json({ versao: 'nova' })
+    : p.endsWith('quiz-1.json') ? new Response(null, { status: 503 }) : Response.json({ versao: 'a' }));
+  await w.disparar('install');
+  await w.disparar('message', { data: 'baixar-perguntas' });
+  assert.deepEqual(w.quizzes().sort(), ['/data/quiz-2.json', '/data/quiz-3.json', '/data/quiz-4.json', '/data/quiz-5.json']);
+});
+
+test('atualização só de código herda as perguntas; conteúdo novo não herda', async () => {
+  for (const [versao, total] of [['a', 1], ['b', 0]]) {
+    const w = montar(servir('a'), { 'tatame-v1': { 'data/quiz-3.json': { versao } } });
+    await w.disparar('install');
+    assert.equal(w.quizzes().length, total);
+  }
+});
+
+test('abrir um quiz antes do download guarda o pacote e a segunda leitura vem do aparelho', async () => {
+  const w = montar(servir('a'));
+  await w.disparar('install');
+  const request = { method: 'GET', url: 'https://app.test/data/quiz-2.json' };
+  await w.disparar('fetch', { request });
+  const antes = w.pedidos.length;
+  assert.equal((await (await w.disparar('fetch', { request })).json()).versao, 'a');
+  assert.equal(w.pedidos.length, antes);
+});

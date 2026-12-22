@@ -1,6 +1,6 @@
 // Orientação por regras locais. A conversa existe apenas enquanto a tela está aberta.
-import { orientarAluno } from './treinador.js';
-import { base, buscar, guiasDefesa, tecnica } from './dados.js';
+import { sugestoesComFoco } from './foco.js';
+import { ataqueCitado, base, buscar, faseDe, guiasDefesa, serveNoFoco, tecnica, textoBusca } from './dados.js';
 import { interpretar } from './linguagem.js';
 import { hoje, somarDias } from './datas.js';
 import { finalizacoesSofridas } from './rolas.js';
@@ -39,6 +39,53 @@ function diagnostico(estado, data) {
 const semResposta = 'Não encontrei uma ficha segura para essa pergunta. Indique a posição e o golpe, por exemplo “Como defender o single leg?”.';
 const seguranca = 'Pratique com supervisão. Se estiver preso ou sentir dor, sinalize a desistência. Solte ao primeiro sinal do parceiro.';
 
+const GENERICO = /\b(estrangulamentos?|finaliz\w*|chaves?|golpes?|ataques?|submission)\b/;
+const TEMAS = [
+  [/\b(derrub\w*|quedas?|projetar)\b/, ['derrubar'], 'quedas'],
+  [/\b(rasp\w*|inverter)\b/, ['inverter'], 'raspagens'],
+  [/\b(passar|passo|passagem|passagens|passando)\b/, ['passar'], 'passagens'],
+  [/\b(finaliz\w*|atac\w*|estrangul\w*)\b/, ['finalizar'], 'finalizações'],
+  [/\b(sair|saio|saida|escapar|escape|fugir|recuperar|repor)\b/, ['sair', 'proteger'], 'saídas'],
+];
+const POSICOES = ['meia guarda profunda', 'meia guarda', 'guarda fechada', 'guarda aberta', 'guarda borboleta', 'guarda aranha',
+  'guarda sentada', 'joelho na barriga', 'norte sul', '4 apoios', '100 kg', 'montada', 'costas', 'de la riva', 'em pe', 'guarda'];
+
+// Pergunta com só posição ou tema: devolve até três fichas que partem dali, das mais básicas às avançadas.
+function porTema(q, estado) {
+  const s = textoBusca(q);
+  if (/\b(?:tom|sofr|lev)\w* (?:\w+ )*passage(?:m|ns)\b|\bpass(?:am|aram|a) (?:sempre )?(?:\w+ )?minha guarda\b/.test(limpar(q)))
+    return { fichas: porId(['P18', 'P19', 'P20']), titulo: 'manter a guarda' };
+  const tema = TEMAS.find(([padrao]) => padrao.test(limpar(q)));
+  if (!tema) return null;
+  let [, tipos, titulo] = tema;
+  const posicao = POSICOES.find(p => (' ' + s + ' ').includes(' ' + p + ' '));
+  const embaixo = /\b(baixo|embaixo)\b/.test(limpar(q));
+  // Quem está dentro da guarda sai dela passando; quem está por baixo na meia, raspando ou repondo.
+  if (tipos[0] === 'sair' && /guarda/.test(posicao ?? '')) [tipos, titulo] = embaixo ? [['inverter', 'sair', 'proteger'], 'saídas'] : [['passar'], 'passagens'];
+  if (!posicao && !['derrubar', 'passar', 'inverter'].includes(tipos[0])) return null;
+  const nota = t => (t.obrigatoria ? 0 : 1) + t.nivel * 2 + (faseDe(t) === 'exame' ? 0 : 10);
+  const fichas = base.tecnicas.filter(t => tipos.includes(t.objetivo_tipo) && serveNoFoco(t, estado.config?.foco) &&
+    (!posicao || (' ' + textoBusca(t.posicao_partida) + ' ').includes(' ' + posicao + ' ')) &&
+    !(posicao === 'guarda' && /^meia/.test(textoBusca(t.posicao_partida))))
+    .sort((a, b) => nota(a) - nota(b)).slice(0, 3);
+  return fichas.length ? { fichas, titulo: titulo + (posicao ? ' partindo de ' + posicao : '') } : null;
+}
+
+// Obrigatórias ainda não dominadas primeiro; depois, a ordem dos blocos do exame.
+function paraExame(estado) {
+  const p = id => estado.progresso?.[id] ?? {};
+  const faltam = base.tecnicas.filter(t => faseDe(t) === 'exame' && !p(t.id).dominada)
+    .sort((a, b) => Number(!!b.obrigatoria) - Number(!!a.obrigatoria) || Number(!!p(a.id).aprovacoes) - Number(!!p(b.id).aprovacoes) || a.bloco - b.bloco);
+  const obrigatorias = faltam.filter(t => t.obrigatoria).length;
+  if (!faltam.length) return { texto: 'Você já dominou todas as técnicas do roteiro do exame. Mantenha as revisões em dia.' };
+  return {
+    texto: obrigatorias ? `Comece pelas obrigatórias. ${obrigatorias === 1 ? 'Falta 1' : 'Faltam ' + obrigatorias} para dominar, e no exame elas eliminam.`
+      : `As obrigatórias estão dominadas. Restam ${faltam.length} técnicas do roteiro.`,
+    fontes: faltam.slice(0, 3),
+    contexto: { id: faltam[0].id, opcoes: faltam.slice(1, 3).map(t => t.id) },
+  };
+}
+
 export function responderProfessor(pergunta, estado = {}, contexto = {}, data = hoje()) {
   const q = limpar(pergunta);
   if (!q) return { texto: semResposta };
@@ -49,7 +96,7 @@ export function responderProfessor(pergunta, estado = {}, contexto = {}, data = 
   const { amostra } = diagnostico(estado, data);
   const lacunas = /\b(lacunas?|pontos? fracos?|defesas? que (?:faltam|preciso estudar))\b/.test(q);
   if (foco || lacunas) {
-    const plano = orientarAluno(estado, [...base.porId.values()], data);
+    const plano = sugestoesComFoco(estado, [...base.porId.values()], data);
     if (lacunas) {
       const primeira = plano.lacunas[0];
       if (!primeira) return {
@@ -83,6 +130,7 @@ export function responderProfessor(pergunta, estado = {}, contexto = {}, data = 
         opcoes: plano.sugestoes.slice(1).filter(o => o.tipo !== 'orientacao' && o.ataqueId === s.ataqueId).map(o => o.id) },
     };
   }
+  if (/\b(exame|graduacao|obrigatorias?)\b/.test(q)) return paraExame(estado);
   const anterior = tecnica(contexto.id);
   const seguir = anterior && /^(?:e )?(?:depois|o que vem depois|qual a continuacao|como continuar)$/.test(q);
   const detalhes = anterior && /^(?:e )?(?:o )?(?:passo a passo|como faco|como fazer|como treino|mostre os passos|mais detalhes|detalhes|como praticar)$/.test(q);
@@ -102,7 +150,7 @@ export function responderProfessor(pergunta, estado = {}, contexto = {}, data = 
     const leitura = interpretar(pergunta);
     const defender = defesa || leitura.intencao === 'defesa';
     const origens = defesa ? [anterior] : porId(leitura.ataques);
-    ataque = origens[0];
+    ataque = origens[0] ?? (defender && (!leitura.alvos.length || leitura.termo.startsWith('saida ')) ? ataqueCitado(pergunta) : undefined);
     if (defender && ataque) {
       alvos = ligadas(ataque, 'defesa');
       const guia = alvos.length ? undefined : guiasDefesa(ataque.id)[0];
@@ -115,7 +163,20 @@ export function responderProfessor(pergunta, estado = {}, contexto = {}, data = 
         amostra: amostra(ataque), fontes: [ataque], seguranca,
       };
     } else {
-      alvos = buscar(pergunta, 5).filter(t => !defender || ['proteger','sair'].includes(t.objetivo_tipo));
+      // Sem saber o golpe, a semelhança de palavras poderia indicar a defesa errada.
+      if ((defender || /\bfinalizad[oa]\b/.test(q)) && !leitura.alvos.length && GENERICO.test(q)) return {
+        texto: 'Qual golpe? A defesa muda de um para outro. Escreva o nome ou toque em um dos mais comuns.',
+        perguntas: ['mata-leão', 'triângulo', 'guilhotina', 'armlock', 'gola cruzada'].map(g => 'Como defender ' + g + '?'),
+      };
+      alvos = buscar(pergunta, 5).filter(t => !defender || leitura.alvos.includes(t.id) || ['proteger','sair'].includes(t.objetivo_tipo));
+      if (!alvos.length) {
+        const tema = porTema(pergunta, estado);
+        if (tema) return {
+          texto: `Para ${tema.titulo === 'manter a guarda' ? tema.titulo : 'estudar ' + tema.titulo}, comece por “${tema.fichas[0].nome}”. ${tema.fichas[0].objetivo}.`.replace(/\.{2,}/g, '.'),
+          seguranca: tema.fichas[0].seguranca || seguranca, fontes: tema.fichas,
+          contexto: { id: tema.fichas[0].id, opcoes: tema.fichas.slice(1).map(t => t.id) },
+        };
+      }
       if (defender) ataque = ligadas(alvos[0], 'ataque')[0];
     }
   }

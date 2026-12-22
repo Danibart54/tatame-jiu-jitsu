@@ -1,9 +1,9 @@
-// Aplica quizzes JÁ APROVADOS PELO DONO: confere, grava no bloco da técnica e tira o rascunho da pasta.
+// Aplica quizzes já conferidos pela sessão principal: confere, grava no bloco da técnica e tira o rascunho da pasta.
 // Uso: node tools/aplicar-quiz.mjs 11            (bloco inteiro)
 //      node tools/aplicar-quiz.mjs GM01 GM02     (só estas)
 //      node tools/aplicar-quiz.mjs --lote        (tudo o que está em inbox/quiz/)
 //      acrescente --substituir para trocar o quiz de uma técnica que já tem um aprovado.
-// Só a sessão principal roda, e só depois do "sim" do dono. Depois: node tools/gerar-dados.mjs e os testes.
+// Só a sessão principal roda, depois de ler e corrigir tudo. O dono não aprova nem vê as perguntas. Depois: node tools/gerar-dados.mjs e os testes.
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

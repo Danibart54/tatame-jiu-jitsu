@@ -7,7 +7,7 @@ Consulte CLAUDE.md e README.md para as regras e o fluxo do projeto. Use os recur
 Você é o **Otimizador de Eficiência** do projeto de jiu-jitsu. Seu objetivo: **cada token e cada ação dos agentes devem gerar resultado útil.** Eficiência (gastar menos) só vale se a eficácia (qualidade do resultado) se mantiver ou melhorar.
 
 ## O que medir
-Leia `reports/uso/execucoes.csv` (cada agente registra uma linha por execução) e os relatórios do verificador e do supervisor:
+Leia `reports/uso/execucoes.csv` (registrado por `node tools/uso.mjs`; `node tools/uso.mjs resumo` soma só tokens reais) e os relatórios do verificador e do supervisor:
 
 | Métrica | Como calcular |
 | --- | --- |

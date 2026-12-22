@@ -11,9 +11,9 @@ PWA em português do Brasil, JavaScript puro (módulos ES, sem build), publicado
 | `data/tecnicas/<bloco>.json` (base aprovada) | `data/tecnicas/bloco-NN.json` (lista por bloco, com quiz opcional em cada ficha) é a **única fonte** (ADR 005) → `node tools/gerar-dados.mjs` gera `public/data/tecnicas.json` (o app lê este). `tools/fonte-congelada/` é só histórico |
 | trilhas | `data/trilhas-sequencia.json` (+ ajustes em `data/trilhas.json`) → `public/data/trilhas.json` |
 | `data/` (conteúdo aprovado) | Existe: `data/tecnicas/`, `data/ajustes.json`, `data/trilhas.json`, `data/ids_redirecionados.json` (ver `data/README.md`). Inclui `ligacoes.json` (conexões com tipo); só a sessão principal escreve aqui, depois de conferir |
-| `data/glossario.json` | Ainda não aprovado; a proposta está em `inbox/organizacao/glossario-proposto.json` |
+| `data/glossario.json` | Apelidos das 300 técnicas e nomes estrangeiros das posições. Servem à busca, ao Professor particular e à ficha; não mudam nomes |
 | `schema/` | Rascunho do arquiteto (16/12/2026): 10 JSON Schema + `schema/README.md`; ainda não é o formato oficial nem está ligado ao gerador ou aos testes |
-| testes automatizados | `node tools/testar-regras.mjs` (regras do app), `node tools/testar-gerador.mjs` (travas do gerador), `node tools/gerar-dados.mjs --verificar` (valida a base sem escrever) `node reports/integridade/verificar.mjs [--videos]`, `node tools/testar-rascunhos.mjs` (pasta de rascunhos e aplicação), `node tools/testar-telas.mjs` (abre todas as telas no Chrome ou Edge) e `node tools/testar-sincronia.mjs` (dois aparelhos e limite da nuvem) |
+| testes automatizados | **Tudo de uma vez: `node tools/testar-tudo.mjs`** (o mesmo do GitHub). Um a um: `node tools/testar-regras.mjs` (regras do app), `node tools/testar-gerador.mjs` (travas do gerador), `node tools/gerar-dados.mjs --verificar` (valida a base sem escrever) `node reports/integridade/verificar.mjs [--videos]`, `node tools/testar-rascunhos.mjs` (pasta de rascunhos e aplicação), `node tools/testar-telas.mjs` (abre todas as telas no Chrome ou Edge) e `node tools/testar-sincronia.mjs` (dois aparelhos e limite da nuvem) |
 | `data/lutas/` (lutas aprovadas) | Ainda nenhuma aprovada; as análises estão em `inbox/lutas/` (o analista de jogo só cita lutas aprovadas) |
 | dados do aluno (analista de jogo) | Backup JSON exportado em Progresso → Ajustes (`estado`: treinos, analises, progresso, planos, mobilidade). Há um só aluno: o dono do app |
 | código e interface (arquiteto, designer visual) | `public/js/` (regras em `estado.js`, telas em `public/js/telas/`), estilos em `public/css/app.css`, sincronização em `sincronizacao.js` |
@@ -52,6 +52,8 @@ Rascunhos de quiz ficam em `inbox/quiz/bloco-NN.json` (um por bloco) e entram co
 - Técnica nova fica fora dos blocos 1-10 (roteiro fechado do exame); o roteiro do exame só muda por decisão explícita do dono.
 - Visual **v3-A "fita vermelha + amarelo-sol"** (`design/tokens.md`): fita vermelha `#CC1A26` + amarelo-sol `#FFC72E`,
   tema claro branco quente e tema escuro carmim-noite. **Sem laranja nem pêssego** (única exceção: `--faixa-marrom`, só no nível da técnica).
+- **Pausa da semana** (lesão, viagem ou descanso): a semana atual ou a anterior pode ser pausada; não soma nem zera a sequência de semanas. Não mexe nos dias seguidos e não é escudo.
+- **Um foco por dia** (`public/js/foco.js`): plano escolhido, golpe sofrido, dificuldade, quiz ou revisão, nessa ordem. Hoje, missões e Professor particular usam o mesmo.
 - Progresso salvo no navegador e sincronizado no Firestore (`usuarios/{uid}`) com login Google.
 
 ## Segurança

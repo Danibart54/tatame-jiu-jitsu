@@ -1,13 +1,12 @@
 import { lerLocal, gravarLocal } from '../armazenamento.js';
 import { montarCapa } from '../video.js';
 import { montarMissoes } from './missoes.js';
-import { orientarAluno } from '../treinador.js';
+import { focoDoDia } from '../foco.js';
 import { professorSemanal } from '../professor.js';
-import { orientar } from '../evolucao.js';
-import { base, tecnica, nomeBloco, serveNoFoco } from '../dados.js';
-import { linksGuiasDefesa } from './guias.js';
+import { contextualizar } from '../evolucao.js';
+import { base, guiasDefesa, tecnica, nomeBloco, serveNoFoco } from '../dados.js';
 import * as E from '../estado.js';
-import { hoje, dataLonga, dataCurta, rodizioDiario } from '../datas.js';
+import { hoje, dataLonga, dataCurta, rodizioDiario, somarDias } from '../datas.js';
 import { esc, escolherTecnica, toast, pontaHtml, ICONES } from '../ui.js';
 import { estudar } from './analise.js';
 import { abrirTreino } from './treino.js';
@@ -116,60 +115,41 @@ function novidadesHtml(itens) {
   </section>`;
 }
 
-function professorHtml(p, orientacao) {
-  const t = tecnica(p.id);
-  const golpe = tecnica(p.jogo?.ataqueId);
-  const quizNaMissao = p.id === orientacao.jogo?.defesaId && !orientacao.missao?.quiz;
-  const dicas = {
-    defesa: 'No próximo treino, peça ao professor para mostrar a primeira reação. Pratique devagar e registre como saiu.',
-    orientacao: 'Ainda não há defesa ligada a esse golpe. Leve a ficha ao professor e pergunte em que momento poderia ter evitado a entrada.',
-    fundamentos: 'Releia o objetivo e o erro comum. Depois, tente acertar pelo menos 4 de 5 perguntas sem consultar a ficha.',
-    retencao: 'Faz pelo menos 30 dias desde o último quiz desta posição. Tente lembrar o primeiro passo antes de rever a ficha.',
-    aplicacao: 'Você acertou pelo menos 80% em cada posição estudada nesta semana. Teste esta com orientação e observe como o parceiro reage.',
-    registro: p.sofridas ? 'Identifique o golpe no placar para receber sugestões de defesa.' :
-      'Faça um quiz ou marque as finalizações no placar do treino para receber uma sugestão personalizada.',
-  };
-  return `<section class="cartao secao professor-semana" aria-labelledby="t-professor">
-    <h3 id="t-professor">Professor da semana</h3>
-    <p class="apoio mt-1">Desde ${esc(dataCurta(p.inicio))} · ${p.treinos} ${p.treinos === 1 ? 'treino' : 'treinos'}</p>
-    ${golpe ? `<p>${esc(golpe.nome)} apareceu em <strong>${p.participacao}%</strong> das finalizações sofridas (${p.jogo.vezes} de ${p.sofridas}).</p>` : ''}
-    ${t ? `<a href="#/tecnica/${esc(t.id)}"><strong>${esc(t.nome)}</strong></a>` : ''}
-    ${p.quiz ? `<p class="apoio mt-1">${p.quiz.acertos} de ${p.quiz.total} acertos nesta posição na semana</p>` : ''}
-    <p class="sem-margem mt-2">${p.foco === 'orientacao' && linksGuiasDefesa(p.id) ? `Leia como se defender: ${linksGuiasDefesa(p.id)}.` : esc(dicas[p.foco])}</p>
-    ${t && !quizNaMissao && p.foco !== 'orientacao' ? '<button type="button" class="botao secundario largo mt-3" data-quiz-professor>Praticar no quiz</button>' : ''}
-  </section>`;
-}
-
-function defesaHtml({ jogo, luta, missao }, planejada) {
-  if (!jogo) return '';
-  const ataque = tecnica(jogo.ataqueId);
-  const defesa = tecnica(jogo.defesaId);
+/** Duas etapas da defesa: quiz e prática. Só aparece quando o foco do dia é uma defesa. */
+function etapasDefesaHtml({ jogo, missao }, luta) {
   const exemplo = luta && base.lutaPorId.get(luta.lutaId);
   const feito = n => n ? 'Feito' : 'A fazer';
-  return `<section class="cartao secao missao-defesa" aria-labelledby="t-defesa">
-    <div class="secao-cabeca">
-      <h3 id="t-defesa">Missão de defesa</h3>
-      ${missao ? `<span class="selo sol">${missao.concluida ? 'Concluída' : (Number(missao.quiz) + Number(missao.pratica)) + ' de 2'}</span>` : ''}
-    </div>
-    <p>Você sofreu <strong>${esc(ataque.nome)}</strong> ${jogo.vezes} ${jogo.vezes === 1 ? 'vez' : 'vezes'} nos últimos 30 dias.</p>
-    ${defesa ? `
-      <p class="sem-margem"><a href="#/tecnica/${esc(defesa.id)}"><strong>${esc(defesa.nome)}</strong></a></p>
-      <ol>
-        <li><strong>${feito(missao.quiz)}</strong> · Acerte pelo menos 4 de 5 perguntas sobre a defesa.</li>
-        <li><strong>${feito(missao.pratica)}</strong> · Com a defesa no plano do dia, teste com orientação e registre “Saiu” ou “Quase” no treino.</li>
-      </ol>
-      ${!missao.quiz ? '<button type="button" class="botao secundario largo" data-quiz-defesa>Revisar a defesa</button>' : ''}
-      ${!missao.pratica && !planejada ? '<button type="button" class="botao discreto largo mt-2" data-plano-defesa>Usar no plano de hoje</button>' : ''}
-      ${!missao.pratica && planejada && planejada.id !== defesa.id ? '<p class="apoio">Você já escolheu outra técnica. Para mudar, toque em “Trocar” no plano do dia.</p>' : ''}
-      <p class="apoio">A missão considera o que você fez desde o último registro desse golpe. Uma nova revisão vencida reabre a etapa do quiz.</p>
-    ` : linksGuiasDefesa(ataque.id) ? `<p>Leia como se defender: ${linksGuiasDefesa(ataque.id)}. Depois, teste devagar no treino.</p>`
-      : '<p>Esse golpe ainda não tem uma defesa vinculada. Peça ao professor que mostre como se proteger.</p>'}
+  return `<div class="missao-defesa">
+    <p class="sem-margem"><span class="selo sol">${missao.concluida ? 'Concluída' : (Number(missao.quiz) + Number(missao.pratica)) + ' de 2'}</span></p>
+    <ol>
+      <li><strong>${feito(missao.quiz)}</strong> · Acerte pelo menos 4 de 5 perguntas sobre a defesa.</li>
+      <li><strong>${feito(missao.pratica)}</strong> · Com a defesa no plano do dia, teste com orientação e registre “Saiu” ou “Quase” no treino.</li>
+    </ol>
     ${exemplo ? `<details><summary>Exemplo de ${luta.tecnicaId === jogo.defesaId ? 'defesa' : 'ataque'} em luta</summary>
       <p>${esc(exemplo.atletas.map(a => a.nome).join(' × '))} · ${esc(exemplo.ano)}</p>
       <p>${esc(exemplo.momentos.find(m => m.ordem === luta.ordem).descricao)}</p>
       <a class="botao texto" href="#/tecnica/${esc(luta.tecnicaId)}">Ver ficha com a luta</a>
     </details>` : ''}
-  </section>`;
+  </div>`;
+}
+
+/** Quanto o golpe mais sofrido pesou na semana. É participação, nunca chance de defesa. */
+function golpesDaSemana(p) {
+  const golpe = tecnica(p.jogo?.ataqueId);
+  if (golpe) return `<p class="apoio mt-2 sem-margem">${esc(golpe.nome)} apareceu em ${p.participacao}% das finalizações sofridas na semana (${p.jogo.vezes} de ${p.sofridas}).</p>`;
+  return p.sofridas ? '<p class="apoio mt-2 sem-margem">Identifique o golpe no placar do treino para receber a defesa certa.</p>' : '';
+}
+
+/** Pausa por lesão, viagem ou descanso, na semana atual ou na anterior. */
+function pausaHtml(semana, data) {
+  const passada = E.resumoSemana(somarDias(data, -7));
+  const linha = (s, nome) => s.pausa
+    ? `<p class="apoio">${nome} em pausa · ${esc(E.MOTIVOS_PAUSA[s.pausa])} <button type="button" class="botao texto" data-pausa="" data-semana="${s.seg}">Retirar pausa</button></p>`
+    : s.cumprida ? '' : `<p class="apoio sem-margem">${nome}</p><div class="chips">${Object.entries(E.MOTIVOS_PAUSA).map(([k, r]) =>
+      `<button type="button" class="chip" data-pausa="${k}" data-semana="${s.seg}">${r}</button>`).join('')}</div>`;
+  const linhas = linha(semana, 'Esta semana') + linha(passada, 'Semana passada');
+  return linhas && `<details class="mt-2" ${semana.pausa ? 'open' : ''}><summary>${semana.pausa ? 'Semana em pausa' : 'Pausar a semana'}</summary>
+    <p class="apoio">A semana em pausa não soma nem zera as semanas seguidas. Os dias seguidos não mudam.</p>${linhas}</details>`;
 }
 
 export function renderHoje(el, irPara) {
@@ -180,11 +160,13 @@ export function renderHoje(el, irPara) {
   const semana = E.resumoSemana();
   const seqSem = E.sequenciaSemanas();
   const treinouHoje = E.treinosDoDia(data);
-  const { treinos, analises, progresso } = E.obter();
-  const { sugestoes } = orientarAluno(E.obter(), base.tecnicas, data);
-  const focoProfessor = tecnica(sugestoes[0]?.id);
+  const estado = E.obter();
+  // Um foco só: plano escolhido, golpe sofrido, dificuldade, quiz ou revisão, nessa ordem.
+  const foco = focoDoDia(estado, base.tecnicas, data);
+  const guia = foco?.guiaId && guiasDefesa(foco.ataqueId)[0];
+  const semDados = !estado.treinos.length && !estado.analises.length;
   const professor = professorSemanal(E.obter(), base.tecnicas, data);
-  const orientacao = orientar({ treinos, analises, progresso, tecnicas: base.tecnicas, lutas: base.lutas, data });
+  const luta = foco?.tipo === 'defesa' ? contextualizar(foco.jogo, base.tecnicas, base.lutas) : null;
   const seq = E.obter().sequencia;
   // Uma meta só de análises: vale quiz pré-aula, aleatório, trilha, revisão ou posição escolhida.
   const metaAnalises = E.metaAnalisesDoDia(data);
@@ -193,8 +175,11 @@ export function renderHoje(el, irPara) {
   // O quiz pré-aula completa o que falta; com a meta cumprida, oferece outra sequência do dia.
   const tamanhoQuiz = faltam || metaAnalises;
 
-  const { destaque, sugestoes: relacionadas } = selecaoDoDia(plano.tecnicaId, data);
-
+  const alvoId = plano.tecnicaId ?? (foco?.guiaId ? undefined : foco?.id);
+  const { destaque, sugestoes: relacionadas } = selecaoDoDia(alvoId, data);
+  const porque = foco ? foco.motivo + ' ' + foco.acao : semDados
+    ? 'Poucos dados: esta técnica vem do rodízio do dia. Faça um quiz ou registre um treino para o foco ser seu.'
+    : 'Nada pendente nos seus registros. Esta técnica vem do rodízio do dia.';
 
   // Só o marco manual fica na tela: as análises aparecem na ponta da meta e o treino no botão de registrar.
   const marcos = planejada ? [{ id: 'tentar3', texto: `Tentar ${planejada.nome} 3 vezes no rola`, feito: !!plano.tentar3 }] : [];
@@ -212,14 +197,21 @@ export function renderHoje(el, irPara) {
 
       <section class="ficha-plano destaque" aria-labelledby="t-plano">
         <div class="linha sem-quebra">
-          <h3 id="t-plano">${planejada ? 'Plano do dia' : 'Sugestão do dia'}</h3>
+          <h3 id="t-plano">${planejada ? 'Plano do dia' : 'Foco de hoje'}</h3>
           <span class="espaco"></span>
           <button type="button" class="botao texto" data-escolher-plano>${planejada ? 'Trocar' : 'Escolher técnica'}</button>
         </div>
+        ${guia ? `<h4 class="nome-plano"><a href="#/guia/${esc(guia.id)}">${esc(guia.nome)}</a></h4>
+        <p class="apoio">${esc(porque)}</p>
+        <a class="botao secundario largo" href="#/guia/${esc(guia.id)}">Ler a defesa</a>
+        <p class="apoio mt-3 sem-margem">Para o quiz de hoje</p>` : ''}
         <h4 class="nome-plano"><a href="#/tecnica/${destaque.id}">${esc(destaque.nome)}</a></h4>
+        ${guia ? '' : `<p class="apoio">${esc(porque)}</p>`}
         <a hidden class="capa" aria-label="Abrir vídeo da técnica" href="#/tecnica/${destaque.id}"></a>
         <p class="rota">${esc(destaque.posicao_partida)} <span class="seta" aria-label="leva a">→</span> ${esc(destaque.posicao_chegada)}</p>
         <button type="button" class="botao fita largo alto" data-quiz-dia>Iniciar quiz · 5 perguntas ${ICONES.seta}</button>
+        ${foco?.tipo === 'defesa' ? etapasDefesaHtml(foco, luta) : ''}
+        ${foco?.tipo === 'defesa' && !planejada ? '<button type="button" class="botao discreto largo mt-2" data-plano-defesa>Usar no plano de hoje</button>' : ''}
         ${planejada ? `
         ${planejada.ancora_memoria || planejada.dica_drill ? `<div class="leve-treino">
           ${planejada.ancora_memoria ? `<p class="rot-leve">Para lembrar no treino</p><p class="ancora">${esc(planejada.ancora_memoria)}</p>` : ''}
@@ -254,12 +246,7 @@ export function renderHoje(el, irPara) {
       <button type="button" class="botao secundario largo mt-3" data-pre-aula>${ICONES.pergunta}Quiz pré-aula · ${pos(tamanhoQuiz)}</button>
       <p class="apoio mt-2">O pré-aula e as sugestões mudam à meia-noite no horário local.</p>
 
-      ${focoProfessor ? `<a class="foco-professor" href="#/professor">
-        <span>Professor particular · seu foco</span>
-        <strong>${esc(focoProfessor.nome)}</strong>
-        <span>${esc(sugestoes[0].motivo)}</span>
-      </a>` : ''}
-      <a class="botao discreto largo mt-2" href="#/professor">${focoProfessor ? 'Ver orientações' : 'Professor particular'}</a>
+      <a class="botao discreto largo mt-2" href="#/professor">Professor particular</a>
       <a class="botao discreto largo mt-2" href="#/simulador">${ICONES.elos}Simulador de combate</a>
       </div>
       ${pend.length ? `<section class="secao" aria-labelledby="t-rev">
@@ -270,24 +257,24 @@ export function renderHoje(el, irPara) {
         </div>
       </section>` : ''}
 
-      ${professorHtml(professor, orientacao)}
-      ${defesaHtml(orientacao, planejada)}
       ${novidadesHtml(novidades)}
 
       <section class="secao" aria-labelledby="t-semana">
-        <div class="linha"><h3 id="t-semana">Semana</h3><span class="espaco"></span><span class="selo sol">${seqSem} semana(s) seguida(s)</span></div>
+        <div class="linha"><h3 id="t-semana">Semana</h3><span class="espaco"></span><span class="selo sol">${seqSem} ${seqSem === 1 ? 'semana seguida' : 'semanas seguidas'}</span></div>
         <div class="metricas">
           ${metrica(semana.treinos, semana.metaTreinos, 'treinos')}
           ${metrica(semana.estudos, semana.metaEstudos, 'dias de estudo')}
           ${semana.metaMobilidade ? metrica(semana.mobilidade, semana.metaMobilidade, 'mobilidade') : ''}
         </div>
-        <p class="apoio mt-3 sem-margem">${semana.cumprida ? 'Meta cumprida nesta semana!' : 'A sequência conta semanas cumpridas, não dias seguidos.'}
+        <p class="apoio mt-3 sem-margem">${semana.cumprida ? 'Meta cumprida nesta semana!' : semana.pausa ? 'Semana em pausa. A sequência está guardada.' : 'A sequência conta semanas cumpridas, não dias seguidos.'}
           ${E.mobilidadeDoDia(data).length ? 'Mobilidade de hoje feita.' : 'Mobilidade: 1 a 2 sessões por semana, 15 a 30 minutos.'}</p>
         <div class="linha mt-2"><a class="botao discreto" href="#/mobilidade">${E.mobilidadeDoDia(data).length ? 'Ver a rotina' : 'Mobilidade'} · nível ${E.nivelMobilidade()}</a><a class="botao texto" href="#/progresso#ajustes">Ajustar meta</a></div>
+        ${golpesDaSemana(professor)}
+        ${pausaHtml(semana, data)}
       </section>
 
       ${relacionadas.length ? `<section class="secao" aria-labelledby="t-sug">
-        <h3 id="t-sug">${planejada ? 'Sugestões ligadas ao plano' : 'Sugestões'}</h3>
+        <h3 id="t-sug">${planejada ? 'Sugestões ligadas ao plano' : 'Se sobrar tempo'}</h3>
         <ul class="lista">${relacionadas.map((s) => `<li><a class="item" href="#/tecnica/${s.id}"><span class="corpo"><span class="nome">${esc(tecnica(s.id).nome)}</span><br><span class="meta">${esc(s.motivo)}</span></span><span class="seta">${ICONES.seta}</span></a></li>`).join('')}</ul>
       </section>` : ''}
 
@@ -301,13 +288,9 @@ export function renderHoje(el, irPara) {
   montarMissoes(el.querySelector('[data-missoes-hoje]'));
   montarCapa(el.querySelector('.capa'), destaque);
   el.querySelector('[data-quiz-dia]').addEventListener('click', () => estudar('avulsa', { tecnicaId: destaque.id }, irPara));
-  el.querySelector('[data-quiz-professor]')?.addEventListener('click', () =>
-    estudar('avulsa', { tecnicaId: professor.id }, irPara));
-  el.querySelector('[data-quiz-defesa]')?.addEventListener('click', () =>
-    estudar('avulsa', { tecnicaId: orientacao.jogo.defesaId }, irPara));
   el.querySelector('[data-plano-defesa]')?.addEventListener('click', () => {
     if (!E.plano(data)?.tecnicaId) {
-      E.definirPlano(data, { tecnicaId: orientacao.jogo.defesaId });
+      E.definirPlano(data, { tecnicaId: foco.id });
       toast('Defesa adicionada ao plano de hoje.');
     }
     renderHoje(el, irPara);
@@ -316,7 +299,7 @@ export function renderHoje(el, irPara) {
   const escolherPlano = () => escolherTecnica('Técnica que vou treinar', (id) => { E.definirPlano(data, { tecnicaId: id }); toast('Plano do dia definido.'); renderHoje(el, irPara); });
   el.querySelector('[data-escolher-plano]')?.addEventListener('click', escolherPlano);
   el.querySelector('[data-pre-aula]').addEventListener('click', () => {
-    const fila = filaPreAula(plano.tecnicaId, tamanhoQuiz, data);
+    const fila = filaPreAula(alvoId, tamanhoQuiz, data);
     if (!fila.length) return toast('Você já analisou todas as posições deste foco hoje.');
     estudar('pre-aula', { fila, data, tecnicaId: fila[0] }, irPara);
   });
@@ -334,6 +317,11 @@ export function renderHoje(el, irPara) {
       b.textContent = 'Entrar com Google';
     }
   });
+  el.querySelectorAll('[data-pausa]').forEach((b) => b.addEventListener('click', () => {
+    E.pausarSemana(b.dataset.pausa || null, b.dataset.semana);
+    toast(b.dataset.pausa ? 'Semana em pausa. A sequência fica guardada.' : 'Pausa retirada.');
+    renderHoje(el, irPara);
+  }));
   el.querySelector('[data-revisar]')?.addEventListener('click', () => estudar('revisoes', {}, irPara));
   // "Revisar" só abre a análise da técnica: nada é agendado sozinho.
   el.querySelectorAll('[data-revisar-novidade]').forEach((b) => b.addEventListener('click', () => estudar('avulsa', { tecnicaId: b.dataset.revisarNovidade }, irPara)));

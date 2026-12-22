@@ -764,6 +764,17 @@ if (existsSync(arqPosicoes)) {
   };
 }
 
+// Apelidos usados no tatame e em aulas estrangeiras. Servem só à busca e à ficha; nunca mudam o nome.
+const glossario = lerJson('glossario.json', { posicoes: [], tecnicas: {} });
+const apelido = s => typeof s === 'string' && s === s.trim() && s.length >= 2 && s.length <= 60;
+const listaApelidos = l => Array.isArray(l) && l.length && l.every(apelido) && new Set(l.map(s => s.toLowerCase())).size === l.length;
+for (const [id, l] of Object.entries(glossario.tecnicas)) {
+  const t = saidaTecnicas.find(t => t.id === id);
+  if (!t || !listaApelidos(l)) erros.push(`Glossário: apelidos inválidos em ${id}`);
+  else t.apelidos = l;
+}
+for (const p of glossario.posicoes) if (!apelido(p.nome) || !listaApelidos(p.sinonimos)) erros.push(`Glossário: posição inválida ${p.nome}`);
+
 // Guias de leitura não participam de sorteios, revisões e cálculos do exame.
 const guias = lerJson('guias.json', []);
 const codigos = new Set([...saidaTecnicas.map(t => t.id), ...Object.keys(REDIRECIONADOS)]);
@@ -796,6 +807,7 @@ if (erros.length) {
 
 // versao = hash do conteúdo: gerar duas vezes sem mudança dá o mesmo arquivo.
 const conteudo = { blocos: BLOCOS.map(({ id, nome, fase }) => ({ id, nome, fase })), fases: FASES, modalidades: MODALIDADES, principios: PRINCIPIOS, redirecionados: REDIRECIONADOS, tecnicas: saidaTecnicas,
+  sinonimosPosicoes: glossario.posicoes,
   // A marca de revisão é interna, como nas ligações: não vai para o app.
   guias: guias.map(({ revisao_professor, ...g }) => g) };
 const versao = createHash('sha1').update(JSON.stringify([conteudo, trilhas])).digest('hex').slice(0, 10);

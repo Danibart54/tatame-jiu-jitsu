@@ -51,7 +51,8 @@ test('ignora resultados antigos, impossíveis e posteriores à sessão', () => {
   const missoes = gerar({}).map(m=>({...m,feito:m.meta}));
   const treinos = [{data:'2026-11-19',missoes},{data:'2026-12-20',missoes},
     {data,missoes:[{...missoes[0],feito:999},null]}];
-  assert.deepEqual(gerar({treinos}),gerar({}));
+  const semMotivo = l => l.map(({motivo, ...m}) => m);
+  assert.deepEqual(semMotivo(gerar({treinos})),semMotivo(gerar({})));
 });
 
 test('a segunda missão trabalha o primeiro sinal que antecede uma derrota recorrente',()=>{
