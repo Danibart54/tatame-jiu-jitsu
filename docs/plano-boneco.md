@@ -126,3 +126,7 @@ Se a etapa 1 não ficar clara, muda-se o desenho (vista, espessura, menos detalh
 ## Decisões do dono
 
 Aprovar o teste da barrigada (etapa 1), o visual final e a publicação. Conteúdo técnico é conferido pela sessão principal, como o resto da base.
+
+## Quinze posições em esquema
+
+O dono vai criar as próximas poses a partir de [15 esquemas](bonecos/README.md). Eles estão no acervo com o prefixo `esq-`, sem sequência, e por isso não vão para o site.
