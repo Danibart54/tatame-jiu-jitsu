@@ -89,7 +89,7 @@ export function abrirFolha(titulo, html, aoFechar) {
     <div class="folha-conteudo">${html}</div>`;
   folha.querySelector('[data-fechar]').onclick = () => folha.close();
   // O evento "close" chega depois; só limpa se esta ainda for a folha atual e estiver fechada.
-  folha.onclose = () => { if (minha === aberturaFolha && !folha.open) { folha.innerHTML = ''; aoFechar?.(); } };
+  folha.onclose = () => { if (minha === aberturaFolha && !folha.open) { folha.onclose = null; folha.innerHTML = ''; aoFechar?.(); } };
   folha.onclick = (e) => { if (e.target === folha) folha.close(); };
   folha.showModal();
   return folha.querySelector('.folha-conteudo');

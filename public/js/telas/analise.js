@@ -8,6 +8,7 @@ import { esc, nivelHtml, modalidadeHtml, toast, embaralhar, pontaHtml, ICONES, m
 import { posicaoDoTexto } from '../nucleo/dados.js';
 import { montarVideo, montarTrechoIframe, textoTrecho } from '../nucleo/video.js';
 import { lutasHtml } from './lutas.js';
+import { notasHtml } from './caderno.js';
 
 // ---------- sessão de estudo (fica na memória enquanto o app está aberto) ----------
 let sessao = null;
@@ -192,6 +193,7 @@ function renderEstudo(el, t, irPara) {
     <div data-video></div>
     <div class="estudo-ficha">
     ${fichaHtml(t)}
+    ${notasHtml(t.id)}
     <section class="secao">
       <p>Responda <strong>5 perguntas</strong>. Aprova com 4 acertos.</p>
       ${perfil ? `<p class="aviso-quiz"><strong>Quiz adaptativo · ${esc(perfil.nome)}</strong><br>${esc(perfil.motivo)}</p>` : ''}

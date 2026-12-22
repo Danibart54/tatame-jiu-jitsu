@@ -8,6 +8,7 @@ import { abrirFolha, fecharFolha, esc, escolherTecnica, toast, ICONES } from '..
 import { dataLonga, dataCurta, hoje } from '../nucleo/datas.js';
 import { regraAceita } from './regra.js';
 import { CUMPRIU, normalizarRegra, regra } from '../jogos/regra-do-dia.js';
+import { MAX_TEXTO } from '../regras/caderno.js';
 import { mostrarBalanco } from './balanco.js';
 import { aoMudarSituacao } from '../nucleo/sincronizacao.js';
 import { escopoRascunho, novaChave, guardarRascunho, apagarRascunho, rascunhoDoTreino, rascunhoNovo } from '../regras/rascunho-treino.js';
@@ -19,7 +20,7 @@ aoMudarSituacao(() => {
   if (escopoAtivo === agora) return;
   escopoAtivo = agora;
   const folha = document.getElementById('folha');
-  if (folha?.open && folha.querySelector('[data-form-treino], [data-balanco-treino]')) fecharFolha();
+  if (folha?.open && folha.querySelector('[data-form-treino], [data-balanco-treino], [data-form-caderno]')) fecharFolha();
 });
 const nomesGuias = (id) => guiasDefesa(id).map((g) => g.nome).join(', ');
 
@@ -98,6 +99,7 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
     funcionou: '', funcionouRola: '', naoFuncionou: '', naoFuncionouIds: [], duvidas: '',
     plano,
   };
+  t.caderno ??= E.notaDoTreino(existente?.id)?.texto ?? '';
   if (t.plano) t.plano = { ...t.plano, testou: testouDe(t.plano) };
   const ehEdicao = !!existente && !existente._novo;
   const salvo = opcoes.sessao ? null : ehEdicao ? rascunhoDoTreino(existente.id) : rascunhoNovo(data);
@@ -133,6 +135,8 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
         <label class="campo" for="dor-local">Onde?</label>
         <input id="dor-local" type="text" maxlength="60" value="${esc(dados.dorLocal)}" placeholder="Ex.: joelho direito">
       </div>
+      <label class="campo" for="caderno-treino">O que o professor ensinou <span class="sutil pequeno dica-legenda">(caderno da aula)</span></label>
+      <textarea id="caderno-treino" rows="3" maxlength="${MAX_TEXTO}" placeholder="Aparece quando você revisar as posições do dia">${esc(dados.caderno)}</textarea>
       <div data-plano></div>
       <div data-regra></div>
       <div data-missoes></div>
@@ -261,6 +265,7 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
     funcionouRola: corpo.querySelector('#funcionou-rola').value.trim(),
     naoFuncionou: corpo.querySelector('#nao-funcionou').value.trim(),
     duvidas: corpo.querySelector('#duvidas').value.trim(),
+    caderno: corpo.querySelector('#caderno-treino').value.trim(),
   });
   /** Guarda o que está na tela, se algo mudou desde que o formulário abriu. */
   function guardar() {
@@ -407,7 +412,10 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
     const novas = sofridas.filter((id) => { const k = antes.indexOf(id); if (k >= 0) { antes.splice(k, 1); return false; } return true; });
     encerrado = true;
     const diaAntes = novo ? data : E.obter().treinos.find((x) => x.id === dados.id)?.data;
-    const registrado = E.salvarTreino(dados);
+    const { caderno, ...treino } = dados;
+    const posicoesAntes = novo ? [] : E.obter().treinos.find((x) => x.id === dados.id)?.tecnicaIds ?? [];
+    const registrado = E.salvarTreino(treino);
+    E.anotarTreino(registrado, caderno, posicoesAntes);
     apagarRascunho(sessao.chave);
     fecharFolha();
     const comDefesa = novas.filter((id) => E.defesasDe(id).length);

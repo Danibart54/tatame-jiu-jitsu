@@ -72,3 +72,12 @@ main[data-tela="planejamento"] { max-width:min(96vw,1240px); }
 .simulado li + li { margin-top:var(--e-1); }
 .simulado > h3 { margin:var(--e-5) 0 var(--e-2); }
 .simulado > .linha + .apoio { margin-top:var(--e-3); }
+
+/* Caderno da aula */
+.caderno { max-width:720px; margin-inline:auto; }
+.caderno h3 { margin:var(--e-5) 0 var(--e-2); }
+.caderno h3::first-letter { text-transform:uppercase; }
+.nota-texto { margin:0 0 var(--e-1); white-space:pre-line; overflow-wrap:anywhere; }
+.notas { list-style:none; margin:0; padding:0; }
+.notas li { padding:var(--e-3) 0; border-top:1px solid var(--costura); }
+.notas li:first-child { border-top:0; padding-top:0; }

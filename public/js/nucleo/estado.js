@@ -1,3 +1,4 @@
+import { acompanhar, normalizarCaderno } from '../regras/caderno.js';
 import { normalizarSimulados } from '../regras/simulado.js';
 import { marcosDominio } from '../regras/faixas.js';
 import { marcosJogo } from '../regras/conquistas-jogo.js';
@@ -40,6 +41,8 @@ function estadoInicial() {
     cadeia: { partidas: [] },
     // Área Jogar: lutas de baralho (unidas pelo id), baralho escolhido (vale a edição mais recente) e o princípio de cada dia.
     jogos: { partidas: [], baralho: { ids: [], editadoEm: null }, principios: {}, consertos: {}, leitura: {}, simulados: [] },
+    // Caderno da aula: [{ id, data, texto, tecnicaIds, treinoId?, criadoEm, editadoEm }].
+    caderno: [],
     // Perfil declarado pelo aluno (Progresso → Ajustes); vale o editado por último.
     perfil: { faixa: '', estilo: '', guardas: [], editadoEm: null },
     // Técnicas que finalizaram/passaram o aluno e ainda não têm defesa ligada na base: id → vezes.
@@ -101,6 +104,7 @@ export function migrar(salvo) {
     pausas: normalizarPausas(salvo.pausas),
     cadeia: { ...ini.cadeia, ...salvo.cadeia, partidas: salvo.cadeia?.partidas ?? [] },
     jogos: normalizarJogos(salvo.jogos),
+    caderno: normalizarCaderno(salvo.caderno),
     excluidos: { ...salvo.excluidos },
     perfil: { ...ini.perfil, ...salvo.perfil, guardas: Array.isArray(salvo.perfil?.guardas) ? salvo.perfil.guardas : [] },
     defesasFaltando: { ...salvo.defesasFaltando },
@@ -241,7 +245,7 @@ const ouvintesMudanca = new Set();
 export const aoMudarDeFora = (fn) => ouvintesMudanca.add(fn);
 
 /** Ids dos registros de um estado (análises, treinos, mobilidade, cadeia). */
-const idsRegistros = (e) => [...e.analises, ...e.treinos, ...e.mobilidade.sessoes, ...e.cadeia.partidas, ...e.simulacoes, ...(e.jogos?.partidas ?? [])].map((x) => x?.id).filter(Boolean);
+const idsRegistros = (e) => [...e.analises, ...e.treinos, ...e.mobilidade.sessoes, ...e.cadeia.partidas, ...e.simulacoes, ...(e.jogos?.partidas ?? []), ...(e.caderno ?? [])].map((x) => x?.id).filter(Boolean);
 
 /**
  * Importar um backup é "voltar àquele ponto" (decisão do dono, item 20): o lado com `importadoEm` mais
@@ -322,6 +326,7 @@ export function mesclar(local, remoto) {
     analises: semJaArquivadas(unir(velho.analises, novo.analises, 'id'), analisesArquivadas).sort((x, y) => (x.ts ?? 0) - (y.ts ?? 0)),
     simulacoes: unir(velho.simulacoes, novo.simulacoes, 'id').sort((x, y) => x.ts - y.ts || x.id.localeCompare(y.id)),
     treinos: unir(velho.treinos, novo.treinos, 'id', maisNovo),
+    caderno: normalizarCaderno(unir(velho.caderno, novo.caderno, 'id', maisNovo)),
     pesos: unir(velho.pesos, novo.pesos, 'data').sort((x, y) => x.data.localeCompare(y.data)),
     pausas: juntarPausas(velho.pausas, novo.pausas),
     jogos: {
@@ -606,6 +611,7 @@ function remapear(e) {
     jogos: { ...e.jogos, baralho: { ...e.jogos.baralho, ids: [...new Set(e.jogos.baralho.ids.map(atual))] }, partidas: e.jogos.partidas.map((p) => ({ ...p, erros: p.erros.map(atual) })) },
     simulacoes: e.simulacoes.map(s => ({ ...s, tecnicaId: atual(s.tecnicaId),
       ...(Array.isArray(s.errosIds) ? { errosIds: s.errosIds.filter(x=>typeof x==='string').map(atual) } : {}) })),
+    caderno: (e.caderno ?? []).map((n) => ({ ...n, tecnicaIds: [...new Set(n.tecnicaIds.map(atual))] })),
     treinos: e.treinos.map((t) => ({
       ...t,
       tecnicaIds: [...new Set((t.tecnicaIds ?? []).map(atual))],
@@ -1039,6 +1045,29 @@ export function meuJogo() {
     .sort((a, b) => b.vezes - a.vezes || a.id.localeCompare(b.id)).slice(0, 5);
   return { n, preliminar, inicio, eu, sofri, tipo, calculado, declarado, origem, entram, complicam };
 }
+// ---------- caderno da aula ----------
+/** Cria ou edita uma anotação. */
+export function salvarNota({ id, data, texto, tecnicaIds = [], treinoId }) {
+  const agora = new Date().toISOString(), antes = estado.caderno.find((n) => n.id === id);
+  const nota = { id: antes?.id ?? novoId(), data, texto, tecnicaIds, treinoId: treinoId ?? antes?.treinoId, criadoEm: antes?.criadoEm ?? agora, editadoEm: agora };
+  estado.caderno = normalizarCaderno([...estado.caderno.filter((n) => n.id !== nota.id), nota]);
+  salvar();
+}
+export function excluirNota(id) {
+  estado.caderno = estado.caderno.filter((n) => n.id !== id);
+  estado.excluidos[id] = new Date().toISOString();
+  salvar();
+}
+export const notaDoTreino = (treinoId) => (treinoId ? estado.caderno.find((n) => n.treinoId === treinoId) : undefined);
+/** O campo do caderno no registro de treino. `antes`: técnicas do treino antes desta edição. */
+export function anotarTreino(treino, texto, antes = []) {
+  const nota = notaDoTreino(treino.id), limpo = String(texto ?? '').trim();
+  if (!limpo) { if (nota) excluirNota(nota.id); return; }
+  const tecnicaIds = nota ? acompanhar(nota.tecnicaIds, antes, treino.tecnicaIds) : treino.tecnicaIds;
+  if (nota && nota.texto === limpo && nota.data === treino.data && String(nota.tecnicaIds) === String(tecnicaIds)) return;
+  salvarNota({ id: nota?.id, data: treino.data, texto: limpo, tecnicaIds, treinoId: treino.id });
+}
+
 export function excluirTreino(id) {
   estado.treinos = estado.treinos.filter((t) => t.id !== id);
   estado.excluidos[id] = new Date().toISOString();

@@ -129,6 +129,7 @@ function detalhe(caixa, el, irPara) {
           ${t.funcionou ? `<p><span class="marca-txt ok">${ICONES.check}</span>${esc(t.funcionou)}</p>` : ''}
           ${t.naoFuncionou || t.naoFuncionouIds?.length ? `<p><span class="marca-txt nao">${ICONES.x}</span>${esc(t.naoFuncionou)} ${(t.naoFuncionouIds ?? []).map((id) => `<span class="selo">${esc(tecnica(id).nome)}</span>`).join(' ')}</p>` : ''}
           ${t.duvidas ? `<p><span class="marca-txt">${ICONES.pergunta}</span>${esc(t.duvidas)}</p>` : ''}
+          ${E.notaDoTreino(t.id) ? `<p class="nota-texto"><strong>Caderno:</strong> ${esc(E.notaDoTreino(t.id).texto)}</p>` : ''}
           ${t.dor === 'sim' ? `<p class="selo obrigatoria">Dor/lesão${t.dorLocal ? `: ${esc(t.dorLocal)}` : ''}</p>` : ''}
         </div>`).join('') : `<p class="sutil">${futuro ? 'Dia futuro.' : 'Nenhum treino registrado.'}</p>`}
       ${analises.length ? `<p class="sutil mt-3">Estudo: ${E.analisesFeitasNoDia(d)} de ${E.metaAnalisesDoDia(d)} análises da meta${E.analisesFeitasNoDia(d) >= E.metaAnalisesDoDia(d) ? ' (cumprida)' : ''} — ${analises.filter((a) => a.aprovada).length} aprovada(s).</p>` : ''}

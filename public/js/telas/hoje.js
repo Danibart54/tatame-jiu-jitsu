@@ -255,6 +255,7 @@ export function renderHoje(el, irPara) {
     <div class="hoje-mais">
       <nav class="hoje-atalhos" aria-label="Atalhos">
         ${exameAgora || !faltam ? preAula('discreto') : ''}
+        <a class="botao discreto largo" href="#/caderno">Caderno da aula</a>
         <a class="botao discreto" href="#/jogar">Jogar</a>
         <a class="botao discreto" href="#/simulado">Exame simulado</a>
         <a class="botao discreto" href="#/professor">Professor particular</a>

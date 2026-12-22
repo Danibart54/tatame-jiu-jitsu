@@ -1,3 +1,4 @@
+import { ligarNotas, notasHtml } from './caderno.js';
 import { listaGuias } from './guias.js';
 import { montarBuscas } from './buscas.js';
 import { buscarGuias, base, tecnica, nomeBloco, buscar, faseDe, baseDoExame, serveNoFoco, NOMES_FOCO, NOMES_MODALIDADE } from '../nucleo/dados.js';
@@ -93,6 +94,7 @@ export function renderEstudar(el, irPara) {
     <h3 class="titulo-trilhas">Prática</h3>
     <nav class="pratica-caminhos" aria-label="Explorar e praticar">
       <a href="#/arvore"><strong>Árvore de decisões</strong><span>Explore reações e defesas a partir de uma técnica.</span>${ICONES.seta}</a>
+      <a href="#/caderno"><strong>Caderno da aula</strong><span>O que o professor ensinou, ligado a cada técnica.</span>${ICONES.seta}</a>
       <a href="#/simulado"><strong>Exame simulado</strong><span>O app chama a técnica, você demonstra e confere.</span>${ICONES.seta}</a>
       <a href="#/laboratorio"><strong>Laboratório de posições</strong><span>Escolha uma posição e teste sua próxima ação.</span>${ICONES.seta}</a>
     </nav>
@@ -282,6 +284,7 @@ export function renderTecnica(el, id, irPara) {
       <a href="#/arvore/${esc(t.id)}">Árvore de decisões</a>
       <a href="#/laboratorio/${esc(t.id)}">Laboratório de posições</a>
     </nav>
+    <div data-caderno>${notasHtml(t.id, { editar: true })}</div>
     ${baseHtml(t)}
     ${fichaHtml(t, true, { links: true })}
     ${guiasDaTecnica(t)}
@@ -291,6 +294,13 @@ export function renderTecnica(el, id, irPara) {
   desmontar = montarVideo(el.querySelector('[data-video]'), t, { aoSelecionar: id => { youtubeId = id; } });
   el.querySelector('[data-analisar]').addEventListener('click', () => estudar('avulsa', { tecnicaId: id, youtubeId }, irPara));
   el.querySelector('[data-na-aula]').addEventListener('click', () => abrirModoTatame(t));
+  const caderno = el.querySelector('[data-caderno]');
+  const refazerNotas = () => {
+    if (!caderno.isConnected) return;
+    caderno.innerHTML = notasHtml(t.id, { editar: true });
+    ligarNotas(caderno, t.id, refazerNotas);
+  };
+  ligarNotas(caderno, t.id, refazerNotas);
   montarDesenhos(el);
   const alvo=el.querySelector('#movimento');
   if(alvo){

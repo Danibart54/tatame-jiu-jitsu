@@ -14,6 +14,7 @@ import { renderAnalise } from './telas/analise.js';
 import { renderSimulador } from './telas/simulador.js';
 import { renderBaralho, renderJogar } from './telas/jogar.js';
 import { renderLuta } from './telas/luta.js';
+import { renderCaderno } from './telas/caderno.js';
 import { renderSimulado } from './telas/simulado.js';
 import { renderConserta } from './telas/conserta.js';
 import { renderAntes, renderPeso, renderSombra } from './telas/leitura.js';
@@ -45,7 +46,7 @@ function irPara(destino, pergunta = '') {
 
 function desenhar() {
   const [rota, param] = (location.hash.replace(/^#\/?/, '').split('#')[0] || 'hoje').split('/');
-  const aba = { planejamento: "hoje", filme: "estudar", hoje: 'hoje', mobilidade: 'hoje', estudar: 'estudar', guia: 'estudar', guias: 'estudar', professor: 'estudar', arvore: 'estudar', laboratorio: 'estudar', trilha: 'estudar', tecnica: 'estudar', analise: 'estudar', cadeia: 'estudar', jogar: 'estudar', luta: 'estudar', baralho: 'estudar', principio: 'estudar', conserta: 'estudar', sombra: 'estudar', antes: 'estudar', peso: 'estudar', simulado: 'estudar', simulador: 'estudar', lutas: 'estudar', posicoes: 'estudar', posicao: 'estudar', calendario: 'calendario', progresso: 'progresso' }[rota] ?? 'hoje';
+  const aba = { planejamento: "hoje", filme: "estudar", hoje: 'hoje', mobilidade: 'hoje', estudar: 'estudar', guia: 'estudar', guias: 'estudar', professor: 'estudar', arvore: 'estudar', laboratorio: 'estudar', trilha: 'estudar', tecnica: 'estudar', analise: 'estudar', cadeia: 'estudar', jogar: 'estudar', luta: 'estudar', baralho: 'estudar', principio: 'estudar', conserta: 'estudar', sombra: 'estudar', antes: 'estudar', peso: 'estudar', simulado: 'estudar', caderno: 'estudar', simulador: 'estudar', lutas: 'estudar', posicoes: 'estudar', posicao: 'estudar', calendario: 'calendario', progresso: 'progresso' }[rota] ?? 'hoje';
   document.querySelectorAll('.abas a').forEach((a) => (a.dataset.aba === aba ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
 
   main.dataset.tela = rota;
@@ -77,6 +78,7 @@ function desenhar() {
     sombra: () => renderSombra(main),
     antes: () => renderAntes(main),
     peso: () => renderPeso(main),
+    caderno: () => renderCaderno(main),
     simulado: () => renderSimulado(main, irPara),
     lutas: () => renderLutas(main, irPara),
     posicoes: () => renderPosicoes(main, irPara),
@@ -176,7 +178,7 @@ async function iniciar() {
     if (uid !== ultimoUid) {
       ultimoUid = uid;
       const rota = location.hash.replace(/^#\/?/, '').split(/[#/]/)[0] || 'hoje';
-      if (rota === 'progresso' || rota === 'hoje' || ['professor','calendario','planejamento','filme'].includes(rota)) desenhar();
+      if (rota === 'progresso' || rota === 'hoje' || ['professor','calendario','planejamento','filme','caderno'].includes(rota)) desenhar();
     }
   });
   // O link já leva a Hoje. Quando a tela já é Hoje, o endereço não muda: só volta ao começo.
