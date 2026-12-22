@@ -36,13 +36,15 @@ test('pré-aula e sugestões estáveis durante o dia e renovados na virada em ca
 test('mantém plano manual, revisões e trilha, retirando posições já analisadas', () => {
   iniciar();
   const e = E.obter();
-  const [trilha, pendente] = filaPreAula(null,7,dia).slice(-2);
+  // A posição manual deve ser distinta da que será marcada como já analisada.
+  const [trilha, pendente] = filaPreAula(null,7,dia).filter(id=>id!=='M01').slice(-2);
   e.progresso[pendente] = {revisao:{proxima:dia,etapa:1}};
   e.trilhaAtual = {id:'exemplo',indice:0};
   base.trilhaPorId.set('exemplo',{ids:[trilha], nome:'Teste'});
   assert.deepEqual(filaPreAula(null,3,dia).slice(1),[trilha,pendente]);
   e.analises.push({tecnicaId:pendente,data:dia});
   assert.ok(!selecaoDoDia(null,dia).fila.includes(pendente));
+  assert.ok(!filaPreAula(pendente,3,dia).includes(pendente));
   assert.ok(selecaoDoDia(null,amanha).fila.includes(pendente));
   for (const data of [dia,amanha]) {
     assert.equal(selecaoDoDia('M01',data).destaque.id,'M01');
