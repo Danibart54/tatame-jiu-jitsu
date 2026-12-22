@@ -1,6 +1,7 @@
 import { lerLocal, gravarLocal } from '../armazenamento.js';
 import { montarCapa } from '../video.js';
 import { montarMissoes } from './missoes.js';
+import { montarRegra } from './regra.js';
 import { focoDoDia } from '../foco.js';
 import { professorSemanal } from '../professor.js';
 import { contextualizar } from '../evolucao.js';
@@ -234,6 +235,7 @@ export function renderHoje(el, irPara) {
         </label>`).join('')}
       </section>
       <div data-missoes-hoje></div>
+      <div class="cartao" data-regra></div>
       <section class="registrar" aria-labelledby="t-treino">
         <h3 id="t-treino" class="visual-oculto">Depois do treino</h3>
         <button type="button" class="botao ${treinouHoje.length ? 'discreto' : ''} largo alto" data-treino>${rascunhoNovo(data) ? 'Continuar treino não terminado' : `${ICONES.mais}${treinouHoje.length ? 'Registrar outro treino' : 'Registrar treino de hoje'}`}</button>
@@ -247,7 +249,7 @@ export function renderHoje(el, irPara) {
       <p class="apoio mt-2">O pré-aula e as sugestões mudam à meia-noite no horário local.</p>
 
       <a class="botao discreto largo mt-2" href="#/professor">Professor particular</a>
-      <a class="botao discreto largo mt-2" href="#/simulador">${ICONES.elos}Simulador de combate</a>
+      <a class="botao discreto largo mt-2" href="#/jogar">${ICONES.elos}Jogar</a>
       </div>
       ${pend.length ? `<section class="secao" aria-labelledby="t-rev">
         <div class="painel-coral">
@@ -286,6 +288,7 @@ export function renderHoje(el, irPara) {
     </div>`;
 
   montarMissoes(el.querySelector('[data-missoes-hoje]'));
+  montarRegra(el.querySelector('[data-regra]'));
   montarCapa(el.querySelector('.capa'), destaque);
   el.querySelector('[data-quiz-dia]').addEventListener('click', () => estudar('avulsa', { tecnicaId: destaque.id }, irPara));
   el.querySelector('[data-plano-defesa]')?.addEventListener('click', () => {

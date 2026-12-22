@@ -37,6 +37,8 @@ function estadoInicial() {
     trilhaAtual: null,
     // Desafio "Cadeia do parceiro": partidas unidas pelo id entre aparelhos; recorde e elos fracos são derivados delas.
     cadeia: { partidas: [] },
+    // Área Jogar: lutas de baralho (unidas pelo id), baralho escolhido (vale a edição mais recente) e o princípio de cada dia.
+    jogos: { partidas: [], baralho: { ids: [], editadoEm: null }, principios: {} },
     // Perfil declarado pelo aluno (Progresso → Ajustes); vale o editado por último.
     perfil: { faixa: '', estilo: '', guardas: [], editadoEm: null },
     // Técnicas que finalizaram/passaram o aluno e ainda não têm defesa ligada na base: id → vezes.
@@ -97,6 +99,7 @@ export function migrar(salvo) {
     mobilidade: { ...ini.mobilidade, ...salvo.mobilidade },
     pausas: normalizarPausas(salvo.pausas),
     cadeia: { ...ini.cadeia, ...salvo.cadeia, partidas: salvo.cadeia?.partidas ?? [] },
+    jogos: normalizarJogos(salvo.jogos),
     excluidos: { ...salvo.excluidos },
     perfil: { ...ini.perfil, ...salvo.perfil, guardas: Array.isArray(salvo.perfil?.guardas) ? salvo.perfil.guardas : [] },
     defesasFaltando: { ...salvo.defesasFaltando },
@@ -237,7 +240,7 @@ const ouvintesMudanca = new Set();
 export const aoMudarDeFora = (fn) => ouvintesMudanca.add(fn);
 
 /** Ids dos registros de um estado (análises, treinos, mobilidade, cadeia). */
-const idsRegistros = (e) => [...e.analises, ...e.treinos, ...e.mobilidade.sessoes, ...e.cadeia.partidas, ...e.simulacoes].map((x) => x?.id).filter(Boolean);
+const idsRegistros = (e) => [...e.analises, ...e.treinos, ...e.mobilidade.sessoes, ...e.cadeia.partidas, ...e.simulacoes, ...(e.jogos?.partidas ?? [])].map((x) => x?.id).filter(Boolean);
 
 /**
  * Importar um backup é "voltar àquele ponto" (decisão do dono, item 20): o lado com `importadoEm` mais
@@ -320,6 +323,11 @@ export function mesclar(local, remoto) {
     treinos: unir(velho.treinos, novo.treinos, 'id', maisNovo),
     pesos: unir(velho.pesos, novo.pesos, 'data').sort((x, y) => x.data.localeCompare(y.data)),
     pausas: juntarPausas(velho.pausas, novo.pausas),
+    jogos: {
+      partidas: unir(velho.jogos.partidas, novo.jogos.partidas, 'id').sort((x, y) => x.ts - y.ts || x.id.localeCompare(y.id)),
+      baralho: maisNovo(novo.jogos.baralho, velho.jogos.baralho),
+      principios: juntarPrincipios(velho.jogos.principios, novo.jogos.principios),
+    },
     videosCustom: { ...velho.videosCustom, ...novo.videosCustom },
     sequencia: velho.sequencia.totalCompletas > novo.sequencia.totalCompletas ? velho.sequencia : novo.sequencia,
     mobilidade: { ...novo.mobilidade, sessoes: unir(velho.mobilidade.sessoes, novo.mobilidade.sessoes, 'id').sort((x, y) => x.data.localeCompare(y.data)) },
@@ -334,6 +342,26 @@ function juntarConfig(velho, novo) {
     r.jogoPessoal = velho.jogoPessoal;
     r.jogoPessoalEm = velho.jogoPessoalEm;
   }
+  return r;
+}
+
+/** Só registros completos: um campo estragado não derruba a tela de jogos. */
+function normalizarJogos(j) {
+  const objeto = (x) => (x && typeof x === 'object' && !Array.isArray(x) ? x : {});
+  const textos = (l) => (Array.isArray(l) ? l.filter((x) => typeof x === 'string') : []);
+  const b = objeto(j?.baralho);
+  return {
+    partidas: (Array.isArray(j?.partidas) ? j.partidas : []).filter((p) => typeof p?.id === 'string' && p.id && Number.isFinite(p.ts) &&
+      typeof p.rival === 'string' && typeof p.venceu === 'boolean' && Array.isArray(p.pontos)).map((p) => ({ ...p, erros: textos(p.erros) })),
+    baralho: { ids: [...new Set(textos(b.ids))], editadoEm: typeof b.editadoEm === 'string' ? b.editadoEm : null },
+    principios: Object.fromEntries(Object.entries(objeto(j?.principios)).filter(([d, x]) => /^\d{4}-\d{2}-\d{2}$/.test(d) && [0, 1, 2].includes(x?.acertos) && typeof x.em === 'string')),
+  };
+}
+
+/** O princípio do dia vale na primeira resposta, em qualquer aparelho. */
+function juntarPrincipios(a, b) {
+  const r = { ...a };
+  for (const [d, x] of Object.entries(b)) if (!r[d] || x.em < r[d].em) r[d] = x;
   return r;
 }
 
@@ -561,6 +589,7 @@ function remapear(e) {
     analisesArquivadas,
     analises: e.analises.map((a) => (redirecionamentos[a.tecnicaId] ? { ...a, tecnicaId: atual(a.tecnicaId) } : a)),
     simulacoes: e.simulacoes.map(s => ({ ...s, tecnicaId: atual(s.tecnicaId) })),
+    jogos: { ...e.jogos, baralho: { ...e.jogos.baralho, ids: [...new Set(e.jogos.baralho.ids.map(atual))] }, partidas: e.jogos.partidas.map((p) => ({ ...p, erros: p.erros.map(atual) })) },
     treinos: e.treinos.map((t) => ({
       ...t,
       tecnicaIds: [...new Set((t.tecnicaIds ?? []).map(atual))],
@@ -1497,6 +1526,25 @@ export function seriesSemanais(n = 12) {
       mobilidade: estado.mobilidade.sessoes.filter((s) => dentro(s.data)).length,
     };
   });
+}
+
+// ---------- área Jogar ----------
+// Treino livre: nada aqui conta para a meta do dia, as sequências ou o domínio.
+export function registrarLuta(resumo) {
+  const p = { id: novoId(), data: hoje(), ts: Date.now(), ...resumo };
+  estado.jogos.partidas.push(p);
+  salvar();
+  return p;
+}
+export function salvarBaralho(ids) {
+  estado.jogos.baralho = { ids: [...new Set(ids)], editadoEm: new Date().toISOString() };
+  salvar();
+}
+/** Só a primeira resposta do dia fica guardada. */
+export function registrarPrincipio(data, acertos) {
+  if (estado.jogos.principios[data]) return;
+  estado.jogos.principios[data] = { acertos, em: new Date().toISOString() };
+  salvar();
 }
 
 // A simulação é treino livre e não altera notas, revisões ou domínio.

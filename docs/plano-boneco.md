@@ -15,7 +15,7 @@ Não desenhar técnicas: **desenhar poses**. As técnicas da base passam sempre 
 | Caminho | Por que sim ou por que não |
 | --- | --- |
 | **Poses em 2D, em SVG (escolhido)** | Leve, funciona sem internet, segue o tema claro e escuro, cabe no app sem biblioteca nova |
-| Ilustração à mão por técnica | Bonita, mas são cerca de 1.300 desenhos e nenhum vira exercício |
+| Ilustração à mão por técnica | Bonita, mas são cerca de 1.200 desenhos e nenhum vira exercício |
 | Boneco em 3D | Resolve o corpo entrelaçado, mas pesa, pede modelagem e é difícil de ler no celular |
 | Extrair o corpo de vídeos | Um corpo tampa o outro no chão e a leitura falha; também esbarra em direito autoral |
 

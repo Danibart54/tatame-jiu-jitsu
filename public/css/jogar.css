@@ -1,0 +1,53 @@
+/* Área Jogar: baralho, chefão, princípio secreto e regra do dia. */
+.jogar { overflow-wrap: anywhere; min-width: 0; }
+.jogar-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--e-4); align-items: start; margin-top: var(--e-4); }
+.jogar-grade > .cartao { margin: 0; min-width: 0; }
+.destaque-jogo { border: 2px solid var(--primaria-linha); }
+.chefe-nome { font: 600 1.5rem/1.15 var(--fonte-titulo); margin: var(--e-2) 0; }
+.regra-dia h3 { margin-top: 0; }
+.regra-texto { font: 600 1.25rem/1.25 var(--fonte-titulo); margin: var(--e-2) 0; }
+.descobertas, .trio, .outras { list-style: none; padding: 0; margin: var(--e-3) 0; }
+.descobertas li { padding: var(--e-3) 0; border-top: 1px solid var(--costura); }
+.descobertas p { margin: 0; }
+.trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--e-3); }
+.trio li { display: grid; gap: var(--e-1); align-content: start; padding: var(--e-4); background: var(--superficie); border: 1px solid var(--borda-campo); border-radius: var(--raio-cartao); }
+.trio strong { font: 600 1.125rem/1.2 var(--fonte-titulo); }
+.trio .segredo { margin-top: var(--e-2); padding-top: var(--e-2); border-top: 1px dashed var(--borda-campo); font-weight: 600; }
+
+/* Baralho */
+.forca { display: inline-flex; gap: 3px; flex: none; }
+.forca i { width: 8px; height: 18px; border: 1.5px solid var(--primaria-linha); border-radius: 2px; }
+.forca i.cheia { background: var(--primaria-linha); }
+.baralho-topo { margin-top: var(--e-3); }
+.cartas-grupo { border: 0; padding: 0; margin: var(--e-4) 0 0; min-width: 0; }
+.cartas-grupo legend { font-weight: 700; padding: 0 0 var(--e-1); }
+.carta-linha { display: flex; align-items: center; gap: var(--e-3); min-height: 52px; padding: var(--e-2) 0; border-top: 1px solid var(--costura); cursor: pointer; }
+.carta-linha .corpo { flex: 1; min-width: 0; }
+.carta-linha .apoio { display: block; }
+.carta-linha input { width: 24px; height: 24px; flex: none; accent-color: var(--fita); }
+
+/* Luta */
+.placar-luta { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-2); margin-bottom: var(--e-4); }
+.lutador { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--e-1) var(--e-2); align-items: center; padding: var(--e-3); background: var(--superficie-2); border-radius: var(--raio-controle); border-bottom: 3px solid var(--texto-2); }
+.lutador.eu { border-bottom-color: var(--primaria-linha); }
+.lutador .nome { font-weight: 700; line-height: 1.2; }
+.lutador .folego { grid-column: 1 / -1; display: grid; gap: 2px; }
+.lugar { display: flex; align-items: center; gap: var(--e-3); margin-bottom: var(--e-4); }
+.lugar h2 { margin: 0; }
+.lugar .desenho-posicao { width: 112px; flex: none; margin: 0; }
+.jogar [tabindex="-1"]:focus { outline: none; }
+.nome-jogada { margin: 0 0 var(--e-2); }
+.mao { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: var(--e-3); }
+.carta { display: grid; gap: var(--e-2); align-content: start; text-align: left; font: inherit; color: var(--texto); background: var(--superficie); border: 1.5px solid var(--borda-campo); border-radius: var(--raio-controle); padding: var(--e-3); min-height: 64px; cursor: pointer; }
+.carta strong { font: 600 1.125rem/1.2 var(--fonte-titulo); }
+.carta:is(:hover, :focus-visible):not(:disabled) { background: var(--sol-suave); border-color: var(--primaria-linha); }
+.carta:disabled { cursor: default; border-style: dashed; color: var(--texto-2); }
+.carta-topo { display: flex; justify-content: space-between; align-items: center; gap: var(--e-2); }
+.carta.respirar { border-style: dashed; }
+.outras li { padding: var(--e-2) 0; border-top: 1px solid var(--costura); }
+.outras .apoio { display: block; }
+.sinais { margin: var(--e-2) 0 var(--e-3); padding: var(--e-3) var(--e-4) var(--e-3) var(--e-6); background: var(--superficie-2); border-radius: var(--raio-controle); font-weight: 600; }
+.sinais li + li { margin-top: var(--e-1); }
+.efeito { margin: var(--e-2) 0 0; font-weight: 600; }
+.regras-luta { padding-left: var(--e-5); }
+.regras-luta li + li { margin-top: var(--e-1); }

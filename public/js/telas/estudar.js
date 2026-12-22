@@ -127,15 +127,9 @@ export function renderEstudar(el, irPara) {
 
     </div>
     <div class="cartao mt-4">
-      <div class="cartao-cabeca"><h3>Simulador de combate</h3><span class="selo sol">${E.obter().simulacoes.length} concluídos</span></div>
-      <p class="apoio">Escolha o estilo do parceiro e decida como reagir a cada lance. Jogue no seu ritmo ou contra o relógio.</p>
-      <a class="botao largo" href="#/simulador">Simular combate${ICONES.seta}</a>
-    </div>
-
-    <div class="cartao mt-4">
-      <div class="cartao-cabeca"><h3>Desafio: cadeia do parceiro</h3><span class="sutil">recorde ${E.recordeCadeia()} de ${E.ELOS_CADEIA}</span></div>
-      <p class="sutil">O app narra a reação do parceiro e você escolhe a continuação. Até ${E.ELOS_CADEIA} elos. É treino livre: não conta para a meta do dia nem para a sequência.</p>
-      <a class="botao fita largo" href="#/cadeia">${ICONES.elos}Jogar a cadeia</a>
+      <h3>Jogar</h3>
+      <p class="apoio">Baralho de luta, chefão da semana, princípio secreto, simulador e cadeia do parceiro. É treino livre: não conta para a meta do dia nem para a sequência.</p>
+      <a class="botao fita largo" href="#/jogar">Abrir os jogos${ICONES.seta}</a>
     </div>
 
     <div class="cartao mt-4">

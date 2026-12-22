@@ -6,6 +6,8 @@ import { base, guiasDefesa, tecnica } from '../dados.js';
 import * as E from '../estado.js';
 import { abrirFolha, fecharFolha, esc, escolherTecnica, toast, ICONES } from '../ui.js';
 import { dataLonga, dataCurta, hoje } from '../datas.js';
+import { regraAceita } from './regra.js';
+import { CUMPRIU, normalizarRegra, regra } from '../regra-do-dia.js';
 import { novaChave, guardarRascunho, apagarRascunho, rascunhoDoTreino, rascunhoNovo } from '../rascunho-treino.js';
 const nomesGuias = (id) => guiasDefesa(id).map((g) => g.nome).join(', ');
 
@@ -88,6 +90,7 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
   const salvo = opcoes.sessao ? null : ehEdicao ? rascunhoDoTreino(existente.id) : rascunhoNovo(data);
   const dados = structuredClone(salvo?.dados ?? t);
   dados.placar = dados.placar ?? placarVazio();
+  dados.regra = dados.regra ?? regraAceita(dados.data);
   if (salvo && opcoes.tecnicaId && !dados.tecnicaIds.includes(opcoes.tecnicaId)) dados.tecnicaIds.push(opcoes.tecnicaId);
   // `base` é o formulário como abriu: igual a ela, não há o que guardar.
   const sessao = opcoes.sessao ?? {
@@ -118,6 +121,7 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
         <input id="dor-local" type="text" maxlength="60" value="${esc(dados.dorLocal)}" placeholder="Ex.: joelho direito">
       </div>
       <div data-plano></div>
+      <div data-regra></div>
       <div data-missoes></div>
       <div data-rola ${dados.tipos.includes('rola') ? '' : 'hidden'}>
         <fieldset class="cartao mt-3"><legend>Finalizações do dia</legend>
@@ -167,6 +171,21 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
         </div>` : '';
   };
   desenharPlano();
+  const desenharRegra = () => {
+    const r = regra(dados.regra?.id);
+    corpo.querySelector('[data-regra]').innerHTML = r ? `<div class="cartao mt-4"><h3>Regra do dia</h3><p>${esc(r.texto)}</p>
+      <fieldset><legend>Cumpriu?</legend><div class="chips">${Object.entries(CUMPRIU).map(([v, n]) => `<button type="button" class="chip" data-cumpriu="${v}" aria-pressed="${dados.regra.cumpriu === v}">${n}</button>`).join('')}</div></fieldset>
+      <label class="campo" for="descobriu">O que você descobriu?</label>
+      <input id="descobriu" type="text" maxlength="200" value="${esc(dados.regra.descobriu)}" placeholder="Ex.: só raspo quando puxo a manga antes"></div>` : '';
+  };
+  desenharRegra();
+  corpo.querySelector('[data-regra]').addEventListener('input', ({ target }) => { dados.regra.descobriu = target.value; });
+  corpo.querySelector('[data-regra]').addEventListener('click', ({ target }) => {
+    const b = target.closest('[data-cumpriu]');
+    if (!b) return;
+    dados.regra.cumpriu = b.dataset.cumpriu;
+    corpo.querySelectorAll('[data-cumpriu]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  });
 
   // Placar do rola: recolhido por padrão; cada toque num resultado soma 1, com técnica opcional.
   const golpes = base.tecnicas.filter((t) => t.objetivo_tipo === 'finalizar').sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
@@ -257,6 +276,8 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
       desenharListas();
     }
     dados.data = novo;
+    // A regra é do dia: muda junto, se ainda não foi respondida.
+    if (!normalizarRegra(dados.regra)) { dados.regra = regraAceita(novo); desenharRegra(); }
     corpo.querySelector('#dia-por-extenso').textContent = dataLonga(novo);
   });
   corpo.querySelector('[data-descartar]')?.addEventListener('click', () => {
@@ -359,6 +380,8 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
     if (rolas) dados.rolas = rolas; else delete dados.rolas;
     const placar = dados.tipos.includes('rola') ? E.normalizarPlacar(dados.placar) : null;
     if (placar) dados.placar = placar; else delete dados.placar;
+    const doDia = normalizarRegra(dados.regra);
+    if (doDia) dados.regra = doDia; else delete dados.regra;
     const novo = dados._novo || !dados.id;
     delete dados._novo;
     if (novo) delete dados.id;

@@ -54,6 +54,9 @@ Rascunhos de quiz ficam em `inbox/quiz/bloco-NN.json` (um por bloco) e entram co
   tema claro branco quente e tema escuro carmim-noite. **Sem laranja nem pêssego** (única exceção: `--faixa-marrom`, só no nível da técnica).
 - **Pausa da semana** (lesão, viagem ou descanso): a semana atual ou a anterior pode ser pausada; não soma nem zera a sequência de semanas. Não mexe nos dias seguidos e não é escudo.
 - **Um foco por dia** (`public/js/foco.js`): plano escolhido, golpe sofrido, dificuldade, quiz ou revisão, nessa ordem. Hoje, missões e Professor particular usam o mesmo.
+- **Área Jogar** (`#/jogar`, regras em `public/js/baralho.js`, `principio-secreto.js` e `regra-do-dia.js`): baralho de luta, chefão da semana, princípio secreto e regra do dia. É treino livre: não conta para meta, sequências, revisão ou domínio.
+  Carta = técnica aprovada no quiz (ou emprestada); o chefão muda na segunda e luta de sexta a domingo, sem atleta real; perder não tira nada.
+- **Boneco articulado**: planejado em `docs/plano-boneco.md`; nada construído. A etapa 1 (barrigada) só segue se o dono entender o movimento sem ler.
 - Progresso salvo no navegador e sincronizado no Firestore (`usuarios/{uid}`) com login Google.
 
 ## Segurança
