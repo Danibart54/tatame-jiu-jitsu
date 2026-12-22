@@ -1,6 +1,6 @@
 # Boneco articulado: plano
 
-Etapas 3 e 4 implementadas: a 4 é o Congela e conserta, com 12 exercícios na área Jogar. Falta o dono testar com o dedo no celular. As seis fichas do exame têm execução e erro comum. [Ver a animação e baixar a oficina](../tools/boneco/README.md). A conferência técnica e os limites das referências estão no [registro de decisões](../decisions/2026-12-22.md).
+Etapas 3 e 4 implementadas: a 4 é o Congela e conserta, com 12 exercícios na área Jogar. Falta o dono testar com o dedo no celular. Da etapa 5, Sombra e Três segundos antes estão prontos (`public/js/leitura.js`); falta Onde está o peso?. As seis fichas do exame têm execução e erro comum. [Ver a animação e baixar a oficina](../tools/boneco/README.md). A conferência técnica e os limites das referências estão no [registro de decisões](../decisions/2026-12-22.md).
 
 ## O que é
 
@@ -90,6 +90,8 @@ Triângulo, omoplata, 50/50 e chaves de perna ficam por último. Precisam de vis
 | Onde está o peso? | Você toca no ponto de apoio e vê se ele cai | `apoios` e `peso` |
 | Sombra | Silhueta por 2 segundos: qual é a posição e quem está em vantagem | Biblioteca de poses |
 | Três segundos antes | O ataque começa e congela; você diz o que vem | Quadros da técnica |
+
+**Como crescem:** a lista de silhuetas está em `data/boneco/sombras.json`; acrescente ali o nome da pose depois de conferi-la (as `esq-` são recusadas). As perguntas de Três segundos antes saem sozinhas das sequências das fichas. Onde está o peso? espera os apoios marcados nas poses, com duas fontes.
 
 São treino livre: não contam para a meta do dia nem para os dias seguidos. Ficam na área Jogar.
 

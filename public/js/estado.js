@@ -38,7 +38,7 @@ function estadoInicial() {
     // Desafio "Cadeia do parceiro": partidas unidas pelo id entre aparelhos; recorde e elos fracos são derivados delas.
     cadeia: { partidas: [] },
     // Área Jogar: lutas de baralho (unidas pelo id), baralho escolhido (vale a edição mais recente) e o princípio de cada dia.
-    jogos: { partidas: [], baralho: { ids: [], editadoEm: null }, principios: {}, consertos: {} },
+    jogos: { partidas: [], baralho: { ids: [], editadoEm: null }, principios: {}, consertos: {}, leitura: {} },
     // Perfil declarado pelo aluno (Progresso → Ajustes); vale o editado por último.
     perfil: { faixa: '', estilo: '', guardas: [], editadoEm: null },
     // Técnicas que finalizaram/passaram o aluno e ainda não têm defesa ligada na base: id → vezes.
@@ -328,6 +328,7 @@ export function mesclar(local, remoto) {
       baralho: maisNovo(novo.jogos.baralho, velho.jogos.baralho),
       principios: juntarPrincipios(velho.jogos.principios, novo.jogos.principios),
       consertos: juntarConsertos(velho.jogos.consertos, novo.jogos.consertos),
+      leitura: juntarConsertos(velho.jogos.leitura, novo.jogos.leitura),
     },
     videosCustom: { ...velho.videosCustom, ...novo.videosCustom },
     sequencia: velho.sequencia.totalCompletas > novo.sequencia.totalCompletas ? velho.sequencia : novo.sequencia,
@@ -358,6 +359,7 @@ function normalizarJogos(j) {
     baralho: { ids: [...new Set(textos(b.ids))], editadoEm: typeof b.editadoEm === 'string' ? b.editadoEm : null },
     principios: Object.fromEntries(Object.entries(objeto(j?.principios)).filter(([d, x]) => /^\d{4}-\d{2}-\d{2}$/.test(d) && [0, 1, 2].includes(x?.acertos) && typeof x.em === 'string')),
     consertos: Object.fromEntries(Object.entries(objeto(j?.consertos)).filter(([, x]) => ['viu', 'tentou', 'direto'].includes(x?.resultado) && typeof x.em === 'string')),
+    leitura: Object.fromEntries(Object.entries(objeto(j?.leitura)).filter(([, x]) => ['acertou', 'errou'].includes(x?.resultado) && typeof x.em === 'string')),
   };
 }
 
@@ -1568,6 +1570,11 @@ export function registrarPrincipio(data, acertos) {
   salvar();
 }
 
+/** Sombra e Três segundos antes: só a última resposta de cada pergunta. */
+export function registrarLeitura(id, acertou) {
+  estado.jogos.leitura[id] = { resultado: acertou ? 'acertou' : 'errou', em: new Date().toISOString() };
+  salvar();
+}
 export function registrarConserto(id, resultado) {
   estado.jogos.consertos[id] = { resultado, em: new Date().toISOString() };
   salvar();

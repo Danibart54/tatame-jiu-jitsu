@@ -62,3 +62,21 @@
 .conserta .ponto.ativo text { fill: var(--sobre-primaria); }
 .conserta .ajuste { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--e-2); margin-top: var(--e-3); max-width: 420px; }
 .conserta .ajuste .botao { min-height: 44px; font-size: 1.25rem; }
+
+/* Sombra e Três segundos antes */
+.leitura .cena { position: relative; display: grid; place-items: center; margin: var(--e-3) auto; max-width: 640px; aspect-ratio: 16 / 9; border: 1px solid var(--costura); border-radius: var(--raio-controle); overflow: hidden; background: var(--superficie); }
+.leitura .cena svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.leitura .cena .botao { position: relative; }
+.leitura .respostas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: var(--e-2); }
+.leitura .respostas .botao { min-height: 48px; }
+.leitura [aria-pressed="true"] { border-color: var(--primaria-linha); background: var(--sol-suave); }
+.opcoes-pose { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: var(--e-2); }
+.opcoes-pose button { display: grid; gap: var(--e-1); padding: var(--e-2); font: inherit; font-weight: 700; color: var(--texto); background: var(--superficie); border: 1.5px solid var(--borda-campo); border-radius: var(--raio-controle); cursor: pointer; }
+.opcoes-pose button:disabled { cursor: default; }
+.opcoes-pose svg { width: 100%; height: 110px; }
+.leitura button.certo { border: 2.5px solid var(--certo); color: var(--texto); opacity: 1; }
+.leitura button.errado { border: 2.5px dashed var(--primaria-linha); color: var(--texto); opacity: 1; }
+.marca-resposta { display: inline-flex; justify-content: center; margin-inline-start: var(--e-1); }
+.marca-resposta svg { width: 20px; height: 20px; position: static; }
+.leitura [hidden] { display: none; }
+.leitura h3 { margin: var(--e-4) 0 var(--e-2); }

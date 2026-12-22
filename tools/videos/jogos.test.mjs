@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { base, definirPosicoes, posicaoDoTexto, serveNoFoco, tecnica } from '../../public/js/dados.js';
 import * as B from '../../public/js/baralho.js';
 import * as E from '../../public/js/estado.js';
+import * as L from '../../public/js/leitura.js';
 import { rodada } from '../../public/js/principio-secreto.js';
 import { REGRAS, comDor, descobertas, filaRegras, normalizarRegra } from '../../public/js/regra-do-dia.js';
 import { somarDias } from '../../public/js/datas.js';
@@ -154,9 +155,47 @@ test('estado: jogos são unidos entre aparelhos sem perder nem duplicar', () => 
     assert.deepEqual(m.jogos.baralho.ids, ['S01']);
     assert.deepEqual(m.jogos.principios, { '2026-12-21': { acertos: 1, em: '2026-12-21T08:00:00Z' } });
   }
-  assert.deepEqual(E.migrar({}).jogos, { partidas: [], baralho: { ids: [], editadoEm: null }, principios: {}, consertos: {} });
+  assert.deepEqual(E.migrar({}).jogos, { partidas: [], baralho: { ids: [], editadoEm: null }, principios: {}, consertos: {}, leitura: {} });
   // Um aparelho antigo, sem o campo, não apaga nada.
   assert.equal(E.mesclar(a, { atualizadoEm: '2026-12-22T00:00:00Z' }).jogos.partidas.length, 2);
+});
+
+test('sombra: quatro opções sem ambiguidade, com a posição do lado certo', () => {
+  const banco = ler('bonecos.json'), { posicoes } = ler('posicoes.json'), vistas = new Set();
+  for (let i = 0; i < 80; i++) {
+    const r = L.rodadaSombra(banco, posicoes, {}, i * 7919);
+    assert.equal(r.length, L.RODADA);
+    for (const x of r) {
+      vistas.add(x.posicao.id);
+      assert.equal(new Set(x.opcoes).size, 4);
+      assert.ok(x.opcoes.includes(x.certa));
+      if (/^Guarda/.test(x.certa)) assert.equal(x.opcoes.filter((o) => /^Guarda/.test(o)).length, 1);
+      // Por cima, fora da guarda, quem manda é você. O quadril do dono da vantagem fica mais alto ou ao lado.
+      assert.equal(x.vantagem, /^guarda/.test(x.posicao.id) ? 'igual' : x.posicao.lado === 'por-cima' ? 'voce' : 'parceiro');
+      if (x.vantagem !== 'igual' && x.certa !== 'Costas') assert.equal(x.pose.voce.quadril[1] > x.pose.parceiro.quadril[1], x.vantagem === 'voce');
+    }
+  }
+  assert.ok(vistas.size >= 12, 'aparecem os dois lados das posições');
+});
+
+test('três segundos antes: uma certa e duas bem diferentes, do passo seguinte da ficha', () => {
+  const banco = ler('bonecos.json'), lista = L.momentos(banco);
+  assert.ok(lista.length >= 8);
+  for (const m of lista) {
+    const { quadros } = banco.sequencias.find((s) => s.tecnica_id === m.tecnica_id);
+    assert.equal(m.opcoes.length, 3);
+    assert.deepEqual(m.opcoes.filter((o) => o.tipo === 'certo').map((o) => o.pose), [quadros[m.ate].pose]);
+    assert.ok(m.proximo > m.passo && quadros[m.ate].passo === m.proximo);
+    for (const o of m.opcoes) for (const p of m.opcoes) if (o !== p) assert.ok(L.diferenca(banco.poses[o.pose], banco.poses[p.pose]) >= L.DIFERENCA);
+  }
+  const [a] = lista;
+  assert.ok(!L.rodadaAntes(banco, Object.fromEntries(lista.slice(0, 5).map((m) => [m.id, { resultado: 'acertou', em: '1' }])), 7).some((m) => m.id === a.id), 'o que nunca apareceu vem antes');
+});
+
+test('estado: leitura guarda a última resposta', () => {
+  const de = (resultado, em) => ({ atualizadoEm: em, jogos: { leitura: { 'antes:S01-1': { resultado, em }, lixo: { resultado: 'x', em } } } });
+  const a = de('errou', '2026-12-22T09:00:00Z'), b = de('acertou', '2026-12-22T10:00:00Z');
+  for (const m of [E.mesclar(a, b), E.mesclar(b, a)]) assert.deepEqual(m.jogos.leitura, b.jogos.leitura && { 'antes:S01-1': { resultado: 'acertou', em: '2026-12-22T10:00:00Z' } });
 });
 
 test('estado: conserto guarda o resultado mais recente e descarta lixo', () => {

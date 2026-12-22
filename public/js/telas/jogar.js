@@ -52,6 +52,8 @@ export function renderJogar(el) {
   const cansadas = cartas.filter((c) => c.cansada).length;
   const principio = jogos.principios[data];
   const consertados = Object.values(jogos.consertos).filter((x) => x.resultado !== 'viu').length;
+  const lidas = (jogo) => Object.entries(jogos.leitura).filter(([id, x]) => id.startsWith(jogo + ':') && x.resultado === 'acertou').length;
+  const seloLidas = (n) => (n ? `<span class="selo sol">${n} ${n === 1 ? 'certa' : 'certas'}</span>` : '');
   const notas = descobertas(treinos).slice(0, 5);
   el.innerHTML = `<div class="jogar">
     <h2 class="titulo-tela">Jogar</h2>
@@ -74,6 +76,16 @@ export function renderJogar(el) {
         <div class="cartao-cabeca"><h3 id="t-conserta">Congela e conserta</h3>${consertados ? `<span class="selo sol">${consertados} ${consertados === 1 ? 'consertado' : 'consertados'}</span>` : ''}</div>
         <p>O boneco congela com uma parte do corpo no lugar errado. Ache qual é e arraste até o certo.</p>
         <a class="botao secundario largo" href="#/conserta">Consertar</a>
+      </section>
+      <section class="cartao" aria-labelledby="t-sombra">
+        <div class="cartao-cabeca"><h3 id="t-sombra">Sombra</h3>${seloLidas(lidas('sombra'))}</div>
+        <p>A silhueta aparece por 2 segundos. Que posição é e quem está em vantagem?</p>
+        <a class="botao secundario largo" href="#/sombra">Ler a posição</a>
+      </section>
+      <section class="cartao" aria-labelledby="t-antes">
+        <div class="cartao-cabeca"><h3 id="t-antes">Três segundos antes</h3>${seloLidas(lidas('antes'))}</div>
+        <p>O movimento começa e congela. Escolha o que vem agora.</p>
+        <a class="botao secundario largo" href="#/antes">Prever o movimento</a>
       </section>
       <div class="cartao" data-regra></div>
     </div>

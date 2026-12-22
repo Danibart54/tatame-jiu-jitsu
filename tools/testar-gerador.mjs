@@ -19,7 +19,7 @@ function rodar(mudar = () => {}, args = ['--verificar']) {
     cpSync(join(raiz, 'tools', 'gerar-dados.mjs'), join(dir, 'tools', 'gerar-dados.mjs'));
     cpSync(join(raiz, 'tools', 'catalogo.mjs'), join(dir, 'tools', 'catalogo.mjs'));
     cpSync(join(raiz, 'tools/videos/evidencia.mjs'), join(dir, 'tools/videos/evidencia.mjs'));
-    for (const f of ['boneco.js', 'conserta.js', 'sorteio.js']) cpSync(join(raiz, 'public/js', f), join(dir, 'public/js', f));
+    for (const f of ['boneco.js', 'conserta.js', 'leitura.js', 'sorteio.js']) cpSync(join(raiz, 'public/js', f), join(dir, 'public/js', f));
     cpSync(join(raiz, 'data'), join(dir, 'data'), { recursive: true });
     mudar(dir);
     const r = spawnSync(process.execPath, [join(dir, 'tools', 'gerar-dados.mjs'), ...args], { encoding: 'utf8' });

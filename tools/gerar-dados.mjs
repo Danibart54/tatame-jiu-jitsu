@@ -1,5 +1,6 @@
 import { validarAcervo } from '../public/js/boneco.js';
 import { validarConsertos } from '../public/js/conserta.js';
+import { validarSombras } from '../public/js/leitura.js';
 // Gera public/data/tecnicas.json, trilhas.json, lutas.json e novidades.json a partir de data/ (a única fonte, ADR 005).
 // Uso: node tools/gerar-dados.mjs            -> valida e escreve public/data/
 //      node tools/gerar-dados.mjs --verificar -> só valida, não escreve nada
@@ -839,15 +840,18 @@ if (avisos.length) console.warn(`Avisos (${avisos.length}):\n  ` + avisos.join('
 if (avisosOrg.length) console.warn(`Organização – avisos (${avisosOrg.length}):\n  ` + avisosOrg.join('\n  '));
 // A oficina guarda poses experimentais. Publicar só o subconjunto usado por
 // sequências conferidas, sem metadados do editor, fotos ou fontes privadas.
-const bonecos={poses:{},sequencias:[],consertos:[]};
+const bonecos={poses:{},sequencias:[],consertos:[],sombras:[]};
 try {
   const banco=validarAcervo(lerJson('boneco/acervo.json',bonecos),saidaTecnicas,posicoesPublicadas?.posicoes??[]);
+  const publicar=pose=>{
+    const {posicao,vista,ordem,voce,parceiro}=banco.poses[pose];
+    const corpo=({quadril,angulos,pe})=>({quadril,pe,angulos:Object.fromEntries(
+      ['rumo','giro','tronco','cabeca','braco_e','braco_d','perna_e','perna_d'].map(k=>[k,angulos[k]]))});
+    bonecos.poses[pose]={posicao,vista,ordem,voce:corpo(voce),parceiro:corpo(parceiro)};
+  };
   for(const s of banco.sequencias.filter(x=>x.estado==='validado')){
     const extrair=seq=>seq.quadros.map(({pose,passo,destaque})=>{
-      const {posicao,vista,ordem,voce,parceiro}=banco.poses[pose];
-      const corpo=({quadril,angulos,pe})=>({quadril,pe,angulos:Object.fromEntries(
-        ['rumo','giro','tronco','cabeca','braco_e','braco_d','perna_e','perna_d'].map(k=>[k,angulos[k]]))});
-      bonecos.poses[pose]={posicao,vista,ordem,voce:corpo(voce),parceiro:corpo(parceiro)};
+      publicar(pose);
       return {pose,passo,...(destaque?{destaque}:{})};
     });
     bonecos.sequencias.push({tecnica_id:s.tecnica_id,quadros:extrair(s),erro:{quadros:extrair(s.erro)}});
@@ -856,6 +860,8 @@ try {
   const consertos=lerJson('boneco/consertos.json',[]);
   validarConsertos(consertos,banco,saidaTecnicas);
   bonecos.consertos=consertos.filter(x=>bonecos.sequencias.some(s=>s.tecnica_id===x.tecnica_id));
+  bonecos.sombras=validarSombras(lerJson('boneco/sombras.json',[]),banco,posicoesPublicadas?.posicoes??[]);
+  bonecos.sombras.forEach(publicar);
 } catch(e){erros.push(e.message);}
 if (erros.length) {
   console.error(`ERROS (${erros.length}):\n  ` + erros.join('\n  '));

@@ -15,6 +15,7 @@ import { renderSimulador } from './telas/simulador.js';
 import { renderBaralho, renderJogar } from './telas/jogar.js';
 import { renderLuta } from './telas/luta.js';
 import { renderConserta } from './telas/conserta.js';
+import { renderAntes, renderSombra } from './telas/leitura.js';
 import { renderPrincipio } from './telas/principio.js';
 import { renderCadeia } from './telas/cadeia.js';
 import { renderCalendario } from './telas/calendario.js';
@@ -43,7 +44,7 @@ function irPara(destino, pergunta = '') {
 
 function desenhar() {
   const [rota, param] = (location.hash.replace(/^#\/?/, '').split('#')[0] || 'hoje').split('/');
-  const aba = { planejamento: "hoje", filme: "estudar", hoje: 'hoje', mobilidade: 'hoje', estudar: 'estudar', guia: 'estudar', guias: 'estudar', professor: 'estudar', arvore: 'estudar', laboratorio: 'estudar', trilha: 'estudar', tecnica: 'estudar', analise: 'estudar', cadeia: 'estudar', jogar: 'estudar', luta: 'estudar', baralho: 'estudar', principio: 'estudar', conserta: 'estudar', simulador: 'estudar', lutas: 'estudar', posicoes: 'estudar', posicao: 'estudar', calendario: 'calendario', progresso: 'progresso' }[rota] ?? 'hoje';
+  const aba = { planejamento: "hoje", filme: "estudar", hoje: 'hoje', mobilidade: 'hoje', estudar: 'estudar', guia: 'estudar', guias: 'estudar', professor: 'estudar', arvore: 'estudar', laboratorio: 'estudar', trilha: 'estudar', tecnica: 'estudar', analise: 'estudar', cadeia: 'estudar', jogar: 'estudar', luta: 'estudar', baralho: 'estudar', principio: 'estudar', conserta: 'estudar', sombra: 'estudar', antes: 'estudar', simulador: 'estudar', lutas: 'estudar', posicoes: 'estudar', posicao: 'estudar', calendario: 'calendario', progresso: 'progresso' }[rota] ?? 'hoje';
   document.querySelectorAll('.abas a').forEach((a) => (a.dataset.aba === aba ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
 
   main.dataset.tela = rota;
@@ -72,6 +73,8 @@ function desenhar() {
     baralho: () => renderBaralho(main),
     principio: () => renderPrincipio(main),
     conserta: () => renderConserta(main, param),
+    sombra: () => renderSombra(main),
+    antes: () => renderAntes(main),
     lutas: () => renderLutas(main, irPara),
     posicoes: () => renderPosicoes(main, irPara),
     posicao: () => renderPosicao(main, param, irPara),
@@ -207,7 +210,7 @@ async function iniciar() {
   E.aoMudarDeFora(() => {
     hojeContava = E.sequenciaDias().hojeFeito;
     aplicarTema(E.obter().config.tema);
-    const ocupado = document.getElementById('folha')?.open || /planejamento|filme|analise|mobilidade|cadeia|luta|principio|conserta|simulador|arvore|laboratorio|professor|tecnica/.test(location.hash) || !!document.querySelector('dialog.modo-tatame[open]');
+    const ocupado = document.getElementById('folha')?.open || /planejamento|filme|analise|mobilidade|cadeia|luta|principio|conserta|sombra|antes|simulador|arvore|laboratorio|professor|tecnica/.test(location.hash) || !!document.querySelector('dialog.modo-tatame[open]');
     if (ocupado) atualizarTopo(); else desenhar();
     toast('Progresso atualizado com o de outro aparelho.');
   });
