@@ -845,7 +845,7 @@ try {
     const extrair=seq=>seq.quadros.map(({pose,passo,destaque})=>{
       const {posicao,vista,ordem,voce,parceiro}=banco.poses[pose];
       const corpo=({quadril,angulos,pe})=>({quadril,pe,angulos:Object.fromEntries(
-        ['giro','tronco','cabeca','braco_e','braco_d','perna_e','perna_d'].map(k=>[k,angulos[k]]))});
+        ['rumo','giro','tronco','cabeca','braco_e','braco_d','perna_e','perna_d'].map(k=>[k,angulos[k]]))});
       bonecos.poses[pose]={posicao,vista,ordem,voce:corpo(voce),parceiro:corpo(parceiro)};
       return {pose,passo,...(destaque?{destaque}:{})};
     });
@@ -858,7 +858,7 @@ if (erros.length) {
 }
 
 // versao = hash do conteúdo: gerar duas vezes sem mudança dá o mesmo arquivo.
-const conteudo = { blocos: BLOCOS.map(({ id, nome, fase }) => ({ id, nome, fase })), fases: FASES, modalidades: MODALIDADES, principios: PRINCIPIOS, redirecionados: REDIRECIONADOS, tecnicas: saidaTecnicas,
+const conteudo = { tecnicasComBoneco: bonecos.sequencias.map(s=>s.tecnica_id), blocos: BLOCOS.map(({ id, nome, fase }) => ({ id, nome, fase })), fases: FASES, modalidades: MODALIDADES, principios: PRINCIPIOS, redirecionados: REDIRECIONADOS, tecnicas: saidaTecnicas,
   sinonimosPosicoes: glossario.posicoes,
   // A marca de revisão é interna, como nas ligações: não vai para o app.
   guias: guias.map(({ revisao_professor, ...g }) => g) };

@@ -1,6 +1,6 @@
 # Boneco articulado: plano
 
-Etapa 2 implementada fora do site. O dono confirmou a clareza do teste inicial. [Abrir a oficina e ver a comparação](../tools/boneco/README.md). Pedido do dono: "O boneco articulado e bom, temos que achar uma forma mais facil de fazer que fique bem feito e de para entender."
+Etapa 3 implementada. As seis fichas do exame têm execução e erro comum. [Ver a animação e baixar a oficina](../tools/boneco/README.md). A conferência técnica e os limites das referências estão no [registro de decisões](../decisions/2026-12-22.md).
 
 ## O que é
 

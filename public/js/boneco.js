@@ -50,6 +50,10 @@ export function capturar(modelo,giro){
   pose.ordem=ordem.sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
   return pose;
 }
+// Rumo no plano do tatame. Os ângulos locais continuam relativos ao tronco.
+function girar([x,y,z],r){
+  return [x*cos(r)-z*sin(r),y,x*sin(r)+z*cos(r)];
+}
 export function esqueleto(pose){
   const membros=[],saida={membros};
   for(const p of pessoas){
@@ -57,14 +61,15 @@ export function esqueleto(pose){
     const ombro=add(quadril,vetor([a.tronco,0],130));
     const cabeca=add(ombro,vetor([a.cabeca,0],47));
     const lateral=[-sin(a.tronco)*sin(a.giro),cos(a.tronco)*sin(a.giro),cos(a.giro)];
-    saida[azul?'azul':'laranja']={quadril,ombro,cabeca};
+    const mundo=ponto=>add(quadril,girar(sub(ponto,quadril),a.rumo??0));
+    saida[azul?'azul':'laranja']={quadril,ombro:mundo(ombro),cabeca:mundo(cabeca)};
     for(const nome of partes){
       const braco=nome.startsWith('braco'),perto=nome.endsWith('_e');
       const raiz=add(braco?ombro:quadril,mul(lateral,(braco?40:30)*(perto?1:-1)));
       const dados=a[nome],alvo=add(raiz,vetor(dados,dados[2]));
       alvo[1]=Math.max(14,alvo[1]);
       const pontos=dobrar(raiz,alvo,vetor(dados.slice(3),1),...ossos(nome));
-      membros.push({id:p+'.'+nome,azul,braco,perto,pontos});
+      membros.push({id:p+'.'+nome,azul,braco,perto,pontos:pontos.map(mundo)});
     }
   }
   return saida;
@@ -77,6 +82,7 @@ export function interpolar(a,b,t){
   for(const p of pessoas){
     const x=a[p],y=b[p];
     pose[p].quadril=mix(x.quadril,y.quadril,t);
+    pose[p].angulos.rumo=interpolarAngulo(x.angulos.rumo??0,y.angulos.rumo??0,t);
     pose[p].pe=mix(x.pe,y.pe,t);
     for(const k of ['tronco','cabeca','giro',...partes]){
       const u=x.angulos[k],v=y.angulos[k];
@@ -99,11 +105,12 @@ export function mover(pose,p,nome,ponto,dx,dy){
     return;
   }
   const [r,j,f]=esqueleto(pose).membros.find(m=>m.id===p+'.'+nome).pontos;
+  const local=v=>girar(sub(v,r),-(a.rumo??0));
   const [l1,l2]=ossos(nome);
   const alvo=ponto===2?add(f,delta):f;
   alvo[1]=Math.max(14,alvo[1]);
   const polo=sub(ponto===1?add(j,delta):j,r);
-  a[nome]=codificar(dobrar(r,alvo,polo,l1,l2));
+  a[nome]=codificar(dobrar(r,alvo,polo,l1,l2).map(local));
 }
 export const projetar=([x,y,z])=>[308+x*1.19+z*.21,338-y*1.07+z*.34];
 const caminho=(p,q)=>'M'+p+'L'+q;
@@ -161,6 +168,7 @@ export function espelhar(pose){
     a.tronco=inverter(a.tronco);
     a.cabeca=inverter(a.cabeca);
     a.giro=-a.giro;
+    if(a.rumo!=null)a.rumo=-a.rumo;
     for(const k of partes){
       a[k][0]=inverter(a[k][0]);
       a[k][3]=inverter(a[k][3]);
@@ -182,6 +190,7 @@ export function validarAcervo(banco,tecnicas,posicoes){
     for(const p of pessoas){
       const c=pose[p],a=c?.angulos;
       exigir(vetorOk(c?.quadril,3)&&c.quadril.every(x=>Math.abs(x)<=400)&&Number.isFinite(c.pe)&&Math.abs(c.pe)<=1,id+' · corpo inválido');
+      exigir(Number.isFinite(a?.rumo??0)&&Math.abs(a?.rumo??0)<=180,id+' · rumo inválido');
       exigir(['giro','tronco','cabeca'].every(x=>Number.isFinite(a?.[x])&&Math.abs(a[x])<=180),id+' · inclinação inválida');
       for(const m of partes){
         const v=a[m],[l1,l2]=ossos(m);

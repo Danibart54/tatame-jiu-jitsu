@@ -30,6 +30,9 @@ const posicoes = JSON.parse(readFileSync(join(publico, 'data/posicoes.json'), 'u
 const PARAM = { trilha: trilhas.sequencia[0].id, tecnica: 'G03', guia: base.guias[0]?.id, posicao: posicoes.posicoes[0].id };
 const rotas = nomes.map((n) => '#/' + n + (PARAM[n] ? '/' + PARAM[n] : ''));
 
+const animadas=base.tecnicasComBoneco.map(id=>'#/tecnica/'+id);
+rotas.push(...animadas);
+
 // ---------- servidor só da pasta public ----------
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
 const servidor = createServer((req, res) => {
@@ -112,6 +115,23 @@ try {
         return { texto: m.innerText.trim().length, titulo: !!m.querySelector('h2, h3'), sobra,
           ruins: (m.innerText.match(/\\bundefined\\b|\\bNaN\\b|\\[object Object\\]/g) ?? []).join(', ') };
       })()`);
+      if (animadas.includes(rota)) {
+        const funciona=await avaliar(`(async()=>{
+          const area=document.querySelector('#movimento');
+          for(let i=0;i<40&&!area?.querySelector('svg');i++)await new Promise(r=>setTimeout(r,50));
+          const svg=area?.querySelector('svg'), barra=area?.querySelector('input');
+          if(!svg||!barra)return false;
+          const inicial=svg.innerHTML;
+          for(const erro of [false,true]){
+            if(erro)area.querySelector('[data-erro]').click();
+            barra.value=barra.max;
+            barra.dispatchEvent(new Event('input'));
+            if(svg.innerHTML===inicial||/NaN|undefined/.test(svg.innerHTML)||!area.querySelector('p').textContent)return false;
+          }
+          return true;
+        })()`);
+        if(!funciona)falhas.push(onde+': animação ou erro indisponível');
+      }
       if (r.texto < 40 || !r.titulo) falhas.push(`${onde}: tela vazia ou sem título`);
       if (r.sobra > 1) falhas.push(`${onde}: passa ${r.sobra}px da largura`);
       if (r.ruins) falhas.push(`${onde}: texto quebrado na tela (${r.ruins})`);

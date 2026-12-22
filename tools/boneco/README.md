@@ -1,10 +1,12 @@
-# Tatame · Barrigada
+# Tatame · Bonecos articulados
 
-## Editor local · etapa 2
+![Execução das seis técnicas do exame com o aluno em azul e o parceiro em laranja](exame.gif)
+
+## Editor local
 
 [Baixe o editor portátil](https://github.com/Danibart54/tatame-jiu-jitsu/raw/refs/heads/main/tools/boneco/editor.html) e abra o HTML no navegador. Funciona sem instalar dependências ou iniciar servidor.
 
-1. Escolha Execução ou Erro e toque em uma miniatura.
+1. Selecione uma das seis técnicas, escolha Execução ou Erro e toque em uma miniatura.
 2. Selecione o atleta e arraste um ponto. Para ajustar com precisão, escolha a articulação na lista e use os botões de direção. Também é possível focar no desenho e usar as setas do teclado.
 3. Duplique um quadro antes de experimentar. Use Espelhar, Trocar papéis e os controles de camada quando um membro ficar escondido.
 4. A biblioteca mantém as poses disponíveis mesmo ao remover um quadro. Para refazer a sequência, insira cópias na ordem desejada e associe os passos da ficha.
@@ -32,8 +34,8 @@ Execute `node tools/boneco/testar.mjs` na raiz para conferir o texto da ficha, a
 
 ## Manutenção
 
-A fonte da biblioteca é `data/boneco/acervo.json`. O editor usa sete poses de execução e cinco de erro. O motor `public/js/boneco.js` usa direção, alcance e direção de dobra para reconstruir braços e pernas de comprimento fixo em três dimensões e desenhá-los em SVG. A lista de camadas muda na metade da transição.
+A fonte da biblioteca é `data/boneco/acervo.json`. As seis fichas compartilham uma biblioteca de 47 poses. Ao editar uma pose compartilhada, a oficina cria uma cópia para o quadro atual. O motor `public/js/boneco.js` usa direção, alcance e direção de dobra para reconstruir braços e pernas de comprimento fixo em três dimensões e desenhá-los em SVG. A lista de camadas muda na metade da transição.
 
 O gerador verifica o catálogo, as articulações, as fontes distintas e os passos. Só inclui sequências marcadas como validadas e as poses que elas usam em `public/data/bonecos.json`. S01 é a primeira ficha com visualização. As referências técnicas estão em `decisions/2026-12-22.md`.
 
-Altere `oficina.html` para editar a interface. Execute `node tools/boneco/editor.mjs` para incorporar o motor, as poses e o texto da ficha em `editor.html`. O editor desta etapa trabalha apenas com S01. Para conferir, execute `node --test tools/videos/boneco.test.mjs` e `node tools/testar-gerador.mjs`.
+Altere `oficina.html` para editar a interface. Execute `node tools/boneco/editor.mjs` para incorporar o motor, as poses e o texto da ficha em `editor.html`. O arquivo exportado pelo editor é um rascunho. Para conferir, execute `node --test tools/videos/boneco.test.mjs` e `node tools/testar-gerador.mjs`.

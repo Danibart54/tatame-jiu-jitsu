@@ -42,9 +42,9 @@ aside button{padding-inline:9px}
 summary{cursor:pointer;font-weight:650;min-height:44px;padding:9px 0}
 @media(max-width:830px){main{grid-template-columns:100%}header .linha{width:100%}#passo{font-size:15px}button,select,.arquivo{font-size:13px;padding-inline:9px}}
 </style>
-<header><div><small>TATAME &nbsp; / &nbsp; S01 · BARRIGADA</small><h1>Oficina de posições</h1></div>
+<header><div><small>TATAME &nbsp; / &nbsp; TÉCNICAS DO EXAME</small><h1>Oficina de posições</h1></div>
 <div class="linha"><button id="undo">Desfazer</button><label class="arquivo">Importar<input type="file" id="importar" accept=".json"></label><button class="primario" id="exportar">Exportar JSON</button></div></header>
-<main>
+<label>Técnica<select id="tecnica"></select></label><main>
 <section>
 <div class="abas"><div><button id="certo" aria-pressed="true">Execução</button> <button id="erro" aria-pressed="false">Erro</button></div><b id="numero"></b></div>
 <div id="area"><img id="foto" hidden alt=""><svg id="tela" tabindex="0" role="group" aria-label="Pose. Use as setas para ajustar a articulação selecionada" viewBox="0 0 640 404"></svg></div>
@@ -64,6 +64,7 @@ summary{cursor:pointer;font-weight:650;min-height:44px;padding:9px 0}
 <label>Articulação<select id="junta"></select></label>
 <div id="ajuste" class="linha"><button data-x="-4" aria-label="Esquerda">←</button><button data-y="-4" aria-label="Cima">↑</button><button data-y="4" aria-label="Baixo">↓</button><button data-x="4" aria-label="Direita">→</button></div>
 <div class="linha"><button id="frente">Trazer à frente</button><button id="tras">Enviar atrás</button></div>
+<label>Direção no tatame<input type="range" id="rumo" min="-180" max="180"></label>
 <label>Giro do corpo<input type="range" id="giro" min="-180" max="180"></label>
 <div class="linha"><button id="espelho">Espelhar</button><button id="trocar">Trocar papéis</button></div>
 <hr>
@@ -82,7 +83,10 @@ summary{cursor:pointer;font-weight:650;min-height:44px;padding:9px 0}
 const $=id=>document.getElementById(id),tela=$('tela'),barra=$('tempo');
 let banco=inicial,ramo=false,ind=0,pessoa='voce',anim=0,arrasto=null,foto;
 const historico=[],reduzido=matchMedia('(prefers-reduced-motion: reduce)');
-const seq=()=>banco.sequencias[0];
+let codigo='S01';
+const seq=()=>banco.sequencias.find(s=>s.tecnica_id===codigo);
+const ficha=()=>fichas.find(t=>t.id===codigo);
+$('tecnica').onchange=e=>{codigo=e.target.value;ramo=false;ir(0)};
 const quadros=()=>ramo?seq().erro.quadros:seq().quadros;
 const atual=()=>quadros()[ind];
 const pose=()=>banco.poses[atual().pose];
@@ -94,16 +98,26 @@ for(const m of partes){
 const opcoes=(el,lista)=>el.replaceChildren(...lista.map(([valor,nome])=>new Option(nome,valor)));
 opcoes($('junta'),juntas.map((x,i)=>[i,x[2]]));
 opcoes($('posicao'),posicoes.map(x=>[x.id,x.nome]));
-opcoes($('etapa'),ficha.passos.map((x,i)=>[i,(i+1)+' · '+x]));
+
 function avisar(msg){$('aviso').textContent=msg}
 function parar(){cancelAnimationFrame(anim);anim=0;$('tocar').textContent='▶︎ Assistir'}
 function lembrar(){
   parar();avisar('');
-  historico.push(structuredClone({banco,ramo,ind}));
+  historico.push(structuredClone({banco,ramo,ind,codigo}));
   if(historico.length>40)historico.shift();
   $('undo').disabled=false;
 }
-function editar(fn){lembrar();fn();mostrar()}
+// Uma pose compartilhada ganha cópia própria no primeiro ajuste.
+function separar(){
+  const id=atual().pose;
+  const usos=banco.sequencias.flatMap(s=>[...s.quadros,...s.erro.quadros]).filter(q=>q.pose===id);
+  if(usos.length<2)return;
+  let n=1;
+  while(banco.poses['pose-'+n])n++;
+  atual().pose='pose-'+n;
+  banco.poses[atual().pose]=structuredClone(banco.poses[id]);
+}
+function editar(fn){lembrar();separar();fn();mostrar()}
 function desenharAtual(){
   const p=pose(),s=esqueleto(p),c=pessoa==='voce'?s.azul:s.laranja;
   const alvos=juntas.map(([m,n],i)=>{
@@ -116,6 +130,10 @@ function desenharAtual(){
 }
 function mostrar(){
   parar();
+  opcoes($('tecnica'),banco.sequencias.map(s=>[s.tecnica_id,s.tecnica_id+' · '+fichas.find(f=>f.id===s.tecnica_id).nome]));
+  $('tecnica').value=codigo;
+  opcoes($('etapa'),ficha().passos.map((x,i)=>[i,(i+1)+' · '+x]));
+  $('rumo').value=pose()[pessoa].angulos.rumo??0;
   const lista=quadros();
   barra.max=lista.length-1;barra.value=ind;
   $('undo').disabled=!historico.length;
@@ -130,7 +148,7 @@ function mostrar(){
   $('remover').disabled=lista.length<=2;
   $('copiar').disabled=$('incluir').disabled=lista.length>=100;
   $('numero').textContent=(ind+1)+' / '+lista.length;
-  $('passo').textContent=ramo?ficha.erro_comum:ficha.passos[atual().passo];
+  $('passo').textContent=ramo?ficha().erro_comum:ficha().passos[atual().passo];
   const anterior=$('biblioteca').value;
   opcoes($('biblioteca'),Object.keys(banco.poses).map(id=>[id,id]));
   $('biblioteca').value=anterior in banco.poses?anterior:atual().pose;
@@ -147,7 +165,7 @@ function mostrar(){
   desenharAtual();
 }
 function ir(i){ind=Math.max(0,Math.min(quadros().length-1,i));mostrar()}
-$('undo').onclick=()=>{if(historico.length){({banco,ramo,ind}=historico.pop());mostrar();avisar('Alteração desfeita.')}};
+$('undo').onclick=()=>{if(historico.length){({banco,ramo,ind,codigo}=historico.pop());mostrar();avisar('Alteração desfeita.')}};
 $('voltar').onclick=()=>ir(ind-1);
 $('avancar').onclick=()=>ir(ind+1);
 $('certo').onclick=()=>{ramo=false;ir(0)};
@@ -156,6 +174,7 @@ for(const p of pessoas)$(p).onclick=()=>{pessoa=p;mostrar()};
 $('junta').onchange=mostrar;
 $('etapa').onchange=e=>editar(()=>atual().passo=Number(e.target.value));
 $('posicao').onchange=e=>editar(()=>pose().posicao=e.target.value);
+$('rumo').oninput=e=>editar(()=>pose()[pessoa].angulos.rumo=Number(e.target.value));
 $('giro').oninput=e=>editar(()=>pose()[pessoa].angulos.giro=Number(e.target.value));
 $('espelho').onclick=()=>editar(()=>espelhar(pose()));
 $('trocar').onclick=()=>editar(()=>{
@@ -207,7 +226,7 @@ tela.onpointerdown=e=>{
     if(d<=distancia){distancia=d;indice=+c.dataset.i}
   }
   if(indice<0)return;
-  lembrar();$('junta').selectedIndex=indice;
+  lembrar();separar();$('junta').selectedIndex=indice;
   arrasto={r,id:e.pointerId};tela.setPointerCapture(e.pointerId);
   desenharAtual();
 };
@@ -223,7 +242,7 @@ function previa(t){
   const a=banco.poses[lista[i].pose],b=banco.poses[lista[j].pose];
   tela.innerHTML=desenhar(interpolar(a,b,reduzido.matches?Math.round(t-i):t-i));
   $('numero').textContent=(Math.round(t)+1)+' / '+lista.length;
-  $('passo').textContent=ramo?ficha.erro_comum:ficha.passos[lista[Math.round(t)].passo];
+  $('passo').textContent=ramo?ficha().erro_comum:ficha().passos[lista[Math.round(t)].passo];
 }
 barra.oninput=()=>{parar();previa(+barra.value)};
 barra.onchange=()=>ir(Math.round(+barra.value));
@@ -251,16 +270,16 @@ $('imagem').onchange=e=>{
   $('opacidade').value=60;tela.style.opacity=.6;
 };
 function validar(d){
-  if(d.sequencias?.length!==1||d.sequencias[0].tecnica_id!==ficha.id)throw Error('Use o acervo S01.');
-  validarAcervo(d,[ficha],posicoes);
-  d.sequencias[0].estado='rascunho';
+  if(!d.sequencias?.length)throw Error('O acervo está vazio.');
+  validarAcervo(d,fichas,posicoes);
+  for(const s of d.sequencias)s.estado='rascunho';
 }
 $('exportar').onclick=()=>{
   try{
     validar(banco);
     const link=document.createElement('a');
     link.href=URL.createObjectURL(new Blob([JSON.stringify(banco,null,2)],{type:'application/json'}));
-    link.download='barrigada.json';link.click();
+    link.download='posicoes.json';link.click();
     setTimeout(()=>URL.revokeObjectURL(link.href),1000);
     avisar('Rascunho exportado sem foto.');
   }catch(e){avisar(e.message)}
@@ -269,7 +288,7 @@ $('importar').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   try{
     if(f.size>2000000)throw Error('Arquivo acima de 2 MB.');
-    const d=JSON.parse(await f.text());validar(d);lembrar();banco=d;ramo=false;ir(0);avisar('Rascunho carregado.');
+    const d=JSON.parse(await f.text());validar(d);lembrar();banco=d;codigo=d.sequencias[0].tecnica_id;ramo=false;ir(0);avisar('Rascunho carregado.');
   }catch(e){avisar(e.message)}
   e.target.value='';
 };
