@@ -1,3 +1,4 @@
+import { normalizarSimulados } from './simulado.js';
 import { marcosDominio } from './faixas.js';
 import { marcosJogo } from './conquistas-jogo.js';
 import { FAIXAS, POSICOES_FINAL, normalizarRolas } from './rolas.js';
@@ -38,7 +39,7 @@ function estadoInicial() {
     // Desafio "Cadeia do parceiro": partidas unidas pelo id entre aparelhos; recorde e elos fracos são derivados delas.
     cadeia: { partidas: [] },
     // Área Jogar: lutas de baralho (unidas pelo id), baralho escolhido (vale a edição mais recente) e o princípio de cada dia.
-    jogos: { partidas: [], baralho: { ids: [], editadoEm: null }, principios: {}, consertos: {}, leitura: {} },
+    jogos: { partidas: [], baralho: { ids: [], editadoEm: null }, principios: {}, consertos: {}, leitura: {}, simulados: [] },
     // Perfil declarado pelo aluno (Progresso → Ajustes); vale o editado por último.
     perfil: { faixa: '', estilo: '', guardas: [], editadoEm: null },
     // Técnicas que finalizaram/passaram o aluno e ainda não têm defesa ligada na base: id → vezes.
@@ -329,6 +330,7 @@ export function mesclar(local, remoto) {
       principios: juntarPrincipios(velho.jogos.principios, novo.jogos.principios),
       consertos: juntarConsertos(velho.jogos.consertos, novo.jogos.consertos),
       leitura: juntarConsertos(velho.jogos.leitura, novo.jogos.leitura),
+      simulados: normalizarSimulados(unir(velho.jogos.simulados, novo.jogos.simulados, 'id')),
     },
     videosCustom: { ...velho.videosCustom, ...novo.videosCustom },
     sequencia: velho.sequencia.totalCompletas > novo.sequencia.totalCompletas ? velho.sequencia : novo.sequencia,
@@ -360,6 +362,7 @@ function normalizarJogos(j) {
     principios: Object.fromEntries(Object.entries(objeto(j?.principios)).filter(([d, x]) => /^\d{4}-\d{2}-\d{2}$/.test(d) && [0, 1, 2].includes(x?.acertos) && typeof x.em === 'string')),
     consertos: Object.fromEntries(Object.entries(objeto(j?.consertos)).filter(([, x]) => ['viu', 'tentou', 'direto'].includes(x?.resultado) && typeof x.em === 'string')),
     leitura: Object.fromEntries(Object.entries(objeto(j?.leitura)).filter(([, x]) => ['acertou', 'errou'].includes(x?.resultado) && typeof x.em === 'string')),
+    simulados: normalizarSimulados(j?.simulados),
   };
 }
 
@@ -1558,6 +1561,11 @@ export function registrarLuta(resumo) {
   estado.jogos.partidas.push(p);
   salvar();
   return p;
+}
+/** Exame simulado encerrado: [{ id, r }], com r em simulado.js. */
+export function registrarSimulado(itens) {
+  estado.jogos.simulados = normalizarSimulados([...estado.jogos.simulados, { id: novoId(), data: hoje(), ts: Date.now(), itens }]);
+  salvar();
 }
 export function salvarBaralho(ids) {
   estado.jogos.baralho = { ids: [...new Set(ids)], editadoEm: new Date().toISOString() };

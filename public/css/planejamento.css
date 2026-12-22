@@ -60,3 +60,15 @@ main[data-tela="planejamento"] { max-width:min(96vw,1240px); }
 .ag59 .exame-semanas ul li { border:0; padding:0; }
 .ag59 .exame-semanas ul a { min-height:44px; display:flex; align-items:center; font-weight:600; font-size:1rem; }
 [data-perfil][hidden] { display:none !important; }
+
+/* Exame simulado */
+.simulado { max-width:720px; margin-inline:auto; }
+.simulado [tabindex="-1"]:focus { outline:none; }
+.simulado-nome { font:700 clamp(1.8rem,6vw,2.6rem)/1.08 var(--fonte-titulo); margin:var(--e-1) 0 var(--e-3); overflow-wrap:anywhere; }
+.simulado-tamanhos, .simulado-respostas { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr)); gap:var(--e-2); }
+.simulado-tamanhos + .apoio { margin-top:var(--e-3); }
+.simulado-cuidado { background:var(--superficie-2); border-radius:var(--raio-controle); padding:var(--e-3); }
+.simulado ol, .simulado .cartao ul { padding-left:var(--e-5); }
+.simulado li + li { margin-top:var(--e-1); }
+.simulado > h3 { margin:var(--e-5) 0 var(--e-2); }
+.simulado > .linha + .apoio { margin-top:var(--e-3); }

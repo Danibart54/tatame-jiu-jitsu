@@ -93,6 +93,7 @@ export function renderEstudar(el, irPara) {
     <h3 class="titulo-trilhas">Prática</h3>
     <nav class="pratica-caminhos" aria-label="Explorar e praticar">
       <a href="#/arvore"><strong>Árvore de decisões</strong><span>Explore reações e defesas a partir de uma técnica.</span>${ICONES.seta}</a>
+      <a href="#/simulado"><strong>Exame simulado</strong><span>O app chama a técnica, você demonstra e confere.</span>${ICONES.seta}</a>
       <a href="#/laboratorio"><strong>Laboratório de posições</strong><span>Escolha uma posição e teste sua próxima ação.</span>${ICONES.seta}</a>
     </nav>
     ${mapa && base.posicoes.length ? `<details class="cartao mapa-estudo"><summary>Mapa de posições</summary>

@@ -1,4 +1,5 @@
 // Plano até o dia do exame. Só lê os registros: não cria treino, não muda revisão nem meta.
+import { ultimos } from './simulado.js';
 import { deChave, diferencaDias, hoje as dataHoje, inicioSemana, somarDias } from './datas.js';
 
 // Quem faz o primeiro quiz até aqui ainda consegue as revisões de 1, 3 e 7 dias antes do exame.
@@ -96,11 +97,13 @@ export function planoExame(estado, tecnicas, hoje = dataHoje()) {
   const revisoes = vencidas.filter(essencial).sort(ordem);
   const opcionais = vencidas.length - revisoes.length;
   const acerto = (t) => (p(t.id).perguntas ? p(t.id).acertos / p(t.id).perguntas : 0);
-  // Sem técnica nova para ver: volta ao que está mais fraco.
+  // Sem técnica nova para ver: volta ao que travou no simulado e, depois, ao que está mais fraco.
+  const praticou = ultimos(estado.jogos?.simulados);
+  const travou = (t) => praticou.has(t.id) && praticou.get(t.id).r !== 'fez';
   const feitasHoje = roteiro.filter((t) => p(t.id).ultima === hoje).length;
   const reforco = pendentes.length || novasDeHoje.length || !diaDeEstudo ? [] : estudadas
     .filter((t) => p(t.id).ultima !== hoje && !revisoes.includes(t))
-    .sort((a, b) => Number(!!b.obrigatoria && !p(b.id).dominada) - Number(!!a.obrigatoria && !p(a.id).dominada) ||
+    .sort((a, b) => Number(travou(b)) - Number(travou(a)) || Number(!!b.obrigatoria && !p(b.id).dominada) - Number(!!a.obrigatoria && !p(a.id).dominada) ||
       acerto(a) - acerto(b) || (p(a.id).ultima ?? '').localeCompare(p(b.id).ultima ?? ''))
     .slice(0, Math.max(0, REFORCO_DIA - feitasHoje - revisoes.length));
   const obrigatorias = roteiro.filter((t) => t.obrigatoria);

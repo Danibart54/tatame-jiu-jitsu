@@ -248,6 +248,7 @@ export function renderProgresso(el, irPara) {
         </ul>`}
       <p class="sutil pequeno mt-2">${pr.estudadas} de ${pr.total} técnicas do exame já estudadas. A fase de evolução não entra nesta conta.</p>
       <a class="botao discreto mt-2" href="#/planejamento/exame">Plano até o exame</a>
+      <a class="botao discreto mt-2" href="#/simulado">Exame simulado</a>
     </section>
 
 

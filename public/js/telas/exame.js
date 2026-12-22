@@ -5,6 +5,7 @@ import { dataCurta, dataLonga, hoje } from '../datas.js';
 import { planoExame } from '../exame.js';
 import { esc } from '../ui.js';
 import { estudar } from './analise.js';
+import { simuladoHtml } from './simulado.js';
 
 const n = (x, um, varios) => `${x} ${x === 1 ? um : varios}`;
 const pct = (x) => Math.round(x * 100) + '%';
@@ -31,16 +32,11 @@ const botaoHtml = (p, classe = '') => {
   return p.adiantar.length ? `<button type="button" class="botao secundario largo" data-exame="adiantar">Adiantar ${n(p.adiantar.length, 'técnica', 'técnicas')}</button>` : '';
 };
 
-const barraHtml = (p) => `<div class="barra" aria-hidden="true"><span style="width:${(p.estudadas / p.total) * 100}%"></span></div>`;
-
-export function exameHojeHtml(p) {
-  return `<section class="cartao exame-hoje" aria-labelledby="t-exame-hoje">
-    <div class="cartao-cabeca"><h3 id="t-exame-hoje">${prazoHtml(p)}${p.prazo > 1 ? ' para o exame' : ''}</h3></div>
-    <p>${resumoHoje(p)}</p>
-    ${barraHtml(p)}
-    <p class="apoio">${p.estudadas} de ${p.total} técnicas do roteiro estudadas.</p>
-    ${botaoHtml(p, 'secundario')}
-  </section>`;
+/** Dentro da meta do dia, em Hoje: prazo, o que falta e o botão. */
+export function exameLinhaHtml(p) {
+  return `<div class="exame-linha"><p><strong>${prazoHtml(p)}${p.prazo > 1 ? ' para o exame' : ''}.</strong> ${resumoHoje(p)}</p>
+    ${p.hoje.fila.length ? botaoHtml(p, 'secundario') : ''}
+    <a class="botao texto" href="#/planejamento/exame">Ver o plano do exame</a></div>`;
 }
 
 /** Liga o botão de estudo do plano dentro de `el`. */
@@ -81,7 +77,7 @@ function semanaHtml(s, i) {
 export function mostrarPlanoExame(alvo, irPara) {
   const p = planoExame(E.obter(), base.tecnicas, hoje());
   if (!p) {
-    alvo.innerHTML = '<p class="cartao">Escolha a data do exame e os dias em que você estuda. O app divide o roteiro por semana.</p>';
+    alvo.innerHTML = '<p class="cartao">Escolha a data do exame e os dias em que você estuda. O app divide o roteiro por semana.</p>' + simuladoHtml();
     return;
   }
   const pr = E.prontidaoExame();
@@ -101,6 +97,7 @@ export function mostrarPlanoExame(alvo, irPara) {
       ${botaoHtml(p)}
       ${p.hoje.opcionais ? `<p class="apoio">Se sobrar tempo, há mais ${n(p.hoje.opcionais, 'revisão', 'revisões')} em <a href="#/hoje">Hoje</a>.</p>` : ''}
     </section>
+    ${simuladoHtml()}
     <h4>Semana a semana</h4>
     <p class="apoio">Cada técnica passa pelo quiz uma vez. As três revisões são cobradas das obrigatórias e do que você errar. O que ficar para trás é redistribuído na segunda-feira.</p>
     <ol class="exame-semanas">${p.semanas.map(semanaHtml).join('')}</ol>

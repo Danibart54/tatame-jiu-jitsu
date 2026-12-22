@@ -1,11 +1,11 @@
 // Service worker: app instalável e utilizável offline (os vídeos precisam de internet).
-const VERSAO = 'tatame-v68';
+const VERSAO = 'tatame-v69';
 const ARQUIVOS = [
   'js/boneco.js','js/telas/movimento.js','data/bonecos.json',
   'js/conserta.js', 'js/telas/conserta.js', 'js/leitura.js', 'js/telas/leitura.js',
   'js/baralho.js', 'js/sorteio.js', 'js/principio-secreto.js', 'js/regra-do-dia.js', 'js/telas/jogar.js', 'js/telas/luta.js', 'js/telas/principio.js', 'js/telas/regra.js', 'css/jogar.css',
   'js/balanco.js','js/telas/balanco.js','css/balanco.css',
-  'js/exame.js','js/telas/exame.js',
+  'js/exame.js','js/telas/exame.js','js/simulado.js','js/telas/simulado.js',
   'js/planejamento.js','js/telas/planejamento.js','css/planejamento.css',
   'js/telas/filme.js','css/filme.css',
   'js/rascunho-treino.js', 'js/treinador.js', 'js/foco.js', 'js/telas/arvore.js', 'js/telas/laboratorio.js',

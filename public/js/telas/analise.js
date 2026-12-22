@@ -21,6 +21,7 @@ const MODOS = {
   revisoes: 'Revisões pendentes',
   'pre-aula': 'Quiz pré-aula',
   exame: 'Plano do exame',
+  simulado: 'Depois do simulado',
   avulsa: 'Análise',
 };
 
@@ -55,7 +56,7 @@ function sortear() {
   else if (s.modo === 'desafio') pool = base.tecnicas.map((t) => t.id);
   else if (s.modo === 'desafio-evolucao') pool = tecnicasDaFase('evolucao').map((t) => t.id);
   else if (s.modo === 'revisoes') return E.revisoesPendentes().find((id) => !fora.has(id)) ?? null;
-  else if (s.modo === 'pre-aula' || s.modo === 'exame') return s.fila.find((id) => !fora.has(id)) ?? null;
+  else if (['pre-aula', 'exame', 'simulado'].includes(s.modo)) return s.fila.find((id) => !fora.has(id)) ?? null;
   else return null;
   // Modos aleatórios respeitam o foco escolhido (kimono, sem kimono ou tudo).
   const foco = E.obter().config.foco;
@@ -110,7 +111,7 @@ function cabecalho(t) {
   if (s.modo === 'trilha') {
     const tr = base.trilhaPorId.get(s.trilhaId);
     onde = `${tr.nome} · ${s.percurso.length === 1 ? 'Estudo individual' : `${s.passo + 1} de ${s.percurso.length}`}`;
-  } else if (s.modo === 'pre-aula' || s.modo === 'exame') {
+  } else if (['pre-aula', 'exame', 'simulado'].includes(s.modo)) {
     onde = `${MODOS[s.modo]} · ${s.feitas.length + 1} de ${s.fila.length}`;
   }
   const seq = E.obter().sequencia;
@@ -450,7 +451,7 @@ function renderFimSessao(el, irPara) {
   const preAula = s.modo === 'pre-aula';
   const trilha = s.modo === 'trilha' && base.trilhaPorId.get(s.trilhaId);
   const titulo = trilha ? (s.percurso.length === 1 ? 'Estudo individual encerrado' : 'Fim do percurso') :
-    preAula ? 'Quiz pré-aula concluído' : s.modo === 'exame' ? 'Plano de hoje concluído' : 'Nada mais por aqui';
+    preAula ? 'Quiz pré-aula concluído' : s.modo === 'exame' ? 'Plano de hoje concluído' : s.modo === 'simulado' ? 'Quiz do simulado concluído' : 'Nada mais por aqui';
   el.innerHTML = `
     <h2 class="titulo-tela">${titulo}</h2>
     <div class="cartao">
@@ -461,6 +462,7 @@ function renderFimSessao(el, irPara) {
         <a class="botao" href="#/hoje">Ir para Hoje</a>
         ${trilha ? `<a class="botao discreto" href="#/trilha/${esc(trilha.id)}">Voltar à trilha</a>` :
           s.modo === 'exame' ? '<a class="botao discreto" href="#/planejamento/exame">Ver o plano</a>' :
+          s.modo === 'simulado' ? '<a class="botao discreto" href="#/simulado">Voltar ao simulado</a>' :
           '<a class="botao discreto" href="#/estudar">Estudar mais</a>'}
       </div>
     </div>`;
