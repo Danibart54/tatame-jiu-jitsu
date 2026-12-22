@@ -192,6 +192,22 @@ test('três segundos antes: uma certa e duas bem diferentes, do passo seguinte d
   assert.ok(!L.rodadaAntes(banco, Object.fromEntries(lista.slice(0, 5).map((m) => [m.id, { resultado: 'acertou', em: '1' }])), 7).some((m) => m.id === a.id), 'o que nunca apareceu vem antes');
 });
 
+test('onde está o peso: pontos separados no desenho, uma certa e fontes fora do app', () => {
+  const banco = ler('bonecos.json');
+  const fonte = JSON.parse(readFileSync(new URL('../../data/boneco/pesos.json', import.meta.url)));
+  const acervo = JSON.parse(readFileSync(new URL('../../data/boneco/acervo.json', import.meta.url)));
+  assert.equal(banco.pesos.length, fonte.length);
+  assert.ok(banco.pesos.every((x) => !x.fontes));
+  const com = (mudar) => { const l = structuredClone(fonte); mudar(l[0]); return () => L.validarPesos(l, acervo, base.tecnicas); };
+  assert.doesNotThrow(com(() => {}));
+  assert.throws(com((x) => { x.fontes.pop(); }), /duas fontes/);
+  assert.throws(com((x) => { x.certo = 'voce.quadril'; }), /pontos/);
+  assert.throws(com((x) => { x.pose = 's04-0'; }), /pose fora/);
+  const r = L.rodadaPeso(banco, { ['peso:' + fonte[0].id]: { resultado: 'acertou', em: '1' } }, 7);
+  assert.equal(r.length, L.RODADA);
+  assert.ok(!r.some((x) => x.id === 'peso:' + fonte[0].id), 'o que nunca apareceu vem antes');
+});
+
 test('estado: leitura guarda a última resposta', () => {
   const de = (resultado, em) => ({ atualizadoEm: em, jogos: { leitura: { 'antes:S01-1': { resultado, em }, lixo: { resultado: 'x', em } } } });
   const a = de('errou', '2026-12-22T09:00:00Z'), b = de('acertou', '2026-12-22T10:00:00Z');

@@ -87,6 +87,11 @@ export function renderJogar(el) {
         <p>O movimento começa e congela. Escolha o que vem agora.</p>
         <a class="botao secundario largo" href="#/antes">Prever o movimento</a>
       </section>
+      <section class="cartao" aria-labelledby="t-peso">
+        <div class="cartao-cabeca"><h3 id="t-peso">Onde está o peso?</h3>${seloLidas(lidas('peso'))}</div>
+        <p>Toque no ponto que segura, prende ou solta o corpo. Depois veja o que acontece.</p>
+        <a class="botao secundario largo" href="#/peso">Achar o apoio</a>
+      </section>
       <div class="cartao" data-regra></div>
     </div>
     ${notas.length ? `<section class="secao" aria-labelledby="t-notas"><h3 id="t-notas">O que você descobriu</h3>

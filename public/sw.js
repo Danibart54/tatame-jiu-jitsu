@@ -1,5 +1,5 @@
 // Service worker: app instalável e utilizável offline (os vídeos precisam de internet).
-const VERSAO = 'tatame-v67';
+const VERSAO = 'tatame-v68';
 const ARQUIVOS = [
   'js/boneco.js','js/telas/movimento.js','data/bonecos.json',
   'js/conserta.js', 'js/telas/conserta.js', 'js/leitura.js', 'js/telas/leitura.js',

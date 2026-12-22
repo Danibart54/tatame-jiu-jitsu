@@ -1,4 +1,4 @@
-// Sombra e Três segundos antes: ler a posição e adivinhar o que vem. Tudo com botões; nada de arrastar.
+// Sombra, Três segundos antes e Onde está o peso?: ler a posição, o movimento e os apoios. Tudo com botões; nada de arrastar.
 import { desenhar, interpolar } from '../boneco.js';
 import { base, tecnica } from '../dados.js';
 import * as E from '../estado.js';
@@ -13,8 +13,9 @@ let animacao = 0, relogio = 0;
 
 export const renderSombra = (el) => iniciar(el, 'sombra');
 export const renderAntes = (el) => iniciar(el, 'antes');
+export const renderPeso = (el) => iniciar(el, 'peso');
 
-const NOMES = { sombra: 'Sombra', antes: 'Três segundos antes' };
+const NOMES = { sombra: 'Sombra', antes: 'Três segundos antes', peso: 'Onde está o peso?' };
 const topo = (onde) => `<header class="cab-analise"><a class="voltar" href="#/jogar">${ICONES.voltar}Jogar</a><span class="apoio onde">${onde}</span></header>`;
 const parar = () => { cancelAnimationFrame(animacao); clearTimeout(relogio); };
 const parado = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -37,7 +38,7 @@ function iniciar(el, tipo) {
 
 function abrir(el, tipo) {
   const feitos = E.obter().jogos.leitura;
-  const lista = tipo === 'sombra' ? L.rodadaSombra(banco, base.posicoes, feitos, Date.now()) : L.rodadaAntes(banco, feitos, Date.now());
+  const lista = { sombra: () => L.rodadaSombra(banco, base.posicoes, feitos, Date.now()), antes: () => L.rodadaAntes(banco, feitos, Date.now()), peso: () => L.rodadaPeso(banco, feitos, Date.now()) }[tipo]();
   jogo = { tipo, lista, i: 0, certas: 0, rever: [] };
   if (!lista.length) { el.innerHTML = `<div class="jogar">${topo('')}<h2>${NOMES[tipo]}</h2><p class="vazio">Ainda não há poses para este jogo. Atualize o app.</p></div>`; return; }
   pergunta(el);
@@ -45,7 +46,7 @@ function abrir(el, tipo) {
 
 const cabeca = (texto) => `${topo(`${jogo.i + 1} de ${jogo.lista.length}`)}<h2 tabindex="-1" data-foco>${NOMES[jogo.tipo]}</h2>${texto}`;
 const chao = '<path fill="var(--superficie-2)" d="M-200 286H900V900H-200Z"/>';
-function pergunta(el) { (jogo.tipo === 'sombra' ? perguntaSombra : perguntaAntes)(el); }
+function pergunta(el) { ({ sombra: perguntaSombra, antes: perguntaAntes, peso: perguntaPeso })[jogo.tipo](el); }
 
 /** Grava o resultado, mostra a explicação e oferece o próximo. */
 function fechar(el, acertou, titulo, texto) {
@@ -155,6 +156,32 @@ function perguntaAntes(el) {
     fechar(el, acertou, acertou ? 'Você viu antes' : 'Não é o próximo passo', `${motivo}<strong>Passo ${x.proximo + 1}:</strong> ${esc(t.passos[x.proximo])}. <a href="#/tecnica/${esc(t.id)}">Ver a técnica</a>`);
     tocar(cena, quadros, x.para, x.ate);
   }; });
+}
+
+/* ---------- Onde está o peso? ---------- */
+function perguntaPeso(el) {
+  const x = jogo.lista[jogo.i], t = tecnica(x.tecnica_id), quadros = [x.pose, ...(x.depois ?? [])].map((id) => banco.poses[id]);
+  el.innerHTML = `<div class="jogar leitura">
+    ${cabeca(`<p class="sem-margem"><strong>${esc(t.nome)}</strong></p><p class="apoio">Toque no ponto do corpo. Você é o azul.</p>`)}
+    <h3 id="q-peso">${esc(x.pergunta)}</h3>
+    <div class="cena"><svg viewBox="${L.recorte(...quadros)}" role="img" aria-label="Você de azul e o parceiro de laranja"><g data-cena></g><g data-pontos aria-hidden="true">${x.pontos.map((p, i) => `<g class="ponto-peso" data-ponto="${p}" transform="translate(${L.lugarPonto(quadros[0], p).map(Math.round).join(' ')})"><circle class="toque" r="30"/><circle class="marca" r="17"/><text text-anchor="middle" dy="7">${i + 1}</text></g>`).join('')}</g></svg></div>
+    <div class="respostas" role="group" aria-labelledby="q-peso">${x.pontos.map((p, i) => `<button type="button" class="botao discreto" data-valor="${p}">${i + 1} · ${esc(L.nomePonto(p))}</button>`).join('')}</div>
+    <div data-retorno role="status"></div><div class="mt-3" data-acoes></div></div>`;
+  const cena = el.querySelector('[data-cena]');
+  tocar(cena, quadros, 0, 0);
+  let respondida = false;
+  const responder = (ponto) => {
+    if (respondida) return;
+    respondida = true;
+    const acertou = ponto === x.certo;
+    el.querySelectorAll('[data-valor]').forEach((b) => marcar(b, b.dataset.valor === x.certo, b.dataset.valor === ponto));
+    el.querySelectorAll('[data-ponto]').forEach((g) => { if (g.dataset.ponto === x.certo) g.classList.add('certo'); else g.remove(); });
+    fechar(el, acertou, acertou ? 'É aí mesmo' : `O ponto é: ${L.nomePonto(x.certo).toLowerCase()}`, `${esc(x.porque)} <a href="#/tecnica/${esc(t.id)}">Ver a técnica</a>`);
+    if (quadros.length === 1) return;
+    relogio = setTimeout(() => { el.querySelector('[data-pontos]')?.remove(); tocar(cena, quadros, 0, quadros.length - 1); }, 900);
+  };
+  el.querySelectorAll('[data-valor]').forEach((b) => { b.onclick = () => responder(b.dataset.valor); });
+  el.querySelectorAll('[data-ponto]').forEach((g) => { g.onclick = () => responder(g.dataset.ponto); });
 }
 
 function tocar(cena, quadros, de, ate) {

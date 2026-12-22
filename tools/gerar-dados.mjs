@@ -1,6 +1,6 @@
 import { validarAcervo } from '../public/js/boneco.js';
 import { validarConsertos } from '../public/js/conserta.js';
-import { validarSombras } from '../public/js/leitura.js';
+import { validarPesos, validarSombras } from '../public/js/leitura.js';
 // Gera public/data/tecnicas.json, trilhas.json, lutas.json e novidades.json a partir de data/ (a única fonte, ADR 005).
 // Uso: node tools/gerar-dados.mjs            -> valida e escreve public/data/
 //      node tools/gerar-dados.mjs --verificar -> só valida, não escreve nada
@@ -840,7 +840,7 @@ if (avisos.length) console.warn(`Avisos (${avisos.length}):\n  ` + avisos.join('
 if (avisosOrg.length) console.warn(`Organização – avisos (${avisosOrg.length}):\n  ` + avisosOrg.join('\n  '));
 // A oficina guarda poses experimentais. Publicar só o subconjunto usado por
 // sequências conferidas, sem metadados do editor, fotos ou fontes privadas.
-const bonecos={poses:{},sequencias:[],consertos:[],sombras:[]};
+const bonecos={poses:{},sequencias:[],consertos:[],sombras:[],pesos:[]};
 try {
   const banco=validarAcervo(lerJson('boneco/acervo.json',bonecos),saidaTecnicas,posicoesPublicadas?.posicoes??[]);
   const publicar=pose=>{
@@ -862,6 +862,8 @@ try {
   bonecos.consertos=consertos.filter(x=>bonecos.sequencias.some(s=>s.tecnica_id===x.tecnica_id));
   bonecos.sombras=validarSombras(lerJson('boneco/sombras.json',[]),banco,posicoesPublicadas?.posicoes??[]);
   bonecos.sombras.forEach(publicar);
+  bonecos.pesos=validarPesos(lerJson('boneco/pesos.json',[]),banco,saidaTecnicas)
+    .filter(x=>bonecos.sequencias.some(s=>s.tecnica_id===x.tecnica_id)).map(({fontes,...x})=>x);
 } catch(e){erros.push(e.message);}
 if (erros.length) {
   console.error(`ERROS (${erros.length}):\n  ` + erros.join('\n  '));

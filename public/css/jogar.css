@@ -80,3 +80,9 @@
 .marca-resposta svg { width: 20px; height: 20px; position: static; }
 .leitura [hidden] { display: none; }
 .leitura h3 { margin: var(--e-4) 0 var(--e-2); }
+.ponto-peso { cursor: pointer; }
+.ponto-peso .toque { fill: transparent; }
+.ponto-peso .marca { fill: var(--superficie); stroke: var(--primaria); stroke-width: 4; }
+.ponto-peso text { font: 700 21px var(--fonte-titulo); fill: var(--texto); }
+.ponto-peso.certo { cursor: default; }
+.ponto-peso.certo .marca { r: 21px; fill: var(--certo-suave); stroke: var(--certo); stroke-width: 6; }

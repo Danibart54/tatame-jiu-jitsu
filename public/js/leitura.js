@@ -1,4 +1,4 @@
-// Dois jogos de leitura com o boneco: Sombra (que posição é e quem manda) e Três segundos antes (o que vem agora).
+// Jogos de leitura com o boneco: Sombra (que posição é e quem manda), Três segundos antes (o que vem agora) e Onde está o peso?
 import { esqueleto, espelhar, projetar, trocar } from './boneco.js';
 import { sorteador } from './sorteio.js';
 
@@ -101,5 +101,54 @@ export function validarSombras(lista, banco, posicoes) {
     exigir(['por-cima', 'por-baixo'].includes(p?.lado) && porId.has(p.par), id + ' · posição sem os dois lados');
   }
   exigir(!lista.length || new Set(lista.map((id) => familia(porId.get(banco.poses[id].posicao)))).size >= 4, 'são precisas quatro posições diferentes');
+  return lista;
+}
+
+/* ---------- Onde está o peso? ---------- */
+const PARTES = { cabeca: 'Cabeça', peito: 'Ombro', quadril: 'Quadril', mao: 'Mão', cotovelo: 'Cotovelo', joelho: 'Joelho', pe: 'Pé' };
+const dividir = (ponto) => {
+  const [quem, resto] = ponto.split('.'), [parte, lado] = resto.split('_');
+  return { quem, parte, lado };
+};
+/** Nome do ponto na tela. "peito" é o peito dele, que pesa, e o seu ombro, que apoia. */
+export function nomePonto(ponto) {
+  const { quem, parte } = dividir(ponto);
+  const nome = parte === 'peito' && quem === 'parceiro' ? 'Peito' : PARTES[parte];
+  if (quem === 'parceiro') return nome + ' dele';
+  return (['cabeca', 'mao'].includes(parte) ? 'Sua ' : 'Seu ') + nome.toLowerCase();
+}
+/** Lugar do ponto no desenho visto de lado. */
+export function lugarPonto(pose, ponto) {
+  const { quem, parte, lado } = dividir(ponto), e = esqueleto(pose), corpo = quem === 'voce' ? e.azul : e.laranja;
+  if (parte === 'cabeca' || parte === 'quadril') return projetar(corpo[parte]);
+  if (parte === 'peito') return projetar(quem === 'voce' ? corpo.ombro : corpo.ombro.map((v, i) => v + 0.3 * (corpo.quadril[i] - v)));
+  const braco = parte === 'mao' || parte === 'cotovelo';
+  const { pontos } = e.membros.find((m) => m.id === `${quem}.${braco ? 'braco' : 'perna'}_${lado}`);
+  return projetar(pontos[parte === 'cotovelo' || parte === 'joelho' ? 1 : 2]);
+}
+
+export function rodadaPeso(banco, feitos, chave) {
+  const s = sorteador(chave);
+  return escolher((banco.pesos ?? []).map((x) => ({ ...x, id: 'peso:' + x.id })), feitos, s).map((x) => ({ ...x, pontos: s.misturar(x.pontos) }));
+}
+
+export function validarPesos(lista, banco, tecnicas) {
+  const exigir = (ok, texto) => { if (!ok) throw Error('Peso · ' + texto); };
+  exigir(Array.isArray(lista), 'formato inválido');
+  const ids = new Set();
+  for (const x of lista) {
+    exigir(/^[a-z0-9-]{3,40}$/.test(x?.id) && !ids.has(x.id), 'id inválido ou repetido: ' + x?.id);
+    ids.add(x.id);
+    const s = banco.sequencias.find((y) => y.tecnica_id === x.tecnica_id);
+    exigir(s && tecnicas.some((t) => t.id === x.tecnica_id), x.id + ' · técnica sem boneco');
+    const poses = new Set([...s.quadros, ...s.erro.quadros].map((q) => q.pose));
+    exigir([x.pose, ...(x.depois ?? [])].every((p) => poses.has(p)), x.id + ' · pose fora da técnica');
+    exigir(Array.isArray(x.pontos) && x.pontos.length >= 3 && x.pontos.length <= 4 && new Set(x.pontos).size === x.pontos.length &&
+      x.pontos.every((p) => /^(voce|parceiro)\.(cabeca|peito|quadril|(mao|cotovelo|joelho|pe)_[ed])$/.test(p)) && x.pontos.includes(x.certo), x.id + ' · pontos inválidos');
+    for (const k of ['pergunta', 'porque']) exigir(typeof x[k] === 'string' && x[k].length >= 20 && x[k].length <= 200, x.id + ' · texto inválido: ' + k);
+    exigir(Array.isArray(x.fontes) && new Set(x.fontes).size >= 2 && x.fontes.every((f) => /^https:\/\//.test(f)), x.id + ' · informe duas fontes');
+    const alvos = x.pontos.map((p) => lugarPonto(banco.poses[x.pose], p));
+    exigir(alvos.every(([a, b], i) => alvos.slice(i + 1).every(([c, d]) => Math.hypot(a - c, b - d) >= 44)), x.id + ' · pontos encostados');
+  }
   return lista;
 }
