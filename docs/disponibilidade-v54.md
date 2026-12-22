@@ -15,7 +15,7 @@ A [tabela de preços padrão](https://ai.google.dev/gemini-api/docs/pricing) ind
 | Modelo | Uso no Tatame |
 |---|---|
 | [Gemini 3.6 Flash](https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash) | Único autorizado. Teto local de 4 pedidos e 225.000 tokens de entrada por minuto, 18 pedidos por dia. |
-| [Gemini 3.8 Flash](https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash) | Candidato a avaliação comparativa de recortes. Desativado. |
+| [Gemini 3.8 Flash](https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash) | Reserva ativada em 22/12/2026, ver `decisions/2026-12-22.md`. |
 | [Gemini 3.5 Flash-Lite](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite) | Candidato para avaliar precisão de detalhes e custo de tokens. Desativado. |
 
 O [aviso de descontinuação](https://ai.google.dev/gemini-api/docs/deprecations) informa que o endpoint do 3.5 Flash encaminha pedidos ao próprio 3.6 Flash, portanto não oferece redundância independente. O 3.5 Flash-Lite é outro modelo.
