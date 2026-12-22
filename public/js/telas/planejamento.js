@@ -1,4 +1,6 @@
-import { obter } from '../estado.js';
+import { obter, definirConfig } from '../estado.js';
+import { exameAtivo } from '../exame.js';
+import { mostrarPlanoExame } from './exame.js';
 import { base, NOMES_FOCO } from '../dados.js';
 import { dataCurta, dataLonga, hoje, somarDias } from '../datas.js';
 import { FAIXAS } from '../rolas.js';
@@ -33,20 +35,25 @@ function mapaHtml(mapa) {
   </section>`;
 }
 
-export function renderPlanejamento(el) {
+export function renderPlanejamento(el, irPara, param) {
   const chave = conta(), inicio = hoje(), estado = obter();
   const p = preferencias(lerLocal(chave),estado);
+  // O exame fica na conta e vale em todos os aparelhos; os outros objetivos são deste aparelho.
+  const exame = exameAtivo(estado,inicio);
+  if (exame) Object.assign(p,{meta:'exame',data:exame.data,dias:exame.dias});
+  else if (param === 'exame') Object.assign(p,{meta:'exame',data:'',dias:[1,2,3,4,5,6]});
+  else if (p.meta === 'exame') p.meta = 'semana';
   el.innerHTML = `<div class="ag59">
     <a href="#/hoje" class="voltar">← Hoje</a>
     <h2 class="titulo-tela">Planejamento</h2>
     <p class="apoio">Organize seus estudos em blocos de sete dias. A agenda se adapta ao seu histórico sem alterar suas metas.</p>
-    <div class="ag-grade">
+    <div class="ag-grade ${exame ? 'com-exame' : ''}">
       <div class="ag-opcoes">
         <form class="cartao">
           <h3>Meu objetivo</h3>
           <label>Preparação<select name="meta">${opcoes(metas,p.meta)}</select></label>
           <label data-evento>Data do evento<input type="date" name="evento" min="${inicio}" max="${somarDias(inicio,366)}" value="${p.data}"></label>
-          <div class="ag-par">
+          <div class="ag-par" data-perfil>
             <label>Faixa atual<select name="faixa">${opcoes(FAIXAS,p.faixa)}</select></label>
             <label>Modalidade<select name="foco">${opcoes(NOMES_FOCO,p.foco)}</select></label>
           </div>
@@ -55,7 +62,7 @@ export function renderPlanejamento(el) {
             return `<label><input type="checkbox" name="dias" value="${n}" ${p.dias.includes(n)?'checked':''}><span>${d}</span></label>`;
           }).join('')}</div></fieldset>
           <button class="botao largo" type="submit">Atualizar agenda</button>
-          <p class="apoio" role="status">Preferências salvas apenas neste aparelho para ${usuarioAtual()?'esta conta':'visitantes'}.</p>
+          <p class="apoio" role="status">${p.meta === 'exame' ? 'A data do exame vale em todos os seus aparelhos.' : `Preferências salvas apenas neste aparelho para ${usuarioAtual()?'esta conta':'visitantes'}.`}</p>
         </form>
         ${mapaHtml(mapaVulneravel(estado.treinos,base.tecnicas,inicio))}
       </div>
@@ -68,6 +75,8 @@ export function renderPlanejamento(el) {
     form.querySelector('[data-evento]').hidden = !evento;
     campos.evento.disabled = !evento;
     campos.evento.required = evento;
+    // O roteiro do exame é fechado: faixa e modalidade não mudam o plano.
+    form.querySelector('[data-perfil]').hidden = campos.meta.value === 'exame';
   };
   campos.meta.onchange();
 
@@ -83,8 +92,7 @@ export function renderPlanejamento(el) {
         <button type="button" data-passo="1" aria-label="Semana seguinte" ${n+1===plano.semanas.length?'disabled':''}>→</button></div>` : ''}
     </div>
     ${evento ? `<p>${plano.prazo===0?'Evento hoje':plano.prazo===1?'Amanhã':plano.prazo+' dias até o evento'} · ${dataLonga(op.data)}</p>` : ''}
-    <p class="apoio">${op.meta==='exame'?`${plano.obrigatorias-plano.faltantes} de ${plano.obrigatorias} obrigatórias dominadas no filtro. O roteiro completo do exame continua em Progresso.`:
-      op.meta==='campeonato'?'Confira categoria, duração e golpes permitidos no regulamento do evento. A faixa ajuda a ordenar os estudos.':'A semana de pausa prevalece sobre os dias escolhidos.'}</p>
+    <p class="apoio">${op.meta==='campeonato'?'Confira categoria, duração e golpes permitidos no regulamento do evento. A faixa ajuda a ordenar os estudos.':'A semana de pausa prevalece sobre os dias escolhidos.'}</p>
     <ol>${dias.map(d=>`<li>
       <time datetime="${d.data}">${dataLonga(d.data).split(' de ')[0]}</time>
       <div>${d.tecnica?`<small>${evento?d.fase+' · ':''}${d.tipo}</small>
@@ -105,11 +113,21 @@ export function renderPlanejamento(el) {
     const dias = new FormData(form).getAll('dias').map(Number);
     if (!dias.length) { status.textContent='Escolha pelo menos um dia da semana.'; return; }
     const op = preferencias({meta:campos.meta.value,data:campos.evento.value,dias,faixa:campos.faixa.value,foco:campos.foco.value},estado);
+    if (op.meta === 'exame') {
+      if (op.data < inicio || op.data > somarDias(inicio,366)) { status.textContent='Escolha uma data de hoje até os próximos 366 dias.'; return; }
+      definirConfig({exame:{data:op.data,dias:op.dias,desde:inicio}});
+      status.textContent = 'Plano do exame atualizado. Vale em todos os seus aparelhos.';
+      mostrarPlanoExame(alvo,irPara);
+      alvo.scrollIntoView({block:'nearest'});
+      return;
+    }
+    if (obter().config.exame) definirConfig({exame:null});
     const plano = agendaSemanal(obter(),base.tecnicas,inicio,op);
     if (plano.erro) { status.textContent=plano.erro; return; }
     status.textContent = gravarLocal(chave,op) ? 'Agenda atualizada neste aparelho.' : 'Agenda exibida sem salvar. Verifique o armazenamento.';
     desenhar(op,plano);
     alvo.scrollIntoView({block:'nearest'});
   };
-  desenhar(p,agendaSemanal(estado,base.tecnicas,inicio,p));
+  if (p.meta === 'exame') mostrarPlanoExame(alvo,irPara);
+  else desenhar(p,agendaSemanal(estado,base.tecnicas,inicio,p));
 }

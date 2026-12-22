@@ -2,7 +2,7 @@ import {monitorarVideos} from './monitor.mjs';
 import {aulasAutomaticas,exportarAlternativas} from './aulas-auto.mjs';
 import {gerarQuizAutomatico} from './quiz-auto.mjs';
 import {disponibilidade,prolongarPausa} from './disponibilidade.mjs';
-import {recuperarServico} from './acervo.mjs';
+import {ordenarPendentes,recuperarServico} from './acervo.mjs';
 import {ampliar,vincularDefesas} from './expansao.mjs';
 import {baixar,gravarRemoto,destinoOcupado,publicarTrechos} from './estado-remoto.mjs';
 import {createECDH} from 'node:crypto';
@@ -163,6 +163,10 @@ async function executar() {
     gravarEstado(join(pasta,'fila.json'),lote);
     checkpoint();
   }
+  if(ordenarPendentes(lote,banco.listar(),tecnicas)) {
+    gravarEstado(join(pasta,'fila.json'),lote);
+    checkpoint();
+  }
   if(!estado.ate && !(lote.servicoAte>Date.now()) && (lote.pendentes.length || temExtras(lista,lote,guias,tecnicas))) {
     const persistir=()=>{checkpoint(); if(Date.now()>fim) throw pausa;};
     try {
@@ -192,6 +196,11 @@ async function executar() {
   const resumo=`### Curadoria gratuita\n${pareceres.length} vídeos triados · ${equipe.tarefas.length} tarefas registradas (inclui verificações e simulações)\n\n${p.processados}/${p.videos} vídeos · ${p.avaliadas}/${p.tecnicas} técnicas avaliadas · ${p.pendentes} pendentes · ${p.falhas} falhas\n\n${notas} avaliações de qualidade · ${filaAtual.pesquisas?.length??0} pesquisas registradas. ${extras}\n\nHoje, ${uso.rpd}/18 solicitações · ${uso.tokens} tokens informados · ${uso.semMedicao} sem medição.\n\n`+
     `Regra automática: ${t.trechos} trechos em ${t.videos} vídeos, para ${t.tecnicas} técnicas · ${t.naoPassaram} vídeos não passaram · ${t.semVerificacao} sem análise ou com consulta vencida\n\n`+
     `Lotes: ${migrados} vínculos migrados · ${recebidos.novos} candidatos novos · ${recebidos.recusados} lotes recusados\n`;
+  // Só contagens: o registro da rodada é público e o resumo exige login.
+  const falta=ids=>ids.filter(id=>!comTrecho.has(id)).length;
+  const comTrecho=new Set(Object.values(lerEstado(join(raiz,'data/videos/analises.json'),{})).flatMap(v=>v.trechos.map(x=>x.tecnica_id)));
+  const exame=tecnicas.filter(x=>x.bloco<=10);
+  process.stdout.write(resumo+`Exame: ${falta(exame.map(x=>x.id))} de ${exame.length} técnicas sem trecho · obrigatórias sem trecho: ${falta(exame.filter(x=>x.obrigatoria).map(x=>x.id))}\n\n`+disponibilidade(filaAtual,extrato,reservas)+'\n');
   if(process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY,resumo+
     '\n'+disponibilidade(filaAtual,extrato,reservas)+
     `\n### Conselho de ${p.inicio} a ${p.fim} (Pacífico)\n`+

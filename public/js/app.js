@@ -48,7 +48,7 @@ function desenhar() {
 
   main.dataset.tela = rota;
   const telas = {
-    planejamento: () => renderPlanejamento(main, irPara),
+    planejamento: () => renderPlanejamento(main, irPara, param),
     filme: () => renderFilme(main),
     hoje: () => renderHoje(main, irPara),
     mobilidade: () => renderMobilidade(main, irPara),

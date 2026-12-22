@@ -4,7 +4,7 @@ import {join} from 'node:path';
 import {alvos,pesquisar} from './pesquisador.mjs';
 import {controle,gravarEstado} from './cota.mjs';
 import {analisarVideo,consultarVideos} from './apis.mjs';
-import {janelas,consolidarResultados,falhaTemporaria,pausarServico} from './acervo.mjs';
+import {janelas,consolidarResultados,falhaTemporaria,pausarServico,priorizarExame} from './acervo.mjs';
 
 function necessidades(lista,lote) {
   return alvos(lista.map(v=>lote.falhas?.[v.youtube_id]==='YouTube indisponível'
@@ -96,7 +96,7 @@ export async function complementarFila(banco,lote,dir,checkpoint,buscar=pesquisa
   const {renova,ate,limites,modelo}=cota.resumo();
   if(lote.servicoAte>Date.now() || ate || !limites || modelo!=='gemini-3.6-flash') return;
   const salvar=()=>{gravarEstado(join(dir,'fila.json'),lote); checkpoint();};
-  const lista=banco.listar();
+  const lista=priorizarExame(banco.listar(),tecnicas);
   const prioridades=equipe.revisar?.(lista).filter(r=>r.proxima==='Pesquisar substituição')??[];
   const ativos=necessidades(lista,lote).filter(a=>!lote.pesquisas?.some(p=>!p.portugues && p.tecnica_id===a.tecnica_id));
   const trocaPrioritaria=ativos.find(a=>prioridades.some(r=>r.video===a.youtube_id && r.tecnicas.includes(a.tecnica_id)))??ativos[0]??portuguesPendente(lista,lote,tecnicas);
@@ -131,7 +131,7 @@ export async function complementarFila(banco,lote,dir,checkpoint,buscar=pesquisa
       salvar();
     }
   }
-  const fila=pendentes(banco.listar(),lote);
+  const fila=pendentes(priorizarExame(banco.listar(),tecnicas),lote);
   // Uma pesquisa recém-feita não deve aguardar todas as ampliações antigas.
   // Priorize o primeiro candidato de guia dentro da vaga de ampliação.
   const novos=new Set(lote.expansao??[]);

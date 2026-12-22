@@ -336,12 +336,13 @@ export function mesclar(local, remoto) {
   });
 }
 
-/** Vale a configuração do lado salvo por último, menos o plano "Meu jogo": nele vale a edição mais recente. */
+/** Vale a configuração do lado salvo por último, menos o plano "Meu jogo" e o exame: neles vale a edição mais recente. */
+const CONFIG_COM_DATA = ['jogoPessoal', 'exame'];
 function juntarConfig(velho, novo) {
   const r = { ...velho, ...novo };
-  if ((velho.jogoPessoalEm ?? '') > (novo.jogoPessoalEm ?? '')) {
-    r.jogoPessoal = velho.jogoPessoal;
-    r.jogoPessoalEm = velho.jogoPessoalEm;
+  for (const k of CONFIG_COM_DATA) if ((velho[k + 'Em'] ?? '') > (novo[k + 'Em'] ?? '')) {
+    r[k] = velho[k];
+    r[k + 'Em'] = velho[k + 'Em'];
   }
   return r;
 }
@@ -1050,8 +1051,8 @@ export function definirPlano(data, mudancas) {
 
 // ---------- configurações e extras ----------
 export function definirConfig(mudancas) {
-  // O plano "Meu jogo" leva a própria data: um aparelho desatualizado não o sobrescreve ao sincronizar.
-  const data = 'jogoPessoal' in mudancas ? { jogoPessoalEm: new Date().toISOString() } : {};
+  // "Meu jogo" e o exame levam a própria data: um aparelho desatualizado não os sobrescreve ao sincronizar.
+  const data = Object.fromEntries(CONFIG_COM_DATA.filter((k) => k in mudancas).map((k) => [k + 'Em', new Date().toISOString()]));
   estado.config = { ...estado.config, ...mudancas, ...data };
   salvar();
 }

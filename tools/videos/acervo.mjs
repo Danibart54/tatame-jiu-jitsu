@@ -43,6 +43,28 @@ export function ordenar(lista,prioridade=[]) {
   return ids;
 }
 
+// Exame na frente: obrigatórias, depois o roteiro (blocos 1 a 10), depois o resto.
+// Dentro de cada grupo, técnica ainda sem trecho vem antes. A ordem anterior desempata.
+export function priorizarExame(lista,tecnicas) {
+  const porId=new Map(tecnicas.map(t=>[t.id,t]));
+  const comTrecho=new Set(lista.filter(v=>v.trechos).flatMap(curtas));
+  const peso=v=>Math.min(...v.tecnicas.map(({id})=>{
+    const t=porId.get(id);
+    return (t?.obrigatoria?0:t?.bloco<=10?2:4)+Number(comTrecho.has(id));
+  }),6);
+  const pesos=new Map(lista.map(v=>[v,peso(v)]));
+  return [...lista].sort((a,b)=>pesos.get(a)-pesos.get(b));
+}
+
+// Só muda a ordem dos pendentes. Vídeo com janelas já analisadas termina primeiro: a cota dele já foi gasta.
+export function ordenarPendentes(lote,lista,tecnicas) {
+  const posicao=new Map(priorizarExame(lista,tecnicas).map((v,i)=>[v.youtube_id,i]));
+  const comecou=id=>Number(!!lote.parciais?.[id]?.resultados?.length);
+  const antes=lote.pendentes.join();
+  lote.pendentes.sort((a,b)=>comecou(b)-comecou(a) || (posicao.get(a)??Infinity)-(posicao.get(b)??Infinity) || 0);
+  return lote.pendentes.join()!==antes;
+}
+
 export function progresso(lista,lote,cota) {
   const oficiais=lista.filter(v=>v.oficial);
   const porId=new Map(oficiais.map(v=>[v.youtube_id,v]));

@@ -5,7 +5,7 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {controle,bloquear} from './cota.mjs';
 import {fila} from './fila.mjs';
-import {ordenar,janelas,progresso,recuperarServico} from './acervo.mjs';
+import {ordenar,ordenarPendentes,priorizarExame,janelas,progresso,recuperarServico} from './acervo.mjs';
 
 function preparar(t) {
   const dir=mkdtempSync(join(tmpdir(),'acervo-'));
@@ -148,4 +148,15 @@ test('503 persistente pausa a rodada e conserva a parte processada ao retomar',a
   assert.equal(c.resumo().uso.rpd,4);
   assert.equal(a.ler().pendentes.length,0);
   assert.equal(v.trechos.length,2);
+});
+
+test('exame vem na frente sem perder vídeo nem interromper análise começada',()=>{
+  const tecnicas=[{id:'N1',bloco:12},{id:'E1',bloco:3},{id:'E2',bloco:4},{id:'O1',bloco:3,obrigatoria:true}];
+  const lista=[video('n',['N1']),video('e2',['E2']),video('e1',['E1','N1']),video('o',['O1'])];
+  lista.push({...video('visto',['E2']),trechos:[{tecnica_id:'E2',inicio_seg:0,fim_seg:10}]});
+  assert.deepEqual(priorizarExame(lista,tecnicas).map(v=>v.youtube_id),['o','e1','e2','visto','n']);
+  const lote={pendentes:['n','sumiu','e2','e1','o'],parciais:{n:{resultados:[{}]},e2:{resultados:[]}}};
+  assert.equal(ordenarPendentes(lote,lista,tecnicas),true);
+  assert.deepEqual(lote.pendentes,['n','o','e1','e2','sumiu']);
+  assert.equal(ordenarPendentes(lote,lista,tecnicas),false);
 });

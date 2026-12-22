@@ -31,5 +31,32 @@ main[data-tela="planejamento"] { max-width:min(96vw,1240px); }
 @media (max-width:899px) {
   .ag59 .ag-opcoes { display:contents; }
   .ag59 .ag-mapa { order:1; }
+  .ag59 .com-exame .ag-semana { order:-1; }
   .ag59 .ag-grade { grid-template-columns:minmax(0,1fr); }
 }
+
+/* Plano do exame */
+.exame-hoje .barra { margin:var(--e-3) 0 var(--e-2); }
+.exame-hoje p { margin:0 0 var(--e-3); }
+.exame-plano :is(h3,h4) { margin:0; }
+.ag59 .exame-plano > * + * { margin-top:var(--e-5); }
+.ag59 .exame-plano > h4 + p { margin-top:var(--e-2); }
+.ag59 .exame-plano > h3 { font-size:1.75rem; margin-top:8px; }
+.ag59 .exame-plano > h3 + p { margin-top:4px; }
+.exame-numeros { display:grid; grid-template-columns:repeat(auto-fit,minmax(98px,1fr)); gap:var(--e-3); margin-bottom:0; }
+.exame-numeros div { border-top:2px solid var(--costura); padding-top:var(--e-2); }
+.exame-numeros dt { color:var(--texto-2); font-size:.92rem; }
+.exame-numeros div { display:flex; flex-direction:column; justify-content:space-between; }
+.exame-numeros dd small { display:block; font-weight:400; }
+.exame-numeros dd { margin:0; font-size:1.25rem; font-weight:700; }
+.exame-aviso { background:var(--superficie-2); border-radius:var(--raio-controle); padding:var(--e-3); }
+.ag59 .exame-semanas { list-style:none; }
+.ag59 .exame-semanas li { display:block; }
+.ag59 .exame-semanas > li { padding:0; }
+.exame-semanas summary { display:flex; flex-wrap:wrap; gap:4px 12px; justify-content:space-between; align-items:center; min-height:52px; cursor:pointer; }
+.exame-semanas summary span { color:var(--texto-2); }
+.exame-semanas h4 { margin:var(--e-3) 0 0; }
+.ag59 .exame-semanas ul { padding:0; margin:0 0 var(--e-3); list-style:none; }
+.ag59 .exame-semanas ul li { border:0; padding:0; }
+.ag59 .exame-semanas ul a { min-height:44px; display:flex; align-items:center; font-weight:600; font-size:1rem; }
+[data-perfil][hidden] { display:none !important; }

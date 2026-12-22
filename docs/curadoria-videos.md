@@ -79,6 +79,10 @@ node tools/videos.mjs painel
 
 Substitua ID_YOUTUBE pelo código de 11 caracteres. Para técnica inédita informe também o nome entre aspas depois do código da técnica. Cadastre todas as associações antes da consulta. Para marcar à mão, pule o comando analisar e use o painel após verificar. Para mídia local autorizada veja [análise local](../scripts/LOCAL.md). Importe um rascunho correspondente ao mesmo vídeo e à mesma edição com `node tools/videos.mjs importar caminho.json` após verificar. O rascunho passa pela mesma revisão humana.
 
+## Ordem da fila
+
+Vídeo com análise já começada termina primeiro. Depois vêm as obrigatórias do exame, o restante dos blocos 1 a 10 e as outras técnicas. Dentro de cada grupo, técnica ainda sem trecho tem preferência. A ordem é refeita a cada rodada e não muda a cota. O registro da rodada mostra só contagens, entre elas quantas técnicas do exame ainda estão sem trecho.
+
 ## Liberação automática de trechos
 
 O workflow Curadoria gratuita integra os resultados à main sem aprovação humana. O monitor do YouTube consulta fontes novas ou com pelo menos 24 horas desde a verificação, até 500 por rodada. Uma falha da API não equivale a vídeo removido. A pausa do Gemini não impede o monitoramento.

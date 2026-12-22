@@ -247,6 +247,7 @@ export function renderProgresso(el, irPara) {
           ${pr.faltam.map((t) => `<li>Dominar <a href="#/tecnica/${t.id}">${esc(t.nome)}</a> (${E.progresso(t.id).revisao ? `revisão ${E.progresso(t.id).revisao.etapa} de 3` : E.estudada(t.id) ? 'estudada' : 'não estudada'})</li>`).join('')}
         </ul>`}
       <p class="sutil pequeno mt-2">${pr.estudadas} de ${pr.total} técnicas do exame já estudadas. A fase de evolução não entra nesta conta.</p>
+      <a class="botao discreto mt-2" href="#/planejamento/exame">Plano até o exame</a>
     </section>
 
 

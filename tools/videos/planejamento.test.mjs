@@ -13,7 +13,7 @@ test('preferências separam contas e visitante e descartam datas impossíveis',(
   assert.deepEqual(preferencias({faixa:'erro',meta:'x',data:'2026-02-30',dias:[8,1,1]},{}),
     {meta:'semana',faixa:'branca',foco:'todas',data:'',dias:[1]});
   for(const data of ['2026-12-20','2026-02-30','2028-01-05',''])
-    assert.ok(construir({meta:'exame',data}).erro);
+    assert.ok(construir({meta:'campeonato',data}).erro);
 });
 
 test('a agenda respeita pausa, foco, dias escolhidos e não altera o histórico',()=>{
@@ -27,13 +27,12 @@ test('a agenda respeita pausa, foco, dias escolhidos e não altera o histórico'
   assert.ok(construir({}, {pausas:{[dia]:{ativa:true}}}).semanas[0].dias.every(d=>d.tipo==='pausa'));
 });
 
-test('o exame não inclui evolução, respeita modalidade e termina no evento',()=>{
-  const {semanas}=construir({meta:'exame',data:'2027-01-05',foco:'nogi'});
+test('a agenda do evento respeita a modalidade e termina no dia',()=>{
+  const {semanas}=construir({meta:'campeonato',data:'2027-01-05',foco:'nogi'}, {progresso:{G02:{tentativas:1}}});
   assert.deepEqual(semanas.map(s=>s.dias.length),[7,7,2]);
   assert.equal(semanas.at(-1).dias.at(-1).tipo,'evento');
   const alvos=semanas.flatMap(s=>s.dias).filter(d=>d.tecnica);
-  assert.ok(alvos.length && alvos.every(d=>d.tecnica.bloco<=10 && d.tecnica.modalidade!=='gi'));
-  assert.ok(construir({meta:'exame',data:'2027-01-05'}).semanas[0].dias[0].tecnica.obrigatoria);
+  assert.ok(alvos.length && alvos.every(d=>d.tecnica.modalidade!=='gi'));
 });
 
 test('campeonato reserva última semana para posições conhecidas',()=>{

@@ -1,4 +1,4 @@
-// Agenda de estudo local. Não cria treinos nem altera o roteiro oficial do exame.
+// Agenda de estudo local. O exame tem plano próprio em exame.js.
 import { deChave, diferencaDias, inicioSemana, somarDias } from './datas.js';
 import { FAIXAS, finalizacoesSofridas } from './rolas.js';
 import { serveNoFoco } from './dados.js';
@@ -25,7 +25,6 @@ function etapa(meta, faltam) {
   if (meta === 'semana') return 'Prática da semana';
   if (faltam === 0) return metas[meta];
   if (faltam <= 7) return 'Revisão final';
-  if (meta === 'exame') return faltam > 14 ? 'Cobrir o roteiro' : 'Revisar obrigatórias';
   return faltam > 21 ? 'Fundamentos' : faltam > 14 ? 'Reação e defesa' : 'Ensaio de decisões';
 }
 
@@ -36,7 +35,7 @@ export function agendaSemanal(estado, tecnicas, hoje, preferenciasSalvas) {
   if (evento && (!p.data || prazo < 0 || prazo > 366))
     return {erro:'Escolha uma data de hoje até os próximos 366 dias.', semanas:[]};
 
-  const candidatas = tecnicas.filter(t => serveNoFoco(t,p.foco) && (p.meta !== 'exame' || t.bloco <= 10));
+  const candidatas = tecnicas.filter(t => serveNoFoco(t,p.foco));
   const indice = new Map(candidatas.map(t => [t.id,t]));
   const progresso = t => estado.progresso?.[t.id] ?? {};
   const conhecidas = t => !!(progresso(t).tentativas || progresso(t).dominada);
@@ -44,8 +43,6 @@ export function agendaSemanal(estado, tecnicas, hoje, preferenciasSalvas) {
   const prioridades = orientarAluno(perfil,tecnicas,hoje,Infinity).sugestoes.filter(s => s.tipo !== 'orientacao');
   const prioridade = new Map(prioridades.map((s,i) => [s.id,i]));
   const nivel = Object.keys(FAIXAS).indexOf(p.faixa)+1;
-  const obrigatorias = candidatas.filter(t => t.obrigatoria);
-  const faltantes = obrigatorias.filter(t => !progresso(t).dominada);
   const semanas = [];
   const vistos = new Map();
   const foco = focoDoDia(estado,tecnicas,hoje);
@@ -71,12 +68,10 @@ export function agendaSemanal(estado, tecnicas, hoje, preferenciasSalvas) {
     const base = final ? candidatas.filter(conhecidas) : candidatas;
     const peso = t => {
       const revisao = progresso(t).revisao?.proxima;
-      if (p.meta === 'exame' && t.obrigatoria && !progresso(t).dominada) return 0;
       if (revisao && revisao <= data && !progresso(t).dominada) return 1;
       if (prioridade.has(t.id)) return 2;
       if (p.meta === 'campeonato' && faltam <= 14 && conhecidas(t)) return 3;
       if (p.meta === 'campeonato' && faltam <= 21 && ['sair','proteger'].includes(t.objetivo_tipo)) return 4;
-      if (p.meta === 'exame' && t.obrigatoria) return 5;
       return progresso(t).dominada ? 7 : 6;
     };
     const t = indice.get(fixo) ?? [...base].sort((a,b) =>
@@ -86,15 +81,14 @@ export function agendaSemanal(estado, tecnicas, hoje, preferenciasSalvas) {
     if (!t) { dia.tipo='livre'; dia.acao='Sem ficha compatível nesta etapa.'; continue; }
     vistos.set(t.id,i);
     dia.tecnica = t;
-    dia.tipo = fixo ? 'Seu foco' : p.meta === 'exame' && t.obrigatoria ? 'Obrigatória' :
+    dia.tipo = fixo ? 'Seu foco' :
       final ? 'Revisão' : prioridade.has(t.id) ? 'Do seu histórico' : 'Estudo';
     dia.acao = p.meta === 'campeonato' ? (final ? 'Recorde a primeira ação antes de rever a ficha.' :
       'Escolha uma reação no laboratório e explique a decisão.') :
-      p.meta === 'exame' ? 'Tente acertar 4 de 5 e confira os detalhes.' :
-        prioridades.find(s => s.id === t.id)?.acao ?? 'Revise o erro comum e faça o quiz.';
+      prioridades.find(s => s.id === t.id)?.acao ?? 'Revise o erro comum e faça o quiz.';
     dia.destino = (p.meta === 'campeonato' && !final ? '#/laboratorio/' : '#/tecnica/') + t.id;
   }
-  return {semanas,prazo,obrigatorias:obrigatorias.length,faltantes:faltantes.length};
+  return {semanas,prazo};
 }
 
 // A zona representa o alvo usual da técnica identificada, não uma lesão.

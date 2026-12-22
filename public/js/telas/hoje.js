@@ -2,6 +2,8 @@ import { lerLocal, gravarLocal } from '../armazenamento.js';
 import { montarCapa } from '../video.js';
 import { montarMissoes } from './missoes.js';
 import { montarRegra } from './regra.js';
+import { exameHojeHtml, ligarExame } from './exame.js';
+import { planoExame } from '../exame.js';
 import { focoDoDia } from '../foco.js';
 import { professorSemanal } from '../professor.js';
 import { contextualizar } from '../evolucao.js';
@@ -57,8 +59,11 @@ export function selecaoDoDia(planoId, data = hoje(), perfil = perfilDiario()) {
     opcoes.set(id, { id, motivo });
   }
   const pendentes = E.revisoesPendentes(data);
+  // Com o exame marcado, o que falta do dia vem antes do rodízio.
+  const doExame = planoExame(E.obter(), base.tecnicas, data)?.hoje.fila ?? [];
   if (plano) {
     incluir(plano.id, 'Plano do dia');
+    doExame.forEach(id => incluir(id, 'Plano do exame'));
     const bloco = rodizioDiario(foco.filter(t => t.bloco === plano.bloco &&
       t !== plano && t.id !== plano.continuacao), data).filter(t => !feitas.has(t.id));
     const ligadas = rodizioDiario(plano.conexoes ?? [], data);
@@ -70,6 +75,7 @@ export function selecaoDoDia(planoId, data = hoje(), perfil = perfilDiario()) {
     ligadas.forEach(id => incluir(id, 'Conectada na mesma trilha'));
     bloco.forEach(t => incluir(t.id, 'Mesmo bloco do plano'));
   } else {
+    doExame.forEach(id => incluir(id, 'Plano do exame'));
     incluir(disponiveis[0]?.id, 'Sugestão do dia');
     const tr = trilhaAtual && base.trilhaPorId.get(trilhaAtual.id);
     if (tr) incluir(tr.ids[trilhaAtual.indice], 'Próxima da trilha “' + tr.nome + '”');
@@ -178,7 +184,9 @@ export function renderHoje(el, irPara) {
 
   const alvoId = plano.tecnicaId ?? (foco?.guiaId ? undefined : foco?.id);
   const { destaque, sugestoes: relacionadas } = selecaoDoDia(alvoId, data);
-  const porque = foco ? foco.motivo + ' ' + foco.acao : semDados
+  const exame = planoExame(estado, base.tecnicas, data);
+  const porque = foco ? foco.motivo + ' ' + foco.acao : exame?.hoje.fila.includes(destaque.id)
+    ? 'Esta técnica vem do seu plano do exame.' : semDados
     ? 'Poucos dados: esta técnica vem do rodízio do dia. Faça um quiz ou registre um treino para o foco ser seu.'
     : 'Nada pendente nos seus registros. Esta técnica vem do rodízio do dia.';
 
@@ -223,6 +231,7 @@ export function renderHoje(el, irPara) {
 
     <div class="hoje-colunas">
     <div>
+      ${exame ? exameHojeHtml(exame) : ''}
       <section class="secao" aria-labelledby="t-meta">
         <div class="secao-cabeca"><h3 id="t-meta">Meta do dia</h3><span class="espaco"></span>
           ${pontaHtml({ graus: Math.min(feitasHoje, metaAnalises), total: metaAnalises, rotulo: `${Math.min(feitasHoje, metaAnalises)} de ${metaAnalises} análises` })}
@@ -245,7 +254,8 @@ export function renderHoje(el, irPara) {
 
     <div>
       <div class="hoje-atalhos">
-      <a class="botao secundario largo" href="#/planejamento">Planejar semana</a>
+      <a class="botao secundario largo" href="#/planejamento${exame ? '' : '/exame'}">${exame ? 'Ver o plano do exame' : 'Marcar a data do exame'}</a>
+      ${exame ? '' : '<a class="botao discreto largo" href="#/planejamento">Planejar semana</a>'}
       <a class="botao discreto largo" href="#/filme">Analisar meu rola</a>
       <button type="button" class="botao secundario largo mt-3" data-pre-aula>${ICONES.pergunta}Quiz pré-aula · ${pos(tamanhoQuiz)}</button>
       <p class="apoio mt-2">O pré-aula e as sugestões mudam à meia-noite no horário local.</p>
@@ -289,6 +299,7 @@ export function renderHoje(el, irPara) {
     </div>
     </div>`;
 
+  ligarExame(el, exame, irPara);
   montarMissoes(el.querySelector('[data-missoes-hoje]'));
   montarRegra(el.querySelector('[data-regra]'));
   montarCapa(el.querySelector('.capa'), destaque);
