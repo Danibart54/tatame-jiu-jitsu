@@ -21,4 +21,17 @@ export function gravarRemoto(chave,origem,dados) {
   git(['push','origin',commit+':'+ref]);
   anterior=commit;
 }
+// Só o arquivo de trechos vai para uma branch de revisão. A main não é alterada pela automação.
+const refTrechos='refs/heads/trechos-liberados',arquivoTrechos='data/videos/analises.json';
+export function publicarTrechos() {
+  git(['add',arquivoTrechos]);
+  const blob=git(['rev-parse',':'+arquivoTrechos]);
+  if(git(['ls-remote','origin',refTrechos])) {
+    git(['fetch','--no-tags','origin',refTrechos]);
+    if(git(['rev-parse','FETCH_HEAD:'+arquivoTrechos])===blob) return false;
+  }
+  const commit=git(['commit-tree',git(['write-tree']),'-p','HEAD','-m','Trechos de vídeo liberados pela regra automática']);
+  git(['push','--force','origin',commit+':'+refTrechos]); // Branch exclusiva da automação, refeita sobre a main.
+  return true;
+}
 export const destinoOcupado=()=>git(['ls-remote','origin',ref]);

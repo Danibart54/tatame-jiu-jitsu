@@ -40,7 +40,7 @@ Os arquivos em `.claude/agents/` seguem o formato de subagente do Claude Code; o
 
 1. A sessão principal gera o catálogo com `node tools/videos.mjs catalogar`. Os agentes 1 e 2 encaminham links e IDs ao 14. Para uma nova associação, o 14 executa `node tools/videos.mjs candidato ID_YOUTUBE ID_TECNICA` e `node tools/videos.mjs verificar ID_YOUTUBE`.
 2. No piloto, o 14 executa `node tools/videos.mjs verificar --piloto` com `YOUTUBE_API_KEY`. O 12 confere `node tools/videos.mjs cota` e usa `node tools/videos.mjs analisar --piloto --aguardar` com `GEMINI_API_KEY` para propor trechos dos vídeos disponíveis. Mantenha as chaves no ambiente local e os rascunhos em `videos/curadoria.json`, fora do Git e do site.
-3. A sessão principal pede ao dono `node tools/videos/automacao.mjs trechos` no computador de origem da fila. O comando libera em `data/videos/analises.json` só trecho curto, confiante e sem aviso. O painel (`node tools/videos.mjs painel`) segue opcional, e a decisão tomada nele vence.
+3. O executor do Actions libera só trecho curto, confiante e sem aviso e envia `data/videos/analises.json` para a branch `trechos-liberados`. A sessão principal confere e traz para a main. O painel (`node tools/videos.mjs painel`) segue opcional, e a decisão tomada nele vence.
 4. Os agentes 7, 3 e 5 conferem técnica, vídeo e segundo da pergunta contra o trecho aprovado. Sem evidência aprovada, use perguntas gerais. Cada técnica mantém pelo menos cinco perguntas independentes do vídeo.
 
 ### Revisão e publicação

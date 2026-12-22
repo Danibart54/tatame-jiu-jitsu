@@ -1,9 +1,9 @@
 import {disponibilidade,prolongarPausa} from './disponibilidade.mjs';
 import {recuperarServico} from './acervo.mjs';
 import {ampliar} from './expansao.mjs';
-import {baixar,gravarRemoto,destinoOcupado} from './estado-remoto.mjs';
+import {baixar,gravarRemoto,destinoOcupado,publicarTrechos} from './estado-remoto.mjs';
 import {createECDH} from 'node:crypto';
-import {mkdtempSync,rmSync,mkdirSync,writeFileSync,appendFileSync,existsSync,renameSync} from 'node:fs';
+import {mkdtempSync,rmSync,mkdirSync,writeFileSync,appendFileSync,existsSync,renameSync,readdirSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {abrir,acordo,executor} from './cofre.mjs';
@@ -85,6 +85,29 @@ async function trechos() {
   console.log(`${r.trechos} trechos liberados em ${r.videos} vídeos, para ${r.tecnicas} técnicas.`);
   console.log(`${r.naoPassaram} vídeos não passaram na regra · ${r.semVerificacao} sem análise ou com consulta vencida · ${r.retirados} retirados.`);
 }
+// Lotes versionados em inbox/pedidos entram na fila do Actions. Vídeo já conhecido é ignorado, então repetir não duplica.
+async function receberLotes(banco) {
+  const dir=join(raiz,'inbox/pedidos');
+  const r={novos:0,recusados:0};
+  if(!existsSync(dir)) return r;
+  for(const nome of readdirSync(dir).filter(n=>/^\d{4}-\d{2}-\d{2}-lote-[\w-]+\.json$/.test(n)).sort()) {
+    const arquivo=join(pasta,'fila.json'),lote=lerEstado(arquivo);
+    try {
+      const n=await ampliar(banco,lote,lerEstado(join(dir,nome)));
+      if(n) gravarEstado(arquivo,lote);
+      r.novos+=n;
+    } catch { r.recusados++; }
+  }
+  return r;
+}
+// Grava os trechos liberados e envia só esse arquivo para a branch trechos-liberados.
+function liberarTrechos(banco,lote) {
+  const arquivo=join(raiz,'data/videos/analises.json');
+  const antes=JSON.stringify(JSON.parse(readFileSync(arquivo,'utf8')));
+  const r=banco.exportarAutomatico(lote.defesas);
+  if(JSON.stringify(JSON.parse(readFileSync(arquivo,'utf8')))!==antes) publicarTrechos();
+  return r;
+}
 async function executar() {
   if(!process.env.GEMINI_API_KEY || !process.env.YOUTUBE_API_KEY || existsSync(join(pasta,'fila.json')))
     throw Error('Exige runner limpo e chaves das APIs.');
@@ -111,6 +134,8 @@ async function executar() {
   aoReservar(checkpoint);
   // Não enviar textos, IDs de vídeo ou mensagens externas para logs públicos.
   console.log=console.warn=()=>{};
+  const recebidos=await receberLotes(banco);
+  if(recebidos.novos) checkpoint();
   const estado=cota.resumo();
   if(!estado.limites) throw Error('Sem cota.');
   const lote=tarefas.ler();
@@ -148,9 +173,12 @@ async function executar() {
   const {conselho:p}=relatorio({tecnicas,lista:atual,lote:filaAtual,cota:cota.resumo(),tarefas:equipe.tarefas,reservas});
   equipe.registrarConselho(p);
   if(equipe.salvar()) salvar(chave,origem);
+  const t=liberarTrechos(banco,filaAtual);
   const notas=atual.reduce((n,v)=>n+Object.keys(v.qualidade??{}).length,0);
   const extras=temExtras(atual,filaAtual,guias)?'Há complementos ou pesquisas pendentes.':'Sem complementos ou pesquisas pendentes.';
-  const resumo=`### Curadoria gratuita\n${pareceres.length} vídeos triados · ${equipe.tarefas.length} tarefas registradas (inclui verificações e simulações)\n\n${p.processados}/${p.videos} vídeos · ${p.avaliadas}/${p.tecnicas} técnicas avaliadas · ${p.pendentes} pendentes · ${p.falhas} falhas\n\n${notas} avaliações de qualidade · ${filaAtual.pesquisas?.length??0} pesquisas registradas. ${extras}\n\nHoje, ${uso.rpd}/18 solicitações · ${uso.tokens} tokens informados · ${uso.semMedicao} sem medição.\n`;
+  const resumo=`### Curadoria gratuita\n${pareceres.length} vídeos triados · ${equipe.tarefas.length} tarefas registradas (inclui verificações e simulações)\n\n${p.processados}/${p.videos} vídeos · ${p.avaliadas}/${p.tecnicas} técnicas avaliadas · ${p.pendentes} pendentes · ${p.falhas} falhas\n\n${notas} avaliações de qualidade · ${filaAtual.pesquisas?.length??0} pesquisas registradas. ${extras}\n\nHoje, ${uso.rpd}/18 solicitações · ${uso.tokens} tokens informados · ${uso.semMedicao} sem medição.\n\n`+
+    `Regra automática: ${t.trechos} trechos em ${t.videos} vídeos, para ${t.tecnicas} técnicas · ${t.naoPassaram} vídeos não passaram · ${t.semVerificacao} sem análise ou com consulta vencida\n\n`+
+    `Lotes: ${recebidos.novos} candidatos novos · ${recebidos.recusados} lotes recusados\n`;
   if(process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY,resumo+
     '\n'+disponibilidade(filaAtual,extrato,reservas)+
     `\n### Conselho de ${p.inicio} a ${p.fim} (Pacífico)\n`+

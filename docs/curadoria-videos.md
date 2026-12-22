@@ -81,7 +81,11 @@ Substitua ID_YOUTUBE pelo código de 11 caracteres. Para técnica inédita infor
 
 ## Liberação automática de trechos
 
-Desde 21/12/2026, por decisão do dono, um trecho não depende mais do clique no painel. Na máquina de origem da fila:
+Desde 21/12/2026, por decisão do dono, um trecho não depende mais do clique no painel. O executor do Actions faz isso no fim de cada execução e envia só `data/videos/analises.json` para a branch `trechos-liberados`, refeita sobre a main. A sessão principal confere e traz para a main; a automação nunca escreve na main. O resumo da execução mostra só contagens.
+
+O executor também recebe os lotes `inbox/pedidos/AAAA-MM-DD-lote-<nome>.json` (mesmo formato do comando `ampliar`). Vídeo já conhecido é ignorado, e um lote inválido é recusado sem parar a fila.
+
+Para fazer o mesmo à mão, na máquina de origem da fila:
 
 ```powershell
 node tools/videos/automacao.mjs trechos
