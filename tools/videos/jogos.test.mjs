@@ -154,9 +154,15 @@ test('estado: jogos são unidos entre aparelhos sem perder nem duplicar', () => 
     assert.deepEqual(m.jogos.baralho.ids, ['S01']);
     assert.deepEqual(m.jogos.principios, { '2026-12-21': { acertos: 1, em: '2026-12-21T08:00:00Z' } });
   }
-  assert.deepEqual(E.migrar({}).jogos, { partidas: [], baralho: { ids: [], editadoEm: null }, principios: {} });
+  assert.deepEqual(E.migrar({}).jogos, { partidas: [], baralho: { ids: [], editadoEm: null }, principios: {}, consertos: {} });
   // Um aparelho antigo, sem o campo, não apaga nada.
   assert.equal(E.mesclar(a, { atualizadoEm: '2026-12-22T00:00:00Z' }).jogos.partidas.length, 2);
+});
+
+test('estado: conserto guarda o resultado mais recente e descarta lixo', () => {
+  const a = { atualizadoEm: '2026-12-22T10:00:00Z', jogos: { consertos: { x: { resultado: 'viu', em: '2026-12-22T09:00:00Z' }, y: { resultado: 'z', em: '1' } } } };
+  const b = { atualizadoEm: '2026-12-22T09:00:00Z', jogos: { consertos: { x: { resultado: 'direto', em: '2026-12-22T09:30:00Z' } } } };
+  for (const m of [E.mesclar(a, b), E.mesclar(b, a)]) assert.deepEqual(m.jogos.consertos, { x: { resultado: 'direto', em: '2026-12-22T09:30:00Z' } });
 });
 
 test('regra do dia combina com o foco, respeita a dor e guarda só o que vale', () => {

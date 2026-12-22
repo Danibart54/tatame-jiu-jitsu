@@ -61,7 +61,8 @@ export function montarMovimento(el,t,banco){
     <div class="upa-acoes"><button type="button" class="botao secundario" data-anterior>Anterior</button>
     <button type="button" class="botao fita" data-tocar>Assistir</button>
     <button type="button" class="botao secundario" data-proximo>Próximo</button></div>
-    <p id="upa-texto" role="status"></p>`;
+    <p id="upa-texto" role="status"></p>
+    ${banco.consertos?.some(x=>x.tecnica_id===t.id)?`<a class="botao discreto largo" href="#/conserta/${t.id}">Congela e conserta</a>`:''}`;
   const q=s=>el.querySelector(s),barra=q('input'),play=q('[data-tocar]'),alternar=q('[data-erro]');
   const reduzido=matchMedia('(prefers-reduced-motion: reduce)');
   const lento=q('[data-lento]'),cima=q('.upa-cima svg');

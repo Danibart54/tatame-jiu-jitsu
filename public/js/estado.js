@@ -38,7 +38,7 @@ function estadoInicial() {
     // Desafio "Cadeia do parceiro": partidas unidas pelo id entre aparelhos; recorde e elos fracos são derivados delas.
     cadeia: { partidas: [] },
     // Área Jogar: lutas de baralho (unidas pelo id), baralho escolhido (vale a edição mais recente) e o princípio de cada dia.
-    jogos: { partidas: [], baralho: { ids: [], editadoEm: null }, principios: {} },
+    jogos: { partidas: [], baralho: { ids: [], editadoEm: null }, principios: {}, consertos: {} },
     // Perfil declarado pelo aluno (Progresso → Ajustes); vale o editado por último.
     perfil: { faixa: '', estilo: '', guardas: [], editadoEm: null },
     // Técnicas que finalizaram/passaram o aluno e ainda não têm defesa ligada na base: id → vezes.
@@ -327,6 +327,7 @@ export function mesclar(local, remoto) {
       partidas: unir(velho.jogos.partidas, novo.jogos.partidas, 'id').sort((x, y) => x.ts - y.ts || x.id.localeCompare(y.id)),
       baralho: maisNovo(novo.jogos.baralho, velho.jogos.baralho),
       principios: juntarPrincipios(velho.jogos.principios, novo.jogos.principios),
+      consertos: juntarConsertos(velho.jogos.consertos, novo.jogos.consertos),
     },
     videosCustom: { ...velho.videosCustom, ...novo.videosCustom },
     sequencia: velho.sequencia.totalCompletas > novo.sequencia.totalCompletas ? velho.sequencia : novo.sequencia,
@@ -355,6 +356,7 @@ function normalizarJogos(j) {
       typeof p.rival === 'string' && typeof p.venceu === 'boolean' && Array.isArray(p.pontos)).map((p) => ({ ...p, erros: textos(p.erros) })),
     baralho: { ids: [...new Set(textos(b.ids))], editadoEm: typeof b.editadoEm === 'string' ? b.editadoEm : null },
     principios: Object.fromEntries(Object.entries(objeto(j?.principios)).filter(([d, x]) => /^\d{4}-\d{2}-\d{2}$/.test(d) && [0, 1, 2].includes(x?.acertos) && typeof x.em === 'string')),
+    consertos: Object.fromEntries(Object.entries(objeto(j?.consertos)).filter(([, x]) => ['viu', 'tentou', 'direto'].includes(x?.resultado) && typeof x.em === 'string')),
   };
 }
 
@@ -362,6 +364,13 @@ function normalizarJogos(j) {
 function juntarPrincipios(a, b) {
   const r = { ...a };
   for (const [d, x] of Object.entries(b)) if (!r[d] || x.em < r[d].em) r[d] = x;
+  return r;
+}
+
+/** De cada exercício do boneco vale o resultado mais recente. */
+function juntarConsertos(a, b) {
+  const r = { ...a };
+  for (const [id, x] of Object.entries(b)) if (!r[id] || x.em > r[id].em) r[id] = x;
   return r;
 }
 
@@ -1555,6 +1564,11 @@ export function salvarBaralho(ids) {
 export function registrarPrincipio(data, acertos) {
   if (estado.jogos.principios[data]) return;
   estado.jogos.principios[data] = { acertos, em: new Date().toISOString() };
+  salvar();
+}
+
+export function registrarConserto(id, resultado) {
+  estado.jogos.consertos[id] = { resultado, em: new Date().toISOString() };
   salvar();
 }
 

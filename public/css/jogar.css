@@ -51,3 +51,14 @@
 .efeito { margin: var(--e-2) 0 0; font-weight: 600; }
 .regras-luta { padding-left: var(--e-5); }
 .regras-luta li + li { margin-top: var(--e-1); }
+
+/* Congela e conserta. Só os pontos travam a rolagem da página. */
+.conserta svg[data-cena] { width: 100%; max-width: 640px; display: block; margin: var(--e-3) auto; border-radius: var(--raio-controle); border: 1px solid var(--costura); user-select: none; -webkit-user-select: none; }
+.conserta .ponto { cursor: grab; touch-action: none; }
+.conserta .toque { fill: transparent; touch-action: none; }
+.conserta .marca { fill: var(--superficie); stroke: var(--primaria); stroke-width: 4; pointer-events: none; }
+.conserta .ponto text { font: 700 21px var(--fonte-titulo); fill: var(--texto); pointer-events: none; }
+.conserta .ponto.ativo .marca { fill: var(--primaria); stroke: var(--superficie); }
+.conserta .ponto.ativo text { fill: var(--sobre-primaria); }
+.conserta .ajuste { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--e-2); margin-top: var(--e-3); max-width: 420px; }
+.conserta .ajuste .botao { min-height: 44px; font-size: 1.25rem; }

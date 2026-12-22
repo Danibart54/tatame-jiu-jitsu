@@ -51,6 +51,7 @@ export function renderJogar(el) {
   const { cartas, automatico } = baralhoAtual();
   const cansadas = cartas.filter((c) => c.cansada).length;
   const principio = jogos.principios[data];
+  const consertados = Object.values(jogos.consertos).filter((x) => x.resultado !== 'viu').length;
   const notas = descobertas(treinos).slice(0, 5);
   el.innerHTML = `<div class="jogar">
     <h2 class="titulo-tela">Jogar</h2>
@@ -68,6 +69,11 @@ export function renderJogar(el) {
         <div class="cartao-cabeca"><h3 id="t-principio">Princípio secreto</h3>${principio ? `<span class="selo certo">Hoje: ${principio.acertos} de 2</span>` : ''}</div>
         <p>Três técnicas diferentes, uma ideia em comum. Descubra qual é.</p>
         <a class="botao ${principio ? 'discreto' : 'secundario'} largo" href="#/principio">${principio ? 'Jogar outra' : 'Jogar a de hoje'}</a>
+      </section>
+      <section class="cartao" aria-labelledby="t-conserta">
+        <div class="cartao-cabeca"><h3 id="t-conserta">Congela e conserta</h3>${consertados ? `<span class="selo sol">${consertados} ${consertados === 1 ? 'consertado' : 'consertados'}</span>` : ''}</div>
+        <p>O boneco congela com uma parte do corpo no lugar errado. Ache qual é e arraste até o certo.</p>
+        <a class="botao secundario largo" href="#/conserta">Consertar</a>
       </section>
       <div class="cartao" data-regra></div>
     </div>

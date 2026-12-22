@@ -1,6 +1,6 @@
 # Boneco articulado: plano
 
-Etapa 3 implementada. As seis fichas do exame têm execução e erro comum. [Ver a animação e baixar a oficina](../tools/boneco/README.md). A conferência técnica e os limites das referências estão no [registro de decisões](../decisions/2026-12-22.md).
+Etapas 3 e 4 implementadas: a 4 é o Congela e conserta, com 12 exercícios na área Jogar. Falta o dono testar com o dedo no celular. As seis fichas do exame têm execução e erro comum. [Ver a animação e baixar a oficina](../tools/boneco/README.md). A conferência técnica e os limites das referências estão no [registro de decisões](../decisions/2026-12-22.md).
 
 ## O que é
 
