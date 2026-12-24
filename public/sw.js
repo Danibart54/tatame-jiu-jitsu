@@ -1,5 +1,5 @@
 // Service worker: app instalável e utilizável offline (os vídeos precisam de internet).
-const VERSAO = 'tatame-v74-9cc50ea87c';
+const VERSAO = 'tatame-v74-55c5f459b8';
 const ARQUIVOS = [
   // Página e aparência
   './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/arvore.css', 'css/balanco.css', 'css/criador.css', 'css/faixas.css',
