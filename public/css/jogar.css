@@ -146,3 +146,18 @@
 .filmar select + .apoio { margin-top: var(--e-2); }
 .filmar [data-aviso] { margin-top: var(--e-2); }
 @media (max-width: 700px) { .filmar-lados { gap: var(--e-2); } .filmar-lados h3 { margin-bottom: var(--e-1); } }
+
+/* Assista e sinta */
+.sinta { max-width: 720px; margin-inline: auto; overflow-wrap: anywhere; }
+.sinta .video-caixa { margin: var(--e-3) 0; }
+.sinta select + .apoio { margin-top: var(--e-2); }
+.sinta [tabindex="-1"]:focus { outline: none; }
+.sinta-texto { font: 600 1.25rem/1.35 var(--fonte-titulo); }
+.sinta .botao.largo + .apoio { margin-top: var(--e-3); }
+.sinta.escuro { position: fixed; inset: 0; z-index: 60; max-width: none; margin: 0; padding: var(--e-5); overflow: auto; background: #070D17; color: #DCE6F2; display: grid; align-content: center; justify-items: center; text-align: center; }
+.sinta.escuro > [data-painel] { max-width: 520px; }
+/* Sai da vista sem sair da página: remover o player faria o vídeo recarregar. */
+.sinta.escuro .video-caixa { position: absolute; width: 200px; visibility: hidden; }
+.sinta.escuro > :is(.voltar, h2) { display: none; }
+.sinta.escuro h3 { color: inherit; }
+.sinta.escuro .botao { background: transparent; color: inherit; border: 1.5px solid #5B6B82; box-shadow: none; }

@@ -1,5 +1,5 @@
 // Service worker: app instalável e utilizável offline (os vídeos precisam de internet).
-const VERSAO = 'tatame-v75-55c5f459b8';
+const VERSAO = 'tatame-v76-55c5f459b8';
 const ARQUIVOS = [
   // Página e aparência
   './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/arvore.css', 'css/balanco.css', 'css/criador.css', 'css/faixas.css',
@@ -15,7 +15,7 @@ const ARQUIVOS = [
   'js/regras/dna.js', 'js/regras/evolucao.js', 'js/regras/exame.js', 'js/regras/explorador.js', 'js/regras/faixas.js', 'js/regras/filmar.js', 'js/regras/foco.js',
   'js/regras/mapa-jogo.js', 'js/regras/missoes.js', 'js/regras/mobilidade-dados.js', 'js/regras/padroes.js', 'js/regras/planejamento.js',
   'js/regras/pretreino.js', 'js/regras/professor-particular.js', 'js/regras/professor.js', 'js/regras/rascunho-treino.js', 'js/regras/revisar-rola.js',
-  'js/regras/rolas.js', 'js/regras/simulado.js', 'js/regras/treinador.js',
+  'js/regras/rolas.js', 'js/regras/simulado.js', 'js/regras/sinta.js', 'js/regras/treinador.js',
   // Jogos e boneco
   'js/jogos/baralho.js', 'js/jogos/boneco.js', 'js/jogos/conserta.js', 'js/jogos/domino.js', 'js/jogos/leitura.js', 'js/jogos/principio-secreto.js',
   'js/jogos/regra-do-dia.js', 'js/jogos/simulador.js',
@@ -26,7 +26,7 @@ const ARQUIVOS = [
   'js/telas/leitura.js', 'js/telas/luta.js', 'js/telas/lutas.js', 'js/telas/mapa-conhecimento.js', 'js/telas/mapa-jogo.js',
   'js/telas/missoes.js', 'js/telas/mobilidade.js', 'js/telas/movimento.js', 'js/telas/padroes.js', 'js/telas/planejamento.js',
   'js/telas/posicoes.js', 'js/telas/pretreino.js', 'js/telas/principio.js', 'js/telas/professor-particular.js', 'js/telas/progresso.js', 'js/telas/regra.js',
-  'js/telas/revisar-rola.js', 'js/telas/roleta.js', 'js/telas/rolas.js', 'js/telas/simulado.js', 'js/telas/simulador.js', 'js/telas/tatame.js',
+  'js/telas/revisar-rola.js', 'js/telas/roleta.js', 'js/telas/rolas.js', 'js/telas/simulado.js', 'js/telas/simulador.js', 'js/telas/sinta.js', 'js/telas/tatame.js',
   'js/telas/treino.js',
   // Dados
   'data/biblioteca.json', 'data/bonecos.json', 'data/lutas.json', 'data/novidades.json', 'data/posicoes.json', 'data/quiz-0.json',

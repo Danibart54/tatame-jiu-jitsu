@@ -1,4 +1,5 @@
 import { ligarNotas, notasHtml } from './caderno.js';
+import { daParaSentir } from './sinta.js';
 import { listaGuias } from './guias.js';
 import { montarBuscas } from './buscas.js';
 import { buscarGuias, base, tecnica, nomeBloco, buscar, faseDe, baseDoExame, serveNoFoco, NOMES_FOCO, NOMES_MODALIDADE } from '../nucleo/dados.js';
@@ -284,6 +285,7 @@ export function renderTecnica(el, id, irPara) {
       <a href="#/arvore/${esc(t.id)}">Árvore de decisões</a>
       <a href="#/laboratorio/${esc(t.id)}">Laboratório de posições</a>
       <a href="#/filmar/${esc(t.id)}">Filme-se e compare</a>
+      ${daParaSentir(t) ? `<a href="#/sinta/${esc(t.id)}">Assista e sinta</a>` : ''}
     </nav>
     <div data-caderno>${notasHtml(t.id, { editar: true })}</div>
     ${baseHtml(t)}

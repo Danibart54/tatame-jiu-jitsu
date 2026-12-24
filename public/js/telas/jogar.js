@@ -82,6 +82,11 @@ export function renderJogar(el) {
         <p>Seu vídeo ao lado do vídeo do professor, em câmera lenta.</p>
         <a class="botao secundario largo" href="#/filmar">Escolher a técnica</a>
       </section>
+      <section class="cartao" aria-labelledby="t-sinta">
+        <div class="cartao-cabeca"><h3 id="t-sinta">Assista e sinta</h3></div>
+        <p>Veja o trecho, imagine que é você e repita só na cabeça, em 2 ou 3 minutos.</p>
+        <a class="botao secundario largo" href="#/sinta">Escolher a técnica</a>
+      </section>
       <section class="cartao" aria-labelledby="t-principio">
         <div class="cartao-cabeca"><h3 id="t-principio">Princípio secreto</h3>${principio ? `<span class="selo certo">Hoje: ${principio.acertos} de 2</span>` : ''}</div>
         <p>Três técnicas diferentes, uma ideia em comum. Descubra qual é.</p>

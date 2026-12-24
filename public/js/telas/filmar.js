@@ -9,7 +9,7 @@ import * as F from '../regras/filmar.js';
 let encerrar = null;
 
 const trechoDe = (t) => (v) => E.trechoPrincipal(v.youtube_id, t.id) ?? v.recortes?.[0] ?? null;
-const fonte = (t) => F.fonteDoProfessor(E.videosDaTecnica(t), trechoDe(t), E.videoFalhando);
+export const fonte = (t) => F.fonteDoProfessor(E.videosDaTecnica(t), trechoDe(t), E.videoFalhando);
 
 export function renderFilmar(el, id, irPara) {
   encerrar?.();
