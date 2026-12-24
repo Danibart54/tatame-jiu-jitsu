@@ -46,3 +46,24 @@ test('plano do exame: o que travou no simulado abre o reforço', () => {
   assert.notEqual(planoExame(estado, tecnicas, '2026-12-22').hoje.reforco[0].id, fraco);
   assert.equal(planoExame({ ...estado, jogos: { simulados: [sim(1, { [fraco]: 'travou' })] } }, tecnicas, '2026-12-22').hoje.reforco[0].id, fraco);
 });
+
+test('roleta: respeita o filtro, não repete a recente e varia os blocos', () => {
+  const ids = Array.from({ length: 300 }, (_, i) => S.girar(tecnicas, [], 'tudo', i * 7919));
+  assert.ok(ids.every((id) => porId.get(id).bloco <= 10));
+  assert.equal(new Set(ids.map((id) => porId.get(id).bloco)).size, 10);
+  const obrig = ids.filter((id) => porId.get(id).obrigatoria).length;
+  assert.ok(obrig > 70 && obrig < 150);
+  for (let i = 0; i < 40; i++) {
+    assert.ok(porId.get(S.girar(tecnicas, [], 'obrigatorias', i * 13)).obrigatoria);
+    assert.equal(S.girar(tecnicas, [sim(1, { S01: 'travou', S02: 'fez', S04: 'esqueceu' })], 'faltaram', i, ['S01']), 'S04');
+  }
+  assert.equal(S.girar(tecnicas, [], 'faltaram', 1), null);
+});
+
+test('giradas não empurram os simulados para fora nem aparecem como simulado', () => {
+  const lista = [sim(1, { S01: 'fez' }), ...Array.from({ length: 80 }, (_, i) => ({ ...sim(i + 2, { S02: 'travou' }), roleta: true }))];
+  const r = S.normalizarSimulados(lista);
+  assert.equal(r.length, S.GUARDADOS + 1);
+  assert.deepEqual(S.inteiros(r).map((s) => s.id), ['s1']);
+  assert.equal(S.ultimos(r).get('S02').r, 'travou');
+});

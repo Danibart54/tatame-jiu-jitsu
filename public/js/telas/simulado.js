@@ -23,6 +23,15 @@ const focar = (el) => { window.scrollTo(0, 0); el.querySelector('[data-foco]')?.
 const n = (x, um, varios) => `${x} ${x === 1 ? um : varios}`;
 const simulados = () => E.obter().jogos.simulados;
 
+/** Os passos para o aluno comparar com o que fez. */
+export function conferirHtml(t) {
+  const lista = (itens) => itens.map((p) => `<li>${esc(p)}</li>`).join('');
+  return `<section class="cartao" aria-labelledby="t-conferir"><h3 id="t-conferir">Confira</h3>
+      <ol>${lista(t.passos)}</ol>
+      <h4>Pontos de atenção</h4><ul>${lista(t.pontos_atencao)}</ul>
+      <p class="sem-margem"><strong>Erro comum:</strong> ${esc(t.erro_comum)}</p></section>`;
+}
+
 function comecar(el, irPara, ids) {
   guardar({ ids, itens: [], conferindo: '', em: Date.now() });
   chamada(el, irPara);
@@ -30,7 +39,7 @@ function comecar(el, irPara, ids) {
 }
 
 export function renderSimulado(el, irPara) {
-  const x = aberto(), feitos = simulados(), c = S.cobertura(feitos, base.tecnicas), falta = S.faltaram(feitos, base.tecnicas), ultimo = feitos.at(-1);
+  const x = aberto(), feitos = simulados(), c = S.cobertura(feitos, base.tecnicas), falta = S.faltaram(feitos, base.tecnicas), ultimo = S.inteiros(feitos).at(-1);
   el.innerHTML = `<div class="simulado">
     ${topo('')}
     <h2 class="titulo-tela" tabindex="-1" data-foco>Exame simulado</h2>
@@ -57,17 +66,13 @@ function chamada(el, irPara) {
   const x = aberto();
   if (!x) { renderSimulado(el, irPara); return; }
   const t = tecnica(x.ids[x.itens.length]);
-  const lista = (itens) => itens.map((p) => `<li>${esc(p)}</li>`).join('');
   el.innerHTML = `<div class="simulado">
     ${topo(`${x.itens.length + 1} de ${x.ids.length}`)}
     <p class="apoio sem-margem">${esc(nomeBloco(t.bloco))}${t.obrigatoria ? ' · <strong>obrigatória</strong>' : ''}</p>
     <h2 class="simulado-nome" tabindex="-1" data-foco>${esc(t.nome)}</h2>
     <p>Começa em: <strong>${esc(t.posicao_partida)}</strong></p>
     ${t.seguranca ? `<p class="simulado-cuidado"><strong>Cuidado:</strong> ${esc(t.seguranca)}</p>` : ''}
-    ${x.conferindo ? `<section class="cartao" aria-labelledby="t-conferir"><h3 id="t-conferir">Confira</h3>
-      <ol>${lista(t.passos)}</ol>
-      <h4>Pontos de atenção</h4><ul>${lista(t.pontos_atencao)}</ul>
-      <p class="sem-margem"><strong>Erro comum:</strong> ${esc(t.erro_comum)}</p></section>
+    ${x.conferindo ? `${conferirHtml(t)}
       ${x.conferindo === 'esqueceu' ? '<button type="button" class="botao fita largo alto" data-r="esqueceu">Próxima</button>'
         : `<h3 id="q-como">Como foi?</h3><div class="simulado-respostas" role="group" aria-labelledby="q-como">${Object.entries(S.RESULTADOS).map(([k, r]) => `<button type="button" class="botao secundario alto" data-r="${k}">${r}</button>`).join('')}</div>`}`
       : `<p>Demonstre do começo ao fim, sem consultar.</p>
@@ -114,7 +119,7 @@ function encerrar(el, irPara, itens) {
 
 /** Chamada curta para o plano do exame e a prontidão. */
 export function simuladoHtml() {
-  const u = simulados().at(-1);
+  const u = S.inteiros(simulados()).at(-1);
   return `<section class="cartao" aria-labelledby="t-simulado"><h4 id="t-simulado">Exame simulado</h4>
     <p>${u ? `Último: ${u.itens.filter((x) => x.r === 'fez').length} de ${u.itens.length} feitas inteiras, em ${esc(dataCurta(u.data))}.` : 'O quiz mostra se você sabe. O simulado mostra se você faz.'}</p>
     <a class="botao secundario largo" href="#/simulado">${aberto() ? 'Continuar o simulado' : 'Fazer um simulado'}</a></section>`;

@@ -67,6 +67,16 @@ export function renderJogar(el) {
         <a class="botao discreto largo mt-2" href="#/baralho">Ver e montar o baralho</a>
       </section>
       ${chefeHtml(data)}
+      <section class="cartao" aria-labelledby="t-domino">
+        <div class="cartao-cabeca"><h3 id="t-domino">Efeito dominó</h3>${jogos.domino ? `<span class="selo sol">Recorde: ${jogos.domino.pontos}</span>` : ''}</div>
+        <p>Cada técnica começa onde a anterior terminou. Até onde vai a sua corrente?</p>
+        <a class="botao secundario largo" href="#/domino">Montar a corrente</a>
+      </section>
+      <section class="cartao" aria-labelledby="t-roleta">
+        <div class="cartao-cabeca"><h3 id="t-roleta">Roleta do professor</h3></div>
+        <p>Uma técnica do exame, 60 segundos e uma chance de demonstrar.</p>
+        <a class="botao secundario largo" href="#/roleta">Girar a roleta</a>
+      </section>
       <section class="cartao" aria-labelledby="t-principio">
         <div class="cartao-cabeca"><h3 id="t-principio">Princípio secreto</h3>${principio ? `<span class="selo certo">Hoje: ${principio.acertos} de 2</span>` : ''}</div>
         <p>Três técnicas diferentes, uma ideia em comum. Descubra qual é.</p>

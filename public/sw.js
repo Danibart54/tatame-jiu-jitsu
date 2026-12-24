@@ -1,5 +1,5 @@
 // Service worker: app instalável e utilizável offline (os vídeos precisam de internet).
-const VERSAO = 'tatame-v73-9cc50ea87c';
+const VERSAO = 'tatame-v74-9cc50ea87c';
 const ARQUIVOS = [
   // Página e aparência
   './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/arvore.css', 'css/balanco.css', 'css/criador.css', 'css/faixas.css',
@@ -17,16 +17,16 @@ const ARQUIVOS = [
   'js/regras/pretreino.js', 'js/regras/professor-particular.js', 'js/regras/professor.js', 'js/regras/rascunho-treino.js', 'js/regras/revisar-rola.js',
   'js/regras/rolas.js', 'js/regras/simulado.js', 'js/regras/treinador.js',
   // Jogos e boneco
-  'js/jogos/baralho.js', 'js/jogos/boneco.js', 'js/jogos/conserta.js', 'js/jogos/leitura.js', 'js/jogos/principio-secreto.js',
+  'js/jogos/baralho.js', 'js/jogos/boneco.js', 'js/jogos/conserta.js', 'js/jogos/domino.js', 'js/jogos/leitura.js', 'js/jogos/principio-secreto.js',
   'js/jogos/regra-do-dia.js', 'js/jogos/simulador.js',
   // Telas
   'js/telas/analise.js', 'js/telas/arvore.js', 'js/telas/balanco.js', 'js/telas/buscas.js', 'js/telas/cadeia.js', 'js/telas/caderno.js', 'js/telas/calendario.js',
-  'js/telas/comparar.js', 'js/telas/conserta.js', 'js/telas/criador.js', 'js/telas/dna.js', 'js/telas/estudar.js', 'js/telas/exame.js',
+  'js/telas/comparar.js', 'js/telas/conserta.js', 'js/telas/criador.js', 'js/telas/dna.js', 'js/telas/domino.js', 'js/telas/estudar.js', 'js/telas/exame.js',
   'js/telas/faixas.js', 'js/telas/filme.js', 'js/telas/guias.js', 'js/telas/hoje.js', 'js/telas/jogar.js', 'js/telas/laboratorio.js',
   'js/telas/leitura.js', 'js/telas/luta.js', 'js/telas/lutas.js', 'js/telas/mapa-conhecimento.js', 'js/telas/mapa-jogo.js',
   'js/telas/missoes.js', 'js/telas/mobilidade.js', 'js/telas/movimento.js', 'js/telas/padroes.js', 'js/telas/planejamento.js',
   'js/telas/posicoes.js', 'js/telas/pretreino.js', 'js/telas/principio.js', 'js/telas/professor-particular.js', 'js/telas/progresso.js', 'js/telas/regra.js',
-  'js/telas/revisar-rola.js', 'js/telas/rolas.js', 'js/telas/simulado.js', 'js/telas/simulador.js', 'js/telas/tatame.js',
+  'js/telas/revisar-rola.js', 'js/telas/roleta.js', 'js/telas/rolas.js', 'js/telas/simulado.js', 'js/telas/simulador.js', 'js/telas/tatame.js',
   'js/telas/treino.js',
   // Dados
   'data/biblioteca.json', 'data/bonecos.json', 'data/lutas.json', 'data/novidades.json', 'data/posicoes.json', 'data/quiz-0.json',

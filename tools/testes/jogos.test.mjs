@@ -155,7 +155,7 @@ test('estado: jogos são unidos entre aparelhos sem perder nem duplicar', () => 
     assert.deepEqual(m.jogos.baralho.ids, ['S01']);
     assert.deepEqual(m.jogos.principios, { '2026-12-21': { acertos: 1, em: '2026-12-21T08:00:00Z' } });
   }
-  assert.deepEqual(E.migrar({}).jogos, { partidas: [], baralho: { ids: [], editadoEm: null }, principios: {}, consertos: {}, leitura: {}, simulados: [] });
+  assert.deepEqual(E.migrar({}).jogos, { partidas: [], baralho: { ids: [], editadoEm: null }, principios: {}, consertos: {}, leitura: {}, simulados: [], domino: null });
   // Um aparelho antigo, sem o campo, não apaga nada.
   assert.equal(E.mesclar(a, { atualizadoEm: '2026-12-22T00:00:00Z' }).jogos.partidas.length, 2);
 });

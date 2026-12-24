@@ -86,3 +86,42 @@
 .ponto-peso text { font: 700 21px var(--fonte-titulo); fill: var(--texto); }
 .ponto-peso.certo { cursor: default; }
 .ponto-peso.certo .marca { r: 21px; fill: var(--certo-suave); stroke: var(--certo); stroke-width: 6; }
+
+/* Efeito dominó */
+.domino { max-width: 720px; margin-inline: auto; }
+.vidas { display: inline-flex; gap: 4px; }
+.vidas i { width: 12px; height: 12px; border: 2px solid var(--primaria-linha); border-radius: 50%; }
+.vidas i.cheia { background: var(--primaria-linha); }
+.corrente { list-style: none; padding: 0; margin: var(--e-3) 0 var(--e-4); display: grid; gap: 6px; }
+.peca { display: grid; gap: var(--e-1); padding: var(--e-2) var(--e-3) var(--e-3); background: var(--superficie); border: 1.5px solid var(--borda-campo); border-radius: var(--raio-controle); }
+.peca .metades { display: grid; grid-template-columns: 1fr 1fr; font-size: .92rem; line-height: 1.3; }
+.peca .metades > span { padding: var(--e-1) var(--e-2); background: var(--superficie-2); }
+.peca .metades > :first-child { border-radius: 6px 0 0 6px; border-right: 2px solid var(--borda-campo); }
+.peca .metades > :last-child { border-radius: 0 6px 6px 0; }
+.peca.final { border-color: var(--primaria-linha); }
+.peca.final .metades > :last-child { background: var(--sol); color: var(--sobre-sol); font-weight: 700; }
+.sinais-defesa { padding: var(--e-3); background: var(--sol-suave); border-radius: var(--raio-controle); }
+.domino .explicacao { margin-top: 0; }
+
+/* Roleta do professor */
+.roleta { position: relative; width: min(100%, 300px); aspect-ratio: 1; margin: var(--e-4) auto; }
+.roleta svg { width: 100%; height: 100%; display: block; transition: transform 2.6s cubic-bezier(.12, .7, .15, 1); }
+.roleta .setor { stroke: var(--superficie); stroke-width: 1.5; }
+.roleta .s0 { fill: var(--placa); }
+.roleta .s1 { fill: var(--sol); }
+.roleta text { font: 700 17px var(--fonte-titulo); fill: var(--sobre-sol); }
+.roleta .s0 + text { fill: var(--sobre-placa); }
+.roleta .miolo { fill: var(--superficie); stroke: var(--placa-borda); stroke-width: 3; }
+.roleta .ponteiro { position: absolute; top: -8px; left: 50%; translate: -50% 0; border: 13px solid transparent; border-top: 24px solid var(--primaria); border-bottom: 0; }
+.relogio { font: 700 clamp(5rem, 28vw, 8rem)/1 var(--fonte-titulo); text-align: center; margin: var(--e-3) 0; font-variant-numeric: tabular-nums; }
+.relogio.fim { color: var(--erro); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .peca.nova { animation: peca-cai .35s var(--curva-pegada) both; }
+  .corrente.caindo .peca { transform-origin: bottom left; animation: peca-cai .3s ease-out both; animation-delay: calc(var(--i, 0) * 90ms); }
+}
+@media (prefers-reduced-motion: reduce) { .roleta svg { transition: none; } }
+@keyframes peca-cai { from { transform: rotate(-7deg) translateY(-14px); opacity: 0; } }
+
+.domino > .linha + h3 { margin-top: var(--e-5); }
+.simulado [data-girar] + .apoio { margin-top: var(--e-4); }

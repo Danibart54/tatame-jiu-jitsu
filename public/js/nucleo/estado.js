@@ -1,3 +1,4 @@
+import { melhorDomino, normalizarDomino } from '../jogos/domino.js';
 import { acompanhar, normalizarCaderno } from '../regras/caderno.js';
 import { normalizarSimulados } from '../regras/simulado.js';
 import { marcosDominio } from '../regras/faixas.js';
@@ -40,7 +41,7 @@ function estadoInicial() {
     // Desafio "Cadeia do parceiro": partidas unidas pelo id entre aparelhos; recorde e elos fracos são derivados delas.
     cadeia: { partidas: [] },
     // Área Jogar: lutas de baralho (unidas pelo id), baralho escolhido (vale a edição mais recente) e o princípio de cada dia.
-    jogos: { partidas: [], baralho: { ids: [], editadoEm: null }, principios: {}, consertos: {}, leitura: {}, simulados: [] },
+    jogos: { partidas: [], baralho: { ids: [], editadoEm: null }, principios: {}, consertos: {}, leitura: {}, simulados: [], domino: null },
     // Caderno da aula: [{ id, data, texto, tecnicaIds, treinoId?, criadoEm, editadoEm }].
     caderno: [],
     // Perfil declarado pelo aluno (Progresso → Ajustes); vale o editado por último.
@@ -336,6 +337,7 @@ export function mesclar(local, remoto) {
       consertos: juntarConsertos(velho.jogos.consertos, novo.jogos.consertos),
       leitura: juntarConsertos(velho.jogos.leitura, novo.jogos.leitura),
       simulados: normalizarSimulados(unir(velho.jogos.simulados, novo.jogos.simulados, 'id')),
+      domino: melhorDomino(velho.jogos.domino, novo.jogos.domino),
     },
     videosCustom: { ...velho.videosCustom, ...novo.videosCustom },
     sequencia: velho.sequencia.totalCompletas > novo.sequencia.totalCompletas ? velho.sequencia : novo.sequencia,
@@ -368,6 +370,7 @@ function normalizarJogos(j) {
     consertos: Object.fromEntries(Object.entries(objeto(j?.consertos)).filter(([, x]) => ['viu', 'tentou', 'direto'].includes(x?.resultado) && typeof x.em === 'string')),
     leitura: Object.fromEntries(Object.entries(objeto(j?.leitura)).filter(([, x]) => ['acertou', 'errou'].includes(x?.resultado) && typeof x.em === 'string')),
     simulados: normalizarSimulados(j?.simulados),
+    domino: normalizarDomino(j?.domino),
   };
 }
 
@@ -1600,9 +1603,18 @@ export function registrarLuta(resumo) {
   return p;
 }
 /** Exame simulado encerrado: [{ id, r }], com r em simulado.js. */
-export function registrarSimulado(itens) {
-  estado.jogos.simulados = normalizarSimulados([...estado.jogos.simulados, { id: novoId(), data: hoje(), ts: Date.now(), itens }]);
+export function registrarSimulado(itens, roleta = false) {
+  estado.jogos.simulados = normalizarSimulados([...estado.jogos.simulados, { id: novoId(), data: hoje(), ts: Date.now(), itens, ...(roleta ? { roleta: true } : {}) }]);
   salvar();
+}
+/** Efeito dominó: guarda só o recorde. Devolve se foi batido. */
+export function registrarDomino(resultado) {
+  const antes = estado.jogos.domino;
+  const novo = melhorDomino(antes, normalizarDomino({ ...resultado, em: new Date().toISOString() }));
+  if (novo === antes) return false;
+  estado.jogos.domino = novo;
+  salvar();
+  return true;
 }
 export function salvarBaralho(ids) {
   estado.jogos.baralho = { ids: [...new Set(ids)], editadoEm: new Date().toISOString() };
