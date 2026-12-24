@@ -11,7 +11,7 @@ export { extrairId };
 import { esc, toast } from './ui.js';
 
 let apiPromessa = null;
-function carregarApi() {
+export function carregarApi() {
   if (window.YT?.Player) return Promise.resolve(window.YT);
   if (!apiPromessa) {
     apiPromessa = new Promise((ok, falha) => {

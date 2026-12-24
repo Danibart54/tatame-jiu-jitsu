@@ -1,5 +1,5 @@
 // Service worker: app instalável e utilizável offline (os vídeos precisam de internet).
-const VERSAO = 'tatame-v74-55c5f459b8';
+const VERSAO = 'tatame-v75-55c5f459b8';
 const ARQUIVOS = [
   // Página e aparência
   './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/arvore.css', 'css/balanco.css', 'css/criador.css', 'css/faixas.css',
@@ -12,7 +12,7 @@ const ARQUIVOS = [
   'js/nucleo/sincronizacao.js', 'js/nucleo/sorteio.js', 'js/nucleo/tema.js', 'js/nucleo/ui.js', 'js/nucleo/video.js',
   // Regras de treino e estudo
   'js/regras/adaptativo.js', 'js/regras/balanco.js', 'js/regras/buscas.js', 'js/regras/caderno.js', 'js/regras/comparar.js', 'js/regras/conquistas-jogo.js',
-  'js/regras/dna.js', 'js/regras/evolucao.js', 'js/regras/exame.js', 'js/regras/explorador.js', 'js/regras/faixas.js', 'js/regras/foco.js',
+  'js/regras/dna.js', 'js/regras/evolucao.js', 'js/regras/exame.js', 'js/regras/explorador.js', 'js/regras/faixas.js', 'js/regras/filmar.js', 'js/regras/foco.js',
   'js/regras/mapa-jogo.js', 'js/regras/missoes.js', 'js/regras/mobilidade-dados.js', 'js/regras/padroes.js', 'js/regras/planejamento.js',
   'js/regras/pretreino.js', 'js/regras/professor-particular.js', 'js/regras/professor.js', 'js/regras/rascunho-treino.js', 'js/regras/revisar-rola.js',
   'js/regras/rolas.js', 'js/regras/simulado.js', 'js/regras/treinador.js',
@@ -22,7 +22,7 @@ const ARQUIVOS = [
   // Telas
   'js/telas/analise.js', 'js/telas/arvore.js', 'js/telas/balanco.js', 'js/telas/buscas.js', 'js/telas/cadeia.js', 'js/telas/caderno.js', 'js/telas/calendario.js',
   'js/telas/comparar.js', 'js/telas/conserta.js', 'js/telas/criador.js', 'js/telas/dna.js', 'js/telas/domino.js', 'js/telas/estudar.js', 'js/telas/exame.js',
-  'js/telas/faixas.js', 'js/telas/filme.js', 'js/telas/guias.js', 'js/telas/hoje.js', 'js/telas/jogar.js', 'js/telas/laboratorio.js',
+  'js/telas/faixas.js', 'js/telas/filmar.js', 'js/telas/filme.js', 'js/telas/guias.js', 'js/telas/hoje.js', 'js/telas/jogar.js', 'js/telas/laboratorio.js',
   'js/telas/leitura.js', 'js/telas/luta.js', 'js/telas/lutas.js', 'js/telas/mapa-conhecimento.js', 'js/telas/mapa-jogo.js',
   'js/telas/missoes.js', 'js/telas/mobilidade.js', 'js/telas/movimento.js', 'js/telas/padroes.js', 'js/telas/planejamento.js',
   'js/telas/posicoes.js', 'js/telas/pretreino.js', 'js/telas/principio.js', 'js/telas/professor-particular.js', 'js/telas/progresso.js', 'js/telas/regra.js',

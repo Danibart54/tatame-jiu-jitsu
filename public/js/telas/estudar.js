@@ -283,6 +283,7 @@ export function renderTecnica(el, id, irPara) {
     <nav class="treinador-links" aria-label="Praticar esta técnica">
       <a href="#/arvore/${esc(t.id)}">Árvore de decisões</a>
       <a href="#/laboratorio/${esc(t.id)}">Laboratório de posições</a>
+      <a href="#/filmar/${esc(t.id)}">Filme-se e compare</a>
     </nav>
     <div data-caderno>${notasHtml(t.id, { editar: true })}</div>
     ${baseHtml(t)}

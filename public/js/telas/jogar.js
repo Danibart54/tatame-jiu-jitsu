@@ -77,6 +77,11 @@ export function renderJogar(el) {
         <p>Uma técnica do exame, 60 segundos e uma chance de demonstrar.</p>
         <a class="botao secundario largo" href="#/roleta">Girar a roleta</a>
       </section>
+      <section class="cartao" aria-labelledby="t-filmar">
+        <div class="cartao-cabeca"><h3 id="t-filmar">Filme-se e compare</h3></div>
+        <p>Seu vídeo ao lado do vídeo do professor, em câmera lenta.</p>
+        <a class="botao secundario largo" href="#/filmar">Escolher a técnica</a>
+      </section>
       <section class="cartao" aria-labelledby="t-principio">
         <div class="cartao-cabeca"><h3 id="t-principio">Princípio secreto</h3>${principio ? `<span class="selo certo">Hoje: ${principio.acertos} de 2</span>` : ''}</div>
         <p>Três técnicas diferentes, uma ideia em comum. Descubra qual é.</p>

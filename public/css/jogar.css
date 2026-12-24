@@ -125,3 +125,24 @@
 
 .domino > .linha + h3 { margin-top: var(--e-5); }
 .simulado [data-girar] + .apoio { margin-top: var(--e-4); }
+
+/* Filme-se e compare */
+.filmar { overflow-wrap: anywhere; }
+.filmar-lados { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--e-4); align-items: start; margin-top: var(--e-3); }
+.filmar-lados > section { min-width: 0; }
+.filmar-lados h3 { margin: 0 0 var(--e-2); }
+.filmar video, .filmar-tela { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--raio-controle); }
+.filmar video { display: block; background: #000; object-fit: contain; }
+.filmar [hidden] { display: none; }
+.filmar video.espelhado { transform: scaleX(-1); }
+.filmar-tela { display: grid; place-items: center; padding: var(--e-4); text-align: center; background: var(--superficie-2); border: 1.5px dashed var(--borda-campo); }
+.filmar .linha { margin-top: var(--e-2); }
+.filmar input[type="range"] { width: 100%; min-height: 44px; margin: var(--e-1) 0 0; accent-color: var(--fita); }
+.filmar label.botao { position: relative; }
+.filmar label.botao:focus-within { outline: 3px solid var(--foco); outline-offset: 2px; }
+.filmar-controle { position: sticky; bottom: var(--altura-abas); z-index: 2; display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-3); align-items: center; padding: var(--e-3) 0; margin: var(--e-3) 0; background: var(--fundo); }
+@media (hover: hover) and (pointer: fine) { .filmar label.filmar-camera { display: none; } }
+.filmar-corte { max-width: 560px; }
+.filmar select + .apoio { margin-top: var(--e-2); }
+.filmar [data-aviso] { margin-top: var(--e-2); }
+@media (max-width: 700px) { .filmar-lados { gap: var(--e-2); } .filmar-lados h3 { margin-bottom: var(--e-1); } }
