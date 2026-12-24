@@ -89,9 +89,9 @@ O workflow Curadoria gratuita integra os resultados à main sem aprovação huma
 
 A geração usa apenas quatro arquivos em data/videos, quando aplicáveis. São analises.json, quiz-automatico.json, aulas.json e alternativas.json. O segundo passo roda sem as chaves das APIs, regenera os dados públicos, atualiza a versão do cache e roda a suíte completa antes do push. Se a main avançar, o push falha sem sobrescrever a outra versão. O próximo ciclo reprocessa os resultados preservados no cofre. A revisão do commit automático é disparada pelo bot para o mesmo workflow de testes. O Firebase continua com o fluxo separado do proprietário.
 
-O modelo padrão continua sendo Gemini 3.6 Flash. O teto interno é de 18 pedidos diários. A variável GEMINI_ALTERNATIVA_GRATUITA ativa o Gemini 3.8 Flash como reserva desde 22/12/2026. Para desligar, apague a variável no GitHub. A configuração JSON requer modelo, gratuito e videoConfirmado verdadeiros, rpm, tpm e rpd. O teto diário compartilhado permanece.
+O modelo padrão continua sendo Gemini 3.6 Flash. O teto interno é de 18 pedidos diários. A variável GEMINI_ALTERNATIVA_GRATUITA ativa o Gemini 3.8 Flash como reserva desde 22/12/2026. Para desligar, apague a variável no GitHub. A configuração JSON requer modelo, gratuito e videoConfirmado verdadeiros, rpm, tpm e rpd. O teto diário compartilhado permanece. Se o modelo escolhido cair (HTTP 5xx ou sem resposta no prazo), o outro é tentado uma vez na mesma rodada, com nova reserva de cota. O reserva tem 290 segundos para responder, e o principal, 180. Após uma queda, o reserva descansa uma hora. Se recusar o pedido, fica fora por 24 horas. O relatório da rodada mostra cada modelo em separado.
 
-O executor também recebe os lotes `inbox/pedidos/AAAA-MM-DD-lote-<nome>.json` (mesmo formato do comando `ampliar`). Vídeo já conhecido é ignorado, e um lote inválido é recusado sem parar a fila.
+O executor também recebe os lotes `inbox/pedidos/AAAA-MM-DD-lote-<nome>.json` (mesmo formato do comando `ampliar`). Vídeo já conhecido é ignorado, e um lote inválido é recusado sem parar a fila. O relatório mostra o nome do lote e o motivo.
 
 Para fazer o mesmo à mão, na máquina de origem da fila:
 

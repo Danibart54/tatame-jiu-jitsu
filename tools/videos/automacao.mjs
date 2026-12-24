@@ -91,7 +91,7 @@ async function trechos() {
 // Lotes versionados em inbox/pedidos entram na fila do Actions. Vídeo já conhecido é ignorado, então repetir não duplica.
 async function receberLotes(banco) {
   const dir=join(raiz,'inbox/pedidos');
-  const r={novos:0,recusados:0};
+  const r={novos:0,recusados:0,motivos:[]};
   if(!existsSync(dir)) return r;
   for(const nome of readdirSync(dir).filter(n=>/^\d{4}-\d{2}-\d{2}-lote-[\w-]+\.json$/.test(n)).sort()) {
     const arquivo=join(pasta,'fila.json'),lote=lerEstado(arquivo);
@@ -99,7 +99,12 @@ async function receberLotes(banco) {
       const n=await ampliar(banco,lote,lerEstado(join(dir,nome)));
       if(n) gravarEstado(arquivo,lote);
       r.novos+=n;
-    } catch { r.recusados++; }
+    } catch(e) {
+      r.recusados++;
+      // O nome do lote já é público. Do erro, só passam as frases fixas da ampliação.
+      const motivo=/^(Envie de|Proposta de defesa|Técnica ou vídeo|Resposta divergente|A técnica já tem)/.test(e.message)?e.message:'Falha ao consultar os vídeos.';
+      r.motivos.push(nome+' · '+motivo);
+    }
   }
   return r;
 }
@@ -139,7 +144,8 @@ async function executar() {
   restaurar(dados,pasta);
   const banco=curadoria(raiz);
   const cota=controle();
-  const fim=Date.now()+27*60000;
+  // Um vídeo pode levar até 8 minutos (principal e depois reserva). O job tem 40.
+  const fim=Date.now()+22*60000;
   const pausa=Symbol('pausa');
   const tarefas=fila(banco,pasta,async ms=>{
     if(ms>125000 || Date.now()+ms>fim) throw pausa;
@@ -195,7 +201,7 @@ async function executar() {
   const extras=temExtras(atual,filaAtual,guias,tecnicas)?'Há complementos ou pesquisas pendentes.':'Sem complementos ou pesquisas pendentes.';
   const resumo=`### Curadoria gratuita\n${pareceres.length} vídeos triados · ${equipe.tarefas.length} tarefas registradas (inclui verificações e simulações)\n\n${p.processados}/${p.videos} vídeos · ${p.avaliadas}/${p.tecnicas} técnicas avaliadas · ${p.pendentes} pendentes · ${p.falhas} falhas\n\n${notas} avaliações de qualidade · ${filaAtual.pesquisas?.length??0} pesquisas registradas. ${extras}\n\nHoje, ${uso.rpd}/18 solicitações · ${uso.tokens} tokens informados · ${uso.semMedicao} sem medição.\n\n`+
     `Regra automática: ${t.trechos} trechos em ${t.videos} vídeos, para ${t.tecnicas} técnicas · ${t.naoPassaram} vídeos não passaram · ${t.semVerificacao} sem análise ou com consulta vencida\n\n`+
-    `Lotes: ${migrados} vínculos migrados · ${recebidos.novos} candidatos novos · ${recebidos.recusados} lotes recusados\n`;
+    `Lotes: ${migrados} vínculos migrados · ${recebidos.novos} candidatos novos · ${recebidos.recusados} lotes recusados\n`+recebidos.motivos.map(m=>`Lote recusado: ${m}\n`).join('');
   // Só contagens: o registro da rodada é público e o resumo exige login.
   const falta=ids=>ids.filter(id=>!comTrecho.has(id)).length;
   const comTrecho=new Set(Object.values(lerEstado(join(raiz,'data/videos/analises.json'),{})).flatMap(v=>v.trechos.map(x=>x.tecnica_id)));

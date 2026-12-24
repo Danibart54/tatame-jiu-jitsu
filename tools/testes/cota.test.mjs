@@ -147,3 +147,68 @@ test('503 com Retry-After persiste a pausa do provedor mesmo após reinício',as
   await assert.rejects(controle(dir,agora).executar('x',50,consulta,10),/503/);
   assert.equal(chamada.mock.callCount(),1);
 });
+
+test('queda do principal chama o reserva uma vez na mesma rodada, dentro do mesmo teto',async t=>{
+  const {c,avancar,agora}=ambiente(t);
+  const anterior=process.env;
+  t.after(()=>{process.env=anterior;});
+  const principal='gemini-3.6-flash',reserva='gemini-3.8-flash';
+  process.env={...anterior,GEMINI_MODEL:principal,GEMINI_ALTERNATIVA_GRATUITA:
+    JSON.stringify({modelo:reserva,gratuito:true,videoConfirmado:true,rpm:5,tpm:250000,rpd:20})};
+  t.mock.method(Date,'now',agora);
+  c.configurar({gratuito:true,rpm:5,rpd:20,tpm:250000});
+  avancar(86400000);
+  let chamadas=[], cai={};
+  const consulta=async m=>{ chamadas.push(m); if(cai[m]) throw Object.assign(Error('queda'),{status:cai[m]}); return {ok:m}; };
+  const rodar=async()=>{ chamadas=[]; const r=await c.executar('x',50,consulta,10).catch(e=>e.status); return [r?.ok??r,...chamadas]; };
+  // Primeiro uso só abre a janela de medição, que começa no dia seguinte.
+  assert.deepEqual(await rodar(),[principal,principal]);
+  avancar(86400000);
+  cai={[principal]:503};
+  assert.deepEqual(await rodar(),[reserva,principal,reserva]);
+  assert.equal(c.resumo().uso.rpd,2);
+  // Os dois fora do ar: uma tentativa de cada e fim, sem laço.
+  avancar(6*3600000);
+  cai={[principal]:503,[reserva]:504};
+  assert.deepEqual(await rodar(),[504,principal,reserva]);
+  // Menos de uma hora depois o reserva ainda descansa.
+  avancar(120000);
+  assert.deepEqual(await rodar(),[503,principal]);
+  // Na rodada seguinte ele volta, e vai primeiro depois de duas quedas do principal.
+  avancar(6*3600000);
+  cai={[principal]:503};
+  assert.deepEqual(await rodar(),[reserva,reserva]);
+  // Recusa do pedido não é queda: não troca de modelo e tira o reserva por um dia.
+  avancar(60001);
+  cai={[principal]:503,[reserva]:400};
+  avancar(3600000);
+  assert.deepEqual(await rodar(),[400,principal,reserva]);
+  avancar(2*3600000);
+  assert.deepEqual(await rodar(),[503,principal]);
+});
+
+test('sem cota para o segundo pedido, vale a falha original e nada passa do teto',async t=>{
+  const {c,avancar,agora}=ambiente(t);
+  const anterior=process.env;
+  t.after(()=>{process.env=anterior;});
+  process.env={...anterior,GEMINI_MODEL:'gemini-3.6-flash',GEMINI_ALTERNATIVA_GRATUITA:
+    JSON.stringify({modelo:'gemini-3.8-flash',gratuito:true,videoConfirmado:true,rpm:5,tpm:250000,rpd:20})};
+  t.mock.method(Date,'now',agora);
+  c.configurar({gratuito:true,rpm:5,rpd:2,tpm:250000});
+  avancar(86400000);
+  const cair=async()=>{throw Object.assign(Error('queda'),{status:503});};
+  await assert.rejects(c.executar('x',50,cair,10),{status:503});
+  avancar(86400000);
+  await assert.rejects(c.executar('x',50,cair,10),{status:503});
+  assert.equal(c.resumo().uso.rpd,1);
+  assert.equal(c.resumo().limites.rpd,1);
+});
+
+test('demora além do prazo vira 504 e queda de conexão continua 503',async t=>{
+  const {requisitar}=await import('../videos/apis.mjs');
+  let erro=new DOMException('prazo','TimeoutError');
+  t.mock.method(globalThis,'fetch',async()=>{throw erro;});
+  await assert.rejects(requisitar('Gemini','https://example.invalid',10),{status:504});
+  erro=new TypeError('fetch failed');
+  await assert.rejects(requisitar('Gemini','https://example.invalid',10),{status:503});
+});

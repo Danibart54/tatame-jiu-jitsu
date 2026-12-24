@@ -10,10 +10,10 @@ test('pausas de serviço e de cota respeitam o prazo maior e omitem dados privad
   const historico=gerar(429,503,503);
   historico.unshift({modelo,estado:503,em:agora-24*hora});
   const resumo=disponibilidade({modelo,servicoAte:agora+hora},{...cota,ate:agora+2*hora,motivo:'PRIVADO'},historico,agora);
-  assert.match(resumo,/2 HTTP 503/);
-  assert.match(resumo,/1 HTTP 429/);
+  assert.match(resumo,/3 pedidos em 24 h: 0 respondidos, 2 fora do ar \(HTTP 5xx\), 0 sem resposta no prazo, 1 no limite de uso/);
   assert.match(resumo,/14:00:00/);
   assert.match(resumo,/Troca automática desativada/);
+  assert.doesNotMatch(resumo,/Reserva gemini/);
   assert.doesNotMatch(resumo,/PRIVADO/);
 });
 
@@ -38,4 +38,16 @@ test('consultas, limites e respostas recebidas não estendem uma pausa de servi�
   }
   assert.equal(lote.servicoAte,agora+hora);
   assert.match(disponibilidade({modelo}, {...cota,limites:null},[],agora),/incompatível/);
+});
+
+test('o relatório separa principal e reserva, queda e demora',t=>{
+  const antes=process.env.GEMINI_ALTERNATIVA_GRATUITA;
+  t.after(()=>{ if(antes===undefined) delete process.env.GEMINI_ALTERNATIVA_GRATUITA; else process.env.GEMINI_ALTERNATIVA_GRATUITA=antes; });
+  const reserva='gemini-3.8-flash';
+  process.env.GEMINI_ALTERNATIVA_GRATUITA=JSON.stringify({modelo:reserva,gratuito:true,videoConfirmado:true,rpm:5,tpm:250000,rpd:20});
+  const h=[...gerar(503,504),{modelo:reserva,em:agora-1000,estado:504},{modelo:reserva,em:agora,estado:'recebido'}];
+  const resumo=disponibilidade({modelo},cota,h,agora);
+  assert.match(resumo,/Principal gemini-3\.6-flash · 2 pedidos em 24 h: 0 respondidos, 1 fora do ar \(HTTP 5xx\), 1 sem resposta no prazo/);
+  assert.match(resumo,/Reserva gemini-3\.8-flash · 2 pedidos em 24 h: 1 respondidos, 0 fora do ar \(HTTP 5xx\), 1 sem resposta no prazo/);
+  assert.match(resumo,/2 falhas seguidas do principal/);
 });

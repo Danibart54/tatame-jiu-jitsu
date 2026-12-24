@@ -14,8 +14,9 @@ export async function requisitar(servico, url, timeout, opcoes = {}) {
   let resposta;
   try {
     resposta = await fetch(url, { ...opcoes, redirect: 'error', signal: AbortSignal.timeout(timeout) });
-  } catch {
-    throw Object.assign(Error(servico + ' sem resposta. Confira a conexão e tente novamente.'),{status:503});
+  } catch(e) {
+    // Prazo nosso esgotado não é queda do serviço: vira 504 para o relatório separar os dois.
+    throw Object.assign(Error(servico + ' sem resposta. Confira a conexão e tente novamente.'),{status:e?.name==='TimeoutError'?504:503});
   }
   if (servico === 'Gemini' && resposta.status === 429) throw await erroLimite(resposta);
   if(servico==='Gemini' && resposta.status===503) {
@@ -167,7 +168,8 @@ export async function analisarVideo({ youtube_id, disponivel, duracao_seg, tecni
   const resposta = await controle(dir).executar(youtube_id,entrada,selecionado=>{
     modelo=selecionado;
     const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + modelo + ':generateContent';
-    return requisitar('Gemini',url,180000,{
+    // O reserva leva mais tempo por vídeo. O fetch do Node desiste sozinho em 300 segundos.
+    return requisitar('Gemini',url,modelo===modeloAtual()?180000:290000,{
       method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body
     }).catch(erro=>{
       // Uma alternativa incompatível não deve travar o modelo principal.

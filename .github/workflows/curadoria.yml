@@ -19,7 +19,7 @@ jobs:
   acervo:
     if: github.ref == 'refs/heads/main' && github.repository == 'Danibart54/tatame-jiu-jitsu' && (github.event_name == 'workflow_dispatch' || vars.CURADORIA_ATIVA == 'sim')
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 40
     outputs:
       integrado: ${{ steps.integrar.outputs.integrado }}
     steps:

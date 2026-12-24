@@ -1,6 +1,6 @@
 import {consolidarQualidade} from './qualidade.mjs';
 import {analisarVideo,consultarVideos} from './apis.mjs';
-import {controle,modeloAtual,pausa} from './cota.mjs';
+import {controle,modeloAtual,pausa,temporaria} from './cota.mjs';
 
 // Reserva 15 mil tokens para instruções e segurança. A última validação é feita no conector.
 export function janelas(duracao,tpm) {
@@ -152,5 +152,5 @@ export function recuperarServico(lote,lista) {
   return n;
 }
 
-export const falhaTemporaria = e => [500,502,503,504].includes(e.status);
+export const falhaTemporaria = e => temporaria(e.status);
 export const pausarServico = lote => lote.servicoAte=Date.now()+3600000;

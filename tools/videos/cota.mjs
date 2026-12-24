@@ -70,25 +70,37 @@ export function alternativaGratuita() {
   return {modelo:a.modelo,rpm:a.rpm,tpm:a.tpm,rpd:a.rpd};
 }
 
-// Dois 503 consecutivos permitem desviar a próxima reserva. Nunca repetimos
-// uma chamada aqui. Após sucesso, tentar voltar ao principal em uma hora.
-function escolherModelo(d,agora,uso,entrada) {
+const hora=3600000;
+// Queda ou demora do serviço. 504 também marca a resposta que não chegou no prazo do conector.
+export const temporaria = estado => [500,502,503,504].includes(estado);
+
+// O reserva, se puder ser usado agora. Queda dele libera nova tentativa em uma hora,
+// na rodada seguinte. Recusa do pedido ou reserva interrompida bloqueia por um dia.
+function reservaLivre(d,agora,uso,entrada) {
   const principal=modeloAtual();
   const a=alternativaGratuita();
-  if(!a || principal!=='gemini-3.6-flash') { delete d.alternativa; return principal; }
+  if(!a || principal!=='gemini-3.6-flash') { delete d.alternativa; return null; }
   const assinatura=JSON.stringify(a);
   if(d.alternativa?.assinatura!==assinatura) d.alternativa={assinatura,inicio:renovacao(agora)};
   if(!(d.alternativa.inicio<=agora) || uso.rpd>=teto(a.rpd) || uso.rpm>=teto(a.rpm) ||
-      uso.tpm+entrada>teto(a.tpm)) return principal;
+      uso.tpm+entrada>teto(a.tpm)) return null;
+  const ultima=d.historico.findLast(h=>h.modelo===a.modelo);
+  if(ultima && ultima.estado!=='recebido' && agora-ultima.em<(temporaria(ultima.estado)?hora:janela)) return null;
+  return a.modelo;
+}
+
+// Duas quedas seguidas do principal fazem o reserva ir primeiro. Após sucesso
+// do reserva, o principal volta a ser tentado em uma hora.
+function escolherModelo(d,agora,uso,entrada) {
+  const principal=modeloAtual(), reserva=reservaLivre(d,agora,uso,entrada);
+  if(!reserva) return principal;
   const recentes=d.historico.filter(h=>h.em>agora-janela);
-  const ultima=recentes.findLast(h=>h.modelo===a.modelo);
-  if(ultima && ultima.estado!=='recebido') return principal;
+  const ultima=recentes.findLast(h=>h.modelo===reserva);
   const principais=recentes.filter(h=>h.modelo===principal);
   const falha=principais.at(-1);
-  if(falha?.estado!==503 || principais.at(-2)?.estado!==503) return principal;
-  return agora-falha.em<hora || !ultima || ultima.em<falha.em ? a.modelo : principal;
+  if(!temporaria(falha?.estado) || !temporaria(principais.at(-2)?.estado)) return principal;
+  return agora-falha.em<hora || !ultima || ultima.em<falha.em ? reserva : principal;
 }
-const hora=3600000;
 
 export function pausa(motivo,ate) {
   return Object.assign(Error(motivo),{ate});
@@ -168,9 +180,21 @@ export function controle(dir=pasta,relogio=Date.now) {
       d.ate>agora?d.motivo:d.inicio>agora?'Aguardando o primeiro dia completo de medição.':
       ate>agora?'Teto local de requisições atingido.':''};
   }
+  // Queda de um modelo: tenta o outro uma única vez, com nova reserva no mesmo teto diário.
   async function executar(id,estimativa,consulta,videoSeg=0) {
     if(lerEstado(join(dir,'transferencia.json'),null)) throw Error('A fila foi transferida para o Actions.');
-    const {indice,modelo}=alterar(d=>{
+    const primeira=reservar(id,estimativa,videoSeg);
+    try { return await chamar(primeira,consulta,videoSeg); }
+    catch(erro) {
+      if(!videoSeg || erro.ate || !temporaria(erro.status)) throw erro;
+      let outra;
+      try { outra=reservar(id,estimativa,videoSeg,primeira.modelo); }
+      catch { throw erro; } // sem cota ou sem reserva: vale a falha original
+      return chamar(outra,consulta,videoSeg);
+    }
+  }
+  function reservar(id,estimativa,videoSeg,falhou) {
+    return alterar(d=>{
       const {limites,uso,ate,motivo,videoSeg:reservado}=resumo(d);
       if(!limites) throw Error(motivo);
       if(!inteiro(estimativa) || estimativa>limites.tpm)
@@ -184,10 +208,15 @@ export function controle(dir=pasta,relogio=Date.now) {
       }
       if(uso.tpm+estimativa>limites.tpm)
         throw pausa('Reserva de tokens do minuto esgotada.',d.historico.at(-1).em+60001);
-      const em=relogio(), modelo=videoSeg ? escolherModelo(d,em,uso,estimativa) : modeloAtual();
+      const em=relogio(), principal=modeloAtual();
+      const modelo=!videoSeg ? principal : !falhou ? escolherModelo(d,em,uso,estimativa) :
+        falhou===principal ? reservaLivre(d,em,uso,estimativa) : principal;
+      if(!modelo) throw Error('Sem modelo reserva disponível.');
       const indice=d.historico.push({em,id,videoSeg,modelo,entrada:estimativa,estado:'reservado'})-1;
       return {indice,modelo};
     });
+  }
+  async function chamar({indice,modelo},consulta,videoSeg) {
     registrarReserva();
     let resposta,erro;
     try { resposta=videoSeg ? await consulta(modelo) : await consulta(); }
