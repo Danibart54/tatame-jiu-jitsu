@@ -2,7 +2,7 @@ import {monitorarVideos} from './monitor.mjs';
 import {aulasAutomaticas,exportarAlternativas} from './aulas-auto.mjs';
 import {gerarQuizAutomatico} from './quiz-auto.mjs';
 import {disponibilidade,prolongarPausa} from './disponibilidade.mjs';
-import {ordenarPendentes,recuperarServico} from './acervo.mjs';
+import {ordenarPendentes,recuperarServico,semTrecho} from './acervo.mjs';
 import {ampliar,vincularDefesas} from './expansao.mjs';
 import {baixar,gravarRemoto,destinoOcupado,publicarTrechos} from './estado-remoto.mjs';
 import {createECDH} from 'node:crypto';
@@ -91,23 +91,27 @@ async function trechos() {
 // Lotes versionados em inbox/pedidos entram na fila do Actions. Vídeo já conhecido é ignorado, então repetir não duplica.
 async function receberLotes(banco) {
   const dir=join(raiz,'inbox/pedidos');
-  const r={novos:0,recusados:0,motivos:[]};
+  const r={novos:0,recusados:0,itens:0,motivos:[]};
   if(!existsSync(dir)) return r;
   for(const nome of readdirSync(dir).filter(n=>/^\d{4}-\d{2}-\d{2}-lote-[\w-]+\.json$/.test(n)).sort()) {
     const arquivo=join(pasta,'fila.json'),lote=lerEstado(arquivo);
     try {
-      const n=await ampliar(banco,lote,lerEstado(join(dir,nome)));
+      const n=await ampliar(banco,lote,lerEstado(join(dir,nome)),undefined,(item,motivo)=>{
+        r.itens++;
+        r.motivos.push(`Item recusado: ${nome}, item ${item} · ${motivo}`);
+      });
       if(n) gravarEstado(arquivo,lote);
       r.novos+=n;
     } catch(e) {
       r.recusados++;
       // O nome do lote já é público. Do erro, só passam as frases fixas da ampliação.
       const motivo=/^(Envie de|Proposta de defesa|Técnica ou vídeo|Resposta divergente|A técnica já tem)/.test(e.message)?e.message:'Falha ao consultar os vídeos.';
-      r.motivos.push(nome+' · '+motivo);
+      r.motivos.push('Lote recusado: '+nome+' · '+motivo);
     }
   }
   return r;
 }
+const comTrechoPublicado=()=>new Set(Object.values(lerEstado(join(raiz,'data/videos/analises.json'),{})).flatMap(v=>v.trechos.map(x=>x.tecnica_id)));
 // Somente os dados públicos derivados entram na geração. Consulta local nunca faz push.
 function liberarTrechos(banco,lote,legado) {
   const dir=join(raiz,'data/videos');
@@ -169,14 +173,19 @@ async function executar() {
     gravarEstado(join(pasta,'fila.json'),lote);
     checkpoint();
   }
-  if(ordenarPendentes(lote,banco.listar(),tecnicas)) {
+  const publicados=comTrechoPublicado();
+  if(ordenarPendentes(lote,banco.listar(),tecnicas,publicados)) {
     gravarEstado(join(pasta,'fila.json'),lote);
     checkpoint();
   }
+  // Guias e trocas de fora do exame esperam enquanto houver vídeo do exame na fila.
+  const faltam=semTrecho(tecnicas,publicados),porVideo=new Map(lista.map(v=>[v.youtube_id,v]));
+  const doExame=()=>tarefas.ler().pendentes.filter(id=>porVideo.get(id)?.tecnicas.some(t=>faltam.has(t.id))).length;
+  const foco=doExame()?faltam:undefined;
   if(!estado.ate && !(lote.servicoAte>Date.now()) && (lote.pendentes.length || temExtras(lista,lote,guias,tecnicas))) {
     const persistir=()=>{checkpoint(); if(Date.now()>fim) throw pausa;};
     try {
-      await complementarFila(banco,lote,pasta,persistir,equipe.buscar,equipe,guias,tecnicas);
+      await complementarFila(banco,lote,pasta,persistir,equipe.buscar,equipe,guias,tecnicas,{publicados,foco});
       if(lote.pendentes.length) await tarefas.rodar(true,persistir,equipe);
     }
     catch(e) { if(e!==pausa) throw e; }
@@ -201,12 +210,12 @@ async function executar() {
   const extras=temExtras(atual,filaAtual,guias,tecnicas)?'Há complementos ou pesquisas pendentes.':'Sem complementos ou pesquisas pendentes.';
   const resumo=`### Curadoria gratuita\n${pareceres.length} vídeos triados · ${equipe.tarefas.length} tarefas registradas (inclui verificações e simulações)\n\n${p.processados}/${p.videos} vídeos · ${p.avaliadas}/${p.tecnicas} técnicas avaliadas · ${p.pendentes} pendentes · ${p.falhas} falhas\n\n${notas} avaliações de qualidade · ${filaAtual.pesquisas?.length??0} pesquisas registradas. ${extras}\n\nHoje, ${uso.rpd}/18 solicitações · ${uso.tokens} tokens informados · ${uso.semMedicao} sem medição.\n\n`+
     `Regra automática: ${t.trechos} trechos em ${t.videos} vídeos, para ${t.tecnicas} técnicas · ${t.naoPassaram} vídeos não passaram · ${t.semVerificacao} sem análise ou com consulta vencida\n\n`+
-    `Lotes: ${migrados} vínculos migrados · ${recebidos.novos} candidatos novos · ${recebidos.recusados} lotes recusados\n`+recebidos.motivos.map(m=>`Lote recusado: ${m}\n`).join('');
+    `Lotes: ${migrados} vínculos migrados · ${recebidos.novos} candidatos novos · ${recebidos.recusados} lotes recusados · ${recebidos.itens} itens recusados\n`+recebidos.motivos.map(m=>m+'\n').join('');
   // Só contagens: o registro da rodada é público e o resumo exige login.
   const falta=ids=>ids.filter(id=>!comTrecho.has(id)).length;
-  const comTrecho=new Set(Object.values(lerEstado(join(raiz,'data/videos/analises.json'),{})).flatMap(v=>v.trechos.map(x=>x.tecnica_id)));
+  const comTrecho=comTrechoPublicado();
   const exame=tecnicas.filter(x=>x.bloco<=10);
-  process.stdout.write(resumo+`Exame: ${falta(exame.map(x=>x.id))} de ${exame.length} técnicas sem trecho · obrigatórias sem trecho: ${falta(exame.filter(x=>x.obrigatoria).map(x=>x.id))}\n\n`+disponibilidade(filaAtual,extrato,reservas)+'\n');
+  process.stdout.write(resumo+`Exame: ${falta(exame.map(x=>x.id))} de ${exame.length} técnicas sem trecho · obrigatórias sem trecho: ${falta(exame.filter(x=>x.obrigatoria).map(x=>x.id))} · vídeos do exame na fila: ${doExame()}\n\n`+disponibilidade(filaAtual,extrato,reservas)+'\n');
   if(process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY,resumo+
     '\n'+disponibilidade(filaAtual,extrato,reservas)+
     `\n### Conselho de ${p.inicio} a ${p.fim} (Pacífico)\n`+

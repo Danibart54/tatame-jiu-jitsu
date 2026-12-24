@@ -118,3 +118,23 @@ test('a primeira vaga de expansão atende o guia antes de candidatos antigos e m
   assert.equal(lote.extras.buscas,1);
   assert.equal(antigo.modelo,undefined);
 });
+
+test('com o exame na fila, guias e trocas de fora esperam e o complemento do exame continua',async t=>{
+  const dir=mkdtempSync(join(tmpdir(),'fila-exame-'));
+  const env=process.env;
+  process.env={...env,GEMINI_MODEL:'gemini-3.6-flash'};
+  t.after(()=>{process.env=env;rmSync(dir,{recursive:true,force:true});});
+  controle(dir,()=>Date.now()-86400000).configurar({gratuito:true,rpd:20,rpm:5,tpm:250000});
+  const v=(youtube_id,id,extra)=>({youtube_id,tecnicas:[{id,nome:'Técnica '+id}],oficial:false,status:'disponivel',disponivel:true,duracao_seg:30,trechos:[],...extra});
+  const lista=[v('abcdefghij1','N1'),v('abcdefghij2','E1'),v('abcdefghij3','N1',{oficial:true,status:'indisponivel',disponivel:false}),v('abcdefghij4','E1',{oficial:true,status:'indisponivel',disponivel:false})];
+  const banco={listar:()=>lista,obter:id=>lista.find(x=>x.youtube_id===id),candidato(){},verificar(){},analisar:x=>{x.modelo='teste';}};
+  const tecnicas=[{id:'E1',bloco:2},{id:'N1',bloco:14}],guias=[{id:'GU01',nome:'Guarda polvo'}];
+  const analisados=[],buscados=[];
+  const equipe={analisar:async x=>{analisados.push(x.youtube_id);return {trechos:[],avisos:[],uso:{},qualidade:{}};}};
+  const lote={pendentes:['outro'],expansao:['abcdefghij1','abcdefghij2'],falhas:{}};
+  const rodar=foco=>complementarFila(banco,lote,dir,()=>{},async a=>{buscados.push(a.tecnica_id);return [];},equipe,guias,tecnicas,{publicados:new Set(),foco});
+  await rodar(new Set(['E1']));
+  assert.deepEqual([analisados,buscados],[['abcdefghij2'],['E1']]);
+  await rodar(undefined);
+  assert.deepEqual(analisados,['abcdefghij2','abcdefghij1']);
+});

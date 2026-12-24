@@ -2,7 +2,10 @@
 import {propostaAula,consolidarAula,fonteGuias} from './aulas-guias.mjs';
 import {consultarVideos} from './apis.mjs';
 
-export async function ampliar(banco,lote,itens,consultar=consultarVideos) {
+const DUAS='A técnica já tem duas demonstrações ou candidatos ativos.';
+
+// Com `recusar`, o item com problema fica de fora e os outros entram. Sem ele, qualquer erro barra o lote.
+export async function ampliar(banco,lote,itens,consultar=consultarVideos,recusar) {
   if(!Array.isArray(itens) || !itens.length || itens.length>150) throw Error('Envie de 1 a 150 candidatos.');
   const lista=banco.listar();
   const tecnicas=new Set(lista.filter(v=>v.oficial).flatMap(v=>v.tecnicas.map(t=>t.id)));
@@ -16,8 +19,14 @@ export async function ampliar(banco,lote,itens,consultar=consultarVideos) {
     if(v.oficial || !['rejeitado','indisponivel'].includes(v.status))
       quantidades.set(t.id,(quantidades.get(t.id)??0)+1);
   }
-  for(const item of itens) {
-    let {id,youtube_id,nova,nome,ataque_id}=item;
+  const negar=(posicao,motivo)=>{
+    if(!recusar) throw Error(motivo);
+    recusar(posicao+1,motivo);
+  };
+  for(const [posicao,item] of itens.entries()) {
+    let {id,youtube_id,nova,nome,ataque_id}=item??{};
+    // Vídeo que já entrou não precisa provar o vínculo de novo: o lote é relido a cada rodada.
+    if(recusar && vistos.has(youtube_id)) continue;
     // Os códigos DF do lote são provisórios. Só converta quando o ataque
     // identifica um guia de defesa de forma inequívoca. Use a ficha, jamais
     // o título do vídeo, como fonte para o nome enviado à análise.
@@ -30,29 +39,34 @@ export async function ampliar(banco,lote,itens,consultar=consultarVideos) {
          !tecnicas.has(ataque_id) || typeof nome!=='string' || !/^[\p{L}\p{M}0-9 /()–-]{5,110}$/u.test(nome) ||
          nome.trim()!==nome || (nomes.has(id) && nomes.get(id)!==nome) ||
          [...nomes].some(([codigo,n])=>codigo!==id && n?.localeCompare(nome,'pt',{sensitivity:'base'})===0) ||
-         (ataques.has(id) && ataques.get(id)!==ataque_id)) throw Error('Proposta de defesa inválida.');
+         (ataques.has(id) && ataques.get(id)!==ataque_id)) { negar(posicao,'Proposta de defesa inválida.'); continue; }
+    }
+    if((nova!==true && !tecnicas.has(id)) || typeof youtube_id!=='string' || !/^[\w-]{11}$/.test(youtube_id)) { negar(posicao,'Técnica ou vídeo inválido.'); continue; }
+    if(nova===true) {
       nomes.set(id,nome);
       ataques.set(id,ataque_id);
     }
-    if((nova!==true && !tecnicas.has(id)) || typeof youtube_id!=='string' || !/^[\w-]{11}$/.test(youtube_id))
-      throw Error('Técnica ou vídeo inválido.');
     if(vistos.has(youtube_id)) continue;
+    // Sem vaga, nem consulta o YouTube.
+    if(recusar && (quantidades.get(id)??0)>=2) { negar(posicao,DUAS); continue; }
     vistos.add(youtube_id);
-    novos.push({id,youtube_id,...(nova===true?{nome,ataque_id}:{})});
+    novos.push({posicao,id,youtube_id,...(nova===true?{nome,ataque_id}:{})});
   }
   if(!novos.length) return 0;
   const dados=await consultar(novos.map(x=>x.youtube_id));
   if(dados.length!==novos.length || dados.some((v,i)=>v.youtube_id!==novos[i].youtube_id))
     throw Error('Resposta divergente.');
-  const metas=dados.filter(v=>v.disponivel);
-  if(!metas.length) return 0;
+  const entram=new Set();
   for(const [i,v] of dados.entries()) if(v.disponivel) {
-    const {id}=novos[i];
+    const {id,posicao}=novos[i];
     const n=(quantidades.get(id)??0)+1;
-    if(n>2) throw Error('A técnica já tem duas demonstrações ou candidatos ativos.');
+    if(n>2) { negar(posicao,DUAS); continue; }
     quantidades.set(id,n);
+    entram.add(v);
   }
-  for(const [i,v] of dados.entries()) if(v.disponivel) {
+  const metas=[...entram];
+  if(!metas.length) return 0;
+  for(const [i,v] of dados.entries()) if(entram.has(v)) {
     const {id,nome,ataque_id}=novos[i];
     banco.candidato(v.youtube_id,id,nome);
     if(ataque_id) (lote.defesas??={})[id]=ataque_id;

@@ -160,3 +160,19 @@ test('exame vem na frente sem perder vídeo nem interromper análise começada',
   assert.deepEqual(lote.pendentes,['n','o','e1','e2','sumiu']);
   assert.equal(ordenarPendentes(lote,lista,tecnicas),false);
 });
+
+test('entre os do exame sem trecho, o vídeo que cobre mais técnicas por pedido vem antes',()=>{
+  const tecnicas=[...['E1','E2','E3','E4','E5'].map(id=>({id,bloco:3})),{id:'O1',bloco:3,obrigatoria:true},{id:'O2',bloco:3,obrigatoria:true},{id:'N1',bloco:12}];
+  const lista=[video('n',['N1']),video('o2',['O2']),video('e1',['E1']),video('longo',['E1','E2','E3'],6000),video('dupla',['E2','E3']),video('e4',['E4']),video('o',['O1']),video('e5',['E5'])];
+  const publicados=new Set(['O2','E5']);
+  const ordem=l=>priorizarExame(l,tecnicas,publicados).map(v=>v.youtube_id);
+  assert.deepEqual(ordem(lista),['o','dupla','e1','e4','longo','o2','e5','n']);
+  // Vídeo já analisado sem trecho aproveitado não conta como cobertura; nem o que saiu da fila.
+  assert.equal(ordem([{...video('usado',['E1','E2','E3']),modelo:'x'},...lista])[1],'dupla');
+  const lote={pendentes:['n','e4','longo']};
+  ordenarPendentes(lote,lista,tecnicas,publicados);
+  assert.deepEqual(lote.pendentes.at(-1),'n');
+  lote.pendentes=['n','longo'];
+  ordenarPendentes(lote,lista,tecnicas,publicados);
+  assert.deepEqual(lote.pendentes,['longo','n']);
+});

@@ -91,20 +91,22 @@ export function temExtras(lista,lote,guias=[],tecnicas=[]) {
 
 // Até uma busca e três janelas extras por dia enquanto a fila original estiver ativa.
 // Uma pesquisa serve a todos os vídeos problemáticos da mesma técnica.
-export async function complementarFila(banco,lote,dir,checkpoint,buscar=pesquisar,equipe={},guias=[],tecnicas=[]) {
+// `foco`: enquanto o exame tem vídeo na fila, só entram complementos das técnicas do exame sem trecho.
+export async function complementarFila(banco,lote,dir,checkpoint,buscar=pesquisar,equipe={},guias=[],tecnicas=[],{publicados,foco}={}) {
   const cota=controle(dir);
   const {renova,ate,limites,modelo}=cota.resumo();
   if(lote.servicoAte>Date.now() || ate || !limites || modelo!=='gemini-3.6-flash') return;
   const salvar=()=>{gravarEstado(join(dir,'fila.json'),lote); checkpoint();};
-  const lista=priorizarExame(banco.listar(),tecnicas);
+  const lista=priorizarExame(banco.listar(),tecnicas,publicados);
+  const noFoco=v=>!foco || v.tecnicas.some(t=>foco.has(t.id));
   const prioridades=equipe.revisar?.(lista).filter(r=>r.proxima==='Pesquisar substituição')??[];
-  const ativos=necessidades(lista,lote).filter(a=>!lote.pesquisas?.some(p=>!p.portugues && p.tecnica_id===a.tecnica_id));
-  const trocaPrioritaria=ativos.find(a=>prioridades.some(r=>r.video===a.youtube_id && r.tecnicas.includes(a.tecnica_id)))??ativos[0]??portuguesPendente(lista,lote,tecnicas);
-  const guia=guiaPendente(lista,lote,guias);
+  const ativos=necessidades(lista,lote).filter(a=>(!foco || foco.has(a.tecnica_id)) && !lote.pesquisas?.some(p=>!p.portugues && p.tecnica_id===a.tecnica_id));
+  const trocaPrioritaria=ativos.find(a=>prioridades.some(r=>r.video===a.youtube_id && r.tecnicas.includes(a.tecnica_id)))??ativos[0]??(foco?undefined:portuguesPendente(lista,lote,tecnicas));
+  const guia=foco?undefined:guiaPendente(lista,lote,guias);
   // Revezamento por pesquisa concluída, sem ampliar o limite diário.
   const ultima=lote.pesquisas?.at(-1);
   const alvo=guia && (!trocaPrioritaria || !ultima?.guia) ? guia : trocaPrioritaria;
-  if(!alvo && !pendentes(lista,lote).length) return;
+  if(!alvo && !pendentes(lista,lote).some(noFoco)) return;
   if(lote.extras?.renova!==renova) lote.extras={renova,pedidos:0,buscas:0};
   const extra=lote.extras;
   const principal=lote.pendentes.length>0;
@@ -131,7 +133,7 @@ export async function complementarFila(banco,lote,dir,checkpoint,buscar=pesquisa
       salvar();
     }
   }
-  const fila=pendentes(priorizarExame(banco.listar(),tecnicas),lote);
+  const fila=priorizarExame(pendentes(banco.listar(),lote).filter(noFoco),tecnicas,publicados);
   // Uma pesquisa recém-feita não deve aguardar todas as ampliações antigas.
   // Priorize o primeiro candidato de guia dentro da vaga de ampliação.
   const novos=new Set(lote.expansao??[]);
