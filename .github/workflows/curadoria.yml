@@ -25,7 +25,8 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          # Os passos que leem conteúdo de fora rodam sem a credencial do Git; só o último passo a recebe.
+          # A credencial do Git não fica no disco. Só dois passos a recebem: o que grava o estado cifrado
+          # (o programa a tira do ambiente e usa apenas no push) e o que envia o commit conferido.
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
@@ -44,6 +45,7 @@ jobs:
         if: "!inputs.preparar && vars.CURADORIA_ATIVA == 'sim'"
         env:
           CURADORIA_CHAVE: ${{ secrets.CURADORIA_CHAVE }}
+          CREDENCIAL_GIT: ${{ github.token }}
           TATAME_RELATORIO: ${{ runner.temp }}/projeto-tatame.json
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CURADORIA_AUTONOMA: "sim"

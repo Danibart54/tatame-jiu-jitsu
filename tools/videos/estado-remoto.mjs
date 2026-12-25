@@ -3,9 +3,26 @@ import {cifrar} from './cofre.mjs';
 import {execFileSync} from 'node:child_process';
 const raiz=fileURLToPath(new URL('../../',import.meta.url));
 const ref='refs/heads/estado-curadoria';
-const git=(args,input)=>execFileSync('git',args,{cwd:raiz,input,encoding:'utf8',maxBuffer:32*1024*1024,
-  stdio:['pipe','pipe','pipe'],env:{...process.env,GIT_AUTHOR_NAME:'Tatame',GIT_COMMITTER_NAME:'Tatame',
-    GIT_AUTHOR_EMAIL:'curadoria@users.noreply.github.com',GIT_COMMITTER_EMAIL:'curadoria@users.noreply.github.com'}}).trim();
+// No GitHub, a credencial sai do ambiente assim que o programa abre e só volta para o comando que grava:
+// o resto da rodada, que lê conteúdo de fora, nunca a vê.
+const credencial=process.env.CREDENCIAL_GIT;
+delete process.env.CREDENCIAL_GIT;
+export function ambienteGit(args,senha,base=process.env) {
+  const env={...base,GIT_AUTHOR_NAME:'Tatame',GIT_COMMITTER_NAME:'Tatame',
+    GIT_AUTHOR_EMAIL:'curadoria@users.noreply.github.com',GIT_COMMITTER_EMAIL:'curadoria@users.noreply.github.com'};
+  if(senha && args[0]==='push') Object.assign(env,{GIT_CONFIG_COUNT:'1',GIT_CONFIG_KEY_0:'http.https://github.com/.extraheader',
+    GIT_CONFIG_VALUE_0:'AUTHORIZATION: basic '+Buffer.from('x-access-token:'+senha).toString('base64')});
+  return env;
+}
+const git=(args,input)=>{
+  try {
+    return execFileSync('git',args,{cwd:raiz,input,encoding:'utf8',maxBuffer:32*1024*1024,
+      stdio:['pipe','pipe','pipe'],env:ambienteGit(args,credencial)}).trim();
+  } catch {
+    // A mensagem do Git pode trazer endereço ou credencial: sai só o nome da etapa.
+    throw Object.assign(Error('Falha no Git.'),{etapa:args[0]==='push'?'gravar no GitHub (permissão de gravação)':'ler do GitHub'});
+  }
+};
 let anterior;
 export function baixar() {
   git(['fetch','--no-tags','origin',ref]);

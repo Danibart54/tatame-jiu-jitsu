@@ -144,3 +144,29 @@ test('preparação distingue segredo ausente ou curto sem imprimir o valor',()=>
     }),e=>e.status===1 && motivo.test(e.stderr.toString()) && !e.stderr.toString().includes('exemplo-teste'));
   }
 });
+
+test('no Actions, quem grava recebe a credencial do Git e o resto da rodada não a vê',async()=>{
+  const {ambienteGit}=await import('../videos/estado-remoto.mjs'),base={PATH:'x'};
+  assert.equal(ambienteGit(['push','origin','a:b'],'senha',base).GIT_CONFIG_VALUE_0,'AUTHORIZATION: basic '+Buffer.from('x-access-token:senha').toString('base64'));
+  for(const args of [['fetch'],['show'],['ls-remote'],['commit-tree']]) assert.ok(!JSON.stringify(ambienteGit(args,'senha',base)).includes('AUTHORIZATION'),args[0]);
+  assert.ok(!('GIT_CONFIG_COUNT' in ambienteGit(['push'],undefined,base)),'no computador do dono vale o login dele');
+  // Lido como texto: o passo que roda “executar” precisa da credencial, e só ele e o envio final podem tê-la.
+  const passos=readFileSync(new URL('../../.github/workflows/curadoria.yml',import.meta.url),'utf8').replaceAll('\r\n','\n').split(/\n      - /).slice(1);
+  const com=passos.filter(p=>p.split('\n').some(l=>/^\s+\w+: \$\{\{ github\.token \}\}/.test(l)) && !p.includes('gh workflow run'));
+  assert.deepEqual(com.map(p=>/name: (.*)/.exec(p)[1]),['Processar fila privada','Enviar o commit conferido']);
+  assert.match(com[0],/CREDENCIAL_GIT: [\s\S]*automacao\.mjs executar/);
+  assert.match(passos[0],/persist-credentials: false/);
+});
+
+test('falha ao gravar o estado diz a etapa, sem mostrar endereço nem credencial',t=>{
+  const dir=mkdtempSync(join(tmpdir(),'simulacao-'));
+  t.after(()=>rmSync(dir,{recursive:true,force:true}));
+  const env={PATH:process.env.PATH,HOME:dir,GIT_CONFIG_NOSYSTEM:'1',CREDENCIAL_GIT:'segredo-de-teste'};
+  execFileSync('git',['init'],{cwd:dir,env,stdio:'pipe'});
+  execFileSync('git',['remote','add','origin',join(dir,'nao-existe.git')],{cwd:dir,env,stdio:'pipe'});
+  cpSync(new URL('../videos/',import.meta.url),join(dir,'tools/videos'),{recursive:true});
+  writeFileSync(join(dir,'prova.mjs'),`import {gravarRemoto} from './tools/videos/estado-remoto.mjs';
+    try { gravarRemoto(Buffer.alloc(32),'o',{}); } catch(e) { console.log(JSON.stringify([e.etapa,e.message,process.env.CREDENCIAL_GIT??null])); }`);
+  const saida=execFileSync(process.execPath,['prova.mjs'],{cwd:dir,env,encoding:'utf8',stdio:'pipe'});
+  assert.deepEqual(JSON.parse(saida),['gravar no GitHub (permissão de gravação)','Falha no Git.',null]);
+});
