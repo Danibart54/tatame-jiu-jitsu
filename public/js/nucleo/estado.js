@@ -9,6 +9,7 @@ export { FAIXAS, POSICOES_FINAL };
 // Progresso do aluno: estado, regras (revisão espaçada, sequências, metas,
 // conquistas) e estatísticas derivadas. Tudo salvo localmente.
 import { base, guiasDefesa, tecnica, nomeBloco, tecnicasDaFase } from './dados.js';
+import { limparArquivo, limparEstado } from './limpar.js';
 import { hoje, somarDias, inicioSemana, paraChave, diferencaDias, rodizioDiario } from './datas.js';
 
 // v1 → v2 (ADR 006): análises de anos encerrados viram resumo em `analisesArquivadas`; o detalhe vai para o arquivo anual.
@@ -39,7 +40,7 @@ function estadoInicial() {
     conquistas: {},
     videosCustom: {},
     trilhaAtual: null,
-    // Desafio "Cadeia do parceiro": partidas unidas pelo id entre aparelhos; recorde e elos fracos são derivados delas.
+    // "Cena a cena" (antes, "Cadeia do parceiro"): partidas unidas pelo id entre aparelhos; recorde e elos fracos são derivados delas.
     cadeia: { partidas: [] },
     // Área Jogar: lutas de baralho (unidas pelo id), baralho escolhido (vale a edição mais recente) e o princípio de cada dia.
     jogos: { partidas: [], baralho: { ids: [], editadoEm: null }, principios: {}, consertos: {}, leitura: {}, simulados: [], domino: null },
@@ -94,12 +95,15 @@ const MIGRACOES = {
 };
 
 export function migrar(salvo) {
-  if (!salvo || typeof salvo !== 'object') return null;
+  if (!salvo || typeof salvo !== 'object' || Array.isArray(salvo)) return null;
   let e = salvo;
-  for (let v = e.versao ?? 1; v < VERSAO_ESTADO; v++) e = MIGRACOES[v](e);
+  // Número de versão estragado conta como o primeiro formato: as migrações só acrescentam.
+  const versao = Number.isInteger(e.versao) && e.versao > 0 ? e.versao : 1;
+  if (versao !== e.versao) e = { ...e, versao };
+  for (let v = versao; v < VERSAO_ESTADO; v++) e = MIGRACOES[v](e);
   // Campos ausentes recebem o padrão.
   const ini = estadoInicial();
-  salvo = e;
+  salvo = limparEstado(e, ini);
   return {
     ...ini, ...salvo,
     config: { ...ini.config, ...salvo.config },
@@ -246,6 +250,8 @@ function salvar() {
 
 // ---------- sincronização entre aparelhos ----------
 const ouvintesMudanca = new Set();
+/** Há algo registrado neste aparelho? */
+export const temRegistros = () => idsRegistros(estado).length > 0;
 /** Avisado quando o estado é trocado por dados vindos de outro aparelho. */
 export const aoMudarDeFora = (fn) => ouvintesMudanca.add(fn);
 
@@ -430,12 +436,14 @@ const arquivoVazio = () => ({ anos: {}, tecnicas: {} });
 const anoVazio = () => ({ fechadoEm: null, total: 0, ids: '', dias: {}, tecnicas: {} });
 const listaDia = (x) => (x?.[0] ? String(x[0]).split(',') : []);
 
+// Dia e técnica do resumo são listas curtas ([textos, n, n] e [n, n]); outra coisa ali travaria a abertura do app.
+const contas = (x) => Object.fromEntries(Object.entries(x && typeof x === 'object' ? x : {}).filter(([, l]) => Array.isArray(l)));
 function normalizarArquivadas(x) {
   const r = arquivoVazio();
   if (!x || typeof x !== 'object') return r;
   for (const [ano, v] of Object.entries(x.anos ?? {})) {
     if (!/^\d{4}$/.test(ano) || !v || typeof v !== 'object') continue;
-    r.anos[ano] = { ...anoVazio(), ...v, ids: typeof v.ids === 'string' ? v.ids : '', dias: { ...v.dias }, tecnicas: { ...v.tecnicas } };
+    r.anos[ano] = { ...anoVazio(), ...v, ids: typeof v.ids === 'string' ? v.ids : '', dias: contas(v.dias), tecnicas: contas(v.tecnicas) };
   }
   for (const [id, t] of Object.entries(x.tecnicas ?? {})) {
     if (t && typeof t === 'object') r.tecnicas[id] = { ts: t.ts ?? 0, erradas: Array.isArray(t.erradas) ? t.erradas : [], vistas: Array.isArray(t.vistas) ? t.vistas : [] };
@@ -658,8 +666,10 @@ export function aplicarRedirecionamentos(mapa = {}) {
 
 /** Recebe o progresso de outro aparelho: mescla, salva aqui e avisa a tela. */
 export function receberDeFora(remoto) {
-  const antes = JSON.stringify(estado);
+  let antes;
   try {
+    // Compara na mesma forma: um número guardado como texto não é novidade de outro aparelho.
+    antes = JSON.stringify(mesclar(estado, estado));
     estado = mesclar(estado, remoto);
     reconhecerFaixas();
   } catch (e) {
@@ -912,6 +922,7 @@ export function salvarTreino(dados) {
   // criadoEm é fixado no primeiro registro e nunca muda ao editar (é o que vale para a sequência de dias).
   const criadoEm = anterior ? anterior.criadoEm ?? null : agora;
   const treino = normalizarTreino({ ...dados, id: dados.id ?? novoId(), criadoEm, editadoEm: agora });
+  if ('duracaoMin' in treino) treino.duracaoMin = Number(treino.duracaoMin) || 0; // o formulário entrega texto
   if (treino.plano?.testou && TESTOU[treino.plano.testou]) treino.plano = { ...treino.plano, ...TESTOU[treino.plano.testou] };
   const i = estado.treinos.findIndex((t) => t.id === treino.id);
   if (i >= 0) estado.treinos[i] = treino; else estado.treinos.push(treino);
@@ -1227,11 +1238,11 @@ export function excluirTrecho(youtubeId, id) {
 /** Quantos trechos estão marcados. */
 export const totalTrechos = () => Object.values(estado.trechos).reduce((n, l) => n + l.length, 0);
 
-/** JSON dos trechos para a sessão principal levar à base (`data/`). */
+/** JSON dos trechos para a base, que é pública: a nota do aluno fica de fora. */
 export function exportarTrechos() {
   const trechos = Object.entries(estado.trechos).flatMap(([youtube_id, lista]) => lista.map((x) => ({
     youtube_id, tecnica_id: x.tecnicaId ?? null, inicio_seg: x.inicio_seg, fim_seg: x.fim_seg ?? null,
-    ...(x.nota ? { nota: x.nota } : {}), ...(x.etapa ? { etapa: x.etapa } : {}),
+    ...(x.etapa ? { etapa: x.etapa } : {}),
     ...(x.favorito ? { favorito: true } : {}), marcado_por: 'dono', em: x.editadoEm,
   })));
   return JSON.stringify({ app: 'tatame', tipo: 'trechos', exportadoEm: new Date().toISOString(), trechos }, null, 2);
@@ -1485,42 +1496,18 @@ export function definirNivelMobilidade(nivel) {
   salvar();
 }
 
-// ---------- desafio "Cadeia do parceiro" ----------
-// O app narra a reação do parceiro e você escolhe a continuação entre 4. Até 5 elos.
-// Não conta para a meta do dia, nem para a sequência de análises, nem para a de dias:
-// as partidas ficam fora de `analises`. Elo errado só sugere revisão (nada é agendado aqui).
-export const ELOS_CADEIA = 5;
+// ---------- "Cena a cena" (antes, "Cadeia do parceiro") ----------
+// As regras estão em jogos/cena.js; aqui só ficam as partidas, fora de `analises`: não contam para a meta do dia
+// nem para as sequências, e a cena errada não agenda revisão.
+// A cena acertada só depois da dica (`quase`) não soma nem quebra a sequência.
+const maiorSequencia = (elos) => elos.reduce(([maior, agora], l) => { const n = l.acertou ? agora + !l.quase : 0; return [Math.max(maior, n), n]; }, [0, 0])[0];
 
-/** Técnica que pode ser elo: tem reação do parceiro e uma continuação que existe na base. */
-export const podeSerElo = (t) => !!(t && t.reacao_parceiro && t.continuacao && tecnica(t.continuacao));
-
-/** Monta um elo a partir de uma técnica: a certa é a continuação; as erradas vêm das conexões e de vizinhas do bloco. */
-export function eloCadeia(id) {
-  const t = tecnica(id);
-  if (!podeSerElo(t)) return null;
-  const certa = tecnica(t.continuacao).id;
-  const usadas = new Set([t.id, certa]);
-  const erradas = [];
-  const add = (x) => { if (x && !usadas.has(x) && tecnica(x) && erradas.length < 3) { usadas.add(x); erradas.push(x); } };
-  misturar(t.conexoes ?? []).forEach(add);
-  // Só 2 das conexões; a terceira errada vem do bloco, para variar.
-  if (erradas.length > 2) { usadas.delete(erradas.pop()); }
-  misturar(base.tecnicas.filter((x) => x.bloco === t.bloco).map((x) => x.id)).forEach(add);
-  misturar(base.tecnicas.map((x) => x.id)).forEach(add);
-  return { de: t.id, reacao: t.reacao_parceiro, certa, opcoes: misturar([certa, ...erradas]) };
-}
-
-/** Técnica de partida: entre as estudadas que podem ser elo (ou qualquer uma, se ainda não estudou nenhuma). */
-export function inicioCadeia(filtro = () => true) {
-  const pode = base.tecnicas.filter((t) => podeSerElo(t) && filtro(t));
-  const estudadas = pode.filter((t) => estudada(t.id));
-  const lista = estudadas.length ? estudadas : pode;
-  return lista.length ? lista[Math.floor(Math.random() * lista.length)].id : null;
-}
-
-/** Guarda uma partida: elos = [{ de, certa, escolhida, acertou }]. */
+/**
+ * Guarda uma partida: elos = [{ de, certa, escolhida, acertou, quase? }], com a primeira escolha de cada cena.
+ * acertos = maior sequência certa: antes o erro encerrava a partida, então o recorde vale igual nas duas versões.
+ */
 export function registrarCadeia({ inicio, elos }) {
-  const partida = { id: novoId(), data: hoje(), ts: Date.now(), inicio, elos, acertos: elos.filter((l) => l.acertou).length };
+  const partida = { id: novoId(), data: hoje(), ts: Date.now(), inicio, elos, acertos: maiorSequencia(elos) };
   estado.cadeia.partidas.push(partida);
   salvar();
   return partida;
@@ -1529,10 +1516,10 @@ export function registrarCadeia({ inicio, elos }) {
 /** Recorde de elos certos seguidos numa partida. */
 export const recordeCadeia = () => Math.max(0, ...estado.cadeia.partidas.map((p) => p.acertos ?? 0));
 
-/** Elos fracos: técnicas em que o último elo jogado foi errado (o mais recente primeiro). */
+/** Onde travou: técnicas em que a última escolha foi errada (a mais recente primeiro). */
 export function elosFracos() {
   const ultimo = new Map();
-  for (const p of estado.cadeia.partidas) for (const l of p.elos ?? []) ultimo.set(l.de, { ...l, ts: p.ts });
+  for (const p of estado.cadeia.partidas) for (const l of p.elos ?? []) ultimo.set(l.de, { ...l, ts: p.ts, data: p.data });
   return [...ultimo.values()].filter((l) => !l.acertou && tecnica(l.de)).sort((a, b) => (b.ts ?? 0) - (a.ts ?? 0));
 }
 
@@ -1780,7 +1767,7 @@ export function lerBackup(texto) {
     throw new Error('Arquivo não parece um backup do Tatame.');
   }
   if ((bruto.versao ?? 1) > VERSAO_ESTADO) throw new Error('Este backup foi feito por uma versão mais nova do app. Recarregue a página para atualizar e tente de novo.');
-  return { estado: migrar(bruto), arquivo: dados.arquivo && typeof dados.arquivo === 'object' ? dados.arquivo : null };
+  return { estado: migrar(bruto), arquivo: dados.arquivo ? limparArquivo(dados.arquivo) : null };
 }
 
 /**
@@ -1801,11 +1788,16 @@ function voltarPara(novo, arquivo) {
 
 /** Importa um backup. Antes, guarda o progresso atual para "Desfazer importação" (7 dias). */
 export function importar(texto) {
-  const { estado: novo, arquivo } = lerBackup(texto);
+  const { estado: novo, arquivo } = lerBackup(texto), copia = armazenamento?.lerLocal?.(CHAVE_ANTES_IMPORTAR) ?? null;
   if (armazenamento?.gravarLocal && !armazenamento.gravarLocal(CHAVE_ANTES_IMPORTAR, { em: new Date().toISOString(), estado })) {
     throw new Error('Não há espaço neste aparelho para guardar a cópia do progresso atual. Nada foi mudado.');
   }
-  voltarPara(novo, arquivo);
+  const antes = estado;
+  // Se o arquivo quebrar o app, nada muda: volta o que estava aqui, neste aparelho e na nuvem.
+  try { voltarPara(novo, arquivo); } catch (e) {
+    estado = antes; armazenamento?.salvar(antes); armazenamento?.gravarLocal?.(CHAVE_ANTES_IMPORTAR, copia); // o “Desfazer” anterior continua valendo
+    throw new Error('Este backup está estragado e não pôde ser importado. Nada foi mudado.', { cause: e });
+  }
 }
 
 /** A última importação ainda pode ser desfeita? Devolve { em } ou null (depois de 7 dias, a cópia é apagada). */

@@ -39,7 +39,7 @@ Leia `equipe/contexto.md` (o projeto em uma página) e `equipe/metodo.md` (como 
 - *Posso tirar conferência para economizar?* Não. Verificador, fiscal, fontes e prova cega ficam.
 - *Posso aumentar a cota do Gemini?* Não. É gratuita, com teto diário comum a todos.
 - *Quem anota o uso?* A sessão principal, com `node tools/uso.mjs registrar` e `avaliar`. Ninguém edita o CSV à mão.
-- *Custo de uma roda completa?* Cerca de 450 mil tokens com agentes separados. O modo solo custa uma fração.
+- *Custo de uma roda completa?* Cerca de 1,4 milhão de tokens com agentes separados (média de 59 mil por agente em 25/12/2026). O modo solo custa uma fração.
 
 ## Entrega
 
@@ -51,5 +51,5 @@ Leia `equipe/contexto.md` (o projeto em uma página) e `equipe/metodo.md` (como 
 
 <!-- roda:inicio -->
 Fase **Ajuste**. Sua pergunta: *O que custou caro e trouxe pouco?*
-Quem contesta você: Supervisor dos agentes. Você contesta: Preparador de competição e Arquiteto do projeto. Faça uma objeção só, a mais forte, com prova.
+Quem contesta você: Supervisor dos agentes. Você contesta: Preparador de competição e Arquiteto do projeto e Medidor do celular. Faça uma objeção só, a mais forte, com prova.
 <!-- roda:fim -->

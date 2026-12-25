@@ -3,17 +3,23 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // Fechadura do app. Sem o documento acesso/lista, qualquer conta Google pode guardar o próprio progresso.
+    // Com ele (criado no console, campo "uids" com a lista de contas), só essas contas entram. Ninguém lê nem muda a lista pelo app.
+    function liberada() {
+      return !exists(/databases/$(database)/documents/acesso/lista)
+        || request.auth.uid in get(/databases/$(database)/documents/acesso/lista).data.uids;
+    }
     // Quem está logado e é o dono do documento usuarios/{uid}.
-    // Para deixar o app só para você, troque a linha "return ..." por:
-    //   return request.auth != null && request.auth.uid == uid && request.auth.token.email == 'SEU_EMAIL@gmail.com';
     function dono(uid) {
-      return request.auth != null && request.auth.uid == uid;
+      return request.auth != null && request.auth.uid == uid && liberada();
     }
 
     match /usuarios/{uid} {
       allow read, delete: if dono(uid);
       // O progresso é gravado como texto JSON no campo "estado" (limite de ~900 KB).
       allow create, update: if dono(uid)
+        && request.resource.data.keys().hasOnly(['app', 'estado', 'atualizadoEm'])
+        && request.resource.data.app == 'tatame'
         && request.resource.data.estado is string
         && request.resource.data.estado.size() < 900000;
     }
@@ -24,7 +30,7 @@ service cloud.firestore {
     match /usuarios/{uid}/arquivo/{ano} {
       allow read, delete: if dono(uid);
       allow create, update: if dono(uid)
-        && ano.matches('^[0-9]{4}$')
+        && ano.matches('^20[0-9]{2}$')
         && request.resource.data.keys().hasOnly(['app', 'ano', 'analises', 'atualizadoEm'])
         && request.resource.data.ano == ano
         && request.resource.data.analises is string

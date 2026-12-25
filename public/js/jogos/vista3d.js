@@ -36,6 +36,11 @@ export function pintarCena(canvas, pose, { vista = 'lado', destaque = [], movend
   });
 }
 
+// Muitos desenhos ao mesmo tempo prendem o celular: sai um, a tela responde, sai o próximo.
+const fila = [];
+function andar() { fila.shift()(); if (fila.length) setTimeout(andar); }
+const naFila = (f) => { if (fila.push(f) === 1) setTimeout(andar); };
+
 /** Desenho parado, sem botões. Só pinta quando aparece na tela. */
 export function miniatura(el, pose, { camera = [-26, 20], rotulo = '', proporcao = 0.7, poses = [pose], silhueta = false, sombra = true, margem = 0.05 } = {}) {
   const canvas = document.createElement('canvas');
@@ -45,7 +50,7 @@ export function miniatura(el, pose, { camera = [-26, 20], rotulo = '', proporcao
   el.replaceChildren(canvas);
   const pintar = () => pintarEm(canvas, pose, { largura: canvas.clientWidth || 160, proporcao, giro: camera[0], altura: camera[1], poses, destaque: [], fino: Math.min(2, devicePixelRatio || 1), margem, silhueta, sombra });
   if (!('IntersectionObserver' in globalThis)) { requestAnimationFrame(pintar); return canvas; }
-  const olho = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { olho.disconnect(); pintar(); } }, { rootMargin: '200px' });
+  const olho = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { olho.disconnect(); naFila(() => { if (canvas.isConnected) pintar(); }); } }, { rootMargin: '200px' });
   olho.observe(canvas);
   return canvas;
 }
@@ -57,7 +62,7 @@ export function miniatura(el, pose, { camera = [-26, 20], rotulo = '', proporcao
  */
 export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotulo, proporcao = 0.66, contatos = [], aoTocar = null, angulos = true, dica = true }) {
   el.classList.add('boneco3d');
-  el.innerHTML = `<div class="boneco3d-palco" tabindex="0" role="img"><canvas aria-hidden="true"></canvas><svg class="boneco3d-seta" aria-hidden="true"></svg><div class="boneco3d-marcas"></div></div>
+  el.innerHTML = `<div class="boneco3d-palco" tabindex="0" role="${aoTocar ? 'group' : 'img'}"><canvas aria-hidden="true"></canvas><svg class="boneco3d-seta" aria-hidden="true"></svg><div class="boneco3d-marcas"></div></div>
     ${angulos ? `<div class="boneco3d-angulos" role="group" aria-label="Ângulo da vista">${ANGULOS.map(([id, nome]) => `<button type="button" class="chip" data-angulo="${id}" aria-pressed="${id === 'melhor'}">${nome}</button>`).join('')}</div>` : ''}`;
   const palco = el.querySelector('.boneco3d-palco'), canvas = el.querySelector('canvas'), marcas = el.querySelector('.boneco3d-marcas'), seta = el.querySelector('svg');
   palco.setAttribute('aria-label', `${rotulo}${dica ? '. Arraste para girar ou use as setas do teclado' : ''}`);
@@ -94,9 +99,11 @@ export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotu
       }
     }
   }
+  // Câmera e corpos podem pedir desenho no mesmo quadro: sai um desenho só, e nenhum pedido cancela o do outro.
+  let emMovimento = false;
   function atualizar(movendo = false) {
-    cancelAnimationFrame(pedido); clearTimeout(descanso);
-    pedido = requestAnimationFrame(() => { if (!el.isConnected) return; desenhar(movendo); if (movendo) descanso = setTimeout(() => atualizar(), 140); });
+    clearTimeout(descanso); emMovimento = movendo;
+    pedido ||= requestAnimationFrame(() => { pedido = 0; if (!el.isConnected) return; desenhar(emMovimento); if (emMovimento) descanso = setTimeout(() => atualizar(), 140); });
   }
   const botao = (id) => el.querySelectorAll('[data-angulo]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.angulo === id)));
   function girar(g, a, id = '', ms = 420) {
@@ -115,7 +122,7 @@ export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotu
   el.querySelectorAll('[data-angulo]').forEach((b) => { b.onclick = () => { const [g, a] = ANGULOS.find(([id]) => id === b.dataset.angulo)[2] ?? inicial; girar(g, a, b.dataset.angulo); }; });
   // No toque, o dedo na horizontal gira e na vertical continua rolando a página.
   let dedo = null;
-  palco.onpointerdown = (e) => { if (e.button || e.target.closest('button')) return; cancelAnimationFrame(viagem); dedo = [e.pointerId, e.clientX, e.clientY]; };
+  palco.onpointerdown = (e) => { if (e.button || e.target.closest('button')) return; cancelAnimationFrame(viagem); if (mescla) { mescla = null; atualizar(); } dedo = [e.pointerId, e.clientX, e.clientY]; };
   palco.onpointermove = (e) => {
     if (dedo?.[0] !== e.pointerId) return;
     if (!palco.hasPointerCapture(e.pointerId)) { if (Math.abs(e.clientX - dedo[1]) + Math.abs(e.clientY - dedo[2]) < 4) return; palco.setPointerCapture(e.pointerId); }

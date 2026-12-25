@@ -54,7 +54,7 @@ export function urlEmbed({ youtube_id, inicio_seg, fim_seg }) {
   const p = new URLSearchParams({ playsinline: '1', rel: '0', modestbranding: '1' });
   if (inicio_seg != null) p.set('start', String(inicio_seg));
   if (fim_seg != null) p.set('end', String(fim_seg));
-  return `https://www.youtube-nocookie.com/embed/${youtube_id}?${p}`;
+  return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtube_id)}?${p}`;
 }
 
 /**

@@ -12,7 +12,9 @@ const versao=1;
 export const responsaveis=Object.freeze({
   planejar:'supervisor-agentes', pesquisar:'pesquisador-videos', verificar:'verificador-videos',
   analisar:'analista-video', avaliar:'curador-posicoes', auditar:'professor-quiz',
-  conferir:'verificador-integridade', encaminhar:'diretor-agentes',...especialidades
+  conferir:'verificador-integridade', encaminhar:'diretor-agentes',
+  medirCelular:'medidor-celular',testarAcesso:'testador-acesso',vigiarDados:'guardiao-privacidade',conferirFontes:'conferidor-fontes',
+  ...especialidades
 });
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const contar=itens=>Object.fromEntries(Object.entries(Object.groupBy(itens,x=>x.status)).map(([k,g])=>[k,g.length]));

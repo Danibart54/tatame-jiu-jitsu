@@ -51,5 +51,5 @@ Perder progresso salvo. Pôr chave, painel ou resposta de API em `public/`. Usar
 
 <!-- roda:inicio -->
 Fase **Entrada**. Sua pergunta: *Como isso entra no que já existe sem virar bagunça?*
-Quem contesta você: Otimizador de eficiência.
+Quem contesta você: Otimizador de eficiência. Você contesta: Guardião da privacidade. Faça uma objeção só, a mais forte, com prova.
 <!-- roda:fim -->

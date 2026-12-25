@@ -115,7 +115,7 @@ export function anotar(quadroTexto, respostas) {
 
 // ── Levar o time para outro projeto ──
 function perfilGenerico(p, dados, projeto) {
-  const g = p.generico, le = p.fase === 'entrada' ? 'Read, Glob, Grep, Bash, Write, Edit' : p.fase === 'controle' ? 'Read, Glob, Grep, Bash' : 'Read, Glob, Grep, Bash, Write', rede = ['radar', 'casos', 'porteiro', 'pesquisador'].includes(g.id) ? ', WebSearch, WebFetch' : '';
+  const g = p.generico, le = p.fase === 'entrada' ? 'Read, Glob, Grep, Bash, Write, Edit' : p.fase === 'controle' ? 'Read, Glob, Grep, Bash' : 'Read, Glob, Grep, Bash, Write', rede = ['radar', 'casos', 'porteiro', 'pesquisador', 'fontes'].includes(g.id) ? ', WebSearch, WebFetch' : '';
   return `---\nname: ${p.id}\ndescription: ${g.missao} Use quando a pergunta for "${p.pergunta}"\ntools: ${le}${rede}\n---\n\n` +
     `Você é o **${g.nome}** do projeto ${projeto}. ${g.missao}\n\n## Comece por aqui\n\nLeia \`equipe/contexto.md\` (o projeto) e \`equipe/metodo.md\` (como pensar e entregar). Só depois abra outros arquivos.\n\n` +
     `## Passos\n\n${g.passos.map((x, i) => `${i + 1}. ${x}`).join('\n')}\n\n## Entrega\n\n${g.entrega}\n\n## Não faça\n\n${g.limite}\n\n## Dúvidas já respondidas\n\nNenhuma ainda. Cada rodada pode acrescentar até uma aqui.\n\n## Na Roda\n\n<!-- roda:inicio -->\n${blocoDaRoda(p, dados)}\n<!-- roda:fim -->\n`;

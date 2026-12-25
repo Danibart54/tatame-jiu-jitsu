@@ -15,9 +15,11 @@ Um Worker no plano grátis (`nuvem/lembrete/worker.mjs`) acorda a cada 5 minutos
 - **Texto do aviso:** vai cifrado para o aparelho. O endereço só pode ser de um serviço de aviso conhecido.
 - **Aparelho que desligou os avisos** é apagado na primeira recusa.
 
+Ao ligar o primeiro aparelho, o serviço pergunta ao Firestore, com o login do próprio aluno, se aquela conta pode ler o próprio progresso. Assim a lista `acesso/lista` (ADR 012) vale também aqui. Ele pede só o campo `app` e não guarda a resposta.
+
 ## Publicar uma mudança
 
-`npx wrangler@latest deploy --config nuvem/lembrete/wrangler.jsonc`, com o login do dono já feito. O endereço fica em `public/js/nucleo/lembrete-config.js`. Vazio, o app esconde o lembrete.
+`npx wrangler@4.177.0 deploy --config nuvem/lembrete/wrangler.jsonc`, com o login do dono já feito. O endereço fica em `public/js/nucleo/lembrete-config.js`. Vazio, o app esconde o lembrete.
 
 ## Limites
 

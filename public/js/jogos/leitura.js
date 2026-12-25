@@ -28,9 +28,14 @@ function grupo(posicao) {
 }
 const parecidas = (a, b) => a === b || (/^guarda/i.test(a) && /^guarda/i.test(b));
 
+// Montar o esqueleto é a parte cara e as poses do arquivo não mudam: cada uma é medida uma vez só.
+const medidas = new WeakMap();
 const juntas = (pose) => {
-  const { azul, laranja, membros } = esqueleto(pose);
-  return [azul, laranja].flatMap((c) => [c.quadril, c.ombro, c.cabeca]).concat(membros.flatMap((m) => m.pontos.slice(1))).map(projetar);
+  if (!medidas.has(pose)) {
+    const { azul, laranja, membros } = esqueleto(pose);
+    medidas.set(pose, [azul, laranja].flatMap((c) => [c.quadril, c.ombro, c.cabeca]).concat(membros.flatMap((m) => m.pontos.slice(1))).map(projetar));
+  }
+  return medidas.get(pose);
 };
 export function diferenca(a, b) {
   const x = juntas(a), y = juntas(b);

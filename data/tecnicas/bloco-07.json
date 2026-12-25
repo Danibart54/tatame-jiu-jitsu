@@ -1688,11 +1688,12 @@
         "principal": false
       }
     ],
-    "reacao_parceiro": "Afasta a cabeça",
-    "continuacao": "M08",
+    "reacao_parceiro": "Põe o antebraço no seu pescoço",
+    "continuacao": "L01",
     "conexoes": [
       "G10",
-      "M08"
+      "M08",
+      "L01"
     ],
     "videos": [
       {
@@ -1782,21 +1783,21 @@
         {
           "id": "L09-Q5",
           "tipo": "continuacao",
-          "enunciado": "Do 100 kg você sobe para a montada. Como continua o ezequiel ali?",
+          "enunciado": "Você fecha o ezequiel e ele põe o antebraço no seu pescoço, empurrando. O que você faz?",
           "alternativas": [
-            "Mesma manga, a outra mão atrás da cabeça dele",
-            "Duas mãos cruzadas e fundas na gola dele",
-            "Mãos invertidas na gola, girando o corpo",
-            "Braço dele preso no pescoço pela sua cabeça"
+            "Solta a manga e prende o punho dele no chão",
+            "Solta a manga e começa a pegada de novo",
+            "Abre os cotovelos para alcançar o pescoço",
+            "Levanta o peito para dar espaço e encaixar"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: é o ezequiel da montada (M08), a mesma pegada em outra posição.",
-            "Duas mãos cruzadas na gola é a gola cruzada da montada (M05), outro ataque.",
-            "Mãos invertidas girando o corpo é o baseball (L05), feito do 100 kg.",
-            "Prender o braço dele com a cabeça é o katagatame (L04), não o ezequiel."
+            "Certo: ao empurrar, ele afasta o braço do corpo. Dali, a figura 4 leva à americana (L01).",
+            "A pegada nova encontra o mesmo antebraço no caminho.",
+            "Abrir os cotovelos é o erro comum: o aperto some e o braço dele continua ali.",
+            "Levantar o peito tira o peso e ajuda o empurrão dele."
           ],
-          "tecnica_relacionada": "M08"
+          "tecnica_relacionada": "L01"
         },
         {
           "id": "L09-Q6",
@@ -1829,7 +1830,7 @@
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: afastar a cabeça é a reação dele; o peso segue o pescoço.",
+            "Certo: o peso segue o pescoço, e o antebraço não perde o encaixe.",
             "Recomeçar a pegada dá tempo para ele fugir do 100 kg.",
             "Abrir os cotovelos é o erro comum; o aperto some.",
             "Levantar o peito tira o peso e dá a ele espaço para escapar."

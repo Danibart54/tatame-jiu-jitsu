@@ -1,5 +1,6 @@
 // Área Jogar: regra do dia, princípio secreto, chefão da semana e baralho. Tudo é treino livre.
 import * as B from '../jogos/baralho.js';
+import { DECISOES } from '../jogos/cena.js';
 import { base, posicaoDoTexto, serveNoFoco, tecnica } from '../nucleo/dados.js';
 import { dataCurta, hoje } from '../nucleo/datas.js';
 import * as E from '../nucleo/estado.js';
@@ -78,9 +79,9 @@ export function renderJogar(el) {
     </div>
     <h3 class="grupo-titulo">Ligar e decidir</h3>
     <div class="entradas">
+      ${entradaHtml('#/cadeia', 'elos', 'Cena a cena', 'O boneco luta, o parceiro reage e você escolhe o próximo golpe.', `<span class="selo">Recorde: ${E.recordeCadeia()} de ${DECISOES}</span>`)}
       ${entradaHtml('#/domino', 'domino', 'Efeito dominó', 'Cada técnica começa onde a anterior terminou.', jogos.domino ? `<span class="selo sol">Recorde: ${jogos.domino.pontos}</span>` : '')}
       ${entradaHtml('#/principio', 'ideia', 'Princípio secreto', 'Três técnicas diferentes, uma ideia em comum.', principio ? `<span class="selo certo">Hoje: ${principio.acertos} de 2</span>` : '')}
-      ${entradaHtml('#/cadeia', 'elos', 'Cadeia do parceiro', 'Ele reage, você escolhe a continuação.', `<span class="selo">Recorde: ${E.recordeCadeia()} de ${E.ELOS_CADEIA}</span>`)}
       ${entradaHtml('#/simulador', 'alvo', 'Simulador de combate', 'Um lance por vez, com ou sem relógio.')}
     </div>
     <h3 class="grupo-titulo">Com o corpo</h3>

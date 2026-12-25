@@ -5,6 +5,7 @@ import { hoje, somarDias } from '../nucleo/datas.js';
 import * as E from '../nucleo/estado.js';
 import { sorteador } from '../nucleo/sorteio.js';
 import { entradaHtml, esc, ICONES, toast } from '../nucleo/ui.js';
+import { avisar } from '../nucleo/leitor.js';
 import { montarRelogio, pararRelogio, seloDuracao } from './relogio.js';
 
 const TELAS = { corpo: telaCorpo, respirar: telaRespirar, forca: telaForca, habito: telaHabito, mente: telaMente, lutas: telaLutas, cultura: telaCultura, nomes: telaNomes, rounds: telaRounds };
@@ -134,7 +135,7 @@ function telaMente(el) {
 function telaLutas(el) {
   el.innerHTML = `${topo('Outras lutas', 'O que muda na regra, o que você já leva pronto e o que vale trazer para o seu jogo.')}
     ${A.LUTAS.map((l, i) => `<details class="cartao" name="lutas"${i ? '' : ' open'}><summary>${esc(l.nome)}</summary><p><strong>${esc(l.resumo)}</strong></p>${lista(l.regra)}
-      <h4>Você já leva</h4><div class="chips">${l.leva.map(linkTecnica).join('')}</div><h4>Vale estudar</h4><div class="chips">${l.pega.map(linkTecnica).join('')}</div>
+      <h3 class="menor">Você já leva</h3><div class="chips">${l.leva.map(linkTecnica).join('')}</div><h3 class="menor">Vale estudar</h3><div class="chips">${l.pega.map(linkTecnica).join('')}</div>
       <p class="alem-roube"><strong>Traga para cá:</strong> ${esc(l.roube)}</p></details>`).join('')}
     <p class="sutil pequeno">Regras resumidas. Para competir, leia o regulamento do evento.</p>`;
 }
@@ -182,14 +183,14 @@ function telaRounds(el) {
   };
 }
 function placar(el) {
-  const jogadas = [];
+  const jogadas = [], soma = (q) => jogadas.filter((j) => j[0] === q).reduce((s, j) => s + j[2], 0);
+  const dizer = () => avisar(`Você ${soma('eu')}, parceiro ${soma('ele')}`);
   const desenhar = () => {
-    const soma = (q) => jogadas.filter((j) => j[0] === q).reduce((s, j) => s + j[2], 0);
     el.innerHTML = `<div class="placar-topo">${[['eu', 'Você'], ['ele', 'Parceiro']].map(([q, n]) => `<div class="${q}"><span>${n}</span><b class="num">${soma(q)}</b></div>`).join('')}</div>
       <div class="placar-botoes">${['eu', 'ele'].map((q) => `<div role="group" aria-label="${q === 'eu' ? 'Pontos seus' : 'Pontos dele'}">${A.PONTOS.map(([n, v], i) => `<button type="button" class="botao discreto" data-q="${q}" data-p="${i}">${n} <b>+${v}</b></button>`).join('')}</div>`).join('')}</div>
       ${jogadas.length ? `<button type="button" class="botao texto" data-desfazer>Desfazer: ${esc(jogadas.at(-1)[1])}</button>` : '<p class="sutil pequeno sem-margem">Pontos do jiu-jitsu esportivo com kimono. A posição precisa ficar firme por 3 segundos.</p>'}`;
-    el.querySelectorAll('[data-p]').forEach((b) => { b.onclick = () => { const [n, v] = A.PONTOS[b.dataset.p], onde = `[data-q="${b.dataset.q}"][data-p="${b.dataset.p}"]`; jogadas.push([b.dataset.q, n, v]); desenhar(); el.querySelector(onde).focus({ preventScroll: true }); }; });
-    el.querySelector('[data-desfazer]')?.addEventListener('click', () => { jogadas.pop(); desenhar(); });
+    el.querySelectorAll('[data-p]').forEach((b) => { b.onclick = () => { const [n, v] = A.PONTOS[b.dataset.p], onde = `[data-q="${b.dataset.q}"][data-p="${b.dataset.p}"]`; jogadas.push([b.dataset.q, n, v]); desenhar(); dizer(); el.querySelector(onde).focus({ preventScroll: true }); }; });
+    el.querySelector('[data-desfazer]')?.addEventListener('click', () => { jogadas.pop(); desenhar(); dizer(); });
   };
   desenhar();
 }

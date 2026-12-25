@@ -5,6 +5,8 @@ const PROJETO = 'jiu-jitsu-machine', SITE = 'https://jiu-jitsu-machine.web.app';
 const ORIGENS = [SITE, 'https://jiu-jitsu-machine.firebaseapp.com'];
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 const JANELA = 3 * 60, APARELHOS = 5; // minutos em que o aviso ainda faz sentido; aparelhos por aluno
+// O plano grátis dá mil gravações por dia: com estes tetos, ninguém de fora consegue gastar a cota do dono.
+const ALUNOS = 20, GRAVACOES = 20, MAIOR = 4000; // alunos no total; gravações por aluno por dia; tamanho do pedido
 // Só os serviços de aviso dos navegadores: o endereço vem do aparelho e não pode apontar para outro lugar.
 const SERVICOS = /^https:\/\/((fcm|jmt17)\.googleapis\.com|([a-z0-9-]+\.)*push\.apple\.com|([a-z0-9-]+\.)*push\.services\.mozilla\.com|([a-z0-9-]+\.)*notify\.windows\.com)\//;
 
@@ -34,13 +36,20 @@ export function inscricaoValida(x) {
 
 /* ---------- quem está pedindo ---------- */
 let chavesGoogle = { em: 0, lista: [] };
+export const esquecerChaves = () => { chavesGoogle = { em: 0, lista: [] }; };
 /** Confere o crachá do login (Firebase) e devolve o código do aluno. */
 export async function aluno(cabecalho, agora = Date.now(), buscar = fetch) {
   const [h, c, a] = (cabecalho ?? '').replace(/^Bearer /, '').split('.');
   if (!a) throw Error('sem login');
   const topo = JSON.parse(new TextDecoder().decode(de64(h))), corpo = JSON.parse(new TextDecoder().decode(de64(c))), s = agora / 1000;
   if (topo.alg !== 'RS256' || corpo.aud !== PROJETO || corpo.iss !== `https://securetoken.google.com/${PROJETO}` || !corpo.sub || corpo.exp < s || corpo.iat > s + 300) throw Error('login vencido');
-  if (agora - chavesGoogle.em > 36e5 || !chavesGoogle.lista.some((k) => k.kid === topo.kid)) chavesGoogle = { em: agora, lista: (await (await buscar('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com')).json()).keys };
+  // Crachá falso com chave inventada não pode virar uma busca no Google a cada pedido.
+  const velha = agora - chavesGoogle.em;
+  if (velha > 36e5 || (velha > 6e4 && !chavesGoogle.lista.some((k) => k.kid === topo.kid))) {
+    const { keys } = await (await buscar('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com')).json();
+    if (!Array.isArray(keys)) throw Error('o Google não respondeu: tente de novo');
+    chavesGoogle = { em: agora, lista: keys };
+  }
   const jwk = chavesGoogle.lista.find((k) => k.kid === topo.kid);
   if (!jwk) throw Error('login desconhecido');
   const chave = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
@@ -49,14 +58,18 @@ export async function aluno(cabecalho, agora = Date.now(), buscar = fetch) {
 }
 
 /* ---------- chave de aviso: nasce aqui e nunca sai daqui ---------- */
+const chaves = new WeakMap(); // por armazenamento: evita uma leitura a cada pedido
 export async function chaveAviso(kv) {
+  if (chaves.has(kv)) return chaves.get(kv);
   let jwk = await kv.get('chave', 'json');
   if (!jwk) {
     const par = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
     jwk = await crypto.subtle.exportKey('jwk', par.privateKey);
     await kv.put('chave', JSON.stringify(jwk));
   }
-  return { jwk, publica: b64(juntar(new Uint8Array([4]), de64(jwk.x), de64(jwk.y))) };
+  const chave = { jwk, publica: b64(juntar(new Uint8Array([4]), de64(jwk.x), de64(jwk.y))) };
+  chaves.set(kv, chave);
+  return chave;
 }
 async function assinar({ jwk, publica }, endpoint, agora) {
   const parte = (x) => b64(texto.encode(JSON.stringify(x)));
@@ -99,22 +112,53 @@ async function mandar(kv, aparelhos, tipo, agora) {
 
 /* ---------- guardar ---------- */
 // O que o relógio precisa fica no rótulo da chave: uma leitura por rodada, seja qual for o número de alunos.
-const gravar = (kv, id, dados, m) => (dados.aparelhos.length ? kv.put('u:' + id, JSON.stringify(dados), { metadata: m }) : kv.delete('u:' + id));
+// Sem aparelho, sobra só o contador de gravações, que some em um dia: apagar na hora deixaria ligar e desligar sem fim.
+const gravar = (kv, id, dados, m) => (dados.aparelhos.length ? kv.put('u:' + id, JSON.stringify(dados), { metadata: m })
+  : kv.put('u:' + id, '{"aparelhos":[]}', { metadata: { gd: m.gd, gn: m.gn }, expirationTtl: 86400 }));
 async function ler(kv, id) {
   const { value, metadata } = await kv.getWithMetadata('u:' + id, 'json');
   return { dados: value ?? { aparelhos: [] }, m: metadata ?? {} };
 }
+
+/** Conta a gravação de hoje deste aluno. Devolve o rótulo novo ou null se passou do teto. */
+export function contarGravacao(m, agora) {
+  const dia = Math.floor(agora / 864e5), n = m.gd === dia ? (m.gn ?? 0) : 0;
+  return n >= GRAVACOES ? null : { ...m, gd: dia, gn: n + 1 };
+}
+const recusa = (erro, status) => Response.json({ erro }, { status });
+/** A mesma fechadura do progresso (firestore.rules): conta que não pode ler o próprio progresso também não liga o lembrete. */
+async function liberada(cabecalho) {
+  const { sub } = JSON.parse(new TextDecoder().decode(de64(cabecalho.split('.')[1])));
+  const r = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJETO}/databases/(default)/documents/usuarios/${encodeURIComponent(sub)}?mask.fieldPaths=app`, { headers: { Authorization: cabecalho } });
+  return r.ok || r.status === 404;
+}
+const cheio = new WeakMap(); // vagas cheias até tal hora: não conta de novo a cada tentativa
 
 async function atender(pedido, env) {
   const url = new URL(pedido.url), kv = env.LEMBRETES;
   if (url.pathname === '/chave' && pedido.method === 'GET') return Response.json({ chave: (await chaveAviso(kv)).publica });
   let id;
   try { id = await aluno(pedido.headers.get('Authorization')); } catch (e) { return Response.json({ erro: e.message }, { status: 401 }); }
-  if (+(pedido.headers.get('Content-Length') ?? 0) > 4000) return Response.json({ erro: 'pedido grande demais' }, { status: 413 });
-  const corpo = pedido.method === 'POST' ? await pedido.json().catch(() => null) : null, { dados, m } = await ler(kv, id);
+  if (+(pedido.headers.get('Content-Length') ?? 0) > MAIOR) return recusa('pedido grande demais', 413);
+  const bruto = pedido.method === 'POST' ? await pedido.text() : '';
+  if (bruto.length > MAIOR) return recusa('pedido grande demais', 413);
+  let corpo = null;
+  try { corpo = JSON.parse(bruto); } catch { /* cada caminho confere o que precisa */ }
+  const { dados, m: antes } = await ler(kv, id), sair = url.pathname === '/desligar';
+  // Desligar sempre pode: só grava se havia aparelho, e religar já conta.
+  const m = contarGravacao(antes, Date.now()) ?? (sair ? antes : null);
+  if (!m) return recusa('muitas mudanças hoje: tente amanhã', 429);
   switch (`${pedido.method} ${url.pathname}`) {
     case 'POST /ligar': {
       if (!inscricaoValida(corpo)) return Response.json({ erro: 'inscrição inválida' }, { status: 400 });
+      if (!dados.aparelhos.length) {
+        if (!await liberada(pedido.headers.get('Authorization'))) return recusa('esta conta não tem acesso', 403);
+        // Quem desligou hoje ainda tem o contador guardado: volta sem disputar vaga.
+        if (!antes.gd) {
+          if (Date.now() < (cheio.get(kv) ?? 0)) return recusa('sem vagas', 403);
+          if ((await kv.list({ prefix: 'u:', limit: ALUNOS + 1 })).keys.length >= ALUNOS) { cheio.set(kv, Date.now() + 6e5); return recusa('sem vagas', 403); }
+        }
+      }
       const { endpoint, p256dh, auth } = corpo.aparelho;
       dados.aparelhos = [...dados.aparelhos.filter((a) => a.endpoint !== endpoint), { endpoint, p256dh, auth }].slice(-APARELHOS);
       // Ligar depois do horário não dispara na hora: começa amanhã.
@@ -135,8 +179,8 @@ async function atender(pedido, env) {
       return Response.json({ ok: entregues > 0, entregues });
     }
     case 'POST /desligar': {
-      dados.aparelhos = dados.aparelhos.filter((a) => a.endpoint !== corpo?.endpoint);
-      await gravar(kv, id, dados, m);
+      const ficam = dados.aparelhos.filter((a) => a.endpoint !== corpo?.endpoint);
+      if (ficam.length !== dados.aparelhos.length) await gravar(kv, id, { aparelhos: ficam }, m);
       return Response.json({ ok: true });
     }
     default: return Response.json({ erro: 'não existe' }, { status: 404 });
@@ -161,9 +205,18 @@ export default {
       for (const { name, metadata } of pagina.keys) {
         const dia = deveAvisar(metadata, agora);
         if (!dia) continue;
-        const { dados } = await ler(kv, name.slice(2));
-        const { vivos } = await mandar(kv, dados.aparelhos, 'dia', agora);
-        await gravar(kv, name.slice(2), { aparelhos: vivos }, { ...metadata, enviado: dia });
+        // Um aluno com problema não pode deixar os outros sem aviso.
+        try {
+          // A listagem pode vir atrasada: confere no registro se o dia não acabou de ser cumprido.
+          const id = name.slice(2), { dados, m } = await ler(kv, id);
+          if (!deveAvisar(m, agora)) continue;
+          const { vivos, entregues } = await mandar(kv, dados.aparelhos, 'dia', agora);
+          // Serviço de aviso fora do ar: tenta na próxima rodada em vez de dar o dia por avisado.
+          if (!entregues && vivos.length) continue;
+          // O aluno pode ter mudado o horário ou ligado outro aparelho durante o envio: vale o que está guardado agora.
+          const mortos = new Set(dados.aparelhos.filter((a) => !vivos.includes(a)).map((a) => a.endpoint)), atual = await ler(kv, id);
+          await gravar(kv, id, { aparelhos: atual.dados.aparelhos.filter((a) => !mortos.has(a.endpoint)) }, { ...atual.m, enviado: dia });
+        } catch { /* tenta de novo daqui a cinco minutos */ }
       }
       cursor = pagina.list_complete ? null : pagina.cursor;
     } while (cursor);

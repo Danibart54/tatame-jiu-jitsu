@@ -531,6 +531,90 @@
     "entrega": "Registro de decisões, cada uma em até cinco linhas.",
     "limite": "Mudança que só o dono pode autorizar vira pergunta pronta."
    }
+  },
+  {
+   "n": 25,
+   "id": "medidor-celular",
+   "nome": "Medidor do celular",
+   "fase": "controle",
+   "pergunta": "O que trava, demora ou falha na mão do aluno?",
+   "contesta": "otimizador-eficiencia",
+   "roda": 2,
+   "generico": {
+    "id": "aparelho",
+    "nome": "Medidor do aparelho",
+    "missao": "Mede o produto no aparelho e na rede de quem usa, não nos do time.",
+    "passos": [
+     "Meça com processador lento, rede ruim e sem rede.",
+     "Ache a causa antes de propor.",
+     "Repita a pior medida três vezes."
+    ],
+    "entrega": "Tabela com medida, limite, causa e correção.",
+    "limite": "Não mude o limite para passar."
+   }
+  },
+  {
+   "n": 26,
+   "id": "testador-acesso",
+   "nome": "Testador de acesso",
+   "fase": "controle",
+   "pergunta": "Dá para usar sem enxergar bem, sem mouse e sem movimento?",
+   "contesta": "designer-visual",
+   "roda": 3,
+   "generico": {
+    "id": "acesso",
+    "nome": "Testador de acesso",
+    "missao": "Usa o produto com leitor de tela, teclado e letra grande.",
+    "passos": [
+     "Percorra cada fluxo só com o teclado.",
+     "Confira nome, ordem, contraste e aviso do que muda.",
+     "Escreva o caminho para repetir cada falha."
+    ],
+    "entrega": "Falhas da mais grave para a mais leve, com a correção.",
+    "limite": "Não redesenhe: aponte e proponha."
+   }
+  },
+  {
+   "n": 27,
+   "id": "guardiao-privacidade",
+   "nome": "Guardião da privacidade",
+   "fase": "controle",
+   "pergunta": "Que dado sai daqui, e quem consegue ler?",
+   "contesta": "arquiteto-projeto",
+   "roda": 3,
+   "generico": {
+    "id": "guardiao",
+    "nome": "Guardião",
+    "missao": "Confere se segredo ou dado pessoal está saindo para onde não devia.",
+    "passos": [
+     "Procure chave e dado pessoal nos arquivos e no histórico.",
+     "Siga cada campo salvo até onde ele chega.",
+     "Compare com o que foi prometido a quem usa."
+    ],
+    "entrega": "Dado, por onde sai, quem lê e como corrigir, sem repetir o dado.",
+    "limite": "Não entre em conta nem troque chave."
+   }
+  },
+  {
+   "n": 28,
+   "id": "conferidor-fontes",
+   "nome": "Conferidor de fontes",
+   "fase": "controle",
+   "pergunta": "A fonte diz isso mesmo?",
+   "contesta": "curador-posicoes",
+   "roda": 2,
+   "generico": {
+    "id": "fontes",
+    "nome": "Conferidor de fontes",
+    "missao": "Abre cada fonte e diz se ela sustenta a afirmação.",
+    "passos": [
+     "Escreva a afirmação em uma frase que possa ser falsa.",
+     "Abra a página e ache o trecho.",
+     "Dê o veredito: sustenta, em parte ou não sustenta."
+    ],
+    "entrega": "Tabela com afirmação, duas fontes, veredito e a redação que elas sustentam.",
+    "limite": "Não invente link nem use só o título."
+   }
   }
  ]
 }

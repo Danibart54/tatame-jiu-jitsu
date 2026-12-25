@@ -397,19 +397,10 @@ console.log('Item 2: só a 1ª tentativa do dia em cada posição soma na sequê
   ok('sequência já salva não é recalculada');
 }
 
-console.log('Item 3: cadeia do parceiro');
+console.log('Item 3: Cena a cena (partidas guardadas; as escolhas estão em testes/cena.test.mjs)');
 {
   salvo = null; E.iniciar(arm);
-  const elo = E.eloCadeia('S01');
   const tS = base.porId.get('S01');
-  assert.equal(elo.certa, tS.continuacao);
-  assert.equal(elo.opcoes.length, 4);
-  assert.equal(new Set(elo.opcoes).size, 4);
-  assert.ok(elo.opcoes.includes(tS.continuacao) && !elo.opcoes.includes('S01'));
-  assert.ok(elo.opcoes.filter((id) => tS.conexoes.includes(id) && id !== tS.continuacao).length >= 1);
-  ok('elo: a certa é a continuação, 3 erradas das conexões e do bloco, sem repetir');
-  assert.ok(base.tecnicas.filter((t) => !E.podeSerElo(t)).every((t) => E.eloCadeia(t.id) === null));
-  ok('só técnicas com reação do parceiro e continuação viram elo');
   const metaAntes = E.analisesFeitasNoDia();
   const seqAntes = JSON.stringify(E.obter().sequencia);
   const p = E.registrarCadeia({ inicio: 'S01', elos: [
@@ -437,6 +428,13 @@ console.log('Item 3: cadeia do parceiro');
   salvo = { treinos: [] }; E.iniciar(arm);
   assert.deepEqual(E.obter().cadeia, { partidas: [] });
   ok('mesclar une as partidas pelo id; estado antigo ganha cadeia vazia');
+  const elo = (acertou) => ({ de: 'S01', certa: 'S02', escolhida: acertou ? 'S02' : 'S04', acertou });
+  assert.equal(E.registrarCadeia({ inicio: 'S01', elos: [true, true, false, true].map(elo) }).acertos, 2);
+  assert.equal(E.registrarCadeia({ inicio: 'S01', elos: [elo(true), { ...elo(true), quase: true }, elo(true)] }).acertos, 2, 'a dica não soma nem quebra a sequência');
+  E.obter().cadeia.partidas.unshift({ id: 'antiga', data: '2026-12-20', ts: 1, inicio: 'S01', elos: [elo(true), elo(true), elo(true), elo(false)], acertos: 3 });
+  assert.equal(E.recordeCadeia(), 3);
+  assert.equal(E.elosFracos().length, 0, 'a última escolha de S01 foi certa');
+  ok('o recorde é a maior sequência certa, igual nas partidas antigas e nas novas');
 }
 
 console.log('Item 4: "Testou a técnica?" depois do treino');

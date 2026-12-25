@@ -13,6 +13,7 @@ export const especialidades=Object.freeze({
 });
 const ambitos={
   arquitetura:'Projeto',interface:'Projeto',organizar:'Projeto',fiscalizar:'Projeto',
+  medirCelular:'Projeto',testarAcesso:'Projeto',vigiarDados:'Projeto',conferirFontes:'Projeto',
   ...Object.fromEntries(Object.keys(treino).map(k=>[k,'Simulação local'])),
   otimizar:'Eficiência'
 };

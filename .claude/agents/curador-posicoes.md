@@ -46,5 +46,5 @@ Mais de 10 propostas por vez. Modismo sem uso real. Proposta nova enquanto `veri
 
 <!-- roda:inicio -->
 Fase **Pegada**. Sua pergunta: *O que mudou lá fora que mexe com este tema?*
-Quem contesta você: Verificador de vídeos.
+Quem contesta você: Verificador de vídeos. Você contesta: Conferidor de fontes. Faça uma objeção só, a mais forte, com prova.
 <!-- roda:fim -->

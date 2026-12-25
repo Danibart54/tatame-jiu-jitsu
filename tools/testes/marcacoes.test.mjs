@@ -28,7 +28,8 @@ test('etapas, notas e favoritos sobrevivem à edição, cópia e mesclagem por i
   iniciar(E.mesclar(antes, E.obter()));
   const {trechos} = JSON.parse(E.exportarTrechos());
   assert.equal(trechos.length, 1);
-  assert.equal(trechos[0].nota, 'Base');
+  assert.equal(trechos[0].nota, undefined, 'a nota é pessoal e a base é pública');
+  assert.equal(Object.values(E.obter().trechos)[0][0].nota, 'Base');
   assert.equal(trechos[0].favorito, true);
   assert.equal(trechos[0].etapa, 'Entrada');
 });

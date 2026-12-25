@@ -100,6 +100,7 @@ function perguntaSombra(el) {
       ver.className = 'botao discreto';
       ver.hidden = false;
       el.querySelector('[data-perguntas]').hidden = false;
+      if (document.activeElement === document.body) el.querySelector('[data-perguntas] button').focus({ preventScroll: true });
     }, TEMPO_SOMBRA);
   };
   ver.onclick = mostrar;
@@ -148,7 +149,7 @@ function perguntaAntes(el) {
     <div data-cena></div>
     <p class="sem-margem" data-passo>${esc(t.passos[x.passo])}.</p>
     <h3 id="q-antes">O que vem agora?</h3>
-    <div class="opcoes-pose" role="group" aria-labelledby="q-antes">${x.opcoes.map((o, i) => `<button type="button" data-opcao="${i}"><span data-mini></span><span>Opção ${'ABC'[i]}</span></button>`).join('')}</div>
+    <div class="opcoes-pose" role="group" aria-labelledby="q-antes">${x.opcoes.map((o, i) => `<button type="button" data-opcao="${i}"><span data-mini></span><span>Opção ${'ABC'[i]}<span class="visual-oculto">: ${esc(banco.poses[o.pose].posicao)}</span></span></button>`).join('')}</div>
     <div data-retorno role="status"></div><div class="mt-3" data-acoes></div></div>`;
   el.querySelectorAll('[data-mini]').forEach((m, i) => miniatura(m, banco.poses[x.opcoes[i].pose], { camera }));
   const cena = montarVista(el.querySelector('[data-cena]'), { pose: quadros[inicio], poses: quadros.slice(inicio, x.ate + 1), camera, rotulo: 'Você de azul e o parceiro de amarelo' });

@@ -47,14 +47,15 @@
     <button type="button" id="botao-conta" class="botao-conta" hidden></button>
   </header>
 
-  <main id="conteudo" tabindex="-1" aria-live="polite">
+  <div id="aviso" class="visual-oculto" role="status"></div>
+  <main id="conteudo" tabindex="-1">
     <p class="carregando">Carregando técnicas…</p>
   </main>
 
 
 
   <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
-  <dialog id="folha" class="folha" aria-labelledby="folha-titulo"></dialog>
+  <dialog id="folha" class="folha"></dialog>
 
   <script type="module" src="js/app.js"></script>
 </body>

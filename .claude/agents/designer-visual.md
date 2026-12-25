@@ -53,5 +53,5 @@ Proposta em `proposals/design/<data>-<slug>.md` com antes, depois e motivo. Quan
 
 <!-- roda:inicio -->
 Fase **Entrada**. Sua pergunta: *Como a pessoa entende e usa isso em dez segundos?*
-Quem contesta você: Analista de jogo.
+Quem contesta você: Analista de jogo. Você contesta: Testador de acesso. Faça uma objeção só, a mais forte, com prova.
 <!-- roda:fim -->

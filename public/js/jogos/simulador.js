@@ -5,7 +5,7 @@ import { somarDias } from '../nucleo/datas.js';
 export const estilos = {
   pressao: { nome: 'Pressão', plano: 'Recupere a iniciativa após o controle ou ataque.', inicios: ['S03', 'S05', 'S04'] },
   guardeiro: { nome: 'Guardeiro', plano: 'Abra caminho pelas pernas de quem recompõe a guarda.', inicios: ['P01', 'P02', 'P03'] },
-  defensivo: { nome: 'Defensivo', plano: 'Ajuste o ataque à defesa do parceiro.', inicios: ['M03', 'M06', 'M01'] },
+  defensivo: { nome: 'Defensivo', plano: 'Ajuste o ataque à defesa do parceiro.', inicios: ['M03', 'M06', 'M10'] },
 };
 export const niveis = {
   1: { nome: 'Base', total: 3, segundos: 40 },

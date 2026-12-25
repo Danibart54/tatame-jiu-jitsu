@@ -34,11 +34,12 @@
       }
     ],
     "reacao_parceiro": "Coloca o joelho na frente",
-    "continuacao": "M03",
+    "continuacao": "L19",
     "conexoes": [
       "L18",
       "M03",
-      "M02"
+      "M02",
+      "L19"
     ],
     "videos": [
       {
@@ -133,21 +134,21 @@
         {
           "id": "M01-Q5",
           "tipo": "continuacao",
-          "enunciado": "Você acabou de montar vindo do 100 kg. Qual é o próximo passo?",
+          "enunciado": "Você quer montar, mas ele insiste com o joelho na frente. Como subir de posição daqui?",
           "alternativas": [
-            "Subir logo os dois joelhos até as axilas",
-            "Atacar a gola cruzada antes de ele reagir",
-            "Voltar ao 100 kg para conferir o controle",
-            "Estabilizar com joelhos baixos e base larga"
+            "Saltar por cima do joelho dele e cair montado",
+            "Largar a cabeça dele e empurrar com as mãos",
+            "Recuar o quadril e voltar para a guarda dele",
+            "Apoiar o joelho na barriga e abrir o pé de trás"
           ],
           "correta": 3,
           "explicacoes": [
-            "Subir rápido é o erro da montada alta (M04): perde a base.",
-            "Atacar a gola (M05) sem estabilizar dá espaço para a ponte.",
-            "Voltar ao 100 kg joga fora a posição que você acabou de ganhar.",
-            "Certo: a continuação é estabilizar a montada (M03)."
+            "Saltar solta o quadril dele, e ele repõe a guarda.",
+            "Sem o controle da cabeça, ele vira de frente e repõe a guarda.",
+            "Voltar para a guarda joga fora a passagem que você já ganhou.",
+            "Certo: o joelho na barriga (L19) sobe um degrau sem brigar com o joelho dele. Dali também se monta (M02)."
           ],
-          "tecnica_relacionada": "M03"
+          "tecnica_relacionada": "L19"
         },
         {
           "id": "M01-Q6",
@@ -182,7 +183,7 @@
           "explicacoes": [
             "Forçar contra o joelho dele gasta força e abre espaço para a guarda.",
             "Subir o quadril é montar alto, o que dá espaço para ele escapar.",
-            "Certo: tire o joelho do caminho e refaça o bloqueio antes de passar.",
+            "Certo: tire o joelho do caminho e refaça o bloqueio. Se ele insistir, suba para o joelho na barriga (L19).",
             "Soltar o 100 kg perde o controle que sustenta a montada."
           ]
         },

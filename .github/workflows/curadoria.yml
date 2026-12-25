@@ -21,9 +21,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     outputs:
-      integrado: ${{ steps.integrar.outputs.integrado }}
+      integrado: ${{ steps.enviar.outputs.integrado }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          # Os passos que leem conteúdo de fora rodam sem a credencial do Git; só o último passo a recebe.
+          persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24'
@@ -67,6 +70,16 @@ jobs:
           if git diff --cached --name-only | grep -Ev '^(data/videos/(analises|aulas|alternativas|quiz-automatico|prova-cega)\.json|public/(sw\.js|data/(biblioteca|tecnicas|quiz-[0-5])\.json))$'; then exit 1; fi
           git diff --cached --check
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Curadoria automática do acervo $versao"
+          echo 'pronto=sim' >> "$GITHUB_OUTPUT"
+      - name: Enviar o commit conferido
+        id: enviar
+        if: steps.integrar.outputs.pronto == 'sim'
+        env:
+          CREDENCIAL: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$CREDENCIAL" | base64 -w0)"
           git push origin HEAD:main
           echo 'integrado=sim' >> "$GITHUB_OUTPUT"
 

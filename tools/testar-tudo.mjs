@@ -11,6 +11,7 @@ const raiz = fileURLToPath(new URL('..', import.meta.url));
 const unidade = readdirSync(new URL('testes/', import.meta.url)).filter(n => n.endsWith('.test.mjs')).map(n => 'tools/testes/' + n);
 export const ETAPAS = [
   ['Arquivos do app', ['tools/checar-app.mjs']],
+  ['Segredos e dados pessoais', ['tools/vigiar.mjs']],
   ['Base de técnicas', ['tools/gerar-dados.mjs', '--verificar']],
   ['Dados publicados iguais à base', ['tools/videos/fiscal.mjs']],
   ['Integridade', ['reports/integridade/verificar.mjs']],
@@ -21,6 +22,8 @@ export const ETAPAS = [
   ['Testes de unidade', ['--test', ...unidade]],
   ['Sincronização', ['tools/testar-sincronia.mjs']],
   ['Telas no navegador', ['tools/testar-telas.mjs'], 'lenta'],
+  ['Leitor de tela, teclado e contraste', ['tools/medir-acesso.mjs'], 'lenta'],
+  ['Ataques de propósito', ['tools/atacar.mjs'], 'lenta'],
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -39,7 +42,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   });
   // As mais demoradas entram primeiro. O navegador fica sozinho no fim: disputando processador, ele falha por tempo.
   const fila = ETAPAS.map((e, k) => [e, k]).filter(([[nome, , lenta], k]) => !(rapido && lenta && (resultado[k] = { nome, estado: 'não executado' })));
-  const navegador = fila.filter(([[, args]]) => args[0].includes('testar-telas')), juntas = fila.filter((x) => !navegador.includes(x)).reverse();
+  const navegador = fila.filter(([[, args]]) => /testar-telas|medir-acesso|atacar/.test(args[0])), juntas = fila.filter((x) => !navegador.includes(x)).reverse();
   await Promise.all(Array.from({ length: Math.min(3, Math.max(1, availableParallelism() - 1)) }, async () => { while (juntas.length) await rodar(...juntas.shift()); }));
   for (const x of navegador) await rodar(...x);
   console.table(resultado);

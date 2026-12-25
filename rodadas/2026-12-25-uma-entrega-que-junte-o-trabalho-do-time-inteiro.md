@@ -20,14 +20,14 @@ Quem coordena atualiza este cartão entre as fases. É só ele que passa para a 
   - **A. Luta em cena.** O boneco para antes do desfecho, o parceiro reage, o aluno escolhe, vê a consequência da escolha (certa ou errada) e a próxima cena começa onde esta acabou. No fim, a decisão que mudou o rumo.
   - **B. Minha saída.** Parte do golpe sofrido ou do foco do dia, mostra a defesa e até três continuações em movimento contínuo, sem pergunta, e termina em uma missão para o treino.
   - **C. Luta real em 3D.** As sequências das cinco lutas aprovadas, passo a passo com o boneco.
-- **Escolha até agora: A, Luta em cena, no lugar da "Cadeia do parceiro"** (mesma rota `#/cadeia`, mesmo registro e recorde; nenhum jogo a mais na tela Jogar).
+- **Escolha: A, com o nome “Cena a cena”, no lugar da "Cadeia do parceiro"** (mesma rota `#/cadeia`, mesmo registro e recorde; nenhum jogo a mais na tela Jogar). Primeira versão pronta para o Controle.
   - **Cena:** o boneco faz a técnica e para quando o parceiro reage (`reacao_parceiro`). O aluno escolhe entre três nomes. A certa é a `continuacao` da ficha.
-  - **Erradas:** "outra reação" (sai da mesma posição, mas responde a outra reação: meio certo) e "não encaixa" (começa em outra posição, pela regra do Dominó).
-  - **Consequência:** certo emenda os corpos na técnica seguinte. Errado mostra por que não, com frase da ficha, e o aluno escolhe de novo. Só a primeira escolha vale.
-  - **Emenda pronta:** `public/js/jogos/emenda.js` (`encaixe`, `assentar`). Cortando a técnica no momento da reação, 242 das 300 ligam com a continuação, 168 das 198 do exame. As correntes vão de 1 a 9 decisões.
-  - **Partida:** foco do dia; sem foco, fila do plano do exame; sem histórico, uma obrigatória.
+  - **Outras opções:** "não encaixa" (começa em outra posição; conta como erro) e "também sai daqui" (mesma posição, outra reação; vira dica e não conta).
+  - **Consequência:** certo emenda os corpos na técnica seguinte. Errado mostra por que não, e o aluno escolhe de novo. Só a primeira escolha vale.
+  - **Onde está:** `public/js/jogos/cena.js` (regras e filme), `emenda.js` (encaixe dos corpos), `public/js/telas/cadeia.js` (tela), testes em `tools/testes/cena.test.mjs` e uma luta inteira em `tools/testar-telas.mjs`.
+  - **Começo:** defesa ou plano do dia; onde travou em outro dia; foco do dia; plano do exame; uma obrigatória. Não repete o começo no mesmo dia.
   - **Fim:** replay da luta sem parar, a decisão que mudou o rumo e uma missão para o treino.
-  - **Guarda:** o mesmo `estado.cadeia.partidas` (`{ inicio, elos: [{ de, certa, escolhida, acertou }] }`).
+  - **Guarda:** o mesmo `estado.cadeia.partidas`; `acertos` é a maior sequência certa, para o recorde valer igual nas partidas antigas.
 - **Não vamos fazer:** jogo novo em Jogar, contra-ataque inventado, sincronizar vídeo com boneco, mexer em Hoje. As opções B e C viram portas do mesmo motor depois.
 
 ## Pegada
@@ -202,61 +202,61 @@ Construir a opção escolhida.
 
 *Como isso entra no que já existe sem virar bagunça?*
 
-- Achado: 
-- Prova: 
-- Proposta: 
-- Risco: 
-- Confiança: 
-- Objeção de Otimizador de eficiência: 
-- Resposta: 
+- Achado: dá para fazer com regra pura separada da tela, sem mudar o dado salvo. Achou dois defeitos: `assentar` deixava o pano do kimono para trás, e o service worker guardava resposta de erro por cima da cópia boa.
+- Prova: 24 das 2.103 poses têm pano; 171 das 289 partidas usam até 2 arquivos de bonecos; cada encaixe leva 0,17 ms.
+- Proposta: regras em `jogos/cena.js`, tela só mostra e anima, uma vista 3D por partida, e a luta segue por escrito se o boneco não vier em 6 s.
+- Risco: animação lenta no iPhone, que não foi medida.
+- Confiança: alta nos números e nos defeitos; baixa na fluidez do iPhone.
+- Objeção de Otimizador de eficiência: não juntar os arquivos de boneco nem calcular emendas no gerador: 158 KB e 0,17 ms não são gargalo.
+- Resposta: aceita. Os dois defeitos foram corrigidos e ganharam teste.
 
 ### Designer visual (`designer-visual`)
 
 *Como a pessoa entende e usa isso em dez segundos?*
 
-- Achado: 
-- Prova: 
-- Proposta: 
-- Risco: 
-- Confiança: 
-- Objeção de Analista de jogo: 
-- Resposta: 
+- Achado: em 390 px cabem juntos o boneco e três opções, desde que só o painel troque e o boneco não saia do lugar.
+- Prova: tela montada em memória com o CSS do projeto: sobram 62 px no texto comum e 0 no máximo; contraste de 5,7 ou mais.
+- Proposta: cinco estados do painel, um só botão vermelho por vez, foco na reação e, no erro, no título da explicação; sem animação quando o aparelho pede menos movimento.
+- Risco: iPhone SE pelo Safari precisa rolar um pouco.
+- Confiança: alta nas medidas; média no Safari de verdade.
+- Objeção de Analista de jogo: “meio certo” não pode ser um terceiro resultado: em dez segundos a pessoa entende certo ou errado.
+- Resposta: aceita em parte. Depois da medição do Professor de quiz, a opção que também sai dali virou dica que não conta como erro.
 
 ### Organizador da base (`organizador-base`)
 
 *Que nome isso tem, onde mora e o que já existe igual?*
 
-- Achado: 
-- Prova: 
-- Proposta: 
-- Risco: 
-- Confiança: 
-- Objeção de Explorador de lacunas: 
-- Resposta: 
+- Achado: 14 continuações dos blocos 1 a 10 não respondem à reação do parceiro ou são o golpe de quem está do outro lado.
+- Prova: S19→R13, S25→R15, Q05→Q13, S06→S19, S23→S19, P06→P14, P07→P03, Q07→Q06, Q12→G07, D10→D07, D14→D10, D08→D15, M01→M03, L09→M08.
+- Proposta: nome “Cena a cena”, porque “Luta em cena” se confunde com Lutas de verdade; essas 14 ficam fora do jogo até a ficha ser corrigida.
+- Risco: 11 técnicas não têm reação e nunca viram cena.
+- Confiança: alta nas trocas de lado, média nas outras.
+- Objeção de Explorador de lacunas: o campo continuação precisa ser confiável antes de ser animado.
+- Resposta: aceita. As que tinham resposta clara foram corrigidas na ficha; as outras seguem fora do jogo.
 
 ### Professor de quiz (`professor-quiz`)
 
 *Que pergunta prova que a pessoa entendeu?*
 
-- Achado: 
-- Prova: 
-- Proposta: 
-- Risco: 
-- Confiança: 
-- Objeção de Simulador: 
-- Resposta: 
+- Achado: a base só garante que a errada não serve pela posição. Metade das opções “outra reação” também seria defensável no tatame.
+- Prova: 18 de 37 opções lidas eram defensáveis; um programa de palavras acertava 59% na regra do cartão, contra 33% do acaso.
+- Proposta: errada só quando começa em outra posição e não tem ligação com a cena; trava para a certa não ganhar pelas palavras, pelo tamanho do nome nem pela posição citada.
+- Risco: quem olha só a posição acerta sempre as erradas por posição.
+- Confiança: alta nos números; média na ausência de resposta legítima, sem prova cega.
+- Objeção de Simulador: acertar a cena não prova que a pessoa leu a reação; a tela não pode prometer mais que isso.
+- Resposta: aceita. “Também sai daqui” não conta como erro e fica anotada à parte (`quase`), que mede a leitura da reação. O programa de palavras caiu para 44%.
 
 ### Professor particular (`professor-particular`)
 
 *Como explico isso em três frases para quem nunca viu?*
 
-- Achado: 
-- Prova: 
-- Proposta: 
-- Risco: 
-- Confiança: 
-- Objeção de Professor de quiz: 
-- Resposta: 
+- Achado: os textos funcionam nas 300 fichas se a reação vier em minúscula e a posição depois de dois-pontos.
+- Prova: formato dos campos medido nas 300 fichas; em 177 a continuação começa onde a técnica começou, por isso “em {técnica}”, não “depois de”.
+- Proposta: dizer “uma boa resposta”, nunca “a resposta”; motivo curto no erro; missão com o parceiro no fim, com o cuidado da ficha.
+- Risco: 136 técnicas não são continuação de nenhuma ficha e não têm reação para citar.
+- Confiança: alta na leitura de seis técnicas; média nas 300.
+- Objeção de Professor de quiz: o “quase” não pode corrigir uma escolha que a própria ficha liga.
+- Resposta: aceita: tudo que a ficha liga à cena sai das erradas, nos dois sentidos, e há teste.
 
 ## Controle
 
@@ -266,11 +266,11 @@ Tentar quebrar antes que quebre sozinho.
 
 *O que acontece quando a pessoa faz diferente do esperado?*
 
-- Achado: 
-- Prova: 
-- Proposta: 
-- Risco: 
-- Confiança: 
+- Achado: dois bloqueios: toda luta começava em S04 e acerto com dica contava como de primeira
+- Prova: trinta dias simulados: depois da correção, 22 começos e 40 cenas diferentes
+- Proposta: descanso de 3, 7 e 21 dias por cena e placar que separa acerto com dica
+- Risco: baixo: é treino livre
+- Confiança: alta
 - Objeção de Analista de derrotas: 
 - Resposta: 
 
@@ -278,11 +278,11 @@ Tentar quebrar antes que quebre sozinho.
 
 *Está certo de verdade, e que prova temos?*
 
-- Achado: 
-- Prova: 
-- Proposta: 
-- Risco: 
-- Confiança: 
+- Achado: a passagem de uma técnica para a outra não era desenhada, o toque se perdia na troca e a rede presa deixava a tela esperando para sempre
+- Prova: contagem de quadros na transição, agora em tools/testar-telas.mjs (mínimo de 6)
+- Proposta: um desenho por quadro, 400 ms de trava no toque e limite de 12 s para baixar boneco
+- Risco: baixo
+- Confiança: alta
 - Objeção de Fiscal de qualidade: 
 - Resposta: 
 
@@ -290,13 +290,22 @@ Tentar quebrar antes que quebre sozinho.
 
 *O que foi entregue é o que está na fonte?*
 
-- Achado: 
-- Prova: 
-- Proposta: 
-- Risco: 
-- Confiança: 
+- Achado: (papel feito pela sessão principal; quem viu foi o Professor de quiz) as fichas trocadas criaram um laço entre P06 e P16 que o teste do simulador acusa
+- Prova: tools/testes/simulador.test.mjs reprovou e voltou a passar com P16 seguindo em P02
+- Proposta: rodar os testes rápidos a cada lote em data/, antes de chamar agente
+- Risco: nenhum
+- Confiança: alta
 - Objeção de Verificador de integridade: 
 - Resposta: 
+
+### Agentes que nasceram durante o Controle
+
+O dono pediu para criar quem visse o que o time não via. Entraram depois de o quadro abrir com 24:
+
+- **Medidor do celular:** Três segundos antes travava 24 s em celular lento. Agora abre em meio segundo.
+- **Testador de acesso:** 13 pontos em que o teclado se perdia ou o leitor de tela ficava calado.
+- **Conferidor de fontes:** cinco continuações com duas fontes; quatro sem fonte ficaram fora do jogo.
+- **Guardião da privacidade:** um backup preparado por outra pessoa rodava código no app, e um estragado o travava. Os dois fechados, com teste que ataca de propósito.
 
 ## Ajuste
 
@@ -306,11 +315,11 @@ Decidir, medir e ensinar o time.
 
 *O que custou caro e trouxe pouco?*
 
-- Achado: 
-- Prova: 
-- Proposta: 
-- Risco: 
-- Confiança: 
+- Achado: (feito junto com o Supervisor, em uma execução só) seis agentes que executam somaram 1,03 milhão de tokens, média de 172 mil; o aviso ao dono falava em 60 mil
+- Prova: consumo informado ao fim de cada execução, em reports/uso/execucoes.csv
+- Proposta: guardião só quando muda dado, serviço ou regra; conferidor para na reação sem fonte; acesso só no fluxo alterado
+- Risco: furo passar pelos testes: se acontecer, o guardião volta a rodar sempre
+- Confiança: média
 - Objeção de Supervisor dos agentes: 
 - Resposta: 
 
@@ -318,11 +327,11 @@ Decidir, medir e ensinar o time.
 
 *Quem ajudou, quem repetiu e o que mudar no time?*
 
-- Achado: 
-- Prova: 
-- Proposta: 
-- Risco: 
-- Confiança: 
+- Achado: os quatro agentes novos acharam o que ninguém via; o professor de quiz achou o laço que a sessão principal criou
+- Prova: 13 correções de acesso, jogo de 24 s para 0,5 s, cinco continuações com fonte e dois furos de segurança
+- Proposta: quatro ajustes de perfil (guardião, acesso, conferidor e simulador)
+- Risco: baixo
+- Confiança: alta
 - Objeção de Diretor dos agentes: 
 - Resposta: 
 
@@ -330,11 +339,11 @@ Decidir, medir e ensinar o time.
 
 *O que fica decidido, e como saberemos se funcionou?*
 
-- Achado: 
-- Prova: 
-- Proposta: 
-- Risco: 
-- Confiança: 
+- Achado: (papel feito pela sessão principal) os ajustes propostos são curtos e tiram custo sem tirar conferência
+- Prova: textos aplicados em .claude/agents e contagem do time automática nos testes
+- Proposta: aprovar os quatro, não criar mais agente e medir custo por item aproveitado
+- Risco: perfil novo ainda não testado em outra roda
+- Confiança: média
 - Objeção de Supervisor dos agentes: 
 - Resposta: 
 
@@ -342,8 +351,14 @@ Decidir, medir e ensinar o time.
 
 | Decisão | Por quê | Medida | Conferir em |
 | --- | --- | --- | --- |
-| | | | |
+| Publicar o Cena a cena no lugar da Cadeia do parceiro | junta fichas, bonecos, ligações e histórico em uma decisão por cena | jogar em 6 dias diferentes e acertar, em outro dia, 60% das cenas erradas | 25/01/2027 |
+| Quatro agentes novos, sem criar outros por enquanto | cada um achou defeito sério no primeiro dia | custo por item aproveitado menor que o de hoje | 25/01/2027 |
+| Guardar para depois “Minha saída” e “Luta real em 3D” | usam a mesma peça que emenda os corpos | só começar se o Cena a cena for jogado | 25/01/2027 |
 
 ## O que o time aprendeu
 
 Até três linhas. Cada uma vai para as dúvidas respondidas do agente ou para `equipe/contexto.md`.
+
+1. Continuação nova pode fechar um laço: rode `node tools/testar-tudo.mjs --rapido` a cada lote em `data/`, antes de chamar agente.
+2. Fonte tem que sustentar a reação do parceiro, não só a resposta. Sem ela, a ficha sai do jogo.
+3. Testar uma tela uma vez não basta: jogue um mês, em celular lento, só com o teclado e com arquivo estragado.

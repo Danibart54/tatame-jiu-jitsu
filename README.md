@@ -21,7 +21,7 @@ As regras do produto estão no `CLAUDE.md` e as decisões de arquitetura em `doc
 
 # O time de agentes
 
-São 24 perfis em `.claude/agents/`. Todos leem as mesmas duas páginas antes de trabalhar:
+São 28 perfis em `.claude/agents/`. Todos leem as mesmas duas páginas antes de trabalhar:
 
 | Página | Para quê |
 | --- | --- |
@@ -57,6 +57,10 @@ Cada perfil tem as mesmas partes: passos, como pensar, dúvidas já respondidas,
 | 22 | [Explorador de lacunas](.claude/agents/explorador-lacunas.md) | Antes de pedir algo que talvez já exista |
 | 23 | [Professor particular](.claude/agents/professor-particular.md) | O aluno tiver uma dúvida |
 | 24 | [Fiscal de qualidade](.claude/agents/fiscal-qualidade.md) | Logo antes de publicar |
+| 25 | [Medidor do celular](.claude/agents/medidor-celular.md) | Mexer em boneco, jogo ou dados, e antes de versão grande |
+| 26 | [Testador de acesso](.claude/agents/testador-acesso.md) | Tela ou jogo novo, ou mudança de cor |
+| 27 | [Guardião da privacidade](.claude/agents/guardiao-privacidade.md) | Entrar serviço externo ou campo salvo novo |
+| 28 | [Conferidor de fontes](.claude/agents/conferidor-fontes.md) | Houver correção técnica para aplicar |
 
 ## Caminho do conteúdo
 
@@ -85,7 +89,8 @@ Vídeo segue o mesmo caminho por fora: verificador de vídeos, analista de víde
 
 | Quando | Quem |
 | --- | --- |
-| A cada publicação | 5 e 24 |
+| A cada publicação | 5, 24 e 27 |
+| A cada versão grande | 25 e 26 |
 | Todo dia, sozinho no GitHub | 14, 12 e 15, dentro da cota gratuita |
 | Técnica nova ou contestada | 3 |
 | Por semana, se a fila estiver vazia | 1, 2 e 7 |

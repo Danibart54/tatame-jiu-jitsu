@@ -862,10 +862,11 @@
       }
     ],
     "reacao_parceiro": "Baixa o quadril",
-    "continuacao": "Q13",
+    "continuacao": "Q09",
     "conexoes": [
       "Q01",
-      "Q13"
+      "Q13",
+      "Q09"
     ],
     "videos": [
       {
@@ -960,21 +961,21 @@
         {
           "id": "Q05-Q5",
           "tipo": "continuacao",
-          "enunciado": "Você entra no seoi-nage e ele baixa o quadril. Pelo lado dele, que contra-ataque a ficha liga?",
+          "enunciado": "Você entra no seoi-nage e ele baixa o quadril, travando a projeção. Como aproveitar?",
           "alternativas": [
-            "Sprawl: ele joga o quadril no chão sobre você",
-            "Tani-otoshi: ele bloqueia e derruba você para trás",
-            "Guilhotina: ele prende a sua cabeça na entrada",
-            "Whizzer: ele passa o braço por cima e se afasta"
+            "Esticar as pernas e puxar a manga para baixo",
+            "Ceifar o calcanhar dele por dentro, empurrando",
+            "Abraçar a cintura e puxar por cima do quadril",
+            "Passar a perna por trás dele e cair para o lado"
           ],
           "correta": 1,
           "explicacoes": [
-            "O sprawl (Q11) defende a Baiana, quando você entra baixo nas pernas.",
-            "Certo: o Tani-otoshi (Q13) é a continuação e a defesa ligada à ficha.",
-            "A guilhotina (Q12) pega a cabeça de quem entra nas pernas.",
-            "O whizzer (NE08) defende o Single leg, não a entrada de costas."
+            "Pernas esticadas são o erro comum: você fica alto, e ele trava ainda melhor.",
+            "Certo: ele travou a queda para a frente; o Ko-uchi-gari (Q09) muda a direção e derruba para trás.",
+            "O O-goshi (Q01) também joga para a frente, a direção que ele acabou de travar.",
+            "Esse é o Tani-otoshi (Q13), o contra-ataque dele. De costas para ele, você não tem o ângulo."
           ],
-          "tecnica_relacionada": "Q13"
+          "tecnica_relacionada": "Q09"
         },
         {
           "id": "Q05-Q6",
@@ -1276,10 +1277,11 @@
       }
     ],
     "reacao_parceiro": "Ataca a guilhotina",
-    "continuacao": "Q06",
+    "continuacao": "D09",
     "conexoes": [
       "Q06",
-      "Q14"
+      "Q14",
+      "D09"
     ],
     "videos": [
       {
@@ -1369,21 +1371,21 @@
         {
           "id": "Q07-Q5",
           "tipo": "continuacao",
-          "enunciado": "Na entrada de uma perna, ele recupera o equilíbrio e aproxima o outro pé. Como aproveitar a nova base sem perder o controle que você já tem?",
+          "enunciado": "Na entrada, ele passa o braço sob o seu queixo e começa a apertar. O que fazer primeiro?",
           "alternativas": [
-            "Prender a perna e esperar que ele dê outro passo",
-            "Soltar a perna e puxar ele para a sua guarda",
-            "Baiana: incluir a outra perna na pegada",
-            "Ankle pick: puxar a nuca e pegar o tornozelo"
+            "Empurrar o quadril dele para ganhar espaço",
+            "Puxar a cabeça para trás e tirar o pescoço",
+            "Puxar o antebraço dele e guardar o queixo",
+            "Curvar as costas e olhar para o chão"
           ],
           "correta": 2,
           "explicacoes": [
-            "A espera permite que ele faça o whizzer e volte a afastar o outro pé.",
-            "Puxar para a guarda desiste da queda que está perto de sair.",
-            "Controlando os dois apoios, você reduz a possibilidade de ele se equilibrar no pé livre.",
-            "O ankle pick (NE10) começa em pé, com a pegada na nuca."
+            "Empurrar para trás estica o seu pescoço dentro do aperto.",
+            "É o erro comum desta defesa: o braço dele aperta ainda mais.",
+            "Certo: primeiro alivie. Depois passe o ombro por cima do braço e saia para as costas dele (D09).",
+            "Costas curvas entregam o pescoço e ajudam o aperto dele."
           ],
-          "tecnica_relacionada": "Q06"
+          "tecnica_relacionada": "D09"
         },
         {
           "id": "Q07-Q6",
@@ -2312,7 +2314,7 @@
         "principal": false
       }
     ],
-    "reacao_parceiro": "Levanta a cabeça",
+    "reacao_parceiro": "Aguenta o aperto em pé",
     "continuacao": "G07",
     "conexoes": [
       "Q06",
@@ -2381,7 +2383,7 @@
           "explicacoes": [
             "A ficha pede perceber a cabeça na entrada, ainda em pé.",
             "Certo: timing é o princípio principal; a janela é a entrada dele.",
-            "Levantar a cabeça é a defesa dele, e fecha a chance da guilhotina.",
+            "Depois da queda, a janela já passou. O encaixe nasce na entrada, com a cabeça ao seu alcance.",
             "Se ele soltar as pernas, a entrada acabou e a cabeça sai junto."
           ]
         },
@@ -2398,7 +2400,7 @@
           "correta": 1,
           "explicacoes": [
             "Sem pegada funda, o peso dele não aperta nada; só tira a cabeça.",
-            "Certo: é o erro comum; sem a pegada, ele levanta a cabeça e fica por cima.",
+            "Certo: é o erro comum; sem a pegada, nada segura a cabeça dele e ele fica por cima.",
             "Sem antebraço no pescoço não há aperto que faça ele bater.",
             "Puxar a guarda leva você para baixo; ele não cai para trás."
           ]

@@ -7,7 +7,7 @@ O `CLAUDE.md` tem as regras do produto. Aqui fica o que os agentes mais erravam 
 <!-- numeros:inicio -->
 - **300 técnicas** em 18 blocos: exame (1 a 10), evolução (11 a 16) e sem kimono (17 e 18).
 - Obrigatórias do exame: D05, S01, S02, S04, S08, S09.
-- 2400 perguntas nas fichas · 300 técnicas com boneco · 65 posições · 704 ligações.
+- 2400 perguntas nas fichas · 300 técnicas com boneco · 65 posições · 713 ligações.
 - Lutas aprovadas em `data/lutas/`: 5. Em análise, em `inbox/lutas/`: 5.
 - Telas: cinco abas (Hoje, Estudar, Jogar, Calendário, Progresso). Tema claro branco quente, tema escuro marinho.
 <!-- numeros:fim -->
@@ -31,6 +31,9 @@ Uma pessoa só: o dono, que é aluno, estuda sozinho e tem exame de faixa pela f
 | O que já se decidiu | `decisions/regras-do-dono.md`, depois `decisions/<data>.md` |
 | Memória dos vídeos | `node tools/videos.mjs memoria ID` |
 | Regras do app em código | `public/js/regras/` (funções puras, com teste em `tools/testes/`) |
+| O app em celular lento e sem internet | `node tools/medir-uso.mjs` |
+| Leitor de tela, teclado e contraste | `node tools/medir-acesso.mjs` |
+| Segredo ou dado pessoal escapando | `node tools/vigiar.mjs` |
 | Tudo testado de uma vez | `node tools/testar-tudo.mjs` |
 
 Sem Bash no seu perfil? Use Grep com o id em `data/tecnicas/` e leia só o trecho.

@@ -1,5 +1,5 @@
 // Service worker: app instalável e utilizável offline (os vídeos precisam de internet).
-const VERSAO = 'tatame-v80-b9a9c8752e';
+const VERSAO = 'tatame-v81-f7004652a4';
 const ARQUIVOS = [
   // Página e aparência
   './', 'css/alem.css', 'css/app.css', 'css/arvore.css', 'css/balanco.css', 'css/boneco.css', 'css/componentes.css', 'css/criador.css', 'css/faixas.css',
@@ -7,8 +7,9 @@ const ARQUIVOS = [
   'fonts/permanent-marker.woff2', 'icons/icone-192.png', 'icons/icone-512.png', 'icons/icone.svg', 'index.html', 'manifest.webmanifest',
   // Núcleo
   'js/app.js', 'js/nucleo/armazenamento.js', 'js/nucleo/dados.js', 'js/nucleo/datas.js', 'js/nucleo/estado.js', 'js/nucleo/firebase-config.js',
-  'js/nucleo/graficos.js', 'js/nucleo/lembrete-config.js', 'js/nucleo/lembrete.js', 'js/nucleo/linguagem.js', 'js/nucleo/player.js',
-  'js/nucleo/relatar.js', 'js/nucleo/sincronizacao.js', 'js/nucleo/sorteio.js', 'js/nucleo/tema.js', 'js/nucleo/ui.js', 'js/nucleo/video.js',
+  'js/nucleo/graficos.js', 'js/nucleo/leitor.js', 'js/nucleo/lembrete-config.js', 'js/nucleo/lembrete.js', 'js/nucleo/limpar.js',
+  'js/nucleo/linguagem.js', 'js/nucleo/player.js', 'js/nucleo/relatar.js', 'js/nucleo/sincronizacao.js', 'js/nucleo/sorteio.js', 'js/nucleo/tema.js',
+  'js/nucleo/ui.js', 'js/nucleo/video.js',
   // Regras de treino e estudo
   'js/regras/adaptativo.js', 'js/regras/alem.js', 'js/regras/balanco.js', 'js/regras/buscas.js', 'js/regras/caderno.js', 'js/regras/comparar.js',
   'js/regras/conquistas-jogo.js', 'js/regras/dna.js', 'js/regras/evolucao.js', 'js/regras/exame.js', 'js/regras/explorador.js', 'js/regras/faixas.js',
@@ -75,7 +76,7 @@ self.addEventListener('message', (e) => {
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(
     // O arquivo integral é apenas para ferramentas e clientes legados.
-    ARQUIVOS.filter(a => a !== 'js/telas/movimento.js' && !/^data\/(bonecos|tecnicas)/.test(a) && !PACOTES.includes(a))
+    ARQUIVOS.filter(a => !/^data\/(bonecos|tecnicas)/.test(a) && !PACOTES.includes(a))
   ).then(() => herdarPacotes(c))).then(() => self.skipWaiting()));
 });
 
@@ -99,24 +100,27 @@ self.addEventListener('notificationclick', (e) => {
   }));
 });
 
-// Rede primeiro (para pegar atualizações da base de técnicas), cache quando offline.
+// O que está instalado vem primeiro: o app abre na hora, sem internet ou com a rede presa, e sempre com arquivos da mesma versão.
+// A versão nova se instala inteira por trás; app.js recarrega quando isso não atrapalha (ADR 011).
+const DIRETO = false; // tools/servidor.mjs troca por true, para quem está mexendo no código ver a mudança na hora
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   // Só arquivos do próprio app; login e banco de dados (Firebase) nunca passam pelo cache.
-  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  // Pacotes da mesma instalação são atômicos com o índice e reutilizados offline.
-  if (/\/data\/(biblioteca|quiz-\d+)\.json$/.test(url.pathname)) {
-    e.respondWith(caches.open(VERSAO).then(async c => (await c.match(e.request)) ??
-      (url.pathname.includes('/quiz-') ? buscarPacote(c, e.request.url) : fetch(e.request))));
-    return;
-  }
-  e.respondWith(
-    fetch(e.request)
-      .then((r) => {
-        // Resposta com erro não apaga a cópia boa.
-        if (r.ok) { const copia = r.clone(); caches.open(VERSAO).then((c) => c.put(e.request, copia)); }
-        return r;
-      })
-      .catch(() => caches.match(e.request).then((r) => r ?? caches.match('index.html'))),
-  );
+  if (DIRETO || e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.endsWith('/sw.js')) return;
+  e.respondWith(caches.open(VERSAO).then(async (c) => {
+    const guardado = await c.match(e.request);
+    if (guardado) return guardado;
+    // Pacote de perguntas só entra se for da mesma versão do índice.
+    if (/\/data\/quiz-\d+\.json$/.test(url.pathname)) return buscarPacote(c, e.request.url);
+    try {
+      const r = await fetch(e.request);
+      // Resposta com erro não apaga a cópia boa.
+      if (r.ok) await c.put(e.request, r.clone());
+      return r;
+    } catch (erro) {
+      const r = await caches.match(e.request) ?? (e.request.mode === 'navigate' ? await c.match('index.html') : null);
+      if (r) return r;
+      throw erro;
+    }
+  }));
 });

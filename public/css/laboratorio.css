@@ -42,7 +42,7 @@
   .lab55 .lab-contexto { border-right:1px solid var(--costura); padding-right:var(--e-4); }
 }
 .lab55 .lab-caminhos { grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--costura); margin-top: 14px; }
-.lab55 .lab-caminhos a { font-weight: 700; }
+.lab55 .lab-caminhos a { font-weight: 700; display: inline-flex; align-items: center; min-height: 44px; }
 @media (min-width: 900px) {
   .lab55 .lab-opcoes { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }

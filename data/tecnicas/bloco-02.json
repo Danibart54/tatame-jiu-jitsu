@@ -1513,11 +1513,12 @@
         "principal": false
       }
     ],
-    "reacao_parceiro": "Empurra contra a parede",
-    "continuacao": "D15",
+    "reacao_parceiro": "Empurra você para trás",
+    "continuacao": "D14",
     "conexoes": [
       "D15",
-      "F09"
+      "F09",
+      "D14"
     ],
     "videos": [
       {
@@ -1613,37 +1614,37 @@
         {
           "id": "D08-Q5",
           "tipo": "continuacao",
-          "enunciado": "Ele largou as golas e agarrou só um dos seus punhos. Como soltar?",
+          "enunciado": "Ele larga as golas e empurra você para trás. O que vem agora?",
           "alternativas": [
-            "Girar o punho para o polegar dele, com o cotovelo perto",
-            "Puxar o braço reto contra a mão dele",
-            "Girar o punho contra os quatro dedos dele",
-            "Afastar o cotovelo e puxar só com o braço"
+            "Pôr um pé atrás e controlar o braço dele",
+            "Girar o punho na direção do polegar dele",
+            "Avançar por dentro, com a mão no rosto",
+            "Firmar os pés paralelos e segurar a força"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: é a D15; o polegar é o ponto fraco da pegada.",
-            "Puxar reto é o erro comum da D15.",
-            "Os quatro dedos são o lado mais forte da pegada.",
-            "O cotovelo fica perto do corpo, e o corpo inteiro puxa."
+            "Certo: é a defesa de empurrão (D14); a base segura e o braço dele vira o seu controle.",
+            "Isso solta um punho agarrado (D15); aqui ele não segura o seu punho.",
+            "Isso é da defesa de tapa (D10); o empurrão no peito pede base primeiro.",
+            "Pés paralelos não seguram força de frente: você cai para trás."
           ],
-          "tecnica_relacionada": "D15"
+          "tecnica_relacionada": "D14"
         },
         {
           "id": "D08-Q6",
           "tipo": "situacao",
-          "enunciado": "Segurando as golas, ele empurra você contra a parede. Como aplicar esta defesa com giro?",
+          "enunciado": "Segurando as golas, ele empurra você para trás. Como responder?",
           "alternativas": [
             "Solta as mãos dele e empurra o peito reto",
             "Junta os pés e tenta segurar o empurrão",
-            "Mantém as mãos dele presas e gira o corpo",
+            "Recua um pé, prende as mãos dele e gira",
             "Puxa uma das mãos para fora da gola"
           ],
           "correta": 2,
           "explicacoes": [
-            "Empurrar reto vira força contra força, perto da parede.",
+            "Empurrar reto vira disputa de força, e as mãos dele seguem nas golas.",
             "Pés juntos é o erro comum da defesa de empurrão (D14).",
-            "Certo: com as mãos travadas, o giro tira você da linha do empurrão.",
+            "Certo: o pé atrás segura o empurrão, e o giro com as mãos travadas chega ao punho.",
             "Soltar uma por vez deixa a outra empurrando."
           ]
         },
@@ -1934,10 +1935,11 @@
       }
     ],
     "reacao_parceiro": "Tenta empurrar para afastar",
-    "continuacao": "D07",
+    "continuacao": "D14",
     "conexoes": [
       "D07",
-      "Q01"
+      "Q01",
+      "D14"
     ],
     "videos": [
       {
@@ -2027,21 +2029,21 @@
         {
           "id": "D10-Q5",
           "tipo": "continuacao",
-          "enunciado": "Você fechou a distância e ele abraça você pela frente, prendendo seus dois braços. O que continua daqui?",
+          "enunciado": "Você fechou a distância, mas ele abre espaço e empurra o seu peito. O que continua daqui?",
           "alternativas": [
-            "Mãos no quadril dele e o seu quadril para trás",
-            "Mão no queixo dele, empurrando a cabeça para trás",
-            "Cotovelos abertos e giro para ficar de frente",
-            "Mãos no antebraço dele, puxando para baixo"
+            "Pôr um pé atrás e dominar o braço dele",
+            "Juntar os pés e empurrar o peito dele",
+            "Dar passos para trás até sair do alcance",
+            "Levar as mãos ao quadril dele e afastar o seu"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: é a defesa do abraço frontal por cima dos braços (D07).",
-            "Essa é do abraço por baixo (D12), quando os seus braços estão livres.",
-            "Essa é do abraço por trás (D06); aqui ele já está à sua frente.",
-            "Puxar o antebraço é para o pescoço preso (D09, D13), não para abraço no tronco."
+            "Certo: é a defesa de empurrão (D14); a base segura a força e você volta ao clinche.",
+            "Pés juntos não seguram a força, e empurrar de volta vira disputa.",
+            "Recuar até longe devolve a ele a distância do tapa.",
+            "Isso é do abraço pela frente (D07); ele está empurrando, não abraçando."
           ],
-          "tecnica_relacionada": "D07"
+          "tecnica_relacionada": "D14"
         },
         {
           "id": "D10-Q6",
@@ -2752,10 +2754,11 @@
       }
     ],
     "reacao_parceiro": "Tenta empurrar de novo",
-    "continuacao": "D10",
+    "continuacao": "Q01",
     "conexoes": [
       "D10",
-      "F07"
+      "F07",
+      "Q01"
     ],
     "videos": [
       {
@@ -2821,7 +2824,7 @@
           "explicacoes": [
             "Um pé só não tira você do alcance; ele dá apoio.",
             "O pé da frente faz parte da base; chutar ali desequilibra você.",
-            "Você não vira de costas; isso entregaria as costas a ele.",
+            "O passo mantém você de frente. Virar só vem depois, com ele já desequilibrado, como no O-goshi (Q01).",
             "Certo: a base absorve o que os braços não conseguem segurar."
           ]
         },
@@ -2846,21 +2849,21 @@
         {
           "id": "D14-Q5",
           "tipo": "continuacao",
-          "enunciado": "Ele para de empurrar e arma um tapa no seu rosto. O que vem agora?",
+          "enunciado": "Você segura o braço dele e ele empurra de novo, com o peso para a frente. O que vem agora?",
           "alternativas": [
-            "Recuar um pé de novo e esperar a mão dele chegar",
-            "Prender as mãos dele no seu peito e girar o corpo",
-            "Avançar por dentro, com a mão protegendo o rosto",
-            "Levar as mãos ao quadril dele e afastar o seu"
+            "Recuar vários passos até a força dele acabar",
+            "Ceifar o calcanhar dele por dentro, empurrando",
+            "Abraçar a cintura e entrar com o quadril baixo",
+            "Entrar no clinche com a mão protegendo o rosto"
           ],
           "correta": 2,
           "explicacoes": [
-            "Isso serve para o empurrão; no tapa, recuar deixa o rosto no alcance.",
-            "Isso é da pegada de duas golas (D08); aqui ele não segura nada.",
-            "Certo: é a defesa de tapa (D10), fechando a distância.",
-            "Isso é do abraço pela frente (D07); ele ainda está longe."
+            "Recuar sem apoio deixa ele seguir empurrando até você cair.",
+            "O Ko-uchi-gari (Q09) derruba para trás; aqui o peso dele vem para a frente.",
+            "Certo: o empurrão já traz o peso dele, e o O-goshi (Q01) projeta nessa direção.",
+            "A mão no rosto é da defesa de tapa (D10); ele empurra, não bate."
           ],
-          "tecnica_relacionada": "D10"
+          "tecnica_relacionada": "Q01"
         },
         {
           "id": "D14-Q6",

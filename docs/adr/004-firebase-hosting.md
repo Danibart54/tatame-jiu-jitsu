@@ -14,7 +14,7 @@ vídeos do YouTube (iframe `youtube.com/embed` / `iframe_api`) e já usa o Fireb
 - Projeto Firebase `jiu-jitsu-machine` (`.firebaserc`), app em `https://jiu-jitsu-machine.web.app`.
 - `firebase.json`: publica **só** `public/`; ignora arquivos ocultos; `Cache-Control: no-cache` para
   `js/json/css/html/webmanifest` (o navegador sempre revalida, com ETag, e pega a base nova).
-- O service worker (`public/sw.js`, `VERSAO = 'tatame-vN'`) faz **rede primeiro, cache quando offline** e
+- O service worker (`public/sw.js`, `VERSAO = 'tatame-vN'`) entrega **a cópia instalada primeiro** desde o ADR 011 (antes, rede primeiro) e
   pré-carrega a lista `ARQUIVOS`; requisições de outras origens (Firebase, YouTube) não passam por ele.
 - Deploy manual com a CLI do Firebase (`firebase deploy`), feito pela sessão principal.
 - Nenhuma Content-Security-Policy restritiva está configurada, então o embed do YouTube funciona sem ajuste.

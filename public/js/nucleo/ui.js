@@ -115,8 +115,9 @@ export function abrirFolha(titulo, html, aoFechar) {
     <div class="folha-conteudo">${html}</div>`;
   folha.querySelector('[data-fechar]').onclick = () => folha.close();
   // O evento "close" chega depois; só limpa se esta ainda for a folha atual e estiver fechada.
-  folha.onclose = () => { if (minha === aberturaFolha && !folha.open) { folha.onclose = null; folha.innerHTML = ''; aoFechar?.(); } };
+  folha.onclose = () => { if (minha === aberturaFolha && !folha.open) { folha.onclose = null; folha.innerHTML = ''; folha.removeAttribute('aria-labelledby'); aoFechar?.(); } };
   folha.onclick = (e) => { if (e.target === folha) folha.close(); };
+  folha.setAttribute('aria-labelledby', 'folha-titulo');
   folha.showModal();
   return folha.querySelector('.folha-conteudo');
 }
@@ -128,7 +129,8 @@ export function escolherTecnica(titulo, aoEscolher, aoCancelar) {
   const corpo = abrirFolha(titulo, `
     <label class="campo" for="busca-tecnica">Buscar por nome, ID, posição ou vídeo</label>
     <input id="busca-tecnica" type="search" autocomplete="off" placeholder="Ex.: armlock ou link do YouTube…">
-    <ul class="lista" id="resultado-busca" aria-live="polite"></ul>`, () => { if (!escolheu) aoCancelar?.(); });
+    <p class="visual-oculto" role="status"></p>
+    <ul class="lista" id="resultado-busca"></ul>`, () => { if (!escolheu) aoCancelar?.(); });
   const input = corpo.querySelector('input');
   const lista = corpo.querySelector('#resultado-busca');
   const desenhar = () => {
@@ -136,6 +138,7 @@ export function escolherTecnica(titulo, aoEscolher, aoCancelar) {
     lista.innerHTML = r.length
       ? r.map((t) => `<li><button type="button" class="item" data-id="${t.id}"><span class="corpo"><span class="nome">${esc(t.nome)}</span><br><span class="meta">${esc(nomeBloco(t.bloco))} · ${esc(t.posicao_partida)}</span></span></button></li>`).join('')
       : '<li class="vazio">Nenhuma técnica encontrada.</li>';
+    corpo.querySelector('[role=status]').textContent = r.length ? `${r.length} técnica${r.length > 1 ? 's' : ''}` : 'Nenhuma técnica encontrada';
   };
   input.addEventListener('input', desenhar);
   lista.addEventListener('click', (e) => {

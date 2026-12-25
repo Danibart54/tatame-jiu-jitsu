@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import worker, { aluno, cifrar, deveAvisar, inscricaoValida, relogio } from '../../nuvem/lembrete/worker.mjs';
+import worker, { aluno, cifrar, contarGravacao, esquecerChaves, deveAvisar, inscricaoValida, relogio } from '../../nuvem/lembrete/worker.mjs';
 
 const b64 = (b) => Buffer.from(b).toString('base64url');
 const FUSO = 'America/Sao_Paulo';
@@ -76,7 +76,7 @@ test('lembrete: só atende quem prova o login deste app', async () => {
 test('lembrete: do ligar ao desligar, sem guardar dado pessoal', async (t) => {
   const kv = guardar(), env = { LEMBRETES: kv }, a = await aparelho(1), b = await aparelho(2), enviados = [];
   let resposta = 201;
-  t.mock.method(globalThis, 'fetch', async (url, o) => { if (String(url).includes('securetoken')) return buscarChave(); enviados.push({ url, ...o }); return new Response(null, { status: resposta }); });
+  t.mock.method(globalThis, 'fetch', async (url, o) => { if (String(url).includes('securetoken')) return buscarChave(); if (String(url).startsWith('https://firestore.')) return new Response(null, { status: 404 }); enviados.push({ url, ...o }); return new Response(null, { status: resposta }); });
   const chamar = async (caminho, corpo, uid = 'ana') => worker.fetch(new Request('https://l.exemplo' + caminho, { method: corpo ? 'POST' : 'GET', headers: { Origin: 'https://jiu-jitsu-machine.web.app', ...(uid ? { Authorization: await cracha(uid) } : {}) }, ...(corpo ? { body: JSON.stringify(corpo) } : {}) }), env);
 
   const { chave } = await (await chamar('/chave', null, null)).json();
@@ -106,11 +106,74 @@ test('lembrete: do ligar ao desligar, sem guardar dado pessoal', async (t) => {
 
   resposta = 410;
   assert.deepEqual(await (await chamar('/testar', {})).json(), { ok: false, entregues: 0 });
-  assert.ok(![...kv.m.keys()].some((k) => k.startsWith('u:')), 'aparelho que saiu é apagado');
+  const sobra = () => [...kv.m].filter(([k]) => k.startsWith('u:')).map(([, x]) => [x.v, Object.keys(x.meta).join()]);
+  assert.deepEqual(sobra(), [['{"aparelhos":[]}', 'gd,gn']], 'aparelho que saiu é apagado: fica só o contador do dia');
   resposta = 201;
   await chamar('/ligar', { hora: '20:00', fuso: FUSO, aparelho: a.dados });
   await chamar('/desligar', { endpoint: a.dados.endpoint });
-  assert.ok(![...kv.m.keys()].some((k) => k.startsWith('u:')));
+  assert.deepEqual(sobra(), [['{"aparelhos":[]}', 'gd,gn']]);
   const outro = await worker.fetch(new Request('https://l.exemplo/ligar', { method: 'OPTIONS', headers: { Origin: 'https://exemplo.com' } }), env);
   assert.equal(outro.headers.get('Access-Control-Allow-Origin'), 'https://jiu-jitsu-machine.web.app');
+});
+
+test('lembrete: ninguém de fora gasta a cota do dono', async (t) => {
+  const kv = guardar(), env = { LEMBRETES: kv }, a = await aparelho(1);
+  let gravou = 0, buscas = 0;
+  const put = kv.put; kv.put = async (...x) => { gravou++; return put(...x); };
+  t.mock.method(globalThis, 'fetch', async (url) => { if (String(url).includes('securetoken')) { buscas++; return buscarChave(); } return new Response(null, { status: 201 }); });
+  const chamar = async (caminho, corpo, uid, cabecalho = {}) => worker.fetch(new Request('https://l.exemplo' + caminho, { method: 'POST', headers: { Authorization: await cracha(uid), ...cabecalho }, body: JSON.stringify(corpo) }), env);
+  const ligar = (uid) => chamar('/ligar', { hora: '20:00', fuso: FUSO, aparelho: a.dados }, uid);
+  // Ligar e desligar sem parar: o contador do dia não zera.
+  const respostas = [];
+  for (let i = 0; i < 30; i++) { respostas.push((await ligar('laco')).status); await chamar('/desligar', { endpoint: a.dados.endpoint }, 'laco'); }
+  assert.ok(gravou <= 21, `gravou ${gravou} vezes`);
+  assert.equal(respostas.at(-1), 429);
+  assert.equal(contarGravacao({ gd: 1, gn: 20 }, 864e5), null);
+  assert.deepEqual(contarGravacao({ gd: 1, gn: 20, hora: '20:00' }, 2 * 864e5), { hora: '20:00', gd: 2, gn: 1 }, 'no dia seguinte volta a valer');
+  // Contas demais: as novas ficam de fora e quem já estava continua.
+  for (let i = 0; i < 25; i++) await ligar('conta' + i);
+  assert.ok([...kv.m.keys()].filter((k) => k.startsWith('u:')).length <= 20);
+  let listas = 0; const list = kv.list; kv.list = async (x) => { listas++; return list(x); };
+  for (let i = 0; i < 30; i++) assert.equal((await ligar('mais-uma')).status, 403);
+  assert.ok(listas <= 1, 'recusa não vira uma contagem a cada tentativa');
+  // Quem já estava desliga e religa sem perder a vaga, mesmo com tudo cheio.
+  await chamar('/desligar', { endpoint: a.dados.endpoint }, 'conta0');
+  assert.equal((await ligar('conta0')).status, 200);
+  // Pedido enorme sem dizer o tamanho.
+  assert.equal((await chamar('/ligar', { x: 'a'.repeat(5000) }, 'conta0')).status, 413);
+  // Crachás com chave inventada não viram uma busca no Google cada um.
+  esquecerChaves(); buscas = 0;
+  const falso = 'Bearer ' + [{ alg: 'RS256', kid: 'inventada' }, { aud: 'jiu-jitsu-machine', iss: 'https://securetoken.google.com/jiu-jitsu-machine', sub: 'x', iat: 1, exp: 9e9 }].map((x) => b64(JSON.stringify(x))).join('.') + '.AAAA';
+  for (let i = 0; i < 10; i++) assert.equal((await chamar('/testar', {}, 'x', { Authorization: falso })).status, 401);
+  assert.equal(buscas, 1);
+});
+
+test('lembrete: um aluno com registro estragado não deixa os outros sem aviso', async (t) => {
+  const kv = guardar(), env = { LEMBRETES: kv }, a = await aparelho(1), enviados = [];
+  t.mock.method(globalThis, 'fetch', async (url) => { enviados.push(url); return new Response(null, { status: 201 }); });
+  await kv.put('u:ruim', '{"aparelhos":5}', { metadata: { hora: '20:00', fuso: FUSO } });
+  await kv.put('u:bom', JSON.stringify({ aparelhos: [a.dados] }), { metadata: { hora: '20:00', fuso: FUSO } });
+  await worker.scheduled({ scheduledTime: as('20:00') }, env);
+  assert.deepEqual(enviados, [a.dados.endpoint]);
+});
+
+test('lembrete: a fechadura do progresso vale aqui, e o envio não desfaz o que o aluno mudou', async (t) => {
+  const kv = guardar(), env = { LEMBRETES: kv }, a = await aparelho(1), b = await aparelho(2);
+  let acesso = 403, aviso = 201, durante = null, enviados = 0;
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    if (String(url).includes('securetoken')) return buscarChave();
+    if (String(url).startsWith('https://firestore.')) return new Response(null, { status: acesso });
+    enviados++; const d = durante; durante = null; await d?.(); return new Response(null, { status: aviso });
+  });
+  const chamar = async (caminho, corpo, uid = 'dono') => worker.fetch(new Request('https://l.exemplo' + caminho, { method: 'POST', headers: { Authorization: await cracha(uid) }, body: JSON.stringify(corpo) }), env);
+  const ligar = (hora, x) => chamar('/ligar', { hora, fuso: 'UTC', aparelho: x.dados });
+  assert.equal((await ligar('00:00', a)).status, 403, 'conta barrada no banco não liga');
+  acesso = 404; assert.equal((await ligar('00:00', a)).status, 200, 'conta nova, ainda sem progresso, liga');
+  const dia = (n, h) => worker.scheduled({ scheduledTime: Date.parse(new Date(Date.now() + n * 864e5).toISOString().slice(0, 10) + `T${h}:00Z`) }, env);
+  aviso = 503; await dia(1, '00:01'); aviso = 201; await dia(1, '00:06');
+  assert.equal(enviados, 2, 'serviço fora do ar: tenta de novo');
+  await dia(1, '00:11'); assert.equal(enviados, 2);
+  durante = async () => { await ligar('07:00', b); }; await dia(2, '00:01');
+  const { v, meta } = [...kv.m].find(([k]) => k.startsWith('u:'))[1];
+  assert.equal(meta.hora, '07:00'); assert.equal(JSON.parse(v).aparelhos.length, 2);
 });

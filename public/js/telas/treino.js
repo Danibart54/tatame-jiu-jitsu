@@ -115,7 +115,7 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
   };
   let encerrado = false;
   const rota = location.hash;
-  const reabrir = (extra) => abrirTreino(dados.data, { ...dados, _novo: !ehEdicao }, aoSalvar, { ...extra, sessao });
+  const reabrir = ({ foco, ...extra } = {}) => { abrirTreino(dados.data, { ...dados, _novo: !ehEdicao }, aoSalvar, { ...extra, sessao }); if (foco) document.querySelector(`#folha ${foco}`)?.focus(); };
 
   const corpo = abrirFolha(ehEdicao ? 'Editar treino' : 'Registrar treino', `
     <form data-form data-form-treino>
@@ -306,13 +306,13 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
     abrirTreino(data, ehEdicao ? E.obter().treinos.find((x) => x.id === dados.id) : null, aoSalvar);
   });
 
-  const escolherE = (titulo, lista) => {
+  const escolherE = (titulo, lista, foco) => {
     Object.assign(dados, lerTextos());
     const placarAberto = corpo.querySelector('[data-placar]').open;
     escolherTecnica(titulo, (id) => {
       if (!dados[lista].includes(id)) dados[lista].push(id);
-      reabrir({ placarAberto });
-    }, () => reabrir({ placarAberto }));
+      reabrir({ placarAberto, foco });
+    }, () => reabrir({ placarAberto, foco }));
   };
 
   corpo.querySelector('[data-finais]').addEventListener('change', ({ target }) => {
@@ -337,12 +337,12 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
     if (rem) { const [lado, i] = rem.dataset.rem.split(':'); dados.placar[lado].splice(Number(i), 1); desenharPlacar(); return; }
     const tec = e.target.closest('[data-tec]');
     if (tec) {
-      const [lado, i] = tec.dataset.tec.split(':');
+      const [lado, i] = tec.dataset.tec.split(':'), foco = `[data-tec="${tec.dataset.tec}"]`;
       Object.assign(dados, lerTextos());
       escolherTecnica(lado === 'eu' ? 'Técnica que deu certo' : 'Técnica que fizeram com você', (id) => {
         dados.placar[lado][Number(i)].tecnicaId = id;
-        reabrir({ placarAberto: true });
-      }, () => reabrir({ placarAberto: true }));
+        reabrir({ placarAberto: true, foco });
+      }, () => reabrir({ placarAberto: true, foco }));
       return;
     }
     const chip = e.target.closest('[data-campo] [data-valor]');
@@ -377,8 +377,8 @@ export function abrirTreino(data, existente, aoSalvar, opcoes = {}) {
     if (remPos) { dados.tecnicaIds = dados.tecnicaIds.filter((x) => x !== remPos.dataset.removerPos); desenharListas(); return; }
     const remNf = e.target.closest('[data-remover-nf]');
     if (remNf) { dados.naoFuncionouIds = dados.naoFuncionouIds.filter((x) => x !== remNf.dataset.removerNf); desenharListas(); return; }
-    if (e.target.closest('[data-add-remover-pos]')) return escolherE('Posição do dia', 'tecnicaIds');
-    if (e.target.closest('[data-add-remover-nf]')) return escolherE('O que não funcionou', 'naoFuncionouIds');
+    if (e.target.closest('[data-add-remover-pos]')) return escolherE('Posição do dia', 'tecnicaIds', '[data-add-remover-pos]');
+    if (e.target.closest('[data-add-remover-nf]')) return escolherE('O que não funcionou', 'naoFuncionouIds', '[data-add-remover-nf]');
   });
 
   corpo.querySelector('[data-excluir]')?.addEventListener('click', () => {

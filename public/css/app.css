@@ -107,6 +107,7 @@ main { max-width: 760px; margin: 0 auto; padding: 0 16px; outline: none; }
   box-shadow: 0 0 0 1.5px var(--fita-contorno); vertical-align: middle; position: relative; }
 .ponta .g { width: 6px; height: 68%; border-radius: 1px; box-shadow: inset 0 0 0 2px var(--grau); }
 .ponta .g.c { background: var(--grau); }
+.ponta .g.q { background: linear-gradient(to top, var(--grau) 50%, transparent 50%); }
 .ponta .g.h { box-shadow: inset 0 0 0 3px var(--grau-hoje); }
 .ponta .g.x { box-shadow: none; width: 10px; position: relative; }
 .ponta .g.x::before, .ponta .g.x::after { content: ""; position: absolute; left: 4px; top: 0; height: 100%; width: 2.5px; background: var(--grau); transform: rotate(35deg); border-radius: 1px; }
@@ -341,7 +342,7 @@ details.ficha > summary { min-height: 48px; display: flex; align-items: center; 
   min-height: 48px; border-radius: var(--raio-controle); border: 1px solid transparent; background: var(--superficie); color: var(--texto);
   font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 4px 0;
 }
-.cal-dia.fora { opacity: .45; }
+.cal-dia.fora { color: var(--texto-2); font-weight: 400; background: transparent; }
 .cal-dia.hoje { border: 2px solid var(--primaria-linha); font-weight: 700; }
 .cal-dia[aria-pressed="true"] { background: var(--superficie-2); border-color: var(--borda-campo); }
 /* Contou na sequência: a fita do dia na base da célula. */
@@ -464,7 +465,6 @@ label.botao { cursor: pointer; }
 
 /* Cadeia do parceiro */
 .placa-tecnica .apoio-placa { margin: 0 0 2px; font-size: .875rem; font-weight: 700; }
-.reacao-parceiro { margin: 4px 0 var(--e-2); padding: var(--e-3) var(--e-4); border-radius: var(--raio-controle); background: var(--coral-suave); font: 700 1.25rem/1.3 var(--fonte-texto); }
 .marca-txt { display: inline-flex; flex: none; }
 .marca-txt.ok { color: var(--certo); }
 .marca-txt.nao { color: var(--erro); }
@@ -837,7 +837,7 @@ h2,h3,h4 { letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere;
 .botao.discreto { box-shadow: inset 0 0 0 1px var(--costura); background: var(--superficie); }
 .botao.discreto:hover,.botao.secundario:hover,.chip:hover,.cal-dia:hover,.atalho-trilha:hover,.botao-conta:hover { background: var(--sol-suave); }
 .chip { border: 1px solid var(--costura); font-weight: 600; }
-.chip[aria-pressed="true"] { color: var(--sobre-sol); background: var(--sol); border-color: var(--sol); }
+.chip[aria-pressed="true"] { color: var(--sobre-sol); background: var(--sol); border-color: var(--sol); box-shadow: inset 0 0 0 2px currentColor; }
 .chip[aria-pressed="true"]::before { display: none; }
 .cartao, .ficha-plano { padding: clamp(16px,2.3vw,26px); margin-bottom: 18px; }
 .cartao-cabeca { flex-wrap: wrap; }

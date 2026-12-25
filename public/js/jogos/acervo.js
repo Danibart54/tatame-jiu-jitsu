@@ -34,6 +34,6 @@ const pedidos = new Map();
 /** Sequências e poses das técnicas de um bloco. */
 export function carregarBonecos(bloco) {
   const url = arquivoDoBloco(bloco);
-  if (!pedidos.has(url)) pedidos.set(url, fetch(url).then((r) => { if (!r.ok) throw Error(r.status); return r.json(); }).then((b) => ({ ...b, poses: Object.fromEntries(Object.entries(b.poses).map(([id, x]) => [id, expandir(x)])) })).catch((e) => { pedidos.delete(url); throw e; }));
+  if (!pedidos.has(url)) pedidos.set(url, fetch(url, { signal: AbortSignal.timeout?.(12000) }).then((r) => { if (!r.ok) throw Error(r.status); return r.json(); }).then((b) => ({ ...b, poses: Object.fromEntries(Object.entries(b.poses).map(([id, x]) => [id, expandir(x)])) })).catch((e) => { pedidos.delete(url); throw e; }));
   return pedidos.get(url);
 }

@@ -8,6 +8,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { cabecalhosDe } from './navegador.mjs';
 
 const publico = join(dirname(fileURLToPath(import.meta.url)), '..', 'public');
 const navegador = [process.env.CHROME_PATH,
@@ -28,6 +29,7 @@ const base = JSON.parse(readFileSync(join(publico, 'data/tecnicas.json'), 'utf8'
 const trilhas = JSON.parse(readFileSync(join(publico, 'data/trilhas.json'), 'utf8'));
 const posicoes = JSON.parse(readFileSync(join(publico, 'data/posicoes.json'), 'utf8'));
 const PARAM = { trilha: trilhas.sequencia[0].id, tecnica: 'G03', guia: base.guias[0]?.id, posicao: posicoes.posicoes[0].id };
+const seguintes = Object.fromEntries(JSON.parse(readFileSync(new URL('../public/data/tecnicas.json', import.meta.url), 'utf8')).tecnicas.map((t) => [t.id, t.continuacao]));
 const rotas = nomes.map((n) => '#/' + n + (PARAM[n] ? '/' + PARAM[n] : ''));
 
 // Todas as poses passam pelos testes de unidade; no navegador basta uma ficha por bloco e as obrigatórias.
@@ -43,8 +45,8 @@ const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 const servidor = createServer((req, res) => {
   const caminho = normalize(join(publico, decodeURIComponent(new URL(req.url, 'http://x').pathname)));
   const arquivo = caminho.endsWith(sep) ? join(caminho, 'index.html') : caminho;
-  if (!arquivo.startsWith(publico) || !existsSync(arquivo)) return res.writeHead(404).end();
-  res.writeHead(200, { 'Content-Type': TIPOS[extname(arquivo)] ?? 'application/octet-stream' }).end(readFileSync(arquivo));
+  if (!arquivo.startsWith(publico + sep) || !existsSync(arquivo)) return res.writeHead(404).end();
+  res.writeHead(200, { 'Content-Type': TIPOS[extname(arquivo)] ?? 'application/octet-stream', ...cabecalhosDe(new URL(req.url, 'http://x').pathname) }).end(readFileSync(arquivo));
 });
 await new Promise((r) => servidor.listen(0, '127.0.0.1', r));
 const origem = 'http://127.0.0.1:' + servidor.address().port;
@@ -144,6 +146,41 @@ try {
       if (r.sobra > 1) falhas.push(`${onde}: passa ${r.sobra}px da largura`);
       if (r.ruins) falhas.push(`${onde}: texto quebrado na tela (${r.ruins})`);
     }
+    // Cena a cena: uma luta inteira, com um erro no começo; no computador, sem o arquivo dos bonecos.
+    const semBoneco = largura > 600;
+    onde = `${tela} jogando #/cadeia${semBoneco ? ' sem boneco' : ''}`;
+    if (semBoneco) {
+      await enviar('Network.setCacheDisabled', { cacheDisabled: true });
+      await enviar('Network.setBlockedURLs', { urls: ['*bonecos-*', '*://*.gstatic.com/*', '*://*.googleapis.com/*', '*://*.youtube.com/*', '*://*.youtube-nocookie.com/*', '*://*.ytimg.com/*'] });
+      await enviar('Page.navigate', { url: origem + '/?sem-boneco' });
+      await avaliar(`new Promise(async (r) => { for (let i = 0; i < 100 && !document.querySelector('main h2'); i++) await new Promise((z) => setTimeout(z, 100)); r(); })`);
+    }
+    const luta = await avaliar(`(async () => {
+      const seguintes = ${JSON.stringify(seguintes)}, q = (s) => document.querySelector(s), todos = (s) => [...document.querySelectorAll(s)];
+      const ate = async (f, o) => { for (let i = 0; i < 160; i++) { const x = f(); if (x) return x; await new Promise((z) => setTimeout(z, 50)); } throw Error('não chegou: ' + o); };
+      try {
+        location.hash = '#/jogar'; await ate(() => q('a[href="#/cadeia"]'), 'área Jogar'); location.hash = '#/cadeia';
+        const comeco = await ate(() => q('[data-comecar]'), 'início'); let id = comeco.dataset.comecar, decisoes = 0; comeco.click();
+        for (;;) {
+          (await ate(() => q('[data-seguir]'), 'técnica ' + id)).click();
+          if (q('.resultado')) break;
+          await ate(() => todos('.alternativa').length === 3, 'opções de ' + id);
+          if (${semBoneco} !== !!q('.passos-cena, .palco-cena[hidden]')) return 'modo do boneco trocado';
+          if (!${semBoneco} && q('.palco-cena canvas').toDataURL().length < 2000) return 'boneco em branco em ' + id;
+          const certa = seguintes[id];
+          if (!decisoes) { todos('.alternativa').find((b) => b.dataset.op !== certa).click(); await ate(() => q('.explicacao .tit') && todos('.alternativa').length === 2, 'explicação do erro'); if (document.activeElement !== q('.explicacao .tit')) return 'o foco não foi para a explicação'; }
+          todos('.alternativa').find((b) => b.dataset.op === certa).click(); id = certa; decisoes++;
+          // Os corpos têm de andar de um golpe para o outro: conta quantas vezes o boneco é redesenhado.
+          if (!${semBoneco} && decisoes === 1) { const x = CanvasRenderingContext2D.prototype, era = x.putImageData; let n = 0; x.putImageData = function (...a) { n++; return era.apply(this, a); }; await new Promise((z) => setTimeout(z, 1000)); x.putImageData = era; if (n < 6) return 'a passagem entre as técnicas ficou parada (' + n + ' desenhos)'; }
+          (await ate(() => q('[data-continuar]'), 'encaixe de ' + id)).click();
+          if (document.documentElement.scrollWidth > innerWidth + 1) return 'passa da largura';
+        }
+        const elos = JSON.parse(localStorage.getItem('tatame.progresso.v1')).cadeia.partidas.at(-1).elos;
+        if (elos.length !== decisoes || todos('.cadeia-elos li').length !== decisoes) return 'partida guardada diferente da jogada';
+        return /\\bundefined\\b|\\bNaN\\b/.test(q('main').innerText) ? 'texto quebrado' : '';
+      } catch (e) { return e.message; }
+    })()`);
+    if (luta) falhas.push(`${onde}: ${luta}`);
   }
 } finally {
   ws?.close();

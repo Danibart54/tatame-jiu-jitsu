@@ -320,7 +320,7 @@ export function renderHoje(el, irPara) {
     estudar('pre-aula', { fila, data, tecnicaId: fila[0] }, irPara);
   });
   el.querySelector('[data-na-aula]')?.addEventListener('click', () => abrirModoTatame(planejada, { aoSalvarTreino: () => renderHoje(el, irPara) }));
-  el.querySelectorAll('[data-treino]').forEach((b) => b.addEventListener('click', () => abrirTreino(data, null, () => renderHoje(el, irPara))));
+  el.querySelectorAll('[data-treino]').forEach((b) => b.addEventListener('click', () => abrirTreino(data, null, () => { renderHoje(el, irPara); el.querySelector('[data-treino]')?.focus({ preventScroll: true }); })));
   el.querySelector('[data-entrar-google]')?.addEventListener('click', async (e) => {
     const b = e.currentTarget;
     b.disabled = true;

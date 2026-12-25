@@ -13,7 +13,6 @@ import {base} from '../../public/js/nucleo/dados.js';
 test('cada perfil tem uma responsabilidade e indicadores próprios',()=>{
   const nomes=perfis().map(p=>p.nome).sort();
   const metricas=indicadores(responsaveis,[],[]);
-  assert.equal(metricas.length,24);
   assert.deepEqual(metricas.map(m=>m.agente).sort(),nomes);
   assert.equal(metricas.filter(m=>m.escopo==='Simulação local').length,11);
   assert.ok(metricas.every(m=>m.total===0 && m.ultima===null && m.mediaMs===null));

@@ -4,6 +4,7 @@ import * as E from './nucleo/estado.js';
 import { criarArmazenamento, registrarErro } from './nucleo/armazenamento.js';
 import { aplicarTema } from './nucleo/tema.js';
 import { toast, ICONES } from './nucleo/ui.js';
+import { cuidarDoFoco, focarTela } from './nucleo/leitor.js';
 import { renderArvore } from './telas/arvore.js';
 import { renderLaboratorio } from './telas/laboratorio.js';
 import { renderProfessor } from './telas/professor-particular.js';
@@ -106,8 +107,14 @@ function desenhar() {
   atualizarTopo();
 }
 
+let abriu = false;
 function rotear() {
   desenhar();
+  // Quem usa teclado ou leitor de tela começa a tela nova pelo título, e não pelo topo da página.
+  const onde = document.activeElement, main = document.getElementById('conteudo');
+  if (abriu && (!onde || onde === document.body) && !document.getElementById('folha').open) focarTela(main);
+  if (!abriu) cuidarDoFoco();
+  abriu = true;
   if (location.hash.includes('#ajustes')) document.getElementById('ajustes')?.scrollIntoView();
   else window.scrollTo(0, 0);
 }
@@ -244,7 +251,20 @@ async function iniciar() {
     // Com o app já na tela, baixa as perguntas que faltam para estudar sem internet.
     const completar = () => navigator.serviceWorker.ready.then((r) => r.active?.postMessage('baixar-perguntas'));
     setTimeout(completar, 3000);
-    navigator.serviceWorker.addEventListener('controllerchange', completar);
+    // Versão nova instalada: entra já, se você ainda não tocou em nada; senão, na próxima troca de tela.
+    const tinhaVersao = !!navigator.serviceWorker.controller;
+    let mexeu = false, nova = false;
+    addEventListener('pointerdown', () => { mexeu = true; }, { once: true, capture: true });
+    addEventListener('keydown', () => { mexeu = true; }, { once: true, capture: true });
+    addEventListener('hashchange', () => { if (nova) location.reload(); });
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      completar();
+      if (!tinhaVersao || nova) return;
+      nova = true;
+      if (!mexeu) location.reload();
+    });
+    // No iPhone o app fica aberto por dias: ao voltar para ele, pergunta se há versão nova.
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) navigator.serviceWorker.getRegistration().then((r) => r?.update()).catch(() => {}); });
     navigator.serviceWorker.addEventListener('message', (e) => { if (e.data === 'abrir-hoje') irPara('#/hoje'); });
     navigator.serviceWorker.register('sw.js').catch((e) => registrarErro(e, 'service worker'));
   }

@@ -115,25 +115,25 @@ function detalhe(caixa, el, irPara) {
   caixa.innerHTML = `
     <div class="cartao">
       <div class="cartao-cabeca"><h3>${esc(inicial(dataLonga(d)))}</h3></div>
-      ${plano?.tecnicaId ? `<p class="sutil">Plano: <strong>${esc(tecnica(plano.tecnicaId).nome)}</strong></p>` : ''}
+      ${plano?.tecnicaId ? `<p class="sutil">Plano: <strong>${esc(tecnica(plano.tecnicaId)?.nome ?? 'técnica fora da base')}</strong></p>` : ''}
       ${treinos.length ? treinos.map((t) => `
         <div class="dominio-linha dia-registro">
           <div class="linha"><strong>${esc(t.tipos.map((x) => ROTULOS.tipo[x] ?? x).join(' + '))}</strong><span class="sutil">${esc(ROTULOS.kimono[t.kimono] ?? '')} · ${esc(ROTULOS.intensidade[t.intensidade] ?? '')} · ${Number(t.duracaoMin) || 0} min</span>
-            <span class="espaco"></span><button type="button" class="botao discreto" data-editar="${t.id}">${rascunhoDoTreino(t.id) ? 'Continuar edição' : 'Editar'}</button></div>
+            <span class="espaco"></span><button type="button" class="botao discreto" data-editar="${esc(t.id)}">${rascunhoDoTreino(t.id) ? 'Continuar edição' : 'Editar'}</button></div>
           ${rascunhoDoTreino(t.id) ? '<p class="sutil pequeno">Há alterações não salvas neste aparelho.</p>' : ''}
-          ${t.tecnicaIds.length ? `<p>${t.tecnicaIds.length > 1 ? 'Posições' : 'Posição'} do dia: ${t.tecnicaIds.filter(tecnica).map((id) => `<a href="#/tecnica/${id}">${esc(tecnica(id).nome)}</a>`).join(', ')}</p>` : ''}
+          ${t.tecnicaIds.length ? `<p>${t.tecnicaIds.length > 1 ? 'Posições' : 'Posição'} do dia: ${t.tecnicaIds.filter(tecnica).map((id) => `<a href="#/tecnica/${esc(id)}">${esc(tecnica(id).nome)}</a>`).join(', ')}</p>` : ''}
           ${t.funcionouRola ? `<p><span class="marca-txt ok">${ICONES.check}</span>No rola: ${esc(t.funcionouRola)}</p>` : ''}
           ${t.placar ? placarHtml(t.placar) : ''}
           ${E.contaNaSequencia(t) ? '' : '<p class="sutil pequeno">Registrado depois do dia: não conta na sequência de dias.</p>'}
-          ${t.plano?.tecnicaId ? `<p><strong>Planejado x realizado:</strong> ${esc(tecnica(t.plano.tecnicaId).nome)} — ${t.plano.testou ? esc(ROTULOS.testou[t.plano.testou] ?? '') : `${esc(ROTULOS.tentou[t.plano.tentou] ?? 'sem resposta')}${t.plano.funcionou ? `, ${esc(ROTULOS.funcionou[t.plano.funcionou])}` : ''}`}</p>` : ''}
+          ${t.plano?.tecnicaId ? `<p><strong>Planejado x realizado:</strong> ${esc(tecnica(t.plano.tecnicaId)?.nome ?? 'técnica fora da base')} — ${t.plano.testou ? esc(ROTULOS.testou[t.plano.testou] ?? '') : `${esc(ROTULOS.tentou[t.plano.tentou] ?? 'sem resposta')}${t.plano.funcionou ? `, ${esc(ROTULOS.funcionou[t.plano.funcionou])}` : ''}`}</p>` : ''}
           ${t.funcionou ? `<p><span class="marca-txt ok">${ICONES.check}</span>${esc(t.funcionou)}</p>` : ''}
-          ${t.naoFuncionou || t.naoFuncionouIds?.length ? `<p><span class="marca-txt nao">${ICONES.x}</span>${esc(t.naoFuncionou)} ${(t.naoFuncionouIds ?? []).map((id) => `<span class="selo">${esc(tecnica(id).nome)}</span>`).join(' ')}</p>` : ''}
+          ${t.naoFuncionou || t.naoFuncionouIds?.length ? `<p><span class="marca-txt nao">${ICONES.x}</span>${esc(t.naoFuncionou)} ${(t.naoFuncionouIds ?? []).filter(tecnica).map((id) => `<span class="selo">${esc(tecnica(id).nome)}</span>`).join(' ')}</p>` : ''}
           ${t.duvidas ? `<p><span class="marca-txt">${ICONES.pergunta}</span>${esc(t.duvidas)}</p>` : ''}
           ${E.notaDoTreino(t.id) ? `<p class="nota-texto"><strong>Caderno:</strong> ${esc(E.notaDoTreino(t.id).texto)}</p>` : ''}
           ${t.dor === 'sim' ? `<p class="selo obrigatoria">Dor/lesão${t.dorLocal ? `: ${esc(t.dorLocal)}` : ''}</p>` : ''}
         </div>`).join('') : `<p class="sutil">${futuro ? 'Dia futuro.' : 'Nenhum treino registrado.'}</p>`}
       ${analises.length ? `<p class="sutil mt-3">Estudo: ${E.analisesFeitasNoDia(d)} de ${E.metaAnalisesDoDia(d)} análises da meta${E.analisesFeitasNoDia(d) >= E.metaAnalisesDoDia(d) ? ' (cumprida)' : ''} — ${analises.filter((a) => a.aprovada).length} aprovada(s).</p>` : ''}
-      ${E.mobilidadeDoDia(d).map((s) => `<p class="sutil mt-2">Mobilidade: nível ${s.nivel}, ${s.feitos}/${s.total} exercícios, ${s.minutos} min.</p>`).join('')}
+      ${E.mobilidadeDoDia(d).map((s) => `<p class="sutil mt-2">Mobilidade: nível ${+s.nivel}, ${+s.feitos}/${+s.total} exercícios, ${+s.minutos} min.</p>`).join('')}
       ${futuro ? '' : `<button type="button" class="botao largo mt-3" data-novo>${rascunho ? 'Continuar treino não terminado' : `${ICONES.mais} Registrar treino`}</button>`}
     </div>`;
   caixa.querySelector('[data-novo]')?.addEventListener('click', () => abrirTreino(d, null, depois));

@@ -5,6 +5,7 @@
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { cabecalhosDe } from './navegador.mjs';
 import { atualizar } from './versionar.mjs';
 
 const raiz = fileURLToPath(new URL('..', import.meta.url)), SITE = 'https://jiu-jitsu-machine.web.app/', win = process.platform === 'win32';
@@ -27,6 +28,11 @@ async function comparar() {
       if (!r?.ok || !texto(Buffer.from(await r.arrayBuffer())).equals(texto(readFileSync(raiz + f)))) diferentes.push(f.slice(7));
     }
   }));
+  // A proteção do site são os cabeçalhos do firebase.json: sem eles no ar, a publicação não está pronta.
+  for (const p of ['/', '/js/app.js']) {
+    const h = (await fetch(SITE + p.slice(1), { method: 'HEAD', cache: 'no-store' }).catch(() => null))?.headers;
+    for (const [k, v] of Object.entries(cabecalhosDe(p))) if (h?.get(k) !== v) diferentes.push(`cabeçalho ${k} em ${p}`);
+  }
   return { total: arquivos.length, diferentes };
 }
 async function conferirSite(tentativas) {
@@ -41,6 +47,9 @@ async function conferirSite(tentativas) {
 if (process.argv.includes('--conferir')) { await conferirSite(1); process.exit(); }
 if (git('branch', '--show-current') !== 'main') parar('publique a partir da main.');
 if (git('status', '--porcelain')) parar('há mudanças fora do commit.');
+// O Firebase envia a pasta inteira, até o que o Git ignora: um vídeo ou uma chave esquecida ali iria para o ar.
+const escondidos = git('status', '--porcelain', '--ignored', 'public').split('\n').filter((l) => l.startsWith('!!'));
+if (escondidos.length) parar(`há arquivo ignorado pelo Git dentro de public/: ${escondidos.slice(0, 5).join(', ')}`);
 const sw = readFileSync(raiz + 'public/sw.js', 'utf8');
 if (atualizar(sw).replace(/\r/g, '') !== sw.replace(/\r/g, '')) parar('sw.js desatualizado: rode node tools/versionar.mjs.');
 git('fetch', '--quiet', 'origin', 'main');
@@ -56,6 +65,6 @@ for (let i = 0; i < 90; i++) {
 }
 if (revisao?.conclusion !== 'success') parar(`a revisão do GitHub não ficou verde: ${revisao?.url ?? 'não apareceu'}`);
 console.log('Revisão do GitHub verde.');
-rodar(win ? 'npx.cmd' : 'npx', ['--yes', 'firebase-tools@latest', 'deploy', '--only', 'hosting', '--project', 'jiu-jitsu-machine', '--non-interactive'], { mostrar: true, shell: win });
+rodar(win ? 'npx.cmd' : 'npx', ['--yes', 'firebase-tools@16.0.1', 'deploy', '--only', 'hosting', '--project', 'jiu-jitsu-machine', '--non-interactive'], { mostrar: true, shell: win });
 await conferirSite(12);
 console.log(`Publicado: ${nova} (antes: ${noAr}).`);

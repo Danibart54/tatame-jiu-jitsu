@@ -23,7 +23,9 @@ export function renderDomino(el) {
 
 function focar(el) {
   window.scrollTo(0, 0);
-  el.querySelector('[data-foco]')?.focus({ preventScroll: true });
+  const erro = el.querySelector('.explicacao.errou');
+  if (erro) erro.tabIndex = -1;
+  (erro ?? el.querySelector('[data-foco]'))?.focus({ preventScroll: true });
 }
 
 function inicio(el) {

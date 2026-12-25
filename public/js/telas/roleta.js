@@ -2,6 +2,7 @@
 import { base, nomeBloco, tecnica } from '../nucleo/dados.js';
 import * as E from '../nucleo/estado.js';
 import { esc, ICONES } from '../nucleo/ui.js';
+import { avisar } from '../nucleo/leitor.js';
 import * as S from '../regras/simulado.js';
 import { conferirHtml } from './simulado.js';
 
@@ -116,6 +117,7 @@ function cronometrar(el) {
   const passo = setInterval(() => {
     const falta = Math.max(0, Math.ceil((minha.ate - Date.now()) / 1000));
     if (vez === minha && minha.fase === 'valendo' && relogio.isConnected && falta) {
+      if (falta === 10 && relogio.textContent !== '10') avisar('10 segundos');
       relogio.textContent = falta;
       relogio.classList.toggle('fim', falta <= 10);
       barra.style.width = `${(falta / S.SEGUNDOS_ROLETA) * 100}%`;
@@ -126,6 +128,7 @@ function cronometrar(el) {
     if (vez !== minha || minha.fase !== 'valendo' || !relogio.isConnected) return;
     navigator.vibrate?.([200, 100, 200]);
     conferir(el, true);
+    avisar('Tempo!');
   }, 250);
 }
 

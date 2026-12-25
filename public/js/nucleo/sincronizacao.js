@@ -11,6 +11,7 @@ import { registrarErro, lerLocal, gravarLocal, carregarArquivo, guardarArquivo, 
 
 const VERSAO_SDK = '10.12.2';
 const CHAVE_PENDENTE = 'tatame.nuvem.pendente';
+const CHAVE_CONTA = 'tatame.conta'; // última conta usada neste aparelho
 const CHAVE_TESTE = 'tatame.nuvem.teste'; // só no localhost: nuvem simulada para testes
 
 let nuvem = null;        // backend: Firebase ou simulado
@@ -216,6 +217,14 @@ export function comSincronizacao(local) {
   };
 }
 
+/** Aparelho com o progresso de outra conta: pergunta antes de juntar os dois na nuvem. */
+function podeJuntar({ uid }) {
+  const antes = lerLocal(CHAVE_CONTA);
+  if (antes && antes !== uid && E.temRegistros() && !confirm('Este aparelho guarda o progresso de outra conta. Entrar com esta junta os dois progressos na nuvem. Continuar?')) return false;
+  gravarLocal(CHAVE_CONTA, uid);
+  return true;
+}
+
 async function carregarNuvem() {
   try {
     nuvem = emTeste() ? criarSimulada() : await criarFirebase(firebaseConfig);
@@ -226,6 +235,7 @@ async function carregarNuvem() {
     return;
   }
   nuvem.aoMudarUsuario((u) => {
+    if (u && !podeJuntar(u)) { nuvem.sair(); return; }
     usuario = u;
     pararObservar?.();
     pararObservar = null;

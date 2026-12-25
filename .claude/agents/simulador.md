@@ -12,7 +12,7 @@ Leia `equipe/contexto.md` (o projeto em uma página) e `equipe/metodo.md` (como 
 
 ## Passos
 
-1. No jogo: `roteiro`, `decisao`, `avaliar` e `partidas`, em `public/js/jogos/simulador.js`. Percorra todos os pontos de partida e níveis, não um exemplo.
+1. No jogo (`public/js/jogos/`): percorra os pontos de partida e níveis que o teste dele em `tools/testes/` ainda não percorre. Depois jogue um mês seguido, como aluno novo e com histórico: começo que se repete todo dia é defeito.
 2. Em cada decisão, confira a reação do parceiro, a explicação, a próxima posição e o fim.
 3. Em plano ou tela, monte cinco situações: a comum, a apressada, a errada, sem internet e a pior possível.
 4. Marque onde trava, onde repete e onde a resposta não se justifica pela ficha.

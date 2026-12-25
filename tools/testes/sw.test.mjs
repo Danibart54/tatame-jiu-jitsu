@@ -25,7 +25,7 @@ function montar(rede, antigos = {}) {
     guardados.set(nome, new Map(Object.entries(itens).map(([k, v]) => [chave(k), Response.json(v)])));
   }
   vm.runInNewContext(codigo, { URL, Response, fetch, location: { origin: 'https://app.test' },
-    caches: { open: async n => abrir(n), keys: async () => [...guardados.keys()], delete: async n => guardados.delete(n), match: async () => undefined },
+    caches: { open: async n => abrir(n), keys: async () => [...guardados.keys()], delete: async n => guardados.delete(n), match: async k => { for (const m of guardados.values()) if (m.has(chave(k))) return m.get(chave(k)).clone(); } },
     self: { addEventListener: (n, f) => { eventos[n] = f; }, skipWaiting() {}, clients: { claim() {} } } });
   const disparar = async (nome, dados = {}) => {
     let espera;
@@ -102,4 +102,30 @@ test('resposta com erro não apaga a cópia guardada', async () => {
   await w.disparar('fetch', { request: { ...request, url: 'https://app.test/data/bonecos-01.json' } });
   await new Promise((r) => setTimeout(r, 5));
   assert.ok(w.atual().has('/data/bonecos-01.json'));
+});
+
+test('com a rede presa ou cortada, o app abre do que está instalado, sem esperar', async () => {
+  let presa = false;
+  const w = montar(() => (presa ? new Promise(() => {}) : Response.json({ versao: 'a' })));
+  await w.disparar('install');
+  await w.disparar('message', { data: 'baixar-perguntas' });
+  presa = true;
+  for (const url of ['', 'js/app.js', 'js/telas/movimento.js', 'data/biblioteca.json', 'data/bonecos-07.json', 'data/quiz-1.json']) {
+    const r = await Promise.race([w.disparar('fetch', { request: { method: 'GET', url: 'https://app.test/' + url } }), new Promise((ok) => setTimeout(ok, 300))]);
+    assert.ok(r?.ok, url || 'página');
+  }
+});
+
+test('sem internet, a página cai no index e um dado que falta dá erro em vez de HTML', async () => {
+  let fora = false;
+  const w = montar(() => { if (fora) throw Error('sem rede'); return Response.json({ versao: 'a' }); });
+  await w.disparar('install');
+  fora = true;
+  assert.ok((await w.disparar('fetch', { request: { method: 'GET', mode: 'navigate', url: 'https://app.test/qualquer' } })).ok);
+  await assert.rejects(w.disparar('fetch', { request: { method: 'GET', mode: 'cors', url: 'https://app.test/data/bonecos-02.json' } }));
+});
+
+test('no servidor de desenvolvimento o arquivo mudado aparece na hora', () => {
+  assert.ok(codigo.includes('const DIRETO = false;'));
+  assert.ok(readFileSync(new URL('../servidor.mjs', import.meta.url), 'utf8').includes("replace('const DIRETO = false', 'const DIRETO = true')"));
 });
