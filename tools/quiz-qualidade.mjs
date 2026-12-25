@@ -59,31 +59,54 @@ export function chutaveis(tecnicas, ids) {
 }
 
 // Segundo programa: regressão sobre pedaços de 4 letras. Pega sufixos e raízes que a contagem de palavras não vê.
+// Cada pedaço vira um número: a conta é a mesma, sem comparar textos o tempo todo.
+const numeros = new Map(), vistos = new Map();
 function pedacos(texto) {
+  let r = vistos.get(texto);
+  if (r) return r;
   const s = ' ' + palavras(texto).join(' ') + ' ', saida = new Set();
-  for (let i = 0; i + 4 <= s.length; i++) saida.add(s.slice(i, i + 4));
-  return [...saida];
+  for (let i = 0; i + 4 <= s.length; i++) { const p = s.slice(i, i + 4); let n = numeros.get(p); if (n === undefined) numeros.set(p, n = numeros.size); saida.add(n); }
+  vistos.set(texto, r = Int32Array.from(saida));
+  return r;
 }
 const exemplos = (t) => (t.perguntas ?? []).map((p, k) => ({ p, chave: p.id ?? t.id + '#' + k })).filter((x) => valida(x.p))
   .map(({ p, chave }) => ({ chave, certa: p.correta, f: p.alternativas.map(pedacos) }));
-const nota = (w, f) => f.reduce((s, k) => s + (w.get(k) ?? 0), 0) / Math.sqrt(f.length || 1);
+const nota = (w, f) => { let s = 0; for (let i = 0; i < f.length; i++) s += w[f[i]] ?? 0; return s / Math.sqrt(f.length || 1); };
 function aprender(lista) {
-  const w = new Map();
+  const w = new Float64Array(numeros.size);
   for (let volta = 0; volta < 12; volta++) for (const x of lista) {
     const z = x.f.map((f) => nota(w, f)), m = Math.max(...z), e = z.map((v) => Math.exp(v - m)), soma = e.reduce((a, b) => a + b);
-    x.f.forEach((f, i) => { const g = ((i === x.certa ? 1 : 0) - e[i] / soma) * 0.3 / Math.sqrt(f.length || 1); for (const k of f) w.set(k, (w.get(k) ?? 0) + g); });
+    x.f.forEach((f, i) => { const g = ((i === x.certa ? 1 : 0) - e[i] / soma) * 0.3 / Math.sqrt(f.length || 1); for (let j = 0; j < f.length; j++) w[f[j]] += g; });
   }
   return w;
 }
 /** Como `chutaveis`, com o segundo programa. Sem `ids`, julga a base toda em 5 partes, cada uma sem ter sido vista. */
 export function chutaveisLetras(tecnicas, ids) {
   const partes = ids ? ids.map((id) => tecnicas.filter((t) => t.id === id)) : [0, 1, 2, 3, 4].map((k) => tecnicas.filter((_, i) => i % 5 === k));
-  const saida = new Map();
+  const saida = new Map(), prontos = new Map(tecnicas.map((t) => [t, exemplos(t)]));
   for (const parte of partes) {
-    const w = aprender(tecnicas.filter((t) => !parte.includes(t)).flatMap(exemplos));
-    for (const t of parte) saida.set(t.id, exemplos(t).filter((x) => { const z = x.f.map((f) => nota(w, f)); return z.indexOf(Math.max(...z)) === x.certa; }).map((x) => x.chave));
+    const w = aprender(tecnicas.flatMap((t) => (parte.includes(t) ? [] : prontos.get(t))));
+    for (const t of parte) saida.set(t.id, prontos.get(t).filter((x) => { const z = x.f.map((f) => nota(w, f)); return z.indexOf(Math.max(...z)) === x.certa; }).map((x) => x.chave));
   }
   return saida;
+}
+
+/** Para quem escreve: que palavras puxam a certa (+) ou afastam as erradas (-) nas perguntas chutáveis de quem passou do limite. */
+export function explicarChute(tecnicas, ids) {
+  const doses = chutaveis(tecnicas, ids), letras = chutaveisLetras(tecnicas, ids), linhas = [];
+  for (const id of ids) {
+    const facil = [doses.get(id) ?? [], letras.get(id) ?? []], t = tecnicas.find((x) => x.id === id);
+    if (facil.every((l) => l.length <= MAX_CHUTE)) continue;
+    const w = aprender(tecnicas.filter((x) => x.id !== id).flatMap(exemplos));
+    for (const p of t.perguntas.filter((x) => facil.some((l) => l.length > MAX_CHUTE && l.includes(x.id)))) {
+      const pesoDe = (palavra) => [...pedacos(palavra)].reduce((s, k) => s + (w[k] ?? 0), 0);
+      const pontos = p.alternativas.map((alt) => [...new Set(palavras(alt))].filter((x) => x.length > 3).map((x) => [x, pesoDe(x)]));
+      const mais = pontos[p.correta].filter((x) => x[1] > 0).sort((x, y) => y[1] - x[1]).slice(0, 3).map((x) => x[0]);
+      const menos = pontos.flatMap((l, i) => (i === p.correta ? [] : l)).filter((x) => x[1] < 0).sort((x, y) => x[1] - y[1]).slice(0, 4).map((x) => x[0]);
+      linhas.push(`${p.id}: + ${mais.join(', ') || 'tamanho ou começo da frase'} · - ${[...new Set(menos)].join(', ') || 'nada'}`);
+    }
+  }
+  return linhas;
 }
 
 function sustentado(apoio, t, porId) {

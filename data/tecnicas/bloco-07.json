@@ -639,15 +639,15 @@
     "passos": [
       "Empurrar o braço dele para cruzar o pescoço",
       "Cabeça colada ao braço preso",
-      "Sair para o lado oposto",
+      "Passar para o lado do braço preso",
       "Fechar as mãos e apertar com o quadril no chão"
     ],
     "pontos_atencao": [
       "Braço dele colado no próprio pescoço",
-      "Sair para o lado oposto",
+      "Terminar do lado do braço preso",
       "Cabeça baixa e quadril no chão"
     ],
-    "erro_comum": "Ficar do mesmo lado do braço",
+    "erro_comum": "Apertar do lado contrário ao braço preso, sem ângulo",
     "principios": [
       {
         "id": "angulo",
@@ -2283,10 +2283,10 @@
     "posicao_chegada": "Finalização",
     "objetivo_tipo": "finalizar",
     "objetivo": "Estrangular usando a faixa",
-    "prerequisito": "Conhecer a regra do uso da faixa",
+    "prerequisito": "Saber que a faixa precisa continuar amarrada na cintura",
     "passos": [
-      "Soltar a faixa com controle",
-      "Passar pelo pescoço",
+      "Usar a própria faixa sem desamarrar da cintura",
+      "Passar a faixa pelo pescoço dele",
       "Manter o quadril controlado",
       "Apertar"
     ],
@@ -2295,7 +2295,7 @@
       "Controle do quadril",
       "Apertar devagar"
     ],
-    "erro_comum": "Perder a posição ao soltar a faixa",
+    "erro_comum": "Desamarrar a faixa ou perder a posição ao pegá-la",
     "principios": [
       {
         "id": "posicao",

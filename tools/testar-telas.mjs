@@ -114,6 +114,8 @@ try {
         location.hash = ${JSON.stringify(rota)};
         await new Promise((z) => setTimeout(z, 350));
         const m = document.querySelector('main');
+        // Computador ocupado demora a desenhar: espera até 5 segundos. Tela vazia de verdade continua vazia e reprova.
+        for (let i = 0; i < 50 && (m.innerText.trim().length < 40 || !m.querySelector('h2, h3')); i++) await new Promise((z) => setTimeout(z, 100));
         // A página corta o que sobra, então mede cada elemento visível (menos o que está dentro de uma área que rola de lado).
         const rola = (e) => { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) if (/auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowX)) return true; return false; };
         const largura = document.documentElement.clientWidth;

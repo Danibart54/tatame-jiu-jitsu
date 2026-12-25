@@ -1240,7 +1240,7 @@
  },
  "G11": {
   "camera": [-18,26],
-  "fim": "Com as pernas cruzadas por dentro, seu joelho fica na mão dele.",
+  "fim": "Com o pé cruzado para dentro, a torção vai para o joelho dele.",
   "quadros": [
     {"passo":0,"destaque":["voce.braco_e"],"base":"pos-ashi-garami","posicao":"guarda-aberta-por-baixo","voce":{"mao_e":"p.panturrilha_e","mao_d":[-40,70,-30],"pe_d":"p.quadril_d@20,0,0","joe_d":[40,90,-60]}},
     {"passo":1,"destaque":["voce.braco_e","voce.braco_d"],"base":"pos-ashi-garami"},
@@ -1368,12 +1368,12 @@
  },
  "G20": {
   "camera": [-26,26],
-  "fim": "Fora do bíceps, a canela só empurra e nada aperta.",
+  "fim": "Fora da dobra do cotovelo, a canela só empurra e nada aperta.",
   "quadros": [
     {"passo":0,"destaque":["voce.perna_e","voce.perna_d"],"base":"g05-2","posicao":"guarda-fechada-por-baixo"},
     {"passo":1,"destaque":["voce.braco_e","voce.braco_d"],"base":"g20-0","voce":{"mao_e":"p.punho_e","mao_d":"p.antebraco_e"},"parceiro":{"mao_e":"v.peito@34,-6,20","cot_e":null}},
-    {"passo":2,"destaque":["voce.perna_e"],"base":"g20-1","voce":{"pe_e":"p.braco_e@8,-10,20","joe_e":[-20,120,90],"giro":-10}},
-    {"passo":3,"destaque":["voce.tronco","voce.braco_e"],"base":"g20-2","posicao":"finalizacao","voce":{"tr":188,"mao_e":"p.punho_e","mao_d":"v.pe_e"},"parceiro":{"tr":158,"cab":172}}
+    {"passo":2,"destaque":["voce.perna_e"],"base":"g20-1","voce":{"pe_e":"p.cotovelo_e@14,-6,-26","joe_e":[-20,110,96],"giro":-10},"parceiro":{"mao_e":"p.ombro_e@20,-14,30","cot_e":null}},
+    {"passo":3,"destaque":["voce.tronco","voce.braco_e"],"base":"g20-2","posicao":"finalizacao","voce":{"tr":188,"mao_e":"p.punho_e","mao_d":"p.punho_e"},"parceiro":{"mao_e":"p.ombro_e@16,-8,22","cot_e":null}}
   ],
   "erro": [
     {"passo":1,"base":"g20-1"},
@@ -1455,7 +1455,7 @@
  },
  "P01": {
   "camera": [-30,20],
-  "fim": "Inclinado para a frente, ele quebra sua postura e ataca.",
+  "fim": "Com a cabeça além da linha da faixa, ele quebra sua postura e ataca.",
   "quadros": [
     {"passo":0,"destaque":["voce.perna_e","voce.perna_d"],"base":"pos-guarda-fechada","posicao":"guarda-fechada-por-cima","trocar":1,"voce":{"mao_e":"p.quadril_e","mao_d":"p.quadril_d","cot_e":null,"cot_d":null,"tr":128,"joe_e":[-30,18,66],"joe_d":[-30,18,-66]},"parceiro":{"mao_e":"v.antebraco_e","mao_d":"v.antebraco_d"}},
     {"passo":1,"destaque":["voce.tronco"],"base":"p01-0","voce":{"tr":96,"cab":92}},
@@ -1862,7 +1862,7 @@
  },
  "L04": {
   "camera": [-34,30],
-  "fim": "Do lado do braço falta ângulo, e o pescoço dele respira.",
+  "fim": "Do lado contrário ao braço falta ângulo, e o pescoço dele respira.",
   "quadros": [
     {"passo":0,"destaque":["voce.braco_d"],"base":"pos-100kg","posicao":"100kg-por-cima","voce":{"mao_d":"p.cotovelo_e","cot_d":null,"mao_e":"p.punho_e","cot_e":null},"parceiro":{"mao_e":[-140,90,-20],"cot_e":[-110,90,30]}},
     {"passo":1,"destaque":["voce.tronco"],"base":"l04-0","voce":{"rumo":-116,"q":[-40,52,112],"cab":-6,"mao_e":"p.cabeca@-30,0,-14","cot_e":null}},
@@ -1871,7 +1871,7 @@
   ],
   "erro": [
     {"passo":1,"base":"l04-1"},
-    {"passo":3,"destaque":["parceiro.braco_e"],"base":"l04-erro-0","voce":{"q":[-30,70,120],"tr":-2},"parceiro":{"mao_e":"v.ombro_e","cot_e":[-50,90,40],"giro":20}}
+    {"passo":3,"destaque":["voce.tronco","parceiro.braco_e"],"base":"pos-100kg","espelhar":0,"voce":{"rumo":116,"q":[-30,60,-112],"tr":-2,"cab":-6,"pe_e":[60,14,-200],"pe_d":[130,14,-150],"joe_e":[20,24,-180],"joe_d":[80,24,-140],"mao_e":"p.cabeca@-26,0,16","mao_d":"v.mao_e","cot_e":null,"cot_d":null},"parceiro":{"mao_e":[-150,70,-50],"cot_e":[-120,76,20]}}
   ]
  },
  "L05": {
@@ -1974,7 +1974,7 @@
  },
  "L12": {
   "camera": [-34,30],
-  "fim": "Ao soltar a faixa sem controle, ele foge o quadril e sai.",
+  "fim": "Sem controle na hora de pegar a faixa, ele foge o quadril e sai.",
   "quadros": [
     {"passo":0,"destaque":["voce.braco_e"],"base":"pos-100kg","posicao":"100kg-por-cima","panos":[["voce",["v.cintura@24,0,-10","v.mao_e"]]],"voce":{"mao_e":"v.cintura@22,0,10","cot_e":null}},
     {"passo":1,"destaque":["voce.braco_e","voce.braco_d"],"base":"l12-0","panos":[["voce",["v.mao_e","p.pescoco@20,4,0","v.mao_d"]]],"voce":{"mao_e":"p.pescoco@6,4,-22","mao_d":"p.pescoco@6,4,22","cot_d":null}},
@@ -2169,8 +2169,8 @@
   "quadros": [
     {"passo":0,"destaque":["voce.braco_e"],"base":"pos-montada","posicao":"montada-por-cima","voce":{"mao_e":"p.pescoco@14,4,12","cot_e":null}},
     {"passo":1,"destaque":["voce.braco_d"],"base":"m05-0","voce":{"mao_d":"p.pescoco@14,4,-6","cot_d":null}},
-    {"passo":2,"destaque":["voce.braco_e","voce.braco_d"],"base":"m05-1","voce":{"cot_e":[-90,80,84],"cot_d":[-90,80,-84]}},
-    {"passo":3,"destaque":["voce.tronco"],"base":"m05-2","posicao":"finalizacao","voce":{"q":[-26,70,0],"tr":162,"cab":170,"cot_e":[-100,40,90],"cot_d":[-100,40,-90]},"parceiro":{"cab":158}}
+    {"passo":2,"destaque":["voce.braco_e","voce.braco_d"],"base":"m05-1","voce":{"q":[-20,84,0],"tr":146,"cab":152,"cot_e":[-96,44,64],"cot_d":[-96,44,-64]}},
+    {"passo":3,"destaque":["voce.tronco"],"base":"m05-2","posicao":"finalizacao","voce":{"q":[-26,70,0],"tr":162,"cab":170,"cot_e":[-100,30,72],"cot_d":[-100,30,-72]},"parceiro":{"cab":158}}
   ],
   "erro": [
     {"passo":0,"base":"pos-montada","voce":{"mao_e":"p.peito@28,0,10","cot_e":null}},
@@ -2720,7 +2720,7 @@
   "quadros": [
     {"passo":0,"destaque":["parceiro.tronco"],"base":"k-guilhotina-pe","posicao":"em-pe","trocar":1,"espelhar":1,"voce":{"mao_d":[-10,130,40],"cot_d":null,"mao_e":"p.ombro_e","tr":76,"cab":70}},
     {"passo":1,"destaque":["voce.braco_d","voce.braco_e"],"base":"k-guilhotina-pe","trocar":1,"espelhar":1},
-    {"passo":2,"destaque":["voce.tronco"],"base":"q12-1","voce":{"q":[-90,134,-10],"tr":52,"cab":44,"pe_e":[-110,14,30],"pe_d":[-160,14,-40]}},
+    {"passo":2,"destaque":["voce.tronco"],"base":"q12-1","voce":{"q":[-50,146,-10],"tr":100,"cab":92,"pe_e":[-66,14,30],"pe_d":[-116,14,-44]}},
     {"passo":3,"destaque":["voce.perna_e","voce.perna_d","voce.braco_d"],"base":"k-guilhotina-guarda","posicao":"finalizacao"}
   ],
   "erro": [
@@ -3572,7 +3572,7 @@
     {"passo":0,"destaque":["voce.perna_e","voce.perna_d"],"base":"ca01-0","voce":{"q":[-66,102,-88],"tr":172,"cab":178,"rumo":-90,"joe_e":[-28,24,-116],"joe_d":[-112,24,-116],"pe_e":[-34,15,-198],"pe_d":[-106,15,-198],"mao_e":"p.braco_e","mao_d":"p.ombro_e","cot_e":null,"cot_d":null},"parceiro":{"mao_d":[-84,20,-150],"cot_d":[-66,20,-92],"cot_e":[-54,14,84]}},
     {"passo":1,"destaque":["voce.perna_e","voce.perna_d"],"base":"ca01-1","voce":{"q":[-74,88,-92],"joe_e":[-40,30,-140],"joe_d":[-118,34,-138],"pe_e":[-104,22,-196],"pe_d":[-56,40,-200]},"parceiro":{"mao_d":[-82,30,-162]}},
     {"passo":2,"destaque":["voce.braco_e","voce.braco_d"],"base":"ca01-2","voce":{"mao_e":"p.braco_e","mao_d":"p.antebraco_e"},"parceiro":{"mao_e":[-110,18,44],"cot_e":[-50,14,64]}},
-    {"passo":3,"destaque":["voce.tronco"],"base":"ca01-3","voce":{"q":[-80,150,30],"tr":244,"cab":300,"pe_e":[-60,250,-40],"joe_e":[-50,210,10],"pe_d":[-110,250,-40],"joe_d":[-120,214,10],"mao_e":"p.ombro_e","mao_d":"p.braco_e"},"parceiro":{"q":[42,44,20],"tr":180,"cab":184,"giro":84,"mao_d":[-86,160,10],"mao_e":[-160,18,-40],"pe_e":[66,16,-51],"joe_e":[-15,18,-46],"pe_d":[66,76,-54],"joe_d":[-19,59,-47],"cot_e":[-124,18,-30]}},
+    {"passo":3,"destaque":["voce.tronco"],"base":"ca01-3","voce":{"q":[-80,128,16],"tr":236,"cab":292,"pe_e":[-58,150,96],"joe_e":[-52,186,50],"pe_d":[-108,150,96],"joe_d":[-114,186,50],"mao_e":"p.ombro_e","mao_d":"p.braco_e"},"parceiro":{"q":[42,44,20],"tr":180,"cab":184,"giro":84,"mao_d":[-86,160,10],"mao_e":[-160,18,-40],"pe_e":[66,16,-51],"joe_e":[-15,18,-46],"pe_d":[66,76,-54],"joe_d":[-19,59,-47],"cot_e":[-124,18,-30]}},
     {"passo":3,"destaque":["voce.perna_e","voce.perna_d","voce.braco_e"],"base":"pos-crucifixo","posicao":"crucifixo-por-cima","virar":["parceiro"]}
   ],
   "erro": [
@@ -3870,7 +3870,7 @@
     {"passo":0,"destaque":["voce.tronco"],"base":"fa11-0","voce":{"q":[-26,42,34],"tr":172,"cab":156,"rumo":-66,"pe_d":"p.pescoco@-30,0,10","joe_d":[-90,130,0],"pe_e":"p.quadril_e","joe_e":[40,110,80],"mao_e":"p.punho_e","mao_d":"p.braco_e","cot_e":null,"cot_d":null},"parceiro":{"q":[64,54,-6],"tr":156,"cab":160,"mao_e":[0,90,80],"cot_e":[-20,80,96]}},
     {"passo":1,"destaque":["voce.perna_e","voce.perna_d"],"base":"fa11-1","voce":{"q":[-40,40,60],"tr":164,"cab":150,"rumo":-122,"pe_e":[-110,56,-20],"joe_e":[-60,104,10],"pe_d":[-136,60,10],"joe_d":[-100,110,50],"mao_e":"p.quadril_e","mao_d":"p.punho_e"},"parceiro":{"q":[66,60,-10],"tr":178,"cab":182,"mao_e":[-10,96,50],"cot_e":[-30,64,80],"mao_d":[-110,14,-60]}},
     {"passo":2,"destaque":["voce.tronco","voce.braco_d"],"base":"k-omoplata","voce":{"mao_d":"p.cabeca","mao_e":"p.cintura@-30,0,6"},"parceiro":{"mao_e":[0,96,10],"cot_e":[-30,50,70]}},
-    {"passo":3,"destaque":["voce.tronco"],"base":"fa11-3","posicao":"finalizacao","voce":{"tr":58,"cab":58},"parceiro":{"q":[70,56,-10],"tr":192,"mao_e":[-20,112,6]}}
+    {"passo":3,"destaque":["voce.tronco"],"base":"fa11-3","posicao":"finalizacao","voce":{"tr":58,"cab":58,"mao_e":"p.braco_e"},"parceiro":{"q":[70,56,-10],"tr":192,"mao_e":[-20,112,6]}}
   ],
   "erro": [
     {"passo":0,"base":"fa11-1"},

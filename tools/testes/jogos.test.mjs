@@ -120,7 +120,7 @@ test('carta de defesa só entra na hora do golpe e segura quem não leu', () => 
   assert.equal(p.eu.folego, antes - 1);
   assert.equal(B.socorro(p, ataque), null);
   // Nenhuma carta fica sem uso: ou sai na sua vez, ou é a defesa ligada a um golpe.
-  assert.ok(B.ehDefesa(tecnica('Q11')) && !B.ehDefesa(tecnica('C14')) && !B.ehDefesa(tecnica('P18')));
+  assert.ok(B.ehDefesa(tecnica('Q11')) && !B.ehDefesa(tecnica('C14')) && B.ehDefesa(tecnica('P18')) && !B.ehDefesa(tecnica('P20')));
 });
 
 test('chefão muda na segunda e abre de sexta a domingo', () => {

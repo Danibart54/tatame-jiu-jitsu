@@ -159,7 +159,7 @@
   ],
   "F09": [
     {
-      "id": "R19",
+      "id": "Q01",
       "tipo": "continuacao"
     },
     {
@@ -168,10 +168,6 @@
     },
     {
       "id": "D15",
-      "tipo": "vizinho"
-    },
-    {
-      "id": "Q01",
       "tipo": "vizinho"
     },
     {
@@ -339,15 +335,11 @@
   ],
   "D10": [
     {
-      "id": "D14",
+      "id": "Q01",
       "tipo": "continuacao"
     },
     {
       "id": "D07",
-      "tipo": "vizinho"
-    },
-    {
-      "id": "Q01",
       "tipo": "vizinho"
     }
   ],
@@ -443,7 +435,7 @@
   ],
   "S06": [
     {
-      "id": "S19",
+      "id": "S03",
       "tipo": "continuacao"
     }
   ],
@@ -573,7 +565,7 @@
   ],
   "S23": [
     {
-      "id": "S19",
+      "id": "S03",
       "tipo": "continuacao"
     },
     {
@@ -588,6 +580,10 @@
     }
   ],
   "S25": [
+    {
+      "id": "S03",
+      "tipo": "continuacao"
+    },
     {
       "id": "R15",
       "tipo": "defesa"
@@ -1393,6 +1389,10 @@
     {
       "id": "NC10",
       "tipo": "vizinho"
+    },
+    {
+      "id": "P23",
+      "tipo": "defesa"
     }
   ],
   "P11": [
@@ -1443,6 +1443,10 @@
     {
       "id": "CA06",
       "tipo": "vizinho"
+    },
+    {
+      "id": "P18",
+      "tipo": "defesa"
     }
   ],
   "P14": [
@@ -1459,6 +1463,14 @@
     {
       "id": "P03",
       "tipo": "continuacao"
+    },
+    {
+      "id": "P18",
+      "tipo": "defesa"
+    },
+    {
+      "id": "P19",
+      "tipo": "defesa"
     }
   ],
   "P16": [
@@ -1817,7 +1829,7 @@
   ],
   "M02": [
     {
-      "id": "M03",
+      "id": "M10",
       "tipo": "continuacao"
     }
   ],
@@ -2139,6 +2151,14 @@
     {
       "id": "NE02",
       "tipo": "vizinho"
+    },
+    {
+      "id": "Q15",
+      "tipo": "defesa"
+    },
+    {
+      "id": "Q14",
+      "tipo": "defesa"
     }
   ],
   "Q02": [
@@ -2149,6 +2169,14 @@
     {
       "id": "Q19",
       "tipo": "vizinho"
+    },
+    {
+      "id": "Q15",
+      "tipo": "defesa"
+    },
+    {
+      "id": "Q14",
+      "tipo": "defesa"
     }
   ],
   "Q03": [
@@ -2159,6 +2187,14 @@
     {
       "id": "Q20",
       "tipo": "vizinho"
+    },
+    {
+      "id": "Q15",
+      "tipo": "defesa"
+    },
+    {
+      "id": "Q14",
+      "tipo": "defesa"
     }
   ],
   "Q04": [
@@ -2383,12 +2419,28 @@
     {
       "id": "Q01",
       "tipo": "continuacao"
+    },
+    {
+      "id": "Q15",
+      "tipo": "defesa"
+    },
+    {
+      "id": "Q14",
+      "tipo": "defesa"
     }
   ],
   "Q20": [
     {
       "id": "Q04",
       "tipo": "continuacao"
+    },
+    {
+      "id": "Q15",
+      "tipo": "defesa"
+    },
+    {
+      "id": "Q14",
+      "tipo": "defesa"
     }
   ],
   "GM01": [
@@ -2703,6 +2755,10 @@
     {
       "id": "PA04",
       "tipo": "vizinho"
+    },
+    {
+      "id": "P18",
+      "tipo": "defesa"
     }
   ],
   "PA02": [
@@ -3269,6 +3325,10 @@
     {
       "id": "NC10",
       "tipo": "vizinho"
+    },
+    {
+      "id": "P23",
+      "tipo": "defesa"
     }
   ],
   "NC03": [

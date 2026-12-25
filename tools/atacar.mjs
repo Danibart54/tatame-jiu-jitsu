@@ -5,6 +5,7 @@
 //   4. a política de segurança do site (firebase.json): nenhuma tela pode precisar do que ela proíbe, e ela tem que barrar código injetado.
 // As três primeiras rodam sem a política, para o furo aparecer. Uso: node tools/atacar.mjs
 // node tools/atacar.mjs --provar   desliga uma defesa por vez e exige que o ataque passe: prova que este teste enxerga.
+import { availableParallelism } from 'node:os';
 import { abrirNavegador, rotas } from './navegador.mjs';
 
 const espera = (ms) => new Promise((r) => { setTimeout(r, ms); }), carga = (onde) => `"'></script><img src=q onerror="__furo('${onde}')"><b x='`;
@@ -61,7 +62,9 @@ const tentar = async (nome, opcoes, fn, sabotagem) => {
   } const n = await abrir(opcoes); try { await fn(n); } catch (e) { falhas.push(`${nome}: ${e.message}`); } finally { await n.fechar(); } console.log(`${nome}: ${falhas.length ? falhas.length + ' falha(s) até aqui' : 'nada passou'}`); };
 
 if (process.argv[1]?.endsWith('atacar.mjs')) {
-  await tentar('Código dentro do progresso', {}, async (n) => {
+  // Cada parte usa o seu navegador: em computador com folga, as quatro rodam juntas. Provando as defesas, uma por vez.
+  const juntas = [], fase = (...a) => { const p = tentar(...a); if (PROVAR || availableParallelism() < 8) return p; juntas.push(p); return null; };
+  await fase('Código dentro do progresso', {}, async (n) => {
     const todas = folhas(CHEIO).filter((c) => !['versao', 'criadoEm', 'atualizadoEm'].includes(c[0])), VOLTAS = 7;
     // Cada volta envenena uma parte: se tudo fosse junto, um registro recusado esconderia os outros campos dele.
     for (let v = PROVAR ? VOLTAS - 1 : 0; v <= VOLTAS; v++) {
@@ -78,7 +81,7 @@ if (process.argv[1]?.endsWith('atacar.mjs')) {
     console.log(`  ${todas.length} campos envenenados em ${R.length} telas`);
   }, { trocar: semDefesa('nucleo/limpar.js', 'export function limparEstado(salvo, modelo) {', 'export function limparEstado(salvo, modelo) { return salvo;') });
 
-  await tentar('Progresso estragado', {}, async (n) => {
+  await fase('Progresso estragado', {}, async (n) => {
     const TELAS = ['#/hoje', '#/calendario', '#/progresso', '#/estudar', '#/jogar', '#/caderno', '#/cadeia', '#/mobilidade', '#/alem'];
     let casos = 0;
     const DENTRO = [['versao', -5], ['versao', true], ['versao', []], ['pesos', [{ data: hoje, kg: 'x' }, { data: 'x', kg: 80 }]], ['config', { ...CHEIO.config, foco: 'x', jogoPessoal: 5, exame: 'x' }], ['treinos', [{ ...CHEIO.treinos[0], duvidas: 5, funcionou: { a: 1 }, placar: 5, rolas: 'x', missoes: 5, regra: 5 }]], ['pausas', { x: 5, '2026-12-21': 'y' }]];
@@ -102,12 +105,12 @@ if (process.argv[1]?.endsWith('atacar.mjs')) {
     const r = JSON.stringify(andar(JSON.parse(d), '')); n++;
     return Buffer.from(r);
   };
-  await tentar('Código dentro da base', { trocar: envenenar }, async (n) => {
+  await fase('Código dentro da base', { trocar: envenenar }, async (n) => {
     await n.importar(CHEIO); await n.passear(R, 60);
     for (const f of await n.furos()) falhas.push(`base: código rodou por ${f}`);
   }, { trocar: semDefesa('nucleo/ui.js', "String(s ?? '').replace(", "String(s ?? '') || ''.replace(") });
 
-  await tentar('Política de segurança do site', { cabecalhos: true }, async (n) => {
+  await fase('Política de segurança do site', { cabecalhos: true }, async (n) => {
     await n.importar(CHEIO); await n.passear(R, 120);
     for (const x of await n.js('[...__csp]')) falhas.push(`política: a tela precisa de algo proibido: ${x}`);
     const barrou = await n.js(`(async () => { __csp.clear(); const d = document.createElement('div'); d.innerHTML = '<img src=q onerror="__furo(1)"><iframe src="https://exemplo.com"></iframe>'; document.body.append(d);
@@ -117,6 +120,7 @@ if (process.argv[1]?.endsWith('atacar.mjs')) {
     for (const x of ['script-src-attr', 'script-src-elem', 'frame-src', 'connect-src', 'img-src']) if (!barrou.barrados.includes(x)) falhas.push(`política: não barrou ${x}`);
   }, { semPolitica: true });
 
+  await Promise.all(juntas);
   console.log(falhas.length ? `\n${[...new Set(falhas)].slice(0, 60).join('\n')}\n${new Set(falhas).size} falha(s).` : PROVAR ? '\nO teste enxerga: cada defesa desligada foi notada.' : '\nO app resistiu aos ataques.');
   process.exitCode = falhas.length ? 1 : 0;
 }

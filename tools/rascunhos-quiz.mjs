@@ -12,13 +12,14 @@ export function gravarJson(url, dados) {
   const destino = fileURLToPath(url);
   mkdirSync(dirname(destino), { recursive: true });
   writeFileSync(destino + '.tmp', JSON.stringify(dados, null, 2) + '\n');
-  renameSync(destino + '.tmp', destino);
+  // No Windows a troca falha se outro programa estiver lendo o arquivo naquele instante: tenta de novo por até 2 segundos.
+  for (let i = 0; ; i++) try { renameSync(destino + '.tmp', destino); break; } catch (e) { if (i > 19 || !['EPERM', 'EACCES', 'EBUSY'].includes(e.code)) throw e; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100); }
 }
 
 /** { rascunhos: Map id → { quiz, arquivo }, problemas: [] }. */
 export function lerRascunhos() {
   const rascunhos = new Map(), problemas = [];
-  for (const arquivo of existsSync(pasta) ? readdirSync(pasta).filter((a) => a !== '.gitkeep').sort() : []) {
+  for (const arquivo of existsSync(pasta) ? readdirSync(pasta).filter((a) => a !== '.gitkeep' && !a.endsWith('.json.tmp')).sort() : []) {
     if (!ARQUIVO.test(arquivo)) { problemas.push(`inbox/quiz/${arquivo}: nome fora do padrão (use bloco-NN.json)`); continue; }
     let lista;
     try { lista = JSON.parse(readFileSync(new URL(arquivo, pasta), 'utf8')); } catch (e) { problemas.push(`inbox/quiz/${arquivo}: JSON inválido (${e.message.slice(0, 80)})`); continue; }

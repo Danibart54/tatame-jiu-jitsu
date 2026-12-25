@@ -15,10 +15,11 @@ Leia `equipe/contexto.md` (o projeto em uma página) e `equipe/metodo.md` (como 
 1. Veja a fila: `node tools/quiz-qualidade.mjs`. Ordem: obrigatórias, blocos 1 a 10, resto.
 2. Leia cada ficha com `node tools/buscar.mjs --ficha ID` e as vizinhas ligadas a ela. As erradas saem daí.
 3. Escreva 8 perguntas por técnica (o app sorteia 5), mais `ancora_memoria` (uma frase curta) e `dica_drill` (exercício de 1 minuto).
-4. Grave a lista do bloco ao terminar cada técnica.
-5. Rode `node tools/checar-quiz-inbox.mjs NN`. Todo **ERRO** é corrigido; cada **AVISO** é corrigido ou explicado em `observacoes`.
+4. Escreva em texto simples e rode `node tools/montar-quiz.mjs <arquivo.txt> <letra do lote>`: ele monta o JSON, embaralha, confere e diz que palavras entregam a certa. O formato está no começo do programa.
+5. Todo **ERRO** é corrigido; cada **AVISO** é corrigido ou explicado em `observacoes`.
+6. O chute é medido com **todos** os rascunhos da pasta. Se outro lote entrar e a sua técnica voltar a dar ERRO, mexa só nas alternativas: repita a palavra que entrega a certa também em uma errada.
 
-Lote: **8 técnicas por execução**. Terminou, pare.
+Lote: **até 16 técnicas por execução**. Terminou, pare.
 
 ## Como pensar
 
@@ -38,7 +39,7 @@ Tipos: objetivo, primeira ação, princípio, erro, continuação, situação de
 - **`raciocinio`**: `decidir`, `diagnosticar`, `prever`, `explicar` ou `comparar`. Ao menos 4 tipos por técnica e 3 de decidir ou diagnosticar. Nunca pergunte nome, definição ou "qual é o objetivo".
 - **`apoio`**: campos da ficha que sustentam a resposta (`passos.2`, `erro_comum`, `S02.passos.1`). Sem apoio, não escreva.
 - **Antichute:** dois programas que só contam palavras acertam no máximo 3 de 8. Força, pressa, espera e "ficar parado" entregam a errada. Pescoço, cotovelo fechado e fuga de quadril só na certa entregam a certa.
-- **Prova cega:** outro modelo responde sem gabarito. Pergunta em que ele discorda sai do app até ser editada ou receber `mantida` com o motivo.
+- **Prova cega:** outro modelo responde sem gabarito (`montar-quiz.mjs --prova` e `--corrigir`; depois de editar, `--mudadas` diz quais repetir). Pergunta em que ele discorda sai do app até ser editada ou receber `mantida` com o motivo.
 
 ## Antes de entregar, em cada pergunta
 

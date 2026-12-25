@@ -39,7 +39,8 @@ try {
 } catch { /* rascunho malformado: os erros de estrutura abaixo explicam */ }
 
 // Selo de entendimento: vale para todo quiz que entra ou é trocado (decisions/2026-12-24.md).
-const comNovas = base.tecnicas.map((t) => (ids.includes(t.id) && Array.isArray(rascunhos.get(t.id)?.quiz.perguntas) ? { ...t, perguntas: rascunhos.get(t.id).quiz.perguntas.map((p) => p ?? {}) } : t));
+// Os programas do chute aprendem com TODOS os rascunhos da pasta: um lote não pode criar pista para outro.
+const comNovas = base.tecnicas.map((t) => (Array.isArray(rascunhos.get(t.id)?.quiz.perguntas) ? { ...t, perguntas: rascunhos.get(t.id).quiz.perguntas.map((p) => p ?? {}) } : t));
 const chutes = [chutaveis(comNovas, ids), chutaveisLetras(comNovas, ids)];
 
 let nOk = 0, nAviso = 0, nErro = 0;

@@ -1,4 +1,4 @@
-// Roda todas as conferências do projeto, três por vez, e mostra o que passou, falhou ou não rodou.
+// Roda todas as conferências do projeto, várias ao mesmo tempo conforme o computador, e mostra o que passou, falhou ou não rodou.
 // Uso: node tools/testar-tudo.mjs [--rapido]     (--rapido pula as etapas lentas e diz quais)
 // É o mesmo comando do workflow "Revisão do Tatame": uma lista só, aqui e no GitHub.
 // No GitHub (CI), etapa não executada reprova.
@@ -40,11 +40,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       ok();
     });
   });
-  // As mais demoradas entram primeiro. O navegador fica sozinho no fim: disputando processador, ele falha por tempo.
+  // As mais demoradas entram primeiro. O navegador fica para o fim: disputando processador, ele falha por tempo.
+  // Com 8 núcleos ou mais cabem três navegadores juntos; no GitHub (4 núcleos) vai um de cada vez.
   const fila = ETAPAS.map((e, k) => [e, k]).filter(([[nome, , lenta], k]) => !(rapido && lenta && (resultado[k] = { nome, estado: 'não executado' })));
   const navegador = fila.filter(([[, args]]) => /testar-telas|medir-acesso|atacar/.test(args[0])), juntas = fila.filter((x) => !navegador.includes(x)).reverse();
-  await Promise.all(Array.from({ length: Math.min(3, Math.max(1, availableParallelism() - 1)) }, async () => { while (juntas.length) await rodar(...juntas.shift()); }));
-  for (const x of navegador) await rodar(...x);
+  const nucleos = availableParallelism(), dividir = (lista, n) => Promise.all(Array.from({ length: Math.max(1, n) }, async () => { while (lista.length) await rodar(...lista.shift()); }));
+  await dividir(juntas, Math.min(5, nucleos - 1));
+  await dividir(navegador.reverse(), nucleos >= 8 ? 3 : 1);
   console.table(resultado);
   console.log(`Tempo total: ${Math.round((Date.now() - inicioGeral) / 1000)} s`);
   const ruins = resultado.filter(r => r.estado === 'FALHOU' || (process.env.CI && r.estado === 'não executado'));

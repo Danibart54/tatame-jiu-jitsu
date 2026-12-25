@@ -46,9 +46,9 @@ export const roteiro = (filme) => filme.flatMap((t, n) => t.quadros.slice(0, t.p
 export const DECISOES = 5, OPCOES = 3;
 /**
  * Fichas cuja continuação não responde à reação do parceiro, ou é o golpe de quem está do outro lado.
- * Conferência do time em 25/12/2026. Ficam fora do jogo até a ficha ser corrigida com duas fontes.
+ * Ficam fora do jogo até a ficha ser corrigida com duas fontes. As quatro primeiras voltaram em 25/12/2026.
  */
-export const EM_REVISAO = new Set(['S06', 'S23', 'S25', 'F09']);
+export const EM_REVISAO = new Set();
 // O nome não diz a posição e o golpe existe a partir de outras: nunca entra como errada.
 const NOME_ABERTO = ['S01', 'L09'];
 const OBRIGATORIAS = ['S04', 'S09', 'S01', 'S02', 'S08', 'D05'];
