@@ -12,18 +12,19 @@ export function montarMovimento(el, t, banco) {
   el.innerHTML = `<div class="mov-cabeca"><h3>Movimento passo a passo</h3>
       <div class="chips-modo" role="group" aria-label="Versão do movimento"><button class="chip" type="button" data-modo="certo" aria-pressed="true">Certo</button><button class="chip" type="button" data-modo="erro" aria-pressed="false">Erro comum</button></div></div>
     <div data-vista></div>
-    <div class="mov-legenda"><span class="bola-eu">Você</span><span class="bola-par">Parceiro</span><b data-contador></b></div>
+    <div class="mov-legenda"><span class="bola-eu">Você</span>${pose(seq.quadros[0]).sozinho ? '' : '<span class="bola-par">Parceiro</span>'}<b data-contador></b></div>
     <p class="mov-texto" id="mov-texto" role="status"></p>
     <input type="range" min="0" step="0.01" value="0" aria-label="Percorrer o movimento" aria-describedby="mov-texto">
     <div class="mov-acoes"><button type="button" class="botao secundario" data-anterior>Anterior</button>
       <button type="button" class="botao fita" data-tocar>Assistir</button>
       <button type="button" class="botao secundario" data-proximo>Próximo</button></div>
     <div class="mov-extras"><button class="chip" type="button" data-lento aria-pressed="false">Câmera lenta</button>
-      ${banco.consertos?.some((x) => x.tecnica_id === t.id) ? `<a class="chip" href="#/conserta/${esc(t.id)}">Congela e conserta</a>` : ''}</div>
-    <ol class="mov-tira" aria-label="Todos os quadros"></ol>`;
+      ${seq.conserta ? `<a class="chip" href="#/conserta/${esc(t.id)}">Congela e conserta</a>` : ''}</div>
+    <ol class="mov-tira" aria-label="Todos os quadros"></ol>
+    ${seq.origem === 'ficha' ? '<p class="sutil pequeno mov-origem">Esquema montado a partir dos passos desta ficha. No detalhe, vale o vídeo da aula.</p>' : ''}`;
   const q = (s) => el.querySelector(s), barra = q('input'), play = q('[data-tocar]'), lento = q('[data-lento]'), tira = q('.mov-tira');
   const reduzido = matchMedia('(prefers-reduced-motion: reduce)');
-  const vista = montarVista(q('[data-vista]'), { pose: pose(seq.quadros[0]), poses: [...seq.quadros, ...seq.erro.quadros].map(pose), camera, rotulo: `${t.nome}: você de azul e o parceiro de amarelo` });
+  const vista = montarVista(q('[data-vista]'), { pose: pose(seq.quadros[0]), poses: [...seq.quadros, ...seq.erro.quadros].map(pose), camera, rotulo: pose(seq.quadros[0]).sozinho ? `${t.nome}: você de azul` : `${t.nome}: você de azul e o parceiro de amarelo` });
   let erro = false, lista = seq.quadros, tempo = 0, animacao = 0;
 
   function mostrar(v, movendo = false) {

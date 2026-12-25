@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { espelhar, esqueleto, trocar } from '../../public/js/jogos/boneco.js';
 import { lugar, renderizar } from '../../public/js/jogos/boneco3d.js';
 import { nomeContato, posicaoNoAtlas } from '../../public/js/jogos/atlas.js';
-import { ARQUIVO, assinatura, gerarAtlas } from '../boneco/montar.mjs';
+import { ARQUIVO, assinatura, gerarAtlas, posesMontadas } from '../boneco/montar.mjs';
 import { atualizar } from '../versionar.mjs';
 
 const ler = (p) => JSON.parse(readFileSync(new URL('../../' + p, import.meta.url), 'utf8'));
@@ -29,7 +29,7 @@ test('atlas: toda posição do mapa tem desenho, contatos no corpo e o trabalho 
 });
 
 test('atlas: recusa posição repetida, texto que só vale para um lado e fonte única', () => {
-  const receitas = ler('data/boneco/posicoes.json'), poses = ler(ARQUIVO).poses, id = Object.keys(receitas)[0];
+  const receitas = ler('data/boneco/posicoes.json'), poses = posesMontadas(), id = Object.keys(receitas)[0];
   const com = (mudar) => { const r = structuredClone(receitas); mudar(r[id], r); return () => gerarAtlas(poses, posicoes, r); };
   assert.doesNotThrow(com(() => {}));
   assert.throws(com((r) => { r.fontes = r.fontes.slice(0, 1); }), /duas fontes/);

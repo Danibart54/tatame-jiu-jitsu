@@ -1,11 +1,11 @@
 # Decisões que esperam o dono
 
-Só entram aqui assuntos que continuam sendo decisão do dono: publicar, visual, regras do produto e roteiro do exame.
+Só entram aqui assuntos que continuam sendo decisão do dono: publicar, visual, regras do produto, roteiro do exame e criar ou desligar agente.
 Conteúdo não entra: a sessão principal confere com duas fontes e aplica (regra de 21/12/2026).
 Quando uma decisão sai, a linha é apagada e o registro fica em `decisions/`. A fila antiga está em `proposals/arquivo/2026-12-16-fila.md`.
 
-| Assunto | O que decidir | Onde ler |
+| Assunto | O que decidir | Recomendação |
 | --- | --- | --- |
-| Visual | Manter a paleta que o app usa hoje (v50, pêssego) ou voltar para a v3-A | `proposals/conselho/2026-12-21/PRIORIDADES.md`, item 17 |
-| Regra | Criar um modo competição | idem, item 25 |
-| Agentes | Unir perfis parecidos (por exemplo estrategista, simulador e preparador de competição) | idem, item 21 |
+| Agentes | Unir perfis parecidos (por exemplo estrategista, simulador e preparador) | Não unir agora. Com a Roda, cada um tem uma pergunta própria e um colega que o contesta |
+
+Saíram em 25/12/2026: a paleta (fita vermelha, amarelo-sol e marinho, em `decisions/2026-12-25.md`) e o modo competição (o dono não quer agora).

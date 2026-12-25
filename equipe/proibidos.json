@@ -1,0 +1,13 @@
+{
+ "limite": 4500,
+ "limites": { "professor-quiz": 8200, "analista-video": 6800 },
+ "termos": [
+  { "padrao": "\\b(200|290|293|300) técnicas", "motivo": "número que muda mora em equipe/contexto.md" },
+  { "padrao": "\\b4 abas|quatro abas", "motivo": "são cinco abas" },
+  { "padrao": "carmim|v3-A|#C2410C", "motivo": "visual antigo; veja design/tokens.md" },
+  { "padrao": "aprovação do dono|aprovado pelo dono|valida(do|ção) (pelo|do) professor|professor (que )?(aprova|valida)|validação do professor", "motivo": "conteúdo não tem aprovação humana desde 21/12/2026" },
+  { "padrao": "tools/fonte/|data/quiz/", "motivo": "a fonte única é data/tecnicas/bloco-NN.json" },
+  { "padrao": "public/js/(estado|foco|dados)\\.js", "motivo": "as pastas mudaram no ADR 008" },
+  { "padrao": "Python da Microsoft Store|pip install", "motivo": "use o ambiente %USERPROFILE%\\.jj\\venv (CLAUDE.md)" }
+ ]
+}

@@ -5,20 +5,23 @@ import { availableParallelism } from 'node:os';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { lugar } from '../../public/js/jogos/boneco3d.js';
+import { compactar, expandir } from '../../public/js/jogos/acervo.js';
 import { compor, herdar, medir } from './compor.mjs';
 
 const raiz = new URL('../../', import.meta.url), texto = (p) => readFileSync(new URL(p, raiz), 'utf8').replace(/\r\n/g, '\n'), ler = (p) => JSON.parse(texto(p));
 const MOTOR = ['tools/boneco/compor.mjs', 'public/js/jogos/boneco3d.js'];
 export const ARQUIVO = 'data/boneco/montadas.json';
+/** As poses montadas, prontas para usar. */
+export const posesMontadas = (arquivo = ler(ARQUIVO)) => Object.fromEntries(Object.entries(arquivo.poses).map(([id, x]) => [id, expandir(x)]));
 /** Muda quando uma receita ou o próprio compositor muda: é assim que o gerador sabe que falta montar de novo. */
 export function assinatura() {
   const h = createHash('sha1');
-  for (const p of ['data/boneco/posicoes.json', 'data/boneco/movimentos.json', ...MOTOR]) h.update(texto(p));
+  for (const p of ['data/boneco/posicoes.json', 'data/boneco/pecas.json', 'data/boneco/movimentos.json', ...MOTOR]) h.update(texto(p));
   return h.digest('hex').slice(0, 12);
 }
-/** Todas as receitas em um só dicionário: posições (pos-…) e quadros das técnicas (r01-0, r01-erro-0). */
-export function receitas(posicoes = ler('data/boneco/posicoes.json'), movimentos = ler('data/boneco/movimentos.json')) {
-  const todas = { ...posicoes };
+/** Todas as receitas em um só dicionário: posições (pos-…), peças (k-…, só servem de base) e quadros das técnicas (r01-0, r01-erro-0). */
+export function receitas(posicoes = ler('data/boneco/posicoes.json'), movimentos = ler('data/boneco/movimentos.json'), pecas = ler('data/boneco/pecas.json')) {
+  const todas = { ...posicoes, ...pecas };
   for (const [id, m] of Object.entries(movimentos)) for (const [tipo, quadros] of [['', m.quadros], ['erro-', m.erro]]) quadros.forEach((q, i) => {
     const { passo, destaque, ...r } = q;
     todas[`${id.toLowerCase()}-${tipo}${i}`] = r;
@@ -38,7 +41,7 @@ function enxugar(pose) {
 const digerir = (x) => createHash('sha1').update(x).digest('hex').slice(0, 10);
 /** Monta só o que mudou, dividido entre alguns processadores. */
 export async function montar(ids, todas = receitas()) {
-  const n = Math.min(4, Math.max(1, availableParallelism() - 1), Math.ceil(ids.length / 6)), partes = Array.from({ length: n }, (_, i) => ids.filter((_, k) => k % n === i));
+  const n = Math.min(8, Math.max(1, Math.floor(availableParallelism() * 0.6)), Math.ceil(ids.length / 6)), partes = Array.from({ length: n }, (_, i) => ids.filter((_, k) => k % n === i));
   const prontas = await Promise.all(partes.map((lista) => new Promise((ok, falha) => {
     const w = new Worker(new URL(import.meta.url), { workerData: { lista, todas } });
     w.once('message', ok); w.once('error', falha);
@@ -51,8 +54,9 @@ if (!isMainThread && workerData?.lista) {
 }
 /** Sequências das técnicas no formato do acervo. */
 export const sequencias = (movimentos = ler('data/boneco/movimentos.json')) => Object.entries(movimentos).map(([tecnica_id, m]) => {
+  // Quadro sem mudança nenhuma aproveita a pose que já existe.
   const quadros = (lista, tipo) => lista.map(({ passo, destaque }, i) => ({ pose: `${tecnica_id.toLowerCase()}-${tipo}${i}`, passo, destaque }));
-  return { tecnica_id, estado: 'validado', camera: m.camera, quadros: quadros(m.quadros, ''), erro: { fim: m.fim, quadros: quadros(m.erro, 'erro-') }, fontes: m.fontes };
+  return { tecnica_id, estado: 'validado', camera: m.camera, quadros: quadros(m.quadros, ''), erro: { fim: m.fim, quadros: quadros(m.erro, 'erro-') }, ...(m.fontes ? { fontes: m.fontes } : { origem: 'ficha' }) };
 });
 
 /** Atlas do app: toda posição do mapa tem uma pose, três a cinco contatos, o trabalho de cada um e duas fontes. */
@@ -83,13 +87,13 @@ if (isMainThread && process.argv[1]?.endsWith('montar.mjs')) {
   const marca = assinatura();
   if (process.argv.includes('--conferir')) { const atual = ler(ARQUIVO).assinatura; console.log(atual === marca ? 'Poses em dia com as receitas.' : 'Receitas mudaram: rode node tools/boneco/montar.mjs'); process.exit(atual === marca ? 0 : 1); }
   let antes = {}; try { antes = ler(ARQUIVO); } catch { /* primeira vez */ }
-  const todas = receitas(), motor = digerir(MOTOR.map(texto).join('')), marcas = Object.fromEntries(Object.keys(todas).map((id) => [id, digerir(motor + JSON.stringify(herdar(todas, id)))]));
+  const tudo = receitas(), todas = Object.fromEntries(Object.entries(tudo).filter(([id]) => !id.startsWith('k-'))), motor = digerir(MOTOR.map(texto).join('')), marcas = Object.fromEntries(Object.keys(todas).map((id) => [id, digerir(motor + JSON.stringify(herdar(tudo, id)))]));
   const mudou = Object.keys(todas).filter((id) => process.argv.includes('--tudo') || antes.marcas?.[id] !== marcas[id]);
-  const novas = mudou.length ? await montar(mudou, todas) : {};
+  const novas = mudou.length ? await montar(mudou, tudo) : {};
   // Encostar de leve é jiu-jitsu; só o que passa do razoável merece revisão. --avisos mostra tudo.
   const grave = (a) => process.argv.includes('--avisos') || +(/ a (\d+) de/.exec(a)?.[1] ?? 0) > 40 || +(/entra (\d+)/.exec(a)?.[1] ?? 0) > 16 || /contrário \(-0\.[7-9]|contrário \(-1/.test(a);
   for (const [id, { avisos }] of Object.entries(novas)) { const a = avisos.filter(grave); if (a.length) console.log(id + ': ' + a.join(' | ')); }
-  const linhas = Object.keys(todas).map((id) => `${JSON.stringify(id)}:${JSON.stringify(novas[id]?.pose ?? antes.poses[id])}`).join(',\n');
+  const linhas = Object.keys(todas).map((id) => `${JSON.stringify(id)}:${JSON.stringify(novas[id] ? compactar(novas[id].pose) : antes.poses[id])}`).join(',\n');
   writeFileSync(new URL(ARQUIVO, raiz), `{"assinatura":"${marca}","marcas":${JSON.stringify(marcas)},"poses":{\n${linhas}\n}}\n`);
   console.log(`${mudou.length} de ${Object.keys(todas).length} poses montadas de novo.`);
 }

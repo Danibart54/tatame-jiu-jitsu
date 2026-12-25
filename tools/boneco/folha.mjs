@@ -21,6 +21,7 @@ export function folha(itens, { colunas = 4, tamanho = 300 } = {}) {
   const alt = Math.round(tamanho * 0.66) + 16, l = colunas * tamanho, a = Math.ceil(itens.length / colunas) * alt, tudo = new Uint8ClampedArray(l * a * 4);
   for (let i = 0; i < tudo.length; i += 4) { tudo[i] = 250; tudo[i + 1] = 246; tudo[i + 2] = 238; tudo[i + 3] = 255; }
   itens.forEach(([rotulo, pose, vista, extra = {}], n) => {
+    if (!pose) return;
     const ox = (n % colunas) * tamanho, oy = Math.floor(n / colunas) * alt, [giro, altura3d] = VISTAS[vista] ?? vista, f = 2;
     const w = (tamanho - 4) * f, h = (alt - 18) * f, img = renderizar(pose, { largura: w, altura: h, giro, altura3d, ...extra });
     for (let y = 0; y < h / f; y++) for (let x = 0; x < w / f; x++) {

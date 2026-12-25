@@ -2,7 +2,7 @@
 // Receita: { posicao, base?, voce: { q, tr, giro, rumo, cab, frente, mao_e, mao_d, pe_e, pe_d, cot_e, cot_d, joe_e, joe_d }, parceiro: {…} }
 // Alvo: [x, y, z] ou "p.canela_e" (p = parceiro, v = você), com ajuste no tatame "+dx,dy,dz" ou no corpo de quem é tocado "@frente,cima,lado".
 // Sem ajuste, a mão ou o pé encosta na superfície, vindo do lado do próprio corpo.
-import { colocar, esqueleto, partes, pessoas } from '../../public/js/jogos/boneco.js';
+import { afundado, colocar, esqueleto, partes, pessoas } from '../../public/js/jogos/boneco.js';
 import { eixosDoTronco, lugar, partes3d } from '../../public/js/jogos/boneco3d.js';
 
 const soma = (a, b, k = 1) => a.map((v, i) => v + b[i] * k), menos = (a, b) => soma(a, b, -1), mix = (a, b, t) => soma(a, menos(b, a), t);
@@ -63,6 +63,8 @@ const ordenar = (pose) => {
   return pose;
 };
 const NEUTRO = [0, 0, 110, 0, 0];
+/** Exercício sozinho: o parceiro fica em pé, longe, e não é desenhado. */
+const AUSENTE = { q: [0, 170, -380], tr: 90, pe_e: [20, 14, -350], pe_d: [-20, 14, -410] };
 
 const trocaLado = (k) => k.replace(/_(e|d)$/, (_, l) => (l === 'e' ? '_d' : '_e'));
 /** Troca o lado (e/d) de uma pessoa: nas chaves dela e em tudo que aponta para ela. */
@@ -102,7 +104,7 @@ function transformar(r, { trocar, espelhar, meia = [], virar = [], rodar = 0, mo
 const OPERACOES = ['trocar', 'espelhar', 'meia', 'virar', 'rodar', 'mover'];
 
 export function herdar(receitas, id, visto = new Set()) {
-  const r = receitas[id];
+  const r = receitas[id]?.sozinho ? { ...receitas[id], parceiro: { ...AUSENTE } } : receitas[id];
   if (!r) throw Error('Receita inexistente: ' + id);
   if (!r.base) return structuredClone(r);
   if (visto.has(id)) throw Error('Receitas em círculo: ' + id);
@@ -115,12 +117,15 @@ export function herdar(receitas, id, visto = new Set()) {
 /** Monta a pose de uma receita completa (já com a herança resolvida). */
 export function compor(receita) {
   const pose = { posicao: receita.posicao, vista: 'lado', ordem: [] };
+  if (receita.sozinho) { pose.sozinho = true; receita = { ...receita, parceiro: AUSENTE }; }
   for (const p of pessoas) {
     const c = receita[p];
     pose[p] = { quadril: Array.isArray(c.q) ? [...c.q] : [0, 60, 0], frente: c.frente ?? (p === 'voce' ? 1 : -1), pe: 1,
       angulos: { giro: grau(c.giro ?? 0), rumo: grau(c.rumo ?? 0), tronco: grau(c.tr), cabeca: grau(c.cab ?? c.tr), ...Object.fromEntries(partes.map((m) => [m, [...NEUTRO]])) } };
   }
   for (const p of pessoas) if (typeof receita[p].q === 'string') pose[p].quadril = alvo(pose, receita[p].q, [0, 0, 0], 0);
+  // De lado ou rolando, o corpo sobe o que precisar para se apoiar no tatame.
+  for (const p of pessoas) { const y = afundado(pose, p); if (y) pose[p].quadril[1] += y + 3; }
   // Alvos no outro corpo dependem de onde ele ficou: algumas voltas bastam para assentar.
   for (let volta = 0; volta < 7; volta++) for (const p of pessoas) for (const m of partes) {
     const c = receita[p], [t, l] = m.split('_'), e = esqueleto(pose), raiz = e.membros.find((x) => x.id === `${p}.${m}`).pontos[0];
@@ -153,7 +158,7 @@ export function compor(receita) {
 /** O que ficou longe do combinado, atravessado ou dobrado ao contrário. */
 export function medir(receita, pose, { folga = 12 } = {}) {
   const e = esqueleto(pose), avisos = [];
-  for (const p of pessoas) for (const [chave, valor] of Object.entries(receita[p])) {
+  for (const p of receita.sozinho ? ['voce'] : pessoas) for (const [chave, valor] of Object.entries(receita[p])) {
     const [t, l] = chave.split('_'); if (!TIPO[t]) continue;
     const [r, , f] = e.membros.find((m) => m.id === `${p}.${TIPO[t]}_${l}`).pontos, a = alvo(pose, valor, r, 7), d = tam(menos(f, [a[0], Math.max(14, a[1]), a[2]]));
     if (d > 9) avisos.push(`${p}.${chave} a ${Math.round(d)} de ${valor}`);

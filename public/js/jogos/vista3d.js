@@ -7,10 +7,12 @@ const ANGULOS = [['melhor', 'Melhor'], ['lado', 'Lado', [0, 12]], ['frente', 'Fr
 const limite = (v, a, b) => Math.max(a, Math.min(b, v));
 const reduzido = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function pintarEm(canvas, pose, { largura, proporcao, giro, altura, poses, destaque, fino, margem, silhueta, sombra }) {
+const misturar = (a, b, u) => ({ ...b, escala: a.escala + (b.escala - a.escala) * u, x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u });
+function pintarEm(canvas, pose, { largura, proporcao, giro, altura, poses, destaque, fino, margem, silhueta, sombra, mescla }) {
   const l = Math.max(80, Math.round(largura * fino)), a = Math.round(l * proporcao);
   if (canvas.width !== l || canvas.height !== a) { canvas.width = l; canvas.height = a; }
-  const quadro = enquadrar(poses, { giro, altura }, l, a, margem);
+  let quadro = enquadrar(poses, { giro, altura }, l, a, margem);
+  if (mescla && mescla.u < 1) quadro = misturar(enquadrar(mescla.poses, { giro, altura }, l, a, margem), quadro, mescla.u);
   const rgba = renderizar(pose, { largura: l, altura: a, giro, altura3d: altura, quadro, destaque, silhueta, sombra });
   canvas.getContext('2d').putImageData(new ImageData(rgba, l, a), 0, 0);
   return { quadro, l, a, profundidade: rgba.profundidade };
@@ -49,7 +51,8 @@ export function miniatura(el, pose, { camera = [-26, 20], rotulo = '', proporcao
 }
 
 /**
- * Boneco que gira. Devolve { mostrar(pose, { destaque, seta, movendo }), girar(giro, altura), marcar(contatos, atual) }.
+ * Boneco que gira. Devolve { mostrar(pose, { destaque, seta, movendo }), girar(giro, altura), marcar(contatos, atual), cena(poses, camera) }.
+ * cena: troca o que cabe no quadro e leva a câmera até lá sem corte.
  * poses: todas as que vão aparecer (o quadro não pula). contatos: [{ ponto }] numerados sobre o corpo.
  */
 export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotulo, proporcao = 0.66, contatos = [], aoTocar = null, angulos = true, dica = true }) {
@@ -59,13 +62,13 @@ export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotu
   const palco = el.querySelector('.boneco3d-palco'), canvas = el.querySelector('canvas'), marcas = el.querySelector('.boneco3d-marcas'), seta = el.querySelector('svg');
   palco.setAttribute('aria-label', `${rotulo}${dica ? '. Arraste para girar ou use as setas do teclado' : ''}`);
   palco.style.aspectRatio = `1 / ${proporcao}`;
-  let [giro, altura] = camera, atual = pose, destaque = [], rumo = null, marcados = contatos, escolhido = -1, fino = 0.75, pedido = 0, descanso = 0, viagem = 0;
+  let [giro, altura] = camera, atual = pose, destaque = [], rumo = null, marcados = contatos, escolhido = -1, fino = 0.75, pedido = 0, descanso = 0, viagem = 0, mescla = null, inicial = camera;
 
   function desenhar(movendo) {
     const largura = palco.clientWidth;
     if (!largura) return;
     const t = performance.now(), nitido = Math.min(2, devicePixelRatio || 1);
-    const r = pintarEm(canvas, atual, { largura, proporcao, giro, altura, poses, destaque, fino: movendo ? fino : Math.min(nitido, 900 / largura) });
+    const r = pintarEm(canvas, atual, { largura, proporcao, giro, altura, poses, destaque, mescla, fino: movendo ? fino : Math.min(nitido, 900 / largura) });
     if (movendo) fino = limite(fino * (performance.now() - t > 24 ? 0.88 : 1.04), 0.38, Math.min(1.2, nitido));
     const k = largura / r.l;
     const etiquetas = [...marcas.children], onde = etiquetas.map((m, i) => {
@@ -96,19 +99,20 @@ export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotu
     pedido = requestAnimationFrame(() => { if (!el.isConnected) return; desenhar(movendo); if (movendo) descanso = setTimeout(() => atualizar(), 140); });
   }
   const botao = (id) => el.querySelectorAll('[data-angulo]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.angulo === id)));
-  function girar(g, a, id = '') {
+  function girar(g, a, id = '', ms = 420) {
     cancelAnimationFrame(viagem); botao(id);
     const g0 = giro, a0 = altura, dg = ((g - g0 + 540) % 360) - 180, inicio = performance.now();
-    if (reduzido()) { giro = g; altura = a; atualizar(); return; }
+    if (reduzido()) { giro = g; altura = a; mescla = null; atualizar(); return; }
     const passo = (agora) => {
-      const t = limite((agora - inicio) / 420, 0, 1), u = t * t * (3 - 2 * t);
+      const t = limite((agora - inicio) / ms, 0, 1), u = t * t * (3 - 2 * t);
       giro = g0 + dg * u; altura = a0 + (a - a0) * u;
+      if (mescla) mescla = t < 1 ? { ...mescla, u } : null;
       atualizar(t < 1);
       if (t < 1) viagem = requestAnimationFrame(passo);
     };
     viagem = requestAnimationFrame(passo);
   }
-  el.querySelectorAll('[data-angulo]').forEach((b) => { b.onclick = () => { const [g, a] = ANGULOS.find(([id]) => id === b.dataset.angulo)[2] ?? camera; girar(g, a, b.dataset.angulo); }; });
+  el.querySelectorAll('[data-angulo]').forEach((b) => { b.onclick = () => { const [g, a] = ANGULOS.find(([id]) => id === b.dataset.angulo)[2] ?? inicial; girar(g, a, b.dataset.angulo); }; });
   // No toque, o dedo na horizontal gira e na vertical continua rolando a página.
   let dedo = null;
   palco.onpointerdown = (e) => { if (e.button || e.target.closest('button')) return; cancelAnimationFrame(viagem); dedo = [e.pointerId, e.clientX, e.clientY]; };
@@ -137,6 +141,10 @@ export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotu
   marcar(contatos);
   return {
     marcar, girar,
+    cena(novas, nova, { suave = true, ms = 900 } = {}) {
+      mescla = suave ? { poses, u: 0 } : null; poses = novas; inicial = nova;
+      if (suave) girar(nova[0], nova[1], 'melhor', ms); else { cancelAnimationFrame(viagem); [giro, altura] = nova; botao('melhor'); atualizar(); }
+    },
     mostrar(nova, { destaque: d = [], seta: s = null, movendo = false } = {}) { atual = nova; destaque = d; rumo = s; atualizar(movendo); },
   };
 }

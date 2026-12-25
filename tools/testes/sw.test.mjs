@@ -16,6 +16,7 @@ function montar(rede, antigos = {}) {
     const m = guardados.get(nome);
     return {
       match: async k => m.get(chave(k))?.clone(), put: async (k, r) => { m.set(chave(k), r); },
+      add: async k => { const r = await fetch(k); if (!r.ok) throw Error(r.status); m.set(chave(k), r); },
       addAll: async l => { for (const k of l) m.set(chave(k), await fetch(k)); },
     };
   };
@@ -86,4 +87,19 @@ test('a instalação guarda todo módulo que a abertura precisa: sem isso o app 
   }
   assert.ok(vistos.size > 60);
   assert.deepEqual([...vistos].filter(a => !w.atual().has('/' + a)), []);
+});
+
+test('resposta com erro não apaga a cópia guardada', async () => {
+  let fora = false;
+  const w = montar(() => (fora ? new Response('erro', { status: 503 }) : Response.json({ versao: 'a' })));
+  await w.disparar('install');
+  const request = { method: 'GET', url: 'https://app.test/js/app.js' };
+  fora = true;
+  await w.disparar('fetch', { request });
+  await new Promise((r) => setTimeout(r, 5));
+  assert.equal(w.atual().get('/js/app.js').status, 200);
+  fora = false;
+  await w.disparar('fetch', { request: { ...request, url: 'https://app.test/data/bonecos-01.json' } });
+  await new Promise((r) => setTimeout(r, 5));
+  assert.ok(w.atual().has('/data/bonecos-01.json'));
 });

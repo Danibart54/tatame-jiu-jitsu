@@ -1,3 +1,4 @@
+import { carregarBonecos } from '../jogos/acervo.js';
 import { ligarNotas, notasHtml } from './caderno.js';
 import { daParaSentir } from './sinta.js';
 import { listaGuias } from './guias.js';
@@ -288,7 +289,7 @@ export function renderTecnica(el, id, irPara) {
     const abrir=async()=>{
       try{
         const [{montarMovimento},banco]=await Promise.all([
-          import('./movimento.js'),fetch('data/bonecos.json').then(r=>r.json())
+          import('./movimento.js'),carregarBonecos(t.bloco)
         ]);
         if(alvo.isConnected)montarMovimento(alvo,t,banco);
       }catch{

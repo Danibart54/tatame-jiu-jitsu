@@ -43,6 +43,8 @@
 .mov-tira button[aria-current] { border-color: var(--primaria-linha); }
 .mov-tira b { position: absolute; left: 5px; top: 5px; min-width: 22px; height: 22px; border-radius: 11px; display: grid; place-items: center; background: #102B50; color: #FFFFFF; font-size: .8125rem; line-height: 1; }
 
+.mov-origem { margin: var(--e-3) 0 0; }
+
 /* Página da posição: boneco e contatos lado a lado quando há espaço */
 .posicao-3d { display: grid; gap: var(--e-4); margin-top: var(--e-4); min-width: 0; }
 .posicao-3d > * { min-width: 0; }

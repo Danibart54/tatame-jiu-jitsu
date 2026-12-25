@@ -1,7 +1,8 @@
 import { validarAcervo } from '../public/js/jogos/boneco.js';
 import { validarConsertos } from '../public/js/jogos/conserta.js';
 import { validarPesos } from '../public/js/jogos/leitura.js';
-import { assinatura as assinaturaBonecos, gerarAtlas, sequencias as sequenciasBonecos } from './boneco/montar.mjs';
+import { compactar } from '../public/js/jogos/acervo.js';
+import { assinatura as assinaturaBonecos, gerarAtlas, posesMontadas, sequencias as sequenciasBonecos } from './boneco/montar.mjs';
 // Gera public/data/tecnicas.json, trilhas.json, lutas.json e novidades.json a partir de data/ (a única fonte, ADR 005).
 // Uso: node tools/gerar-dados.mjs            -> valida e escreve public/data/
 //      node tools/gerar-dados.mjs --verificar -> só valida, não escreve nada
@@ -847,18 +848,20 @@ if (avisos.length) console.warn(`Avisos (${avisos.length}):\n  ` + avisos.join('
 if (avisosOrg.length) console.warn(`Organização – avisos (${avisosOrg.length}):\n  ` + avisosOrg.join('\n  '));
 // A oficina guarda poses experimentais. Publicar só o subconjunto usado por
 // sequências conferidas, sem metadados do editor, fotos ou fontes privadas.
-const bonecos={poses:{},sequencias:[],consertos:[],pesos:[]};
+const bonecos={poses:{},sequencias:[],consertos:[],pesos:[]}, porBloco=BLOCOS.map(({id})=>({bloco:id,poses:{},sequencias:[]})), comBoneco=[];
 let atlas={posicoes:{},poses:{}};
 try {
   // As poses montadas saem das receitas (posicoes.json e movimentos.json) por tools/boneco/montar.mjs.
   const acervo=lerJson('boneco/acervo.json',bonecos),montadas=lerJson('boneco/montadas.json',null);
   if(montadas){
     if(montadas.assinatura!==assinaturaBonecos())throw Error('Boneco · as receitas mudaram: rode node tools/boneco/montar.mjs');
-    Object.assign(acervo.poses,montadas.poses);
+    const poses=posesMontadas(montadas);
+    Object.assign(acervo.poses,poses);
     acervo.sequencias.push(...sequenciasBonecos());
-    atlas=gerarAtlas(montadas.poses,posicoesPublicadas?.posicoes??[]);
+    atlas=gerarAtlas(poses,posicoesPublicadas?.posicoes??[]);
   }
   const banco=validarAcervo(acervo,saidaTecnicas,posicoesPublicadas?.posicoes??[]);
+  // Os jogos usam só as sequências conferidas em duas fontes (bonecos.json). As fichas leem o arquivo do seu bloco.
   const publicar=pose=>{
     const {posicao,vista,ordem,voce,parceiro}=banco.poses[pose];
     const corpo=({quadril,angulos,pe,frente})=>({quadril,pe,...(frente?{frente}:{}),angulos:Object.fromEntries(
@@ -866,16 +869,22 @@ try {
     bonecos.poses[pose]={posicao,vista,ordem,voce:corpo(voce),parceiro:corpo(parceiro)};
   };
   for(const s of banco.sequencias.filter(x=>x.estado==='validado')){
+    const doBloco=porBloco[saidaTecnicas.find(t=>t.id===s.tecnica_id).bloco-1];
     const extrair=seq=>seq.quadros.map(({pose,passo,destaque})=>{
-      publicar(pose);
+      if(s.origem!=='ficha')publicar(pose);
+      doBloco.poses[pose]=compactar(banco.poses[pose]);
       return {pose,passo,...(destaque?{destaque}:{})};
     });
-    bonecos.sequencias.push({tecnica_id:s.tecnica_id,...(s.camera?{camera:s.camera}:{}),quadros:extrair(s),erro:{fim:s.erro.fim,quadros:extrair(s.erro)}});
+    const sequencia={tecnica_id:s.tecnica_id,...(s.camera?{camera:s.camera}:{}),quadros:extrair(s),erro:{fim:s.erro.fim,quadros:extrair(s.erro)}};
+    comBoneco.push(s.tecnica_id);
+    doBloco.sequencias.push(s.origem==='ficha'?{...sequencia,origem:'ficha'}:sequencia);
+    if(s.origem!=='ficha')bonecos.sequencias.push(sequencia);
   }
   // Técnica de volta a rascunho leva junto os exercícios dela.
   const consertos=lerJson('boneco/consertos.json',[]);
   validarConsertos(consertos,banco,saidaTecnicas);
   bonecos.consertos=consertos.filter(x=>bonecos.sequencias.some(s=>s.tecnica_id===x.tecnica_id));
+  for(const b of porBloco)for(const s of b.sequencias)if(bonecos.consertos.some(x=>x.tecnica_id===s.tecnica_id))s.conserta=true;
   bonecos.pesos=validarPesos(lerJson('boneco/pesos.json',[]),banco,saidaTecnicas)
     .filter(x=>bonecos.sequencias.some(s=>s.tecnica_id===x.tecnica_id)).map(({fontes,...x})=>x);
 } catch(e){erros.push(e.message);}
@@ -885,7 +894,7 @@ if (erros.length) {
 }
 
 // versao = hash do conteúdo: gerar duas vezes sem mudança dá o mesmo arquivo.
-const conteudo = { tecnicasComBoneco: bonecos.sequencias.map(s=>s.tecnica_id), blocos: BLOCOS.map(({ id, nome, fase }) => ({ id, nome, fase })), fases: FASES, modalidades: MODALIDADES, principios: PRINCIPIOS, redirecionados: REDIRECIONADOS, tecnicas: saidaTecnicas,
+const conteudo = { tecnicasComBoneco: comBoneco, blocos: BLOCOS.map(({ id, nome, fase }) => ({ id, nome, fase })), fases: FASES, modalidades: MODALIDADES, principios: PRINCIPIOS, redirecionados: REDIRECIONADOS, tecnicas: saidaTecnicas,
   sinonimosPosicoes: glossario.posicoes,
   // A marca de revisão é interna, como nas ligações: não vai para o app.
   guias: guias.map(({ revisao_professor, ...g }) => g) };
@@ -905,6 +914,7 @@ const fichas = saidaTecnicas.map(({ perguntas, ...t }) => {
   return { ...t, pacote };
 });
 writeFileSync(join(saida, 'bonecos.json'), JSON.stringify(bonecos));
+for (const { bloco, ...b } of porBloco) writeFileSync(join(saida, `bonecos-${String(bloco).padStart(2, '0')}.json`), JSON.stringify(b));
 writeFileSync(join(saida, 'atlas.json'), JSON.stringify(atlas));
 writeFileSync(join(saida, 'biblioteca.json'), JSON.stringify({ versao, ...conteudo, tecnicas: fichas }));
 pacotes.forEach((perguntas, i) => writeFileSync(join(saida, 'quiz-' + i + '.json'), JSON.stringify({ versao, perguntas })));

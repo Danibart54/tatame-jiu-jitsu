@@ -107,6 +107,11 @@ function raizY(x,y,t,k){
   return mix(x.quadril[1],y.quadril[1],t)+(braco?130*sin(tr):0)+cos(tr)*sin(g)*(braco?40:30)*(k.endsWith('_e')?1:-1);
 }
 const interpolarAngulo=(a,b,t)=>a+t*((b-a+540)%360-180);
+/** Quanto o tronco ou a cabeça afundam no tatame além do que o corpo cede. */
+export function afundado(pose,p,e=esqueleto(pose)){
+  const c=e[p==='voce'?'azul':'laranja'],raiz=(m,r)=>e.membros.filter(x=>x.id.startsWith(`${p}.${m}`)).map(x=>x.pontos[0][1]-r);
+  return Math.max(0,-7-Math.min(c.cabeca[1]-36.5,c.ombro[1]-27.5,c.quadril[1]-27.5,...raiz('braco',19),...raiz('perna',21)));
+}
 export function interpolar(a,b,t){
   if(t<=0)return a;
   if(t>=1)return b;
@@ -121,6 +126,9 @@ export function interpolar(a,b,t){
       pose[p].angulos[k]=Array.isArray(u)?interpolarMembro(u,v,t,h=>raizY(x,y,h,k),k.startsWith('braco')):interpolarAngulo(u,v,t);
     }
   }
+  // No meio de um rolamento o corpo não atravessa o tatame.
+  const e=esqueleto(pose);
+  for(const p of pessoas){const y=afundado(pose,p,e);if(y)pose[p].quadril=[pose[p].quadril[0],pose[p].quadril[1]+y,pose[p].quadril[2]]}
   return pose;
 }
 export function mover(pose,p,nome,ponto,dx,dy){
@@ -285,7 +293,8 @@ export function validarAcervo(banco,tecnicas,posicoes){
     nomes.add(t.id);
     exigir(['rascunho','validado'].includes(s.estado),t.id+' · estado inválido');
     const fontes=Array.isArray(s.fontes)?s.fontes.map(x=>typeof x==='string'&&/^https:\/\/[\w.-]+\/\S+$/.test(x)&&x):[];
-    exigir(new Set(fontes.filter(Boolean)).size>=2&&fontes.every(Boolean),t.id+' · informe duas fontes distintas');
+    // Sem duas fontes próprias, o boneco só pode ilustrar a ficha, e o app diz isso.
+    exigir(s.origem==='ficha'&&!s.fontes||new Set(fontes.filter(Boolean)).size>=2&&fontes.every(Boolean),t.id+' · informe duas fontes distintas');
     exigir(typeof s.erro?.fim==='string'&&s.erro.fim.length>=20&&s.erro.fim.length<=110&&s.erro.fim.endsWith('.'),t.id+' · diga em uma frase onde o erro termina');
     exigir(s.camera===undefined||vetorOk(s.camera,2),t.id+' · câmera inválida');
     for(const seq of [s,s.erro]){

@@ -1,134 +1,48 @@
-# Boneco articulado: plano
+# Bonecos: como estão e o que vem depois
 
-Etapas 3 e 4 implementadas: a 4 é o Congela e conserta, com 12 exercícios na área Jogar. Falta o dono testar com o dedo no celular. A etapa 5 está pronta: Sombra, Três segundos antes e Onde está o peso? (`public/js/jogos/leitura.js`). As seis fichas do exame têm execução e erro comum. [Ver a animação e baixar a oficina](../tools/boneco/README.md). A conferência técnica e os limites das referências estão no [registro de decisões](../decisions/2026-12-22.md).
+Todas as técnicas têm boneco em 3D, com a execução passo a passo e o erro comum. Gira com o dedo, funciona sem internet e serve aos jogos. A decisão técnica está no [ADR 009](adr/009-bonecos-por-contato-e-3d.md) e o passo a passo para editar, em [`tools/boneco/README.md`](../tools/boneco/README.md).
 
-## O que é
+## As cinco camadas
 
-Dois bonecos simples, você e o parceiro, que mostram a técnica passo a passo. Você arrasta uma barra, vê o corpo mudar de pose e entende para onde vai a força. O mesmo boneco também mostra o erro comum e vira exercício.
-
-**Deu certo quando:** o dono vê a barrigada sem ler o texto e consegue dizer o que prende, para onde empurra e onde termina.
-
-## A ideia que torna isso barato
-
-Não desenhar técnicas: **desenhar poses**. As técnicas da base passam sempre pelas mesmas posições (montada, 100 kg, guarda fechada, costas). Cada pose é feita uma vez e guardada numa biblioteca. A técnica é uma lista de 4 ou 5 poses, e o app calcula o movimento entre elas.
-
-| Caminho | Por que sim ou por que não |
-| --- | --- |
-| **Poses em 2D, em SVG (escolhido)** | Leve, funciona sem internet, segue o tema claro e escuro, cabe no app sem biblioteca nova |
-| Ilustração à mão por técnica | Bonita, mas são cerca de 1.200 desenhos e nenhum vira exercício |
-| Boneco em 3D | Resolve o corpo entrelaçado, mas pesa, pede modelagem e é difícil de ler no celular |
-| Extrair o corpo de vídeos | Um corpo tampa o outro no chão e a leitura falha; também esbarra em direito autoral |
-
-## Como fica na tela
-
-- Corpos grossos, sem rosto. Você e o parceiro têm cores **e** contornos diferentes, para não depender só da cor.
-- O membro que trabalha no passo fica forte; o resto fica apagado.
-- Seta para a direção da força. Mancha no chão para onde está o peso.
-- Um passo por vez: título curto, botões Anterior e Próximo e uma barra que se arrasta.
-- Botão **Ver o erro**: a mesma pose com o erro comum e o que acontece depois.
-- Quem pede menos movimento no aparelho vê as poses paradas. Todo passo tem descrição em texto para leitor de tela.
-- As cores saem de `design/tokens.md` e do CSS atual. O visual final é aprovado pelo dono.
-
-## Formato dos dados
-
-Fonte em `data/boneco/`, publicada pelo `tools/gerar-dados.mjs` como os outros dados. Uma pose pertence a uma posição do catálogo (`data/posicoes.json`).
-
-```json
-{
-  "id": "montada-braco-preso",
-  "posicao": "montada-por-baixo",
-  "vista": "lado",
-  "voce": { "quadril": [120, 168], "angulos": { "tronco": 0, "cabeca": 8, "braco_e": [40, 95], "braco_d": [55, 80], "perna_e": [130, 60], "perna_d": [128, 62] } },
-  "parceiro": { "quadril": [128, 132], "angulos": { } },
-  "ordem": ["parceiro.perna_d", "voce.tronco", "parceiro.tronco", "voce.braco_e"],
-  "apoios": ["parceiro.joelho_e", "parceiro.joelho_d"]
-}
-```
-
-```json
-{
-  "tecnica_id": "S01",
-  "quadros": [
-    { "pose": "montada-braco-preso", "passo": 0, "destaque": ["voce.braco_e", "voce.pe_e"], "forca": null, "peso": [128, 180] }
-  ],
-  "erro": { "quadro": 2, "pose": "montada-ponte-reta", "consequencia": "texto curto" },
-  "fontes": ["url 1", "url 2"]
-}
-```
-
-Decisões do formato:
-
-- **Guardar ângulos, não pontos.** O braço não estica nem encolhe entre uma pose e outra, porque o tamanho dos ossos é fixo.
-- **`ordem` por membro**, não por corpo. É o que permite um braço passar na frente e outro atrás.
-- **`passo` aponta para o passo da ficha.** O texto continua em um lugar só; o boneco não cria outra versão da técnica.
-- A troca de ordem acontece no meio do movimento, para o membro não "pular".
-
-## O editor
-
-Ferramenta local em `tools/boneco/`, fora do site.
-
-- Arrastar mão, pé, joelho e quadril; cotovelo e joelho acompanham sozinhos.
-- Limite de dobra em cada junta, para não sair pose impossível.
-- Copiar uma pose, espelhar o lado e trocar quem está por cima.
-- Foto do próprio dono por baixo, para copiar a pose. A foto não é salva no projeto nem vai para o GitHub.
-- Ver o movimento entre duas poses e exportar o JSON.
-
-## Ordem das técnicas
-
-1. **S01 Barrigada (upa)**: vê-se bem de lado e tem um erro fácil de mostrar.
-2. S02 Saída de cotovelo, S04 Virada de quatro.
-3. S09 Defesa de quatro apoios, S08 Saída das costas, D05 Saída de gravata lateral.
-4. Depois do exame: raspagem tesoura, raspagem de quadril, passagem toreando, joelho na barriga e quedas de entrada simples.
-
-Triângulo, omoplata, 50/50 e chaves de perna ficam por último. Precisam de vista de cima ou de duas vistas lado a lado.
-
-## Exercícios com o boneco
-
-| Exercício | Como funciona | Precisa de |
+| Camada | Onde fica | O que é |
 | --- | --- | --- |
-| Congela e conserta | A pose traz um erro; você arrasta a parte errada até o lugar certo | Pose certa, pose com erro e tolerância por junta |
-| Onde está o peso? | Você toca no ponto de apoio e vê o que acontece | Pontos do corpo e duas fontes |
-| Sombra | Silhueta por 2 segundos: qual é a posição e quem está em vantagem | Biblioteca de poses |
-| Três segundos antes | O ataque começa e congela; você diz o que vem | Quadros da técnica |
+| 1. Atlas | `data/boneco/posicoes.json` | As posições do mapa (montada, 100 kg, guardas, costas), com contatos e duas fontes cada |
+| 2. Peças | `data/boneco/pecas.json` | Momentos que muitas técnicas usam: entrada de quadril, corpo no ar, pegada nas costas, chave encaixada |
+| 3. Movimentos | `data/boneco/movimentos.json` | A técnica: uma lista de quadros que partem de uma posição, de uma peça ou do quadro anterior |
+| 4. Poses montadas | `data/boneco/montadas.json` | O que o programa calculou. Ninguém edita |
+| 5. O que vai para o app | `public/data/bonecos-NN.json` | Um arquivo leve por bloco. A ficha baixa só o dela |
 
-**Como crescem:** a lista de silhuetas está em `data/boneco/sombras.json`; acrescente ali o nome da pose depois de conferi-la (as `esq-` são recusadas). As perguntas de Três segundos antes saem sozinhas das sequências das fichas. Os exercícios de Onde está o peso? ficam em `data/boneco/pesos.json`; o gerador recusa exercício sem duas fontes, pose de outra técnica ou pontos encostados.
+Corrigir uma posição ou uma peça corrige todas as técnicas que saem dela.
 
-São treino livre: não contam para a meta do dia nem para os dias seguidos. Ficam na área Jogar.
+## De onde vem cada boneco
 
-## Etapas
+- **Com fontes** (as seis obrigatórias e as que têm duas referências anotadas): valem também para os jogos.
+- **Da ficha** (`origem: ficha`): esquema montado a partir dos passos e do erro comum publicados. O app avisa: "No detalhe, vale o vídeo da aula". Não entram nos jogos, para ninguém ser cobrado por um ângulo sem fonte.
 
-| Etapa | Entrega | Só avança se |
-| --- | --- | --- |
-| 1. Teste | Barrigada animada com o certo e o erro, fora do site | O dono entender o movimento sem ler |
-| 2. Base | Formato, validação no gerador, desenho em `public/js/jogos/boneco.js` e editor | Refazer a barrigada só com o editor |
-| 3. Obrigatórias | As 6 técnicas do exame na ficha, com Ver o erro | Cada pose conferida com duas fontes |
-| 4. Exercício | Congela e conserta | Funcionar com o dedo no celular e com teclado |
-| 5. Mais jogo | Peso, Sombra, Três segundos antes | Ter poses de pelo menos 8 posições |
-| 6. Junção | O boneco mostra as jogadas do Baralho de luta | O baralho já estar em uso |
+## O que cada tela mostra
 
-Se a etapa 1 não ficar clara, muda-se o desenho (vista, espessura, menos detalhe) antes de fazer a etapa 2.
-
-## Riscos
-
-| Risco | O que fazer |
+| Tela | Uso |
 | --- | --- |
-| Corpos misturados | Começar pelo que se vê de lado, apagar o que não trabalha, usar `ordem` por membro |
-| Pose bonita e tecnicamente errada | Conferir pose e direção da força com duas fontes; sem fonte, não publica |
-| Movimento impossível entre poses distantes | Acrescentar uma pose no meio e testar os limites das juntas em todos os quadros |
-| Arrastar é difícil no celular | Área de toque de 44 px, botões de ajuste e teclado como alternativa |
-| Pesar na abertura | Poses carregadas só ao abrir a técnica, como já acontece com as perguntas |
+| Ficha da técnica | Passo a passo, **Ver o erro**, girar, ver de cima e assistir |
+| Exercício individual | Um boneco só |
+| Mapa de posições | As posições do atlas, com os contatos que decidem |
+| Jogar | Sombra, Acerte o contato, Três segundos antes, Onde está o peso e Congela e conserta |
 
-## Testes
+## Quando um boneco está bom
 
-- Gerador recusa: pose inexistente, `passo` fora da ficha, membro desconhecido, técnica sem duas fontes.
-- Tamanho dos ossos igual em todos os quadros do movimento, e juntas dentro do limite.
-- `Congela e conserta`: a pose com erro nunca passa na própria tolerância.
-- `tools/testar-telas.mjs` abre a ficha com boneco nos dois tamanhos de tela.
+1. Quem olha sem ler o texto diz onde começa, o que prende e onde termina.
+2. Nenhum corpo afunda no tatame, nenhuma junta dobra ao contrário, nenhum membro pula entre dois quadros.
+3. O quadro do erro mostra a **consequência**, não só a pose feia.
+4. Fuga de quadril sai para o lado, longe do parceiro.
+5. O boneco e a ficha dizem a mesma coisa. Se discordam, a ficha é conferida com duas fontes.
 
-## Decisões do dono
+Os itens 2 e 4 têm teste (`tools/testes/atlas.test.mjs`, `tools/testes/bonecos-fichas.test.mjs`).
 
-Aprovar o teste da barrigada (etapa 1), o visual final e a publicação. Conteúdo técnico é conferido pela sessão principal, como o resto da base.
+## O que vem depois
 
-## Quinze posições em esquema
-
-O dono vai criar as próximas poses a partir de [15 esquemas](bonecos/README.md). Eles estão no acervo com o prefixo `esq-`, sem sequência, e por isso não vão para o site.
+| Ordem | Passo | Por que nesta ordem |
+| --- | --- | --- |
+| 1 | Duas fontes para as técnicas do exame que ainda são "da ficha" | O exame vem primeiro, e isso as libera para os jogos |
+| 2 | Refinar as posições de corpo muito sobreposto: inversões e chaves de perna | São as mais difíceis de ler |
+| 3 | Pegada na lapela e na manga desenhadas no kimono | Falta hoje nas guardas de lapela |
+| 4 | Encadear bonecos: ver uma sequência de três técnicas sem corte | Usa as ligações que já existem |

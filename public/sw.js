@@ -1,5 +1,5 @@
 // Service worker: app instalável e utilizável offline (os vídeos precisam de internet).
-const VERSAO = 'tatame-v79-19f024cc74';
+const VERSAO = 'tatame-v80-b9a9c8752e';
 const ARQUIVOS = [
   // Página e aparência
   './', 'css/alem.css', 'css/app.css', 'css/arvore.css', 'css/balanco.css', 'css/boneco.css', 'css/componentes.css', 'css/criador.css', 'css/faixas.css',
@@ -16,8 +16,9 @@ const ARQUIVOS = [
   'js/regras/planejamento.js', 'js/regras/pretreino.js', 'js/regras/professor-particular.js', 'js/regras/professor.js', 'js/regras/rascunho-treino.js',
   'js/regras/revisar-rola.js', 'js/regras/rolas.js', 'js/regras/simulado.js', 'js/regras/sinta.js', 'js/regras/treinador.js',
   // Jogos e boneco
-  'js/jogos/atlas.js', 'js/jogos/baralho.js', 'js/jogos/boneco.js', 'js/jogos/boneco3d.js', 'js/jogos/conserta.js', 'js/jogos/domino.js',
-  'js/jogos/leitura.js', 'js/jogos/principio-secreto.js', 'js/jogos/regra-do-dia.js', 'js/jogos/simulador.js', 'js/jogos/vista3d.js',
+  'js/jogos/acervo.js', 'js/jogos/atlas.js', 'js/jogos/baralho.js', 'js/jogos/boneco.js', 'js/jogos/boneco3d.js', 'js/jogos/cena.js',
+  'js/jogos/conserta.js', 'js/jogos/domino.js', 'js/jogos/emenda.js', 'js/jogos/leitura.js', 'js/jogos/principio-secreto.js', 'js/jogos/regra-do-dia.js',
+  'js/jogos/simulador.js', 'js/jogos/vista3d.js',
   // Telas
   'js/telas/alem.js', 'js/telas/analise.js', 'js/telas/arvore.js', 'js/telas/balanco.js', 'js/telas/buscas.js', 'js/telas/cadeia.js',
   'js/telas/caderno.js', 'js/telas/calendario.js', 'js/telas/comparar.js', 'js/telas/conserta.js', 'js/telas/criador.js', 'js/telas/dna.js',
@@ -29,8 +30,12 @@ const ARQUIVOS = [
   'js/telas/rolas.js', 'js/telas/roleta.js', 'js/telas/simulado.js', 'js/telas/simulador.js', 'js/telas/sinta.js', 'js/telas/tatame.js',
   'js/telas/treino.js',
   // Dados
-  'data/atlas.json', 'data/biblioteca.json', 'data/bonecos.json', 'data/lutas.json', 'data/novidades.json', 'data/posicoes.json', 'data/quiz-0.json',
-  'data/quiz-1.json', 'data/quiz-2.json', 'data/quiz-3.json', 'data/quiz-4.json', 'data/quiz-5.json', 'data/tecnicas.json', 'data/trilhas.json',
+  'data/atlas.json', 'data/biblioteca.json', 'data/bonecos-01.json', 'data/bonecos-02.json', 'data/bonecos-03.json', 'data/bonecos-04.json',
+  'data/bonecos-05.json', 'data/bonecos-06.json', 'data/bonecos-07.json', 'data/bonecos-08.json', 'data/bonecos-09.json', 'data/bonecos-10.json',
+  'data/bonecos-11.json', 'data/bonecos-12.json', 'data/bonecos-13.json', 'data/bonecos-14.json', 'data/bonecos-15.json', 'data/bonecos-16.json',
+  'data/bonecos-17.json', 'data/bonecos-18.json', 'data/bonecos.json', 'data/lutas.json', 'data/novidades.json', 'data/posicoes.json',
+  'data/quiz-0.json', 'data/quiz-1.json', 'data/quiz-2.json', 'data/quiz-3.json', 'data/quiz-4.json', 'data/quiz-5.json', 'data/tecnicas.json',
+  'data/trilhas.json',
 ];
 
 // Perguntas: 1,6 MB que não precisam segurar a abertura. Entram depois, quando o app avisa que já abriu.
@@ -62,13 +67,15 @@ self.addEventListener('message', (e) => {
   e.waitUntil(caches.open(VERSAO).then(async c => {
     // Um por vez, para não disputar a rede com a tela.
     for (const p of PACOTES) if (!await c.match(p)) await buscarPacote(c, p).catch(() => {});
+    // Depois, os bonecos das fichas.
+    for (const p of ARQUIVOS.filter((a) => a.startsWith('data/bonecos-'))) if (!await c.match(p)) await c.add(p).catch(() => {});
   }));
 });
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(
     // O arquivo integral é apenas para ferramentas e clientes legados.
-    ARQUIVOS.filter(a => a !== 'js/telas/movimento.js' && a !== 'data/bonecos.json' && a !== 'data/tecnicas.json' && !PACOTES.includes(a))
+    ARQUIVOS.filter(a => a !== 'js/telas/movimento.js' && !/^data\/(bonecos|tecnicas)/.test(a) && !PACOTES.includes(a))
   ).then(() => herdarPacotes(c))).then(() => self.skipWaiting()));
 });
 
@@ -106,8 +113,8 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(
     fetch(e.request)
       .then((r) => {
-        const copia = r.clone();
-        caches.open(VERSAO).then((c) => c.put(e.request, copia));
+        // Resposta com erro não apaga a cópia boa.
+        if (r.ok) { const copia = r.clone(); caches.open(VERSAO).then((c) => c.put(e.request, copia)); }
         return r;
       })
       .catch(() => caches.match(e.request).then((r) => r ?? caches.match('index.html'))),

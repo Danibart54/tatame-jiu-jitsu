@@ -18,6 +18,7 @@ e gera `public/data/` (`tecnicas.json`, `trilhas.json`, `lutas.json` e `novidade
 | `ids_redirecionados.json` | Técnicas unidas ou renomeadas: `[{ id_antigo, id_atual, motivo, data, resumo?, origem }]`. O app passa o progresso salvo do id antigo para o atual. |
 | `lutas/<ano>-<slug>.json` | Luta aprovada (item 13 do conselho): a análise do `inbox/lutas/` com `aprovado_em` e `origem`. O nome do arquivo é o id da luta. Ver abaixo. |
 | `ligacoes.json` (opcional) | Ligações com tipo, direcionais: `{ "<id>": [{ id, tipo, revisao_professor? }] }`, `tipo` = `continuacao`, `defesa`, `variacao` ou `vizinho`. Ver abaixo. Sem o arquivo, nada muda. |
+| `boneco/` | Bonecos (ADR 009): `posicoes.json` (atlas), `pecas.json` (momentos que se repetem), `movimentos.json` (técnicas), `acervo.json` (as seis obrigatórias), `pesos.json` e `consertos.json` (jogos). `montadas.json` é gerado por `tools/boneco/montar.mjs`; não edite. |
 | `guias.json` (opcional) | Guias de leitura: `[{ id, nome, grupo, posicao_partida, posicao_chegada, passos[3], cuidado, tecnica_id?, revisao_professor? }]`. `tecnica_id` aponta a técnica da base mais próxima, só quando a relação é clara. `revisao_professor: true` marca uma pendência técnica (falta fonte) e não é publicado. |
 
 ## Rastreio: `origem` e `fonte`

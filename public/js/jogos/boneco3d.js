@@ -37,6 +37,7 @@ function ponta([raiz, joelho, pe], frente) {
 export function partes3d(pose) {
   const e = esqueleto(pose), saida = [];
   pessoas.forEach((quem, corpo) => {
+    if (corpo && pose.sozinho) return;
     const c = e[quem === 'voce' ? 'azul' : 'laranja'], eixos = eixosDoTronco(pose, quem, e);
     const { quadril: q, ombro: o, cabeca: h } = c, { frente } = eixos;
     const membro = (n) => e.membros.find((m) => m.id === `${quem}.${n}`).pontos;

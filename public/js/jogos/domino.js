@@ -11,8 +11,8 @@ const INICIOS = ['em-pe', 'guarda-fechada-por-baixo', 'guarda-fechada-por-cima',
 // As posições não mudam durante o jogo: resolve cada texto uma vez só.
 const memoria = new Map();
 const lugar = (texto) => { if (!memoria.has(texto)) { const p = posicaoDoTexto(texto)?.id; if (!p) return undefined; memoria.set(texto, p); } return memoria.get(texto); };
-const de = (t) => lugar(t.posicao_partida);
-const para = (t) => lugar(t.posicao_chegada);
+export const de = (t) => lugar(t.posicao_partida);
+export const para = (t) => lugar(t.posicao_chegada);
 export const finaliza = (t) => para(t) === 'finalizacao';
 /** Fica fora o que não muda de posição e o que só existe como resposta a um golpe. */
 export const ehPeca = (t) => podeSerCarta(t) && !!para(t) && de(t) !== para(t) && !ehResposta(t) && (finaliza(t) || !posicaoDoTexto(t.posicao_chegada).especial);
@@ -21,11 +21,11 @@ export const ehPeca = (t) => podeSerCarta(t) && !!para(t) && de(t) !== para(t) &
 const FAMILIAS = [['pe', /^em-pe/], ['pernas', /ashi|saddle|50-50/], ['costas', /costas|truck|crab|4-apoios|gravata/], ['montada', /montada/], ['lado', /100kg|kesa|norte-sul|joelho|crucifixo/]];
 const familia = (id) => FAMILIAS.find(([, r]) => r.test(id))?.[0] ?? 'guarda';
 const lado = (id) => (/(baixo|defendendo)$/.test(id) ? 'baixo' : /(cima|atacando)$/.test(id) ? 'cima' : '');
-const parecidas = (a, b) => familia(a) === familia(b) && (!lado(a) || !lado(b) || lado(a) === lado(b));
-const raizes = (t) => t.nome.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 4 && !/^(guarda|baixo|montada|costas|joelho|passagem|raspagem|saida|defesa|partir|lateral)$/.test(w));
+export const parecidas = (a, b) => familia(a) === familia(b) && (!lado(a) || !lado(b) || lado(a) === lado(b));
+export const raizes = (t) => t.nome.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 4 && !/^(guarda|baixo|montada|costas|joelho|passagem|raspagem|saida|defesa|partir|lateral)$/.test(w));
 
 /** Técnica que claramente não começa aqui: outra posição e nenhum golpe de mesmo nome saindo daqui. */
-function naoServe(t, pos, daqui) {
+export function naoServe(t, pos, daqui) {
   return !parecidas(de(t), pos) && !raizes(t).some((r) => daqui.has(r));
 }
 
