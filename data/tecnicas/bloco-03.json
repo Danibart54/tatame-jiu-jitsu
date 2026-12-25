@@ -55,163 +55,200 @@
     "origem": "tools/fonte-congelada/bloco-01-03.mjs",
     "quiz": {
       "id_tecnica": "S01",
-      "aprovado_em": "2026-12-16",
-      "origem": [
-        "inbox/quiz/S01.json",
-        "inbox/quiz/S01.json (alternativas fracas trocadas)"
-      ],
+      "aprovado_em": "2026-12-24",
+      "entendimento": "2026-12-24",
+      "origem": "inbox/quiz/bloco-03.json",
       "perguntas": [
         {
           "id": "S01-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Você está por baixo da montada. Onde a barrigada deve te deixar no final?",
-          "alternativas": [
-            "Por baixo, com a guarda reposta",
-            "Em pé, longe dele",
-            "Por cima, dentro da guarda dele",
-            "Nas costas dele"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "prerequisito"
           ],
-          "correta": 2,
+          "enunciado": "Sua ponte sobe bem, mas ele apoia a mão direita no chão e continua montado. O que faltou?",
+          "alternativas": [
+            "Prender o braço direito dele antes da ponte",
+            "Trazer seus pés para perto do quadril",
+            "Prender o pé esquerdo dele antes da ponte",
+            "Fechar os cotovelos junto às costelas"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "Repor a guarda por baixo é o resultado da saída de cotovelo (S02).",
-            "A barrigada vira a posição no chão; não é uma saída para ficar em pé.",
-            "Certo: você inverte e termina por cima, na guarda dele.",
-            "Ao virar, você cai de frente para ele, não nas costas."
+            "A mão que ficou livre foi o apoio que segurou a virada. Preso, esse braço não chega ao chão.",
+            "Isso dá altura à ponte, e a sua já subiu bem. O problema foi a mão dele no chão.",
+            "O pé do outro lado não impede a mão direita de apoiar. Braço e pé precisam ser do mesmo lado.",
+            "Protege seus braços, mas deixa a mão direita dele livre para apoiar."
           ]
         },
         {
           "id": "S01-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Antes de fazer a ponte, o que precisa estar preso?",
-          "alternativas": [
-            "Braço e perna dele do mesmo lado",
-            "Os dois braços junto ao peito dele",
-            "Braço de um lado e perna do outro",
-            "Somente o braço do lado da virada"
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.0",
+            "prerequisito"
           ],
-          "correta": 0,
+          "enunciado": "Você prendeu o braço direito e o pé esquerdo dele. Por que a virada falha para os dois lados?",
+          "alternativas": [
+            "Os dois joelhos dele passam a apertar o seu quadril",
+            "Seu quadril perde a altura que a ponte precisa ter",
+            "Em cada lado sobrou um apoio livre para ele",
+            "O peso dele vai inteiro para cima do seu peito"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: assim ele fica sem apoio daquele lado e cai para lá.",
-            "Prender os dois braços é difícil e ainda deixa as pernas dele livres para apoiar.",
-            "Em lados opostos, ele ainda tem um apoio inteiro do lado para onde você vira.",
-            "Com a perna livre desse lado ele ainda pode ampliar a base."
+            "O aperto dos joelhos não nasce dessa pegada. O que segura a virada é o apoio livre em cada lado.",
+            "A altura vem dos seus pés perto do quadril, não de qual braço está preso.",
+            "À direita ele apoia o pé, e à esquerda, a mão. Só há virada onde os dois apoios somem.",
+            "O peso até pode mudar, mas ele evita a queda porque ainda consegue apoiar dos dois lados."
           ]
         },
         {
           "id": "S01-Q3",
-          "tipo": "principio",
-          "enunciado": "Por que prender braço e perna do mesmo lado faz alguém mais pesado virar?",
-          "alternativas": [
-            "Porque ele fica mais leve na sua barriga",
-            "Porque tira os apoios dele daquele lado",
-            "Porque impede que ele ataque seu pescoço",
-            "Porque deixa seu quadril chapado e firme no chão"
+          "tipo": "prerequisito",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "pontos_atencao.1"
           ],
-          "correta": 1,
+          "enunciado": "O braço e o pé direitos dele estão presos. Para onde você dirige a ponte?",
+          "alternativas": [
+            "Para cima e sobre o ombro do lado livre",
+            "Rente ao chão, girando para o lado preso",
+            "Para cima e em linha reta, sem virar",
+            "Para cima e sobre o ombro do lado preso"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "O peso dele não muda; o que muda é onde ele consegue se apoiar.",
-            "Certo: sem apoio daquele lado, seu quadril vira ele como uma alavanca.",
-            "Proteger o pescoço é outra coisa; aqui o objetivo é derrubar a base.",
-            "O quadril precisa subir na ponte, não ficar chapado."
+            "Do lado livre ele apoia a mão ou o pé e recompõe a montada.",
+            "O lado está certo, mas sem altura o peso dele continua sobre você.",
+            "Só para cima ele balança e volta para o mesmo lugar. Falta a direção da queda.",
+            "A altura tira o peso dele de cima, e o lado preso não tem mão nem pé para segurar a queda."
           ]
         },
         {
           "id": "S01-Q4",
-          "tipo": "erro",
-          "enunciado": "Você faz uma ponte forte, mas sem prender o braço dele. O que acontece?",
-          "alternativas": [
-            "Ele vira do mesmo jeito, só que mais devagar",
-            "Ele cai para o lado do braço livre",
-            "Ele perde a montada e cai na sua guarda",
-            "Ele apoia a mão no chão e mantém a montada"
+          "tipo": "detalhe",
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.1",
+            "passos.2"
           ],
-          "correta": 3,
+          "enunciado": "Por que trazer os pés para perto do quadril antes da ponte?",
+          "alternativas": [
+            "Os calcanhares seguram os pés dele contra o chão",
+            "As pernas empurram o chão e levantam mais o quadril",
+            "Os joelhos impedem que ele suba para o seu peito",
+            "As coxas levam o quadril dele na direção dos seus pés"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Com a mão livre ele recupera a base; a força sozinha não vira.",
-            "Do lado do braço livre ele tem a mão para apoiar; não cai.",
-            "Sem prender o braço ele não perde a montada.",
-            "Certo: esse é o erro mais comum da barrigada."
+            "Quem trava o pé dele é o seu pé por fora, do lado do braço preso.",
+            "Com o calcanhar perto, a ponte usa a força das pernas e sobe o bastante para tirar o peso dele do lugar.",
+            "Os joelhos dobrados não fecham esse caminho. O ganho está na altura da ponte.",
+            "A ponte leva o peso dele para cima e sobre o ombro, não para os pés."
           ]
         },
         {
           "id": "S01-Q5",
-          "tipo": "principio",
-          "enunciado": "Você travou um braço e um pé dele. Para onde vai a ponte?",
-          "alternativas": [
-            "Para cima e por cima do ombro, do lado preso",
-            "Reto para cima, sem direção",
-            "Para o lado do braço livre dele",
-            "Para o lado, rente ao chão, sem subir o quadril"
-          ],
-          "correta": 0,
-          "explicacoes": [
-            "Certo: a diagonal por cima do ombro leva ele para o lado sem apoio.",
-            "Reto para cima ele só sobe e desce, e continua montado.",
-            "Do lado livre ele tem mão e perna para apoiar.",
-            "Sem subir o quadril não há força para tirar ele de cima."
-          ]
-        },
-        {
-          "id": "S01-Q6",
           "tipo": "continuacao",
-          "enunciado": "Você prendeu o braço, mas ele abre a perna para apoiar a base. Qual é a melhor saída?",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "S02.passos.1",
+            "S02.passos.2"
+          ],
+          "enunciado": "Você prendeu o braço, mas ele abre a perna daquele lado e firma o pé longe. Que caminho isso abriu?",
           "alternativas": [
-            "Insistir na mesma ponte com mais força",
-            "Soltar o braço e empurrar o peito dele",
-            "Sair de cotovelo pelo espaço da perna",
-            "Virar de costas para fugir da montada"
+            "Ponte para o mesmo lado, com o quadril mais alto",
+            "Fuga para longe e base nos quatro apoios",
+            "Cotovelo no joelho dele e fuga de quadril",
+            "Abraço no tronco dele, com a cabeça no peito"
           ],
           "correta": 2,
           "explicacoes": [
-            "Com a perna aberta ele tem base; mais força não resolve.",
-            "Empurrar o peito com braço esticado é o erro comum da saída de cotovelo.",
-            "Certo: a perna aberta deixa espaço para a fuga de quadril (S02).",
-            "Virar de costas entrega as costas para ele."
+            "O pé dele longe é uma base nova desse lado. Mais altura não tira esse apoio.",
+            "Virar de bruços sob a montada entrega as costas a ele.",
+            "Com a perna aberta, sobra espaço junto do joelho. É por ali que a sua perna volta para a guarda.",
+            "Segura por um instante, mas não usa o espaço que a perna dele abriu."
           ],
           "tecnica_relacionada": "S02"
         },
         {
-          "id": "S01-Q7",
+          "id": "S01-Q6",
           "tipo": "comparacao",
-          "enunciado": "Quem está montado quer não ser invertido (M15). O que ele precisa evitar?",
-          "alternativas": [
-            "Manter a base larga",
-            "Ficar com as mãos livres",
-            "Deixar braço e perna presos do mesmo lado",
-            "Ficar com os joelhos apoiados no chão"
+          "raciocinio": "comparar",
+          "apoio": [
+            "prerequisito",
+            "M15.objetivo"
           ],
-          "correta": 2,
+          "enunciado": "Agora você está montado, e ele abraçou seu braço e travou seu pé do mesmo lado. O que protege sua montada?",
+          "alternativas": [
+            "Soltar o braço ou o pé e voltar a apoiar ali",
+            "Abraçar a cabeça dele com o braço que sobrou",
+            "Fechar os joelhos e controlar o quadril dele",
+            "Levar o peso para o lado em que está preso"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "Base larga é a defesa dele, não um erro.",
-            "Mãos livres permitem que ele apoie e segure a ponte.",
-            "Certo: é exatamente o que a barrigada precisa, então ele evita.",
-            "Joelhos apoiados dão base a ele contra a ponte."
+            "Ele precisa dos dois presos. Recuperar um apoio desse lado já desfaz a virada.",
+            "Assim você também prende sua outra mão e fica sem nenhum apoio para a virada.",
+            "Joelhos juntos estreitam a sua base e deixam a virada mais fácil.",
+            "Você cai justamente para onde ele quer virar."
           ],
           "tecnica_relacionada": "M15"
         },
         {
-          "id": "S01-Q8",
-          "tipo": "situacao",
-          "enunciado": "A barrigada deu certo e você caiu dentro da guarda dele. O que fazer primeiro?",
+          "id": "S01-Q7",
+          "tipo": "objetivo",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "A virada funcionou e você caiu dentro da guarda fechada dele. O que vem antes de tentar passar?",
           "alternativas": [
-            "Apoiar as mãos no chão, afastadas do corpo",
-            "Firmar a postura: coluna reta e cabeça alta",
-            "Passar a guarda na hora, ainda desequilibrado",
-            "Abraçar o tronco dele com a cabeça baixa"
+            "Abraçar o tronco dele e colar a cabeça no peito",
+            "Alinhar a coluna, erguer a cabeça e firmar a base",
+            "Apoiar as mãos no chão, uma de cada lado dele",
+            "Passar um braço por baixo da perna e levantá-la"
           ],
           "correta": 1,
           "explicacoes": [
-            "Mãos espalhadas no chão viram alvo de kimura e armlock da guarda.",
-            "Certo: terminar com postura na guarda é ponto de atenção da técnica.",
-            "Sem postura, a pressa dá a ele a chance de raspar.",
-            "Cabeça baixa e coluna curvada te expõem a triângulo e raspagem."
+            "Sua coluna fica curvada, e ele passa a controlar a sua cabeça.",
+            "A técnica só termina com postura. Sem ela, ele puxa você para baixo e ataca da guarda.",
+            "Seus braços ficam longe do corpo e expostos a ataques.",
+            "Um braço dentro e outro fora, sem postura, é o convite para o triângulo."
+          ]
+        },
+        {
+          "id": "S01-Q8",
+          "tipo": "situacao",
+          "raciocinio": "explicar",
+          "apoio": [
+            "erro_comum",
+            "passos.0"
+          ],
+          "enunciado": "Montado, ele leva as duas mãos à sua gola para estrangular. Por que isso favorece a barrigada?",
+          "alternativas": [
+            "O peso dele recua e solta o seu quadril",
+            "Os joelhos dele se afastam do seu tronco",
+            "A cabeça dele desce e trava o próprio braço",
+            "Elas demoram a descer para apoiar no chão"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Quem estrangula costuma trazer o peso para a frente, não para trás.",
+            "O ataque com as mãos não abre os joelhos. A vantagem está nas mãos ocupadas.",
+            "A cabeça pode descer, mas ela não prende o braço. Quem precisa prender é você.",
+            "Com as mãos ocupadas perto do seu pescoço, fica mais fácil prender um braço e mais difícil ele apoiar."
           ]
         }
       ],
       "ancora_memoria": "Prende braço e pé do mesmo lado; ponte por cima do ombro.",
-      "dica_drill": "1 minuto em dupla: o parceiro fica montado com as mãos no chão e deixa virar. Prenda braço e pé do mesmo lado, ponte por cima do ombro e termine com postura na guarda. 30 s para cada lado.",
-      "revisado_em": "2026-12-17",
-      "reequilibrado_em": "2026-12-17"
+      "dica_drill": "1 minuto em dupla: o parceiro fica montado com as mãos no chão e deixa virar. Prenda braço e pé do mesmo lado, ponte por cima do ombro e termine com postura na guarda. 30 s para cada lado."
     }
   },
   {
@@ -270,164 +307,201 @@
     "origem": "tools/fonte-congelada/bloco-01-03.mjs",
     "quiz": {
       "id_tecnica": "S02",
-      "aprovado_em": "2026-12-16",
-      "origem": [
-        "inbox/quiz/S02.json",
-        "inbox/quiz/S02.json (alternativas fracas trocadas)"
-      ],
+      "aprovado_em": "2026-12-24",
+      "entendimento": "2026-12-24",
+      "origem": "inbox/quiz/bloco-03.json",
       "perguntas": [
         {
           "id": "S02-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Você está por baixo da montada. Onde a saída de cotovelo deve te deixar?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Toda vez que você tenta sair da montada, ele isola seu braço e ataca. Qual hábito costuma dar isso a ele?",
           "alternativas": [
-            "Por cima, dentro da guarda dele",
-            "Embaixo dele, com a guarda reposta",
-            "Nas costas dele",
-            "Em pé, longe dele"
+            "Encostar o cotovelo no joelho dele",
+            "Esticar os braços contra o peito dele",
+            "Virar de lado antes de mover o quadril",
+            "Manter os cotovelos junto das costelas"
           ],
           "correta": 1,
           "explicacoes": [
-            "Terminar por cima é o resultado da barrigada (S01).",
-            "Certo: você continua por baixo, mas com as pernas entre você e ele.",
-            "A saída de cotovelo não busca as costas.",
-            "É uma saída no chão; levantar não faz parte dela."
+            "Esse é o ponto de apoio certo, e o cotovelo continua perto do corpo.",
+            "Braço esticado fica longe das costelas e fácil de isolar, e ainda não move o seu quadril.",
+            "Ficar de lado prepara a fuga. Com os cotovelos fechados, o braço segue protegido.",
+            "É o que protege o braço e dificulta o ataque."
           ]
         },
         {
           "id": "S02-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Antes de qualquer fuga, onde ficam seus cotovelos?",
-          "alternativas": [
-            "Esticados, empurrando o peito dele",
-            "Abertos no chão para ter base",
-            "Colados no corpo, fechados",
-            "Acima da cabeça, protegendo o rosto"
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.1",
+            "passos.2"
           ],
-          "correta": 2,
+          "enunciado": "Por que o cotovelo vai ao joelho dele, e não ao peito?",
+          "alternativas": [
+            "Controla a base dele e tira o peso do seu peito",
+            "Prende o pé dele para a ponte virar os dois",
+            "Afasta o quadril dele até ele sair da montada",
+            "Segura a perna dele enquanto o seu quadril sai"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Braço esticado é o erro comum e oferece o braço para o armlock.",
-            "Cotovelo aberto deixa ele subir a montada e pegar o braço.",
-            "Certo: cotovelos fechados protegem os braços e servem de bloqueio.",
-            "Braços no alto abrem espaço para ele subir e atacar."
+            "O cotovelo não tira a base nem o peso dele. Quem abre o espaço é o quadril.",
+            "Prender o pé e virar é a ideia da barrigada, outra saída.",
+            "O cotovelo não empurra ele para fora. É você que se afasta dele.",
+            "O cotovelo marca o lugar do joelho, e a fuga de quadril cria o vão para a sua perna."
           ]
         },
         {
           "id": "S02-Q3",
-          "tipo": "principio",
-          "enunciado": "Na saída de cotovelo, o que realmente cria o espaço para a perna passar?",
-          "alternativas": [
-            "A força dos braços empurrando ele",
-            "A fuga lateral de quadril",
-            "Uma ponte reta, sem mover o quadril para o lado",
-            "A pausa até ele soltar a pressão"
+          "tipo": "detalhe",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "pontos_atencao.1"
           ],
-          "correta": 1,
+          "enunciado": "De lado, com o cotovelo no joelho dele, sua perna ainda não passa. O que cria a abertura?",
+          "alternativas": [
+            "Firmar o pé no chão e levar o quadril para trás",
+            "Fechar os cotovelos e controlar o joelho dele",
+            "Subir o quadril reto, com os ombros no chão",
+            "Puxar o joelho direto na direção do peito"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "Os braços só bloqueiam; empurrar cansa e expõe o braço.",
-            "Certo: é o quadril que se afasta e abre o espaço para o joelho.",
-            "Subir e descer reto não tira o quadril de baixo dele.",
-            "Esperar dá tempo para ele estabilizar e atacar."
+            "O pé empurra, o quadril se afasta e aparece o vão por onde o joelho entra.",
+            "Isso você já fez e precisa manter. O vão só aparece quando o seu quadril se afasta.",
+            "A ponte reta levanta os dois juntos e não abre espaço ao lado.",
+            "Sem mover o quadril antes, o joelho bate na perna dele."
           ]
         },
         {
           "id": "S02-Q4",
-          "tipo": "erro",
-          "enunciado": "O que costuma acontecer se você empurrar o peito dele com os braços esticados?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.3"
+          ],
+          "enunciado": "Uma perna sua já entrou, mas ele ainda prende a outra. Qual é o próximo movimento?",
           "alternativas": [
-            "Ele se cansa e alivia a pressão",
-            "Você cria espaço e repõe a guarda",
-            "Ele sobe a montada ou ataca o armlock",
-            "Ele perde a base e você inverte"
+            "Fechar os pés nas costas dele com uma perna só",
+            "Chapar as costas e puxar as pernas juntas",
+            "Trocar de lado e fugir o quadril outra vez",
+            "Fazer a ponte para o lado da perna já solta"
           ],
           "correta": 2,
           "explicacoes": [
-            "Quem cansa com o braço esticado é você; o peso dele segue no seu quadril.",
-            "Sem fuga de quadril, o espaço aberto pelos braços não serve para a perna.",
-            "Certo: braço esticado vira alvo do armlock da montada (S16 é a defesa).",
-            "Empurrar não tira os apoios dele; para inverter é a barrigada."
-          ],
-          "tecnica_relacionada": "S16"
+            "Com a outra perna presa, a guarda não fecha.",
+            "Chapado, seu quadril para de se mover e ele recupera a montada.",
+            "As pernas saem uma de cada vez. A segunda também precisa do espaço que o quadril abre.",
+            "A ponte aproxima os corpos e gasta o espaço que você acabou de ganhar."
+          ]
         },
         {
           "id": "S02-Q5",
           "tipo": "continuacao",
-          "enunciado": "Ele abaixa o peso e trava sua perna, sem espaço para a fuga. Para onde ir?",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "S01.passos.0",
+            "S01.passos.2"
+          ],
+          "enunciado": "Ele desce o peso e trava sua perna, sem espaço para a fuga. Qual resposta usa essa posição dele?",
           "alternativas": [
-            "Empurrar mais forte com os braços",
-            "Virar de costas para escapar",
-            "Pé no quadril dele para repor a guarda",
-            "Inverter com a barrigada (S01)"
+            "Esticar os braços no quadril dele e abrir distância",
+            "Girar de bruços e subir apoiado nos joelhos",
+            "Manter o cotovelo no joelho e puxar a perna presa",
+            "Prender braço e pé do mesmo lado e fazer a ponte"
           ],
           "correta": 3,
           "explicacoes": [
-            "Mais força de braço repete o erro comum.",
-            "Virar de costas entrega as costas.",
-            "O pé no quadril (S11) serve quando ele senta alto; colado e pesado, o pé não cabe.",
-            "Certo: peso baixo e perna travada abrem a barrigada (S01)."
+            "O peso dele vence os braços esticados, e eles ficam expostos.",
+            "De bruços sob a montada, suas costas ficam para ele.",
+            "Sem espaço para o quadril, a perna continua travada.",
+            "Colado e pesado, ele fica perto o bastante para você prender os apoios e virar."
           ],
           "tecnica_relacionada": "S01"
         },
         {
           "id": "S02-Q6",
-          "tipo": "prerequisito",
-          "enunciado": "Você está de lado. Onde o cotovelo deve encostar?",
-          "alternativas": [
-            "No joelho dele, bloqueando a perna",
-            "No chão, longe do corpo, para ter base",
-            "No peito dele, empurrando para longe",
-            "No seu próprio peito, longe da perna dele"
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "S01.prerequisito",
+            "passos.1",
+            "reacao_parceiro"
           ],
-          "correta": 0,
+          "enunciado": "Embaixo da montada, o que ajuda a escolher entre a saída de cotovelo e a barrigada?",
+          "alternativas": [
+            "Se ele é bem mais pesado ou mais leve do que você",
+            "Se há vão no joelho dele ou um lado que dá para prender",
+            "Se as mãos dele estão na sua gola ou na sua manga",
+            "Se os seus pés estão cruzados ou soltos no chão"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: o cotovelo no joelho segura a perna dele enquanto seu quadril sai.",
-            "Longe do corpo, o cotovelo não bloqueia nada e o braço fica exposto.",
-            "No peito, vira empurrão de braço, que não move ele.",
-            "Recolhido no peito, o cotovelo não bloqueia a perna que você precisa tirar."
-          ]
+            "As duas foram feitas para funcionar sem disputar peso. O que decide é o apoio dele.",
+            "O vão pede a fuga de quadril. Braço e pé ao alcance, do mesmo lado, pedem a virada.",
+            "A pegada sozinha não decide. Importa se dá para prender o apoio ou se existe vão.",
+            "Nas duas saídas seus pés precisam estar no chão, então isso não separa uma da outra."
+          ],
+          "tecnica_relacionada": "S01"
         },
         {
           "id": "S02-Q7",
-          "tipo": "situacao",
-          "enunciado": "Você recuperou uma perna, mas ele ainda prende a outra. O que fazer?",
-          "alternativas": [
-            "Puxar as duas pernas de uma vez com força",
-            "Voltar a ficar chapado e recomeçar",
-            "Soltar os cotovelos para empurrar o quadril dele",
-            "Nova fuga de quadril para o outro lado"
+          "tipo": "prerequisito",
+          "raciocinio": "prever",
+          "apoio": [
+            "prerequisito",
+            "pontos_atencao.0"
           ],
-          "correta": 3,
+          "enunciado": "Durante a fuga, um dos seus cotovelos se afasta das costelas. O que ele ganha com isso?",
+          "alternativas": [
+            "Um ângulo para passar as pernas até o 100 kg",
+            "Um ponto de apoio para ficar em pé e sair",
+            "Um vão para subir o joelho e isolar seu braço",
+            "Um caminho para girar e segurar o seu pé"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Força bruta não solta a perna presa.",
-            "Chapado, você perde o que já ganhou.",
-            "Abrir os cotovelos expõe os braços e ele pode voltar a montar.",
-            "Certo: uma perna de cada vez, sempre com o quadril."
+            "Ele já passou suas pernas. O perigo aqui é a montada subir.",
+            "Levantar não é o que o cotovelo aberto oferece a quem quer manter a montada.",
+            "O cotovelo colado fecha esse caminho. Aberto, o joelho dele sobe e o braço fica separado do corpo.",
+            "O pé fica longe do espaço que se abriu, que é junto do seu tronco."
           ]
         },
         {
           "id": "S02-Q8",
-          "tipo": "comparacao",
-          "enunciado": "Qual é a diferença entre a saída de cotovelo e a barrigada?",
+          "tipo": "objetivo",
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.0",
+            "passos.2"
+          ],
+          "enunciado": "Por que ficar de lado antes de fugir com o quadril?",
           "alternativas": [
-            "A de cotovelo repõe a guarda; a barrigada inverte",
-            "A barrigada repõe a guarda; a de cotovelo inverte",
-            "As duas terminam por cima, só muda o lado",
-            "A de cotovelo usa ponte; a barrigada, fuga de quadril"
+            "De lado o quadril desliza; chapado, fica preso",
+            "De lado o pescoço some e ele perde os ataques",
+            "De lado as costas ficam livres para você rolar",
+            "De lado os braços alcançam o quadril dele melhor"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: uma recupera a guarda, a outra troca de posição com ele.",
-            "Está invertido: a barrigada inverte e a de cotovelo repõe a guarda.",
-            "Só a barrigada termina por cima.",
-            "É o contrário: a barrigada depende da ponte; a saída de cotovelo, da fuga de quadril."
-          ],
-          "tecnica_relacionada": "S01"
+            "De lado há menos corpo sob o peso dele, e o pé consegue empurrar o quadril para trás.",
+            "O pescoço continua ao alcance. O motivo é soltar o quadril.",
+            "Mostrar as costas é um risco. A ideia é repor a guarda de frente para ele.",
+            "O trabalho não é dos braços. Ficar de lado serve para mover o seu quadril."
+          ]
         }
       ],
       "ancora_memoria": "Cotovelo fechado, quadril que foge, uma perna de cada vez.",
-      "dica_drill": "1 minuto em dupla: o parceiro fica montado parado. Cotovelo no joelho dele, fuga de quadril, recupere uma perna e depois a outra. Alterne o lado a cada repetição.",
-      "revisado_em": "2026-12-17",
-      "reequilibrado_em": "2026-12-17"
+      "dica_drill": "1 minuto em dupla: o parceiro fica montado parado. Cotovelo no joelho dele, fuga de quadril, recupere uma perna e depois a outra. Alterne o lado a cada repetição."
     }
   },
   {
@@ -699,164 +773,206 @@
     "origem": "tools/fonte-congelada/bloco-01-03.mjs",
     "quiz": {
       "id_tecnica": "S04",
-      "aprovado_em": "2026-12-16",
-      "origem": [
-        "inbox/quiz/S04.json",
-        "inbox/quiz/S04.json (alternativas fracas trocadas)"
-      ],
+      "aprovado_em": "2026-12-24",
+      "entendimento": "2026-12-24",
+      "origem": "inbox/quiz/bloco-03.json",
       "perguntas": [
         {
           "id": "S04-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Você está embaixo do 100 kg e não consegue repor a guarda. O que a virada de quatro te dá?",
+          "tipo": "prerequisito",
+          "raciocinio": "decidir",
+          "apoio": [
+            "prerequisito",
+            "passos.0"
+          ],
+          "enunciado": "Ele faz o 100 kg colado no seu peito, e você quer ir aos quatro apoios. Por onde começa?",
           "alternativas": [
-            "Inverter e terminar por cima no 100 kg",
-            "Prender uma perna e chegar à meia guarda",
-            "Ir para os 4 apoios, protegido",
-            "Finalizar o braço dele de baixo"
+            "Cotovelo no joelho, depois giro para dentro dele",
+            "Braço sobre as costas dele, depois ponte reta",
+            "Moldura firme, depois fuga de quadril",
+            "Mão na faixa dele, depois puxada para o lado"
           ],
           "correta": 2,
           "explicacoes": [
-            "Você não termina por cima; termina nos 4 apoios.",
-            "Prender a perna é a saída para a meia guarda (S12), outra opção.",
-            "Certo: troca uma posição ruim por outra onde você consegue se mexer.",
-            "A técnica é uma saída, não uma finalização."
+            "Sem espaço, o peito dele acompanha e trava o giro no meio.",
+            "O abraço cola ainda mais os corpos, e a ponte reta não abre o lado.",
+            "A moldura segura o espaço, e a fuga de quadril aumenta. Só então há lugar para girar.",
+            "A puxada move os braços, mas o seu quadril continua preso."
           ]
         },
         {
           "id": "S04-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "O que precisa acontecer antes de você girar?",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.1",
+            "pontos_atencao.0",
+            "erro_comum"
+          ],
+          "enunciado": "Por que o giro é para dentro, na direção dele, e não para longe?",
           "alternativas": [
-            "Criar espaço: moldura e fuga de quadril",
-            "Girar logo, mesmo com ele colado em você",
-            "Soltar a moldura para girar mais rápido",
-            "Ficar chapado e fazer uma ponte reta e alta"
+            "Você fica de frente e mostra menos as costas",
+            "O braço dele fica preso e o giro acaba derrubando ele",
+            "Seu quadril fica mais alto e cruza a guarda nele",
+            "O peso dele sai do peito e cai nas suas pernas"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: sem espaço, não há como passar os joelhos por baixo.",
-            "Colado nele, o peso dele trava o giro.",
-            "Sem moldura ele cai de volta em cima e fecha o espaço.",
-            "Chapado, o quadril não se move e o giro não sai."
+            "Virar para longe deixa as costas voltadas para ele, com espaço para os ganchos.",
+            "A técnica não prende o braço nem derruba. Ela leva você aos quatro apoios.",
+            "O final é nos quatro apoios, não com a guarda fechada.",
+            "Quem alivia o peso é a moldura com a fuga de quadril, antes do giro."
           ]
         },
         {
           "id": "S04-Q3",
-          "tipo": "principio",
-          "enunciado": "Na virada de quatro (S04), para que lado você gira?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.3",
+            "S09.erro_comum"
+          ],
+          "enunciado": "Você chegou aos quatro apoios e logo sentiu um gancho entrar na coxa. O que provavelmente faltou?",
           "alternativas": [
-            "De costas para ele",
-            "Para dentro dele, por baixo",
-            "Para longe dele, rolando para trás",
-            "Por cima do ombro dele, como na barrigada"
+            "Proteger o pescoço e esconder bem o queixo",
+            "Fechar os cotovelos nos joelhos ao chegar",
+            "Afastar os joelhos e firmar mais a base",
+            "Esticar os braços para erguer o tronco"
           ],
           "correta": 1,
           "explicacoes": [
-            "Girar de costas para ele é o erro comum: entrega as costas.",
-            "Certo: girando para dentro você fica de frente e com o pescoço protegido.",
-            "Rolar para trás não faz parte desta saída e pode expor o pescoço.",
-            "A ponte por cima do ombro é da barrigada, que parte da montada."
-          ]
+            "Ajuda contra o estrangulamento, mas não fecha o vão da coxa, por onde o gancho entrou.",
+            "O gancho entra pelo vão entre cotovelo e joelho. Terminar fechado tira esse caminho.",
+            "Joelhos longe dos cotovelos abrem mais espaço para o gancho.",
+            "Braços esticados afastam os cotovelos dos joelhos."
+          ],
+          "tecnica_relacionada": "S09"
         },
         {
           "id": "S04-Q4",
-          "tipo": "erro",
-          "enunciado": "Você gira e mostra as costas, sem proteger o pescoço. O que ele faz?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "prerequisito",
+            "passos.0"
+          ],
+          "enunciado": "Você tenta girar sem ter aberto espaço com o quadril. O que tende a acontecer?",
           "alternativas": [
-            "Passa por cima e volta à montada",
-            "Solta a pegada e se afasta de você",
-            "Passa direto ao joelho na barriga",
-            "Encaixa os ganchos e controla você por trás"
+            "O braço dele escapa, e você cai com a meia guarda feita",
+            "O joelho dele sobe na barriga, e a moldura se firma",
+            "O quadril dele se ergue, e a sua guarda volta sozinha",
+            "O peito dele acompanha, e você fica preso no meio do giro"
           ],
           "correta": 3,
           "explicacoes": [
-            "Com suas costas viradas, a opção mais fácil dele é pegar as costas, não montar.",
-            "Ele não tem motivo para soltar com as costas oferecidas.",
-            "Com suas costas viradas, ele não precisa do joelho na barriga; vai direto nas costas.",
-            "Certo: é o erro comum e leva direto à pegada de costas (C01)."
-          ],
-          "tecnica_relacionada": "C01"
+            "A meia guarda exige prender uma perna dele, e o giro não faz isso.",
+            "Sem espaço nem moldura, não há o que firmar.",
+            "Ele não precisa subir o quadril. Colado, basta acompanhar você.",
+            "Sem espaço, os corpos giram juntos e você para de lado ou de costas, ainda sob o peso."
+          ]
         },
         {
           "id": "S04-Q5",
           "tipo": "situacao",
-          "enunciado": "Você chegou aos 4 apoios. Como seu corpo deve estar?",
-          "alternativas": [
-            "Cabeça baixa, olhando para o chão",
-            "Cabeça alta, cotovelos fechados nos joelhos",
-            "Braços esticados para ter base longe",
-            "Joelhos afastados dos cotovelos para ter base larga"
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "pontos_atencao.1"
           ],
-          "correta": 1,
+          "enunciado": "No meio do giro, o braço dele vem na direção do seu pescoço. O que não pode esperar?",
+          "alternativas": [
+            "Colocar a mão no pescoço e baixar o queixo",
+            "Apoiar as mãos à frente e completar a base",
+            "Segurar o pé dele e trazer para o peito",
+            "Passar a perna por cima e fechar a guarda"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "Cabeça baixa deixa o pescoço exposto e facilita te achatar.",
-            "Certo: sem espaço entre cotovelo e joelho, o gancho não entra.",
-            "Braço esticado abre espaço e fica fácil de puxar.",
-            "O espaço entre joelho e cotovelo é onde ele coloca o gancho."
+            "Durante o giro as costas aparecem por um instante. O pescoço protegido compra o tempo para terminar.",
+            "A base vem em seguida. Com as duas mãos no chão, o pescoço fica livre para ele.",
+            "O pé está longe do perigo, e suas mãos deixam o pescoço.",
+            "No meio do giro suas pernas estão do outro lado, sem caminho para fechar."
           ]
         },
         {
           "id": "S04-Q6",
           "tipo": "continuacao",
-          "enunciado": "Você chegou aos 4 apoios e ele tenta pegar suas costas. Qual técnica entra agora?",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "S09.passos.1",
+            "S09.passos.2"
+          ],
+          "enunciado": "Já nos quatro apoios, ele solta o 100 kg e vai para as suas costas. Qual é a prioridade?",
           "alternativas": [
-            "Saída de cotovelo",
-            "Saída das costas",
-            "Defesa de quatro apoios",
-            "Defesa do armlock da montada"
+            "Deitar de costas ali mesmo e refazer a moldura",
+            "Esticar as pernas e colar o quadril no chão",
+            "Juntar cotovelo e joelho e brigar pelo braço dele",
+            "Levantar um joelho e abrir a base para o lado"
           ],
           "correta": 2,
           "explicacoes": [
-            "A saída de cotovelo é para a montada.",
-            "A saída das costas é para quando ele já pegou as costas; aqui ainda dá para impedir.",
-            "Certo: S09 é a continuação natural da virada de quatro.",
-            "Não há montada nem armlock nesta situação."
+            "Você volta para debaixo do peso dele e perde a saída que conquistou.",
+            "Esticado, você fica achatado, e os ganchos entram pelos lados.",
+            "Você tira a entrada do gancho e começa a desfazer o controle do tronco.",
+            "O joelho longe do cotovelo abre exatamente o vão do gancho."
           ],
           "tecnica_relacionada": "S09"
         },
         {
           "id": "S04-Q7",
           "tipo": "comparacao",
-          "enunciado": "Quando faz mais sentido virar para fora (S05) em vez de para dentro (S04)?",
+          "raciocinio": "comparar",
+          "apoio": [
+            "S05.prerequisito",
+            "S05.passos.0",
+            "passos.1"
+          ],
+          "enunciado": "Existe uma virada parecida em que você gira para fora, para longe dele. O que precisa acontecer para ela caber?",
           "alternativas": [
-            "Quando ele está colado e pesado",
-            "Quando ele já colocou um gancho em você",
-            "Quando ele bloqueia a saída e mantém o quadril baixo",
-            "Quando ele sobe o quadril e abre espaço"
+            "O peito dele colar e travar os seus dois ombros",
+            "A mão dele segurar a sua faixa por trás de você",
+            "A sua moldura cair e o braço passar para o outro lado",
+            "O quadril dele subir, com um instante livre"
           ],
           "correta": 3,
           "explicacoes": [
-            "Colado e pesado não sobra espaço para girar para fora.",
-            "Com gancho dentro, ele já está nas costas; a defesa é outra.",
-            "Com o quadril baixo falta o espaço necessário para virar por fora.",
-            "Certo: o quadril alto dele é o sinal para a S05."
+            "Colado, ele acompanha o giro e chega às costas junto com você.",
+            "Essa pegada ajuda ele a seguir você e a ficar nas costas.",
+            "Sem moldura ele fica mais perto, o contrário do que esse giro pede.",
+            "Com o quadril alto, ele demora a acompanhar. Com ele baixo e colado, girar para fora entrega as costas."
           ],
           "tecnica_relacionada": "S05"
         },
         {
           "id": "S04-Q8",
-          "tipo": "principio",
-          "enunciado": "Por que o pescoço precisa estar protegido durante o giro?",
-          "alternativas": [
-            "Porque, por um instante, suas costas ficam expostas",
-            "Porque a mão no pescoço ajuda a girar mais rápido",
-            "Porque a mão no pescoço te dá base para terminar nos 4 apoios",
-            "Porque assim ele solta o 100 kg"
+          "tipo": "objetivo",
+          "raciocinio": "comparar",
+          "apoio": [
+            "objetivo",
+            "passos.0",
+            "S03.passos.2"
           ],
-          "correta": 0,
+          "enunciado": "No 100 kg, quando ir aos quatro apoios é melhor do que insistir em repor a guarda?",
+          "alternativas": [
+            "O joelho já entrou, e as pernas estão voltando",
+            "O joelho não entra, mas há espaço para girar",
+            "O pescoço está preso, e a moldura já caiu",
+            "O peito dele está colado, e o quadril não sai"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: nesse instante ele pode buscar o pescoço; proteção é o princípio principal.",
-            "A proteção não acelera o giro; ela evita o estrangulamento.",
-            "A base vem de joelhos e cotovelos; a mão no pescoço evita o estrangulamento.",
-            "Quem tira você do 100 kg é o quadril, não a mão no pescoço."
-          ]
+            "Então a guarda está quase pronta. Girar agora joga fora esse avanço.",
+            "As duas saídas começam com moldura e quadril. Se o joelho está bloqueado, o mesmo espaço serve para o giro.",
+            "Sem moldura nem proteção, girar expõe as costas. Primeiro recupere a defesa.",
+            "Sem espaço, nenhuma das duas funciona. Falta a fuga de quadril."
+          ],
+          "tecnica_relacionada": "S03"
         }
       ],
       "ancora_memoria": "Moldura, quadril, gira para dentro, termina de cabeça alta.",
-      "dica_drill": "1 minuto em dupla: o parceiro faz 100 kg com pressão leve. Moldura, fuga de quadril, gire para dentro até os 4 apoios com cotovelos nos joelhos. Volte e repita, alternando os lados.",
-      "revisado_em": "2026-12-17",
-      "reequilibrado_em": "2026-12-17"
+      "dica_drill": "1 minuto em dupla: o parceiro faz 100 kg com pressão leve. Moldura, fuga de quadril, gire para dentro até os 4 apoios com cotovelos nos joelhos. Volte e repita, alternando os lados."
     }
   },
   {
@@ -1548,164 +1664,206 @@
     "origem": "tools/fonte-congelada/bloco-01-03.mjs",
     "quiz": {
       "id_tecnica": "S08",
-      "aprovado_em": "2026-12-16",
-      "origem": [
-        "inbox/quiz/S08.json",
-        "inbox/quiz/S08.json (alternativas fracas trocadas)"
-      ],
+      "aprovado_em": "2026-12-24",
+      "entendimento": "2026-12-24",
+      "origem": "inbox/quiz/bloco-03.json",
       "perguntas": [
         {
           "id": "S08-Q1",
           "tipo": "prerequisito",
-          "enunciado": "Ele pegou suas costas com os ganchos e procura sua gola. O que você faz primeiro?",
+          "raciocinio": "decidir",
+          "apoio": [
+            "prerequisito",
+            "passos.0",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Ele está nas suas costas, com os ganchos, e uma mão já segura sua gola. Qual é o primeiro trabalho das suas mãos?",
           "alternativas": [
-            "Tira os ganchos com as mãos, empurrando os pés dele",
-            "Vira de barriga para baixo para esconder o pescoço",
-            "Tenta se levantar para sair em pé, mesmo com os ganchos dentro",
-            "Defende o pescoço com as mãos na gola ou no braço dele"
+            "Abrir o gancho de baixo e soltar a perna",
+            "Apoiar no chão para erguer o quadril",
+            "Puxar a calça dele para travar a perna",
+            "Defender a gola contra o braço que aperta"
           ],
           "correta": 3,
           "explicacoes": [
-            "Esse é o erro comum: as mãos saem do pescoço.",
-            "De barriga para baixo ele fica com as costas e o pescoço ainda mais fáceis.",
-            "Com os ganchos dentro, levantar não tira ele das costas e o pescoço continua livre.",
-            "Certo: pescoço primeiro, depois a saída."
+            "O gancho segura, mas não finaliza. Enquanto isso, o pescoço fica livre.",
+            "A saída desce os ombros ao chão. Com as mãos embaixo, a gola fica com ele.",
+            "A perna dele não é o perigo agora, e suas mãos saem do pescoço.",
+            "O estrangulamento termina a luta. Só com o pescoço defendido vale a pena gastar tempo na saída."
           ]
         },
         {
           "id": "S08-Q2",
           "tipo": "erro",
-          "enunciado": "Por que tirar os ganchos antes de proteger o pescoço é um erro?",
+          "raciocinio": "prever",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Suas duas mãos descem para soltar um gancho. O que isso entrega a ele?",
           "alternativas": [
-            "Porque os ganchos não saem com as mãos",
-            "Porque com as mãos nos pés dele, o pescoço fica livre",
-            "Porque, mexendo nos ganchos, você abre espaço para ele montar",
-            "Porque mexer nos pés tira a sua base para a ponte"
+            "O quadril, que gira de frente para a montada",
+            "O pescoço, sem nada na frente do braço",
+            "A faixa, que serve para erguer você do chão",
+            "O joelho, que fica no caminho de uma chave"
           ],
           "correta": 1,
           "explicacoes": [
-            "Às vezes saem; o problema é o que você deixa aberto enquanto tenta.",
-            "Certo: ele troca os ganchos pelo estrangulamento, que termina a luta.",
-            "O risco não é a montada; é o pescoço livre para o estrangulamento.",
-            "O risco não é a ponte; é o pescoço livre para o estrangulamento."
+            "Mexer no gancho não vira você de frente. O risco imediato está em cima.",
+            "As mãos eram a defesa. Quando descem, ele fecha o estrangulamento antes de o gancho sair.",
+            "Erguer você pela faixa não é a ameaça principal de quem está nas costas.",
+            "O ataque principal das costas é ao pescoço, e ele acabou de ficar aberto."
           ]
         },
         {
           "id": "S08-Q3",
           "tipo": "principio",
-          "enunciado": "Pescoço protegido. Segundo a técnica ensinada, para que lado você escorrega?",
-          "alternativas": [
-            "Para o lado do braço de baixo dele",
-            "Para o lado do braço de cima dele",
-            "Para frente, saindo de cabeça",
-            "Para nenhum lado: fica parado defendendo"
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.1",
+            "pontos_atencao.1"
           ],
-          "correta": 0,
+          "enunciado": "Ele tem um braço por cima do seu ombro e outro por baixo da axila. Por que escorregar para o lado do braço de baixo?",
+          "alternativas": [
+            "Encontra o gancho daquele lado já solto",
+            "Prende a perna dele debaixo do seu quadril",
+            "Afasta sua cabeça da mão que estrangula",
+            "Coloca você direto por cima, já montado"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: é a direção da ficha desta técnica; confirme o detalhe com o professor.",
-            "Do lado do braço de cima ele mantém o braço que estrangula por cima do seu ombro.",
-            "Sair para frente com ganchos dentro não tira ele das costas.",
-            "Parado, ele tem tempo para trocar de pegada e atacar de novo."
+            "O gancho pode estar firme nos dois lados. O que muda é a distância do braço que ataca.",
+            "Prender a perna pode acontecer depois, mas não é o motivo da escolha do lado.",
+            "O braço por cima do ombro é o que ataca o pescoço. Do outro lado, a cabeça e os ombros descem com menos risco.",
+            "A saída termina com a guarda reposta, não na montada."
           ]
         },
         {
           "id": "S08-Q4",
-          "tipo": "principio",
-          "enunciado": "Por que colocar os ombros no chão antes de virar?",
-          "alternativas": [
-            "Para fazer a ponte alta e virar por cima dele de uma vez",
-            "Para deixar as mãos livres e tirar os ganchos dele",
-            "Para tirar suas costas do controle dele daquele lado",
-            "Para ficar de barriga para baixo"
+          "tipo": "detalhe",
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.2",
+            "pontos_atencao.2"
           ],
-          "correta": 2,
+          "enunciado": "Suas costas ainda estão coladas no peito dele, e você tenta virar. Por que a virada não rende?",
+          "alternativas": [
+            "Ele gira com você e segue nas costas",
+            "Suas pernas cruzam e fecham a guarda cedo",
+            "Seu quadril desce e solta os ganchos dele",
+            "O braço dele controla o quadril e trava a ponte"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "Não há ponte aqui; ombros no chão tiram suas costas do controle dele.",
-            "Mexer nos ganchos é o erro comum; as mãos seguem no pescoço.",
-            "Certo: sem suas costas para controlar, ele perde o gancho e você pode virar.",
-            "Ombros no chão é ficar de costas no chão, não de barriga."
+            "Enquanto o contato das costas existe, os dois giram como um bloco. Os ombros no chão quebram esse contato.",
+            "Com ele atrás, suas pernas não têm o que fechar.",
+            "Se os ganchos soltassem, a virada ficaria mais fácil, não mais difícil.",
+            "O braço dele está no tronco e no pescoço. O que segura a virada é o peito colado às suas costas."
           ]
         },
         {
           "id": "S08-Q5",
           "tipo": "continuacao",
-          "enunciado": "No meio da saída, ele muda o braço de lado e volta a atacar o pescoço. O que você faz?",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "passos.0",
+            "passos.1",
+            "C12.passos.2"
+          ],
+          "enunciado": "No meio da saída, ele troca o braço que ataca o pescoço. O que muda para você?",
           "alternativas": [
-            "Continua escorregando para o mesmo lado, sem olhar o braço",
-            "Solta as mãos do pescoço para tirar os ganchos de vez",
-            "Refaz a defesa com as duas mãos no braço que estrangula",
-            "Fica parado, segurando a posição, e espera ele cansar"
+            "Só a defesa das mãos; o lado continua o mesmo",
+            "Tanto a defesa das mãos como o lado da saída",
+            "Só o lado da saída; as mãos ficam onde estão",
+            "Nem as mãos nem o lado, se os ombros descerem"
           ],
-          "correta": 2,
+          "correta": 1,
           "explicacoes": [
-            "Se o braço mudou, a direção certa também mudou; seguir no automático expõe o pescoço.",
-            "Soltar as mãos é o erro comum desta técnica.",
-            "Certo: é a defesa do mata-leão no chão (S21), depois você recomeça a saída.",
-            "Parado, ele tem tempo para ajustar o estrangulamento."
+            "O lado depende de onde está o braço de baixo, e ele acabou de mudar.",
+            "O braço de baixo agora é o outro. Primeiro as mãos seguram o novo ataque, depois você escorrega para o novo lado.",
+            "As mãos ficariam no braço que já não ataca, com o pescoço aberto para o outro.",
+            "Os ombros no chão ajudam, mas o novo braço pode fechar o pescoço antes da virada."
           ],
-          "tecnica_relacionada": "S21"
+          "tecnica_relacionada": "C12"
         },
         {
           "id": "S08-Q6",
           "tipo": "situacao",
-          "enunciado": "Você escorregou e os ombros estão no chão. Como termina a saída?",
-          "alternativas": [
-            "Vira para fora, de costas para ele",
-            "Vira para dentro dele e repõe a guarda",
-            "Fica nos 4 apoios de costas para ele",
-            "Deita por cima dele e espera ele soltar os ganchos"
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3",
+            "posicao_chegada"
           ],
-          "correta": 1,
+          "enunciado": "Ombros no chão e pescoço protegido. Para onde você vira para terminar a saída?",
+          "alternativas": [
+            "De costas para ele, subindo aos quatro apoios",
+            "De bruços, com as duas mãos atrás da cabeça",
+            "De lado, segurando o gancho que ainda sobrou",
+            "De frente para ele, com as pernas no meio"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Virar para fora devolve as costas para ele.",
-            "Certo: de frente para ele, com as pernas entre vocês.",
-            "Nos 4 apoios de costas, ele pega as costas de novo.",
-            "Parado em cima dele, você ainda está nas costas dele, sem guarda."
+            "As costas continuam com ele, agora com espaço para refazer os ganchos.",
+            "De bruços, o peso dele achata você, e o pescoço fica mais exposto.",
+            "Parar de lado deixa tempo para ele voltar às costas.",
+            "Virar para dentro acaba com o controle das costas e coloca a guarda no lugar."
           ]
         },
         {
           "id": "S08-Q7",
-          "tipo": "comparacao",
-          "enunciado": "O parceiro já encaixou o arco e flecha e começa a curvar seu corpo. Quais controles exigem atenção nessa defesa?",
-          "alternativas": [
-            "Apenas os ganchos, para deslizar o quadril",
-            "Primeiro a calça, deixando o pescoço para depois",
-            "Você estica a perna para ele não alcançar",
-            "Além da gola, você protege a perna que ele puxa"
+          "tipo": "objetivo",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0",
+            "C06.passos.0"
           ],
-          "correta": 3,
-          "explicacoes": [
-            "Com a perna puxada, a saída comum não funciona até você recuperá-la.",
-            "O pescoço continua sendo prioridade; a perna é um cuidado a mais.",
-            "Esticar a perna é o erro comum do arco e flecha.",
-            "Certo: é a defesa do arco e flecha (S24)."
-          ],
-          "tecnica_relacionada": "S24"
-        },
-        {
-          "id": "S08-Q8",
-          "tipo": "situacao",
-          "enunciado": "Você escorregou, mas ele mantém o cinto de segurança e troca de lado. O que você faz?",
+          "enunciado": "Você conseguiu soltar os dois ganchos e, mesmo assim, foi estrangulado. O que essa ordem mostra?",
           "alternativas": [
-            "Segue com as mãos no pescoço e recomeça a saída do novo lado",
-            "Solta o pescoço e usa as duas mãos para empurrar o braço dele",
-            "Desiste da saída e vira de barriga para baixo",
-            "Tenta tirar os ganchos enquanto ele troca de lado"
+            "As pernas dele seguram, mas quem finaliza é o braço",
+            "Os pés dele voltam, então é preciso prender os dois",
+            "O quadril deve sair primeiro, e as mãos vêm depois",
+            "O pescoço só corre risco com os ganchos no lugar"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: ele trocou de lado (C12), então a direção da saída também muda.",
-            "Soltar o pescoço abre o estrangulamento.",
-            "De barriga para baixo, ele consolida as costas.",
-            "Mexer nos ganchos tira as mãos do pescoço, o erro comum."
+            "Soltar os ganchos resolveu o controle, não a ameaça. O pescoço vinha primeiro.",
+            "Prender os pés ocuparia de novo as mãos que faltaram no pescoço.",
+            "Foi essa ordem que deixou o pescoço aberto.",
+            "O caso mostra o contrário: ele estrangulou sem os ganchos."
           ],
-          "tecnica_relacionada": "C12"
+          "tecnica_relacionada": "C06"
+        },
+        {
+          "id": "S08-Q8",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "prerequisito",
+            "passos.0",
+            "reacao_parceiro",
+            "S24.passos.0"
+          ],
+          "enunciado": "Nas costas, ele prende sua gola e também puxa sua calça na altura do joelho (arco e flecha). O que muda na defesa?",
+          "alternativas": [
+            "A gola perde valor, e a perna vira a urgência",
+            "O gancho que sobra vira o alvo das duas mãos",
+            "Além da gola, a perna puxada precisa voltar",
+            "O corpo deve esticar para aliviar a curvatura"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "É a gola que estrangula. A perna aumenta a força, mas não troca a ordem.",
+            "Suas mãos sairiam da gola no momento em que o aperto cresce.",
+            "Ele curva seu corpo pelas duas pontas. A gola segue em primeiro, e recuperar a perna tira a alavanca.",
+            "Esticar o corpo ajuda ele a puxar gola e perna para lados opostos."
+          ],
+          "tecnica_relacionada": "S24"
         }
       ],
       "ancora_memoria": "Primeiro o pescoço, depois o quadril.",
-      "dica_drill": "1 minuto em dupla: o parceiro pega as costas com ganchos, sem apertar. Mãos no pescoço, escorregue para o lado do braço de baixo, ombros no chão, vire para dentro e reponha a guarda. A cada repetição ele troca o braço de lado.",
-      "revisado_em": "2026-12-17",
-      "reequilibrado_em": "2026-12-17"
+      "dica_drill": "1 minuto em dupla: o parceiro pega as costas com ganchos, sem apertar. Mãos no pescoço, escorregue para o lado do braço de baixo, ombros no chão, vire para dentro e reponha a guarda. A cada repetição ele troca o braço de lado."
     }
   },
   {
@@ -1764,164 +1922,204 @@
     "origem": "tools/fonte-congelada/bloco-01-03.mjs",
     "quiz": {
       "id_tecnica": "S09",
-      "aprovado_em": "2026-12-16",
-      "origem": [
-        "inbox/quiz/S09.json",
-        "inbox/quiz/S09.json (alternativas fracas trocadas)"
-      ],
+      "aprovado_em": "2026-12-24",
+      "entendimento": "2026-12-24",
+      "origem": "inbox/quiz/bloco-03.json",
       "perguntas": [
         {
           "id": "S09-Q1",
           "tipo": "objetivo",
-          "enunciado": "Você está nos 4 apoios e ele está por cima, atrás de você. Qual é sua meta imediata?",
-          "alternativas": [
-            "Esticar os braços para ter mais base e não cair",
-            "Impedir que ele pegue as costas e depois sair",
-            "Manter a posição fechada até ele ajustar a cintura",
-            "Atacar a perna dele com uma chave de pé"
+          "raciocinio": "explicar",
+          "apoio": [
+            "objetivo",
+            "pontos_atencao.0",
+            "erro_comum"
           ],
-          "correta": 1,
+          "enunciado": "Ele está sobre as suas costas, ainda sem ganchos, e você está nos quatro apoios. O que mais pesa para ele concluir a pegada?",
+          "alternativas": [
+            "O espaço que sobra junto da sua coxa",
+            "A distância entre as suas mãos no chão",
+            "A altura do seu quadril em relação ao dele",
+            "A posição da sua cabeça e do seu pescoço"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "Braço esticado abre espaço para o gancho.",
-            "Certo: primeiro fechar as costas, depois repor a guarda ou inverter.",
-            "Esperar o ajuste dá tempo para ele consolidar o controle das costas.",
-            "Atacar antes de se proteger deixa as costas abertas."
+            "O gancho entra entre o cotovelo e o joelho. Sem esse vão, ele fica por cima, mas não prende as costas.",
+            "Mãos afastadas mexem na base, mas a entrada do gancho é junto da coxa.",
+            "O quadril alto muda o equilíbrio. Quem abre ou fecha a entrada é o cotovelo.",
+            "Conta para a postura e contra o estrangulamento, mas o gancho entra junto da coxa."
           ]
         },
         {
           "id": "S09-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Nos 4 apoios, onde ficam seus cotovelos?",
-          "alternativas": [
-            "Abertos, longe do corpo",
-            "Esticados à frente da cabeça",
-            "Atrás das costas, segurando a perna dele",
-            "Colados aos joelhos, sem espaço"
+          "tipo": "erro",
+          "raciocinio": "prever",
+          "apoio": [
+            "erro_comum",
+            "reacao_parceiro"
           ],
-          "correta": 3,
+          "enunciado": "Cansado, você abre os cotovelos para apoiar melhor as mãos. Qual entrada isso oferece?",
+          "alternativas": [
+            "Uma volta dele até a sua frente",
+            "Uma chave no pé que ficou atrás",
+            "Um gancho na parte de dentro da coxa",
+            "Uma queda dele por cima da sua cabeça"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Cotovelo aberto é o erro comum e deixa o gancho entrar.",
-            "Braço à frente abre o espaço entre cotovelo e joelho.",
-            "Sem apoio na frente, você cai e ele pega as costas.",
-            "Certo: sem espaço, o pé dele não entra como gancho."
+            "Ele está bem colocado atrás. Não ganha nada indo para a frente.",
+            "O pé já estava ali antes. O que mudou foi o vão junto do cotovelo.",
+            "O cotovelo saiu do joelho e deixou o caminho livre para o pé dele.",
+            "Braços abertos não puxam ele para a frente. Eles liberam a lateral."
           ]
         },
         {
           "id": "S09-Q3",
-          "tipo": "erro",
-          "enunciado": "Você abre os cotovelos para ter mais base. O que ele faz?",
-          "alternativas": [
-            "Põe o gancho no espaço entre cotovelo e joelho",
-            "Solta suas costas e volta para a guarda",
-            "Tenta te montar pela frente, por cima da sua cabeça",
-            "Nada, porque sua base ficou mais firme"
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.0",
+            "pontos_atencao.1"
           ],
-          "correta": 0,
+          "enunciado": "Por que a cabeça alta ajuda quem está nos quatro apoios?",
+          "alternativas": [
+            "Leva o peso para as mãos e deixa os joelhos soltos",
+            "Controla a distância e abre espaço para levantar",
+            "Alinha os ombros e tira a sua faixa do alcance dele",
+            "Deixa a coluna firme e difícil de ser achatada por ele"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: esse espaço é a porta do gancho.",
-            "Ele não tem motivo para soltar quando você abre espaço.",
-            "Com espaço atrás, o mais fácil para ele são as costas, não a montada.",
-            "A base até parece melhor, mas você abriu o caminho das costas."
+            "O peso nas mãos afasta os cotovelos dos joelhos, o contrário do que você quer.",
+            "A cabeça não tem força para afastar quem está sobre as costas.",
+            "A faixa continua ao alcance. O ganho está na postura da coluna.",
+            "Quando a cabeça cai, a coluna dobra, e o peso dele leva seu peito ao chão."
           ]
         },
         {
           "id": "S09-Q4",
-          "tipo": "principio",
-          "enunciado": "Por que manter a cabeça alta nos 4 apoios?",
-          "alternativas": [
-            "Para ficar mais alto e ele não alcançar suas costas",
-            "Para empurrar ele para trás com a nuca e sair",
-            "Para segurar a postura, sem ser achatado, e proteger o pescoço",
-            "Para que ele não alcance sua faixa por cima"
+          "tipo": "detalhe",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.2"
           ],
-          "correta": 2,
+          "enunciado": "Cotovelos fechados, nenhum gancho entrou, mas ele ajusta o abraço no tronco com calma. O que falta na sua defesa?",
+          "alternativas": [
+            "Baixar a testa no chão e encolher o corpo",
+            "Segurar um braço dele e começar a sair",
+            "Abrir um joelho para ganhar estabilidade",
+            "Conservar a forma até ele trocar o ataque"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "A altura da cabeça não tira suas costas do alcance; os cotovelos colados é que fecham o gancho.",
-            "A nuca não empurra ninguém; a cabeça alta mantém a postura e protege o pescoço.",
-            "Certo: cabeça baixa deixa o pescoço exposto e você cai de cara.",
-            "A faixa continua alcançável; não é isso que a cabeça protege."
+            "Assim fica mais fácil achatar você, e o abraço dele continua.",
+            "Fechar ganha tempo, não resolve. Se você não se move, ele usa esse tempo para arrumar o controle.",
+            "O joelho aberto oferece a entrada que estava fechada.",
+            "Ele não precisa trocar nada. Já está ajustando o controle que queria."
           ]
         },
         {
           "id": "S09-Q5",
-          "tipo": "erro",
-          "enunciado": "Você fechou os cotovelos e ficou só esperando. Qual é o risco?",
-          "alternativas": [
-            "Ele perde o controle porque os ganchos não entraram",
-            "Ele tem tempo para ajustar o controle e encaixar os ganchos",
-            "Ele desiste das costas e volta para a sua frente",
-            "Ele muda o ataque para uma chave no seu pé"
-          ],
-          "correta": 1,
-          "explicacoes": [
-            "Fechar o espaço ganha tempo, mas não impede que ele procure outros controles.",
-            "Certo: \"não ficar parado\" é ponto de atenção da técnica.",
-            "Com você parado, ele não tem motivo para desistir das costas.",
-            "Atrás de você, o caminho natural dele são as costas, não o pé."
-          ]
-        },
-        {
-          "id": "S09-Q6",
           "tipo": "continuacao",
-          "enunciado": "Você prendeu o braço dele contra o seu corpo. Qual técnica continua para terminar por cima?",
-          "alternativas": [
-            "Virada de quatro: girar para dentro com moldura",
-            "Saída das costas: escorregar com as mãos no pescoço",
-            "Saída de cotovelo: cotovelos fechados e fuga de quadril",
-            "Inversão dos 4 apoios: rolar com o braço dele preso"
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.3",
+            "S10.prerequisito",
+            "S10.erro_comum"
           ],
-          "correta": 3,
+          "enunciado": "Você prendeu junto ao corpo o braço dele que envolvia sua cintura. Por que rolar para esse lado funciona?",
+          "alternativas": [
+            "Ele precisa abrir os ganchos para ficar em pé",
+            "O quadril dele sobe e abre espaço para a guarda",
+            "Ele fica sem apoio para segurar a queda",
+            "O giro já termina com você nas costas dele"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "A virada de quatro (S04) é como você chegou aqui, vindo do 100 kg.",
-            "A saída das costas é para quando ele já pegou as costas.",
-            "A saída de cotovelo é para a montada.",
-            "Certo: S10, com o braço preso ele não sobra nas suas costas."
+            "A inversão não depende de ele levantar. Depende do braço preso.",
+            "A inversão termina por cima, não com a guarda reposta. O que conta é o apoio que falta.",
+            "O apoio daquele lado está com você. Sem prender antes, ele solta o braço e sobra nas suas costas.",
+            "O rolamento termina no 100 kg, por cima, não nas costas."
           ],
           "tecnica_relacionada": "S10"
         },
         {
-          "id": "S09-Q7",
+          "id": "S09-Q6",
           "tipo": "comparacao",
-          "enunciado": "Para pegar suas costas nos 4 apoios (C01), o que ele busca antes do primeiro gancho?",
+          "raciocinio": "comparar",
+          "apoio": [
+            "S10.passos.1",
+            "S01.pontos_atencao.0",
+            "S01.passos.2"
+          ],
+          "enunciado": "O que a barrigada da montada e a inversão dos quatro apoios têm em comum?",
           "alternativas": [
-            "Sua faixa, com as duas mãos",
-            "O cinto de segurança no seu tronco",
-            "Seu pé, para te puxar",
-            "Sua gola, com as duas mãos"
+            "Tiram um apoio dele e viram para aquele lado",
+            "Usam a fuga de quadril para colocar a guarda de volta",
+            "Precisam soltar os ganchos dele antes de virar",
+            "Começam com as duas mãos protegendo o pescoço"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Muda a posição, não a ideia: tirar o apoio primeiro e virar para onde ele não consegue segurar.",
+            "Isso descreve a saída de cotovelo. Estas duas terminam por cima.",
+            "Na montada não há esse gancho para soltar, e na inversão o que conta é o braço.",
+            "As mãos aqui prendem o braço dele. Mãos no pescoço é a prioridade com ele já nas costas."
+          ],
+          "tecnica_relacionada": "S01"
+        },
+        {
+          "id": "S09-Q7",
+          "tipo": "prerequisito",
+          "raciocinio": "decidir",
+          "apoio": [
+            "C01.prerequisito",
+            "C01.erro_comum",
+            "C01.passos.1"
+          ],
+          "enunciado": "Troque de lugar: você está por cima, e ele está todo fechado nos quatro apoios. O que preparar antes de buscar o gancho?",
+          "alternativas": [
+            "A mão no tornozelo dele e o ombro no quadril",
+            "O peso nas costas dele e o abraço no tronco",
+            "O joelho no chão e as duas mãos na gola dele",
+            "O pé por dentro da coxa e a mão no joelho dele"
           ],
           "correta": 1,
           "explicacoes": [
-            "Segurar a faixa não controla seu tronco para o gancho.",
-            "Certo: por isso controlar o braço dele atrapalha a pegada de costas.",
-            "Puxar o pé não leva às costas.",
-            "Com as duas mãos na gola ele não controla o tronco para o gancho."
+            "Você mexe na perna, mas o tronco livre deixa ele girar e repor a guarda.",
+            "Com o tronco controlado, ele não escapa enquanto você procura a entrada do pé.",
+            "Só com a gola, falta o controle do tronco, e ele rola ou senta.",
+            "É tentar o gancho antes do tronco, o erro mais comum de quem ataca aqui."
           ],
           "tecnica_relacionada": "C01"
         },
         {
           "id": "S09-Q8",
           "tipo": "situacao",
-          "enunciado": "Nos 4 apoios, ele prende um dos seus braços entre as pernas (crucifixo). O que fazer?",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3",
+            "posicao_chegada"
+          ],
+          "enunciado": "Você controla o braço dele, mas ele abre a base e não rola. Qual outra saída cabe?",
           "alternativas": [
-            "Esperar ele prender o outro braço para só então reagir",
-            "Esticar o braço preso e puxá-lo para fora com toda a força",
-            "Proteger o pescoço com a mão livre e liberar o braço já",
-            "Abaixar o peito e manter o braço preso junto à perna"
+            "Deitar de bruços e cruzar os braços no peito",
+            "Erguer o quadril e apoiar a cabeça no chão",
+            "Soltar o braço e abraçar os próprios joelhos",
+            "Sentar e trazer as pernas para a frente dele"
           ],
-          "correta": 2,
+          "correta": 3,
           "explicacoes": [
-            "Esperar os dois braços presos é o erro comum: aí não há defesa.",
-            "Força reta não solta o braço e expõe o cotovelo.",
-            "Certo: é a saída do crucifixo (CA10), que termina de volta nos 4 apoios.",
-            "Sem liberar o braço, você deixa o pescoço com uma defesa a menos."
-          ],
-          "tecnica_relacionada": "CA10"
+            "De bruços você fica achatado, e ele encaixa os ganchos com calma.",
+            "O quadril alto abre a coxa para os ganchos, e o pescoço carrega peso.",
+            "Você devolve a ele o controle que já tinha tirado.",
+            "Com o braço controlado, ele demora a seguir você, e a guarda volta para o lugar."
+          ]
         }
       ],
       "ancora_memoria": "Cotovelo no joelho, cabeça alta, nunca parado.",
-      "dica_drill": "1 minuto em dupla: você nos 4 apoios, o parceiro tenta encaixar ganchos com calma. Feche o espaço cotovelo-joelho a cada tentativa e, quando der, prenda o braço dele. Troque a cada 30 s.",
-      "revisado_em": "2026-12-17",
-      "reequilibrado_em": "2026-12-17"
+      "dica_drill": "1 minuto em dupla: você nos 4 apoios, o parceiro tenta encaixar ganchos com calma. Feche o espaço cotovelo-joelho a cada tentativa e, quando der, prenda o braço dele. Troque a cada 30 s."
     }
   },
   {

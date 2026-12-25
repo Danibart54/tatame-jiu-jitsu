@@ -24,6 +24,7 @@ test('transferência cifrada, reserva durável, retomada e consulta sem duplicar
     cmd(dir,'git','init');
     cmd(dir,'git','remote','add','origin',remoto);
     cpSync(new URL('../videos/',import.meta.url),join(dir,'tools/videos'),{recursive:true});
+    for(const n of ['quiz-qualidade','catalogo']) cpSync(new URL('../'+n+'.mjs',import.meta.url),join(dir,'tools',n+'.mjs'));
     cpSync(new URL('../../public/js/regras/explorador.js',import.meta.url),join(dir,'public/js/regras/explorador.js'));
     mkdirSync(join(dir,'public/data'),{recursive:true});
     mkdirSync(join(dir,'data/videos'),{recursive:true});
@@ -84,6 +85,7 @@ test('Actions recebe o lote uma vez e publica só o arquivo de trechos em branch
   cmd(dir,'git','init','-b','main');
   cmd(dir,'git','remote','add','origin',remoto);
   cpSync(new URL('../videos/',import.meta.url),join(dir,'tools/videos'),{recursive:true});
+  for(const n of ['quiz-qualidade','catalogo']) cpSync(new URL('../'+n+'.mjs',import.meta.url),join(dir,'tools',n+'.mjs'));
   cpSync(new URL('../../public/js/regras/explorador.js',import.meta.url),join(dir,'public/js/regras/explorador.js'));
   for(const p of ['public/data','data/videos','inbox/pedidos']) mkdirSync(join(dir,p),{recursive:true});
   writeFileSync(join(dir,'.gitignore'),'videos/\n!tools/videos/\n!data/videos/\n');

@@ -5,7 +5,7 @@ import { validarPesos, validarSombras } from '../public/js/jogos/leitura.js';
 // Uso: node tools/gerar-dados.mjs            -> valida e escreve public/data/
 //      node tools/gerar-dados.mjs --verificar -> só valida, não escreve nada
 // tools/fonte-congelada/ é só histórico: este gerador não lê nada de lá.
-import { lerAnalises, perguntaGeral, erroEvidencia, revisoesVideo, errosRevisoes, lerQuizAutomatico, aplicarQuizAutomatico } from './videos/evidencia.mjs';
+import { lerAnalises, perguntaGeral, erroEvidencia, revisoesVideo, errosRevisoes, lerQuizAutomatico, aplicarQuizAutomatico, suspensas } from './videos/evidencia.mjs';
 import { writeFileSync, mkdirSync, readFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
@@ -564,6 +564,8 @@ function perguntasAprovadas(q) {
   });
 }
 
+const provaCega = lerJson('videos/prova-cega.json', {});
+let foraDaProva = 0;
 const aulas = lerJson('videos/aulas.json', {});
 const extras = lerJson('videos/alternativas.json', {});
 const valido = v => /^[a-zA-Z0-9_-]{11}$/.test(v.youtube_id) && Number.isSafeInteger(v.inicio_seg) &&
@@ -578,7 +580,11 @@ function videoPublicado({youtube_id, idioma, ...outros}, id) {
 }
 const saidaTecnicas = tecnicas.map((t) => {
   const quiz = QUIZ_APROVADO.get(t.id);
-  const perguntas = quiz ? perguntasAprovadas(quiz) : gerarPerguntas(t);
+  let perguntas = quiz ? perguntasAprovadas(quiz) : gerarPerguntas(t);
+  // A sessão principal pode manter uma pergunta contestada: `mantida` na pergunta, com o motivo.
+  const fora = suspensas(t.id, perguntas, provaCega, new Set(quiz?.perguntas.filter((p) => p.mantida).map((p) => p.id)));
+  foraDaProva += fora.size;
+  perguntas = perguntas.filter((p) => !fora.has(p.id));
   const registro = {
     id: t.id,
     nome: t.nome,
@@ -901,4 +907,4 @@ if (posicoesPublicadas) writeFileSync(join(saida, 'posicoes.json'), JSON.stringi
 const nPerg = saidaTecnicas.reduce((s, t) => s + t.perguntas.length, 0);
 const nVideos = new Set(saidaTecnicas.flatMap((t) => t.videos.map((v) => v.youtube_id))).size;
 const nRev = saidaTecnicas.filter((t) => t.videos.every((v) => v.revisao)).length;
-console.log(`OK: ${saidaTecnicas.length} técnicas, ${nPerg} perguntas, ${nVideos} vídeos distintos (${nRev} técnicas só com vídeo de revisão), ${Object.values(trilhas).flat().length} trilhas, ${lutasPublicadas.length} lutas (${lutasPorTecnica.size} técnicas citadas), ${novidadesPublicadas.length} novidades.`);
+console.log(`OK: ${saidaTecnicas.length} técnicas, ${nPerg} perguntas, ${nVideos} vídeos distintos (${nRev} técnicas só com vídeo de revisão), ${Object.values(trilhas).flat().length} trilhas, ${lutasPublicadas.length} lutas (${lutasPorTecnica.size} técnicas citadas), ${novidadesPublicadas.length} novidades.${foraDaProva ? ` ${foraDaProva} perguntas fora do app pela prova cega: revisar.` : ''}`);

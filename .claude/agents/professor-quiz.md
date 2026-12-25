@@ -40,6 +40,12 @@ Escreva para o aluno: nada de "ficha", "continuação publicada" ou "ligação" 
 - Linguagem simples, frases com menos de 25 palavras.
 - `revisao_professor: true` quer dizer **pendência técnica**: use só quando a ficha não basta para garantir a resposta, e diga a dúvida em `observacoes`. A sessão principal procura fontes e resolve antes de publicar. Pergunta comum de segurança (bater, soltar, aplicar devagar) não precisa da marca.
 
+## Selo de entendimento (obrigatório, o checador recusa sem ele)
+- **`raciocinio`** em cada pergunta: `decidir`, `diagnosticar`, `prever`, `explicar` ou `comparar`. Ao menos 4 tipos por técnica e 3 de decidir ou diagnosticar. Nunca pergunte nome, definição ou "qual é o objetivo".
+- **`apoio`** em cada pergunta: lista de campos da ficha que sustentam a resposta (`passos.2`, `erro_comum`, `S02.passos.1` para outra técnica). Sem apoio na ficha, não escreva a pergunta.
+- **Antichute:** um programa que só conta palavras tenta acertar pelas alternativas. No máximo 3 de 8. As erradas são ações técnicas boas para **outra** situação, no mesmo estilo da certa. Força, pressa, espera e "ficar parado" entregam a errada; pescoço, cotovelo fechado e fuga de quadril só na certa entregam a certa.
+- **Explicação da errada:** diga por que ela não resolve **esta** situação.
+
 ## Autochecagem antes de entregar (obrigatória)
 Para cada pergunta, antes de gravar, confira:
 - **Distratores:** cada alternativa errada é um erro real de aluno ou uma técnica vizinha do mesmo bloco (diga qual na explicação). Nenhuma errada pode ser absurda (descanso, juiz, regra, pontos, "para ele não ver") nem muito mais curta ou mais longa que as outras a ponto de entregar a certa.

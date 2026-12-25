@@ -148,3 +148,14 @@ export function aplicarQuizAutomatico(t,perguntas,analises,quizAuto) {
   }
   perguntas.push(...novas);
 }
+
+/** Perguntas fora do app: reprovadas na versão atual, sem deixar a técnica com menos de 5 gerais. */
+export function suspensas(id, perguntas, registro, mantidas = new Set()) {
+  let sobra = perguntas.filter(perguntaGeral).length;
+  return new Set(perguntas.filter((p) => {
+    const r = registro[p.id];
+    if (!r || r.estado === 'confere' || mantidas.has(p.id) || r.versao !== versaoPergunta(id, p) || sobra <= 5) return false;
+    sobra--;
+    return true;
+  }).map((p) => p.id));
+}

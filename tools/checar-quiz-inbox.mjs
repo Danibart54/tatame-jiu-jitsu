@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import { lerCatalogo } from './catalogo.mjs';
 import { auditarPedagogia } from './videos/pedagogia.mjs';
 import { escolherIds, lerRascunhos } from './rascunhos-quiz.mjs';
+import { MAX_CHUTE, chutaveis, chutaveisLetras, errosRaciocinio } from './quiz-qualidade.mjs';
 const analises = lerAnalises();
 const catalogo = new Map(lerCatalogo().map(t => [t.id, t]));
 
@@ -36,6 +37,10 @@ try {
   const comRascunhos = base.tecnicas.map((t) => (ids.includes(t.id) && Array.isArray(rascunhos.get(t.id)?.quiz.perguntas) ? { ...t, perguntas: rascunhos.get(t.id).quiz.perguntas } : t));
   for (const r of auditarPedagogia(comRascunhos, base.principios)) if (r.alertas.length && ids.includes(r.tecnica_id)) alertasDe.set(r.tecnica_id, [...(alertasDe.get(r.tecnica_id) ?? []), ...r.alertas.map((a) => `${r.pergunta_id}: ${a}`)]);
 } catch { /* rascunho malformado: os erros de estrutura abaixo explicam */ }
+
+// Selo de entendimento: vale para todo quiz que entra ou é trocado (decisions/2026-12-24.md).
+const comNovas = base.tecnicas.map((t) => (ids.includes(t.id) && Array.isArray(rascunhos.get(t.id)?.quiz.perguntas) ? { ...t, perguntas: rascunhos.get(t.id).quiz.perguntas.map((p) => p ?? {}) } : t));
+const chutes = [chutaveis(comNovas, ids), chutaveisLetras(comNovas, ids)];
 
 let nOk = 0, nAviso = 0, nErro = 0;
 for (const id of ids) {
@@ -117,6 +122,11 @@ for (const id of ids) {
   if (!q.ancora_memoria || !q.dica_drill) erros.push('sem ancora_memoria ou dica_drill');
 
   for (const a of alertasDe.get(id) ?? []) erros.push(a);
+  erros.push(...errosRaciocinio(ps, porId.get(id) ?? q.tecnica ?? {}, porId));
+  for (const chute of chutes) {
+  const faceis = chute.get(id) ?? [];
+  if (faceis.length > MAX_CHUTE) erros.push(`${faceis.length} de ${ps.length} dão para chutar só pelas palavras das alternativas (máximo ${MAX_CHUTE}): ${faceis.map((f) => f.split('-').pop()).join(', ')}`);
+  }
 
   const rev = ps.filter((p) => p.revisao_professor).length;
   const status = erros.length ? 'ERRO' : avisos.length ? 'AVISO' : 'ok';

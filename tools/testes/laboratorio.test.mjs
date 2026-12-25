@@ -8,8 +8,10 @@ test('laboratório oferece situação e erro para cada ficha sem modificar a bas
   for(const t of tecnicas) {
     const antes=JSON.stringify(t);
     const lista=cenariosLaboratorio(t);
-    assert.equal(lista[0]?.tipo,'situacao',t.id);
-    assert.equal(lista[1]?.tipo,'erro',t.id);
+    // A prova cega pode tirar do app a única pergunta de um desses tipos.
+    const esperados=['situacao','erro'].filter(x=>t.perguntas.some(p=>p.tipo===x));
+    assert.deepEqual(lista.slice(0,esperados.length).map(q=>q.tipo),esperados,t.id);
+    assert.ok(lista.length,t.id);
     assert.equal(new Set(lista).size,lista.length);
     for(const q of lista) {
       if(q.tipo==='continuacao') assert.ok(t.sugestoesJogo.includes(t.continuacao));

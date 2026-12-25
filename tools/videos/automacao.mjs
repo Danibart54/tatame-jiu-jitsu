@@ -16,6 +16,9 @@ import {fila} from './fila.mjs';
 import {complementarFila,temExtras} from './substituicoes.mjs';
 import {coordenador} from './coordenador.mjs';
 import {relatorio} from './conselho.mjs';
+import {escolher,podeHoje,provar} from './prova-cega.mjs';
+import {resumo as selo} from '../quiz-qualidade.mjs';
+import {lerCatalogo} from '../catalogo.mjs';
 
 const raiz=fileURLToPath(new URL('../../',import.meta.url));
 const arquivos=['cota','curadoria','fila','agentes'];
@@ -133,6 +136,24 @@ function liberarTrechos(banco,lote,legado) {
   if(legado && JSON.stringify(analises)!==antes) publicarTrechos();
   return r;
 }
+const catalogo=()=>{ try { return lerCatalogo(); } catch { return []; } };
+// Prova cega das perguntas. Uma falha aqui nunca para a fila de vídeos.
+async function provarPerguntas(tecnicas,cota,persistir) {
+  const arq=join(raiz,'data/videos/prova-cega.json'),registro=lerEstado(arq,{});
+  const comSelo=new Set(catalogo().filter(t=>t.quiz?.entendimento).map(t=>t.id));
+  const itens=escolher(tecnicas,registro,comSelo);
+  let feitas=0;
+  if(itens.length && !cota.resumo().ate && podeHoje(lerEstado(join(pasta,'cota.json')).historico)) {
+    try {
+      const novas=await provar(itens,pasta);
+      feitas=Object.keys(novas).length;
+      if(feitas) writeFileSync(arq,JSON.stringify({...registro,...novas},null,2)+'\n');
+    } catch { /* sem resposta hoje: tenta amanhã */ }
+    persistir();
+  }
+  const estados=Object.values(lerEstado(arq,{})).map(x=>x.estado),conta=e=>estados.filter(x=>x===e).length;
+  return {feitas,confere:conta('confere'),diverge:conta('diverge'),ambigua:conta('ambigua')};
+}
 async function executar() {
   if(!process.env.GEMINI_API_KEY || !process.env.YOUTUBE_API_KEY || existsSync(join(pasta,'fila.json')))
     throw Error('Exige runner limpo e chaves das APIs.');
@@ -178,6 +199,7 @@ async function executar() {
     gravarEstado(join(pasta,'fila.json'),lote);
     checkpoint();
   }
+  const prova=await provarPerguntas(tecnicas,cota,checkpoint);
   // Guias e trocas de fora do exame esperam enquanto houver vídeo do exame na fila.
   const faltam=semTrecho(tecnicas,publicados),porVideo=new Map(lista.map(v=>[v.youtube_id,v]));
   const doExame=()=>tarefas.ler().pendentes.filter(id=>porVideo.get(id)?.tecnicas.some(t=>faltam.has(t.id))).length;
@@ -214,8 +236,9 @@ async function executar() {
   // Só contagens: o registro da rodada é público e o resumo exige login.
   const falta=ids=>ids.filter(id=>!comTrecho.has(id)).length;
   const comTrecho=comTrechoPublicado();
-  const exame=tecnicas.filter(x=>x.bloco<=10);
-  process.stdout.write(resumo+`Exame: ${falta(exame.map(x=>x.id))} de ${exame.length} técnicas sem trecho · obrigatórias sem trecho: ${falta(exame.filter(x=>x.obrigatoria).map(x=>x.id))} · vídeos do exame na fila: ${doExame()}\n\n`+disponibilidade(filaAtual,extrato,reservas)+'\n');
+  const exame=tecnicas.filter(x=>x.bloco<=10),q=selo(tecnicas,catalogo());
+  process.stdout.write(resumo+`Exame: ${falta(exame.map(x=>x.id))} de ${exame.length} técnicas sem trecho · obrigatórias sem trecho: ${falta(exame.filter(x=>x.obrigatoria).map(x=>x.id))} · vídeos do exame na fila: ${doExame()}\n\n`+
+    `Perguntas: prova cega com ${prova.feitas} novas · ${prova.confere} conferem · ${prova.diverge} divergem · ${prova.ambigua} com duas respostas possíveis · selo de entendimento em ${q.comSelo} de ${q.tecnicas} técnicas · chute ${Math.round(q.chuteComSelo*100)}% com selo e ${Math.round(q.chuteSemSelo*100)}% sem (acaso 25%)\n\n`+disponibilidade(filaAtual,extrato,reservas)+'\n');
   if(process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY,resumo+
     '\n'+disponibilidade(filaAtual,extrato,reservas)+
     `\n### Conselho de ${p.inicio} a ${p.fim} (Pacífico)\n`+

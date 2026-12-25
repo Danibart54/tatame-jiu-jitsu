@@ -871,159 +871,204 @@
     "origem": "tools/fonte-congelada/bloco-01-03.mjs",
     "quiz": {
       "id_tecnica": "D05",
-      "aprovado_em": "2026-12-16",
-      "origem": "inbox/quiz/D05.json",
+      "aprovado_em": "2026-12-24",
+      "entendimento": "2026-12-24",
+      "origem": "inbox/quiz/bloco-02.json",
       "perguntas": [
         {
           "id": "D05-Q1",
-          "tipo": "objetivo",
-          "enunciado": "O agressor caiu com você e mantém a gravata lateral, por cima. Qual é a sua meta nessa técnica?",
+          "tipo": "prerequisito",
+          "raciocinio": "decidir",
+          "apoio": [
+            "prerequisito",
+            "passos.0"
+          ],
+          "enunciado": "Vocês caíram, e ele segura sua cabeça, sentado ao lado do seu peito. O que a sua mão de dentro faz primeiro?",
           "alternativas": [
-            "Empurrar a cabeça dele até ele soltar",
-            "Livrar a cabeça e repor a guarda",
-            "Levantar direto, ainda com a cabeça presa",
-            "Pegar as costas dele de imediato"
+            "Controla o quadril dele, para abrir o espaço",
+            "Protege o pescoço, entre o braço dele e você",
+            "Empurra o joelho dele, para abrir a base",
+            "Apoia no chão, para erguer o seu tronco"
           ],
           "correta": 1,
           "explicacoes": [
-            "Empurrar a cabeça de costas no chão é o erro comum: gasta força e não solta o pescoço.",
-            "Certo: primeiro sair da gravata e depois colocar a guarda entre você e ele.",
-            "Levantar com a cabeça presa deixa o pescoço sob o peso dele.",
-            "Pegar as costas não é o objetivo; antes é preciso sair do controle dele."
+            "O espaço vem logo depois. Com a mão no quadril dele, o pescoço fica sem defesa.",
+            "A mão alivia o aperto e garante o tempo para trabalhar o quadril.",
+            "A base dele até importa, mas o aperto continua enquanto a mão está longe.",
+            "Subir com a cabeça presa aumenta a pressão no pescoço."
           ]
         },
         {
           "id": "D05-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Você acabou de cair na gravata lateral no chão. Qual é a primeira ação?",
-          "alternativas": [
-            "Fazer fuga de quadril para longe dele",
-            "Prender a perna dele com a sua",
-            "Colocar a mão de dentro protegendo o pescoço",
-            "Empurrar o rosto dele com as duas mãos"
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.1",
+            "pontos_atencao.0",
+            "passos.2"
           ],
-          "correta": 2,
+          "enunciado": "Por que ficar de lado, virado para ele, melhora a sua saída?",
+          "alternativas": [
+            "O seu peso cai sobre as costelas dele",
+            "A perna de trás dele fica presa no chão",
+            "A sua cabeça passa por baixo do braço dele",
+            "O quadril consegue recuar e abrir espaço"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "A fuga de quadril vem depois; sem o pescoço protegido, mexer pode apertar a gravata.",
-            "Prender a perna não alivia o pescoço, que é o perigo imediato.",
-            "Certo: pescoço protegido primeiro, depois o resto da saída.",
-            "Usar as duas mãos no rosto deixa o pescoço sem proteção e gasta força."
+            "Você está por baixo. Ficar de lado não coloca peso nele.",
+            "Nada nessa posição prende a perna dele. O que muda é o seu quadril.",
+            "A cabeça sai depois que há espaço, não só por virar de lado.",
+            "Chapado, o peso dele prende o quadril. De lado, o pé empurra e o vão aparece."
           ]
         },
         {
           "id": "D05-Q3",
-          "tipo": "principio",
-          "enunciado": "Qual princípio explica a regra \"pescoço protegido antes de qualquer fuga\"?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "De costas no chão, você empurra a cabeça dele e nada muda. Qual é a causa principal?",
           "alternativas": [
-            "Proteção",
-            "Desequilíbrio (kuzushi)",
-            "Posição antes da finalização",
-            "Pegadas"
+            "Seu quadril está preso, e só os braços trabalham",
+            "Sua mão está na testa, e devia estar na nuca",
+            "Suas pernas estão abertas, e deviam cruzar nele",
+            "Seu pescoço está duro, e devia ceder ao aperto"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: proteção é o princípio principal desta saída.",
-            "Kuzushi é tirar a base de quem está em pé ou por cima; aqui a prioridade é o pescoço.",
-            "Esse princípio vale para quem ataca; você está se defendendo.",
-            "A mão no pescoço não é uma pegada no agressor, é uma proteção."
+            "Os braços cansam contra o corpo inteiro dele. Quem cria a distância é o quadril, e chapado ele não anda.",
+            "Trocar o ponto do empurrão mantém o mesmo problema: você continua chapado.",
+            "Ele está ao lado do seu peito. As pernas só chegam depois que o quadril abre espaço.",
+            "Ceder o pescoço piora a gravata. Ele precisa de proteção."
           ]
         },
         {
           "id": "D05-Q4",
-          "tipo": "erro",
-          "enunciado": "O que acontece se você ficar chapado de costas e empurrar a cabeça dele?",
-          "alternativas": [
-            "Ele perde a base e você inverte por cima dele",
-            "Você cria espaço com os braços e repõe a guarda",
-            "Nada muda; a saída só fica mais lenta e cansativa",
-            "Seus braços cansam e ele mantém ou aperta a gravata"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "passos.0",
+            "passos.2"
           ],
-          "correta": 3,
+          "enunciado": "Ele percebe a sua saída e aperta mais a cabeça. O que você mantém e o que você move?",
+          "alternativas": [
+            "Mantém o quadril parado e move as duas mãos",
+            "Mantém as pernas cruzadas e move os ombros",
+            "Mantém a mão no pescoço e move o quadril",
+            "Mantém as costas no chão e move a cabeça"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Empurrar com os braços não tira a base de quem está deitado com peso em você.",
-            "De costas, o quadril fica preso e não sai espaço para a perna entrar.",
-            "Muda sim: você gasta energia e não sai do lugar.",
-            "Certo: chapado, sem quadril, sobra só força de braço contra o peso dele."
+            "Sem a mão no pescoço o aperto entra, e sem o quadril não surge espaço.",
+            "Pernas cruzadas não empurram o chão, e o quadril para.",
+            "A mão segura o aperto, e o quadril continua abrindo o espaço da saída.",
+            "Puxar a cabeça contra o braço fechado força o pescoço e não abre espaço."
           ]
         },
         {
           "id": "D05-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Você protegeu o pescoço, mas ele está colado e não sai espaço para a guarda. Qual técnica continua daqui?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.2",
+            "passos.3"
+          ],
+          "enunciado": "Você tenta trazer a perna antes de afastar o quadril. O que acontece com ela?",
           "alternativas": [
-            "Saída de gravata lateral em pé, mantendo a base",
-            "Saída do kesa-gatame: quadril por baixo e inverter",
-            "Virada de quatro: girar de bruços e subir nos joelhos",
-            "Saída de cotovelo: cotovelo no joelho e repor a guarda"
+            "Passa por cima dele e vira uma montada",
+            "Chega ao ombro dele e fecha um triângulo",
+            "Empurra o peito dele e desfaz a gravata",
+            "Esbarra no corpo dele, sem vão para passar"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Você está por baixo e preso pela cabeça. A perna não leva você para cima.",
+            "O triângulo exige um ângulo e um espaço que ainda não foram criados.",
+            "A perna está longe do peito dele, que segue colado ao seu.",
+            "A perna entra no espaço que o quadril deixa. Sem recuar antes, esse espaço não existe."
+          ]
+        },
+        {
+          "id": "D05-Q6",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "S13.passos.1",
+            "S13.pontos_atencao.0",
+            "S13.passos.3"
+          ],
+          "enunciado": "Pescoço protegido, mas ele acompanha colado cada fuga de quadril. Qual plano usa essa pressão?",
+          "alternativas": [
+            "Esticar os braços no rosto dele e afastar",
+            "Levar o quadril para baixo dele e inverter",
+            "Fechar os cotovelos e refazer a moldura",
+            "Cruzar os pés nas costas dele e puxar"
           ],
           "correta": 1,
           "explicacoes": [
-            "Essa é a versão em pé (D03), que vem antes de cair no chão.",
-            "Certo: sem espaço para repor, você inverte o kesa-gatame (S13).",
-            "A virada de quatro (S04) parte do 100 kg, não da gravata lateral.",
-            "A saída de cotovelo (S02) é para a montada, não para o kesa-gatame."
+            "Os braços disputam com o corpo inteiro dele, e o quadril fica parado.",
+            "Se ele insiste em colar, você entra por baixo do peso e vira por cima do ombro.",
+            "Ajuda a respirar, mas ele continua colado. A moldura não aproveita a pressão dele.",
+            "Com ele ao lado do seu peito, as pernas não alcançam para fechar."
           ],
           "tecnica_relacionada": "S13"
         },
         {
-          "id": "D05-Q6",
-          "tipo": "situacao",
-          "enunciado": "Ao sentir sua mão no pescoço, o agressor aperta mais a gravata. O que você faz?",
+          "id": "D05-Q7",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "D03.pontos_atencao.0",
+            "D03.erro_comum",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "A mesma gravata pode vir em pé ou no chão. Com o pescoço protegido, o que muda na sua prioridade?",
           "alternativas": [
-            "Solta a mão para empurrar o rosto dele com as duas",
-            "Vira de costas para ele para fugir do aperto",
-            "Mantém a mão, fica de lado e foge o quadril",
-            "Fica parado esperando ele cansar de apertar"
+            "Em pé, mover o quadril; no chão, manter a base",
+            "Em pé, esticar as pernas; no chão, ficar chapado",
+            "Em pé, manter a base; no chão, mover o quadril",
+            "Em pé, puxar a cabeça; no chão, empurrar o rosto"
           ],
           "correta": 2,
           "explicacoes": [
-            "Tirar a mão do pescoço é exatamente o que o aperto dele quer.",
-            "Virar de costas expõe o pescoço e as costas.",
-            "Certo: a proteção segura o aperto e o quadril cria a saída. No treino, se apertar de verdade, bata.",
-            "Parado, o peso e o aperto dele só aumentam."
-          ]
-        },
-        {
-          "id": "D05-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual é a principal diferença entre sair da gravata lateral em pé (D03) e no chão (D05)?",
-          "alternativas": [
-            "Em pé, evitar a queda; no chão, proteger pescoço e usar quadril",
-            "Em pé se usa fuga de quadril; no chão, só a força dos braços",
-            "No chão não precisa proteger o pescoço, porque o peso dele alivia",
-            "As duas são iguais, só muda o lado da gravata"
-          ],
-          "correta": 0,
-          "explicacoes": [
-            "Certo: D03 cuida da base em pé; D05 cuida do pescoço e do quadril no chão.",
-            "É o contrário: no chão o quadril é a ferramenta principal.",
-            "No chão o peso dele aumenta a pressão no pescoço, não alivia.",
-            "Mudam a posição, o perigo e a ferramenta da saída."
+            "Está trocado. A fuga de quadril é do chão, e a base baixa é o que evita a queda em pé.",
+            "Pernas retas facilitam a queda, e chapado o quadril fica preso.",
+            "Em pé o perigo é ser derrubado. No chão a queda já aconteceu, e a saída depende de espaço.",
+            "Nos dois casos os braços fariam o trabalho que é da base ou do quadril."
           ],
           "tecnica_relacionada": "D03"
         },
         {
           "id": "D05-Q8",
-          "tipo": "principio",
-          "enunciado": "Por que ficar de lado, de frente para ele, antes de tentar repor a guarda?",
-          "alternativas": [
-            "Para ficar de costas para ele e proteger o rosto",
-            "Para empurrar a cabeça dele com os braços esticados",
-            "Para levantar direto, mesmo com a cabeça ainda presa",
-            "Porque de lado o quadril se move e abre espaço"
+          "tipo": "objetivo",
+          "raciocinio": "explicar",
+          "apoio": [
+            "objetivo",
+            "passos.3"
           ],
-          "correta": 3,
+          "enunciado": "A gravata afrouxou, e sua cabeça saiu. Por que a saída ainda não acabou?",
+          "alternativas": [
+            "Sem as pernas na frente, ele volta a prender você",
+            "Sem a mão na faixa, ele levanta e se afasta de você",
+            "Sem fazer a ponte, o peso dele segue na sua cabeça",
+            "Sem virar de costas, seu braço fica ao alcance dele"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "De frente para ele, não de costas; de costas você entrega o pescoço.",
-            "Braço esticado é o erro comum; ficar de lado serve para usar o quadril.",
-            "Ficar de lado não serve para levantar; com a cabeça presa, o pescoço fica sob o peso dele.",
-            "Certo: controle de quadril só funciona de lado; chapado, o peso dele prende."
+            "O final é a guarda reposta. Até lá, ele pode retomar o controle por cima.",
+            "Se ele se afastar, ótimo. O risco é ele voltar a controlar, não ir embora.",
+            "A cabeça já saiu. O que falta é colocar as pernas entre vocês.",
+            "Virar de costas daria um alvo maior. Fique de frente e traga as pernas."
           ]
         }
       ],
       "ancora_memoria": "Mão no pescoço, de lado, quadril para fora.",
-      "dica_drill": "1 minuto em dupla: o parceiro monta a gravata lateral no chão sem apertar; você põe a mão no pescoço, vira de lado, faz 2-3 fugas de quadril e repõe a guarda. Alterne os lados a cada repetição.",
-      "reequilibrado_em": "2026-12-17"
+      "dica_drill": "1 minuto em dupla: o parceiro monta a gravata lateral no chão sem apertar; você põe a mão no pescoço, vira de lado, faz 2-3 fugas de quadril e repõe a guarda. Alterne os lados a cada repetição."
     }
   },
   {

@@ -37,7 +37,8 @@ for (const bloco of new Set(ids.map((id) => fichas.get(id).bloco))) {
   for (const t of lista) {
     if (!ids.includes(t.id)) continue;
     const { quiz: q, arquivo } = rascunhos.get(t.id);
-    t.quiz = { id_tecnica: t.id, aprovado_em: data, origem: 'inbox/quiz/' + arquivo, perguntas: q.perguntas, ancora_memoria: q.ancora_memoria, dica_drill: q.dica_drill };
+    // O checador acima já exigiu o selo: raciocínio, apoio na ficha e antichute.
+    t.quiz = { id_tecnica: t.id, aprovado_em: data, entendimento: data, origem: 'inbox/quiz/' + arquivo, perguntas: q.perguntas, ancora_memoria: q.ancora_memoria, dica_drill: q.dica_drill };
   }
   gravarJson(url, lista);
 }

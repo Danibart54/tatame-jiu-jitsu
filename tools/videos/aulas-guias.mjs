@@ -27,6 +27,8 @@ export function prepararGuia(pedido, video, catalogo) {
     'A de momento_video deve apontar uma ação claramente visível. Para ela use o início exato de um trecho observado. Para as gerais use -1. '+
     'A alternativa correta deve ser uma expressão literal de pelo menos três palavras do guia ou, para momento_video, da evidencia do trecho. '+
     'Nas cinco questões gerais teste ações distintas e varie o gabarito. Evite recortar frases que invertam uma negação. '+
+    'Cada enunciado traz uma situação (posição e ação do parceiro) e pede decisão, causa ou consequência, nunca nome ou definição. '+
+    'As erradas são ações técnicas que serviriam em outra situação, no mesmo estilo e tamanho da certa. Não as entregue com palavras como força, rápido, esperar, sempre ou nunca. '+
     'Use quatro alternativas plausíveis da mesma situação, uma única correta (índice 0 a 3), e quatro explicações distintas dos motivos. '+
     'O enunciado não deve antecipar a resposta. Não invente detalhes, não sugira ações perigosas, omita questões sem apoio.'});
   const quatro = {type:'ARRAY',minItems:4,maxItems:4,items:{type:'STRING'}};

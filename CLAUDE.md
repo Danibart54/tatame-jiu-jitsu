@@ -30,6 +30,7 @@ aprovam técnica, quiz, guia ou ligação. A sessão principal:
 - sem fonte suficiente, não publica a afirmação (reescreve ou deixa de fora) e guarda a dúvida em `observacoes`;
 - ao dono manda só números e alertas de quiz, **sem enunciado, alternativa, resposta ou exemplo**, porque ele vai responder.
 Continuam sendo decisão do dono: publicar, visual, regras do produto e o roteiro do exame.
+**Selo de entendimento (24/12/2026).** Quiz novo ou trocado só entra com o selo: cada pergunta declara `raciocinio` (decidir, diagnosticar, prever, explicar, comparar) e `apoio` (campo da ficha que sustenta a resposta), e dois programas que não sabem jiu-jitsu acertam no máximo 3 de 8 pelas palavras. Medir e ver a fila: `node tools/quiz-qualidade.mjs`. A curadoria faz a **prova cega** (`tools/videos/prova-cega.mjs`, um pedido por dia dentro da mesma cota): outro modelo responde sem gabarito, e a pergunta em que ele discorda sai do app até ser editada ou receber `mantida` com o motivo. Baixe `MAX_SEM_SELO` no teste a cada lote.
 Rascunhos de quiz ficam em `inbox/quiz/bloco-NN.json` (um por bloco) e entram com `node tools/aplicar-quiz.mjs <bloco>`.
 
 ## Base atual
