@@ -51,7 +51,7 @@ Entender o problema antes de propor.
 *Onde isso já deu errado, e o que veio antes do erro?*
 
 - Achado: as três maiores refações vieram de premissa não testada: Hoje recolhida (voltou em 26 minutos), quiz que se acertava pelas palavras e aprovação humana de conteúdo.
-- Prova: `decisions/2026-12-22.md:81`, `decisions/2026-12-24.md:48`, commits eab49de e b832552
+- Prova: `decisions/2026-12-22.md:81`, `decisions/2026-12-24.md:48`, commits 7aa4eaf e 0b50e1f
 - Proposta: somar uma entrada sem esconder nada de Hoje, não pedir aprovação e definir a medida antes.
 - Risco: são só três casos. Entregar em um commit só, fácil de desfazer.
 - Confiança: alta nos fatos, média na causa.

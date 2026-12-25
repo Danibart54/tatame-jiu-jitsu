@@ -37,7 +37,7 @@ node tools/checar-app.mjs
 
 ### Revisão do quiz
 
-A comparação com a v53 (3fb4a5a) inclui 2.222 perguntas nas mesmas posições. Foram alteradas 159 perguntas em 85 técnicas, contando também explicações geradas a partir dos pontos de atenção. Os IDs, o tipo, o índice correto e os indicadores de revisão foram preservados.
+A comparação com a v53 (42ad5b8) inclui 2.222 perguntas nas mesmas posições. Foram alteradas 159 perguntas em 85 técnicas, contando também explicações geradas a partir dos pontos de atenção. Os IDs, o tipo, o índice correto e os indicadores de revisão foram preservados.
 
 | Sinal do relatório de integridade | Antes | Depois |
 |---|---:|---:|
