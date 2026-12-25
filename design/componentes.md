@@ -2,6 +2,17 @@
 
 Versão 1.0, **v3-A** (aprovada e implementada em 16/12/2026). Usa só os tokens de `design/tokens.md`. Estilos em `public/css/app.css`; auxiliares em `public/js/nucleo/ui.js`. Capturas do implementado: `proposals/design/capturas/implementado-*.png`.
 
+## Peças comuns (v78, `public/css/componentes.css`)
+
+| Peça | Classe | Regra |
+| --- | --- | --- |
+| Voltar | `.voltar` com `ICONES.voltar` | igual em todas as telas, com o nome do destino; nunca "←" no texto |
+| Recolhível | `summary` | seta única, já vem pronta; não criar outra |
+| Cartão de entrada | `entradaHtml()` / `.entradas` | ícone, nome, uma frase e seta; o cartão inteiro é o link |
+| Atalho | `.atalho` / `.atalhos` | ícone em cima e nome embaixo, só em Hoje |
+| Placa | `.destaque`, `.destaque-jogo` | uma por tela, para a ação principal; os tokens mudam só dentro dela |
+| Dias seguidos | `.ritmo` | sete dias ao lado do título de Hoje |
+
 ---
 
 ## 1. Ponta da faixa (`pontaHtml`): o componente que dá identidade

@@ -39,7 +39,7 @@ function ligarSair(el, irPara) {
     // Sair no meio guarda o que já foi jogado (recorde e elos fracos não se perdem).
     if (jogo && !jogo.partida && jogo.elos.length) terminar('saiu');
     jogo = null;
-    irPara('#/estudar');
+    irPara('#/jogar');
   });
 }
 
@@ -47,7 +47,7 @@ function renderInicio(el, irPara) {
   const fracos = E.elosFracos().slice(0, 5);
   const recorde = E.recordeCadeia();
   el.innerHTML = `
-    <a class="voltar" href="#/estudar">${ICONES.voltar}Estudar</a>
+    <a class="voltar" href="#/jogar">${ICONES.voltar}Jogar</a>
     <h2 class="titulo-tela">Cadeia do parceiro</h2>
     <div class="cartao">
       <p>Você faz a técnica, o parceiro reage. <strong>Qual é a sua continuação?</strong> Acertou, a cadeia anda para a técnica escolhida. Até ${E.ELOS_CADEIA} elos.</p>

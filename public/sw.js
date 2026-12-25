@@ -1,8 +1,8 @@
 // Service worker: app instalável e utilizável offline (os vídeos precisam de internet).
-const VERSAO = 'tatame-v77-6bfa5bacb4';
+const VERSAO = 'tatame-v78-6bfa5bacb4';
 const ARQUIVOS = [
   // Página e aparência
-  './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/arvore.css', 'css/balanco.css', 'css/criador.css', 'css/faixas.css',
+  './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/arvore.css', 'css/balanco.css', 'css/componentes.css', 'css/criador.css', 'css/faixas.css',
   'css/filme.css', 'css/jogar.css', 'css/laboratorio.css', 'css/planejamento.css', 'css/treinador.css', 'fonts/fraunces.woff2',
   'fonts/dm-sans.woff2', 'fonts/permanent-marker.woff2', 'icons/icone-512.png', 'icons/icone.svg', 'icons/icone-192.png',
   'img/posicoes/guarda-fechada.svg', 'img/posicoes/cem-kg.svg', 'img/posicoes/montada.svg',

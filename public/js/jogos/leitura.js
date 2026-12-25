@@ -6,7 +6,7 @@ export const RODADA = 5;
 export const MOVIMENTO = 25; // passo que quase não muda o desenho não vira pergunta
 export const DIFERENCA = 34; // distância média entre as juntas para dois desenhos não se confundirem
 const DISTANTE = 50; // pose de outra técnica precisa ser bem diferente da certa
-export const VANTAGENS = { voce: 'Você (azul)', parceiro: 'Ele (laranja)', igual: 'Equilibrado' };
+export const VANTAGENS = { voce: 'Você (azul)', parceiro: 'Ele (amarelo)', igual: 'Equilibrado' };
 
 /** "Montada – por baixo" → "Montada". */
 export const familia = (posicao) => posicao.nome.split(' – ')[0];

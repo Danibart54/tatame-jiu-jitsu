@@ -1,22 +1,25 @@
 # Tokens do Tatame
 
-## Interface v50
+## Interface atual (v78, 25/12/2026)
 
-O arquivo `public/css/app.css` define os temas, os controles e as regras responsivas. As fontes são servidas localmente e incluídas no cache offline. Fraunces compõe os títulos, DM Sans os textos e Permanent Marker a marca.
+Os valores de verdade ficam no começo de `public/css/app.css`; `node tools/checar-app.mjs` mede o contraste dos dois temas. Fraunces compõe os títulos, DM Sans os textos e Permanent Marker a marca.
 
 | Uso | Claro | Escuro |
 |---|---|---|
-| Fundo | #FCF9F2 | #101C2F |
-| Superfície | #FFFDF9 | #192941 |
-| Texto | #102B50 | #FFF9EE |
-| Ação principal | #AF3725 | #FFAB89 |
+| Fundo | #F8F7F2 | #0E1A2C |
+| Superfície | #FFFFFF | #17263D |
+| Texto | #102B50 | #FFFBF0 |
+| Ação principal | #CC1A26 | #FFC72E |
 | Texto da ação | #FFFFFF | #102B50 |
-| Etiqueta e filtro ativo | #FFB470 | #FFB470 |
-| Fita | #B54018 | #B54018 |
+| Etiqueta e filtro ativo | #FFC72E | #FFC72E |
+| Fita | #CC1A26 | #CC1A26 |
+| Placa (cartão principal da tela) | #102B50 | #1C3D70 |
 
-A navegação fica no cabeçalho e ocupa sua própria linha até 860 px. Hoje e Estudar usam a miniatura do vídeo da técnica quando disponível. A capa é opcional e não integra o cache do aplicativo.
+**Nenhum laranja nem pêssego** em lugar nenhum. Única exceção: `--faixa-marrom`, no nível da técnica. Nos bonecos, você é azul e o parceiro é amarelo.
 
-## Histórico da versão 1.0
+Cinco abas: Hoje, Estudar, Jogar, Calendário e Progresso. Até 860 px elas ficam em uma barra fixa embaixo (`--altura-abas`); acima disso, no cabeçalho, que fica preso no topo. Todas as telas usam a mesma largura (`--largura`); as de uma tarefa só (simulado, caderno, jogos com boneco) ficam centradas e mais estreitas.
+
+## Histórico da versão 1.0 (valores antigos)
 
 **v3-A "fita vermelha + amarelo-sol"**, aprovada pelo dono em 16/12/2026 e implementada em `public/css/app.css`. O código usa só estas variáveis CSS. Quando surgir um valor solto (`style="..."`, `#hex` dentro do JS), ele vira token ou classe.
 

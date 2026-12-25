@@ -1,7 +1,7 @@
 import { obter } from '../nucleo/estado.js';
 import { ramosArvore, planoBHtml } from './arvore.js';
 import { base, guiasDefesa, buscar, carregarPerguntas, posicao, posicaoDoTexto, tecnica } from '../nucleo/dados.js';
-import { desenhoPosicaoHtml, embaralhar, esc, modalidadeHtml, montarDesenhos } from '../nucleo/ui.js';
+import { desenhoPosicaoHtml, embaralhar, esc, modalidadeHtml, montarDesenhos, ICONES } from '../nucleo/ui.js';
 
 const modos = { situacao: 'Leia a situação', erro: 'Identifique o erro', continuacao: 'Escolha a continuação' };
 
@@ -40,7 +40,7 @@ export function renderLaboratorio(el, irPara, id) {
 
   function abrir(html) {
     rodada++;
-    tela.innerHTML = `<a class="voltar" href="#/estudar">← Estudar</a>${html}`;
+    tela.innerHTML = `<a class="voltar" href="#/estudar">${ICONES.voltar}Estudar</a>${html}`;
     const titulo = ver('h2');
     titulo.tabIndex = -1;
     titulo.focus({ preventScroll:true });

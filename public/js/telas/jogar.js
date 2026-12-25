@@ -4,7 +4,7 @@ import { base, posicaoDoTexto, serveNoFoco, tecnica } from '../nucleo/dados.js';
 import { dataCurta, hoje } from '../nucleo/datas.js';
 import * as E from '../nucleo/estado.js';
 import { descobertas } from '../jogos/regra-do-dia.js';
-import { esc, ICONES, toast } from '../nucleo/ui.js';
+import { entradaHtml, esc, ICONES, toast } from '../nucleo/ui.js';
 import { montarRegra } from './regra.js';
 
 const NOMES_TIPO = { proteger: 'Proteger', sair: 'Sair', controlar: 'Controlar', derrubar: 'Derrubar', inverter: 'Raspar', finalizar: 'Finalizar', passar: 'Passar' };
@@ -67,60 +67,30 @@ export function renderJogar(el) {
         <a class="botao discreto largo mt-2" href="#/baralho">Ver e montar o baralho</a>
       </section>
       ${chefeHtml(data)}
-      <section class="cartao" aria-labelledby="t-domino">
-        <div class="cartao-cabeca"><h3 id="t-domino">Efeito dominó</h3>${jogos.domino ? `<span class="selo sol">Recorde: ${jogos.domino.pontos}</span>` : ''}</div>
-        <p>Cada técnica começa onde a anterior terminou. Até onde vai a sua corrente?</p>
-        <a class="botao secundario largo" href="#/domino">Montar a corrente</a>
-      </section>
-      <section class="cartao" aria-labelledby="t-roleta">
-        <div class="cartao-cabeca"><h3 id="t-roleta">Roleta do professor</h3></div>
-        <p>Uma técnica do exame, 60 segundos e uma chance de demonstrar.</p>
-        <a class="botao secundario largo" href="#/roleta">Girar a roleta</a>
-      </section>
-      <section class="cartao" aria-labelledby="t-filmar">
-        <div class="cartao-cabeca"><h3 id="t-filmar">Filme-se e compare</h3></div>
-        <p>Seu vídeo ao lado do vídeo do professor, em câmera lenta.</p>
-        <a class="botao secundario largo" href="#/filmar">Escolher a técnica</a>
-      </section>
-      <section class="cartao" aria-labelledby="t-sinta">
-        <div class="cartao-cabeca"><h3 id="t-sinta">Assista e sinta</h3></div>
-        <p>Veja o trecho, imagine que é você e repita só na cabeça, em 2 ou 3 minutos.</p>
-        <a class="botao secundario largo" href="#/sinta">Escolher a técnica</a>
-      </section>
-      <section class="cartao" aria-labelledby="t-principio">
-        <div class="cartao-cabeca"><h3 id="t-principio">Princípio secreto</h3>${principio ? `<span class="selo certo">Hoje: ${principio.acertos} de 2</span>` : ''}</div>
-        <p>Três técnicas diferentes, uma ideia em comum. Descubra qual é.</p>
-        <a class="botao ${principio ? 'discreto' : 'secundario'} largo" href="#/principio">${principio ? 'Jogar outra' : 'Jogar a de hoje'}</a>
-      </section>
-      <section class="cartao" aria-labelledby="t-conserta">
-        <div class="cartao-cabeca"><h3 id="t-conserta">Congela e conserta</h3>${consertados ? `<span class="selo sol">${consertados} ${consertados === 1 ? 'consertado' : 'consertados'}</span>` : ''}</div>
-        <p>O boneco congela com uma parte do corpo no lugar errado. Ache qual é e arraste até o certo.</p>
-        <a class="botao secundario largo" href="#/conserta">Consertar</a>
-      </section>
-      <section class="cartao" aria-labelledby="t-sombra">
-        <div class="cartao-cabeca"><h3 id="t-sombra">Sombra</h3>${seloLidas(lidas('sombra'))}</div>
-        <p>A silhueta aparece por 2 segundos. Que posição é e quem está em vantagem?</p>
-        <a class="botao secundario largo" href="#/sombra">Ler a posição</a>
-      </section>
-      <section class="cartao" aria-labelledby="t-antes">
-        <div class="cartao-cabeca"><h3 id="t-antes">Três segundos antes</h3>${seloLidas(lidas('antes'))}</div>
-        <p>O movimento começa e congela. Escolha o que vem agora.</p>
-        <a class="botao secundario largo" href="#/antes">Prever o movimento</a>
-      </section>
-      <section class="cartao" aria-labelledby="t-peso">
-        <div class="cartao-cabeca"><h3 id="t-peso">Onde está o peso?</h3>${seloLidas(lidas('peso'))}</div>
-        <p>Toque no ponto que segura, prende ou solta o corpo. Depois veja o que acontece.</p>
-        <a class="botao secundario largo" href="#/peso">Achar o apoio</a>
-      </section>
-      <div class="cartao" data-regra></div>
     </div>
+    <h3 class="grupo-titulo">Leitura rápida</h3>
+    <div class="entradas">
+      ${entradaHtml('#/sombra', 'olho', 'Sombra', 'A silhueta aparece por 2 segundos. Que posição é?', seloLidas(lidas('sombra')))}
+      ${entradaHtml('#/antes', 'relogio', 'Três segundos antes', 'O movimento congela. Escolha o que vem agora.', seloLidas(lidas('antes')))}
+      ${entradaHtml('#/peso', 'balanca', 'Onde está o peso?', 'Toque no ponto que segura, prende ou solta o corpo.', seloLidas(lidas('peso')))}
+      ${entradaHtml('#/conserta', 'ferramenta', 'Congela e conserta', 'Ache a parte do corpo no lugar errado e arraste até o certo.', consertados ? `<span class="selo sol">${consertados} ${consertados === 1 ? 'consertado' : 'consertados'}</span>` : '')}
+    </div>
+    <h3 class="grupo-titulo">Ligar e decidir</h3>
+    <div class="entradas">
+      ${entradaHtml('#/domino', 'domino', 'Efeito dominó', 'Cada técnica começa onde a anterior terminou.', jogos.domino ? `<span class="selo sol">Recorde: ${jogos.domino.pontos}</span>` : '')}
+      ${entradaHtml('#/principio', 'ideia', 'Princípio secreto', 'Três técnicas diferentes, uma ideia em comum.', principio ? `<span class="selo certo">Hoje: ${principio.acertos} de 2</span>` : '')}
+      ${entradaHtml('#/cadeia', 'elos', 'Cadeia do parceiro', 'Ele reage, você escolhe a continuação.', `<span class="selo">Recorde: ${E.recordeCadeia()} de ${E.ELOS_CADEIA}</span>`)}
+      ${entradaHtml('#/simulador', 'alvo', 'Simulador de combate', 'Um lance por vez, com ou sem relógio.')}
+    </div>
+    <h3 class="grupo-titulo">Com o corpo</h3>
+    <div class="entradas">
+      ${entradaHtml('#/roleta', 'roleta', 'Roleta do professor', 'Uma técnica do exame, 60 segundos, uma chance.')}
+      ${entradaHtml('#/filmar', 'camera', 'Filme-se e compare', 'Seu vídeo ao lado do vídeo do professor, em câmera lenta.')}
+      ${entradaHtml('#/sinta', 'coracao', 'Assista e sinta', 'Veja o trecho e repita só na cabeça, em 2 ou 3 minutos.')}
+    </div>
+    <div class="cartao mt-4" data-regra></div>
     ${notas.length ? `<section class="secao" aria-labelledby="t-notas"><h3 id="t-notas">O que você descobriu</h3>
       <ul class="descobertas">${notas.map((n) => `<li><p>${esc(n.texto)}</p><p class="apoio">${esc(dataCurta(n.data))} · ${esc(n.regra.texto)}</p></li>`).join('')}</ul></section>` : ''}
-    <section class="secao" aria-labelledby="t-outros"><h3 id="t-outros">Outros treinos de decisão</h3>
-      <ul class="lista">
-        <li><a class="item" href="#/simulador"><span class="corpo"><span class="nome">Simulador de combate</span><br><span class="meta">Um lance por vez, com ou sem relógio</span></span><span class="seta">${ICONES.seta}</span></a></li>
-        <li><a class="item" href="#/cadeia"><span class="corpo"><span class="nome">Cadeia do parceiro</span><br><span class="meta">Recorde: ${E.recordeCadeia()} de ${E.ELOS_CADEIA} elos</span></span><span class="seta">${ICONES.seta}</span></a></li>
-      </ul></section>
   </div>`;
   montarRegra(el.querySelector('[data-regra]'));
 }

@@ -1,16 +1,16 @@
 import { base, guiasDefesa, tecnica } from '../nucleo/dados.js';
-import { esc } from '../nucleo/ui.js';
+import { esc, ICONES } from '../nucleo/ui.js';
 import { formatarTempo } from '../nucleo/video.js';
 
 export function renderFilme(el) {
-  el.innerHTML = `<a href="#/lutas" class="voltar">← Lutas</a>
+  el.innerHTML = `<a href="#/lutas" class="voltar">${ICONES.voltar}Lutas</a>
     <h2 class="titulo-tela">Meu rola</h2>
     <p>Marque os lances para encontrar padrões. O vídeo fica neste aparelho e as marcações somem ao sair ou trocar de vídeo.</p>
     <div class="filme">
       <section class="cartao">
-        <label>Escolher vídeo <input type="file" accept="video/*"></label>
+        <label class="botao largo">${ICONES.camera}Escolher vídeo<input type="file" accept="video/*" class="visual-oculto"></label>
         <video controls playsinline></video>
-        <div class="chips"><button class="chip" data-salto="-5">−5 s</button><button class="chip" data-salto="5">+5 s</button>
+        <div class="chips"><button class="chip" data-salto="-5" aria-label="Voltar 5 segundos">−5 s</button><button class="chip" aria-label="Avançar 5 segundos" data-salto="5">+5 s</button>
         <label>Velocidade <select data-ritmo><option value=".5">0,5×</option><option value=".75">0,75×</option><option selected value="1">1×</option></select></label></div>
         <p role="status">Escolha uma gravação para começar.</p>
       </section>

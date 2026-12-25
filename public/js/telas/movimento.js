@@ -54,7 +54,7 @@ export function montarMovimento(el,t,banco){
   el.innerHTML=`<div class="upa-cabeca"><h3>Movimento passo a passo</h3>
     <button class="chip" type="button" data-lento aria-pressed="false">Câmera lenta</button>
     <button class="chip" type="button" data-erro aria-pressed="false">Ver o erro</button></div>
-    <svg viewBox="0 0 640 404" role="img" aria-describedby="upa-texto" aria-label="Você de azul e o parceiro de laranja, em movimento"></svg>
+    <svg viewBox="0 0 640 404" role="img" aria-describedby="upa-texto" aria-label="Você de azul e o parceiro de amarelo, em movimento"></svg>
     ${dicas[t.id]?.cima?'<div class="upa-cima"><span>Vista de cima</span><svg viewBox="0 0 640 390" role="img" aria-describedby="upa-texto" aria-label="Os mesmos bonecos vistos de cima"></svg></div>':''}
     <div class="upa-cabeca"><span class="upa-eu">Você</span><span class="upa-par">Parceiro</span><b data-contador></b></div>
     <input type="range" min="0" step="0.01" value="0" aria-label="Percorrer movimento">

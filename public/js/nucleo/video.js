@@ -131,15 +131,16 @@ function criarPlayer(el, t, preferido, aoSelecionar, trocar) {
     <div class="video-barra">
       ${videos.length > 1 ? videos.map((_, i) => `<button type="button" class="chip" data-video="${i}" aria-pressed="${i === 0}">Vídeo ${i + 1}</button>`).join('') : ''}
       <span class="sutil pequeno" data-legenda></span>
-      <span class="espaco"></span>
-      <button type="button" class="botao discreto" data-trocar>Trocar vídeo</button>
-      <button type="button" class="botao texto" data-relatar-video hidden>Reportar problema no vídeo</button>
     </div>
     <div class="video-comandos" data-comandos></div>
     <div class="video-etapas" data-etapas></div>
     <div class="video-trecho" data-trecho hidden></div>
     <div data-marcar-area></div>
-    <div data-comparar></div>
+    <details class="video-mais"><summary>Comparar, trocar ou reportar</summary>
+      <div data-comparar></div>
+      <div class="linha"><button type="button" class="botao discreto" data-trocar>Trocar vídeo</button>
+      <button type="button" class="botao texto" data-relatar-video hidden>Reportar problema no vídeo</button></div>
+    </details>
     <div data-aviso></div>`;
 
   const legenda = el.querySelector('[data-legenda]');

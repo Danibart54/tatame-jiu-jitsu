@@ -3,7 +3,7 @@ import { carregarBase, base } from './nucleo/dados.js';
 import * as E from './nucleo/estado.js';
 import { criarArmazenamento, registrarErro } from './nucleo/armazenamento.js';
 import { aplicarTema } from './nucleo/tema.js';
-import { toast, pontaHtml } from './nucleo/ui.js';
+import { toast, ICONES } from './nucleo/ui.js';
 import { renderArvore } from './telas/arvore.js';
 import { renderLaboratorio } from './telas/laboratorio.js';
 import { renderProfessor } from './telas/professor-particular.js';
@@ -51,7 +51,7 @@ function irPara(destino, pergunta = '') {
 
 function desenhar() {
   const [rota, param] = (location.hash.replace(/^#\/?/, '').split('#')[0] || 'hoje').split('/');
-  const aba = { planejamento: "hoje", filme: "estudar", hoje: 'hoje', mobilidade: 'hoje', pretreino: 'hoje', estudar: 'estudar', guia: 'estudar', guias: 'estudar', professor: 'estudar', arvore: 'estudar', laboratorio: 'estudar', trilha: 'estudar', tecnica: 'estudar', analise: 'estudar', cadeia: 'estudar', jogar: 'estudar', luta: 'estudar', baralho: 'estudar', principio: 'estudar', conserta: 'estudar', sombra: 'estudar', antes: 'estudar', peso: 'estudar', simulado: 'estudar', caderno: 'estudar', filmar: 'estudar', sinta: 'estudar', domino: 'estudar', roleta: 'estudar', simulador: 'estudar', lutas: 'estudar', posicoes: 'estudar', posicao: 'estudar', calendario: 'calendario', progresso: 'progresso' }[rota] ?? 'hoje';
+  const aba = { planejamento: "hoje", filme: "estudar", hoje: 'hoje', mobilidade: 'hoje', pretreino: 'hoje', estudar: 'estudar', guia: 'estudar', guias: 'estudar', professor: 'estudar', arvore: 'estudar', laboratorio: 'estudar', trilha: 'estudar', tecnica: 'estudar', analise: 'estudar', cadeia: 'jogar', jogar: 'jogar', luta: 'jogar', baralho: 'jogar', principio: 'jogar', conserta: 'jogar', sombra: 'jogar', antes: 'jogar', peso: 'jogar', simulado: 'estudar', caderno: 'estudar', filmar: 'jogar', sinta: 'jogar', domino: 'jogar', roleta: 'jogar', simulador: 'jogar', lutas: 'estudar', posicoes: 'estudar', posicao: 'estudar', calendario: 'calendario', progresso: 'progresso' }[rota] ?? 'hoje';
   document.querySelectorAll('.abas a').forEach((a) => (a.dataset.aba === aba ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
 
   main.dataset.tela = rota;
@@ -109,12 +109,11 @@ function rotear() {
 function atualizarTopo() {
   const s = E.resumoSemana();
   document.getElementById('topo-info').textContent = `Semana: ${s.treinos}/${s.metaTreinos} treinos · ${s.estudos}/${s.metaEstudos} estudos${s.metaMobilidade ? ` · ${s.mobilidade}/${s.metaMobilidade} mob.` : ''}`;
-  // Sequência de dias: ponta da faixa com o grau de hoje cheio quando hoje já conta, vazado em amarelo quando ainda falta.
+  // Dias seguidos: amarelo quando hoje já conta, só o contorno quando ainda falta.
   const of = E.sequenciaDias();
   const a = document.getElementById('ofensiva');
   a.dataset.feito = String(of.hojeFeito);
-  const graus = of.hojeFeito ? 3 : Math.min(2, of.atual);
-  a.innerHTML = `${pontaHtml({ graus, total: 3, hoje: !of.hojeFeito, tamanho: 'p' })}<span class="num">${of.atual}</span>`;
+  a.innerHTML = `${ICONES.chama}<span class="num">${of.atual}</span>`;
   a.setAttribute('aria-label', `${of.atual} dia(s) seguidos${of.hojeFeito ? ', hoje já conta' : of.atual ? ', faça hoje para manter' : ''}`);
 }
 

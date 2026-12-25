@@ -67,10 +67,9 @@ export function renderLutas(el) {
     <a class="voltar" href="#/estudar">${ICONES.voltar}Estudar</a>
     <h2 class="titulo-tela">Lutas de verdade</h2>
     <p class="sutil">Lutas analisadas lance a lance. Cada lance liga a uma técnica da base: toque no nome para abrir a ficha.</p>
-    <a class="botao secundario" href="#/filme">Analisar meu rola</a>
-    <label class="mt-3">Buscar atleta, evento, posição ou técnica<input type="search" data-busca-luta></label>
-    <label>Modalidade <select data-modalidade><option value="">Todas</option><option value="gi">Kimono</option><option value="nogi">Sem kimono</option></select></label>
-    <p role="status"></p>
+    <div class="filtros"><label>Buscar luta<input type="search" data-busca-luta placeholder="Atleta, evento, posição ou técnica"></label>
+    <label>Modalidade <select data-modalidade><option value="">Todas</option><option value="gi">Kimono</option><option value="nogi">Sem kimono</option></select></label></div>
+    <div class="linha entre mb-pre"><p class="apoio sem-margem" role="status"></p><a class="botao discreto" href="#/filme">${ICONES.camera}Analisar meu rola</a></div>
     ${lutas.length ? '' : '<div class="cartao"><p class="sem-margem">Nenhuma luta aprovada ainda.</p></div>'}
     ${lutas.map((l) => `
       <article class="cartao luta">

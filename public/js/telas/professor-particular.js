@@ -2,7 +2,7 @@ import { sugestoesComFoco } from '../regras/foco.js';
 import { base, tecnica } from '../nucleo/dados.js';
 import { hoje } from '../nucleo/datas.js';
 import { obter } from '../nucleo/estado.js';
-import { esc, modalidadeHtml } from '../nucleo/ui.js';
+import { esc, modalidadeHtml, ICONES } from '../nucleo/ui.js';
 import { responderProfessor } from '../regras/professor-particular.js';
 
 const exemplos = ['O que treinar hoje?', 'Quais são minhas lacunas?', 'O que estudar para o exame?', 'Estou tomando muito single leg', 'Sempre tomo americana nos 100 kg', 'Como passar a guarda?'];
@@ -65,7 +65,7 @@ function lacunasHtml(lacunas, aberto) {
 export function renderProfessor(el, irPara, perguntaInicial = '', abrirLacunas = false) {
   const { sugestoes, lacunas } = sugestoesComFoco(obter(), base.tecnicas, hoje());
   el.innerHTML = `<section class="prof-particular">
-    <a class="voltar" href="#/estudar">← Estudar</a>
+    <a class="voltar" href="#/estudar">${ICONES.voltar}Estudar</a>
     <h2 class="titulo-tela">Professor particular</h2>
     <p class="apoio">Respostas locais com as fichas do Tatame e seus registros. A conversa é apagada ao sair desta tela.</p>
     <section class="prof-painel" aria-label="Estudo personalizado">

@@ -120,8 +120,8 @@ export const projetarCima=([x,,z])=>[308+x*1.19,240+z*1.05];
 const caminho=(p,q)=>'M'+p+'L'+q;
 const linha=(d,cor,n,extra='')=>`<path d="${d}" fill="none" stroke="${cor}" stroke-width="${n}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
 // Cores: membro perto, membro longe e contorno. Com destaque, o resto do corpo fica claro.
-const cores={voce:['#285c96','#6484a5','#0b274c'],parceiro:['#ffb470','#dc946a','#792d16']};
-const claras={voce:['#8fabc9','#a9bdd2','#5d7a9c'],parceiro:['#f8dcc2','#eccdb3','#b98a72']};
+const cores={voce:['#285c96','#6484a5','#0b274c'],parceiro:['#ffc72e','#d9a81a','#5c4700']};
+const claras={voce:['#8fabc9','#a9bdd2','#5d7a9c'],parceiro:['#f7ebc0','#eaddae','#a3925a']};
 export function desenhar(pose,destaque=[]){
   const {azul,laranja,membros}=esqueleto(pose);
   const pecas=[];

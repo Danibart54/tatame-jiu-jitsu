@@ -39,7 +39,7 @@ export function renderMobilidade(el, irPara) {
       <button type="button" class="botao discreto" data-nivel="${nivel - 1}">Voltar para o nível ${nivel - 1}</button></div>` : ''}
 
     <section class="cartao" aria-labelledby="t-mob">
-      <div class="cartao-cabeca"><h3 id="t-mob">Nível ${nivel} · ${esc(dados.nome)}</h3><span class="sutil">~${dados.minutos} min</span></div>
+      <div class="cartao-cabeca"><h3 id="t-mob">Nível ${nivel} · ${esc(dados.nome)}</h3><span class="sutil">cerca de ${dados.minutos} min</span></div>
       <p class="sutil">${esc(dados.descricao)}</p>
       <div class="meta-numeros">
         <div class="meta-item"><div class="meta-valor">${semana.mobilidade} de ${semana.metaMobilidade || E.obter().config.metaMobilidade}</div><div class="sutil pequeno">sessões nesta semana</div>

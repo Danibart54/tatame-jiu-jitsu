@@ -16,16 +16,17 @@ export function listaGuias(guias, limite = guias.length) {
 /** Links dos guias que ensinam a defender um ataque (vazio quando não há). */
 export const linksGuiasDefesa = (id) => guiasDefesa(id).map(g => `<a href="#/guia/${g.id}">${esc(g.nome)}</a>`).join(', ');
 
+const POR_VEZ = 24;
 export function renderGuias(el, id) {
   const grupos = [...new Set(base.guias.map(g => g.grupo))];
-  let escolhido = base.guias.find(g => g.id === id)?.grupo;
+  let visiveis = POR_VEZ, escolhido = base.guias.find(g => g.id === id)?.grupo;
   el.innerHTML = `
     <a href="#/estudar" class="voltar">${ICONES.voltar}Estudar</a>
     <h2 class="titulo-tela">Guias de estudo</h2>
     <p class="sutil">Estude os movimentos em três passos. Os guias com vídeo incluem um quiz de prática livre, sem alterar sua nota.</p>
     <label for="filtro-guia">Buscar por técnica, posição ou código</label>
     <input type="search" id="filtro-guia" maxlength="120" placeholder="Ex. borboleta">
-    <div class="chips mt-3" role="group" aria-label="Grupo">
+    <div class="chips rolavel mt-3" role="group" aria-label="Grupo">
       ${['Todos', ...grupos].map((g,i) => `<button type="button" class="chip" data-grupo="${i}">${esc(g)}</button>`).join('')}
     </div>
     <p class="apoio mt-3" role="status"></p>
@@ -37,11 +38,18 @@ export function renderGuias(el, id) {
     for (const b of botoes) b.setAttribute('aria-pressed', String(grupos[b.dataset.grupo-1] === escolhido));
     el.querySelector('[role=status]').textContent = itens.length ? itens.length + (itens.length === 1 ? ' guia' : ' guias') : 'Nenhum guia encontrado. Tente outro nome ou grupo.';
     const painel = el.querySelector('[data-itens]');
-    painel.innerHTML = listaGuias(itens);
+    const faltam = itens.length - visiveis;
+    painel.innerHTML = listaGuias(itens.slice(0, visiveis)) + (faltam > 0 ? `<button type="button" class="botao discreto largo mt-3" data-mais>Mostrar mais ${Math.min(POR_VEZ, faltam)} de ${faltam}</button>` : '');
+    painel.querySelector('[data-mais]')?.addEventListener('click', () => {
+      const antes = visiveis;
+      visiveis += POR_VEZ;
+      exibir();
+      painel.querySelectorAll('.item')[antes]?.focus();
+    });
     painel.hidden = !itens.length;
   }
-  for (const b of botoes) b.onclick = () => { escolhido = grupos[b.dataset.grupo-1]; exibir(); };
-  filtro.oninput = exibir;
+  for (const b of botoes) b.onclick = () => { escolhido = grupos[b.dataset.grupo-1]; visiveis = POR_VEZ; exibir(); };
+  filtro.oninput = () => { visiveis = POR_VEZ; exibir(); };
   exibir();
 }
 

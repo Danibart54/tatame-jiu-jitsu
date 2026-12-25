@@ -140,7 +140,7 @@
 .filmar input[type="range"] { width: 100%; min-height: 44px; margin: var(--e-1) 0 0; accent-color: var(--fita); }
 .filmar label.botao { position: relative; }
 .filmar label.botao:focus-within { outline: 3px solid var(--foco); outline-offset: 2px; }
-.filmar-controle { position: sticky; bottom: var(--altura-abas); z-index: 2; display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-3); align-items: center; padding: var(--e-3) 0; margin: var(--e-3) 0; background: var(--fundo); }
+.filmar-controle { position: sticky; bottom: calc(var(--altura-abas) + env(safe-area-inset-bottom)); z-index: 2; display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-3); align-items: center; padding: var(--e-3) 0; margin: var(--e-3) 0; background: var(--fundo); }
 @media (hover: hover) and (pointer: fine) { .filmar label.filmar-camera { display: none; } }
 .filmar-corte { max-width: 560px; }
 .filmar select + .apoio { margin-top: var(--e-2); }

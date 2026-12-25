@@ -281,32 +281,29 @@ export function renderProgresso(el, irPara) {
       <p class="sutil pequeno mt-2">No registro do treino você marca com ou sem kimono. Em Estudar, o foco filtra os sorteios e a biblioteca.</p>
     </section>
 
-    <section class="cartao" aria-labelledby="t-dom">
+    <section class="cartao inteira" aria-labelledby="t-dom">
       <h3 id="t-dom">Mapa de domínio por bloco</h3>
-      ${dom.map((d, i) => `${i === 0 || dom[i - 1].bloco.fase !== d.bloco.fase ? `<h4 class="fase-titulo">${esc(base.fases.find((f) => f.id === d.bloco.fase)?.nome ?? '')}</h4>` : ''}
-        <div class="dominio-linha">
-          <div class="linha"><strong>${d.bloco.id}. ${esc(d.bloco.nome)}</strong><span class="espaco"></span><a class="pequeno" href="#/trilha/blo-${d.bloco.id}">Estudar</a></div>
-          <div class="barra mt-2" aria-hidden="true"><span style="width:${(d.estudadas / d.total) * 100}%"></span></div>
-          <div class="dominio-numeros">
-            <div><strong>${pct(d.estudadas / d.total)}</strong>estudadas</div>
-            <div><strong>${pct(d.acerto)}</strong>de acerto</div>
-            <div><strong>${d.dominadas}/${d.total}</strong>dominadas</div>
-          </div>
-        </div>`).join('')}
+      <div class="fases-dominio">${base.fases.map((f) => {
+        const blocos = dom.filter((d) => d.bloco.fase === f.id), soma = (k) => blocos.reduce((s, d) => s + d[k], 0);
+        return `<details ${f.id === 'exame' ? 'open' : ''}><summary>${esc(f.nome)}<span class="sutil">${soma('estudadas')} de ${soma('total')} estudadas</span></summary>
+          <div class="grade-blocos">${blocos.map((d) => `<a class="dominio-bloco" href="#/trilha/blo-${d.bloco.id}"><strong>${d.bloco.id}. ${esc(d.bloco.nome)}</strong><span class="feito">${d.estudadas}/${d.total}</span>
+            <span class="barra" aria-hidden="true"><span style="width:${(d.estudadas / d.total) * 100}%"></span></span>
+            <span class="apoio">${d.dominadas} ${d.dominadas === 1 ? 'dominada' : 'dominadas'} · ${d.acerto == null ? 'sem quiz ainda' : `${pct(d.acerto)} de acerto`}</span></a>`).join('')}</div></details>`;
+      }).join('')}</div>
     </section>
 
-    <section class="cartao" aria-labelledby="t-conh">
+    <section class="cartao inteira graficos" aria-labelledby="t-conh">
       <h3 id="t-conh">Conhecimento ao longo do tempo</h3>
-      <h4 class="titulo-grafico">Acerto por semana</h4><div data-g="acerto"></div>
-      <h4 class="titulo-grafico">Posições dominadas (acumulado)</h4><div data-g="dominadas"></div>
+      <div class="grafico-celula"><h4 class="titulo-grafico">Acerto por semana</h4><div data-g="acerto"></div></div>
+      <div class="grafico-celula"><h4 class="titulo-grafico">Posições dominadas (acumulado)</h4><div data-g="dominadas"></div></div>
     </section>
 
-    <section class="cartao" aria-labelledby="t-fis">
+    <section class="cartao inteira graficos" aria-labelledby="t-fis">
       <h3 id="t-fis">Dados físicos <span class="sutil pequeno dica-legenda">(opcionais, só para ter uma ideia)</span></h3>
-      <h4 class="titulo-grafico">Treinos por semana</h4><div data-g="treinos"></div>
-      <h4 class="titulo-grafico">Horas de tatame por semana</h4><div data-g="horas"></div>
-      <h4 class="titulo-grafico">Sessões de mobilidade por semana</h4><div data-g="mobilidade"></div>
-      <h4 class="titulo-grafico">Peso</h4><div data-g="peso"></div>
+      <div class="grafico-celula"><h4 class="titulo-grafico">Treinos por semana</h4><div data-g="treinos"></div></div>
+      <div class="grafico-celula"><h4 class="titulo-grafico">Horas de tatame por semana</h4><div data-g="horas"></div></div>
+      <div class="grafico-celula"><h4 class="titulo-grafico">Sessões de mobilidade por semana</h4><div data-g="mobilidade"></div></div>
+      <div class="grafico-celula"><h4 class="titulo-grafico">Peso</h4><div data-g="peso"></div></div>
       <form class="linha mt-2" data-peso>
         <label class="visual-oculto" for="peso-kg">Peso de hoje em kg</label>
         <input id="peso-kg" type="number" inputmode="decimal" step="0.1" min="20" max="250" placeholder="Peso de hoje (kg)" class="campo-flex">
@@ -357,7 +354,7 @@ export function renderProgresso(el, irPara) {
         <div class="conquista ${est.conquistas[c.id] ? 'ganha' : ''}"><div class="c-nome">${esc(c.nome)}</div><div class="c-desc">${esc(c.descricao)}${est.conquistas[c.id] ? ` · ${dataCurta(est.conquistas[c.id])}` : ''}</div></div>`).join('')}</div>
       <h4 class="titulo-grafico">Blocos: estudou, levou ao tatame, dominou</h4>
       <p class="apoio">Levou ao tatame = técnicas do bloco que você marcou como testadas no registro do treino (3 por bloco; 1 em Defesa pessoal e Quedas).</p>
-      <div class="conquistas blocos">${base.blocos.map(patchBloco).join('')}</div>
+      <div class="fases-dominio">${base.fases.map((f) => `<details ${f.id === 'exame' ? 'open' : ''}><summary>${esc(f.nome)}</summary><div class="conquistas blocos">${base.blocos.filter((b) => b.fase === f.id).map(patchBloco).join('')}</div></details>`).join('')}</div>
     </section>
 
     <section class="cartao" id="ajustes" aria-labelledby="t-aj">

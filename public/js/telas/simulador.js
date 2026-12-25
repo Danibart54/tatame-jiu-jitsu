@@ -1,6 +1,6 @@
 import { base, carregarPerguntas, posicaoDoTexto } from '../nucleo/dados.js';
 import { obter, registrarSimulacao } from '../nucleo/estado.js';
-import { esc, embaralhar, desenhoPosicaoHtml, montarDesenhos } from '../nucleo/ui.js';
+import { esc, embaralhar, desenhoPosicaoHtml, montarDesenhos, ICONES } from '../nucleo/ui.js';
 import { hoje } from '../nucleo/datas.js';
 import { partidas, estilos, niveis, nivelSugerido, roteiro, decisao, avaliar } from '../jogos/simulador.js';
 
@@ -10,7 +10,7 @@ export function renderSimulador(el) {
   const buscar = seletor => tela.querySelector(seletor);
   let estilo = 'pressao', nivel, cronometrado = false, passos, jogadas;
   const acertos = () => jogadas.filter(j => j.acertou).length;
-  const topo = '<a class="botao texto" href="#/estudar">← Estudar</a>';
+  const topo = `<a class="voltar" href="#/jogar">${ICONES.voltar}Jogar</a>`;
   function mostrar(html) {
     const primeiraTela = !tela.firstElementChild;
     tela.innerHTML = topo + html;

@@ -4,7 +4,7 @@ import { mostrarPlanoExame } from './exame.js';
 import { base, NOMES_FOCO } from '../nucleo/dados.js';
 import { dataCurta, dataLonga, hoje, somarDias } from '../nucleo/datas.js';
 import { FAIXAS } from '../regras/rolas.js';
-import { esc } from '../nucleo/ui.js';
+import { esc, ICONES } from '../nucleo/ui.js';
 import { usuarioAtual } from '../nucleo/sincronizacao.js';
 import { lerLocal, gravarLocal } from '../nucleo/armazenamento.js';
 import { agendaSemanal, chavePlano, mapaVulneravel, metas, preferencias } from '../regras/planejamento.js';
@@ -44,7 +44,7 @@ export function renderPlanejamento(el, irPara, param) {
   else if (param === 'exame') Object.assign(p,{meta:'exame',data:'',dias:[1,2,3,4,5,6]});
   else if (p.meta === 'exame') p.meta = 'semana';
   el.innerHTML = `<div class="ag59">
-    <a href="#/hoje" class="voltar">← Hoje</a>
+    <a href="#/hoje" class="voltar">${ICONES.voltar}Hoje</a>
     <h2 class="titulo-tela">Planejamento</h2>
     <p class="apoio">Organize seus estudos em blocos de sete dias. A agenda se adapta ao seu histórico sem alterar suas metas.</p>
     <div class="ag-grade ${exame ? 'com-exame' : ''}">

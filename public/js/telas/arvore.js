@@ -1,6 +1,6 @@
 import { guiasDefesa, tecnica, serveNoFoco, NOMES_MODALIDADE } from '../nucleo/dados.js';
 import { obter } from '../nucleo/estado.js';
-import { esc, escolherTecnica, modalidadeHtml, nivelHtml } from '../nucleo/ui.js';
+import { esc, escolherTecnica, modalidadeHtml, nivelHtml, ICONES } from '../nucleo/ui.js';
 
 const rotulos = {
   continuacao: 'Continuar a sequência',
@@ -110,7 +110,7 @@ export function renderArvore(el, irPara, id = 'G02') {
     : `<a href="${rota(caminho.slice(0,i+1))}">${esc(t.nome)}</a><span aria-hidden="true">›</span>`
   ).join('');
   el.innerHTML = `<section class="arv">
-    <a class="voltar" href="#/estudar">← Estudar</a>
+    <a class="voltar" href="#/estudar">${ICONES.voltar}Estudar</a>
     <div class="arv-topo">
       <h2 class="titulo-tela">Árvore de decisões</h2>
       <button type="button" class="botao secundario" data-arv-busca>Buscar técnica</button>

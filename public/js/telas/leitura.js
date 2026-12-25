@@ -6,7 +6,7 @@ import * as L from '../jogos/leitura.js';
 import { esc, ICONES } from '../nucleo/ui.js';
 
 const TEMPO_SOMBRA = 2000, TEMPO_QUADRO = 900;
-const AZUIS = ['#285c96', '#6484a5', '#0b274c', '#fffdf9'], LARANJAS = ['#ffb470', '#dc946a', '#792d16'];
+const AZUIS = ['#285c96', '#6484a5', '#0b274c', '#fffdf9'], AMARELOS = ['#ffc72e', '#d9a81a', '#5c4700'];
 let banco = null;
 let jogo = null; // { tipo, lista, i, certas, etapa, ... }
 let animacao = 0, relogio = 0;
@@ -44,7 +44,7 @@ function abrir(el, tipo) {
   pergunta(el);
 }
 
-const cabeca = (texto) => `${topo(`${jogo.i + 1} de ${jogo.lista.length}`)}<h2 tabindex="-1" data-foco>${NOMES[jogo.tipo]}</h2>${texto}`;
+const cabeca = (texto) => `${topo(`${jogo.i + 1} de ${jogo.lista.length}`)}<h2 class="titulo-tela" tabindex="-1" data-foco>${NOMES[jogo.tipo]}</h2>${texto}`;
 const chao = '<path fill="var(--superficie-2)" d="M-200 286H900V900H-200Z"/>';
 function pergunta(el) { ({ sombra: perguntaSombra, antes: perguntaAntes, peso: perguntaPeso })[jogo.tipo](el); }
 
@@ -72,7 +72,7 @@ function fechar(el, acertou, titulo, texto) {
 /* ---------- Sombra ---------- */
 function silhueta(pose) {
   return desenhar(pose).replace(/<path[^>]*stroke-dasharray[^>]*>/g, '')
-    .replace(/#[0-9a-f]{6}/g, (c) => (AZUIS.includes(c) ? '#4f88c6' : LARANJAS.includes(c) ? '#cc7a3c' : c));
+    .replace(/#[0-9a-f]{6}/g, (c) => (AZUIS.includes(c) ? '#4f88c6' : AMARELOS.includes(c) ? '#d9ae00' : c));
 }
 
 function perguntaSombra(el) {
@@ -142,7 +142,7 @@ function perguntaAntes(el) {
   const inicio = Math.max(0, x.para - 1);
   el.innerHTML = `<div class="jogar leitura">
     ${cabeca(`<p class="sem-margem"><strong>${esc(t.nome)}</strong> · passo ${x.passo + 1} de ${t.passos.length}</p><p class="apoio">O movimento congela. Escolha o que vem agora. Você é o azul.</p>`)}
-    <div class="cena"><svg viewBox="${L.recorte(...quadros.slice(inicio, x.ate + 1))}" role="img" aria-label="Você de azul e o parceiro de laranja" data-cena></svg></div>
+    <div class="cena"><svg viewBox="${L.recorte(...quadros.slice(inicio, x.ate + 1))}" role="img" aria-label="Você de azul e o parceiro de amarelo" data-cena></svg></div>
     <p class="sem-margem" data-passo>${esc(t.passos[x.passo])}.</p>
     <h3 id="q-antes">O que vem agora?</h3>
     <div class="opcoes-pose" role="group" aria-labelledby="q-antes">${x.opcoes.map((o, i) => `<button type="button" data-opcao="${i}"><svg viewBox="${L.recorte(banco.poses[o.pose])}" aria-hidden="true">${desenhar(banco.poses[o.pose])}</svg><span>Opção ${'ABC'[i]}</span></button>`).join('')}</div>
@@ -164,7 +164,7 @@ function perguntaPeso(el) {
   el.innerHTML = `<div class="jogar leitura">
     ${cabeca(`<p class="sem-margem"><strong>${esc(t.nome)}</strong></p><p class="apoio">Toque no ponto do corpo. Você é o azul.</p>`)}
     <h3 id="q-peso">${esc(x.pergunta)}</h3>
-    <div class="cena"><svg viewBox="${L.recorte(...quadros)}" role="img" aria-label="Você de azul e o parceiro de laranja"><g data-cena></g><g data-pontos aria-hidden="true">${x.pontos.map((p, i) => `<g class="ponto-peso" data-ponto="${p}" transform="translate(${L.lugarPonto(quadros[0], p).map(Math.round).join(' ')})"><circle class="toque" r="30"/><circle class="marca" r="17"/><text text-anchor="middle" dy="7">${i + 1}</text></g>`).join('')}</g></svg></div>
+    <div class="cena"><svg viewBox="${L.recorte(...quadros)}" role="img" aria-label="Você de azul e o parceiro de amarelo"><g data-cena></g><g data-pontos aria-hidden="true">${x.pontos.map((p, i) => `<g class="ponto-peso" data-ponto="${p}" transform="translate(${L.lugarPonto(quadros[0], p).map(Math.round).join(' ')})"><circle class="toque" r="30"/><circle class="marca" r="17"/><text text-anchor="middle" dy="7">${i + 1}</text></g>`).join('')}</g></svg></div>
     <div class="respostas" role="group" aria-labelledby="q-peso">${x.pontos.map((p, i) => `<button type="button" class="botao discreto" data-valor="${p}">${i + 1} · ${esc(L.nomePonto(p))}</button>`).join('')}</div>
     <div data-retorno role="status"></div><div class="mt-3" data-acoes></div></div>`;
   const cena = el.querySelector('[data-cena]');

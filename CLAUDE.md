@@ -52,8 +52,9 @@ Rascunhos de quiz ficam em `inbox/quiz/bloco-NN.json` (um por bloco) e entram co
   Treino registrado depois do dia não conta na sequência de dias.
 - Meta semanal: treinos + dias de estudo + mobilidade (1-2x por semana), conta semanas cumpridas.
 - Técnica nova fica fora dos blocos 1-10 (roteiro fechado do exame); o roteiro do exame só muda por decisão explícita do dono.
-- Visual **v3-A "fita vermelha + amarelo-sol"** (`design/tokens.md`): fita vermelha `#CC1A26` + amarelo-sol `#FFC72E`,
-  tema claro branco quente e tema escuro carmim-noite. **Sem laranja nem pêssego** (única exceção: `--faixa-marrom`, só no nível da técnica).
+- Visual **fita vermelha + amarelo-sol + marinho** (`design/tokens.md`): fita `#CC1A26`, amarelo-sol `#FFC72E` e tinta marinho `#102B50`, tema claro branco quente
+  e tema escuro marinho. **Sem laranja nem pêssego** (única exceção: `--faixa-marrom`, só no nível da técnica). Nos bonecos, você é azul e o parceiro é amarelo.
+- **Navegação**: cinco abas (Hoje, Estudar, Jogar, Calendário, Progresso); no celular, em barra fixa embaixo. Peças repetidas (voltar, recolhível, cartão de entrada, atalho) ficam em `public/css/componentes.css`; use-as em vez de criar outras.
 - **Pausa da semana** (lesão, viagem ou descanso): a semana atual ou a anterior pode ser pausada; não soma nem zera a sequência de semanas. Não mexe nos dias seguidos e não é escudo.
 - **Um foco por dia** (`public/js/regras/foco.js`): plano escolhido, golpe sofrido, dificuldade, quiz ou revisão, nessa ordem. Hoje, missões e Professor particular usam o mesmo.
 - **Plano do exame** (`public/js/regras/exame.js`, tela em Planejamento e cartão em Hoje): a data fica em `config.exame`, na conta do aluno, nunca no código (o repositório é público). Divide os blocos 1-10 pelas semanas; cada técnica passa pelo quiz uma vez, e as três revisões são cobradas das obrigatórias e do que foi errado. Não muda a meta do dia nem o foco.

@@ -1,18 +1,15 @@
 /* A orientação usa as mesmas margens e divisórias das fichas de estudo. */
-.pratica-caminhos, .prof-painel { grid-column: 1/-1; display: grid; min-width: 0; }
-.pratica-caminhos { gap: 12px; margin-bottom: 14px; }
-.pratica-caminhos a, .foco-professor {
+.prof-painel { grid-column: 1/-1; display: grid; min-width: 0; }
+.foco-professor {
   display: grid; gap: 5px 12px; padding: 16px 18px; background: var(--sol-suave);
-  border-inline-start: 4px solid var(--primaria-linha); border-radius: 0 var(--raio-controle) var(--raio-controle) 0;
+  border-radius: var(--raio-controle);
   color: var(--texto); text-decoration: none; overflow-wrap: anywhere;
 }
-.pratica-caminhos a { grid-template-columns: minmax(0,1fr) auto; align-items: center; }
-.pratica-caminhos svg { grid-area: 1/2/3/3; color: var(--primaria-texto); }
-.pratica-caminhos strong, .foco-professor strong { font: 700 1.25rem/1.2 var(--fonte-titulo); }
-.pratica-caminhos span, .foco-professor span { font-size: .94rem; font-weight: 500; }
+.foco-professor strong { font: 700 1.25rem/1.2 var(--fonte-titulo); }
+.foco-professor span { font-size: .94rem; font-weight: 500; }
 .foco-professor { grid-column: 1/-1; margin-top: 12px; }
 .foco-professor span:first-child { color: var(--primaria-texto); font-weight: 750; }
-.pratica-caminhos a:hover strong, .foco-professor:hover strong { text-decoration: underline; }
+.foco-professor:hover strong { text-decoration: underline; }
 .treinador-links { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 8px; }
 .treinador-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .prof-painel { margin-block: 6px 24px; border-block: 1px solid var(--costura); align-items: start; }
@@ -33,7 +30,6 @@
 .prof-lacunas li { border-top: 1px solid var(--costura); padding: 14px 4px; }
 .prof-lacunas li a { font-weight: 700; display: inline-block; padding-block: 5px; }
 @media (min-width: 900px) {
-  .pratica-caminhos { grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--intervalo); margin-bottom: 0; }
   .prof-painel { grid-template-columns: minmax(0,1.55fr) minmax(300px,1fr); gap: clamp(22px,3vw,52px); }
   .prof-lacunas { border: 0; padding-block: 16px; }
   .prof-lacunas:not([open]) { align-self: center; }

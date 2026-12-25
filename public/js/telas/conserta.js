@@ -50,7 +50,7 @@ function tela(el) {
   const numero = (i) => i + 1;
   el.innerHTML = `<div class="jogar conserta">
     ${topo(`${jogo.i + 1} de ${jogo.lista.length}`)}
-    <h2 tabindex="-1" data-foco>Congela e conserta</h2>
+    <h2 class="titulo-tela" tabindex="-1" data-foco>Congela e conserta</h2>
     <p class="sem-margem"><strong>${esc(t.nome)}</strong> · passo ${x.passo + 1} de ${t.passos.length}${cima ? ' · vista de cima' : ''}</p>
     <p class="apoio" id="ajuda-conserta">Uma parte do seu corpo (azul) está no lugar errado. Ache qual é e arraste até o certo.</p>
     <svg viewBox="0 0 640 404" tabindex="0" role="application" aria-label="Bonecos: use as setas para mover a parte escolhida" aria-describedby="ajuda-conserta" data-cena>

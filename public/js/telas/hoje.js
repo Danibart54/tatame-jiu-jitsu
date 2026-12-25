@@ -161,6 +161,18 @@ function dobra(id, titulo, resumo, conteudo) {
   return conteudo && `<details class="dobra" data-dobra="${id}" ${abertas.has(id) ? 'open' : ''}><summary><h3>${titulo}</h3><span>${resumo}</span></summary><div class="dobra-corpo">${conteudo}</div></details>`;
 }
 
+/** Dias seguidos e os últimos sete dias, ao lado do título. */
+function ritmoHtml() {
+  const r = E.sequenciaDias(), letras = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+  return `<section class="ritmo" aria-label="Dias seguidos">
+    <p><strong>${r.atual} ${r.atual === 1 ? 'dia seguido' : 'dias seguidos'}</strong>${r.hojeFeito ? 'Hoje já conta' : r.atual ? 'Falta contar hoje' : 'Comece hoje'}</p>
+    <ol>${r.semana.map((d, i) => `<li class="${d.feito ? 'contou' : ''}${i === 6 ? ' agora' : ''}"><span>${i === 6 ? 'hoje' : letras[new Date(d.data + 'T12:00').getDay()]}</span><span>${d.feito ? ICONES.check : Number(d.data.slice(-2))}<span class="visual-oculto">${d.feito ? 'Contou' : 'Não contou'}</span></span></li>`).join('')}</ol>
+  </section>`;
+}
+
+const ATALHOS = [['#/caderno', 'caderno', 'Caderno da aula'], ['#/simulado', 'prancheta', 'Exame simulado'], ['#/professor', 'conversa', 'Professor particular'],
+  ['#/filme', 'camera', 'Analisar meu rola'], ['#/planejamento', 'agenda', 'Planejar semana'], ['#/mobilidade', 'corpo', 'Mobilidade']];
+
 export function renderHoje(el, irPara) {
   const data = hoje();
   const plano = E.plano(data) ?? {};
@@ -203,7 +215,8 @@ export function renderHoje(el, irPara) {
   const preAula = (tipo) => `<button type="button" class="botao ${tipo} largo" data-pre-aula>${faltam ? 'Completar a meta' : 'Quiz pré-aula'} · ${pos(tamanhoQuiz)}</button>`;
 
   el.innerHTML = `
-    <div class="cabeca-tela" data-dia-hoje="${data}"><h2 class="titulo-tela">Hoje</h2><span class="apoio">${esc(dataLonga(data))}</span></div>
+    <div class="cabeca-tela" data-dia-hoje="${data}"><div><h2 class="titulo-tela">Hoje</h2><p class="data-hoje">${esc(dataLonga(data))}</p></div>
+      ${ritmoHtml()}</div>
 
 
       <section class="ficha-plano destaque" aria-labelledby="t-plano">
@@ -242,7 +255,8 @@ export function renderHoje(el, irPara) {
           <span class="texto">${esc(m.texto)}</span>
         </label>`).join('')}
         ${exame ? exameLinhaHtml(exame) : ''}
-        ${exameAgora ? '' : faltam ? preAula('secundario') : '<p class="apoio sem-margem mt-2">Meta cumprida. Se for treinar, registre depois da aula.</p>'}
+        ${faltam || exameAgora ? '' : '<p class="apoio mt-2">Meta cumprida. Se for treinar, registre depois da aula.</p>'}
+        ${preAula(exameAgora || !faltam ? 'discreto' : 'secundario')}
         ${exame ? '' : '<a class="botao texto" href="#/planejamento/exame">Marcar a data do exame</a>'}
       </section>
       <section class="registrar" aria-labelledby="t-treino">
@@ -254,16 +268,7 @@ export function renderHoje(el, irPara) {
     </div>
 
     <div class="hoje-mais">
-      <nav class="hoje-atalhos" aria-label="Atalhos">
-        ${exameAgora || !faltam ? preAula('discreto') : ''}
-        <a class="botao discreto largo" href="#/caderno">Caderno da aula</a>
-        <a class="botao discreto" href="#/jogar">Jogar</a>
-        <a class="botao discreto" href="#/simulado">Exame simulado</a>
-        <a class="botao discreto" href="#/professor">Professor particular</a>
-        <a class="botao discreto" href="#/filme">Analisar meu rola</a>
-        <a class="botao discreto" href="#/planejamento">Planejar semana</a>
-        <a class="botao discreto" href="#/mobilidade">Mobilidade · nível ${E.nivelMobilidade()}</a>
-      </nav>
+      <nav class="atalhos" aria-label="Atalhos">${ATALHOS.map(([href, icone, nome]) => `<a class="atalho" href="${href}"><span class="marca-ic">${ICONES[icone]}</span>${nome}</a>`).join('')}</nav>
       ${pend.length ? `<section class="painel-coral" aria-labelledby="t-rev">
         <div class="secao-cabeca"><h3 id="t-rev">Revisões</h3><span class="espaco"></span><span class="num num-m">${pend.length}</span></div>
         <p class="apoio">Posições com erro ou que não funcionaram no treino voltam após 1, 3 e 7 dias.</p>

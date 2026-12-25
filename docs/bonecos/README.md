@@ -1,7 +1,7 @@
 # 15 posições para criar os bonecos
 
 Cada esquema já é uma pose de rascunho dentro do editor. Você parte dela e acerta os contatos, em vez de começar do zero.
-**Azul é você. Laranja é o parceiro.** Os números marcam os contatos que definem a posição.
+**Azul é você. Amarelo é o parceiro.** Os números marcam os contatos que definem a posição.
 
 São esboços de estrutura: mostram quem está onde e o que toca o quê. Ainda não foram comparados com vídeo nem aparecem no site.
 
@@ -9,7 +9,7 @@ São esboços de estrutura: mostram quem está onde e o que toca o quê. Ainda n
 
 1. Baixe o [editor portátil](https://github.com/Danibart54/tatame-jiu-jitsu/raw/refs/heads/main/tools/boneco/editor.html) e abra no navegador.
 2. Em **Adicionar uma pose da biblioteca**, escolha o nome que começa com `esq-` e toque em **Inserir após**. Tanto faz a técnica aberta: ela é só o lugar do rascunho.
-3. Escolha o azul ou o laranja e arraste os pontos até os contatos numerados encostarem.
+3. Escolha o azul ou o amarelo e arraste os pontos até os contatos numerados encostarem.
 4. Se um braço ou uma perna sumir atrás do outro corpo, use **Trazer à frente** ou **Enviar atrás**.
 5. Repita para as outras e toque em **Exportar JSON** antes de fechar: o editor não salva sozinho. Para continuar depois, use **Importar**.
 6. Me mande o `posicoes.json`. Eu separo as poses, confiro e coloco no acervo.

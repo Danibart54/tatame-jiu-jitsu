@@ -4,8 +4,8 @@ import { listaGuias } from './guias.js';
 import { montarBuscas } from './buscas.js';
 import { buscarGuias, base, tecnica, nomeBloco, buscar, faseDe, baseDoExame, serveNoFoco, NOMES_FOCO, NOMES_MODALIDADE } from '../nucleo/dados.js';
 import * as E from '../nucleo/estado.js';
-import { esc, nivelHtml, modalidadeHtml, pontaHtml, pontaTecnicaHtml, ICONES, montarDesenhos } from '../nucleo/ui.js';
-import { estudar, percursosDe, fichaHtml, posicoesFichaHtml } from './analise.js';
+import { entradaHtml, esc, nivelHtml, modalidadeHtml, pontaHtml, pontaTecnicaHtml, ICONES, montarDesenhos } from '../nucleo/ui.js';
+import { estudar, percursosDe, fichaHtml } from './analise.js';
 import { montarVideo, montarCapa } from '../nucleo/video.js';
 import { abrirModoTatame } from './tatame.js';
 
@@ -13,6 +13,8 @@ let abaTrilhas = 'sequencia';
 
 /** Ponta da técnica: 1 grau pela aprovação, +1 por revisão concluída, ouro = dominada. */
 const estadoIcone = (id, atual = false) => pontaTecnicaHtml(E.progresso(id), { atual });
+
+const modo = (id, nome, meta, parado = false) => `<li><button type="button" class="item" data-modo="${id}" ${parado ? 'disabled' : ''}><span class="corpo"><span class="nome">${nome}</span><br><span class="meta">${meta}</span></span>${ICONES.seta}</button></li>`;
 
 const progressoTrilha = (tr) => tr.ids.filter((id) => E.progresso(id).aprovacoes > 0).length;
 
@@ -45,7 +47,6 @@ export function renderEstudar(el, irPara) {
         <input id="busca-bib" aria-label="Buscar técnica" type="search" placeholder="Buscar técnica..." maxlength="400" autocomplete="off">
       </label>
     <div class="chips rotulado" role="group" aria-label="Foco do estudo">
-
       ${Object.entries(NOMES_FOCO).map(([k, r]) => `<button type="button" class="chip" data-foco="${k}" aria-pressed="${foco === k}">${r}</button>`).join('')}
     </div>
       <details class="rapidas"><summary>Buscas rápidas</summary>
@@ -92,66 +93,39 @@ export function renderEstudar(el, irPara) {
     <button type="button" class="botao texto largo" data-perguntar>Perguntar ao professor ${ICONES.seta}</button>
     </div>
     <div class="estudo-pratica">
-    <h3 class="titulo-trilhas">Prática</h3>
-    <nav class="pratica-caminhos" aria-label="Explorar e praticar">
-      <a href="#/arvore"><strong>Árvore de decisões</strong><span>Explore reações e defesas a partir de uma técnica.</span>${ICONES.seta}</a>
-      <a href="#/caderno"><strong>Caderno da aula</strong><span>O que o professor ensinou, ligado a cada técnica.</span>${ICONES.seta}</a>
-      <a href="#/simulado"><strong>Exame simulado</strong><span>O app chama a técnica, você demonstra e confere.</span>${ICONES.seta}</a>
-      <a href="#/laboratorio"><strong>Laboratório de posições</strong><span>Escolha uma posição e teste sua próxima ação.</span>${ICONES.seta}</a>
+    <h3 class="titulo-trilhas">Praticar e consultar</h3>
+    <nav class="entradas" aria-label="Explorar e praticar">
+      ${entradaHtml('#/posicoes', 'mapa', 'Mapa de posições', 'Diga onde você está e veja o que fazer dali.')}
+      ${entradaHtml('#/arvore', 'arvore', 'Árvore de decisões', 'Explore reações e defesas a partir de uma técnica.')}
+      ${entradaHtml('#/laboratorio', 'alvo', 'Laboratório de posições', 'Escolha uma posição e teste sua próxima ação.')}
+      ${entradaHtml('#/simulado', 'prancheta', 'Exame simulado', 'O app chama a técnica, você demonstra e confere.')}
+      ${entradaHtml('#/caderno', 'caderno', 'Caderno da aula', 'O que o professor ensinou, ligado a cada técnica.')}
+      ${base.lutas?.length ? entradaHtml('#/lutas', 'trofeu', 'Lutas de verdade', `${base.lutas.length} lutas lance a lance, com as lições de cada uma.`) : ''}
     </nav>
-    ${mapa && base.posicoes.length ? `<details class="cartao mapa-estudo"><summary>Mapa de posições</summary>
-
-      <h4 class="mapa-titulo">${esc(mapa.nome)}</h4>
-      <div class="mapa-transicao">${posicoesFichaHtml(mapa, true)}</div>
-      <ol class="mapa-passos">${mapa.passos.map(p => `<li>${esc(p)}</li>`).join('')}</ol>
-      <a class="botao fita largo" href="#/tecnica/${mapa.id}">Ver vídeo e estudar ${ICONES.seta}</a>
-      <a class="botao discreto largo mt-2" href="#/posicoes">Explorar todas as posições</a>
-    </details>` : ''}
-    <div class="cartao">
-      <div class="cartao-cabeca"><h3>Sequência de análises</h3><span class="sutil">${E.tamanhoSequencia()} por sequência</span></div>
-      <div class="linha sem-quebra">${pontaHtml({ graus: seq.progresso, total: E.tamanhoSequencia(), rotulo: `${seq.progresso} de ${E.tamanhoSequencia()} análises aprovadas` })}
-        <span class="num num-m" aria-hidden="true">${seq.progresso}<span class="de"> de ${E.tamanhoSequencia()}</span></span></div>
-      <p class="sutil pequeno mt-2 sem-margem">${seq.progresso} de ${E.tamanhoSequencia()} análises aprovadas · ${seq.completasNoNivel} de ${E.SEQUENCIAS_PARA_SUBIR} sequências para subir de nível${seq.nivel === 2 ? ' (nível máximo)' : ''}</p>
-    </div>
-
     ${trAtual ? `<div class="cartao">
       <h3>Continuar trilha</h3>
       <p class="sutil">${esc(trAtual.nome)} · ${Math.min(atual.indice + 1, trAtual.ids.length)} de ${trAtual.ids.length}</p>
-      <button type="button" class="botao fita largo" data-continuar>${atual.indice < trAtual.ids.length ? `Continuar: ${esc(tecnica(trAtual.ids[atual.indice])?.nome ?? '')}` : 'Recomeçar trilha'}</button>
+      <button type="button" class="botao largo" data-continuar>${atual.indice < trAtual.ids.length ? `Continuar: ${esc(tecnica(trAtual.ids[atual.indice])?.nome ?? '')}` : 'Recomeçar trilha'}</button>
     </div>` : ''}
-
-    <div class="estudo-modos">
-    <div class="grade-2">
-      <button type="button" class="botao discreto" data-modo="revisoes" ${pend ? '' : 'disabled'}>Revisões pendentes (${pend})</button>
-      <button type="button" class="botao discreto" data-modo="revisao-aleatoria" ${estudadas ? '' : 'disabled'}>Aleatório – revisão</button>
-      <button type="button" class="botao discreto" data-modo="desafio">Aleatório – desafio</button>
-      <a class="botao discreto" href="#/hoje">Quiz pré-aula</a>
-    </div>
-    <p class="sutil pequeno mt-2">Revisão sorteia entre as ${estudadas} posições já estudadas; desafio sorteia entre ${foco === 'todas' ? `todas as ${noFoco}` : `as ${noFoco} que servem para ${NOMES_FOCO[foco].toLowerCase()}`}.</p>
-
-    </div>
-    <div class="cartao mt-4">
-      <h3>Jogar</h3>
-      <p class="apoio">Baralho de luta, chefão da semana, princípio secreto, simulador e cadeia do parceiro. É treino livre: não conta para a meta do dia nem para a sequência.</p>
-      <a class="botao fita largo" href="#/jogar">Abrir os jogos${ICONES.seta}</a>
-    </div>
-
-    <div class="cartao mt-4">
-      <div class="cartao-cabeca"><h3>Fase de evolução</h3><span class="nivel" data-n="5">${evo.estudadas} de ${evo.total}</span></div>
-      <p class="sutil">${evo.total} técnicas além do exame: guardas modernas, berimbolo, passagens avançadas, chaves de perna, crucifixo e finalizações avançadas. Cada uma mostra a técnica do exame que ela pressupõe.</p>
+    <section class="cartao" aria-labelledby="t-quiz">
+      <div class="cartao-cabeca"><h3 id="t-quiz">Treinar com perguntas</h3>${pontaHtml({ graus: seq.progresso, total: E.tamanhoSequencia(), rotulo: `${seq.progresso} de ${E.tamanhoSequencia()} análises aprovadas` })}</div>
+      <p class="sutil">${seq.progresso} de ${E.tamanhoSequencia()} análises aprovadas · ${seq.completasNoNivel} de ${E.SEQUENCIAS_PARA_SUBIR} sequências para subir de nível${seq.nivel === 2 ? ' (nível máximo)' : ''}</p>
+      <ul class="lista">
+        ${modo('revisoes', 'Revisões pendentes', pend ? `${pend} para hoje` : 'Nada para revisar agora', !pend)}
+        ${modo('revisao-aleatoria', 'Sorteio de revisão', estudadas ? `Entre as ${estudadas} posições que você já estudou` : 'Estude a primeira posição para liberar', !estudadas)}
+        ${modo('desafio', 'Desafio', `Entre ${foco === 'todas' ? `todas as ${noFoco}` : `as ${noFoco} que servem para ${NOMES_FOCO[foco].toLowerCase()}`}`)}
+      </ul>
+    </section>
+    <section class="cartao" aria-labelledby="t-fase-evo">
+      <div class="cartao-cabeca"><h3 id="t-fase-evo">Fase de evolução</h3><span class="nivel" data-n="5">${evo.estudadas} de ${evo.total}</span></div>
+      <p class="sutil">${evo.total} técnicas além do exame. Cada uma mostra a base que ela pressupõe.</p>
       <div class="barra" aria-hidden="true"><span style="width:${(evo.estudadas / evo.total) * 100}%"></span></div>
-      <p class="sutil pequeno mt-2">${evo.estudadas} estudadas · ${evo.dominadas} dominadas${baseExame < 0.3 ? ' · dica: avance antes na base do exame, as técnicas de evolução se apoiam nela' : ''}</p>
+      <p class="sutil pequeno mt-2">${evo.estudadas} estudadas · ${evo.dominadas} dominadas${baseExame < 0.3 ? ' · dica: avance antes na base do exame' : ''}</p>
       <div class="grade-2">
-        <button type="button" class="botao discreto" data-trilhas-evo>Ver trilhas de evolução</button>
-        <button type="button" class="botao discreto" data-modo="desafio-evolucao">Desafio de evolução</button>
+        <button type="button" class="botao discreto" data-trilhas-evo>Ver trilhas</button>
+        <button type="button" class="botao discreto" data-modo="desafio-evolucao">Desafio</button>
       </div>
-    </div>
-
-    ${base.lutas?.length ? `<div class="cartao mt-4">
-      <div class="cartao-cabeca"><h3>Lutas de verdade</h3><span class="sutil">${base.lutas.length} analisada(s)</span></div>
-      <p class="sutil">Lutas de campeonato lance a lance, ligadas às técnicas da base, com as lições de cada uma.</p>
-      <a class="botao discreto largo" href="#/lutas">Ver as lutas</a>
-    </div>` : ''}
+    </section>
     </div>`;
 
   if (mapa) montarCapa(el.querySelector('.capa'), mapa);
@@ -271,7 +245,7 @@ export function renderTecnica(el, id, irPara) {
     ${t.apelidos?.length ? `<p class="apoio">Também chamada de ${esc(t.apelidos.slice(0, 4).join(', '))}</p>` : ''}
     <div class="linha mt-2">${nivelHtml(t.nivel)}<span class="selo">${esc(nomeBloco(t.bloco))}</span>${modalidadeHtml(t)}
       ${t.obrigatoria ? '<span class="selo obrigatoria">Obrigatória do exame</span>' : ''}${p.dominada ? '<span class="selo certo">Dominada</span>' : ''}</div>
-    ${base.tecnicasComBoneco?.includes(t.id)?'<button type="button" class="botao secundario mt-2" data-ver-movimento>Ver movimento com bonecos ↓</button>':''}
+    ${base.tecnicasComBoneco?.includes(t.id)?'<button type="button" class="botao secundario ver-movimento" data-ver-movimento>Ver movimento com bonecos</button>':''}
     <div class="estudo-video">
     <div class="estudo-fontes"><div data-video></div>
       ${base.tecnicasComBoneco?.includes(t.id)?'<section class="cartao upa" id="movimento" tabindex="-1" aria-label="Bonecos articulados">Carregando movimento…</section>':''}

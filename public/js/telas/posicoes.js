@@ -30,7 +30,7 @@ export function renderPosicoes(el, irPara) {
   el.innerHTML = `
     <a class="voltar" href="#/estudar">${ICONES.voltar}Estudar</a>
     <h2 class="titulo-tela">Estou em…</h2>
-    <p class="sutil">Escolha onde você está (ou onde ficou preso no rola) para ver o que fazer dali. As faixas seguem a luta: em pé, guarda, passagem, controle e costas. O número é quantas técnicas daquela posição você já aprovou; posição vazada ainda não tem nenhuma.</p>
+    <p class="sutil">Escolha onde você está (ou onde ficou preso no rola) para ver o que fazer dali. O número mostra quantas técnicas daquela posição você já aprovou.</p>
     ${faixas.map((f) => {
       const comAprovada = f.posicoes.filter((p) => contagemPosicao(p.id).aprovadas > 0).length;
       return `<details class="faixa-mapa" name="faixa-mapa" data-faixa="${f.id}"${f.id === faixaAberta ? ' open' : ''}>
