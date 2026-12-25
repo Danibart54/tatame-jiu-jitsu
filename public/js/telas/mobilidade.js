@@ -29,7 +29,7 @@ export function renderMobilidade(el, irPara) {
   const ultimas = E.sessoesMobilidade().slice(-5).reverse();
 
   el.innerHTML = `
-    <a class="voltar" href="#/hoje">${ICONES.voltar}Hoje</a>
+    <a class="voltar" href="#/alem">${ICONES.voltar}Além do tatame</a>
     <h2 class="titulo-tela">Mobilidade e flexibilidade</h2>
     <p class="sutil">Faça 1 a 2 sessões por semana, de preferência em dias sem treino pesado ou depois do treino. Começa fácil e aumenta aos poucos.</p>
 

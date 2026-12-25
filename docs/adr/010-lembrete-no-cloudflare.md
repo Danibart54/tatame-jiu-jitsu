@@ -1,0 +1,25 @@
+# ADR 010 – Lembrete diário no Cloudflare
+
+- **Status:** aceita (pedido do dono, 25/12/2026).
+
+## Decisão
+
+Um Worker no plano grátis (`nuvem/lembrete/worker.mjs`) acorda a cada 5 minutos e manda um aviso a quem ligou o lembrete, passou do horário e ainda não teve o dia contado. Um aviso por dia, no máximo três horas depois do horário.
+
+| O que ele guarda | O que ele nunca recebe |
+| --- | --- |
+| Endereço de aviso do aparelho, horário, fuso, último dia cumprido e último dia avisado, sob um código no lugar do nome | Treinos, caderno, quiz, vídeos, e-mail ou nome |
+
+- **Quem pede:** o crachá do login Google é conferido com as chaves públicas do Google. O código do aluno é um resumo do identificador.
+- **Chave dos avisos:** o Worker cria a dele na primeira vez e guarda no armazenamento dele. Não há segredo no repositório.
+- **Texto do aviso:** vai cifrado para o aparelho. O endereço só pode ser de um serviço de aviso conhecido.
+- **Aparelho que desligou os avisos** é apagado na primeira recusa.
+
+## Publicar uma mudança
+
+`npx wrangler@latest deploy --config nuvem/lembrete/wrangler.jsonc`, com o login do dono já feito. O endereço fica em `public/js/nucleo/lembrete-config.js`. Vazio, o app esconde o lembrete.
+
+## Limites
+
+- No iPhone, só chega com o app na tela de início.
+- O plano grátis permite mil gravações por dia; cada aluno usa até três.

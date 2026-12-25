@@ -32,6 +32,7 @@ export function renderPretreino(el) {
       ${r ? parte('Sua regra de hoje', `<p>${esc(r.texto)}</p>`) : ''}
       ${parte('Do seu caderno', c.nota ? `<p class="nota-texto">${esc(c.nota.texto)}</p><p class="apoio">${esc(dataCurta(c.nota.data))}${c.notaDoFoco ? ' · sobre o foco de hoje' : ''}</p>`
     : '<p class="apoio">Nada anotado ainda. Depois da aula, escreva o que o professor ensinou.</p>')}
+      ${estado.alem.planos.lista.length ? parte('Se acontecer, eu faço', `<ul class="alem-lista">${estado.alem.planos.lista.slice(0, 2).map((p) => `<li><strong>Se</strong> ${esc(p.se)}, <strong>eu</strong> ${esc(p.entao)}.</li>`).join('')}</ul>`) : ''}
       ${c.duvida ? parte('Pergunte ao professor', `<p>${esc(c.duvida.duvidas)}</p><p class="apoio">Do treino de ${esc(dataCurta(c.duvida.data))}</p><button type="button" class="botao discreto" data-perguntei>${ICONES.check}Já perguntei</button>`) : ''}
     </article></div>`;
   el.querySelector('[data-passos]')?.addEventListener('click', () => abrirModoTatame(t));

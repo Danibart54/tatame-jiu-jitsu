@@ -71,6 +71,7 @@ export function renderJogar(el) {
     <h3 class="grupo-titulo">Leitura rápida</h3>
     <div class="entradas">
       ${entradaHtml('#/sombra', 'olho', 'Sombra', 'A silhueta aparece por 2 segundos. Que posição é?', seloLidas(lidas('sombra')))}
+      ${entradaHtml('#/contato', 'alvo', 'Acerte o contato', 'Gire o boneco e toque no ponto que segura a posição.', seloLidas(lidas('contato')))}
       ${entradaHtml('#/antes', 'relogio', 'Três segundos antes', 'O movimento congela. Escolha o que vem agora.', seloLidas(lidas('antes')))}
       ${entradaHtml('#/peso', 'balanca', 'Onde está o peso?', 'Toque no ponto que segura, prende ou solta o corpo.', seloLidas(lidas('peso')))}
       ${entradaHtml('#/conserta', 'ferramenta', 'Congela e conserta', 'Ache a parte do corpo no lugar errado e arraste até o certo.', consertados ? `<span class="selo sol">${consertados} ${consertados === 1 ? 'consertado' : 'consertados'}</span>` : '')}

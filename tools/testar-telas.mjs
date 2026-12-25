@@ -30,8 +30,13 @@ const posicoes = JSON.parse(readFileSync(join(publico, 'data/posicoes.json'), 'u
 const PARAM = { trilha: trilhas.sequencia[0].id, tecnica: 'G03', guia: base.guias[0]?.id, posicao: posicoes.posicoes[0].id };
 const rotas = nomes.map((n) => '#/' + n + (PARAM[n] ? '/' + PARAM[n] : ''));
 
-const animadas=base.tecnicasComBoneco.map(id=>'#/tecnica/'+id);
+// Todas as poses passam pelos testes de unidade; no navegador basta uma ficha por bloco e as obrigatórias.
+const comBoneco=new Set(base.tecnicasComBoneco),blocos=new Set();
+const animadas=base.tecnicas.filter(t=>comBoneco.has(t.id)&&(t.obrigatoria||!blocos.has(t.bloco)&&blocos.add(t.bloco))).map(t=>'#/tecnica/'+t.id);
 rotas.push(...animadas);
+// Cada assunto de Além do tatame é uma tela.
+const subtelas = /const TELAS = \{([^}]*)\}/.exec(readFileSync(join(publico, 'js/telas/alem.js'), 'utf8'))[1];
+rotas.push(...[...subtelas.matchAll(/(\w+):/g)].map((m) => '#/alem/' + m[1]));
 
 // ---------- servidor só da pasta public ----------
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
@@ -117,16 +122,19 @@ try {
       })()`);
       if (animadas.includes(rota)) {
         const funciona=await avaliar(`(async()=>{
-          const area=document.querySelector('#movimento');
-          for(let i=0;i<40&&!area?.querySelector('svg');i++)await new Promise(r=>setTimeout(r,50));
-          const svg=area?.querySelector('svg'), barra=area?.querySelector('input');
-          if(!svg||!barra)return false;
-          const inicial=svg.innerHTML;
-          for(const erro of [false,true]){
-            if(erro)area.querySelector('[data-erro]').click();
+          const area=document.querySelector('#movimento'), espera=(f)=>new Promise(async r=>{for(let i=0;i<60&&!f();i++)await new Promise(z=>setTimeout(z,50));r()});
+          await espera(()=>area?.querySelector('input[type=range]')&&area.querySelector('canvas'));
+          const tela=area?.querySelector('canvas'), barra=area?.querySelector('input[type=range]');
+          if(!tela||!barra)return false;
+          const foto=()=>area.querySelector('canvas').toDataURL();
+          for(const modo of ['certo','erro']){
+            area.querySelector('[data-modo='+modo+']').click();
+            await espera(()=>false||foto().length>2000);
+            const inicial=foto();
             barra.value=barra.max;
-            barra.dispatchEvent(new Event('input'));
-            if(svg.innerHTML===inicial||/NaN|undefined/.test(svg.innerHTML)||!area.querySelector('p').textContent)return false;
+            barra.dispatchEvent(new Event('change'));
+            await espera(()=>foto()!==inicial);
+            if(foto()===inicial||!area.querySelector('.mov-texto').textContent||area.querySelectorAll('.mov-tira li').length!==+barra.max+1)return false;
           }
           return true;
         })()`);

@@ -1,5 +1,6 @@
 // Congela e conserta: achar a parte errada e arrastar até o lugar. Dedo, botões ou teclado.
-import { desenhar, desenharCima, interpolar } from '../jogos/boneco.js';
+import { interpolar } from '../jogos/boneco.js';
+import { pintarCena } from '../jogos/vista3d.js';
 import * as C from '../jogos/conserta.js';
 import { tecnica } from '../nucleo/dados.js';
 import * as E from '../nucleo/estado.js';
@@ -53,11 +54,9 @@ function tela(el) {
     <h2 class="titulo-tela" tabindex="-1" data-foco>Congela e conserta</h2>
     <p class="sem-margem"><strong>${esc(t.nome)}</strong> · passo ${x.passo + 1} de ${t.passos.length}${cima ? ' · vista de cima' : ''}</p>
     <p class="apoio" id="ajuda-conserta">Uma parte do seu corpo (azul) está no lugar errado. Ache qual é e arraste até o certo.</p>
-    <svg viewBox="0 0 640 404" tabindex="0" role="application" aria-label="Bonecos: use as setas para mover a parte escolhida" aria-describedby="ajuda-conserta" data-cena>
-      <path fill="var(--superficie-2)" d="${cima ? 'M0 0H640V404H0Z' : 'M0 286H640V404H0Z'}"/>
-      <g data-corpos></g>
+    <div class="cena-conserta"><canvas aria-hidden="true" data-corpos></canvas><svg viewBox="0 0 640 404" tabindex="0" role="application" aria-label="Bonecos: use as setas para mover a parte escolhida" aria-describedby="ajuda-conserta" data-cena>
       <g data-pontos>${x.pontos.map((p, i) => `<g class="ponto" data-ponto="${p}"><circle class="toque" r="42"/><circle class="marca" r="17"/><text text-anchor="middle" dy="7">${numero(i)}</text></g>`).join('')}</g>
-    </svg>
+    </svg></div>
     <div class="chips" role="group" aria-label="Parte do corpo">${x.pontos.map((p, i) => `<button type="button" class="chip" data-escolher="${p}" aria-pressed="false">${numero(i)} · ${C.PONTOS[p]}</button>`).join('')}</div>
     <div class="ajuste" role="group" aria-label="Mover a parte escolhida">
       ${[['ArrowLeft', '←', 'esquerda'], ['ArrowUp', '↑', 'cima'], ['ArrowDown', '↓', 'baixo'], ['ArrowRight', '→', 'direita']].map(([k, s, n]) => `<button type="button" class="botao discreto" data-seta="${k}" aria-label="Mover para ${n}" disabled>${s}</button>`).join('')}
@@ -126,16 +125,16 @@ function levar(el, [px, py]) {
   const antes = jogo.mexeu;
   jogo.pose = C.mover(jogo.pose, jogo.ativo, vista, C.desprojetar(alvo, vista, C.lugar(jogo.pose, jogo.ativo)));
   jogo.mexeu = true;
-  pintar(el);
+  pintar(el, true);
   if (!antes) acoes(el);
 }
 
-function pintar(el) {
+function pintar(el, movendo = false) {
   const x = atual(), projetar = C.projecao(x.vista), fim = !!jogo.resultado;
   const parte = { mao: 'braco', cotovelo: 'braco', joelho: 'perna', pe: 'perna' };
   const [nome, lado] = x.errado.ponto.split('_');
   const destaque = fim ? ['voce.' + (lado ? `${parte[nome]}_${lado}` : 'tronco')] : [];
-  el.querySelector('[data-corpos]').innerHTML = (x.vista === 'cima' ? desenharCima : desenhar)(jogo.pose, destaque);
+  pintarCena(el.querySelector('[data-corpos]'), jogo.pose, { vista: x.vista, destaque, movendo });
   el.querySelector('[data-pontos]').style.display = fim ? 'none' : '';
   el.querySelectorAll('[data-ponto]').forEach((g) => {
     g.setAttribute('transform', `translate(${projetar(C.lugar(jogo.pose, g.dataset.ponto)).map((v) => v.toFixed(1)).join(' ')})`);
@@ -198,7 +197,7 @@ function encerrar(el, resultado) {
     if (!cena.isConnected) return;
     const u = Math.min(1, Math.max(0, (agora - inicio) / tempo));
     jogo.pose = interpolar(de, certa, u * u * (3 - 2 * u));
-    pintar(el);
+    pintar(el, u < 1);
     if (u < 1) animacao = requestAnimationFrame(quadro);
   };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { jogo.pose = certa; pintar(el); } else quadro(inicio);

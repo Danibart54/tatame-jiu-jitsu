@@ -26,8 +26,9 @@ export function lugar(pose, ponto) {
 export const naVista = (p, vista) => [p[0], vista === 'cima' ? p[2] : p[1]];
 export const projecao = (vista) => (vista === 'cima' ? projetarCima : projetar);
 export function desprojetar([x, y], vista, atual) {
-  if (vista === 'cima') return [(x - 308) / 1.19, (y - 240) / 1.05];
-  return [(x - 308 - atual[2] * 0.21) / 1.19, (338 + atual[2] * 0.34 - y) / 1.07];
+  if (vista === 'cima') return [(x - 308) / 1.12, (y - 240) / 1.12];
+  const h = (x - 308 - atual[2] * 0.2066) / 1.1719;
+  return [h, (338 - h * 0.0618 + atual[2] * 0.3505 - y) / 1.1355];
 }
 
 /** O quadril gira em volta do ombro; mãos e pés ficam apoiados onde estavam. */

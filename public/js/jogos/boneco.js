@@ -74,6 +74,38 @@ export function esqueleto(pose){
   }
   return saida;
 }
+const vezes=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const rodarEm=(v,n,g)=>add(add(mul(v,Math.cos(g)),mul(vezes(n,v),Math.sin(g))),mul(n,dot(n,v)*(1-Math.cos(g))));
+// Um membro de uma pose a outra: a ponta vai pelo menor arco e a dobra gira em volta do próprio membro.
+// Ângulo por ângulo, o joelho dava meia-volta de repente quando o membro passava pela vertical.
+// `altura(t)` é a da raiz do membro: se o caminho curto levaria a junta para baixo do tatame, ela dá a volta por cima.
+function interpolarMembro(a,b,t,altura,braco){
+  const u=vetor(a,1),v=vetor(b,1),fora=(p,e)=>{const q=sub(p,mul(e,dot(p,e)));return norm(q)>1e-6?unit(q):unit(vezes(e,Math.abs(e[1])<.9?[0,1,0]:[1,0,0]))};
+  const pu=fora(vetor(a.slice(3),1),u),pv=fora(vetor(b.slice(3),1),v),g=Math.acos(Math.max(-1,Math.min(1,dot(u,v))));
+  const n=norm(vezes(u,v))>1e-6?unit(vezes(u,v)):vezes(u,pu),volta=rodarEm(pv,n,-g),d=Math.atan2(dot(vezes(pu,volta),u),dot(pu,volta));
+  const em=(t,d)=>{const eixo=rodarEm(u,n,t*g);return [eixo,rodarEm(rodarEm(pu,n,t*g),eixo,t*d)]};
+  const [osso,piso]=braco?[68,14]:[92,20];
+  // Encostada no tatame, a junta fica de um lado ou do outro do membro: trocar de lado ali seria um salto.
+  const salta=d=>{
+    let antes=0;
+    for(let i=1;i<20;i++){
+      const h=i/20,[eixo,polo]=em(h,d),meio=mix(a[2],b[2],h)/2;
+      const baixo=altura(h)+eixo[1]*meio+polo[1]*Math.sqrt(Math.max(0,osso*osso-meio*meio))<piso;
+      const lado=baixo?Math.sign(polo[2]*eixo[0]-polo[0]*eixo[2]):0;
+      if(antes&&lado&&lado!==antes)return true;
+      antes=lado;
+    }
+    return false;
+  };
+  const outra=d>0?d-2*Math.PI:d+2*Math.PI;
+  const [eixo,polo]=em(t,salta(d)&&!salta(outra)?outra:d);
+  return [...graus(eixo),mix(a[2],b[2],t),...graus(polo)];
+}
+// Altura da raiz do membro no meio do caminho.
+function raizY(x,y,t,k){
+  const tr=interpolarAngulo(x.angulos.tronco,y.angulos.tronco,t),g=interpolarAngulo(x.angulos.giro,y.angulos.giro,t),braco=k.startsWith('braco');
+  return mix(x.quadril[1],y.quadril[1],t)+(braco?130*sin(tr):0)+cos(tr)*sin(g)*(braco?40:30)*(k.endsWith('_e')?1:-1);
+}
 const interpolarAngulo=(a,b,t)=>a+t*((b-a+540)%360-180);
 export function interpolar(a,b,t){
   if(t<=0)return a;
@@ -86,7 +118,7 @@ export function interpolar(a,b,t){
     pose[p].pe=mix(x.pe,y.pe,t);
     for(const k of ['tronco','cabeca','giro',...partes]){
       const u=x.angulos[k],v=y.angulos[k];
-      pose[p].angulos[k]=Array.isArray(u)?u.map((n,i)=>(i===0||i===3?interpolarAngulo:mix)(n,v[i],t)):interpolarAngulo(u,v,t);
+      pose[p].angulos[k]=Array.isArray(u)?interpolarMembro(u,v,t,h=>raizY(x,y,h,k),k.startsWith('braco')):interpolarAngulo(u,v,t);
     }
   }
   return pose;
@@ -114,9 +146,11 @@ export function colocar(pose,p,nome,junta,fim){
   const alvo=[fim[0],Math.max(14,fim[1]),fim[2]];
   a[nome]=codificar(dobrar(r,alvo,sub(junta,r),...ossos(nome)).map(v=>girar(sub(v,r),-(a.rumo??0))));
 }
-export const projetar=([x,y,z])=>[308+x*1.19+z*.21,338-y*1.07+z*.34];
+// As duas vistas dos jogos, no quadro de 640 x 404. São as mesmas câmeras do boneco em volume (vista3d.js).
+export const VISTAS={lado:{giro:-10,altura:17.4,escala:1.19,cx:308,cy:338},cima:{giro:0,altura:90,escala:1.12,cx:308,cy:240}};
+export const projetar=([x,y,z])=>[308+x*1.1719+z*.2066,338-x*.0618-y*1.1355+z*.3505];
 // De cima: a cabeça fica do mesmo lado da vista principal e a câmera, embaixo.
-export const projetarCima=([x,,z])=>[308+x*1.19,240+z*1.05];
+export const projetarCima=([x,,z])=>[308+x*1.12,240+z*1.12];
 const caminho=(p,q)=>'M'+p+'L'+q;
 const linha=(d,cor,n,extra='')=>`<path d="${d}" fill="none" stroke="${cor}" stroke-width="${n}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
 // Cores: membro perto, membro longe e contorno. Com destaque, o resto do corpo fica claro.
@@ -188,13 +222,21 @@ export function desenharCima(pose,destaque=[]){
   return acima?corpo(false)+corpo(true):corpo(true)+corpo(false);
 }
 
+// Para que lado fica o peito: 1 ou -1. Sem o campo, você olha para um lado e o parceiro para o outro.
+export const frenteDe=(pose,p)=>pose[p].frente??(p==='voce'?1:-1);
+function porFrente(pose,p,f){if(f===(p==='voce'?1:-1))delete pose[p].frente;else pose[p].frente=f}
 // Trocar os papéis preserva exatamente a estrutura dos dois corpos.
 export function trocar(pose){
+  const [a,b]=pessoas.map(p=>frenteDe(pose,p));
   [pose.voce,pose.parceiro]=[pose.parceiro,pose.voce];
   pose.ordem=pose.ordem.map(id=>id.replace(/^(voce|parceiro)/,p=>p==='voce'?'parceiro':'voce'));
+  porFrente(pose,'voce',b);porFrente(pose,'parceiro',a);
+  pose.panos?.forEach(x=>{x.de=x.de==='voce'?'parceiro':'voce'});
 }
 export function espelhar(pose){
+  pose.panos?.forEach(x=>x.pontos.forEach(v=>{v[0]*=-1}));
   for(const p of pessoas){
+    porFrente(pose,p,-frenteDe(pose,p));
     const c=pose[p],a=c.angulos;
     c.quadril[0]*=-1;
     c.pe*=-1;
@@ -223,6 +265,7 @@ export function validarAcervo(banco,tecnicas,posicoes){
     exigir(Array.isArray(pose.ordem)&&pose.ordem.length===camadas.length&&camadas.every(x=>pose.ordem.includes(x)),id+' · camada inválida');
     for(const p of pessoas){
       const c=pose[p],a=c?.angulos;
+      exigir([undefined,1,-1].includes(c?.frente),id+' · frente inválida');
       exigir(vetorOk(c?.quadril,3)&&c.quadril.every(x=>Math.abs(x)<=400)&&Number.isFinite(c.pe)&&Math.abs(c.pe)<=1,id+' · corpo inválido');
       exigir(Number.isFinite(a?.rumo??0)&&Math.abs(a?.rumo??0)<=180,id+' · rumo inválido');
       exigir(['giro','tronco','cabeca'].every(x=>Number.isFinite(a?.[x])&&Math.abs(a[x])<=180),id+' · inclinação inválida');
@@ -241,8 +284,10 @@ export function validarAcervo(banco,tecnicas,posicoes){
     exigir(t&&!nomes.has(t.id),'técnica desconhecida ou repetida');
     nomes.add(t.id);
     exigir(['rascunho','validado'].includes(s.estado),t.id+' · estado inválido');
-    const fontes=Array.isArray(s.fontes)?s.fontes.map(x=>typeof x==='string'&&/^https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})$/.exec(x)?.[1]):[];
+    const fontes=Array.isArray(s.fontes)?s.fontes.map(x=>typeof x==='string'&&/^https:\/\/[\w.-]+\/\S+$/.test(x)&&x):[];
     exigir(new Set(fontes.filter(Boolean)).size>=2&&fontes.every(Boolean),t.id+' · informe duas fontes distintas');
+    exigir(typeof s.erro?.fim==='string'&&s.erro.fim.length>=20&&s.erro.fim.length<=110&&s.erro.fim.endsWith('.'),t.id+' · diga em uma frase onde o erro termina');
+    exigir(s.camera===undefined||vetorOk(s.camera,2),t.id+' · câmera inválida');
     for(const seq of [s,s.erro]){
       exigir(Array.isArray(seq?.quadros)&&seq.quadros.length>=2&&seq.quadros.length<=100,t.id+' · sequência incompleta');
       for(const q of seq.quadros){

@@ -1,0 +1,77 @@
+/* Boneco em volume: palco que gira, contatos numerados, miniaturas e o passo a passo da ficha. */
+:root { --tatame: #E9EEF4; --tatame-linha: #D3DCE7; }
+.boneco3d { min-width: 0; }
+.boneco3d-palco { position: relative; overflow: hidden; border-radius: var(--raio-controle); border: 1px solid var(--costura); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none;
+  background: radial-gradient(ellipse 75% 60% at 50% 62%, #F7F9FC, var(--tatame) 72%, var(--tatame-linha)); }
+.boneco3d-palco:active { cursor: grabbing; }
+.boneco3d-palco:focus-visible { outline: 3px solid var(--primaria-linha); outline-offset: 2px; }
+.boneco3d-palco canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.boneco3d-seta { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.boneco3d-seta .fundo { fill: #FFFFFF; stroke: #FFFFFF; stroke-width: 10; stroke-linejoin: round; stroke-linecap: round; }
+.boneco3d-seta .linha { fill: none; stroke: var(--fita); stroke-width: 5; stroke-linecap: round; }
+.boneco3d-seta .ponta { fill: var(--fita); }
+.boneco3d-marcas { position: absolute; inset: 0; pointer-events: none; }
+.boneco3d-marcas > * { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; padding: 0; margin: 0; display: grid; place-items: center; border-radius: 50%; font: 700 .9375rem/1 var(--fonte-texto); box-sizing: border-box; box-shadow: 0 1px 4px rgb(8 28 56 / .35); }
+.boneco3d-marcas .eu { background: #FFFFFF; color: #102B50; border: 2.5px solid #265C9C; }
+.boneco3d-marcas .par { background: #FFFFFF; color: #102B50; border: 2.5px solid #C99200; }
+.boneco3d-marcas .atras { opacity: .62; box-shadow: none; }
+.boneco3d-marcas .escolhido { background: #102B50; color: #FFFFFF; opacity: 1; z-index: 2; }
+.boneco3d-marcas button { pointer-events: auto; cursor: pointer; }
+.boneco3d-marcas button::after { content: ''; position: absolute; inset: -9px; border-radius: 50%; }
+.boneco3d-marcas button:focus-visible { outline: 3px solid var(--fita); outline-offset: 2px; }
+.boneco3d-angulos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: var(--e-2) 0; }
+.boneco3d-angulos .chip { justify-content: center; padding-inline: 4px; white-space: nowrap; min-width: 0; }
+.boneco3d-mini { display: block; width: 100%; height: auto; border-radius: var(--raio-controle); background: radial-gradient(ellipse 75% 60% at 50% 62%, #F7F9FC, var(--tatame) 75%, var(--tatame-linha)); }
+
+/* Passo a passo da ficha */
+.mov { margin-top: var(--e-4); padding: clamp(10px, 2vw, 20px); min-width: 0; }
+.mov-cabeca, .mov-legenda, .mov-acoes, .mov-extras { display: flex; align-items: center; flex-wrap: wrap; gap: var(--e-2); }
+.mov-cabeca { justify-content: space-between; margin-bottom: var(--e-3); }
+.mov-cabeca h3 { margin: 0; font-size: 1.25rem; }
+.chips-modo { display: flex; gap: var(--e-2); }
+.mov-legenda { margin-top: var(--e-3); font-size: .875rem; font-weight: 650; gap: var(--e-3); }
+.mov-legenda b { margin-left: auto; font-variant-numeric: tabular-nums; }
+.bola-eu::before, .bola-par::before { content: ''; display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; box-sizing: border-box; }
+.bola-eu::before { background: #265C9C; border: 2px solid #0B274C; border-radius: 50%; }
+.bola-par::before { background: var(--sol); border: 2px solid #5C4700; border-radius: 4px; }
+.mov-texto { margin: var(--e-2) 0 0; min-height: 3em; font-weight: 600; font-size: 1.0625rem; }
+.mov input[type=range] { width: 100%; min-height: 44px; accent-color: var(--primaria); margin: 0; padding: 0; cursor: ew-resize; }
+.mov-acoes .botao { flex: 1; min-height: 48px; padding: var(--e-2); font-size: .9375rem; }
+.mov-extras { margin-top: var(--e-3); }
+.mov-tira { list-style: none; margin: var(--e-3) 0 0; padding: 3px; display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: var(--e-2); }
+.mov-tira button { position: relative; display: block; width: 100%; padding: 0; border: 2px solid transparent; border-radius: var(--raio-controle); background: none; cursor: pointer; }
+.mov-tira button[aria-current] { border-color: var(--primaria-linha); }
+.mov-tira b { position: absolute; left: 5px; top: 5px; min-width: 22px; height: 22px; border-radius: 11px; display: grid; place-items: center; background: #102B50; color: #FFFFFF; font-size: .8125rem; line-height: 1; }
+
+/* Página da posição: boneco e contatos lado a lado quando há espaço */
+.posicao-3d { display: grid; gap: var(--e-4); margin-top: var(--e-4); min-width: 0; }
+.posicao-3d > * { min-width: 0; }
+.contatos { list-style: none; margin: var(--e-3) 0 0; padding: 0; display: grid; gap: var(--e-1); }
+.contatos button { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--e-2); align-items: center; width: 100%; min-height: 48px; padding: var(--e-2); text-align: left; font: inherit; color: var(--texto); background: none; border: 1.5px solid transparent; border-radius: var(--raio-controle); cursor: pointer; }
+.contatos button:hover { background: var(--superficie-2); }
+.contatos button[aria-pressed="true"] { background: var(--sol-suave); border-color: var(--primaria-linha); }
+.contatos b { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #FFFFFF; color: #102B50; border: 2.5px solid #C99200; font-size: .9375rem; line-height: 1; box-sizing: border-box; }
+.contatos .eu b { border-color: #265C9C; }
+.contatos small { display: block; color: var(--texto-2); font-size: .8125rem; }
+.papeis { display: grid; gap: var(--e-2); margin: var(--e-3) 0 0; }
+.papeis div { padding: var(--e-2) var(--e-3); border-radius: var(--raio-controle); background: var(--superficie-2); border-left: 4px solid #265C9C; }
+.papeis div + div { border-left-color: var(--sol); }
+.papeis dt { font-weight: 700; font-size: .875rem; }
+.papeis dd { margin: 0; }
+@media (min-width: 760px) { .posicao-3d { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; } }
+
+/* Mapa de posições: cartão com a imagem em cima, o nome embaixo e a conta no canto */
+.mapa-chips { grid-template-columns: repeat(auto-fill, minmax(min(100%, 142px), 1fr)); gap: var(--e-3); }
+.pos-chip { position: relative; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; padding: 0; overflow: hidden; border: 1px solid var(--borda-campo); border-radius: var(--raio-cartao); background: var(--superficie); }
+.pos-chip:hover { border-color: var(--primaria-linha); }
+.pos-chip .desenho-posicao { width: 100%; max-width: none; margin: 0; aspect-ratio: 10 / 7; }
+.pos-chip .boneco3d-mini { border-radius: 0; }
+.pos-chip .pos-nome { padding: var(--e-2) var(--e-3) var(--e-3); text-align: left; }
+.pos-chip .pos-conta, .pos-chip.vazada .pos-conta { position: absolute; top: 6px; right: 6px; min-width: 0; padding: 2px 7px; font-size: .8125rem; }
+.pos-chip.vazada .pos-conta { background: rgb(255 255 255 / .85); color: #102B50; box-shadow: none; }
+
+@media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) { --tatame: #B4C3D6; --tatame-linha: #8FA3BC; } }
+:root[data-tema="escuro"] { --tatame: #B4C3D6; --tatame-linha: #8FA3BC; }
+@media (forced-colors: active) { .boneco3d-marcas > * { border: 2px solid CanvasText; } }
+.leitura [data-passo] { margin-top: var(--e-3); font-weight: 600; }
+.leitura [data-cena] + .respostas { margin-top: var(--e-3); }

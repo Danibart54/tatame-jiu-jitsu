@@ -1,0 +1,500 @@
+{
+ "pos-em-pe": {
+  "posicao": "em-pe",
+  "camera": [-12,10],
+  "voce": {"q":[-88,150,0],"tr":76,"cab":82,"pe_e":[-48,14,36],"pe_d":[-150,14,-36],"mao_e":"p.cotovelo_e@0,14,14","mao_d":"p.gola","cot_e":[-20,210,80]},
+  "parceiro": {"q":[88,150,0],"tr":104,"cab":98,"pe_e":[150,14,38],"pe_d":[52,14,-36],"mao_e":"v.braco_e","mao_d":"v.gola","cot_e":[20,190,80]},
+  "resumo": "Os dois de frente, base aberta, disputando gola e manga.",
+  "papeis": {"voce":"Fazer a sua pegada antes da dele e tirar o equilíbrio para entrar na queda.","parceiro":"O mesmo: quem pega primeiro e mantém a postura escolhe a luta."},
+  "contatos": [
+   ["voce.mao_d","Segura a gola: controla a distância e a cabeça."],
+   ["voce.mao_e","Segura a manga: tira o braço de defesa."],
+   ["voce.pe_e","Pé da frente leve, pronto para andar."],
+   ["voce.quadril","Quadril baixo e coluna reta."]
+  ],
+  "fontes": ["https://evolve-mma.com/blog/3-gripping-strategies-you-need-to-know-in-bjj/","https://evolve-mma.com/blog/9-most-common-hand-grips-in-bjj-you-need-to-know/"]
+ },
+ "pos-agarrado": {
+  "posicao": "em-pe-agarrado",
+  "camera": [-28,12],
+  "voce": {"q":[22,140,0],"tr":74,"cab":70,"pe_e":[62,14,52],"pe_d":[-4,14,-54],"mao_e":"p.punho_e","mao_d":"p.punho_d","cot_e":[56,190,70],"cot_d":[56,190,-70]},
+  "parceiro": {"q":[-46,140,0],"tr":72,"cab":60,"frente":1,"pe_e":[-48,14,46],"pe_d":[-112,14,-40],"mao_e":"v.barriga@36,-6,8","mao_d":"v.barriga@36,4,-8","cot_e":[18,170,78],"cot_d":[18,170,-78]},
+  "resumo": "Abraço por trás, com as mãos fechadas na frente da barriga.",
+  "papeis": {"voce":"Baixar a base, prender as mãos dele e criar ângulo para virar de frente.","parceiro":"Colar o peito nas costas e tirar os pés do chão."},
+  "contatos": [
+   ["parceiro.mao_e","Fecha o abraço na linha da cintura."],
+   ["voce.mao_e","Cobre e prende o punho do abraço."],
+   ["voce.pe_e","Passo largo: baixa o quadril e pesa."],
+   ["parceiro.peito","Peito colado nas costas, sem espaço."]
+  ],
+  "fontes": ["https://en.wikipedia.org/wiki/Grappling_hold","https://evolve-mma.com/blog/6-clinch-grips-you-should-know-for-effective-muay-thai-clinching"]
+ },
+ "pos-guarda-fechada": {
+  "posicao": "guarda-fechada-por-baixo",
+  "camera": [-30,24],
+  "voce": {"q":[-14,32,0],"tr":164,"cab":146,"pe_e":[118,84,-8],"pe_d":[118,98,8],"joe_e":[52,96,92],"joe_d":[52,96,-92],"mao_e":"p.punho_e","mao_d":"p.gola","cot_e":[-60,70,80],"cot_d":[-40,90,-70]},
+  "parceiro": {"q":[66,50,0],"tr":138,"cab":142,"pe_e":[74,15,44],"pe_d":[74,15,-44],"joe_e":[-30,18,54],"joe_d":[-30,18,-54],"mao_e":"v.peito@30,-10,18","mao_d":"v.peito@30,-20,-18","cot_e":[-10,100,64],"cot_d":[-10,100,-64]},
+  "resumo": "As pernas fecham a cintura e os tornozelos cruzam nas costas.",
+  "papeis": {"voce":"Quebrar a postura e sair um pouco para o lado antes de atacar.","parceiro":"Recuperar a postura, prender o quadril no chão e abrir a guarda."},
+  "contatos": [
+   ["voce.pe_e","Tornozelos cruzados nas costas, acima do quadril."],
+   ["voce.mao_d","Pega a gola e puxa para quebrar a postura."],
+   ["voce.joelho_e","Joelhos apertam e puxam o corpo para a frente."],
+   ["parceiro.mao_e","Mãos no peito para levantar a postura."]
+  ],
+  "fontes": ["https://jitsuiq.com/positions/guard/closed-guard.html","https://digitsu.com/a/closed-guard-overview"]
+ },
+ "pos-guarda-aberta": {
+  "posicao": "guarda-aberta-por-baixo",
+  "camera": [-26,18],
+  "voce": {"q":[-6,30,0],"tr":158,"cab":140,"pe_e":"p.quadril_e@24,4,4","pe_d":"p.quadril_d@24,4,-4","joe_e":[24,120,80],"joe_d":[24,120,-80],"mao_e":"p.antebraco_e","mao_d":"p.antebraco_d","cot_e":[-90,90,80],"cot_d":[-90,90,-80]},
+  "parceiro": {"q":[112,122,0],"tr":132,"cab":136,"pe_e":[92,14,44],"pe_d":[166,14,-42],"mao_e":[-14,112,50],"mao_d":[-14,112,-50]},
+  "resumo": "Os pés trabalham no quadril e as mãos seguram as mangas.",
+  "papeis": {"voce":"Manter um pé e uma pegada sempre ligados a ele, com o quadril leve.","parceiro":"Tirar os pés do quadril e controlar os joelhos para passar."},
+  "contatos": [
+   ["voce.pe_e","Pé no quadril: mede a distância e empurra."],
+   ["voce.mao_e","Segura a manga e protege a guarda."],
+   ["parceiro.mao_e","Procura o joelho para afastar as pernas."],
+   ["voce.quadril","Quadril solto, pronto para fugir de lado."]
+  ],
+  "fontes": ["https://digitsu.com/t/open-guard","https://digitsu.com/t/collar-sleeve-guard"]
+ },
+ "pos-borboleta": {
+  "posicao": "guarda-borboleta-por-baixo",
+  "camera": [-38,18],
+  "voce": {"q":[-60,30,16],"tr":72,"cab":66,"pe_e":[36,40,22],"pe_d":[36,40,-22],"joe_e":[-4,70,84],"joe_d":[-4,70,-84],"mao_e":"p.peito@-32,-14,10","mao_d":"p.antebraco_d","cot_e":[10,120,74]},
+  "parceiro": {"q":[84,56,-16],"tr":112,"cab":112,"pe_e":[92,15,34],"pe_d":[92,15,-64],"joe_e":[-6,18,56],"joe_d":[-6,18,-86],"mao_e":"v.ombro_e","mao_d":[-20,96,-58]},
+  "resumo": "Sentado, com os dois pés de gancho por dentro das coxas.",
+  "papeis": {"voce":"Peito colado, abraço por baixo do braço e cair de lado levantando o gancho.","parceiro":"Pesar, achatar as costas dele no chão e tirar os ganchos."},
+  "contatos": [
+   ["voce.pe_e","Gancho com o peito do pé, bem por dentro da coxa."],
+   ["voce.mao_e","Abraço por baixo do braço, com a mão nas costas."],
+   ["voce.mao_d","Controla o outro braço e tira o apoio."],
+   ["voce.peito","Tronco em pé: deitar tira a força dos ganchos."]
+  ],
+  "fontes": ["https://jitsuiq.com/positions/guard/butterfly-guard.html","https://digitsu.com/t/butterfly-guard"]
+ },
+ "pos-guarda-sentada": {
+  "posicao": "guarda-sentada-por-baixo",
+  "camera": [-20,14],
+  "voce": {"q":[-80,28,0],"tr":96,"cab":84,"pe_e":[6,14,34],"pe_d":[-14,14,-44],"mao_d":[-126,14,-46],"mao_e":"p.punho_e","cot_e":[-30,120,60]},
+  "parceiro": {"q":[112,116,0],"tr":138,"cab":140,"pe_e":[88,14,40],"pe_d":[168,14,-44],"mao_e":[-8,100,40],"mao_d":[36,92,-34]},
+  "resumo": "Sentado, com uma mão atrás de apoio e a outra na frente.",
+  "papeis": {"voce":"Seguir o quadril dele, pegar primeiro e levantar ou entrar nas pernas.","parceiro":"Empurrar para as costas dele encostarem no chão."},
+  "contatos": [
+   ["voce.mao_d","Mão de trás no tatame: sustenta e deixa andar."],
+   ["voce.mao_e","Mão da frente disputa a pegada."],
+   ["voce.pe_e","Pé no chão, perto do quadril, para se mover."],
+   ["parceiro.mao_e","Tenta controlar o joelho."]
+  ],
+  "fontes": ["https://digitsu.com/t/seated-guard","https://jitsuiq.com/positions/guard/seated-guard.html"]
+ },
+ "pos-de-la-riva": {
+  "posicao": "de-la-riva-por-baixo",
+  "camera": [-14,22],
+  "voce": {"q":[20,30,20],"tr":154,"cab":136,"pe_e":[92,84,-2],"joe_e":[40,96,96],"pe_d":"p.quadril_d@26,0,-4","joe_d":[24,120,-60],"mao_e":"p.canela_e","mao_d":"p.antebraco_d","cot_e":[-50,40,90]},
+  "parceiro": {"q":[92,132,0],"tr":128,"cab":126,"pe_e":[38,14,38],"joe_e":[28,86,46],"pe_d":[164,14,-40],"mao_d":[-22,118,-46],"mao_e":[-2,134,58]},
+  "resumo": "A perna de fora dá a volta na perna da frente de quem passa e engancha.",
+  "papeis": {"voce":"Puxar o calcanhar, empurrar com o outro pé e tirar o equilíbrio.","parceiro":"Tirar o gancho e apontar o joelho para fora."},
+  "contatos": [
+   ["voce.pe_e","Gancho: entra por fora e volta por trás da coxa."],
+   ["voce.mao_e","Segura a perna da frente perto do calcanhar."],
+   ["voce.pe_d","O outro pé no quadril controla a distância."],
+   ["voce.mao_d","Segura a manga do outro lado."]
+  ],
+  "fontes": ["https://jitsuiq.com/positions/guard/de-la-riva.html","https://digitsu.com/t/de-la-riva-guard"]
+ },
+ "pos-reverse-de-la-riva": {
+  "posicao": "reverse-de-la-riva-por-baixo",
+  "camera": [-10,24],
+  "voce": {"q":[14,30,14],"tr":152,"cab":134,"giro":12,"pe_d":[92,82,66],"joe_d":[46,92,-16],"pe_e":"p.quadril_e@26,0,8","joe_e":[14,120,70],"mao_e":"p.canela_e","mao_d":"p.antebraco_d","cot_e":[-60,40,80]},
+  "parceiro": {"q":[92,132,0],"tr":128,"cab":126,"pe_e":[40,14,42],"joe_e":[28,86,46],"pe_d":[164,14,-40],"mao_e":[2,126,64],"mao_d":[-22,118,-50]},
+  "resumo": "A perna de dentro passa entre as pernas de quem passa e engancha por fora.",
+  "papeis": {"voce":"Segurar o corte de joelho e girar para as costas ou para as pernas.","parceiro":"Tirar o gancho e levar o joelho ao chão para passar."},
+  "contatos": [
+   ["voce.pe_d","Gancho: entra por dentro e prende por fora da coxa."],
+   ["voce.pe_e","O outro pé no quadril mantém a distância."],
+   ["voce.mao_e","Segura a perna da frente por baixo."],
+   ["parceiro.joelho_e","O joelho quer cortar para o chão."]
+  ],
+  "fontes": ["https://jitsuiq.com/positions/guard/reverse-de-la-riva.html","https://digitsu.com/t/reverse-de-la-riva-guard"]
+ },
+ "pos-guarda-laco": {
+  "posicao": "guarda-laco-por-baixo",
+  "camera": [-34,20],
+  "voce": {"q":[-4,30,0],"tr":160,"cab":150,"pe_e":"p.braco_e@18,2,-26","joe_e":[36,120,120],"pe_d":"p.quadril_d@24,2,-4","joe_d":[24,120,-80],"mao_e":"p.mao_e@0,0,14","mao_d":"p.antebraco_d","cot_e":[-70,70,90]},
+  "parceiro": {"q":[122,96,-8],"tr":122,"cab":118,"pe_e":[156,15,46],"pe_d":[156,15,-46],"joe_e":[84,22,56],"joe_d":[84,22,-56],"mao_e":[-14,108,78],"mao_d":[-14,108,-50],"cot_e":[40,140,96]},
+  "resumo": "A perna dá um laço no braço de quem passa, com a manga presa.",
+  "papeis": {"voce":"Manter o laço apertado e a manga puxada para raspar ou finalizar.","parceiro":"Soltar a manga e tirar o braço do laço."},
+  "contatos": [
+   ["voce.pe_e","O pé engancha perto da axila, por trás do braço."],
+   ["voce.canela_e","A canela atravessa o bíceps."],
+   ["voce.mao_e","Segura a manga: sem ela o laço solta."],
+   ["voce.pe_d","O outro pé no quadril estica a distância."]
+  ],
+  "fontes": ["https://jitsuiq.com/positions/guard/lasso-guard.html","https://digitsu.com/t/lasso-guard"]
+ },
+ "pos-worm-guard": {
+  "posicao": "worm-guard-por-baixo",
+  "camera": [-14,22],
+  "base": "pos-de-la-riva",
+  "voce": {"mao_d":[14,70,4],"mao_e":"p.cotovelo_e","pe_d":"p.quadril_d@26,0,-4"},
+  "parceiro": {"mao_e":[-10,120,62]},
+  "panos": [["parceiro",["p.quadril_d@22,0,0","p.canela_e@-16,0,14","p.canela_e@6,0,22","v.mao_d"]]],
+  "resumo": "Um De La Riva com a lapela de quem passa presa em volta da perna.",
+  "papeis": {"voce":"Manter a lapela esticada: ela prende a perna e tira a postura.","parceiro":"Soltar a lapela antes de tentar passar."},
+  "contatos": [
+   ["voce.mao_d","Segura a ponta da lapela, sempre esticada."],
+   ["voce.pe_e","O gancho do De La Riva continua no lugar."],
+   ["parceiro.canela_e","A lapela dá a volta nesta perna."],
+   ["voce.pe_d","O outro pé controla o quadril."]
+  ],
+  "fontes": ["https://evolve-mma.com/blog/ultimate-guide-to-bjj-lapel-guards/","https://digitsu.com/t/worm-guard"]
+ },
+ "pos-guarda-x": {
+  "posicao": "guarda-x-por-baixo",
+  "camera": [-24,20],
+  "voce": {"q":[34,30,-4],"tr":174,"cab":156,"pe_e":[104,112,40],"joe_e":[78,70,84],"pe_d":[126,74,18],"joe_d":[84,92,-34],"mao_e":"p.canela_d","mao_d":"p.tornozelo_d","cot_d":[-40,40,-90]},
+  "parceiro": {"q":[72,146,0],"tr":104,"cab":112,"pe_d":[-62,14,-66],"joe_d":[0,92,-62],"pe_e":[150,14,34],"joe_e":[114,96,40],"mao_e":[0,150,60],"mao_d":[-20,150,-50]},
+  "resumo": "Embaixo do quadril, com os dois ganchos em X em uma perna só.",
+  "papeis": {"voce":"Afastar os ganchos, segurar a outra perna no ombro e derrubar.","parceiro":"Baixar o quadril, tirar um gancho e livrar a perna presa."},
+  "contatos": [
+   ["voce.pe_e","Um gancho sobe por dentro, perto do quadril."],
+   ["voce.pe_d","O outro prende por trás do joelho."],
+   ["voce.mao_d","Abraça a outra perna junto ao ombro."],
+   ["voce.quadril","Quadril bem embaixo do outro corpo, não longe."]
+  ],
+  "fontes": ["https://jitsuiq.com/positions/guard/x-guard.html","https://www.grapplearts.com/what-is-the-x-guard/"]
+ },
+ "pos-k-guard": {
+  "posicao": "k-guard-por-baixo",
+  "camera": [-20,20],
+  "voce": {"q":[18,32,12],"tr":168,"cab":150,"giro":-14,"pe_e":"p.quadril_e@20,10,16","joe_e":[36,120,84],"pe_d":[104,104,-30],"joe_d":[34,112,-20],"mao_d":"p.panturrilha_e","mao_e":"p.canela_e","cot_d":[-20,60,-30],"cot_e":[-30,40,96]},
+  "parceiro": {"q":[112,130,0],"tr":120,"cab":126,"pe_e":[62,14,40],"joe_e":[56,88,44],"pe_d":[178,14,-40],"mao_e":"v.canela_e","mao_d":[36,128,-46]},
+  "resumo": "Uma perna passa por trás, a outra aponta para o quadril e o braço entra por baixo da perna da frente.",
+  "papeis": {"voce":"Abraçar a perna, subir o quadril e entrar no ashi garami ou nas costas.","parceiro":"Baixar o quadril e tirar a perna antes do abraço fechar."},
+  "contatos": [
+   ["voce.mao_d","Braço por baixo da perna da frente."],
+   ["voce.pe_d","Esta perna vai alta, por trás do quadril."],
+   ["voce.pe_e","Este pé no quadril segura o peso que vem de cima."],
+   ["voce.quadril","Quadril sai do chão e vira de lado."]
+  ],
+  "fontes": ["https://evolve-mma.com/blog/an-introduction-to-the-k-guard-in-bjj/","https://digitsu.com/t/k-guard"]
+ },
+ "pos-single-leg-x": {
+  "posicao": "single-leg-x-por-baixo",
+  "camera": [-10,20],
+  "voce": {"q":[2,28,30],"tr":172,"cab":152,"pe_e":"p.quadril_e@22,-6,14","joe_e":[56,112,92],"pe_d":[108,78,10],"joe_d":[62,100,-14],"mao_e":"p.tornozelo_e","mao_d":"p.canela_e","cot_e":[-40,40,90],"cot_d":[-10,60,-20]},
+  "parceiro": {"q":[104,140,0],"tr":108,"cab":112,"pe_e":[34,14,36],"joe_e":[52,92,40],"pe_d":[164,14,-44],"mao_e":[34,150,70],"mao_d":[24,150,-50]},
+  "resumo": "As duas pernas controlam uma perna só: um pé no quadril, o outro de gancho.",
+  "papeis": {"voce":"Prender o pé dele na axila, apertar os joelhos e tirar a base.","parceiro":"Apontar o joelho para fora, baixar e empurrar os joelhos dele."},
+  "contatos": [
+   ["voce.pe_e","Pé no quadril: empurra e segura o peso que vem de cima."],
+   ["voce.pe_d","Gancho fundo por trás da coxa."],
+   ["voce.mao_e","Prende o calcanhar junto do corpo."],
+   ["voce.joelho_e","Joelhos juntos em volta da perna."]
+  ],
+  "fontes": ["https://digitsu.com/t/single-leg-x","https://evolve-mma.com/blog/basic-ashi-garami-positions-explained/"]
+ },
+ "pos-guarda-invertida": {
+  "posicao": "guarda-invertida-por-baixo",
+  "camera": [-22,14],
+  "voce": {"q":[-54,96,0],"tr":-32,"cab":4,"frente":-1,"pe_e":"p.quadril_e@24,0,4","pe_d":"p.quadril_d@24,0,-4","joe_e":[0,150,70],"joe_d":[0,150,-70],"mao_e":"p.tornozelo_e","mao_d":"p.tornozelo_d"},
+  "parceiro": {"q":[150,126,0],"tr":122,"cab":128,"pe_e":[132,14,44],"pe_d":[200,14,-44],"mao_e":"v.canela_e","mao_d":"v.canela_d"},
+  "resumo": "Apoiado nos ombros, com o quadril alto e as pernas entre os dois corpos.",
+  "papeis": {"voce":"Usar os pés como barreira e girar para repor a guarda ou atacar.","parceiro":"Não deixar girar: controlar o quadril e andar para o lado."},
+  "contatos": [
+   ["voce.ombro","O peso fica nos ombros, nunca no pescoço."],
+   ["voce.pe_e","Os pés continuam entre os dois corpos."],
+   ["voce.mao_e","As mãos seguram os tornozelos."],
+   ["voce.quadril","Quadril alto e solto para girar."]
+  ],
+  "fontes": ["https://digitsu.com/t/inverted-guard","https://evolve-mma.com/blog/strategies-for-handling-the-inverted-guard-in-brazilian-jiu-jitsu/"]
+ },
+ "pos-meia-guarda": {
+  "posicao": "meia-guarda-por-baixo",
+  "camera": [-24,30],
+  "voce": {"q":[8,34,-6],"tr":174,"cab":160,"giro":24,"pe_d":[108,40,34],"joe_d":[76,74,-24],"pe_e":[96,18,-14],"joe_e":[72,40,70],"mao_e":"p.peito@-34,-16,30","mao_d":"p.pescoco","cot_e":[-20,130,92]},
+  "parceiro": {"q":[42,84,6],"tr":158,"cab":166,"pe_e":[128,16,14],"joe_e":[50,22,20],"pe_d":[92,15,-92],"joe_d":[20,24,-84],"mao_e":"v.cabeca","mao_d":[-108,14,-62],"cot_e":[-110,40,70]},
+  "resumo": "Uma perna de quem está por cima fica presa entre as de quem está por baixo.",
+  "papeis": {"voce":"Ficar de lado e ganhar o abraço por baixo do braço.","parceiro":"Achatar as costas no chão, controlar a cabeça e soltar a perna."},
+  "contatos": [
+   ["voce.pe_d","As pernas prendem abaixo do joelho."],
+   ["voce.mao_e","Abraço por baixo do braço, com a mão nas costas."],
+   ["voce.mao_d","Braço de moldura no pescoço, para segurar o peso."],
+   ["parceiro.mao_e","Controla a cabeça para achatar."]
+  ],
+  "fontes": ["https://jitsuiq.com/positions/guard/half-guard.html","https://digitsu.com/a/half-guard-fundamental-overview"]
+ },
+ "pos-meia-profunda": {
+  "posicao": "meia-guarda-profunda-por-baixo",
+  "camera": [-20,22],
+  "voce": {"q":[64,30,10],"tr":178,"cab":160,"giro":20,"pe_d":[118,46,46],"joe_d":[104,84,-14],"pe_e":[116,20,-6],"joe_e":[108,40,74],"mao_e":"p.coxa_d","mao_d":"p.coxa_d"},
+  "parceiro": {"q":[-20,92,8],"tr":96,"cab":92,"pe_e":[90,18,24],"joe_e":[22,24,34],"pe_d":[-42,14,-92],"joe_d":[-66,80,-70],"mao_e":[-70,120,60],"mao_d":"p.joelho_d"},
+  "resumo": "Quem está por baixo entra debaixo do quadril e abraça a coxa.",
+  "papeis": {"voce":"Ficar embaixo do centro dele, abraçar a coxa e girar.","parceiro":"Tirar o quadril de cima e controlar a cabeça."},
+  "contatos": [
+   ["voce.cabeca","A cabeça passa da linha do quadril de cima."],
+   ["voce.mao_e","Os braços abraçam a coxa de fora."],
+   ["voce.pe_d","As pernas seguram a outra perna."],
+   ["parceiro.quadril","O peso cai para a frente, sem base."]
+  ],
+  "fontes": ["https://jitsuiq.com/positions/guard/deep-half-guard.html","https://digitsu.com/t/deep-half-guard"]
+ },
+ "pos-lockdown": {
+  "posicao": "lockdown-por-baixo",
+  "camera": [-24,30],
+  "base": "pos-meia-guarda",
+  "voce": {"q":[-4,32,0],"giro":6,"tr":176,"pe_e":[118,44,-8],"joe_e":[72,64,66],"pe_d":[112,22,40],"joe_d":[72,62,-26],"mao_d":"p.peito@-34,-26,-30","cot_d":[-20,130,-92],"mao_e":"p.peito@-34,-16,30","cot_e":[-20,130,92]},
+  "parceiro": {"pe_e":[136,16,14],"q":[42,84,6]},
+  "resumo": "Meia guarda com as pernas em quatro na perna presa.",
+  "papeis": {"voce":"Esticar as pernas dele e subir com os dois abraços.","parceiro":"Levar o quadril para a frente e esticar a perna presa."},
+  "contatos": [
+   ["voce.pe_e","Uma perna passa por cima da panturrilha presa."],
+   ["voce.pe_d","O outro pé fecha o quatro no tornozelo."],
+   ["voce.mao_e","Abraço por baixo do braço."],
+   ["parceiro.pe_e","Perna presa: dobrada, ela sofre mais."]
+  ],
+  "fontes": ["https://digitsu.com/t/lockdown","https://en.wikipedia.org/wiki/Half_guard"]
+ },
+ "pos-headquarters": {
+  "posicao": "headquarters-por-cima",
+  "camera": [-28,22],
+  "voce": {"q":[86,88,0],"tr":132,"cab":138,"frente":-1,"pe_e":[44,14,56],"joe_e":[26,84,64],"pe_d":[136,15,-28],"joe_d":[52,24,-30],"mao_e":"p.gola","mao_d":"p.joelho_d"},
+  "parceiro": {"q":[-10,30,0],"tr":164,"cab":156,"frente":1,"pe_e":[112,16,14],"joe_e":[40,60,20],"pe_d":"v.quadril_d@24,-4,-6","joe_d":[24,110,-70],"mao_e":"v.punho_e"},
+  "resumo": "Quem passa fica entre as pernas, com uma delas presa entre os joelhos.",
+  "papeis": {"voce":"Escolher a passagem: cortar o joelho, torear ou arrastar a perna.","parceiro":"Repor os dois pés no quadril e tirar a perna presa."},
+  "contatos": [
+   ["voce.joelho_e","Um joelho em pé, por fora da perna presa."],
+   ["voce.joelho_d","O outro no chão: juntos fazem uma cunha."],
+   ["voce.mao_d","Controla o joelho livre."],
+   ["voce.mao_e","Segura a gola e mantém a distância."]
+  ],
+  "fontes": ["https://jitsuiq.com/positions/guard/headquarters.html","https://evolve-mma.com/blog/understanding-headquarters-passing-in-bjj/"]
+ },
+ "pos-leg-drag": {
+  "posicao": "leg-drag-por-cima",
+  "camera": [-24,30],
+  "voce": {"q":[44,60,56],"tr":152,"cab":160,"rumo":22,"frente":-1,"pe_e":[126,15,104],"joe_e":[40,20,92],"pe_d":[112,15,22],"joe_d":[26,22,30],"mao_e":"p.gola","mao_d":"p.joelho_e"},
+  "parceiro": {"q":[0,34,0],"tr":178,"cab":168,"giro":-34,"frente":1,"pe_e":[98,56,-46],"joe_e":[44,84,10],"pe_d":[78,14,-88],"joe_d":[56,40,-70],"mao_e":"v.ombro_d","mao_d":"v.punho_e"},
+  "resumo": "Uma perna atravessa o corpo e fica presa no quadril de quem passa.",
+  "papeis": {"voce":"Colar o quadril, prender o ombro e ir para os 100 kg ou para as costas.","parceiro":"Livrar o joelho e voltar de frente antes de ele pesar."},
+  "contatos": [
+   ["voce.quadril","O quadril prende a perna arrastada."],
+   ["voce.mao_e","Pega a gola e prende o ombro no chão."],
+   ["voce.mao_d","Controla o joelho para a perna não voltar."],
+   ["parceiro.quadril","O quadril fica virado para o outro lado."]
+  ],
+  "fontes": ["https://digitsu.com/t/leg-drag-position","https://evolve-mma.com/blog/how-to-perform-the-leg-drag-guard-pass/"]
+ },
+ "pos-ashi-garami": {
+  "posicao": "ashi-garami-atacando",
+  "camera": [-18,28],
+  "voce": {"q":[-22,28,20],"tr":150,"cab":128,"pe_e":"p.quadril_e@22,8,16","joe_e":[34,90,84],"pe_d":[84,30,-6],"joe_d":[34,70,-22],"mao_e":"p.tornozelo_e","mao_d":"p.tornozelo_e","cot_e":[-60,60,70],"cot_d":[-60,60,-10]},
+  "parceiro": {"q":[116,30,0],"tr":64,"cab":84,"frente":-1,"pe_e":[-52,54,34],"joe_e":[34,60,34],"pe_d":[36,14,-70],"joe_d":[76,80,-60],"mao_e":[176,14,60],"mao_d":[176,14,-60]},
+  "resumo": "Os dois no chão, com uma perna presa entre as pernas do outro.",
+  "papeis": {"voce":"Prender o calcanhar na axila e apertar os joelhos antes de atacar.","parceiro":"Esconder o calcanhar, tirar o pé do quadril e chegar perto."},
+  "contatos": [
+   ["voce.pe_e","O pé de fora no quadril mantém longe."],
+   ["voce.pe_d","O outro pé engancha por baixo da coxa."],
+   ["voce.mao_e","Prende o pé junto do corpo."],
+   ["voce.joelho_e","Joelhos juntos: sem isso, a perna sai."]
+  ],
+  "fontes": ["https://evolve-mma.com/blog/basic-ashi-garami-positions-explained/","https://digitsu.com/a/ashi-garami-explained"]
+ },
+ "pos-saddle": {
+  "posicao": "saddle-atacando",
+  "camera": [-20,34],
+  "voce": {"q":[44,30,56],"tr":158,"cab":140,"rumo":-20,"pe_d":[84,56,-34],"joe_d":[92,80,40],"pe_e":[104,28,-10],"joe_e":[126,50,66],"mao_e":"p.tornozelo_e","mao_d":"p.canela_e"},
+  "parceiro": {"q":[128,30,-30],"tr":40,"cab":62,"frente":-1,"pe_e":[-28,62,44],"joe_e":[54,56,10],"pe_d":[52,14,-104],"joe_d":[86,78,-84],"mao_e":[190,14,50],"mao_d":[196,14,-80]},
+  "resumo": "As pernas fecham um triângulo na coxa, com o quadril colado.",
+  "papeis": {"voce":"Controlar o quadril e a outra perna antes de qualquer ataque.","parceiro":"Esconder o calcanhar e girar para o lado da perna presa."},
+  "contatos": [
+   ["voce.pe_d","Uma perna atravessa a linha do quadril."],
+   ["voce.joelho_e","A outra fecha o triângulo na coxa."],
+   ["voce.mao_e","Segura o pé junto do corpo."],
+   ["parceiro.joelho_e","O joelho preso: ataque aqui pede muito cuidado."]
+  ],
+  "fontes": ["https://digitsu.com/t/cross-ashi-garami","https://evolve-mma.com/blog/how-to-get-into-the-saddle-position-in-bjj/"]
+ },
+ "pos-50-50": {
+  "posicao": "50-50",
+  "camera": [-22,34],
+  "voce": {"q":[-68,28,0],"tr":126,"cab":106,"pe_e":[74,62,-14],"joe_e":[20,88,66],"pe_d":[52,34,46],"joe_d":[14,64,-20],"mao_e":"p.tornozelo_e","mao_d":[-150,14,-60]},
+  "parceiro": {"q":[68,28,0],"tr":54,"cab":74,"pe_e":[-68,54,36],"joe_e":[-6,50,36],"pe_d":[-34,40,-24],"joe_d":[2,86,-44],"mao_e":[150,14,60],"mao_d":"v.canela_d"},
+  "resumo": "Cada um prende a mesma perna do outro: posição espelhada.",
+  "papeis": {"voce":"Esconder o próprio calcanhar e subir primeiro.","parceiro":"O mesmo: quem sobe com base fica com a vantagem."},
+  "contatos": [
+   ["voce.joelho_e","A perna dá a volta na perna do outro."],
+   ["voce.mao_e","Controla o pé que está perto."],
+   ["parceiro.joelho_e","Do outro lado, a perna faz a mesma coisa."],
+   ["voce.mao_d","Mão atrás para sentar e subir."]
+  ],
+  "fontes": ["https://jitsuiq.com/positions/guard/fifty-fifty-guard.html","https://digitsu.com/t/50-50-guard"]
+ },
+ "pos-100kg": {
+  "posicao": "100kg-por-cima",
+  "camera": [-34,28],
+  "voce": {"q":[-66,48,108],"tr":10,"cab":4,"rumo":-90,"pe_e":[-2,14,256],"joe_e":[24,20,186],"pe_d":[-132,14,258],"joe_d":[-156,20,186],"mao_d":"p.cabeca@-34,-6,-14","mao_e":"p.ombro_d@-10,-26,-26","cot_d":[-150,40,20],"cot_e":[-30,40,-40]},
+  "parceiro": {"q":[34,28,0],"tr":180,"cab":172,"frente":1,"pe_e":[112,14,36],"pe_d":[106,14,-36],"mao_e":"v.quadril_d","mao_d":"v.ombro_d","cot_e":[-40,40,50],"cot_d":[-60,80,-60]},
+  "resumo": "Atravessado, peito com peito, com o quadril baixo.",
+  "papeis": {"voce":"Controlar a cabeça e o braço longe, com o quadril perto do chão.","parceiro":"Fazer moldura, criar espaço e trazer o joelho para dentro."},
+  "contatos": [
+   ["voce.mao_d","O braço passa por baixo da cabeça e vira o rosto."],
+   ["voce.mao_e","O outro braço controla o ombro de longe."],
+   ["voce.quadril","Quadril baixo: alto demais, abre a saída."],
+   ["parceiro.mao_e","Moldura no quadril para criar espaço."]
+  ],
+  "fontes": ["https://digitsu.com/t/side-control","https://digitsu.com/t/100-kilos"]
+ },
+ "pos-montada": {
+  "posicao": "montada-por-cima",
+  "camera": [-30,20],
+  "voce": {"q":[-22,80,0],"tr":134,"cab":140,"frente":-1,"pe_e":[12,15,50],"pe_d":[12,15,-50],"joe_e":[-80,18,58],"joe_d":[-80,18,-58],"mao_e":"p.gola","mao_d":"p.ombro_d"},
+  "parceiro": {"q":[34,28,0],"tr":180,"cab":172,"frente":1,"pe_e":[112,14,36],"pe_d":[106,14,-36],"mao_e":"v.quadril_e","mao_d":"v.quadril_d","cot_e":[-46,30,54],"cot_d":[-46,30,-54]},
+  "resumo": "Sentado sobre a barriga, um joelho de cada lado.",
+  "papeis": {"voce":"Quadril pesado e joelhos justos; depois subir para a axila.","parceiro":"Cotovelos fechados, ponte e fuga de quadril."},
+  "contatos": [
+   ["voce.quadril","O peso desce no quadril, não nos braços."],
+   ["voce.joelho_e","Joelhos apertam as costelas."],
+   ["voce.mao_e","Pega a gola e prepara o ataque."],
+   ["parceiro.mao_e","Mãos no quadril para segurar o avanço."]
+  ],
+  "fontes": ["https://digitsu.com/t/mount","https://evolve-mma.com/blog/4-ways-to-apply-heavy-top-pressure-on-your-opponent-in-bjj/"]
+ },
+ "pos-joelho-na-barriga": {
+  "posicao": "joelho-na-barriga-por-cima",
+  "camera": [148,18],
+  "voce": {"q":[2,112,46],"tr":52,"cab":44,"rumo":-128,"pe_e":[52,50,46],"joe_e":[-4,72,-16],"pe_d":[-78,14,128],"joe_d":[-62,90,100],"mao_d":"p.peito@22,26,0","mao_e":"p.coxa_d"},
+  "parceiro": {"q":[34,28,0],"tr":180,"cab":168,"frente":1,"pe_e":[112,14,36],"pe_d":[106,14,-36],"mao_e":"v.joelho_e","mao_d":"v.punho_d"},
+  "resumo": "Um joelho atravessa a barriga e a outra perna abre longe.",
+  "papeis": {"voce":"Pesar no joelho, puxar gola e calça e atacar o braço que empurra.","parceiro":"Virar de lado e empurrar o joelho sem esticar o braço."},
+  "contatos": [
+   ["voce.joelho_e","O joelho atravessa a barriga e leva o peso."],
+   ["voce.pe_d","A outra perna longe, de apoio."],
+   ["voce.mao_d","Puxa a gola para cima."],
+   ["voce.mao_e","Segura a calça e trava o quadril."]
+  ],
+  "fontes": ["https://jitsuiq.com/positions/mount/knee-on-belly.html","https://evolve-mma.com/blog/heres-why-the-knee-on-belly-position-is-so-dominant/"]
+ },
+ "pos-norte-sul": {
+  "posicao": "norte-sul-por-cima",
+  "camera": [-28,26],
+  "voce": {"q":[-186,46,0],"tr":12,"cab":4,"frente":1,"pe_e":[-344,14,66],"pe_d":[-344,14,-66],"joe_e":[-260,24,56],"joe_d":[-260,24,-56],"mao_e":"p.quadril_e","mao_d":"p.quadril_d","cot_e":[-40,40,76],"cot_d":[-40,40,-76]},
+  "parceiro": {"q":[34,28,0],"tr":180,"cab":176,"frente":1,"pe_e":[112,14,36],"pe_d":[106,14,-36],"mao_e":"v.quadril_e","mao_d":"v.quadril_d","cot_e":[-130,70,76],"cot_d":[-130,70,-76]},
+  "resumo": "Peito com peito, com as cabeças em sentidos opostos.",
+  "papeis": {"voce":"Quadril baixo, pernas para trás e braços presos.","parceiro":"Moldura no quadril, ponte e fuga para um lado."},
+  "contatos": [
+   ["voce.peito","O peito leva o peso para o outro peito."],
+   ["voce.mao_e","Os braços fecham junto ao corpo."],
+   ["voce.pe_e","Pernas para trás e abertas, de base."],
+   ["parceiro.mao_e","Moldura no quadril para sair."]
+  ],
+  "fontes": ["https://digitsu.com/t/north-south","https://digitsu.com/t/north-south-escape"]
+ },
+ "pos-kesa-gatame": {
+  "posicao": "kesa-gatame-por-cima",
+  "camera": [-36,24],
+  "voce": {"q":[-26,28,72],"tr":50,"cab":80,"rumo":-140,"giro":-40,"pe_e":[-116,14,150],"joe_e":[-90,40,96],"pe_d":[64,14,140],"joe_d":[30,40,120],"mao_d":"p.cabeca","mao_e":"p.cotovelo_e"},
+  "parceiro": {"q":[34,28,0],"tr":180,"cab":166,"frente":1,"pe_e":[112,14,36],"pe_d":[106,14,-36],"mao_e":"v.quadril_e","mao_d":"v.peito"},
+  "resumo": "Sentado de lado, com a cabeça abraçada e o quadril na costela.",
+  "papeis": {"voce":"Pesar na costela, puxar o braço e manter as pernas abertas.","parceiro":"Virar de lado, fazer moldura e levar o quadril para longe."},
+  "contatos": [
+   ["voce.mao_d","O braço abraça a cabeça."],
+   ["voce.mao_e","A outra mão prende o braço perto."],
+   ["voce.quadril","Quadril colado na costela."],
+   ["voce.pe_e","Uma perna na frente e outra atrás."]
+  ],
+  "fontes": ["https://en.wikipedia.org/wiki/Kesa-gatame","https://digitsu.com/t/kesa-gatame"]
+ },
+ "pos-crucifixo": {
+  "posicao": "crucifixo-por-cima",
+  "camera": [-30,34],
+  "voce": {"q":[-92,28,46],"tr":12,"cab":22,"rumo":-90,"frente":-1,"pe_e":[-74,28,176],"joe_e":[-50,60,120],"pe_d":[-110,96,166],"joe_d":[-132,110,112],"mao_e":"p.antebraco_d","mao_d":"p.punho_d"},
+  "parceiro": {"q":[40,34,0],"tr":157,"cab":160,"frente":1,"pe_e":[118,14,36],"pe_d":[112,14,-36],"mao_e":[-96,66,152],"mao_d":[-44,52,-150]},
+  "resumo": "Atravessado por trás: as pernas prendem um braço e as mãos prendem o outro.",
+  "papeis": {"voce":"Manter os dois braços presos e o peito colado nas costas.","parceiro":"Juntar os cotovelos ao corpo e livrar um braço primeiro."},
+  "contatos": [
+   ["voce.pe_d","As pernas fecham em volta de um braço."],
+   ["voce.mao_e","As mãos controlam o outro braço."],
+   ["voce.peito","O peito fica colado nas costas."],
+   ["parceiro.mao_e","Braço aberto: sem defesa para o pescoço."]
+  ],
+  "fontes": ["https://en.wikipedia.org/wiki/Crucifix_position","https://evolve-mma.com/blog/bjj-101-the-crucifix/"]
+ },
+ "pos-4-apoios": {
+  "posicao": "4-apoios-por-cima",
+  "camera": [-30,18],
+  "voce": {"q":[52,108,26],"tr":158,"cab":164,"frente":-1,"pe_e":[128,14,82],"joe_e":[64,46,72],"pe_d":[140,14,-30],"joe_d":[72,60,-8],"mao_e":"p.barriga@20,0,22","mao_d":"p.ombro_d"},
+  "parceiro": {"q":[42,86,0],"tr":188,"cab":196,"frente":-1,"pe_e":[66,15,28],"pe_d":[66,15,-28],"joe_e":[-24,18,34],"joe_d":[-24,18,-34],"mao_e":[-108,14,38],"mao_d":[-108,14,-38],"cot_e":[-54,16,40],"cot_d":[-54,16,-40]},
+  "resumo": "Um de joelhos e cotovelos no chão, o outro com o peso nas costas.",
+  "papeis": {"voce":"Peito nas costas e abrir espaço para o primeiro gancho.","parceiro":"Cotovelos colados nos joelhos, repor a guarda ou girar."},
+  "contatos": [
+   ["voce.peito","O peito pesa no alto das costas."],
+   ["voce.mao_e","A mão controla a barriga e o quadril."],
+   ["parceiro.cotovelo_e","Cotovelo junto do joelho: fecha a entrada do gancho."],
+   ["parceiro.joelho_e","Joelhos embaixo do corpo, de base."]
+  ],
+  "fontes": ["https://jitsuiq.com/positions/back/turtle-guard.html","https://digitsu.com/t/turtle"]
+ },
+ "pos-gravata-de-frente": {
+  "posicao": "gravata-de-frente-por-cima",
+  "camera": [-24,18],
+  "voce": {"q":[-122,96,0],"tr":10,"cab":4,"pe_e":[-262,14,60],"pe_d":[-262,14,-60],"joe_e":[-190,40,56],"joe_d":[-190,40,-56],"mao_e":"p.pescoco@30,0,4","mao_d":"p.ombro_d@0,-10,-24"},
+  "parceiro": {"q":[128,82,0],"tr":188,"cab":200,"frente":-1,"pe_e":[150,15,28],"pe_d":[150,15,-28],"joe_e":[62,18,34],"joe_d":[62,18,-34],"mao_e":[-40,30,60],"mao_d":[-20,14,-46]},
+  "resumo": "De frente, com o peito na nuca e o pescoço controlado.",
+  "papeis": {"voce":"Peso na nuca, quadril para trás e rodar para as costas ou finalizar.","parceiro":"Levantar a cabeça, controlar a mão do pescoço e andar para o lado."},
+  "contatos": [
+   ["voce.peito","O peito pesa na nuca e no ombro."],
+   ["voce.mao_e","A mão controla o queixo e o pescoço."],
+   ["voce.mao_d","A outra mão puxa o braço para longe do corpo."],
+   ["voce.pe_e","Pés longe: o peso cai nele."]
+  ],
+  "fontes": ["https://evolve-mma.com/blog/3-ways-to-use-the-front-headlock-in-bjj/","https://jitsuiq.com/grips/body-grips/front-headlock.html"]
+ },
+ "pos-costas": {
+  "posicao": "costas-atacando",
+  "camera": [-34,16],
+  "voce": {"q":[-58,28,0],"tr":82,"cab":70,"pe_e":[60,42,26],"joe_e":[8,66,84],"pe_d":[60,42,-26],"joe_d":[8,66,-84],"mao_e":"p.peito@34,8,-6","mao_d":"p.peito@34,-4,8","cot_e":[-10,170,56],"cot_d":[-10,100,-70]},
+  "parceiro": {"q":[6,28,0],"tr":84,"cab":84,"frente":1,"pe_e":[108,14,44],"pe_d":[108,14,-44],"joe_e":[76,74,50],"joe_d":[76,74,-50],"mao_e":"v.antebraco_e","mao_d":"v.antebraco_d"},
+  "resumo": "Peito nas costas, cinto de segurança e os dois ganchos.",
+  "papeis": {"voce":"Colar o peito, manter o cinto e atacar o pescoço.","parceiro":"Proteger o pescoço e levar as costas para o chão."},
+  "contatos": [
+   ["voce.mao_e","Um braço passa por cima do ombro."],
+   ["voce.mao_d","O outro passa por baixo da axila e fecha."],
+   ["voce.pe_e","Gancho por dentro da coxa."],
+   ["voce.peito","Peito colado: é isso que mantém a posição."]
+  ],
+  "fontes": ["https://digitsu.com/t/back-control","https://digitsu.com/t/seatbelt-control"]
+ },
+ "pos-truck": {
+  "posicao": "truck-por-cima",
+  "camera": [-30,26],
+  "voce": {"q":[-36,30,14],"tr":128,"cab":110,"pe_e":[72,40,-8],"joe_e":[10,70,70],"pe_d":[60,20,24],"joe_d":[16,46,-20],"mao_e":"p.cintura","mao_d":"p.tornozelo_d"},
+  "parceiro": {"q":[22,62,-24],"tr":22,"cab":16,"giro":-40,"frente":-1,"pe_e":[92,16,18],"joe_e":[34,18,22],"pe_d":[-70,70,-60],"joe_d":[4,92,-80],"mao_e":[150,14,40],"mao_d":[160,14,-50]},
+  "resumo": "Por trás e de lado, com uma perna do outro presa entre as pernas.",
+  "papeis": {"voce":"Manter a perna presa e controlar a outra para ir às costas.","parceiro":"Livrar a perna presa antes de ele esticar."},
+  "contatos": [
+   ["voce.pe_e","O gancho entra entre as pernas."],
+   ["voce.pe_d","O outro pé fecha e prende a perna."],
+   ["voce.mao_d","Controla a perna de longe."],
+   ["voce.mao_e","Segura o quadril por trás."]
+  ],
+  "fontes": ["https://jitsuiq.com/positions/back/truck-control.html","https://evolve-mma.com/blog/everything-you-need-to-know-about-the-truck-position-in-bjj/"]
+ },
+ "pos-crab-ride": {
+  "posicao": "crab-ride-por-cima",
+  "camera": [-30,16],
+  "voce": {"q":[-72,28,0],"tr":112,"cab":92,"pe_e":[34,52,20],"joe_e":[-16,84,56],"pe_d":[34,52,-20],"joe_d":[-16,84,-56],"mao_e":"p.quadril_e","mao_d":"p.quadril_d"},
+  "parceiro": {"q":[14,98,0],"tr":36,"cab":30,"frente":1,"pe_e":[34,14,48],"joe_e":[70,60,50],"pe_d":[34,14,-48],"joe_d":[70,60,-50],"mao_e":[150,60,50],"mao_d":[150,60,-50]},
+  "resumo": "Sentado atrás, com os peitos dos pés atrás dos joelhos do outro.",
+  "papeis": {"voce":"Segurar a faixa, levantar os ganchos e fazê-lo sentar no seu colo.","parceiro":"Baixar o quadril e livrar um joelho de cada vez."},
+  "contatos": [
+   ["voce.pe_e","Os ganchos empurram por trás dos joelhos."],
+   ["voce.mao_e","As mãos seguram a faixa ou o quadril."],
+   ["voce.quadril","Quadril perto: longe, os ganchos perdem força."],
+   ["parceiro.quadril","Este quadril é o alvo: precisa sentar."]
+  ],
+  "fontes": ["https://evolve-mma.com/blog/the-crab-ride-for-bjj-gi-and-no-gi/","https://digitsu.com/t/crab-ride"]
+ }
+}

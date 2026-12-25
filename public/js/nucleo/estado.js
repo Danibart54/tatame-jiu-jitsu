@@ -1,5 +1,6 @@
 import { melhorDomino, normalizarDomino } from '../jogos/domino.js';
 import { acompanhar, normalizarCaderno } from '../regras/caderno.js';
+import { juntarAlem, normalizarAlem } from '../regras/alem.js';
 import { normalizarSimulados } from '../regras/simulado.js';
 import { marcosDominio } from '../regras/faixas.js';
 import { marcosJogo } from '../regras/conquistas-jogo.js';
@@ -44,6 +45,8 @@ function estadoInicial() {
     jogos: { partidas: [], baralho: { ids: [], editadoEm: null }, principios: {}, consertos: {}, leitura: {}, simulados: [], domino: null },
     // Caderno da aula: [{ id, data, texto, tecnicaIds, treinoId?, criadoEm, editadoEm }].
     caderno: [],
+    // Além do tatame: como o corpo está e o hábito por dia, o hábito escolhido e os planos "se acontecer, eu faço".
+    alem: { dias: {}, habito: null, planos: { lista: [], em: '' } },
     // Perfil declarado pelo aluno (Progresso → Ajustes); vale o editado por último.
     perfil: { faixa: '', estilo: '', guardas: [], editadoEm: null },
     // Técnicas que finalizaram/passaram o aluno e ainda não têm defesa ligada na base: id → vezes.
@@ -106,6 +109,7 @@ export function migrar(salvo) {
     cadeia: { ...ini.cadeia, ...salvo.cadeia, partidas: salvo.cadeia?.partidas ?? [] },
     jogos: normalizarJogos(salvo.jogos),
     caderno: normalizarCaderno(salvo.caderno),
+    alem: normalizarAlem(salvo.alem),
     excluidos: { ...salvo.excluidos },
     perfil: { ...ini.perfil, ...salvo.perfil, guardas: Array.isArray(salvo.perfil?.guardas) ? salvo.perfil.guardas : [] },
     defesasFaltando: { ...salvo.defesasFaltando },
@@ -328,6 +332,7 @@ export function mesclar(local, remoto) {
     simulacoes: unir(velho.simulacoes, novo.simulacoes, 'id').sort((x, y) => x.ts - y.ts || x.id.localeCompare(y.id)),
     treinos: unir(velho.treinos, novo.treinos, 'id', maisNovo),
     caderno: normalizarCaderno(unir(velho.caderno, novo.caderno, 'id', maisNovo)),
+    alem: juntarAlem(velho.alem, novo.alem),
     pesos: unir(velho.pesos, novo.pesos, 'data').sort((x, y) => x.data.localeCompare(y.data)),
     pausas: juntarPausas(velho.pausas, novo.pausas),
     jogos: {
@@ -1048,6 +1053,22 @@ export function meuJogo() {
     .sort((a, b) => b.vezes - a.vezes || a.id.localeCompare(b.id)).slice(0, 5);
   return { n, preliminar, inicio, eu, sofri, tipo, calculado, declarado, origem, entram, complicam };
 }
+// ---------- além do tatame ----------
+/** Respostas do corpo ou hábito do dia; `habito: null` desmarca. */
+export function marcarDiaAlem(data, campos) {
+  const dia = { ...estado.alem.dias[data], ...campos, em: new Date().toISOString() };
+  estado.alem = normalizarAlem({ ...estado.alem, dias: { ...estado.alem.dias, [data]: dia } });
+  salvar();
+}
+export function escolherHabito(id) {
+  estado.alem = normalizarAlem({ ...estado.alem, habito: { id, em: new Date().toISOString() } });
+  salvar();
+}
+export function salvarPlanos(lista) {
+  estado.alem = normalizarAlem({ ...estado.alem, planos: { lista, em: new Date().toISOString() } });
+  salvar();
+}
+
 // ---------- caderno da aula ----------
 /** Cria ou edita uma anotação. */
 export function salvarNota({ id, data, texto, tecnicaIds = [], treinoId }) {

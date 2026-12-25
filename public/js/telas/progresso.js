@@ -1,3 +1,4 @@
+import { montarLembrete } from './lembrete.js';
 import { faixasHtml } from './faixas.js';
 import { montarCriador } from './criador.js';
 import { abrirTreino } from './treino.js';
@@ -384,6 +385,7 @@ export function renderProgresso(el, irPara) {
       : `
         <p class="sutil pequeno">Entre com a sua conta Google em cada aparelho (celular e computador) e todo o progresso fica salvo na nuvem e aparece em todos. O que já está neste aparelho é juntado ao da nuvem no primeiro login, sem perder nada.</p>
         <button type="button" class="botao largo" data-entrar>Entrar com Google</button>`}
+      <div data-lembrete></div>
       <fieldset><legend>Tema</legend><div class="chips">
         ${[['auto', 'Automático'], ['claro', 'Claro'], ['escuro', 'Escuro']].map(([v, r]) => `<button type="button" class="chip" data-tema="${v}" aria-pressed="${tema === v}">${r}</button>`).join('')}
       </div></fieldset>
@@ -429,6 +431,7 @@ ${backupHtml(usuario)}
       alvo.scrollIntoView({ block: 'start' });
     };
   }
+  montarLembrete(el.querySelector('[data-lembrete]'));
   montarCriador(el.querySelector('[data-criador]'));
   montarRolas(el.querySelector('[data-rolas]'));
   montarMapaJogo(el.querySelector('[data-mapa-jogo]'));

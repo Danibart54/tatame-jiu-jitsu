@@ -1,4 +1,5 @@
-// Jogos de leitura com o boneco: Sombra (que posição é e quem manda), Três segundos antes (o que vem agora) e Onde está o peso?
+// Jogos de leitura com o boneco: Sombra (que posição é e quem manda), Acerte o contato (o que segura a posição),
+// Três segundos antes (o que vem agora) e Onde está o peso?
 import { esqueleto, espelhar, projetar, trocar } from './boneco.js';
 import { sorteador } from '../nucleo/sorteio.js';
 
@@ -11,13 +12,20 @@ export const VANTAGENS = { voce: 'Você (azul)', parceiro: 'Ele (amarelo)', igua
 /** "Montada – por baixo" → "Montada". */
 export const familia = (posicao) => posicao.nome.split(' – ')[0];
 
-/** Quem controla a posição. Na guarda os dois têm jogo: embaixo raspa e finaliza, em cima passa. */
+/** Quem controla a posição. Na guarda os dois têm jogo; no ataque às pernas e na passagem já feita, não. */
+const DE_QUEM_ATACA = ['leg-drag-por-cima', 'saddle-atacando', 'ashi-garami-atacando'];
 export function vantagem(posicao) {
-  if (['guarda', 'passagem'].includes(posicao.faixa_mapa)) return 'igual';
+  const dupla = [posicao.id, posicao.par], ataque = DE_QUEM_ATACA.find((id) => dupla.includes(id));
+  if (ataque) return ataque === posicao.id ? 'voce' : 'parceiro';
+  if (!posicao.par || posicao.par === posicao.id || ['guarda', 'passagem'].includes(posicao.faixa_mapa)) return 'igual';
   return posicao.lado === 'por-cima' ? 'voce' : 'parceiro';
 }
 
-/** Guarda aberta e fechada se confundem no desenho: nunca disputam a mesma pergunta. */
+/** Guardas que se confundem no desenho nunca disputam a mesma pergunta: valem só a fechada, a meia e as abertas. */
+function grupo(posicao) {
+  if (!['guarda', 'passagem'].includes(posicao.faixa_mapa)) return posicao.id.replace(/-(por-cima|por-baixo|atacando|defendendo)$/, '');
+  return /^guarda-fechada/.test(posicao.id) ? 'fechada' : /^(meia-guarda|lockdown|headquarters)/.test(posicao.id) ? 'meia' : 'aberta';
+}
 const parecidas = (a, b) => a === b || (/^guarda/i.test(a) && /^guarda/i.test(b));
 
 const juntas = (pose) => {
@@ -29,31 +37,66 @@ export function diferenca(a, b) {
   return x.reduce((s, p, i) => s + Math.hypot(p[0] - y[i][0], p[1] - y[i][1]), 0) / x.length;
 }
 
-/** Recorte do desenho em volta dos corpos, para caber grande numa opção pequena. */
-export function recorte(...poses) {
-  const p = poses.flatMap(juntas), xs = p.map((q) => q[0]), ys = p.map((q) => q[1]), m = 46;
-  const x = Math.min(...xs) - m, y = Math.min(...ys) - m;
-  return [x, y, Math.max(...xs) + m - x, Math.max(...ys) + m - y].map(Math.round).join(' ');
-}
-
 /** Primeiro o que nunca apareceu, depois o que foi errado, por fim o mais antigo. */
-function escolher(lista, feitos, s) {
+function escolher(lista, feitos, s, quantas = RODADA) {
   const peso = (x) => (!feitos[x.id] ? 0 : feitos[x.id].resultado === 'errou' ? 1 : 2);
-  return s.misturar(lista).sort((a, b) => peso(a) - peso(b) || (feitos[a.id]?.em ?? '').localeCompare(feitos[b.id]?.em ?? '')).slice(0, RODADA);
+  return s.misturar(lista).sort((a, b) => peso(a) - peso(b) || (feitos[a.id]?.em ?? '').localeCompare(feitos[b.id]?.em ?? '')).slice(0, quantas);
 }
 
-export function rodadaSombra(banco, posicoes, feitos, chave) {
-  const s = sorteador(chave), porId = new Map(posicoes.map((p) => [p.id, p]));
-  const lista = (banco.sombras ?? []).filter((id) => banco.poses[id]);
-  const familias = [...new Set(lista.map((id) => familia(porId.get(banco.poses[id].posicao))))];
-  return escolher(lista.map((id) => ({ id: 'sombra:' + id, pose: id })), feitos, s).map((x) => {
-    const pose = structuredClone(banco.poses[x.pose]);
-    let posicao = porId.get(pose.posicao);
-    if (s.acaso() < 0.5) { trocar(pose); posicao = porId.get(posicao.par); }
+/** As posições do atlas que têm os dois corpos em jogo, com nome curto e grupo. */
+function doAtlas(atlas, posicoes) {
+  return posicoes.filter((p) => atlas.posicoes[p.id] && !atlas.posicoes[p.id].trocar && p.id !== 'em-pe-agarrado')
+    .map((posicao) => ({ chave: atlas.posicoes[posicao.id].pose, posicao, familia: familia(posicao), grupo: grupo(posicao), pose: atlas.poses[atlas.posicoes[posicao.id].pose].pose }));
+}
+/** A mesma pose vista pelos dois lados e espelhada: a menor diferença entre dois desenhos. */
+const distancias = new Map();
+function distintas(a, b) {
+  const chave = [a.chave, b.chave].sort().join('|');
+  if (!distancias.has(chave)) {
+    const outras = [0, 1, 2, 3].map((n) => { const p = structuredClone(b.pose); if (n & 1) trocar(p); if (n & 2) espelhar(p); return p; });
+    distancias.set(chave, Math.min(...outras.map((p) => diferenca(a.pose, p))));
+  }
+  return distancias.get(chave) >= DIFERENCA;
+}
+/** De que lado você está nesta rodada; a pose acompanha. */
+function sortearLado(x, porId, s) {
+  const pose = structuredClone(x.pose), outro = x.posicao.par && x.posicao.par !== x.posicao.id ? porId.get(x.posicao.par) : null;
+  if (!outro || s.acaso() < 0.5) return { pose, posicao: x.posicao, trocou: false };
+  trocar(pose);
+  return { pose, posicao: outro, trocou: true };
+}
+
+export function rodadaSombra(atlas, posicoes, feitos, chave) {
+  const s = sorteador(chave), porId = new Map(posicoes.map((p) => [p.id, p])), todas = doAtlas(atlas, posicoes);
+  return escolher(todas.map((x) => ({ ...x, id: 'sombra:' + x.chave })), feitos, s).map((x) => {
+    const { pose, posicao } = sortearLado(x, porId, s);
     if (s.acaso() < 0.5) espelhar(pose);
-    const certa = familia(posicao);
-    return { ...x, pose, posicao, certa, vantagem: vantagem(posicao),
-      opcoes: s.misturar([certa, ...s.misturar(familias.filter((f) => !parecidas(f, certa))).slice(0, 3)]) };
+    const outras = s.misturar(todas.filter((o) => o.grupo !== x.grupo && distintas(x, o))), usados = new Set();
+    const erradas = outras.filter((o) => !usados.has(o.grupo) && usados.add(o.grupo)).slice(0, 3).map((o) => o.familia);
+    return { id: x.id, camera: atlas.poses[x.chave].camera, resumo: atlas.poses[x.chave].resumo, pose, posicao, certa: x.familia, vantagem: vantagem(posicao), opcoes: s.misturar([x.familia, ...erradas]) };
+  });
+}
+
+/* ---------- Acerte o contato ---------- */
+const CITA = { mao: /\bmãos?\b/i, pe: /\bpés?\b|gancho/i, joelho: /joelho/i, quadril: /quadril/i, peito: /peito/i, cabeca: /cabeça/i, cotovelo: /cotovelo/i, canela: /canela/i, ombro: /ombro/i };
+const parteDe = (ponto) => ponto.split('.')[1].split('_')[0];
+const palavras = (texto) => new Set(texto.toLowerCase().normalize('NFD').replace(/[^a-z ]/g, '').split(' ').filter((p) => p.length > 3));
+/** Dois contatos que fazem quase a mesma coisa teriam duas respostas certas. */
+const semelhantes = (a, b) => { const x = palavras(a), y = palavras(b); return [...x].filter((p) => y.has(p)).length / Math.min(x.size, y.size) >= 0.4; };
+/** Perguntas possíveis: o texto não pode citar a própria parte do corpo nem servir para outro ponto. */
+export function contatosPerguntaveis(atlas, posicoes) {
+  return doAtlas(atlas, posicoes).flatMap((x) => {
+    const { contatos } = atlas.poses[x.chave];
+    return contatos.map((c, i) => ({ ...x, id: `contato:${x.chave}:${i}`, i, texto: c.texto }))
+      .filter(({ i }) => !CITA[parteDe(contatos[i].ponto)]?.test(contatos[i].texto) && contatos.every((c, k) => k === i || !semelhantes(c.texto, contatos[i].texto)));
+  });
+}
+export function rodadaContato(atlas, posicoes, feitos, chave) {
+  const s = sorteador(chave), porId = new Map(posicoes.map((p) => [p.id, p])), usadas = new Set(), fila = escolher(contatosPerguntaveis(atlas, posicoes), feitos, s, Infinity);
+  // Uma pergunta por posição: a rodada passa por cinco lugares diferentes da luta.
+  return fila.filter((x) => !usadas.has(x.chave) && usadas.add(x.chave)).slice(0, RODADA).map((x) => {
+    const { pose, posicao, trocou } = sortearLado(x, porId, s), outro = (p) => (trocou ? p.replace(/^(voce|parceiro)/, (q) => (q === 'voce' ? 'parceiro' : 'voce')) : p);
+    return { id: x.id, camera: atlas.poses[x.chave].camera, pose, posicao, texto: x.texto, certo: x.i, contatos: atlas.poses[x.chave].contatos.map((c) => ({ ponto: outro(c.ponto), texto: c.texto })) };
   });
 }
 
@@ -87,21 +130,6 @@ function alternativas(m, banco) {
 export function rodadaAntes(banco, feitos, chave) {
   const s = sorteador(chave);
   return escolher(momentos(banco), feitos, s).map((m) => ({ ...m, opcoes: s.misturar(m.opcoes) }));
-}
-
-/** Validação do gerador. */
-export function validarSombras(lista, banco, posicoes) {
-  const exigir = (ok, texto) => { if (!ok) throw Error('Sombra · ' + texto); };
-  exigir(Array.isArray(lista) && new Set(lista).size === lista.length, 'lista inválida ou repetida');
-  const porId = new Map(posicoes.map((p) => [p.id, p]));
-  for (const id of lista) {
-    exigir(typeof id === 'string' && Object.hasOwn(banco.poses, id), 'pose inexistente: ' + id);
-    exigir(!id.startsWith('esq-'), id + ' · esquema ainda não conferido');
-    const p = porId.get(banco.poses[id].posicao);
-    exigir(['por-cima', 'por-baixo'].includes(p?.lado) && porId.has(p.par), id + ' · posição sem os dois lados');
-  }
-  exigir(!lista.length || new Set(lista.map((id) => familia(porId.get(banco.poses[id].posicao)))).size >= 4, 'são precisas quatro posições diferentes');
-  return lista;
 }
 
 /* ---------- Onde está o peso? ---------- */

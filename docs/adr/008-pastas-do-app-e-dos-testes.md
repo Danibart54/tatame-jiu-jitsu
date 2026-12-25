@@ -22,6 +22,6 @@ restauração de versões antigas dependem desses caminhos.
 
 ## Consequências
 
-- Módulo novo entra na pasta certa e na lista `ARQUIVOS` de `public/sw.js`; `tools/checar-app.mjs` cobra.
+- Módulo novo entra na pasta certa. `node tools/versionar.mjs` escreve a lista `ARQUIVOS` de `public/sw.js`; os testes cobram.
 - `tools/testes/sw.test.mjs` cobra que tudo o que a abertura importa seja guardado na instalação.
 - Decisões, propostas e relatórios antigos citam os caminhos da época e não foram reescritos.

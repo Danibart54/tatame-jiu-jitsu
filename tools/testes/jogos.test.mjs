@@ -5,6 +5,8 @@ import { base, definirPosicoes, posicaoDoTexto, serveNoFoco, tecnica } from '../
 import * as B from '../../public/js/jogos/baralho.js';
 import * as E from '../../public/js/nucleo/estado.js';
 import * as L from '../../public/js/jogos/leitura.js';
+import { lugar } from '../../public/js/jogos/boneco3d.js';
+import { trocar } from '../../public/js/jogos/boneco.js';
 import { rodada } from '../../public/js/jogos/principio-secreto.js';
 import { REGRAS, comDor, descobertas, filaRegras, normalizarRegra } from '../../public/js/jogos/regra-do-dia.js';
 import { somarDias } from '../../public/js/nucleo/datas.js';
@@ -161,21 +163,50 @@ test('estado: jogos são unidos entre aparelhos sem perder nem duplicar', () => 
 });
 
 test('sombra: quatro opções sem ambiguidade, com a posição do lado certo', () => {
-  const banco = ler('bonecos.json'), { posicoes } = ler('posicoes.json'), vistas = new Set();
+  const atlas = ler('atlas.json'), { posicoes } = ler('posicoes.json'), vistas = new Set();
   for (let i = 0; i < 80; i++) {
-    const r = L.rodadaSombra(banco, posicoes, {}, i * 7919);
+    const r = L.rodadaSombra(atlas, posicoes, {}, i * 7919);
     assert.equal(r.length, L.RODADA);
     for (const x of r) {
       vistas.add(x.posicao.id);
       assert.equal(new Set(x.opcoes).size, 4);
       assert.ok(x.opcoes.includes(x.certa));
-      if (/^Guarda/.test(x.certa)) assert.equal(x.opcoes.filter((o) => /^Guarda/.test(o)).length, 1);
-      // Por cima, fora da guarda, quem manda é você. O quadril do dono da vantagem fica mais alto ou ao lado.
-      assert.equal(x.vantagem, /^guarda/.test(x.posicao.id) ? 'igual' : x.posicao.lado === 'por-cima' ? 'voce' : 'parceiro');
-      if (x.vantagem !== 'igual' && x.certa !== 'Costas') assert.equal(x.pose.voce.quadril[1] > x.pose.parceiro.quadril[1], x.vantagem === 'voce');
+      // Guardas abertas se confundem no desenho: só uma por pergunta. A fechada é outra coisa.
+      assert.ok(x.opcoes.filter((o) => /^Guarda/.test(o) && !/fechada/.test(o)).length <= 1, x.opcoes.join(' | '));
+      // Na guarda os dois jogam; na montada, nos 100 kg e nas costas manda quem está por cima.
+      assert.equal(x.vantagem, L.vantagem(x.posicao));
+      if (/^guarda/.test(x.posicao.id)) assert.equal(x.vantagem, 'igual');
+      if (/^(montada|cem-kg|joelho-na-barriga)/.test(x.posicao.id)) {
+        assert.equal(x.vantagem, x.posicao.lado === 'por-cima' ? 'voce' : 'parceiro');
+        assert.equal(x.pose.voce.quadril[1] > x.pose.parceiro.quadril[1], x.vantagem === 'voce');
+      }
     }
   }
   assert.ok(vistas.size >= 12, 'aparecem os dois lados das posições');
+});
+
+test('acerte o contato: cinco posições diferentes, uma resposta e o lado certo', () => {
+  const atlas = ler('atlas.json'), { posicoes } = ler('posicoes.json'), vistos = new Set();
+  const todos = L.contatosPerguntaveis(atlas, posicoes);
+  assert.ok(todos.length >= 60, todos.length + ' perguntas');
+  assert.equal(new Set(todos.map((x) => x.id)).size, todos.length);
+  for (let i = 0; i < 40; i++) {
+    const r = L.rodadaContato(atlas, posicoes, {}, i * 31 + 7);
+    assert.equal(new Set(r.map((x) => x.id.split(':')[1])).size, L.RODADA);
+    for (const x of r) {
+      vistos.add(x.id);
+      assert.ok(x.contatos.length >= 3 && x.contatos[x.certo].texto === x.texto);
+      for (const c of x.contatos) assert.ok(lugar(x.pose, c.ponto).em.every(Number.isFinite));
+      // Quando você joga do outro lado, o corpo e o nome do ponto trocam juntos.
+      const original = atlas.poses[x.id.split(':')[1]], a = original.contatos[x.certo].ponto, perto = (p, q) => Math.hypot(...p.map((v, k) => v - q[k]));
+      const trocou = a.slice(0, 5) !== x.contatos[x.certo].ponto.slice(0, 5);
+      const outra = structuredClone(original.pose);
+      if (trocou) trocar(outra);
+      const altura = lugar(outra, x.contatos[x.certo].ponto).em;
+      assert.ok(perto(altura, lugar(x.pose, x.contatos[x.certo].ponto).em) < 0.01);
+    }
+  }
+  assert.ok(vistos.size > 40);
 });
 
 test('três segundos antes: uma certa e duas bem diferentes, do passo seguinte da ficha', () => {

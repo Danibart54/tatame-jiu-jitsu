@@ -1,5 +1,7 @@
 # 15 posições para criar os bonecos
 
+> **Histórico.** Desde 25/12/2026 as posições são montadas pelo programa a partir dos contatos ([ADR 009](../adr/009-bonecos-por-contato-e-3d.md)). Ninguém precisa mais fazer estas à mão.
+
 Cada esquema já é uma pose de rascunho dentro do editor. Você parte dela e acerta os contatos, em vez de começar do zero.
 **Azul é você. Amarelo é o parceiro.** Os números marcam os contatos que definem a posição.
 

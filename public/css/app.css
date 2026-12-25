@@ -200,7 +200,7 @@ main { max-width: 760px; margin: 0 auto; padding: 0 16px; outline: none; }
 .chip.tecnica { text-align: left; }
 
 label.campo { display: block; font-weight: 600; margin: 12px 0 6px; }
-input[type="text"], input[type="search"], input[type="number"], input[type="date"], input[type="url"], textarea, select {
+input[type="text"], input[type="search"], input[type="number"], input[type="date"], input[type="time"], input[type="url"], textarea, select {
   width: 100%; min-height: 44px; padding: 10px 12px; border-radius: var(--raio-controle); border: 1.5px solid var(--borda-campo);
   background: var(--superficie); color: var(--texto); font: inherit;
 }
@@ -584,13 +584,9 @@ details.placar[open] { padding-bottom: 12px; }
 .lista > li.lacuna .nome { font-weight: 600; color: var(--texto); }
 .lista > li.lacuna .meta { font-size: .875rem; }
 
-/* ---------- Desenhos de posição (piloto do item 18) ---------- */
-[data-voce="cima"]  { --pz-cor-cima: var(--fita); --pz-cor-baixo: currentColor; --pz-contorno-cima: var(--fita-contorno); --pz-contorno-baixo: transparent; }
-[data-voce="baixo"] { --pz-cor-cima: currentColor; --pz-cor-baixo: var(--fita); --pz-contorno-cima: transparent; --pz-contorno-baixo: var(--fita-contorno); }
+/* ---------- Desenhos de posição (atlas, css/boneco.css) ---------- */
 .desenho-posicao { max-width: 280px; }
 .desenho-posicao:empty { min-height: 0; }
-.posicao { display: block; width: 100%; height: auto; aspect-ratio: 240 / 150; color: var(--texto); }
-.cartao .posicao, .ficha .posicao { --pz-recorte: var(--superficie); }
 /* Ficha: partida e chegada lado a lado (cada desenho com 120 px ou mais em 360 px). */
 .rota-posicoes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-3); margin-top: 2px; }
 .rota-pos { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -602,8 +598,6 @@ details.placar[open] { padding-bottom: 12px; }
 .ficha-plano h3 { color: var(--primaria-texto); font: 700 1rem var(--fonte-texto); }
 .ficha-plano .nome-plano, .mapa-titulo { font: 700 2rem/1.06 var(--fonte-titulo); margin: 0 0 var(--e-3); }
 .arte-plano { max-width: 240px; margin: var(--e-3) auto; position: relative; isolation: isolate; }
-.arte-plano:not(:empty)::before { content: ""; position: absolute; inset: 0; margin: auto; width: 61%; aspect-ratio: 1; background: var(--sol); border-radius: 50%; z-index: -1; }
-.arte-plano .posicao { color: var(--sobre-sol); --pz-recorte: var(--superficie); }
 .mapa-transicao { margin: var(--e-3) 0; background: var(--sol-suave); padding: var(--e-3); border-radius: var(--raio-controle); }
 .mapa-transicao .rota-posicoes { gap: var(--e-6); position: relative; text-align: center; }
 .mapa-transicao .rota-posicoes::before { content: "→"; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); color: var(--primaria-texto); font-size: 1.5rem; }
@@ -1130,19 +1124,4 @@ h2,h3,h4 { letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere;
 .rascunho-treino { margin-bottom: var(--e-3); }
 #dia-treino { width: 100%; max-width: 16rem; }
 
-/* Barrigada · o desenho é carregado somente na ficha S01. */
 .estudo-fontes { min-width: 0; }
-.upa { margin-top: var(--e-4); padding: clamp(10px,2vw,20px); }
-.upa-cabeca, .upa-acoes { display:flex; align-items:center; gap:8px; justify-content:space-between; flex-wrap:wrap; }
-.upa-cabeca { font-size: .85rem; font-weight: 650; }
-.upa-cabeca h3 { margin: 0; font-size: 1.12rem; }
-.upa-cabeca b { margin-left:auto; }
-.upa-cabeca span::before { content:''; display:inline-block; width:14px; height:14px; margin-right:5px; vertical-align:-2px; }
-.upa-eu::before { background:#285c96; border:2px solid #0b274c; border-radius:50%; }
-.upa-par::before { background:var(--sol); border:2px dashed #5C4700; border-radius:4px; }
-.upa svg { width:100%; display:block; margin-block:12px; border-radius:12px; }
-.upa-cima { position:relative; max-width:460px; margin-inline:auto; }
-.upa-cima span { position:absolute; left:10px; bottom:18px; font-size:.8rem; font-weight:650; color:var(--texto-2); }
-.upa input[type=range] { width:100%; min-height:44px; accent-color:var(--primaria); margin:0; padding:0; cursor:ew-resize; }
-.upa-acoes .botao { min-height:44px; font-size:.875rem; padding:8px; flex:1; }
-.upa p { margin-top:12px; margin-bottom:0; min-height:3em; }

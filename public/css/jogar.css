@@ -52,8 +52,17 @@
 .regras-luta { padding-left: var(--e-5); }
 .regras-luta li + li { margin-top: var(--e-1); }
 
+.sombra-cena { position: absolute; inset: 0; }
+.sombra-cena .boneco3d-mini { border-radius: 0; }
+.frase-contato { margin: 0 0 var(--e-3); padding: var(--e-3) var(--e-4); background: var(--sol-suave); border-left: 4px solid var(--primaria-linha); border-radius: var(--raio-controle); font: 600 1.25rem/1.3 var(--fonte-titulo); }
+.leitura .respostas.numeros { grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); margin-top: var(--e-3); }
+.outros-contatos { list-style: none; margin: var(--e-2) 0; padding: 0; }
+.outros-contatos li { padding: 2px 0; }
+
 /* Congela e conserta. Só os pontos travam a rolagem da página. */
-.conserta svg[data-cena] { width: 100%; max-width: 640px; display: block; margin: var(--e-3) auto; border-radius: var(--raio-controle); border: 1px solid var(--costura); user-select: none; -webkit-user-select: none; }
+.cena-conserta { position: relative; max-width: 640px; margin: var(--e-3) auto; aspect-ratio: 640 / 404; border-radius: var(--raio-controle); border: 1px solid var(--costura); overflow: hidden; background: radial-gradient(ellipse 75% 60% at 50% 62%, #F7F9FC, var(--tatame) 72%, var(--tatame-linha)); }
+.cena-conserta > * { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cena-conserta svg { user-select: none; -webkit-user-select: none; }
 .conserta .ponto { cursor: grab; touch-action: none; }
 .conserta .toque { fill: transparent; touch-action: none; }
 .conserta .marca { fill: var(--superficie); stroke: var(--primaria); stroke-width: 4; pointer-events: none; }
@@ -65,27 +74,19 @@
 
 /* Sombra e Três segundos antes */
 .leitura .cena { position: relative; display: grid; place-items: center; margin: var(--e-3) auto; max-width: 640px; aspect-ratio: 16 / 9; border: 1px solid var(--costura); border-radius: var(--raio-controle); overflow: hidden; background: var(--superficie); }
-.leitura .cena svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .leitura .cena .botao { position: relative; }
 .leitura .respostas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: var(--e-2); }
 .leitura .respostas .botao { min-height: 48px; }
-.leitura [aria-pressed="true"] { border-color: var(--primaria-linha); background: var(--sol-suave); }
+.leitura .botao[aria-pressed="true"] { border-color: var(--primaria-linha); background: var(--sol-suave); }
 .opcoes-pose { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: var(--e-2); }
 .opcoes-pose button { display: grid; gap: var(--e-1); padding: var(--e-2); font: inherit; font-weight: 700; color: var(--texto); background: var(--superficie); border: 1.5px solid var(--borda-campo); border-radius: var(--raio-controle); cursor: pointer; }
 .opcoes-pose button:disabled { cursor: default; }
-.opcoes-pose svg { width: 100%; height: 110px; }
 .leitura button.certo { border: 2.5px solid var(--certo); color: var(--texto); opacity: 1; }
 .leitura button.errado { border: 2.5px dashed var(--primaria-linha); color: var(--texto); opacity: 1; }
 .marca-resposta { display: inline-flex; justify-content: center; margin-inline-start: var(--e-1); }
 .marca-resposta svg { width: 20px; height: 20px; position: static; }
 .leitura [hidden] { display: none; }
 .leitura h3 { margin: var(--e-4) 0 var(--e-2); }
-.ponto-peso { cursor: pointer; }
-.ponto-peso .toque { fill: transparent; }
-.ponto-peso .marca { fill: var(--superficie); stroke: var(--primaria); stroke-width: 4; }
-.ponto-peso text { font: 700 21px var(--fonte-titulo); fill: var(--texto); }
-.ponto-peso.certo { cursor: default; }
-.ponto-peso.certo .marca { r: 21px; fill: var(--certo-suave); stroke: var(--certo); stroke-width: 6; }
 
 /* Efeito dominó */
 .domino { max-width: 720px; margin-inline: auto; }

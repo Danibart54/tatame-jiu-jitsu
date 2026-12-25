@@ -248,7 +248,7 @@ export function renderTecnica(el, id, irPara) {
     ${base.tecnicasComBoneco?.includes(t.id)?'<button type="button" class="botao secundario ver-movimento" data-ver-movimento>Ver movimento com bonecos</button>':''}
     <div class="estudo-video">
     <div class="estudo-fontes"><div data-video></div>
-      ${base.tecnicasComBoneco?.includes(t.id)?'<section class="cartao upa" id="movimento" tabindex="-1" aria-label="Bonecos articulados">Carregando movimento…</section>':''}
+      ${base.tecnicasComBoneco?.includes(t.id)?'<section class="cartao mov" id="movimento" tabindex="-1" aria-label="Bonecos articulados">Carregando movimento…</section>':''}
     </div>
     <div class="estudo-ficha">
     <div class="linha sem-quebra mt-3">${pontaTecnicaHtml(p, { tamanho: 'm' })}<p class="sutil pequeno sem-margem">${p.tentativas ? `${p.tentativas} análise(s), ${p.perguntas ? Math.round((p.acertos / p.perguntas) * 100) : 0}% de acerto.` : 'Ainda não estudada.'}

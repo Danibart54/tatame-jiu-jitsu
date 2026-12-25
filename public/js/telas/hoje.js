@@ -171,7 +171,7 @@ function ritmoHtml() {
 }
 
 const ATALHOS = [['#/caderno', 'caderno', 'Caderno da aula'], ['#/simulado', 'prancheta', 'Exame simulado'], ['#/professor', 'conversa', 'Professor particular'],
-  ['#/filme', 'camera', 'Analisar meu rola'], ['#/planejamento', 'agenda', 'Planejar semana'], ['#/mobilidade', 'corpo', 'Mobilidade']];
+  ['#/filme', 'camera', 'Analisar meu rola'], ['#/planejamento', 'agenda', 'Planejar semana'], ['#/alem', 'coracao', 'Além do tatame']];
 
 export function renderHoje(el, irPara) {
   const data = hoje();

@@ -1,5 +1,7 @@
 # Tatame · Bonecos articulados
 
+**Caminho normal hoje** ([ADR 009](../../docs/adr/009-bonecos-por-contato-e-3d.md)): escreva a receita em `data/boneco/`, rode `node tools/boneco/montar.mjs` e confira com `node tools/boneco/folha.mjs`. O editor abaixo serve para rascunhos e para as seis técnicas obrigatórias.
+
 ## Editor local
 
 [Baixe o editor portátil](https://github.com/Danibart54/tatame-jiu-jitsu/raw/refs/heads/main/tools/boneco/editor.html) e abra o HTML no navegador. Funciona sem instalar dependências ou iniciar servidor.
@@ -12,7 +14,7 @@
 
 ## Comparação · etapa 1
 
-Primeiro teste do [boneco articulado](../../docs/plano-boneco.md). O azul representa você. O laranja representa seu parceiro.
+Primeiro teste do [boneco articulado](../../docs/plano-boneco.md). O azul representa você. O amarelo representa seu parceiro.
 
 Antes de abrir as instruções, tente identificar o que você prende, para onde faz força e em que posição termina. Observe também o que muda à direita.
 

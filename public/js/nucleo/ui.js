@@ -167,61 +167,24 @@ export function embaralhar(arr) {
   return a;
 }
 
-// ---------- Desenhos de posição (piloto do item 18) ----------
-// Você na fita vermelha, o parceiro na cor do texto. O SVG entra inline (fetch + DOMParser)
-// para seguir var(--fita) e currentColor nos dois temas; data-voce="cima"/"baixo" troca o lado.
-// Se o arquivo faltar, a tela segue sem desenho e sem erro. Não usar em listas (abaixo de ~96 px some).
+// ---------- Desenhos de posição ----------
+// A pose vem do atlas (data/atlas.json); você é sempre o azul. O motor 3D só baixa quando há um desenho na tela.
+// Sem internet na primeira vez, a tela segue sem desenho e sem erro.
 
-/** id da posição (data/posicoes.json) → [arquivo em img/posicoes/, lado de "você"]. */
-export const DESENHOS_POSICAO = {
-  'guarda-fechada-por-baixo': ['guarda-fechada', 'baixo'],
-  'guarda-fechada-por-cima': ['guarda-fechada', 'cima'],
-  '100kg-por-cima': ['cem-kg', 'cima'],
-  '100kg-por-baixo': ['cem-kg', 'baixo'],
-  'montada-por-cima': ['montada', 'cima'],
-  'montada-por-baixo': ['montada', 'baixo'],
-};
-export const temDesenho = (posId) => !!DESENHOS_POSICAO[posId];
+/** Lugar do desenho no HTML; ele chega depois com montarDesenhos(el). Fim de luta não tem desenho. */
+export const desenhoPosicaoHtml = (posId, classe = '') => (posId && !['finalizacao', 'exercicio-individual'].includes(posId) ? `<div class="desenho-posicao${classe ? ` ${classe}` : ''}" data-desenho="${esc(posId)}"></div>` : '');
 
-/** Lugar do desenho no HTML; o SVG chega depois com montarDesenhos(el). */
-export const desenhoPosicaoHtml = (posId, classe = '') => (temDesenho(posId) ? `<div class="desenho-posicao${classe ? ` ${classe}` : ''}" data-desenho="${esc(posId)}"></div>` : '');
-
-const cacheDesenhos = new Map(); // arquivo → Promise<Element|null>
-let contadorDesenho = 0;
-function carregarDesenho(arquivo) {
-  if (!cacheDesenhos.has(arquivo)) {
-    cacheDesenhos.set(arquivo, fetch(`img/posicoes/${arquivo}.svg`)
-      .then((r) => (r.ok ? r.text() : null))
-      .then((txt) => {
-        if (!txt) return null;
-        const svg = new DOMParser().parseFromString(txt, 'image/svg+xml').documentElement;
-        return svg?.nodeName === 'svg' ? svg : null;
-      })
-      .catch(() => null));
-  }
-  return cacheDesenhos.get(arquivo);
-}
-
-/** Troca os lugares [data-desenho] de `el` pelos SVGs. Lugar sem arquivo some. */
-export function montarDesenhos(el) {
-  el.querySelectorAll('[data-desenho]').forEach(async (lugar) => {
-    const [arquivo, voce] = DESENHOS_POSICAO[lugar.dataset.desenho] ?? [];
-    const modelo = arquivo ? await carregarDesenho(arquivo) : null;
-    if (!modelo || !lugar.isConnected) { lugar.remove(); return; }
-    const svg = document.importNode(modelo, true);
-    // ids únicos: o mesmo desenho pode aparecer duas vezes na tela (partida e chegada).
-    const suf = `-${++contadorDesenho}`;
-    svg.querySelectorAll('[id]').forEach((n) => { n.id += suf; });
-    svg.removeAttribute('aria-labelledby');
-    svg.removeAttribute('width');
-    svg.removeAttribute('height');
-    svg.querySelector('title')?.remove(); // o título do arquivo é o do lado padrão; o aria-label diz o lado certo
-    const desc = svg.querySelector('desc');
-    if (desc?.id) svg.setAttribute('aria-describedby', desc.id);
-    svg.setAttribute('data-voce', voce);
-    svg.setAttribute('class', 'posicao');
-    svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', svg.getAttribute(`data-titulo-${voce}`) || '');
-    lugar.replaceChildren(svg);
-  });
+/** Preenche os lugares [data-desenho] de `el`. */
+export async function montarDesenhos(el) {
+  const lugares = [...el.querySelectorAll('[data-desenho]')];
+  if (!lugares.length) return;
+  try {
+    const [{ carregarAtlas, posicaoNoAtlas }, { miniatura }] = await Promise.all([import('../jogos/atlas.js'), import('../jogos/vista3d.js')]);
+    const atlas = await carregarAtlas();
+    for (const lugar of lugares) {
+      if (!lugar.isConnected) continue;
+      const p = posicaoNoAtlas(atlas, lugar.dataset.desenho);
+      if (p) miniatura(lugar, p.pose, { camera: p.camera, rotulo: lugar.hasAttribute('data-mudo') ? '' : `Você de azul: ${p.resumo}` }); else lugar.remove();
+    }
+  } catch { lugares.forEach((l) => l.remove()); }
 }

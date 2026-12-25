@@ -40,11 +40,12 @@ export function renderPosicoes(el, irPara) {
             const c = contagemPosicao(p.id);
             const rot = `${p.nome}: ${c.aprovadas} de ${c.total} técnicas aprovadas`;
             return `<li><a class="pos-chip${c.aprovadas ? '' : ' vazada'}" href="#/posicao/${esc(p.id)}" aria-label="${esc(rot)}">
-              <span class="pos-nome">${esc(p.nome)}</span><span class="pos-conta" aria-hidden="true">${c.aprovadas}<span class="de">/${c.total}</span></span></a></li>`;
+              ${desenhoPosicaoHtml(p.id).replace('data-desenho', 'data-mudo data-desenho')}<span class="pos-nome">${esc(p.nome)}</span><span class="pos-conta" aria-hidden="true">${c.aprovadas}<span class="de">/${c.total}</span></span></a></li>`;
           }).join('')}
         </ul>
       </details>`;
     }).join('')}`;
+  montarDesenhos(el);
   el.querySelectorAll('details.faixa-mapa').forEach((d) => d.addEventListener('toggle', () => {
     if (!d.open) return;
     faixaAberta = d.dataset.faixa;
@@ -93,7 +94,7 @@ export function renderPosicao(el, id, irPara) {
     <a class="voltar" href="#/posicoes">${ICONES.voltar}Mapa de posições</a>
     <h2 class="titulo-tela junto">${esc(p.nome)}</h2>
     <div class="linha mt-2"><span class="selo">${esc(faixa)}</span><span class="sutil pequeno">${c.aprovadas} de ${c.total} técnicas daqui aprovadas</span></div>
-    ${desenhoPosicaoHtml(p.id, 'mt-3')}
+    <section class="posicao-3d" aria-label="A posição em 3D" data-atlas><p class="sutil sem-margem" role="status">Montando a posição…</p></section>
     ${outro ? `<a class="botao secundario largo mt-3" href="#/posicao/${esc(outro.id)}">Ver o outro lado: ${esc(outro.nome)}</a>` : ''}
     <div class="mt-4">
       ${cheios.length ? cheios.map((g) => `<div class="cartao">
@@ -102,5 +103,31 @@ export function renderPosicao(el, id, irPara) {
       </div>`).join('') : `<div class="cartao"><p class="sem-margem"><strong>Daqui ainda não parte nenhuma técnica.</strong></p><p class="sutil sem-margem">Em breve na base.</p></div>`}
       ${defesaHtml(p)}
     </div>`;
-  montarDesenhos(el);
+  montarPosicao(el.querySelector('[data-atlas]'), p);
+}
+
+/** Boneco que gira, os contatos que seguram a posição e o trabalho de cada um. */
+async function montarPosicao(lugar, p) {
+  try {
+    const [{ carregarAtlas, nomeContato, posicaoNoAtlas }, { montarVista }] = await Promise.all([import('../jogos/atlas.js'), import('../jogos/vista3d.js')]);
+    const a = posicaoNoAtlas(await carregarAtlas(), p.id);
+    if (!lugar.isConnected) return;
+    if (!a) { lugar.remove(); return; }
+    lugar.innerHTML = `<div data-vista></div><div>
+      <p class="sem-margem"><strong>${esc(a.resumo)}</strong></p>
+      <dl class="papeis"><div><dt>Seu trabalho (azul)</dt><dd>${esc(a.papeis.voce)}</dd></div><div><dt>O trabalho dele (amarelo)</dt><dd>${esc(a.papeis.parceiro)}</dd></div></dl>
+      <h3 class="mt-4">O que segura a posição</h3>
+      <ol class="contatos">${a.contatos.map((c, i) => `<li><button type="button" class="${c.ponto.startsWith('voce') ? 'eu' : 'par'}" data-contato="${i}" aria-pressed="false"><b aria-hidden="true">${i + 1}</b><span><small>${esc(nomeContato(c.ponto))}</small>${esc(c.texto)}</span></button></li>`).join('')}</ol></div>`;
+    const botoes = [...lugar.querySelectorAll('[data-contato]')];
+    let atual = -1;
+    const escolher = (i) => {
+      atual = atual === i ? -1 : i;
+      botoes.forEach((b, n) => b.setAttribute('aria-pressed', String(n === atual)));
+      vista.marcar(a.contatos, atual);
+    };
+    const vista = montarVista(lugar.querySelector('[data-vista]'), { pose: a.pose, camera: a.camera, contatos: a.contatos, rotulo: `${p.nome}: ${a.resumo}`, aoTocar: escolher, proporcao: 0.78 });
+    botoes.forEach((b, i) => { b.onclick = () => escolher(i); });
+  } catch {
+    if (lugar.isConnected) lugar.innerHTML = '<p class="sutil sem-margem">Não deu para montar a posição em 3D. Confira a internet e abra de novo.</p>';
+  }
 }

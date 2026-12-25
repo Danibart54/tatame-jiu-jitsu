@@ -168,8 +168,7 @@ select {
 .video-mais[open] { padding-bottom: var(--e-3); }
 .video-mais > .linha { margin-bottom: var(--e-2); }
 .video-comandos select { width: auto; }
-.upa { margin-top: var(--e-5); scroll-margin-top: 84px; }
-.upa > .botao { margin-top: var(--e-3); }
+.mov { margin-top: var(--e-5); scroll-margin-top: 84px; }
 
 /* ---------- Posições: linhas do mesmo tamanho ---------- */
 .mapa-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }

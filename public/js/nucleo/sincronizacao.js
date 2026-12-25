@@ -24,6 +24,8 @@ const ouvintes = new Set();
 export const obterSituacao = () => ({ ...situacao });
 export const aoMudarSituacao = (fn) => ouvintes.add(fn);
 export const usuarioAtual = () => usuario;
+/** Prova de login de curta duração, só para o lembrete. */
+export const cracha = async () => (usuario ? nuvem?.cracha() : null);
 function mudar(estado, detalhe = '') {
   situacao.estado = estado;
   situacao.detalhe = detalhe;
@@ -76,6 +78,7 @@ async function criarFirebase(cfg) {
       }
     },
     sair: () => A.signOut(auth),
+    cracha: async () => auth.currentUser?.getIdToken(),
     observar: (uid, cb, erro) => F.onSnapshot(ref(uid), (snap) => { if (!snap.metadata.hasPendingWrites) cb(ler(snap)); }, erro),
     transacao: (uid, fn) => F.runTransaction(db, async (tx) => {
       const novo = fn(ler(await tx.get(ref(uid))));
@@ -101,6 +104,7 @@ function criarSimulada() {
     aoMudarUsuario: (cb) => { cbUsuario = cb; cb(u()); },
     entrar: async () => { localStorage.setItem(LOGADO, '1'); cbUsuario(u()); },
     sair: async () => { localStorage.removeItem(LOGADO); cbUsuario(null); },
+    cracha: async () => (u() ? 'teste' : null),
     observar: (uid, cb) => {
       const f = (e) => { if (e.key === DADOS) cb(JSON.parse(e.newValue ?? 'null')); };
       window.addEventListener('storage', f); avisos.add(cb);

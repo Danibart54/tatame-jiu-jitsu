@@ -1,0 +1,12 @@
+{
+  // Lembrete do Tatame no Cloudflare (plano grátis). Publicar: npx wrangler@latest deploy --config nuvem/lembrete/wrangler.jsonc
+  "name": "tatame-lembrete",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Sem id: o wrangler cria o armazenamento na primeira publicação e reaproveita nas próximas.
+  "kv_namespaces": [{ "binding": "LEMBRETES" }],
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "observability": { "enabled": false }
+}
