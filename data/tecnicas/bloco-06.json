@@ -1052,9 +1052,9 @@
     "origem": "tools/fonte-congelada/bloco-04-06.mjs",
     "quiz": {
       "id_tecnica": "P05",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-06-f.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-06.json",
       "perguntas": [
         {
           "id": "P05-Q1",
@@ -1133,18 +1133,18 @@
             "reacao_parceiro",
             "C04.passos.1",
             "C04.passos.2",
-            "C04.passos.3"
+            "C04.pontos_atencao.1"
           ],
           "enunciado": "Ele não aguenta a pressão, vira o corpo e as costas começam a aparecer. Qual resposta combina?",
           "alternativas": [
-            "Girar com o peito nele e pôr os dois ganchos",
+            "Girar colado e fechar o cinto na frente do peito dele",
             "Seguir para a frente dele e controlar a gola com a mão",
             "Manter o abraço nas pernas e puxar o ombro de volta",
             "Tirar o ombro das pernas e pegar a manga do outro lado"
           ],
           "correta": 0,
           "explicacoes": [
-            "Ele virou para fugir da passagem. Acompanhando, você chega às costas.",
+            "Ele virou para fugir da passagem. Acompanhando, você chega às costas. O cinto prende o tronco, e os ganchos vêm logo depois.",
             "Você desfaz a pressão no momento em que ele se expôs.",
             "Você troca as costas, que estão abertas, por uma passagem ainda no meio.",
             "A manga não segura quem está virando, e as costas passam."
@@ -5780,10 +5780,10 @@
     ],
     "pontos_atencao": [
       "Quadril perto",
-      "Fechar baixo, na cintura",
+      "Fechar na cintura, acima do quadril dele",
       "Puxar com as pernas"
     ],
-    "erro_comum": "Fechar alto no peito",
+    "erro_comum": "Deixar as pernas caírem abaixo do quadril dele",
     "principios": [
       {
         "id": "quadril",
@@ -5811,9 +5811,9 @@
     "origem": "tools/fonte-congelada/revisoes-04-06.mjs",
     "quiz": {
       "id_tecnica": "P24",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-06-h.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-06.json",
       "perguntas": [
         {
           "id": "P24-Q1",
@@ -5846,19 +5846,19 @@
             "erro_comum",
             "pontos_atencao.1"
           ],
-          "enunciado": "Você fechou a guarda, mas ele ergueu o tronco. Suas pernas escorregaram para baixo, e os pés abriram. Onde as pernas estavam fechadas?",
+          "enunciado": "Você fechou a guarda, mas ele ergueu o tronco e abriu suas pernas sem esforço. O que deixou a guarda fraca?",
           "alternativas": [
-            "Em volta da cintura, com os joelhos junto do corpo dele",
-            "Em volta da cintura, com os pés cruzados atrás dele",
-            "Em volta do quadril, com o seu quadril perto do dele",
-            "Em volta do peito, com os pés cruzados no alto"
+            "Os joelhos, que ficaram apertados nas costelas dele",
+            "Os pés, que ficaram cruzados nas costas dele",
+            "O quadril, que ficou perto demais do corpo dele",
+            "As pernas, que caíram até a altura das coxas dele"
           ],
           "correta": 3,
           "explicacoes": [
-            "Essa é a altura certa. Dali as pernas seguram e ainda puxam.",
-            "Pés cruzados na cintura é o que se busca, e não a causa do escorregão.",
-            "Quadril perto e pernas baixas ajudam a segurar quando ele sobe.",
-            "Fechar alto é o erro comum. Quando o tronco sobe, as pernas descem por ele e a guarda abre."
+            "Joelhos junto do corpo dele tiram espaço e ajudam as pernas a segurar.",
+            "Pés cruzados atrás dele fecham o círculo. É o que se busca, e não a causa.",
+            "Quadril perto é o começo certo. De longe, as pernas nem dariam a volta.",
+            "Abaixo do quadril, as pernas não seguram o tronco dele. Na cintura, elas puxam e atrapalham a subida."
           ]
         },
         {
@@ -5963,21 +5963,22 @@
           "apoio": [
             "passos.2",
             "passos.3",
-            "pontos_atencao.1"
+            "pontos_atencao.1",
+            "erro_comum"
           ],
           "enunciado": "Quadril perto e pernas em volta dele, mas os pés soltos. Ele começa a recuar, e você quer fechar a guarda. O que fazer agora?",
           "alternativas": [
             "Pôr um joelho no peito dele e puxar pela manga",
             "Pôr os pés no quadril dele e puxar com as mãos",
             "Cruzar os pés na cintura dele e puxar com as pernas",
-            "Cruzar os pés no alto do peito e puxar com as pernas"
+            "Cruzar os pés atrás das coxas e puxar com as pernas"
           ],
           "correta": 2,
           "explicacoes": [
             "O joelho no meio segura quem está passando, mas impede a guarda de fechar.",
             "Pés no quadril são guarda aberta. As pernas saem da volta que você já deu.",
             "Os pés fecham o círculo na altura certa, e as pernas trazem ele de volta.",
-            "No peito, as pernas escorregam assim que ele ergue o tronco."
+            "Abaixo do quadril, as pernas não alcançam o tronco. Ele continua reto e abre a guarda."
           ]
         },
         {

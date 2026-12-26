@@ -773,7 +773,7 @@
     ],
     "pontos_atencao": [
       "Acompanhar o giro sem soltar",
-      "Ganchos assim que ele virar",
+      "Cinto assim que ele virar, ganchos logo depois",
       "Peito colado"
     ],
     "erro_comum": "Soltar a pressão no giro",
@@ -808,9 +808,9 @@
     "origem": "tools/fonte-congelada/bloco-09-10.mjs",
     "quiz": {
       "id_tecnica": "C04",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-09-j.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-09.json",
       "perguntas": [
         {
           "id": "C04-Q1",
@@ -848,14 +848,14 @@
           "alternativas": [
             "Pesar o ombro nas pernas dele até o giro começar",
             "Trocar as pernas pelo tronco assim que ele ficou de bruços",
-            "Pôr o gancho na coxa logo que a barriga foi ao chão",
+            "Pôr o gancho na coxa logo depois de fechar o cinto",
             "Aliviar a pressão e ficar longe dele durante o giro"
           ],
           "correta": 3,
           "explicacoes": [
             "É essa pressão que faz ele girar. Até aí você fez bem.",
             "Trocar as pernas pelo tronco é natural quando ele já virou.",
-            "Gancho cedo é o que segura ele de bruços. Isso evitaria a volta.",
+            "Essa é a ordem certa: o cinto segura o tronco, e o gancho, o quadril. Isso evitaria a volta.",
             "Sem peso e com espaço, ele roda livre. Passa das costas e completa a volta."
           ]
         },
@@ -892,7 +892,7 @@
             "S09.passos.0",
             "S09.passos.1"
           ],
-          "enunciado": "Ele já virou, você está atrás, mas demora para pôr os ganchos. O que ele tende a fazer?",
+          "enunciado": "Ele já virou e você fechou o cinto, mas demora para pôr os ganchos. O que ele tende a fazer?",
           "alternativas": [
             "Rolar por cima do cotovelo e cair montado em você",
             "Juntar cotovelos e joelhos e fechar o vão do seu pé",
@@ -902,7 +902,7 @@
           "correta": 1,
           "explicacoes": [
             "Com você atrás e pesado, ele não tem caminho para montar.",
-            "É a defesa dos quatro apoios. O gancho entra fácil no giro e difícil depois dele.",
+            "É a defesa dos quatro apoios. Por isso os ganchos vêm logo depois do cinto, antes de ele se fechar.",
             "Pernas esticadas deixam o quadril livre para os seus pés.",
             "Abrir os joelhos daria o vão que você procura."
           ]
@@ -938,6 +938,7 @@
           "raciocinio": "decidir",
           "apoio": [
             "reacao_parceiro",
+            "pontos_atencao.1",
             "passos.3",
             "C05.passos.0"
           ],
@@ -946,14 +947,14 @@
             "Abraçar as pernas dele e pôr o ombro atrás da coxa",
             "Sair para o lado dele e segurar o ombro e a perna",
             "Levar os joelhos até a cabeça e abraçar um braço dele",
-            "Encaixar os ganchos nas coxas e fechar o cinto no peito"
+            "Fechar o cinto no peito e encaixar os ganchos nas coxas"
           ],
           "correta": 3,
           "explicacoes": [
             "A emborcada já deu resultado. Voltar às pernas solta o tronco dele.",
             "Do lado, ele levanta os joelhos e se vira de frente.",
             "Você vai muito para a frente e sai de cima do quadril.",
-            "Ganchos e cinto prendem quadril e peito. Sem eles, o peito colado dura pouco."
+            "O cinto vem primeiro e prende o tronco. Os ganchos, logo depois, prendem o quadril. Sem os dois, ele escapa."
           ]
         },
         {
@@ -1004,7 +1005,7 @@
         }
       ],
       "ancora_memoria": "Ele gira para fugir da passagem, você gira colado e fica com as costas.",
-      "dica_drill": "1 minuto em dupla: empilhe as pernas do parceiro com pressão leve. Ele vira de bruços devagar, e você acompanha com o peito colado até pôr os ganchos."
+      "dica_drill": "1 minuto em dupla: empilhe as pernas do parceiro com pressão leve. Ele vira de bruços devagar, e você acompanha com o peito colado, fecha o cinto e logo depois põe os ganchos."
     }
   },
   {
@@ -3267,7 +3268,7 @@
     "objetivo": "Colocar o segundo gancho no adversário que está nos 4 apoios",
     "prerequisito": "Primeiro gancho e cinto de segurança firmes",
     "passos": [
-      "Com o primeiro gancho, fazer o cinto de segurança",
+      "Fazer o cinto de segurança e firmar o primeiro gancho",
       "Colocar o peso em cima das costas",
       "Puxar para o lado sem soltar o cinto",
       "Encaixar o segundo gancho com o pé para fora"
@@ -3304,9 +3305,9 @@
     "origem": "tools/fonte-congelada/revisoes-09-10.mjs",
     "quiz": {
       "id_tecnica": "C15",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-09-k.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-09.json",
       "perguntas": [
         {
           "id": "C15-Q1",
@@ -3497,7 +3498,7 @@
         }
       ],
       "ancora_memoria": "Cinto, peso, puxa para o lado com ele junto e o pé entra.",
-      "dica_drill": "1 minuto em dupla: ele nos quatro apoios, você com um gancho. Feche o cinto, pese o peito, puxe para o lado levando ele junto e coloque o outro pé. Volte e troque o lado."
+      "dica_drill": "1 minuto em dupla: ele nos quatro apoios. Feche o cinto e ponha o primeiro gancho. Pese o peito, puxe para o lado levando ele junto e coloque o outro pé. Volte e troque o lado."
     }
   }
 ]

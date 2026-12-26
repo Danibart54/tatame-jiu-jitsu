@@ -4,7 +4,7 @@ Roteiro para quem confere (agente ou sessão principal). Um boneco sem `fontes` 
 
 1. **Leia** a ficha (`node tools/buscar.mjs --ficha ID`), a receita (`data/boneco/movimentos.json`) e o trecho de aula aprovado, se houver (`data/videos/analises.json`).
 2. **Olhe** o boneco: `node tools/boneco/ver.mjs foto.png ID1,ID2 7 220` (ids separados por vírgula). O aviso “mão a N de …” diz que a mão não chegou ao alvo.
-3. **Procure duas páginas de autores diferentes** que descrevam a mesma técnica: contatos, lado, ordem e fim. O mesmo site conta uma vez. Vídeo só vale se a página tiver texto que descreva o movimento. Anote o que as duas dizem, com suas palavras. Não servem como fonte: fórum, cartões de estudo (Brainscape e parecidos) e página sem texto sobre o movimento.
+3. **Procure duas páginas de autores diferentes** que descrevam a mesma técnica: contatos, lado, ordem e fim. O mesmo site conta uma vez. Vídeo só vale se a página tiver texto que descreva o movimento. Anote o que as duas dizem, com suas palavras. Não servem como fonte: fórum, cartões de estudo (Brainscape e parecidos) e página sem texto sobre o movimento. O digitsu.com parece ter texto gerado por máquina: só como segunda fonte.
 4. **Dê um veredito:**
    - `confirma`: as duas sustentam os contatos e o lado mostrados;
    - `ajustar`: a pose está errada, ou contradiz a própria ficha ou as duas fontes;
@@ -26,3 +26,7 @@ O trecho de aula aprovado no app vale mais que uma variação achada na internet
 ## Defeitos conhecidos em peças comuns
 
 Corrigidos nas receitas do exame já conferidas, mas a peça continua igual para as outras: `k-cai` e `k-sobe` (mãos longe do alvo), `k-gola-manga` (mão não chega à gola), `k-omo-gira` (o giro da omoplata passa por baixo do parceiro) e `k-meia-sobe` (peito virado para longe dele).
+
+Achados nas quedas, na montada e nas costas: `k-quadril-meio` (manga cruzada e giro ao contrário), `k-voa-1` a `k-voa-3` (troncos se atravessam), `k-tropeca-1` e `k-tropeca-2` (pé e mão cruzados), `k-guilhotina-pe` (cabeça do lado contrário ao braço que aperta), `k-arco` (mãos longe e pernas trocadas; a S24 ainda usa) e `k-empilha` (troncos se atravessam).
+
+De frente um para o outro, a mão `_e` de um fica do lado da mão `_e` do outro: pegar a manga do mesmo lado é `mao_e` em `p.punho_e`.

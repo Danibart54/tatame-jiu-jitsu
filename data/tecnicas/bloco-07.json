@@ -808,9 +808,9 @@
     "origem": "tools/fonte-congelada/bloco-07-08.mjs",
     "quiz": {
       "id_tecnica": "L04",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-07-h.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-07.json",
       "perguntas": [
         {
           "id": "L04-Q1",
@@ -914,9 +914,9 @@
           "apoio": [
             "passos.2",
             "M09.passos.2",
-            "M09.erro_comum"
+            "M09.pontos_atencao.1"
           ],
-          "enunciado": "Esse triângulo de mão existe do 100 kg e da montada. O que as duas versões têm em comum no final?",
+          "enunciado": "Esse triângulo de mão existe do 100 kg e da montada. Qual final serve às duas versões?",
           "alternativas": [
             "Você aperta de lado, com o corpo junto do braço preso",
             "Você aperta de frente, com as mãos na gola dele",
@@ -925,9 +925,9 @@
           ],
           "correta": 0,
           "explicacoes": [
-            "Nas duas, você vai para o lado do braço preso antes de apertar.",
+            "Nas duas, dá para ir ao lado do braço preso e apertar dali.",
             "Nenhuma das duas usa a gola. O braço dele fecha o pescoço.",
-            "Ficar em cima da montada é justamente o erro da outra versão.",
+            "Montado até dá para apertar, com a cabeça bem colada no braço. Mas, do 100 kg, você não está em cima.",
             "Pernas na cabeça e no braço formam o triângulo de pernas."
           ]
         },
@@ -1018,8 +1018,8 @@
     "objetivo": "Estrangular com as mãos invertidas na gola girando o corpo",
     "prerequisito": "Duas pegadas na gola com as mãos invertidas",
     "passos": [
-      "Pegar a gola com uma mão de palma para cima",
-      "Outra mão de palma para baixo",
+      "Pegar a gola atrás do pescoço, com o polegar por dentro",
+      "Outra mão na lapela, com quatro dedos por dentro",
       "Girar o corpo para o norte-sul",
       "Apertar no giro"
     ],
@@ -1060,9 +1060,9 @@
     "origem": "tools/fonte-congelada/bloco-07-08.mjs",
     "quiz": {
       "id_tecnica": "L05",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-07-h.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-07.json",
       "perguntas": [
         {
           "id": "L05-Q1",
@@ -1097,7 +1097,7 @@
             "passos.2",
             "pontos_atencao.0"
           ],
-          "enunciado": "Por que uma mão entra com a palma para cima e a outra com a palma para baixo?",
+          "enunciado": "Por que uma mão entra com o polegar por dentro, atrás do pescoço, e a outra com quatro dedos, na lapela?",
           "alternativas": [
             "Ao girar, os braços torcem o ombro que está embaixo",
             "Ao girar, as mãos trocam de gola sem perder tempo",
@@ -1121,7 +1121,7 @@
             "passos.3",
             "pontos_atencao.2"
           ],
-          "enunciado": "Do 100 kg, você pegou a gola como um taco, uma palma para cima e outra para baixo. De onde vem o aperto?",
+          "enunciado": "Do 100 kg, suas duas mãos já seguram a gola invertidas, como num taco. De onde vem o aperto?",
           "alternativas": [
             "Do seu giro, que leva a gola em volta da cabeça dele",
             "Das suas mãos, que trazem a gola até o seu peito",
@@ -1166,6 +1166,8 @@
           "tipo": "comparacao",
           "raciocinio": "comparar",
           "apoio": [
+            "pontos_atencao.0",
+            "passos.0",
             "passos.1",
             "passos.2",
             "L14.passos.1",
@@ -1174,14 +1176,14 @@
           "enunciado": "Existe um ataque de gola que termina sem você sair do 100 kg. O que muda no baseball?",
           "alternativas": [
             "As mãos ficam opostas, e o corpo roda para apertar",
-            "As mãos vão à nuca, e a base troca para apertar",
+            "As mãos se juntam na nuca, e a base troca para apertar",
             "As mãos vão à manga, e o braço fecha para apertar",
             "As mãos ficam iguais, e o peito desce para apertar"
           ],
           "correta": 0,
           "explicacoes": [
-            "Palmas invertidas e giro para o norte-sul são a marca deste.",
-            "Pegada atrás da nuca com troca de base é do braço enrolado.",
+            "Mãos invertidas e giro para o norte-sul são a marca deste.",
+            "Só uma mão fica atrás do pescoço, e a outra vai à lapela. A troca de base é do braço enrolado.",
             "Mão dentro da manga é do ezequiel, que não segura a gola.",
             "Peito com peito até o fim é a ideia do outro ataque."
           ]
@@ -1243,24 +1245,24 @@
             "passos.0",
             "passos.1"
           ],
-          "enunciado": "As duas mãos entraram na gola do mesmo jeito. Você gira segurando o quadril dele, e nada aperta. O que corrigir?",
+          "enunciado": "As duas mãos entraram na gola com o polegar por dentro. Você gira segurando o quadril dele, e nada aperta. O que corrigir?",
           "alternativas": [
-            "Uma delas entra com a palma para cima",
-            "As duas puxam a gola para o seu peito",
-            "Uma delas sai e segura o punho dele",
-            "As duas entram por trás da nuca dele"
+            "A mão da lapela entra com quatro dedos por dentro",
+            "As duas mãos puxam a gola para perto do seu peito",
+            "A mão da lapela solta e vai segurar o punho dele",
+            "As duas mãos vão por dentro até chegar à nuca dele"
           ],
           "correta": 0,
           "explicacoes": [
-            "Uma palma para cima e outra para baixo fazem os braços cruzarem no giro.",
+            "O polegar por dentro é da mão de trás do pescoço. Com a outra invertida, os braços cruzam no giro.",
             "O aperto vem do giro. Puxar não conserta a posição das mãos.",
             "Segurar o punho muda o ataque para uma chave e larga a gola.",
-            "Pegada atrás da nuca é de outro ataque, com um braço enrolado."
+            "Só uma mão fica atrás do pescoço. Sem a mão da lapela, um lado do pescoço fica livre."
           ]
         }
       ],
-      "ancora_memoria": "Mãos de taco, quadril preso, aperte girando.",
-      "dica_drill": "1 minuto em dupla: do 100 kg, uma palma para cima e outra para baixo na gola. Gire até o norte-sul sem perder o quadril dele. Pare ao primeiro aperto e volte."
+      "ancora_memoria": "Polegar atrás do pescoço, quatro dedos na lapela, quadril preso, aperte girando.",
+      "dica_drill": "1 minuto em dupla: do 100 kg, pegue a gola atrás do pescoço com o polegar por dentro e a lapela com quatro dedos por dentro. Gire até o norte-sul sem perder o quadril dele. Pare ao primeiro aperto e volte."
     }
   },
   {
@@ -1805,9 +1807,9 @@
     "origem": "tools/fonte-congelada/bloco-07-08.mjs",
     "quiz": {
       "id_tecnica": "L08",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-07-h.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-07.json",
       "perguntas": [
         {
           "id": "L08-Q1",
@@ -1818,7 +1820,7 @@
             "prerequisito",
             "pontos_atencao.0"
           ],
-          "enunciado": "Você enrola o braço, troca a base e pesa, mas o aperto não vem. O que conferir na sua mão?",
+          "enunciado": "Com a mão na gola dele, você enrola o braço, troca a base e pesa, sem aperto. O que conferir nessa mão?",
           "alternativas": [
             "Se ela está dentro da gola, logo abaixo da nuca",
             "Se ela está na própria manga, na frente do pescoço",
@@ -1829,7 +1831,7 @@
           "explicacoes": [
             "Pegada no lugar errado é o erro comum. Fora da nuca, o braço enrola sem apertar.",
             "Mão na manga é do ezequiel, que não usa a gola dele.",
-            "Palma para cima na gola é o começo do ataque com giro.",
+            "Na ponta da gola sobra pano. Os quatro dedos precisam entrar atrás da nuca.",
             "O punho no chão é da americana. Aqui a mão trabalha na gola."
           ]
         },
@@ -1893,7 +1895,7 @@
           "enunciado": "Ele protege o pescoço e trava a sua pegada atrás da nuca. Qual ataque segue no pescoço sem usar a gola dele?",
           "alternativas": [
             "Pôr a mão na sua manga e passar o braço na garganta",
-            "Virar uma palma para cima, outra para baixo, e girar",
+            "Levar o polegar para a gola, os dedos para a lapela, e girar",
             "Passar a perna na cabeça e sentar com a mão na lapela",
             "Pôr o ombro no pescoço e fechar o cotovelo na pegada"
           ],
@@ -2019,7 +2021,7 @@
     "objetivo": "Estrangular com a mão dentro da própria manga",
     "prerequisito": "Mão dentro da própria manga",
     "passos": [
-      "Colocar a mão dentro da própria manga",
+      "Braço por trás da cabeça dele, com os dedos dentro da manga do outro braço",
       "Antebraço passa pela frente do pescoço",
       "Fechar os cotovelos",
       "Apertar"
@@ -2057,9 +2059,9 @@
     "origem": "tools/fonte-congelada/bloco-07-08.mjs",
     "quiz": {
       "id_tecnica": "L09",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-07-h.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-07.json",
       "perguntas": [
         {
           "id": "L09-Q1",
@@ -2125,7 +2127,7 @@
           ],
           "correta": 2,
           "explicacoes": [
-            "A mão está dentro da manga. A palma no queixo só empurra.",
+            "A palma no queixo só empurra. Quem fecha o pescoço é o antebraço.",
             "A parte larga bate no queixo e no peito antes de entrar no pescoço.",
             "A parte fina entra no espaço curto sob o queixo e aperta melhor.",
             "O cotovelo ali machuca e tira o antebraço do lugar."
@@ -2165,7 +2167,7 @@
             "M08.passos.0",
             "M08.passos.3"
           ],
-          "enunciado": "O ezequiel também sai da montada, com a outra mão atrás da cabeça dele. O que continua igual ao do 100 kg?",
+          "enunciado": "O ezequiel também sai da montada, com um braço atrás da cabeça dele. O que continua igual ao do 100 kg?",
           "alternativas": [
             "A gola funda e o corpo que roda até o norte-sul",
             "A manga presa e os cotovelos que se fecham",
@@ -2254,8 +2256,8 @@
           ]
         }
       ],
-      "ancora_memoria": "Mão na manga, antebraço no pescoço, cotovelos fecham.",
-      "dica_drill": "1 minuto em dupla: do 100 kg, ponha a mão na manga, passe o antebraço pela frente do pescoço e feche os cotovelos devagar. Solte no toque, desfaça e repita."
+      "ancora_memoria": "Braço atrás da cabeça, dedos na manga, antebraço na frente, cotovelos fecham.",
+      "dica_drill": "1 minuto em dupla: do 100 kg, passe um braço por trás da cabeça dele, ponha os dedos na manga do outro, leve o antebraço pela frente do pescoço e feche os cotovelos devagar. Solte no toque, desfaça e repita."
     }
   },
   {
@@ -3781,7 +3783,7 @@
     "posicao_partida": "Joelho na barriga – por cima",
     "posicao_chegada": "Finalização",
     "objetivo_tipo": "finalizar",
-    "objetivo": "Estrangular na gola mantendo o joelho na barriga",
+    "objetivo": "Estrangular na gola girando do joelho na barriga para o norte-sul",
     "prerequisito": "Pegada funda na gola com o joelho estável",
     "passos": [
       "Do joelho na barriga, abrir a gola com uma mão",
@@ -3792,7 +3794,7 @@
     "pontos_atencao": [
       "Pegada funda antes de girar",
       "Controle do quadril dele no giro",
-      "Manter o peso no joelho"
+      "Manter o peso no joelho até firmar as duas pegadas"
     ],
     "erro_comum": "Perder o joelho na barriga ao pegar a gola",
     "principios": [
@@ -3822,9 +3824,9 @@
     "origem": "tools/fonte-congelada/revisoes-07-08.mjs",
     "quiz": {
       "id_tecnica": "L16",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-07-i.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-07.json",
       "perguntas": [
         {
           "id": "L16-Q1",
@@ -4014,7 +4016,7 @@
           ]
         }
       ],
-      "ancora_memoria": "Pegada funda, peso no joelho, e o giro aperta.",
+      "ancora_memoria": "Peso no joelho até firmar as duas pegadas; depois, o giro aperta.",
       "dica_drill": "1 minuto em dupla: do joelho na barriga, abra a gola com uma mão e entre fundo com a outra. Ande um passo em direção ao norte-sul, sinta a gola fechar e volte sem apertar. Troque de lado."
     }
   },

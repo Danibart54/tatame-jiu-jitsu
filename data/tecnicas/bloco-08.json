@@ -1767,9 +1767,9 @@
     "objetivo": "Estrangular com a manga da montada",
     "prerequisito": "Mão dentro da própria manga",
     "passos": [
-      "Mão dentro da própria manga",
-      "Antebraço passa pela frente do pescoço",
-      "Outra mão atrás da cabeça dele",
+      "Braço por trás da cabeça dele, com os dedos dentro da manga do outro braço",
+      "Levar o outro antebraço para a frente do pescoço",
+      "Peito pesado e cabeça ao lado da dele",
       "Fechar os cotovelos e apertar"
     ],
     "pontos_atencao": [
@@ -1810,19 +1810,19 @@
     "origem": "tools/fonte-congelada/bloco-07-08.mjs",
     "quiz": {
       "id_tecnica": "M08",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-08-i.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-08.json",
       "perguntas": [
         {
           "id": "M08-Q1",
           "tipo": "situacao",
           "raciocinio": "decidir",
           "apoio": [
-            "passos.1",
-            "passos.2"
+            "passos.0",
+            "passos.1"
           ],
-          "enunciado": "Montado, você já tem a mão dentro da própria manga. Onde ficam os braços para fechar o ataque?",
+          "enunciado": "Montado, você quer o ezequiel, com os dedos de uma mão dentro da manga do outro braço. Onde ficam os braços para fechar o ataque?",
           "alternativas": [
             "Um por baixo do braço dele e o outro no punho",
             "Um atrás da cabeça e o outro aberto no chão",
@@ -1833,8 +1833,8 @@
           "explicacoes": [
             "É a pegada da figura 4, que ataca o ombro.",
             "Falta a parte da frente. Sem o antebraço, nada aperta o pescoço.",
-            "É a gola cruzada. Com a mão na manga, as golas ficam fora do ataque.",
-            "O antebraço fecha pela frente, e a outra mão não deixa a cabeça recuar."
+            "É a gola cruzada. Com os dedos na manga, as golas ficam fora do ataque.",
+            "O de trás entra primeiro, com os dedos na manga, e não deixa a cabeça recuar. Depois, o antebraço fecha pela frente."
           ]
         },
         {
@@ -1847,14 +1847,14 @@
           ],
           "enunciado": "Seus braços envolvem o pescoço, mas o aperto some toda vez que você fecha. O que explica isso?",
           "alternativas": [
-            "A outra mão está por trás, sem deixar folga",
+            "O braço de trás está na nuca, sem deixar folga",
             "Um braço está perto do outro, fechando o pescoço",
             "O corpo está em cima dele, com o peso no aperto",
             "Os dedos estão na ponta da manga e ela abre"
           ],
           "correta": 3,
           "explicacoes": [
-            "É o lugar certo. Ela impede que a cabeça fuja.",
+            "É o lugar certo. Ele impede que a cabeça fuja.",
             "Fechar os cotovelos é o que faz os braços apertarem.",
             "Peito baixo ajuda o aperto. Não é ele que cede.",
             "A manga liga um braço ao outro. Se a mão escorrega, o laço abre."
@@ -1912,7 +1912,7 @@
           "tipo": "detalhe",
           "raciocinio": "prever",
           "apoio": [
-            "passos.2",
+            "passos.0",
             "reacao_parceiro"
           ],
           "enunciado": "Seu antebraço está na frente do pescoço, mas a outra mão ficou no chão. O que acontece quando você aperta?",
@@ -2002,8 +2002,8 @@
           ]
         }
       ],
-      "ancora_memoria": "Mão funda na manga, cotovelos fechando, peito para baixo.",
-      "dica_drill": "1 minuto em dupla: da montada, entre a mão na própria manga, passe o antebraço pela frente do pescoço e coloque a outra mão atrás da cabeça. Feche os cotovelos sem apertar, abra e repita trocando o braço."
+      "ancora_memoria": "Braço atrás da cabeça, dedos na manga, antebraço na frente, peito pesado e fecha.",
+      "dica_drill": "1 minuto em dupla: da montada, passe um braço por trás da cabeça dele e ponha os dedos na manga do outro. Leve o outro antebraço à frente do pescoço, pese o peito e feche os cotovelos sem apertar. Abra e repita trocando o braço."
     }
   },
   {
@@ -2029,7 +2029,7 @@
       "Descer para o lado do braço preso, o mesmo da sua cabeça",
       "Quadril baixo ao apertar"
     ],
-    "erro_comum": "Ficar em cima da montada tentando apertar",
+    "erro_comum": "Apertar com folga, sem colar a cabeça no braço dele",
     "principios": [
       {
         "id": "angulo",
@@ -2056,9 +2056,9 @@
     "origem": "tools/fonte-congelada/bloco-07-08.mjs",
     "quiz": {
       "id_tecnica": "M09",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-08-i.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-08.json",
       "perguntas": [
         {
           "id": "M09-Q1",
@@ -2090,22 +2090,22 @@
           "raciocinio": "diagnosticar",
           "apoio": [
             "erro_comum",
-            "passos.2",
-            "pontos_atencao.1"
+            "passos.1",
+            "pontos_atencao.0"
           ],
-          "enunciado": "Braço dele cruzado, sua cabeça colada, mãos fechadas. Você continua montado, e o aperto não chega. O que falta?",
+          "enunciado": "Braço dele cruzado no pescoço, mãos fechadas, e você já desceu para o lado certo. Ele ainda respira bem. O que corrigir?",
           "alternativas": [
-            "Ficar em cima e levar as pernas até as axilas dele",
-            "Ficar em cima e trocar só a pegada das suas mãos",
-            "Descer para o lado do braço livre e baixar o quadril",
-            "Descer para o lado do braço preso e baixar o quadril"
+            "Subir de volta à montada e pesar em cima dele",
+            "Trocar a pegada das mãos e puxar com mais força",
+            "Mudar para o lado do braço livre e apertar dali",
+            "Colar a cabeça no braço dele e tirar a folga"
           ],
           "correta": 3,
           "explicacoes": [
-            "Joelhos altos servem a outros ataques. Aqui o problema é apertar de cima.",
-            "As mãos já estão fechadas. A posição do corpo é que não ajuda.",
-            "Desse lado falta ângulo. O braço preso é que marca para onde descer.",
-            "Em cima da montada, sobra espaço em volta do pescoço. Do lado do braço preso, o corpo fecha essa folga."
+            "A folga sobe junto com você. Montado ou ao lado, a cabeça precisa colar no braço.",
+            "As mãos já estão fechadas. Força nos braços cansa e não tira a folga.",
+            "Desse lado falta ângulo. Você já está no lado que ajuda, o do braço preso.",
+            "Com um vão entre a cabeça e o braço, o pescoço respira. Colada, ela empurra o braço e fecha o espaço."
           ]
         },
         {
@@ -2118,14 +2118,14 @@
           ],
           "enunciado": "No katagatame, qual é o papel do braço dele no aperto?",
           "alternativas": [
-            "O braço dele apoia um lado, e você aperta em cima dele",
+            "O braço dele guarda a gola, e a sua mão aperta por dentro",
             "O ombro dele fecha uma parte, e o seu braço, a outra",
             "O braço dele estica ao lado, e o quadril aperta em cima",
             "O braço dele cobre um lado, e o aperto vai pelo outro"
           ],
           "correta": 1,
           "explicacoes": [
-            "Você vai sair da montada. O braço dele está ali para apertar.",
+            "A gola não entra neste ataque. Quem dá a volta no pescoço são o ombro dele e o seu braço.",
             "O próprio ombro dele aperta de um lado. O seu braço completa a volta.",
             "Travar o cotovelo é do armlock. Aqui o braço nem precisa esticar.",
             "Ele não protege. Colado no pescoço, o braço dele ajuda a apertar."
@@ -2150,7 +2150,7 @@
           "correta": 2,
           "explicacoes": [
             "É outro ataque, e você perde a posição que já tinha montado.",
-            "Em cima, o aperto perde força, e o braço continua saindo.",
+            "Subir gasta tempo, e o braço continua saindo. O problema é o braço, não o lugar do seu corpo.",
             "Sem o braço no pescoço não há aperto. A cabeça colada segura ele ali.",
             "O giro abre o espaço que ele quer e larga o pescoço."
           ]
@@ -2223,7 +2223,7 @@
             "O quadril alto tira o peso do aperto e deixa espaço embaixo.",
             "Entre as pernas, você cai na guarda. O peito alto abre a folga.",
             "Com o quadril no chão, o corpo empurra o ombro para o pescoço e fecha a folga.",
-            "Isso é voltar à montada, onde o aperto não chega."
+            "Isso é voltar à montada alta. Você já desceu, e dali o quadril alto afasta o seu ombro do pescoço."
           ]
         },
         {
@@ -2231,11 +2231,11 @@
           "tipo": "objetivo",
           "raciocinio": "explicar",
           "apoio": [
-            "erro_comum",
-            "pontos_atencao.2",
-            "passos.2"
+            "passos.2",
+            "pontos_atencao.1",
+            "pontos_atencao.2"
           ],
-          "enunciado": "Por que o katagatame aperta melhor com você ao lado do braço preso do que montado?",
+          "enunciado": "Dá para apertar o katagatame ainda montado. O que você ganha ao descer para o lado do braço preso?",
           "alternativas": [
             "Ao lado, o corpo vai para cima e as pernas apertam",
             "Ao lado, o quadril vai para cima e estica o braço dele",
@@ -2246,7 +2246,7 @@
           "explicacoes": [
             "Subir as pernas é da montada alta. Aqui o corpo desce.",
             "O braço continua dobrado junto do pescoço. O alvo não é o cotovelo.",
-            "Montado, o tronco dele fica entre vocês e atrapalha. Ao lado, você chega rente ao pescoço.",
+            "Com o quadril baixo, você chega rente ao pescoço e tira a folga. A cabeça segue colada no braço.",
             "As mãos ficam fechadas uma na outra, não separadas."
           ]
         }
@@ -2526,7 +2526,7 @@
     "pontos_atencao": [
       "Cinto de segurança antes dos ganchos",
       "Peito colado nas costas",
-      "Pés para fora"
+      "Ganchos por dentro das coxas dele"
     ],
     "erro_comum": "Ficar alto e perder o controle",
     "principios": [
@@ -2557,9 +2557,9 @@
     "origem": "tools/fonte-congelada/revisoes-07-08.mjs",
     "quiz": {
       "id_tecnica": "M11",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-08-i.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-08.json",
       "perguntas": [
         {
           "id": "M11-Q1",
@@ -2597,14 +2597,14 @@
           "enunciado": "Ele virou de bruços e você foi para as costas, mas ele se mexeu e tirou você de cima. Qual foi a causa?",
           "alternativas": [
             "O peito ficou alto, com espaço até as costas",
-            "O pé ficou no gancho, com a ponta para fora",
+            "O pé ficou no gancho, por dentro da coxa dele",
             "O peito ficou colado, com o cinto antes dos ganchos",
             "O braço ficou por cima do ombro dele"
           ],
           "correta": 0,
           "explicacoes": [
             "Com esse vão, cada movimento dele passa por baixo de você. Colado, você iria junto.",
-            "Pé para fora é o gancho correto. Ele segura o quadril.",
+            "É o lugar certo do gancho. Dali ele segura o quadril.",
             "Peito colado e cinto antes é a ordem que dá segurança.",
             "É metade do cinto, e está no lugar certo."
           ]
@@ -2676,7 +2676,7 @@
           "explicacoes": [
             "A ponte ameaça quem está montado. Nas costas, o alvo é o pé.",
             "Os braços não mudaram. O problema está nos pés.",
-            "Cruzados, os pés ficam na frente dele. Com as pontas para fora, são ganchos e não alvo.",
+            "Cruzados, os pés ficam na frente dele. Separados, por dentro das coxas, são ganchos e não alvo.",
             "O peito pode seguir colado. O risco novo está embaixo."
           ]
         },
@@ -2717,7 +2717,7 @@
             "Ganchos por dentro das coxas, pés cruzados na frente",
             "Joelhos por dentro das coxas, pés juntos atrás dele",
             "Joelhos por fora do quadril, pés no chão atrás dele",
-            "Ganchos por dentro das coxas, pés abertos para fora"
+            "Ganchos por dentro das coxas, um pé de cada lado"
           ],
           "correta": 3,
           "explicacoes": [
