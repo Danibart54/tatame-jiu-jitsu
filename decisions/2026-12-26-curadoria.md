@@ -16,3 +16,11 @@ A leitura dos três commits confirmou o que estava no ar e corrigiu seis pontos:
 - **Comparação dos bonecos.** Um trecho com resposta ilegível cede a vez e sai da fila na terceira falha. Falta de serviço não conta como falha.
 - **F01.** O quadro sentado passou a mostrar o passo que ele ensina, o primeiro da ficha.
 - **Teste do selo.** Dependia da F01, que está no limite do antichute. Agora usa a ficha mais longe do limite.
+
+## Primeira rodada depois da revisão
+
+A rodada da manhã fez a prova cega de 64 perguntas dos fundamentos e todas conferem. Parte dos pedidos falhou porque o Gemini estava fora do ar. Nenhum quiz automático entrou, e o registro não dizia por quê. Mudou:
+
+- O registro da rodada traz uma linha "Quiz automático" com o código da técnica e o resultado: entrou, sem resposta, incompleta ou recusado, com o motivo. Os motivos são frases fixas, sem texto de pergunta.
+- Os últimos três motivos de recusa vão no próximo pedido, para o autor não repetir o defeito.
+- O pedido não tem mais teto de saída. O raciocínio do modelo conta nesse teto e podia cortar a resposta. É a causa mais provável, mas não confirmada: a próxima rodada mostra.

@@ -36,7 +36,7 @@ test('movimento completo inclusive erro e transições respeitam o piso',()=>{
 
 import {lerCatalogo} from '../catalogo.mjs';
 import {chutaveis,chutaveisLetras,errosRaciocinio} from '../quiz-qualidade.mjs';
-import {prepararSelo,limpar,aprovada,integrarSelo,escrever,retomar,VOLTAS} from '../videos/selo.mjs';
+import {prepararSelo,avaliar,limpar,aprovada,integrarSelo,escrever,retomar,VOLTAS} from '../videos/selo.mjs';
 import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -59,9 +59,12 @@ test('oito pareceres atuais são necessários e o autor não controla IDs ou cam
   const anterior=process.env.GEMINI_API_KEY;
   process.env.GEMINI_API_KEY='simulacao';
   t.after(()=>{ if(anterior===undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY=anterior; });
-  let chamadas=0;
+  let chamadas=0,instrucao='';
   t.mock.method(globalThis,'fetch',async (url,opcoes)=>{
     chamadas++;
+    const corpo=JSON.parse(opcoes.body);
+    instrucao=corpo.systemInstruction.parts[0].text;
+    assert.ok(!corpo.generationConfig.maxOutputTokens); // o raciocínio conta no teto e cortaria a resposta
     const dados=JSON.parse(opcoes.body).contents[0].parts[0].text;
     assert.doesNotMatch(dados,/alternativas|correta|explicacoes/);
     assert.equal(JSON.parse(dados).proxima.id,ficha.continuacao); // sem ela, o autor inventaria a continuação
@@ -75,11 +78,25 @@ test('oito pareceres atuais são necessários e o autor não controla IDs ou cam
   assert.ok(await escrever({...args,historico}));
   assert.ok(!await escrever({...args,historico,lote:{}}));
   assert.equal(chamadas,1);
+  assert.equal(lote.seloUltimo.resultado,'aguardando a prova cega');
+  // Recusa: a rodada diz o motivo, sem pergunta, e o próximo pedido leva o aviso.
+  const original=structuredClone(ps),outro={};
+  for(const p of ps) p.raciocinio='decidir';
+  assert.ok(!await escrever({...args,lote:outro}));
+  assert.match(outro.seloUltimo.resultado,/^recusado · use ao menos 4 tipos/);
+  assert.ok(!original.some(p=>JSON.stringify(outro).includes(p.enunciado)));
+  ps.splice(0,8,...original);
+  assert.ok(await escrever({...args,lote:outro}));
+  assert.match(instrucao,/recusados por: use ao menos 4 tipos/);
+  const caiu={};
+  await assert.rejects(escrever({...args,lote:caiu,cota:{...cota,executar:async()=>{ throw Error('503'); }}}));
+  assert.equal(caiu.seloUltimo.resultado,'o Gemini não respondeu');
   assert.ok(proposta);
   assert.equal(proposta.perguntas[0].id,Q1);
   const solta=structuredClone(ps);
-  for(const p of solta) if(p.tipo==='continuacao') p.apoio=['reacao_parceiro'];
+  for(const p of solta) if(p.tipo==='continuacao') p.apoio=['passos.0'];
   assert.equal(prepararSelo(ficha,solta,base.tecnicas,base.principios),null);
+  assert.match(avaliar(ficha,solta,base.tecnicas,base.principios).motivo,/continuação/);
   assert.equal(limpar(ficha,[{...ps[0],apoio:['Z99.passos.0']},...ps.slice(1)]),null);
   assert.ok(!('campoPrivado' in proposta.perguntas[0]));
   assert.equal(limpar(ficha,[{...ps[0],enunciado:'<texto>'},...ps.slice(1)]),null);

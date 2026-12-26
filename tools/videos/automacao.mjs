@@ -1,4 +1,4 @@
-import {escrever,integrarSelo,aprovada,retomar} from './selo.mjs';
+import {escrever,integrarSelo,aprovada,retomar,anotar} from './selo.mjs';
 import {monitorarVideos} from './monitor.mjs';
 import {aulasAutomaticas,exportarAlternativas} from './aulas-auto.mjs';
 import {gerarQuizAutomatico} from './quiz-auto.mjs';
@@ -141,6 +141,7 @@ function liberarTrechos(banco,lote,legado,atualizadas) {
 const catalogo=()=>{ try { return lerCatalogo(); } catch { return []; } };
 // Prova cega das perguntas. Uma falha aqui nunca para a fila de vídeos.
 async function provarPerguntas(tecnicas,cota,persistir,lote,principios) {
+  const inicio=Date.now();
   const arq=join(raiz,'data/videos/prova-cega.json'),registro=lerEstado(arq,{});
   const comSelo=new Set(catalogo().filter(t=>t.quiz?.entendimento).map(t=>t.id));
   const historico=lerEstado(join(pasta,'cota.json')).historico;
@@ -154,6 +155,7 @@ async function provarPerguntas(tecnicas,cota,persistir,lote,principios) {
       if(integrarSelo(raiz,proposta,lote.seloPendente.parecer)) {
         Object.assign(registro,lote.seloPendente.parecer);
         writeFileSync(arq,JSON.stringify(registro,null,2)+'\n');
+        anotar(lote,proposta.t.id,'entrou na base');
       } else delete lote.seloPendente;
       proposta=null;
     }
@@ -172,8 +174,13 @@ async function provarPerguntas(tecnicas,cota,persistir,lote,principios) {
         if(aprovada(proposta,novas) && integrarSelo(raiz,proposta,novas)) {
           // Uma retomada após conflito de push reaproveita o parecer aprovado da mesma versão.
           pendente.parecer=Object.fromEntries(proposta.itens.map(({p})=>[p.id,novas[p.id]]));
+          anotar(lote,proposta.t.id,'entrou na base');
         } else {
-          if(proposta.itens.every(({p})=>novas[p.id])) delete lote.seloPendente;
+          if(proposta.itens.every(({p})=>novas[p.id])) {
+            delete lote.seloPendente;
+            const motivo='outro leitor discordou do gabarito ou viu duas respostas possíveis';
+            anotar(lote,proposta.t.id,'recusado · '+motivo,motivo);
+          }
           for(const {p} of proposta.itens) delete novas[p.id];
         }
         gravarEstado(join(pasta,'fila.json'),lote);
@@ -184,7 +191,8 @@ async function provarPerguntas(tecnicas,cota,persistir,lote,principios) {
     persistir();
   }
   const estados=Object.values(lerEstado(arq,{})).map(x=>x.estado),conta=e=>estados.filter(x=>x===e).length;
-  return {feitas,confere:conta('confere'),diverge:conta('diverge'),ambigua:conta('ambigua')};
+  const u=lote.seloUltimo;
+  return {selo:u?.em>=inicio?u.id+' · '+u.resultado:'nenhum pedido nesta rodada',feitas,confere:conta('confere'),diverge:conta('diverge'),ambigua:conta('ambigua')};
 }
 async function executar() {
   if(!process.env.GEMINI_API_KEY || !process.env.YOUTUBE_API_KEY || existsSync(join(pasta,'fila.json')))
@@ -300,6 +308,7 @@ async function executar() {
   process.stdout.write(resumo+`Exame: ${falta(exame.map(x=>x.id))} de ${exame.length} técnicas sem trecho · obrigatórias sem trecho: ${falta(exame.filter(x=>x.obrigatoria).map(x=>x.id))} · vídeos do exame na fila: ${doExame()}\n\n`+
     `Perguntas: prova cega com ${prova.feitas} novas · ${prova.confere} conferem · ${prova.diverge} divergem · ${prova.ambigua} com duas respostas possíveis · selo de entendimento em ${q.comSelo} de ${q.tecnicas} técnicas · chute ${Math.round(q.chuteComSelo*100)}% com selo e ${Math.round(q.chuteSemSelo*100)}% sem (acaso 25%)\n\n`+disponibilidade(filaAtual,extrato,reservas)+'\n');
   const espera=aReconferir(tecnicas,banco.listar(),analises()).length;
+  process.stdout.write(`Quiz automático: ${prova.selo}\n\n`);
   process.stdout.write(`Vídeo no quiz: ${t.quizzes} técnicas com pergunta ligada a trecho · ${religados} vídeos reconferidos nesta rodada · ${espera} esperando\n\n`);
   if(process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY,resumo+
     `\nReconferência · ${religados} concluídas · ${espera} na fila · cota renova em ${new Date(extrato.renova).toISOString()}\n`+
