@@ -2,6 +2,7 @@
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {auditar} from '../boneco/auditor.mjs';
 import {auditarPedagogia} from './pedagogia.mjs';
 import {resumoContexto} from './pedagogia-contexto.mjs';
 import {fiscalizar} from './fiscal.mjs';
@@ -38,8 +39,19 @@ export function simularAluno() {
   }));
 }
 
+function auditarVisual() {
+  const inicio=performance.now();
+  const quadros=auditar();
+  const sinais=quadros.filter(q=>q.avisos.length);
+  const resultado={total:sinais.length,bloqueantes:0,tecnicasComSinais:new Set(sinais.map(q=>q.id)).size};
+  const assinatura=createHash('sha256').update(JSON.stringify(quadros)).digest('hex');
+  return {agente:'auditor-visual',etapa:'auditarVisual',assinatura,
+    entrada:{escopo:'projeto',quadros:quadros.length},resultado,
+    proxima:sinais.length?'conferir contatos no auditor visual':'acompanhar',duracaoMs:performance.now()-inicio};
+}
+
 export function revisarProjeto() {
-  return [...inspecionar(raiz),fiscalizar(),...simularAluno()];
+  return [...inspecionar(raiz),fiscalizar(),auditarVisual(),...simularAluno()];
 }
 
 if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {

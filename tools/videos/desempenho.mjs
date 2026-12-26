@@ -7,12 +7,12 @@ const treino={
   explorarLacunas:'explorador-lacunas',orientarAluno:'professor-particular'
 };
 export const especialidades=Object.freeze({
-  arquitetura:'arquiteto-projeto',interface:'designer-visual',organizar:'organizador-base',fiscalizar:'fiscal-qualidade',
+  auditarVisual:'auditor-visual',arquitetura:'arquiteto-projeto',interface:'designer-visual',organizar:'organizador-base',fiscalizar:'fiscal-qualidade',
   ...treino,
   otimizar:'otimizador-eficiencia'
 });
 const ambitos={
-  arquitetura:'Projeto',interface:'Projeto',organizar:'Projeto',fiscalizar:'Projeto',
+  auditarVisual:'Projeto',arquitetura:'Projeto',interface:'Projeto',organizar:'Projeto',fiscalizar:'Projeto',
   medirCelular:'Projeto',testarAcesso:'Projeto',vigiarDados:'Projeto',conferirFontes:'Projeto',
   ...Object.fromEntries(Object.keys(treino).map(k=>[k,'Simulação local'])),
   otimizar:'Eficiência'
