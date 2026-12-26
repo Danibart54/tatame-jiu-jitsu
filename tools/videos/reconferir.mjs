@@ -1,6 +1,6 @@
 // Pergunta nova ou editada perde a ligação com o trecho do vídeo, porque a conferência é assinada pelo texto dela.
 // Aqui a curadoria volta aos vídeos já aprovados e confere só isso: os trechos e as notas ficam como estão.
-// Um pedido por vídeo, só com a janela dos trechos, e apenas quando a fila do exame acabou.
+// Um pedido por vídeo, só com a janela dos trechos. Vai na frente da fila do exame, com poucos por rodada para ela não parar.
 import {createHash} from 'node:crypto';
 import {chave,requisitar} from './apis.mjs';
 import {controle,modeloAtual} from './cota.mjs';

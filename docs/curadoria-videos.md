@@ -294,4 +294,4 @@ A automação recupera falhas antigas marcadas como serviço indisponível após
 
 ## Pergunta que mudou
 
-Cada ligação entre pergunta e trecho é assinada pelo texto da pergunta. Se ela muda, a ligação cai e o app abre a aula da técnica. Quando não há mais vídeo do exame na fila, `reconferir.mjs` volta aos vídeos que já estão no ar, até três por rodada, e confere só as perguntas de hoje contra os trechos aprovados. Não cria nem muda trecho. O registro da rodada diz quantos vídeos esperam.
+Cada ligação entre pergunta e trecho é assinada pelo texto da pergunta. Se ela muda, a ligação cai e o app abre a aula da técnica. No começo de cada rodada, antes da fila do exame, `reconferir.mjs` volta aos vídeos que já estão no ar, até três por vez, e confere só as perguntas de hoje contra os trechos aprovados. Não cria nem muda trecho. O registro da rodada diz quantos vídeos esperam.

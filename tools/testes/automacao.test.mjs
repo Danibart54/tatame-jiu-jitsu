@@ -153,10 +153,11 @@ test('Actions recebe o lote uma vez e publica só o arquivo de trechos em branch
     return cmd(dir,process.execPath,'--import','./mock.mjs','tools/videos/automacao.mjs','executar');
   };
   const religadas=()=>Object.keys(JSON.parse(readFileSync(join(dir,'data/videos/quiz-automatico.json'),'utf8')));
-  assert.match(saida(),/Vídeo no quiz: 0 técnicas .* 0 vídeos reconferidos nesta rodada · 1 esperando a fila do exame acabar/);
+  // Religa a F01 e, na mesma rodada, a fila do exame anda.
   const publica=saida();
   assert.match(publica,/Vídeo no quiz: 1 técnicas .* 1 vídeos reconferidos nesta rodada · 0 esperando$/);
   assert.deepEqual(religadas(),['F01']);
+  assert.match(publica,/vídeos do exame na fila: 0/);
   assert.ok(!publica.includes(id) && !publica.includes('privado'));
 });
 
