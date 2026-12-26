@@ -19,7 +19,7 @@
     ],
     "pontos_atencao": [
       "Rolar pelo ombro, nunca sobre o pescoço",
-      "Cabeça virada para o lado oposto ao ombro de passagem",
+      "Cabeça de lado, fora do caminho do rolamento",
       "Terminar já em base"
     ],
     "erro_comum": "Rolar reto sobre a nuca, forçando o pescoço",
@@ -54,8 +54,8 @@
     "origem": "tools/fonte-congelada/bloco-01-03.mjs",
     "quiz": {
       "id_tecnica": "F01",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
       "origem": "inbox/quiz/bloco-01.json",
       "perguntas": [
         {
@@ -70,14 +70,14 @@
           "alternativas": [
             "Sentar bem perto dos calcanhares ao descer",
             "Levar as pernas por cima de um dos ombros",
-            "Virar o rosto para o lado contrário ao ombro",
+            "Pôr a cabeça de lado, fora da linha",
             "Passar reto, com a coluna alinhada à cabeça"
           ],
           "correta": 3,
           "explicacoes": [
             "Sentar perto encurta a queda. Esse começo protege, não machuca.",
             "As pernas por cima do ombro são o que faz o giro sair do pescoço.",
-            "Virar o rosto abre o caminho para o ombro e tira a cabeça da linha.",
+            "De lado, a cabeça sai da linha da volta, e o pescoço não recebe o peso.",
             "Rolando reto, o corpo inteiro passa sobre a nuca. Pelo ombro, o pescoço fica fora do caminho."
           ]
         },
@@ -89,19 +89,19 @@
             "pontos_atencao.1",
             "passos.1"
           ],
-          "enunciado": "Você vai rolar para trás passando pelo ombro direito. O que faz com a cabeça?",
+          "enunciado": "Você vai rolar para trás por cima de um ombro. O que faz com a cabeça?",
           "alternativas": [
-            "Viro para a esquerda, com o queixo no peito",
-            "Deixo no centro, com os olhos no teto",
-            "Deixo no centro, e o corpo passa por cima",
-            "Viro para a direita, com a orelha no ombro"
+            "Deixo de lado, com o queixo recolhido",
+            "Deixo no meio, com os olhos no teto",
+            "Deixo no meio, com o queixo recolhido",
+            "Viro para trás, com os olhos no pé"
           ],
           "correta": 0,
           "explicacoes": [
-            "A cabeça sai para o lado oposto ao ombro de passagem, e o queixo recolhido guarda a nuca.",
+            "De lado ela sai do caminho do corpo, e o queixo no peito guarda a nuca.",
             "Olhar para o teto solta o queixo e leva a nuca ao chão.",
-            "A nuca no chão recebe a carga do corpo inteiro na volta.",
-            "Assim a cabeça fica bem no caminho por onde o corpo vai passar."
+            "O queixo ajuda, mas no meio a cabeça fica na linha do corpo, que passa sobre a nuca.",
+            "Olhar para trás estica o pescoço bem no caminho por onde o corpo vai passar."
           ]
         },
         {
@@ -2480,8 +2480,8 @@
     "objetivo": "Bloquear o peso do adversário para criar e manter espaço",
     "prerequisito": "Antebraços entre você e o adversário antes de ele estabilizar",
     "passos": [
-      "Antebraço de dentro no pescoço ou ombro dele",
-      "Outra mão no quadril",
+      "Um antebraço no pescoço ou ombro dele",
+      "A outra mão no quadril dele",
       "Braços travados formando uma estrutura",
       "Usar o espaço para a fuga de quadril"
     ],

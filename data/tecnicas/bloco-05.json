@@ -15,12 +15,12 @@
       "Primeira mão funda na gola",
       "Puxar o adversário com as pernas",
       "Segunda mão na gola oposta",
-      "Abrir os cotovelos"
+      "Puxar os cotovelos para perto do corpo"
     ],
     "pontos_atencao": [
       "Profundidade da primeira pegada",
       "Puxar com as pernas",
-      "Cotovelos para fora"
+      "Cotovelos perto do corpo ao apertar"
     ],
     "erro_comum": "Primeira pegada rasa",
     "principios": [
@@ -54,9 +54,9 @@
     "origem": "tools/fonte-congelada/bloco-04-06.mjs",
     "quiz": {
       "id_tecnica": "G01",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-05-e.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-05.json",
       "perguntas": [
         {
           "id": "G01-Q1",
@@ -72,14 +72,14 @@
             "Descer essa mão até a ponta de baixo da gola",
             "Levar essa mão para a gola perto da nuca",
             "Trocar essa mão para o outro lado da gola",
-            "Firmar essa mão ali e já abrir os cotovelos"
+            "Firmar essa mão ali e já puxar os cotovelos"
           ],
           "correta": 1,
           "explicacoes": [
             "Quanto mais baixa a pegada, menos ela chega ao pescoço.",
             "A profundidade da primeira pegada é o que faz o aperto chegar ao pescoço.",
             "Do outro lado, ela continuaria na mesma altura e sem alcançar o pescoço.",
-            "Abrir com a mão no peito puxa o pano, mas não fecha no pescoço."
+            "Puxar com a mão no peito estica o pano, mas não fecha no pescoço."
           ]
         },
         {
@@ -92,7 +92,7 @@
           ],
           "enunciado": "As duas mãos estão no kimono, você aperta certo, e ele só sente o pano repuxar no peito. Qual a causa mais comum?",
           "alternativas": [
-            "Os cotovelos foram para os lados",
+            "Os cotovelos foram para as costelas",
             "A segunda mão entrou no lado oposto",
             "As pernas puxaram o tronco dele",
             "A primeira mão entrou rasa demais"
@@ -141,15 +141,15 @@
           "alternativas": [
             "Cotovelos para cima, com os punhos na nuca dele",
             "Cotovelos para baixo, com os punhos na faixa dele",
-            "Cotovelos para fora, com os punhos no lugar",
-            "Cotovelos para dentro, com os punhos no peito dele"
+            "Cotovelos para perto do corpo, com as mãos na gola",
+            "Cotovelos para fora, com os punhos no peito dele"
           ],
           "correta": 2,
           "explicacoes": [
             "Assim você segura a cabeça, mas a gola não fecha no pescoço.",
             "Descer as mãos até a faixa joga fora a pegada funda.",
-            "Abrir puxa os dois lados da gola contra o pescoço, sem perder a profundidade.",
-            "Cotovelos juntos servem ao ezequiel e à gola paralela. Aqui o pano perde tensão."
+            "Os cotovelos vindo para o corpo puxam os dois lados da gola contra o pescoço, sem perder a profundidade.",
+            "Para fora, a força se perde nos lados. E no peito a pegada fica rasa."
           ]
         },
         {
@@ -181,23 +181,24 @@
           "tipo": "comparacao",
           "raciocinio": "comparar",
           "apoio": [
+            "passos.2",
             "passos.3",
             "G10.passos.0",
             "G10.passos.2"
           ],
-          "enunciado": "No ezequiel, os cotovelos se fecham no fim. Por que na gola cruzada eles se abrem?",
+          "enunciado": "No ezequiel e na gola cruzada, os cotovelos se aproximam no fim. O que aperta o pescoço em cada um?",
           "alternativas": [
-            "As mãos seguram o punho dele, e abrir leva o braço às costas",
-            "As mãos seguram a sua manga, e abrir puxa o punho no pescoço",
-            "As mãos seguram a gola dele, e abrir puxa o pano no pescoço",
-            "As mãos seguram a nuca dele, e abrir traz a cabeça ao peito"
+            "Na cruzada, os punhos na nuca; no ezequiel, a mão na faixa",
+            "Na cruzada, a sua manga; no ezequiel, o pano da gola dele",
+            "Na cruzada, o pano da gola; no ezequiel, os seus braços",
+            "Na cruzada, as suas pernas; no ezequiel, o seu peito"
           ],
           "correta": 2,
           "explicacoes": [
-            "Essa é a figura 4 da kimura, que ataca o ombro.",
-            "Quem segura a própria manga é o ezequiel, que termina fechando.",
-            "O pano é que aperta. No ezequiel, quem aperta são os seus braços, e por isso eles fecham.",
-            "As mãos na nuca quebram a postura, mas não estrangulam."
+            "A mão na nuca quebra a postura, e a mão na faixa não chega ao pescoço.",
+            "Está trocado: a própria manga é a pegada do ezequiel, e a gola é da cruzada.",
+            "Na cruzada, os cotovelos puxam o pano contra o pescoço. No ezequiel, a manga une os braços, e são eles que fecham.",
+            "As pernas trazem o tronco dele, mas não fecham o pescoço. No ezequiel, quem fecha são os braços."
           ]
         },
         {
@@ -247,8 +248,8 @@
           ]
         }
       ],
-      "ancora_memoria": "Mão funda, pernas puxam, cotovelos abrem.",
-      "dica_drill": "1 minuto em dupla: primeira mão funda, puxe com as pernas, segunda mão no outro lado e abra os cotovelos bem devagar. Solte no primeiro sinal e troque a mão que entra antes."
+      "ancora_memoria": "Mão funda, pernas puxam, cotovelos no corpo.",
+      "dica_drill": "1 minuto em dupla: primeira mão funda, puxe com as pernas, segunda mão no outro lado e traga os cotovelos ao corpo bem devagar. Solte no primeiro sinal e troque a mão que entra antes."
     }
   },
   {
@@ -307,9 +308,9 @@
     "origem": "tools/fonte-congelada/bloco-04-06.mjs",
     "quiz": {
       "id_tecnica": "G02",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-05-e.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-05.json",
       "perguntas": [
         {
           "id": "G02-Q1",
@@ -398,9 +399,9 @@
           "correta": 2,
           "explicacoes": [
             "Dobrado, o braço não recebe a pressão no cotovelo.",
-            "O polegar para baixo é a defesa dele: o cotovelo gira e sai da linha.",
+            "Com o polegar para baixo, o cotovelo gira e sai da linha do seu quadril.",
             "O polegar para cima deixa o cotovelo na linha em que o quadril estende a junta.",
-            "Assim ele defende duas vezes: o braço dobra e o cotovelo sai da linha."
+            "O braço dobra, e o cotovelo ainda sai da linha. São dois problemas de uma vez."
           ]
         },
         {
@@ -480,19 +481,19 @@
           "raciocinio": "diagnosticar",
           "apoio": [
             "pontos_atencao.2",
-            "S15.passos.2"
+            "passos.3"
           ],
           "enunciado": "O quadril sobe, mas a junta não estende, e o polegar dele aponta para o chão. O que esse polegar mostra?",
           "alternativas": [
             "Que ele juntou as mãos e travou o cotovelo",
-            "Que ele virou o braço para tirar a junta da linha",
+            "Que o braço dele virou e a junta saiu da linha",
             "Que ele virou o quadril e saiu da linha dos pés",
             "Que ele soltou o braço e recolheu a mão"
           ],
           "correta": 1,
           "explicacoes": [
             "Mãos juntas travam o braço, mas não é isso que o polegar conta.",
-            "Virar o polegar para baixo é defesa. Traga o polegar de volta para cima antes de subir.",
+            "Assim o cotovelo não aponta para o seu quadril. Traga o polegar para cima antes de subir.",
             "O quadril dele pode nem ter saído do lugar. O polegar fala do braço.",
             "O braço continua com você. O que mudou foi a direção dele."
           ]
@@ -525,7 +526,7 @@
       "Pressão acima do cotovelo",
       "Controle total"
     ],
-    "erro_comum": "Pressionar no cotovelo",
+    "erro_comum": "Deixar o braço dele girar e o cotovelo escapar",
     "principios": [
       {
         "id": "alavanca",
@@ -552,9 +553,9 @@
     "origem": "tools/fonte-congelada/bloco-04-06.mjs",
     "quiz": {
       "id_tecnica": "G03",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-05-e.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-05.json",
       "perguntas": [
         {
           "id": "G03-Q1",
@@ -586,22 +587,23 @@
           "raciocinio": "diagnosticar",
           "apoio": [
             "erro_comum",
-            "passos.2",
-            "pontos_atencao.1"
+            "passos.0",
+            "pontos_atencao.0",
+            "pontos_atencao.2"
           ],
-          "enunciado": "O punho dele está preso, e o cotovelo, para fora. Seu antebraço aperta bem na ponta do cotovelo e não rende. O que ajustar?",
+          "enunciado": "Seu antebraço está no lugar certo, mas no meio da pressão o braço dele roda e o cotovelo sai. O que corrigir?",
           "alternativas": [
-            "Virar o cotovelo dele de novo, na direção do chão",
+            "Virar o cotovelo dele de novo, para o lado do chão",
             "Trocar o antebraço pelo quadril, na direção do teto",
             "Descer o antebraço um pouco, na direção do punho dele",
-            "Subir o antebraço um pouco, na direção do ombro dele"
+            "Trazer o punho dele ao peito, com o cotovelo para fora"
           ],
           "correta": 3,
           "explicacoes": [
             "Virado para o chão, o cotovelo dobra e o braço escapa.",
             "O quadril sobe no armlock comum, depois que a perna passa pelo rosto.",
             "Perto do punho, a pressão dobra o braço em vez de estender.",
-            "Em cima da junta a pressão se perde. Logo acima do cotovelo, o braço estende."
+            "Com o punho folgado, o braço roda e foge da pressão. Preso no peito e virado para fora, o cotovelo fica no caminho dela."
           ]
         },
         {
@@ -807,9 +809,9 @@
     "origem": "tools/fonte-congelada/bloco-04-06.mjs",
     "quiz": {
       "id_tecnica": "G04",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-05-e.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-05.json",
       "perguntas": [
         {
           "id": "G04-Q1",
@@ -915,17 +917,17 @@
           ],
           "enunciado": "Sua figura 4 está fechada, mas ele agarra a própria faixa, e a mão não sai dali. Qual é o próximo passo?",
           "alternativas": [
-            "Guardar a pegada, sentar e tombar ele com o quadril",
-            "Largar a pegada, sentar e abraçar o tronco dele por cima",
-            "Guardar a pegada, deitar e puxar o punho dele para o alto",
-            "Largar a pegada, girar e passar a perna pelo rosto dele"
+            "Guardar o braço dele, sentar e virar com o quadril",
+            "Largar o braço dele, sentar e abraçar o tronco por cima",
+            "Guardar o braço dele, deitar e puxar o punho para o alto",
+            "Largar o braço dele, girar e passar a perna pelo rosto"
           ],
           "correta": 0,
           "explicacoes": [
-            "Com a mão na faixa, ele não tem esse braço para se apoiar. O seu quadril empurra, e você cai montado.",
-            "Sem a pegada, ele recupera o braço e pode se apoiar.",
+            "Com a mão na faixa, ele não tem esse braço para se apoiar. O seu quadril empurra para esse lado, e você cai montado.",
+            "Sem o braço preso, ele volta a ter apoio, e a virada para.",
             "Deitado e só com os braços, você disputa com a mão presa na faixa.",
-            "Largar a pegada devolve o braço antes de a perna chegar."
+            "O braço volta para ele antes de a sua perna chegar."
           ]
         },
         {
@@ -966,14 +968,14 @@
             "Estica o braço e tira o cotovelo dali",
             "Baixa a cabeça e leva a orelha ao seu peito",
             "Rola para a frente e cai do outro lado",
-            "Vira o polegar e joga o peso no seu quadril"
+            "Firma os pés e joga o peso no seu quadril"
           ],
           "correta": 0,
           "explicacoes": [
             "A figura 4 mantém o cotovelo dobrado. Aberta, ele estende o braço e sai.",
             "Baixar a cabeça não livra o braço que está preso.",
             "O rolamento responde à perna no ombro. Aqui só há mãos.",
-            "Isso é defesa de armlock, com o cotovelo estendido."
+            "Pesar no quadril é defesa de armlock, com o braço já perto de esticar."
           ]
         },
         {
@@ -1811,9 +1813,9 @@
     "origem": "tools/fonte-congelada/bloco-04-06.mjs",
     "quiz": {
       "id_tecnica": "G08",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-05-e.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-05.json",
       "perguntas": [
         {
           "id": "G08-Q1",
@@ -1881,7 +1883,7 @@
           "explicacoes": [
             "Você não senta neste ataque. As costas ficam no chão.",
             "As pernas seguram a postura embaixo, e cada parte do corpo cuida de uma tarefa.",
-            "Empurrar a cabeça é de outro aperto, com um braço por cima do dele.",
+            "Empurrar a cabeça leva o pescoço para longe da gola. As duas mãos ficam na pegada.",
             "As mãos não vão ao punho. Elas ficam na gola até o fim."
           ]
         },
@@ -1903,7 +1905,7 @@
           "correta": 2,
           "explicacoes": [
             "As mãos na nuca quebram a postura, mas largam a gola.",
-            "Empurrar a cabeça é do aperto que prende o braço dele por cima.",
+            "Sem uma das mãos na gola, o pano deixa de cercar o pescoço.",
             "As mãos ficam no lugar, e os cotovelos vindo para o corpo puxam a gola contra o pescoço.",
             "No peito, as mãos servem para manter distância. Sem a gola, nada fecha o pescoço."
           ]
@@ -1975,7 +1977,7 @@
           "correta": 0,
           "explicacoes": [
             "Nesta pegada as duas palmas olham para o mesmo lado, para baixo ou para cima.",
-            "Empurrar a cabeça é do aperto que prende o braço dele por cima.",
+            "Com uma mão só na gola, o pano fecha de um lado e sobra do outro.",
             "Palmas opostas com giro são do estrangulamento de taco, feito do 100 kg.",
             "Com os braços cruzados o golpe vira a gola cruzada. Aqui as mãos ficam em paralelo."
           ]
@@ -2777,13 +2779,13 @@
     "passos": [
       "Prender o braço dele por cima (overhook)",
       "Com essa mão, pegar a gola oposta",
-      "Outra mão empurra a cabeça para o lado",
+      "Fugir o quadril e ficar de lado",
       "Apertar puxando a gola"
     ],
     "pontos_atencao": [
       "Overhook firme",
       "Pegada na gola",
-      "Empurrar a cabeça"
+      "Ângulo de lado, não reto embaixo dele"
     ],
     "erro_comum": "Overhook solto",
     "principios": [
@@ -2813,9 +2815,9 @@
     "origem": "tools/fonte-congelada/bloco-04-06.mjs",
     "quiz": {
       "id_tecnica": "G12",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-05-e.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-05.json",
       "perguntas": [
         {
           "id": "G12-Q1",
@@ -2850,16 +2852,16 @@
           ],
           "enunciado": "Você já tinha a gola, mas ele recolheu o braço e tudo se desfez. O que ficou malfeito?",
           "alternativas": [
-            "O pé que faz o quadril sair para o lado",
+            "O pé que empurra o quadril para girar você",
             "O braço que abraça o dele por cima",
-            "A mão que afasta a cabeça para o lado",
+            "O quadril que foge e deixa você de lado",
             "A perna que passa por cima do ombro"
           ],
           "correta": 1,
           "explicacoes": [
-            "O pé no quadril é do armlock. Aqui você ataca de frente.",
+            "O pé no quadril é a entrada do armlock. Ele não segura o braço que escapou.",
             "Solto, ele deixa o parceiro sair, e a mão da gola vai embora junto.",
-            "Essa mão ajuda o aperto, mas não segura o braço dele.",
+            "Esse ângulo ajuda o aperto, mas não é ele que segura o braço.",
             "A perna no ombro é da omoplata, e não deste aperto."
           ]
         },
@@ -2895,19 +2897,19 @@
             "passos.2",
             "pontos_atencao.2"
           ],
-          "enunciado": "O braço dele está preso, e uma mão já tem a gola oposta. O que a outra mão faz?",
+          "enunciado": "O braço dele está preso, e a mão já tem a gola oposta. Você está reto embaixo dele. O que vem antes de apertar?",
           "alternativas": [
-            "Vai ao chão, para levar o seu tronco para cima",
-            "Entra na sua manga, para fechar os cotovelos",
-            "Vai à cabeça, para empurrar ela de lado",
-            "Vai ao calcanhar, para tirar a perna de base"
+            "Pôr a mão no chão, para erguer o tronco",
+            "Entrar na sua manga, para fechar os cotovelos",
+            "Fugir o quadril, para ficar de lado para ele",
+            "Pegar o calcanhar, para tirar a perna de base"
           ],
           "correta": 2,
           "explicacoes": [
             "Subir o tronco serve à kimura e à raspagem de quadril.",
             "Isso é o ezequiel, em que os braços fazem a tesoura.",
-            "A cabeça vai para um lado, a gola vem para o outro, e a folga acaba.",
-            "Tirar a base serve para raspar e deixa a cabeça livre."
+            "De lado, a gola atravessa o pescoço quando você puxa. Reto embaixo dele, sobra folga.",
+            "Tirar a base serve para raspar e deixa o pescoço livre."
           ]
         },
         {
@@ -2955,7 +2957,7 @@
           "correta": 1,
           "explicacoes": [
             "Nuca e punho são de outras situações. Nenhum dos dois aperta assim.",
-            "Com o braço preso, a outra mão empurra a cabeça. Na cruzada, a segunda mão fecha o outro lado.",
+            "No primeiro, a mão do braço que prende vai à gola, e o quadril faz o ângulo. Na cruzada, a segunda mão fecha o outro lado.",
             "É o contrário: quem usa as duas na gola é a cruzada.",
             "A mão na própria manga é do ezequiel, e a cruzada usa as duas na gola."
           ]
@@ -2969,17 +2971,17 @@
             "passos.2",
             "passos.3"
           ],
-          "enunciado": "Com o braço dele preso, você puxa o pano sem usar a outra mão. O que costuma acontecer?",
+          "enunciado": "Com o braço dele preso, você puxa o pano ainda reto embaixo dele. O que costuma acontecer?",
           "alternativas": [
             "O cotovelo dele estica, e a chave vira armlock",
-            "A cabeça dele vai com a gola, e o pescoço fica solto",
+            "A cabeça dele vem com a gola, e o pescoço fica solto",
             "O corpo dele desce, e o ombro rola para a frente",
             "A mão dele vai ao chão, e a base fica aberta"
           ],
           "correta": 1,
           "explicacoes": [
             "Puxar a gola não estica o cotovelo dele.",
-            "Quando a cabeça acompanha a gola, o pano não encontra resistência. A outra mão impede isso.",
+            "Reto, a puxada só traz a cabeça para você. De lado, a gola atravessa o pescoço e aperta.",
             "Rolar é resposta à perna no ombro, e aqui ele está na guarda.",
             "A mão no chão abre outros ataques, mas não é efeito do puxão."
           ]
@@ -2990,26 +2992,28 @@
           "raciocinio": "decidir",
           "apoio": [
             "passos.3",
-            "pontos_atencao.1"
+            "pontos_atencao.0",
+            "pontos_atencao.1",
+            "pontos_atencao.2"
           ],
-          "enunciado": "Tudo no lugar: o braço dele preso, a gola oposta na mão e a cabeça de lado. O que falta para finalizar?",
+          "enunciado": "Tudo no lugar: o braço dele preso, a gola oposta na mão e você de lado. O que falta para finalizar?",
           "alternativas": [
             "Levantar o tronco e sentar com a mão atrás",
-            "Puxar a gola com a cabeça ainda empurrada",
-            "Abrir os pés e girar o quadril para o lado",
-            "Soltar a cabeça e pôr a segunda mão na gola"
+            "Puxar a gola e manter o braço dele preso",
+            "Ficar reto embaixo dele e cruzar bem os pés",
+            "Soltar o braço dele e pegar a gola com as duas mãos"
           ],
           "correta": 1,
           "explicacoes": [
-            "Para sentar você perderia a mão da cabeça ou a da gola.",
-            "Uma mão puxa e a outra segura a cabeça: o pano fecha o pescoço.",
-            "Girar o quadril prepara chave de braço e tira o corpo dele de perto.",
-            "Sem a mão na cabeça, ela volta, e o pescoço ganha espaço."
+            "Ao sentar você desfaz o ângulo e folga a gola.",
+            "O braço preso segura o tronco perto, e o pano fecha no pescoço.",
+            "Reto embaixo dele, o ângulo some e o pescoço ganha folga.",
+            "Com o braço livre, ele ergue o tronco e leva o pescoço embora."
           ]
         }
       ],
-      "ancora_memoria": "Prende o braço, pega a gola oposta, afasta a cabeça.",
-      "dica_drill": "1 minuto em dupla: passe o braço por cima do dele, pegue a gola oposta e empurre a cabeça de leve. Pare sem apertar, solte e troque de lado."
+      "ancora_memoria": "Prende o braço, pega a gola oposta, foge o quadril.",
+      "dica_drill": "1 minuto em dupla: passe o braço por cima do dele, pegue a gola oposta e fuja o quadril até ficar de lado. Pare sem apertar, solte e troque de lado."
     }
   },
   {
@@ -3312,9 +3316,9 @@
     "origem": "tools/fonte-congelada/bloco-04-06.mjs",
     "quiz": {
       "id_tecnica": "G14",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-05-f.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-05.json",
       "perguntas": [
         {
           "id": "G14-Q1",
@@ -3490,7 +3494,7 @@
           "alternativas": [
             "Sentando e inclinando o tronco para a frente",
             "Erguendo o quadril, com pressão no cotovelo dele",
-            "Abrindo os cotovelos e trazendo a gola até o peito",
+            "Trazendo os cotovelos ao corpo, com a gola na mão",
             "Puxando a cabeça e fechando o ângulo das pernas"
           ],
           "correta": 0,
@@ -4558,9 +4562,9 @@
     "origem": "tools/fonte-congelada/revisoes-04-06.mjs",
     "quiz": {
       "id_tecnica": "G19",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-05-f.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-05.json",
       "perguntas": [
         {
           "id": "G19-Q1",
@@ -4580,7 +4584,7 @@
           "correta": 0,
           "explicacoes": [
             "Com sobra de pano, a puxada só tira a folga. Lapela esticada aperta logo.",
-            "Abrir os cotovelos é o fim da gola cruzada, feita com as duas mãos na gola.",
+            "Os cotovelos decidem o fim da gola cruzada, feita com as duas mãos na gola.",
             "A guarda ajuda a manter ele perto, mas não tira a folga da lapela.",
             "A cabeça no ombro serve a outros apertos. Aqui a lapela é a corda."
           ]
@@ -5568,9 +5572,9 @@
     "origem": "tools/fonte-congelada/revisoes-04-06.mjs",
     "quiz": {
       "id_tecnica": "G23",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-05-f.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-05.json",
       "perguntas": [
         {
           "id": "G23-Q1",
@@ -5746,7 +5750,7 @@
           "enunciado": "Você sai do armlock para o triângulo e larga o punho no meio da troca. Qual defesa fica fácil para ele?",
           "alternativas": [
             "Recolher o braço e tirar o encaixe das pernas",
-            "Rolar para a frente por cima do ombro preso",
+            "Rolar para a frente por cima do ombro livre",
             "Baixar o queixo e prender a mão perto da gola",
             "Segurar a faixa e travar o giro da figura 4"
           ],

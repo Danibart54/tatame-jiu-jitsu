@@ -505,9 +505,9 @@
     "prerequisito": "Mão na frente do rosto/queixo do agressor",
     "passos": [
       "Baixar o queixo e virar o rosto para o corpo do agressor",
-      "Mão de fora no rosto do agressor",
+      "Mão de dentro sobe por trás dele até o rosto",
       "Encaixar o quadril atrás dele com base baixa",
-      "Empurrar o rosto e sair ou derrubar"
+      "Puxar o rosto para trás e sair ou derrubar"
     ],
     "pontos_atencao": [
       "Base baixa o tempo todo",
@@ -541,9 +541,9 @@
     "origem": "tools/fonte-congelada/bloco-01-03.mjs",
     "quiz": {
       "id_tecnica": "D03",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-02-a.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-02.json",
       "perguntas": [
         {
           "id": "D03-Q1",
@@ -596,21 +596,22 @@
           "raciocinio": "decidir",
           "apoio": [
             "passos.1",
+            "passos.3",
             "pontos_atencao.2"
           ],
-          "enunciado": "Seu pescoço já está protegido na gravata lateral. Aonde vai a sua mão de fora?",
+          "enunciado": "Seu pescoço já está protegido na gravata lateral, e um braço seu está atrás dele. Aonde vai essa mão?",
           "alternativas": [
             "Ao joelho dele, para segurar o passo",
             "À manga dele, para puxar ele de frente",
             "À própria nuca, para fechar o cotovelo",
-            "Ao rosto dele, para virar a cabeça"
+            "Ao rosto dele, para levar a cabeça"
           ],
           "correta": 3,
           "explicacoes": [
             "No joelho ela não mexe na cabeça, que é o que prende você.",
             "Puxar a manga aproxima ele e fecha a gravata.",
             "Isso guarda você, mas não abre nada. Ele segue apertando.",
-            "Pelo queixo você comanda a cabeça, e a pegada começa a abrir."
+            "Ela sobe pelas costas dele e chega ao queixo. Quem comanda a cabeça começa a abrir a pegada."
           ]
         },
         {
@@ -646,7 +647,7 @@
             "passos.3",
             "pontos_atencao.0"
           ],
-          "enunciado": "Você leva a mão ao rosto dele, mas quem sai do lugar é você. O que falta?",
+          "enunciado": "Você puxa o rosto dele para trás, mas quem sai do lugar é você. O que falta?",
           "alternativas": [
             "A base alta, com o quadril na frente dele",
             "A base baixa, com o quadril atrás dele",
@@ -656,7 +657,7 @@
           "correta": 1,
           "explicacoes": [
             "Alto e na frente dele, você fica no lugar certo para ele carregar.",
-            "Sem chão, a mão só empurra você para trás. Com base, quem anda é a cabeça dele.",
+            "Sem base, o puxão move você. Com o quadril atrás e os joelhos dobrados, quem anda é a cabeça dele.",
             "Com um pé só, você sai do lugar com mais facilidade ainda.",
             "Mais mãos não resolvem se as pernas não seguram."
           ]
@@ -692,11 +693,11 @@
           "apoio": [
             "D04.passos.0",
             "D04.passos.1",
-            "passos.1"
+            "D04.pontos_atencao.0"
           ],
           "enunciado": "Na mesma gravata lateral, ele solta um braço e começa a socar. O que muda na defesa?",
           "alternativas": [
-            "Sua mão livre cobre o rosto antes de ir ao dele",
+            "Sua mão livre protege o rosto antes da saída",
             "Seu quadril sai de trás e vai para a frente dele",
             "Seu queixo sobe e deixa você ver a mão chegar",
             "Suas pernas estendem e afastam o rosto do soco"
@@ -717,18 +718,18 @@
             "pontos_atencao.2",
             "passos.3"
           ],
-          "enunciado": "Você empurra o ombro dele e nada muda; no queixo, ele cede. Por quê?",
+          "enunciado": "Você puxa o ombro dele para trás e nada muda; pelo queixo, ele cede. Por quê?",
           "alternativas": [
             "O ombro cede, e a perna dele fica sem apoio",
             "O queixo sobe, e o braço dele aperta melhor",
-            "A cabeça vira, e o tronco dele acaba indo atrás",
+            "A cabeça vai, e o tronco dele acaba indo atrás",
             "O peito abre, e ele puxa você para a frente"
           ],
           "correta": 2,
           "explicacoes": [
             "O ombro é forte e está perto da base. Foi ele que não cedeu.",
-            "É o contrário: com a cabeça virada, o braço perde o aperto.",
-            "É mais fácil virar o pescoço do que mover o ombro, e o corpo segue a cabeça.",
+            "É o contrário: com a cabeça levada para trás, o braço perde o aperto.",
+            "É mais fácil levar a cabeça do que mover o ombro, e o corpo segue a cabeça.",
             "O peito abre porque a cabeça foi antes. Ele não ganha puxão com isso."
           ]
         }
@@ -787,9 +788,9 @@
     "origem": "tools/fonte-congelada/bloco-01-03.mjs",
     "quiz": {
       "id_tecnica": "D04",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-02-b.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-02.json",
       "perguntas": [
         {
           "id": "D04-Q1",
@@ -803,14 +804,14 @@
           "enunciado": "Ele prendeu sua cabeça ao lado do corpo e fechou a outra mão para socar. O que sua mão livre faz?",
           "alternativas": [
             "Desce ao joelho dele e mantém a base sem cair",
-            "Empurra o rosto dele e cria folga na pegada",
+            "Vai ao braço da gravata e abre folga na pegada",
             "Vai às costas dele e já começa a derrubar",
             "Sobe para cobrir o rosto na linha do golpe"
           ],
           "correta": 3,
           "explicacoes": [
             "A base importa, mas vem depois. Com a mão embaixo, o soco entra livre.",
-            "Isso serve na gravata sem soco. Aqui deixa o seu rosto descoberto.",
+            "Ajuda quando não há soco. Aqui deixa o seu rosto descoberto.",
             "Esse é o caminho da saída, mas ele só abre depois do rosto coberto.",
             "O soco chega antes de qualquer saída. Coberto, você ganha tempo para o resto."
           ]
@@ -936,22 +937,23 @@
           "raciocinio": "comparar",
           "apoio": [
             "D03.passos.1",
+            "D03.passos.3",
             "passos.0",
             "passos.1"
           ],
-          "enunciado": "Sem soco, uma mão empurra o rosto dele para você sair da gravata. O que muda quando ele começa a bater?",
+          "enunciado": "Sem soco, uma mão sobe por trás dele e puxa o rosto. O que muda quando ele começa a bater?",
           "alternativas": [
-            "Essa mão vai à nuca e quebra a postura dele",
-            "Essa mão segue ali, e a cabeça gira para dentro",
-            "Essa mão desce e controla a perna de apoio",
-            "Essa mão volta e cuida do seu rosto e do braço"
+            "A outra mão vai à nuca e quebra a postura dele",
+            "A outra mão fica livre, e o seu rosto gira para dentro",
+            "A outra mão desce e controla a perna de apoio",
+            "A outra mão sobe ao seu rosto e para esse golpe"
           ],
           "correta": 3,
           "explicacoes": [
             "Puxar a nuca aproxima vocês e deixa o soco livre.",
-            "Virar a cabeça ajuda contra o aperto, mas não para o soco.",
+            "Virar o rosto ajuda contra o aperto, mas não para o soco.",
             "A perna dele não é o perigo agora. O soco vem pelo alto.",
-            "O perigo mudou. Primeiro você para o golpe e depois retoma a saída."
+            "O perigo mudou. Primeiro você para o braço que bate e depois retoma a saída."
           ]
         },
         {
@@ -1038,8 +1040,8 @@
     "origem": "tools/fonte-congelada/bloco-01-03.mjs",
     "quiz": {
       "id_tecnica": "D05",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
       "origem": "inbox/quiz/bloco-02.json",
       "perguntas": [
         {
@@ -1200,7 +1202,7 @@
             "Em pé, mover o quadril; no chão, manter a base",
             "Em pé, esticar as pernas; no chão, ficar chapado",
             "Em pé, manter a base; no chão, mover o quadril",
-            "Em pé, puxar a cabeça; no chão, empurrar o rosto"
+            "Em pé, puxar o ombro; no chão, empurrar o rosto"
           ],
           "correta": 2,
           "explicacoes": [
@@ -1256,7 +1258,7 @@
       "Baixar o quadril imediatamente",
       "Abrir os cotovelos para afrouxar",
       "Levar o quadril para o lado",
-      "Atacar a perna ou girar para frente"
+      "Levar as pernas para trás dele e derrubar"
     ],
     "pontos_atencao": [
       "Base baixa evita ser levantado",
@@ -1290,9 +1292,9 @@
     "origem": "tools/fonte-congelada/bloco-01-03.mjs",
     "quiz": {
       "id_tecnica": "D06",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-02-b.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-02.json",
       "perguntas": [
         {
           "id": "D06-Q1",
@@ -1304,7 +1306,7 @@
           ],
           "enunciado": "Ele abraça você por trás, com seus braços presos, e já começa a tirar seus pés do chão. O que fazer antes do resto?",
           "alternativas": [
-            "Segurar os dedos dele e desfazer a pegada",
+            "Inclinar o corpo e segurar o pé dele por baixo",
             "Levar o quadril de lado e começar a derrubar",
             "Afastar os cotovelos e ganhar folga no abraço",
             "Baixar o quadril e dobrar os dois joelhos"
@@ -1395,19 +1397,19 @@
             "passos.3",
             "pontos_atencao.1"
           ],
-          "enunciado": "Por que levar o quadril para o lado antes de atacar embaixo?",
+          "enunciado": "Por que levar o quadril para o lado antes de tentar a queda?",
           "alternativas": [
             "O pescoço dele desce e encosta no seu ombro",
             "A mão dele perde a pegada e sai da cintura",
             "O abraço dele sobe e deixa folga nos cotovelos",
-            "A perna dele aparece e a sua mão chega até ela"
+            "As suas pernas ganham caminho para trás dele"
           ],
           "correta": 3,
           "explicacoes": [
-            "O alvo aqui é a perna, e a cabeça dele não precisa descer.",
-            "O quadril sozinho não abre a mão. Ele muda o que você alcança.",
+            "A queda sai pelas pernas, e a cabeça dele não precisa descer.",
+            "O quadril sozinho não abre a mão. Ele muda o lugar das suas pernas.",
             "Quem afrouxa os braços são os cotovelos, no passo anterior.",
-            "Com o quadril no meio, ela se esconde atrás de você. De lado, a mão chega nela."
+            "Com o quadril no meio, o corpo dele fecha a passagem. De lado, suas pernas entram atrás dele, e a queda aparece."
           ]
         },
         {
@@ -1415,6 +1417,7 @@
           "tipo": "comparacao",
           "raciocinio": "comparar",
           "apoio": [
+            "D11.passos.1",
             "D11.passos.2",
             "D11.passos.0",
             "passos.1"
@@ -1422,14 +1425,14 @@
           "enunciado": "Se o abraço por trás vier por baixo dos seus braços, o que muda na defesa?",
           "alternativas": [
             "Os cotovelos abrem primeiro, porque ele aperta",
-            "As mãos já podem ir aos dedos, porque estão livres",
+            "As mãos já podem ir ao pé dele, porque estão livres",
             "O quadril fica no meio, porque ele não ergue",
-            "A base pode ficar alta, porque o tronco gira"
+            "A base pode ficar alta, porque o corpo inclina"
           ],
           "correta": 1,
           "explicacoes": [
             "Com os braços livres não há o que afrouxar com os cotovelos.",
-            "Aqui os cotovelos precisam abrir espaço. Lá, as mãos atacam a pegada.",
+            "Aqui os cotovelos precisam abrir espaço. Lá, você inclina o tronco e pega o calcanhar dele.",
             "Ele também tenta erguer ali. O quadril baixo continua necessário.",
             "Alto, você é erguido nos dois abraços. A base baixa vale para ambos."
           ]
@@ -1447,14 +1450,14 @@
             "Fechar os cotovelos e controlar os braços dele",
             "Colocar o quadril no meio e afastar os cotovelos",
             "Ficar em pé e virar a cabeça, ainda no abraço",
-            "Abaixar até a perna dele e trazer para cima"
+            "Passar as pernas para trás dele e derrubar"
           ],
           "correta": 3,
           "explicacoes": [
             "Segurar os braços mantém você preso no abraço.",
             "Você já passou por isso. Voltar ao meio devolve o abraço a ele.",
             "Subir o corpo entrega o quadril alto que ele quer para erguer você.",
-            "O espaço dura pouco. Com o quadril de lado, a perna dele fica livre para as suas mãos."
+            "O espaço dura pouco. De lado, suas pernas entram atrás das dele e tiram o apoio."
           ]
         },
         {
@@ -1483,8 +1486,9 @@
         }
       ],
       "ancora_memoria": "Quadril desce, cotovelos abrem, quadril sai para o lado.",
-      "dica_drill": "1 minuto em dupla: ele abraça por trás, por cima dos seus braços. Baixe o quadril, abra os cotovelos, leve o quadril para o lado e toque a perna dele. Alterne os lados."
-    }
+      "dica_drill": "1 minuto em dupla: ele abraça por trás, por cima dos seus braços. Baixe o quadril, abra os cotovelos, leve o quadril para o lado e ponha uma perna atrás das dele. Pare antes de derrubar e alterne os lados."
+    },
+    "seguranca": "No treino, só derrube quem já sabe cair (ukemi), devagar e segurando as pernas dele até o chão."
   },
   {
     "id": "D07",
@@ -2001,12 +2005,12 @@
     "passos": [
       "Puxar o antebraço dele para baixo",
       "Queixo protegido",
-      "Passar o ombro por cima do braço que estrangula",
-      "Ir para o lado das costas dele"
+      "Passar o braço livre por cima do outro ombro dele",
+      "Ir para esse lado e derrubar com o joelho atrás do dele"
     ],
     "pontos_atencao": [
       "Aliviar antes de sair",
-      "Ombro por cima",
+      "Braço por cima do ombro oposto ao estrangulamento",
       "Não empurrar para trás"
     ],
     "erro_comum": "Puxar a cabeça para trás com força",
@@ -2042,9 +2046,9 @@
     "origem": "tools/fonte-congelada/bloco-01-03.mjs",
     "quiz": {
       "id_tecnica": "D09",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-02-b.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-02.json",
       "perguntas": [
         {
           "id": "D09-Q1",
@@ -2099,21 +2103,22 @@
           "raciocinio": "explicar",
           "apoio": [
             "passos.2",
+            "passos.3",
             "pontos_atencao.1"
           ],
-          "enunciado": "Na guilhotina em pé, por que passar o ombro por cima do braço que estrangula?",
+          "enunciado": "Na guilhotina em pé, por que passar o braço livre por cima do outro ombro dele?",
           "alternativas": [
-            "Ele fica no alto e não deixa o braço dele subir",
-            "Ele encosta na cabeça dele e afasta a mão de fora",
+            "Ele mantém você junto do lado da queda",
+            "Ele encosta na cabeça dele e abre a mão que aperta",
             "Ele estica o cotovelo dele e vira uma chave de braço",
             "Ele prende a perna dele e impede a joelhada"
           ],
           "correta": 0,
           "explicacoes": [
-            "A guilhotina aperta subindo. Com o seu ombro ali em cima, o braço perde esse caminho.",
-            "O ombro não age na cabeça nem na mão. Ele age no braço que aperta.",
-            "O braço dele continua dobrado em volta do pescoço. O ombro só tira a subida.",
-            "O ombro está no alto. A perna dele continua solta."
+            "Abraçado a esse ombro, você fica junto dele e longe do braço que aperta. Daí a queda está perto.",
+            "O braço passa pelo ombro, não pela mão. Quem alivia o aperto é a outra mão, no antebraço dele.",
+            "O braço dele continua dobrado em volta do pescoço. Aqui você prepara a saída, não um ataque.",
+            "O seu braço está no alto. A perna dele continua solta."
           ]
         },
         {
@@ -2147,19 +2152,20 @@
           "raciocinio": "decidir",
           "apoio": [
             "passos.3",
-            "passos.2"
+            "passos.2",
+            "pontos_atencao.1"
           ],
-          "enunciado": "O aperto diminuiu, e seu ombro já está por cima do braço dele. Para onde você anda?",
+          "enunciado": "O aperto diminuiu, e seu braço livre já passou por cima do outro ombro dele. Para onde você vai?",
           "alternativas": [
-            "Para o lado, até alcançar as costas dele",
-            "Para a frente, até encostar a cabeça no peito",
+            "Para o lado do outro ombro, joelho atrás do dele",
+            "Para o lado do braço que aperta, com o peito colado",
             "Para baixo, com um joelho entre os pés dele",
             "Para trás, até a cabeça escapar do braço"
           ],
           "correta": 0,
           "explicacoes": [
-            "Nas costas dele o braço perde a volta, e sua cabeça sai.",
-            "De frente ele continua com a volta do braço no seu pescoço.",
+            "Desse lado o braço que aperta perde força, e o joelho atrás do dele tira a base para a queda.",
+            "Desse lado a volta do braço fecha de novo no seu pescoço.",
             "Ajoelhar abre caminho para ele puxar a guarda com a guilhotina.",
             "O braço ainda está ali. Andar para trás fecha o aperto de novo."
           ]
@@ -2236,8 +2242,8 @@
           ]
         }
       ],
-      "ancora_memoria": "Alivie o antebraço, ombro por cima, costas dele.",
-      "dica_drill": "1 minuto em dupla: ele segura a guilhotina em pé sem apertar. Puxe o antebraço, guarde o queixo, passe o ombro por cima do braço e ande para as costas dele. Bata se apertar."
+      "ancora_memoria": "Alivie o antebraço, braço por cima do outro ombro, vá para esse lado.",
+      "dica_drill": "1 minuto em dupla: ele segura a guilhotina em pé sem apertar. Puxe o antebraço, guarde o queixo, passe o braço livre por cima do outro ombro dele e ande para esse lado. Bata se apertar."
     }
   },
   {
@@ -2496,18 +2502,18 @@
     "posicao_partida": "Em pé – agarrado pelo agressor",
     "posicao_chegada": "Em pé",
     "objetivo_tipo": "sair",
-    "objetivo": "Desfazer o abraço por baixo dos braços com alavanca",
+    "objetivo": "Derrubar quem abraça por baixo dos braços pegando a perna dele",
     "prerequisito": "Baixar a base antes de qualquer ação",
     "passos": [
       "Baixar a base",
-      "Proteger a cabeça",
-      "Atacar os dedos ou girar o quadril",
-      "Derrubar com a perna atrás"
+      "Inclinar o tronco com as mãos no chão",
+      "Pegar com as duas mãos o calcanhar dele entre as suas pernas",
+      "Puxar o pé para a frente e sentar na coxa dele"
     ],
     "pontos_atencao": [
       "Base primeiro",
-      "Usar alavanca nos dedos",
-      "Girar para frente dele"
+      "Uma perna dele fica entre as suas",
+      "Sentar na coxa, acima do joelho dele"
     ],
     "erro_comum": "Tentar soltar o abraço só com força dos braços",
     "principios": [
@@ -2537,9 +2543,9 @@
     "origem": "tools/fonte-congelada/bloco-01-03.mjs",
     "quiz": {
       "id_tecnica": "D11",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-02-b.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-02.json",
       "perguntas": [
         {
           "id": "D11-Q1",
@@ -2550,7 +2556,7 @@
             "passos.0",
             "pontos_atencao.0"
           ],
-          "enunciado": "Ele abraça sua cintura por trás e deixa seus braços livres. O que vem antes de mexer na pegada?",
+          "enunciado": "Ele abraça sua cintura por trás e deixa seus braços livres. O que vem antes de buscar a perna dele?",
           "alternativas": [
             "Dobrar os joelhos e ficar mais pesado",
             "Virar o rosto e procurar a cabeça dele",
@@ -2559,7 +2565,7 @@
           ],
           "correta": 0,
           "explicacoes": [
-            "Com a base baixa, ele não consegue tirar você do chão enquanto você trabalha na pegada.",
+            "Com a base baixa, ele não consegue tirar você do chão enquanto você inclina e pega o pé.",
             "Virar só a cabeça não segura você no chão.",
             "Serve quando ele prende os seus braços. Aqui eles já estão livres.",
             "Andar em pé deixa o quadril alto, bom para ele erguer."
@@ -2571,21 +2577,21 @@
           "raciocinio": "diagnosticar",
           "apoio": [
             "erro_comum",
-            "pontos_atencao.1"
+            "passos.2"
           ],
           "enunciado": "Você puxa os antebraços dele com as duas mãos, cansa, e a pegada nem se mexe. O que corrigir?",
           "alternativas": [
             "O lado do puxão, que deve ser só o de baixo",
             "A altura das mãos, que devem subir ao cotovelo",
             "O ritmo do puxão, que deve ser firme e contínuo",
-            "O alvo do puxão, que deve ser um dedo solto"
+            "O alvo do puxão, que deve ser o pé dele"
           ],
           "correta": 3,
           "explicacoes": [
             "Mudar o lado mantém a mesma disputa de braço contra braço.",
             "No cotovelo o braço continua forte. A pegada se mantém.",
             "Puxar por mais tempo só gasta você. O ponto escolhido é que está errado.",
-            "O dedo cede a uma força pequena. O braço inteiro, não."
+            "Braço contra braço, ele aguenta. No pé, suas duas mãos tiram um apoio dele, sem precisar abrir a pegada."
           ]
         },
         {
@@ -2593,22 +2599,23 @@
           "tipo": "principio",
           "raciocinio": "explicar",
           "apoio": [
-            "pontos_atencao.1",
-            "passos.2"
+            "passos.2",
+            "passos.3",
+            "erro_comum"
           ],
-          "enunciado": "Por que um dedo abre a pegada que o puxão no antebraço não abre?",
+          "enunciado": "Por que pegar a perna dele funciona melhor do que brigar com a pegada?",
           "alternativas": [
-            "O dedo fica na frente, e a base dele cai",
-            "O dedo fica sozinho, e a sua mão é mais forte",
-            "O dedo fica escondido, e ele não reage mais",
-            "O dedo fica embaixo, e o cotovelo dele trava"
+            "Ele solta as mãos e fica de frente para você",
+            "Ele perde um apoio e cai, mesmo com o abraço fechado",
+            "Ele inclina o tronco e tira o peso das suas costas",
+            "Ele junta os pés e fica sem força para apertar"
           ],
           "correta": 1,
           "explicacoes": [
-            "A base dele não depende do dedo. A pegada, sim.",
-            "Você usa a mão inteira contra uma parte pequena. No antebraço, ele tem o corpo todo.",
-            "Ele sente e pode reagir. Funciona porque o dedo é fraco.",
-            "O cotovelo não trava por isso. O que muda é a força que ele tem ali."
+            "Ele pode até continuar abraçado. A queda vem da perna, não das mãos.",
+            "São suas duas mãos e o seu peso contra uma perna só. Sem ela, os braços dele não seguram a queda.",
+            "O peso dele pode continuar ali. O que muda é o apoio no chão.",
+            "O aperto vem dos braços e pode continuar. Quem falha é a base dele."
           ]
         },
         {
@@ -2618,21 +2625,22 @@
           "apoio": [
             "reacao_parceiro",
             "passos.0",
-            "pontos_atencao.0"
+            "pontos_atencao.0",
+            "D06.passos.0"
           ],
-          "enunciado": "Suas mãos já trabalham nos dedos dele, e seus calcanhares começam a sair do chão. O que você faz?",
+          "enunciado": "Suas mãos já descem até a perna dele, e seus calcanhares começam a sair do chão. O que você faz?",
           "alternativas": [
-            "Larga os dedos e dobra bem os joelhos",
+            "Larga o pé dele e dobra bem os joelhos",
             "Leva as mãos à cabeça e estica o corpo",
             "Junta os pés e aperta os joelhos dele",
-            "Termina de abrir o dedo e depois baixa a base"
+            "Termina de pegar o pé e depois baixa a base"
           ],
           "correta": 0,
           "explicacoes": [
-            "Erguido, você pode ser jogado. A base volta antes, e os dedos podem esperar.",
+            "Erguido, você pode ser jogado. A base volta antes, e a perna dele pode esperar.",
             "Esticar o corpo sobe o quadril, bem o que ele procura.",
             "Pés juntos deixam você leve e fácil de tombar.",
-            "Você já está saindo do chão. Antes de o dedo abrir, ele termina de erguer."
+            "Você já está saindo do chão. Antes de a mão chegar ao pé, ele termina de erguer."
           ]
         },
         {
@@ -2640,23 +2648,23 @@
           "tipo": "situacao",
           "raciocinio": "decidir",
           "apoio": [
+            "passos.1",
             "passos.2",
-            "passos.3",
-            "pontos_atencao.2"
+            "pontos_atencao.1"
           ],
-          "enunciado": "Ele fecha os punhos e esconde os dedos. Sua base está baixa. Qual é o outro caminho?",
+          "enunciado": "Sua base está baixa, e um pé dele aparece entre os seus. Como chegar até ele?",
           "alternativas": [
-            "Subir o quadril para trás e bater com a nuca",
+            "Erguer o tronco e prender a perna com os joelhos",
             "Puxar os pulsos dele para baixo até cederem",
-            "Virar o quadril e buscar a frente dele",
-            "Fechar os cotovelos e apertar os braços dele"
+            "Baixar o tronco e levar as mãos ao chão",
+            "Virar o tronco e levar uma mão ao quadril dele"
           ],
           "correta": 2,
           "explicacoes": [
-            "Subir tira a base e facilita a vida de quem quer erguer você.",
+            "Subir tira a base e facilita a vida de quem quer erguer você. E o pé continua no chão.",
             "É voltar à disputa de braços, com a pegada ainda mais fechada.",
-            "Se a mão não abre, você muda a posição do corpo e chega à derrubada.",
-            "Apertar os braços dele mantém você preso no abraço."
+            "Com o tronco à frente e as mãos embaixo, o calcanhar dele fica ao alcance das duas.",
+            "Virado, você alcança só o lado dele, com uma mão. O calcanhar continua longe."
           ]
         },
         {
@@ -2664,21 +2672,22 @@
           "tipo": "detalhe",
           "raciocinio": "explicar",
           "apoio": [
-            "passos.3"
+            "passos.3",
+            "pontos_atencao.2"
           ],
-          "enunciado": "Você girou e deixou uma perna atrás das pernas dele. Que papel ela tem na derrubada?",
+          "enunciado": "Você já puxa o calcanhar dele para a frente. Por que sentar na coxa dele nessa hora?",
           "alternativas": [
-            "Ela segura o seu peso e livra a sua outra perna",
-            "Ela fecha o caminho dos pés dele para trás",
-            "Ela empurra o joelho dele para o lado de fora",
-            "Ela levanta o quadril dele até a queda"
+            "O seu peso fecha o joelho dele e prende o pé",
+            "O seu peso desce junto e completa a queda",
+            "O seu peso abre o abraço dele e solta a cintura",
+            "O seu peso volta aos pés e levanta o quadril dele"
           ],
           "correta": 1,
           "explicacoes": [
-            "As duas pernas seguram você. O papel especial dela é no passo dele.",
-            "Sem poder dar o passo, ele perde a base e cai por cima da sua perna.",
-            "A perna fica parada atrás. Quem leva ele é o seu corpo.",
-            "Quem ergue é o quadril, em outra queda. Aqui a perna só fica no caminho."
+            "O pé já está nas suas mãos. E o joelho não é lugar de pôr peso, porque pode machucar.",
+            "O puxão tira o pé do chão. O peso na coxa leva o corpo dele para baixo, e ele cai para trás.",
+            "O abraço pode continuar fechado. A queda não depende de abrir a pegada.",
+            "Sentando, você desce. Quem sobe o quadril dele faz outra queda."
           ]
         },
         {
@@ -2686,22 +2695,22 @@
           "tipo": "erro",
           "raciocinio": "diagnosticar",
           "apoio": [
-            "passos.2",
-            "pontos_atencao.2"
+            "pontos_atencao.2",
+            "passos.3"
           ],
-          "enunciado": "Você gira várias vezes, mas ele acompanha e continua atrás. O que costuma faltar no giro?",
+          "enunciado": "No treino, ele cai certo, mas reclama do joelho toda vez. O que corrigir na hora de sentar?",
           "alternativas": [
-            "Virar a cabeça antes, com o queixo alto",
-            "Girar a cintura toda, além dos ombros",
-            "Virar para o outro lado, sem dobrar o corpo",
-            "Virar os pés para fora, com a base larga"
+            "A direção do pé, que deve ir para o lado dele",
+            "O ponto do peso, que deve subir na perna",
+            "O número de mãos, que deve ser uma só no calcanhar",
+            "A altura da base, que deve subir com o puxão"
           ],
           "correta": 1,
           "explicacoes": [
-            "O queixo alto não move a cintura, que é onde ele segura.",
-            "O abraço está na cintura. Se só os ombros viram, ele continua no mesmo lugar.",
-            "Corpo reto sobe o quadril e facilita erguer você.",
-            "Os pés ajudam, mas sozinhos não tiram a cintura da frente dele."
+            "Para a frente é o caminho certo do puxão. O problema está em onde você senta.",
+            "Sentando na coxa, o peso derruba sem forçar a junta. Desça devagar e solte o pé quando ele cair.",
+            "As duas mãos firmam a pegada e não pesam na junta.",
+            "Subir a base facilita para ele erguer você e não protege a junta."
           ]
         },
         {
@@ -2711,6 +2720,7 @@
           "apoio": [
             "D06.passos.1",
             "D06.passos.0",
+            "D06.passos.3",
             "passos.2",
             "passos.0"
           ],
@@ -2718,22 +2728,22 @@
           "alternativas": [
             "O quadril desce antes de qualquer saída",
             "Os cotovelos abertos afrouxam o aperto",
-            "A perna atrás barra a queda dele",
-            "Os dedos dele são o alvo das suas mãos"
+            "As suas pernas entram atrás das dele",
+            "O pé dele é o alvo das suas mãos"
           ],
           "correta": 0,
           "explicacoes": [
             "Nos dois ele quer erguer você. A base baixa é o começo comum.",
             "Isso só faz sentido quando o abraço passa por cima dos braços.",
-            "A perna serve para derrubar, não para impedir que ele caia.",
-            "Com os braços presos, suas mãos não chegam aos dedos dele."
+            "Esse é o fim da defesa com os braços presos. Com eles livres, você fica na frente e puxa o pé.",
+            "Com os braços presos, suas mãos não chegam ao pé dele."
           ]
         }
       ],
-      "ancora_memoria": "Desça a base, ataque um dedo, gire o quadril.",
-      "dica_drill": "1 minuto em dupla: ele abraça sua cintura por trás. Baixe a base, separe um dedo com cuidado, gire o quadril e pare com a perna atrás da dele. Sem força no dedo."
+      "ancora_memoria": "Base baixa, mãos no chão, calcanhar na mão, peso na coxa.",
+      "dica_drill": "1 minuto em dupla: ele abraça sua cintura por trás. Baixe a base, leve as mãos ao chão, pegue o calcanhar dele e só encoste o quadril na coxa. Solte e repita, sem derrubar."
     },
-    "seguranca": "Ataque aos dedos é só para defesa pessoal: na IBJJF, dobrar os dedos para trás é falta em todas as faixas. No treino, faça devagar."
+    "seguranca": "Sentar em cima do joelho dele pode machucar: no treino, desça devagar, na coxa, e solte o pé assim que ele cair."
   },
   {
     "id": "D12",
@@ -3229,7 +3239,8 @@
       ],
       "ancora_memoria": "Duas mãos no braço, queixo baixo, base baixa, giro para o cotovelo.",
       "dica_drill": "1 minuto em dupla: ele coloca o mata-leão em pé sem apertar. Puxe o braço com as duas mãos, baixe o queixo e a base e gire para o cotovelo dele. Bata cedo se apertar."
-    }
+    },
+    "seguranca": "No treino, só projete quem já sabe cair (ukemi), devagar e sem soltar o braço dele."
   },
   {
     "id": "D14",

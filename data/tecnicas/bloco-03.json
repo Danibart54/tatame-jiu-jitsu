@@ -3548,13 +3548,13 @@
     "passos": [
       "Juntar as mãos",
       "Empilhar o adversário com o peso",
-      "Virar o polegar para baixo",
+      "Manter o peso à frente até a chave afrouxar",
       "Tirar o braço e recuperar a postura"
     ],
     "pontos_atencao": [
       "Cotovelo para dentro",
       "Empilhar com o peso",
-      "Polegar para baixo"
+      "Só tirar o braço depois de empilhar"
     ],
     "erro_comum": "Puxar o braço reto para trás",
     "principios": [
@@ -3584,9 +3584,9 @@
     "origem": "tools/fonte-congelada/bloco-01-03.mjs",
     "quiz": {
       "id_tecnica": "S15",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-03-c.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-03.json",
       "perguntas": [
         {
           "id": "S15-Q1",
@@ -3600,14 +3600,14 @@
             "Puxar o braço reto para trás, saindo da guarda",
             "Levar o peso à frente e dobrar o corpo dele",
             "Juntar as mãos e esconder o cotovelo para dentro",
-            "Virar o polegar para baixo na hora de sair"
+            "Tirar o braço com ele já empilhado e dobrado"
           ],
           "correta": 0,
           "explicacoes": [
             "Ao puxar, você mesmo estica o braço, e o quadril dele só completa o movimento.",
             "Pesar nele tira o espaço do quadril que estende o braço.",
             "Isso mantém o braço dobrado e dá tempo para o resto da defesa.",
-            "Virar o polegar tira o cotovelo da linha do ataque."
+            "Com ele dobrado, a chave afrouxa e o braço sai sem esticar. Essa é a ordem da defesa."
           ]
         },
         {
@@ -3646,7 +3646,7 @@
           "enunciado": "Ele girou o quadril, passou a perna na frente do seu rosto e segura seu punho. Qual é a primeira ação?",
           "alternativas": [
             "Subir o tronco e recuperar a postura devagar",
-            "Virar o polegar e trazer o braço de uma vez",
+            "Virar o corpo e trazer o braço de uma vez",
             "Trazer a mão livre por dentro e abrir a perna do rosto",
             "Juntar as mãos e esconder o cotovelo"
           ],
@@ -3665,21 +3665,21 @@
           "apoio": [
             "passos.2",
             "pontos_atencao.2",
-            "G02.objetivo"
+            "erro_comum"
           ],
-          "enunciado": "Com ele empilhado, você gira o polegar antes de tirar o braço. Para que serve esse giro?",
+          "enunciado": "Ele já está empilhado, mas o seu braço segue apertado. Por que ainda não é hora de tirar?",
           "alternativas": [
-            "O cotovelo escapa da pressão do quadril dele",
-            "O punho alcança o peito dele e ajuda a sua postura",
-            "O joelho dele cede e o seu ombro entra na passagem",
-            "O quadril dele cai e os pés dele se separam"
+            "A pressão ainda está firme, e puxar estica o cotovelo",
+            "O punho ainda está baixo, e a postura fica torta",
+            "O joelho dele ainda está alto, e a passagem não abre",
+            "O quadril dele ainda está leve, e os pés voltam a cruzar"
           ],
           "correta": 0,
           "explicacoes": [
-            "O armlock força a dobra do cotovelo. O giro muda a direção dessa dobra, e o braço sai com menos risco.",
-            "A mão ainda está presa entre as pernas dele. A postura só volta depois que o braço sai.",
-            "O giro acontece no seu braço e não abre as pernas dele.",
-            "Quem segura o quadril dele embaixo é o seu peso. O giro cuida do cotovelo."
+            "Com o peso à frente, a pressão vai caindo. O braço sai quando a chave afrouxa, e não antes.",
+            "A postura só volta depois que o braço sai. Agora o cuidado é com o cotovelo.",
+            "Passar a guarda é assunto para depois. O perigo desta hora é a chave.",
+            "Empilhado, o quadril dele está preso pelo seu peso. Os pés não decidem a hora."
           ]
         },
         {
@@ -3694,7 +3694,7 @@
           "enunciado": "Ele perde o armlock e sobe uma perna no seu ombro, com um braço seu ainda no meio. O que fazer?",
           "alternativas": [
             "Baixar a cabeça e puxar para fora o braço do meio",
-            "Juntar as mãos e virar o polegar para baixo",
+            "Juntar as mãos e esconder o cotovelo do meio",
             "Subir a postura e trazer os dois cotovelos para dentro",
             "Segurar a perna do ombro e pôr a outra mão no chão"
           ],
@@ -3778,8 +3778,8 @@
           ]
         }
       ],
-      "ancora_memoria": "Mãos juntas, peso nele, polegar para baixo.",
-      "dica_drill": "1 minuto em dupla: o parceiro encaixa o armlock da guarda sem apertar. Junte as mãos, empilhe com o peso, vire o polegar para baixo, tire o braço e recupere a postura. Alterne o braço."
+      "ancora_memoria": "Mãos juntas, peso à frente, braço só quando a chave afrouxa.",
+      "dica_drill": "1 minuto em dupla: o parceiro encaixa o armlock da guarda sem apertar. Junte as mãos, empilhe com o peso, espere a chave afrouxar, tire o braço e recupere a postura. Alterne o braço."
     }
   },
   {
@@ -3793,7 +3793,7 @@
     "posicao_chegada": "Guarda fechada – por cima",
     "objetivo_tipo": "proteger",
     "objetivo": "Defender o armlock da montada e virar",
-    "prerequisito": "Juntar as mãos e girar em direção ao polegar",
+    "prerequisito": "Juntar as mãos antes de ele esticar o braço",
     "passos": [
       "Juntar as mãos",
       "Virar em direção ao lado do braço preso",
@@ -3802,7 +3802,7 @@
     ],
     "pontos_atencao": [
       "Mãos juntas",
-      "Virar para o polegar",
+      "Subir de joelhos com o peso à frente",
       "Não deixar o quadril subir"
     ],
     "erro_comum": "Esticar o braço tentando puxar",
@@ -3833,9 +3833,9 @@
     "origem": "tools/fonte-congelada/bloco-01-03.mjs",
     "quiz": {
       "id_tecnica": "S16",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-03-c.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-03.json",
       "perguntas": [
         {
           "id": "S16-Q1",
@@ -3848,7 +3848,7 @@
           "alternativas": [
             "Puxar o braço para fora com as mãos separadas",
             "Subir o tronco e pesar nele com as mãos juntas",
-            "Segurar uma mão na outra e virar para o polegar",
+            "Prender uma mão na outra e virar para o lado dele",
             "Trazer o cotovelo para dentro e girar o ombro"
           ],
           "correta": 0,
@@ -3865,6 +3865,7 @@
           "raciocinio": "decidir",
           "apoio": [
             "passos.1",
+            "passos.2",
             "pontos_atencao.1"
           ],
           "enunciado": "Ele sentou à sua direita, com seu braço direito preso e as pernas sobre você. Com as mãos juntas, para onde virar?",
@@ -3878,7 +3879,7 @@
           "explicacoes": [
             "A ponte reta ergue os dois e deixa o braço no mesmo encaixe.",
             "O rolamento puxa o braço contra o quadril dele, sem aliviar o cotovelo.",
-            "Virar para o lado do braço preso gira o cotovelo com o corpo e leva você a sentar de frente para ele.",
+            "Virar para o lado do braço preso acompanha o cotovelo e leva você a subir, de frente para ele, com o peso à frente.",
             "Para o lado livre, o braço preso fica para trás e estica."
           ]
         },
@@ -4024,7 +4025,7 @@
           ]
         }
       ],
-      "ancora_memoria": "Mãos juntas, vire para o polegar, sente e empilhe.",
+      "ancora_memoria": "Mãos juntas, vire para o braço preso, sente e empilhe.",
       "dica_drill": "1 minuto em dupla: da montada, o parceiro cai para o armlock sem apertar. Junte as mãos, vire para o lado do braço preso, sente, empilhe e tire o braço. Alterne os lados."
     }
   },
@@ -4043,13 +4044,13 @@
     "passos": [
       "Ficar com a postura",
       "Cotovelos para dentro",
-      "Ombro empurrando o joelho dele",
+      "Levar o ombro para trás, longe do pescoço",
       "Passar a guarda"
     ],
     "pontos_atencao": [
       "Nunca deixar um braço dentro e outro fora",
       "Postura antes de tudo",
-      "Ombro para frente"
+      "Ombro para trás, longe do pescoço"
     ],
     "erro_comum": "Puxar a cabeça para fora com o braço dentro",
     "principios": [
@@ -4083,9 +4084,9 @@
     "origem": "tools/fonte-congelada/bloco-01-03.mjs",
     "quiz": {
       "id_tecnica": "S17",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-03-c.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-03.json",
       "perguntas": [
         {
           "id": "S17-Q1",
@@ -4123,7 +4124,7 @@
           "enunciado": "A perna dele subiu no seu ombro, com um braço seu dentro, mas ainda não fechou. O que fazer?",
           "alternativas": [
             "Baixar a cabeça e trazer o pescoço por dentro da perna",
-            "Juntar as mãos e virar o polegar daquele braço",
+            "Juntar as mãos e dobrar o cotovelo daquele braço",
             "Erguer a postura e trazer o outro braço para dentro",
             "Controlar a perna do ombro e colar o peito no dele"
           ],
@@ -4165,21 +4166,22 @@
           "raciocinio": "explicar",
           "apoio": [
             "passos.2",
-            "pontos_atencao.2"
+            "pontos_atencao.2",
+            "G05.objetivo"
           ],
-          "enunciado": "Na defesa do triângulo, por que o seu ombro empurra o joelho dele?",
+          "enunciado": "Na defesa do triângulo, por que levar o seu ombro para trás?",
           "alternativas": [
-            "Abre a perna que ia passar por trás do pescoço",
-            "Livra o cotovelo que ele prendia pela manga",
-            "Leva o pé dele ao chão e ajeita a sua base",
-            "Segura o quadril dele e prepara a perna para passar"
+            "Sobra lugar no pescoço, e o aperto fica incompleto",
+            "Sobra força no braço, e a manga sai da mão dele",
+            "Sobra altura na base, e o pé dele cai até o chão",
+            "Sobra folga no quadril, e a guarda dele se abre"
           ],
           "correta": 0,
           "explicacoes": [
-            "Com o ombro à frente, a perna não encontra a nuca, e as duas não se fecham.",
-            "A pegada da manga não sai por causa do ombro. Quem recebe a pressão é a perna.",
-            "O pé dele pode continuar no alto. O que importa é ele não chegar à sua nuca.",
-            "Passar a perna vem só depois. O ombro ainda trabalha para abrir caminho."
+            "O triângulo aperta o pescoço entre as pernas dele e o seu próprio ombro. Com o ombro longe, falta um dos lados.",
+            "A pegada da manga não sai por causa do ombro. O que muda é o espaço no pescoço.",
+            "O pé dele pode continuar no alto. O que importa é ele não ter o que apertar.",
+            "A guarda é resolvida depois, com a passagem. O ombro cuida do pescoço."
           ]
         },
         {
@@ -4238,7 +4240,7 @@
             "passos.2",
             "passos.3"
           ],
-          "enunciado": "Postura alta, cotovelos dentro, e seu ombro já tirou a perna dele do caminho. O que vem agora?",
+          "enunciado": "Postura alta, cotovelos dentro, ombro para trás, e a perna dele não achou o pescoço. O que vem agora?",
           "alternativas": [
             "Encostar a cabeça no ombro dele e juntar os corpos",
             "Ficar no meio e levar a base para a frente",
@@ -4250,7 +4252,7 @@
             "Você perde a postura e fica outra vez perto das pernas.",
             "No centro, a perna dele volta ao ombro e o ataque recomeça.",
             "As mangas não seguram as pernas, que são a ameaça.",
-            "A perna afastada deixou um lado aberto. Se você não aproveita, ele recoloca a perna."
+            "A perna dele ficou sem alvo por um instante. Se você não aproveita, ele tenta de novo."
           ]
         },
         {
@@ -4278,7 +4280,7 @@
         }
       ],
       "ancora_memoria": "Postura alta e os dois cotovelos dentro.",
-      "dica_drill": "1 minuto em dupla: o parceiro sobe uma perna para o triângulo, sem fechar. Suba a postura, traga os cotovelos para dentro, empurre o joelho dele com o ombro e comece a passagem. Alterne o lado."
+      "dica_drill": "1 minuto em dupla: o parceiro sobe uma perna para o triângulo, sem fechar. Suba a postura, traga os cotovelos para dentro, leve o ombro para trás e comece a passagem. Alterne o lado."
     }
   },
   {
@@ -4292,7 +4294,7 @@
     "posicao_chegada": "100 kg – por cima",
     "objetivo_tipo": "sair",
     "objetivo": "Escapar do triângulo já encaixado empilhando o adversário",
-    "prerequisito": "Postura e ombro no joelho dele",
+    "prerequisito": "Postura alta, com o ombro longe do pescoço",
     "passos": [
       "Levantar em pé",
       "Empilhar o adversário sobre os ombros",
@@ -4331,9 +4333,9 @@
     "origem": "tools/fonte-congelada/bloco-01-03.mjs",
     "quiz": {
       "id_tecnica": "S18",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-03-c.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-03.json",
       "perguntas": [
         {
           "id": "S18-Q1",
@@ -4368,7 +4370,7 @@
           ],
           "enunciado": "As pernas dele já se fecharam no seu pescoço, com um braço dentro. Qual é o começo da saída?",
           "alternativas": [
-            "Juntar as mãos e virar o polegar do braço preso",
+            "Juntar as mãos e esconder o cotovelo do braço preso",
             "Firmar os cotovelos e trazer o joelho para o meio",
             "Baixar a testa e controlar o quadril dele com os braços",
             "Subir nos pés, com a cabeça olhando para cima"
@@ -4414,14 +4416,14 @@
           ],
           "enunciado": "Preso no triângulo, você empilhou ele e o aperto caiu. Por onde sai o braço que está entre as pernas dele?",
           "alternativas": [
-            "Pelo meio das pernas, com as mãos juntas e o polegar virado",
+            "Pelo meio das pernas, com as mãos juntas e o braço dobrado",
             "Por cima, com o cotovelo passando ao lado da cabeça",
             "Por baixo da perna dele, com o corpo ainda pesando à frente",
             "Por trás, com o ombro puxando e o corpo ainda em pé"
           ],
           "correta": 2,
           "explicacoes": [
-            "Mãos juntas e polegar virado respondem ao armlock. Aqui o braço continuaria dentro do triângulo.",
+            "Mãos juntas e braço dobrado respondem ao armlock. Aqui o braço continuaria dentro do triângulo.",
             "Por cima o braço bate na perna que ainda está no seu ombro.",
             "Por baixo existe folga quando ele está dobrado. O peso à frente evita que o quadril volte a subir.",
             "Puxar para trás tira o seu peso de cima dele e devolve o aperto."
@@ -4439,7 +4441,7 @@
           "enunciado": "Empilhado, ele gira o quadril, passa a perna na frente do seu rosto e segura seu punho. O que fazer?",
           "alternativas": [
             "Juntar as mãos e seguir com o peso em cima dele",
-            "Firmar o ombro no joelho dele e erguer a postura",
+            "Levar o ombro para trás e erguer bem a sua postura",
             "Controlar a perna do rosto e passar o quadril de lado",
             "Trazer o braço de volta e subir o tronco com ele"
           ],
@@ -4824,9 +4826,9 @@
     "origem": "tools/fonte-congelada/bloco-01-03.mjs",
     "quiz": {
       "id_tecnica": "S20",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-03-c.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-03.json",
       "perguntas": [
         {
           "id": "S20-Q1",
@@ -4951,19 +4953,20 @@
           "raciocinio": "comparar",
           "apoio": [
             "passos.2",
-            "D09.passos.3"
+            "D09.passos.3",
+            "D09.pontos_atencao.1"
           ],
           "enunciado": "Em pé ou no chão, a defesa da guilhotina começa aliviando o braço. Para onde você vai depois?",
           "alternativas": [
-            "Em pé, passar a guarda dele; no chão, ir para as costas",
-            "Em pé, ir para o lado das costas; no chão, passar a guarda",
-            "Em pé, sentar na guarda; no chão, subir com a postura",
+            "Em pé, passar a guarda dele; no chão, buscar as costas",
+            "Em pé, sair de lado e derrubar; no chão, passar a guarda",
+            "Em pé, sentar na guarda; no chão, erguer a postura",
             "Em pé, travar o quadril; no chão, virar com a ponte"
           ],
           "correta": 1,
           "explicacoes": [
-            "Em pé não há guarda para passar. É o contrário.",
-            "Em pé as costas dele estão ao alcance. No chão, as pernas dele estão no caminho.",
+            "Em pé não há guarda para passar. E no chão as costas dele estão coladas no tatame.",
+            "Em pé, o joelho atrás do dele leva à queda. No chão, as pernas dele estão no caminho.",
             "Sentar com a cabeça presa dá a ele a guarda que falta para finalizar.",
             "No chão você está por cima, então não existe ponte para fazer."
           ]
@@ -4979,7 +4982,7 @@
           "enunciado": "Você partiu para passar a guarda e o aperto piorou no caminho. Qual etapa foi pulada?",
           "alternativas": [
             "Puxar o antebraço dele e aliviar o pescoço",
-            "Controlar a manga dele e travar o cotovelo",
+            "Aliviar a manga dele e travar o cotovelo",
             "Separar os pés dele e aliviar a pressão das pernas",
             "Erguer o quadril e continuar na postura"
           ],
@@ -5289,13 +5292,13 @@
     "prerequisito": "Mão protegendo o pescoço antes da segunda pegada",
     "passos": [
       "Bloquear a segunda pegada",
-      "Empurrar o cotovelo dele",
-      "Ponte para desequilibrar",
+      "Abraçar no peito o braço que segura a gola",
+      "Ponte para o lado do braço preso",
       "Sair da montada"
     ],
     "pontos_atencao": [
       "Bloquear a segunda mão",
-      "Cotovelo dele para cima",
+      "Braço dele colado no seu peito",
       "Ponte junto"
     ],
     "erro_comum": "Deixar a segunda pegada entrar",
@@ -5326,9 +5329,9 @@
     "origem": "tools/fonte-congelada/bloco-01-03.mjs",
     "quiz": {
       "id_tecnica": "S22",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-03-c.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-03.json",
       "perguntas": [
         {
           "id": "S22-Q1",
@@ -5368,7 +5371,7 @@
             "Junto da gola, controlando o caminho da mão que falta",
             "No quadril dele, travando o braço e criando espaço",
             "No joelho dele, abrindo um vão com o cotovelo",
-            "Na manga que já entrou, puxando o punho ao peito"
+            "Na manga que já entrou, puxando a mão para fora"
           ],
           "correta": 0,
           "explicacoes": [
@@ -5384,23 +5387,23 @@
           "raciocinio": "explicar",
           "apoio": [
             "passos.1",
+            "passos.2",
             "pontos_atencao.1",
-            "M05.passos.2",
-            "M05.passos.3"
+            "S01.erro_comum"
           ],
-          "enunciado": "Na defesa da gola cruzada, o que muda quando você leva o cotovelo dele para cima?",
+          "enunciado": "Na defesa da gola cruzada, o que muda quando você abraça no peito o braço que está na gola?",
           "alternativas": [
             "O joelho dele sobe junto, e a sua perna entra no meio",
             "O quadril dele vem à frente, e a guarda volta ao lugar",
-            "A pressão na gola diminui, e o peito dele não desce",
+            "A mão dele fica longe do chão, e a ponte acha um lado",
             "O punho dele escapa, e o ataque acaba ali mesmo"
           ],
           "correta": 2,
           "explicacoes": [
-            "O cotovelo e o joelho dele se movem separados. Para a perna entrar, o seu quadril precisa sair.",
-            "O empurrão no cotovelo mexe em cima. A guarda só volta com a saída da montada.",
-            "Ele aperta abrindo os cotovelos e baixando o peito. Um cotovelo no alto atrapalha as duas coisas.",
-            "A mão pode continuar na gola. Você enfraquece o aperto, mas ainda precisa sair."
+            "O braço e o joelho dele se movem separados. Para a perna entrar, o seu quadril precisa sair.",
+            "O abraço mexe em cima. A guarda só volta com a saída da montada.",
+            "Sem essa mão para apoiar, ele não segura a virada. É para esse lado que a ponte vai.",
+            "A mão pode continuar na gola. Você tira o apoio dele, mas ainda precisa sair."
           ]
         },
         {
@@ -5409,21 +5412,22 @@
           "raciocinio": "decidir",
           "apoio": [
             "passos.2",
-            "pontos_atencao.2"
+            "pontos_atencao.2",
+            "S01.erro_comum"
           ],
-          "enunciado": "Você barrou a segunda mão, empurrou o cotovelo dele, e o tronco dele balançou para um lado. E agora?",
+          "enunciado": "Você barrou a segunda mão e prendeu no peito o braço que segura a gola. E agora?",
           "alternativas": [
-            "Levar os cotovelos ao peito dele e criar espaço",
+            "Subir a ponte para o lado em que a mão dele está livre",
             "Puxar os joelhos ao peito e girar o quadril de bruços",
             "Dominar os punhos dele e fechar os cotovelos nessa hora",
-            "Subir a ponte nessa hora, acompanhando o balanço"
+            "Subir a ponte para o lado em que ele não tem apoio"
           ],
           "correta": 3,
           "explicacoes": [
-            "Os braços se afastam das costelas e chamam o armlock.",
+            "Desse lado ele abre a mão no chão e para a virada.",
             "De bruços sob a montada, as costas ficam com ele.",
-            "Isso mantém a defesa, mas dá a ele o tempo de recuperar a base.",
-            "O empurrão já tirou parte da base. A ponte junto completa o desequilíbrio e abre a saída."
+            "Isso mantém a defesa, mas dá a ele tempo de tirar o braço dali.",
+            "O braço preso não vai ao chão. A ponte para esse lado vira os dois e abre a saída."
           ]
         },
         {
@@ -5436,7 +5440,7 @@
             "S16.passos.1",
             "S16.erro_comum"
           ],
-          "enunciado": "Com a gola barrada, ele agarra o braço que empurrava e passa a perna por cima da sua cabeça. O que fazer?",
+          "enunciado": "Com a gola barrada, ele segura um braço seu e passa a perna por cima da sua cabeça. O que fazer?",
           "alternativas": [
             "Segurar a gola e erguer a ponte outra vez",
             "Puxar o braço de volta e cuidar do pescoço",
@@ -5490,14 +5494,14 @@
             "Apoiar os pés perto do quadril antes da ponte",
             "Descer o queixo antes de bloquear a mão dele",
             "Deixar passar a segunda pegada antes da ponte",
-            "Erguer o cotovelo dele antes da ponte"
+            "Prender o braço dele no peito antes da ponte"
           ],
           "correta": 2,
           "explicacoes": [
             "Pés perto do quadril dão força à ponte. O erro veio mais cedo.",
             "Queixo baixo não atrapalha a defesa. Faltou barrar a mão que completou o ataque.",
             "A ponte funciona quando só há uma mão na gola. Com as duas, ele aperta e acompanha o seu corpo.",
-            "Isso faz parte da defesa e enfraquece o aperto."
+            "Isso faz parte da defesa e tira o apoio dele."
           ]
         },
         {
@@ -5507,9 +5511,10 @@
           "apoio": [
             "reacao_parceiro",
             "passos.1",
+            "S02.erro_comum",
             "M07.passos.1"
           ],
-          "enunciado": "Você empurra o cotovelo dele e deixa o seu esticado no ar. Qual ataque isso convida?",
+          "enunciado": "Em vez de abraçar o braço dele, você empurra o peito e fica com o seu esticado. Qual ataque isso convida?",
           "alternativas": [
             "Ele senta no quadril e ataca o seu calcanhar",
             "Ele desce à meia guarda e controla o seu joelho",
@@ -5526,7 +5531,7 @@
         }
       ],
       "ancora_memoria": "Barre a segunda mão antes de pensar na saída.",
-      "dica_drill": "1 minuto em dupla: o parceiro monta e põe a primeira mão na gola. Bloqueie a segunda, leve o cotovelo dele para cima e faça a ponte junto. Ele troca a mão a cada repetição."
+      "dica_drill": "1 minuto em dupla: o parceiro monta e põe a primeira mão na gola. Bloqueie a segunda, abrace no peito o braço que segura a gola e faça a ponte para esse lado. Ele troca a mão a cada repetição."
     }
   },
   {
@@ -6038,13 +6043,13 @@
     "prerequisito": "Perceber a perna passando pelo ombro",
     "passos": [
       "Perceber o giro",
-      "Rolar por cima do ombro preso",
-      "Terminar sentado",
+      "Pôr o ombro livre no chão e rolar",
+      "Terminar por cima, na guarda dele",
       "Recuperar a postura"
     ],
     "pontos_atencao": [
       "Rolar antes de travar a cintura",
-      "Rolar pelo ombro",
+      "Ombro livre no chão primeiro",
       "Cabeça protegida"
     ],
     "erro_comum": "Ficar parado com o ombro preso",
@@ -6075,9 +6080,9 @@
     "origem": "tools/fonte-congelada/bloco-01-03.mjs",
     "quiz": {
       "id_tecnica": "S25",
-      "aprovado_em": "2026-12-25",
-      "entendimento": "2026-12-25",
-      "origem": "inbox/quiz/bloco-03-m.json",
+      "aprovado_em": "2026-12-26",
+      "entendimento": "2026-12-26",
+      "origem": "inbox/quiz/bloco-03.json",
       "perguntas": [
         {
           "id": "S25-Q1",
@@ -6086,20 +6091,21 @@
           "apoio": [
             "passos.0",
             "passos.1",
-            "pontos_atencao.0"
+            "pontos_atencao.0",
+            "pontos_atencao.1"
           ],
           "enunciado": "Na omoplata, a perna dele já cruzou o seu ombro, e a mão ainda não chegou à sua cintura. O que fazer?",
           "alternativas": [
             "Baixar a cabeça e prender a perna dele com a outra mão",
             "Rolar para trás, por cima do ombro que está livre",
-            "Rolar para a frente, por cima do ombro que está preso",
+            "Rolar para a frente, com o ombro livre indo ao chão",
             "Firmar a mão no tatame e puxar o braço preso para dentro"
           ],
           "correta": 2,
           "explicacoes": [
             "Com o tronco baixo, ele ganha tempo para segurar a cintura e sentar.",
             "Para trás, o braço preso fica no lugar, e a torção cresce.",
-            "O corpo acompanha o braço, e a cintura ainda está livre para a volta.",
+            "O ombro livre abre a volta, e o corpo passa enquanto a cintura ainda está solta.",
             "A perna dele fecha esse caminho, e puxar torce mais o ombro."
           ]
         },
@@ -6114,14 +6120,14 @@
           "enunciado": "Você tentou rolar para sair da omoplata e travou no começo da volta. O que costuma explicar isso?",
           "alternativas": [
             "O quadril dele ainda girava para o lado",
-            "O seu ombro preso ficou por baixo na volta",
+            "O seu ombro livre tocou o chão antes do resto",
             "O braço dele já segurava firme a sua cintura",
             "O seu queixo estava recolhido, perto do peito"
           ],
           "correta": 2,
           "explicacoes": [
             "Enquanto ele gira, ainda dá tempo de rolar. Esse é o momento bom.",
-            "É por cima desse ombro que se rola. Isso está certo.",
+            "É assim que a volta começa. Isso está certo.",
             "Com a cintura presa, o quadril não passa por cima. Por isso o rolamento tem que sair antes.",
             "Queixo recolhido protege a cabeça e deixa a volta redonda."
           ]
@@ -6136,14 +6142,14 @@
           ],
           "enunciado": "Você vai rolar para defender a omoplata. Como a cabeça e o corpo encontram o tatame?",
           "alternativas": [
-            "Pelas costas do ombro, com o queixo recolhido e a cabeça de lado",
+            "Pelo ombro livre, com o queixo recolhido e a cabeça virada de lado",
             "Pelo lado do quadril, com a cabeça erguida e olhando para ele",
             "Pela testa, com o joelho da frente fazendo a base da volta",
             "Pelo alto da cabeça, com as duas mãos abertas no tatame"
           ],
           "correta": 0,
           "explicacoes": [
-            "O ombro conduz a volta, e o pescoço não recebe o peso.",
+            "O ombro livre conduz a volta, e o pescoço não recebe o peso.",
             "Cair de lado não dá a volta, e o ombro segue preso.",
             "A testa no tatame dobra o pescoço e para a volta no meio.",
             "O peso cai no pescoço, que é o que o rolamento precisa poupar."
@@ -6205,17 +6211,17 @@
             "passos.2",
             "passos.3"
           ],
-          "enunciado": "O rolamento tirou você da omoplata. Você está sentado, e as pernas dele seguem perto do seu braço. E agora?",
+          "enunciado": "O rolamento tirou você da omoplata e pôs você por cima, na guarda dele. As pernas dele seguem perto do seu braço. E agora?",
           "alternativas": [
-            "Puxar a gola dele e fechar as pernas na cintura dele",
-            "Recolher o braço e subir para os joelhos, com a coluna reta",
+            "Puxar a gola dele e baixar o peito em cima do dele",
+            "Recolher o braço e voltar à postura, com as costas retas",
             "Deitar de lado e abraçar a perna dele junto ao peito",
             "Manter o braço ali e dar outra volta por cima do ombro"
           ],
           "correta": 1,
           "explicacoes": [
             "Sem recuperar a postura antes, o braço continua perto das pernas dele.",
-            "Sentado é só o meio do caminho. Com braço e postura de volta, ele não reata o ataque.",
+            "Chegar por cima é só metade do caminho. Com braço e postura de volta, ele não reata o ataque.",
             "Deitado, você dá a ele a chance de subir por cima.",
             "O ombro já saiu. Outra volta com o braço longe dá um novo ataque."
           ]
@@ -6226,21 +6232,22 @@
           "raciocinio": "explicar",
           "apoio": [
             "passos.1",
+            "pontos_atencao.1",
             "objetivo"
           ],
-          "enunciado": "Na omoplata, por que rolar por cima do ombro preso, e não do ombro livre?",
+          "enunciado": "Para sair da omoplata rolando, por que não descer pelo ombro que ele prendeu?",
           "alternativas": [
             "A cabeça passa por baixo dele e solta os pés cruzados",
-            "O quadril cai em cima dele e mantém a perna sob controle",
-            "O braço livre firma no chão e segura o peso da volta",
-            "O corpo segue a torção, e o ombro fica mais solto"
+            "O quadril para em cima da perna dele e trava a volta",
+            "A mão livre fica longe da faixa e não segura o punho",
+            "O peso cai em cima do ombro que ele já torce"
           ],
           "correta": 3,
           "explicacoes": [
             "A cabeça fica recolhida e protegida. Não é ela que abre as pernas.",
-            "A volta termina com você sentado, não com o peso em cima dele.",
-            "O braço livre só ajuda na base. Quem desfaz a torção é a volta do corpo.",
-            "Seguindo o giro do braço, o ombro deixa de ser o ponto parado que ele torce."
+            "O que trava a volta é ele segurar a sua cintura. O ombro escolhido muda onde cai o peso.",
+            "Segurar a faixa é defesa de kimura. No rolamento, quem trabalha é o ombro livre.",
+            "Descendo pelo ombro livre, o corpo passa em volta do braço preso sem carregar esse ombro."
           ]
         },
         {
@@ -6269,7 +6276,7 @@
         }
       ],
       "ancora_memoria": "Sentiu a perna no ombro, role antes que ele segure a cintura.",
-      "dica_drill": "1 minuto: ajoelhado, um braço para trás, role devagar por cima desse ombro, com a cabeça recolhida, e termine sentado. Troque o lado. Em dupla, só com o parceiro soltando."
+      "dica_drill": "1 minuto: ajoelhado, um braço para trás, ponha o outro ombro no chão e role devagar por ele, com a cabeça recolhida. Troque o lado. Em dupla, só com o parceiro soltando, e termine por cima, na guarda dele."
     }
   }
 ]

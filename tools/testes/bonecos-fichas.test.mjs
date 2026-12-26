@@ -36,6 +36,9 @@ test('boneco da ficha avisa a origem e fica fora dos jogos', () => {
   for (const t of tecnicas) { const s = daTecnica(t); if (s.origem === 'ficha') assert.ok(!nosJogos.has(t.id), t.id); }
   assert.ok(jogos.sequencias.every((s) => s.origem !== 'ficha') && jogos.sequencias.length >= 6);
   for (const id of ['S01', 'S02', 'S04', 'S08', 'S09', 'D05']) assert.ok(nosJogos.has(id), id);
+  // Exercício individual pode ter fontes, mas os jogos perguntam sobre os dois corpos.
+  const sos = new Set(tecnicas.filter((t) => daTecnica(t).quadros.some((q) => arquivos.get(t.bloco).poses[q.pose].sozinho)).map((t) => t.id));
+  assert.ok(sos.size && [...sos].every((id) => !nosJogos.has(id)));
 });
 
 test('a forma curta devolve a mesma pose, com e sem parceiro', () => {

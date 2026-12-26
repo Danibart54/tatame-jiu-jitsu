@@ -862,6 +862,7 @@ try {
   }
   const banco=validarAcervo(acervo,saidaTecnicas,posicoesPublicadas?.posicoes??[]);
   // Os jogos usam só as sequências conferidas em duas fontes (bonecos.json). As fichas leem o arquivo do seu bloco.
+  // Exercício individual fica só na ficha: os jogos perguntam sobre os dois corpos.
   const publicar=pose=>{
     const {posicao,vista,ordem,voce,parceiro}=banco.poses[pose];
     const corpo=({quadril,angulos,pe,frente})=>({quadril,pe,...(frente?{frente}:{}),angulos:Object.fromEntries(
@@ -870,15 +871,16 @@ try {
   };
   for(const s of banco.sequencias.filter(x=>x.estado==='validado')){
     const doBloco=porBloco[saidaTecnicas.find(t=>t.id===s.tecnica_id).bloco-1];
+    const nosJogos=s.origem!=='ficha'&&![...s.quadros,...s.erro.quadros].some(q=>banco.poses[q.pose].sozinho);
     const extrair=seq=>seq.quadros.map(({pose,passo,destaque})=>{
-      if(s.origem!=='ficha')publicar(pose);
+      if(nosJogos)publicar(pose);
       doBloco.poses[pose]=compactar(banco.poses[pose]);
       return {pose,passo,...(destaque?{destaque}:{})};
     });
     const sequencia={tecnica_id:s.tecnica_id,...(s.camera?{camera:s.camera}:{}),quadros:extrair(s),erro:{fim:s.erro.fim,quadros:extrair(s.erro)}};
     comBoneco.push(s.tecnica_id);
     doBloco.sequencias.push(s.origem==='ficha'?{...sequencia,origem:'ficha'}:sequencia);
-    if(s.origem!=='ficha')bonecos.sequencias.push(sequencia);
+    if(nosJogos)bonecos.sequencias.push(sequencia);
   }
   // Técnica de volta a rascunho leva junto os exercícios dela.
   const consertos=lerJson('boneco/consertos.json',[]);
