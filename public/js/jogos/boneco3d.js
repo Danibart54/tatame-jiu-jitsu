@@ -120,8 +120,10 @@ const LUZ = [-0.42, 0.78, 0.5]; // presa à câmera: girar o boneco não o deixa
 
 // Sombra no tatame: mapa pequeno visto de cima, borrado.
 const CELULA = 6, LADO = 128;
+const MAPAS = [new Float32Array(LADO * LADO), new Float32Array(LADO * LADO)]; // não saem daqui: servem a todos os desenhos
 function mapaDeSombra(partes) {
-  let mapa = new Float32Array(LADO * LADO);
+  let [mapa, novo] = MAPAS;
+  mapa.fill(0);
   for (const p of partes) {
     const n = Math.max(1, Math.ceil(tamanho(menos(p.b, p.a)) / 8));
     for (let i = 0; i <= n; i++) {
@@ -133,21 +135,34 @@ function mapaDeSombra(partes) {
     }
   }
   for (const passo of [1, LADO, 1, LADO]) {
-    const novo = new Float32Array(LADO * LADO);
+    novo.fill(0);
     for (let i = 2 * LADO; i < novo.length - 2 * LADO; i++) novo[i] = (mapa[i - 2 * passo] + mapa[i - passo] + mapa[i] + mapa[i + passo] + mapa[i + 2 * passo]) / 5;
-    mapa = novo;
+    [mapa, novo] = [novo, mapa];
   }
   return mapa;
 }
 
+/** As telas de um desenho. Com `memoria`, reaproveita as do quadro anterior: criar outras a cada quadro engasga o celular. */
+function telas(memoria, n) {
+  const novas = (t) => ({ prof: new Float32Array(t), dono: new Uint8Array(t), rgba: new Uint8ClampedArray(t * 4) });
+  if (!memoria) return novas(n);
+  if (!(memoria.prof?.length >= n)) Object.assign(memoria, novas(n));
+  const r = { prof: memoria.prof.subarray(0, n), dono: memoria.dono.subarray(0, n), rgba: memoria.rgba.subarray(0, n * 4) };
+  r.dono.fill(0); r.rgba.fill(0);
+  return r;
+}
+const VIZINHO_X = [1, -1, 0, 0], VIZINHO_Y = [0, 0, 1, -1];
+
 /**
  * Desenha a pose e devolve os pontos RGBA (fundo transparente, com a sombra do tatame).
  * destaque: partes que ficam na cor cheia ("voce.braco_e"); silhueta: uma cor só por corpo, sem dobras.
+ * memoria: objeto de quem desenha em movimento; o resultado só vale até o próximo desenho com ele.
  */
-export function renderizar(pose, { largura, altura, giro = 0, altura3d = 14, quadro = null, destaque = [], sombra = true, silhueta = false, recorte = null } = {}) {
+export function renderizar(pose, { largura, altura, giro = 0, altura3d = 14, quadro = null, destaque = [], sombra = true, silhueta = false, recorte = null, memoria = null } = {}) {
   const L = largura | 0, A = altura | 0, vista = { giro, altura: altura3d };
   const { cam, escala, x: cx, y: cy } = quadro ?? enquadrar([pose], vista, L, A);
-  const partes = partes3d(pose), prof = new Float32Array(L * A).fill(-1e9), dono = new Uint8Array(L * A), rgba = new Uint8ClampedArray(L * A * 4);
+  const partes = partes3d(pose), { prof, dono, rgba } = telas(memoria, L * A);
+  prof.fill(-1e9);
   const frenteChao = unir([cam.direita[2] * -1, 0, cam.direita[0]]);
   const luz = naCamera(cam, unir([0, 1, 2].map((i) => cam.direita[i] * LUZ[0] + (i === 1 ? LUZ[1] : 0) + frenteChao[i] * LUZ[2]))), aceso = new Set(destaque);
   partes.forEach((p, indice) => {
@@ -218,8 +233,8 @@ export function renderizar(pose, { largura, altura, giro = 0, altura3d = 14, qua
     }
     if (silhueta) continue;
     let borda = false;
-    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-      const x = px + dx * grosso, y = py + dy * grosso;
+    for (let v = 0; v < 4; v++) {
+      const x = px + VIZINHO_X[v] * grosso, y = py + VIZINHO_Y[v] * grosso;
       if (x < 0 || y < 0 || x >= L || y >= A) continue;
       const n = y * L + x;
       if (!dono[n]) { borda = true; break; }

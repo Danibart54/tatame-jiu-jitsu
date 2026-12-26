@@ -106,16 +106,19 @@ export function rodadaContato(atlas, posicoes, feitos, chave) {
 }
 
 /** Uma pergunta por passagem de um passo da ficha para o seguinte. */
-export function momentos(banco) {
-  return banco.sequencias.flatMap((s) => {
-    const ultimo = (passo) => s.quadros.findLastIndex((q) => q.passo === passo);
-    const passos = [...new Set(s.quadros.map((q) => q.passo))].sort((a, b) => a - b);
-    return passos.slice(0, -1).map((passo, i) => ({ id: `antes:${s.tecnica_id}-${passo}`, tecnica_id: s.tecnica_id, passo, proximo: passos[i + 1], para: ultimo(passo), ate: ultimo(passos[i + 1]) }));
-  }).filter((m) => {
-    const q = banco.sequencias.find((s) => s.tecnica_id === m.tecnica_id).quadros;
-    return diferenca(banco.poses[q[m.para].pose], banco.poses[q[m.ate].pose]) >= MOVIMENTO;
-  }).map((m) => ({ ...m, opcoes: alternativas(m, banco) })).filter((m) => m.opcoes);
+const passagens = (banco) => banco.sequencias.flatMap((s) => {
+  const ultimo = (passo) => s.quadros.findLastIndex((q) => q.passo === passo);
+  const passos = [...new Set(s.quadros.map((q) => q.passo))].sort((a, b) => a - b);
+  return passos.slice(0, -1).map((passo, i) => ({ id: `antes:${s.tecnica_id}-${passo}`, tecnica_id: s.tecnica_id, passo, proximo: passos[i + 1], para: ultimo(passo), ate: ultimo(passos[i + 1]) }));
+});
+/** A passagem com as três opções, ou null se quase nada se mexe ou faltam poses diferentes. */
+function comOpcoes(m, banco) {
+  const q = banco.sequencias.find((s) => s.tecnica_id === m.tecnica_id).quadros;
+  if (diferenca(banco.poses[q[m.para].pose], banco.poses[q[m.ate].pose]) < MOVIMENTO) return null;
+  const opcoes = alternativas(m, banco);
+  return opcoes && { ...m, opcoes };
 }
+export const momentos = (banco) => passagens(banco).map((m) => comOpcoes(m, banco)).filter(Boolean);
 
 /** O certo, o erro comum da própria técnica (quando dá para distinguir) e poses de outras. */
 function alternativas(m, banco) {
@@ -126,15 +129,22 @@ function alternativas(m, banco) {
   const chegada = new Set(banco.sequencias.filter((x) => parecidas(pose(x.quadros.at(-1).pose).posicao, pose(certa).posicao)).flatMap((x) => x.quadros.filter((q) => q.passo === x.quadros.at(-1).passo).map((q) => q.pose)));
   const escolhidas = [];
   const serve = (id) => !meus.has(id) && (erros.has(id) || !chegada.has(id) && !parecidas(pose(id).posicao, pose(certa).posicao)) && [certa, s.quadros[m.para].pose, ...escolhidas].every((x) => diferenca(pose(id), pose(x)) >= DIFERENCA);
-  const perto = (a, b) => diferenca(pose(a), pose(certa)) - diferenca(pose(b), pose(certa));
+  const longe = new Map(), distancia = (id) => { if (!longe.has(id)) longe.set(id, diferenca(pose(id), pose(certa))); return longe.get(id); };
+  const perto = (a, b) => distancia(a) - distancia(b);
   for (const id of [...erros].sort(perto)) if (escolhidas.length < 1 && serve(id)) escolhidas.push(id);
-  for (const id of banco.sequencias.flatMap((x) => x.quadros.map((q) => q.pose)).sort(perto)) if (escolhidas.length < 2 && serve(id) && diferenca(pose(id), pose(certa)) >= DISTANTE) escolhidas.push(id);
+  for (const id of banco.sequencias.flatMap((x) => x.quadros.map((q) => q.pose)).filter((id) => distancia(id) >= DISTANTE).sort(perto)) if (escolhidas.length < 2 && serve(id)) escolhidas.push(id);
   return escolhidas.length < 2 ? null : [{ pose: certa, tipo: 'certo' }, ...escolhidas.map((id) => ({ pose: id, tipo: erros.has(id) ? 'erro' : 'outra' }))];
 }
 
+/** Escolhe primeiro e só então procura as opções: com centenas de passagens, medir todas travava o celular. */
 export function rodadaAntes(banco, feitos, chave) {
-  const s = sorteador(chave);
-  return escolher(momentos(banco), feitos, s).map((m) => ({ ...m, opcoes: s.misturar(m.opcoes) }));
+  const s = sorteador(chave), rodada = [];
+  for (const m of escolher(passagens(banco), feitos, s, Infinity)) {
+    const x = comOpcoes(m, banco);
+    if (x) rodada.push({ ...x, opcoes: s.misturar(x.opcoes) });
+    if (rodada.length === RODADA) break;
+  }
+  return rodada;
 }
 
 /* ---------- Onde está o peso? ---------- */

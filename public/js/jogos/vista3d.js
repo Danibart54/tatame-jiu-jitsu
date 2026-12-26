@@ -8,12 +8,13 @@ const limite = (v, a, b) => Math.max(a, Math.min(b, v));
 const reduzido = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const misturar = (a, b, u) => ({ ...b, escala: a.escala + (b.escala - a.escala) * u, x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u });
-function pintarEm(canvas, pose, { largura, proporcao, giro, altura, poses, destaque, fino, margem, silhueta, sombra, mescla }) {
+const MEMORIA = {}; // em movimento, um quadro usa as telas do anterior
+function pintarEm(canvas, pose, { largura, proporcao, giro, altura, poses, destaque, fino, margem, silhueta, sombra, mescla, movendo }) {
   const l = Math.max(80, Math.round(largura * fino)), a = Math.round(l * proporcao);
   if (canvas.width !== l || canvas.height !== a) { canvas.width = l; canvas.height = a; }
   let quadro = enquadrar(poses, { giro, altura }, l, a, margem);
   if (mescla && mescla.u < 1) quadro = misturar(enquadrar(mescla.poses, { giro, altura }, l, a, margem), quadro, mescla.u);
-  const rgba = renderizar(pose, { largura: l, altura: a, giro, altura3d: altura, quadro, destaque, silhueta, sombra });
+  const rgba = renderizar(pose, { largura: l, altura: a, giro, altura3d: altura, quadro, destaque, silhueta, sombra, memoria: movendo ? MEMORIA : null });
   canvas.getContext('2d').putImageData(new ImageData(rgba, l, a), 0, 0);
   return { quadro, l, a, profundidade: rgba.profundidade };
 }
@@ -31,7 +32,7 @@ export function pintarCena(canvas, pose, { vista = 'lado', destaque = [], movend
     const l = Math.round(movendo ? Math.min(360, largura) : Math.min(900, largura * Math.min(2, devicePixelRatio || 1))), a = Math.round(l * 404 / 640), k = l / 640;
     if (canvas.width !== l || canvas.height !== a) { canvas.width = l; canvas.height = a; }
     const quadro = { cam: montarCamera(v), escala: v.escala * k, x: (320 - v.cx) / v.escala, y: (v.cy - 202) / v.escala };
-    canvas.getContext('2d').putImageData(new ImageData(renderizar(pose, { largura: l, altura: a, quadro, destaque }), l, a), 0, 0);
+    canvas.getContext('2d').putImageData(new ImageData(renderizar(pose, { largura: l, altura: a, quadro, destaque, memoria: movendo ? MEMORIA : null }), l, a), 0, 0);
     if (movendo) estado.depois = setTimeout(() => pintarCena(canvas, pose, { vista, destaque }), 160);
   });
 }
@@ -73,7 +74,7 @@ export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotu
     const largura = palco.clientWidth;
     if (!largura) return;
     const t = performance.now(), nitido = Math.min(2, devicePixelRatio || 1);
-    const r = pintarEm(canvas, atual, { largura, proporcao, giro, altura, poses, destaque, mescla, fino: movendo ? fino : Math.min(nitido, 900 / largura) });
+    const r = pintarEm(canvas, atual, { largura, proporcao, giro, altura, poses, destaque, mescla, movendo, fino: movendo ? fino : Math.min(nitido, 900 / largura) });
     if (movendo) fino = limite(fino * (performance.now() - t > 24 ? 0.88 : 1.04), 0.38, Math.min(1.2, nitido));
     const k = largura / r.l;
     const etiquetas = [...marcas.children], onde = etiquetas.map((m, i) => {
