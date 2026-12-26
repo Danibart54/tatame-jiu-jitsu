@@ -66,10 +66,16 @@ export function exportarAlternativas(lista,lote,tecnicas,agora=Date.now()) {
   for (const t of tecnicas) {
     if (!t.videos?.length || t.videos.length>2) continue;
     const ausentes=t.videos.filter(x=>trocar.has(t.id+":"+x.youtube_id) && !indice.get(x.youtube_id)?.revisado);
-    if (!ausentes.length && (t.videos.length===2 || t.videos.some(x=>idioma(x.idioma)==='pt'))) continue;
+    const geral=t.bloco<=10 && t.videos.every(x=>x.revisao && !x.recortes?.length);
+    if (!geral && !ausentes.length && (t.videos.length===2 || t.videos.some(x=>idioma(x.idioma)==='pt'))) continue;
+    if(geral && !ausentes.length && t.videos.length===2) {
+      const revisao=t.videos.findLast(x=>indice.has(x.youtube_id) && !indice.get(x.youtube_id).revisado);
+      if(!revisao) continue;
+      ausentes.push(revisao);
+    }
     const ids=new Set([...(lote.expansao??[]),...(lote.pesquisas??[]).filter(p=>p.tecnica_id===t.id && !p.erro).flatMap(p=>p.candidatos??[])]);
     const fontes=[...ids].map(id=>indice.get(id)).filter(v=>v && !lote.errosExtras?.[v.youtube_id] &&
-      !t.videos.some(x=>x.youtube_id===v.youtube_id) && elegivel(v,t,agora) && (ausentes.length || idioma(v.idioma)==='pt'));
+      !t.videos.some(x=>x.youtube_id===v.youtube_id) && elegivel(v,t,agora) && (geral || ausentes.length || idioma(v.idioma)==='pt'));
     fontes.sort((a,b)=>Number(idioma(b.idioma)==='pt')-Number(idioma(a.idioma)==='pt') || b.qualidade[t.id].nota-a.qualidade[t.id].nota);
     if (!fontes.length) continue;
     saida[t.id]=fontes.slice(0,ausentes.length||1).map((v,i)=>{

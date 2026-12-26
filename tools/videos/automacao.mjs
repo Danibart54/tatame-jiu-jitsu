@@ -1,3 +1,4 @@
+import {escrever,integrarSelo,aprovada} from './selo.mjs';
 import {monitorarVideos} from './monitor.mjs';
 import {aulasAutomaticas,exportarAlternativas} from './aulas-auto.mjs';
 import {gerarQuizAutomatico} from './quiz-auto.mjs';
@@ -115,9 +116,9 @@ async function receberLotes(banco) {
   }
   return r;
 }
-const comTrechoPublicado=()=>new Set(Object.values(lerEstado(join(raiz,'data/videos/analises.json'),{})).flatMap(v=>v.trechos.map(x=>x.tecnica_id)));
+const comTrechoPublicado=()=>new Set([...Object.keys(lerEstado(join(raiz,'data/videos/alternativas.json'),{})),...Object.values(lerEstado(join(raiz,'data/videos/analises.json'),{})).flatMap(v=>v.trechos.map(x=>x.tecnica_id))]);
 // Somente os dados públicos derivados entram na geração. Consulta local nunca faz push.
-function liberarTrechos(banco,lote,legado) {
+function liberarTrechos(banco,lote,legado,atualizadas) {
   const dir=join(raiz,'data/videos');
   const arquivo=join(dir,'analises.json');
   const antes=JSON.stringify(lerEstado(arquivo));
@@ -133,23 +134,52 @@ function liberarTrechos(banco,lote,legado) {
   };
   r.aulas=salvarPublico('aulas',aulasAutomaticas(lista,lote,guias));
   r.alternativas=salvarPublico('alternativas',exportarAlternativas(lista,lote,tecnicas));
-  r.quizzes=salvarPublico('quiz-automatico',gerarQuizAutomatico(tecnicas.filter(t=>t.perguntas?.length),lista,analises));
+  r.quizzes=salvarPublico('quiz-automatico',gerarQuizAutomatico((atualizadas??tecnicas).filter(t=>t.perguntas?.length),lista,analises));
   if(legado && JSON.stringify(analises)!==antes) publicarTrechos();
   return r;
 }
 const catalogo=()=>{ try { return lerCatalogo(); } catch { return []; } };
 // Prova cega das perguntas. Uma falha aqui nunca para a fila de vídeos.
-async function provarPerguntas(tecnicas,cota,persistir) {
+async function provarPerguntas(tecnicas,cota,persistir,lote,principios) {
   const arq=join(raiz,'data/videos/prova-cega.json'),registro=lerEstado(arq,{});
   const comSelo=new Set(catalogo().filter(t=>t.quiz?.entendimento).map(t=>t.id));
-  const itens=escolher(tecnicas,registro,comSelo);
+  const historico=lerEstado(join(pasta,'cota.json')).historico;
+  let proposta;
+  const recuperando=!!lote.seloPendente?.parecer;
+  if(process.env.CURADORIA_AUTONOMA==='sim' && (recuperando || (podeHoje(historico) && !cota.resumo().ate))) {
+    try { proposta=await escrever({tecnicas,catalogo:catalogo(),cota,historico,lote,principios}); }
+    catch { /* a ficha antiga fica intacta */ }
+    if(proposta && aprovada(proposta,lote.seloPendente?.parecer??{})) {
+      if(!integrarSelo(raiz,proposta,lote.seloPendente.parecer)) throw Error('Falha ao retomar o selo.');
+      Object.assign(registro,lote.seloPendente.parecer);
+      writeFileSync(arq,JSON.stringify(registro,null,2)+'\n');
+      proposta=null;
+    }
+    gravarEstado(join(pasta,'fila.json'),lote);
+    persistir();
+  }
+  const itens=[...(proposta?.itens??[]),...escolher(tecnicas.filter(t=>t.id!==proposta?.t.id),registro,comSelo,proposta?56:64)];
   let feitas=0;
   if(itens.length && !cota.resumo().ate && podeHoje(lerEstado(join(pasta,'cota.json')).historico)) {
-    try {
-      const novas=await provar(itens,pasta);
+    let novas;
+    try { novas=await provar(itens,pasta); }
+    catch { /* ausência de resposta não aprova nem descarta a proposta */ }
+    if(novas) {
+      if(proposta) {
+        const pendente=lote.seloPendente;
+        if(aprovada(proposta,novas)) {
+          if(!integrarSelo(raiz,proposta,novas)) throw Error('Falha ao integrar o selo.');
+          // Uma retomada após conflito de push reaproveita o parecer aprovado da mesma versão.
+          pendente.parecer=Object.fromEntries(proposta.itens.map(({p})=>[p.id,novas[p.id]]));
+        } else {
+          if(proposta.itens.every(({p})=>novas[p.id])) delete lote.seloPendente;
+          for(const {p} of proposta.itens) delete novas[p.id];
+        }
+        gravarEstado(join(pasta,'fila.json'),lote);
+      }
       feitas=Object.keys(novas).length;
       if(feitas) writeFileSync(arq,JSON.stringify({...registro,...novas},null,2)+'\n');
-    } catch { /* sem resposta hoje: tenta amanhã */ }
+    }
     persistir();
   }
   const estados=Object.values(lerEstado(arq,{})).map(x=>x.estado),conta=e=>estados.filter(x=>x===e).length;
@@ -200,7 +230,7 @@ async function executar() {
     gravarEstado(join(pasta,'fila.json'),lote);
     checkpoint();
   }
-  const prova=await provarPerguntas(tecnicas,cota,checkpoint);
+  const prova=await provarPerguntas(tecnicas,cota,checkpoint,lote,lerEstado(join(raiz,'public/data/tecnicas.json')).principios);
   // Guias e trocas de fora do exame esperam enquanto houver vídeo do exame na fila.
   const faltam=semTrecho(tecnicas,publicados),porVideo=new Map(lista.map(v=>[v.youtube_id,v]));
   const doExame=()=>tarefas.ler().pendentes.filter(id=>porVideo.get(id)?.tecnicas.some(t=>faltam.has(t.id))).length;
@@ -215,7 +245,15 @@ async function executar() {
     const falta=(cota.resumo().ate??0)-Date.now();
     if(religados && falta>0 && falta<65000) await new Promise(ok=>setTimeout(ok,falta+500));
   }
-  if(!estado.ate && !(lote.servicoAte>Date.now()) && (lote.pendentes.length || temExtras(lista,lote,guias,tecnicas))) {
+  // Reserva uma comparação por dia. Mesmos limites de tokens, horas e requisições da fila.
+  if(process.env.CURADORIA_AUTONOMA==='sim' && !cota.resumo().ate && !(lote.servicoAte>Date.now()) && Date.now()+480000<fim && catalogo().length) {
+    const {confrontar}=await import('../boneco/confrontar.mjs');
+    try { await confrontar({tecnicas,lista,lote,historico:lerEstado(join(pasta,'cota.json')).historico,cota}); }
+    catch { process.stdout.write('Comparação visual adiada.\n'); }
+    gravarEstado(join(pasta,'fila.json'),lote);
+    checkpoint();
+  }
+  if(!cota.resumo().ate && !(lote.servicoAte>Date.now()) && (lote.pendentes.length || temExtras(lista,lote,guias,tecnicas))) {
     const persistir=()=>{checkpoint(); if(Date.now()>fim) throw pausa;};
     try {
       await complementarFila(banco,lote,pasta,persistir,equipe.buscar,equipe,guias,tecnicas,{publicados,foco});
@@ -237,8 +275,18 @@ async function executar() {
   equipe.otimizar(reservas,atual);
   const {conselho:p}=relatorio({tecnicas,lista:atual,lote:filaAtual,cota:cota.resumo(),tarefas:equipe.tarefas,reservas});
   equipe.registrarConselho(p);
-  if(equipe.salvar()) salvar(chave,origem);
-  const t=liberarTrechos(banco,filaAtual,process.env.CURADORIA_AUTONOMA!=='sim');
+  equipe.salvar();
+  const avancou=!!(religados || filaAtual.pendentes.length<dados.fila.pendentes.length ||
+    Object.keys(filaAtual.biomecanica??{}).length>Object.keys(dados.fila.biomecanica??{}).length ||
+    (filaAtual.pesquisas?.length??0)>(dados.fila.pesquisas?.length??0) ||
+    JSON.stringify(filaAtual.parciais)!==JSON.stringify(dados.fila.parciais));
+  const agora=Date.now(),avanco=avancou?agora:(filaAtual.saude?.avanco??agora);
+  filaAtual.saude={em:agora,avanco};
+  gravarEstado(join(pasta,'fila.json'),filaAtual);
+  checkpoint();
+  if(filaAtual.pendentes.length && agora-avanco>=86400000)
+    process.stdout.write('::warning::Curadoria sem avanço há 24 horas. Consulte a cota e o estado do serviço.\n');
+  const t=liberarTrechos(banco,filaAtual,process.env.CURADORIA_AUTONOMA!=='sim',tecnicas);
   const notas=atual.reduce((n,v)=>n+Object.keys(v.qualidade??{}).length,0);
   const extras=temExtras(atual,filaAtual,guias,tecnicas)?'Há complementos ou pesquisas pendentes.':'Sem complementos ou pesquisas pendentes.';
   const resumo=`### Curadoria gratuita\n${pareceres.length} vídeos triados · ${equipe.tarefas.length} tarefas registradas (inclui verificações e simulações)\n\n${p.processados}/${p.videos} vídeos · ${p.avaliadas}/${p.tecnicas} técnicas avaliadas · ${p.pendentes} pendentes · ${p.falhas} falhas\n\n${notas} avaliações de qualidade · ${filaAtual.pesquisas?.length??0} pesquisas registradas. ${extras}\n\nHoje, ${uso.rpd}/18 solicitações · ${uso.tokens} tokens informados · ${uso.semMedicao} sem medição.\n\n`+
@@ -253,6 +301,7 @@ async function executar() {
   const espera=aReconferir(tecnicas,banco.listar(),analises()).length;
   process.stdout.write(`Vídeo no quiz: ${t.quizzes} técnicas com pergunta ligada a trecho · ${religados} vídeos reconferidos nesta rodada · ${espera} esperando\n\n`);
   if(process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY,resumo+
+    `\nReconferência · ${religados} concluídas · ${espera} na fila · cota renova em ${new Date(extrato.renova).toISOString()}\n`+
     '\n'+disponibilidade(filaAtual,extrato,reservas)+
     `\n### Conselho de ${p.inicio} a ${p.fim} (Pacífico)\n`+
     `${p.tarefas} tarefas concluídas · ${p.agentes} agentes · ${p.pedidos} pedidos · ${p.tokens} tokens informados · ${p.semMedicao} sem medição\n\n`+

@@ -13,7 +13,7 @@ test('piloto de ponta a ponta sem cota, sem repetir análises e sem aprovar auto
   const origem=fileURLToPath(new URL('../../', import.meta.url));
   const dir=mkdtempSync(join(tmpdir(),'tatame-piloto-'));
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
-  for (const f of ['tools/videos.mjs','tools/videos','public/data/tecnicas.json','public/js/regras/explorador.js','data/videos'])
+  for (const f of ['tools/videos.mjs','tools/videos','tools/boneco/biomecanica.mjs','tools/catalogo.mjs','public/js/regras/comparar.js','public/js/jogos/acervo.js','public/js/jogos/boneco.js','public/data/tecnicas.json','public/js/regras/explorador.js','data/videos'])
     cpSync(join(origem,f),join(dir,f),{recursive:true});
   writeFileSync(join(dir,'data/videos/analises.json'),'{}');
   writeFileSync(join(dir,'simular.mjs'), `

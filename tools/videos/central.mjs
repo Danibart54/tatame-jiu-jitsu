@@ -1,3 +1,6 @@
+import {cobertura} from './saude.mjs';
+import {biomecanica} from '../boneco/biomecanica.mjs';
+import {lerCatalogo} from '../catalogo.mjs';
 import {auditarPedagogia} from './pedagogia.mjs';
 import {expansao} from './expansao.mjs';
 import {spawnSync} from 'node:child_process';
@@ -33,8 +36,23 @@ export function consumo(historico) {
       semMedicao:itens.filter(h=>h.total==null).length}));
 }
 
+// O painel é local. Só consulta o estado do workflow, sem buscar logs ou dados de contas.
+function ultimaRodada() {
+  const r=spawnSync('gh',['run','list','--repo','Danibart54/tatame-jiu-jitsu','--workflow','curadoria.yml',
+    '--branch','main','--limit','1','--json','status,conclusion,createdAt'],{encoding:'utf8',timeout:5000});
+  if(r.status!==0) return null;
+  try { return JSON.parse(r.stdout)[0]??null; } catch { return null; }
+}
 export function central(banco,tarefas,controle,dir,somenteLeitura) {
   const integridade=verificar();
+  const poses=biomecanica();
+  const saude={
+    ...cobertura(lerEstado(join(raiz,'public/data/tecnicas.json')).tecnicas),
+    selo:lerCatalogo().filter(t=>t.quiz?.entendimento).length,
+    fontes:poses.filter(x=>!x.esquema).length,
+    sinais:poses.filter(x=>x.avisos.length).map(x=>x.id),
+    sincronizado:spawnSync(process.platform==='win32'?'python':'python3',['tools/importar-agentes.py','--verificar'],{cwd:raiz}).status===0
+  };
   return ()=>{
     const lista=banco.listar(),lote=tarefas.ler(),cota=controle.resumo();
     const {tecnicas,versao,guias}=lerEstado(join(raiz,'public/data/tecnicas.json'));
@@ -51,7 +69,9 @@ export function central(banco,tarefas,controle,dir,somenteLeitura) {
         throw Error('Ordem divergente na auditoria de perguntas.');
       return {...q,prioridade,alertas,chave:pergunta_id,alternativas:p.alternativas,explicacoes:p.explicacoes,explicacao:p.explicacao};
     });
-    return {...dados,quizzes,versaoBase:versao,cota,integridade,
+    const pareceres=Object.values(lote.biomecanica??{});
+    const divergencias=pareceres.filter(x=>Object.values(x.parecer).includes('diverge')).map(x=>x.id);
+    return {...dados,saude:{...saude,rodada:lote.saude,actions:somenteLeitura?ultimaRodada():null,comparacoes:pareceres.length,divergencias},quizzes,versaoBase:versao,cota,integridade,
       agentes:perfis().map(p=>({...p,ativo:Object.values(responsaveis).includes(p.nome)})),tarefas:registros,
       indicadores:indicadores(responsaveis,registros,reservas),eficiencia:eficiencia(reservas,lista,registros),
       memoria:memoria(lista,lote,'',dir),historico,

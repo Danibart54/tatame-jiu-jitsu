@@ -6,6 +6,10 @@ on:
         description: Mostrar somente a chave pública de transferência
         type: boolean
         default: true
+      retomada:
+        description: Retomada automática única
+        type: boolean
+        default: false
   schedule:
     - cron: '23 8,14,20,2 * * *'
 
@@ -61,6 +65,7 @@ jobs:
           for arquivo in data/videos/{analises,aulas,alternativas,quiz-automatico,prova-cega}.json; do
             if [[ -f "$arquivo" ]]; then git add -- "$arquivo"; fi
           done
+          git add -- data/tecnicas/bloco-1[1-8].json
           if git diff --cached --quiet; then exit 0; fi
           node tools/gerar-dados.mjs
           versao=$(node -p "require('./public/data/biblioteca.json').versao")
@@ -68,8 +73,8 @@ jobs:
           sed -i -E "s/^(const VERSAO = 'tatame-v[0-9]+)(-[0-9a-f]+)?';/\1-$versao';/" public/sw.js
           grep -q -- "-$versao';" public/sw.js
           node tools/testar-tudo.mjs
-          git add -- public/sw.js public/data/{biblioteca,tecnicas,quiz-[0-5]}.json
-          if git diff --cached --name-only | grep -Ev '^(data/videos/(analises|aulas|alternativas|quiz-automatico|prova-cega)\.json|public/(sw\.js|data/(biblioteca|tecnicas|quiz-[0-5])\.json))$'; then exit 1; fi
+          git add -- public/sw.js public/data/{biblioteca,tecnicas,novidades,quiz-[0-5]}.json
+          if git diff --cached --name-only | grep -Ev '^(data/tecnicas/bloco-1[1-8]\.json|data/videos/(analises|aulas|alternativas|quiz-automatico|prova-cega)\.json|public/(sw\.js|data/(biblioteca|tecnicas|novidades|quiz-[0-5])\.json))$'; then exit 1; fi
           git diff --cached --check
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Curadoria automática do acervo $versao"
           echo 'pronto=sim' >> "$GITHUB_OUTPUT"
@@ -82,8 +87,27 @@ jobs:
           set -euo pipefail
           export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
           export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$CREDENCIAL" | base64 -w0)"
+          # Nunca forçar ou mesclar dados gerados sobre uma base diferente.
+          [[ "$(git ls-remote origin refs/heads/main | cut -f1)" == "$GITHUB_SHA" ]] || {
+            echo "::warning::A main avançou. A retomada vai recalcular os dados."
+            exit 1
+          }
           git push origin HEAD:main
           echo 'integrado=sim' >> "$GITHUB_OUTPUT"
+
+  recuperar:
+    needs: acervo
+    if: failure() && needs.acervo.result == 'failure' && !inputs.preparar && !inputs.retomada && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Retomar uma vez na main atual usando as reservas persistidas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 60
+          gh workflow run curadoria.yml --ref main --repo "$GITHUB_REPOSITORY" -f preparar=false -f retomada=true
 
   revisao:
     needs: acervo

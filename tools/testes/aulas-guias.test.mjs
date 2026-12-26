@@ -161,6 +161,10 @@ test('alternativas priorizam português e respeitam duas vagas, exceto reposiç�
   const esperado={youtube_id,inicio_seg:8,fim_seg:19,idioma:'pt'};
   assert.deepEqual(exportarAlternativas([v],lote,[t]),{[t.id]:[esperado]});
   assert.deepEqual(exportarAlternativas([{...v,idioma:'en'}],lote,[t]),{});
+  const revisao={...t,bloco:1,videos:[{...t.videos[0],idioma:'pt',revisao:true}]};
+  assert.deepEqual(exportarAlternativas([v],lote,[revisao]),{[t.id]:[esperado]});
+  revisao.videos[0].recortes=[{inicio_seg:1,fim_seg:8}];
+  assert.deepEqual(exportarAlternativas([v],lote,[revisao]),{});
   t.videos.push({youtube_id:'23456789012',idioma:'pt'});
   assert.deepEqual(exportarAlternativas([v],lote,[t]),{});
   const ausente={...t.videos[0],oficial:true,status:'indisponivel',tecnicas:[guia]};

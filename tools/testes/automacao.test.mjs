@@ -158,6 +158,7 @@ test('Actions recebe o lote uma vez e publica só o arquivo de trechos em branch
   assert.match(publica,/Vídeo no quiz: 1 técnicas .* 1 vídeos reconferidos nesta rodada · 0 esperando$/);
   assert.deepEqual(religadas(),['F01']);
   assert.match(publica,/vídeos do exame na fila: 0/);
+  assert.match(saida(),/Vídeo no quiz: 1 técnicas .* 0 vídeos reconferidos nesta rodada · 0 esperando$/);
   assert.ok(!publica.includes(id) && !publica.includes('privado'));
 });
 

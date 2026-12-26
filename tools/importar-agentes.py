@@ -2,6 +2,9 @@
 from pathlib import Path
 import json
 import tomllib
+import sys
+conferir = "--verificar" in sys.argv
+divergencias = []
 
 raiz = Path(__file__).resolve().parents[1]
 destino = raiz / ".codex/agents"
@@ -27,5 +30,16 @@ for fonte in sorted((raiz / ".claude/agents").glob("*.md")):
              f"developer_instructions = '''\n{instrucoes}'''\n")
     if tomllib.loads(texto)["developer_instructions"] != instrucoes:
         raise ValueError(saida)
-    saida.write_text(texto, encoding="utf-8")
-    print(meta["name"])
+    if conferir:
+        if not saida.exists() or saida.read_text(encoding="utf-8") != texto:
+            divergencias.append(fonte.stem)
+    else:
+        saida.write_text(texto, encoding="utf-8")
+        print(meta["name"])
+if conferir:
+    for arquivo in destino.glob("*.toml"):
+        if arquivo.read_text(encoding="utf-8").startswith(marca) and not (raiz / ".claude/agents" / (arquivo.stem + ".md")).exists():
+            divergencias.append(arquivo.stem)
+    if divergencias:
+        sys.exit("Agentes divergentes: " + ", ".join(divergencias))
+    print("Perfis sincronizados:", len(list((raiz / ".claude/agents").glob("*.md"))))

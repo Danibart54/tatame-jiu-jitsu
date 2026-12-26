@@ -657,6 +657,32 @@ function preencher() {
   }
   if (!i) $('modo').append(' · Relatório de integridade indisponível');
   if (p.falhas) $('modo').append(' · Falhas na fila de vídeos: '+p.falhas);
+  const s=central.saude;
+  if(s) {
+    $('saude').replaceChildren();
+    for(const [nome,n,total] of [
+      ['Técnicas com trecho',s.comTrecho,p.tecnicas],['Trechos com quiz',s.ligados,s.trechos],
+      ['Selo de entendimento',s.selo,p.tecnicas],['Bonecos com duas fontes',s.fontes,p.tecnicas]
+    ]) {
+      const cartao=criar('label'), barra=criar('progress');
+      barra.max=total||1;
+      barra.value=n;
+      cartao.append(nome,criar('strong',n+' / '+total),barra);
+      $('saude').append(cartao);
+    }
+    const r=s.rodada;
+    $('andamento').textContent=(s.sincronizado?'Perfis sincronizados':'Verifique os perfis do Codex e o Python 3.11+')+
+      (r?' · Última rodada registrada em '+new Date(r.em).toLocaleString('pt-BR')+
+        (Date.now()-r.avanco>=86400000?' · Sem avanço há 24 h ou mais':''):' · Aguardando relatório da fila');
+    if(central.somenteLeitura) {
+      const a=s.actions;
+      const estados={queued:'na fila',in_progress:'em andamento',success:'concluída',failure:'falhou',cancelled:'cancelada',skipped:'pulada'};
+      $('andamento').append(' · GitHub Actions · '+(a?(estados[a.conclusion||a.status]||'consultar execução')+' em '+new Date(a.createdAt).toLocaleString('pt-BR'):'sem consulta disponível'));
+      if(a && Date.now()-Date.parse(a.createdAt)>86400000) $('andamento').append(' · Sem nova execução há 24 horas');
+    }
+    $('prioridades').textContent='Sem aula específica ou trecho ('+s.semAula.length+'): '+(s.semAula.join(', ')||'nenhuma')+
+      '. Comparações visuais registradas: '+s.comparacoes+'. Divergências: '+(s.divergencias.join(', ')||'nenhuma')+'. Alertas geométricos para conferir: '+(s.sinais.join(', ')||'nenhum')+'.';
+  }
   mostrarCota(central.cota);
   prepararLacunas();
   mostrarConselho();
@@ -668,7 +694,7 @@ function preencher() {
   }
   $('status-quiz').value = status;
   const contar = nivel => quizzes.filter(q=>q.prioridade===nivel).length;
-  $('resumo-pedagogia').textContent = 'Triagem automática · '+contar('alta')+' de prioridade alta · '+contar('media')+' média · '+contar('baixa')+' baixa · '+contar('sem_alertas')+' sem alertas. A validação técnica cabe ao professor.';
+  $('resumo-pedagogia').textContent = 'Triagem automática · '+contar('alta')+' de prioridade alta · '+contar('media')+' média · '+contar('baixa')+' baixa · '+contar('sem_alertas')+' sem alertas. O vínculo com o vídeo depende de evidência verificada.';
   listarQuiz(pagina);
   $('resumo-equipe').textContent=agentes.filter(a=>a.ativo).length+' de '+agentes.length+' perfis habilitados.';
   const area=$('escopo-agente').value, perfil=$('responsavel').value;

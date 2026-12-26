@@ -85,8 +85,19 @@ export function portuguesPendente(lista,lote,tecnicas) {
   if(t) return {portugues:true,tecnica_id:t.id,nome:t.nome,youtube_id:t.videos[0].youtube_id,motivo:'Aula sem vídeo em português'};
 }
 
+// Uma aula focada pode complementar uma revisão geral mesmo quando ela está disponível.
+export function aulaExame(lista,lote,tecnicas,foco) {
+  const vistos=new Set((lote.pesquisas??[]).map(p=>p.tecnica_id));
+  for(const v of lista) if(v.oficial===false && !['indisponivel','rejeitado'].includes(v.status))
+    for(const t of v.tecnicas) vistos.add(t.id);
+  const t=tecnicas.filter(t=>t.bloco<=10 && (!foco || foco.has(t.id)) && !vistos.has(t.id) &&
+    !t.fontesExtras?.length && t.videos?.length && t.videos.every(v=>v.revisao && !v.recortes?.length))
+    .sort((a,b)=>Number(!!b.obrigatoria)-Number(!!a.obrigatoria)||a.bloco-b.bloco)[0];
+  if(t) return {especifica:true,tecnica_id:t.id,nome:t.nome,youtube_id:t.videos[0].youtube_id,motivo:'Exame só com revisão geral'};
+}
+
 export function temExtras(lista,lote,guias=[],tecnicas=[]) {
-  return !!(pendentes(lista,lote).length || proxima(lista,lote) || guiaPendente(lista,lote,guias) || portuguesPendente(lista,lote,tecnicas));
+  return !!(aulaExame(lista,lote,tecnicas) || pendentes(lista,lote).length || proxima(lista,lote) || guiaPendente(lista,lote,guias) || portuguesPendente(lista,lote,tecnicas));
 }
 
 // Até uma busca e três janelas extras por dia enquanto a fila original estiver ativa.
@@ -105,7 +116,9 @@ export async function complementarFila(banco,lote,dir,checkpoint,buscar=pesquisa
   const guia=foco?undefined:guiaPendente(lista,lote,guias);
   // Revezamento por pesquisa concluída, sem ampliar o limite diário.
   const ultima=lote.pesquisas?.at(-1);
-  const alvo=guia && (!trocaPrioritaria || !ultima?.guia) ? guia : trocaPrioritaria;
+  const especifica=aulaExame(lista,lote,tecnicas,foco);
+  const comum=guia && (!trocaPrioritaria || !ultima?.guia) ? guia : trocaPrioritaria;
+  const alvo=especifica && (!ultima?.especifica || !comum) ? especifica : comum;
   if(!alvo && !pendentes(lista,lote).some(noFoco)) return;
   if(lote.extras?.renova!==renova) lote.extras={renova,pedidos:0,buscas:0};
   const extra=lote.extras;
