@@ -144,13 +144,14 @@ function mapaDeSombra(partes) {
  * Desenha a pose e devolve os pontos RGBA (fundo transparente, com a sombra do tatame).
  * destaque: partes que ficam na cor cheia ("voce.braco_e"); silhueta: uma cor só por corpo, sem dobras.
  */
-export function renderizar(pose, { largura, altura, giro = 0, altura3d = 14, quadro = null, destaque = [], sombra = true, silhueta = false } = {}) {
+export function renderizar(pose, { largura, altura, giro = 0, altura3d = 14, quadro = null, destaque = [], sombra = true, silhueta = false, recorte = null } = {}) {
   const L = largura | 0, A = altura | 0, vista = { giro, altura: altura3d };
   const { cam, escala, x: cx, y: cy } = quadro ?? enquadrar([pose], vista, L, A);
   const partes = partes3d(pose), prof = new Float32Array(L * A).fill(-1e9), dono = new Uint8Array(L * A), rgba = new Uint8ClampedArray(L * A * 4);
   const frenteChao = unir([cam.direita[2] * -1, 0, cam.direita[0]]);
   const luz = naCamera(cam, unir([0, 1, 2].map((i) => cam.direita[i] * LUZ[0] + (i === 1 ? LUZ[1] : 0) + frenteChao[i] * LUZ[2]))), aceso = new Set(destaque);
   partes.forEach((p, indice) => {
+    if (recorte && !recorte.has(indice)) return;
     const a = naCamera(cam, p.a), b = naCamera(cam, p.b), { ra, rb } = p, cor = CORES[p.corpo];
     const apagado = aceso.size && !aceso.has(`${pessoas[p.corpo]}.${p.parte}`);
     const ba = menos(b, a), rr = ra - rb, m0 = ponto(ba, ba), d2 = m0 - rr * rr, m2 = -ba[2], k2 = d2 - m2 * m2;
@@ -229,6 +230,8 @@ export function renderizar(pose, { largura, altura, giro = 0, altura3d = 14, qua
       for (let k = 0; k < 3; k++) rgba[j + k] = c[k] * (1 - f) + CLARO[k] * f;
     }
   }
+  // Identidade do segmento que venceu o teste de profundidade em cada pixel.
+  rgba.dono = dono;
   rgba.profundidade = prof;
   return rgba;
 }

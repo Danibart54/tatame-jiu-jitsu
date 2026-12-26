@@ -1,0 +1,98 @@
+{
+  "R01": [
+    ["Pegada inicial","v.mao_e",-100,36,true],
+    ["Giro de lado","v.quadril",-145,5],
+    ["Canela sobre a barriga","v.canela_d",-130,36],
+    ["Tração do braço","v.mao_d",-10,5],
+    ["Corte da perna de baixo","v.joelho_e",-10,45],
+    ["Montada","v.quadril",-10,45],
+    ["Canela sem carga","v.canela_d",-130,36],
+    ["Peso para trás","p.peito",20,25,true],
+    ["Base preservada","p.quadril",20,36]
+  ],
+  "R03": [
+    ["Subida do tronco","v.peito",-6,45],
+    ["Apoio atrás","v.mao_e",159,5,true],
+    ["Controle do braço","v.mao_d",39,27,true],
+    ["Elevação do quadril","v.quadril",-51,5],
+    ["Rotação do parceiro","p.quadril",99,27],
+    ["Montada","v.quadril",-21,45],
+    ["Postura baixa","p.cabeca",-6,27],
+    ["Subida bloqueada","v.peito",9,5,true],
+    ["Pressão por cima","p.peito",-6,27]
+  ],
+  "P03": [
+    ["Pegada na calça","v.mao_e",-150,5],
+    ["Desvio das pernas","v.mao_d",-195,5,true],
+    ["Passo por fora","v.pe_e",-60,45],
+    ["Controle lateral","v.peito",-60,45],
+    ["Pegada inicial","v.mao_e",-150,5],
+    ["Base parada","v.pe_e",-45,45],
+    ["Retorno da guarda","p.joelho_e",-60,45]
+  ],
+  "L19": [
+    ["Controle inicial","v.mao_d",155,38,true],
+    ["Joelho sobre a barriga","v.joelho_e",140,38],
+    ["Pé de apoio afastado","v.pe_d",155,25],
+    ["Estabilização","v.joelho_e",170,38,true],
+    ["Subida do joelho","v.joelho_e",140,38],
+    ["Base curta","v.pe_d",155,85],
+    ["Empurrão do parceiro","p.mao_e",155,38,true]
+  ],
+  "Q07": [
+    ["Controle do joelho","v.mao_e",210,25,true],
+    ["Posição da cabeça","v.cabeca",135,26],
+    ["Perna suspensa","p.pe_d",165,26],
+    ["Retirada da base","v.pe_e",195,26],
+    ["Queda do parceiro","p.quadril",285,5],
+    ["Controle lateral","v.peito",195,45],
+    ["Perna presa","p.pe_d",165,26],
+    ["Braço sobre a cabeça","p.antebraco_d",180,45,true]
+  ],
+  "Q06": [
+    ["Altura inicial","v.quadril",19,45],
+    ["Mudança de nível","v.quadril",-11,16],
+    ["Joelho de entrada","v.joelho_e",34,16],
+    ["Controle da perna","v.mao_d",109,5,true],
+    ["Avanço do tronco","v.peito",64,5,true],
+    ["Controle lateral","v.peito",49,25],
+    ["Cabeça baixa","v.cabeca",34,16],
+    ["Entrada sem postura","v.cabeca",-11,16],
+    ["Bloqueio do parceiro","p.antebraco_e",34,16]
+  ],
+  "G02": [
+    ["Braço controlado","p.punho_e",-55,65,true],
+    ["Apoio no quadril","v.pe_e",80,5,true],
+    ["Perna sobre o rosto","v.canela_d",-85,42],
+    ["Alinhamento do cotovelo","p.cotovelo_e",-85,42],
+    ["Ataque de frente","v.quadril",-130,5,true],
+    ["Espaço entre as pernas","v.joelho_d",-85,42],
+    ["Braço livre","p.punho_e",-85,42]
+  ],
+  "G05": [
+    ["Posição do braço","p.antebraco_d",-90,25],
+    ["Ajuste do ângulo","v.quadril",-60,41],
+    ["Encaixe atrás do joelho","v.pe_d",-60,41],
+    ["Controle da cabeça","v.mao_e",-75,85,true],
+    ["Entrada de frente","v.canela_d",-75,65,true],
+    ["Quadril sem giro","v.quadril",-210,25,true],
+    ["Recuperação da postura","p.peito",-90,25]
+  ],
+  "L01": [
+    ["Punho no chão","p.punho_d",-155,55,true],
+    ["Encaixe da figura quatro","v.mao_e",-125,45,true],
+    ["Cotovelo junto ao corpo","p.cotovelo_d",-155,55],
+    ["Elevação do cotovelo","p.cotovelo_d",-155,25],
+    ["Controle do punho","v.mao_d",-155,45,true],
+    ["Braço esticado","p.cotovelo_d",-155,65,true],
+    ["Saída do braço","p.punho_d",-155,55]
+  ],
+  "M08": [
+    ["Região da manga","v.mao_e",-65,26,true],
+    ["Antebraço à frente","v.antebraco_e",-65,26],
+    ["Apoio atrás da cabeça","v.mao_d",-20,5,true],
+    ["Fechamento dos cotovelos","v.cotovelo_e",-65,26],
+    ["Pegada frouxa","v.mao_e",-185,26],
+    ["Perda do encaixe","v.mao_d",-20,5,true]
+  ]
+}

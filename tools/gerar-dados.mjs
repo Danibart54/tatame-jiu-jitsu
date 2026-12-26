@@ -869,6 +869,7 @@ try {
       ['rumo','giro','tronco','cabeca','braco_e','braco_d','perna_e','perna_d'].map(k=>[k,angulos[k]]))});
     bonecos.poses[pose]={posicao,vista,ordem,voce:corpo(voce),parceiro:corpo(parceiro)};
   };
+  const focos=lerJson('boneco/focos.json',{});
   for(const s of banco.sequencias.filter(x=>x.estado==='validado')){
     const doBloco=porBloco[saidaTecnicas.find(t=>t.id===s.tecnica_id).bloco-1];
     const nosJogos=s.origem!=='ficha'&&![...s.quadros,...s.erro.quadros].some(q=>banco.poses[q.pose].sozinho);
@@ -879,7 +880,9 @@ try {
     });
     const sequencia={tecnica_id:s.tecnica_id,...(s.camera?{camera:s.camera}:{}),quadros:extrair(s),erro:{fim:s.erro.fim,quadros:extrair(s.erro)}};
     comBoneco.push(s.tecnica_id);
-    doBloco.sequencias.push(s.origem==='ficha'?{...sequencia,origem:'ficha'}:sequencia);
+    const detalhes=focos[s.tecnica_id];
+    if(detalhes && detalhes.length!==s.quadros.length+s.erro.quadros.length)throw Error('Detalhes incompletos em '+s.tecnica_id);
+    doBloco.sequencias.push({...sequencia,...(s.origem==='ficha'?{origem:'ficha'}:{}),...(detalhes?{detalhes}:{})});
     if(nosJogos)bonecos.sequencias.push(sequencia);
   }
   // Técnica de volta a rascunho leva junto os exercícios dela.
