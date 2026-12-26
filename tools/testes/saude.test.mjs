@@ -22,6 +22,9 @@ test('aula do exame sem duplicar pesquisa ou substituir evidência',()=>{
   assert.equal(cobertura([t]).ligados,0);
   t.perguntas[0].timestamp_seg=5;
   assert.equal(cobertura([t]).ligados,1);
+  t.fontesExtras=[{youtube_id:'substituto1',substitui:v.youtube_id,recortes:v.recortes}];
+  assert.equal(cobertura([t]).trechos,1);
+  assert.equal(cobertura([t]).ligados,0);
 });
 test('movimento completo inclusive erro e transições respeitam o piso',()=>{
   const r=biomecanica();
