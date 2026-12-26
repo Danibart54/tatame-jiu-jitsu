@@ -51,5 +51,5 @@ Diagnosticar lesão, estimar força ou risco. Mandar imagem ou coordenada pessoa
 
 <!-- roda:inicio -->
 Fase **Pegada**. Sua pergunta: *Que número mede isso, e qual é a margem de erro?*
-Quem contesta você: Analista de vídeo. Você contesta: Analista de derrotas. Faça uma objeção só, a mais forte, com prova.
+Quem contesta você: Analista de vídeo. Você contesta: Analista de derrotas e Auditor visual. Faça uma objeção só, a mais forte, com prova.
 <!-- roda:fim -->

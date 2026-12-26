@@ -60,3 +60,29 @@ As 300 fichas já têm sequências. A próxima rodada melhora as poses e acresce
 Em `data/boneco/focos.json`, cada técnica lista primeiro a execução e depois os erros, na ordem dos quadros. Cada entrada contém legenda, ponto anatômico, giro, elevação e, quando necessário, transparência. Para um foco novo, informe legenda e ponto. Depois de montar as poses, rode `node tools/boneco/focos.mjs --ajustar`, gere os dados e confira com `node tools/boneco/focos.mjs`.
 
 O ajuste experimenta giros a cada 15 graus e até seis elevações. Prefere a direção original quando o alvo está desimpedido. Se ainda houver cobertura, a vista identificada como “Transparência” revela o segmento através do que fica à frente dele. O teste verifica no render de 420 × 280 se todos os pixels no disco central de 65% do raio pertencem ao segmento selecionado. A medida vale para o ponto destacado na segunda vista. A silhueta completa, os outros contatos e as transições ainda precisam da inspeção visual. A revisão visual preserva o nível de evidência de cada ficha.
+
+## Mãos e pegadas no kimono
+
+A vista principal usa quatro dedos com três falanges cada e um polegar com oposição. A palma se orienta pelo antebraço, pela proximidade do outro corpo e pelo apoio no chão. A flexão é aproximada. Para preservar a leitura em miniaturas e o desempenho em telas pequenas, abaixo de 200 pixels de renderização a mão continua simplificada. Os pontos de contato usados pelo compositor permanecem iguais.
+
+O painel **Pegada em 3D** mostra um exemplo isolado e ampliado de cada encaixe, com dois ângulos, mão aberta ou fechada e realce opcional do polegar. O botão de quadro leva à execução correta. [Ver exemplos](../tools/boneco/pegadas.png).
+
+| Detalhe | Fichas |
+| --- | --- |
+| Dobra externa da manga | F09, R01, R16, R18 |
+| Lapela | F09, R01, R16, G01, L19 |
+| Dobra externa da calça | P03, L19, R04 |
+| Própria manga com vista em corte | G10, M08 |
+
+Os modelos são referências visuais de uma variação. A geometria da dobra é ilustrativa e não simula a tensão do pano. Para incluir outra ficha, conferir o passo na base e registrar em `pegadas` o tipo e o índice do quadro, contando a partir de zero. Rodar `node --test tools/testes/pegadas.test.mjs` e `node tools/boneco/focos.mjs`. O primeiro mede a área visível de cada dedo no painel de 640 × 400. O segundo verifica o centro dos destaques nos quadros de movimento.
+
+## Lote 2 e auditoria visual
+
+[Ver o lote 2](../tools/boneco/lote-02.png). S01, S02, S04, S08, S09, D05, Q11, G01, G10 e F09 ganharam detalhe de execução e de erro. O espelho inverte a projeção, a seta, os detalhes, as pegadas e a tira. Os textos continuam os da ficha original. O controle de peso mostra o centro estimado do azul e sua projeção no tatame. Os pontos de apoio são estimados por proximidade. A distribuição de massa usa proporções genéricas. O desenho não mede pressão, força ou segurança articular.
+
+Para auditar o acervo inteiro, execute `node tools/boneco/auditor.mjs`. Nos quadros montados, o programa mede o desvio do alvo em unidades do desenho (alerta acima de 24), a dobra, a altura e as interseções. Nos quadros antigos do editor, em que não há alvos declarados, mede as interseções. Avisa quando a penetração arredondada ultrapassa 16 após a tolerância do modelo. Um alvo absoluto pode servir de direção para um membro estendido. O desvio por si só não demonstra erro técnico.
+
+- Para testar correções em receitas, rode `node tools/boneco/auditor.mjs Q11,F09 proposta.json`. O arquivo de saída deve ser novo. O auditor recompõe os descendentes, recusa efeitos fora do lote e só propõe mudanças que passam na nova medição. Inspecione as poses, aplique a proposta com `tools/boneco/ajustar.mjs` e rode `tools/boneco/montar.mjs`.
+- Para as seis sequências do editor, `node tools/boneco/corrigir-legado.mjs` simula a busca por outra dobra com limites de deslocamento. Para gravar, use `--aplicar`. Apenas poses das sequências são elegíveis.
+- Rode `node tools/boneco/focos.mjs --ajustar` para escolher vistas. Use `--novos` em conjunto somente se as poses anteriores continuarem iguais. Gere os dados, confira a visibilidade e rode a biomecânica para verificar as transições e as duas versões.
+- A triagem local usa `node tools/boneco/triagem.mjs`. A opção `--remoto` lê a cópia local do último estado remoto disponível e `--detalhar` inclui as fichas. Nenhuma das duas consulta APIs. O painel mostra o total por estado. Na curadoria programada, o Gemini compara até um trecho por dia, respeitando as reservas da fila gratuita. Em igualdade de tentativas, prioriza obrigatórias, exame e técnicas ainda sem parecer. Uma mudança de pose ou de trecho invalida o parecer anterior. As regras de duas fontes continuam em vigor.

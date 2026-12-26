@@ -680,8 +680,10 @@ function preencher() {
       $('andamento').append(' · GitHub Actions · '+(a?(estados[a.conclusion||a.status]||'consultar execução')+' em '+new Date(a.createdAt).toLocaleString('pt-BR'):'sem consulta disponível'));
       if(a && Date.now()-Date.parse(a.createdAt)>86400000) $('andamento').append(' · Sem nova execução há 24 horas');
     }
+    const b=s.bonecos;
     $('prioridades').textContent='Sem aula específica ou trecho ('+s.semAula.length+'): '+(s.semAula.join(', ')||'nenhuma')+
       '. Comparações visuais registradas: '+s.comparacoes+'. Divergências: '+(s.divergencias.join(', ')||'nenhuma')+'. Alertas geométricos para conferir: '+(s.sinais.join(', ')||'nenhum')+'.';
+    if (b) $('prioridades').append(' Bonecos com uma ficha como referência · '+b.total+' no total, '+b.exame+' do exame. '+b.compativel+' compatíveis, '+b.diverge+' divergentes, '+b.inconclusivo+' inconclusivos, '+b.fila+' na fila e '+b.semTrecho+' sem trecho elegível.');
   }
   mostrarCota(central.cota);
   prepararLacunas();

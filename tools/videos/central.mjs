@@ -1,4 +1,5 @@
 import {cobertura} from './saude.mjs';
+import {triagem} from '../boneco/triagem.mjs';
 import {biomecanica} from '../boneco/biomecanica.mjs';
 import {lerCatalogo} from '../catalogo.mjs';
 import {auditarPedagogia} from './pedagogia.mjs';
@@ -69,9 +70,10 @@ export function central(banco,tarefas,controle,dir,somenteLeitura) {
         throw Error('Ordem divergente na auditoria de perguntas.');
       return {...q,prioridade,alertas,chave:pergunta_id,alternativas:p.alternativas,explicacoes:p.explicacoes,explicacao:p.explicacao};
     });
+    const balanco=triagem(tecnicas,lista,lote);
     const pareceres=Object.values(lote.biomecanica??{});
-    const divergencias=pareceres.filter(x=>Object.values(x.parecer).includes('diverge')).map(x=>x.id);
-    return {...dados,saude:{...saude,rodada:lote.saude,actions:somenteLeitura?ultimaRodada():null,comparacoes:pareceres.length,divergencias},quizzes,versaoBase:versao,cota,integridade,
+    const divergencias=balanco.resultado.filter(x=>x.estado==='diverge').map(x=>x.id);
+    return {...dados,saude:{...saude,bonecos:balanco.resumo,rodada:lote.saude,actions:somenteLeitura?ultimaRodada():null,comparacoes:pareceres.length,divergencias},quizzes,versaoBase:versao,cota,integridade,
       agentes:perfis().map(p=>({...p,ativo:Object.values(responsaveis).includes(p.nome)})),tarefas:registros,
       indicadores:indicadores(responsaveis,registros,reservas),eficiencia:eficiencia(reservas,lista,registros),
       memoria:memoria(lista,lote,'',dir),historico,

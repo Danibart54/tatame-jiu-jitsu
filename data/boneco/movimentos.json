@@ -120,12 +120,12 @@
     {"passo":0,"destaque":["voce.braco_e"],"base":"pos-em-pe","posicao":"em-pe","voce":{"mao_e":"p.punho_e","mao_d":[-20,170,-30],"cot_e":null},"parceiro":{"mao_e":[30,170,30],"mao_d":[20,176,-30],"cot_e":null}},
     {"passo":1,"destaque":["voce.braco_d"],"base":"f09-0","voce":{"mao_d":"p.gola","cot_d":null}},
     {"passo":2,"destaque":["voce.braco_e","voce.braco_d"],"base":"f09-1","voce":{"q":[-104,150,0],"mao_e":"p.punho_e"},"parceiro":{"q":[80,150,0],"tr":112,"cab":106}},
-    {"passo":3,"destaque":["voce.braco_e"],"base":"f09-2","posicao":"em-pe","voce":{"mao_e":"p.punho_e"},"parceiro":{"mao_d":"v.antebraco_d"}}
+    {"passo":3,"destaque":["voce.braco_e"],"base":"f09-2","posicao":"em-pe","voce":{"mao_e":"p.punho_d"},"parceiro":{"mao_d":"v.punho_d"}}
   ],
   "erro": [
     {"passo":0,"base":"f09-0"},
-    {"passo":1,"destaque":["parceiro.braco_e","parceiro.braco_d"],"base":"f09-erro-0","voce":{"mao_e":[-20,150,60],"mao_d":[-20,150,-60]},"parceiro":{"mao_e":"v.gola","mao_d":"v.punho_d"}},
-    {"passo":2,"destaque":["parceiro.braco_e","parceiro.braco_d"],"base":"f09-erro-1","voce":{"q":[-70,140,0],"tr":52,"cab":50}}
+    {"passo":1,"destaque":["parceiro.braco_e","parceiro.braco_d"],"base":"f09-erro-0","voce":{"mao_e":[-20,150,60],"mao_d":[-20,150,-60],"q":[-88,162,0]},"parceiro":{"mao_e":"v.gola","mao_d":"v.punho_d"}},
+    {"passo":2,"destaque":["parceiro.braco_e","parceiro.braco_d"],"base":"f09-erro-1","voce":{"q":[-70,152,0],"tr":52,"cab":50,"mao_e":[-20,170,60]}}
   ]
  },
  "F10": {
@@ -1296,7 +1296,7 @@
     {"passo":0,"destaque":["voce.braco_d"],"base":"k-quebrada","posicao":"guarda-fechada-por-baixo","voce":{"mao_d":"p.pescoco@-16,4,0","cot_d":"p.cabeca@0,10,-40","mao_e":"v.mao_d","cot_e":null}},
     {"passo":1,"destaque":["voce.braco_e"],"base":"g10-0","voce":{"mao_e":"p.pescoco@16,4,-4","cot_e":"p.pescoco@20,0,50"}},
     {"passo":2,"destaque":["voce.braco_e","voce.braco_d"],"base":"g10-1","voce":{"cot_e":[-40,60,70],"cot_d":[-40,70,-60]}},
-    {"passo":3,"destaque":["voce.braco_e","voce.braco_d"],"base":"g10-2","posicao":"finalizacao","voce":{"tr":162,"cab":144},"parceiro":{"tr":166,"cab":180}}
+    {"passo":3,"destaque":["voce.braco_e","voce.braco_d"],"base":"g10-2","posicao":"finalizacao","voce":{"tr":162,"cab":144,"q":[-14,32,20]},"parceiro":{"tr":166,"cab":180}}
   ],
   "erro": [
     {"passo":1,"base":"g10-1"},
@@ -2838,11 +2838,11 @@
   "fim": "De joelhos, suas pernas ficam ao alcance e ele termina a queda.",
   "fontes": ["https://jitsuiq.com/movement-mechanics/sprawl.html","https://litvakchronicles.blogspot.com/2005/11/bjj-move-69-sprawl-and-cross-face.html","https://digitsu.com/t/sprawl-defense"],
   "quadros": [
-    {"passo":0,"destaque":["voce.perna_e","voce.perna_d"],"base":"k-sprawl","posicao":"em-pe","voce":{"q":[-60,110,0],"tr":40,"pe_e":[-160,20,60],"pe_d":[-160,20,-60],"joe_e":null,"joe_d":null},"parceiro":{"q":[130,84,0],"tr":176}},
+    {"passo":0,"destaque":["voce.perna_e","voce.perna_d"],"base":"k-sprawl","posicao":"em-pe","voce":{"q":[-60,122,0],"tr":40,"pe_e":[-160,20,60],"pe_d":[-160,20,-60],"joe_e":null,"joe_d":null},"parceiro":{"q":[130,84,0],"tr":176}},
     {"passo":1,"destaque":["voce.tronco"],"base":"k-sprawl"},
     {"passo":2,"destaque":["voce.braco_e"],"base":"c14-1"},
     {"passo":3,"destaque":["voce.tronco"],"base":"c14-2"},
-    {"passo":3,"destaque":["voce.tronco"],"base":"pos-100kg","mover":[80,0,0],"voce":{"q":[-50,66,110]},"parceiro":{"giro":-84,"q":[34,38,-10],"mao_d":[-90,30,-60],"cot_d":null,"mao_e":[-100,20,-30],"cot_e":null}},
+    {"passo":3,"destaque":["voce.tronco"],"base":"pos-100kg","mover":[80,0,0],"voce":{"q":[-50,66,130]},"parceiro":{"giro":-84,"q":[34,38,-10],"mao_d":[-90,30,-60],"cot_d":null,"mao_e":[-100,20,-30],"cot_e":null}},
     {"passo":3,"destaque":["voce.tronco"],"base":"pos-100kg","posicao":"100kg-por-cima","mover":[80,0,0]}
   ],
   "erro": [

@@ -107,3 +107,22 @@ main[data-tela="cadeia"] .cab-analise .mov-legenda { margin: 0; flex-wrap: nowra
   .mov-detalhe { flex-direction: column; justify-content: center; text-align: center; }
   .mov-detalhe canvas { width: 100%; }
 }
+
+.mov-pegada { margin-top: var(--e-3); border: 1px solid var(--costura); border-radius: var(--raio-controle); }
+.mov-pegada summary { cursor: pointer; padding: var(--e-3); font-weight: 700; }
+.mov-pegada summary::marker { color: var(--fita); }
+.pegada-corpo { display: grid; align-items: center; gap: var(--e-3); padding: 0 var(--e-3) var(--e-3); }
+.pegada-corpo canvas { display: block; width: 100%; height: auto; background: radial-gradient(ellipse, #fff, var(--tatame)); border-radius: var(--raio-controle); }
+.pegada-corpo p { margin-block: var(--e-2); }
+.pegada-corpo .mov-extras:empty { display: none; }
+.pegada-corpo .chip { min-height: 44px; }
+@container (min-width: 620px) {
+  .pegada-corpo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* Só desenhos e setas trocam de lado. Os controles e as legendas continuam legíveis. */
+.mov-espelho .boneco3d-palco canvas, .mov-espelho .boneco3d-seta,
+.mov-espelho .mov-detalhe canvas, .mov-espelho .mov-tira canvas,
+.mov-espelho .pegada-corpo canvas { transform: scaleX(-1); }
+.mov-estudo .chip { min-height: 44px; }
+.mov [data-apoios] { margin-block: var(--e-2); line-height: 1.5; }

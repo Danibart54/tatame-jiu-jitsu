@@ -1,10 +1,14 @@
 // --ajustar procura uma vista livre. Sem argumentos testa os pixels da vista publicada.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { compactar, expandir } from '../../public/js/jogos/acervo.js';
 import { detalhe } from '../../public/js/jogos/detalhe.js';
 import { posesMontadas, sequencias } from './montar.mjs';
 
 const arquivo = new URL('../../data/boneco/focos.json', import.meta.url);
-const dados = JSON.parse(readFileSync(arquivo)), poses = posesMontadas();
+const acervo = JSON.parse(readFileSync(new URL('../../data/boneco/acervo.json', import.meta.url)));
+// O editor guarda ângulos mais precisos do que a ficha baixada pelo celular.
+const legado = Object.fromEntries(Object.entries(acervo.poses).map(([id,p])=>[id,expandir(compactar(p))]));
+const dados = JSON.parse(readFileSync(arquivo)), poses = {...legado,...posesMontadas()};
 const ajustar = process.argv.includes('--ajustar');
 function cobertura(pose, foco, w = 420, h = 280) {
   const { pixels, raio, ids } = detalhe(pose, foco, w, h);
@@ -32,13 +36,13 @@ function escolher(pose, [titulo, alvo], [g, a]) {
   return vista;
 }
 let n = 0, cortes = 0;
-const lista = sequencias();
+const lista = [...acervo.sequencias, ...sequencias()];
 for (const [id, focos] of Object.entries(dados)) {
   const seq = lista.find(s => s.tecnica_id === id);
   const quadros = [...seq.quadros, ...seq.erro.quadros];
   if (quadros.length !== focos.length) throw Error('Faltam detalhes em ' + id);
   quadros.forEach(({ pose }, i) => {
-    if (ajustar) focos[i] = escolher(poses[pose], focos[i], seq.camera);
+    if (ajustar && (!process.argv.includes('--novos') || focos[i].length < 4)) focos[i] = escolher(poses[pose], focos[i], seq.camera ?? [-26,22]);
     const f = focos[i];
     if (!f[0] || !f.slice(2, 4).every(Number.isFinite) || f.length < 4 || cobertura(poses[pose], f) !== 1)
       throw Error('Detalhe encoberto ou incompleto em ' + pose);
