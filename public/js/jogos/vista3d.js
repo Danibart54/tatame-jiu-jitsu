@@ -1,3 +1,4 @@
+import { modelarMaos } from './maos.js';
 // O boneco na tela: gira com o dedo, tem ângulos prontos, destaque, setas e contatos numerados.
 // Em movimento desenha menor para não travar; parado, desenha fino.
 import { esqueleto, VISTAS } from './boneco.js';
@@ -13,7 +14,7 @@ function pintarEm(canvas, pose, { largura, proporcao, giro, altura, poses, desta
   if (canvas.width !== l || canvas.height !== a) { canvas.width = l; canvas.height = a; }
   let quadro = enquadrar(poses, { giro, altura }, l, a, margem);
   if (mescla && mescla.u < 1) quadro = misturar(enquadrar(mescla.poses, { giro, altura }, l, a, margem), quadro, mescla.u);
-  const rgba = renderizar(pose, { largura: l, altura: a, giro, altura3d: altura, quadro, destaque, silhueta, sombra });
+  const rgba = renderizar(pose, { largura: l, altura: a, giro, altura3d: altura, quadro, destaque, silhueta, sombra, modelar: silhueta || l < 200 ? null : modelarMaos });
   canvas.getContext('2d').putImageData(new ImageData(rgba, l, a), 0, 0);
   return { quadro, l, a, profundidade: rgba.profundidade };
 }

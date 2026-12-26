@@ -1,5 +1,5 @@
 // Service worker: app instalável e utilizável offline (os vídeos precisam de internet).
-const VERSAO = 'tatame-v85-2bcff66d08';
+const VERSAO = 'tatame-v86-2bcff66d08';
 const ARQUIVOS = [
   // Página e aparência
   './', 'css/alem.css', 'css/app.css', 'css/arvore.css', 'css/balanco.css', 'css/boneco.css', 'css/componentes.css', 'css/criador.css', 'css/faixas.css',
@@ -18,8 +18,8 @@ const ARQUIVOS = [
   'js/regras/revisar-rola.js', 'js/regras/rolas.js', 'js/regras/simulado.js', 'js/regras/sinta.js', 'js/regras/treinador.js',
   // Jogos e boneco
   'js/jogos/acervo.js', 'js/jogos/atlas.js', 'js/jogos/baralho.js', 'js/jogos/boneco.js', 'js/jogos/boneco3d.js', 'js/jogos/cena.js',
-  'js/jogos/conserta.js', 'js/jogos/detalhe.js', 'js/jogos/domino.js', 'js/jogos/emenda.js', 'js/jogos/leitura.js', 'js/jogos/principio-secreto.js',
-  'js/jogos/regra-do-dia.js', 'js/jogos/simulador.js', 'js/jogos/vista3d.js',
+  'js/jogos/conserta.js', 'js/jogos/detalhe.js', 'js/jogos/domino.js', 'js/jogos/emenda.js', 'js/jogos/leitura.js', 'js/jogos/maos.js',
+  'js/jogos/pegada.js', 'js/jogos/principio-secreto.js', 'js/jogos/regra-do-dia.js', 'js/jogos/simulador.js', 'js/jogos/vista3d.js',
   // Telas
   'js/telas/alem.js', 'js/telas/analise.js', 'js/telas/arvore.js', 'js/telas/balanco.js', 'js/telas/buscas.js', 'js/telas/cadeia.js',
   'js/telas/caderno.js', 'js/telas/calendario.js', 'js/telas/comparar.js', 'js/telas/conserta.js', 'js/telas/criador.js', 'js/telas/dna.js',

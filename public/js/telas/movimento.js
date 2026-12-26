@@ -1,4 +1,5 @@
 // Movimento passo a passo na ficha: o boneco em volume, que gira, com o jeito certo, o erro comum e a tira de quadros.
+import { montarPegada, pegadas } from '../jogos/pegada.js';
 import { pintarDetalhe } from '../jogos/detalhe.js';
 import { interpolar } from '../jogos/boneco.js';
 import { maiorCaminho, miniatura, montarVista } from '../jogos/vista3d.js';
@@ -23,6 +24,7 @@ export function montarMovimento(el, t, banco) {
       <button type="button" class="botao secundario" data-proximo>Próximo</button></div>
     <div class="mov-extras"><button class="chip" type="button" data-lento aria-pressed="false">Câmera lenta</button>
       ${seq.conserta ? `<a class="chip" href="#/conserta/${esc(t.id)}">Congela e conserta</a>` : ''}</div>
+    ${pegadas[t.id] ? '<details class="mov-pegada"></details>' : ''}
     <ol class="mov-tira" aria-label="Todos os quadros"></ol>
     ${seq.origem === 'ficha' ? '<p class="sutil pequeno mov-origem">Esquema montado a partir dos passos desta ficha. No detalhe, vale o vídeo da aula.</p>' : ''}`;
   const q = (s) => el.querySelector(s), barra = q('input'), play = q('[data-tocar]'), lento = q('[data-lento]'), tira = q('.mov-tira');
@@ -88,6 +90,13 @@ export function montarMovimento(el, t, banco) {
     };
     animacao = requestAnimationFrame(quadro);
   };
+  if (pegadas[t.id]) {
+    montarPegada(q('.mov-pegada'), t.id, pose(seq.quadros[0]), k => {
+      if (erro) q('[data-modo="certo"]').click();
+      ir(k);
+      q('.boneco3d-palco').focus();
+    });
+  }
   montarTira();
   ir(0);
 }

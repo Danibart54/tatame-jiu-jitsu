@@ -1,3 +1,4 @@
+import { modelarMaos } from './maos.js';
 // Segunda câmera fixa no contato do quadro, independente da rotação da vista geral.
 import { camera, lugar, partes3d, renderizar } from './boneco3d.js';
 
@@ -13,10 +14,10 @@ export function detalhe(pose, [, alvo, giro, inclinacao, transparente], largura 
   const ids = new Set(segmentos[nome].map(i => i + inicio));
   const cam = camera({ giro, altura: inclinacao });
   const projetar = eixo => eixo.reduce((s, v, i) => s + v * em[i], 0);
-  const escala = altura / (130 + raio * 2);
+  const escala = altura / (['mao','punho'].includes(nome) ? 83 : 130 + raio * 2);
   const quadro = { cam, x: projetar(cam.direita), y: projetar(cam.cima), escala };
   const parte = partes3d(pose)[inicio + segmentos[nome][0]].parte;
-  const opcoes = { largura, altura, quadro, sombra: false, destaque: [p + '.' + parte] };
+  const opcoes = { modelar: modelarMaos, largura, altura, quadro, sombra: false, destaque: [p + '.' + parte] };
   const pixels = renderizar(pose, opcoes);
   if (transparente) {
     // Torna transparentes somente as superfícies entre a câmera e o segmento.
@@ -35,7 +36,7 @@ export function pintarDetalhe(canvas, pose, dados) {
   const { pixels, raio } = detalhe(pose, dados, width, height);
   ctx.putImageData(new ImageData(pixels, width, height), 0, 0);
   ctx.beginPath();
-  ctx.arc(width / 2, height / 2, raio + 12, 0, 2 * Math.PI);
+  ctx.arc(width / 2, height / 2, raio + (dados[1].includes('.mao_') ? 28 : 12), 0, 2 * Math.PI);
   ctx.strokeStyle = '#fff';
   ctx.lineWidth = 6;
   ctx.stroke();

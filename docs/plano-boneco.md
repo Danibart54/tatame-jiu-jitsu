@@ -60,3 +60,18 @@ As 300 fichas já têm sequências. A próxima rodada melhora as poses e acresce
 Em `data/boneco/focos.json`, cada técnica lista primeiro a execução e depois os erros, na ordem dos quadros. Cada entrada contém legenda, ponto anatômico, giro, elevação e, quando necessário, transparência. Para um foco novo, informe legenda e ponto. Depois de montar as poses, rode `node tools/boneco/focos.mjs --ajustar`, gere os dados e confira com `node tools/boneco/focos.mjs`.
 
 O ajuste experimenta giros a cada 15 graus e até seis elevações. Prefere a direção original quando o alvo está desimpedido. Se ainda houver cobertura, a vista identificada como “Transparência” revela o segmento através do que fica à frente dele. O teste verifica no render de 420 × 280 se todos os pixels no disco central de 65% do raio pertencem ao segmento selecionado. A medida vale para o ponto destacado na segunda vista. A silhueta completa, os outros contatos e as transições ainda precisam da inspeção visual. A revisão visual preserva o nível de evidência de cada ficha.
+
+## Mãos e pegadas no kimono
+
+A vista principal usa quatro dedos com três falanges cada e um polegar com oposição. A palma se orienta pelo antebraço, pela proximidade do outro corpo e pelo apoio no chão. A flexão é aproximada. Para preservar a leitura em miniaturas e o desempenho em telas pequenas, abaixo de 200 pixels de renderização a mão continua simplificada. Os pontos de contato usados pelo compositor permanecem iguais.
+
+O painel **Pegada em 3D** mostra um exemplo isolado e ampliado de cada encaixe, com dois ângulos, mão aberta ou fechada e realce opcional do polegar. O botão de quadro leva à execução correta. [Ver exemplos](../tools/boneco/pegadas.png).
+
+| Detalhe | Fichas |
+| --- | --- |
+| Dobra externa da manga | F09, R01, R16, R18 |
+| Lapela | F09, R01, R16, G01, L19 |
+| Dobra externa da calça | P03, L19, R04 |
+| Própria manga com vista em corte | G10, M08 |
+
+Os modelos são referências visuais de uma variação. A geometria da dobra é ilustrativa e não simula a tensão do pano. Para incluir outra ficha, conferir o passo na base e registrar em `pegadas` o tipo e o índice do quadro, contando a partir de zero. Rodar `node --test tools/testes/pegadas.test.mjs` e `node tools/boneco/focos.mjs`. O primeiro mede a área visível de cada dedo no painel de 640 × 400. O segundo verifica o centro dos destaques nos quadros de movimento.
