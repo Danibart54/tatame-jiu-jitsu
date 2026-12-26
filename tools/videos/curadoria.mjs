@@ -176,6 +176,12 @@ export function curadoria(raiz,dir=join(raiz,'videos')) {
     const complemento={modelo,uso,avisos,trechos:validar(v,resultado.trechos)};
     return salvar(v,{complemento,qualidade,auditoria,avaliadoEm:new Date().toISOString()});
   }
+  // Pergunta mudou, vídeo não: troca só os pareceres. Trechos, notas e data da análise ficam, e o que está no ar continua.
+  function reconferir(v, auditoria, assinatura) {
+    elegivel(v);
+    exigir(v.modelo && v.status !== 'rejeitado' && Array.isArray(auditoria),'Vídeo sem análise para reconferir.');
+    return salvar(v,{auditoria,reconferido:assinatura});
+  }
   function revisar({youtube_id,versao,status,trechos,confirmado,nota}) {
     const v = obter(youtube_id);
     exigir(v.versao === versao,'Dados alterados. Atualize o painel.');
@@ -246,5 +252,5 @@ export function curadoria(raiz,dir=join(raiz,'videos')) {
     proposta.tecnicas.push({id:t.id,nome:t.nome});
     gravar(arquivo,local);
   }
-  return {gerar,listar,obter,verificar,analisar,complementar,revisar,exportar,exportarAutomatico,candidato};
+  return {gerar,listar,obter,verificar,analisar,complementar,reconferir,revisar,exportar,exportarAutomatico,candidato};
 }

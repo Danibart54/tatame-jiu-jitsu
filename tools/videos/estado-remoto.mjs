@@ -14,11 +14,22 @@ export function ambienteGit(args,senha,base=process.env) {
     GIT_CONFIG_VALUE_0:'AUTHORIZATION: basic '+Buffer.from('x-access-token:'+senha).toString('base64')});
   return env;
 }
+const chamar=(args,input)=>execFileSync('git',args,{cwd:raiz,input,encoding:'utf8',maxBuffer:32*1024*1024,
+  stdio:['pipe','pipe','pipe'],env:ambienteGit(args,credencial)}).trim();
+// Um soluço de rede não derruba a rodada: o envio do mesmo commit é repetido até duas vezes. Se ele já entrou,
+// nada muda; se outra máquina gravou antes, o Git recusa de novo e a rodada para, como sempre.
+export function insistir(fn,vezes=3,espera=2000) {
+  for(let i=1;;i++) {
+    try { return fn(); }
+    catch(e) {
+      if(i>=vezes) throw e;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,espera);
+    }
+  }
+}
 const git=(args,input)=>{
-  try {
-    return execFileSync('git',args,{cwd:raiz,input,encoding:'utf8',maxBuffer:32*1024*1024,
-      stdio:['pipe','pipe','pipe'],env:ambienteGit(args,credencial)}).trim();
-  } catch {
+  try { return args[0]==='push' ? insistir(()=>chamar(args,input)) : chamar(args,input); }
+  catch {
     // A mensagem do Git pode trazer endereço ou credencial: sai só o nome da etapa.
     throw Object.assign(Error('Falha no Git.'),{etapa:args[0]==='push'?'gravar no GitHub (permissão de gravação)':'ler do GitHub'});
   }

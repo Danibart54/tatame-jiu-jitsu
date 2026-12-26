@@ -134,6 +134,30 @@ test('Actions recebe o lote uma vez e publica só o arquivo de trechos em branch
   assert.match(resumo,/1 candidatos novos · 0 lotes recusados/);
   assert.match(resumo,/0 candidatos novos · 0 lotes recusados/);
   assert.ok(!resumo.includes(novo));
+
+  // O quiz da F01 muda depois da análise e entra a F02, do exame, com vídeo por analisar.
+  const outro='zyxwvutsrqp',alternativas=['Apoia o pé','Segura a manga','Levanta o quadril','Afasta os joelhos'];
+  const explicacoes=['O apoio distribui o peso.','A manga está livre.','O quadril continua baixo.','As pernas ficam próximas.'];
+  const perguntas=[{id:'F01-Q1',tipo:'detalhe',enunciado:'Como o atleta mantém a base?',alternativas,correta:0,explicacoes,explicacao:explicacoes[0]}];
+  gravar('public/data/tecnicas.json',{tecnicas:[{id:'F01',nome:'Teste',bloco:1,videos:[{youtube_id:id}],perguntas},{id:'F02',nome:'Outra',bloco:1,videos:[{youtube_id:outro}]}]});
+  writeFileSync(join(dir,'data/videos/analises.json'),git('show','trechos-liberados:data/videos/analises.json'));
+  curadoria(dir).gerar();
+  writeFileSync(join(dir,'mock.mjs'),readFileSync(join(dir,'mock.mjs'),'utf8').replace('async url=>{',`async (url,o)=>{
+    if(o?.body?.includes('já foram conferidos')) return Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify(
+      {auditoria:[{pergunta:0,inicio_seg:0,status:'confirmada',motivo:'Motivo privado'}]})}]}}],usageMetadata:{totalTokenCount:1}});`));
+  cmd(dir,'git','add','-A');
+  cmd(dir,'git','-c','user.name=T','-c','user.email=t@example.com','commit','-m','quiz novo');
+  const saida=()=>{
+    rmSync(join(dir,'videos'),{recursive:true,force:true});
+    cmd(dir,'git','reset','--hard','main');
+    return cmd(dir,process.execPath,'--import','./mock.mjs','tools/videos/automacao.mjs','executar');
+  };
+  const religadas=()=>Object.keys(JSON.parse(readFileSync(join(dir,'data/videos/quiz-automatico.json'),'utf8')));
+  assert.match(saida(),/Vídeo no quiz: 0 técnicas .* 0 vídeos reconferidos nesta rodada · 1 esperando a fila do exame acabar/);
+  const publica=saida();
+  assert.match(publica,/Vídeo no quiz: 1 técnicas .* 1 vídeos reconferidos nesta rodada · 0 esperando$/);
+  assert.deepEqual(religadas(),['F01']);
+  assert.ok(!publica.includes(id) && !publica.includes('privado'));
 });
 
 test('preparação distingue segredo ausente ou curto sem imprimir o valor',()=>{
@@ -169,4 +193,31 @@ test('falha ao gravar o estado diz a etapa, sem mostrar endereço nem credencial
     try { gravarRemoto(Buffer.alloc(32),'o',{}); } catch(e) { console.log(JSON.stringify([e.etapa,e.message,process.env.CREDENCIAL_GIT??null])); }`);
   const saida=execFileSync(process.execPath,['prova.mjs'],{cwd:dir,env,encoding:'utf8',stdio:'pipe'});
   assert.deepEqual(JSON.parse(saida),['gravar no GitHub (permissão de gravação)','Falha no Git.',null]);
+});
+
+test('repete o envio que falhou, sem passar por cima de quem gravou antes',async t=>{
+  const {insistir}=await import('../videos/estado-remoto.mjs');
+  let n=0;
+  assert.equal(insistir(()=>{ if(++n<3) throw Error('rede'); return 'foi'; },3,1),'foi');
+  n=0;
+  assert.throws(()=>insistir(()=>{ n++; throw Error('fora do ar'); },3,1),/fora do ar/);
+  assert.equal(n,3);
+  // Já existe um estado que este computador não leu: a gravação é recusada e o que está lá não muda.
+  const dir=mkdtempSync(join(tmpdir(),'simulacao-')),remoto=join(dir,'destino.git'),dono=join(dir,'dono'),outro=join(dir,'outro');
+  t.after(()=>rmSync(dir,{recursive:true,force:true}));
+  const env={PATH:process.env.PATH,HOME:dir,GIT_CONFIG_NOSYSTEM:'1'};
+  const rodar=(cwd,bin,...args)=>execFileSync(bin,args,{cwd,env,encoding:'utf8',stdio:'pipe'}).trim();
+  rodar(dir,'git','init','--bare',remoto);
+  for(const p of [dono,outro]) {
+    mkdirSync(p);
+    rodar(p,'git','init');
+    rodar(p,'git','remote','add','origin',remoto);
+    cpSync(new URL('../videos/',import.meta.url),join(p,'tools/videos'),{recursive:true});
+    writeFileSync(join(p,'prova.mjs'),`import {gravarRemoto} from './tools/videos/estado-remoto.mjs';
+      try { gravarRemoto(Buffer.alloc(32),'o',{}); console.log('gravou'); } catch(e) { console.log(e.etapa); }`);
+  }
+  assert.equal(rodar(dono,process.execPath,'prova.mjs'),'gravou');
+  const antes=rodar(remoto,'git','rev-parse','estado-curadoria');
+  assert.match(rodar(outro,process.execPath,'prova.mjs'),/gravar no GitHub/);
+  assert.equal(rodar(remoto,'git','rev-parse','estado-curadoria'),antes);
 });

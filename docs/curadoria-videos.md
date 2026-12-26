@@ -291,3 +291,7 @@ Essa verificação textual não garante a correção técnica das alternativas o
 Na fila principal, erros HTTP 500, 502, 503 e 504 permitem uma nova tentativa após um minuto. Se o erro persistir, o vídeo volta ao fim da fila e a rodada termina. Nos complementos, a primeira falha temporária já interrompe a rodada. A automação espera pelo menos uma hora e respeita as pausas de cota antes de retomar na próxima execução. As janelas concluídas ficam salvas. As reservas das chamadas com erro continuam contabilizadas.
 
 A automação recupera falhas antigas marcadas como serviço indisponível após três tentativas somente para vídeos oficiais ainda elegíveis, sem análise nem revisão.
+
+## Pergunta que mudou
+
+Cada ligação entre pergunta e trecho é assinada pelo texto da pergunta. Se ela muda, a ligação cai e o app abre a aula da técnica. Quando não há mais vídeo do exame na fila, `reconferir.mjs` volta aos vídeos que já estão no ar, até três por rodada, e confere só as perguntas de hoje contra os trechos aprovados. Não cria nem muda trecho. O registro da rodada diz quantos vídeos esperam.

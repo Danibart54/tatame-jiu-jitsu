@@ -17,6 +17,7 @@ import {complementarFila,temExtras} from './substituicoes.mjs';
 import {coordenador} from './coordenador.mjs';
 import {relatorio} from './conselho.mjs';
 import {escolher,podeHoje,provar} from './prova-cega.mjs';
+import {aReconferir,reconferir} from './reconferir.mjs';
 import {resumo as selo} from '../quiz-qualidade.mjs';
 import {lerCatalogo} from '../catalogo.mjs';
 
@@ -204,6 +205,12 @@ async function executar() {
   const faltam=semTrecho(tecnicas,publicados),porVideo=new Map(lista.map(v=>[v.youtube_id,v]));
   const doExame=()=>tarefas.ler().pendentes.filter(id=>porVideo.get(id)?.tecnicas.some(t=>faltam.has(t.id))).length;
   const foco=doExame()?faltam:undefined;
+  // Pergunta que mudou perde a ligação com o vídeo. A conferência volta sozinha quando a fila do exame acaba.
+  const analises=()=>lerEstado(join(raiz,'data/videos/analises.json'),{});
+  let religados=0;
+  if(!foco && !(lote.servicoAte>Date.now()))
+    religados=await reconferir({banco,lote,dir:pasta,tecnicas,analises:analises(),fim,
+      persistir:()=>{gravarEstado(join(pasta,'fila.json'),lote); checkpoint();}});
   if(!estado.ate && !(lote.servicoAte>Date.now()) && (lote.pendentes.length || temExtras(lista,lote,guias,tecnicas))) {
     const persistir=()=>{checkpoint(); if(Date.now()>fim) throw pausa;};
     try {
@@ -239,6 +246,8 @@ async function executar() {
   const exame=tecnicas.filter(x=>x.bloco<=10),q=selo(tecnicas,catalogo());
   process.stdout.write(resumo+`Exame: ${falta(exame.map(x=>x.id))} de ${exame.length} técnicas sem trecho · obrigatórias sem trecho: ${falta(exame.filter(x=>x.obrigatoria).map(x=>x.id))} · vídeos do exame na fila: ${doExame()}\n\n`+
     `Perguntas: prova cega com ${prova.feitas} novas · ${prova.confere} conferem · ${prova.diverge} divergem · ${prova.ambigua} com duas respostas possíveis · selo de entendimento em ${q.comSelo} de ${q.tecnicas} técnicas · chute ${Math.round(q.chuteComSelo*100)}% com selo e ${Math.round(q.chuteSemSelo*100)}% sem (acaso 25%)\n\n`+disponibilidade(filaAtual,extrato,reservas)+'\n');
+  const espera=aReconferir(tecnicas,banco.listar(),analises()).length;
+  process.stdout.write(`Vídeo no quiz: ${t.quizzes} técnicas com pergunta ligada a trecho · ${religados} vídeos reconferidos nesta rodada · ${espera} esperando${espera && foco?' a fila do exame acabar':''}\n\n`);
   if(process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY,resumo+
     '\n'+disponibilidade(filaAtual,extrato,reservas)+
     `\n### Conselho de ${p.inicio} a ${p.fim} (Pacífico)\n`+
