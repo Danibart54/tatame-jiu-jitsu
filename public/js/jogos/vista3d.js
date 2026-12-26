@@ -68,6 +68,8 @@ export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotu
   const palco = el.querySelector('.boneco3d-palco'), canvas = el.querySelector('canvas'), marcas = el.querySelector('.boneco3d-marcas'), seta = el.querySelector('svg');
   palco.setAttribute('aria-label', `${rotulo}${dica ? '. Arraste para girar ou use as setas do teclado' : ''}`);
   palco.style.aspectRatio = `1 / ${proporcao}`;
+  let base = null;
+  const sentido = () => el.closest('.mov-espelho') ? -1 : 1;
   let [giro, altura] = camera, atual = pose, destaque = [], rumo = null, marcados = contatos, escolhido = -1, fino = 0.75, pedido = 0, descanso = 0, viagem = 0, mescla = null, inicial = camera;
 
   function desenhar(movendo) {
@@ -99,6 +101,16 @@ export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotu
         seta.innerHTML = `<path class="fundo" d="${linha}"/><path class="fundo" d="${ponta}"/><path class="linha" d="${linha}"/><path class="ponta" d="${ponta}"/>`;
       }
     }
+    if (base) {
+      const tela = p => naTela(r.quadro,p,r.l,r.a).map(v=>v*k);
+      const [x,y]=tela(base.centro), [u,v]=tela([base.centro[0],0,base.centro[2]]);
+      seta.innerHTML += `<path d="M${x} ${y} L${u} ${v}" stroke="#102b50" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle cx="${x}" cy="${y}" r="7" fill="#ffcb31" stroke="#102b50" stroke-width="2"/>
+        ${base.apoios.map(({p})=>{
+          const [a,b]=tela(p);
+          return `<circle cx="${a}" cy="${b}" r="5" fill="#102b50" stroke="white" stroke-width="2"/>`;
+        }).join('')}`;
+    }
   }
   // Câmera e corpos podem pedir desenho no mesmo quadro: sai um desenho só, e nenhum pedido cancela o do outro.
   let emMovimento = false;
@@ -127,7 +139,7 @@ export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotu
   palco.onpointermove = (e) => {
     if (dedo?.[0] !== e.pointerId) return;
     if (!palco.hasPointerCapture(e.pointerId)) { if (Math.abs(e.clientX - dedo[1]) + Math.abs(e.clientY - dedo[2]) < 4) return; palco.setPointerCapture(e.pointerId); }
-    giro -= (e.clientX - dedo[1]) * 0.55;
+    giro -= sentido() * (e.clientX - dedo[1]) * 0.55;
     if (e.pointerType !== 'touch') altura = limite(altura + (e.clientY - dedo[2]) * 0.4, 0, 88);
     dedo = [e.pointerId, e.clientX, e.clientY];
     botao(''); atualizar(true);
@@ -137,7 +149,7 @@ export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotu
     const passo = { ArrowLeft: [-15, 0], ArrowRight: [15, 0], ArrowUp: [0, 10], ArrowDown: [0, -10] }[e.key];
     if (!passo || e.target !== palco) return;
     e.preventDefault();
-    girar(giro + passo[0], limite(altura + passo[1], 0, 88));
+    girar(giro + sentido() * passo[0], limite(altura + passo[1], 0, 88));
   };
   function marcar(lista = marcados, qual = escolhido) {
     marcados = lista; escolhido = qual;
@@ -153,7 +165,7 @@ export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotu
       mescla = suave ? { poses, u: 0 } : null; poses = novas; inicial = nova;
       if (suave) girar(nova[0], nova[1], 'melhor', ms); else { cancelAnimationFrame(viagem); [giro, altura] = nova; botao('melhor'); atualizar(); }
     },
-    mostrar(nova, { destaque: d = [], seta: s = null, movendo = false } = {}) { atual = nova; destaque = d; rumo = s; atualizar(movendo); },
+    mostrar(nova, { destaque: d = [], seta: s = null, movendo = false, apoio = null } = {}) { base = apoio; atual = nova; destaque = d; rumo = s; atualizar(movendo); },
   };
 }
 

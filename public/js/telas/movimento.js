@@ -1,7 +1,7 @@
 // Movimento passo a passo na ficha: o boneco em volume, que gira, com o jeito certo, o erro comum e a tira de quadros.
 import { montarPegada, pegadas } from '../jogos/pegada.js';
 import { pintarDetalhe } from '../jogos/detalhe.js';
-import { interpolar } from '../jogos/boneco.js';
+import { transicao, equilibrio } from '../jogos/apoios.js';
 import { maiorCaminho, miniatura, montarVista } from '../jogos/vista3d.js';
 import { esc } from '../nucleo/ui.js';
 
@@ -16,6 +16,11 @@ export function montarMovimento(el, t, banco) {
     ${seq.detalhes ? `<div class="mov-dupla"><div data-vista></div>
       <figure class="mov-detalhe"><canvas width="420" height="280" aria-hidden="true"></canvas>
       <figcaption><small></small><strong></strong></figcaption></figure></div>` : '<div data-vista></div>'}
+    <div class="mov-extras mov-estudo">
+      <button class="chip" type="button" data-espelho aria-pressed="false">Modo espelho</button>
+      <button class="chip" type="button" data-base-mov aria-pressed="false">Peso e apoios</button>
+    </div>
+    <p class="pequeno" data-apoios hidden></p>
     <div class="mov-legenda"><span class="bola-eu">Você</span>${pose(seq.quadros[0]).sozinho ? '' : '<span class="bola-par">Parceiro</span>'}<b data-contador></b></div>
     <p class="mov-texto" id="mov-texto" role="status"></p>
     <input type="range" min="0" step="0.01" value="0" aria-label="Percorrer o movimento" aria-describedby="mov-texto">
@@ -37,8 +42,14 @@ export function montarMovimento(el, t, banco) {
   function mostrar(v, movendo = false) {
     tempo = Math.max(0, Math.min(lista.length - 1, v));
     const i = Math.floor(tempo), j = Math.min(lista.length - 1, i + 1), k = Math.round(tempo), u = tempo - i;
-    const p = reduzido.matches || !u ? pose(lista[reduzido.matches ? k : i]) : interpolar(pose(lista[i]), pose(lista[j]), u * u * (3 - 2 * u));
-    vista.mostrar(p, { destaque: lista[k].destaque, seta: movendo || !k ? null : maiorCaminho(pose(lista[k - 1]), pose(lista[k]), lista[k].destaque), movendo });
+    const p = reduzido.matches || !u ? pose(lista[reduzido.matches ? k : i]) : transicao(pose(lista[i]), pose(lista[j]), u * u * (3 - 2 * u));
+    const apoio = q('[data-apoios]').hidden ? null : equilibrio(p);
+    if (apoio) {
+      const contatos = [...new Set(apoio.apoios.map(x=>x.nome))].join(', ');
+      const legenda = 'Amarelo indica o centro de massa estimado do azul. Azul-escuro indica proximidade com o tatame (' + (contatos || 'sem contato direto detectado') + '). O parceiro também pode sustentar o peso.';
+      if (q('[data-apoios]').textContent!==legenda) q('[data-apoios]').textContent=legenda;
+    }
+    vista.mostrar(p, { apoio, destaque: lista[k].destaque, seta: movendo || !k ? null : maiorCaminho(pose(lista[k - 1]), pose(lista[k]), lista[k].destaque), movendo });
     if (detalhe && ultimo !== lista[k]) {
       ultimo = lista[k];
       const foco = seq.detalhes[(erro ? seq.quadros.length : 0) + k];
@@ -64,6 +75,16 @@ export function montarMovimento(el, t, banco) {
     const poses = lista.map(pose);
     tira.querySelectorAll('button').forEach((b, i) => { miniatura(b.firstElementChild, poses[i], { camera, proporcao: 0.72, poses }); b.onclick = () => ir(i); });
   }
+  q('[data-espelho]').onclick = e => {
+    const ativo = el.classList.toggle('mov-espelho');
+    e.currentTarget.setAttribute('aria-pressed', String(ativo));
+  };
+  q('[data-base-mov]').onclick = e => {
+    const info = q('[data-apoios]');
+    info.hidden = !info.hidden;
+    e.currentTarget.setAttribute('aria-pressed', String(!info.hidden));
+    mostrar(tempo, !!animacao);
+  };
   barra.oninput = () => { cancelAnimationFrame(animacao); animacao = 0; mostrar(+barra.value, true); };
   barra.onchange = () => ir(+barra.value);
   q('[data-anterior]').onclick = () => ir(Math.ceil(tempo) - 1);

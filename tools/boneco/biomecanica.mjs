@@ -3,7 +3,8 @@
 import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {expandir} from '../../public/js/jogos/acervo.js';
-import {esqueleto,interpolar} from '../../public/js/jogos/boneco.js';
+import {transicao as interpolar} from '../../public/js/jogos/apoios.js';
+import {esqueleto} from '../../public/js/jogos/boneco.js';
 const ler=nome=>JSON.parse(readFileSync(new URL('../../public/data/'+nome+'.json',import.meta.url),'utf8'));
 const distancia=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
 export function medir(poses,quadros) {

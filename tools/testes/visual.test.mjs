@@ -1,0 +1,40 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {auditar,filtrar} from '../boneco/auditor.mjs';
+import {equilibrio,transicao} from '../../public/js/jogos/apoios.js';
+import {posesMontadas} from '../boneco/montar.mjs';
+import {pendentes} from '../boneco/confrontar.mjs';
+import {triagem} from '../boneco/triagem.mjs';
+const lote='S01 S02 S04 S08 S09 D05 Q11 G01 G10 F09'.split(' ');
+test('lote 2 preserva contatos, ângulos e detalhes nas duas versões',()=>{
+  const r=auditar(lote);
+  assert.equal(r.length,83);
+  assert.deepEqual(r.filter(x=>x.avisos.length),[]);
+  const f=JSON.parse(readFileSync('data/boneco/focos.json'));
+  for(const id of lote) assert.equal(f[id].length,r.filter(x=>x.id===id).length);
+  assert.equal(filtrar(['a entra 17','b a 25 de p.pe_e','c entra 7']).length,2);
+});
+test('apoios, pano e transições preservam extremos e poses de origem',()=>{
+  const p=posesMontadas(),a=structuredClone(p['q11-1']),b=structuredClone(p['q11-2']);
+  a.panos=[{de:'voce',pontos:[[0,25,0],[60,25,0]]}];
+  b.panos=[{de:'voce',pontos:[[0,25,0],[40,25,0]]}];
+  const antes=JSON.stringify([a,b]),meio=transicao(a,b,0.5);
+  assert.equal(transicao(a,b,0),a);assert.equal(transicao(a,b,1),b);
+  assert.ok(meio.panos[0].pontos[1][1]<25);
+  assert.ok(equilibrio(meio).centro.every(Number.isFinite));
+  assert.equal(JSON.stringify([a,b]),antes);
+});
+test('a triagem ignora parecer vencido e distingue divergência, espera e vídeo ausente',()=>{
+  const id=JSON.parse(readFileSync('public/data/bonecos-11.json')).sequencias.find(s=>s.origem==='ficha').tecnica_id;
+  const t=JSON.parse(readFileSync('public/data/tecnicas.json')).tecnicas.find(x=>x.id===id);
+  t.fontesExtras=[];
+  t.videos=[{youtube_id:'abcdefghijk',recortes:[{inicio_seg:2,fim_seg:20}]}];
+  const v=[{youtube_id:'abcdefghijk',disponivel:true,duracao_seg:60}];
+  const [i]=pendentes([t],v);
+  assert.ok(i);
+  const lote={biomecanica:{[i.hash]:{id:t.id,parecer:{maos:'diverge',pes:'compativel',apoio:'compativel',direcao:'compativel',camera:'inconclusivo'}}}};
+  assert.equal(triagem([t],v,lote).resumo.diverge,1);
+  assert.equal(triagem([{...t,passos:['outro']}],v,lote).resumo.fila,1);
+  assert.equal(triagem([t],[],lote).resumo.semTrecho,1);
+});

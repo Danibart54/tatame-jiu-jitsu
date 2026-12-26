@@ -24,10 +24,17 @@ export function pendentes(tecnicas,lista,registro={}) {
     for(const {inicio_seg:inicio,fim_seg:fim} of fonte.recortes) {
       if(!Number.isInteger(inicio)||!Number.isInteger(fim)||inicio<0||!(fim<=v.duracao_seg)||fim<=inicio||fim-inicio>30) continue;
       const hash=createHash('sha256').update(JSON.stringify([t.id,t.passos,s,desenhos,v.youtube_id,inicio,fim])).digest('hex');
-      if(!registro[hash]) itens.push({hash,t,s,desenhos,v,inicio,fim});
+      itens.push({hash,t,s,desenhos,v,inicio,fim});
     }
   }
-  return itens;
+  // Primeiro uma comparação por técnica, com prioridade para o exame.
+  // Considerar só resultados cujo hash ainda corresponde ao quadro e ao vídeo.
+  const vistos=new Set(itens.filter(i=>registro[i.hash]).map(i=>i.t.id));
+  return itens.filter(i=>!registro[i.hash]).sort((a,b)=>
+    Number(!!b.t.obrigatoria)-Number(!!a.t.obrigatoria) ||
+    Number(b.t.bloco<=10)-Number(a.t.bloco<=10) ||
+    Number(vistos.has(a.t.id))-Number(vistos.has(b.t.id)) ||
+    a.t.bloco-b.t.bloco);
 }
 export function pedido({t,s,desenhos,v,inicio,fim}) {
   const fotos=folha(desenhos.map((d,i)=>[String(i+1),expandir(d),s.camera]),{colunas:3,tamanho:300});

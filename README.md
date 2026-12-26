@@ -21,7 +21,7 @@ As regras do produto estão no `CLAUDE.md` e as decisões de arquitetura em `doc
 
 # O time de agentes
 
-São 28 perfis em `.claude/agents/`. Todos leem as mesmas duas páginas antes de trabalhar:
+São 29 perfis em `.claude/agents/`. Todos leem as mesmas duas páginas antes de trabalhar:
 
 | Página | Para quê |
 | --- | --- |
@@ -61,6 +61,7 @@ Cada perfil tem as mesmas partes: passos, como pensar, dúvidas já respondidas,
 | 26 | [Testador de acesso](.claude/agents/testador-acesso.md) | Tela ou jogo novo, ou mudança de cor |
 | 27 | [Guardião da privacidade](.claude/agents/guardiao-privacidade.md) | Entrar serviço externo ou campo salvo novo |
 | 28 | [Conferidor de fontes](.claude/agents/conferidor-fontes.md) | Houver correção técnica para aplicar |
+| 29 | [Auditor visual](.claude/agents/auditor-visual.md) | Conferir contatos e sobreposições das poses em 3D |
 
 ## Caminho do conteúdo
 

@@ -75,3 +75,14 @@ O painel **Pegada em 3D** mostra um exemplo isolado e ampliado de cada encaixe, 
 | Própria manga com vista em corte | G10, M08 |
 
 Os modelos são referências visuais de uma variação. A geometria da dobra é ilustrativa e não simula a tensão do pano. Para incluir outra ficha, conferir o passo na base e registrar em `pegadas` o tipo e o índice do quadro, contando a partir de zero. Rodar `node --test tools/testes/pegadas.test.mjs` e `node tools/boneco/focos.mjs`. O primeiro mede a área visível de cada dedo no painel de 640 × 400. O segundo verifica o centro dos destaques nos quadros de movimento.
+
+## Lote 2 e auditoria visual
+
+[Ver o lote 2](../tools/boneco/lote-02.png). S01, S02, S04, S08, S09, D05, Q11, G01, G10 e F09 ganharam detalhe de execução e de erro. O espelho inverte a projeção, a seta, os detalhes, as pegadas e a tira. Os textos continuam os da ficha original. O controle de peso mostra o centro estimado do azul e sua projeção no tatame. Os pontos de apoio são estimados por proximidade. A distribuição de massa usa proporções genéricas. O desenho não mede pressão, força ou segurança articular.
+
+Para auditar o acervo inteiro, execute `node tools/boneco/auditor.mjs`. Nos quadros montados, o programa mede o desvio do alvo em unidades do desenho (alerta acima de 24), a dobra, a altura e as interseções. Nos quadros antigos do editor, em que não há alvos declarados, mede as interseções. Avisa quando a penetração arredondada ultrapassa 16 após a tolerância do modelo. Um alvo absoluto pode servir de direção para um membro estendido. O desvio por si só não demonstra erro técnico.
+
+- Para testar correções em receitas, rode `node tools/boneco/auditor.mjs Q11,F09 proposta.json`. O arquivo de saída deve ser novo. O auditor recompõe os descendentes, recusa efeitos fora do lote e só propõe mudanças que passam na nova medição. Inspecione as poses, aplique a proposta com `tools/boneco/ajustar.mjs` e rode `tools/boneco/montar.mjs`.
+- Para as seis sequências do editor, `node tools/boneco/corrigir-legado.mjs` simula a busca por outra dobra com limites de deslocamento. Para gravar, use `--aplicar`. Apenas poses das sequências são elegíveis.
+- Rode `node tools/boneco/focos.mjs --ajustar` para escolher vistas. Use `--novos` em conjunto somente se as poses anteriores continuarem iguais. Gere os dados, confira a visibilidade e rode a biomecânica para verificar as transições e as duas versões.
+- A triagem local usa `node tools/boneco/triagem.mjs`. A opção `--remoto` lê a cópia local do último estado remoto disponível e `--detalhar` inclui as fichas. Nenhuma das duas consulta APIs. O painel mostra o total por estado. Na curadoria programada, o Gemini compara até um trecho por dia, respeitando as reservas da fila gratuita. Em igualdade de tentativas, prioriza obrigatórias, exame e técnicas ainda sem parecer. Uma mudança de pose ou de trecho invalida o parecer anterior. As regras de duas fontes continuam em vigor.
