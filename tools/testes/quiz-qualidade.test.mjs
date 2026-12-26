@@ -8,7 +8,7 @@ import { suspensas, versaoPergunta } from '../videos/evidencia.mjs';
 
 const { tecnicas } = JSON.parse(readFileSync(new URL('../../public/data/tecnicas.json', import.meta.url), 'utf8'));
 // Catraca: só pode diminuir. Baixe o número quando um lote novo receber o selo.
-const MAX_SEM_SELO = 294;
+const MAX_SEM_SELO = 102;
 
 test('todo quiz com selo continua cobrando raciocínio e se apoia na ficha', () => {
   const catalogo = lerCatalogo(), porId = new Map(catalogo.map((t) => [t.id, t]));

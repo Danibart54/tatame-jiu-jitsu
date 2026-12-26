@@ -36,7 +36,8 @@ Tipos: objetivo, primeira ação, princípio, erro, continuação, situação de
 
 ## Selo de entendimento (o checador recusa sem ele)
 
-- **`raciocinio`**: `decidir`, `diagnosticar`, `prever`, `explicar` ou `comparar`. Ao menos 4 tipos por técnica e 3 de decidir ou diagnosticar. Nunca pergunte nome, definição ou "qual é o objetivo".
+- **`raciocinio`**: `decidir`, `diagnosticar`, `prever`, `explicar` ou `comparar`. Ao menos 4 tipos por técnica e 3 de decidir ou diagnosticar.
+- **`tipo`**: ao menos uma `continuacao` (ele reage como em `reacao_parceiro` e a certa é começar a próxima técnica) e uma `situacao`; o simulador usa as duas. Nunca pergunte nome, definição ou "qual é o objetivo".
 - **`apoio`**: campos da ficha que sustentam a resposta (`passos.2`, `erro_comum`, `S02.passos.1`). Sem apoio, não escreva.
 - **Antichute:** dois programas que só contam palavras acertam no máximo 3 de 8. Força, pressa, espera e "ficar parado" entregam a errada. Pescoço, cotovelo fechado e fuga de quadril só na certa entregam a certa.
 - **Prova cega:** outro modelo responde sem gabarito (`montar-quiz.mjs --prova` e `--corrigir`; depois de editar, `--mudadas` diz quais repetir). Pergunta em que ele discorda sai do app até ser editada ou receber `mantida` com o motivo.

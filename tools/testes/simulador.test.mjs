@@ -1,14 +1,23 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { lerCatalogo } from '../catalogo.mjs';
 import { partidas, estilos, niveis, roteiro, decisao, avaliar, nivelSugerido } from '../../public/js/jogos/simulador.js';
 
 const { tecnicas } = JSON.parse(readFileSync(new URL('../../public/data/tecnicas.json', import.meta.url)));
 const porId = new Map(tecnicas.map(t => [t.id, t]));
+const aprovado = new Map(lerCatalogo().map(t => [t.id, t.quiz?.perguntas ?? []]));
+// Pergunta tirada pela prova cega interrompe a trajetória até ser trocada: a tela avisa e oferece outra.
+const suspensa = (id, passos) => {
+  for (let t = porId.get(id); passos-- && t; t = porId.get(t.continuacao))
+    if (['continuacao', 'situacao'].some(k => !t.perguntas.some(q => q.tipo === k) && aprovado.get(t.id).some(q => q.tipo === k))) return true;
+  return false;
+};
 
 test('simulador monta todas as trajetórias da base, com recuperação e tempo esgotado', () => {
   for (const {inicios} of Object.values(estilos)) for (const id of inicios) for (const nivel of [1,2,3]) {
     const passos = roteiro(porId, id, nivel);
+    if (!passos.length && suspensa(id, niveis[nivel].total)) continue;
     assert.equal(passos.length, niveis[nivel].total, id);
     for (const resposta of ['correta', 'errada', 'tempo']) {
       const jogadas = [];
@@ -67,7 +76,7 @@ test('cada combinação de rival, ritmo e foco oferece cadeias verificadas, sem 
     const opcoes=partidas(porId,{config:{foco}},estilo,nivel,'2026-12-22');
     assert.ok(opcoes.length>3);
     for(const {t,fichas} of opcoes){
-      assert.equal(roteiro(porId,t.id,nivel).length,niveis[nivel].total);
+      if (!suspensa(t.id,niveis[nivel].total)) assert.equal(roteiro(porId,t.id,nivel).length,niveis[nivel].total,t.id);
       assert.equal(new Set(fichas).size,fichas.length);
       for(const x of fichas){
         assert.ok(x.sugestoesJogo.includes(x.continuacao));

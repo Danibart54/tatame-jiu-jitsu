@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lerCatalogo } from './catalogo.mjs';
+import { chutaveis, chutaveisLetras } from './quiz-qualidade.mjs';
 import { lerRascunhos } from './rascunhos-quiz.mjs';
 
 const ok = (m) => console.log('  ✓ ' + m);
@@ -31,7 +32,10 @@ try {
   const rodar = (...a) => spawnSync(process.execPath, [join(dir, 'tools/aplicar-quiz.mjs'), ...a], { cwd: dir, encoding: 'utf8' });
   mkdirSync(pasta, { recursive: true });
   // Duas técnicas perdem o quiz e ele volta como rascunho.
-  const original = lerJ(arqBloco), [a, b] = original.filter((t) => t.quiz?.entendimento).slice(0, 2).map((t) => t.id);
+  // Escolhe as mais longe do limite de chute: a medida oscila quando o resto da base muda, e aqui se testa o comando.
+  const original = lerJ(arqBloco), publicas = lerJ(join(raiz, 'public/data/tecnicas.json')).tecnicas, comSelo = original.filter((t) => t.quiz?.entendimento).map((t) => t.id);
+  const medidas = [chutaveis, chutaveisLetras].map((f) => f(publicas, comSelo)), folga = (id) => Math.max(...medidas.map((m) => m.get(id).length));
+  const [a, b] = comSelo.toSorted((x, y) => folga(x) - folga(y));
   const rasc = (id) => { const { aprovado_em, origem, ...q } = original.find((t) => t.id === id).quiz; return { ...q, observacoes: 'nota interna' }; };
   const semQuiz = original.map(({ quiz, ...t }) => ([a, b].includes(t.id) ? t : { ...t, ...(quiz ? { quiz } : {}) }));
   const arq = join(pasta, 'bloco-03.json');

@@ -129,6 +129,8 @@ export function errosRaciocinio(perguntas, t, porId) {
   const usados = perguntas.map((p) => p.raciocinio);
   if (new Set(usados).size < 4) erros.push('use ao menos 4 tipos de raciocínio no quiz');
   if (usados.filter((r) => r === 'decidir' || r === 'diagnosticar').length < 3) erros.push('ao menos 3 perguntas de decidir ou diagnosticar');
+  // O simulador de luta usa uma de cada em toda técnica: sem elas, a sequência não abre.
+  for (const tipo of ['continuacao', 'situacao']) if (!perguntas.some((p) => p.tipo === tipo)) erros.push(`falta uma pergunta do tipo "${tipo}" (o simulador usa)`);
   return erros;
 }
 

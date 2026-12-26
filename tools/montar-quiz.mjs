@@ -1,6 +1,6 @@
 // Rascunho de quiz em texto simples → inbox/quiz/bloco-NN-x.json, já conferido. Economiza escrita e evita JSON quebrado.
 // Uso: node tools/montar-quiz.mjs <arquivo.txt> <letra>     monta, confere e diz que palavras entregam a certa
-//      node tools/montar-quiz.mjs --prova <saida.json> IDs   prova cega: perguntas dos rascunhos sem o gabarito (F01 ou F01-Q3)
+//      node tools/montar-quiz.mjs --prova <saida.json> IDs   prova cega sem o gabarito (F01 ou F01-Q3): rascunho, se houver, ou o quiz já aplicado
 //      node tools/montar-quiz.mjs --mudadas <prova.json...>  códigos editados depois dessas provas: são os que pedem prova nova
 //      node tools/montar-quiz.mjs --corrigir <prova.json> <respostas.json>   só códigos: confere, diverge ou ambígua
 // Formato do texto (uma linha por item; "::" separa a alternativa da explicação):
@@ -52,7 +52,7 @@ export function lerTexto(texto) {
 
 const itensDe = (ids) => {
   const { rascunhos } = lerRascunhos(), fichas = new Map(lerCatalogo().map((t) => [t.id, t]));
-  return ids.flatMap((x) => { const [id, q] = x.split('-'); return rascunhos.get(id).quiz.perguntas.filter((p) => !q || p.id === x).map((p) => ({ t: fichas.get(id), p, versao: versaoPergunta(id, p) })); });
+  return ids.flatMap((x) => { const [id, q] = x.split('-'), quiz = rascunhos.get(id)?.quiz ?? fichas.get(id)?.quiz; if (!quiz) throw Error(`${id}: sem quiz`); return quiz.perguntas.filter((p) => !q || p.id === x).map((p) => ({ t: fichas.get(id), p, versao: versaoPergunta(id, p) })); });
 };
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
