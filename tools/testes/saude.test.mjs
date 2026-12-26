@@ -35,12 +35,12 @@ test('movimento completo inclusive erro e transições respeitam o piso',()=>{
 });
 
 import {lerCatalogo} from '../catalogo.mjs';
-import {prepararSelo,limpar,aprovada,integrarSelo} from '../videos/selo.mjs';
+import {prepararSelo,limpar,aprovada,integrarSelo,escrever} from '../videos/selo.mjs';
 import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 
-test('oito pareceres atuais são necessários e o autor não controla IDs ou campos extras',t=>{
+test('oito pareceres atuais são necessários e o autor não controla IDs ou campos extras',async t=>{
   const base=JSON.parse(readFileSync('public/data/tecnicas.json'));
   const ficha=base.tecnicas.find(t=>t.id==='F01');
   const ps=lerCatalogo().find(t=>t.id===ficha.id).quiz.perguntas;
@@ -48,6 +48,24 @@ test('oito pareceres atuais são necessários e o autor não controla IDs ou cam
   ps[0].id='externo';
   ps[0].campoPrivado=true;
   const proposta=prepararSelo(ficha,ps,base.tecnicas,base.principios);
+  const anterior=process.env.GEMINI_API_KEY;
+  process.env.GEMINI_API_KEY='simulacao';
+  t.after(()=>{ if(anterior===undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY=anterior; });
+  let chamadas=0;
+  t.mock.method(globalThis,'fetch',async (url,opcoes)=>{
+    chamadas++;
+    const dados=JSON.parse(opcoes.body).contents[0].parts[0].text;
+    assert.doesNotMatch(dados,/alternativas|correta|explicacoes/);
+    return Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify(ps)}]}}]});
+  });
+  const cota={resumo:()=>({ate:null}),executar:(id,n,fn)=>fn()};
+  const lote={},catalogo=[{id:ficha.id,bloco:11,quiz:{perguntas:[]}}];
+  const args={...base,catalogo,cota,lote,historico:[]};
+  assert.ok(await escrever(args));
+  const historico=[{id:'autoria-selo',em:Date.now()}];
+  assert.ok(await escrever({...args,historico}));
+  assert.ok(!await escrever({...args,historico,lote:{}}));
+  assert.equal(chamadas,1);
   assert.ok(proposta);
   assert.equal(proposta.perguntas[0].id,'F01-Q1');
   assert.ok(!('campoPrivado' in proposta.perguntas[0]));
