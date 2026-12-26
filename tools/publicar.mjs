@@ -52,6 +52,13 @@ const escondidos = git('status', '--porcelain', '--ignored', 'public').split('\n
 if (escondidos.length) parar(`há arquivo ignorado pelo Git dentro de public/: ${escondidos.slice(0, 5).join(', ')}`);
 const sw = readFileSync(raiz + 'public/sw.js', 'utf8');
 if (atualizar(sw).replace(/\r/g, '') !== sw.replace(/\r/g, '')) parar('sw.js desatualizado: rode node tools/versionar.mjs.');
+// A curadoria grava na main no fim da rodada. Um envio no meio dela faz o GitHub recusar o dela (foi o que houve em 25/12/2026).
+const curadoriaAberta = () => JSON.parse(rodar('gh', ['run', 'list', '--workflow', 'curadoria.yml', '--json', 'status', '--limit', '5'])).some((r) => r.status !== 'completed');
+for (let i = 0; curadoriaAberta(); i++) {
+  if (i >= 90) parar('a curadoria está rodando há mais de 45 minutos: veja a rodada no GitHub.');
+  if (!i) console.log('A curadoria está rodando: espero ela terminar antes de enviar.');
+  await dormir(30);
+}
 git('fetch', '--quiet', 'origin', 'main');
 if (git('rev-list', '--count', 'HEAD..origin/main') !== '0') parar('o GitHub tem commits que faltam aqui: traga antes de publicar.');
 const sha = git('rev-parse', 'HEAD'), noAr = /tatame-v\d+-\w+/.exec(await (await fetch(SITE + 'sw.js?v=' + Date.now())).text())?.[0], nova = /tatame-v\d+-\w+/.exec(sw)[0];
