@@ -81,7 +81,7 @@ Substitua ID_YOUTUBE pelo código de 11 caracteres. Para técnica inédita infor
 
 ## Ordem da fila
 
-Vídeo com análise já começada termina primeiro. Depois vêm as obrigatórias do exame, o restante dos blocos 1 a 10 e as outras técnicas. Dentro de cada grupo, técnica ainda sem trecho tem preferência. A ordem é refeita a cada rodada e não muda a cota. O registro da rodada mostra só contagens, entre elas quantas técnicas do exame ainda estão sem trecho.
+Vídeo com análise já começada termina primeiro. Depois vêm as obrigatórias do exame, o restante dos blocos 1 a 10 e as outras técnicas. Dentro de cada grupo, técnica ainda sem trecho tem preferência. As que faltam seguem o plano de estudo do app, do bloco 1 ao 10; no mesmo bloco, vai primeiro o vídeo que cobre mais técnicas por pedido. A ordem é refeita a cada rodada e não muda a cota. O registro da rodada mostra só contagens, entre elas quantas técnicas do exame ainda estão sem trecho.
 
 ## Liberação automática de trechos
 

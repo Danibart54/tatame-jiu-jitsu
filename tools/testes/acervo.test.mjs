@@ -161,6 +161,12 @@ test('exame vem na frente sem perder vídeo nem interromper análise começada',
   assert.equal(ordenarPendentes(lote,lista,tecnicas),false);
 });
 
+test('a fila do exame segue o plano de estudo: obrigatórias, depois bloco 1 ao 10',()=>{
+  const tecnicas=[{id:'A1',bloco:1},{id:'B1',bloco:2},{id:'B2',bloco:2},{id:'J1',bloco:10},{id:'J2',bloco:10},{id:'J3',bloco:10},{id:'O1',bloco:9,obrigatoria:true}];
+  const lista=[video('fim',['J1','J2','J3']),video('dois',['B1','B2']),video('um',['A1']),video('obr',['O1']),video('solto',['B1'])];
+  assert.deepEqual(priorizarExame(lista,tecnicas).map(v=>v.youtube_id),['obr','um','dois','fim','solto']);
+});
+
 test('entre os do exame sem trecho, o vídeo que cobre mais técnicas por pedido vem antes',()=>{
   const tecnicas=[...['E1','E2','E3','E4','E5'].map(id=>({id,bloco:3})),{id:'O1',bloco:3,obrigatoria:true},{id:'O2',bloco:3,obrigatoria:true},{id:'N1',bloco:12}];
   const lista=[video('n',['N1']),video('o2',['O2']),video('e1',['E1']),video('longo',['E1','E2','E3'],6000),video('dupla',['E2','E3']),video('e4',['E4']),video('o',['O1']),video('e5',['E5'])];

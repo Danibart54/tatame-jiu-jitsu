@@ -46,8 +46,9 @@ export function ordenar(lista,prioridade=[]) {
 // Técnicas do exame (blocos 1 a 10) que ainda não têm trecho.
 export const semTrecho=(tecnicas,comTrecho)=>new Set(tecnicas.filter(t=>t.bloco<=10 && !comTrecho.has(t.id)).map(t=>t.id));
 
-// Exame na frente: primeiro o que ainda não tem trecho, com as obrigatórias antes. Entre eles, o vídeo
-// que cobre mais técnicas que faltam por pedido. Depois as segundas opções, o resto do roteiro e o resto.
+// Exame na frente: primeiro o que ainda não tem trecho, na ordem do plano de estudo do app (obrigatórias e depois
+// bloco 1 ao 10, como em public/js/regras/exame.js), para o trecho chegar perto da semana do bloco. No mesmo bloco,
+// o vídeo que cobre mais técnicas que faltam por pedido. Depois as segundas opções, o resto do roteiro e o resto.
 export function priorizarExame(lista,tecnicas,publicados) {
   const porId=new Map(tecnicas.map(t=>[t.id,t]));
   const faltam=semTrecho(tecnicas,publicados??new Set(lista.filter(v=>v.trechos).flatMap(curtas)));
@@ -59,11 +60,13 @@ export function priorizarExame(lista,tecnicas,publicados) {
   const restantes=new Set(faltam),escolhidos=[];
   const livres=new Set(lista.filter(v=>!v.modelo && pesos.get(v)<2));
   while(livres.size) {
-    let melhor,nota=0;
+    let melhor,nota=-Infinity;
     for(const v of livres) {
       const novas=v.tecnicas.filter(t=>restantes.has(t.id));
       // Vídeo longo gasta mais de um pedido.
-      const n=novas.length/Math.max(1,Math.ceil((v.duracao_seg||0)/1385))+(novas.some(t=>porId.get(t.id).obrigatoria)?1000:0);
+      if(!novas.length) continue;
+      const vez=novas.some(t=>porId.get(t.id).obrigatoria) ? 0 : Math.min(...novas.map(t=>porId.get(t.id).bloco));
+      const n=novas.length/Math.max(1,Math.ceil((v.duracao_seg||0)/1385))-vez*1000;
       if(n>nota) { melhor=v; nota=n; }
     }
     if(!melhor) break;
