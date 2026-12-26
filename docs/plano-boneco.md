@@ -46,3 +46,17 @@ Os itens 2 e 4 têm teste (`tools/testes/atlas.test.mjs`, `tools/testes/bonecos-
 | 2 | Refinar as posições de corpo muito sobreposto: inversões e chaves de perna | São as mais difíceis de ler |
 | 3 | Pegada na lapela e na manga desenhadas no kimono | Falta hoje nas guardas de lapela |
 | 4 | Encadear bonecos: ver uma sequência de três técnicas sem corte | Usa as ligações que já existem |
+
+## Vistas de detalhe em lotes de dez
+
+As 300 fichas já têm sequências. A próxima rodada melhora as poses e acrescenta uma segunda câmera nos pontos que ensinam cada movimento. [Prévia do lote 1](../tools/boneco/lote-01.png).
+
+1. **Lote 1** — R01, R03, P03, L19, Q07, Q06, G02, G05, L01 e M08. Inclui a execução e o erro comum. A câmera principal gira livremente. A segunda mostra o quadro numerado da tira, mesmo durante a interpolação.
+2. **Próximos 29 lotes** — priorizar as fichas do exame, depois inversões, chaves de perna, guardas de lapela e demais fichas. Dentro de cada grupo, começar pelas que têm mais contatos ocultos ou avisos de biomecânica. Excluir as já presentes em `data/boneco/focos.json`. Ao acrescentar novas técnicas, incluir os detalhes no mesmo lote.
+3. **Em cada lote** — comparar passos e fontes, revisar contatos com `tools/boneco/ver.mjs`, verificar poses herdadas fora do lote, testar as duas versões no celular e no computador e conferir os quadros intermediários com `tools/boneco/biomecanica.mjs`. Para mãos em tecido, prever modelagem da manga, da gola e dos dedos antes de ensinar a pegada fina.
+
+### Como verificar a visão
+
+Em `data/boneco/focos.json`, cada técnica lista primeiro a execução e depois os erros, na ordem dos quadros. Cada entrada contém legenda, ponto anatômico, giro, elevação e, quando necessário, transparência. Para um foco novo, informe legenda e ponto. Depois de montar as poses, rode `node tools/boneco/focos.mjs --ajustar`, gere os dados e confira com `node tools/boneco/focos.mjs`.
+
+O ajuste experimenta giros a cada 15 graus e até seis elevações. Prefere a direção original quando o alvo está desimpedido. Se ainda houver cobertura, a vista identificada como “Transparência” revela o segmento através do que fica à frente dele. O teste verifica no render de 420 × 280 se todos os pixels no disco central de 65% do raio pertencem ao segmento selecionado. A medida vale para o ponto destacado na segunda vista. A silhueta completa, os outros contatos e as transições ainda precisam da inspeção visual. A revisão visual preserva o nível de evidência de cada ficha.

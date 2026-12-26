@@ -14,6 +14,7 @@ export const ETAPAS = [
   ['Segredos e dados pessoais', ['tools/vigiar.mjs']],
   ['Base de técnicas', ['tools/gerar-dados.mjs', '--verificar']],
   ['Dados publicados iguais à base', ['tools/videos/fiscal.mjs']],
+  ['Visibilidade dos bonecos', ['tools/boneco/focos.mjs']],
   ['Integridade', ['reports/integridade/verificar.mjs']],
   ['Arquitetura, interface e treino simulado', ['tools/videos/desenvolvimento.mjs', '--ci']],
   ['Regras do app', ['tools/testar-regras.mjs']],

@@ -96,3 +96,14 @@ main[data-tela="cadeia"] .cab-analise .mov-legenda { margin: 0; flex-wrap: nowra
 .passos-cena { margin: 0; padding-left: 1.4em; }
 @media (min-width: 760px) { main[data-tela="cadeia"] > .em-cena, main[data-tela="cadeia"] > .cab-analise { max-width: 1040px; } }
 .painel-cena .explicacao.quase .tit { color: var(--texto); }
+
+.mov { container-type: inline-size; }
+.mov-dupla { display: grid; gap: var(--e-2); grid-template-columns: minmax(0, 1fr); }
+.mov-detalhe { display: flex; align-items: center; margin: 0; background: var(--tatame); color: #102B50; border-radius: var(--raio-controle); overflow: hidden; }
+.mov-detalhe canvas { display: block; width: 48%; height: auto; background: radial-gradient(ellipse, white, var(--tatame)); }
+.mov-detalhe figcaption { display: grid; gap: 4px; padding: var(--e-2); font-size: .9375rem; line-height: 1.3; }
+@container (min-width: 620px) {
+  .mov-dupla { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .mov-detalhe { flex-direction: column; justify-content: center; text-align: center; }
+  .mov-detalhe canvas { width: 100%; }
+}

@@ -1,4 +1,5 @@
 // Movimento passo a passo na ficha: o boneco em volume, que gira, com o jeito certo, o erro comum e a tira de quadros.
+import { pintarDetalhe } from '../jogos/detalhe.js';
 import { interpolar } from '../jogos/boneco.js';
 import { maiorCaminho, miniatura, montarVista } from '../jogos/vista3d.js';
 import { esc } from '../nucleo/ui.js';
@@ -11,7 +12,9 @@ export function montarMovimento(el, t, banco) {
   const camera = seq.camera ?? CAMERA, pose = (q) => banco.poses[q.pose];
   el.innerHTML = `<div class="mov-cabeca"><h3>Movimento passo a passo</h3>
       <div class="chips-modo" role="group" aria-label="Versão do movimento"><button class="chip" type="button" data-modo="certo" aria-pressed="true">Certo</button><button class="chip" type="button" data-modo="erro" aria-pressed="false">Erro comum</button></div></div>
-    <div data-vista></div>
+    ${seq.detalhes ? `<div class="mov-dupla"><div data-vista></div>
+      <figure class="mov-detalhe"><canvas width="420" height="280" aria-hidden="true"></canvas>
+      <figcaption><small></small><strong></strong></figcaption></figure></div>` : '<div data-vista></div>'}
     <div class="mov-legenda"><span class="bola-eu">Você</span>${pose(seq.quadros[0]).sozinho ? '' : '<span class="bola-par">Parceiro</span>'}<b data-contador></b></div>
     <p class="mov-texto" id="mov-texto" role="status"></p>
     <input type="range" min="0" step="0.01" value="0" aria-label="Percorrer o movimento" aria-describedby="mov-texto">
@@ -25,6 +28,8 @@ export function montarMovimento(el, t, banco) {
   const q = (s) => el.querySelector(s), barra = q('input'), play = q('[data-tocar]'), lento = q('[data-lento]'), tira = q('.mov-tira');
   const reduzido = matchMedia('(prefers-reduced-motion: reduce)');
   const vista = montarVista(q('[data-vista]'), { pose: pose(seq.quadros[0]), poses: [...seq.quadros, ...seq.erro.quadros].map(pose), camera, rotulo: pose(seq.quadros[0]).sozinho ? `${t.nome}: você de azul` : `${t.nome}: você de azul e o parceiro de amarelo` });
+  const detalhe = q('.mov-detalhe');
+  let ultimo;
   let erro = false, lista = seq.quadros, tempo = 0, animacao = 0;
 
   function mostrar(v, movendo = false) {
@@ -32,6 +37,13 @@ export function montarMovimento(el, t, banco) {
     const i = Math.floor(tempo), j = Math.min(lista.length - 1, i + 1), k = Math.round(tempo), u = tempo - i;
     const p = reduzido.matches || !u ? pose(lista[reduzido.matches ? k : i]) : interpolar(pose(lista[i]), pose(lista[j]), u * u * (3 - 2 * u));
     vista.mostrar(p, { destaque: lista[k].destaque, seta: movendo || !k ? null : maiorCaminho(pose(lista[k - 1]), pose(lista[k]), lista[k].destaque), movendo });
+    if (detalhe && ultimo !== lista[k]) {
+      ultimo = lista[k];
+      const foco = seq.detalhes[(erro ? seq.quadros.length : 0) + k];
+      pintarDetalhe(detalhe.querySelector('canvas'), pose(ultimo), foco);
+      detalhe.querySelector('small').textContent = `Detalhe do quadro ${k + 1}${foco[4] ? ' · Transparência' : ''}`;
+      detalhe.querySelector('strong').textContent = foco[0];
+    }
     barra.max = lista.length - 1;
     barra.value = tempo;
     const contador = `Quadro ${k + 1} de ${lista.length}`;

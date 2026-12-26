@@ -698,7 +698,7 @@
   ]
  },
  "R01": {
-  "camera": [-28,26],
+  "camera": [-10,36],
   "fim": "Sem o peso dele na sua canela, as pernas cortam no vazio e ele mantém a base.",
   "fontes": ["https://digitsu.com/t/scissor-sweep","https://evolve-mma.com/blog/4-sweeps-every-white-belt-needs-to-master-in-bjj/"],
   "quadros": [
@@ -706,7 +706,7 @@
     {"passo":1,"destaque":["voce.tronco","voce.perna_e","voce.perna_d"],"base":"r01-0","voce":{"q":[-46,40,-18],"tr":170,"cab":150,"giro":40,"pe_e":[60,16,100],"joe_e":[8,40,80],"pe_d":"p.quadril_d@20,-4,-8","joe_d":[-10,120,-50],"cot_e":[-190,20,50]}},
     {"passo":2,"destaque":["voce.perna_e","voce.perna_d"],"base":"r01-1","voce":{"q":[-58,46,-26],"tr":172,"cab":152,"giro":62,"pe_e":[66,16,98],"joe_e":[2,16,76],"pe_d":"p.quadril_d@16,-6,-24","joe_d":"p.barriga@34,10,20","mao_e":"p.punho_e"},"parceiro":{"q":[62,56,2],"tr":142}},
     {"passo":3,"destaque":["voce.braco_d","voce.braco_e"],"base":"r01-2","voce":{"giro":72,"q":[-58,48,-26]},"parceiro":{"q":[44,72,8],"tr":156,"cab":160,"giro":18,"mao_e":"v.peito@34,-6,10","mao_d":[-104,70,-74],"joe_e":[-34,20,62],"joe_d":[-34,20,-54]}},
-    {"passo":3,"destaque":["voce.perna_e","voce.perna_d"],"base":"r01-3","posicao":"montada-por-cima","voce":{"q":[-52,54,-20],"giro":112,"tr":174,"pe_e":[60,16,14],"joe_e":[20,18,-20],"pe_d":[66,74,70],"joe_d":[4,100,34]},"parceiro":{"q":[14,54,46],"tr":174,"giro":92,"pe_e":[84,16,70],"joe_e":[8,20,96],"pe_d":[96,56,44],"joe_d":[34,84,92],"mao_e":"v.peito@34,-6,10","cot_e":[-20,24,100],"mao_d":[-90,40,10]}},
+    {"passo":3,"destaque":["voce.perna_e","voce.perna_d"],"base":"r01-3","posicao":"montada-por-cima","voce":{"q":[-52,54,-20],"giro":112,"tr":174,"pe_e":[60,16,14],"joe_e":[20,18,-20],"pe_d":[66,74,70],"joe_d":[4,100,34]},"parceiro":{"q":[14,54,46],"tr":174,"giro":92,"pe_e":[84,16,70],"joe_e":[62,46,120],"pe_d":[96,56,44],"joe_d":[34,84,92],"mao_e":"v.peito@34,-6,10","cot_e":[-20,24,100],"mao_d":[-90,40,10]}},
     {"passo":3,"destaque":["voce.tronco"],"base":"pos-montada","virar":["voce","parceiro"],"mover":[-36,0,26]}
   ],
   "erro": [
@@ -731,7 +731,7 @@
   ]
  },
  "R03": {
-  "camera": [-34,20],
+  "camera": [-6,27],
   "fim": "Ele pesa no seu peito e devolve suas costas ao chão.",
   "fontes": ["https://evolve-mma.com/blog/how-to-use-the-hip-bump-sweep-in-bjj/","https://evolve-mma.com/blog/4-sweeps-every-white-belt-needs-to-master-in-bjj/"],
   "quadros": [
@@ -1109,7 +1109,7 @@
   ]
  },
  "G02": {
-  "camera": [-52,30],
+  "camera": [-85,42],
   "fim": "De frente para ele, o braço escapa e a postura volta.",
   "fontes": ["https://digitsu.com/t/armbar-from-guard","https://evolve-mma.com/blog/bjj-101-the-armbar/"],
   "quadros": [
@@ -1120,7 +1120,7 @@
   ],
   "erro": [
     {"passo":0,"destaque":["voce.braco_e","voce.braco_d"],"base":"g02-0"},
-    {"passo":2,"destaque":["voce.perna_d"],"base":"g02-0","voce":{"q":[-20,40,0],"tr":178,"pe_e":"p.peito@-34,-30,30","joe_e":[20,140,80],"pe_d":"p.ombro_d@20,20,-10","joe_d":[-20,130,-70]}},
+    {"passo":2,"destaque":["voce.perna_d"],"base":"g02-0","voce":{"q":[-20,40,0],"tr":178,"pe_e":"p.peito@-34,-30,30","joe_e":[20,140,80],"pe_d":"p.ombro_d@20,20,-10","joe_d":[-20,130,-70],"mao_d":"p.braco_e"}},
     {"passo":2,"destaque":["parceiro.tronco","parceiro.braco_e"],"base":"g02-erro-1","voce":{"q":[-14,36,0],"mao_e":[-40,110,40],"mao_d":[-44,116,10]},"parceiro":{"q":[70,58,0],"tr":108,"cab":104,"mao_e":[14,130,44],"mao_d":"v.coxa_d"}}
   ]
  },
@@ -1155,7 +1155,7 @@
   ]
  },
  "G05": {
-  "camera": [-40,30],
+  "camera": [-75,41],
   "fim": "Sem ângulo as pernas não apertam, e ele abre espaço com a postura.",
   "fontes": ["https://jitsuiq.com/submissions/chokes/triangle-choke.html","https://digitsu.com/a/triangle-choke-in-bjj-explained"],
   "quadros": [
@@ -1485,11 +1485,11 @@
   ]
  },
  "P03": {
-  "camera": [-30,28],
+  "camera": [-60,45],
   "fim": "Parado na frente, as pernas dele voltam e a guarda se refaz.",
   "fontes": ["https://jitsuiq.com/guard-passes/toreando.html","https://evolve-mma.com/blog/what-is-the-toreando-pass-in-bjj/"],
   "quadros": [
-    {"passo":0,"destaque":["voce.braco_e","voce.braco_d"],"base":"pos-guarda-aberta","posicao":"guarda-aberta-por-cima","trocar":true,"voce":{"q":[122,122,0],"tr":140,"cab":142,"mao_e":"p.canela_e","mao_d":"p.canela_d","pe_e":[104,14,44],"pe_d":[178,14,-40]},"parceiro":{"tr":152,"cab":136,"pe_e":[70,104,42],"pe_d":[70,104,-42],"joe_e":[34,124,50],"joe_d":[34,124,-50],"mao_e":"v.antebraco_e","mao_d":"v.antebraco_d"}},
+    {"passo":0,"destaque":["voce.braco_e","voce.braco_d"],"base":"pos-guarda-aberta","posicao":"guarda-aberta-por-cima","trocar":true,"voce":{"q":[122,122,0],"tr":140,"cab":142,"mao_e":"p.canela_e","mao_d":"p.canela_d","pe_e":[104,14,44],"pe_d":[178,14,-40]},"parceiro":{"tr":152,"cab":136,"pe_e":[70,104,42],"pe_d":[70,104,-42],"joe_e":[34,124,50],"joe_d":[34,124,-50],"mao_e":"v.punho_e","mao_d":"v.punho_d"}},
     {"passo":1,"destaque":["voce.braco_e","voce.braco_d"],"base":"p03-0","voce":{"q":[112,122,44],"tr":138,"rumo":14,"pe_e":[78,14,96],"pe_d":[166,14,16]},"parceiro":{"q":[-4,34,0],"tr":168,"cab":150,"giro":-24,"pe_e":[74,50,-34],"joe_e":[56,92,0],"pe_d":[62,40,-86],"joe_d":[44,84,-66],"mao_e":[-40,96,44],"mao_d":[-30,90,-50]}},
     {"passo":2,"destaque":["voce.perna_e","voce.perna_d"],"base":"p03-1","voce":{"q":[52,112,96],"tr":148,"cab":150,"rumo":52,"pe_e":[-14,14,132],"joe_e":[-6,86,110],"pe_d":[76,14,196],"joe_d":[52,40,130],"mao_e":"p.peito@28,0,14","mao_d":"p.joelho_e"},"parceiro":{"q":[4,34,0],"tr":172,"giro":-30,"pe_e":[84,18,-40],"joe_e":[60,58,-10],"pe_d":[70,18,-90],"joe_d":[56,56,-70],"mao_e":"v.braco_e","mao_d":[-60,90,-50]}},
     {"passo":3,"destaque":["voce.tronco"],"base":"pos-100kg","meia":["voce"],"mover":[-34,0,0]}
@@ -1497,7 +1497,7 @@
   "erro": [
     {"passo":0,"destaque":["voce.braco_e","voce.braco_d"],"base":"p03-0"},
     {"passo":1,"destaque":["voce.perna_e","voce.perna_d"],"base":"p03-0","voce":{"q":[118,118,0],"tr":142},"parceiro":{"pe_e":[74,70,40],"pe_d":[74,70,-40],"joe_e":[44,110,54],"joe_d":[44,110,-54]}},
-    {"passo":1,"destaque":["parceiro.perna_e","parceiro.perna_d"],"base":"p03-erro-1","voce":{"q":[126,126,0],"tr":128,"mao_e":"p.joelho_e","mao_d":"p.joelho_d"},"parceiro":{"pe_e":"v.quadril_e@24,4,4","pe_d":"v.quadril_d@24,4,-4","joe_e":[24,120,80],"joe_d":[24,120,-80],"mao_e":"v.antebraco_e","mao_d":"v.antebraco_d"}}
+    {"passo":1,"destaque":["parceiro.perna_e","parceiro.perna_d"],"base":"p03-erro-1","voce":{"q":[126,126,0],"tr":128,"mao_e":"p.joelho_e","mao_d":"p.joelho_d"},"parceiro":{"pe_e":"v.quadril_e@24,4,4","pe_d":"v.quadril_d@24,4,-4","joe_e":[24,120,80],"joe_d":[24,120,-80],"mao_e":"v.punho_e","mao_d":"v.punho_d"}}
   ]
  },
  "P04": {
@@ -1610,7 +1610,7 @@
   "camera": [-32,26],
   "fim": "Sem peso, as pernas dele voltam por baixo e a guarda fecha.",
   "quadros": [
-    {"passo":0,"destaque":["voce.braco_e","voce.braco_d"],"base":"p03-0","posicao":"guarda-aberta-por-cima","voce":{"mao_e":"p.joelho_e","mao_d":"p.joelho_d","q":[104,96,10]},"parceiro":{"pe_e":[80,40,-40],"pe_d":[76,30,-80],"joe_e":[50,86,-14],"joe_d":[50,76,-60],"giro":-24}},
+    {"passo":0,"destaque":["voce.braco_e","voce.braco_d"],"base":"k-controle-calcas","posicao":"guarda-aberta-por-cima","voce":{"mao_e":"p.joelho_e","mao_d":"p.joelho_d","q":[104,96,10]},"parceiro":{"pe_e":[80,40,-40],"pe_d":[76,30,-80],"joe_e":[50,86,-14],"joe_d":[50,76,-60],"giro":-24}},
     {"passo":1,"destaque":["voce.tronco"],"base":"p11-0","voce":{"q":[78,74,10],"tr":158,"cab":164,"mao_e":"p.quadril_e","mao_d":[10,14,-90],"pe_e":[150,14,60],"pe_d":[150,14,-20],"joe_e":null,"joe_d":null},"parceiro":{"pe_e":[90,20,-40],"pe_d":[86,16,-80],"joe_e":[62,50,-30],"joe_d":[56,46,-80]}},
     {"passo":2,"destaque":["voce.perna_d"],"base":"k-ao-lado"},
     {"passo":3,"destaque":["voce.tronco"],"base":"k-100p","posicao":"100kg-por-cima"}
@@ -1638,7 +1638,7 @@
   "camera": [-26,28],
   "fim": "Com a perna solta, ele recompõe e você volta para a frente.",
   "quadros": [
-    {"passo":0,"destaque":["voce.braco_e"],"base":"p03-0","posicao":"guarda-aberta-por-cima","voce":{"mao_e":"p.tornozelo_e","mao_d":"p.joelho_e","cot_e":null},"parceiro":{"pe_e":[80,100,40],"joe_e":[30,120,60]}},
+    {"passo":0,"destaque":["voce.braco_e"],"base":"k-controle-calcas","posicao":"guarda-aberta-por-cima","voce":{"mao_e":"p.tornozelo_e","mao_d":"p.joelho_e","cot_e":null},"parceiro":{"pe_e":[80,100,40],"joe_e":[30,120,60]}},
     {"passo":1,"destaque":["voce.braco_e","voce.braco_d"],"base":"p13-0","voce":{"q":[96,100,30],"rumo":14,"tr":140},"parceiro":{"pe_e":[84,70,-60],"joe_e":[40,100,0],"giro":-24}},
     {"passo":2,"destaque":["voce.tronco"],"base":"pos-leg-drag"},
     {"passo":3,"destaque":["voce.tronco"],"base":"k-ao-lado"},
@@ -1820,7 +1820,7 @@
   ]
  },
  "L01": {
-  "camera": [-150,34],
+  "camera": [-155,55],
   "fim": "Com o braço dele esticado falta a dobra, e a chave não pega.",
   "fontes": ["https://digitsu.com/t/americana-lock","https://jitsuiq.com/submissions/locks/joint-locks/americana.html"],
   "quadros": [
@@ -2078,19 +2078,19 @@
   ]
  },
  "L19": {
-  "camera": [146,22],
+  "camera": [155,38],
   "fim": "Sem o pé aberto de apoio, ele empurra o joelho e você cai para o lado.",
   "fontes": ["https://jitsuiq.com/positions/mount/knee-on-belly.html","https://evolve-mma.com/blog/5-easy-positional-transitions-from-the-top-position/"],
   "quadros": [
     {"passo":0,"destaque":["voce.braco_e","voce.braco_d"],"base":"pos-100kg","voce":{"mao_d":"p.peito@22,26,0","cot_d":null,"mao_e":"p.quadril_d@20,0,0","cot_e":null}},
     {"passo":1,"destaque":["voce.perna_e"],"base":"l19-0","voce":{"q":[-22,96,78],"tr":32,"cab":28,"rumo":-110,"pe_e":[44,54,70],"joe_e":[6,78,8],"pe_d":[-90,14,166],"joe_d":[-76,60,120],"mao_e":"p.coxa_d"},"parceiro":{"mao_e":"v.joelho_e","cot_e":null,"mao_d":"v.punho_d","cot_d":null}},
     {"passo":2,"destaque":["voce.perna_d"],"base":"l19-1","voce":{"q":[-10,106,58],"tr":44,"cab":38,"rumo":-120,"pe_e":[50,50,54],"joe_e":[-2,72,-10],"pe_d":[-104,14,138]}},
-    {"passo":3,"destaque":["voce.perna_e","voce.tronco"],"base":"pos-joelho-na-barriga"}
+    {"passo":3,"destaque":["voce.perna_e","voce.tronco"],"base":"pos-joelho-na-barriga","voce":{"tr":38,"cab":35,"mao_d":"p.peito@26,-10,12"}}
   ],
   "erro": [
     {"passo":1,"destaque":["voce.perna_e"],"base":"l19-1"},
     {"passo":2,"destaque":["voce.perna_d"],"base":"l19-1","voce":{"q":[-4,124,40],"tr":74,"cab":70,"pe_d":[-14,14,84],"joe_d":[-40,80,110],"mao_d":[-60,110,-20],"mao_e":[20,120,-10]}},
-    {"passo":3,"destaque":["parceiro.tronco","voce.tronco"],"base":"l19-erro-1","voce":{"q":[10,96,-10],"tr":20,"cab":10,"rumo":-100,"mao_d":[-40,30,-150],"mao_e":[60,30,-140],"pe_e":[60,70,60],"joe_e":[70,110,20],"pe_d":[-10,40,70],"joe_d":[-10,100,60]},"parceiro":{"giro":-34,"q":[34,40,0],"mao_e":"v.joelho_e","mao_d":"v.barriga@20,0,0"}}
+    {"passo":3,"destaque":["parceiro.tronco","voce.tronco"],"base":"l19-erro-1","voce":{"q":[10,96,-10],"tr":20,"cab":10,"rumo":-100,"mao_d":[-40,30,-150],"mao_e":[60,30,-140],"pe_e":[60,70,60],"joe_e":[70,110,20],"pe_d":[-10,40,70],"joe_d":[-10,100,60]},"parceiro":{"giro":-34,"q":[34,40,0],"mao_e":"v.quadril_e","mao_d":"v.barriga@20,0,0"}}
   ]
  },
  "L20": {
@@ -2212,7 +2212,7 @@
   ]
  },
  "M08": {
-  "camera": [-30,20],
+  "camera": [-65,26],
   "fim": "Sem a manga firme, as mãos abrem e o pescoço escapa.",
   "quadros": [
     {"passo":0,"destaque":["voce.braco_d","voce.braco_e"],"base":"pos-montada","posicao":"montada-por-cima","voce":{"mao_d":"p.cabeca@-26,0,0","cot_d":[-130,60,-60],"mao_e":"v.mao_d","cot_e":null,"tr":156,"cab":164,"q":[-24,68,0]}},
@@ -2619,32 +2619,32 @@
   ]
  },
  "Q06": {
-  "camera": [-26,14],
+  "camera": [34,16],
   "fim": "A cabeça baixa entrega o pescoço para a guilhotina.",
   "fontes": ["https://digitsu.com/t/double-leg-takedown","https://evolve-mma.com/blog/everything-you-need-to-know-about-the-double-leg-takedown/"],
   "quadros": [
     {"passo":0,"destaque":["voce.tronco"],"base":"pos-em-pe","voce":{"q":[-110,150,16],"mao_e":[-10,170,50],"mao_d":[-20,190,-10],"pe_e":[-74,14,50],"pe_d":[-168,14,-20],"cot_e":null},"parceiro":{"q":[88,152,0],"mao_e":[4,190,46],"mao_d":[10,170,-40],"cot_e":null}},
     {"passo":0,"destaque":["voce.tronco","voce.perna_e","voce.perna_d"],"base":"q06-0","voce":{"q":[-104,112,18],"tr":58,"cab":70,"mao_e":[-2,120,54],"mao_d":[-6,130,-10],"joe_e":[-30,90,54]}},
     {"passo":1,"destaque":["voce.perna_e"],"base":"q06-1","voce":{"q":[-46,74,36],"tr":46,"cab":52,"rumo":6,"pe_e":[-70,16,60],"joe_e":[14,20,56],"pe_d":[-146,14,-6],"joe_d":[-80,30,-6],"mao_e":"p.coxa_e","mao_d":"p.coxa_d"},"parceiro":{"q":[92,146,0],"tr":112,"cab":112,"mao_e":"v.ombro_e@-26,10,10","mao_d":"v.ombro_d@-26,10,-10"}},
-    {"passo":2,"destaque":["voce.braco_e","voce.braco_d"],"base":"q06-2","voce":{"q":[-36,78,36],"tr":46,"mao_e":"p.joelho_e+16,8,0","mao_d":"p.joelho_d+16,8,0","pe_d":[-96,14,-20],"joe_d":[-30,50,-30]},"parceiro":{"pe_e":[128,14,38],"pe_d":[70,14,-36]}},
-    {"passo":3,"destaque":["voce.perna_d","voce.tronco"],"base":"q06-3","posicao":"100kg-por-cima","voce":{"q":[4,90,50],"tr":38,"cab":40,"rumo":-8,"pe_e":[-40,14,80],"joe_e":[46,50,80],"pe_d":[-90,14,0],"joe_d":[-20,50,-10],"mao_e":"p.joelho_e","mao_d":"p.joelho_d"},"parceiro":{"q":[122,84,0],"tr":42,"cab":52,"pe_e":[36,60,50],"joe_e":[60,130,46],"pe_d":[30,56,-40],"joe_d":[56,130,-46],"mao_e":"v.ombro_e@-26,10,10","mao_d":[190,60,-80]}},
+    {"passo":2,"destaque":["voce.braco_e","voce.braco_d"],"base":"q06-2","voce":{"q":[-64,66,38],"tr":35,"mao_e":"p.joelho_e@14,14,14","mao_d":"p.joelho_d@14,14,-14","pe_d":[-96,14,-20],"joe_d":[-30,50,-30],"cab":55,"rumo":0},"parceiro":{"pe_e":[128,14,38],"pe_d":[70,14,-36]}},
+    {"passo":3,"destaque":["voce.perna_d","voce.tronco"],"base":"q06-3","posicao":"100kg-por-cima","voce":{"q":[4,90,50],"tr":38,"cab":40,"rumo":6,"pe_e":[-40,14,80],"joe_e":[46,50,80],"pe_d":[-90,14,0],"joe_d":[-20,50,-10],"mao_e":"p.coxa_e","mao_d":"p.coxa_d"},"parceiro":{"q":[122,84,0],"tr":42,"cab":52,"pe_e":[36,60,50],"joe_e":[60,130,46],"pe_d":[30,56,-40],"joe_d":[56,130,-46],"mao_e":"v.ombro_e@-26,10,10","mao_d":[190,60,-80]}},
     {"passo":3,"destaque":["voce.tronco"],"base":"pos-100kg","espelhar":true,"meia":["voce"],"mover":[150,0,0]}
   ],
   "erro": [
     {"passo":0,"destaque":["voce.tronco"],"base":"q06-1"},
     {"passo":1,"destaque":["voce.tronco"],"base":"q06-2","voce":{"q":[-90,66,0],"tr":24,"cab":0,"rumo":0,"pe_e":[-150,16,40],"joe_e":[-60,20,50],"mao_e":"p.joelho_e","mao_d":"p.joelho_d"},"parceiro":{"q":[112,138,0],"tr":130,"cab":134}},
-    {"passo":1,"destaque":["parceiro.braco_e","parceiro.braco_d"],"base":"q06-erro-1","voce":{"q":[-92,60,0],"tr":20,"cab":-6},"parceiro":{"q":[122,124,0],"tr":142,"cab":146,"mao_e":"v.pescoco@26,0,4","mao_d":"v.pescoco@26,10,-4","cot_e":[70,110,60],"cot_d":[70,110,-60],"pe_e":[176,14,46],"pe_d":[180,14,-46]}}
+    {"passo":1,"destaque":["parceiro.braco_e","parceiro.braco_d"],"base":"q06-erro-1","voce":{"q":[-92,60,0],"tr":20,"cab":-6,"mao_d":"p.coxa_d"},"parceiro":{"q":[122,124,0],"tr":142,"cab":146,"mao_e":"v.pescoco@26,0,4","mao_d":"v.pescoco@26,10,-4","cot_e":[70,110,60],"cot_d":[70,110,-60],"pe_e":[176,14,46],"pe_d":[180,14,-46]}}
   ]
  },
  "Q07": {
-  "camera": [-24,14],
+  "camera": [195,26],
   "fim": "Parado com a perna na mão, você vira alvo da guilhotina.",
   "quadros": [
-    {"passo":0,"destaque":["voce.braco_e","voce.braco_d","voce.tronco"],"base":"pos-em-pe","posicao":"em-pe","voce":{"q":[-20,104,40],"tr":44,"cab":40,"rumo":-6,"pe_e":[-10,14,80],"pe_d":[-110,16,20],"joe_d":[-50,24,20],"mao_e":"p.joelho_d","mao_d":"p.panturrilha_d","cot_e":null,"cot_d":null},"parceiro":{"q":[86,146,0],"mao_e":"v.ombro_e","mao_d":"v.ombro_d","cot_e":null}},
-    {"passo":1,"destaque":["voce.tronco"],"base":"q07-0","voce":{"cab":30,"q":[-14,108,34]}},
-    {"passo":2,"destaque":["voce.braco_e","voce.braco_d"],"base":"q07-1","voce":{"q":[-10,136,30],"tr":60,"cab":56,"pe_d":[-80,14,10],"joe_d":null},"parceiro":{"pe_d":[10,96,-10],"joe_d":[60,130,-20],"tr":96}},
+    {"passo":0,"destaque":["voce.braco_e","voce.braco_d","voce.tronco"],"base":"pos-em-pe","posicao":"em-pe","voce":{"q":[-72,79,-64],"tr":24,"cab":60,"rumo":5,"pe_e":[-6,14,28],"pe_d":[-120,14,-98],"joe_d":[-42,22,-84],"mao_e":"p.joelho_d@5,12,10","mao_d":"p.panturrilha_d@5,8,-8","cot_e":null,"cot_d":null},"parceiro":{"q":[86,146,0],"mao_e":"v.ombro_e","mao_d":"v.ombro_d","cot_e":null,"joe_d":[38,90,-48],"pe_d":[60,14,-40]}},
+    {"passo":1,"destaque":["voce.tronco"],"base":"q07-0","voce":{"cab":62,"q":[-57,80,-66],"tr":26}},
+    {"passo":2,"destaque":["voce.braco_e","voce.braco_d"],"base":"q07-1","voce":{"q":[-10,136,30],"tr":60,"cab":56,"pe_d":[-80,14,10],"joe_d":null,"rumo":0,"pe_e":[-10,14,80],"mao_e":"p.joelho_d","mao_d":"p.panturrilha_d"},"parceiro":{"pe_d":[10,96,-10],"joe_d":[60,130,-20],"tr":96}},
     {"passo":3,"destaque":["voce.perna_e"],"base":"q07-2","voce":{"q":[20,138,30],"pe_e":[100,24,50],"joe_e":null},"parceiro":{"q":[110,120,0],"tr":62,"cab":70,"pe_e":[70,50,40],"pe_d":[40,110,-20],"mao_d":[160,180,-60]}},
-    {"passo":3,"destaque":["parceiro.tronco"],"base":"k-ceifa-2"},
+    {"passo":3,"destaque":["parceiro.tronco"],"base":"k-ceifa-2","voce":{"mao_d":"p.peito"}},
     {"passo":3,"destaque":["voce.tronco"],"base":"k-ceifa-100","posicao":"100kg-por-cima"}
   ],
   "erro": [
@@ -2714,7 +2714,7 @@
   "erro": [
     {"passo":0,"base":"pos-em-pe"},
     {"passo":0,"destaque":["voce.perna_e","voce.perna_d"],"base":"q06-2","trocar":1,"espelhar":1,"voce":{"q":[-20,80,0],"tr":60},"parceiro":{}},
-    {"passo":1,"destaque":["parceiro.tronco"],"base":"q06-4","trocar":1,"espelhar":1}
+    {"passo":1,"destaque":["parceiro.tronco"],"base":"k-queda-baiana","trocar":1,"espelhar":1}
   ]
  },
  "Q12": {
@@ -3977,7 +3977,7 @@
     {"passo":0,"destaque":["voce.braco_e"],"base":"pos-guarda-sentada","posicao":"guarda-sentada-por-baixo","voce":{"mao_e":"p.antebraco_e","cot_e":null},"parceiro":{"q":[82,112,0],"tr":142,"cab":146,"mao_e":"v.ombro_e","cot_e":null}},
     {"passo":1,"destaque":["voce.braco_d","voce.tronco"],"base":"ne06-0","voce":{"q":[-70,64,0],"tr":66,"cab":62,"pe_e":[-20,14,40],"joe_e":[0,100,46],"pe_d":[-120,14,10],"joe_d":[-40,30,-30],"mao_d":[-130,14,-50]}},
     {"passo":2,"destaque":["voce.braco_e","voce.braco_d"],"base":"q06-2"},
-    {"passo":3,"destaque":["voce.tronco","parceiro.tronco"],"base":"q06-4"},
+    {"passo":3,"destaque":["voce.tronco","parceiro.tronco"],"base":"k-queda-baiana"},
     {"passo":3,"destaque":["voce.tronco"],"base":"q06-5","posicao":"100kg-por-cima"}
   ],
   "erro": [
@@ -4005,16 +4005,16 @@
   "camera": [-24,14],
   "fim": "Em pé reto e numa perna só, ele termina a queda.",
   "quadros": [
-    {"passo":0,"destaque":["voce.braco_e"],"base":"q07-1","posicao":"em-pe","trocar":1,"espelhar":1,"voce":{"mao_e":"p.peito@16,0,0","cot_e":"p.ombro_e","mao_d":"p.ombro_d","cot_d":null,"tr":82,"cab":70},"parceiro":{"mao_e":"v.coxa_d"}},
+    {"passo":0,"destaque":["voce.braco_e"],"base":"k-captura-postura","posicao":"em-pe","trocar":1,"espelhar":1,"voce":{"mao_e":"p.peito@16,0,0","cot_e":"p.ombro_e","mao_d":"p.ombro_d","cot_d":null,"tr":82,"cab":70},"parceiro":{"mao_e":"v.coxa_d"}},
     {"passo":1,"destaque":["voce.tronco","voce.perna_e"],"base":"ne08-0","voce":{"q":[-64,118,-6],"tr":64,"cab":54,"pe_e":[-30,14,60],"pe_d":[-130,20,-30],"joe_d":null,"joe_e":null},"parceiro":{"q":[40,92,40],"tr":148,"cab":150}},
     {"passo":2,"destaque":["voce.perna_d"],"base":"ne08-1","voce":{"q":[-80,110,-6],"tr":44,"cab":40,"pe_d":[-240,14,-40]},"parceiro":{"q":[56,84,30],"tr":158,"cab":166,"mao_e":[-90,70,20],"mao_d":[-90,70,-10]}},
     {"passo":3,"destaque":["voce.braco_d","voce.tronco"],"base":"ne08-2","voce":{"q":[-100,130,-40],"tr":70,"cab":60,"rumo":14,"mao_d":"p.cabeca","mao_e":"p.ombro_e","pe_e":[-60,14,10],"pe_d":[-170,14,-60]},"parceiro":{"tr":160,"cab":176,"mao_e":[-70,30,50],"mao_d":[-50,20,0]}},
     {"passo":3,"destaque":["voce.tronco"],"base":"pos-em-pe","posicao":"em-pe","voce":{"q":[-110,150,-10],"mao_e":[-30,176,40],"mao_d":[-20,180,-30],"cot_e":null},"parceiro":{"mao_e":[30,176,40],"mao_d":[30,170,-40],"cot_e":null}}
   ],
   "erro": [
-    {"passo":0,"destaque":["parceiro.perna_e"],"base":"q07-1","trocar":1,"espelhar":1,"parceiro":{"mao_e":"v.coxa_d"}},
-    {"passo":1,"destaque":["voce.perna_e"],"base":"q07-2","trocar":1,"espelhar":1,"voce":{"tr":92,"cab":96}},
-    {"passo":2,"destaque":["voce.tronco"],"base":"q07-3","trocar":1,"espelhar":1}
+    {"passo":0,"destaque":["parceiro.perna_e"],"base":"k-captura-postura","trocar":1,"espelhar":1,"parceiro":{"mao_e":"v.coxa_d"}},
+    {"passo":1,"destaque":["voce.perna_e"],"base":"k-captura-alta","trocar":1,"espelhar":1,"voce":{"tr":92,"cab":96}},
+    {"passo":2,"destaque":["voce.tronco"],"base":"k-captura-ceifa","trocar":1,"espelhar":1}
   ]
  },
  "NE09": {
@@ -4082,7 +4082,7 @@
   "camera": [-30,26],
   "fim": "Esperou parado: os pés dele voltam para o seu quadril.",
   "quadros": [
-    {"passo":0,"destaque":["voce.braco_e","voce.braco_d"],"base":"p03-0","posicao":"guarda-aberta-por-cima","voce":{"mao_e":"p.joelho_e","mao_d":"p.joelho_d"}},
+    {"passo":0,"destaque":["voce.braco_e","voce.braco_d"],"base":"k-controle-calcas","posicao":"guarda-aberta-por-cima","voce":{"mao_e":"p.joelho_e","mao_d":"p.joelho_d"}},
     {"passo":1,"destaque":["voce.braco_e","voce.braco_d"],"base":"p03-1","voce":{"mao_e":"p.joelho_e","mao_d":"p.joelho_d"}},
     {"passo":1,"destaque":["voce.tronco","voce.perna_e"],"base":"p03-2"},
     {"passo":2,"destaque":["voce.braco_d"],"base":"nc03-2","voce":{"q":[30,92,104],"tr":156,"mao_d":"p.quadril_e","pe_e":[-10,14,170],"pe_d":[90,14,190]}},
