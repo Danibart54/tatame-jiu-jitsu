@@ -1,4 +1,4 @@
-import {escrever,integrarSelo,aprovada} from './selo.mjs';
+import {escrever,integrarSelo,aprovada,retomar} from './selo.mjs';
 import {monitorarVideos} from './monitor.mjs';
 import {aulasAutomaticas,exportarAlternativas} from './aulas-auto.mjs';
 import {gerarQuizAutomatico} from './quiz-auto.mjs';
@@ -145,14 +145,16 @@ async function provarPerguntas(tecnicas,cota,persistir,lote,principios) {
   const comSelo=new Set(catalogo().filter(t=>t.quiz?.entendimento).map(t=>t.id));
   const historico=lerEstado(join(pasta,'cota.json')).historico;
   let proposta;
-  const recuperando=!!lote.seloPendente?.parecer;
+  const recuperando=retomar(lote);
   if(process.env.CURADORIA_AUTONOMA==='sim' && (recuperando || (podeHoje(historico) && !cota.resumo().ate))) {
     try { proposta=await escrever({tecnicas,catalogo:catalogo(),cota,historico,lote,principios}); }
     catch { /* a ficha antiga fica intacta */ }
     if(proposta && aprovada(proposta,lote.seloPendente?.parecer??{})) {
-      if(!integrarSelo(raiz,proposta,lote.seloPendente.parecer)) throw Error('Falha ao retomar o selo.');
-      Object.assign(registro,lote.seloPendente.parecer);
-      writeFileSync(arq,JSON.stringify(registro,null,2)+'\n');
+      // Sem encaixe na ficha, o quiz é descartado e a fila de vídeos segue.
+      if(integrarSelo(raiz,proposta,lote.seloPendente.parecer)) {
+        Object.assign(registro,lote.seloPendente.parecer);
+        writeFileSync(arq,JSON.stringify(registro,null,2)+'\n');
+      } else delete lote.seloPendente;
       proposta=null;
     }
     gravarEstado(join(pasta,'fila.json'),lote);
@@ -167,8 +169,7 @@ async function provarPerguntas(tecnicas,cota,persistir,lote,principios) {
     if(novas) {
       if(proposta) {
         const pendente=lote.seloPendente;
-        if(aprovada(proposta,novas)) {
-          if(!integrarSelo(raiz,proposta,novas)) throw Error('Falha ao integrar o selo.');
+        if(aprovada(proposta,novas) && integrarSelo(raiz,proposta,novas)) {
           // Uma retomada após conflito de push reaproveita o parecer aprovado da mesma versão.
           pendente.parecer=Object.fromEntries(proposta.itens.map(({p})=>[p.id,novas[p.id]]));
         } else {
@@ -241,9 +242,6 @@ async function executar() {
   if(!(lote.servicoAte>Date.now())) {
     religados=await reconferir({banco,lote,dir:pasta,tecnicas,analises:analises(),fim,
       persistir:()=>{gravarEstado(join(pasta,'fila.json'),lote); checkpoint();}});
-    // Só o limite por minuto: espera ele abrir para a fila do exame andar na mesma rodada.
-    const falta=(cota.resumo().ate??0)-Date.now();
-    if(religados && falta>0 && falta<65000) await new Promise(ok=>setTimeout(ok,falta+500));
   }
   // Reserva uma comparação por dia. Mesmos limites de tokens, horas e requisições da fila.
   if(process.env.CURADORIA_AUTONOMA==='sim' && !cota.resumo().ate && !(lote.servicoAte>Date.now()) && Date.now()+480000<fim && catalogo().length) {
@@ -253,6 +251,9 @@ async function executar() {
     gravarEstado(join(pasta,'fila.json'),lote);
     checkpoint();
   }
+  // Só o limite por minuto: espera ele abrir para a fila do exame andar na mesma rodada.
+  const espere=(cota.resumo().ate??0)-Date.now();
+  if(espere>0 && espere<65000) await new Promise(ok=>setTimeout(ok,espere+500));
   if(!cota.resumo().ate && !(lote.servicoAte>Date.now()) && (lote.pendentes.length || temExtras(lista,lote,guias,tecnicas))) {
     const persistir=()=>{checkpoint(); if(Date.now()>fim) throw pausa;};
     try {

@@ -94,7 +94,10 @@ test('Actions recebe o lote uma vez e publica só o arquivo de trechos em branch
   gravar('data/guias.json',[]);
   gravar('inbox/pedidos/2026-01-01-lote-teste.json',[{id:'DF01',youtube_id:novo,nova:true,nome:'Defesa de teste',ataque_id:'F01'}]);
   curadoria(dir).gerar();
-  writeFileSync(join(dir,'mock.mjs'),`globalThis.fetch=async url=>{
+  // Cada rodada simulada começa dois minutos depois da anterior: a cota por minuto abre sem o teste esperar.
+  env.RODADA=0;
+  writeFileSync(join(dir,'mock.mjs'),`const relogio=Date.now; Date.now=()=>relogio()+Number(process.env.RODADA)*120000;
+    globalThis.fetch=async url=>{
     const u=new URL(String(url));
     if(u.pathname.endsWith('/videos')) return Response.json({items:u.searchParams.get('id').split(',').map(id=>({id,
       snippet:{title:'Privado',channelTitle:'Canal',channelId:'c'},contentDetails:{duration:'PT1M'},status:{privacyStatus:'public',uploadStatus:'processed',embeddable:true}}))});
@@ -115,6 +118,7 @@ test('Actions recebe o lote uma vez e publica só o arquivo de trechos em branch
   const local=(...args)=>cmd(origem,process.execPath,'tools/videos/automacao.mjs',...args);
   local('transferir',local('publica').split(' ').at(-1));
   const rodar=()=>{
+    env.RODADA++;
     rmSync(join(dir,'videos'),{recursive:true,force:true});
     cmd(dir,'git','reset','--hard','main');
     cmd(dir,process.execPath,'--import','./mock.mjs','tools/videos/automacao.mjs','executar');
@@ -148,6 +152,7 @@ test('Actions recebe o lote uma vez e publica só o arquivo de trechos em branch
   cmd(dir,'git','add','-A');
   cmd(dir,'git','-c','user.name=T','-c','user.email=t@example.com','commit','-m','quiz novo');
   const saida=()=>{
+    env.RODADA++;
     rmSync(join(dir,'videos'),{recursive:true,force:true});
     cmd(dir,'git','reset','--hard','main');
     return cmd(dir,process.execPath,'--import','./mock.mjs','tools/videos/automacao.mjs','executar');

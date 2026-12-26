@@ -46,16 +46,24 @@ export function filtrar(dados) {
   if(!criterios.every(k=>estados.includes(dados?.[k]))) return null;
   return Object.fromEntries(criterios.map(k=>[k,dados[k]]));
 }
+const TENTATIVAS=3;
+function ler(c) {
+  if(c?.finishReason!=='STOP') return null;
+  try { return filtrar(JSON.parse(c.content.parts.filter(p=>!p.thought).map(p=>p.text).join(''))); } catch { return null; }
+}
 export async function confrontar({tecnicas,lista,lote,historico,cota}) {
   if(historico.some(h=>h.id===tarefa && renovacao(h.em)===renovacao(Date.now()))) return;
-  const item=pendentes(tecnicas,lista,lote.biomecanica)[0];
+  // Resposta ilegível volta para o fim da fila e sai dela na terceira: um trecho ruim não segura os outros.
+  const falhas=lote.biomecanicaFalhas??={};
+  const item=pendentes(tecnicas,lista,lote.biomecanica).filter(i=>(falhas[i.hash]??0)<TENTATIVAS)
+    .sort((a,b)=>(falhas[a.hash]??0)-(falhas[b.hash]??0))[0];
   if(!item) return;
   const key=chave('GEMINI_API_KEY'),body=JSON.stringify(pedido(item));
   const r=await cota.executar(tarefa,Math.ceil((item.fim-item.inicio)*150)+8192,modelo=>
     requisitar('Gemini','https://generativelanguage.googleapis.com/v1beta/models/'+modelo+':generateContent',180000,
       {method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body}),item.v.duracao_seg);
-  const c=r?.candidates?.[0];
-  if(c?.finishReason!=='STOP') return;
-  const parecer=filtrar(JSON.parse(c.content.parts.filter(p=>!p.thought).map(p=>p.text).join('')));
-  if(parecer) (lote.biomecanica??={})[item.hash]={id:item.t.id,parecer};
+  const parecer=ler(r?.candidates?.[0]);
+  if(!parecer) { falhas[item.hash]=(falhas[item.hash]??0)+1; return; }
+  delete falhas[item.hash];
+  (lote.biomecanica??={})[item.hash]={id:item.t.id,parecer};
 }

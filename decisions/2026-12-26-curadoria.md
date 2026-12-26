@@ -5,3 +5,14 @@ A reconferência de perguntas mantém a prioridade da revisão b342514. A fila d
 A triagem dos movimentos encontrou no início de F01 um intervalo com o corpo suspenso. Inserimos a passagem sentada entre o agachamento e o rolamento nas duas sequências e um apoio intermediário no erro. Os passos da ficha permanecem iguais. A verificação geométrica avalia amostras a cada 1/12 de transição. Altura do ponto mais baixo acima de 40 unidades e saltos maiores que 130 unidades são sinais para inspeção, sem medir transferência de peso. Os limites são do desenho.
 
 O selo dos blocos 11 a 18 avança por ficha, com a prova cega compartilhada. O número de aprovadas depende das respostas e da disponibilidade do serviço. A automação preserva as fichas com selo e não reescreve perguntas com decisões mantidas ou referências de vídeo. Ver [operação da fila](../docs/curadoria-videos.md).
+
+## Revisão da v83 (mesmo dia)
+
+A leitura dos três commits confirmou o que estava no ar e corrigiu seis pontos:
+
+- **Continuação do quiz automático.** O autor não recebia a próxima técnica da ficha, mas era obrigado a perguntar sobre ela. Agora recebe nome e passos, e a pergunta de continuação só passa se citar um passo dessa técnica. Autor e prova cega usam o mesmo modelo: concordância entre os dois não é uma segunda fonte.
+- **Fila do exame.** Quando a cota do minuto acabava sem vídeo religado, a fila do exame era pulada na rodada. Agora a rodada espera o minuto abrir em qualquer caso.
+- **Quiz aprovado que não entra.** Se não couber na ficha, é descartado, e a rodada segue. Se em três rodadas não chegar à main, sai da vez.
+- **Comparação dos bonecos.** Um trecho com resposta ilegível cede a vez e sai da fila na terceira falha. Falta de serviço não conta como falha.
+- **F01.** O quadro sentado passou a mostrar o passo que ele ensina, o primeiro da ficha.
+- **Teste do selo.** Dependia da F01, que está no limite do antichute. Agora usa a ficha mais longe do limite.
