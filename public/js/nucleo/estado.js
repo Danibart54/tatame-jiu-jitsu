@@ -870,7 +870,7 @@ export function registrarAnalise({ tecnicaId, acertos, total, modo, perguntas, e
 
   if (!aprovada) {
     agendarRevisao(tecnicaId, data);
-    eventos.push({ tipo: 'revisao', texto: 'Posição agendada para revisão amanhã.' });
+    eventos.push({ tipo: 'revisao', texto: antes.dominada ? 'Bom achar isso agora: esta posição volta às três revisões, a partir de amanhã.' : 'Posição agendada para revisão amanhã.' });
   } else if (!antes.dominada) {
     if (!antes.revisao) {
       editarProgresso(tecnicaId, (p) => { p.revisao = { etapa: 1, proxima: somarDias(data, INTERVALOS_REVISAO[0]) }; });
@@ -1627,7 +1627,7 @@ export function registrarLuta(resumo) {
   salvar();
   return p;
 }
-/** Exame simulado encerrado: [{ id, r }], com r em simulado.js. */
+/** Exame simulado encerrado: [{ id, r }], ou com { escrita, passos } quando foi de memória. Ver simulado.js. */
 export function registrarSimulado(itens, roleta = false) {
   estado.jogos.simulados = normalizarSimulados([...estado.jogos.simulados, { id: novoId(), data: hoje(), ts: Date.now(), itens, ...(roleta ? { roleta: true } : {}) }]);
   salvar();

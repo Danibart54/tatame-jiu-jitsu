@@ -67,3 +67,28 @@ test('giradas não empurram os simulados para fora nem aparecem como simulado', 
   assert.deepEqual(S.inteiros(r).map((s) => s.id), ['s1']);
   assert.equal(S.ultimos(r).get('S02').r, 'travou');
 });
+
+test('escrita de memória: guarda só a contagem, nunca o texto, e sobrevive à sincronia', () => {
+  const item = { ...S.daEscrita('S01', 2, 4), texto: 'segredo' };
+  assert.equal(item.r, 'travou');
+  const m = E.mesclar({ atualizadoEm: '2026-12-22T09:00:00Z', jogos: { simulados: [{ ...sim(1, {}), itens: [item] }] } }, { atualizadoEm: '2026-12-22T10:00:00Z', jogos: { simulados: [sim(2, { S02: 'fez' })] } });
+  assert.deepEqual(m.jogos.simulados[0].itens, [{ id: 'S01', r: 'travou', escrita: true, passos: [2, 4] }]);
+  assert.deepEqual([S.daEscrita('S01', 4, 4).r, S.daEscrita('S01', 0, 4).r], ['fez', 'esqueceu']);
+  // Contagem estragada vira resultado comum.
+  for (const passos of [null, [5, 4], ['<b>', 4], [1.5, 4], [0, 0]])
+    assert.deepEqual(S.normalizarSimulados([{ ...sim(1, {}), itens: [{ id: 'S01', r: 'travou', escrita: true, passos }] }])[0].itens, [{ id: 'S01', r: 'travou' }]);
+  assert.deepEqual(S.ultimaEscrita(m.jogos.simulados, 'S01').passos, [2, 4]);
+  assert.equal(S.ultimaEscrita(m.jogos.simulados, 'S02'), null);
+});
+
+test('escrever não prova que o corpo faz', () => {
+  const escrita = (ts, id, n) => ({ ...sim(ts, {}), itens: [S.daEscrita(id, n, 4)] });
+  const r = (...l) => S.ultimos(l).get('S01')?.r;
+  assert.equal(r(sim(1, { S01: 'travou' }), escrita(2, 'S01', 4)), 'travou');
+  assert.equal(r(escrita(1, 'S01', 4)), undefined);
+  assert.equal(r(sim(1, { S01: 'fez' }), escrita(2, 'S01', 1)), 'travou');
+  assert.equal(r(sim(1, { S01: 'fez' }), escrita(2, 'S01', 1), escrita(3, 'S01', 4)), 'fez');
+  assert.equal(r(escrita(1, 'S01', 1), sim(2, { S01: 'fez' })), 'fez');
+  assert.equal(S.placar([{ id: 'S01', r: 'fez' }, S.daEscrita('S02', 4, 4), S.daEscrita('S04', 1, 4)]), '1 de 1 feita inteira · 1 de 2 escritas sem faltar passo');
+  assert.equal(S.textoEscrita(['A', 'B'], new Set([0])), 'De memória, faltou: “B”.');
+});

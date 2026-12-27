@@ -3,13 +3,14 @@ import { montarMissoes } from './missoes.js';
 import { montarRegra } from './regra.js';
 import { montarCapa } from '../nucleo/video.js';
 import { exameLinhaHtml, ligarExame } from './exame.js';
-import { planoExame } from '../regras/exame.js';
+import { exameAtivo, planoExame } from '../regras/exame.js';
+import { conferencias } from '../regras/manutencao.js';
 import { focoDoDia } from '../regras/foco.js';
 import { professorSemanal } from '../regras/professor.js';
 import { contextualizar } from '../regras/evolucao.js';
 import { base, guiasDefesa, tecnica, nomeBloco, serveNoFoco } from '../nucleo/dados.js';
 import * as E from '../nucleo/estado.js';
-import { hoje, dataLonga, dataCurta, rodizioDiario, somarDias } from '../nucleo/datas.js';
+import { inicioSemana, hoje, dataLonga, dataCurta, rodizioDiario, somarDias } from '../nucleo/datas.js';
 import { esc, escolherTecnica, toast, pontaHtml, ICONES } from '../nucleo/ui.js';
 import { estudar } from './analise.js';
 import { abrirTreino } from './treino.js';
@@ -61,9 +62,13 @@ export function selecaoDoDia(planoId, data = hoje(), perfil = perfilDiario()) {
   const pendentes = E.revisoesPendentes(data);
   // Com o exame marcado, o que falta do dia vem antes do rodízio.
   const doExame = planoExame(E.obter(), base.tecnicas, data)?.hoje.fila ?? [];
+  // Sem exame marcado, a obrigatória dominada há muito tempo volta aqui: uma por vez, para não tomar o dia.
+  const conferir = exameAtivo(E.obter(), data) || E.obter().pausas?.[inicioSemana(data)]?.ativa ? null
+    : conferencias(E.obter(), base.tecnicas, data).find(t => serveNoFoco(t, config.foco));
   if (plano) {
     incluir(plano.id, 'Plano do dia');
     doExame.forEach(id => incluir(id, 'Plano do exame'));
+    incluir(conferir?.id, 'Conferir se ainda lembra');
     const bloco = rodizioDiario(foco.filter(t => t.bloco === plano.bloco &&
       t !== plano && t.id !== plano.continuacao), data).filter(t => !feitas.has(t.id));
     const ligadas = rodizioDiario(plano.conexoes ?? [], data);
@@ -77,6 +82,7 @@ export function selecaoDoDia(planoId, data = hoje(), perfil = perfilDiario()) {
   } else {
     doExame.forEach(id => incluir(id, 'Plano do exame'));
     incluir(disponiveis[0]?.id, 'Sugestão do dia');
+    incluir(conferir?.id, 'Conferir se ainda lembra');
     const tr = trilhaAtual && base.trilhaPorId.get(trilhaAtual.id);
     if (tr) incluir(tr.ids[trilhaAtual.indice], 'Próxima da trilha “' + tr.nome + '”');
     const revisao = pendentes.find(id => !opcoes.has(id) && !feitas.has(id)

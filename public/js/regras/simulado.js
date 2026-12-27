@@ -7,10 +7,37 @@ const OBRIGATORIAS = { curto: 2, medio: 3, longo: 6 };
 export const RESULTADOS = { fez: 'Fiz inteira', travou: 'Travei no meio', esqueceu: 'Esqueci' };
 export const GUARDADOS = 60;
 
+const contagem = (p) => Array.isArray(p) && p.length === 2 && p.every(Number.isInteger) && p[0] >= 0 && p[1] > 0 && p[0] <= p[1];
+/** Escrita de memória guarda só quantos passos vieram: { escrita: true, passos: [lembrados, total] }. O texto nunca entra. */
+const limparItem = ({ id, r, escrita, passos }) => ({ id, r, ...(escrita === true && contagem(passos) ? { escrita: true, passos: [...passos] } : {}) });
+
+/** Resultado de quem escreveu, pelos passos que marcou. */
+export const daEscrita = (id, lembrados, total) => ({ id, r: lembrados >= total ? 'fez' : lembrados ? 'travou' : 'esqueceu', escrita: true, passos: [lembrados, total] });
+
+/** A última vez que a técnica foi escrita: { passos, ts } ou null. */
+export function ultimaEscrita(simulados, id) {
+  let u = null;
+  for (const s of simulados ?? []) for (const x of s.itens) if (x.id === id && x.escrita && (!u || s.ts > u.ts)) u = { passos: x.passos, ts: s.ts };
+  return u;
+}
+
+/** Texto para o caderno com os passos que não vieram. */
+export const textoEscrita = (passos, lembrados) => {
+  const falta = passos.filter((_, i) => !lembrados.has(i));
+  return falta.length ? `De memória, faltou: ${falta.map((p) => `“${p}”`).join(', ')}.` : 'De memória: lembrei todos os passos.';
+};
+
+/** Demonstradas e escritas não se misturam: escrever não prova que o corpo faz. */
+export function placar(itens) {
+  const feitas = itens.filter((x) => !x.escrita), escritas = itens.filter((x) => x.escrita), inteiras = (l) => l.filter((x) => x.r === 'fez').length;
+  return [feitas.length && `${inteiras(feitas)} de ${feitas.length} ${feitas.length === 1 ? 'feita inteira' : 'feitas inteiras'}`,
+    escritas.length && `${inteiras(escritas)} de ${escritas.length} ${escritas.length === 1 ? 'escrita' : 'escritas'} sem faltar passo`].filter(Boolean).join(' · ');
+}
+
 /** Só simulados completos, do mais antigo ao mais novo. */
 export function normalizarSimulados(lista) {
   return (Array.isArray(lista) ? lista : []).filter((s) => typeof s?.id === 'string' && s.id && Number.isFinite(s.ts) && typeof s.data === 'string' && Array.isArray(s.itens))
-    .map((s) => ({ id: s.id, ts: s.ts, data: s.data, ...(s.roleta === true ? { roleta: true } : {}), itens: s.itens.filter((x) => typeof x?.id === 'string' && Object.hasOwn(RESULTADOS, x.r)).map(({ id, r }) => ({ id, r })) }))
+    .map((s) => ({ id: s.id, ts: s.ts, data: s.data, ...(s.roleta === true ? { roleta: true } : {}), itens: s.itens.filter((x) => typeof x?.id === 'string' && Object.hasOwn(RESULTADOS, x.r)).map(limparItem) }))
     .filter((s) => s.itens.length).sort((a, b) => a.ts - b.ts || a.id.localeCompare(b.id))
     // A roleta guarda uma técnica por vez: cota separada, para não empurrar os simulados para fora.
     .filter((s, i, l) => l.slice(i + 1).filter((x) => !!x.roleta === !!s.roleta).length < GUARDADOS);
@@ -19,10 +46,17 @@ export function normalizarSimulados(lista) {
 /** Só os simulados inteiros, sem as giradas da roleta. */
 export const inteiros = (simulados) => simulados.filter((s) => !s.roleta);
 
-/** O resultado mais recente de cada técnica: id → { r, ts }. */
+/**
+ * O resultado mais recente de cada técnica: id → { r, ts }.
+ * Escrita que falhou vale; escrita completa só apaga outra escrita, nunca uma demonstração que travou.
+ */
 export function ultimos(simulados) {
-  const m = new Map();
-  for (const s of [...(simulados ?? [])].sort((a, b) => a.ts - b.ts)) for (const x of s.itens) m.set(x.id, { r: x.r, ts: s.ts });
+  const m = new Map(), escritas = new Map();
+  for (const s of [...(simulados ?? [])].sort((a, b) => a.ts - b.ts)) for (const x of s.itens) {
+    if (x.escrita) escritas.set(x.id, { r: x.r, ts: s.ts });
+    else { m.set(x.id, { r: x.r, ts: s.ts }); escritas.delete(x.id); }
+  }
+  for (const [id, x] of escritas) if (x.r !== 'fez') m.set(id, x);
   return m;
 }
 

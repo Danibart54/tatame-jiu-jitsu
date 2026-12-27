@@ -69,6 +69,8 @@
 .simulado-tamanhos, .simulado-respostas { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr)); gap:var(--e-2); }
 .simulado-tamanhos + .apoio { margin-top:var(--e-3); }
 .simulado-cuidado { background:var(--superficie-2); border-radius:var(--raio-controle); padding:var(--e-3); }
+.simulado-texto { white-space:pre-wrap; overflow-wrap:anywhere; }
+.simulado textarea { width:100%; margin-block:var(--e-2); }
 .simulado ol, .simulado .cartao ul { padding-left:var(--e-5); }
 .simulado li + li { margin-top:var(--e-1); }
 .simulado > h3 { margin:var(--e-5) 0 var(--e-2); }
