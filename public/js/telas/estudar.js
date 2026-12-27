@@ -19,6 +19,24 @@ const modo = (id, nome, meta, parado = false) => `<li><button type="button" clas
 
 const progressoTrilha = (tr) => tr.ids.filter((id) => E.progresso(id).aprovacoes > 0).length;
 
+function painelDefesas() {
+  const golpes = E.treinarDefesas();
+  if (!golpes.length) return '';
+  return `<details id="defesas" class="cartao" ${location.hash.endsWith('#defesas') ? 'open' : ''}>
+    <summary>Treinar defesas · ${esc(tecnica(golpes[0].id).nome)}</summary>
+    <p class="apoio">Finalizações que você sofreu nos últimos 30 dias. Veja o movimento e teste a leitura da posição.</p>
+    ${golpes.map(g=>`<h4>${esc(tecnica(g.id).nome)} · ${g.vezes}×</h4>
+      ${g.defesas.map(id=>{
+        const t = tecnica(id), video = t.videos.some(v=>!v.revisao);
+        return `<p>${esc(t.nome)}</p><div class="chips">
+          <a class="chip" href="#/tecnica/${id}">${video?'Ver vídeo':t.videos.length?'Vídeo de revisão':'Ver ficha'}</a>
+          ${base.tecnicasComBoneco?.includes(id)?`<a class="chip" href="#/tecnica/${id}#movimento">Treinar em 3D</a>`:''}
+          <button type="button" class="chip" data-defesa="${id}">Quiz da defesa</button>
+        </div>`;
+      }).join('')}`).join('')}
+  </details>`;
+}
+
 export function renderEstudar(el, irPara) {
   const trilhasAbertas = el.querySelector("#trilhas")?.open;
   const pesquisa = el.querySelector('#busca-bib')?.value ?? '';
@@ -70,6 +88,7 @@ export function renderEstudar(el, irPara) {
       <a class="botao" href="#/tecnica/${mapa.id}">Ver vídeo e estudar ${ICONES.seta}</a>
     </section>` : ''}
     <div class="estudo-trilhas">
+    ${painelDefesas()}
     <a class="atalho-trilha" href="#/guias">Explorar ${base.guias.length} guias de estudo ${ICONES.seta}</a>
     <h3 class="titulo-trilhas">Trilhas</h3>
     ${trilhas.slice(0,2).map(tr => `<a class="atalho-trilha" href="#/trilha/${tr.id}">
@@ -135,6 +154,9 @@ export function renderEstudar(el, irPara) {
     const idx = atual.indice < trAtual.ids.length ? atual.indice : 0;
     estudar('trilha', { trilhaId: trAtual.id, indice: idx }, irPara);
   });
+  for (const b of el.querySelectorAll('[data-defesa]')) {
+    b.onclick = () => estudar('avulsa', { tecnicaId:b.dataset.defesa }, irPara);
+  }
   el.querySelectorAll('[data-modo]').forEach((b) => b.addEventListener('click', () => estudar(b.dataset.modo, {}, irPara)));
   el.querySelectorAll('[data-foco]').forEach((b) => b.addEventListener('click', () => {
     E.definirConfig({ foco: b.dataset.foco });
@@ -295,6 +317,7 @@ export function renderTecnica(el, id, irPara) {
           const outra=tecnica(id);
           return [outra,await carregarBonecos(outra.bloco)];
         });
+        if (alvo.isConnected && location.hash.endsWith('#movimento')) el.querySelector('[data-ver-movimento]').click();
       }catch{
         alvo.innerHTML='<p>Não foi possível carregar a animação.</p><button type="button" class="botao secundario">Tentar novamente</button>';
         alvo.querySelector('button').onclick=abrir;

@@ -116,6 +116,7 @@ function rotear() {
   if (!abriu) cuidarDoFoco();
   abriu = true;
   if (location.hash.includes('#ajustes')) document.getElementById('ajustes')?.scrollIntoView();
+  else if (location.hash === '#/estudar#defesas') document.getElementById('defesas')?.scrollIntoView();
   else window.scrollTo(0, 0);
 }
 

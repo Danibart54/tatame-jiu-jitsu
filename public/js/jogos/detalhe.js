@@ -35,12 +35,50 @@ export function pintarDetalhe(canvas, pose, dados, pronto) {
   const { width, height } = canvas, ctx = canvas.getContext('2d');
   const { pixels, raio } = pronto ?? detalhe(pose, dados, width, height);
   ctx.putImageData(new ImageData(pixels, width, height), 0, 0);
+  const fator = width/420;
   ctx.beginPath();
-  ctx.arc(width / 2, height / 2, raio + (dados[1].includes('.mao_') ? 28 : 12), 0, 2 * Math.PI);
+  ctx.arc(width / 2, height / 2, raio + fator * (dados[1].includes('.mao_') ? 28 : 12), 0, 2 * Math.PI);
   ctx.strokeStyle = '#fff';
-  ctx.lineWidth = 6;
+  ctx.lineWidth = 6*fator;
   ctx.stroke();
   ctx.strokeStyle = '#102b50';
-  ctx.lineWidth = 3;
+  ctx.lineWidth = 3*fator;
   ctx.stroke();
+}
+
+// Uma fila para as duas versões e os dois papéis. O limite mantém o cache
+// de imagens abaixo de 6 MB mesmo com a câmera na resolução máxima.
+const recentes = new Map(), pedidos = new Map();
+let worker, descanso, serial = 0;
+function encerrar() {
+  clearTimeout(descanso);
+  worker?.terminate();
+  worker = null;
+  for (const {falhar} of pedidos.values()) falhar();
+  pedidos.clear();
+}
+export function prepararDetalhe(id, pose, foco, largura, altura) {
+  const chave = JSON.stringify([id,foco,largura,altura]);
+  if (recentes.has(chave)) return recentes.get(chave);
+  if (!worker) {
+    const novo = worker = new Worker(new URL('./detalhe-worker.js',import.meta.url), {type:'module'});
+    novo.onerror = () => { if (novo===worker) encerrar(); };
+    novo.onmessage = ({data:{indice,raio,buffer}}) => {
+      const pedido = pedidos.get(indice);
+      if (!pedido) return;
+      pedidos.delete(indice);
+      pedido.pronto({pixels:new Uint8ClampedArray(buffer),raio});
+    };
+  }
+  clearTimeout(descanso);
+  descanso = setTimeout(encerrar,15000);
+  const imagem = new Promise((pronto,falhar)=>{
+    const indice = ++serial;
+    pedidos.set(indice,{pronto,falhar});
+    worker.postMessage({indice,pose,foco,largura,altura});
+  });
+  if (recentes.size>=12) recentes.delete(recentes.keys().next().value);
+  recentes.set(chave,imagem);
+  imagem.catch(()=>{ if (recentes.get(chave)===imagem) recentes.delete(chave); });
+  return imagem;
 }

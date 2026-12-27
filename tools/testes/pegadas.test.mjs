@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { posesMontadas, sequencias } from '../boneco/montar.mjs';
-import { mao, modelarMaos } from '../../public/js/jogos/maos.js';
+import { mao, modelarCorpo } from '../../public/js/jogos/maos.js';
 import { imagemPegada, pegadas } from '../../public/js/jogos/pegada.js';
 import { partes3d } from '../../public/js/jogos/boneco3d.js';
 
@@ -20,14 +20,14 @@ test('a flexão mantém o comprimento das falanges, inclusive do polegar', () =>
     medidas(f).forEach((d,i)=>assert.ok(Math.abs(d-abertas[i]) < 1e-8));
 });
 
-test('cada pegada aponta para um quadro existente e mantém os índices das mãos', () => {
+test('cada pegada usa um quadro existente e preserva os índices das mãos e da roupa', () => {
   const lista = sequencias();
   for (const [id,opcoes] of Object.entries(pegadas)) {
     const seq = lista.find(s=>s.tecnica_id===id);
     for (const [,i] of opcoes) {
       const partes = partes3d(poses[seq.quadros[i].pose]);
       const antes = partes.slice();
-      modelarMaos(partes);
+      modelarCorpo(partes);
       assert.ok(partes.length < 256);
       for (const p of partes.slice(antes.length)) {
         assert.equal(p.parte,antes[p.origem].parte);

@@ -102,3 +102,15 @@ Para auditar o acervo inteiro, execute `node tools/boneco/auditor.mjs`. Nos quad
 O azul executa a técnica identificada acima da cena. A troca carrega o outro bloco sob demanda e vai ao quadro de comparação da outra ficha. Cada papel usa sua própria sequência. O vídeo, as anotações e a avaliação permanecem na ficha aberta. A pausa automática vale para a execução correta e pode ser desligada. Os quadros de comparação são referências didáticas. Não indicam um limite seguro para reagir a uma finalização.
 
 Para incluir pares, registre os dois IDs e os índices de reação em `public/js/telas/movimento.js`. Confira os passos das duas fichas, as vistas de detalhe e os cenários de troca em `tools/testar-telas.mjs`.
+
+## Lote 4 · Saídas e defesas do exame
+
+A [folha do lote](../tools/boneco/lote-04.png) mostra S03, S06, S07, S11, S12, S13, S14, S15, S17 e S23, com o erro no fim de cada linha. São 62 quadros com câmera de detalhe. Os pares G02/S15, G05/S17 e L01/S23 permitem alternar ataque e defesa.
+
+A ficha oferece quatro velocidades, um intervalo entre dois quadros, repetição e câmera que segue o alvo do detalhe. Nas demais fichas ela acompanha a articulação do primeiro membro destacado ou o peito. Na comparação, as duas animações percorrem a mesma fração de seus roteiros. Os tempos relativos não indicam quando é seguro resistir a uma chave. A repetição contínua suspende a pausa na reação.
+
+Em Jogar, o simulado sorteia cinco situações diferentes entre 13 cenas. Inclui uma saída, uma finalização e uma decisão de sequência. A pontuação é local à rodada. Os casos são derivados dos passos das fichas e não alteram as avaliações.
+
+Em Estudar, o painel de defesas considera os últimos 30 dias, incluindo hoje. Mostra os três ataques mais sofridos com defesa cadastrada, desempata pela última ocorrência e usa os vínculos publicados. Só entram finalizações identificadas. O cálculo usa os treinos já registrados, sem novo histórico ou chamadas externas.
+
+Para testar o fluxo completo em perfil descartável, use `node tools/testar-exame3d.mjs`. Para comparar as silhuetas e verificar as sombras, use `node tools/testar-volume.mjs`. Meça desempenho separadamente com `node tools/medir-uso.mjs`.

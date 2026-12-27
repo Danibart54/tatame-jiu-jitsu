@@ -23,6 +23,7 @@ export const ETAPAS = [
   ['Testes de unidade', ['--test', ...unidade]],
   ['Sincronização', ['tools/testar-sincronia.mjs']],
   ['Telas no navegador', ['tools/testar-telas.mjs'], 'lenta'],
+  ['Simulado, treino de defesa e replay 3D', ['tools/testar-exame3d.mjs'], 'lenta'],
   ['Leitor de tela, teclado e contraste', ['tools/medir-acesso.mjs'], 'lenta'],
   ['Ataques de propósito', ['tools/atacar.mjs'], 'lenta'],
 ];

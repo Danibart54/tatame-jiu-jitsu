@@ -26,6 +26,15 @@ export function iniciarVolume() {
       const {canvas,estado} = ativos.get(id);
       ativos.delete(id);
       if (canvas.isConnected && vistas.get(canvas) === estado) {
+        // Ao parar, devolve a imagem nítida ao canvas original.
+        if (estado.parado) {
+          canvas.width = imagem.width;
+          canvas.height = imagem.height;
+          canvas.getContext('2d').drawImage(imagem,0,0);
+          imagem.close();
+          cancelarVolume(canvas);
+          return;
+        }
         const destino = estado.tela;
         if (destino.width !== imagem.width || destino.height !== imagem.height) {
           destino.width = imagem.width;
@@ -44,8 +53,8 @@ export function iniciarVolume() {
         estado.desde ??= agora;
         if (agora - estado.desde >= 500) {
           const fps = estado.quadros * 1000 / (agora - estado.desde);
-          if (fps < 30) estado.escala = Math.max(.76, estado.escala * .85);
-          if (fps > 46) estado.escala = Math.min(2, estado.escala * 1.2);
+          if (fps < 50) estado.escala = Math.max(.76, estado.escala * .85);
+          if (fps > 58) estado.escala = Math.min(2, estado.escala * 1.2);
           estado.desde = agora;
           estado.quadros = 0;
         }
@@ -73,15 +82,27 @@ function enviar(canvas,estado,dados) {
 export function cancelarVolume(canvas) {
   const estado = vistas.get(canvas);
   if (!estado) return;
-  estado.tela.remove();
+  estado.tela?.remove();
   canvas.style.visibility = '';
   vistas.delete(canvas);
 }
 
-export function acelerar(canvas,pose,quadro,destaque,width,height,repetir) {
+export function acelerar(canvas,pose,quadro,destaque,width,height,repetir,parado=false) {
   iniciarVolume();
   if (!worker) return false;
+  // Uma resposta atrasada da animação não pode sobrescrever a pausa e vice-versa.
   let estado = vistas.get(canvas);
+  if (parado) {
+    // Conserva o último quadro visível até a imagem de alta resolução chegar.
+    const pausa = { parado, repetir, enviados:0, tela:estado?.tela };
+    vistas.set(canvas,pausa);
+    enviar(canvas,pausa,{pose,quadro,destaque,width,height});
+    return true;
+  }
+  if (estado?.parado) {
+    cancelarVolume(canvas);
+    estado = null;
+  }
   if (!estado) {
     const tela = document.createElement('canvas');
     tela.setAttribute('aria-hidden','true');

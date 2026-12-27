@@ -23,17 +23,31 @@ export function equilibrio(pose) {
   return {centro,apoios};
 }
 
+// Os apoios de um par de quadros fixos são os mesmos em toda a transição.
+function fixos(a,b) {
+  const x=esqueleto(a), y=esqueleto(b), pontos=[];
+  for (const [i,m] of x.membros.entries()) {
+    const inicio=m.pontos[2], fim=y.membros[i].pontos[2];
+    if (Math.max(inicio[1],fim[1])<=18 && distancia(inicio,fim)<=10) {
+      const [quem,parte]=m.id.split('.');
+      pontos.push({i,quem,parte,inicio,fim});
+    }
+  }
+  return pontos;
+}
+
 // Mantém extremidades plantadas quando permanecem no mesmo lugar nos dois quadros.
 // A junta continua resolvida com os mesmos comprimentos de osso do modelo.
 export function transicao(a,b,t,memoria) {
   const p=interpolar(a,b,t,memoria);
   if (t<=0 || t>=1) return p;
-  const x=esqueleto(a), y=esqueleto(b), e=esqueleto(p);
-  for(const [i,m] of e.membros.entries()) {
+  const cache = memoria?.apoios;
+  const pontos = cache && cache.a===a && cache.b===b ? cache.pontos : fixos(a,b);
+  if (memoria && pontos!==cache?.pontos) memoria.apoios={a,b,pontos};
+  const e=pontos.length ? esqueleto(p) : null;
+  for(const {i,quem,parte,inicio,fim} of pontos) {
+    const m=e.membros[i];
     if(!m.azul && p.sozinho) continue;
-    const inicio=x.membros[i].pontos[2], fim=y.membros[i].pontos[2];
-    if (Math.max(inicio[1],fim[1])>18 || distancia(inicio,fim)>10) continue;
-    const [quem,parte]=m.id.split('.');
     const alvo=entre(inicio,fim,t);
     const d=distancia(m.pontos[0],alvo);
     if (d>(m.braco?129:178) || d<25) continue;

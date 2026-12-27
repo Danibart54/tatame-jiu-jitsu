@@ -84,6 +84,11 @@ export function renderJogar(el) {
       ${entradaHtml('#/principio', 'ideia', 'Princípio secreto', 'Três técnicas diferentes, uma ideia em comum.', principio ? `<span class="selo certo">Hoje: ${principio.acertos} de 2</span>` : '')}
       ${entradaHtml('#/simulador', 'alvo', 'Simulador de combate', 'Um lance por vez, com ou sem relógio.')}
     </div>
+    <section class="cartao mt-4" data-exame3d>
+      <h3>Simulado prático de graduação</h3>
+      <p>Gire o boneco e leia cinco situações do exame. Treino visual, sem alterar sua nota. Se uma chave já encaixou, bata e reinicie.</p>
+      <button class="botao fita">Começar simulado 3D</button>
+    </section>
     <h3 class="grupo-titulo">Com o corpo</h3>
     <div class="entradas">
       ${entradaHtml('#/roleta', 'roleta', 'Roleta do professor', 'Uma técnica do exame, 60 segundos, uma chance.')}
@@ -94,6 +99,13 @@ export function renderJogar(el) {
     ${notas.length ? `<section class="secao" aria-labelledby="t-notas"><h3 id="t-notas">O que você descobriu</h3>
       <ul class="descobertas">${notas.map((n) => `<li><p>${esc(n.texto)}</p><p class="apoio">${esc(dataCurta(n.data))} · ${esc(n.regra.texto)}</p></li>`).join('')}</ul></section>` : ''}
   </div>`;
+  const exame = el.querySelector('[data-exame3d]');
+  exame.querySelector('button').onclick = async () => {
+    try {
+      const { simular } = await import('./exame3d.js');
+      if (exame.isConnected) simular(exame);
+    } catch { toast('Sem acesso ao simulado. Tente outra vez.'); }
+  };
   montarRegra(el.querySelector('[data-regra]'));
 }
 

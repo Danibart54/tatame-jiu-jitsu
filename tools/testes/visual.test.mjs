@@ -39,10 +39,10 @@ test('a triagem ignora parecer vencido e distingue divergência, espera e vídeo
   assert.equal(triagem([t],[],lote).resumo.semTrecho,1);
 });
 
-test('lote 3 cobre os cinco pares do exame, incluindo reação e erros', async () => {
+test('lotes 3 e 4 cobrem os oito pares do exame, incluindo reação e erros', async () => {
   const { pares } = await import('../../public/js/telas/movimento.js');
   const ids = pares.flatMap(([a,d]) => [a,d]);
-  assert.equal(new Set(ids).size, 10);
+  assert.equal(new Set(ids).size, 16);
   const ler = nome => JSON.parse(readFileSync('public/data/' + nome + '.json'));
   const { tecnicas } = ler('tecnicas');
   for (const [a,d,ia,id,dica] of pares) {
@@ -56,7 +56,10 @@ test('lote 3 cobre os cinco pares do exame, incluindo reação e erros', async (
     }
   }
   const quadros = auditar(ids);
-  assert.equal(quadros.length, 64);
+  assert.equal(auditar(ids.slice(0,10)).length, 64);
+  const lote = auditar('S03,S06,S07,S11,S12,S13,S14,S15,S17,S23'.split(','));
+  assert.equal(lote.length,62);
+  assert.deepEqual(lote.filter(x=>x.avisos.length),[]);
   assert.deepEqual(quadros.filter(x => x.avisos.length), []);
 });
 

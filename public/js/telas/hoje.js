@@ -139,7 +139,7 @@ function etapasDefesaHtml({ jogo, missao }, luta) {
 /** Quanto o golpe mais sofrido pesou na semana. É participação, nunca chance de defesa. */
 function golpesDaSemana(p) {
   const golpe = tecnica(p.jogo?.ataqueId);
-  if (golpe) return `<p class="apoio mt-2 sem-margem">${esc(golpe.nome)} apareceu em ${p.participacao}% das finalizações sofridas na semana (${p.jogo.vezes} de ${p.sofridas}).</p>`;
+  if (golpe) return `<p class="apoio mt-2 sem-margem">${esc(golpe.nome)} apareceu em ${p.participacao}% das finalizações sofridas na semana (${p.jogo.vezes} de ${p.sofridas}). ${E.treinarDefesas().length ? '<a href="#/estudar#defesas">Treinar defesas</a>' : ''}</p>`;
   return p.sofridas ? '<p class="apoio mt-2 sem-margem">Identifique o golpe no placar do treino para receber a defesa certa.</p>' : '';
 }
 

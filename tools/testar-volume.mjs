@@ -9,7 +9,7 @@ try {
   const resultados = await js(`(async()=>{
     const {carregarBonecos}=await import('/js/jogos/acervo.js');
     const {enquadrar,renderizar}=await import('/js/jogos/boneco3d.js');
-    const {modelarMaos}=await import('/js/jogos/maos.js');
+    const {modelarCorpo}=await import('/js/jogos/maos.js');
     const worker=new Worker('/js/jogos/volume-gl.js',{type:'module'});
     const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
     const width=canvas.width=360,height=canvas.height=238;
@@ -30,23 +30,25 @@ try {
         ctx.drawImage(imagem,0,0);
         imagem.close();
         const a=ctx.getImageData(0,0,width,height).data;
-        const b=renderizar(pose,{largura:width,altura:height,quadro,sombra:false,modelar:modelarMaos});
-        let total=0,diferentes=0,cores=0;
+        const b=renderizar(pose,{largura:width,altura:height,quadro,sombra:false,modelar:modelarCorpo});
+        let total=0,diferentes=0,cores=0,sombra=0;
         for(let i=0;i<a.length;i+=4){
-          if(!a[i+3]&&!b[i+3])continue;
+          if(a[i+3]>0 && a[i+3]<255) sombra++;
+          if(a[i+3]<255&&!b[i+3])continue;
           total++;
           if(a[i+3]!==b[i+3])diferentes++;
           // Faixas neutras e contornos não identificam o atleta pela cor.
           const amarelo=a[i]-a[i+2], dono=b.dono[i/4];
           if(dono && Math.abs(amarelo)>24 && (amarelo>0)!==(dono>19))cores++;
         }
-        resultados.push({id,total,diferentes,cores});
+        resultados.push({id,total,diferentes,cores,sombra});
       }
       return resultados;
     } finally {worker.terminate()}
   })()`);
   console.table(resultados);
   for(const r of resultados){
+    assert.ok(r.sombra>0,r.id+' · sombra de contato');
     assert.ok(r.total>1000 && r.diferentes/r.total<.01,r.id+' · silhueta');
     assert.ok(r.cores/r.total<.01,r.id+' · cor do atleta visível');
   }

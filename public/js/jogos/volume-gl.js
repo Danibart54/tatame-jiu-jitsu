@@ -1,7 +1,7 @@
-// Uma superfície compartilhada para os movimentos. A vista parada e os marcadores
+// Uma superfície compartilhada para os movimentos. Os marcadores
 // com teste de profundidade continuam usando o renderizador de referência.
 import { partes3d } from './boneco3d.js';
-import { modelarMaos } from './maos.js';
+import { modelarCorpo } from './maos.js';
 
 const vertice = `#version 300 es
 layout(location=0) in vec4 inicio;
@@ -10,6 +10,7 @@ layout(location=2) in vec4 tipo;
 layout(location=3) in vec3 tinta;
 uniform mat3 camera;
 uniform vec2 centro, fator;
+uniform bool sombra;
 out vec2 ponto;
 flat out vec4 a, b, info;
 flat out vec3 cor;
@@ -17,6 +18,15 @@ void main(){
   a=vec4(camera*inicio.xyz,inicio.w);
   b=vec4(camera*fim.xyz,fim.w);
   info=tipo;
+  if(sombra){
+    // Distância da superfície ao tatame, com queda suave de intensidade.
+    float altura=max(0.,min(inicio.y-inicio.w,fim.y-fim.w));
+    info.w=exp(-altura/22.)*max(0.,camera[1].z);
+    a.xyz=camera*vec3(inicio.x,0.,inicio.z);
+    b.xyz=camera*vec3(fim.x,0.,fim.z);
+    a.w+=10.;
+    b.w+=10.;
+  }
   cor=tinta;
   vec2 canto=vec2(gl_VertexID & 1,gl_VertexID >> 1);
   ponto=mix(min(a.xy-a.w,b.xy-b.w),max(a.xy+a.w,b.xy+b.w),canto);
@@ -29,10 +39,20 @@ in vec2 ponto;
 flat in vec4 a, b, info;
 flat in vec3 cor;
 uniform mat3 camera;
+uniform bool sombra;
 uniform vec3 quadril[2];
 uniform mat3 tronco[2];
 out vec4 pixel;
 void main(){
+  if(sombra){
+    vec2 linha=b.xy-a.xy;
+    float t=clamp(dot(ponto-a.xy,linha)/max(dot(linha,linha),.001),0.,1.);
+    float r=length(ponto-mix(a.xy,b.xy,t))/mix(a.w,b.w,t);
+    float alfa=.34*info.w*(1.-smoothstep(.15,1.,r));
+    pixel=vec4(vec3(.04,.09,.18)*alfa,alfa);
+    gl_FragDepth=1.;
+    return;
+  }
   // Interseção ortográfica com o cone arredondado entre as duas articulações.
   vec3 eixo=b.xyz-a.xyz;
   vec2 p=ponto-a.xy, q=ponto-b.xy;
@@ -94,6 +114,7 @@ function criar() {
   gl.useProgram(programa);
   gl.enable(gl.DEPTH_TEST);
   const local = nome => gl.getUniformLocation(programa,nome);
+  const sombra = local('sombra');
   const camera = local('camera'), centro = local('centro'), fator = local('fator');
   const quadris = [0,1].map(i=>local(`quadril[${i}]`));
   const eixos = [0,1].map(i=>local(`tronco[${i}]`));
@@ -114,7 +135,8 @@ function criar() {
     gl.uniform2f(centro,x,y);
     gl.uniform2f(fator,2*escala/w,2*escala/h);
     const partes=partes3d(pose);
-    modelarMaos(partes);
+    const segmentos=partes.length;
+    modelarCorpo(partes);
     if (dados.length<partes.length*15) dados=new Float32Array(partes.length*15);
     const vistos=new Set();
     let j=0;
@@ -127,10 +149,27 @@ function criar() {
       }
       const apagado=destaque.length && !destaque.includes((i?'parceiro.':'voce.')+p.parte);
       const tinta=p.tom ?? (p.pele ? (i?[255,236,184]:[152,190,226]) : (i?[255,199,46]:[38,92,156]));
-      dados.set([...p.a,p.ra,...p.b,p.rb,i,t?1:0,apagado ? 0.52 : 0,0,...tinta],j);
+      dados.set(p.a,j);
+      dados[j+3]=p.ra;
+      dados.set(p.b,j+4);
+      dados[j+7]=p.rb;
+      dados[j+8]=i;
+      dados[j+9]=t?1:0;
+      dados[j+10]=apagado ? 0.52 : 0;
+      dados.set(tinta,j+12);
       j+=15;
     }
     gl.bufferData(gl.ARRAY_BUFFER,dados,gl.STREAM_DRAW,0,j);
+    if(cam.perto[1]>.05){
+      gl.disable(gl.DEPTH_TEST);
+      gl.enable(gl.BLEND);
+      gl.blendEquation(gl.MAX);
+      gl.uniform1i(sombra,1);
+      gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,segmentos);
+      gl.disable(gl.BLEND);
+      gl.enable(gl.DEPTH_TEST);
+    }
+    gl.uniform1i(sombra,0);
     gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,partes.length);
     if (gl.isContextLost()) return false;
     return tela.transferToImageBitmap();

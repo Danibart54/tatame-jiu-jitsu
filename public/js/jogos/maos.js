@@ -34,6 +34,17 @@ export function mao(emitir, flexao) {
   }
 }
 
+// Reaproveita somente as três flexões fixas. Nas distâncias intermediárias
+// o ângulo continua sendo calculado sem arredondamento.
+const formas = new Map();
+function segmentosDaMao(flexao) {
+  if (formas.has(flexao)) return formas.get(flexao);
+  const segmentos = [];
+  mao((nome,a,b,ra,rb)=>segmentos.push({a,b,ra,rb}),flexao);
+  if (flexao===0.03 || flexao===0.22 || flexao===0.96) formas.set(flexao,segmentos);
+  return segmentos;
+}
+
 // Os índices de profundidade dos dedos continuam pertencendo à mão original.
 // A geometria auxiliar não entra no cálculo de colisões das poses.
 export function modelarMaos(partes) {
@@ -57,11 +68,39 @@ export function modelarMaos(partes) {
     const apoio = centro[1] <= 13;
     const flexao = apoio ? 0.03 : 0.22 + 0.74*limitar((24-distancia)/17);
     let primeira = true;
-    mao((nome,a,b,ra,rb)=>{
+    for (const {a,b,ra,rb} of segmentosDaMao(flexao)) {
       const segmento = {...p,a:local(a),b:local(b),ra,rb,origem:i};
       if (primeira) partes[i] = segmento;
       else partes.push(segmento);
       primeira = false;
-    }, flexao);
+    }
+  }
+}
+
+// Volume visual sobre os segmentos existentes. Cada detalhe conserva o índice
+// da parte que o sustenta para o recorte da câmera de contato.
+export function modelarCorpo(partes) {
+  modelarMaos(partes);
+  const mistura = (a,b,t) => a.map((x,i)=>x+(b[i]-x)*t);
+  for (let inicio=0; inicio<38; inicio+=19) {
+    const torso=partes[inicio]?.tronco;
+    if (!torso) continue;
+    const { q, cima, lado, frente }=torso;
+    const local = (u,v,w) => q.map((x,i)=>x+lado[i]*u+cima[i]*v+frente[i]*w);
+    const faixa = inicio ? [186,124,25] : [18,56,102];
+    const volume = (id,a,b,ra,rb,tom) => {
+      const origem=inicio+id;
+      partes.push({...partes[origem],origem,a,b,ra,rb,tom,tronco:null});
+    };
+    for(const [sinal,base] of [[1,7],[-1,13]]) {
+      const braco=partes[inicio+base], manga=partes[inicio+base+1], perna=partes[inicio+base+4];
+      // Deltoide, panturrilha e acabamento do punho. As articulações não se deslocam.
+      volume(base,braco.a,mistura(braco.a,braco.b,.23),16,16.5);
+      volume(base+4,mistura(perna.a,perna.b,.22),mistura(perna.a,perna.b,.52),16.4,14);
+      volume(base+1,mistura(manga.a,manga.b,.83),mistura(manga.a,manga.b,.88),11.5,11.1,faixa);
+      // A gola acompanha a rotação do peito até o cruzamento das lapelas.
+      volume(3,local(16*sinal,126,13),local(14*sinal,105,23),4,4.8,faixa);
+      volume(2,local(14*sinal,105,23),local(0,42,24),4.8,4,faixa);
+    }
   }
 }

@@ -131,3 +131,17 @@ main[data-tela="cadeia"] .cab-analise .mov-legenda { margin: 0; flex-wrap: nowra
 .mov-par p { flex-basis:100%; margin:0; padding-inline-start:var(--e-2); border-inline-start:3px solid currentColor; }
 .mov-par .chip { min-height:44px; }
 .mov-par .mov-reagir { border-color:var(--fita); background:var(--superficie); }
+
+.mov-detalhe[hidden] { display: none; }
+.mov-extras label { display: inline-flex; align-items: center; gap: var(--e-2); min-height: 44px; }
+.mov-extras select { width: auto; min-height: 44px; padding: 0 .7rem; }
+.mov-extras input[type=checkbox] { width: 1.25rem; height: 1.25rem; margin: 0; }
+.mov-compara { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.mov-compara [data-vista]::before { content: "Certo"; }
+.mov-compara [data-erro-lado]::before { content: "Erro comum"; }
+.mov-compara [data-vista]::before, .mov-compara [data-erro-lado]::before { display: block; font-weight: 700; margin-bottom: var(--e-2); }
+.mov-compara > * { min-width: 0; }
+.mov-compara .boneco3d-angulos { grid-template-columns: repeat(2, minmax(0,1fr)); }
+@media (max-width: 540px) {
+  .mov-compara { grid-template-columns: minmax(0,1fr); }
+}

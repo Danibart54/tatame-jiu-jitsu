@@ -1,5 +1,5 @@
 import { acelerar, cancelarVolume, iniciarVolume, volumeAtivo, resolucao } from './renderizador.js';
-import { modelarMaos } from './maos.js';
+import { modelarCorpo } from './maos.js';
 // O boneco na tela: gira com o dedo, tem ângulos prontos, destaque, setas e contatos numerados.
 // Em movimento desenha menor para não travar; parado, desenha fino.
 import { esqueleto, VISTAS } from './boneco.js';
@@ -12,7 +12,7 @@ const reduzido = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const misturar = (a, b, u) => ({ ...b, escala: a.escala + (b.escala - a.escala) * u, x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u });
 const MEMORIA = {}; // em movimento, um quadro usa as telas do anterior
 const enquadramentos = new WeakMap();
-function pintarEm(canvas, pose, { largura, proporcao, giro, altura, poses, destaque, fino, margem, silhueta, sombra, mescla, movendo, gpu }) {
+function pintarEm(canvas, pose, { largura, proporcao, giro, altura, poses, destaque, fino, margem, silhueta, sombra, mescla, movendo, gpu, alvo }) {
   const l = Math.max(80, Math.round(largura * fino)), a = Math.round(l * proporcao);
   // Nas transições, a câmera enquadra sempre a mesma lista de poses.
   const anterior = movendo && enquadramentos.get(canvas);
@@ -24,10 +24,14 @@ function pintarEm(canvas, pose, { largura, proporcao, giro, altura, poses, desta
     if (movendo) enquadramentos.set(canvas, { poses, giro, altura, l, a, quadro });
   }
   if (mescla && mescla.u < 1) quadro = misturar(enquadrar(mescla.poses, { giro, altura }, l, a, margem), quadro, mescla.u);
-  if (gpu && acelerar(canvas,pose,quadro,destaque,l,a,gpu)) return { quadro, l, a, acelerado:true };
+  if (alvo) {
+    const [dx,dy] = naTela(quadro, alvo, 0, 0);
+    quadro = { ...quadro, x:quadro.x + dx / quadro.escala, y:quadro.y - dy / quadro.escala, escala:quadro.escala * 1.35 };
+  }
+  if (gpu && acelerar(canvas,pose,quadro,destaque,l,a,gpu,!movendo)) return { quadro, l, a, acelerado:true };
   cancelarVolume(canvas);
   if (canvas.width !== l || canvas.height !== a) { canvas.width = l; canvas.height = a; }
-  const rgba = renderizar(pose, { largura: l, altura: a, giro, altura3d: altura, quadro, destaque, silhueta, sombra: movendo ? false : sombra, modelar: movendo || silhueta || l < 200 ? null : modelarMaos, memoria: movendo ? MEMORIA : null });
+  const rgba = renderizar(pose, { largura: l, altura: a, giro, altura3d: altura, quadro, destaque, silhueta, sombra: movendo ? false : sombra, modelar: movendo || silhueta || l < 200 ? null : modelarCorpo, memoria: movendo ? MEMORIA : null });
   canvas.getContext('2d').putImageData(new ImageData(rgba, l, a), 0, 0);
   return { quadro, l, a, profundidade: rgba.profundidade };
 }
@@ -79,14 +83,14 @@ export function miniatura(el, pose, { camera = [-26, 20], rotulo = '', proporcao
  * cena: troca o que cabe no quadro e leva a câmera até lá sem corte.
  * poses: todas as que vão aparecer (o quadro não pula). contatos: [{ ponto }] numerados sobre o corpo.
  */
-export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotulo, proporcao = 0.66, contatos = [], aoTocar = null, angulos = true, dica = true }) {
+export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotulo, proporcao = 0.66, contatos = [], aoTocar = null, angulos = true, dica = true, acelerarPausa = false }) {
   el.classList.add('boneco3d');
   el.innerHTML = `<div class="boneco3d-palco" tabindex="0" role="${aoTocar ? 'group' : 'img'}"><canvas aria-hidden="true"></canvas><svg class="boneco3d-seta" aria-hidden="true"></svg><div class="boneco3d-marcas"></div></div>
     ${angulos ? `<div class="boneco3d-angulos" role="group" aria-label="Ângulo da vista">${ANGULOS.map(([id, nome]) => `<button type="button" class="chip" data-angulo="${id}" aria-pressed="${id === 'melhor'}">${nome}</button>`).join('')}</div>` : ''}`;
   const palco = el.querySelector('.boneco3d-palco'), canvas = el.querySelector('canvas'), marcas = el.querySelector('.boneco3d-marcas'), seta = el.querySelector('svg');
   palco.setAttribute('aria-label', `${rotulo}${dica ? '. Arraste para girar ou use as setas do teclado' : ''}`);
   palco.style.aspectRatio = `1 / ${proporcao}`;
-  let base = null;
+  let base = null, alvo = null;
   const sentido = () => el.closest('.mov-espelho') ? -1 : 1;
   let [giro, altura] = camera, atual = pose, destaque = [], rumo = null, marcados = contatos, escolhido = -1, fino = 0.75, pedido = 0, descanso = 0, viagem = 0, mescla = null, inicial = camera;
 
@@ -94,9 +98,9 @@ export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotu
     const largura = palco.clientWidth;
     if (!largura) return;
     const t = performance.now(), nitido = Math.min(2, devicePixelRatio || 1);
-    const gpu = movendo && !marcas.childElementCount && volumeAtivo() ? () => atualizar(true) : null;
+    const gpu = (movendo || acelerarPausa) && !marcas.childElementCount && volumeAtivo() ? () => atualizar(movendo) : null;
     const escala = gpu ? resolucao(canvas, largura, nitido) : fino;
-    const r = pintarEm(canvas, atual, { gpu, largura, proporcao, giro, altura, poses, destaque, mescla, movendo, fino: movendo ? escala : Math.min(nitido, 900 / largura) });
+    const r = pintarEm(canvas, atual, { gpu, alvo, largura, proporcao, giro, altura, poses, destaque, mescla, movendo, fino: movendo ? escala : Math.min(nitido, 900 / largura) });
     if (movendo && !r.acelerado) {
       const ms = performance.now() - t;
       if (ms > 24 || ms < 12) fino = limite(fino * (ms > 24 ? 0.72 : 1.08), 0.38, Math.min(1.2, nitido));
@@ -148,7 +152,7 @@ export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotu
     const g0 = giro, a0 = altura, dg = ((g - g0 + 540) % 360) - 180, inicio = performance.now();
     if (reduzido()) { giro = g; altura = a; mescla = null; atualizar(); return; }
     const passo = (agora) => {
-      const t = limite((agora - inicio) / ms, 0, 1), u = t * t * (3 - 2 * t);
+      const t = limite((agora - inicio) / ms, 0, 1), u = t*t*t*(10 + t*(6*t - 15));
       giro = g0 + dg * u; altura = a0 + (a - a0) * u;
       if (mescla) mescla = t < 1 ? { ...mescla, u } : null;
       atualizar(t < 1);
@@ -197,7 +201,7 @@ export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotu
       mescla = suave ? { poses, u: 0 } : null; poses = novas; inicial = nova;
       if (suave) girar(nova[0], nova[1], 'melhor', ms); else { cancelAnimationFrame(viagem); [giro, altura] = nova; botao('melhor'); atualizar(); }
     },
-    mostrar(nova, { destaque: d = [], seta: s = null, movendo = false, apoio = null } = {}) { base = apoio; atual = nova; destaque = d; rumo = s; atualizar(movendo); },
+    mostrar(nova, { destaque: d = [], seta: s = null, movendo = false, apoio = null, seguir = null } = {}) { alvo = seguir; base = apoio; atual = nova; destaque = d; rumo = s; atualizar(movendo); },
   };
 }
 

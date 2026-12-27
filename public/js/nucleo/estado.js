@@ -224,6 +224,23 @@ export function defesasDe(id) {
   return [...new Set((t?.ligacoes ?? []).filter((l) => l.tipo === 'defesa').map((l) => tecnica(l.id)?.id).filter(Boolean))];
 }
 
+/** Um golpe por linha, com as defesas já ligadas a ele na biblioteca. */
+export function treinarDefesas(treinos = estado.treinos, data = hoje()) {
+  const desde = somarDias(data,-29);
+  const recentes = treinos.filter(t=>t.data >= desde && t.data <= data);
+  const ultima = new Map();
+  for (const t of recentes) for (const x of t.placar?.sofri ?? []) {
+    const id = tecnica(x.tecnicaId)?.id;
+    if (id && x.resultado === 'finalizacao' && t.data > (ultima.get(id) ?? '')) ultima.set(id,t.data);
+  }
+  return finalizacoes(recentes).sofri.golpes
+    .filter(([id])=>id)
+    .map(([id,vezes])=>({ id, vezes, defesas:defesasDe(id), ultima:ultima.get(id) }))
+    .filter(g=>g.defesas.length)
+    .sort((a,b)=>b.vezes-a.vezes || b.ultima.localeCompare(a.ultima))
+    .slice(0,3);
+}
+
 /** Ids (com repetição) que entraram em `novo` e não estavam em `velho` (para não contar de novo ao editar). */
 function tecnicasNovas(novo = [], velho = []) {
   const resto = new Map();
