@@ -291,7 +291,10 @@ export function renderTecnica(el, id, irPara) {
         const [{montarMovimento},banco]=await Promise.all([
           import('./movimento.js'),carregarBonecos(t.bloco)
         ]);
-        if(alvo.isConnected)montarMovimento(alvo,t,banco);
+        if(alvo.isConnected)montarMovimento(alvo,t,banco,async id=>{
+          const outra=tecnica(id);
+          return [outra,await carregarBonecos(outra.bloco)];
+        });
       }catch{
         alvo.innerHTML='<p>Não foi possível carregar a animação.</p><button type="button" class="botao secundario">Tentar novamente</button>';
         alvo.querySelector('button').onclick=abrir;

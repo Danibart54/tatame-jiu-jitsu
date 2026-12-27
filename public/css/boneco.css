@@ -126,3 +126,8 @@ main[data-tela="cadeia"] .cab-analise .mov-legenda { margin: 0; flex-wrap: nowra
 .mov-espelho .pegada-corpo canvas { transform: scaleX(-1); }
 .mov-estudo .chip { min-height: 44px; }
 .mov [data-apoios] { margin-block: var(--e-2); line-height: 1.5; }
+
+.mov-par { display:flex; align-items:center; flex-wrap:wrap; gap:var(--e-2); margin-bottom:var(--e-3); }
+.mov-par p { flex-basis:100%; margin:0; padding-inline-start:var(--e-2); border-inline-start:3px solid currentColor; }
+.mov-par .chip { min-height:44px; }
+.mov-par .mov-reagir { border-color:var(--fita); background:var(--superficie); }

@@ -86,3 +86,19 @@ Para auditar o acervo inteiro, execute `node tools/boneco/auditor.mjs`. Nos quad
 - Para as seis sequências do editor, `node tools/boneco/corrigir-legado.mjs` simula a busca por outra dobra com limites de deslocamento. Para gravar, use `--aplicar`. Apenas poses das sequências são elegíveis.
 - Rode `node tools/boneco/focos.mjs --ajustar` para escolher vistas. Use `--novos` em conjunto somente se as poses anteriores continuarem iguais. Gere os dados, confira a visibilidade e rode a biomecânica para verificar as transições e as duas versões.
 - A triagem local usa `node tools/boneco/triagem.mjs`. A opção `--remoto` lê a cópia local do último estado remoto disponível e `--detalhar` inclui as fichas. Nenhuma das duas consulta APIs. O painel mostra o total por estado. Na curadoria programada, o Gemini compara até um trecho por dia, respeitando as reservas da fila gratuita. Em igualdade de tentativas, prioriza obrigatórias, exame e técnicas ainda sem parecer. Uma mudança de pose ou de trecho invalida o parecer anterior. As regras de duas fontes continuam em vigor.
+
+## Lote 3 · Ataque e defesa no exame
+
+[Ver os 64 quadros](../tools/boneco/lote-03.png). Cada linha começa com a execução e termina com o erro comum. As linhas alternam ataque e defesa.
+
+| Ataque | Defesa | O que comparar |
+| --- | --- | --- |
+| G04 Kimura da guarda | S19 | Punho controlado e cotovelo protegido |
+| G06 Omoplata | S25 | Controle da cintura e espaço para rolar |
+| G07 Guilhotina da guarda | S20 | União das mãos e controle do antebraço |
+| M05 Gola cruzada da montada | S22 | Segunda pegada e bloqueio |
+| M07 Armlock da montada | S16 | Giro e proteção do braço |
+
+O azul executa a técnica identificada acima da cena. A troca carrega o outro bloco sob demanda e vai ao quadro de comparação da outra ficha. Cada papel usa sua própria sequência. O vídeo, as anotações e a avaliação permanecem na ficha aberta. A pausa automática vale para a execução correta e pode ser desligada. Os quadros de comparação são referências didáticas. Não indicam um limite seguro para reagir a uma finalização.
+
+Para incluir pares, registre os dois IDs e os índices de reação em `public/js/telas/movimento.js`. Confira os passos das duas fichas, as vistas de detalhe e os cenários de troca em `tools/testar-telas.mjs`.

@@ -7,16 +7,36 @@ import { esc } from '../nucleo/ui.js';
 
 const CAMERA = [-26, 22];
 
-export function montarMovimento(el, t, banco) {
+// Índices independentes. A defesa pode começar antes do encaixe completo.
+export const pares = [
+  ['G04', 'S19', 1, 1, 'Ao sentir o controle do punho, segure a faixa e baixe o cotovelo.'],
+  ['G06', 'S25', 1, 1, 'No giro, antes do controle da cintura, leve o ombro livre ao chão para rolar.'],
+  ['G07', 'S20', 1, 1, 'Com o pescoço envolvido, controle o antebraço antes da extensão da guarda.'],
+  ['M05', 'S22', 1, 1, 'Compare as pegadas. A defesa começa antes de a segunda mão fechar a gola oposta.'],
+  ['M07', 'S16', 2, 1, 'Mantenha as mãos unidas e vire para o braço preso antes da extensão.'],
+];
+
+export function montarMovimento(el, t, banco, carregarPar, troca = null) {
+  const par = carregarPar && pares.find(([a,d]) => a === t.id || d === t.id);
+  const ponto = par && par[t.id === par[0] ? 2 : 3];
   const seq = banco.sequencias.find((s) => s.tecnica_id === t.id);
   if (!seq) throw Error('Sequência indisponível');
+  el.classList.remove('mov-espelho');
   const camera = seq.camera ?? CAMERA, pose = (q) => banco.poses[q.pose];
   el.innerHTML = `<div class="mov-cabeca"><h3>Movimento passo a passo</h3>
       <div class="chips-modo" role="group" aria-label="Versão do movimento"><button class="chip" type="button" data-modo="certo" aria-pressed="true">Certo</button><button class="chip" type="button" data-modo="erro" aria-pressed="false">Erro comum</button></div></div>
+    ${par ? `<div class="mov-par">
+      <div class="chips-modo" role="group" aria-label="Papel do boneco azul">
+        ${['Ataque','Defesa'].map((nome,i)=>`<button type="button" class="chip" data-papel="${par[i]}" aria-pressed="${t.id===par[i]}">${nome}</button>`).join('')}
+      </div>
+      <strong>${esc(t.nome)}</strong>
+      <p class="pequeno" role="status" data-reacao hidden></p>
+    </div>` : ''}
     ${seq.detalhes ? `<div class="mov-dupla"><div data-vista></div>
       <figure class="mov-detalhe"><canvas width="420" height="280" aria-hidden="true"></canvas>
       <figcaption><small></small><strong></strong></figcaption></figure></div>` : '<div data-vista></div>'}
     <div class="mov-extras mov-estudo">
+      ${par ? '<button class="chip" type="button" data-pausa aria-pressed="true">Pausar na reação</button>' : ''}
       <button class="chip" type="button" data-espelho aria-pressed="false">Modo espelho</button>
       <button class="chip" type="button" data-base-mov aria-pressed="false">Peso e apoios</button>
     </div>
@@ -57,16 +77,23 @@ export function montarMovimento(el, t, banco) {
       detalhe.querySelector('small').textContent = `Detalhe do quadro ${k + 1}${foco[4] ? ' · Transparência' : ''}`;
       detalhe.querySelector('strong').textContent = foco[0];
     }
+    if (par) {
+      const aviso = q('[data-reacao]');
+      aviso.hidden = erro;
+      const dica = `Reação no quadro ${ponto + 1} · ${par[4]}`;
+      if (aviso.textContent !== dica) aviso.textContent = dica;
+      aviso.classList.toggle('mov-reagir', !erro && k === ponto);
+    }
     barra.max = lista.length - 1;
     barra.value = tempo;
-    const contador = `Quadro ${k + 1} de ${lista.length}`;
+    const contador = `Quadro ${k + 1} de ${lista.length}${par && !erro && k === ponto ? " · Reação" : ""}`;
     const texto = erro ? (k === lista.length - 1 ? seq.erro.fim : `Erro comum: ${t.erro_comum.replace(/\.$/, '')}.`) : `${t.passos[lista[k].passo].replace(/\.$/, '')}.`;
     barra.setAttribute('aria-valuetext', `${contador} · ${texto}`);
     q('[data-contador]').textContent = contador;
     if (q('.mov-texto').textContent !== texto) q('.mov-texto').textContent = texto;
     q('[data-anterior]').disabled = tempo === 0;
     q('[data-proximo]').disabled = tempo === lista.length - 1;
-    play.textContent = animacao ? 'Pausar' : tempo === lista.length - 1 ? 'Repetir' : 'Assistir';
+    play.textContent = animacao ? 'Pausar' : tempo === lista.length - 1 ? 'Repetir' : par && tempo > 0 ? 'Continuar' : 'Assistir';
     tira.querySelectorAll('button').forEach((b, n) => { if (n === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
   }
   function ir(v) { cancelAnimationFrame(animacao); animacao = 0; mostrar(v); }
@@ -104,6 +131,10 @@ export function montarMovimento(el, t, banco) {
     const quadro = (agora) => {
       if (!el.isConnected) return;
       const v = tempo + Math.min(80, Math.max(0, agora - anterior)) * (lento.getAttribute('aria-pressed') === 'true' ? 0.5 : 1) / (erro ? 1700 : 1300);
+      if (par && !erro && tempo < ponto && v >= ponto && q('[data-pausa]').getAttribute('aria-pressed') === 'true') {
+        ir(ponto);
+        return;
+      }
       if (document.hidden || v >= lista.length - 1) { ir(v); return; }
       anterior = agora;
       mostrar(v, true);
@@ -119,5 +150,33 @@ export function montarMovimento(el, t, banco) {
     });
   }
   montarTira();
-  ir(0);
+  ir(troca ? ponto : 0);
+  if (!par) return;
+  const pausa = q('[data-pausa]');
+  pausa.onclick = () => pausa.setAttribute('aria-pressed', String(pausa.getAttribute('aria-pressed') !== 'true'));
+  const botoes = [...el.querySelectorAll('[data-papel]')];
+  const controles = ['[data-pausa]', '[data-espelho]', '[data-base-mov]', '[data-lento]'];
+  if (troca) {
+    for (const seletor of controles) {
+      if (q(seletor).getAttribute('aria-pressed') !== troca[seletor]) q(seletor).click();
+    }
+    q('[data-papel][aria-pressed="true"]').focus({preventScroll:true});
+  }
+  for (const b of botoes) b.onclick = async () => {
+    if (b.dataset.papel === t.id) { q('[data-modo="certo"]').click(); ir(ponto); return; }
+    ir(tempo);
+    botoes.forEach(o => o.disabled = true);
+    try {
+      const [outra, dados] = await carregarPar(b.dataset.papel);
+      if (!b.isConnected) return;
+      ir(tempo);
+      const ajustes = Object.fromEntries(controles.map(s => [s, q(s).getAttribute('aria-pressed')]));
+      montarMovimento(el, outra, dados, carregarPar, ajustes);
+    } catch {
+      botoes.forEach(o => o.disabled = false);
+      const aviso = q('[data-reacao]');
+      aviso.hidden = false;
+      aviso.textContent = 'Sem acesso ao outro movimento. Tente novamente.';
+    }
+  };
 }

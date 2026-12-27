@@ -35,6 +35,8 @@ const rotas = nomes.map((n) => '#/' + n + (PARAM[n] ? '/' + PARAM[n] : ''));
 // Todas as poses passam pelos testes de unidade; no navegador basta uma ficha por bloco e as obrigatórias.
 const comBoneco=new Set(base.tecnicasComBoneco),blocos=new Set();
 const animadas=base.tecnicas.filter(t=>comBoneco.has(t.id)&&(t.obrigatoria||!blocos.has(t.bloco)&&blocos.add(t.bloco))).map(t=>'#/tecnica/'+t.id);
+const duplas = ['G04','G06','G07','M05','M07'];
+animadas.push(...duplas.map(id=>'#/tecnica/'+id));
 rotas.push(...animadas);
 // Cada assunto de Além do tatame é uma tela.
 const subtelas = /const TELAS = \{([^}]*)\}/.exec(readFileSync(join(publico, 'js/telas/alem.js'), 'utf8'))[1];
@@ -139,6 +141,27 @@ try {
             barra.dispatchEvent(new Event('change'));
             await espera(()=>foto()!==inicial);
             if(foto()===inicial||!area.querySelector('.mov-texto').textContent||area.querySelectorAll('.mov-tira li').length!==+barra.max+1)return false;
+          }
+          if (${duplas.includes(rota.split('/').pop())}) {
+            const q=s=>area.querySelector(s);
+            q('[data-modo=certo]').click();
+            q('[data-espelho]').click();
+            const inicial=q('[data-papel][aria-pressed=true]').dataset.papel;
+            for (let i=0;i<2;i++) {
+              const outro=q('[data-papel][aria-pressed=false]');
+              outro.click();
+              await espera(()=>!outro.isConnected);
+              if(outro.isConnected || !q('[data-reacao].mov-reagir') || !q('.mov-detalhe strong').textContent ||
+                !area.classList.contains('mov-espelho') || q('[data-papel][aria-pressed=true]').dataset.papel!==outro.dataset.papel ||
+                area.scrollWidth>area.clientWidth+1) return false;
+            }
+            if(q('[data-papel][aria-pressed=true]').dataset.papel!==inicial) return false;
+            if(inicial==='G04'){
+              q('[data-modo=certo]').click();
+              q('[data-tocar]').click();
+              await espera(()=>q('[data-tocar]').textContent==='Continuar');
+              if(!q('[data-reacao].mov-reagir') || q('[data-tocar]').textContent!=='Continuar')return false;
+            }
           }
           return true;
         })()`);

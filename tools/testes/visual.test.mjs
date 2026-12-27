@@ -38,3 +38,24 @@ test('a triagem ignora parecer vencido e distingue divergência, espera e vídeo
   assert.equal(triagem([{...t,passos:['outro']}],v,lote).resumo.fila,1);
   assert.equal(triagem([t],[],lote).resumo.semTrecho,1);
 });
+
+test('lote 3 cobre os cinco pares do exame, incluindo reação e erros', async () => {
+  const { pares } = await import('../../public/js/telas/movimento.js');
+  const ids = pares.flatMap(([a,d]) => [a,d]);
+  assert.equal(new Set(ids).size, 10);
+  const ler = nome => JSON.parse(readFileSync('public/data/' + nome + '.json'));
+  const { tecnicas } = ler('tecnicas');
+  for (const [a,d,ia,id,dica] of pares) {
+    assert.ok(dica.trim());
+    for (const [codigo, indice] of [[a,ia],[d,id]]) {
+      const t = tecnicas.find(x => x.id === codigo);
+      assert.ok(t.bloco <= 10);
+      const s = ler('bonecos-' + String(t.bloco).padStart(2,'0')).sequencias.find(x => x.tecnica_id === codigo);
+      assert.ok(s.quadros[indice] && indice > 0 && indice < s.quadros.length - 1);
+      assert.equal(s.detalhes.length, s.quadros.length + s.erro.quadros.length);
+    }
+  }
+  const quadros = auditar(ids);
+  assert.equal(quadros.length, 64);
+  assert.deepEqual(quadros.filter(x => x.avisos.length), []);
+});
