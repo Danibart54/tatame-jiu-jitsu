@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { abrirNavegador, rotas } from './navegador.mjs';
 
 /** Limites para o celular lento. Só mudam com motivo escrito em decisions/. */
-export const LIMITES = { abrir: 7000, voltar: 3500, tela: 900, trava: 700, fluidez: 14, pesoAbertura: 900, alvo: 40 };
+export const LIMITES = { abrir: 7000, voltar: 3500, tela: 900, trava: 700, fluidez: 30, pesoAbertura: 900, alvo: 40 };
 const REDE = { offline: false, latency: 150, downloadThroughput: 200_000, uploadThroughput: 90_000 }; // 1,6 Mb/s e 150 ms
 
 /** Compara as medidas com os limites: lista de { onde, medida, valor, limite }. */
@@ -45,12 +45,39 @@ async function medir({ cpu = 4 } = {}) {
         return{ms:Math.round(ms),trava:Math.round(Math.max(0,...__travas.map(x=>x[1]))),alvos:[...new Set(ruins)].slice(0,4)}})()`);
       m.telas.push({ rota, ms: r.ms, trava: r.trava }); if (r.alvos.length) m.alvos.push(`${rota} ${r.alvos.join(', ')}`);
     }
-    // Fluidez: quantas vezes o desenho do boneco muda por segundo.
-    const contar = (seletor) => `new Promise(async r=>{let n=0,ant='';const t=performance.now(),c=()=>document.querySelector(${JSON.stringify(seletor)});const f=()=>{const x=c();if(x){const d=x.getContext('2d').getImageData(0,0,x.width,x.height).data;let s=x.width;for(let i=0;i<d.length;i+=3989)s=(s*31+d[i])|0;if(s!==ant){n++;ant=s}}if(performance.now()-t<2500)requestAnimationFrame(f);else r(Math.round(n/2.5))};requestAnimationFrame(f)})`;
+    // Conta no máximo uma entrega por ciclo da tela. Ler os pixels a cada
+    // ciclo força cópias da GPU e atrasa a própria animação medida.
+    const contar = seletor => `new Promise(resolve => {
+      let mudou = false, quadros = 0;
+      const inicio = performance.now(), restaurar = [];
+      function observar(proto, metodo) {
+        if (!proto) return;
+        const original = proto[metodo];
+        proto[metodo] = function(...args) {
+          const retorno = original.apply(this,args);
+          if (this.canvas.matches(${JSON.stringify(seletor)}) && this.canvas.isConnected) mudou = true;
+          return retorno;
+        };
+        restaurar.push(() => { proto[metodo] = original; });
+      }
+      observar(CanvasRenderingContext2D.prototype, 'putImageData');
+      observar(globalThis.ImageBitmapRenderingContext?.prototype, 'transferFromImageBitmap');
+      function medir() {
+        if (mudou) quadros++;
+        mudou = false;
+        const tempo = performance.now() - inicio;
+        if (tempo < 2500) requestAnimationFrame(medir);
+        else {
+          restaurar.forEach(fn => fn());
+          resolve(Math.round(quadros * 1000 / tempo));
+        }
+      }
+      requestAnimationFrame(medir);
+    })`;
     await js(`location.hash='#/tecnica/S04'`); await ate(`document.querySelector('#movimento [data-tocar]')`); await js(`document.querySelector('#movimento').scrollIntoView();document.querySelector('#movimento [data-tocar]').click()`);
-    m.fluidez['boneco da ficha'] = await js(contar('#movimento canvas'));
+    m.fluidez['boneco da ficha'] = await js(contar('#movimento .boneco3d-palco canvas'));
     await js(`location.hash='#/cadeia'`); await ate(`document.querySelector('[data-comecar]')`); await js(`document.querySelector('[data-comecar]').click()`); await ate(`document.querySelector('.palco-cena canvas')`);
-    m.fluidez['Cena a cena'] = await js(contar('.palco-cena canvas'));
+    m.fluidez['Cena a cena'] = await js(contar('.palco-cena .boneco3d-palco canvas'));
     // Versão nova no ar: a primeira abertura ainda é a antiga; a nova entra sozinha se ninguém tocou, ou na troca de tela.
     await enviar('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
     const ensaio = (n) => ate(`document.body.dataset.ensaio==='${n}'&&document.querySelector('main h2')`);

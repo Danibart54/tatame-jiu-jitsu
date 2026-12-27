@@ -1,3 +1,4 @@
+import { acelerar, cancelarVolume, iniciarVolume, volumeAtivo, resolucao } from './renderizador.js';
 import { modelarMaos } from './maos.js';
 // O boneco na tela: gira com o dedo, tem ângulos prontos, destaque, setas e contatos numerados.
 // Em movimento desenha menor para não travar; parado, desenha fino.
@@ -11,9 +12,8 @@ const reduzido = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const misturar = (a, b, u) => ({ ...b, escala: a.escala + (b.escala - a.escala) * u, x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u });
 const MEMORIA = {}; // em movimento, um quadro usa as telas do anterior
 const enquadramentos = new WeakMap();
-function pintarEm(canvas, pose, { largura, proporcao, giro, altura, poses, destaque, fino, margem, silhueta, sombra, mescla, movendo }) {
+function pintarEm(canvas, pose, { largura, proporcao, giro, altura, poses, destaque, fino, margem, silhueta, sombra, mescla, movendo, gpu }) {
   const l = Math.max(80, Math.round(largura * fino)), a = Math.round(l * proporcao);
-  if (canvas.width !== l || canvas.height !== a) { canvas.width = l; canvas.height = a; }
   // Nas transições, a câmera enquadra sempre a mesma lista de poses.
   const anterior = movendo && enquadramentos.get(canvas);
   let quadro;
@@ -24,6 +24,9 @@ function pintarEm(canvas, pose, { largura, proporcao, giro, altura, poses, desta
     if (movendo) enquadramentos.set(canvas, { poses, giro, altura, l, a, quadro });
   }
   if (mescla && mescla.u < 1) quadro = misturar(enquadrar(mescla.poses, { giro, altura }, l, a, margem), quadro, mescla.u);
+  if (gpu && acelerar(canvas,pose,quadro,destaque,l,a,gpu)) return { quadro, l, a, acelerado:true };
+  cancelarVolume(canvas);
+  if (canvas.width !== l || canvas.height !== a) { canvas.width = l; canvas.height = a; }
   const rgba = renderizar(pose, { largura: l, altura: a, giro, altura3d: altura, quadro, destaque, silhueta, sombra: movendo ? false : sombra, modelar: movendo || silhueta || l < 200 ? null : modelarMaos, memoria: movendo ? MEMORIA : null });
   canvas.getContext('2d').putImageData(new ImageData(rgba, l, a), 0, 0);
   return { quadro, l, a, profundidade: rgba.profundidade };
@@ -49,7 +52,12 @@ export function pintarCena(canvas, pose, { vista = 'lado', destaque = [], movend
 
 // Muitos desenhos ao mesmo tempo prendem o celular: sai um, a tela responde, sai o próximo.
 const fila = [];
-function andar() { fila.shift()(); if (fila.length) setTimeout(andar); }
+let ultimaAnimacao = -Infinity;
+function andar() {
+  if (performance.now() - ultimaAnimacao < 160) { setTimeout(andar, 180); return; }
+  fila.shift()();
+  if (fila.length) setTimeout(andar);
+}
 const naFila = (f) => { if (fila.push(f) === 1) setTimeout(andar); };
 
 /** Desenho parado, sem botões. Só pinta quando aparece na tela. */
@@ -86,8 +94,10 @@ export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotu
     const largura = palco.clientWidth;
     if (!largura) return;
     const t = performance.now(), nitido = Math.min(2, devicePixelRatio || 1);
-    const r = pintarEm(canvas, atual, { largura, proporcao, giro, altura, poses, destaque, mescla, movendo, fino: movendo ? fino : Math.min(nitido, 900 / largura) });
-    if (movendo) {
+    const gpu = movendo && !marcas.childElementCount && volumeAtivo() ? () => atualizar(true) : null;
+    const escala = gpu ? resolucao(canvas, largura, nitido) : fino;
+    const r = pintarEm(canvas, atual, { gpu, largura, proporcao, giro, altura, poses, destaque, mescla, movendo, fino: movendo ? escala : Math.min(nitido, 900 / largura) });
+    if (movendo && !r.acelerado) {
       const ms = performance.now() - t;
       if (ms > 24 || ms < 12) fino = limite(fino * (ms > 24 ? 0.72 : 1.08), 0.38, Math.min(1.2, nitido));
     }
@@ -105,7 +115,7 @@ export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotu
       onde[i][0] -= (dx || 1) * f; onde[i][1] -= dy * f; onde[j][0] += (dx || 1) * f; onde[j][1] += dy * f;
     }
     etiquetas.forEach((m, i) => { m.style.transform = `translate(${limite(onde[i][0], 16, largura - 16).toFixed(1)}px,${limite(onde[i][1], 16, largura * proporcao - 16).toFixed(1)}px)`; });
-    seta.innerHTML = '';
+    if (seta.firstChild) seta.replaceChildren();
     if (rumo) {
       const [a, b] = rumo.map((p) => naTela(r.quadro, p, r.l, r.a).map((v) => v * k)), d = Math.hypot(b[0] - a[0], b[1] - a[1]);
       if (d > 26) {
@@ -128,8 +138,9 @@ export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotu
   // Câmera e corpos podem pedir desenho no mesmo quadro: sai um desenho só, e nenhum pedido cancela o do outro.
   let emMovimento = false;
   function atualizar(movendo = false) {
+    if (movendo) ultimaAnimacao = performance.now();
     clearTimeout(descanso); emMovimento = movendo;
-    pedido ||= requestAnimationFrame(() => { pedido = 0; if (!el.isConnected) return; desenhar(emMovimento); if (emMovimento) descanso = setTimeout(() => atualizar(), 140); });
+    pedido ||= requestAnimationFrame(() => { pedido = 0; if (!el.isConnected) return; desenhar(emMovimento); if (emMovimento && dedo) descanso = setTimeout(() => atualizar(), 180); });
   }
   const botao = (id) => el.querySelectorAll('[data-angulo]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.angulo === id)));
   function girar(g, a, id = '', ms = 420) {
@@ -157,7 +168,7 @@ export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotu
     dedo = [e.pointerId, e.clientX, e.clientY];
     botao(''); atualizar(true);
   };
-  palco.onpointerup = palco.onpointercancel = () => { dedo = null; };
+  palco.onpointerup = palco.onpointercancel = () => { if (dedo && emMovimento) atualizar(); dedo = null; };
   palco.onkeydown = (e) => {
     const passo = { ArrowLeft: [-15, 0], ArrowRight: [15, 0], ArrowUp: [0, 10], ArrowDown: [0, -10] }[e.key];
     if (!passo || e.target !== palco) return;
@@ -170,7 +181,15 @@ export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotu
     marcas.querySelectorAll('button').forEach((b) => { b.onclick = () => aoTocar(+b.dataset.marca); });
     atualizar();
   }
-  if ('ResizeObserver' in globalThis) new ResizeObserver(() => atualizar()).observe(palco);
+  if ('ResizeObserver' in globalThis) {
+    let larguraAnterior;
+    new ResizeObserver(([entrada]) => {
+      const largura = entrada.contentRect.width;
+      if (larguraAnterior !== undefined && largura !== larguraAnterior) atualizar(emMovimento);
+      larguraAnterior = largura;
+    }).observe(palco);
+  }
+  iniciarVolume();
   marcar(contatos);
   return {
     marcar, girar,

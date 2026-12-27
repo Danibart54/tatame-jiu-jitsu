@@ -182,6 +182,7 @@ try {
     }
     const luta = await avaliar(`(async () => {
       const seguintes = ${JSON.stringify(seguintes)}, q = (s) => document.querySelector(s), todos = (s) => [...document.querySelectorAll(s)];
+      const visivel = () => todos('.palco-cena .boneco3d-palco canvas').find(c => getComputedStyle(c).visibility === 'visible');
       const ate = async (f, o) => { for (let i = 0; i < 160; i++) { const x = f(); if (x) return x; await new Promise((z) => setTimeout(z, 50)); } throw Error('não chegou: ' + o); };
       try {
         location.hash = '#/jogar'; await ate(() => q('a[href="#/cadeia"]'), 'área Jogar'); location.hash = '#/cadeia';
@@ -191,12 +192,28 @@ try {
           if (q('.resultado')) break;
           await ate(() => todos('.alternativa').length === 3, 'opções de ' + id);
           if (${semBoneco} !== !!q('.passos-cena, .palco-cena[hidden]')) return 'modo do boneco trocado';
-          if (!${semBoneco} && q('.palco-cena canvas').toDataURL().length < 2000) return 'boneco em branco em ' + id;
+          if (!${semBoneco} && visivel().toDataURL().length < 2000) return 'boneco em branco em ' + id;
           const certa = seguintes[id];
           if (!decisoes) { todos('.alternativa').find((b) => b.dataset.op !== certa).click(); await ate(() => q('.explicacao .tit') && todos('.alternativa').length === 2, 'explicação do erro'); if (document.activeElement !== q('.explicacao .tit')) return 'o foco não foi para a explicação'; }
           todos('.alternativa').find((b) => b.dataset.op === certa).click(); id = certa; decisoes++;
-          // Os corpos têm de andar de um golpe para o outro: conta quantas vezes o boneco é redesenhado.
-          if (!${semBoneco} && decisoes === 1) { const x = CanvasRenderingContext2D.prototype, era = x.putImageData; let n = 0; x.putImageData = function (...a) { n++; return era.apply(this, a); }; await new Promise((z) => setTimeout(z, 1000)); x.putImageData = era; if (n < 6) return 'a passagem entre as técnicas ficou parada (' + n + ' desenhos)'; }
+          // Compare a imagem exibida, tanto em WebGL quanto no desenho local.
+          if (!${semBoneco} && decisoes === 1) {
+            const amostra = document.createElement('canvas'), fotos = new Set();
+            amostra.width = 96;
+            amostra.height = 54;
+            const ctx = amostra.getContext('2d', {willReadFrequently:true});
+            const inicio = performance.now();
+            while (performance.now() - inicio < 1000) {
+              const tela = visivel();
+              if (tela) {
+                ctx.clearRect(0,0,96,54);
+                ctx.drawImage(tela,0,0,96,54);
+                fotos.add(amostra.toDataURL());
+              }
+              await new Promise(z => setTimeout(z,45));
+            }
+            if (fotos.size < 6) return 'a passagem entre as técnicas ficou parada (' + fotos.size + ' imagens distintas)';
+          }
           (await ate(() => q('[data-continuar]'), 'encaixe de ' + id)).click();
           if (document.documentElement.scrollWidth > innerWidth + 1) return 'passa da largura';
         }

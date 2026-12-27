@@ -31,9 +31,9 @@ export function detalhe(pose, [, alvo, giro, inclinacao, transparente], largura 
   return { pixels, ids, raio: raio * escala };
 }
 
-export function pintarDetalhe(canvas, pose, dados) {
+export function pintarDetalhe(canvas, pose, dados, pronto) {
   const { width, height } = canvas, ctx = canvas.getContext('2d');
-  const { pixels, raio } = detalhe(pose, dados, width, height);
+  const { pixels, raio } = pronto ?? detalhe(pose, dados, width, height);
   ctx.putImageData(new ImageData(pixels, width, height), 0, 0);
   ctx.beginPath();
   ctx.arc(width / 2, height / 2, raio + (dados[1].includes('.mao_') ? 28 : 12), 0, 2 * Math.PI);

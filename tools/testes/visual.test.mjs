@@ -59,3 +59,12 @@ test('lote 3 cobre os cinco pares do exame, incluindo reação e erros', async (
   assert.equal(quadros.length, 64);
   assert.deepEqual(quadros.filter(x => x.avisos.length), []);
 });
+
+test('reutilizar o trajeto mantém articulações, apoios e a troca de direção',()=>{
+  const p=posesMontadas(), memoria={};
+  for(const [a,b] of [['g04-1','g04-2'],['g04-2','g04-1'],['s25-1','s25-2'],['m07-1','m07-2']]){
+    for(const t of [0,.1,.35,.5,.82,.25,1]){
+      assert.deepEqual(transicao(p[a],p[b],t,memoria),transicao(p[a],p[b],t));
+    }
+  }
+});

@@ -56,13 +56,49 @@ export function montarMovimento(el, t, banco, carregarPar, troca = null) {
   const reduzido = matchMedia('(prefers-reduced-motion: reduce)');
   const vista = montarVista(q('[data-vista]'), { pose: pose(seq.quadros[0]), poses: [...seq.quadros, ...seq.erro.quadros].map(pose), camera, rotulo: pose(seq.quadros[0]).sozinho ? `${t.nome}: você de azul` : `${t.nome}: você de azul e o parceiro de amarelo` });
   const detalhe = q('.mov-detalhe');
-  let ultimo;
+  // Prepare só o próximo detalhe. Calcular todos durante a abertura disputa
+  // processamento com a reprodução e pode atrasar o primeiro movimento.
+  const imagens = new Map(), trajetoria = {};
+  let ultimo, anterior, preparador, descanso, indisponivel = false;
+  function encerrarDetalhes() {
+    clearTimeout(descanso);
+    preparador?.terminate();
+    preparador = null;
+  }
+  function proximoDetalhe(indice) {
+    if (indice >= lista.length) return encerrarDetalhes();
+    if (imagens.has(indice) || indisponivel || !globalThis.Worker) return;
+    const {width: largura, height: altura} = detalhe.querySelector('canvas');
+    const offset = erro ? seq.quadros.length : 0;
+    try {
+      if (!preparador) {
+        const worker = preparador = new Worker(new URL('../jogos/detalhe-worker.js', import.meta.url), { type: 'module' });
+        worker.onerror = () => {
+          if (worker !== preparador) return;
+          indisponivel = true;
+          encerrarDetalhes();
+        };
+        worker.onmessage = ({data: {indice, raio, buffer}}) => {
+          if (worker !== preparador) return;
+          if (!detalhe.isConnected) return encerrarDetalhes();
+          imagens.set(indice, { pixels: new Uint8ClampedArray(buffer), raio });
+          if (indice === lista.length - 1) encerrarDetalhes();
+        };
+      }
+      clearTimeout(descanso);
+      descanso = setTimeout(encerrarDetalhes, 15000);
+      preparador.postMessage({ indice, pose: pose(lista[indice]), foco: seq.detalhes[offset + indice], largura, altura });
+    } catch {
+      indisponivel = true;
+      encerrarDetalhes();
+    }
+  }
   let erro = false, lista = seq.quadros, tempo = 0, animacao = 0;
 
   function mostrar(v, movendo = false) {
     tempo = Math.max(0, Math.min(lista.length - 1, v));
     const i = Math.floor(tempo), j = Math.min(lista.length - 1, i + 1), k = Math.round(tempo), u = tempo - i;
-    const p = reduzido.matches || !u ? pose(lista[reduzido.matches ? k : i]) : transicao(pose(lista[i]), pose(lista[j]), u * u * (3 - 2 * u));
+    const p = reduzido.matches || !u ? pose(lista[reduzido.matches ? k : i]) : transicao(pose(lista[i]), pose(lista[j]), u * u * (3 - 2 * u), trajetoria);
     const apoio = q('[data-apoios]').hidden ? null : equilibrio(p);
     if (apoio) {
       const contatos = [...new Set(apoio.apoios.map(x=>x.nome))].join(', ');
@@ -70,12 +106,19 @@ export function montarMovimento(el, t, banco, carregarPar, troca = null) {
       if (q('[data-apoios]').textContent!==legenda) q('[data-apoios]').textContent=legenda;
     }
     vista.mostrar(p, { apoio, destaque: lista[k].destaque, seta: movendo || !k ? null : maiorCaminho(pose(lista[k - 1]), pose(lista[k]), lista[k].destaque), movendo });
+    barra.value = tempo;
+    const acao = animacao ? 'Pausar' : tempo === lista.length - 1 ? 'Repetir' : par && tempo > 0 ? 'Continuar' : 'Assistir';
+    if (play.textContent !== acao) play.textContent = acao;
+    const inicio = tempo === 0, fim = tempo === lista.length - 1;
+    if (anterior === lista[k] && !inicio && !fim && movendo) return;
+    anterior = inicio || fim ? null : lista[k];
     if (detalhe && ultimo !== lista[k]) {
       ultimo = lista[k];
       const foco = seq.detalhes[(erro ? seq.quadros.length : 0) + k];
-      pintarDetalhe(detalhe.querySelector('canvas'), pose(ultimo), foco);
+      pintarDetalhe(detalhe.querySelector('canvas'), pose(ultimo), foco, imagens.get(k));
       detalhe.querySelector('small').textContent = `Detalhe do quadro ${k + 1}${foco[4] ? ' · Transparência' : ''}`;
       detalhe.querySelector('strong').textContent = foco[0];
+      proximoDetalhe(k + 1);
     }
     if (par) {
       const aviso = q('[data-reacao]');
@@ -84,8 +127,7 @@ export function montarMovimento(el, t, banco, carregarPar, troca = null) {
       if (aviso.textContent !== dica) aviso.textContent = dica;
       aviso.classList.toggle('mov-reagir', !erro && k === ponto);
     }
-    barra.max = lista.length - 1;
-    barra.value = tempo;
+
     const contador = `Quadro ${k + 1} de ${lista.length}${par && !erro && k === ponto ? " · Reação" : ""}`;
     const texto = erro ? (k === lista.length - 1 ? seq.erro.fim : `Erro comum: ${t.erro_comum.replace(/\.$/, '')}.`) : `${t.passos[lista[k].passo].replace(/\.$/, '')}.`;
     barra.setAttribute('aria-valuetext', `${contador} · ${texto}`);
@@ -93,11 +135,14 @@ export function montarMovimento(el, t, banco, carregarPar, troca = null) {
     if (q('.mov-texto').textContent !== texto) q('.mov-texto').textContent = texto;
     q('[data-anterior]').disabled = tempo === 0;
     q('[data-proximo]').disabled = tempo === lista.length - 1;
-    play.textContent = animacao ? 'Pausar' : tempo === lista.length - 1 ? 'Repetir' : par && tempo > 0 ? 'Continuar' : 'Assistir';
+
     tira.querySelectorAll('button').forEach((b, n) => { if (n === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
   }
   function ir(v) { cancelAnimationFrame(animacao); animacao = 0; mostrar(v); }
   function montarTira() {
+    barra.max = lista.length - 1;
+    encerrarDetalhes();
+    imagens.clear();
     tira.innerHTML = lista.map((x, i) => `<li><button type="button" data-quadro="${i}" aria-label="Quadro ${i + 1}: ${esc(erro ? 'erro comum' : t.passos[x.passo])}"><span></span><b aria-hidden="true">${i + 1}</b></button></li>`).join('');
     const poses = lista.map(pose);
     tira.querySelectorAll('button').forEach((b, i) => { miniatura(b.firstElementChild, poses[i], { camera, proporcao: 0.72, poses }); b.onclick = () => ir(i); });
@@ -118,6 +163,7 @@ export function montarMovimento(el, t, banco, carregarPar, troca = null) {
   q('[data-proximo]').onclick = () => ir(Math.floor(tempo) + 1);
   lento.onclick = () => lento.setAttribute('aria-pressed', String(lento.getAttribute('aria-pressed') !== 'true'));
   el.querySelectorAll('[data-modo]').forEach((b) => { b.onclick = () => {
+    if (erro === (b.dataset.modo === 'erro')) { ir(0); return; }
     erro = b.dataset.modo === 'erro';
     lista = erro ? seq.erro.quadros : seq.quadros;
     el.querySelectorAll('[data-modo]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
@@ -171,6 +217,7 @@ export function montarMovimento(el, t, banco, carregarPar, troca = null) {
       if (!b.isConnected) return;
       ir(tempo);
       const ajustes = Object.fromEntries(controles.map(s => [s, q(s).getAttribute('aria-pressed')]));
+      encerrarDetalhes();
       montarMovimento(el, outra, dados, carregarPar, ajustes);
     } catch {
       botoes.forEach(o => o.disabled = false);

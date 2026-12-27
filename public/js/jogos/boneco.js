@@ -79,7 +79,7 @@ const rodarEm=(v,n,g)=>add(add(mul(v,Math.cos(g)),mul(vezes(n,v),Math.sin(g))),m
 // Um membro de uma pose a outra: a ponta vai pelo menor arco e a dobra gira em volta do próprio membro.
 // Ângulo por ângulo, o joelho dava meia-volta de repente quando o membro passava pela vertical.
 // `altura(t)` é a da raiz do membro: se o caminho curto levaria a junta para baixo do tatame, ela dá a volta por cima.
-function interpolarMembro(a,b,t,altura,braco){
+function prepararMembro(a,b,altura,braco){
   const u=vetor(a,1),v=vetor(b,1),fora=(p,e)=>{const q=sub(p,mul(e,dot(p,e)));return norm(q)>1e-6?unit(q):unit(vezes(e,Math.abs(e[1])<.9?[0,1,0]:[1,0,0]))};
   const pu=fora(vetor(a.slice(3),1),u),pv=fora(vetor(b.slice(3),1),v),g=Math.acos(Math.max(-1,Math.min(1,dot(u,v))));
   const n=norm(vezes(u,v))>1e-6?unit(vezes(u,v)):vezes(u,pu),volta=rodarEm(pv,n,-g),d=Math.atan2(dot(vezes(pu,volta),u),dot(pu,volta));
@@ -98,8 +98,11 @@ function interpolarMembro(a,b,t,altura,braco){
     return false;
   };
   const outra=d>0?d-2*Math.PI:d+2*Math.PI;
-  const [eixo,polo]=em(t,salta(d)&&!salta(outra)?outra:d);
-  return [...graus(eixo),mix(a[2],b[2],t),...graus(polo)];
+  const giro=salta(d)&&!salta(outra)?outra:d;
+  return t=>{
+    const [eixo,polo]=em(t,giro);
+    return [...graus(eixo),mix(a[2],b[2],t),...graus(polo)];
+  };
 }
 // Altura da raiz do membro no meio do caminho.
 function raizY(x,y,t,k){
@@ -112,9 +115,16 @@ export function afundado(pose,p,e=esqueleto(pose)){
   const c=e[p==='voce'?'azul':'laranja'],raiz=(m,r)=>e.membros.filter(x=>x.id.startsWith(`${p}.${m}`)).map(x=>x.pontos[0][1]-r);
   return Math.max(0,-7-Math.min(c.cabeca[1]-36.5,c.ombro[1]-27.5,c.quadril[1]-27.5,...raiz('braco',19),...raiz('perna',21)));
 }
-export function interpolar(a,b,t){
+// Ao reproduzir quadros fixos, os testes de colisão da trajetória dependem
+// apenas das duas poses. Editores usam a versão sem memória para poses mutáveis.
+export function interpolar(a,b,t,memoria){
   if(t<=0)return a;
   if(t>=1)return b;
+  let caminhos;
+  if(memoria){
+    if(memoria.a!==a || memoria.b!==b) Object.assign(memoria,{a,b,caminhos:{}});
+    caminhos=memoria.caminhos;
+  }
   const pose=structuredClone(t<.5?a:b);
   for(const p of pessoas){
     const x=a[p],y=b[p];
@@ -123,7 +133,11 @@ export function interpolar(a,b,t){
     pose[p].pe=mix(x.pe,y.pe,t);
     for(const k of ['tronco','cabeca','giro',...partes]){
       const u=x.angulos[k],v=y.angulos[k];
-      pose[p].angulos[k]=Array.isArray(u)?interpolarMembro(u,v,t,h=>raizY(x,y,h,k),k.startsWith('braco')):interpolarAngulo(u,v,t);
+      if(!Array.isArray(u)){pose[p].angulos[k]=interpolarAngulo(u,v,t);continue}
+      const chave=p+'.'+k;
+      const caminho=caminhos?.[chave]??prepararMembro(u,v,h=>raizY(x,y,h,k),k.startsWith('braco'));
+      if(caminhos)caminhos[chave]=caminho;
+      pose[p].angulos[k]=caminho(t);
     }
   }
   // No meio de um rolamento o corpo não atravessa o tatame.

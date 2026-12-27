@@ -25,8 +25,8 @@ export function equilibrio(pose) {
 
 // Mantém extremidades plantadas quando permanecem no mesmo lugar nos dois quadros.
 // A junta continua resolvida com os mesmos comprimentos de osso do modelo.
-export function transicao(a,b,t) {
-  const p=interpolar(a,b,t);
+export function transicao(a,b,t,memoria) {
+  const p=interpolar(a,b,t,memoria);
   if (t<=0 || t>=1) return p;
   const x=esqueleto(a), y=esqueleto(b), e=esqueleto(p);
   for(const [i,m] of e.membros.entries()) {

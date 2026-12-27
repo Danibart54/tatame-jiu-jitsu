@@ -146,7 +146,7 @@ function mostrar(v, movendo = false) {
   const em = u && !corte ? l[j] : perto;
   if (em.trecho !== p.trecho) { p.trecho = em.trecho; p.vista.cena(posesDo(em.trecho), em.camera, { suave: movendo && !corte && !reduzido(), ms: EMENDA }); }
   p.q('[data-vista]').style.opacity = u && corte && movendo ? String(Math.abs(u - 0.5) * 2) : '';
-  p.vista.mostrar(!u ? l[i].pose : corte ? perto.pose : interpolar(l[i].pose, l[j].pose, u * u * (3 - 2 * u)), { destaque: l[i].trecho === l[j].trecho ? perto.destaque : [], movendo });
+  p.vista.mostrar(!u ? l[i].pose : corte ? perto.pose : interpolar(l[i].pose, l[j].pose, u * u * (3 - 2 * u), p.trajetoria ??= {}), { destaque: l[i].trecho === l[j].trecho ? perto.destaque : [], movendo });
   return perto;
 }
 
