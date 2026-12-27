@@ -1,5 +1,5 @@
 // Service worker: app instalável e utilizável offline (os vídeos precisam de internet).
-const VERSAO = 'tatame-v91-59df9f00cf';
+const VERSAO = 'tatame-v92-59df9f00cf';
 const ARQUIVOS = [
   // Página e aparência
   './', 'css/alem.css', 'css/app.css', 'css/arvore.css', 'css/balanco.css', 'css/boneco.css', 'css/componentes.css', 'css/criador.css', 'css/faixas.css',
@@ -13,9 +13,10 @@ const ARQUIVOS = [
   // Regras de treino e estudo
   'js/regras/adaptativo.js', 'js/regras/alem.js', 'js/regras/balanco.js', 'js/regras/buscas.js', 'js/regras/caderno.js', 'js/regras/comparar.js',
   'js/regras/conquistas-jogo.js', 'js/regras/dna.js', 'js/regras/evolucao.js', 'js/regras/exame.js', 'js/regras/explorador.js', 'js/regras/faixas.js',
-  'js/regras/filmar.js', 'js/regras/foco.js', 'js/regras/mapa-jogo.js', 'js/regras/missoes.js', 'js/regras/mobilidade-dados.js', 'js/regras/padroes.js',
-  'js/regras/planejamento.js', 'js/regras/pretreino.js', 'js/regras/professor-particular.js', 'js/regras/professor.js', 'js/regras/rascunho-treino.js',
-  'js/regras/revisar-rola.js', 'js/regras/rolas.js', 'js/regras/simulado.js', 'js/regras/sinta.js', 'js/regras/treinador.js',
+  'js/regras/filmar.js', 'js/regras/foco.js', 'js/regras/manutencao.js', 'js/regras/mapa-jogo.js', 'js/regras/missoes.js',
+  'js/regras/mobilidade-dados.js', 'js/regras/padroes.js', 'js/regras/planejamento.js', 'js/regras/pretreino.js', 'js/regras/professor-particular.js',
+  'js/regras/professor.js', 'js/regras/rascunho-treino.js', 'js/regras/revisar-rola.js', 'js/regras/rolas.js', 'js/regras/simulado.js',
+  'js/regras/sinta.js', 'js/regras/treinador.js',
   // Jogos e boneco
   'js/jogos/acervo.js', 'js/jogos/apoios.js', 'js/jogos/atlas.js', 'js/jogos/baralho.js', 'js/jogos/boneco.js', 'js/jogos/boneco3d.js',
   'js/jogos/cena.js', 'js/jogos/conserta.js', 'js/jogos/detalhe-worker.js', 'js/jogos/detalhe.js', 'js/jogos/domino.js', 'js/jogos/emenda.js',

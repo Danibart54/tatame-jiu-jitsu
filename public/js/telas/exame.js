@@ -19,6 +19,7 @@ function resumoHoje(p) {
   const partes = [
     h.novas.length && n(h.novas.length, 'técnica nova', 'técnicas novas'),
     h.revisoes.length && n(h.revisoes.length, 'revisão', 'revisões'),
+    h.conferir.length && `${h.conferir.length} para conferir`,
     h.reforco.length && `${h.reforco.length} para reforçar`,
   ].filter(Boolean);
   if (partes.length) return `${partes.join(', ').replace(/, ([^,]*)$/, ' e $1')} para hoje.`;
@@ -94,12 +95,13 @@ export function mostrarPlanoExame(alvo, irPara) {
     <section class="cartao exame-hoje" aria-labelledby="t-exame-dia">
       <h4 id="t-exame-dia">Hoje</h4>
       <p>${resumoHoje(p)}</p>
+      ${p.hoje.conferir.length ? `<p class="apoio"><strong>Ainda está na mão?</strong> ${p.hoje.conferir.map((t) => esc(t.nome)).join(' e ')}. Você já dominou; é só para conferir. Sem passar no quiz, a técnica volta às três revisões.</p>` : ''}
       ${botaoHtml(p)}
       ${p.hoje.opcionais ? `<p class="apoio">Se sobrar tempo, há mais ${n(p.hoje.opcionais, 'revisão', 'revisões')} em <a href="#/hoje">Hoje</a>.</p>` : ''}
     </section>
     ${simuladoHtml()}
     <h4>Semana a semana</h4>
-    <p class="apoio">Cada técnica passa pelo quiz uma vez. As três revisões são cobradas das obrigatórias e do que você errar. O que ficar para trás é redistribuído na segunda-feira.</p>
+    <p class="apoio">Cada técnica passa pelo quiz uma vez. As três revisões são cobradas das obrigatórias e do que você errar. Obrigatória dominada volta para conferir depois de 45 dias e perto do exame. O que ficar para trás é redistribuído na segunda-feira.</p>
     <ol class="exame-semanas">${p.semanas.map(semanaHtml).join('')}</ol>
   </div>`;
   ligarExame(alvo, p, irPara);

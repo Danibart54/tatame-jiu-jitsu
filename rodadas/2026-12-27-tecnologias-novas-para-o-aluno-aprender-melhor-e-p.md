@@ -37,12 +37,12 @@ Quem coordena atualiza este cartão entre as fases. É só ele que passa para a 
 
 ## Decisão
 
-Nada foi implementado. As três primeiras linhas mudam o app e dependem do dono.
+O dono aprovou as duas primeiras no mesmo dia, e elas foram feitas junto com a correção da política de `/index.html`. O resto não foi implementado.
 
 | Candidata | Decisão | Por quê | Medida | Conferir em |
 | --- | --- | --- | --- | --- |
-| Conferência das 6 obrigatórias: 45 dias depois da última prova e uma vez entre 21 e 11 dias antes do exame, até 2 por dia, na vaga do reforço | Propor ao dono | Na simulação de 120 dias, só 0,3 das 6 tinha prova recente no exame; com a regra, 6 | Aprovação de primeira. 90% ou mais: passar para 90 dias. Abaixo de 70%: baixar para 21 | após 10 conferências |
-| "Escreva os passos" no Exame simulado | Propor ao dono | Mostra qual passo sumiu. O texto não é salvo, só os passos que faltaram | 8 tentativas em 4 dias diferentes. Menos de 4: retirar | 30 dias após entrar |
+| Conferência das 6 obrigatórias: 45 dias depois da última prova e uma vez entre 21 e 11 dias antes do exame, até 2 por dia, na vaga do reforço | Aprovada e feita | Na simulação de 120 dias, só 0,3 das 6 tinha prova recente no exame; com a regra, 6 | Aprovação de primeira. 90% ou mais: passar para 90 dias. Abaixo de 70%: baixar para 21 | após 10 conferências |
+| "Escreva os passos" no Exame simulado | Aprovada e feita | Mostra qual passo sumiu. O texto não é salvo, só quantos passos vieram | 8 tentativas em 4 dias diferentes. Menos de 4: retirar | 30 dias após entrar |
 | Boneco no tatame pela câmera (USDZ, Quick Look; `<model>` no Safari 27) | Teste com uma técnica | Não pesa no app nem exige serviço. Falta provar no iPhone com o app instalado | Abre, em tamanho real, e volta ao app | no teste |
 | Mapa do código em `tools/mapa.mjs`, sem dependência | Entra na próxima mudança de código | Protótipo leu 117 módulos em 0,03 s; mostra 10 imports subindo de camada | Zero ciclo; a lista dos 10 só diminui | 25/01/2027 |
 | Checagem de tipos (`tsc --checkJs`) | Espera | 30 avisos em `regras/` e no que elas importam, 209 no app; nenhum defeito confirmado | — | — |
@@ -50,7 +50,7 @@ Nada foi implementado. As três primeiras linhas mudam o app e dependem do dono.
 | IA dentro do navegador | Não entra | Resposta técnica sem duas fontes; nenhum relato de sucesso no iPhone encontrado | — | — |
 | Voz pela web | Não entra | Relatos de falha no app instalado. O ditado do teclado já escreve nos campos | — | — |
 
-**Defeito achado no caminho:** em `firebase.json`, a política de `/index.html` usa `https://*.googleapis.com`. `decisions/2026-12-25.md` diz que isso saiu. Gravidade baixa. Corrigir igualando à de `/`, com teste de que as duas são iguais.
+**Defeito achado no caminho (corrigido):** em `firebase.json`, a política de `/index.html` usa `https://*.googleapis.com`. `decisions/2026-12-25.md` diz que isso saiu. Gravidade baixa. Corrigir igualando à de `/`, com teste de que as duas são iguais.
 
 ## Fontes externas
 

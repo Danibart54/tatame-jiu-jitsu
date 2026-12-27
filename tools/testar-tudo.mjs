@@ -24,6 +24,7 @@ export const ETAPAS = [
   ['Sincronização', ['tools/testar-sincronia.mjs']],
   ['Telas no navegador', ['tools/testar-telas.mjs'], 'lenta'],
   ['Simulado, treino de defesa e replay 3D', ['tools/testar-exame3d.mjs'], 'lenta'],
+  ['Escrita de memória e conferência', ['tools/testar-escrita.mjs'], 'lenta'],
   ['Leitor de tela, teclado e contraste', ['tools/medir-acesso.mjs'], 'lenta'],
   ['Ataques de propósito', ['tools/atacar.mjs'], 'lenta'],
 ];
@@ -45,7 +46,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   // As mais demoradas entram primeiro. O navegador fica para o fim: disputando processador, ele falha por tempo.
   // Com 8 núcleos ou mais cabem três navegadores juntos; no GitHub (4 núcleos) vai um de cada vez.
   const fila = ETAPAS.map((e, k) => [e, k]).filter(([[nome, , lenta], k]) => !(rapido && lenta && (resultado[k] = { nome, estado: 'não executado' })));
-  const navegador = fila.filter(([[, args]]) => /testar-telas|medir-acesso|atacar/.test(args[0])), juntas = fila.filter((x) => !navegador.includes(x)).reverse();
+  const navegador = fila.filter(([[, args]]) => /testar-telas|testar-escrita|medir-acesso|atacar/.test(args[0])), juntas = fila.filter((x) => !navegador.includes(x)).reverse();
   const nucleos = availableParallelism(), dividir = (lista, n) => Promise.all(Array.from({ length: Math.max(1, n) }, async () => { while (lista.length) await rodar(...lista.shift()); }));
   await dividir(juntas, Math.min(5, nucleos - 1));
   await dividir(navegador.reverse(), nucleos >= 8 ? 3 : 1);

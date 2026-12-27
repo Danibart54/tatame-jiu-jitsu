@@ -1,5 +1,6 @@
 // Plano até o dia do exame. Só lê os registros: não cria treino, não muda revisão nem meta.
 import { ultimos } from './simulado.js';
+import { conferencias } from './manutencao.js';
 import { deChave, diferencaDias, hoje as dataHoje, inicioSemana, somarDias } from '../nucleo/datas.js';
 
 // Quem faz o primeiro quiz até aqui ainda consegue as revisões de 1, 3 e 7 dias antes do exame.
@@ -95,6 +96,7 @@ export function planoExame(estado, tecnicas, hoje = dataHoje()) {
   const vencidas = roteiro.filter((t) => p(t.id).revisao?.proxima <= hoje);
   const essencial = (t) => t.obrigatoria || ultimaAprovada.get(t.id) === false;
   const revisoes = vencidas.filter(essencial).sort(ordem);
+  const conferir = diaDeEstudo ? conferencias(estado, roteiro, hoje, data) : [];
   const opcionais = vencidas.length - revisoes.length;
   const acerto = (t) => (p(t.id).perguntas ? p(t.id).acertos / p(t.id).perguntas : 0);
   // Sem técnica nova para ver: volta ao que travou no simulado e, depois, ao que está mais fraco.
@@ -102,10 +104,10 @@ export function planoExame(estado, tecnicas, hoje = dataHoje()) {
   const travou = (t) => praticou.has(t.id) && praticou.get(t.id).r !== 'fez';
   const feitasHoje = roteiro.filter((t) => p(t.id).ultima === hoje).length;
   const reforco = pendentes.length || novasDeHoje.length || !diaDeEstudo ? [] : estudadas
-    .filter((t) => p(t.id).ultima !== hoje && !revisoes.includes(t))
+    .filter((t) => p(t.id).ultima !== hoje && !revisoes.includes(t) && !conferir.includes(t))
     .sort((a, b) => Number(travou(b)) - Number(travou(a)) || Number(!!b.obrigatoria && !p(b.id).dominada) - Number(!!a.obrigatoria && !p(a.id).dominada) ||
       acerto(a) - acerto(b) || (p(a.id).ultima ?? '').localeCompare(p(b.id).ultima ?? ''))
-    .slice(0, Math.max(0, REFORCO_DIA - feitasHoje - revisoes.length));
+    .slice(0, Math.max(0, REFORCO_DIA - feitasHoje - revisoes.length - conferir.length));
   const obrigatorias = roteiro.filter((t) => t.obrigatoria);
 
   return {
@@ -113,8 +115,8 @@ export function planoExame(estado, tecnicas, hoje = dataHoje()) {
     total: roteiro.length, estudadas: estudadas.length, pendentes: pendentes.length,
     obrigatorias: obrigatorias.length, dominadas: obrigatorias.filter((t) => p(t.id).dominada).length,
     porDia: somaDias ? Math.ceil(aDividir / somaDias) : 0,
-    hoje: { estudo: diaDeEstudo, novas: novasHoje, feitas: novasDeHoje.length, revisoes, opcionais, reforco,
-      fila: [...revisoes, ...novasHoje, ...reforco].map((t) => t.id) },
+    hoje: { estudo: diaDeEstudo, novas: novasHoje, feitas: novasDeHoje.length, revisoes, conferir, opcionais, reforco,
+      fila: [...revisoes, ...conferir, ...novasHoje, ...reforco].map((t) => t.id) },
     adiantar: pendentes.slice(0, 3).map((t) => t.id),
   };
 }
