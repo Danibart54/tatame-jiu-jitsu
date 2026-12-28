@@ -1681,6 +1681,10 @@
     {
       "id": "L14",
       "tipo": "vizinho"
+    },
+    {
+      "id": "ES68",
+      "tipo": "defesa"
     }
   ],
   "L06": [
@@ -1695,18 +1699,30 @@
     {
       "id": "L07",
       "tipo": "vizinho"
+    },
+    {
+      "id": "ES68",
+      "tipo": "defesa"
     }
   ],
   "L07": [
     {
       "id": "L03",
       "tipo": "continuacao"
+    },
+    {
+      "id": "ES68",
+      "tipo": "defesa"
     }
   ],
   "L08": [
     {
       "id": "L09",
       "tipo": "continuacao"
+    },
+    {
+      "id": "ES68",
+      "tipo": "defesa"
     }
   ],
   "L09": [
@@ -1717,6 +1733,10 @@
     {
       "id": "M08",
       "tipo": "variacao"
+    },
+    {
+      "id": "ES67",
+      "tipo": "defesa"
     }
   ],
   "L10": [
@@ -1763,6 +1783,10 @@
     {
       "id": "FA05",
       "tipo": "vizinho"
+    },
+    {
+      "id": "ES68",
+      "tipo": "defesa"
     }
   ],
   "L15": [
@@ -1883,6 +1907,10 @@
     {
       "id": "CA08",
       "tipo": "vizinho"
+    },
+    {
+      "id": "ES01",
+      "tipo": "defesa"
     }
   ],
   "M05": [
@@ -1903,6 +1931,10 @@
     {
       "id": "M13",
       "tipo": "continuacao"
+    },
+    {
+      "id": "ES52",
+      "tipo": "defesa"
     }
   ],
   "M07": [
@@ -1953,6 +1985,10 @@
     {
       "id": "M07",
       "tipo": "continuacao"
+    },
+    {
+      "id": "ES45",
+      "tipo": "defesa"
     }
   ],
   "M14": [
@@ -1999,6 +2035,10 @@
     {
       "id": "NE04",
       "tipo": "vizinho"
+    },
+    {
+      "id": "RP27",
+      "tipo": "defesa"
     }
   ],
   "C02": [
@@ -2611,6 +2651,10 @@
     {
       "id": "RA07",
       "tipo": "continuacao"
+    },
+    {
+      "id": "RP26",
+      "tipo": "defesa"
     }
   ],
   "GM10": [
@@ -2935,6 +2979,10 @@
     {
       "id": "PE09",
       "tipo": "vizinho"
+    },
+    {
+      "id": "ES56",
+      "tipo": "defesa"
     }
   ],
   "PE04": [
@@ -3151,6 +3199,10 @@
     {
       "id": "FA12",
       "tipo": "vizinho"
+    },
+    {
+      "id": "ES37",
+      "tipo": "defesa"
     }
   ],
   "FA04": [
@@ -3523,6 +3575,10 @@
     {
       "id": "S16",
       "tipo": "defesa"
+    },
+    {
+      "id": "ES52",
+      "tipo": "defesa"
     }
   ],
   "M09": [
@@ -3590,6 +3646,140 @@
     },
     {
       "id": "S21",
+      "tipo": "vizinho"
+    }
+  ],
+  "ES01": [
+    {
+      "id": "S02",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "S11",
+      "tipo": "vizinho"
+    },
+    {
+      "id": "ES02",
+      "tipo": "vizinho"
+    }
+  ],
+  "ES02": [
+    {
+      "id": "R17",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "S02",
+      "tipo": "variacao"
+    }
+  ],
+  "RP23": [
+    {
+      "id": "R23",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "S11",
+      "tipo": "variacao"
+    },
+    {
+      "id": "ES02",
+      "tipo": "vizinho"
+    }
+  ],
+  "RP26": [
+    {
+      "id": "P10",
+      "tipo": "continuacao"
+    }
+  ],
+  "RP27": [
+    {
+      "id": "P19",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "S09",
+      "tipo": "variacao"
+    },
+    {
+      "id": "S10",
+      "tipo": "vizinho"
+    }
+  ],
+  "ES37": [
+    {
+      "id": "P03",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "ES42",
+      "tipo": "variacao"
+    }
+  ],
+  "ES45": [
+    {
+      "id": "P23",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "S16",
+      "tipo": "vizinho"
+    },
+    {
+      "id": "S17",
+      "tipo": "variacao"
+    }
+  ],
+  "ES52": [
+    {
+      "id": "S16",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "S23",
+      "tipo": "variacao"
+    },
+    {
+      "id": "S01",
+      "tipo": "vizinho"
+    }
+  ],
+  "ES67": [
+    {
+      "id": "P23",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "ES32",
+      "tipo": "variacao"
+    },
+    {
+      "id": "S12",
+      "tipo": "vizinho"
+    }
+  ],
+  "ES68": [
+    {
+      "id": "R23",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "ES67",
+      "tipo": "vizinho"
+    },
+    {
+      "id": "S22",
+      "tipo": "vizinho"
+    }
+  ],
+  "ES56": [
+    {
+      "id": "P10",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "P08",
       "tipo": "vizinho"
     }
   ]

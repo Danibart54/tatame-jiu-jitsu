@@ -1,7 +1,10 @@
 // Uma expansão não substitui o vídeo da ficha. Os candidatos ficam no cofre até a revisão.
 import {propostaAula,consolidarAula,fonteGuias} from './aulas-guias.mjs';
 import {consultarVideos} from './apis.mjs';
+import {fileURLToPath} from 'node:url';
+import {lerEstado} from './cota.mjs';
 
+const ligacoes=lerEstado(fileURLToPath(new URL('../../data/ligacoes.json',import.meta.url)),{});
 const DUAS='A técnica já tem duas demonstrações ou candidatos ativos.';
 
 // Com `recusar`, o item com problema fica de fora e os outros entram. Sem ele, qualquer erro barra o lote.
@@ -32,6 +35,8 @@ export async function ampliar(banco,lote,itens,consultar=consultarVideos,recusar
     // o título do vídeo, como fonte para o nome enviado à análise.
     if(nova===true && /^DF\d{2}$/.test(id)) {
       const guias=fonteGuias().filter(g=>g.defende?.includes(ataque_id));
+      // Sem guia e com defesa ligada, ela já virou técnica: o vídeo é o da ficha.
+      if(!guias.length && (ligacoes[ataque_id]??[]).some(l=>l.tipo==='defesa')) { negar(posicao,'A defesa desse ataque já é uma técnica.'); continue; }
       if(guias.length===1) ({id,nome}=guias[0]);
     }
     if(nova===true) {

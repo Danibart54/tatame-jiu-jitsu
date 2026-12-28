@@ -1,5 +1,777 @@
 [
   {
+    "id": "ES01",
+    "nome": "Descer a montada alta com molduras",
+    "bloco": 24,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Montada – por baixo",
+    "posicao_chegada": "Montada – por baixo",
+    "objetivo_tipo": "sair",
+    "objetivo": "Fazer quem está perto das suas axilas voltar para a barriga, onde as saídas funcionam",
+    "prerequisito": "Queixo baixo e cotovelos fechados, sem esticar os braços",
+    "passos": [
+      "Mãos perto do pescoço, queixo baixo e cotovelos fechados",
+      "Antebraços na dobra do quadril dele quando ele mexer o peso",
+      "Subir o quadril só um pouco para aliviar o peso",
+      "Fugir o quadril em passos curtos até ele descer para a barriga"
+    ],
+    "pontos_atencao": [
+      "Braços dobrados, nunca esticados",
+      "Aproveitar a hora em que ele troca a pegada",
+      "Emendar outra saída assim que ele descer"
+    ],
+    "erro_comum": "Esticar os braços no peito dele, em vez de apoiar no quadril",
+    "principios": [
+      {
+        "id": "espaco",
+        "principal": true
+      },
+      {
+        "id": "protecao",
+        "principal": false
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Fica na montada baixa e abaixa o peso para frear você",
+    "continuacao": "S02",
+    "conexoes": [
+      "S02",
+      "S11",
+      "M04",
+      "ES02"
+    ],
+    "videos": [
+      {
+        "youtube_id": "zx9d48Nlmyg",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=zx9d48Nlmyg",
+        "conferido": {
+          "titulo": "BJJ Basics: High Mount Escape Guard Recovery, Base Out and or Leg Lock",
+          "canal": "Ante Dzolic",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "ES01",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-24-a.json",
+      "perguntas": [
+        {
+          "id": "ES01-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Ele está com os joelhos nas suas axilas e bem parado. O que você faz antes de tentar sair?",
+          "alternativas": [
+            "Gira o quadril de lado e puxa o joelho até o cotovelo dele",
+            "Encaixa os antebraços no quadril dele com toda a força, na hora",
+            "Leva as mãos ao peito dele e estica os cotovelos até abrir espaço",
+            "Fecha os cotovelos e fica pronto para a próxima troca de peso dele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Com ele tão alto, o seu joelho não alcança o corpo dele.",
+            "O lugar é certo, mas com o peso assentado a moldura não entra.",
+            "Braço esticado debaixo da montada alta vira armlock.",
+            "Contra o peso assentado a moldura não entra. A folga aparece quando ele se mexe."
+          ]
+        },
+        {
+          "id": "ES01-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Você empurra o peito dele e ele logo gira para o armlock. Qual foi a causa?",
+          "alternativas": [
+            "Seu queixo ficou colado no peito durante a força",
+            "Seus dois braços ficaram retos, longe do corpo",
+            "Seus pés ficaram perto demais do seu quadril",
+            "Seu quadril ficou baixo na hora da pegada"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Queixo baixo protege o pescoço e não entrega o braço.",
+            "Reto e longe do corpo, o braço já está meio caminho no armlock.",
+            "Pés perto do quadril são bons para a ponte.",
+            "O quadril ajuda a sair, mas quem entregou o braço foi o empurrão."
+          ]
+        },
+        {
+          "id": "ES01-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.1",
+            "objetivo"
+          ],
+          "enunciado": "Por que a moldura vai na dobra do quadril dele, e não no peito?",
+          "alternativas": [
+            "O quadril dele é a parte que segura essa montada",
+            "É o lado em que o joelho perde o contato e fica leve",
+            "É ali que o seu cotovelo fica dobrado e protege o pescoço",
+            "É ali que a pegada na faixa trava os dois braços dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Quem segura a montada alta é o quadril. O peito pode subir e ele continua no lugar.",
+            "O joelho dele continua no chão enquanto ele desce.",
+            "Com os antebraços no quadril, o pescoço depende do queixo baixo.",
+            "A moldura usa os antebraços, e não uma pegada na faixa."
+          ]
+        },
+        {
+          "id": "ES01-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "S02.passos.1"
+          ],
+          "enunciado": "Ele desceu para a sua barriga e abaixou o peso para te frear. O que vem agora?",
+          "alternativas": [
+            "Fugir de lado, com o cotovelo no joelho dele",
+            "Levar as mãos ao joelho dele e empurrar com o braço reto",
+            "Abraçar as costas dele e colar o quadril no quadril dele",
+            "Segurar a moldura, com o cotovelo por dentro"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "A montada baixa já permite a saída de cotovelo. Emendar evita que ele suba outra vez.",
+            "O braço reto volta a ficar exposto e não move o joelho.",
+            "Colar os quadris tira o espaço que você acabou de ganhar.",
+            "A moldura já cumpriu o papel; a pausa devolve a ele o tempo de subir."
+          ]
+        },
+        {
+          "id": "ES01-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.2",
+            "passos.3"
+          ],
+          "enunciado": "Você faz uma ponte enorme e volta ao mesmo lugar, sem mexer o quadril de lado. O que acontece?",
+          "alternativas": [
+            "Ele sobe e desce com você, ainda perto das suas axilas",
+            "Ele perde a base e cai para o lado da sua moldura",
+            "Ele abre os joelhos e o seu cotovelo entra por dentro",
+            "Ele troca o ataque e entrega a pegada do seu pescoço"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Só a fuga de quadril muda o lugar em que ele cai.",
+            "Sem prender o braço e o pé dele, a ponte reta não derruba.",
+            "Os joelhos continuam apertados nas suas axilas.",
+            "Nada na ponte reta obriga ele a largar o que segura."
+          ]
+        },
+        {
+          "id": "ES01-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "objetivo",
+            "S02.objetivo"
+          ],
+          "enunciado": "A saída de cotovelo devolve a guarda. O que esta técnica entrega, de diferente?",
+          "alternativas": [
+            "Uma guarda aberta, com os pés no quadril e os braços livres",
+            "Uma meia guarda, com a perna dele presa pelo seu calcanhar",
+            "Uma posição por cima, com o ângulo do ombro já ganho",
+            "Uma montada mais baixa, para as outras saídas darem certo"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Isso é o fim de outra saída, que vem depois desta.",
+            "Prender a perna já é outra saída da montada.",
+            "Quem inverte é a barrigada, com braço e pé presos.",
+            "Aqui você ainda termina montado, só que em um lugar melhor."
+          ]
+        },
+        {
+          "id": "ES01-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.1"
+          ],
+          "enunciado": "Ele solta uma mão do chão para procurar a sua gola. Como usar esse instante?",
+          "alternativas": [
+            "Controlar a manga antes de ela chegar ao pescoço",
+            "Entrar com os antebraços no quadril dele",
+            "Levar a mão ao joelho dele e fugir o quadril reto",
+            "Proteger a gola com a mão do mesmo lado"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Segura uma mão só, e ele continua alto do mesmo jeito.",
+            "A troca de pegada alivia o peso. É a hora de armar a moldura.",
+            "Sem a moldura no quadril, ele acompanha a sua fuga.",
+            "Protege, mas deixa a chance passar e ele continua alto."
+          ]
+        },
+        {
+          "id": "ES01-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.3"
+          ],
+          "enunciado": "Você sempre faz ele descer, e ele sempre volta a subir. O que falta?",
+          "alternativas": [
+            "Abrir as mãos para pegar a gola dele durante a fuga",
+            "Manter o antebraço no quadril por mais tempo",
+            "Fazer a ponte na direção da cabeça, com o queixo alto",
+            "Aproveitar a descida dele para sair de uma vez"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Mãos na gola abrem os seus cotovelos.",
+            "A moldura já funcionou; segurar por mais tempo não termina a saída.",
+            "Queixo alto expõe o pescoço e a direção não muda a pausa.",
+            "Descer é só o meio do caminho. A pausa é o que deixa ele subir."
+          ]
+        }
+      ],
+      "ancora_memoria": "Primeiro ele desce, depois eu saio.",
+      "dica_drill": "Um minuto: o parceiro fica na montada alta, sem atacar; você arma os antebraços e o faz descer um palmo de cada vez."
+    }
+  },
+  {
+    "id": "ES02",
+    "nome": "Saída da montada arrastando o pé dele",
+    "bloco": 24,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Montada – por baixo",
+    "posicao_chegada": "Meia guarda – por baixo",
+    "objetivo_tipo": "sair",
+    "objetivo": "Puxar o pé dele para o meio das suas pernas e recuperar a meia guarda",
+    "prerequisito": "Antebraços no quadril dele e o pé dele perto do seu quadril",
+    "passos": [
+      "Antebraços no quadril dele e corpo um pouco de lado",
+      "Subir o quadril de leve para aliviar o pé dele",
+      "Encaixar o calcanhar por cima do pé dele",
+      "Arrastar o pé para o meio e fechar as pernas"
+    ],
+    "pontos_atencao": [
+      "Perna de baixo reta no tatame, sem deixar lugar para o pé dele se esconder",
+      "Usar o calcanhar, não a ponta do pé",
+      "Fechar os joelhos na mesma hora"
+    ],
+    "erro_comum": "Arrastar o pé e demorar a fechar as pernas, e ele volta à montada",
+    "principios": [
+      {
+        "id": "espaco",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Abaixa o peito e tenta te deixar de costas no chão",
+    "continuacao": "R17",
+    "conexoes": [
+      "S02",
+      "R17"
+    ],
+    "videos": [
+      {
+        "youtube_id": "KirbkTs_Bk4",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=KirbkTs_Bk4",
+        "conferido": {
+          "titulo": "BJJ / Nogi Mount escape - heel drag elbow knee",
+          "canal": "Liam H Wandi",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Pare se o joelho de um dos dois girar com o pé preso.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "ES02",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-24-a.json",
+      "perguntas": [
+        {
+          "id": "ES02-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "prerequisito"
+          ],
+          "enunciado": "Montada baixa, e o pé dele está solto ao lado do seu quadril. Como começar a pescar esse pé?",
+          "alternativas": [
+            "Usar a ponta do pé por baixo, para ganhar ângulo",
+            "Subir um pouco e pôr o calcanhar por cima do pé dele",
+            "Prender o pé com a mão e puxar o joelho dele para o seu peito",
+            "Prender a perna por fora, antes de mexer o quadril"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "A ponta escorrega, e levantar não leva o pé ao meio.",
+            "O alívio tira o peso do pé, e o calcanhar entra por cima dele.",
+            "A mão no pé abre o seu cotovelo e não move a perna.",
+            "Por fora o pé não entra, e sem alívio ele nem sai do chão."
+          ]
+        },
+        {
+          "id": "ES02-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "Você trouxe o pé dele para o meio, ajeitou os braços e ele voltou à montada. O que falhou?",
+          "alternativas": [
+            "Os joelhos ficaram abertos depois do arrasto",
+            "O calcanhar entrou por cima do pé, longe do ângulo de baixo",
+            "Os antebraços ficaram no quadril, longe do pescoço",
+            "O quadril subiu antes de o pé dele se mexer"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "A meia guarda só existe quando os joelhos fecham. A pausa devolve a perna a ele.",
+            "Por cima é o jeito certo; ele chegou ao meio.",
+            "Os antebraços no quadril ajudam a segurar o peso.",
+            "Subir antes é o que alivia o peso do pé."
+          ]
+        },
+        {
+          "id": "ES02-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.1",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Para que serve o pequeno alívio de quadril antes do arrasto?",
+          "alternativas": [
+            "Vira o corpo dele e abre o caminho para a sua pegada",
+            "Solta o seu quadril da pressão e fecha a guarda",
+            "Solta o pé dele, que fica preso no tatame pelo peso",
+            "Abre o ângulo entre o seu joelho e o cotovelo"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O alívio é curto e não vira ninguém.",
+            "Ninguém fecha a guarda aqui; o alvo é uma perna só.",
+            "Com o pé carregado, o calcanhar puxa e nada anda.",
+            "Isso é parte de outra saída, a de cotovelo."
+          ]
+        },
+        {
+          "id": "ES02-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "R17.passos.0"
+          ],
+          "enunciado": "Meia guarda feita, ele abaixa o peito para te achatar. O que buscar?",
+          "alternativas": [
+            "Abrir os joelhos e devolver a perna para fugir o quadril",
+            "Deitar as costas no tatame e abraçar a cabeça dele",
+            "Esticar os dois cotovelos contra o ombro dele",
+            "Ficar de lado e passar o braço por baixo do dele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Abrir as pernas joga fora a meia guarda.",
+            "Costas no chão é justamente o que ele quer.",
+            "Braço esticado cansa e vira alvo de chave.",
+            "De lado e com esse braço, você não fica achatado e já prepara a raspagem."
+          ]
+        },
+        {
+          "id": "ES02-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Você pesca o pé, mas a sua outra perna está dobrada e longe do chão. O que ele consegue fazer?",
+          "alternativas": [
+            "Trazer o joelho até a axila e prender o ombro por dentro",
+            "Girar o quadril e atacar o seu cotovelo no armlock",
+            "Esconder o pé embaixo dela e escapar do arrasto",
+            "Cruzar os tornozelos e apertar o seu quadril na guarda"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Subir a montada não depende dessa perna.",
+            "A posição da sua perna não entrega o braço.",
+            "A perna reta no chão fecha esse esconderijo.",
+            "Quem está montado não fecha guarda."
+          ]
+        },
+        {
+          "id": "ES02-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "objetivo",
+            "S01.passos.0"
+          ],
+          "enunciado": "A barrigada precisa prender um braço dele. Por que o arrasto do pé dispensa isso?",
+          "alternativas": [
+            "Ele não cai para o lado, só perde a posição da perna",
+            "O calcanhar prende a perna e o ombro ao mesmo tempo",
+            "A pegada na gola substitui o controle do cotovelo",
+            "O pé dele cruza por cima e tranca o braço de apoio"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Sem virada, o braço de apoio dele não atrapalha.",
+            "O calcanhar só alcança o pé.",
+            "Não há pegada na gola nesta saída.",
+            "O pé vai para o meio das suas pernas, longe do braço."
+          ]
+        },
+        {
+          "id": "ES02-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3"
+          ],
+          "enunciado": "O pé dele travou nas suas pernas e o joelho começou a girar. O que fazer?",
+          "alternativas": [
+            "Puxar o calcanhar rápido e tirar o pé no tranco",
+            "Subir a ponte e virar o corpo dele por cima do ombro",
+            "Fechar os joelhos com força e girar para o lado preso",
+            "Parar, soltar o pé e recomeçar do quadril"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "O tranco é o que machuca.",
+            "Com o pé preso, a virada passa toda pelo joelho.",
+            "Isso aumenta a torção no joelho.",
+            "O joelho não gira bem com o pé preso. Vale para os dois."
+          ]
+        },
+        {
+          "id": "ES02-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.0",
+            "passos.1"
+          ],
+          "enunciado": "O calcanhar está no lugar, você puxa e o pé dele nem se mexe. Qual ajuste resolve?",
+          "alternativas": [
+            "Subir o quadril, tirar o peso do pé dele e puxar",
+            "Fechar os joelhos primeiro, com o pé ainda por fora",
+            "Levar as mãos ao tornozelo dele e abrir os cotovelos",
+            "Trocar o calcanhar pela ponta do pé e subir o joelho"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "O pé não anda porque está carregado. Falta o alívio na hora do arrasto.",
+            "Pernas fechadas não deixam o pé entrar.",
+            "As mãos saem da moldura e o seu pescoço fica livre.",
+            "A ponta segura menos que o calcanhar."
+          ]
+        }
+      ],
+      "ancora_memoria": "Calcanhar pesca, joelhos fecham.",
+      "dica_drill": "Um minuto: o parceiro monta leve; você alivia o quadril, pesca o pé com o calcanhar e fecha as pernas, trocando de lado."
+    }
+  },
+  {
+    "id": "RP23",
+    "nome": "Saída da montada com impulso das pernas (kipping escape)",
+    "bloco": 24,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Montada – por baixo",
+    "posicao_chegada": "Meia guarda – por baixo",
+    "objetivo_tipo": "sair",
+    "objetivo": "Abrir espaço entre os quadris com um tranco curto e pôr o joelho para dentro",
+    "prerequisito": "Antebraços por dentro, apoiados no quadril dele",
+    "passos": [
+      "Antebraços por dentro, no quadril dele",
+      "Subir o quadril e logo deixar cair",
+      "Manter os braços firmes para o quadril dele ficar no alto",
+      "Chutar as pernas, virar de lado e encaixar o joelho"
+    ],
+    "pontos_atencao": [
+      "A queda do quadril abre o espaço, não a subida",
+      "Braços por dentro antes do impulso",
+      "Sair em ângulo, e não reto"
+    ],
+    "erro_comum": "Fazer só a ponte e não deixar o quadril cair depois",
+    "principios": [
+      {
+        "id": "espaco",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Volta a pesar contra o joelho que entrou",
+    "continuacao": "R23",
+    "conexoes": [
+      "S02",
+      "R23",
+      "S11",
+      "ES02"
+    ],
+    "videos": [
+      {
+        "youtube_id": "zZvC5BVY0ms",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=zZvC5BVY0ms",
+        "conferido": {
+          "titulo": "The Kipping Escape From Mount (No-Gi BJJ)",
+          "canal": "Brian Glick",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "j9QZ2cad6k8",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=j9QZ2cad6k8",
+        "conferido": {
+          "titulo": "Gordon Ryan Mount Escape (Kipping Escape)",
+          "canal": "MastersmokeABUSE",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "RP23",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-24-a.json",
+      "perguntas": [
+        {
+          "id": "RP23-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "prerequisito",
+            "passos.0"
+          ],
+          "enunciado": "Você quer usar o impulso, mas seus braços estão por fora das coxas dele. O que fazer primeiro?",
+          "alternativas": [
+            "Pôr os braços por dentro, no quadril dele",
+            "Chutar as pernas com força e girar o quadril para o lado de fora",
+            "Prender um braço por dentro e travar o pé do mesmo lado",
+            "Abraçar as coxas dele e subir a ponte com o ombro"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Sem os braços por dentro, nada segura ele no alto quando você cai.",
+            "O chute vem depois. Sem moldura, ele desce junto com você.",
+            "Esse é o começo da barrigada.",
+            "O abraço cola os dois corpos, e o espaço some."
+          ]
+        },
+        {
+          "id": "RP23-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Sua ponte é alta, mas o joelho nunca acha espaço para entrar. O que está errado?",
+          "alternativas": [
+            "O corpo vira de lado antes de a perna encolher",
+            "O quadril fica no alto e não cai de repente",
+            "O antebraço está no quadril, e devia ir ao pescoço",
+            "O impulso sai em ângulo, e não na linha da cabeça"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Virar de lado abre o caminho do joelho.",
+            "Subir leva ele junto. O vão nasce quando o seu quadril cai e o dele fica.",
+            "No quadril é o lugar certo da moldura.",
+            "O ângulo ajuda o joelho a entrar."
+          ]
+        },
+        {
+          "id": "RP23-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.2",
+            "objetivo"
+          ],
+          "enunciado": "Qual é o trabalho dos braços durante a queda do quadril?",
+          "alternativas": [
+            "Proteger a gola e deixar o cotovelo perto do pescoço",
+            "Empurrar o peito dele até o cotovelo ficar reto",
+            "Segurar o quadril dele no alto enquanto o seu desce",
+            "Puxar o quadril dele para o lado em que o joelho entra"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "É importante na montada, mas não abre o vão.",
+            "Braço reto no peito vira alvo e não segura o quadril.",
+            "Se os braços cedem, ele cai junto e o vão se fecha.",
+            "Puxar aproxima os corpos."
+          ]
+        },
+        {
+          "id": "RP23-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "R23.passos.0"
+          ],
+          "enunciado": "O joelho entrou, e ele volta a pesar contra ele. Como aproveitar?",
+          "alternativas": [
+            "Usar esse joelho como escudo no peito dele e buscar a raspagem",
+            "Tirar o joelho e repetir o impulso com o quadril mais alto",
+            "Abraçar o pescoço dele e colar o peito no peito dele",
+            "Girar de quatro e proteger a nuca com os cotovelos"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "O peso contra o escudo dá o empurrão de que a raspagem precisa.",
+            "Você jogaria fora o que acabou de ganhar.",
+            "Colar o peito derruba o escudo.",
+            "Dar as costas com um joelho já dentro é andar para trás."
+          ]
+        },
+        {
+          "id": "RP23-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.1",
+            "passos.2"
+          ],
+          "enunciado": "Quadril sobe e cai bem, mas seus cotovelos dobram na queda. Qual é o resultado?",
+          "alternativas": [
+            "Ele gira o quadril e oferece o pé para o arrasto",
+            "Ele cai junto com você e falta espaço para o joelho",
+            "Ele perde o joelho de apoio e fecha a sua guarda",
+            "Ele voa por cima da sua cabeça e solta a pegada"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Nada na queda obriga ele a girar.",
+            "O espaço dependia da moldura firme.",
+            "Quem está por cima não fecha a guarda.",
+            "O impulso é curto, não é para lançar ninguém."
+          ]
+        },
+        {
+          "id": "RP23-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "passos.1",
+            "S01.passos.2"
+          ],
+          "enunciado": "Barrigada e kipping começam subindo o quadril. Onde está a diferença?",
+          "alternativas": [
+            "Aqui o braço dele é preso, e na barrigada fica solto",
+            "Aqui a saída é pelo ângulo de cima, e na barrigada é por baixo",
+            "Aqui o ombro gira, e na barrigada ele fica no tatame",
+            "Aqui a subida prepara, e quem abre espaço para sair é a queda"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "É o contrário: a barrigada é que prende o braço.",
+            "Quem termina por cima é a barrigada; aqui o joelho entra por baixo.",
+            "Na barrigada a ponte passa por cima do ombro.",
+            "Na barrigada a subida vira o parceiro. No kipping ela dá o tempo da queda."
+          ]
+        },
+        {
+          "id": "RP23-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "O vão abriu por um instante. Como encaixar o joelho antes que ele feche?",
+          "alternativas": [
+            "Encolher as pernas para virar de lado",
+            "Esticar as pernas e buscar o quadril dele com os pés",
+            "Segurar o vão com os antebraços antes de mexer o pé",
+            "Subir o quadril de novo e ficar reto na ponte"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "De lado, o joelho passa pelo ângulo. É o fim do mesmo movimento.",
+            "Pernas esticadas ficam presas embaixo dele.",
+            "O vão dura um instante, e a pausa fecha tudo.",
+            "Outra subida cola os corpos."
+          ]
+        },
+        {
+          "id": "RP23-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.1",
+            "prerequisito"
+          ],
+          "enunciado": "Você repete o impulso várias vezes, cansa e ele só balança. O que conferir antes de tentar outra vez?",
+          "alternativas": [
+            "Se os antebraços estão mesmo por dentro, no quadril dele",
+            "Se o quadril sobe acima da linha do seu ombro",
+            "Se o pé dele está preso do mesmo lado do ombro",
+            "Se a primeira pegada está funda e o cotovelo perto"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Sem essa base, a força do impulso se perde.",
+            "Altura não resolve; o que abre espaço é a queda.",
+            "Esse controle é da barrigada.",
+            "A saída não usa pegada na gola."
+          ]
+        }
+      ],
+      "ancora_memoria": "Sobe, cai, encolhe.",
+      "dica_drill": "Um minuto: sem força, com o parceiro montado; antebraços no quadril dele, sobe, cai e entra um joelho."
+    }
+  },
+  {
     "obrigatoria": false,
     "id": "RP25",
     "nome": "Saída do triângulo de corpo nas costas",
@@ -262,6 +1034,526 @@
       ],
       "ancora_memoria": "Pescoço, lado da trava, pé no chão.",
       "dica_drill": "Um minuto: o parceiro fecha o triângulo de corpo sem apertar; com uma mão no pescoço, você acha a trava e cai para o lado dela."
+    }
+  },
+  {
+    "id": "RP26",
+    "nome": "Saída do lockdown por cima",
+    "bloco": 24,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Lockdown (meia guarda travada) – por cima",
+    "posicao_chegada": "Meia guarda – por cima",
+    "objetivo_tipo": "sair",
+    "objetivo": "Tirar a tensão da perna travada e soltar o joelho para voltar a passar",
+    "prerequisito": "Crossface e peso à frente, sem puxar o pé preso",
+    "passos": [
+      "Crossface e underhook, com o peito pesado",
+      "Levar o quadril para a frente e relaxar a perna presa",
+      "Subir o joelho preso em direção ao quadril dele",
+      "Soltar o tornozelo depois que o joelho passar"
+    ],
+    "pontos_atencao": [
+      "Peso para a frente tira a força da trava",
+      "O joelho sai antes do tornozelo",
+      "Perna presa solta, sem brigar"
+    ],
+    "erro_comum": "Puxar o pé para trás, contra a trava",
+    "principios": [
+      {
+        "id": "postura",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Perde a trava e tenta pôr o joelho entre vocês",
+    "continuacao": "P10",
+    "conexoes": [
+      "P08",
+      "P10",
+      "GM09"
+    ],
+    "videos": [
+      {
+        "youtube_id": "-Eo_QDVGlVk",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=-Eo_QDVGlVk",
+        "conferido": {
+          "titulo": "How to pass from top half guard when getting stuck in lockdown / Gracie BJJ Berlin Class #74",
+          "canal": "Fenriz Gym",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Não puxe a perna com força contra a trava. Se a panturrilha ou o joelho doer, bata.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "RP26",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-24-a.json",
+      "perguntas": [
+        {
+          "id": "RP26-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "passos.1"
+          ],
+          "enunciado": "Ele travou a sua perna e começa a esticar. Qual é a primeira resposta?",
+          "alternativas": [
+            "Sentar para trás e puxar o pé com o quadril",
+            "Pesar para a frente e tirar a folga da perna",
+            "Ficar alto, com as mãos no joelho dele, e abrir a trava",
+            "Virar de lado, com o joelho por dentro da trava"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Isso ajuda ele a esticar.",
+            "O esticão precisa de distância. Com o quadril à frente, ele perde a força.",
+            "Alto e leve, você é raspado antes de abrir.",
+            "Virar tira o seu peso, e ele usa o espaço para raspar."
+          ]
+        },
+        {
+          "id": "RP26-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Você puxa o tornozelo com força e a trava aperta ainda mais. Por que?",
+          "alternativas": [
+            "O pé puxado para trás estica a perna a favor dele",
+            "O joelho foi para a frente e fechou o ângulo do quadril",
+            "O peito ficou pesado e prendeu a pegada das pernas",
+            "O crossface virou o rosto dele e soltou o underhook"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "A trava funciona nessa direção. O joelho é que precisa sair primeiro.",
+            "Joelho para a frente é justamente o caminho da saída.",
+            "Peito pesado tira a força da trava.",
+            "O rosto virado diminui o movimento dele."
+          ]
+        },
+        {
+          "id": "RP26-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.2",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Por que subir o joelho antes de pensar no tornozelo?",
+          "alternativas": [
+            "O joelho alto protege o seu pescoço da pegada na gola",
+            "Passado o joelho, o quadril dele sobe e entrega as costas",
+            "Passado o joelho, sobra pouco para segurar o pé",
+            "O pé fica em ângulo e gira com a força do quadril"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O joelho está longe do pescoço.",
+            "O objetivo é soltar a perna; as costas dele não aparecem sozinhas.",
+            "A trava prende pela linha do joelho. Fora dela, o tornozelo sai com um giro.",
+            "O pé não precisa de força; ele sai quando a trava perde o joelho."
+          ]
+        },
+        {
+          "id": "RP26-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "P10.passos.0"
+          ],
+          "enunciado": "A perna soltou e ele corre para pôr o joelho entre vocês. O que fazer com a sua vantagem?",
+          "alternativas": [
+            "Recuar o quadril e recomeçar pelo outro lado, com ângulo",
+            "Cortar o joelho por cima da coxa dele e já passar",
+            "Voltar o pé para dentro e firmar o quadril na base",
+            "Abraçar as duas pernas dele e girar para o outro lado"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Recuar entrega a ele o espaço do escudo.",
+            "Parado na meia guarda, ele trava de novo. A perna livre já aponta para a passagem.",
+            "O pé dentro é o que ele precisa para travar outra vez.",
+            "Você larga o controle de cima, que segurava o quadril dele."
+          ]
+        },
+        {
+          "id": "RP26-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.0",
+            "passos.1"
+          ],
+          "enunciado": "Você cuida só da perna e deixa a cabeça e os braços dele livres. O que tende a acontecer?",
+          "alternativas": [
+            "Ele fecha a guarda e puxa a sua gola com as pernas",
+            "Ele perde o ângulo e fica com o ombro preso",
+            "Ele vira de lado, entra por baixo e raspa",
+            "Ele solta a trava e cansa os próprios joelhos"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "As pernas dele estão ocupadas com a trava.",
+            "O ombro só fica preso com o seu controle em cima.",
+            "Crossface e underhook é que seguram o quadril dele no chão.",
+            "Livre em cima, ele não tem motivo para soltar."
+          ]
+        },
+        {
+          "id": "RP26-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "passos.1",
+            "P08.pontos_atencao.0"
+          ],
+          "enunciado": "Na meia guarda comum dá para puxar a perna. O que o lockdown muda?",
+          "alternativas": [
+            "A perna presa tem de ficar mole para depois andar",
+            "A outra perna passa a fazer o trabalho do crossface",
+            "O quadril tem de subir até a linha do ombro dele",
+            "O tronco gira de costas e protege o joelho preso"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Com a trava, puxar estica a perna. Peso à frente e perna solta vêm antes.",
+            "Quem controla a cabeça continua sendo o braço.",
+            "Quadril alto dá espaço ao esticão.",
+            "Dar as costas abre a raspagem."
+          ]
+        },
+        {
+          "id": "RP26-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.2"
+          ],
+          "enunciado": "A trava esticou e a panturrilha dói bastante. O que fazer?",
+          "alternativas": [
+            "Tirar o pé primeiro, antes de o joelho entrar no ângulo",
+            "Endurecer a perna e resistir com o joelho travado",
+            "Sentar no tornozelo dele e abrir a trava com o peso",
+            "Bater, para depois recomeçar com o peso à frente"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Puxar com a trava esticada joga a força na panturrilha e no joelho.",
+            "Perna dura soma força contra o próprio músculo.",
+            "Sentar para trás estica ainda mais a perna.",
+            "A dor avisa que a trava venceu. Recomeçar custa menos que uma lesão."
+          ]
+        },
+        {
+          "id": "RP26-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.0",
+            "passos.3"
+          ],
+          "enunciado": "A perna quase sai, ele balança você com um tranco e trava de novo. Onde está a falha?",
+          "alternativas": [
+            "No tornozelo, que girou antes de a perna endurecer",
+            "No underhook, que ficou fundo e prendeu o ombro",
+            "No joelho, que subiu na direção do quadril dele",
+            "No peso, que saiu de cima dele na hora de soltar o pé"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "A perna deve ficar solta, e não dura.",
+            "Underhook fundo segura o tranco.",
+            "Essa é a direção certa.",
+            "O tranco dele só funciona com você leve. O controle de cima vale até o fim."
+          ]
+        }
+      ],
+      "ancora_memoria": "Peso à frente, joelho sai, pé depois.",
+      "dica_drill": "Um minuto: o parceiro fecha o lockdown sem esticar; você avança o quadril, sobe o joelho e solta o tornozelo devagar."
+    }
+  },
+  {
+    "id": "RP27",
+    "nome": "Sentar e girar dos 4 apoios (sit-out)",
+    "bloco": 24,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "4 apoios – por baixo",
+    "posicao_chegada": "Guarda aberta – por baixo",
+    "objetivo_tipo": "sair",
+    "objetivo": "Sentar por baixo do próprio corpo e ficar de frente para quem estava nas suas costas",
+    "prerequisito": "Queixo baixo e nenhum gancho dele colocado",
+    "passos": [
+      "Queixo baixo e cotovelos fechados, sentindo onde está o peso dele",
+      "Mão de apoio firme no chão, perto do corpo",
+      "Passar a perna de longe por baixo do corpo e sentar",
+      "Girar de frente para ele e pôr o joelho entre vocês"
+    ],
+    "pontos_atencao": [
+      "Sair quando ele move o peso ou troca a pegada",
+      "Girar até o fim, sem parar no meio",
+      "Queixo baixo durante todo o giro"
+    ],
+    "erro_comum": "Parar no meio do giro, com as costas ainda viradas para ele",
+    "principios": [
+      {
+        "id": "timing",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      },
+      {
+        "id": "protecao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Acompanha o giro e tenta passar pelo lado",
+    "continuacao": "P19",
+    "conexoes": [
+      "S09",
+      "S10",
+      "P19",
+      "C01"
+    ],
+    "videos": [
+      {
+        "youtube_id": "7biwctrcRck",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=7biwctrcRck",
+        "conferido": {
+          "titulo": "How To Do A Turtle Sit Out Escape In Brazilian Jiu-Jitsu",
+          "canal": "DCS - Diaz Combat Sports",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "_OPv4LuzgW0",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=_OPv4LuzgW0",
+        "conferido": {
+          "titulo": "Peek Out (Sometimes Called Sit Out in BJJ) from Bottom Turtle Position",
+          "canal": "Scott Ryan Chiriboga",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "RP27",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-24-a.json",
+      "perguntas": [
+        {
+          "id": "RP27-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Você está de quatro, e ele acabou de trocar a pegada da cintura. Vale tentar agora?",
+          "alternativas": [
+            "Não vale, porque ele precisa estar com os ganchos fechados",
+            "Vale, porque a mão na cintura já protege o seu pescoço",
+            "Não vale, porque a pegada tem de vir na sua gola antes",
+            "Vale, porque o peso dele está mudando de lugar"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Com ganchos, a saída já é outra.",
+            "A mão dele não protege você; o queixo baixo é que protege.",
+            "A gola na mão dele só piora a sua situação.",
+            "A saída pede peso em movimento. Assentado, ele esmaga o giro."
+          ]
+        },
+        {
+          "id": "RP27-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Você senta, para de lado para se ajeitar e ele chega às suas costas. O que deu errado?",
+          "alternativas": [
+            "A mão de apoio ficou firme e perto do joelho",
+            "O giro parou com as costas de frente para ele",
+            "O queixo ficou baixo durante todo o giro",
+            "O quadril tocou o tatame antes de o ombro girar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "É dela que o giro precisa.",
+            "No meio do caminho você não tem nem os 4 apoios nem a guarda.",
+            "Queixo baixo protege; você sente o peso dele pelo corpo.",
+            "Sentar antes de girar é a ordem certa."
+          ]
+        },
+        {
+          "id": "RP27-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.1",
+            "passos.2"
+          ],
+          "enunciado": "O que a mão de apoio perto do corpo faz pelo giro?",
+          "alternativas": [
+            "Mantém o quadril alto até o ombro tocar o tatame",
+            "Protege a gola e deixa o cotovelo pronto para a chave",
+            "Sustenta o corpo para a perna passar por baixo",
+            "Empurra o joelho dele e abre o espaço da sua pegada"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O quadril precisa descer; você vai sentar.",
+            "No chão ela não cuida da gola.",
+            "Ela é o eixo. Longe do corpo, cede com o peso dele.",
+            "A mão está no chão, sem empurrar ninguém."
+          ]
+        },
+        {
+          "id": "RP27-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "P19.passos.0"
+          ],
+          "enunciado": "Você terminou de frente, e ele corre para passar pelo lado. O que vem antes de qualquer pegada?",
+          "alternativas": [
+            "Antebraços e joelho entre você e ele",
+            "Os dois pés no chão, levantando com o peito aberto",
+            "Um giro de volta para os 4 apoios, do outro lado",
+            "Uma pegada funda na gola, com o quadril parado"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "O começo da guarda é o momento mais frágil. A moldura segura a passagem.",
+            "Ele já está em cima; levantar reto dá o seu quadril.",
+            "Você devolveria as costas de graça.",
+            "Só a gola não impede quem já está correndo para o lado."
+          ]
+        },
+        {
+          "id": "RP27-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.0",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "No meio do giro você levanta a cabeça para achar ele. Qual é o risco?",
+          "alternativas": [
+            "O pé dele cruza por baixo e trava o seu tornozelo",
+            "O ombro dele perde o apoio e solta a pegada da cintura",
+            "O braço dele entra no seu pescoço para uma guilhotina",
+            "O joelho dele entra no seu quadril e fecha a guarda"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Isso não depende da sua cabeça.",
+            "Sua cabeça alta não tira o apoio dele.",
+            "A passagem pela frente deixa a cabeça ao alcance. Queixo baixo até o fim.",
+            "Ele está por cima e não ganha nada com isso."
+          ]
+        },
+        {
+          "id": "RP27-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "passos.2",
+            "S10.passos.0",
+            "S10.passos.1"
+          ],
+          "enunciado": "A inversão dos 4 apoios leva o parceiro junto. E sentar e girar?",
+          "alternativas": [
+            "Prende o braço dele e rola por cima do ombro",
+            "Levanta ele com o quadril e termina no 100 kg",
+            "Puxa ele pela gola e fecha as pernas nas costas",
+            "Deixa ele onde está e muda você de lado"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Isso descreve a inversão.",
+            "Você termina por baixo, com a guarda pronta.",
+            "Não há puxada nem guarda fechada no meio do giro.",
+            "Aqui não se prende o braço dele. O ganho é ficar de frente."
+          ]
+        },
+        {
+          "id": "RP27-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "prerequisito",
+            "S08.objetivo"
+          ],
+          "enunciado": "Você ia girar e sente um pé dele já por dentro da sua coxa. O que muda?",
+          "alternativas": [
+            "Girar com o dobro da força, já que o gancho serve de eixo",
+            "Deitar de barriga e prender o pé dele entre os joelhos",
+            "Primeiro cuidar do gancho e do pescoço; o giro fica para depois",
+            "Soltar a mão do chão e pegar o tornozelo por trás"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O gancho leva ele com você.",
+            "De barriga no chão ele achata você e põe o outro gancho.",
+            "Com o gancho, ele gira junto e termina nas costas.",
+            "Sem a mão de apoio você cai com ele em cima."
+          ]
+        },
+        {
+          "id": "RP27-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.1",
+            "passos.2"
+          ],
+          "enunciado": "Toda vez que você passa a perna, o braço de apoio dobra e você cai de peito. O que ajustar?",
+          "alternativas": [
+            "Trocar a mão pelo cotovelo e abrir o ombro",
+            "Pôr a mão mais perto do corpo antes de passar a perna",
+            "Passar a perna de perto, do mesmo lado do apoio",
+            "Pôr a mão na frente da cabeça e subir o quadril"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O cotovelo baixa o corpo e a perna não passa.",
+            "Longe, ela não aguenta o peso dos dois.",
+            "O giro fica sem caminho por baixo do corpo.",
+            "Longe e com o quadril alto, o apoio fica pior."
+          ]
+        }
+      ],
+      "ancora_memoria": "Mão firme, senta e gira até o fim.",
+      "dica_drill": "Um minuto: sozinho ou com o parceiro leve em cima; mão no chão, perna por baixo, gira e termina de frente, trocando de lado."
     }
   }
 ]

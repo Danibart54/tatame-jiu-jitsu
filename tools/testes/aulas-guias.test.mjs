@@ -179,10 +179,12 @@ test('lote de defesas associa os IDs provisórios aos guias da biblioteca',async
   const videos=Object.values(ler('data/videos/catalogo.json')).map(x=>({...x,oficial:true}));
   const lote={};
   const banco={listar:()=>videos,candidato:(youtube_id,id,nome)=>videos.push({youtube_id,tecnicas:[{id,nome}]}),verificar:()=>{}};
-  await ampliar(banco,lote,pedidos,async ids=>ids.map(youtube_id=>({youtube_id,disponivel:true})));
+  const comGuia=new Set(ler('data/guias.json').flatMap(g=>g.defende??[])),recusados=[];
+  await ampliar(banco,lote,pedidos,async ids=>ids.map(youtube_id=>({youtube_id,disponivel:true})),i=>recusados.push(pedidos[i-1]));
+  assert.ok(recusados.every(p=>!comGuia.has(p.ataque_id))); // só fica de fora a defesa que já virou técnica
   // Defesa que já virou técnica tem o vídeo no catálogo oficial e sai da fila dos guias.
   const oficiais=new Set(videos.filter(v=>v.oficial).map(v=>v.youtube_id));
-  const esperadas=new Set(pedidos.filter(p=>!oficiais.has(p.youtube_id)).map(p=>p.id));
+  const esperadas=new Set(pedidos.filter(p=>!oficiais.has(p.youtube_id) && comGuia.has(p.ataque_id)).map(p=>p.id));
   assert.ok(esperadas.size);
   assert.equal(Object.keys(lote.defesas).length,esperadas.size);
   assert.ok(Object.keys(lote.defesas).every(id=>id.startsWith('ES')));

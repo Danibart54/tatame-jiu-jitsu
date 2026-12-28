@@ -71,7 +71,7 @@ test('guias de leitura são localizáveis e ficam fora do sorteio do quiz',async
   const {buscarGuias}=await import('../../public/js/nucleo/dados.js');
   const {guias,tecnicas,redirecionados}=JSON.parse(readFileSync(new URL('../../public/data/tecnicas.json',import.meta.url)));
   const ids=new Set([...tecnicas.map(t=>t.id),...Object.keys(redirecionados)]);
-  assert.ok(guias.length>=200);
+  assert.ok(guias.length>=50); // a expansão transforma guias em técnicas
   for(const g of guias) {
     assert.ok(!ids.has(g.id));
     ids.add(g.id);
@@ -103,7 +103,8 @@ test('conflito em uma defesa não segura o resto do lote real',async t=>{
   const ler=f=>JSON.parse(readFileSync(new URL('../../'+f,import.meta.url)));
   // O que já virou técnica saiu da fila: o vídeo está no catálogo oficial.
   const oficiais=new Set(ler('public/data/tecnicas.json').tecnicas.flatMap(t=>t.videos.map(v=>v.youtube_id)));
-  const itens=ler('inbox/pedidos/2026-12-21-lote-defesas.json').filter(x=>!oficiais.has(x.youtube_id));
+  const comGuia=new Set(ler('data/guias.json').flatMap(g=>g.defende??[]));
+  const itens=ler('inbox/pedidos/2026-12-21-lote-defesas.json').filter(x=>!oficiais.has(x.youtube_id) && comGuia.has(x.ataque_id));
   assert.ok(itens.length>2);
   mkdirSync(join(raiz,'public/data'),{recursive:true});
   gravarEstado(join(raiz,'public/data/tecnicas.json'),ler('public/data/tecnicas.json'));

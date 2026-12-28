@@ -32,8 +32,7 @@ test('professor não duplica finalizações do placar e do rola', () => {
   assert.equal(r.contexto.id, 'S23');
   assert.match(r.amostra, /2 vezes em 2 treinos/);
   const montada = responder('Como defender americana na montada?');
-  assert.equal(montada.guia.id, 'ES52'); // guia da própria posição, nunca a defesa dos 100 kg
-  assert.deepEqual(montada.passos, montada.guia.passos);
+  assert.equal(montada.contexto.id, 'ES52'); // defesa da própria posição, nunca a dos 100 kg
 });
 
 test('professor responde a perguntas de seguimento com as fichas vinculadas', () => {
@@ -65,7 +64,8 @@ test('orientação personalizada explica erros do quiz e mantém o contexto da t
 });
 
 test('professor distingue ausência de defesa no catálogo e defesa a estudar', () => {
-  const estado = { progresso: {G05:{dominada:true}, FA03:{dominada:true}} };
+  const guia = base.guias.find(g=>g.defende?.length===1 && base.tecnicas.find(t=>t.id===g.defende[0])?.modalidade!=='nogi' && !base.tecnicas.find(t=>t.id===g.defende[0]).ligacoes.some(l=>l.tipo==='defesa'));
+  const estado = { progresso: {G05:{dominada:true}, [guia.defende[0]]:{dominada:true}} };
   const r = responder('Quais são minhas lacunas?', estado);
   assert.equal(r.contexto.ataque,'G05');
   assert.equal(r.contexto.id,'S17');
@@ -74,6 +74,6 @@ test('professor distingue ausência de defesa no catálogo e defesa a estudar', 
   const falta = responder('Meu ponto fraco', estado);
   assert.equal(falta.contexto, undefined);
   assert.match(falta.texto,/guia/i);
-  assert.equal(falta.guia.id,'ES37');
+  assert.equal(falta.guia.id,guia.id);
   assert.match(responder('Sinto dor, quais são minhas lacunas?', estado).texto,/avaliação médica/);
 });
