@@ -2259,6 +2259,10 @@
     {
       "id": "Q14",
       "tipo": "defesa"
+    },
+    {
+      "id": "WQ64",
+      "tipo": "defesa"
     }
   ],
   "Q02": [
@@ -2295,6 +2299,10 @@
     {
       "id": "Q14",
       "tipo": "defesa"
+    },
+    {
+      "id": "WQ64",
+      "tipo": "defesa"
     }
   ],
   "Q04": [
@@ -2310,6 +2318,10 @@
     },
     {
       "id": "Q13",
+      "tipo": "defesa"
+    },
+    {
+      "id": "WQ63",
       "tipo": "defesa"
     }
   ],
@@ -2385,6 +2397,10 @@
     {
       "id": "Q10",
       "tipo": "continuacao"
+    },
+    {
+      "id": "WQ61",
+      "tipo": "defesa"
     }
   ],
   "Q09": [
@@ -2399,12 +2415,20 @@
     {
       "id": "NE12",
       "tipo": "vizinho"
+    },
+    {
+      "id": "WQ62",
+      "tipo": "defesa"
     }
   ],
   "Q10": [
     {
       "id": "Q08",
       "tipo": "continuacao"
+    },
+    {
+      "id": "WQ62",
+      "tipo": "defesa"
     }
   ],
   "Q11": [
@@ -2527,6 +2551,10 @@
     {
       "id": "Q14",
       "tipo": "defesa"
+    },
+    {
+      "id": "WQ64",
+      "tipo": "defesa"
     }
   ],
   "Q20": [
@@ -2540,6 +2568,10 @@
     },
     {
       "id": "Q14",
+      "tipo": "defesa"
+    },
+    {
+      "id": "WQ64",
       "tipo": "defesa"
     }
   ],
@@ -3407,6 +3439,10 @@
     {
       "id": "NE10",
       "tipo": "vizinho"
+    },
+    {
+      "id": "WQ40",
+      "tipo": "defesa"
     }
   ],
   "NE04": [
@@ -3439,6 +3475,14 @@
     {
       "id": "C05",
       "tipo": "continuacao"
+    },
+    {
+      "id": "WQ44",
+      "tipo": "defesa"
+    },
+    {
+      "id": "WQ45",
+      "tipo": "defesa"
     }
   ],
   "NE08": [
@@ -3455,6 +3499,10 @@
     {
       "id": "NE07",
       "tipo": "continuacao"
+    },
+    {
+      "id": "WQ44",
+      "tipo": "defesa"
     }
   ],
   "NE10": [
@@ -3465,6 +3513,10 @@
     {
       "id": "NE11",
       "tipo": "vizinho"
+    },
+    {
+      "id": "WQ36",
+      "tipo": "defesa"
     }
   ],
   "NC01": [
@@ -3579,6 +3631,10 @@
     {
       "id": "GM01",
       "tipo": "continuacao"
+    },
+    {
+      "id": "WQ65",
+      "tipo": "defesa"
     }
   ],
   "NE11": [
@@ -3603,6 +3659,10 @@
     {
       "id": "NE07",
       "tipo": "continuacao"
+    },
+    {
+      "id": "WQ47",
+      "tipo": "defesa"
     }
   ],
   "CA13": [
@@ -4180,6 +4240,254 @@
     },
     {
       "id": "ES24",
+      "tipo": "vizinho"
+    }
+  ],
+  "RP18": [
+    {
+      "id": "M03",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "R05",
+      "tipo": "variacao"
+    },
+    {
+      "id": "GM13",
+      "tipo": "vizinho"
+    }
+  ],
+  "RP19": [
+    {
+      "id": "M03",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "R20",
+      "tipo": "variacao"
+    },
+    {
+      "id": "RP18",
+      "tipo": "vizinho"
+    }
+  ],
+  "RP20": [
+    {
+      "id": "L18",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "Q18",
+      "tipo": "vizinho"
+    },
+    {
+      "id": "Q05",
+      "tipo": "vizinho"
+    }
+  ],
+  "RP21": [
+    {
+      "id": "L18",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "Q07",
+      "tipo": "vizinho"
+    },
+    {
+      "id": "Q06",
+      "tipo": "vizinho"
+    }
+  ],
+  "WQ53": [
+    {
+      "id": "L18",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "Q05",
+      "tipo": "variacao"
+    },
+    {
+      "id": "F15",
+      "tipo": "vizinho"
+    },
+    {
+      "id": "WQ63",
+      "tipo": "defesa"
+    }
+  ],
+  "WQ57": [
+    {
+      "id": "L18",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "Q09",
+      "tipo": "variacao"
+    },
+    {
+      "id": "Q10",
+      "tipo": "variacao"
+    }
+  ],
+  "WQ58": [
+    {
+      "id": "L18",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "Q10",
+      "tipo": "variacao"
+    },
+    {
+      "id": "Q05",
+      "tipo": "variacao"
+    },
+    {
+      "id": "WQ53",
+      "tipo": "vizinho"
+    },
+    {
+      "id": "WQ63",
+      "tipo": "defesa"
+    }
+  ],
+  "WQ36": [
+    {
+      "id": "WQ40",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "Q11",
+      "tipo": "vizinho"
+    },
+    {
+      "id": "NE08",
+      "tipo": "vizinho"
+    }
+  ],
+  "WQ40": [
+    {
+      "id": "Q11",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "NE02",
+      "tipo": "vizinho"
+    },
+    {
+      "id": "NE13",
+      "tipo": "vizinho"
+    }
+  ],
+  "WQ44": [
+    {
+      "id": "Q11",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "D11",
+      "tipo": "variacao"
+    },
+    {
+      "id": "D06",
+      "tipo": "vizinho"
+    }
+  ],
+  "WQ45": [
+    {
+      "id": "WQ44",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "D11",
+      "tipo": "vizinho"
+    },
+    {
+      "id": "S08",
+      "tipo": "vizinho"
+    }
+  ],
+  "WQ47": [
+    {
+      "id": "WQ40",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "D12",
+      "tipo": "variacao"
+    },
+    {
+      "id": "NE02",
+      "tipo": "vizinho"
+    }
+  ],
+  "WQ48": [
+    {
+      "id": "NE04",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "NE08",
+      "tipo": "variacao"
+    },
+    {
+      "id": "Q11",
+      "tipo": "variacao"
+    }
+  ],
+  "WQ61": [
+    {
+      "id": "WQ62",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "WQ62",
+      "tipo": "vizinho"
+    }
+  ],
+  "WQ62": [
+    {
+      "id": "Q11",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "Q11",
+      "tipo": "vizinho"
+    }
+  ],
+  "WQ63": [
+    {
+      "id": "NE07",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "Q13",
+      "tipo": "variacao"
+    }
+  ],
+  "WQ64": [
+    {
+      "id": "NE07",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "Q15",
+      "tipo": "variacao"
+    },
+    {
+      "id": "WQ63",
+      "tipo": "vizinho"
+    }
+  ],
+  "WQ65": [
+    {
+      "id": "P03",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "P13",
       "tipo": "vizinho"
     }
   ]

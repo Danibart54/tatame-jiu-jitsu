@@ -120,6 +120,9 @@ Para importar:
 - (−) O próximo a crescer é `treinos` (~36 KB/ano no uso pesado) e `planos` (~15 KB/ano). Com o uso pesado,
   o aviso de 70% chega logo depois do 5º ano e o limite por volta do 8º (cerca de 90 KB por ano no total). Arquivar treinos e planos do mesmo
   jeito é o próximo passo (outra mudança de formato, v3).
+  **28/12/2026:** com 358 técnicas o uso pesado de 5 anos chegou a 70%. As perguntas do resumo passaram a ser guardadas
+  sem o id da técnica (`public/js/nucleo/chaves.js`; o formato anterior continua sendo lido): 633 → 611 KB. Com 500 técnicas
+  a conta dá 651 KB (72%): arquivar treinos e planos (v3) precisa entrar antes disso.
 - (−) Ano com mais de ~3.000 análises não cabe num documento do arquivo (limite de 900 KB): o envio falha,
   fica pendente e aparece no registro de erros. Se acontecer, dividir por semestre.
 - (−) Dois aparelhos fechando o mesmo ano com conteúdos diferentes ao mesmo tempo: o resumo com mais
