@@ -64,6 +64,16 @@ export function trechosAutomaticos(v) {
   return trechos.filter(t => t.confianca === 'alta' && t.fim_seg-t.inicio_seg <= 30 && boa(t.tecnica_id));
 }
 
+// Por que um vídeo analisado não passou, na ordem em que a regra acima barra. Serve só para contar no relatório público.
+export function motivoRecusa(v) {
+  const {trechos=[],avisos=[]} = v.complemento ?? v;
+  if (!trechos.length) return 'semTrecho';
+  if (avisos.length || (v.avisos ?? []).length) return 'aviso';
+  const curtos = trechos.filter(t => t.fim_seg-t.inicio_seg <= 30);
+  if (!curtos.length) return 'longo';
+  return curtos.some(t => t.confianca === 'alta') ? 'nota' : 'confianca';
+}
+
 export function curadoria(raiz,dir=join(raiz,'videos')) {
   const arquivo = join(dir,'curadoria.json');
   const publicado = join(raiz,'data/videos/analises.json');
@@ -213,7 +223,8 @@ export function curadoria(raiz,dir=join(raiz,'videos')) {
   // `defesas` traz as técnicas inéditas do lote de ampliação: o trecho libera a futura ficha, sem criá-la.
   function exportarAutomatico(defesas = {}) {
     const saida = ler(publicado);
-    const r = {videos:0,trechos:0,tecnicas:new Set(),retirados:0,semVerificacao:0,naoPassaram:0};
+    const r = {videos:0,trechos:0,tecnicas:new Set(),retirados:0,semVerificacao:0,naoPassaram:0,
+      motivos:{semTrecho:0,aviso:0,longo:0,confianca:0,nota:0}};
     for (const v of listar()) {
       if (!v.oficial && !v.tecnicas.every(t => defesas[t.id])) continue;
       const id = v.youtube_id, anterior = saida[id];
@@ -229,6 +240,7 @@ export function curadoria(raiz,dir=join(raiz,'videos')) {
       const trechos = validar(v,trechosAutomaticos(v));
       if (!trechos.length) {
         r.naoPassaram++;
+        r.motivos[motivoRecusa(v)]++;
         if (anterior?.origem === 'automatica') retirar();
         continue;
       }

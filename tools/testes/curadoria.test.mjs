@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdirSync, mkdtempSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {curadoria,ler,piloto} from '../videos/curadoria.mjs';
+import {curadoria,ler,motivoRecusa,piloto} from '../videos/curadoria.mjs';
 import {erroEvidencia} from '../videos/evidencia.mjs';
 
 const youtube_id = '1234567890a';
@@ -78,7 +78,9 @@ test('regra automática recusa vídeo com aviso e candidato fora do lote de defe
   const {b,arquivo} = preparar(t);
   b.verificar(b.listar(),[meta]);
   b.analisar(b.obter(youtube_id),{modelo:'teste',avisos:['Trecho 2 descartado'],qualidade:{G01:nota(95)},trechos:[trecho]});
-  assert.equal(b.exportarAutomatico().naoPassaram,1);
+  const recusa = b.exportarAutomatico();
+  assert.equal(recusa.naoPassaram,1);
+  assert.deepEqual(recusa.motivos,{semTrecho:0,aviso:1,longo:0,confianca:0,nota:0});
   const id = '1234567890b', novo = {...trecho,tecnica_id:'DF01'};
   b.candidato(id,'DF01','Defesa nova');
   b.verificar([b.obter(id)],[{...meta,youtube_id:id}]);
@@ -86,6 +88,17 @@ test('regra automática recusa vídeo com aviso e candidato fora do lote de defe
   assert.equal(b.exportarAutomatico().videos,0);
   assert.equal(b.exportarAutomatico({DF01:'G01'}).videos,1);
   assert.deepEqual(Object.keys(ler(arquivo)),[id]);
+});
+test('cada vídeo recusado conta em um motivo só, na ordem da regra', ()=>{
+  const v = (trechos,extra={})=>({trechos,avisos:[],qualidade:{G01:nota(95)},...extra});
+  assert.equal(motivoRecusa(v([])),'semTrecho');
+  assert.equal(motivoRecusa(v([],{avisos:['x']})),'semTrecho');
+  assert.equal(motivoRecusa(v([trecho],{avisos:['x']})),'aviso');
+  assert.equal(motivoRecusa(v([{...trecho,inicio_seg:0,fim_seg:50}])),'longo');
+  assert.equal(motivoRecusa(v([{...trecho,confianca:'media'}])),'confianca');
+  assert.equal(motivoRecusa(v([trecho],{qualidade:{G01:nota(80)}})),'nota');
+  // Nas análises antigas vale o complemento, como na aprovação.
+  assert.equal(motivoRecusa(v([trecho],{complemento:{trechos:[]}})),'semTrecho');
 });
 test('candidato externo não altera catálogo e não pode aprovar intervalos inválidos', t=>{
   const {b} = preparar(t);

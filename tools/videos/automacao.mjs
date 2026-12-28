@@ -3,7 +3,7 @@ import {monitorarVideos} from './monitor.mjs';
 import {aulasAutomaticas,exportarAlternativas} from './aulas-auto.mjs';
 import {gerarQuizAutomatico} from './quiz-auto.mjs';
 import {disponibilidade,prolongarPausa} from './disponibilidade.mjs';
-import {ordenarPendentes,recuperarServico,semTrecho} from './acervo.mjs';
+import {ordenarPendentes,recuperarServico,semTrecho,vagasDoDia} from './acervo.mjs';
 import {ampliar,vincularDefesas} from './expansao.mjs';
 import {baixar,gravarRemoto,destinoOcupado,publicarTrechos} from './estado-remoto.mjs';
 import {createECDH} from 'node:crypto';
@@ -18,7 +18,7 @@ import {complementarFila,temExtras} from './substituicoes.mjs';
 import {coordenador} from './coordenador.mjs';
 import {relatorio} from './conselho.mjs';
 import {escolher,podeHoje,provar} from './prova-cega.mjs';
-import {aReconferir,reconferir} from './reconferir.mjs';
+import {aReconferir,reconferir,POR_RODADA} from './reconferir.mjs';
 import {resumo as selo} from '../quiz-qualidade.mjs';
 import {lerCatalogo} from '../catalogo.mjs';
 
@@ -140,14 +140,14 @@ function liberarTrechos(banco,lote,legado,atualizadas) {
 }
 const catalogo=()=>{ try { return lerCatalogo(); } catch { return []; } };
 // Prova cega das perguntas. Uma falha aqui nunca para a fila de vídeos.
-async function provarPerguntas(tecnicas,cota,persistir,lote,principios) {
+async function provarPerguntas(tecnicas,cota,persistir,lote,principios,autoria=true) {
   const inicio=Date.now();
   const arq=join(raiz,'data/videos/prova-cega.json'),registro=lerEstado(arq,{});
   const comSelo=new Set(catalogo().filter(t=>t.quiz?.entendimento).map(t=>t.id));
   const historico=lerEstado(join(pasta,'cota.json')).historico;
   let proposta;
   const recuperando=retomar(lote);
-  if(process.env.CURADORIA_AUTONOMA==='sim' && (recuperando || (podeHoje(historico) && !cota.resumo().ate))) {
+  if(process.env.CURADORIA_AUTONOMA==='sim' && (recuperando || (autoria && podeHoje(historico) && !cota.resumo().ate))) {
     try { proposta=await escrever({tecnicas,catalogo:catalogo(),cota,historico,lote,principios}); }
     catch { /* a ficha antiga fica intacta */ }
     if(proposta && aprovada(proposta,lote.seloPendente?.parecer??{})) {
@@ -239,20 +239,21 @@ async function executar() {
     gravarEstado(join(pasta,'fila.json'),lote);
     checkpoint();
   }
-  const prova=await provarPerguntas(tecnicas,cota,checkpoint,lote,lerEstado(join(raiz,'public/data/tecnicas.json')).principios);
-  // Guias e trocas de fora do exame esperam enquanto houver vídeo do exame na fila.
+  // Guias, trocas de fora do exame, quiz novo e comparação de boneco esperam enquanto houver vídeo do exame na fila.
   const faltam=semTrecho(tecnicas,publicados),porVideo=new Map(lista.map(v=>[v.youtube_id,v]));
   const doExame=()=>tarefas.ler().pendentes.filter(id=>porVideo.get(id)?.tecnicas.some(t=>faltam.has(t.id))).length;
   const foco=doExame()?faltam:undefined;
-  // Pergunta que mudou perde a ligação com o vídeo. Vai na frente da fila: é um pedido curto por vídeo já no ar.
+  const vagas=vagasDoDia(!!foco,lerEstado(join(pasta,'cota.json')).historico,POR_RODADA);
+  const prova=await provarPerguntas(tecnicas,cota,checkpoint,lote,lerEstado(join(raiz,'public/data/tecnicas.json')).principios,vagas.autoria);
+  // Pergunta que mudou perde a ligação com o vídeo. Vai na frente da fila, dentro das vagas do dia.
   const analises=()=>lerEstado(join(raiz,'data/videos/analises.json'),{});
   let religados=0;
   if(!(lote.servicoAte>Date.now())) {
-    religados=await reconferir({banco,lote,dir:pasta,tecnicas,analises:analises(),fim,
+    religados=await reconferir({banco,lote,dir:pasta,tecnicas,analises:analises(),fim,limite:vagas.reconferir,
       persistir:()=>{gravarEstado(join(pasta,'fila.json'),lote); checkpoint();}});
   }
   // Reserva uma comparação por dia. Mesmos limites de tokens, horas e requisições da fila.
-  if(process.env.CURADORIA_AUTONOMA==='sim' && !cota.resumo().ate && !(lote.servicoAte>Date.now()) && Date.now()+480000<fim && catalogo().length) {
+  if(vagas.comparacao && process.env.CURADORIA_AUTONOMA==='sim' && !cota.resumo().ate && !(lote.servicoAte>Date.now()) && Date.now()+480000<fim && catalogo().length) {
     const {confrontar}=await import('../boneco/confrontar.mjs');
     try { await confrontar({tecnicas,lista,lote,historico:lerEstado(join(pasta,'cota.json')).historico,cota}); }
     catch { process.stdout.write('Comparação visual adiada.\n'); }
@@ -308,7 +309,9 @@ async function executar() {
   process.stdout.write(resumo+`Exame: ${falta(exame.map(x=>x.id))} de ${exame.length} técnicas sem trecho · obrigatórias sem trecho: ${falta(exame.filter(x=>x.obrigatoria).map(x=>x.id))} · vídeos do exame na fila: ${doExame()}\n\n`+
     `Perguntas: prova cega com ${prova.feitas} novas · ${prova.confere} conferem · ${prova.diverge} divergem · ${prova.ambigua} com duas respostas possíveis · selo de entendimento em ${q.comSelo} de ${q.tecnicas} técnicas · chute ${Math.round(q.chuteComSelo*100)}% com selo e ${Math.round(q.chuteSemSelo*100)}% sem (acaso 25%)\n\n`+disponibilidade(filaAtual,extrato,reservas)+'\n');
   const espera=aReconferir(tecnicas,banco.listar(),analises()).length;
-  process.stdout.write(`Quiz automático: ${prova.selo}\n\n`);
+  const m=t.motivos;
+  process.stdout.write(`Não passaram: ${m.semTrecho} sem demonstração achada · ${m.aviso} com aviso na análise · ${m.longo} só com trecho acima de 30 s · ${m.confianca} sem confiança alta · ${m.nota} com nota abaixo de 85\n\n`);
+  process.stdout.write(`Quiz automático: ${vagas.autoria || !prova.selo.startsWith('nenhum')?prova.selo:'espera a fila do exame'}\n\n`);
   process.stdout.write(`Vídeo no quiz: ${t.quizzes} técnicas com pergunta ligada a trecho · ${religados} vídeos reconferidos nesta rodada · ${espera} esperando\n\n`);
   if(process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY,resumo+
     `\nReconferência · ${religados} concluídas · ${espera} na fila · cota renova em ${new Date(extrato.renova).toISOString()}\n`+

@@ -1,6 +1,6 @@
 // Pergunta nova ou editada perde a ligação com o trecho do vídeo, porque a conferência é assinada pelo texto dela.
 // Aqui a curadoria volta aos vídeos já aprovados e confere só isso: os trechos e as notas ficam como estão.
-// Um pedido por vídeo, só com a janela dos trechos. Vai na frente da fila do exame, com poucos por rodada para ela não parar.
+// Um pedido por vídeo, só com a janela dos trechos. Vai na frente da fila; com vídeo do exame esperando, um por dia (vagasDoDia).
 import {createHash} from 'node:crypto';
 import {chave,requisitar} from './apis.mjs';
 import {controle,modeloAtual} from './cota.mjs';
@@ -72,12 +72,12 @@ async function consultar({v,trechos,pedido,perguntas,inicio,fim},dir) {
 }
 
 /**
- * Confere até POR_RODADA vídeos. Falha do serviço ou cota encerra sem erro e o vídeo volta na próxima rodada.
+ * Confere até `limite` vídeos. Falha do serviço ou cota encerra sem erro e o vídeo volta na próxima rodada.
  * Resposta ilegível conta como tentativa: na terceira, o vídeo sai da vez até a pergunta ou o trecho mudar.
  */
-export async function reconferir({banco,lote,dir,tecnicas,analises,persistir,fim=Infinity}) {
+export async function reconferir({banco,lote,dir,tecnicas,analises,persistir,fim=Infinity,limite=POR_RODADA}) {
   let feitos=0;
-  for(const item of aReconferir(tecnicas,banco.listar(),analises).slice(0,POR_RODADA)) {
+  for(const item of aReconferir(tecnicas,banco.listar(),analises).slice(0,limite)) {
     const id=item.v.youtube_id;
     if(Date.now()>fim || controle(dir).resumo().ate) break;
     let novas=null;

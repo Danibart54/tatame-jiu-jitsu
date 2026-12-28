@@ -24,3 +24,13 @@ A rodada da manhã fez a prova cega de 64 perguntas dos fundamentos e todas conf
 - O registro da rodada traz uma linha "Quiz automático" com o código da técnica e o resultado: entrou, sem resposta, incompleta ou recusado, com o motivo. Os motivos são frases fixas, sem texto de pergunta.
 - Os últimos três motivos de recusa vão no próximo pedido, para o autor não repetir o defeito.
 - O pedido não tem mais teto de saída. O raciocínio do modelo conta nesse teto e podia cortar a resposta. É a causa mais provável, mas não confirmada: a próxima rodada mostra.
+
+## 28/12/2026: os pedidos do dia vão para os vídeos do exame
+
+Só 39 das 198 técnicas do exame têm trecho de vídeo. Em 26 e 27/12 os 18 pedidos de cada dia foram usados, mas só 2 ou 3 vídeos novos por dia foram analisados. O resto foi para a reconferência de vídeos que já estavam no ar (até três por rodada), quiz automático dos blocos 11 a 18, comparação de boneco e novas tentativas depois de erro do Gemini. Mudou, sem mexer em nenhum limite:
+
+- Enquanto houver vídeo do exame na fila, a reconferência faz um vídeo por dia, e o quiz automático novo e a comparação de boneco esperam. A prova cega diária continua, porque é um pedido só e cobre o exame.
+- Quiz automático que já estava em andamento termina, para não perder o pedido gasto.
+- O registro da rodada conta por que cada vídeo analisado não passou: sem demonstração achada, com aviso, só trecho longo, sem confiança alta ou nota baixa.
+
+A regra de aprovação não mudou. Hoje um aviso sobre uma técnica derruba os trechos das outras no mesmo vídeo. Só vale rever isso, com o dono, depois que o registro mostrar quantos vídeos caem por aviso.

@@ -89,6 +89,11 @@ test('respeita o limite por rodada, a queda do serviço e a resposta ilegível',
   assert.equal(pedidos.length,POR_RODADA);
   assert.equal(await reconferir({...muitos,lote:{},dir,fim:Date.now()-1,persistir(){}}),0);
 
+  const um=ambiente(t,confirma);
+  assert.equal(await reconferir({...caso(6),lote:{},dir:um.dir,limite:1,persistir(){}}),1);
+  assert.equal(await reconferir({...caso(6),lote:{},dir:um.dir,limite:0,persistir(){}}),0);
+  assert.equal(um.pedidos.length,1);
+
   const fora=caso(3),b=ambiente(t,()=>new Response('',{status:503}));
   assert.equal(await reconferir({...fora,lote:{},dir:b.dir,persistir(){}}),0);
   assert.equal(b.pedidos.length,1); // para no primeiro: insistir só gasta cota

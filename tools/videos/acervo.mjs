@@ -1,6 +1,6 @@
 import {consolidarQualidade} from './qualidade.mjs';
 import {analisarVideo,consultarVideos} from './apis.mjs';
-import {controle,modeloAtual,pausa,temporaria} from './cota.mjs';
+import {controle,modeloAtual,pausa,renovacao,temporaria} from './cota.mjs';
 
 // Reserva 15 mil tokens para instruções e segurança. A última validação é feita no conector.
 export function janelas(duracao,tpm) {
@@ -45,6 +45,14 @@ export function ordenar(lista,prioridade=[]) {
 
 // Técnicas do exame (blocos 1 a 10) que ainda não têm trecho.
 export const semTrecho=(tecnicas,comTrecho)=>new Set(tecnicas.filter(t=>t.bloco<=10 && !comTrecho.has(t.id)).map(t=>t.id));
+
+// Quem gasta os pedidos do dia além da fila. Enquanto o exame tem vídeo na fila, quiz novo dos blocos 11 a 18 e
+// comparação de boneco esperam, e uma só reconferência por dia passa na frente. Sem isso, de 18 pedidos sobravam 2 ou 3.
+export function vagasDoDia(exame,historico,porRodada,agora=Date.now()) {
+  if(!exame) return {autoria:true,comparacao:true,reconferir:porRodada};
+  const hoje=historico.filter(h=>h.id==='reconferir' && renovacao(h.em)===renovacao(agora)).length;
+  return {autoria:false,comparacao:false,reconferir:hoje?0:1};
+}
 
 // Exame na frente: primeiro o que ainda não tem trecho, na ordem do plano de estudo do app (obrigatórias e depois
 // bloco 1 ao 10, como em public/js/regras/exame.js), para o trecho chegar perto da semana do bloco. No mesmo bloco,

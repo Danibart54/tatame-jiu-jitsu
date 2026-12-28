@@ -5,7 +5,7 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {controle,bloquear} from '../videos/cota.mjs';
 import {fila} from '../videos/fila.mjs';
-import {ordenar,ordenarPendentes,priorizarExame,janelas,progresso,recuperarServico} from '../videos/acervo.mjs';
+import {ordenar,ordenarPendentes,priorizarExame,janelas,progresso,recuperarServico,vagasDoDia} from '../videos/acervo.mjs';
 
 function preparar(t) {
   const dir=mkdtempSync(join(tmpdir(),'acervo-'));
@@ -159,6 +159,14 @@ test('exame vem na frente sem perder vídeo nem interromper análise começada',
   assert.equal(ordenarPendentes(lote,lista,tecnicas),true);
   assert.deepEqual(lote.pendentes,['n','o','e1','e2','sumiu']);
   assert.equal(ordenarPendentes(lote,lista,tecnicas),false);
+});
+
+test('com vídeo do exame na fila, os pedidos do dia vão para ele',()=>{
+  const agora=Date.parse('2026-01-15T20:00Z'),feita=em=>[{id:'reconferir',em:Date.parse(em)},{id:'prova-cega',em:agora}];
+  assert.deepEqual(vagasDoDia(false,feita('2026-01-15T19:00Z'),3,agora),{autoria:true,comparacao:true,reconferir:3});
+  assert.deepEqual(vagasDoDia(true,[],3,agora),{autoria:false,comparacao:false,reconferir:1});
+  assert.equal(vagasDoDia(true,feita('2026-01-15T09:00Z'),3,agora).reconferir,0);
+  assert.equal(vagasDoDia(true,feita('2026-01-15T07:00Z'),3,agora).reconferir,1); // antes da meia-noite do Pacífico: outro dia
 });
 
 test('a fila do exame segue o plano de estudo: obrigatórias, depois bloco 1 ao 10',()=>{
