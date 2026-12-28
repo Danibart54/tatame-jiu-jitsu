@@ -4517,5 +4517,81 @@
     {"passo":2,"destaque":["parceiro.perna_e"],"base":"pe14-erro-0","parceiro":{"pe_e":[130,14,60],"joe_e":[100,96,60],"q":[120,140,20]}},
     {"passo":3,"destaque":["parceiro.tronco"],"base":"k-passando","trocar":1}
   ]
+ },
+ "ES32": {
+  "camera": [-65,26],
+  "fim": "Uma mão só não segura o antebraço, e os dois lados se fecham no pescoço.",
+  "fontes": ["https://bjjgraph.org/Submissions/Ezekiel-Choke/from-Mount/Defender","https://digitsu.com/t/ezekiel-choke"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.tronco"],"base":"m08-0","posicao":"montada-por-baixo","trocar":1,"voce":{"cab":150,"mao_e":[-40,64,34],"mao_d":[-40,64,-34],"cot_e":[-20,26,50],"cot_d":[-20,26,-50]}},
+    {"passo":1,"destaque":["voce.braco_e","voce.braco_d"],"base":"es32-0","voce":{"mao_e":"p.punho_e","mao_d":"p.antebraco_e"},"parceiro":{"mao_e":"v.pescoco@22,18,8","cot_e":[-60,90,70]}},
+    {"passo":2,"destaque":["voce.braco_e","voce.braco_d"],"base":"es32-1","parceiro":{"mao_e":"v.peito@34,10,14","cot_e":[-50,80,80]}},
+    {"passo":3,"destaque":["voce.tronco","voce.perna_e","voce.perna_d"],"base":"es32-2","posicao":"montada-por-baixo","voce":{"q":[34,56,0],"tr":192,"cab":170,"pe_e":[84,14,32],"pe_d":[84,14,-32]},"parceiro":{"q":[-28,98,0]}}
+  ],
+  "erro": [
+    {"passo":0,"base":"m08-1","trocar":1,"voce":{"mao_e":"p.antebraco_e","cot_e":null}},
+    {"passo":1,"destaque":["parceiro.braco_e","parceiro.braco_d"],"base":"m08-3","trocar":1,"voce":{"mao_e":"p.antebraco_e","cot_e":null}}
+  ]
+ },
+ "ES42": {
+  "camera": [-28,20],
+  "fim": "Com as duas mãos na gola e a postura quebrada, o aperto já está pronto.",
+  "fontes": ["https://bjjgraph.org/Submissions/Cross-Collar-Choke/from-Closed-Guard/Defender","https://jitsuiq.com/submissions/chokes/cross-collar-choke.html"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.braco_e","voce.braco_d"],"base":"g01-0","posicao":"guarda-fechada-por-cima","trocar":1,"voce":{"mao_e":"p.punho_d","mao_d":"p.antebraco_d","cot_e":null,"cot_d":null},"parceiro":{"mao_e":[-30,80,50],"cot_e":null}},
+    {"passo":1,"destaque":["voce.braco_e","voce.braco_d"],"base":"es42-0","voce":{"tr":128,"cab":122},"parceiro":{"mao_d":[2,96,-6],"cot_d":null}},
+    {"passo":2,"destaque":["voce.tronco"],"base":"es42-1","voce":{"q":[70,50,0],"tr":104,"cab":96,"mao_e":"p.punho_d","mao_d":"p.quadril_d"},"parceiro":{"mao_d":[4,86,-10]}},
+    {"passo":3,"destaque":["voce.braco_e","voce.braco_d","voce.tronco"],"base":"p01-1","posicao":"guarda-fechada-por-cima"}
+  ],
+  "erro": [
+    {"passo":0,"base":"g01-1","trocar":1,"voce":{"mao_e":[-20,14,60],"mao_d":[-20,14,-60],"cot_e":null,"cot_d":null}},
+    {"passo":1,"destaque":["parceiro.braco_e","parceiro.braco_d"],"base":"g01-3","trocar":1,"voce":{"mao_e":[-20,14,60],"mao_d":[-20,14,-60],"cot_e":null,"cot_d":null}}
+  ]
+ },
+ "ES66": {
+  "camera": [190,30],
+  "fim": "Com o braço longe do corpo, a mão vai para trás das costas.",
+  "fontes": ["https://bjjgraph.org/Submissions/Kimura/from-Side-Control/Defender","https://digitsu.com/t/kimura-defense"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.braco_d"],"base":"l02-0","posicao":"100kg-por-baixo","trocar":1,"voce":{"mao_d":"v.barriga@30,0,-10","cot_d":[-30,30,-70],"mao_e":"p.quadril_e@20,4,0","cot_e":null}},
+    {"passo":1,"destaque":["voce.braco_d"],"base":"es66-0","voce":{"cot_d":[-10,14,-50]}},
+    {"passo":2,"destaque":["voce.braco_e","voce.braco_d"],"base":"es66-1","voce":{"mao_e":"p.punho_e","cot_e":[-40,70,40]}},
+    {"passo":3,"destaque":["voce.tronco","voce.perna_e"],"base":"s12-2","posicao":"meia-guarda-por-baixo"}
+  ],
+  "erro": [
+    {"passo":0,"base":"l02-1","trocar":1},
+    {"passo":3,"destaque":["parceiro.braco_e","parceiro.braco_d"],"base":"l02-3","trocar":1}
+  ]
+ },
+ "ES71": {
+  "camera": [-150,40],
+  "fim": "Virando para longe, o seu ombro entra no pescoço e fecha o aperto.",
+  "fontes": ["https://bjjgraph.org/Submissions/Arm-Triangle/from-Side-Control/Defender","https://digitsu.com/t/arm-triangle-defense"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.braco_d"],"base":"l04-0","posicao":"100kg-por-baixo","trocar":1,"voce":{"mao_d":[-60,60,-20],"cot_d":[-16,40,-60]}},
+    {"passo":1,"destaque":["voce.braco_e"],"base":"l04-1","trocar":1,"voce":{"mao_e":"p.quadril_e","cot_e":null}},
+    {"passo":2,"base":"l04-2","trocar":1,"voce":{"mao_e":"p.quadril_d","cot_e":null}},
+    {"passo":2,"destaque":["voce.tronco","voce.perna_e","voce.perna_d"],"base":"l04-3","trocar":1,"voce":{"q":[34,62,-4],"tr":194,"giro":-34,"pe_e":[88,14,36],"pe_d":[84,14,-30],"mao_e":"p.ombro_d","cot_e":null}},
+    {"passo":3,"destaque":["voce.tronco","voce.perna_d"],"base":"pos-meia-guarda","posicao":"meia-guarda-por-baixo"}
+  ],
+  "erro": [
+    {"passo":2,"base":"l04-3","trocar":1},
+    {"passo":2,"destaque":["voce.tronco"],"base":"es71-erro-0","voce":{"giro":40}}
+  ]
+ },
+ "RP25": {
+  "camera": [160,40],
+  "fim": "Com as duas mãos nas pernas, o braço passa e fecha no pescoço.",
+  "fontes": ["https://digitsu.com/t/body-triangle","https://bjjfanatics.com/blogs/news/how-to-escape-the-deadly-body-triangle"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.braco_e","voce.braco_d"],"base":"c11-2","posicao":"costas-defendendo","trocar":1,"voce":{"mao_e":"p.punho_e","mao_d":"p.pe_e","cab":74}},
+    {"passo":1,"destaque":["voce.tronco"],"base":"rp25-0","voce":{"q":[20,38,-14],"tr":180,"cab":176,"giro":-72,"joe_e":[60,64,-62],"pe_e":[104,40,-70],"joe_d":[62,20,-66],"pe_d":[108,16,-60],"mao_e":"p.punho_e","mao_d":"p.pe_e","cot_e":null,"cot_d":null},"parceiro":{"q":[4,38,36],"tr":180,"cab":176,"giro":-72,"joe_e":[44,90,-10],"pe_e":[46,26,-58],"joe_d":[62,18,-44],"pe_d":[112,20,-8],"mao_e":"v.peito@34,8,-6","mao_d":"v.peito@34,-4,8","cot_e":null,"cot_d":null}},
+    {"passo":2,"destaque":["voce.braco_d","parceiro.perna_e"],"base":"rp25-1","voce":{"mao_d":"p.tornozelo_e"},"parceiro":{"pe_e":[56,14,-66],"pe_d":[118,14,0],"joe_d":[66,30,-10]}},
+    {"passo":3,"destaque":["voce.tronco"],"base":"rp25-2","posicao":"costas-defendendo","voce":{"q":[36,30,-44],"giro":-8,"mao_d":"p.punho_d","joe_e":[80,86,-34],"pe_e":[112,14,-34],"joe_d":[80,80,-80],"pe_d":[112,14,-84],"mao_e":"p.punho_e"},"parceiro":{"q":[4,38,34],"giro":-60,"joe_e":[52,76,-6],"pe_e":[92,30,-10],"joe_d":[60,20,30],"pe_d":[112,14,40]}}
+  ],
+  "erro": [
+    {"passo":0,"base":"c11-2","trocar":1,"voce":{"mao_e":"p.pe_e","mao_d":"p.joelho_d"},"parceiro":{"cot_e":null}},
+    {"passo":0,"destaque":["parceiro.braco_e"],"base":"rp25-erro-0","parceiro":{"mao_e":"v.ombro_d@14,14,0","cot_e":"v.pescoco@34,-2,14","mao_d":"v.cabeca@-26,2,-4"}}
+  ]
  }
 }

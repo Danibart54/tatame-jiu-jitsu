@@ -13,6 +13,9 @@ const analises = lerAnalises();
 const catalogo = new Map(lerCatalogo().map(t => [t.id, t]));
 
 const base = JSON.parse(fs.readFileSync('public/data/tecnicas.json', 'utf8'));
+// Ficha nova já aprovada em data/, mas que só será publicada quando tiver quiz.
+const publicadas = new Set(base.tecnicas.map((t) => t.id));
+base.tecnicas.push(...[...catalogo.values()].filter((t) => !publicadas.has(t.id)));
 const porId = new Map(base.tecnicas.map((t) => [t.id, t]));
 const doExame = (id) => (porId.get(id)?.bloco ?? 99) <= 10;
 const TIPOS = new Set(['objetivo', 'prerequisito', 'principio', 'erro', 'continuacao', 'detalhe', 'video', 'situacao', 'comparacao', 'momento_video']);

@@ -17,7 +17,7 @@ test('busca por defesas, variações internacionais e posição preserva IDs e l
   for(const q of ['defesa de double leg','double-leg defense','defesa de double','defender a baiana'])
     assert.deepEqual(ids(q).slice(0,2),['Q11','Q12'],q);
   for(const q of ['ezekiel','Ezequiel','ezekiel choke','sode guruma jime'])
-    assert.deepEqual(ids(q),['G10','L09','M08']);
+    assert.deepEqual(ids(q).slice(0,3),['G10','L09','M08'],q); // os ataques vêm antes da defesa (ES32)
   assert.equal(ids('ezekiel da montada')[0],'M08');
   assert.equal(ids('defesa da kimura')[0],'S19');
   assert.equal(ids('single leg')[0],'Q07');
@@ -101,7 +101,10 @@ test('conflito em uma defesa não segura o resto do lote real',async t=>{
   const raiz=mkdtempSync(join(tmpdir(),'lote-real-'));
   t.after(()=>rmSync(raiz,{recursive:true,force:true}));
   const ler=f=>JSON.parse(readFileSync(new URL('../../'+f,import.meta.url)));
-  const itens=ler('inbox/pedidos/2026-12-21-lote-defesas.json');
+  // O que já virou técnica saiu da fila: o vídeo está no catálogo oficial.
+  const oficiais=new Set(ler('public/data/tecnicas.json').tecnicas.flatMap(t=>t.videos.map(v=>v.youtube_id)));
+  const itens=ler('inbox/pedidos/2026-12-21-lote-defesas.json').filter(x=>!oficiais.has(x.youtube_id));
+  assert.ok(itens.length>2);
   mkdirSync(join(raiz,'public/data'),{recursive:true});
   gravarEstado(join(raiz,'public/data/tecnicas.json'),ler('public/data/tecnicas.json'));
   const b=curadoria(raiz);

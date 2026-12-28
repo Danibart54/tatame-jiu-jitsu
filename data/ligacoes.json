@@ -535,6 +535,10 @@
     {
       "id": "R13",
       "tipo": "defesa"
+    },
+    {
+      "id": "ES66",
+      "tipo": "variacao"
     }
   ],
   "S20": [
@@ -871,6 +875,10 @@
     {
       "id": "G19",
       "tipo": "vizinho"
+    },
+    {
+      "id": "ES42",
+      "tipo": "defesa"
     }
   ],
   "G02": [
@@ -1045,6 +1053,10 @@
     {
       "id": "FA03",
       "tipo": "vizinho"
+    },
+    {
+      "id": "ES42",
+      "tipo": "defesa"
     }
   ],
   "G09": [
@@ -1215,6 +1227,10 @@
     {
       "id": "RA05",
       "tipo": "vizinho"
+    },
+    {
+      "id": "ES42",
+      "tipo": "defesa"
     }
   ],
   "G20": [
@@ -1615,6 +1631,10 @@
     {
       "id": "CA04",
       "tipo": "vizinho"
+    },
+    {
+      "id": "ES66",
+      "tipo": "defesa"
     }
   ],
   "L03": [
@@ -1639,6 +1659,10 @@
     {
       "id": "NC10",
       "tipo": "variacao"
+    },
+    {
+      "id": "ES71",
+      "tipo": "defesa"
     }
   ],
   "L05": [
@@ -1705,6 +1729,10 @@
     {
       "id": "L10",
       "tipo": "continuacao"
+    },
+    {
+      "id": "ES66",
+      "tipo": "defesa"
     }
   ],
   "L12": [
@@ -1899,6 +1927,10 @@
     {
       "id": "M05",
       "tipo": "continuacao"
+    },
+    {
+      "id": "ES32",
+      "tipo": "defesa"
     }
   ],
   "M10": [
@@ -2085,6 +2117,10 @@
     {
       "id": "C06",
       "tipo": "continuacao"
+    },
+    {
+      "id": "RP25",
+      "tipo": "defesa"
     }
   ],
   "C12": [
@@ -3487,6 +3523,74 @@
     {
       "id": "S16",
       "tipo": "defesa"
+    }
+  ],
+  "M09": [
+    {
+      "id": "ES71",
+      "tipo": "defesa"
+    }
+  ],
+  "ES32": [
+    {
+      "id": "S01",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "S22",
+      "tipo": "vizinho"
+    }
+  ],
+  "ES42": [
+    {
+      "id": "P02",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "P01",
+      "tipo": "vizinho"
+    }
+  ],
+  "ES66": [
+    {
+      "id": "P23",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "S23",
+      "tipo": "vizinho"
+    },
+    {
+      "id": "S12",
+      "tipo": "vizinho"
+    },
+    {
+      "id": "ES71",
+      "tipo": "vizinho"
+    }
+  ],
+  "ES71": [
+    {
+      "id": "P23",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "S03",
+      "tipo": "vizinho"
+    },
+    {
+      "id": "S12",
+      "tipo": "vizinho"
+    }
+  ],
+  "RP25": [
+    {
+      "id": "S08",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "S21",
+      "tipo": "vizinho"
     }
   ]
 }

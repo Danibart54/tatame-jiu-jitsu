@@ -1,0 +1,267 @@
+[
+  {
+    "obrigatoria": false,
+    "id": "RP25",
+    "nome": "Saída do triângulo de corpo nas costas",
+    "bloco": 24,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "posicao_partida": "Costas – defendendo",
+    "posicao_chegada": "Costas – defendendo",
+    "objetivo_tipo": "sair",
+    "objetivo": "Abrir a trava das pernas dele no seu tronco sem entregar o pescoço",
+    "prerequisito": "Pescoço protegido e respiração controlada",
+    "passos": [
+      "Uma mão protege o pescoço o tempo todo",
+      "Cair para o lado em que a trava das pernas está fechada",
+      "Levar o pé que trava até o tatame",
+      "Quando a trava abrir, encostar as costas no tatame"
+    ],
+    "pontos_atencao": [
+      "Pescoço primeiro, pernas depois",
+      "Cair para o lado da trava",
+      "Respirar devagar, sem se debater"
+    ],
+    "erro_comum": "Usar as duas mãos nas pernas dele e deixar o pescoço livre",
+    "principios": [
+      {
+        "id": "protecao",
+        "principal": true
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Tenta fechar a trava outra vez ou voltar aos ganchos",
+    "continuacao": "S08",
+    "conexoes": [
+      "S08",
+      "S21",
+      "C11"
+    ],
+    "videos": [
+      {
+        "youtube_id": "dtG7Mqoqax0",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=dtG7Mqoqax0",
+        "conferido": {
+          "titulo": "Body Triangle Escape by Gordon Ryan",
+          "canal": "Bernardo Faria BJJ Fanatics",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "c5cMYy5SVRE",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=c5cMYy5SVRE",
+        "conferido": {
+          "titulo": "How to Escape a Body Triangle by Kenta Iwamoto",
+          "canal": "BJJ Fanatics",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Se faltar ar ou o pescoço apertar, bata. Não gire com força contra o pé dele preso no chão.",
+    "origem": "inbox/expansao-500 (piloto da onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "RP25",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-24-b.json",
+      "perguntas": [
+        {
+          "id": "RP25-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Ele trava as pernas no seu tronco, e um braço ronda o seu queixo. Onde fica a sua primeira preocupação?",
+          "alternativas": [
+            "No quadril, com os joelhos embaixo do corpo",
+            "Na trava, com as mãos no pé que fecha o triângulo",
+            "No peito dele, com espaço entre as suas costas e ele",
+            "No braço, com uma mão sempre pronta para ele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Subir com ele nas costas, sem cuidar do pescoço, ajuda o ataque.",
+            "As duas mãos embaixo deixam o caminho do pescoço aberto.",
+            "O espaço nas costas ajuda depois; antes disso ele estrangula.",
+            "A trava incomoda e segura, mas quem encerra a luta é o estrangulamento."
+          ]
+        },
+        {
+          "id": "RP25-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "passos.0"
+          ],
+          "enunciado": "Você abriu a trava com as duas mãos e, no mesmo instante, foi estrangulado. O que faltou?",
+          "alternativas": [
+            "Usar os cotovelos nas coxas dele",
+            "Levar a cabeça ao ombro dele",
+            "Abrir a trava com o quadril no chão",
+            "Reservar uma mão para o pescoço"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Os cotovelos nas coxas também deixam o pescoço sem guarda.",
+            "Cabeça no ombro dele levanta o queixo e abre espaço ao braço.",
+            "O quadril ajuda, mas a trava já tinha aberto; quem passou foi o braço.",
+            "Uma mão protege e a outra ajuda nas pernas. Abrir a trava não vale o pescoço."
+          ]
+        },
+        {
+          "id": "RP25-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.1",
+            "passos.2"
+          ],
+          "enunciado": "Por que cair justamente para o lado em que a trava está fechada?",
+          "alternativas": [
+            "O pé que segura tudo fica perto do chão, onde dá para abri-lo",
+            "A perna livre dele fica por cima e não consegue mais apertar",
+            "O braço que estrangula solta sozinho quando toca o chão",
+            "O peso dele passa para a sua frente e você já cai montado"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "A trava é o elo do triângulo. Desse lado, o tatame e o seu quadril ajudam a desfazê-la.",
+            "As duas pernas formam um só triângulo; o aperto continua até abrir.",
+            "O braço não depende do lado da trava e continua perigoso.",
+            "Ele continua nas suas costas; ainda falta abrir e virar."
+          ]
+        },
+        {
+          "id": "RP25-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "S08.passos.1"
+          ],
+          "enunciado": "A trava abriu e ele tenta voltar aos ganchos. Como seguir?",
+          "alternativas": [
+            "Sentar com a coluna reta e as mãos no joelho dele",
+            "Controlar os dois pés dele e fechar a entrada dos ganchos",
+            "Virar de barriga ao chão e proteger a nuca com as mãos",
+            "Escorregar os ombros até o chão para então virar"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Sentar devolve a ele tempo de fechar tudo de novo.",
+            "As duas mãos nos pés deixam o pescoço livre.",
+            "De barriga para baixo ele achata você e ataca o pescoço.",
+            "É a saída das costas de sempre. Com as pernas dele soltas, ela volta a funcionar."
+          ]
+        },
+        {
+          "id": "RP25-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.1",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Você cai para o lado contrário ao da trava e começa a empurrar as pernas dele. O que esperar?",
+          "alternativas": [
+            "A trava fica por cima, longe do tatame, e continua firme",
+            "O braço dele fica por baixo e perde todo o alcance do pescoço",
+            "A trava abre sozinha, pois as pernas dele se cruzam mais",
+            "As costas dele batem primeiro e o aperto passa para você"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Sem o chão e o seu quadril para ajudar, sobra só a força da mão.",
+            "O braço de cima ainda está livre para atacar.",
+            "O triângulo não abre por cair; é preciso desfazer o elo.",
+            "Cair de lado não troca quem controla quem."
+          ]
+        },
+        {
+          "id": "RP25-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "objetivo",
+            "S08.passos.1",
+            "C11.passos.2"
+          ],
+          "enunciado": "Nas costas com ganchos você escorrega direto. Com o triângulo de corpo, por que é preciso um passo a mais?",
+          "alternativas": [
+            "Porque o pescoço corre menos risco com as pernas dele ocupadas",
+            "Porque os ombros ficam presos entre os joelhos dele",
+            "Porque o cotovelo dele entra na linha da sua costela",
+            "Porque o laço das pernas não deixa o quadril descer para o chão"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "O risco é igual ou maior: ele nem precisa cuidar das pernas.",
+            "A trava fica no tronco e no quadril, e não nos ombros.",
+            "O alcance do braço não muda com a trava.",
+            "Os ganchos deixam o quadril escorregar. O laço prende, e por isso vem primeiro."
+          ]
+        },
+        {
+          "id": "RP25-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.2"
+          ],
+          "enunciado": "O aperto no tronco dificulta a respiração, e dá vontade de se debater. Qual atitude ajuda?",
+          "alternativas": [
+            "Encher o peito e segurar o ar contra as pernas dele",
+            "Colar as costas no peito dele e relaxar os dois braços",
+            "Fazer uma ponte forte e abrir a trava no impulso",
+            "Respirar curto e calmo, e bater se faltar ar"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Peito cheio não vence as pernas, e você se cansa mais.",
+            "Braços relaxados deixam o pescoço livre para o ataque.",
+            "Força solta cansa e abre o pescoço, e o laço continua ali.",
+            "Calma economiza energia e mantém a mão no pescoço. Bater é sempre uma opção."
+          ]
+        },
+        {
+          "id": "RP25-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.3",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Você consegue abrir a trava, para um instante para descansar e ele fecha tudo de novo. O que corrigir?",
+          "alternativas": [
+            "Segurar a trava aberta com os braços até ele desistir",
+            "Emendar a abertura com as costas indo ao tatame",
+            "Voltar ao início e proteger o pescoço com as duas mãos",
+            "Abrir a trava com o joelho em vez do pé"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Os braços cansam antes das pernas dele.",
+            "Abrir só vale se o seu quadril ocupar o espaço na mesma hora.",
+            "Proteger é certo, mas a chance aberta se perde.",
+            "O jeito de abrir funcionou; faltou ocupar o espaço em seguida."
+          ]
+        }
+      ],
+      "ancora_memoria": "Pescoço, lado da trava, pé no chão.",
+      "dica_drill": "Um minuto: o parceiro fecha o triângulo de corpo sem apertar; com uma mão no pescoço, você acha a trava e cai para o lado dela."
+    }
+  }
+]

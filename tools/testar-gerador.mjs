@@ -121,7 +121,8 @@ console.log('Vínculos entre perguntas e vídeos (ADR 007)');
       videos: [{ youtube_id: 'abcdefghijk', idioma: 'pt', fonte: 'https://www.youtube.com/watch?v=abcdefghijk', ...(conferido ? { conferido } : {}) }],
       quiz: { ...quiz, id_tecnica: 'ZZ01', perguntas: quiz.perguntas.map((p) => ({ ...p, id: p.id.replace('S22', 'ZZ01') })) } };
     const arq = `tecnicas/bloco-${String(bloco).padStart(2, '0')}.json`;
-    gravarJ(dir, arq, bloco > 18 ? [nova] : [...lerJ(dir, arq), nova]);
+    let atuais = []; try { atuais = lerJ(dir, arq); } catch (e) { if (e.code !== 'ENOENT') throw e; } // bloco ainda sem técnica
+    gravarJ(dir, arq, [...atuais, nova]);
   }, []);
   const conferido = { titulo: 'Aula', canal: 'Canal', em: '2026-12-28' };
   falhaCom(naExpansao(25), 'sem trecho aprovado nem canal e título conferidos');
@@ -129,7 +130,7 @@ console.log('Vínculos entre perguntas e vídeos (ADR 007)');
   falhaCom(naExpansao(16, conferido), 'sem trecho aprovado nem canal');
   const aberta = naExpansao(25, conferido);
   assert.equal(aberta.codigo, 0, aberta.saida);
-  assert.deepEqual(aberta.publicado.blocos.at(-1), { id: 25, nome: 'Defesa de finalizações', fase: 'repertorio' });
+  assert.deepEqual(aberta.publicado.blocos.find((b) => b.id === 25), { id: 25, nome: 'Defesa de finalizações', fase: 'repertorio' });
   assert.ok(!JSON.stringify(aberta.publicado).includes('"conferido"'), 'a conferência do vídeo não vai para o app');
   ok('vídeo sem trecho só entra no Repertório, com canal, título e data da conferência');
   const ficha = f => editarFicha('01', 'F01', f);

@@ -24,3 +24,10 @@ O primeiro lote é um piloto de 5 da onda 1. Ele mede o custo de cada etapa ante
 ## A cada lote
 Os blocos 19 a 26 já existem no gerador e aparecem quando recebem a primeira ficha. Meça com `tools/medir-uso.mjs`:
 `tecnicas.json` já tem 2,4 MB e as perguntas somam 1,8 MB.
+
+## Aprendido no piloto (28/12/2026)
+
+- O bjjgraph.org tem página "Defender" para quase todo ataque; o endereço sai do `sitemap.xml`. Boa primeira fonte para o bloco 25. O grapplearts.com recusa leitura automática.
+- Ordem que funcionou: fontes → ficha em `data/tecnicas/bloco-NN.json` → boneco → `montar-quiz.mjs` → `aplicar-quiz.mjs` → `montar.mjs`, `videos.mjs catalogar`, `gerar-dados.mjs`, `versionar.mjs`, `equipe.mjs conferir --arrumar`. O gerador só aceita a ficha depois do quiz.
+- Defesa: o boneco parte da pose do ataque com `"trocar": 1`.
+- Quiz: "para", "mais", "esperar" e "porque" só nas erradas entregam a resposta. Distribua dos dois lados desde o começo.

@@ -65,7 +65,7 @@ test('orientação personalizada explica erros do quiz e mantém o contexto da t
 });
 
 test('professor distingue ausência de defesa no catálogo e defesa a estudar', () => {
-  const estado = { progresso: {G05:{dominada:true}, G01:{dominada:true}} };
+  const estado = { progresso: {G05:{dominada:true}, FA03:{dominada:true}} };
   const r = responder('Quais são minhas lacunas?', estado);
   assert.equal(r.contexto.ataque,'G05');
   assert.equal(r.contexto.id,'S17');
@@ -74,6 +74,6 @@ test('professor distingue ausência de defesa no catálogo e defesa a estudar', 
   const falta = responder('Meu ponto fraco', estado);
   assert.equal(falta.contexto, undefined);
   assert.match(falta.texto,/guia/i);
-  assert.equal(falta.guia.id,'ES42');
+  assert.equal(falta.guia.id,'ES37');
   assert.match(responder('Sinto dor, quais são minhas lacunas?', estado).texto,/avaliação médica/);
 });

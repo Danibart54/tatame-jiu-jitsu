@@ -1,0 +1,1071 @@
+[
+  {
+    "obrigatoria": false,
+    "id": "ES32",
+    "nome": "Defesa do Ezequiel na montada",
+    "bloco": 25,
+    "nivel": 2,
+    "modalidade": "gi",
+    "posicao_partida": "Montada – por baixo",
+    "posicao_chegada": "Montada – por baixo",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Impedir que os dois antebraços se fechem no pescoço, para poder sair da montada",
+    "prerequisito": "Perceber o braço dele atrás da sua cabeça procurando a própria manga",
+    "passos": [
+      "Queixo baixo assim que ele pegar a própria manga",
+      "As duas mãos no antebraço que vem pela frente do pescoço",
+      "Empurrar esse antebraço para baixo, com os cotovelos perto do corpo",
+      "Começar a ponte enquanto os dois braços dele estão ocupados"
+    ],
+    "pontos_atencao": [
+      "Reagir à pegada na manga, antes de o antebraço chegar",
+      "Duas mãos em um braço só",
+      "Cotovelos perto do corpo, sem esticar os braços"
+    ],
+    "erro_comum": "Empurrar o antebraço com uma mão só, depois que o aperto já fechou",
+    "principios": [
+      {
+        "id": "protecao",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      },
+      {
+        "id": "kuzushi",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Insiste no estrangulamento com os dois braços e fica sem mão para apoiar",
+    "continuacao": "S01",
+    "conexoes": [
+      "S01",
+      "M08",
+      "S22"
+    ],
+    "videos": [
+      {
+        "youtube_id": "amOoRTnDZ9Q",
+        "idioma": "pt",
+        "fonte": "https://www.youtube.com/watch?v=amOoRTnDZ9Q",
+        "conferido": {
+          "titulo": "Defesa de Ezequiel",
+          "canal": "Danilo Guardião Jiu-Jitsu",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "y70_wbEGmng",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=y70_wbEGmng",
+        "conferido": {
+          "titulo": "BJJ Basics: Ezekiel Choke Escape from Mount Late Stage",
+          "canal": "Ante Dzolic",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Se o pescoço já estiver apertado dos dois lados, bata na hora.",
+    "origem": "inbox/expansao-500 (piloto da onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "ES32",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-25-a.json",
+      "perguntas": [
+        {
+          "id": "ES32-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "prerequisito"
+          ],
+          "enunciado": "Montado, ele enfia os dedos na própria manga atrás da sua cabeça. O pescoço ainda está livre. O que você faz já?",
+          "alternativas": [
+            "Abraça a cintura dele para segurar o quadril",
+            "Baixa o queixo e procura o outro braço dele",
+            "Segura o punho que já está atrás da nuca",
+            "Gira o tronco e leva o joelho até o quadril dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O perigo está nos braços; a cintura presa não os impede.",
+            "A pegada na manga é o aviso. Reagir aqui é bem mais fácil do que com o aperto fechado.",
+            "Esse braço está preso sob a sua cabeça. O outro fica livre e fecha o laço.",
+            "O joelho ajuda na saída, mas o laço fecha enquanto isso."
+          ]
+        },
+        {
+          "id": "ES32-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Você empurra o antebraço dele com a direita e deixa a esquerda no quadril. O aperto vence. Qual foi a falha?",
+          "alternativas": [
+            "Largou o joelho dele, que era o apoio principal",
+            "Mexeu no braço antes de tentar virar de lado",
+            "Usou a direita quando devia usar a esquerda",
+            "Dividiu a força quando o braço pedia as duas"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "O joelho ajuda a montada, mas não é ele que fecha o pescoço.",
+            "Virar primeiro deixaria o laço fechar sem resistência.",
+            "Trocar de mão mantém o mesmo problema: um braço contra três forças.",
+            "Ele aperta com a manga, o antebraço e o peso. Uma mão sozinha não vence essa soma."
+          ]
+        },
+        {
+          "id": "ES32-Q3",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.2",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "Para afastar o aperto, você estica os dois braços e empurra o peito dele para longe. O que tende a acontecer?",
+          "alternativas": [
+            "O pescoço ganha espaço e o queixo volta ao peito",
+            "O quadril dele sobe e o seu joelho entra pela frente",
+            "Os braços ficam retos e viram alvo de armlock",
+            "A pegada na manga se abre junto com o cotovelo dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O laço passa por trás da sua cabeça e acompanha a distância.",
+            "O joelho só entra com fuga de quadril; os braços sozinhos não criam essa passagem.",
+            "Braço esticado por baixo da montada vira alvo, e o antebraço dele continua perto do pescoço.",
+            "Empurrar o peito não toca na manga, que segue presa atrás da cabeça."
+          ]
+        },
+        {
+          "id": "ES32-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "S01.passos.2"
+          ],
+          "enunciado": "Ele insiste no aperto com os dois braços e fica sem mão no tatame. Qual saída aproveita isso melhor?",
+          "alternativas": [
+            "Defesa do armlock: junte as mãos e vire ao lado preso",
+            "Saída de cotovelo: o joelho dele subiu até a sua axila",
+            "Barrigada: ele está sem mão para apoiar",
+            "Pé no quadril: ele sentou e abriu a frente do corpo"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Ele ataca o pescoço; não há braço seu sendo esticado.",
+            "Nada na cena diz que o joelho subiu; o que sobrou foi a falta de apoio das mãos.",
+            "Sem mão livre para apoiar, a ponte por cima do ombro encontra pouca resistência.",
+            "Quem aperta o Ezequiel vem para a frente, com o peito pesado."
+          ]
+        },
+        {
+          "id": "ES32-Q5",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.1",
+            "objetivo"
+          ],
+          "enunciado": "Por que as duas mãos vão ao antebraço da frente, e não ao braço que está atrás da sua cabeça?",
+          "alternativas": [
+            "O da frente mantém o quadril dele firme na montada",
+            "O de trás solta a manga quando você olha para cima",
+            "O de trás solta a pegada quando o cotovelo dele desce",
+            "É o lado que ainda falta para o aperto"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "O antebraço não sustenta a montada; joelhos e quadril fazem isso.",
+            "Olhar para cima levanta o queixo e abre o pescoço.",
+            "O cotovelo descendo faz parte do aperto; a pegada continua firme.",
+            "O estrangulamento precisa dos dois lados. Barrar o antebraço da frente já impede o aperto."
+          ]
+        },
+        {
+          "id": "ES32-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "passos.1",
+            "S22.prerequisito",
+            "M08.passos.0"
+          ],
+          "enunciado": "Na gola cruzada da montada o alerta é a mão na sua gola. No Ezequiel, qual sinal cumpre esse papel?",
+          "alternativas": [
+            "O pé dele que passa por baixo da sua perna",
+            "A mão dele que leva a sua manga até o tatame",
+            "A mão dele que procura a manga do próprio quimono",
+            "O joelho dele subindo até perto da sua axila"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O gancho segura a montada e não indica estrangulamento.",
+            "Isso aponta para um ataque ao seu braço, e não ao pescoço.",
+            "No Ezequiel ele usa a própria manga; a sua gola pode nem ser tocada.",
+            "Joelho na axila aparece em vários ataques e não anuncia este."
+          ]
+        },
+        {
+          "id": "ES32-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Você barrou o antebraço, e ele tira a mão da manga para apoiar no tatame. O que mudou para a sua saída?",
+          "alternativas": [
+            "A ponte ficou mais difícil; volte a proteger e a buscar espaço",
+            "O estrangulamento fechou; bata, porque não há mais defesa",
+            "A ponte ficou mais fácil; gire para o lado dessa mão agora",
+            "O perigo acabou; estique os braços e empurre o peito dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "A mão no chão devolve a base dele. A melhor hora era com os dois braços ocupados.",
+            "Sem a mão na manga, o laço se desfez.",
+            "Girar para cima do apoio encontra justamente a mão que segura.",
+            "Ele ainda está montado, e braço esticado abre outro ataque."
+          ]
+        },
+        {
+          "id": "ES32-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.0"
+          ],
+          "enunciado": "Você sempre acaba com o antebraço na garganta, mesmo usando as duas mãos. Onde procurar a causa primeiro?",
+          "alternativas": [
+            "Na demora para reagir à pegada na manga",
+            "No queixo, que ficou encostado no peito",
+            "Na pegada das suas mãos, longe do punho dele",
+            "Na posição dos pés, longe do seu quadril"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "A janela boa vai da pegada na manga até o antebraço descer. Depois dela, sobra pouco.",
+            "Queixo no peito é o certo: fecha o caminho do antebraço.",
+            "Pegar perto do punho ajuda, mas não resolve quando o antebraço já passou.",
+            "Pés perto do quadril servem à ponte, e não ao pescoço."
+          ]
+        }
+      ],
+      "ancora_memoria": "Mão na manga dele? Suas duas mãos em um braço só.",
+      "dica_drill": "Um minuto: o parceiro monta e procura a própria manga; você responde só com o queixo e as duas mãos, sem sair."
+    }
+  },
+  {
+    "obrigatoria": false,
+    "id": "ES42",
+    "nome": "Defesa da gola cruzada na guarda",
+    "bloco": 25,
+    "nivel": 2,
+    "modalidade": "gi",
+    "posicao_partida": "Guarda fechada – por cima",
+    "posicao_chegada": "Guarda fechada – por cima",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Tirar a primeira pegada da gola e recuperar a postura antes que a segunda mão entre",
+    "prerequisito": "Coluna reta e atenção à mão que cruza para a sua gola",
+    "passos": [
+      "As duas mãos no punho da primeira pegada",
+      "Arrancar a pegada antes de a segunda mão entrar",
+      "Levar o quadril para trás e o peito para cima",
+      "Mãos no quadril dele, com a coluna reta"
+    ],
+    "pontos_atencao": [
+      "A primeira pegada é a hora de reagir",
+      "A postura vem do quadril e do peito, não dos braços",
+      "As mãos voltam ao quadril dele logo depois de soltar a gola"
+    ],
+    "erro_comum": "Esperar a segunda mão entrar na gola para só então reagir",
+    "principios": [
+      {
+        "id": "postura",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Puxa com as pernas para quebrar a sua postura de novo",
+    "continuacao": "P02",
+    "conexoes": [
+      "P01",
+      "P02",
+      "G01",
+      "G08",
+      "G19"
+    ],
+    "videos": [
+      {
+        "youtube_id": "Aaw6bEFGMag",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=Aaw6bEFGMag",
+        "conferido": {
+          "titulo": "Brazilian Jiu Jitsu Defending Collar Choke From In Guard Tec",
+          "canal": "Jon Foster",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "be-iHHhJGng",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=be-iHHhJGng",
+        "conferido": {
+          "titulo": "Juji Jime Escape - Cross Collar Choke Defense - Advanced BJJ",
+          "canal": "Peter Mettler Martial Arts",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Se o pescoço já estiver apertado dos dois lados, bata na hora.",
+    "origem": "inbox/expansao-500 (piloto da onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "ES42",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-25-a.json",
+      "perguntas": [
+        {
+          "id": "ES42-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "passos.1"
+          ],
+          "enunciado": "Dentro da guarda, a mão dele cruza e entra fundo na sua gola. A outra ainda está livre. O que vem primeiro?",
+          "alternativas": [
+            "Usar as duas mãos para arrancar essa pegada",
+            "Deitar o peito nele para tirar o espaço da mão",
+            "Segurar a mão livre e aceitar a que já entrou",
+            "Apoiar as mãos no tatame para firmar a base"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Só há uma pegada para vencer agora. É a hora mais fácil de desfazer o ataque.",
+            "Peito baixo é tudo o que ele quer para completar o cruzado.",
+            "A pegada funda continua ali, e ele troca de mão quando quiser.",
+            "Com as mãos no chão ninguém cuida da gola, e a segunda entra."
+          ]
+        },
+        {
+          "id": "ES42-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Você sentiu a primeira pegada e continuou tentando abrir a guarda. Segundos depois, o pescoço apertou. Qual foi o erro?",
+          "alternativas": [
+            "Afastou os joelhos e perdeu o contato com o quadril dele",
+            "Abriu a guarda com a mão longe da nuca dele",
+            "Deu tempo para a outra mão dele chegar à gola",
+            "Manteve a coluna reta e o peito longe do dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Joelhos mexem com a base, mas o pescoço apertou pela gola.",
+            "Segurar a nuca puxaria você para baixo, perto do aperto.",
+            "O cruzado precisa das duas mãos. Ignorar a primeira é entregar metade do caminho.",
+            "Coluna reta dificulta a segunda mão; abaixar facilita."
+          ]
+        },
+        {
+          "id": "ES42-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.2",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Ao recuperar a postura, por que levar o quadril para trás funciona melhor do que puxar com os braços?",
+          "alternativas": [
+            "O peso sai dos joelhos e a base fica nos pés",
+            "O quadril recuado abre os pés dele e solta a guarda",
+            "Os cotovelos entram na linha do quadril e travam a perna dele",
+            "O corpo todo ajuda, e sobram as mãos para a gola"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Você segue de joelhos, com o peso sobre eles.",
+            "A guarda pode continuar fechada; o ganho aqui é a postura.",
+            "A perna dele não está em jogo aqui; o ganho é a coluna reta.",
+            "O corpo inteiro vence a tração dele, e as mãos continuam cuidando da gola."
+          ]
+        },
+        {
+          "id": "ES42-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "P02.prerequisito"
+          ],
+          "enunciado": "Gola livre e coluna reta, mas ele volta a puxar com as pernas. Qual caminho tira você dessa disputa?",
+          "alternativas": [
+            "Mãos no tatame, quadril alto e os pés subindo juntos",
+            "Segurar firme para subir, um pé de cada vez",
+            "Baixar o peito e controlar a cintura com os dois braços",
+            "Sentar sobre os calcanhares e atacar o pé dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Sem pegada e sem base, a puxada dele derruba você.",
+            "Em pé, com pegadas firmes, as pernas dele perdem força para quebrar a postura.",
+            "Peito baixo devolve a ele a distância de estrangular.",
+            "Com a guarda fechada nas suas costas, os pés não estão à mão."
+          ]
+        },
+        {
+          "id": "ES42-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.3",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "Você arrancou a pegada e ficou com as mãos no ar, comemorando a defesa. O que ele tende a fazer?",
+          "alternativas": [
+            "Manter as pernas fechadas e cuidar da própria gola",
+            "Girar o quadril e entregar o lado da passagem",
+            "Puxar você para baixo e voltar à gola",
+            "Abrir as pernas e subir com a pegada na sua manga"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Você está dentro da guarda dele e não ameaça o pescoço.",
+            "Você ainda está preso na guarda, sem passagem em curso.",
+            "Sem mãos no quadril dele, nada segura a distância, e o ataque recomeça.",
+            "Ele perdeu só uma pegada; não tem motivo para largar a guarda."
+          ]
+        },
+        {
+          "id": "ES42-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "passos.0",
+            "S17.prerequisito",
+            "objetivo"
+          ],
+          "enunciado": "Contra o triângulo você cuida dos cotovelos. Contra a gola cruzada, o cuidado extra é com qual ponto?",
+          "alternativas": [
+            "Com a mão que controla a sua manga",
+            "Com o joelho que entra na linha da sua costela",
+            "Com o pé que passa por cima do seu ombro",
+            "Com a mão que cruza para o outro lado do seu peito"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "A manga presa ajuda outros ataques; aqui o alvo é a gola.",
+            "O joelho pode preparar raspagem, mas não aperta a gola.",
+            "O pé alto fala de triângulo ou armlock, não da gola.",
+            "A mão que cruza é o começo do ataque à gola. A postura vale para os dois."
+          ]
+        },
+        {
+          "id": "ES42-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "erro_comum"
+          ],
+          "enunciado": "As duas mãos já estão fundas, sua postura quebrou e os dois lados do pescoço apertam. O que é o certo?",
+          "alternativas": [
+            "Bater já, para não testar até onde o pescoço aguenta",
+            "Puxar a cabeça para trás com força até a gola escapar",
+            "Prender a respiração e levar o quadril à frente",
+            "Levar uma mão ao rosto dele e a outra ao tatame"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Com tudo encaixado o tempo é curto. Bater cedo preserva você e mostra onde treinar.",
+            "Puxar contra a gola fecha ainda mais o aperto.",
+            "O aperto corta o sangue, e o quadril à frente ajuda ele a puxar.",
+            "As pernas dele seguram a distância, e a gola segue apertada."
+          ]
+        },
+        {
+          "id": "ES42-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.2"
+          ],
+          "enunciado": "Você arranca a gola, mas segue curvado, e a mão dele sempre volta. O que falta?",
+          "alternativas": [
+            "Mais força nos dedos para a pegada não se repetir",
+            "Trocar as mãos de lado a cada vez que ele pegar",
+            "Passar um braço por baixo da perna para abrir a guarda",
+            "Peito para cima e quadril para trás depois de soltar"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Ele pega de novo porque a gola está perto, não por falta de força sua.",
+            "Trocar de lado mantém você curvado e ao alcance.",
+            "Braço por baixo, com a postura quebrada, chama o triângulo.",
+            "Curvado, a sua gola continua ao alcance. A postura é o que afasta a mão."
+          ]
+        }
+      ],
+      "ancora_memoria": "Uma mão na gola é problema; duas são aperto.",
+      "dica_drill": "Um minuto: o parceiro coloca só a primeira mão na gola; você arranca, volta à postura e repete."
+    }
+  },
+  {
+    "obrigatoria": false,
+    "id": "ES66",
+    "nome": "Defesa da kimura no 100 kg",
+    "bloco": 25,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "posicao_partida": "100 kg – por baixo",
+    "posicao_chegada": "Meia guarda – por baixo",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Prender o braço atacado ao próprio corpo e recuperar a meia guarda",
+    "prerequisito": "Perceber a mão dele no seu punho antes de o cotovelo sair das costelas",
+    "passos": [
+      "Prender a mão atacada na própria faixa ou na outra mão",
+      "Colar o cotovelo nas costelas",
+      "Com a mão livre, abrir a pegada dele no seu punho",
+      "Fugir o quadril e colocar o joelho entre vocês"
+    ],
+    "pontos_atencao": [
+      "A mão presa ao corpo vem antes de qualquer fuga",
+      "Cotovelo colado encurta a alavanca dele",
+      "Braço e quadril trabalham juntos"
+    ],
+    "erro_comum": "Afastar o braço do corpo para puxar a mão, dando mais alavanca a ele",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "protecao",
+        "principal": false
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Solta a kimura e tenta cortar o joelho para passar",
+    "continuacao": "P23",
+    "conexoes": [
+      "S19",
+      "S23",
+      "S12",
+      "P23",
+      "L02",
+      "L11",
+      "ES71"
+    ],
+    "videos": [
+      {
+        "youtube_id": "HbYLa6ZmCxg",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=HbYLa6ZmCxg",
+        "conferido": {
+          "titulo": "Defending the Kimura from Side Mount",
+          "canal": "Stephan Kesting",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "RnLoCOQAFWQ",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=RnLoCOQAFWQ",
+        "conferido": {
+          "titulo": "Simple and effective way to defend/escape the kimura from side control",
+          "canal": "Mastermind Martial Arts",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Se a sua mão já estiver indo para trás das costas, bata cedo em vez de lutar contra a chave.",
+    "origem": "inbox/expansao-500 (piloto da onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "ES66",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-25-a.json",
+      "perguntas": [
+        {
+          "id": "ES66-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "prerequisito"
+          ],
+          "enunciado": "Embaixo do 100 kg, ele segura o seu punho e o outro braço começa a passar por baixo do seu. O que vem antes?",
+          "alternativas": [
+            "Levar o braço reto ao lado, fora do alcance da figura 4",
+            "Empurrar o rosto dele com a mão que está sendo atacada",
+            "Usar a faixa ou a outra mão para segurar essa mão",
+            "Fugir o quadril e entrar com o joelho, deixando o braço"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Longe do corpo o braço vira alavanca, e ele pode trocar para o armlock.",
+            "A mão sai do corpo e entrega justamente o que ele quer.",
+            "Ligada ao corpo, a mão não viaja para as costas, e ele precisa parar para soltá-la.",
+            "O quadril sai, mas o braço solto fica para trás e a chave entra."
+          ]
+        },
+        {
+          "id": "ES66-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Você puxa a mão com força, o cotovelo sai das costelas e a chave entra de vez. Por que piorou?",
+          "alternativas": [
+            "O quadril ficou no chão, sem ponte antes da puxada",
+            "A pegada dele estava no punho, e não no cotovelo",
+            "A mão passou longe do tatame, acima da linha da cabeça",
+            "O cotovelo solto deu mais alavanca para ele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "O quadril ajuda na saída, mas o ombro cedeu pela distância do cotovelo.",
+            "A pegada no punho é a normal da kimura; o que piorou foi o cotovelo sair.",
+            "Mão acima da cabeça abre a americana.",
+            "Quanto mais longe o cotovelo, menos força ele precisa para girar o seu ombro."
+          ]
+        },
+        {
+          "id": "ES66-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.1"
+          ],
+          "enunciado": "O que o cotovelo colado nas costelas muda na força da chave?",
+          "alternativas": [
+            "Esconde o punho e impede que ele troque de lado",
+            "Levanta o quadril e tira o peso dele do seu peito",
+            "Fecha o espaço por onde o braço dele passou",
+            "Dá menos alavanca para ele girar o ombro"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "O punho continua ao alcance; o que muda é a força necessária.",
+            "O cotovelo não levanta o quadril; isso vem das pernas.",
+            "O braço dele já passou; a pegada continua, só perde força.",
+            "Com o cotovelo junto, ele precisa mover você todo, e não só um braço."
+          ]
+        },
+        {
+          "id": "ES66-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "P23.passos.0"
+          ],
+          "enunciado": "Você recuperou a meia guarda, ele largou a kimura e avança o joelho para passar. Qual é a prioridade?",
+          "alternativas": [
+            "Mão presa na faixa e cotovelo na linha da costela",
+            "Pés no quadril dele e costas inteiras no tatame",
+            "Escudo de joelho para segurar o avanço, e underhook",
+            "Virada de quatro, com a cabeça por fora do quadril dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "A kimura acabou; com a mão na faixa falta braço contra a passagem.",
+            "Soltar a perna dele e deitar as costas deixa o joelho atravessar.",
+            "O perigo mudou do braço para a passagem. Escudo e underhook seguram o corte de joelho.",
+            "Você acabou de ganhar a perna dele; largar isso devolve a vantagem."
+          ]
+        },
+        {
+          "id": "ES66-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.2",
+            "passos.0"
+          ],
+          "enunciado": "A mão atacada está firme na faixa, mas você usa a outra só para empurrar a cabeça dele. O que acontece?",
+          "alternativas": [
+            "A cabeça gira e leva junto a pegada da figura 4",
+            "O cotovelo dele abre e entrega o braço à americana",
+            "O peso sai do seu peito e o joelho entra na meia guarda",
+            "Ele fica com tempo para arrancar a sua mão da faixa e levar às costas"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "A figura 4 depende das mãos dele, e não da cabeça.",
+            "Por baixo, sem controle do corpo dele, esse ataque não existe.",
+            "Sem fuga de quadril, o joelho não entra.",
+            "Prender a mão ganha tempo. Quem desfaz o ataque é a mão livre, abrindo a pegada."
+          ]
+        },
+        {
+          "id": "ES66-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "passos.0",
+            "S23.passos.2",
+            "S23.erro_comum"
+          ],
+          "enunciado": "Na americana a sua mão está para cima; na kimura, ela vai para baixo. O que vale igual nas duas defesas?",
+          "alternativas": [
+            "Deixar o braço reto ao lado, na linha dos ombros",
+            "Segurar a gola dele com a mão que está em perigo",
+            "Proteger o cotovelo para só depois sair",
+            "Passar a mão atacada por trás do próprio quadril"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Braço aberto no tatame facilita as duas chaves e o armlock.",
+            "A mão longe do seu corpo fica sem proteção.",
+            "As duas chaves precisam do cotovelo afastado. Junto ao corpo, ambas perdem força.",
+            "Na kimura isso completa o ataque dele."
+          ]
+        },
+        {
+          "id": "ES66-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.0"
+          ],
+          "enunciado": "A mão escapou da faixa e já passa para trás das suas costas, com o ombro no limite. O que fazer?",
+          "alternativas": [
+            "Bater logo, porque o ombro cede antes de a dor avisar",
+            "Puxar a mão de volta de uma vez, usando o impulso",
+            "Esperar parado até ele perder a paciência e afrouxar",
+            "Girar o corpo com força para o lado contrário da chave"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Nesse ponto a defesa ficou para trás. Bater cedo evita lesão, e a próxima começa antes.",
+            "O tranco soma força no ponto mais frágil da articulação.",
+            "Ele já tem a alavanca completa e não precisa se cansar.",
+            "Giro brusco com o ombro no limite pode machucar."
+          ]
+        },
+        {
+          "id": "ES66-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.3"
+          ],
+          "enunciado": "Sua mão nunca sai da faixa, mas você também nunca sai de baixo dele. O que está faltando?",
+          "alternativas": [
+            "Fechar a pegada na faixa com as duas mãos",
+            "Virar o rosto ao outro lado e aliviar o peito",
+            "Abrir com o quadril a entrada do joelho",
+            "Largar a faixa e buscar a pegada na gola dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "As duas mãos na faixa seguram o braço, mas você continua no mesmo lugar.",
+            "Virar o rosto não tira o peso nem cria espaço.",
+            "A mão presa só segura o ataque. Quem muda de posição é o quadril, com o joelho entrando.",
+            "Soltar a mão antes de sair devolve o ataque a ele."
+          ]
+        }
+      ],
+      "ancora_memoria": "Mão presa em mim, cotovelo nas costelas.",
+      "dica_drill": "Um minuto: o parceiro pega o seu punho no 100 kg; você prende a mão na faixa, cola o cotovelo e volta à posição."
+    }
+  },
+  {
+    "obrigatoria": false,
+    "id": "ES71",
+    "nome": "Defesa do katagatame no 100 kg",
+    "bloco": 25,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "posicao_partida": "100 kg – por baixo",
+    "posicao_chegada": "Meia guarda – por baixo",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Tirar o ângulo do estrangulamento e recuperar a meia guarda",
+    "prerequisito": "Perceber que ele empurra o seu braço para cruzar o seu pescoço",
+    "passos": [
+      "Puxar o cotovelo de volta antes de ele fechar o abraço",
+      "Se ele fechou, fazer moldura no quadril dele para que não ande para o lado",
+      "Ponte para o lado do braço preso",
+      "Fugir o quadril e recolocar a perna entre vocês"
+    ],
+    "pontos_atencao": [
+      "O braço não cruza o próprio pescoço",
+      "A moldura vai no quadril, não na cabeça dele",
+      "A ponte vai para o lado do braço preso"
+    ],
+    "erro_comum": "Virar para o lado contrário ao braço preso, o que aperta mais o pescoço",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "espaco",
+        "principal": false
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Solta o abraço e tenta cortar o joelho para passar",
+    "continuacao": "P23",
+    "conexoes": [
+      "S03",
+      "S12",
+      "P23",
+      "L04",
+      "M09"
+    ],
+    "videos": [
+      {
+        "youtube_id": "edw8VMfdQVY",
+        "idioma": "pt",
+        "fonte": "https://www.youtube.com/watch?v=edw8VMfdQVY",
+        "conferido": {
+          "titulo": "Jiu-Jitsu - Defesa do Katagatame - Raul Faconti - BJJCLUB",
+          "canal": "BJJCLUB",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "Vu-o0qLUlWE",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=Vu-o0qLUlWE",
+        "conferido": {
+          "titulo": "Defending Katagatame: Escaping the Head and Arm Triangle from Bottom (No Gi BJJ)",
+          "canal": "Brian Glick",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Se o pescoço já estiver apertado dos dois lados, bata na hora.",
+    "origem": "inbox/expansao-500 (piloto da onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "ES71",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-25-a.json",
+      "perguntas": [
+        {
+          "id": "ES71-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "prerequisito"
+          ],
+          "enunciado": "No 100 kg, ele empurra o seu cotovelo para o outro lado do seu rosto. O abraço ainda está aberto. E agora?",
+          "alternativas": [
+            "Puxar o cotovelo para perto das costelas outra vez",
+            "Fazer do braço cruzado uma moldura contra a cabeça",
+            "Acompanhar o braço e controlar a nuca dele com a mão",
+            "Virar o rosto e encostar a orelha no ombro"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Sem o braço cruzado no pescoço, o katagatame não existe. Aqui ainda dá tempo.",
+            "Esse empurrão cruza ainda mais o seu braço.",
+            "O braço cruzado é a peça que ele precisa para apertar.",
+            "Isso junta o ombro ao pescoço, como ele quer."
+          ]
+        },
+        {
+          "id": "ES71-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "O abraço fechou e você girou para o lado oposto ao braço preso. O aperto aumentou. Por quê?",
+          "alternativas": [
+            "O giro prendeu o seu quadril no joelho dele",
+            "O giro soltou os pés, e a ponte perdeu a força",
+            "O giro saiu sem a moldura no pescoço dele",
+            "O seu ombro foi para dentro do pescoço no giro"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "O joelho dele não é parte do estrangulamento.",
+            "Os pés contam na ponte, mas o aperto cresceu por causa do ombro.",
+            "Moldura no pescoço dele não mudaria o seu ombro, que foi para o lado errado.",
+            "No katagatame, metade do aperto é o seu ombro. Girar para longe empurra ele para dentro."
+          ]
+        },
+        {
+          "id": "ES71-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.1",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Por que a moldura vai no quadril dele, se quem aperta são os braços?",
+          "alternativas": [
+            "A faixa dele fica perto e dá uma pegada firme",
+            "O braço dele abre quando o quadril perde a base",
+            "O quadril dele leva a sua mão até a saída do abraço",
+            "Ele precisa andar para o lado até ter ângulo"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Puxar aproximaria o corpo dele, o contrário do que você quer.",
+            "O abraço pode continuar fechado; o que falta a ele é o ângulo.",
+            "Sua mão não sai sozinha; a moldura só segura a caminhada.",
+            "Parado de frente para você, falta ângulo. O quadril barrado não chega ao lado bom para apertar."
+          ]
+        },
+        {
+          "id": "ES71-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "P23.passos.1"
+          ],
+          "enunciado": "Você voltou à meia guarda, e ele troca o abraço por um corte de joelho. Para onde vai a sua atenção?",
+          "alternativas": [
+            "Fazer a ponte outra vez, do lado do braço solto",
+            "Colar o cotovelo no peito para proteger o pescoço",
+            "Controlar a gola dele e trazer o peito contra o seu",
+            "Barrar o joelho dele com o escudo e buscar o underhook"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Na meia guarda, a ponte sem controle ajuda a passagem.",
+            "O abraço acabou. Guardar o cotovelo não segura o joelho que passa.",
+            "Trazer o peito dele achata você e facilita o corte.",
+            "A luta agora é contra a passagem, e esses dois controles seguram o corte."
+          ]
+        },
+        {
+          "id": "ES71-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.1",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Em vez do quadril, você empurra a cabeça dele. O que ele ainda consegue fazer?",
+          "alternativas": [
+            "Trocar o abraço pela pegada do outro braço",
+            "Passar por baixo do braço e pegar as costas",
+            "Dar a volta no seu corpo e apertar do outro lado",
+            "Subir o joelho na barriga e abrir o abraço"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Ele não precisa trocar: o caminho até o aperto continua livre.",
+            "Você está de costas no chão; o caminho mais curto dele é o lado do braço preso.",
+            "Nada segura as pernas dele, e é a caminhada que dá o ângulo.",
+            "A cabeça empurrada não tira o abraço nem o peso dele."
+          ]
+        },
+        {
+          "id": "ES71-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "passos.1",
+            "S03.passos.0",
+            "S03.passos.1"
+          ],
+          "enunciado": "A reposição de guarda no 100 kg também usa moldura e fuga de quadril. O que muda quando há katagatame?",
+          "alternativas": [
+            "A fuga de quadril perde o lugar para a força",
+            "A moldura some, porque as mãos não alcançam nada",
+            "O braço preso decide para que lado vai a ponte",
+            "O joelho deixa de entrar entre os dois corpos"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O quadril continua sendo quem cria o espaço.",
+            "A mão livre ainda chega ao quadril dele.",
+            "Na reposição comum o pescoço está livre. Aqui, o lado errado aumenta o estrangulamento.",
+            "A perna entre vocês continua sendo o fim da saída."
+          ]
+        },
+        {
+          "id": "ES71-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "passos.3"
+          ],
+          "enunciado": "Ele atravessou para o lado do braço preso, mas o quadril dele ainda está alto. Qual é a sua chance?",
+          "alternativas": [
+            "Ponte do lado oposto, com moldura na cabeça dele",
+            "Mão na orelha abrindo espaço, e joelho no quadril dele",
+            "Pernas altas para fechar a guarda pelo outro lado",
+            "Ponte para esse lado, seguida da fuga de quadril"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "O lado oposto aperta o ombro no pescoço.",
+            "A mão na orelha só ganha tempo, e o joelho não alcança o quadril do lado para onde ele foi.",
+            "Ele já passou das suas pernas, e elas não o alcançam dali.",
+            "Enquanto ele não assenta, a ponte abre espaço, e a fuga aproveita antes de ele voltar."
+          ]
+        },
+        {
+          "id": "ES71-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.2"
+          ],
+          "enunciado": "Você só começa a ponte quando ele já está deitado ao lado, com tudo fechado, e nunca dá certo. O que ajustar?",
+          "alternativas": [
+            "Fugir primeiro o quadril para o lado do braço solto",
+            "Usar a moldura na cabeça, e a ponte em seguida",
+            "Trazer os pés perto do quadril e repetir a ponte",
+            "Começar antes, para pegar o abraço ainda aberto"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Esse lado leva o seu ombro para dentro do pescoço, e ele já está assentado.",
+            "A cabeça empurrada não tira o ângulo que já existe.",
+            "Os pés perto ajudam a ponte, mas com ele assentado o tempo já acabou.",
+            "Entre empurrar o braço e fechar o abraço há uma folga. Depois de assentado, é hora de bater."
+          ]
+        }
+      ],
+      "ancora_memoria": "Braço longe do pescoço, ponte para o braço preso.",
+      "dica_drill": "Um minuto: o parceiro empurra o seu braço em direção ao pescoço, sem apertar; você traz o cotovelo de volta e arma a moldura."
+    }
+  }
+]

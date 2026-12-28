@@ -585,39 +585,39 @@ console.log('Item 10: revisão pela defesa');
 {
   salvo = null; E.iniciar(arm);
   assert.deepEqual(E.defesasDe('G05'), ['S17', 'S18']);
-  const tr10 = E.salvarTreino({ data: hojeO(), tipos: ['rola'], naoFuncionouIds: [], placar: { inicio: 'baixo', eu: [], sofri: [{ resultado: 'finalizacao', tecnicaId: 'G05' }, { resultado: 'finalizacao', tecnicaId: 'G01' }] } });
+  const tr10 = E.salvarTreino({ data: hojeO(), tipos: ['rola'], naoFuncionouIds: [], placar: { inicio: 'baixo', eu: [], sofri: [{ resultado: 'finalizacao', tecnicaId: 'G05' }, { resultado: 'finalizacao', tecnicaId: 'FA03' }] } });
   assert.equal(E.progresso('G05').revisao ?? null, null);
   assert.equal(E.progresso('S17').revisao.proxima, somarO(hojeO(), 1));
   assert.equal(E.progresso('S18').revisao.proxima, somarO(hojeO(), 1));
   ok('"Me finalizaram" com Triângulo agenda a revisão das defesas (S17, S18), não do triângulo');
-  assert.deepEqual(E.defesasDe('G01'), []);
+  assert.deepEqual(E.defesasDe('FA03'), []);
   assert.deepEqual(E.obter().defesasFaltando, {});
-  assert.deepEqual(guiasDefesa('G01').map((g) => g.id), ['ES42']);
-  ok('sem técnica de defesa, mas com guia (G01): não conta em defesasFaltando');
+  assert.deepEqual(guiasDefesa('FA03').map((g) => g.id), ['ES37']);
+  ok('sem técnica de defesa, mas com guia (FA03): não conta em defesasFaltando');
   const finais = base.tecnicas.filter((t) => t.objetivo_tipo === 'finalizar');
   assert.deepEqual(finais.filter((t) => !E.defesasDe(t.id).length && !guiasDefesa(t.id).length).map((t) => t.id), []);
   ok(`toda finalização da base (${finais.length}) tem técnica ou guia de defesa`);
   // Sem nenhum dos dois, o contador continua valendo.
-  const guiasG01 = base.guias;
-  base.guias = guiasG01.filter((g) => !g.defende?.includes('G01'));
+  const guiasAntes = base.guias;
+  base.guias = guiasAntes.filter((g) => !g.defende?.includes('FA03'));
   E.excluirTreino(tr10.id);
   const { id: _id, ...repetido } = tr10;
   Object.assign(tr10, E.salvarTreino(repetido));
-  assert.deepEqual(E.obter().defesasFaltando, { G01: 1 });
+  assert.deepEqual(E.obter().defesasFaltando, { FA03: 1 });
   ok('sem técnica nem guia: conta em defesasFaltando');
   E.salvarTreino({ ...tr10, duvidas: 'editei' });
-  assert.deepEqual(E.obter().defesasFaltando, { G01: 1 });
-  E.salvarTreino({ ...tr10, placar: { ...tr10.placar, sofri: [...tr10.placar.sofri, { resultado: 'finalizacao', tecnicaId: 'G01' }] } });
-  assert.deepEqual(E.obter().defesasFaltando, { G01: 2 });
-  base.guias = guiasG01;
+  assert.deepEqual(E.obter().defesasFaltando, { FA03: 1 });
+  E.salvarTreino({ ...tr10, placar: { ...tr10.placar, sofri: [...tr10.placar.sofri, { resultado: 'finalizacao', tecnicaId: 'FA03' }] } });
+  assert.deepEqual(E.obter().defesasFaltando, { FA03: 2 });
+  base.guias = guiasAntes;
   ok('editar o treino não conta de novo; só a entrada nova soma');
   E.salvarTreino({ data: hojeO(), tipos: ['rola'], naoFuncionouIds: ['G08'], placar: { inicio: '', eu: [{ resultado: 'finalizacao', tecnicaId: 'G09' }], sofri: [] } });
   assert.ok(E.progresso('G08').revisao);
   assert.equal(E.progresso('G09').revisao ?? null, null);
   ok('"Não funcionou" continua revisando a própria técnica; "Eu consegui" não agenda nada');
   const a = JSON.parse(JSON.stringify(E.obter()));
-  const b = { ...JSON.parse(JSON.stringify(E.obter())), defesasFaltando: { G01: 1, G08: 4 }, atualizadoEm: '2099-01-01T00:00:00.000Z' };
-  assert.deepEqual(E.mesclar(a, b).defesasFaltando, { G01: 2, G08: 4 });
+  const b = { ...JSON.parse(JSON.stringify(E.obter())), defesasFaltando: { FA03: 1, G08: 4 }, atualizadoEm: '2099-01-01T00:00:00.000Z' };
+  assert.deepEqual(E.mesclar(a, b).defesasFaltando, { FA03: 2, G08: 4 });
   ok('defesasFaltando: juntar aparelhos fica com o maior contador por técnica');
 }
 
@@ -1272,7 +1272,7 @@ console.log('Orientação privada após o rola');
     progresso: { S17: { acertos: 5, perguntas: 5 }, S18: { revisao: { proxima: data } } } };
   assert.equal(orientar(duasDefesas).jogo.defesaId, 'S17');
   assert.equal(orientar({ ...dados, treinos: [] }).jogo, null);
-  assert.equal(orientar({ ...dados, treinos: [treino(data, 'G08')] }).missao, null);
+  assert.equal(orientar({ ...dados, treinos: [treino(data, 'M12')] }).missao, null);
   ok('missão exige quiz e prática após o golpe, reabre para revisão e respeita ausência de defesa');
 }
 

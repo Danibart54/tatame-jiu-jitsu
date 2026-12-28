@@ -394,7 +394,7 @@ ${backupHtml(usuario)}
       <h4 class="titulo-grafico">Trechos marcados</h4>
       <p class="sutil pequeno">${E.totalTrechos() ? `${E.totalTrechos()} trecho(s) marcado(s) no player.` : 'Nenhum trecho marcado ainda: na página da técnica, toque em "Marcar trecho" embaixo do vídeo.'} O arquivo leva os trechos para a base de técnicas, que é pública. Suas notas não vão junto.</p>
       <button type="button" class="botao discreto largo" data-exportar-trechos>Exportar trechos marcados</button>
-      <p class="sutil pequeno mt-4">Biblioteca com ${base.guias.length} guias e ${base.tecnicas.length} técnicas com quiz (${pr.total} do exame, ${base.fases.filter((f) => f.id !== 'exame').map((f) => `${tecnicasDaFase(f.id).length} de ${f.nome}`).join(', ')}; ${mod.tecnicas.gi.total} dependem do kimono, ${mod.tecnicas.nogi.total} são de sem kimono e ${mod.tecnicas.ambos.total} servem para os dois), versão ${esc(base.versao)}. Vídeos tocam dentro do app pelo player do YouTube.</p>
+      <p class="sutil pequeno mt-4">Biblioteca com ${base.guias.length} guias e ${base.tecnicas.length} técnicas com quiz (${pr.total} do exame, ${base.fases.filter((f) => f.id !== 'exame').map((f) => `${tecnicasDaFase(f.id).length} de ${esc(f.nome)}`).join(', ')}; ${mod.tecnicas.gi.total} dependem do kimono, ${mod.tecnicas.nogi.total} são de sem kimono e ${mod.tecnicas.ambos.total} servem para os dois), versão ${esc(base.versao)}. Vídeos tocam dentro do app pelo player do YouTube.</p>
     </section>`;
 
   // Mantém formulários e o vídeo local montados ao trocar de seção.

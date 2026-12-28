@@ -27,5 +27,5 @@ Receita → `node tools/boneco/ver.mjs foto.png ID` → `node tools/boneco/monta
 
 - Uma posição corrigida corrige todas as técnicas que saem dela.
 - `tools/testes/atlas.test.mjs` cobra: toda posição com desenho, contato no corpo, nenhuma junta saltando, poses em dia.
-- As 300 técnicas têm boneco. `tools/testes/bonecos-fichas.test.mjs` cobra que continue assim.
+- Todas as técnicas têm boneco. `tools/testes/bonecos-fichas.test.mjs` cobra que continue assim.
 - O editor continua útil para rascunho e para as seis antigas.

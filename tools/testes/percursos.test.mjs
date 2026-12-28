@@ -15,7 +15,7 @@ base.trilhaPorId = new Map(Object.values(tr).flat().map(t => [t.id,t]));
 test('percursos temáticos cobrem cada técnica uma vez e só seguem relações aceitas', () => {
   for (const t of [...tr.principio, ...tr.bloco]) {
     assert.deepEqual(t.percursos.flat().sort(), [...t.ids].sort(), t.id);
-    assert.ok(t.percursos.some(p => p.length > 1), t.id);
+    assert.ok(t.ids.length === 1 || t.percursos.some(p => p.length > 1), t.id); // bloco que começou com uma técnica só
     for (const p of t.percursos) {
       assert.ok(p.length >= 1 && p.length <= 6);
       const itens = p.map(id => base.porId.get(id));
