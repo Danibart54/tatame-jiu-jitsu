@@ -73,8 +73,8 @@ jobs:
           sed -i -E "s/^(const VERSAO = 'tatame-v[0-9]+)(-[0-9a-f]+)?';/\1-$versao';/" public/sw.js
           grep -q -- "-$versao';" public/sw.js
           node tools/testar-tudo.mjs
-          git add -- public/sw.js public/data/{biblioteca,tecnicas,novidades,quiz-[0-5]}.json
-          if git diff --cached --name-only | grep -Ev '^(data/tecnicas/bloco-1[1-8]\.json|data/videos/(analises|aulas|alternativas|quiz-automatico|prova-cega)\.json|public/(sw\.js|data/(biblioteca|tecnicas|novidades|quiz-[0-5])\.json))$'; then exit 1; fi
+          git add -- public/sw.js public/data/{biblioteca,tecnicas,novidades,quiz-*}.json
+          if git diff --cached --name-only | grep -Ev '^(data/tecnicas/bloco-1[1-8]\.json|data/videos/(analises|aulas|alternativas|quiz-automatico|prova-cega)\.json|public/(sw\.js|data/(biblioteca|tecnicas|novidades|quiz-[0-9]+)\.json))$'; then exit 1; fi
           git diff --cached --check
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Curadoria automática do acervo $versao"
           echo 'pronto=sim' >> "$GITHUB_OUTPUT"
