@@ -10126,21 +10126,21 @@
     "posicao_partida": "Guarda fechada – por baixo",
     "posicao_chegada": "Guarda fechada – por baixo",
     "objetivo_tipo": "controlar",
-    "objetivo": "Prender um braço dele no chão e soltar a sua mão da cabeça para atacar",
+    "objetivo": "Prender um braço dele no chão e tirar o seu braço do caminho da canela",
     "prerequisito": "Guarda de borracha montada, com a perna alta nas costas dele",
     "passos": [
       "Quebrar a postura até a mão dele apoiar no chão",
       "Abraçar o joelho da perna alta",
       "Virar o quadril para o lado do braço preso",
-      "Tirar o braço que está em volta da cabeça dele",
-      "Pôr esse antebraço na frente dele, como moldura"
+      "Passar o seu braço para o outro lado da cabeça dele",
+      "Pegar a própria canela de novo, por baixo"
     ],
     "pontos_atencao": [
       "A mão dele continua no chão",
       "O joelho vem ao peito pelo quadril",
       "Perna alta pesando nas costas"
     ],
-    "erro_comum": "Tirar o braço da cabeça com a mão dele já solta",
+    "erro_comum": "Passar o braço com a mão dele já solta",
     "principios": [
       {
         "id": "postura",
@@ -10182,7 +10182,7 @@
       "id_tecnica": "RP83",
       "aprovado_em": "2026-12-28",
       "entendimento": "2026-12-28",
-      "origem": "inbox/quiz/bloco-19-a.json",
+      "origem": "inbox/quiz/bloco-19-z.json",
       "perguntas": [
         {
           "id": "RP83-Q1",
@@ -10192,7 +10192,7 @@
             "passos.0",
             "pontos_atencao.0"
           ],
-          "enunciado": "Você está na guarda de borracha, e a mão dele ainda empurra o seu peito. O que buscar primeiro?",
+          "enunciado": "Você está na guarda de borracha, e o braço dele ainda empurra o seu peito. O que buscar primeiro?",
           "alternativas": [
             "A mão dele na sua gola",
             "A mão dele na sua cabeça",
@@ -10215,7 +10215,7 @@
             "erro_comum",
             "passos.3"
           ],
-          "enunciado": "Você tirou o braço da cabeça dele, e ele se ergueu na hora. O que ainda não estava pronto?",
+          "enunciado": "Você passou o braço para o outro lado, e ele se ergueu na hora. O que ainda não estava pronto?",
           "alternativas": [
             "A mão dele no chão",
             "A sua mão no ombro",
@@ -10225,8 +10225,8 @@
           "correta": 0,
           "explicacoes": [
             "Sem isso, ele tem apoio para levantar.",
-            "Esse você acabou de soltar.",
-            "Ele não segura a cabeça.",
+            "Ela não segura a postura dele.",
+            "O pé no quadril não segura a cabeça.",
             "Na gola ela já sairia do chão."
           ]
         },
@@ -10260,17 +10260,17 @@
             "FA06.passos.1",
             "reacao_parceiro"
           ],
-          "enunciado": "Um braço dele está fora, e a sua mão saiu da cabeça. O que a canela pode buscar?",
+          "enunciado": "Um braço dele está preso, e o seu já trocou de lado. O que a canela pode buscar?",
           "alternativas": [
-            "O chão, ao lado do corpo",
             "A parte de trás do joelho",
-            "A frente do quadril dele",
+            "O chão, por baixo do braço",
+            "O quadril, por baixo da faixa",
             "A frente do pescoço dele"
           ],
           "correta": 3,
           "explicacoes": [
-            "Baixar a perna solta ele.",
             "Isso é gancho de outra guarda.",
+            "Baixar a perna solta ele.",
             "No quadril ela só empurra.",
             "É o começo da gogoplata."
           ]
@@ -10283,19 +10283,19 @@
             "passos.4",
             "reacao_parceiro"
           ],
-          "enunciado": "Você limpou a cabeça, mas não pôs a moldura. O que ele faz?",
+          "enunciado": "Você trocou o braço de lado, mas não pegou a canela de novo. O que ele consegue?",
           "alternativas": [
-            "Encosta o peito e deixa o braço",
-            "Encosta o peito e tira o braço",
-            "Encosta a cabeça e para",
-            "Encosta o peito e tira o joelho"
+            "Levantar o seu quadril",
+            "Fechar a guarda",
+            "Abaixar a cabeça",
+            "Levantar a cabeça"
           ],
-          "correta": 1,
+          "correta": 3,
           "explicacoes": [
-            "Aberto, o braço ainda estaria preso.",
-            "O antebraço guarda o vão entre vocês.",
-            "Ele não vai parar com o vão aberto.",
-            "O que ele quer salvar é o braço."
+            "Ele quer se livrar da perna.",
+            "Quem tem guarda é você.",
+            "Baixo, ele fica pior.",
+            "Sem a pegada, só o peso da perna segura."
           ]
         },
         {
@@ -10308,17 +10308,17 @@
           ],
           "enunciado": "O que o chill dog tem de melhor que a guarda de borracha comum?",
           "alternativas": [
-            "A sua perna sai das costas",
-            "Uma mão sua fica livre",
-            "A cabeça dele fica mais alta",
-            "O braço dele fica livre"
+            "O caminho da canela fica livre",
+            "A cabeça dele sai do caminho da perna",
+            "O caminho da sua perna fica fechado",
+            "O braço dele sai do caminho da canela"
           ],
-          "correta": 1,
+          "correta": 0,
           "explicacoes": [
-            "A perna continua lá.",
-            "Com ela você monta o ataque.",
-            "Alta, ele escapa.",
-            "Livre, ele defende."
+            "Ela pode chegar ao pescoço.",
+            "Livre, ele escapa.",
+            "A perna continua nas costas.",
+            "O dele continua preso no chão."
           ]
         },
         {
@@ -10329,7 +10329,7 @@
             "reacao_parceiro",
             "pontos_atencao.2"
           ],
-          "enunciado": "Ele tenta levantar a cabeça enquanto você ajusta a mão. O que segura ele embaixo?",
+          "enunciado": "Ele tenta levantar a cabeça enquanto você troca o braço. O que segura ele embaixo?",
           "alternativas": [
             "A perna pesada nas costas",
             "O pé leve no quadril",
@@ -10338,9 +10338,9 @@
           ],
           "correta": 0,
           "explicacoes": [
-            "Ela trabalha enquanto a mão troca.",
-            "Leve, não segura nada.",
-            "A mão está fazendo a troca.",
+            "Ela trabalha enquanto o braço passa.",
+            "No quadril ele não segura a cabeça.",
+            "A sua cabeça está no chão.",
             "Leve ou no chão, ela não segura."
           ]
         },
@@ -10354,22 +10354,22 @@
           ],
           "enunciado": "O braço dele escapou para fora, do lado que você queria prender. Para onde virou o seu quadril?",
           "alternativas": [
-            "Para longe desse braço",
-            "Para o lado do braço",
-            "Para cima, contra ele",
-            "Para cima desse braço"
+            "Para o lado contrário",
+            "Para o lado de cima",
+            "Para o lado de baixo",
+            "Para o lado do braço"
           ],
           "correta": 0,
           "explicacoes": [
             "Virando para o braço, você fecha a saída.",
-            "Aí ele ficaria preso.",
             "Isso não abre a saída.",
-            "Reto, ele ainda ficaria perto."
+            "Reto, ele ainda ficaria perto.",
+            "Aí ele ficaria preso."
           ]
         }
       ],
-      "ancora_memoria": "Mão dele no chão, abraço o joelho, limpo a cabeça, moldura.",
-      "dica_drill": "Um minuto, devagar: da guarda de borracha, limpe a cabeça e volte."
+      "ancora_memoria": "Mão dele no chão, abraço o joelho, troco o braço de lado, canela na mão.",
+      "dica_drill": "Um minuto, devagar: da guarda de borracha, troque o braço de lado e volte."
     }
   },
   {
