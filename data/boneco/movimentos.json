@@ -224,6 +224,7 @@
  "D01": {
   "camera": [-28,14],
   "fim": "O braço continua no pescoço, e puxar o corpo só aperta mais.",
+  "fontes": ["https://athlonoutdoors.com/article/how-to-get-out-of-a-rear-choke-hold/","https://bjjfanatics.com/blogs/news/how-does-the-great-dean-lister-defend-a-standing-rear-naked-choice"],
   "quadros": [
     {"passo":0,"destaque":["voce.braco_e","voce.braco_d"],"base":"k-gravata-tras","posicao":"em-pe-agarrado"},
     {"passo":1,"destaque":["voce.tronco"],"base":"d01-0","voce":{"cab":64}},
@@ -698,6 +699,7 @@
  "S23": {
   "camera": [145,52],
   "fim": "Com o braço dobrado no alto, a chave já está pronta.",
+  "fontes": ["https://jiujitsu.ge/en/techniques/americana/","https://bjjgraph.org/Submissions/Americana/from-Side-Control/Defender"],
   "quadros": [
     {"passo":0,"destaque":["voce.braco_d"],"base":"l01-1","posicao":"100kg-por-baixo","trocar":1,"voce":{"mao_d":[-78,46,-102],"cot_d":[-20,16,-60]}},
     {"passo":1,"destaque":["voce.tronco"],"base":"s23-0","voce":{"giro":30,"q":[32,34,-6],"mao_d":[-60,40,-60]}},
@@ -794,11 +796,12 @@
  "R04": {
   "camera": [-26,20],
   "fim": "Sem o pé empurrando, ele dá um passo e continua em pé.",
+  "fontes": ["https://jiujitsulegacy.com/bjj-lifestyle/beginners-tips/two-best-bjj-sweeps-against-standing-opponents/","https://www.bjjee.com/articles/weekly-white-belt-advice-closed-guard-sweeps/"],
   "quadros": [
-    {"passo":0,"destaque":["voce.braco_e"],"base":"pos-guarda-aberta","posicao":"guarda-fechada-por-baixo","voce":{"q":[6,30,6],"tr":156,"cab":138,"mao_e":"p.tornozelo_e","cot_e":[-50,40,90],"pe_e":[60,70,70],"joe_e":[10,110,90],"pe_d":"p.quadril_d@24,4,-4"},"parceiro":{"q":[92,130,0],"tr":126,"cab":126,"pe_e":[36,14,40],"joe_e":[26,86,50],"pe_d":[132,14,-44],"joe_d":[70,80,-60]}},
-    {"passo":1,"destaque":["voce.perna_e"],"base":"r04-0","voce":{"pe_e":"p.quadril_e@24,2,6","joe_e":[10,120,80],"pe_d":[84,20,-20],"joe_d":[60,80,-50]}},
-    {"passo":2,"destaque":["voce.braco_e","voce.perna_e"],"base":"r04-1","voce":{"q":[10,30,4],"tr":150,"cab":130},"parceiro":{"q":[108,116,0],"tr":98,"cab":96,"pe_e":[42,24,42],"joe_e":[56,104,60],"mao_e":[6,160,60],"mao_d":[6,150,-56]}},
-    {"passo":3,"destaque":["parceiro.tronco"],"base":"r04-2","voce":{"q":[14,32,4],"tr":142,"cab":124,"mao_d":[-70,14,-80],"cot_d":[-110,40,-80]},"parceiro":{"q":[134,84,0],"tr":60,"cab":84,"pe_e":[44,34,42],"joe_e":[70,110,56],"pe_d":[118,14,-44],"joe_d":[80,90,-60],"mao_e":[140,190,70],"mao_d":[140,190,-70]}},
+    {"passo":0,"destaque":["voce.braco_e"],"base":"pos-guarda-aberta","posicao":"guarda-fechada-por-baixo","voce":{"q":[20,30,6],"tr":156,"cab":138,"mao_e":"p.tornozelo_e","cot_e":[-50,40,90],"pe_e":[60,70,70],"joe_e":[10,110,90],"pe_d":"p.quadril_d@24,4,-4"},"parceiro":{"q":[92,130,0],"tr":126,"cab":126,"pe_e":[36,14,40],"joe_e":[26,86,50],"pe_d":[104,14,-46],"joe_d":[60,82,-60]}},
+    {"passo":1,"destaque":["voce.perna_e"],"base":"r04-0","voce":{"pe_e":"p.quadril_e@24,2,6","joe_e":[10,120,80],"pe_d":"p.canela_d@-12,14,0","joe_d":[70,90,-92]}},
+    {"passo":2,"destaque":["voce.braco_e","voce.perna_e"],"base":"r04-1","voce":{"q":[24,30,4],"tr":150,"cab":130},"parceiro":{"q":[108,116,0],"tr":98,"cab":96,"pe_e":[42,24,42],"joe_e":[56,104,60],"mao_e":[6,160,60],"mao_d":[6,150,-56]}},
+    {"passo":3,"destaque":["parceiro.tronco"],"base":"r04-2","voce":{"q":[40,32,4],"tr":142,"cab":124,"mao_d":[-70,14,-80],"cot_d":[-110,40,-80],"pe_d":"p.canela_d@-12,14,0","joe_d":null},"parceiro":{"q":[134,84,0],"tr":60,"cab":84,"pe_e":[44,34,42],"joe_e":[70,110,56],"pe_d":[110,14,-44],"joe_d":[82,88,-58],"mao_e":[140,190,70],"mao_d":[140,190,-70]}},
     {"passo":3,"destaque":["voce.tronco"],"base":"k-caiu","voce":{"mao_e":"p.tornozelo_e"}},
     {"passo":3,"destaque":["voce.tronco"],"base":"k-montada-tras","posicao":"montada-por-cima"}
   ],
@@ -898,6 +901,7 @@
  "R10": {
   "camera": [-28,24],
   "fim": "Só empurrar afasta ele; sem a manga puxando, não há queda.",
+  "fontes": ["https://www.ultimatejujitsu.com/learn-jujitsu-techniques/brazilian-jiu-jitsu-techniques/transitions/push-sweep/","https://bjjfanatics.com/blogs/news/the-two-on-one-scissor-sweep-with-john-danaher"],
   "quadros": [
     {"passo":0,"destaque":["voce.braco_e"],"base":"pos-guarda-fechada","posicao":"guarda-aberta-por-baixo","voce":{"q":[-56,32,0],"tr":160,"cab":142,"mao_e":"p.punho_e","mao_d":"p.antebraco_d","cot_d":[-120,90,-80],"pe_e":[10,60,70],"joe_e":[-30,100,80],"pe_d":"p.quadril_d@24,4,-4","joe_d":[-10,120,-70]},"parceiro":{"q":[90,52,0],"tr":126,"cab":126,"joe_e":[20,20,60],"joe_d":[20,20,-60],"pe_e":[112,15,50],"pe_d":[112,15,-50],"mao_e":[-56,96,46],"mao_d":[-56,96,-46]}},
     {"passo":1,"destaque":["voce.perna_e"],"base":"r10-0","voce":{"pe_e":"p.joelho_e@16,0,0","joe_e":[-30,70,80]}},
@@ -913,6 +917,7 @@
  "R11": {
   "camera": [-160,28],
   "fim": "De costas no chão, o quadril não sai e ele amassa sua meia.",
+  "fontes": ["https://kidsprofessor.squarespace.com/half-guard-old-school-sweep","https://bjj-atlas.pages.dev/sweeps/old-school-sweep"],
   "quadros": [
     {"passo":0,"destaque":["voce.braco_e","voce.tronco"],"base":"pos-meia-guarda","posicao":"meia-guarda-por-baixo","voce":{"q":[30,38,4],"tr":172,"cab":156,"giro":-34,"mao_e":"p.peito@-34,-16,30","cot_e":[-20,130,92],"mao_d":"p.joelho_d","cot_d":null}},
     {"passo":1,"destaque":["voce.braco_d"],"base":"r11-0","voce":{"q":[56,40,0],"giro":-56,"rumo":10,"mao_e":"p.cintura@-30,0,10","cot_e":[-10,130,80],"mao_d":"p.tornozelo_d","pe_d":[128,40,34],"pe_e":[120,18,-14]},"parceiro":{"pe_d":[48,15,-78],"joe_d":[-20,24,-84]}},
@@ -929,14 +934,14 @@
   "camera": [-22,26],
   "fim": "Longe da perna dele, você vira colchão e ele amassa.",
   "quadros": [
-    {"passo":0,"destaque":["voce.braco_e"],"base":"pos-meia-guarda","posicao":"meia-guarda-por-baixo","voce":{"mao_e":"p.coxa_d","cot_e":null,"mao_d":"p.barriga@26,0,0","cot_d":null}},
+    {"passo":0,"destaque":["voce.braco_e"],"base":"pos-meia-guarda","posicao":"meia-guarda-por-baixo","voce":{"mao_e":"p.coxa_e","cot_e":null,"mao_d":"p.barriga@26,0,0","cot_d":null}},
     {"passo":1,"destaque":["voce.tronco","voce.braco_e","voce.braco_d"],"base":"pos-meia-profunda"},
     {"passo":2,"destaque":["voce.perna_e","voce.perna_d"],"base":"r12-1","voce":{"q":[60,40,14],"giro":40},"parceiro":{"q":[-20,104,-6],"tr":74,"cab":66,"mao_e":[60,120,70]}},
     {"passo":3,"destaque":["voce.tronco","parceiro.tronco"],"base":"k-meia-vira"},
     {"passo":3,"destaque":["voce.tronco"],"base":"k-meia-100","posicao":"100kg-por-cima"}
   ],
   "erro": [
-    {"passo":0,"base":"pos-meia-guarda","voce":{"mao_e":"p.coxa_d","cot_e":null}},
+    {"passo":0,"base":"pos-meia-guarda","voce":{"mao_e":"p.coxa_e","cot_e":null}},
     {"passo":1,"destaque":["parceiro.tronco"],"base":"r12-erro-0","voce":{"giro":0},"parceiro":{"q":[30,68,4],"tr":170,"cab":176}}
   ]
  },
@@ -1321,11 +1326,12 @@
  "G12": {
   "camera": [-28,24],
   "fim": "O braço dele escapa do overhook e a gola perde a força.",
+  "fontes": ["https://goldbjj.com/blogs/roll/how-to-do-the-punch-choke-from-closed-guard","https://evolve-university.com/blog/exploring-the-punch-choke-in-bjj/","https://bjjfanatics.com/blogs/news/understanding-the-over-hook-choke"],
   "quadros": [
     {"passo":0,"destaque":["voce.braco_e"],"base":"k-quebrada","posicao":"guarda-fechada-por-baixo","voce":{"q":[2,32,-4],"giro":16,"rumo":-14,"mao_e":"p.pescoco@16,-16,16","cot_e":"p.ombro_e@-40,10,16","mao_d":"p.ombro_d","cot_d":null},"parceiro":{"q":[54,52,0],"mao_e":[-110,16,76],"cot_e":[-70,40,90],"tr":164}},
-    {"passo":1,"destaque":["voce.braco_e"],"base":"g12-0","voce":{"mao_e":"p.gola@0,0,2"}},
-    {"passo":2,"destaque":["voce.braco_d"],"base":"g12-1","voce":{"mao_d":"p.cabeca@0,0,-22","cot_d":[-60,130,-80]},"parceiro":{"cab":182}},
-    {"passo":3,"destaque":["voce.braco_e"],"base":"g12-2","posicao":"finalizacao","voce":{"giro":22,"rumo":-20,"q":[-4,30,-4],"cot_d":[-60,110,-90]},"parceiro":{"tr":164,"cab":184}}
+    {"passo":1,"destaque":["voce.braco_e"],"base":"g12-0","voce":{"giro":2,"rumo":0,"mao_e":"p.gola@0,0,-6"}},
+    {"passo":2,"destaque":["voce.tronco"],"base":"g12-1","voce":{"giro":-20,"rumo":16,"q":[4,32,14],"mao_d":"p.cabeca@0,0,-22","cot_d":[-60,110,-80]},"parceiro":{"cab":182}},
+    {"passo":3,"destaque":["voce.braco_d"],"base":"g12-2","posicao":"finalizacao","voce":{"giro":-26,"rumo":20,"q":[0,30,18],"mao_d":"p.pescoco@10,2,12","cot_d":null},"parceiro":{"tr":164,"cab":184}}
   ],
   "erro": [
     {"passo":1,"base":"g12-1"},
@@ -1410,11 +1416,12 @@
  "G18": {
   "camera": [-28,24],
   "fim": "Reto contra o peso dele, seu quadril não sobe e o braço sai.",
+  "fontes": ["https://bjjfanatics.com/blogs/news/dont-let-the-stack-stop-your-armbar","https://bjjgraph.org/Submissions/Armbar/Rolling-Armbar-from-Closed-Guard/Attacker"],
   "quadros": [
     {"passo":0,"destaque":["voce.perna_e","voce.perna_d"],"base":"g02-2","posicao":"guarda-fechada-por-baixo"},
     {"passo":1,"destaque":["parceiro.tronco"],"base":"g18-0","voce":{"tr":192,"q":[-46,56,0]},"parceiro":{"q":[34,92,10],"tr":152,"cab":152,"pe_e":[80,14,50],"pe_d":[100,14,-50],"joe_e":[0,60,60],"joe_d":[10,60,-50]}},
     {"passo":2,"destaque":["voce.tronco"],"base":"g18-1","voce":{"q":[-44,34,16],"tr":180,"cab":168,"rumo":-160},"parceiro":{"q":[50,92,4],"tr":158}},
-    {"passo":3,"destaque":["voce.perna_e","voce.tronco"],"base":"g18-2","posicao":"finalizacao","voce":{"q":[-66,34,-80],"tr":174,"cab":160,"rumo":90,"pe_e":[-112,30,66],"joe_e":[-100,92,-6],"pe_d":[-28,44,70],"joe_d":[-30,92,-2],"mao_e":"p.punho_e","mao_d":"p.antebraco_e","cot_e":null,"cot_d":null},"parceiro":{"q":[62,28,0],"tr":180,"cab":172,"giro":180,"mao_e":[-66,102,-136],"cot_e":null,"mao_d":[-32,56,40],"cot_d":[-62,70,80],"pe_e":[140,14,-36],"pe_d":[134,14,36],"joe_e":null,"joe_d":null}}
+    {"passo":3,"destaque":["voce.perna_e","voce.tronco"],"base":"g18-2","posicao":"finalizacao","voce":{"q":[-58,34,-58],"tr":174,"cab":160,"rumo":90,"pe_e":[-104,30,88],"joe_e":[-92,92,16],"pe_d":[-20,44,92],"joe_d":[-22,92,20],"mao_e":"p.punho_e","mao_d":"p.antebraco_e","cot_e":null,"cot_d":null},"parceiro":{"q":[70,28,22],"tr":180,"cab":172,"giro":180,"mao_e":[-58,102,-114],"cot_e":null,"mao_d":[-24,56,62],"cot_d":[-54,70,102],"pe_e":[148,14,-14],"pe_d":[142,14,58],"joe_e":null,"joe_d":null}}
   ],
   "erro": [
     {"passo":1,"base":"g18-1"},
@@ -1424,10 +1431,11 @@
  "G19": {
   "camera": [-28,24],
   "fim": "A lapela frouxa passa em volta do pescoço, mas não aperta.",
+  "fontes": ["https://www.bjjee.com/articles/upgrade-your-closed-guard-with-this-triple-attack-sequence-from-jt-torres/","https://jiujitsulegacy.com/bjj-lifestyle/brabo-lapel-guard-system-for-bjj/","https://evolve-mma.com/blog/bjj-101-brabo-choke/"],
   "quadros": [
     {"passo":0,"destaque":["voce.braco_e"],"base":"pos-guarda-fechada","posicao":"guarda-fechada-por-baixo","panos":[["parceiro",["p.peito@24,-20,16","p.barriga@30,0,18","v.mao_e"]]],"voce":{"mao_e":"p.barriga@32,6,20","cot_e":null},"parceiro":{"tr":146}},
-    {"passo":1,"destaque":["voce.braco_e"],"base":"k-quebrada","panos":[["parceiro",["p.peito@24,-20,16","p.ombro_e@10,10,14","v.mao_e"]]],"voce":{"mao_e":"p.pescoco@-18,4,8","cot_e":null,"mao_d":"p.ombro_d","cot_d":null}},
-    {"passo":2,"destaque":["voce.braco_d"],"base":"g19-1","panos":[["parceiro",["p.peito@24,-20,16","p.ombro_e@10,10,14","p.pescoco@-18,4,0","v.mao_d"]]],"voce":{"mao_d":"p.pescoco@4,4,-18","mao_e":"p.pescoco@16,2,10"}},
+    {"passo":1,"destaque":["voce.braco_e"],"base":"k-quebrada","panos":[["parceiro",["p.peito@24,-20,16","p.peito@0,-6,34","p.peito@-30,10,14","p.ombro_d@-16,8,4","v.mao_e"]]],"voce":{"mao_e":"p.pescoco@-18,4,-8","cot_e":null,"mao_d":"p.ombro_d","cot_d":null}},
+    {"passo":2,"destaque":["voce.braco_d"],"base":"g19-1","panos":[["parceiro",["p.peito@24,-20,16","p.peito@0,-6,34","p.peito@-30,10,14","p.ombro_d@-16,8,4","v.mao_d"]]],"voce":{"mao_d":"p.pescoco@4,4,-18","mao_e":"p.pescoco@16,2,10"}},
     {"passo":3,"destaque":["voce.braco_d","voce.braco_e"],"base":"g19-2","posicao":"finalizacao","voce":{"mao_d":"v.peito@34,10,-14","cot_d":[-100,60,-80],"tr":166},"parceiro":{"q":[60,56,0],"tr":166,"cab":177}}
   ],
   "erro": [
@@ -1453,6 +1461,7 @@
  "G21": {
   "camera": [-28,24],
   "fim": "O braço solto na troca volta para o corpo dele.",
+  "fontes": ["https://bjj-atlas.pages.dev/submissions/armbar/","https://bjjgraph.org/Transitions/Triangle-to-Armbar/Attacker"],
   "quadros": [
     {"passo":0,"destaque":["voce.perna_e","voce.perna_d"],"base":"g05-2","posicao":"guarda-fechada-por-baixo"},
     {"passo":1,"destaque":["voce.braco_e","voce.braco_d"],"base":"g21-0","voce":{"mao_e":"p.punho_e","mao_d":"p.antebraco_e"},"parceiro":{"mao_e":"v.peito@34,-6,10","cot_e":null}},
@@ -1513,6 +1522,7 @@
  "G25": {
   "camera": [-28,26],
   "fim": "Fechado de frente, falta pressão e ele abre com a postura.",
+  "fontes": ["https://bjj-atlas.pages.dev/guard-system/collar-sleeve/","https://digitsu.com/t/collar-sleeve-triangle"],
   "quadros": [
     {"passo":0,"destaque":["voce.perna_e"],"base":"k-gola-manga","posicao":"guarda-aberta-por-baixo","voce":{"tr":152,"cab":136},"parceiro":{"q":[98,108,0],"tr":138}},
     {"passo":1,"destaque":["voce.braco_e"],"base":"g25-0","voce":{"cot_e":[-100,60,90]},"parceiro":{"tr":138,"q":[98,102,0],"mao_e":[-34,86,44],"cot_e":[-10,110,110]}},
@@ -1657,7 +1667,7 @@
   "fim": "Sem o peito dominado, ele vira de lado e trava a perna de novo.",
   "quadros": [
     {"passo":0,"destaque":["voce.tronco","voce.braco_d"],"base":"p08-1","espelhar":1,"meia":["voce","parceiro"],"rodar":180,"posicao":"meia-guarda-por-cima"},
-    {"passo":1,"destaque":["voce.perna_e"],"base":"p09-0","voce":{"q":[26,78,6],"pe_e":"p.joelho_e@-6,-6,0","joe_e":[30,100,96]}},
+    {"passo":1,"destaque":["voce.perna_e"],"base":"p09-0","voce":{"q":[26,78,6],"pe_e":"p.coxa_e","joe_e":[30,100,96]}},
     {"passo":2,"destaque":["voce.perna_e","voce.perna_d"],"base":"p09-1","voce":{"q":[8,74,40],"rumo":26,"pe_e":[70,14,150],"joe_e":[20,20,110],"pe_d":[96,40,40],"joe_d":[50,40,30]},"parceiro":{"joe_e":[92,50,20],"pe_e":[120,16,-10],"joe_d":[70,50,-60],"pe_d":[110,16,-50]}},
     {"passo":3,"destaque":["voce.tronco"],"base":"k-100p","posicao":"100kg-por-cima"}
   ],
@@ -1805,6 +1815,7 @@
  "P19": {
   "camera": [-30,24],
   "fim": "Os braços esticados cansam e ele dobra os dois.",
+  "fontes": ["https://evolve-mma.com/blog/how-to-turn-the-tables-from-bottom-side-control-in-bjj/","https://www.elitesports.com/blogs/news/essential-escapes-every-bjj-white-belt-should-know"],
   "quadros": [
     {"passo":0,"destaque":["voce.braco_d"],"base":"k-passando","posicao":"guarda-aberta-por-baixo","trocar":1,"voce":{"mao_d":"p.pescoco","cot_d":null},"parceiro":{"q":[44,100,92],"tr":160,"cab":158}},
     {"passo":1,"destaque":["voce.braco_e"],"base":"p19-0","voce":{"mao_e":"p.quadril_e","cot_e":null}},
@@ -1896,10 +1907,11 @@
  "P25": {
   "camera": [-28,26],
   "fim": "Sem domínio, a troca de base abre espaço para ele subir.",
+  "fontes": ["https://bjjfanatics.com/blogs/news/preventing-and-countering-the-hip-switch-pass-with-lachlan-giles","https://www.bjjee.com/articles/tom-deblass-recoveries-facing-hip-switch/","https://digitsu.com/t/reverse-half-guard-pass-to-side-control"],
   "quadros": [
     {"passo":0,"destaque":["voce.tronco"],"base":"p08-1","posicao":"meia-guarda-por-cima"},
-    {"passo":1,"destaque":["voce.tronco","voce.perna_d"],"base":"p25-0","voce":{"rumo":-34,"giro":-40,"q":[30,54,-20],"pe_d":[40,15,-130],"joe_d":[60,60,-90],"mao_d":"p.coxa_d","mao_e":"p.pescoco","cot_d":null}},
-    {"passo":2,"destaque":["voce.perna_e"],"base":"p25-1","voce":{"q":[10,48,-60],"rumo":-56,"pe_e":[100,18,-70],"joe_e":[50,50,-60],"mao_d":"p.coxa_d"}},
+    {"passo":1,"destaque":["voce.tronco","voce.perna_d"],"base":"p25-0","voce":{"rumo":-20,"giro":-130,"tr":140,"cab":140,"q":[26,46,-40],"pe_d":[84,15,-6],"joe_d":[70,34,-60],"pe_e":[96,14,-96],"joe_e":[64,76,-64],"mao_d":"p.coxa_d","mao_e":"p.coxa_e@14,20,-6","cot_d":null,"cot_e":null}},
+    {"passo":2,"destaque":["voce.perna_d"],"base":"p25-1","voce":{"q":[14,42,-64],"pe_d":[60,14,-130],"joe_d":[56,44,-76],"pe_e":[104,14,-90],"joe_e":[60,70,-90]}},
     {"passo":3,"destaque":["voce.tronco"],"base":"pos-100kg","posicao":"100kg-por-cima","voce":{"q":[-66,48,-108],"rumo":90,"pe_e":[-132,14,-258],"joe_e":[-156,20,-186],"pe_d":[-2,14,-256],"joe_d":[24,20,-186],"mao_e":"p.cabeca@-34,-6,14","cot_e":[-150,40,-20],"mao_d":"p.ombro_e@-10,-26,26","cot_d":[-30,40,40]},"parceiro":{"mao_d":"v.quadril_e","mao_e":"v.ombro_e","cot_e":null,"cot_d":null}}
   ],
   "erro": [
@@ -2491,10 +2503,11 @@
  "C04": {
   "camera": [-28,22],
   "fim": "Sem pressão no giro, ele completa a virada e escapa.",
+  "fontes": ["https://bjjfanatics.com/blogs/news/no-gi-stack-pass-by-lachlan-giles","https://bjjgraph.org/Transitions/Over-Under-Pass","https://digitsu.com/t/turtle-to-back-take"],
   "quadros": [
     {"passo":0,"destaque":["voce.tronco"],"base":"k-empilha","posicao":"guarda-aberta-por-cima","voce":{"q":[84,96,4],"tr":152,"cab":158}},
     {"passo":1,"destaque":["parceiro.tronco"],"base":"pos-4-apoios","voce":{"q":[70,104,20]},"parceiro":{"q":[30,60,-10],"giro":-76,"tr":184,"pe_e":[90,40,10],"pe_d":[90,20,-30],"joe_e":[40,80,-40],"joe_d":[30,40,-70],"mao_e":[-90,14,-60],"mao_d":[-104,14,-36],"cot_e":null,"cot_d":null}},
-    {"passo":2,"destaque":["voce.tronco"],"base":"pos-4-apoios"},
+    {"passo":2,"destaque":["voce.braco_e","voce.braco_d"],"base":"c01-1"},
     {"passo":3,"destaque":["voce.perna_e"],"base":"c01-2"},
     {"passo":3,"destaque":["voce.perna_d"],"base":"c01-3"},
     {"passo":3,"destaque":["voce.tronco"],"base":"c01-4","posicao":"costas-atacando"}
@@ -3407,12 +3420,12 @@
   "fim": "Girando longe, sobra espaço e ele vai para as suas costas.",
   "quadros": [
     {"passo":0,"destaque":["voce.tronco"],"base":"p08-1","posicao":"meia-guarda-por-cima"},
-    {"passo":1,"destaque":["voce.tronco"],"base":"p25-1","voce":{"giro":-80,"rumo":-40,"q":[34,56,-26],"tr":172,"pe_d":[60,15,-150],"joe_d":[50,50,-100]}},
-    {"passo":2,"destaque":["voce.perna_e"],"base":"p25-2"},
+    {"passo":1,"destaque":["voce.tronco"],"base":"p25-0","voce":{"rumo":-40,"giro":-80,"q":[34,56,-26],"pe_d":[60,15,-150],"joe_d":[50,50,-100],"mao_d":"p.coxa_d","mao_e":"p.pescoco","cot_d":null,"tr":172}},
+    {"passo":2,"destaque":["voce.perna_e"],"base":"p25-0","voce":{"rumo":-56,"giro":-40,"q":[10,48,-60],"pe_d":[40,15,-130],"joe_d":[60,60,-90],"mao_d":"p.coxa_d","mao_e":"p.pescoco","cot_d":null,"pe_e":[100,18,-70],"joe_e":[50,50,-60]}},
     {"passo":3,"destaque":["voce.tronco"],"base":"p25-3","posicao":"100kg-por-cima"}
   ],
   "erro": [
-    {"passo":1,"destaque":["voce.tronco"],"base":"p25-1","voce":{"q":[50,84,-40],"giro":-90,"tr":140,"cab":136,"mao_d":"p.coxa_d","mao_e":[-20,60,-40]},"parceiro":{"mao_e":"v.antebraco_e","mao_d":"v.ombro_d","cot_e":null,"cot_d":null}},
+    {"passo":1,"destaque":["voce.tronco"],"base":"p25-0","voce":{"rumo":-34,"giro":-90,"q":[50,84,-40],"pe_d":[40,15,-130],"joe_d":[60,60,-90],"mao_d":"p.coxa_d","mao_e":[-20,60,-40],"cot_d":null,"tr":140,"cab":136},"parceiro":{"mao_e":"v.antebraco_e","mao_d":"v.ombro_d","cot_e":null,"cot_d":null}},
     {"passo":2,"destaque":["parceiro.tronco"],"base":"k-meia-sobe","trocar":1}
   ]
  },
@@ -7133,7 +7146,7 @@
     {"passo":1,"destaque":["parceiro.braco_e"],"base":"p25-0"},
     {"passo":2,"destaque":["voce.braco_e","voce.braco_d"],"base":"p25-0","voce":{"mao_e":"p.punho_e","mao_d":"p.antebraco_e","cot_e":null,"cot_d":null}},
     {"passo":3,"destaque":["parceiro.braco_e"],"base":"rp88-2","parceiro":{"giro":-14}},
-    {"passo":4,"destaque":["voce.perna_e"],"base":"p25-1","voce":{"q":[10,48,-60],"rumo":-56,"pe_e":[100,18,-70],"joe_e":[50,50,-60],"mao_d":"p.coxa_d"}},
+    {"passo":4,"destaque":["voce.perna_e"],"base":"p25-0","voce":{"rumo":-56,"giro":-40,"q":[10,48,-60],"pe_d":[40,15,-130],"joe_d":[60,60,-90],"mao_d":"p.coxa_d","mao_e":"p.pescoco","cot_d":null,"pe_e":[100,18,-70],"joe_e":[50,50,-60]}},
     {"passo":4,"destaque":["voce.tronco"],"base":"pos-100kg","posicao":"100kg-por-cima","voce":{"q":[-66,48,-108],"rumo":90,"pe_e":[-132,14,-258],"joe_e":[-156,20,-186],"pe_d":[-2,14,-256],"joe_d":[24,20,-186],"mao_e":"p.cabeca@-34,-6,14","cot_e":[-150,40,-20],"mao_d":"p.ombro_e@-10,-26,26","cot_d":[-30,40,40]},"parceiro":{"mao_d":"v.quadril_e","mao_e":"v.ombro_e","cot_e":null,"cot_d":null}}
   ],
   "erro": [
