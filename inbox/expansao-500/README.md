@@ -31,3 +31,10 @@ Os blocos 19 a 26 já existem no gerador e aparecem quando recebem a primeira fi
 - Ordem que funcionou: fontes → ficha em `data/tecnicas/bloco-NN.json` → boneco → `montar-quiz.mjs` → `aplicar-quiz.mjs` → `montar.mjs`, `videos.mjs catalogar`, `gerar-dados.mjs`, `versionar.mjs`, `equipe.mjs conferir --arrumar`. O gerador só aceita a ficha depois do quiz.
 - Defesa: o boneco parte da pose do ataque com `"trocar": 1`.
 - Quiz: "para", "mais", "esperar" e "porque" só nas erradas entregam a resposta. Distribua dos dois lados desde o começo.
+
+## Aprendido na onda 1 (28/12/2026)
+
+- Só entra na onda o que já tem duas fontes que abrem e um vídeo da própria defesa. Conferir isso antes de escrever poupa retrabalho: 5 das 40 pararam aí.
+- No quiz, as quatro alternativas precisam da mesma forma (todas com verbo ou todas com substantivo). Certa com forma diferente entrega a resposta mesmo passando no limite.
+- Alternativa errada vaga (“manter o controle”, “usar a coluna”) passa no medidor e não ensina. Use um erro que acontece no tatame.
+- Escreva duas redações para cada resposta certa e fique com a que os dois programas não acertam.
