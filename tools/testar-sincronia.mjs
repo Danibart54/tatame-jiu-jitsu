@@ -8,6 +8,7 @@ const { base } = await import('../public/js/nucleo/dados.js');
 const t = JSON.parse(readFileSync(new URL('../public/data/tecnicas.json', import.meta.url)));
 Object.assign(base, t, { porId: new Map(t.tecnicas.map((x) => [x.id, x])), trilhas: { sequencia: [], principio: [], bloco: [] }, trilhaPorId: new Map() });
 const E = await import('../public/js/nucleo/estado.js');
+const { empacotar } = await import('../public/js/nucleo/pacote.js');
 const ok = (m) => console.log('  ✓ ' + m);
 const copia = (x) => JSON.parse(JSON.stringify(x));
 const novo = () => { let s = null; E.iniciar({ carregar: () => s, salvar: (e) => { s = copia(e); return true; } }); return copia(E.obter()); };
@@ -43,7 +44,9 @@ console.log('Juntar dois aparelhos');
 console.log('Tamanho na nuvem');
 {
   const ids = t.tecnicas.map((x) => x.id);
-  const id = (p, n) => p + String(n).padStart(8, '0') + '-0000-4000-8000-000000000000';
+  const id = (p, n) => p + String(n).padStart(8, '0') + '-' + crypto.randomUUID().slice(9);
+  // Texto sem repetição de propósito: letra repetida compactaria de mentira. Frase de verdade compacta melhor que isto.
+  const frase = (n) => Array.from({ length: n }, () => 'aeiourstlnmdcpv '[Math.floor(Math.random() * 16)]).join('');
   const PERFIS = {
     normal: { analises: 3, treinos: 3, rolas: 2, eventos: 1, placar: 2, texto: 40 },
     intenso: { analises: 5, treinos: 4, rolas: 4, eventos: 4, placar: 7, texto: 75 },
@@ -60,7 +63,7 @@ console.log('Tamanho na nuvem');
       }
       if (d % 7 < p.treinos) e.treinos.push({
         id: id('t', d), data, tipos: ['aula', 'rola'], modalidade: 'gi', duracao: 60, intensidade: 'media', tecnicaIds: [ids[d % 300]], editadoEm: data + 'T22:00:00.000Z',
-        funcionou: 'x'.repeat(p.texto), naoFuncionou: 'x'.repeat(p.texto), funcionouRola: 'x'.repeat(p.texto), duvidas: 'x'.repeat(p.texto),
+        funcionou: frase(p.texto), naoFuncionou: frase(p.texto), funcionouRola: frase(p.texto), duvidas: frase(p.texto),
         placar: { inicio: 'pe', eu: Array(p.placar).fill({ resultado: 'finalizacao', tecnicaId: 'G03', posicao: 'Guarda fechada' }), sofri: [] },
         rolas: { faixas: Array(p.rolas).fill('azul'), detalhes: Array(p.rolas).fill({ apelido: 'Parceiro', eventos: Array(p.eventos).fill({ tipo: 'raspagem', tecnicaId: 'R01', posicao: 'Guarda fechada' }) }), dificuldades: ['Costas'], tentativas: [{ tecnicaId: 'G03', total: 5 }] },
       });
@@ -73,7 +76,7 @@ console.log('Tamanho na nuvem');
   for (const [nome, p] of Object.entries(PERFIS)) {
     let estoura = null;
     for (let mes = 3; mes <= 60 && !estoura; mes += 1) {
-      const e = montar(p, Math.round(mes * 30.4)), m = E.medirTamanho(e);
+      const e = montar(p, Math.round(mes * 30.4)), m = E.medirTamanho(e, await empacotar(e));
       if ([6, 12, 24, 36].includes(mes)) linhas.push({ perfil: nome, meses: mes, kb: m.kb, uso: Math.round(m.fracao * 100) + '%', analises: kb(e.analises), treinos: kb(e.treinos) });
       if (m.bytes >= E.LIMITE_NUVEM) estoura = mes;
     }
@@ -81,8 +84,8 @@ console.log('Tamanho na nuvem');
   }
   console.table(linhas);
   for (const [nome, p] of Object.entries(PERFIS)) console.log(`  perfil ${nome}: ${p.estoura ? 'passa do limite no mês ' + p.estoura : 'cabe por 5 anos'}`);
-  // Trava contra regressão: um campo novo pesado não pode encurtar o uso normal para menos de um ano.
-  assert.ok(!PERFIS.normal.estoura || PERFIS.normal.estoura > 12, 'um ano de uso normal precisa caber na nuvem');
-  ok('um ano de uso normal cabe na nuvem');
+  // Trava contra regressão: um campo novo pesado não pode encurtar o uso normal nem o intenso para menos de cinco anos.
+  for (const [nome, p] of Object.entries(PERFIS)) assert.ok(!p.estoura, `cinco anos de uso ${nome} precisam caber na nuvem`);
+  ok('cinco anos de uso normal e intenso cabem na nuvem');
 }
 console.log('\nSincronização conferida.');

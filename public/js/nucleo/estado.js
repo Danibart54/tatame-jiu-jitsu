@@ -1,4 +1,5 @@
 import { abrirChaves, juntarChaves } from './chaves.js';
+import { LIMITE_NUVEM } from './pacote.js';
 import { melhorDomino, normalizarDomino } from '../jogos/domino.js';
 import { acompanhar, normalizarCaderno } from '../regras/caderno.js';
 import { juntarAlem, normalizarAlem } from '../regras/alem.js';
@@ -567,12 +568,12 @@ const diaArquivado = (data) => listaDia(estado.analisesArquivadas?.anos?.[String
 const anosDoArquivo = () => Object.values(estado.analisesArquivadas?.anos ?? {});
 
 // ---------- tamanho do progresso (item 21) ----------
-/** Limite do documento na nuvem (firestore.rules recusa `estado` com 900.000 caracteres ou mais). */
-export const LIMITE_NUVEM = 900000;
+// Limite do documento na nuvem (firestore.rules recusa `estado` com 900.000 caracteres ou mais).
+export { LIMITE_NUVEM };
 export const AVISO_TAMANHO = 0.7;
-/** Tamanho do progresso como vai para a nuvem (bytes do JSON em UTF-8; KB = 1.000 bytes, como o limite). */
-export function medirTamanho(e = estado) {
-  const bytes = new TextEncoder().encode(JSON.stringify(e)).length;
+/** Tamanho do progresso (bytes do JSON em UTF-8; KB = 1.000 bytes, como o limite). `texto`: o que vai de fato para a nuvem (empacotar). */
+export function medirTamanho(e = estado, texto = JSON.stringify(e)) {
+  const bytes = new TextEncoder().encode(texto).length;
   const fracao = bytes / LIMITE_NUVEM;
   return { bytes, kb: Math.ceil(bytes / 1000), limiteKb: LIMITE_NUVEM / 1000, fracao, aviso: fracao > AVISO_TAMANHO };
 }

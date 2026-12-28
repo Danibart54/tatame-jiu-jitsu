@@ -77,7 +77,7 @@ Rascunhos de quiz ficam em `inbox/quiz/bloco-NN.json` (um por bloco) e entram co
 - **Além do tatame** (`#/alem`, regras em `public/js/regras/alem.js`): corpo, cabeça, outras lutas, cultura, cronômetro e placar. Fica em `estado.alem`. Texto de saúde é geral, com duas fontes em `decisions/2026-12-25.md`. Não conta para nada. A Mobilidade mora lá dentro.
 - **Lembrete diário** (ADR 010): `nuvem/lembrete/` no Cloudflare grátis; no app, `public/js/nucleo/lembrete.js` e o cartão em Ajustes. Guarda só endereço de aviso, horário, fuso e dia cumprido. Nunca mande treinos, caderno, nome ou e-mail.
 - **O app abre do que está instalado** (ADR 011): cada versão é um pacote inteiro; a nova baixa por trás e entra na próxima troca de tela. No servidor de testes, `DIRETO` busca sempre da pasta.
-- Progresso salvo no navegador e sincronizado no Firestore (`usuarios/{uid}`) com login Google.
+- Progresso salvo no navegador e sincronizado no Firestore (`usuarios/{uid}`) com login Google. Acima de 500 KB viaja compactado (`nucleo/pacote.js`, ADR 013); no aparelho e no backup é sempre JSON.
 
 ## Segurança
 - Camadas no ADR 012: `nucleo/limpar.js` na entrada do progresso, `esc()` em todo texto da tela, política no `firebase.json` e tetos no servidor. Serviço externo novo entra na política e em `vigiar.mjs`. Rode `node tools/atacar.mjs` ao mexer em dado salvo, HTML ou endereço externo.

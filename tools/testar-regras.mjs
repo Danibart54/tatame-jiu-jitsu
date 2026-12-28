@@ -1125,9 +1125,12 @@ console.log('Arquivo anual: 5 anos simulados (item 21)');
   const partes = Object.entries(E.obter()).map(([k, v]) => [k, Math.round(JSON.stringify(v ?? null).length / 1000)]).filter(([, n]) => n >= 10).sort((x, y) => y[1] - x[1]);
   console.log(`      maiores partes: ${partes.map(([k, n]) => `${k} ${n} KB`).join(', ')}`);
   // Uso pesado de propósito (3 a 7 análises em 80% dos dias, treino em 45%): precisa ficar abaixo do aviso (70%).
-  assert.ok(!comArquivo.aviso && comArquivo.bytes < E.LIMITE_NUVEM * E.AVISO_TAMANHO, `5 anos precisam ficar abaixo de 70% do limite (deu ${comArquivo.kb} KB)`);
-  assert.equal(comArquivo.aviso, false);
-  ok(`medidor: ${semArquivo.kb} KB sem o arquivo anual (aviso acima de 70%) → ${comArquivo.kb} KB com ele`);
+  // Mede o que viaja de verdade (ADR 013). Metade do limite deixa folga para textos livres, que compactam menos.
+  const { empacotar, desempacotar } = await import('../public/js/nucleo/pacote.js');
+  const texto = await empacotar(E.obter()), naNuvem = E.medirTamanho(E.obter(), texto);
+  assert.ok(!naNuvem.aviso && naNuvem.bytes < E.LIMITE_NUVEM / 2, `5 anos precisam ficar abaixo de metade do limite (deu ${naNuvem.kb} KB)`);
+  assert.deepEqual(await desempacotar(texto), E.obter());
+  ok(`medidor: ${semArquivo.kb} KB sem o arquivo anual → ${comArquivo.kb} KB com ele → ${naNuvem.kb} KB na nuvem`);
   assert.equal(retrato(datas), antes);
   ok('depois de arquivar, sequência de dias, semanas, conquistas, gráficos, meta de cada dia e revisões calculam o mesmo');
   const arq = A.carregarArquivo();

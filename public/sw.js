@@ -8,8 +8,8 @@ const ARQUIVOS = [
   // Núcleo
   'js/app.js', 'js/nucleo/armazenamento.js', 'js/nucleo/chaves.js', 'js/nucleo/dados.js', 'js/nucleo/datas.js', 'js/nucleo/estado.js',
   'js/nucleo/firebase-config.js', 'js/nucleo/graficos.js', 'js/nucleo/leitor.js', 'js/nucleo/lembrete-config.js', 'js/nucleo/lembrete.js',
-  'js/nucleo/limpar.js', 'js/nucleo/linguagem.js', 'js/nucleo/player.js', 'js/nucleo/relatar.js', 'js/nucleo/sincronizacao.js', 'js/nucleo/sorteio.js',
-  'js/nucleo/tema.js', 'js/nucleo/ui.js', 'js/nucleo/video.js',
+  'js/nucleo/limpar.js', 'js/nucleo/linguagem.js', 'js/nucleo/pacote.js', 'js/nucleo/player.js', 'js/nucleo/relatar.js', 'js/nucleo/sincronizacao.js',
+  'js/nucleo/sorteio.js', 'js/nucleo/tema.js', 'js/nucleo/ui.js', 'js/nucleo/video.js',
   // Regras de treino e estudo
   'js/regras/adaptativo.js', 'js/regras/alem.js', 'js/regras/balanco.js', 'js/regras/buscas.js', 'js/regras/caderno.js', 'js/regras/comparar.js',
   'js/regras/conquistas-jogo.js', 'js/regras/dna.js', 'js/regras/evolucao.js', 'js/regras/exame.js', 'js/regras/explorador.js', 'js/regras/faixas.js',
