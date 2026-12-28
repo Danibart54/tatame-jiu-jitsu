@@ -583,41 +583,44 @@ console.log('Item 8: perfil e "Meu jogo"');
 
 console.log('Item 10: revisão pela defesa');
 {
+  // Um golpe que ainda só tem guia: a expansão vai dando técnica de defesa aos outros.
+  const guiaSo = base.guias.find((g) => g.defende?.length === 1 && base.tecnicas.find((t) => t.id === g.defende[0])?.objetivo_tipo === 'finalizar' && !E.defesasDe(g.defende[0]).length);
+  const SEM = guiaSo.defende[0], GUIA = guiaSo.id;
   salvo = null; E.iniciar(arm);
   assert.deepEqual(E.defesasDe('G05'), ['S17', 'S18']);
-  const tr10 = E.salvarTreino({ data: hojeO(), tipos: ['rola'], naoFuncionouIds: [], placar: { inicio: 'baixo', eu: [], sofri: [{ resultado: 'finalizacao', tecnicaId: 'G05' }, { resultado: 'finalizacao', tecnicaId: 'G01' }] } });
+  const tr10 = E.salvarTreino({ data: hojeO(), tipos: ['rola'], naoFuncionouIds: [], placar: { inicio: 'baixo', eu: [], sofri: [{ resultado: 'finalizacao', tecnicaId: 'G05' }, { resultado: 'finalizacao', tecnicaId: SEM }] } });
   assert.equal(E.progresso('G05').revisao ?? null, null);
   assert.equal(E.progresso('S17').revisao.proxima, somarO(hojeO(), 1));
   assert.equal(E.progresso('S18').revisao.proxima, somarO(hojeO(), 1));
   ok('"Me finalizaram" com Triângulo agenda a revisão das defesas (S17, S18), não do triângulo');
-  assert.deepEqual(E.defesasDe('G01'), []);
+  assert.deepEqual(E.defesasDe(SEM), []);
   assert.deepEqual(E.obter().defesasFaltando, {});
-  assert.deepEqual(guiasDefesa('G01').map((g) => g.id), ['ES42']);
-  ok('sem técnica de defesa, mas com guia (G01): não conta em defesasFaltando');
+  assert.deepEqual(guiasDefesa(SEM).map((g) => g.id), [GUIA]);
+  ok(`sem técnica de defesa, mas com guia (${SEM}): não conta em defesasFaltando`);
   const finais = base.tecnicas.filter((t) => t.objetivo_tipo === 'finalizar');
   assert.deepEqual(finais.filter((t) => !E.defesasDe(t.id).length && !guiasDefesa(t.id).length).map((t) => t.id), []);
   ok(`toda finalização da base (${finais.length}) tem técnica ou guia de defesa`);
   // Sem nenhum dos dois, o contador continua valendo.
-  const guiasG01 = base.guias;
-  base.guias = guiasG01.filter((g) => !g.defende?.includes('G01'));
+  const guiasAntes = base.guias;
+  base.guias = guiasAntes.filter((g) => !g.defende?.includes(SEM));
   E.excluirTreino(tr10.id);
   const { id: _id, ...repetido } = tr10;
   Object.assign(tr10, E.salvarTreino(repetido));
-  assert.deepEqual(E.obter().defesasFaltando, { G01: 1 });
+  assert.deepEqual(E.obter().defesasFaltando, { [SEM]: 1 });
   ok('sem técnica nem guia: conta em defesasFaltando');
   E.salvarTreino({ ...tr10, duvidas: 'editei' });
-  assert.deepEqual(E.obter().defesasFaltando, { G01: 1 });
-  E.salvarTreino({ ...tr10, placar: { ...tr10.placar, sofri: [...tr10.placar.sofri, { resultado: 'finalizacao', tecnicaId: 'G01' }] } });
-  assert.deepEqual(E.obter().defesasFaltando, { G01: 2 });
-  base.guias = guiasG01;
+  assert.deepEqual(E.obter().defesasFaltando, { [SEM]: 1 });
+  E.salvarTreino({ ...tr10, placar: { ...tr10.placar, sofri: [...tr10.placar.sofri, { resultado: 'finalizacao', tecnicaId: SEM }] } });
+  assert.deepEqual(E.obter().defesasFaltando, { [SEM]: 2 });
+  base.guias = guiasAntes;
   ok('editar o treino não conta de novo; só a entrada nova soma');
   E.salvarTreino({ data: hojeO(), tipos: ['rola'], naoFuncionouIds: ['G08'], placar: { inicio: '', eu: [{ resultado: 'finalizacao', tecnicaId: 'G09' }], sofri: [] } });
   assert.ok(E.progresso('G08').revisao);
   assert.equal(E.progresso('G09').revisao ?? null, null);
   ok('"Não funcionou" continua revisando a própria técnica; "Eu consegui" não agenda nada');
   const a = JSON.parse(JSON.stringify(E.obter()));
-  const b = { ...JSON.parse(JSON.stringify(E.obter())), defesasFaltando: { G01: 1, G08: 4 }, atualizadoEm: '2099-01-01T00:00:00.000Z' };
-  assert.deepEqual(E.mesclar(a, b).defesasFaltando, { G01: 2, G08: 4 });
+  const b = { ...JSON.parse(JSON.stringify(E.obter())), defesasFaltando: { [SEM]: 1, G08: 4 }, atualizadoEm: '2099-01-01T00:00:00.000Z' };
+  assert.deepEqual(E.mesclar(a, b).defesasFaltando, { [SEM]: 2, G08: 4 });
   ok('defesasFaltando: juntar aparelhos fica com o maior contador por técnica');
 }
 
@@ -1122,9 +1125,12 @@ console.log('Arquivo anual: 5 anos simulados (item 21)');
   const partes = Object.entries(E.obter()).map(([k, v]) => [k, Math.round(JSON.stringify(v ?? null).length / 1000)]).filter(([, n]) => n >= 10).sort((x, y) => y[1] - x[1]);
   console.log(`      maiores partes: ${partes.map(([k, n]) => `${k} ${n} KB`).join(', ')}`);
   // Uso pesado de propósito (3 a 7 análises em 80% dos dias, treino em 45%): precisa ficar abaixo do aviso (70%).
-  assert.ok(!comArquivo.aviso && comArquivo.bytes < E.LIMITE_NUVEM * E.AVISO_TAMANHO, `5 anos precisam ficar abaixo de 70% do limite (deu ${comArquivo.kb} KB)`);
-  assert.equal(comArquivo.aviso, false);
-  ok(`medidor: ${semArquivo.kb} KB sem o arquivo anual (aviso acima de 70%) → ${comArquivo.kb} KB com ele`);
+  // Mede o que viaja de verdade (ADR 013). Metade do limite deixa folga para textos livres, que compactam menos.
+  const { empacotar, desempacotar } = await import('../public/js/nucleo/pacote.js');
+  const texto = await empacotar(E.obter()), naNuvem = E.medirTamanho(E.obter(), texto);
+  assert.ok(!naNuvem.aviso && naNuvem.bytes < E.LIMITE_NUVEM / 2, `5 anos precisam ficar abaixo de metade do limite (deu ${naNuvem.kb} KB)`);
+  assert.deepEqual(await desempacotar(texto), E.obter());
+  ok(`medidor: ${semArquivo.kb} KB sem o arquivo anual → ${comArquivo.kb} KB com ele → ${naNuvem.kb} KB na nuvem`);
   assert.equal(retrato(datas), antes);
   ok('depois de arquivar, sequência de dias, semanas, conquistas, gráficos, meta de cada dia e revisões calculam o mesmo');
   const arq = A.carregarArquivo();
@@ -1272,7 +1278,8 @@ console.log('Orientação privada após o rola');
     progresso: { S17: { acertos: 5, perguntas: 5 }, S18: { revisao: { proxima: data } } } };
   assert.equal(orientar(duasDefesas).jogo.defesaId, 'S17');
   assert.equal(orientar({ ...dados, treinos: [] }).jogo, null);
-  assert.equal(orientar({ ...dados, treinos: [treino(data, 'G08')] }).missao, null);
+  const semDefesa = base.tecnicas.find((t) => t.objetivo_tipo === 'finalizar' && !E.defesasDe(t.id).length).id; // a expansão vai reduzindo essa lista
+  assert.equal(orientar({ ...dados, treinos: [treino(data, semDefesa)] }).missao, null);
   ok('missão exige quiz e prática após o golpe, reabre para revisão e respeita ausência de defesa');
 }
 

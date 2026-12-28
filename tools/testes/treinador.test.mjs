@@ -46,20 +46,24 @@ test('lacunas exigem domínio nas revisões ou sucesso em dois treinos distintos
   assert.deepEqual(orientar({progresso:{...progresso,S17:{dominada:true}}}).lacunas,[]);
 });
 
+// Golpe de kimono que ainda só tem guia de defesa; a expansão vai dando técnica aos outros.
+const SO_GUIA = guias.find(g=>g.defende?.length===1 && tecnicas.find(t=>t.id===g.defende[0])?.modalidade==='gi' && !tecnicas.find(t=>t.id===g.defende[0]).ligacoes.some(l=>l.tipo==='defesa'));
+const SEM = SO_GUIA.defende[0];
+
 test('separa ausência na biblioteca, modalidade e relações pendentes de aprovação', () => {
-  const progresso = {G01:{dominada:true},Q07:{dominada:true},FA03:{dominada:true}};
+  const progresso = {G01:{dominada:true},Q07:{dominada:true},[SEM]:{dominada:true}};
   const todas = orientar({progresso});
-  assert.equal(todas.lacunas.find(x=>x.ataqueId==='G01').defesaId,null);
-  assert.equal(todas.lacunas.find(x=>x.ataqueId==='FA03').defesaId,null);
+  assert.equal(todas.lacunas.find(x=>x.ataqueId==='G01').defesaId,'ES42');
+  assert.equal(todas.lacunas.find(x=>x.ataqueId===SEM).defesaId,null);
   assert.equal(todas.lacunas.find(x=>x.ataqueId==='Q07').defesaId,'NE08');
   assert.equal(orientar({progresso,config:{foco:'gi'}}).lacunas.find(x=>x.ataqueId==='Q07').defesaId,null);
   assert.ok(!orientar({progresso,config:{foco:'nogi'}}).lacunas.some(x=>x.ataqueId==='G01'));
-  const r = orientar({treinos:[{data:dia,placar:{sofri:[golpe('FA03')]}}]});
+  const r = orientar({treinos:[{data:dia,placar:{sofri:[golpe(SEM)]}}]});
   assert.equal(r.sugestoes[0].tipo,'orientacao');
-  assert.equal(r.sugestoes[0].id,'FA03');
-  assert.equal(r.sugestoes[0].guiaId,'ES37');
-  assert.match(r.sugestoes[0].motivo,/Bloquear a laçada/);
-  assert.equal(todas.lacunas.find(x=>x.ataqueId==='G01').guiaId,'ES42');
+  assert.equal(r.sugestoes[0].id,SEM);
+  assert.equal(r.sugestoes[0].guiaId,SO_GUIA.id);
+  assert.ok(r.sugestoes[0].motivo.includes(SO_GUIA.nome));
+  assert.equal(todas.lacunas.find(x=>x.ataqueId===SEM).guiaId,SO_GUIA.id);
 });
 
 test('plano e técnica marcada contam uma vez e o quiz mais recente vence', () => {
@@ -86,7 +90,7 @@ test('defender um golpe não é aplicar esse ataque, e defesa praticada conta co
   assert.deepEqual(orientar({treinos:[defesa('G05'),defesa('G05')]}),vazio);
   const progresso = {G05:{dominada:true}};
   assert.deepEqual(orientar({progresso,treinos:[defesa('S17')]}).lacunas,[]);
-  assert.equal(orientar({progresso:{G01:{dominada:true}}}).sugestoes[0].tipo,'orientacao');
+  assert.equal(orientar({progresso:{[SEM]:{dominada:true}}}).sugestoes[0].tipo,'orientacao');
 });
 
 test('placar e detalhe de uma passagem sofrida não somam dois eventos', () => {

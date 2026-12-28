@@ -28,7 +28,7 @@ test('aula do exame sem duplicar pesquisa ou substituir evidência',()=>{
 });
 test('movimento completo inclusive erro e transições respeitam o piso',()=>{
   const r=biomecanica();
-  assert.equal(new Set(r.map(x=>x.id)).size,300);
+  assert.equal(new Set(r.map(x=>x.id)).size,lerCatalogo().length);
   for(const t of r) for(const m of [t.execucao,t.erro]) {
     assert.ok(m.amostras>1 && m.piso>=-8 && m.salto<=130 && !m.semApoio,t.id);
   }

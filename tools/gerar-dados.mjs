@@ -20,7 +20,8 @@ const quizAuto = lerQuizAutomatico();
 // Catálogo da versão anterior. Um vínculo novo passa primeiro pela curadoria.
 const conhecidos = JSON.parse(readFileSync(join(raiz, 'data/videos/catalogo.json'), 'utf8'));
 
-export const BLOCOS = [
+// Bloco sem técnica ainda não aparece no app: a expansão abre um de cada vez.
+const TODOS_BLOCOS = [
   { id: 1, nome: 'Fundamentos', meta: 15, fase: 'exame' },
   { id: 2, nome: 'Defesa pessoal', meta: 15, fase: 'exame' },
   { id: 3, nome: 'Saídas de baixo', meta: 25, fase: 'exame' },
@@ -39,14 +40,24 @@ export const BLOCOS = [
   { id: 16, nome: 'Finalizações avançadas', meta: 12, fase: 'evolucao' },
   { id: 17, nome: 'No-Gi: luta em pé e controle', meta: 10, fase: 'nogi' },
   { id: 18, nome: 'No-Gi: guarda, passagem e finalizações', meta: 10, fase: 'nogi' },
+  // Expansão para 500 (inbox/expansao-500). A meta é o tamanho da lista de cada bloco.
+  { id: 19, nome: 'Guardas e raspagens II', meta: 37, fase: 'repertorio' },
+  { id: 20, nome: 'Passagens e controles II', meta: 30, fase: 'repertorio' },
+  { id: 21, nome: 'Pegadas e entradas nas pernas', meta: 24, fase: 'repertorio' },
+  { id: 22, nome: 'Projeções', meta: 17, fase: 'repertorio' },
+  { id: 23, nome: 'Defesa de quedas', meta: 19, fase: 'repertorio' },
+  { id: 24, nome: 'Saídas de posição II', meta: 25, fase: 'repertorio' },
+  { id: 25, nome: 'Defesa de finalizações', meta: 29, fase: 'repertorio' },
+  { id: 26, nome: 'Finalizações II', meta: 19, fase: 'repertorio' },
 ];
 
-export const FASES = [
+const TODAS_FASES = [
   { id: 'exame', nome: 'Exame de faixa', descricao: 'As 200 técnicas do roteiro do exame.' },
   { id: 'evolucao', nome: 'Evolução', descricao: 'Técnicas além do exame, ligadas à base: guardas modernas, chaves de perna e finalizações avançadas.' },
   { id: 'nogi', nome: 'Sem kimono (No-Gi)', descricao: 'Controle sem pegada na roupa: luta de braços, quedas de wrestling, guilhotinas e passagens sem kimono.' },
+  { id: 'repertorio', nome: 'Repertório', descricao: 'Mais defesas, saídas, quedas e ataques, ligados ao que você já estudou no exame.' },
 ];
-const NIVEIS_FASE = { exame: [1, 3], evolucao: [4, 5], nogi: [1, 3] };
+const NIVEIS_FASE = { exame: [1, 3], evolucao: [4, 5], nogi: [1, 3], repertorio: [1, 5] };
 
 // Modalidade: 'gi' (depende da roupa), 'nogi' (pensada para o sem kimono) ou 'ambos'.
 export const MODALIDADES = [
@@ -92,6 +103,9 @@ const ARQUIVOS_TECNICAS = lerCatalogo().map(({ quiz, ...dados }) => {
   if (quiz) QUIZ_APROVADO.set(dados.id, quiz);
   return { dados, arquivo: `bloco-${String(dados.bloco).padStart(2, '0')}.json (${dados.id})` };
 });
+export const BLOCOS = TODOS_BLOCOS.filter((b) => ARQUIVOS_TECNICAS.some((t) => t.dados.bloco === b.id));
+export const FASES = TODAS_FASES.filter((f) => BLOCOS.some((b) => b.fase === f.id));
+const bloco = (id) => BLOCOS.find((b) => b.id === id);
 const LIGACOES = lerJson('ligacoes.json', null); // opcional (item 16 do conselho): sem o arquivo, nada muda
 const ARQUIVOS_LUTAS = lerPasta('lutas'); // item 13 do conselho: lutas aprovadas
 const RE_DATA = /^\d{4}-\d{2}-\d{2}$/;
@@ -275,7 +289,7 @@ const avisosOrg = [];
   }
   // Trilha por sequência com salto de 2 níveis ou mais entre técnicas vizinhas da mesma fase
   // (a passagem do exame, níveis 1-3, para a evolução, 4-5, é ponte proposital e não conta).
-  const faseDe = (t) => BLOCOS[t.bloco - 1]?.fase;
+  const faseDe = (t) => bloco(t.bloco)?.fase;
   for (const tr of trilhasSeqFonte) {
     for (let i = 1; i < tr.ids.length; i++) {
       const a = mapa.get(tr.ids[i - 1]), b = mapa.get(tr.ids[i]);
@@ -574,7 +588,7 @@ const valido = v => /^[a-zA-Z0-9_-]{11}$/.test(v.youtube_id) && Number.isSafeInt
   Number.isSafeInteger(v.fim_seg) && v.inicio_seg>=0 && v.inicio_seg<v.fim_seg && v.fim_seg-v.inicio_seg<=30;
 const janela = x => ({id:'aula-'+x.inicio_seg,curado:true,inicio_seg:x.inicio_seg,fim_seg:x.fim_seg});
 function videoPublicado({youtube_id, idioma, ...outros}, id) {
-  const {fonte,legado,...resto}=outros;
+  const {fonte,legado,conferido,...resto}=outros;
   const a=analises[youtube_id];
   const recortes=a?.status==='aprovado' ? a.trechos.filter(x=>x.tecnica_id===id && valido({...x,youtube_id}) &&
     !erroEvidencia({youtube_id,timestamp_seg:x.inicio_seg},id,analises)).map(janela) : [];
@@ -626,10 +640,10 @@ const saidaTecnicas = tecnicas.map((t) => {
 
   // validação da ficha
   exigir(OBJETIVOS[t.objetivo_tipo], `${t.id}: objetivo_tipo inválido ${t.objetivo_tipo}`);
-  const fase = BLOCOS[t.bloco - 1].fase;
+  const fase = bloco(t.bloco).fase;
   exigir(t.nivel >= NIVEIS_FASE[fase][0] && t.nivel <= NIVEIS_FASE[fase][1], `${t.id}: nível ${t.nivel} fora da fase ${fase}`);
   exigir(MODALIDADES.some((m) => m.id === t.modalidade), `${t.id}: modalidade inválida`);
-  if (fase !== 'exame') exigir(registro.conexoes.some((c) => BLOCOS[mapa.get(c).bloco - 1].fase === 'exame'), `${t.id}: sem ligação com a base do exame`);
+  if (fase !== 'exame') exigir(registro.conexoes.some((c) => bloco(mapa.get(c).bloco).fase === 'exame'), `${t.id}: sem ligação com a base do exame`);
   exigir(t.passos.length >= 3 && t.passos.length <= 5, `${t.id}: ${t.passos.length} passos`);
   exigir(t.pontos_atencao.length >= 2 && t.pontos_atencao.length <= 4, `${t.id}: ${t.pontos_atencao.length} pontos`);
   exigir(t.principios.length >= 1 && t.principios.length <= 3, `${t.id}: princípios`);
@@ -640,7 +654,10 @@ const saidaTecnicas = tecnicas.map((t) => {
     if (conhecidos[youtube_id]?.tecnicas.some(x => x.id === t.id)) continue;
     const aprovado = analises[youtube_id]?.trechos?.some(x => x &&
       !erroEvidencia({youtube_id, timestamp_seg:x.inicio_seg}, t.id, analises));
-    exigir(aprovado, localFicha(t) + ': vídeo novo sem trecho aprovado para a técnica: ' + youtube_id);
+    // Decisão do dono, 28/12/2026: na expansão, o vídeo entra com canal e título conferidos, e a curadoria marca o trecho depois.
+    const c = bloco(t.bloco)?.fase === 'repertorio' && t.videos.find((v) => v.youtube_id === youtube_id).conferido;
+    exigir(aprovado || (c && RE_DATA.test(c.em ?? '') && [c.titulo, c.canal].every((x) => typeof x === 'string' && x.trim())),
+      localFicha(t) + ': vídeo novo sem trecho aprovado nem canal e título conferidos: ' + youtube_id);
   }
   for (const [i, p] of perguntas.entries()) {
     const onde = `${localFicha(t)}: pergunta ${p.id ?? i + 1}`;
@@ -714,7 +731,7 @@ const limiteNovidades = novidades.length ? new Date(Date.parse(novidades[0].data
 const novidadesPublicadas = novidades.filter((x) => x.data > limiteNovidades);
 
 // A meta por bloco é referência (a base cresce e técnicas podem ser unidas): diferença vira aviso.
-const nExame = saidaTecnicas.filter((t) => BLOCOS[t.bloco - 1].fase === 'exame').length;
+const nExame = saidaTecnicas.filter((t) => bloco(t.bloco).fase === 'exame').length;
 if (nExame !== 200) avisos.push(`exame com ${nExame} técnicas (roteiro original: 200; diferença vem de data/)`);
 for (const b of BLOCOS) {
   const n = saidaTecnicas.filter((t) => t.bloco === b.id).length;
@@ -738,7 +755,7 @@ const trilhas = {
   })),
   bloco: BLOCOS.map((b) => ({
     id: `blo-${b.id}`, tipo: 'bloco', fase: b.fase, nome: `${b.id}. ${b.nome}`,
-    descricao: b.fase === 'exame' ? `Todas as técnicas do bloco ${b.nome} do exame, do básico ao avançado.` : `Fase de evolução: ${b.nome}, cada técnica ligada à base do exame.`,
+    descricao: b.fase === 'exame' ? `Todas as técnicas do bloco ${b.nome} do exame, do básico ao avançado.` : `Fase de ${b.fase === 'repertorio' ? 'repertório' : 'evolução'}: ${b.nome}, cada técnica ligada à base do exame.`,
     ids: saidaTecnicas.filter((t) => t.bloco === b.id).sort((a, c) => a.nivel - c.nivel || a.id.localeCompare(c.id)).map((t) => t.id),
   })),
 };
@@ -871,7 +888,7 @@ try {
   };
   const focos=lerJson('boneco/focos.json',{});
   for(const s of banco.sequencias.filter(x=>x.estado==='validado')){
-    const doBloco=porBloco[saidaTecnicas.find(t=>t.id===s.tecnica_id).bloco-1];
+    const doBloco=porBloco.find(b=>b.bloco===saidaTecnicas.find(t=>t.id===s.tecnica_id).bloco);
     const nosJogos=s.origem!=='ficha'&&![...s.quadros,...s.erro.quadros].some(q=>banco.poses[q.pose].sozinho);
     const extrair=seq=>seq.quadros.map(({pose,passo,destaque})=>{
       if(nosJogos)publicar(pose);
@@ -912,9 +929,9 @@ mkdirSync(saida, { recursive: true });
 writeFileSync(join(saida, 'tecnicas.json'), JSON.stringify({ versao, ...conteudo }));
 // Catálogo compacto para o navegador. A versão completa continua disponível
 // para auditoria, curadoria e clientes anteriores. Não há segunda fonte de autoria.
-const pacotes = Array.from({ length: 6 }, () => ({}));
+const pacotes = Array.from({ length: Math.ceil(BLOCOS.length / 3) }, () => ({}));
 const fichas = saidaTecnicas.map(({ perguntas, ...t }) => {
-  const pacote = Math.floor((t.bloco - 1) / 3);
+  const pacote = Math.floor(BLOCOS.indexOf(bloco(t.bloco)) / 3);
   pacotes[pacote][t.id] = perguntas;
   return { ...t, pacote };
 });

@@ -10,13 +10,14 @@ import { painelMensal } from './balanco.js';
 import { montarRolas } from './rolas.js';
 import { montarRevisaoRola } from './revisar-rola.js';
 import { montarMapaConhecimento } from './mapa-conhecimento.js';
-import { base, tecnica } from '../nucleo/dados.js';
+import { base, tecnica, tecnicasDaFase } from '../nucleo/dados.js';
 import { linksGuiasDefesa } from './guias.js';
 import * as E from '../nucleo/estado.js';
 import { hoje, dataCurta } from '../nucleo/datas.js';
 import { esc, pct, toast, baixarArquivo, pontaHtml, ICONES } from '../nucleo/ui.js';
 import { desenharGrafico } from '../nucleo/graficos.js';
 import * as S from '../nucleo/sincronizacao.js';
+import { empacotar } from '../nucleo/pacote.js';
 import { aplicarTema } from '../nucleo/tema.js';
 import { errosRegistrados, registrarErro } from '../nucleo/armazenamento.js';
 
@@ -46,14 +47,14 @@ async function versaoDoApp() {
 
 /** Relatório para colar na conversa com quem conserta: versões, aparelho e os últimos erros. Sem dados do progresso. */
 async function relatorio() {
-  const t = E.medirTamanho();
+  const t = await tamanhoNaNuvem(), noAparelho = E.medirTamanho();
   const erros = errosRegistrados();
   const linhas = [
     `Tatame – relatório (${new Date().toLocaleString('pt-BR')})`,
     `App: ${await versaoDoApp()} · base: ${base.versao || '?'} · progresso: v${E.obter().versao ?? '?'} (o app grava v${E.VERSAO_ESTADO})`,
     `Navegador: ${navigator.userAgent}`,
     `Tela: ${innerWidth}x${innerHeight} · tema: ${E.obter().config.tema} · instalado: ${matchMedia('(display-mode: standalone)').matches ? 'sim' : 'não'} · online: ${navigator.onLine ? 'sim' : 'não'}`,
-    `Progresso salvo: ${t.kb} KB de ${t.limiteKb} KB · anos arquivados: ${E.anosArquivados().join(', ') || 'nenhum'}`,
+    `Progresso na nuvem: ${t.kb} KB de ${t.limiteKb} KB · neste aparelho: ${noAparelho.kb} KB · anos arquivados: ${E.anosArquivados().join(', ') || 'nenhum'}`,
     `Nuvem: ${S.configurada() ? S.textoSituacao() : 'desligada'}`,
     `Erros registrados: ${erros.length} (guarda os últimos 30)`,
     ...erros.slice().reverse().flatMap((x) => [
@@ -64,13 +65,21 @@ async function relatorio() {
   return linhas.join('\n');
 }
 
+/** Quanto do limite da nuvem o progresso usa. O número final é o do texto que viaja, que pode ir compactado. */
+function tamanhoHtml(t) {
+  const largura = Math.min(100, Math.max(1, Math.round(t.fracao * 100)));
+  return `
+      <p class="sutil pequeno">${t.kb.toLocaleString('pt-BR')} KB na nuvem de ${t.limiteKb.toLocaleString('pt-BR')} KB (${pct(t.fracao)}), o limite de cada aluno na nuvem.</p>
+      <div class="barra${t.aviso ? ' cheia' : ''}" aria-hidden="true"><span style="width:${largura}%"></span></div>
+      ${t.aviso ? `<p class="aviso-ajustes pequeno mt-2"><strong>Passou de 70% do limite.</strong> Exporte um backup. As análises de cada ano vão para o arquivo anual em 1º de abril do ano seguinte e liberam espaço; se chegar a 100%, a nuvem para de receber as mudanças (este aparelho continua salvando).</p>` : ''}`;
+}
+const tamanhoNaNuvem = async () => E.medirTamanho(E.obter(), await empacotar(E.obter()));
+
 /** Ajustes → Backup, tamanho do progresso e "Sobre o app" (itens 20, 21 e 23). */
 function backupHtml(usuario) {
   const desf = E.importacaoDesfazivel();
-  const t = E.medirTamanho();
   const anos = E.anosArquivados();
   const nErros = errosRegistrados().length;
-  const largura = Math.min(100, Math.max(1, Math.round(t.fracao * 100)));
   return `
       <h4 class="titulo-grafico">Backup</h4>
       <p class="sutil pequeno">${usuario ? 'Com o login, o progresso fica neste aparelho e na nuvem. O backup é uma cópia extra.' : 'Sem login, o progresso fica só neste navegador. Exporte um backup de vez em quando.'}</p>
@@ -87,9 +96,7 @@ function backupHtml(usuario) {
       </div>` : ''}
 
       <h4 class="titulo-grafico">Tamanho do progresso</h4>
-      <p class="sutil pequeno" data-tamanho>${t.kb.toLocaleString('pt-BR')} KB usados de ${t.limiteKb.toLocaleString('pt-BR')} KB (${pct(t.fracao)}), o limite de cada aluno na nuvem.</p>
-      <div class="barra${t.aviso ? ' cheia' : ''}" aria-hidden="true"><span style="width:${largura}%"></span></div>
-      ${t.aviso ? `<p class="aviso-ajustes pequeno mt-2"><strong>Passou de 70% do limite.</strong> Exporte um backup. As análises de cada ano vão para o arquivo anual em 1º de abril do ano seguinte e liberam espaço; se chegar a 100%, a nuvem para de receber as mudanças (este aparelho continua salvando).</p>` : ''}
+      <div data-tamanho>${tamanhoHtml(E.medirTamanho())}</div>
       <p class="sutil pequeno mt-2">${anos.length ? `Anos arquivados: ${anos.join(', ')}. Aqui fica o resumo (dias, sequência, conquistas e revisões continuam iguais); cada análise fica no arquivo anual e vai junto no backup.` : 'As análises de cada ano vão para o arquivo anual em 1º de abril do ano seguinte; aqui fica só o resumo.'}</p>
 
       <h4 class="titulo-grafico">Sobre o app</h4>
@@ -394,7 +401,7 @@ ${backupHtml(usuario)}
       <h4 class="titulo-grafico">Trechos marcados</h4>
       <p class="sutil pequeno">${E.totalTrechos() ? `${E.totalTrechos()} trecho(s) marcado(s) no player.` : 'Nenhum trecho marcado ainda: na página da técnica, toque em "Marcar trecho" embaixo do vídeo.'} O arquivo leva os trechos para a base de técnicas, que é pública. Suas notas não vão junto.</p>
       <button type="button" class="botao discreto largo" data-exportar-trechos>Exportar trechos marcados</button>
-      <p class="sutil pequeno mt-4">Biblioteca com ${base.guias.length} guias e ${base.tecnicas.length} técnicas com quiz (${pr.total} do exame, ${evo.total} de evolução e ${base.tecnicas.length - pr.total - evo.total} de sem kimono; ${mod.tecnicas.gi.total} dependem do kimono, ${mod.tecnicas.nogi.total} são de sem kimono e ${mod.tecnicas.ambos.total} servem para os dois), versão ${esc(base.versao)}. Vídeos tocam dentro do app pelo player do YouTube.</p>
+      <p class="sutil pequeno mt-4">Biblioteca com ${base.guias.length} guias e ${base.tecnicas.length} técnicas com quiz (${pr.total} do exame, ${base.fases.filter((f) => f.id !== 'exame').map((f) => `${tecnicasDaFase(f.id).length} de ${esc(f.nome)}`).join(', ')}; ${mod.tecnicas.gi.total} dependem do kimono, ${mod.tecnicas.nogi.total} são de sem kimono e ${mod.tecnicas.ambos.total} servem para os dois), versão ${esc(base.versao)}. Vídeos tocam dentro do app pelo player do YouTube.</p>
     </section>`;
 
   // Mantém formulários e o vídeo local montados ao trocar de seção.
@@ -503,6 +510,7 @@ ${backupHtml(usuario)}
     await S.sair();
     toast('Você saiu. O progresso continua salvo neste aparelho e na nuvem.' + (tinha ? ' O lembrete deste aparelho foi desligado.' : ''));
   });
+  tamanhoNaNuvem().then((t) => { const d = el.querySelector('[data-tamanho]'); if (d) d.innerHTML = tamanhoHtml(t); }).catch((e) => registrarErro(e, 'medir tamanho'));
   versaoDoApp().then((v) => { const s = el.querySelector('[data-versao-app]'); if (s) s.textContent = v; });
   el.querySelector('[data-relatorio]').addEventListener('click', async () => {
     const texto = await relatorio();

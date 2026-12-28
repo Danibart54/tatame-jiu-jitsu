@@ -6,6 +6,7 @@
 // (E.venceImportacao, dentro de E.mesclar): importar é "voltar àquele ponto".
 // O detalhe das análises de anos encerrados vai para usuarios/{uid}/arquivo/{ano} (ADR 006).
 import * as E from './estado.js';
+import { desempacotar, empacotar } from './pacote.js';
 import { firebaseConfig } from './firebase-config.js';
 import { registrarErro, lerLocal, gravarLocal, carregarArquivo, guardarArquivo, CHAVE_ARQUIVO_PENDENTE } from './armazenamento.js';
 
@@ -36,12 +37,18 @@ function mudar(estado, detalhe = '') {
 const marcarPendente = (v) => { try { v ? localStorage.setItem(CHAVE_PENDENTE, '1') : localStorage.removeItem(CHAVE_PENDENTE); } catch (e) { registrarErro(e, 'marcar pendente'); } };
 
 /** Texto que vai para a nuvem; recusa antes de enviar o que as regras do Firestore recusariam. */
-function paraNuvem(estado) {
-  const texto = JSON.stringify(estado);
+async function paraNuvem(estado) {
+  const texto = await empacotar(estado);
   if (texto.length >= E.LIMITE_NUVEM) {
     throw Object.assign(new Error(`o progresso passou de ${E.LIMITE_NUVEM / 1000} KB, o limite da nuvem. Exporte um backup e veja Progresso → Ajustes.`), { code: 'grande' });
   }
   return texto;
+}
+const daNuvem = (texto) => (texto ? desempacotar(texto) : null);
+/** Entrega as versões da nuvem na ordem em que chegaram, porque abrir uma compactada leva tempo. Depois de parar, não entrega mais. */
+function emOrdem(cb, erro) {
+  let fila = Promise.resolve(), vivo = true;
+  return { receber: (texto) => { fila = fila.then(() => (vivo ? daNuvem(texto) : null)).then((v) => { if (vivo) cb(v); }).catch(erro); }, parar: () => { vivo = false; } };
 }
 const unirPorId = (a = [], b = []) => {
   const m = new Map();
@@ -64,8 +71,8 @@ async function criarFirebase(cfg) {
   const db = F.getFirestore(app);
   const ref = (uid) => F.doc(db, 'usuarios', uid);
   const refArquivo = (uid, ano) => F.doc(db, 'usuarios', uid, 'arquivo', String(ano));
-  const ler = (snap) => (snap.exists() ? JSON.parse(snap.data().estado) : null);
-  const lerLista = (snap) => (snap.exists() ? JSON.parse(snap.data().analises) : null);
+  const ler = (snap) => daNuvem(snap.exists() ? snap.data().estado : null);
+  const lerLista = (snap) => daNuvem(snap.exists() ? snap.data().analises : null);
   return {
     aoMudarUsuario: (cb) => A.onAuthStateChanged(auth, (u) => cb(u ? { uid: u.uid, nome: u.displayName, email: u.email } : null)),
     async entrar() {
@@ -80,16 +87,20 @@ async function criarFirebase(cfg) {
     },
     sair: () => A.signOut(auth),
     cracha: async () => auth.currentUser?.getIdToken(),
-    observar: (uid, cb, erro) => F.onSnapshot(ref(uid), (snap) => { if (!snap.metadata.hasPendingWrites) cb(ler(snap)); }, erro),
+    observar: (uid, cb, erro) => {
+      const ordem = emOrdem(cb, erro);
+      const parar = F.onSnapshot(ref(uid), (snap) => { if (!snap.metadata.hasPendingWrites) ordem.receber(snap.exists() ? snap.data().estado : null); }, erro);
+      return () => { ordem.parar(); parar(); };
+    },
     transacao: (uid, fn) => F.runTransaction(db, async (tx) => {
-      const novo = fn(ler(await tx.get(ref(uid))));
-      tx.set(ref(uid), { app: 'tatame', estado: paraNuvem(novo), atualizadoEm: novo.atualizadoEm ?? null });
+      const novo = fn(await ler(await tx.get(ref(uid))));
+      tx.set(ref(uid), { app: 'tatame', estado: await paraNuvem(novo), atualizadoEm: novo.atualizadoEm ?? null });
       return novo;
     }),
     // Arquivo anual: une pelo id com o que já está lá (nunca apaga) e grava.
     gravarArquivo: (uid, ano, lista) => F.runTransaction(db, async (tx) => {
-      const junto = unirPorId(lerLista(await tx.get(refArquivo(uid, ano))) ?? [], lista);
-      tx.set(refArquivo(uid, ano), { app: 'tatame', ano: String(ano), analises: paraNuvem(junto), atualizadoEm: new Date().toISOString() });
+      const junto = unirPorId((await lerLista(await tx.get(refArquivo(uid, ano)))) ?? [], lista);
+      tx.set(refArquivo(uid, ano), { app: 'tatame', ano: String(ano), analises: await paraNuvem(junto), atualizadoEm: new Date().toISOString() });
     }),
     lerArquivo: async (uid, ano) => lerLista(await F.getDoc(refArquivo(uid, ano))),
   };
@@ -99,31 +110,31 @@ async function criarFirebase(cfg) {
 function criarSimulada() {
   const DADOS = 'tatame.nuvem.teste.dados', LOGADO = 'tatame.nuvem.teste.logado';
   const u = () => (localStorage.getItem(LOGADO) ? { uid: 'teste', nome: 'Aluno de teste', email: 'teste@localhost' } : null);
-  const avisos = new Set();
   let cbUsuario = () => {};
   return {
     aoMudarUsuario: (cb) => { cbUsuario = cb; cb(u()); },
     entrar: async () => { localStorage.setItem(LOGADO, '1'); cbUsuario(u()); },
     sair: async () => { localStorage.removeItem(LOGADO); cbUsuario(null); },
     cracha: async () => (u() ? 'teste' : null),
-    observar: (uid, cb) => {
-      const f = (e) => { if (e.key === DADOS) cb(JSON.parse(e.newValue ?? 'null')); };
-      window.addEventListener('storage', f); avisos.add(cb);
-      cb(JSON.parse(localStorage.getItem(DADOS) ?? 'null'));
-      return () => { window.removeEventListener('storage', f); avisos.delete(cb); };
+    observar: (uid, cb, erro) => {
+      const ordem = emOrdem(cb, erro);
+      const f = (e) => { if (e.key === DADOS) ordem.receber(e.newValue); };
+      window.addEventListener('storage', f);
+      ordem.receber(localStorage.getItem(DADOS));
+      return () => { ordem.parar(); window.removeEventListener('storage', f); };
     },
     transacao: async (uid, fn) => {
       if (!navigator.onLine) throw Object.assign(new Error('offline'), { code: 'unavailable' });
-      const novo = fn(JSON.parse(localStorage.getItem(DADOS) ?? 'null'));
-      localStorage.setItem(DADOS, paraNuvem(novo));
+      const novo = fn(await daNuvem(localStorage.getItem(DADOS)));
+      localStorage.setItem(DADOS, await paraNuvem(novo));
       return novo;
     },
     gravarArquivo: async (uid, ano, lista) => {
       if (!navigator.onLine) throw Object.assign(new Error('offline'), { code: 'unavailable' });
       const chave = `${DADOS}.arquivo.${ano}`;
-      localStorage.setItem(chave, paraNuvem(unirPorId(JSON.parse(localStorage.getItem(chave) ?? '[]'), lista)));
+      localStorage.setItem(chave, await paraNuvem(unirPorId((await daNuvem(localStorage.getItem(chave))) ?? [], lista)));
     },
-    lerArquivo: async (uid, ano) => JSON.parse(localStorage.getItem(`${DADOS}.arquivo.${ano}`) ?? 'null'),
+    lerArquivo: async (uid, ano) => daNuvem(localStorage.getItem(`${DADOS}.arquivo.${ano}`)),
   };
 }
 

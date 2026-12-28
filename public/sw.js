@@ -1,15 +1,15 @@
 // Service worker: app instalável e utilizável offline (os vídeos precisam de internet).
-const VERSAO = 'tatame-v92-59df9f00cf';
+const VERSAO = 'tatame-v93-6cfeff947b';
 const ARQUIVOS = [
   // Página e aparência
   './', 'css/alem.css', 'css/app.css', 'css/arvore.css', 'css/balanco.css', 'css/boneco.css', 'css/componentes.css', 'css/criador.css', 'css/faixas.css',
   'css/filme.css', 'css/jogar.css', 'css/laboratorio.css', 'css/planejamento.css', 'css/treinador.css', 'fonts/dm-sans.woff2', 'fonts/fraunces.woff2',
   'fonts/permanent-marker.woff2', 'icons/icone-192.png', 'icons/icone-512.png', 'icons/icone.svg', 'index.html', 'manifest.webmanifest',
   // Núcleo
-  'js/app.js', 'js/nucleo/armazenamento.js', 'js/nucleo/dados.js', 'js/nucleo/datas.js', 'js/nucleo/estado.js', 'js/nucleo/firebase-config.js',
-  'js/nucleo/graficos.js', 'js/nucleo/leitor.js', 'js/nucleo/lembrete-config.js', 'js/nucleo/lembrete.js', 'js/nucleo/limpar.js',
-  'js/nucleo/linguagem.js', 'js/nucleo/player.js', 'js/nucleo/relatar.js', 'js/nucleo/sincronizacao.js', 'js/nucleo/sorteio.js', 'js/nucleo/tema.js',
-  'js/nucleo/ui.js', 'js/nucleo/video.js',
+  'js/app.js', 'js/nucleo/armazenamento.js', 'js/nucleo/chaves.js', 'js/nucleo/dados.js', 'js/nucleo/datas.js', 'js/nucleo/estado.js',
+  'js/nucleo/firebase-config.js', 'js/nucleo/graficos.js', 'js/nucleo/leitor.js', 'js/nucleo/lembrete-config.js', 'js/nucleo/lembrete.js',
+  'js/nucleo/limpar.js', 'js/nucleo/linguagem.js', 'js/nucleo/pacote.js', 'js/nucleo/player.js', 'js/nucleo/relatar.js', 'js/nucleo/sincronizacao.js',
+  'js/nucleo/sorteio.js', 'js/nucleo/tema.js', 'js/nucleo/ui.js', 'js/nucleo/video.js',
   // Regras de treino e estudo
   'js/regras/adaptativo.js', 'js/regras/alem.js', 'js/regras/balanco.js', 'js/regras/buscas.js', 'js/regras/caderno.js', 'js/regras/comparar.js',
   'js/regras/conquistas-jogo.js', 'js/regras/dna.js', 'js/regras/evolucao.js', 'js/regras/exame.js', 'js/regras/explorador.js', 'js/regras/faixas.js',
@@ -36,9 +36,9 @@ const ARQUIVOS = [
   'data/atlas.json', 'data/biblioteca.json', 'data/bonecos-01.json', 'data/bonecos-02.json', 'data/bonecos-03.json', 'data/bonecos-04.json',
   'data/bonecos-05.json', 'data/bonecos-06.json', 'data/bonecos-07.json', 'data/bonecos-08.json', 'data/bonecos-09.json', 'data/bonecos-10.json',
   'data/bonecos-11.json', 'data/bonecos-12.json', 'data/bonecos-13.json', 'data/bonecos-14.json', 'data/bonecos-15.json', 'data/bonecos-16.json',
-  'data/bonecos-17.json', 'data/bonecos-18.json', 'data/bonecos.json', 'data/lutas.json', 'data/novidades.json', 'data/posicoes.json',
-  'data/quiz-0.json', 'data/quiz-1.json', 'data/quiz-2.json', 'data/quiz-3.json', 'data/quiz-4.json', 'data/quiz-5.json', 'data/tecnicas.json',
-  'data/trilhas.json',
+  'data/bonecos-17.json', 'data/bonecos-18.json', 'data/bonecos-22.json', 'data/bonecos-23.json', 'data/bonecos-24.json', 'data/bonecos-25.json',
+  'data/bonecos.json', 'data/lutas.json', 'data/novidades.json', 'data/posicoes.json', 'data/quiz-0.json', 'data/quiz-1.json', 'data/quiz-2.json',
+  'data/quiz-3.json', 'data/quiz-4.json', 'data/quiz-5.json', 'data/quiz-6.json', 'data/quiz-7.json', 'data/tecnicas.json', 'data/trilhas.json',
 ];
 
 // Perguntas: 1,6 MB que não precisam segurar a abertura. Entram depois, quando o app avisa que já abriu.

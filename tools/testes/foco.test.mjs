@@ -32,7 +32,9 @@ test('Hoje, missões e professor apontam para a mesma defesa', () => {
 test('o plano escolhido vence e golpe só com guia leva ao guia', () => {
   const e = { treinos: [golpe('2026-12-20', 'G05')], planos: { [data]: { tecnicaId: 'R01' } } };
   assert.deepEqual([foco(e).tipo, foco(e).id], ['plano', 'R01']);
-  const g = foco({ treinos: [golpe('2026-12-20', 'FA04')] });
+  // Um golpe que ainda só tem guia: a expansão vai dando técnica de defesa aos outros.
+  const so = base.guias.find(x => x.defende?.length === 1 && !base.porId.get(x.defende[0]).ligacoes.some(l => l.tipo === 'defesa'));
+  const g = foco({ treinos: [golpe('2026-12-20', so.defende[0])] });
   assert.equal(g.tipo, 'orientacao');
   assert.ok(base.guias.some(x => x.id === g.guiaId));
 });

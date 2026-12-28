@@ -1,6 +1,6 @@
 // Triagem geométrica. O apoio do parceiro pode sustentar um corpo fora do chão.
 // Por isso altura e saltos são sinais para revisão e não reprovação técnica.
-import {readFileSync} from 'node:fs';
+import {readFileSync,readdirSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {expandir} from '../../public/js/jogos/acervo.js';
 import {transicao as interpolar} from '../../public/js/jogos/apoios.js';
@@ -30,8 +30,9 @@ export function medir(poses,quadros) {
 }
 export function biomecanica() {
   const relatorio=[];
-  for(let i=1;i<=18;i++) {
-    const bloco=ler('bonecos-'+String(i).padStart(2,'0'));
+  // Um arquivo por bloco publicado: bloco novo entra sozinho.
+  for(const nome of readdirSync(new URL('../../public/data/',import.meta.url)).filter(f=>/^bonecos-\d\d\.json$/.test(f)).sort()) {
+    const bloco=ler(nome.slice(0,-5));
     const poses=Object.fromEntries(Object.entries(bloco.poses).map(([k,p])=>[k,expandir(p)]));
     for(const s of bloco.sequencias) {
       const execucao=medir(poses,s.quadros),erro=medir(poses,s.erro.quadros);

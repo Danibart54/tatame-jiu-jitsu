@@ -1,3 +1,5 @@
+import { abrirChaves, juntarChaves } from './chaves.js';
+import { LIMITE_NUVEM } from './pacote.js';
 import { melhorDomino, normalizarDomino } from '../jogos/domino.js';
 import { acompanhar, normalizarCaderno } from '../regras/caderno.js';
 import { juntarAlem, normalizarAlem } from '../regras/alem.js';
@@ -441,7 +443,8 @@ function juntarFalha(a, b) {
 //   anos[ano].ids = prefixos de 8 caracteres de cada análise, emendados num texto só
 //        → um aparelho atrasado não traz de volta (nem conta duas vezes) uma análise já arquivada;
 //   tecnicas[id] = { ts, erradas, vistas }  (de todos os anos juntos) → a revisão começa pelas erradas
-//        da última análise e prefere perguntas ainda não vistas.
+//        da última análise e prefere perguntas ainda não vistas. As perguntas da própria técnica ficam sem
+//        o id dela e emendadas: ["F01-Q1", "F01-Q3"] vira ["-Q13"] (juntarChaves); leia com abrirChaves.
 // O detalhe vai para o arquivo deste aparelho (armazenamento.guardarArquivo) e para a nuvem em
 // usuarios/{uid}/arquivo/{ano}; o backup exportado leva os dois.
 /** O ano Y fecha em 1º de abril de Y+1: os gráficos (12 semanas) e o calendário recente seguem com o detalhe. */
@@ -463,17 +466,15 @@ function normalizarArquivadas(x) {
     r.anos[ano] = { ...anoVazio(), ...v, ids: typeof v.ids === 'string' ? v.ids : '', dias: contas(v.dias), tecnicas: contas(v.tecnicas) };
   }
   for (const [id, t] of Object.entries(x.tecnicas ?? {})) {
-    if (t && typeof t === 'object') r.tecnicas[id] = { ts: t.ts ?? 0, erradas: Array.isArray(t.erradas) ? t.erradas : [], vistas: Array.isArray(t.vistas) ? t.vistas : [] };
+    if (t && typeof t === 'object') r.tecnicas[id] = juntarTecnica(id, null, t);
   }
   return r;
 }
 
 /** Junta o que se sabe de uma técnica em dois resumos: erradas da análise mais recente, vistas somadas. */
-function juntarTecnica(p, q) {
-  if (!p) return q;
-  if (!q) return p;
-  const recente = (q.ts ?? 0) >= (p.ts ?? 0) ? q : p;
-  return { ts: recente.ts ?? 0, erradas: recente.erradas ?? [], vistas: [...new Set([...(p.vistas ?? []), ...(q.vistas ?? [])])] };
+function juntarTecnica(id, p, q) {
+  const recente = !p || (q?.ts ?? 0) >= (p.ts ?? 0) ? q ?? p : p;
+  return { ts: recente?.ts ?? 0, erradas: juntarChaves(id, recente?.erradas), vistas: juntarChaves(id, [...abrirChaves(id, p?.vistas), ...abrirChaves(id, q?.vistas)]) };
 }
 
 /** Soma análises de um ano ao resumo (puro). Análise cujo id já está no resumo é ignorada. */
@@ -493,7 +494,7 @@ export function somarAoResumo(arq, ano, analises) {
     y.dias[a.data] = [t.join(','), ac + (a.acertos ?? 0), q + (a.total ?? 0)];
     const [n, ap] = y.tecnicas[a.tecnicaId] ?? [0, 0];
     y.tecnicas[a.tecnicaId] = [n + 1, ap + (a.aprovada ? 1 : 0)];
-    r.tecnicas[a.tecnicaId] = juntarTecnica(r.tecnicas[a.tecnicaId], { ts: a.ts ?? 0, erradas: a.erradas ?? [], vistas: a.perguntas ?? [] });
+    r.tecnicas[a.tecnicaId] = juntarTecnica(a.tecnicaId, r.tecnicas[a.tecnicaId], { ts: a.ts ?? 0, erradas: a.erradas ?? [], vistas: a.perguntas ?? [] });
   }
   y.ids += novosIds;
   r.anos[ano] = y;
@@ -547,7 +548,7 @@ export const anosArquivados = () => Object.keys(estado.analisesArquivadas?.anos 
 function juntarArquivadas(a, b) {
   const r = { anos: { ...a.anos }, tecnicas: { ...a.tecnicas } };
   for (const [ano, v] of Object.entries(b.anos)) if (!r.anos[ano] || (v.total ?? 0) > (r.anos[ano].total ?? 0)) r.anos[ano] = v;
-  for (const [id, t] of Object.entries(b.tecnicas)) r.tecnicas[id] = juntarTecnica(r.tecnicas[id], t);
+  for (const [id, t] of Object.entries(b.tecnicas)) r.tecnicas[id] = juntarTecnica(id, r.tecnicas[id], t);
   return r;
 }
 
@@ -567,12 +568,12 @@ const diaArquivado = (data) => listaDia(estado.analisesArquivadas?.anos?.[String
 const anosDoArquivo = () => Object.values(estado.analisesArquivadas?.anos ?? {});
 
 // ---------- tamanho do progresso (item 21) ----------
-/** Limite do documento na nuvem (firestore.rules recusa `estado` com 900.000 caracteres ou mais). */
-export const LIMITE_NUVEM = 900000;
+// Limite do documento na nuvem (firestore.rules recusa `estado` com 900.000 caracteres ou mais).
+export { LIMITE_NUVEM };
 export const AVISO_TAMANHO = 0.7;
-/** Tamanho do progresso como vai para a nuvem (bytes do JSON em UTF-8; KB = 1.000 bytes, como o limite). */
-export function medirTamanho(e = estado) {
-  const bytes = new TextEncoder().encode(JSON.stringify(e)).length;
+/** Tamanho do progresso (bytes do JSON em UTF-8; KB = 1.000 bytes, como o limite). `texto`: o que vai de fato para a nuvem (empacotar). */
+export function medirTamanho(e = estado, texto = JSON.stringify(e)) {
+  const bytes = new TextEncoder().encode(texto).length;
   const fracao = bytes / LIMITE_NUVEM;
   return { bytes, kb: Math.ceil(bytes / 1000), limiteKb: LIMITE_NUVEM / 1000, fracao, aviso: fracao > AVISO_TAMANHO };
 }
@@ -626,7 +627,11 @@ function remapear(e) {
     for (const [d, x] of Object.entries(r.dias ?? {})) dias[d] = [[...new Set(listaDia(x).map(atual))].join(','), x[1], x[2]];
     analisesArquivadas.anos[ano] = { ...r, tecnicas, dias };
   }
-  for (const [id, t] of Object.entries(arqE.tecnicas ?? {})) analisesArquivadas.tecnicas[atual(id)] = juntarTecnica(analisesArquivadas.tecnicas[atual(id)], t);
+  for (const [id, t] of Object.entries(arqE.tecnicas ?? {})) {
+    // Abre com o id antigo antes de trocar: a pergunta 1 da ficha unida não é a pergunta 1 da ficha que ficou.
+    const aberta = { ts: t.ts, erradas: abrirChaves(id, t.erradas), vistas: abrirChaves(id, t.vistas) };
+    analisesArquivadas.tecnicas[atual(id)] = juntarTecnica(atual(id), analisesArquivadas.tecnicas[atual(id)], aberta);
+  }
   const placarAtual = (p) => {
     const lado = (l) => (l ?? []).map((x) => (x.tecnicaId ? { ...x, tecnicaId: atual(x.tecnicaId) } : x));
     return { ...p, eu: lado(p.eu), sofri: lado(p.sofri) };
@@ -763,7 +768,7 @@ export function erradasDaUltima(tecnicaId) {
     if (a.tecnicaId === tecnicaId) return a.erradas ?? [];
   }
   // Nenhuma análise no ano aberto: vale a última dos anos arquivados.
-  return estado.analisesArquivadas?.tecnicas?.[tecnicaId]?.erradas ?? [];
+  return abrirChaves(tecnicaId, estado.analisesArquivadas?.tecnicas?.[tecnicaId]?.erradas);
 }
 
 /** A revisão de agora é a última (a de 7 dias)? */
@@ -802,7 +807,7 @@ export function montarQuiz(t, { data = hoje(), total = 5, semVideo = false, yout
   const erradas = new Set(erradasDaUltima(t.id));
   const vistas = new Set([
     ...estado.analises.filter((a) => a.tecnicaId === t.id).flatMap((a) => a.perguntas ?? []),
-    ...(estado.analisesArquivadas?.tecnicas?.[t.id]?.vistas ?? []),
+    ...abrirChaves(t.id, estado.analisesArquivadas?.tecnicas?.[t.id]?.vistas),
   ]);
   // O índice na ficha original faz parte do histórico das perguntas sem id.
   const disponiveis = t.perguntas.map((p, i) => ({ ...p, chave: chavePergunta(t, i) }))

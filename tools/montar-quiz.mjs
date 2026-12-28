@@ -82,7 +82,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
     const r = spawnSync(process.execPath, [fileURLToPath(new URL('checar-quiz-inbox.mjs', import.meta.url)), ...ids], { cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8' });
     process.stdout.write(r.stdout + r.stderr);
     const novas = new Map([...rascunhos].map(([id, r]) => [id, r.quiz.perguntas]).concat(quizzes.map((q) => [q.id_tecnica, q.perguntas]))), { tecnicas } = JSON.parse(readFileSync(new URL('../public/data/tecnicas.json', import.meta.url), 'utf8'));
-    for (const linha of explicarChute(tecnicas.map((t) => (novas.has(t.id) ? { ...t, perguntas: novas.get(t.id) } : t)), ids)) console.log('  ' + linha);
+    for (const linha of explicarChute([...tecnicas, ...[...fichas.values()].filter((f) => !tecnicas.some((t) => t.id === f.id))].map((t) => (novas.has(t.id) ? { ...t, perguntas: novas.get(t.id) } : t)), ids)) console.log('  ' + linha);
     process.exitCode = r.status;
   }
 }

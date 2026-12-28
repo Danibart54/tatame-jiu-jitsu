@@ -1,4 +1,5 @@
 import { finalizacoesSofridas } from './rolas.js';
+import { abrirChaves } from '../nucleo/chaves.js';
 // A dificuldade é uma heurística por tipo de pergunta. O banco aprovado não tem
 // graus de dificuldade. A seleção final e as regras de revisão ficam em montarQuiz.
 import { diferencaDias, hoje, somarDias } from '../nucleo/datas.js';
@@ -16,7 +17,7 @@ export function perfilQuiz(t, estado, tecnicas, data = hoje()) {
 
   // Algumas perguntas de todos os tipos continuam entrando por sorteio. A
   // preferência dura uma rodada, para não repetir sempre o mesmo subconjunto.
-  const anteriores = new Set(ultima?.perguntas ?? estado.analisesArquivadas?.tecnicas?.[t.id]?.vistas ?? []);
+  const anteriores = new Set(ultima?.perguntas ?? abrirChaves(t.id, estado.analisesArquivadas?.tecnicas?.[t.id]?.vistas));
   function foco(nome, motivo, tipos) {
     return {
       nome, motivo,

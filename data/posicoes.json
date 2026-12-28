@@ -121,7 +121,9 @@
       "lado": "por-cima",
       "par": "guarda-sentada-por-baixo",
       "faixa_mapa": "passagem",
-      "textos": []
+      "textos": [
+        "Guarda sentada – por cima"
+      ]
     },
     {
       "id": "de-la-riva-por-baixo",
@@ -334,7 +336,9 @@
       "lado": "por-cima",
       "par": "lockdown-por-baixo",
       "faixa_mapa": "passagem",
-      "textos": []
+      "textos": [
+        "Lockdown (meia guarda travada) – por cima"
+      ]
     },
     {
       "id": "headquarters-por-cima",
@@ -476,7 +480,8 @@
       "par": "montada-por-cima",
       "faixa_mapa": "controle",
       "textos": [
-        "Montada – por baixo"
+        "Montada – por baixo",
+        "Montada invertida – por baixo"
       ]
     },
     {
@@ -664,10 +669,15 @@
       "lado": "por-baixo",
       "par": "crab-ride-por-cima",
       "faixa_mapa": "costas",
-      "textos": []
+      "textos": [
+        "Crab ride – defendendo"
+      ]
     }
   ],
   "textos": {
+    "Guarda sentada – por cima": "guarda-sentada-por-cima",
+    "Montada invertida – por baixo": "montada-por-baixo",
+    "Crab ride – defendendo": "crab-ride-por-baixo",
     "Exercício individual": "exercicio-individual",
     "Finalização": "finalizacao",
     "Em pé": "em-pe",
@@ -695,6 +705,7 @@
     "Meia guarda profunda – por baixo": "meia-guarda-profunda-por-baixo",
     "Meia guarda profunda – por cima": "meia-guarda-profunda-por-cima",
     "Lockdown (meia guarda travada) – por baixo": "lockdown-por-baixo",
+    "Lockdown (meia guarda travada) – por cima": "lockdown-por-cima",
     "Headquarters – por cima": "headquarters-por-cima",
     "Leg drag – por cima": "leg-drag-por-cima",
     "Ashi garami – atacando": "ashi-garami-atacando",
