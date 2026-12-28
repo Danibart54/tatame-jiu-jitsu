@@ -52,3 +52,10 @@ Os blocos 19 a 26 já existem no gerador e aparecem quando recebem a primeira fi
 - Finalização nova precisa de defesa ligada (`ligacoes.json`); o teste das regras cobra.
 - Antes de escrever, compare com a base: `GU37`, `GU42` e `RP42` repetem técnicas que já existem com outro nome.
 - Posição usada pela primeira vez como partida ou chegada entra em `data/posicoes.json` (`textos` da posição e o mapa do fim).
+
+## Aprendido na onda 4 (28/12/2026)
+
+- Guardas e quedas têm muito mais página própria do que passagens: vale procurar em digitsu, bjjgraph e evolve antes de desistir.
+- Duas páginas com o mesmo nome podem ensinar coisas diferentes (`GU31`, `GU09`): compare o que cada uma prende.
+- Título de vídeo não prova a técnica: `RP05` ficou de fora porque o texto e a aula mostram fins diferentes.
+- Quando a pergunta puxa pelas palavras, escreva uma errada quase gêmea da certa: funciona melhor do que trocar a certa.
