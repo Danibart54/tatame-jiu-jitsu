@@ -60,3 +60,6 @@ Os blocos 19 a 26 já existem no gerador e aparecem quando recebem a primeira fi
 - Título de vídeo não prova a técnica: `RP05` ficou de fora porque o texto e a aula mostram fins diferentes.
 - Quando a pergunta puxa pelas palavras, escreva uma errada quase gêmea da certa: funciona melhor do que trocar a certa.
 - Lista sem fonte? Inverta: parta das páginas que existem em dois sites e veja o que falta na base. Rendeu 29 técnicas de uma vez.
+- Fechando a lista: o BJJEE tem milhares de artigos curtos e serve de segunda fonte só quando o texto descreve o movimento, não quando apenas aponta para um vídeo.
+- Quiz de primeira: dê duas redações para **cada** alternativa, certa ou errada, e deixe o programa escolher a combinação que não entrega a resposta. Passou de metade para quase todas as fichas sem conserto.
+- Quiz que passou sozinho pode reprovar quando os outros entram: confira o lote inteiro antes de aplicar.

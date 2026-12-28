@@ -13,7 +13,7 @@ test('a conferência barra nome repetido, roteiro do exame, guia esquecido e con
   assert.match(mudar((p) => { p.candidatas.find((c) => c.origem === 'nova').nome = 'Mata-leão'; }), /mesmo nome de C06/);
   assert.match(mudar((p) => { p.candidatas[0].bloco = 3; }), /não é da expansão/);
   assert.match(mudar((p) => { p.ficam_como_guia.pop(); }), /guia sem destino/);
-  assert.match(mudar((p) => { p.candidatas.pop(); }), /a meta é 500/);
+  assert.match(mudar((p) => { p.candidatas.push({ id: 'ZZ99', nome: 'Técnica a mais', bloco: 26, onda: 4, origem: 'nova' }); }), /a meta é 500/);
   assert.match(mudar((p) => { p.candidatas[1].id = p.candidatas[0].id; }), /repetida na lista/);
 });
 
