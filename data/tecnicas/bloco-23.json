@@ -1,5 +1,268 @@
 [
   {
+    "id": "WQ29",
+    "nome": "Bloqueio da baiana nos ombros (down block)",
+    "bloco": 23,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "Em pé",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Parar os ombros dele com os antebraços antes de as mãos chegarem às suas pernas",
+    "prerequisito": "Joelhos dobrados e mãos na frente do corpo",
+    "passos": [
+      "Notar ele abaixar e o pé da frente avançar",
+      "Antebraços na frente dos ombros dele, com os cotovelos dobrados",
+      "Levar a perna da frente para trás e baixar o quadril",
+      "Andar para o lado e voltar com as mãos por dentro"
+    ],
+    "pontos_atencao": [
+      "Abaixar pelos joelhos, e não pela cintura",
+      "O bloqueio para os ombros, o quadril tira as pernas",
+      "Sair de lado, e não reto para trás"
+    ],
+    "erro_comum": "Andar reto para trás com as mãos paradas",
+    "principios": [
+      {
+        "id": "espaco",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      },
+      {
+        "id": "base",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Insiste e agarra só a perna da frente",
+    "continuacao": "NE08",
+    "conexoes": [
+      "Q11",
+      "Q12",
+      "NE02",
+      "NE08"
+    ],
+    "videos": [
+      {
+        "youtube_id": "CWlYzrLxUAg",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=CWlYzrLxUAg",
+        "conferido": {
+          "titulo": "Down Blocking to Defend The Double Leg by Zack Esposito",
+          "canal": "FANATIC WRESTLING",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "L48MD-tWuaU",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=L48MD-tWuaU",
+        "conferido": {
+          "titulo": "Wrestling Defense: Down Block",
+          "canal": "DICK'S",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Bloqueie no ombro. Braço reto contra a cabeça dele machuca o pescoço dele e o seu punho.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "WQ29",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-23-c.json",
+      "perguntas": [
+        {
+          "id": "WQ29-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "passos.1"
+          ],
+          "enunciado": "Ele abaixou de repente, e a cabeça vem na direção da sua cintura. Onde pôr os braços?",
+          "alternativas": [
+            "Nas costas dele, por cima da faixa",
+            "Contra os ombros dele",
+            "Atrás das coxas, protegendo os joelhos",
+            "Ao lado do corpo, para equilibrar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Nas costas eles não param a entrada.",
+            "Parando os ombros, as mãos dele não alcançam.",
+            "Ele passa por cima dessa proteção.",
+            "Braço parado deixa a porta aberta."
+          ]
+        },
+        {
+          "id": "WQ29-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "Você recuou três passos retos, e ele chegou às suas pernas correndo. O que faltou aos seus pés?",
+          "alternativas": [
+            "Pular mais alto a cada passo",
+            "Mudar o ângulo, para ele errar a linha",
+            "Ficar mais juntos, com o calcanhar ainda no chão",
+            "Pisar no pé que ele adianta"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "No ar você não tem base.",
+            "Reto, cada passo seu é mais um passo para ele.",
+            "Pés juntos caem.",
+            "Pisar não para a entrada."
+          ]
+        },
+        {
+          "id": "WQ29-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.2"
+          ],
+          "enunciado": "Por que só os braços não bastam contra uma entrada forte?",
+          "alternativas": [
+            "As suas mãos ficam presas em uma parte da gola dele",
+            "Os cotovelos dobrados não aguentam peso",
+            "As suas pernas continuam perto das mãos dele",
+            "Os seus ombros são menores que os dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Você nem segura a gola.",
+            "Dobrados aguentam mais que esticados.",
+            "Os braços compram tempo. O quadril atrás resolve.",
+            "Tamanho não é o ponto."
+          ]
+        },
+        {
+          "id": "WQ29-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "NE08.passos.0"
+          ],
+          "enunciado": "O bloqueio parou o corpo, mas uma mão dele fechou na sua perna da frente. E agora?",
+          "alternativas": [
+            "Deitar de costas e fechar a guarda",
+            "Puxar o pé para trás, em linha reta",
+            "Passar o braço por cima do dele e pesar",
+            "Manter os antebraços no mesmo lugar"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Você entrega a queda sem precisar.",
+            "Contra a mão fechada, você só pula.",
+            "A queda de duas pernas virou de uma. A defesa muda junto.",
+            "Os ombros já passaram do bloqueio."
+          ]
+        },
+        {
+          "id": "WQ29-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Em vez de dobrar os joelhos, você dobra a cintura para alcançar os ombros dele. O que fica exposto?",
+          "alternativas": [
+            "As suas costas, viradas para ele",
+            "O seu calcanhar, fora do chão",
+            "A sua faixa, solta na frente",
+            "A sua cabeça, baixa e na frente"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Você continua de frente.",
+            "O problema está em cima.",
+            "A faixa não é alvo.",
+            "Costas curvadas mostram a cabeça e deixam as pernas no lugar."
+          ]
+        },
+        {
+          "id": "WQ29-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "Q11.passos.0",
+            "passos.1"
+          ],
+          "enunciado": "O sprawl joga as pernas longe e deita em cima dele. Quando este bloqueio vem no lugar?",
+          "alternativas": [
+            "Mais cedo, com ele ainda a um braço de distância",
+            "Só com kimono, pela gola",
+            "Só no chão, com ele ainda em um dos joelhos",
+            "Depois, quando ele já levantou as suas pernas"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "O bloqueio para a entrada no começo. O sprawl salva quando ela já chegou.",
+            "Funciona sem pano nenhum.",
+            "Os dois são de pé.",
+            "Aí nenhum dos dois serve."
+          ]
+        },
+        {
+          "id": "WQ29-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3"
+          ],
+          "enunciado": "Os ombros dele pararam nos seus antebraços, e ele empurra em linha reta. Qual é o próximo passo?",
+          "alternativas": [
+            "Um salto por cima das costas dele",
+            "Um passo à frente, contra o empurrão",
+            "Um giro de costas, para soltar os braços",
+            "Um passo para o lado, com as mãos por dentro"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "É arriscado e desnecessário.",
+            "Vira cabo de guerra, e ele está mais baixo.",
+            "De costas você perde tudo que ganhou.",
+            "O empurrão passa ao seu lado, e você fica bem colocado."
+          ]
+        },
+        {
+          "id": "WQ29-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.1"
+          ],
+          "enunciado": "Seu punho dói depois de bloquear, e a cabeça dele foi para trás. Onde você acertou, e como?",
+          "alternativas": [
+            "Na cabeça, com o braço reto",
+            "No ombro, com o cotovelo dobrado",
+            "Na axila, com a mão por dentro",
+            "No peito, com o antebraço"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Antebraço no ombro, com o cotovelo dobrado, protege os dois.",
+            "Assim não dói.",
+            "Isso é esgrima, não pancada.",
+            "No peito a cabeça não vai para trás."
+          ]
+        }
+      ],
+      "ancora_memoria": "Antebraço no ombro, perna atrás, saio de lado.",
+      "dica_drill": "Um minuto: o parceiro abaixa e avança devagar; você põe os antebraços nos ombros dele e recua a perna."
+    }
+  },
+  {
     "id": "WQ36",
     "nome": "Defesa do ankle pick",
     "bloco": 23,
@@ -507,6 +770,777 @@
       ],
       "ancora_memoria": "Quadril embaixo dos ombros, e lado.",
       "dica_drill": "Um minuto: o parceiro puxa a sua nuca de leve; você tira a mão, põe o quadril embaixo e anda para o lado."
+    }
+  },
+  {
+    "id": "WQ41",
+    "nome": "Saída da gravata de frente com duas mãos no braço",
+    "bloco": 23,
+    "nivel": 2,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Gravata de frente – por baixo",
+    "posicao_chegada": "Em pé",
+    "objetivo_tipo": "sair",
+    "objetivo": "Prender o braço que abraça a sua cabeça, voltar à postura e tirar a cabeça de lado",
+    "prerequisito": "Queixo no peito antes de ele juntar as mãos",
+    "passos": [
+      "Queixo no peito e uma mão no punho do braço que abraça",
+      "A outra mão no cotovelo do mesmo braço",
+      "Pisar à frente e subir, com o quadril embaixo dos ombros",
+      "Puxar o punho dele para baixo e tirar a cabeça para o lado desse braço"
+    ],
+    "pontos_atencao": [
+      "As duas mãos ficam no braço, nunca no corpo dele",
+      "Primeiro o braço, depois subir",
+      "A cabeça sai de lado, e não para trás"
+    ],
+    "erro_comum": "Puxar a cabeça reta para trás",
+    "principios": [
+      {
+        "id": "protecao",
+        "principal": true
+      },
+      {
+        "id": "postura",
+        "principal": false
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Perde o braço e puxa a sua nuca de novo",
+    "continuacao": "WQ40",
+    "conexoes": [
+      "NE13",
+      "WQ40",
+      "D07"
+    ],
+    "videos": [
+      {
+        "youtube_id": "tZBgJ2oTRUQ",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=tZBgJ2oTRUQ",
+        "conferido": {
+          "titulo": "Can't Escape Front Head Lock? The Easy Escape You Might Not Know Yet",
+          "canal": "ONEJUDOKA",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Se o antebraço chegar à garganta e as mãos dele se juntarem, bata. Não teste a saída no limite.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "WQ41",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-23-c.json",
+      "perguntas": [
+        {
+          "id": "WQ41-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "O braço dele passou em volta da sua cabeça, e as mãos ainda não se juntaram. O que fazer primeiro?",
+          "alternativas": [
+            "Subir com força, puxando o pescoço",
+            "Empurrar a barriga dele com as mãos",
+            "Deitar de costas e puxar ele junto",
+            "Baixar o queixo e pegar o punho dele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "O pescoço não ganha do braço.",
+            "As mãos saíram do braço que ameaça.",
+            "Você ajuda ele a fechar a guilhotina.",
+            "O braço é a ameaça. Subir com ele solto fecha a gravata."
+          ]
+        },
+        {
+          "id": "WQ41-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "Você puxou a cabeça para trás, e o abraço ficou mais fundo. O que o puxão fez?",
+          "alternativas": [
+            "Virou o seu corpo de costas para ele",
+            "Soltou os dedos dele um por um",
+            "Levou o antebraço para a sua garganta",
+            "Tirou aos poucos uma parte do equilíbrio dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Você continua de frente.",
+            "Ele apertou mais.",
+            "Para trás o braço aperta. De lado a cabeça escorrega.",
+            "Quem ficou mal foi você."
+          ]
+        },
+        {
+          "id": "WQ41-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.1"
+          ],
+          "enunciado": "Por que usar as duas mãos em um braço só, deixando o resto dele livre?",
+          "alternativas": [
+            "É assim que a regra da luta manda",
+            "É o jeito de cansar o outro ombro dele",
+            "Sem ele não há gravata, nem estrangulamento",
+            "É esse braço que ele usa para andar"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Não é uma questão de regra.",
+            "Cansar não é o objetivo.",
+            "Duas mãos ganham de um braço. No corpo dele, elas não tiram o perigo.",
+            "Ele anda com as pernas."
+          ]
+        },
+        {
+          "id": "WQ41-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "WQ40.passos.0"
+          ],
+          "enunciado": "Sua cabeça saiu, e a mão dele já voltou para a sua nuca. O que impede a segunda gravata?",
+          "alternativas": [
+            "Dar as costas e se afastar",
+            "Limpar a nuca com as duas mãos, já",
+            "Abraçar o pescoço dele também",
+            "Baixar a cabeça e olhar para o chão"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "De costas a coisa piora.",
+            "A gravata começa na mão da nuca. É a defesa do snap down.",
+            "Você deixa a mão dele onde está.",
+            "Cabeça baixa é o que ele quer."
+          ]
+        },
+        {
+          "id": "WQ41-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.2"
+          ],
+          "enunciado": "Você sobe com o quadril longe, lá atrás, e a cabeça na frente. O que ele faz?",
+          "alternativas": [
+            "Passa por baixo e pega as suas costas",
+            "Solta, porque não alcança mais",
+            "Cai de costas com o seu peso",
+            "Puxa a cabeça para baixo de novo"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Ele está por cima.",
+            "Ele alcança bem.",
+            "O seu peso não chegou nele.",
+            "Com o quadril embaixo dos ombros, quem levanta são as pernas."
+          ]
+        },
+        {
+          "id": "WQ41-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "NE13.passos.3",
+            "passos.3"
+          ],
+          "enunciado": "A outra saída da base passa o braço dele por cima e vai para as costas. Quando esta é melhor?",
+          "alternativas": [
+            "Se a prioridade é sair e ficar em pé, seguro",
+            "Quando ele está embaixo de você",
+            "Quando as mãos dele já se juntaram",
+            "Quando você já está nas costas dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Esta tem menos passos. A outra arrisca mais e ganha as costas.",
+            "Então a gravata é sua.",
+            "Aí a prioridade é defender o estrangulamento.",
+            "Não há do que sair."
+          ]
+        },
+        {
+          "id": "WQ41-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "prerequisito"
+          ],
+          "enunciado": "As mãos dele se juntaram, e o antebraço está na sua garganta. A saída não andou. O que fazer?",
+          "alternativas": [
+            "Girar o pescoço com força",
+            "Prender a respiração e subir",
+            "Bater",
+            "Esperar ele cansar"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Girar machuca.",
+            "Você sobe dentro do estrangulamento.",
+            "Com a garganta fechada, segundos custam caro. No treino você recomeça.",
+            "Ele não cansa antes de você."
+          ]
+        },
+        {
+          "id": "WQ41-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.3",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "Você segurou bem o braço e subiu, mas a cabeça ficou presa. Para que lado tentou sair?",
+          "alternativas": [
+            "Para longe do braço que prende",
+            "Para baixo, entre os joelhos dele",
+            "Para a frente, no peito dele",
+            "Para o lado do braço que prende"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "A abertura fica do lado do braço que abraça. Do outro, o corpo dele tampa.",
+            "Você já estava em pé.",
+            "No peito a cabeça não ficaria presa de lado.",
+            "Esse é o caminho certo."
+          ]
+        }
+      ],
+      "ancora_memoria": "Queixo, punho, cotovelo, subo de lado.",
+      "dica_drill": "Um minuto: o parceiro prende a sua cabeça sem apertar; você pega punho e cotovelo, sobe e tira a cabeça de lado."
+    }
+  },
+  {
+    "id": "WQ42",
+    "nome": "Contra-ataque de baiana (re-shot)",
+    "bloco": 23,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Entrar nas duas pernas dele logo depois que a queda dele falhou, antes de ele se arrumar",
+    "prerequisito": "Ter parado a entrada dele sem perder a base",
+    "passos": [
+      "Parar a entrada com as mãos nos ombros e o quadril atrás",
+      "Continuar baixo, com as mãos nele, enquanto ele recua",
+      "Entrar quando ele subir, com o joelho entre os pés dele",
+      "Ombro no quadril dele e as mãos atrás dos joelhos",
+      "Empurrar na diagonal e cair no 100 kg"
+    ],
+    "pontos_atencao": [
+      "O melhor momento é logo após o erro dele",
+      "Abaixar pelos joelhos, com as costas retas",
+      "Cabeça alta e colada no lado do corpo dele"
+    ],
+    "erro_comum": "Subir para descansar depois da defesa",
+    "principios": [
+      {
+        "id": "timing",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      },
+      {
+        "id": "kuzushi",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Joga as pernas para trás, e só uma fica perto",
+    "continuacao": "Q07",
+    "conexoes": [
+      "Q06",
+      "Q11",
+      "WQ29",
+      "Q07"
+    ],
+    "videos": [
+      {
+        "youtube_id": "HV6qpE_8TCg",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=HV6qpE_8TCg",
+        "conferido": {
+          "titulo": "Re-Shot Post Double Leg KOLAT.COM Wrestling Techniques Moves Instruction",
+          "canal": "Cary Kolat",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "5wgpnyeEvVc",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=5wgpnyeEvVc",
+        "conferido": {
+          "titulo": "Wrestling - Down Block with ReShot",
+          "canal": "PlaySportsTV",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Treine com quem já sabe cair e segure a manga ou o braço até ele tocar o chão. Cabeça baixa na entrada machuca o seu pescoço.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "WQ42",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-23-c.json",
+      "perguntas": [
+        {
+          "id": "WQ42-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "A queda dele parou nas suas mãos, e ele começa a levantar o corpo. O que esse momento pede?",
+          "alternativas": [
+            "A sua baiana, agora",
+            "Puxar ele para a sua guarda",
+            "Levantar junto com ele",
+            "Recuar e recomeçar do meio"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Subindo, ele está alto, sem mãos e sem base.",
+            "Você troca a queda por ficar embaixo.",
+            "Você joga fora a sua vantagem de altura.",
+            "Ele se arruma, e o erro dele não custa nada."
+          ]
+        },
+        {
+          "id": "WQ42-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum"
+          ],
+          "enunciado": "Você defende bem, respira, e quando entra ele já está pronto. Onde a chance se perdeu?",
+          "alternativas": [
+            "No pé, que estava dentro do tatame",
+            "Na pausa: você ficou alto e ele também se arrumou",
+            "Na mão, que ainda ficou em um dos ombros dele",
+            "Na defesa, que foi forte demais"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Isso não tem relação.",
+            "Quem sobe precisa abaixar de novo, e isso avisa.",
+            "Mão no ombro mantém contato.",
+            "Defesa forte ajuda."
+          ]
+        },
+        {
+          "id": "WQ42-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "objetivo",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Por que a queda dele que falhou é uma porta para a sua?",
+          "alternativas": [
+            "Ele ainda fica um tempo proibido de atacar",
+            "Ele gastou a base e as mãos para entrar",
+            "Ele fica com o kimono aberto",
+            "Ele perde a vontade de lutar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Não existe essa regra.",
+            "Fora do lugar, ele não tem como fazer o sprawl a tempo.",
+            "O pano não abre a perna.",
+            "Não conte com isso."
+          ]
+        },
+        {
+          "id": "WQ42-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "Q07.passos.0"
+          ],
+          "enunciado": "Na sua entrada, ele jogou as pernas para trás, mas uma ainda está ao seu alcance. O que fazer?",
+          "alternativas": [
+            "Alongar o braço até a perna de longe",
+            "Rolar de costas para sair debaixo",
+            "Parar de joelhos e proteger a cabeça",
+            "Ficar com essa e trocar de queda"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Esticado, você fica achatado.",
+            "Rolar mostra as costas.",
+            "Parado ali, vem a gravata.",
+            "Insistir nas duas deixa você embaixo do sprawl."
+          ]
+        },
+        {
+          "id": "WQ42-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2"
+          ],
+          "enunciado": "Você entra olhando para o chão, com a testa baixa. O que ele ganha?",
+          "alternativas": [
+            "O seu pé, longe do chão",
+            "As suas costas, viradas para cima",
+            "A sua manga, livre para puxar",
+            "O seu pescoço, bem na mão dele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "O pé está apoiado.",
+            "Podem vir depois; o pescoço vem antes.",
+            "A manga não é o maior risco.",
+            "Cabeça alta e colada no lado do corpo fecha essa porta."
+          ]
+        },
+        {
+          "id": "WQ42-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "Q06.passos.0",
+            "passos.1"
+          ],
+          "enunciado": "Na baiana comum você precisa preparar a entrada. O que já vem pronto no contra-ataque?",
+          "alternativas": [
+            "A pegada: a gola já está na mão",
+            "A queda: ele já está sentado",
+            "O ângulo: você já está nas costas dele",
+            "O corpo baixo e ele desarrumado"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "A defesa foi nos ombros.",
+            "Ele ainda está em pé.",
+            "Você está de frente.",
+            "A defesa fez a preparação. Falta só o passo."
+          ]
+        },
+        {
+          "id": "WQ42-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.1"
+          ],
+          "enunciado": "Ele recua depois do erro, ainda agachado e de mãos na frente. Entrar agora?",
+          "alternativas": [
+            "Sim: pule nas costas dele",
+            "Espere ele subir, sem perder o contato",
+            "Não: solte e dê três passos para trás",
+            "Sim: mergulhe de longe nas pernas"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Ele está de frente para você.",
+            "Agachado e de mãos à frente ele se defende. A hora é a subida.",
+            "Longe, você perde a chance.",
+            "De longe ele vê e joga as pernas."
+          ]
+        },
+        {
+          "id": "WQ42-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "prerequisito",
+            "passos.0"
+          ],
+          "enunciado": "Seu contra-ataque sai fraco, e você já está quase de joelhos quando tenta. O que falhou antes dele?",
+          "alternativas": [
+            "A defesa, que custou a sua base",
+            "A respiração, que estava rápida",
+            "A queda, que foi curta demais",
+            "A pegada, que era só de um lado"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Só contra-ataca quem parou a entrada em pé e firme.",
+            "Respirar ajuda, mas o problema é a base.",
+            "Você nem chegou à queda.",
+            "Este golpe não depende da manga."
+          ]
+        }
+      ],
+      "ancora_memoria": "Parei, fiquei baixo, ele sobe, eu entro.",
+      "dica_drill": "Um minuto: o parceiro finge a entrada e recua; você bloqueia, continua baixo e dá só o passo de entrada."
+    }
+  },
+  {
+    "id": "WQ43",
+    "nome": "Contra-ataque de single leg depois da defesa",
+    "bloco": 23,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Pegar a perna que ficou na frente quando a queda dele parou",
+    "prerequisito": "Ter parado os ombros dele e estar com a base baixa",
+    "passos": [
+      "Parar a entrada com as mãos nos ombros dele",
+      "Ver qual pé dele ficou na frente",
+      "Baixar pelos joelhos e abraçar essa perna",
+      "Cabeça por dentro, colada no peito dele",
+      "Subir com a perna no peito e tirar a base da outra"
+    ],
+    "pontos_atencao": [
+      "O pé da frente é o alvo mais perto",
+      "Cabeça por dentro protege o pescoço",
+      "Sem pausa entre a defesa e a entrada"
+    ],
+    "erro_comum": "Buscar a perna de longe, com o braço esticado",
+    "principios": [
+      {
+        "id": "timing",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Pula na perna livre para não cair",
+    "continuacao": "Q06",
+    "conexoes": [
+      "Q07",
+      "NE08",
+      "WQ42",
+      "Q06"
+    ],
+    "videos": [
+      {
+        "youtube_id": "mfJvtdTWLjk",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=mfJvtdTWLjk",
+        "conferido": {
+          "titulo": "Down Block & Reattack with Vito Arujau | Technique Tuesday",
+          "canal": "FloWrestling",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Treine com quem já sabe cair e segure a manga ou o braço até ele tocar o chão. Não torça o joelho da perna presa.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "WQ43",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-23-c.json",
+      "perguntas": [
+        {
+          "id": "WQ43-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.1",
+            "passos.2"
+          ],
+          "enunciado": "Você parou os ombros dele, e um pé ficou bem na sua frente. Qual é o ataque mais curto?",
+          "alternativas": [
+            "Puxar os dois braços para cima",
+            "Abraçar essa perna",
+            "Dar a volta até a perna de trás",
+            "Girar de costas para projetar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Isso devolve a postura a ele.",
+            "O alvo está perto e com peso. Nada mais está tão à mão.",
+            "Longe, você se estica e perde a base.",
+            "Ele está baixo demais para o seu quadril entrar."
+          ]
+        },
+        {
+          "id": "WQ43-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum"
+          ],
+          "enunciado": "Você alcançou o joelho dele com a ponta dos dedos, e ele só puxou a perna. O que corrigir?",
+          "alternativas": [
+            "Apertar mais com os dedos",
+            "Pegar o pé, em vez do joelho",
+            "Pegar no pano da calça",
+            "A distância: primeiro o passo, depois o abraço"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Dedos perdem para uma perna inteira.",
+            "Mais longe ainda.",
+            "Pano ajuda, mas a distância continua errada.",
+            "Braço esticado não segura perna."
+          ]
+        },
+        {
+          "id": "WQ43-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.3"
+          ],
+          "enunciado": "Por que a cabeça fica por dentro, no peito dele?",
+          "alternativas": [
+            "Dentro, ela esconde a sua mão",
+            "Assim ele não consegue abraçar o seu pescoço",
+            "Fora, ela ainda cansa um dos seus ombros",
+            "Dentro, ela machuca a costela dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Esconder não faz diferença.",
+            "Cabeça por fora abre a guilhotina e deixa ele girar por cima.",
+            "O motivo é o pescoço.",
+            "A ideia não é machucar."
+          ]
+        },
+        {
+          "id": "WQ43-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "Q06.passos.2"
+          ],
+          "enunciado": "A perna está no seu peito, e ele pula na outra sem cair. O que essa outra perna permite?",
+          "alternativas": [
+            "Segurar parado até ele cansar",
+            "Baixar e abraçar as duas",
+            "Soltar e deixar ele pousar",
+            "Torcer o joelho que você segura"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Parado, a sua cabeça vira alvo.",
+            "Pulando, ele não consegue fugir com a perna livre.",
+            "Você devolve a perna de graça.",
+            "Isso machuca e não é queda."
+          ]
+        },
+        {
+          "id": "WQ43-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2"
+          ],
+          "enunciado": "Você bloqueia, pensa um segundo e só depois procura a perna. Como ela está agora?",
+          "alternativas": [
+            "Na sua mão, já presa",
+            "No seu quadril, como guarda",
+            "No mesmo lugar, com uma parte do peso",
+            "Atrás, porque ele teve tempo de recuar"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Você ainda nem pegou.",
+            "Ele está em pé.",
+            "Ele não fica parado esperando.",
+            "O pé da frente só fica ali enquanto ele se recupera."
+          ]
+        },
+        {
+          "id": "WQ43-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "WQ42.passos.3",
+            "passos.2"
+          ],
+          "enunciado": "O outro contra-ataque vai nas duas pernas. Como escolher entre eles?",
+          "alternativas": [
+            "Com kimono: as duas; sem kimono: uma",
+            "Ele mais alto: uma; ele mais baixo: nenhuma",
+            "No treino: uma; na luta: as duas",
+            "Pelo pé: adiantado, uma; juntos, as duas"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "O pano não muda isso.",
+            "Altura não decide sozinha.",
+            "O lugar não importa.",
+            "O alvo é o que está mais perto quando ele para."
+          ]
+        },
+        {
+          "id": "WQ43-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.4"
+          ],
+          "enunciado": "Você abraçou a perna e está de joelhos, com ele começando a pesar nas suas costas. O que fazer?",
+          "alternativas": [
+            "Subir com a perna colada no peito",
+            "Esperar com a cabeça no chão",
+            "Deitar de lado e puxar a perna",
+            "Largar a perna e abraçar a cintura"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "De joelhos você fica debaixo do peso. Em pé, quem está sem base é ele.",
+            "Vem a gravata ou as costas.",
+            "Você cai embaixo.",
+            "Você solta o que já ganhou."
+          ]
+        },
+        {
+          "id": "WQ43-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "prerequisito",
+            "passos.0"
+          ],
+          "enunciado": "Você busca a perna, mas o ombro dele continua entrando e os dois se embolam. O que veio cedo demais?",
+          "alternativas": [
+            "O seu passo atrás, que tirou o quadril",
+            "A sua subida, com a perna no peito",
+            "O seu bloqueio, que já tinha parado tudo",
+            "A troca da defesa pelo ataque"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Isso teria ajudado.",
+            "Você nem chegou à perna.",
+            "Se tivesse parado, ele não entraria.",
+            "Primeiro os ombros param. Depois você muda de defesa para ataque."
+          ]
+        }
+      ],
+      "ancora_memoria": "Parei os ombros, achei o pé da frente, abracei.",
+      "dica_drill": "Um minuto: o parceiro finge a entrada com um pé à frente; você bloqueia e abraça essa perna, sem derrubar."
     }
   },
   {

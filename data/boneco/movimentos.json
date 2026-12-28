@@ -5432,5 +5432,180 @@
     {"passo":0,"base":"gm13-1","trocar":1},
     {"passo":1,"destaque":["parceiro.perna_e","parceiro.perna_d"],"base":"k-quebrada","trocar":1}
   ]
+ },
+ "WQ49": {
+  "camera": [205,14],
+  "fim": "Com os pés dele separados, a varrida bate e ele continua em pé.",
+  "fontes": ["https://en.wikipedia.org/wiki/Okuriashi_harai","https://digitsu.com/t/outside-foot-sweep","https://en.wikipedia.org/wiki/Deashi_harai"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.perna_d","parceiro.perna_d"],"base":"q17-0","posicao":"em-pe","parceiro":{"pe_e":[80,14,60],"pe_d":[70,14,-50],"joe_e":null,"joe_d":null}},
+    {"passo":1,"destaque":["voce.braco_d","voce.braco_e"],"base":"wq49-0","parceiro":{"pe_e":[70,14,26],"pe_d":[60,20,-30],"q":[74,156,0],"tr":100,"cab":98}},
+    {"passo":2,"destaque":["voce.perna_d"],"base":"wq49-1","voce":{"q":[-74,152,20],"tr":94,"rumo":-10,"pe_d":"p.tornozelo_d+6,2,-14","joe_d":null,"pe_e":[-84,14,50],"joe_e":null},"parceiro":{"pe_d":[56,24,-20]}},
+    {"passo":3,"destaque":["voce.braco_d"],"base":"q17-2"},
+    {"passo":3,"destaque":["parceiro.tronco"],"base":"k-tropeca-2","voce":{"mao_d":"p.punho_d","cot_d":null,"mao_e":[-10,190,-56],"cot_e":null}},
+    {"passo":4,"destaque":["voce.tronco"],"base":"k-borb-100","posicao":"100kg-por-cima"}
+  ],
+  "erro": [
+    {"passo":0,"base":"wq49-0"},
+    {"passo":2,"destaque":["voce.perna_d"],"base":"wq49-0","voce":{"q":[-74,152,20],"tr":94,"rumo":-10,"pe_d":"p.tornozelo_d+6,2,-14","joe_d":null}}
+  ]
+ },
+ "WQ50": {
+  "camera": [205,14],
+  "fim": "Alta, na panturrilha, a varrida só dobra a perna dele.",
+  "fontes": ["https://bjjgraph.org/Transitions/Kosoto-Gari","https://en.wikipedia.org/wiki/Deashi_harai"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.braco_d","voce.braco_e"],"base":"q17-0","posicao":"em-pe","parceiro":{"pe_d":[50,14,-36],"joe_d":null}},
+    {"passo":1,"destaque":["voce.perna_e"],"base":"wq50-0","voce":{"q":[-50,150,-10],"pe_e":[-20,14,-10],"joe_e":null,"pe_d":[-90,14,-50],"joe_d":null}},
+    {"passo":2,"destaque":["parceiro.tronco"],"base":"wq50-1","voce":{"tr":76,"cab":74},"parceiro":{"q":[92,146,0],"tr":78,"cab":82}},
+    {"passo":3,"destaque":["voce.perna_d"],"base":"wq50-2","voce":{"pe_d":"p.tornozelo_d+16,2,-14","joe_d":null},"parceiro":{"pe_d":[40,26,-36],"joe_d":null}},
+    {"passo":4,"destaque":["parceiro.tronco"],"base":"k-ceifa-1"},
+    {"passo":4,"destaque":["parceiro.tronco"],"base":"k-ceifa-2"},
+    {"passo":4,"destaque":["voce.tronco"],"base":"k-ceifa-100","posicao":"100kg-por-cima"}
+  ],
+  "erro": [
+    {"passo":2,"base":"wq50-2"},
+    {"passo":3,"destaque":["voce.perna_d"],"base":"wq50-1","voce":{"pe_d":"p.joelho_d+18,-14,-12","joe_d":null}}
+  ]
+ },
+ "WQ51": {
+  "camera": [55,14],
+  "fim": "De longe, você fica em um pé só e ele continua firme.",
+  "fontes": ["https://bjjgraph.org/Transitions/Kosoto-Gake","https://en.wikipedia.org/wiki/Kosoto_gake"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.braco_e","voce.braco_d"],"base":"k-clinche","posicao":"em-pe","voce":{"mao_e":"p.punho_d","mao_d":"p.gola","cot_e":null,"cot_d":null,"q":[-44,142,6],"tr":80,"cab":76}},
+    {"passo":1,"destaque":["voce.tronco","parceiro.tronco"],"base":"wq51-0","voce":{"q":[-20,144,10]},"parceiro":{"q":[60,150,0],"tr":84,"cab":86}},
+    {"passo":2,"destaque":["voce.perna_e"],"base":"q08-1"},
+    {"passo":3,"destaque":["voce.perna_e","voce.tronco"],"base":"q08-2"},
+    {"passo":4,"destaque":["parceiro.tronco"],"base":"k-ceifa-2"},
+    {"passo":4,"destaque":["voce.tronco"],"base":"k-ceifa-100","posicao":"100kg-por-cima"}
+  ],
+  "erro": [
+    {"passo":0,"base":"wq51-0"},
+    {"passo":2,"destaque":["voce.perna_e"],"base":"wq51-0","voce":{"q":[-70,146,6],"tr":100,"cab":98,"pe_e":[60,40,60],"joe_e":null}}
+  ]
+ },
+ "WQ54": {
+  "camera": [-20,12],
+  "fim": "Com a manga baixa, o braço dele fica entre vocês e o giro trava.",
+  "fontes": ["https://en.wikipedia.org/wiki/Sode_tsurikomi_goshi","https://www.bjjee.com/articles/you-need-to-know-these-5-split-hip-judo-throws/"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.braco_e","voce.braco_d"],"base":"pos-em-pe","posicao":"em-pe","voce":{"mao_e":"p.punho_e","mao_d":"p.punho_d","cot_e":null,"cot_d":null},"parceiro":{"q":[80,154,0],"tr":112,"cab":106,"mao_e":[-10,170,44],"mao_d":[-10,170,-40],"cot_e":null,"cot_d":null}},
+    {"passo":1,"destaque":["voce.braco_e","parceiro.braco_e"],"base":"wq54-0","voce":{"q":[-70,150,0]},"parceiro":{"q":[74,154,0],"tr":100,"cab":96,"mao_e":[-6,366,34],"cot_e":[34,318,60]}},
+    {"passo":2,"destaque":["voce.tronco"],"base":"k-quadril-meio","voce":{"mao_d":"p.punho_d","mao_e":"p.punho_e","cot_d":null,"cot_e":null},"parceiro":{"mao_e":[-14,362,30],"cot_e":[30,316,56],"mao_d":[-20,150,-40],"cot_d":null}},
+    {"passo":3,"destaque":["voce.perna_e","voce.perna_d"],"base":"k-quadril","voce":{"mao_d":"p.punho_d","mao_e":"p.punho_e","cot_d":null,"cot_e":null},"parceiro":{"mao_e":[-50,290,60],"cot_e":null}},
+    {"passo":4,"destaque":["voce.tronco","parceiro.tronco"],"base":"k-voa-1","voce":{"mao_d":"p.punho_d","cot_d":null},"parceiro":{}},
+    {"passo":4,"destaque":["parceiro.tronco"],"base":"k-voa-2"},
+    {"passo":4,"destaque":["parceiro.tronco"],"base":"k-voa-3"},
+    {"passo":4,"destaque":["voce.tronco"],"base":"k-queda-100","posicao":"100kg-por-cima"}
+  ],
+  "erro": [
+    {"passo":0,"base":"wq54-0"},
+    {"passo":2,"destaque":["parceiro.braco_e"],"base":"wq54-2","parceiro":{"mao_e":[-6,150,40],"cot_e":null}}
+  ]
+ },
+ "WQ59": {
+  "camera": [205,14],
+  "fim": "Dura no chão, a sua perna é varrida com o peso todo.",
+  "fontes": ["https://en.wikipedia.org/wiki/Tsubame_gaeshi","https://bjjgraph.org/Transitions/Deashi-Harai/Defender"],
+  "quadros": [
+    {"passo":0,"destaque":["parceiro.braco_d"],"base":"q17-0","posicao":"em-pe","trocar":1},
+    {"passo":1,"destaque":["voce.tronco"],"base":"q17-1","trocar":1,"voce":{"q":[84,152,14],"tr":94,"cab":94,"pe_d":[34,16,-34],"joe_d":null},"parceiro":{"pe_d":[-10,20,-40],"joe_d":null}},
+    {"passo":2,"destaque":["voce.perna_d"],"base":"wq59-1","voce":{"pe_d":[52,70,-34],"joe_d":null},"parceiro":{"pe_d":[34,24,-34],"joe_d":null}},
+    {"passo":3,"destaque":["voce.perna_d"],"base":"q17-1","voce":{"pe_d":"p.tornozelo_d+10,2,-14","joe_d":null},"parceiro":{"pe_d":[10,34,-20],"joe_d":null}},
+    {"passo":4,"destaque":["voce.braco_d"],"base":"q17-2"},
+    {"passo":4,"destaque":["parceiro.tronco"],"base":"k-tropeca-2","voce":{"mao_d":"p.punho_d","cot_d":null,"mao_e":[-10,190,-56],"cot_e":null}},
+    {"passo":4,"destaque":["voce.tronco"],"base":"k-borb-100","posicao":"100kg-por-cima"}
+  ],
+  "erro": [
+    {"passo":0,"base":"q17-1","trocar":1},
+    {"passo":2,"destaque":["parceiro.perna_d"],"base":"q17-2","trocar":1},
+    {"passo":2,"destaque":["voce.tronco"],"base":"q17-3","trocar":1}
+  ]
+ },
+ "WQ60": {
+  "camera": [25,14],
+  "fim": "Parado no lugar, a coxa dele encaixa e levanta você.",
+  "fontes": ["https://en.wikipedia.org/wiki/Uchi_mata_sukashi","https://bjjgraph.org/Transitions/Uchi-Mata/Defender"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.tronco"],"base":"q04-1","posicao":"em-pe","trocar":1,"voce":{"q":[84,138,0],"tr":100,"cab":98,"mao_e":"p.ombro_e","mao_d":"p.cintura","cot_e":null,"cot_d":null},"parceiro":{"mao_d":"v.peito@20,0,0","cot_d":null}},
+    {"passo":1,"destaque":["voce.perna_d"],"base":"q04-2","trocar":1,"voce":{"q":[84,140,30],"tr":100,"cab":98,"pe_e":[70,14,70],"pe_d":[160,20,40],"joe_e":null,"joe_d":null,"mao_e":"p.ombro_e","mao_d":"p.cintura","cot_e":null,"cot_d":null},"parceiro":{"mao_d":[30,120,-30],"cot_d":null}},
+    {"passo":2,"destaque":["voce.perna_e"],"base":"wq60-1","voce":{"q":[60,140,70],"rumo":-30,"pe_e":[30,14,110],"pe_d":[120,14,70],"mao_e":"p.ombro_e","mao_d":"p.quadril_d"}},
+    {"passo":3,"destaque":["voce.braco_e","voce.braco_d"],"base":"k-tropeca-2"},
+    {"passo":4,"destaque":["voce.tronco"],"base":"k-borb-100","posicao":"100kg-por-cima"}
+  ],
+  "erro": [
+    {"passo":0,"base":"q04-1","trocar":1},
+    {"passo":1,"destaque":["parceiro.perna_d"],"base":"q04-2","trocar":1},
+    {"passo":1,"destaque":["parceiro.tronco"],"base":"q04-3","trocar":1}
+  ]
+ },
+ "WQ29": {
+  "camera": [34,16],
+  "fim": "Recuando reto com as mãos paradas, ele chega às suas pernas.",
+  "fontes": ["https://bjjgraph.org/Transitions/Double-Leg-Setup/Defender","https://bjjgraph.org/Transitions/Double-Leg-Entry/Defender","https://digitsu.com/t/sprawl-defense","https://evolve-mma.com/blog/5-effective-ways-to-defend-against-takedowns-in-mma/"],
+  "quadros": [
+    {"passo":0,"destaque":["parceiro.tronco"],"base":"q06-1","posicao":"em-pe","trocar":1,"voce":{"q":[90,140,0],"tr":112,"cab":108}},
+    {"passo":1,"destaque":["voce.braco_e","voce.braco_d"],"base":"wq29-0","voce":{"q":[84,122,0],"tr":128,"cab":124,"mao_e":"p.ombro_e","mao_d":"p.ombro_d","cot_e":null,"cot_d":null}},
+    {"passo":2,"destaque":["voce.perna_e"],"base":"wq29-1","voce":{"q":[110,112,0],"tr":136,"cab":128,"pe_e":[190,14,50],"joe_e":null}},
+    {"passo":3,"destaque":["voce.tronco"],"base":"pos-em-pe","posicao":"em-pe","trocar":1}
+  ],
+  "erro": [
+    {"passo":0,"base":"q06-1","trocar":1},
+    {"passo":2,"destaque":["parceiro.braco_e"],"base":"q06-2","trocar":1},
+    {"passo":2,"destaque":["parceiro.tronco"],"base":"q06-3","trocar":1}
+  ]
+ },
+ "WQ41": {
+  "camera": [-26,20],
+  "fim": "Puxando reto para trás, o antebraço chega à garganta.",
+  "fontes": ["https://bjjgraph.org/Transitions/Front-Headlock-to-Guillotine/Defender","https://digitsu.com/t/guillotine-defense","https://digitsu.com/t/front-headlock"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.braco_e"],"base":"ne13-0","posicao":"gravata-de-frente-por-baixo"},
+    {"passo":1,"destaque":["voce.braco_d"],"base":"ne13-0","voce":{"mao_d":"p.cotovelo_e","cot_d":null}},
+    {"passo":2,"destaque":["voce.tronco","voce.perna_e"],"base":"ne13-1","voce":{"mao_d":"p.cotovelo_e","cot_d":null}},
+    {"passo":3,"destaque":["voce.tronco","voce.braco_e"],"base":"ne03-1","trocar":1,"voce":{"q":[70,136,30],"tr":118,"cab":108,"mao_e":"p.punho_e","mao_d":"p.braco_e","cot_e":null,"cot_d":null}},
+    {"passo":3,"destaque":["voce.tronco"],"base":"pos-em-pe","posicao":"em-pe","trocar":1}
+  ],
+  "erro": [
+    {"passo":0,"base":"ne13-0"},
+    {"passo":3,"destaque":["voce.tronco"],"base":"ne13-0","voce":{"q":[130,70,0],"tr":160,"cab":176}}
+  ]
+ },
+ "WQ42": {
+  "camera": [34,16],
+  "fim": "De pé e descansando, você dá tempo de ele se arrumar.",
+  "fontes": ["https://evolve-mma.com/blog/5-ways-to-counter-takedowns-in-no-gi-bjj/","https://bjjgraph.org/Transitions/Double-Leg-Setup/Defender","https://digitsu.com/t/double-leg-takedown"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.braco_e","voce.braco_d"],"base":"wq29-2","posicao":"em-pe"},
+    {"passo":1,"destaque":["voce.tronco"],"base":"q06-1","voce":{"mao_e":"p.ombro_e","mao_d":"p.ombro_d"},"parceiro":{"q":[96,130,0],"tr":130,"cab":126}},
+    {"passo":2,"destaque":["voce.perna_e"],"base":"q06-2"},
+    {"passo":3,"destaque":["voce.braco_e","voce.braco_d"],"base":"q06-3"},
+    {"passo":4,"destaque":["voce.perna_d","voce.tronco"],"base":"q06-4"},
+    {"passo":4,"destaque":["voce.tronco"],"base":"q06-5","posicao":"100kg-por-cima"}
+  ],
+  "erro": [
+    {"passo":0,"base":"wq29-2"},
+    {"passo":1,"destaque":["voce.tronco"],"base":"pos-em-pe"}
+  ]
+ },
+ "WQ43": {
+  "camera": [195,26],
+  "fim": "De longe, com o braço esticado, a perna dele escapa.",
+  "fontes": ["https://evolve-mma.com/blog/5-ways-to-counter-takedowns-in-no-gi-bjj/","https://bjjgraph.org/Transitions/Double-Leg-Setup/Defender","https://digitsu.com/t/single-leg-entry","https://evolve-mma.com/blog/try-these-5-chain-wrestling-techniques-to-takedown-your-opponents/"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.braco_e","voce.braco_d"],"base":"wq29-2","posicao":"em-pe"},
+    {"passo":1,"destaque":["parceiro.perna_d"],"base":"q07-0","voce":{"q":[-110,120,-20],"tr":54,"cab":56,"mao_e":"p.ombro_e","mao_d":"p.ombro_d","pe_e":[-60,14,40],"joe_d":null,"joe_e":null},"parceiro":{"q":[96,132,0],"tr":128,"cab":124,"mao_e":[20,150,40],"mao_d":[20,150,-40]}},
+    {"passo":2,"destaque":["voce.braco_e","voce.braco_d"],"base":"q07-0"},
+    {"passo":3,"destaque":["voce.tronco"],"base":"q07-1"},
+    {"passo":4,"destaque":["voce.braco_e","voce.braco_d"],"base":"q07-2"},
+    {"passo":4,"destaque":["voce.perna_e"],"base":"q07-3"},
+    {"passo":4,"destaque":["parceiro.tronco"],"base":"q07-4"},
+    {"passo":4,"destaque":["voce.tronco"],"base":"k-ceifa-100","posicao":"100kg-por-cima"}
+  ],
+  "erro": [
+    {"passo":1,"base":"wq43-1"},
+    {"passo":2,"destaque":["voce.braco_e"],"base":"wq43-1","voce":{"q":[-130,96,-20],"tr":20,"cab":26,"mao_e":[-10,70,-40],"mao_d":[-20,60,-60]},"parceiro":{"pe_d":[150,14,-40],"joe_d":null}}
+  ]
  }
 }

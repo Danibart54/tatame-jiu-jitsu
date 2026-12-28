@@ -38,3 +38,10 @@ Os blocos 19 a 26 já existem no gerador e aparecem quando recebem a primeira fi
 - No quiz, as quatro alternativas precisam da mesma forma (todas com verbo ou todas com substantivo). Certa com forma diferente entrega a resposta mesmo passando no limite.
 - Alternativa errada vaga (“manter o controle”, “usar a coluna”) passa no medidor e não ensina. Use um erro que acontece no tatame.
 - Escreva duas redações para cada resposta certa e fique com a que os dois programas não acertam.
+
+## Aprendido na onda 2 (28/12/2026)
+
+- Combinação e contra-ataque quase nunca têm página própria: confira se as fontes dizem a ligação ou só os dois golpes, e registre.
+- Judô: a Wikipédia em inglês descreve bem poucos golpes. O bjjgraph tem os que aparecem no jiu-jitsu. Sem os dois, a técnica espera.
+- Duas mangas presas tiram a mão que bate no chão: a ficha manda treinar só a entrada.
+- Queda por cima do quadril precisa de três momentos no ar (`k-voa-1`, `2` e `3`); com dois, o teste acusa salto.
