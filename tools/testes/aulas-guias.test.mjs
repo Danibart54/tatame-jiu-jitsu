@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,mkdtempSync,rmSync,mkdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
-import {proporQuiz,propostaAula} from '../videos/aulas-guias.mjs';
+import {fonteGuias,proporQuiz,propostaAula} from '../videos/aulas-guias.mjs';
 import {analisarVideo} from '../videos/apis.mjs';
 import {curadoria} from '../videos/curadoria.mjs';
 import {consolidarResultados} from '../videos/acervo.mjs';
@@ -15,7 +15,9 @@ import {pesos} from '../videos/qualidade.mjs';
 import {temExtras} from '../videos/substituicoes.mjs';
 import {expansao} from '../videos/expansao.mjs';
 
-const [guia]=JSON.parse(readFileSync(new URL('../../data/guias.json',import.meta.url)));
+// Guia congelado: o GU01 virou técnica, e estes testes dependem do texto dele, não de estar na base.
+const guia={"id": "GU01", "nome": "Entrada na guarda polvo (octopus)", "grupo": "Guardas e raspagens", "posicao_partida": "Meia guarda de lado", "posicao_chegada": "Guarda polvo", "passos": ["Quando o passador virar o tronco para suas pernas, passe o braço por cima das costas dele.", "Apoie o antebraço livre no chão e sente ao lado do quadril dele.", "Abrace a cintura e acompanhe o movimento com o peito junto às costas."], "cuidado": "Se ele recuperar a posição de frente, recomponha o escudo em vez de esticar o ombro."};
+fonteGuias().push(guia); // o código procura o guia nesta lista
 const youtube_id='abcdefghijk';
 const trecho={tecnica_id:guia.id,inicio_seg:8,fim_seg:19,confianca:'alta',evidencia:'O atleta apoia o antebraço livre no chão antes de sentar.'};
 const criterios=Object.fromEntries(Object.keys(pesos).map(k=>[k,92]));

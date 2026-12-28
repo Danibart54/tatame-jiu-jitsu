@@ -1320,6 +1320,272 @@
     }
   },
   {
+    "id": "ES36",
+    "nome": "Defesa do estrangulamento norte-sul",
+    "bloco": 25,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Norte-sul – por baixo",
+    "posicao_chegada": "Norte-sul – por baixo",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Pôr a mão na orelha antes do braço dele fechar e andar com as pernas para o lado aberto",
+    "prerequisito": "Perceber que ele desliza para um lado e procura o seu pescoço",
+    "passos": [
+      "Levar a mão à orelha do lado do braço que ataca",
+      "Baixar o queixo e manter esse cotovelo dobrado, por dentro",
+      "Fazer uma ponte curta para o peito dele não assentar",
+      "Andar com as pernas para o lado aberto",
+      "Virar de lado quando o peito dele descolar"
+    ],
+    "pontos_atencao": [
+      "A mão na orelha guarda espaço no pescoço",
+      "A moldura fica até o peito dele descolar",
+      "Pernas andando, e não paradas"
+    ],
+    "erro_comum": "Ficar parado de costas, esperando ele cansar",
+    "principios": [
+      {
+        "id": "protecao",
+        "principal": true
+      },
+      {
+        "id": "espaco",
+        "principal": false
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Volta a centralizar o peito em cima de você",
+    "continuacao": "S06",
+    "conexoes": [
+      "S06",
+      "L13",
+      "D06"
+    ],
+    "videos": [
+      {
+        "youtube_id": "CC8b5mR79OI",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=CC8b5mR79OI",
+        "conferido": {
+          "titulo": "NORTH SOUTH CHOKE DEFENSE - Simple and Effective",
+          "canal": "MMA Leech",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "fLEjqZrQNzI",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=fLEjqZrQNzI",
+        "conferido": {
+          "titulo": "North South Choke Counter",
+          "canal": "Chewjitsu",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Esse aperto vem quieto e apaga rápido. Se o pescoço já estiver apertado dos dois lados, bata na hora.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "ES36",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-25-c.json",
+      "perguntas": [
+        {
+          "id": "ES36-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "prerequisito"
+          ],
+          "enunciado": "No norte-sul por baixo, ele desliza para um lado e o braço procura o seu pescoço. Onde pôr a mão desse lado?",
+          "alternativas": [
+            "Perto da orelha",
+            "Junto do quadril dele",
+            "Embaixo da axila dele, no underhook",
+            "Junto da barriga"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "O braço dobrado ocupa o lugar do aperto.",
+            "O pescoço fica aberto.",
+            "O pescoço fica aberto do outro lado.",
+            "Ali ela só segura o corpo dele, longe do ataque."
+          ]
+        },
+        {
+          "id": "ES36-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "Você protegeu a orelha e esperou. O aperto foi chegando devagar. O que as suas pernas deviam fazer?",
+          "alternativas": [
+            "Sair para cima do peito dele",
+            "Sair da linha dele",
+            "Andar para baixo dele",
+            "Dobrar e levantar o quadril com ele em cima"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Ele está do outro lado.",
+            "O ângulo dele se desfaz.",
+            "Embaixo do peito é onde o aperto fecha.",
+            "Alivia, mas o ângulo do aperto fica."
+          ]
+        },
+        {
+          "id": "ES36-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.1"
+          ],
+          "enunciado": "O que o seu braço dobrado ao lado da cabeça garante?",
+          "alternativas": [
+            "Um lado do pescoço livre",
+            "Um caminho para a faixa",
+            "Um ombro mais perto dele",
+            "O peso dele fora do peito"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "O aperto depende dos dois.",
+            "A faixa não ajuda em nada aqui.",
+            "Mais perto, o braço dele fecha.",
+            "Quem tira o peso é a ponte."
+          ]
+        },
+        {
+          "id": "ES36-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "S06.passos.0"
+          ],
+          "enunciado": "O ataque passou, e ele voltou com o peito para o centro. O que fazer agora?",
+          "alternativas": [
+            "Virar de bruços sem moldura",
+            "Montar as molduras para sair do norte-sul",
+            "Ficar com a mão na orelha até o fim",
+            "Abraçar as costas dele e segurar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "As suas costas aparecem.",
+            "Defendido, falta escapar.",
+            "Você continua preso.",
+            "Você cola o peso em você."
+          ]
+        },
+        {
+          "id": "ES36-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.4"
+          ],
+          "enunciado": "Sentindo alívio, você tirou o braço da cabeça cedo demais. O que acontece?",
+          "alternativas": [
+            "O ombro dele sai de cima do seu peito",
+            "O peito dele desce",
+            "O peito dele escorrega para fora",
+            "As pernas dele se fecham"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Você abriu o caminho para ele.",
+            "O braço sai depois que o peso saiu.",
+            "O peso continua ali.",
+            "As pernas dele estão longe."
+          ]
+        },
+        {
+          "id": "ES36-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "S06.passos.0",
+            "objetivo"
+          ],
+          "enunciado": "Na saída do norte-sul, os braços empurram o quadril dele. Por que um deles muda de lugar aqui?",
+          "alternativas": [
+            "O peso dele saiu de cima do seu peito",
+            "O quadril dele fica mais leve",
+            "As suas pernas ficam presas",
+            "O pescoço está em perigo"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Ele continua em cima.",
+            "O peso é o mesmo.",
+            "Elas estão livres.",
+            "Primeiro o pescoço, depois a saída."
+          ]
+        },
+        {
+          "id": "ES36-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "passos.3"
+          ],
+          "enunciado": "A mão está na orelha. O peito dele ainda não encostou de vez. O que fazer com esse resto de espaço?",
+          "alternativas": [
+            "Deixar, porque ele vai cansar",
+            "Guardar para respirar fundo",
+            "Entrar com os dois braços por baixo dele",
+            "Fazer uma ponte curta"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Esse aperto não cansa rápido.",
+            "Ele ocupa em um segundo.",
+            "O pescoço fica aberto.",
+            "O peso não assenta, e o ângulo muda."
+          ]
+        },
+        {
+          "id": "ES36-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.1",
+            "passos.0"
+          ],
+          "enunciado": "A mão está na orelha, mas o cotovelo abriu para fora. Por onde o braço dele passou?",
+          "alternativas": [
+            "Por baixo do seu ombro, saindo na axila",
+            "Entre as costas e o chão",
+            "Entre o cotovelo e a cabeça",
+            "Entre o joelho e a barriga"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Esse caminho não chega ao pescoço.",
+            "Esse lado não aperta o pescoço.",
+            "Cotovelo fechado tampa essa entrada.",
+            "Está longe do pescoço."
+          ]
+        }
+      ],
+      "ancora_memoria": "Mão na orelha, queixo, ponte curta, ando com as pernas, viro.",
+      "dica_drill": "Um minuto: no norte-sul, leve a mão à orelha e ande com as pernas, dos dois lados."
+    }
+  },
+  {
     "id": "ES37",
     "nome": "Defesa do loop choke",
     "bloco": 25,
@@ -2614,6 +2880,273 @@
       ],
       "ancora_memoria": "Braço dobrado, moldura no quadril, saio de lado.",
       "dica_drill": "Um minuto: o parceiro monta alto e passa a perna sem fechar; você dobra o braço, vira o rosto e arma a moldura."
+    }
+  },
+  {
+    "id": "ES50",
+    "nome": "Defesa da omoplata tirando o braço cedo",
+    "bloco": 25,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda fechada – por cima",
+    "posicao_chegada": "Guarda fechada – por cima",
+    "objetivo_tipo": "proteger",
+    "objetivo": "Endireitar a postura e recolher o cotovelo antes da perna terminar de passar",
+    "prerequisito": "Reconhecer o quadril dele saindo de lado e a perna subindo no seu ombro",
+    "passos": [
+      "Sentir a perna subir e subir o tronco na hora",
+      "Dobrar o cotovelo e colar nas costelas",
+      "Segurar a coxa dele com a mão livre",
+      "Tirar o braço por dentro da perna",
+      "Voltar a ficar de frente, com a postura alta"
+    ],
+    "pontos_atencao": [
+      "Agir enquanto ele está de costas no chão",
+      "Cotovelo dobrado, nunca esticado",
+      "Tronco sobe antes de puxar o braço"
+    ],
+    "erro_comum": "Esticar o braço e puxar com ele já sentado do seu lado",
+    "principios": [
+      {
+        "id": "protecao",
+        "principal": true
+      },
+      {
+        "id": "postura",
+        "principal": false
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "A perna já passou, e ele começa a sentar",
+    "continuacao": "S25",
+    "conexoes": [
+      "S25",
+      "P01",
+      "G06",
+      "G14"
+    ],
+    "videos": [
+      {
+        "youtube_id": "EYSc5-FDk8s",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=EYSc5-FDk8s",
+        "conferido": {
+          "titulo": "Early Omoplata Defense by Noel Danforth",
+          "canal": "BJJ Fanatics",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "YMVSJIgZ8ws",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=YMVSJIgZ8ws",
+        "conferido": {
+          "titulo": "Omoplata Defense",
+          "canal": "Gracie Ohio Jiu-Jitsu Academy",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Se ele já sentou e segura o seu quadril, não puxe o braço: role (S25) ou bata.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "ES50",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-25-c.json",
+      "perguntas": [
+        {
+          "id": "ES50-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "passos.1"
+          ],
+          "enunciado": "Na guarda fechada por cima, o quadril dele sai de lado e a perna sobe no seu ombro. O que se move primeiro?",
+          "alternativas": [
+            "O tronco",
+            "O ombro, entrando por baixo da coxa dele",
+            "O quadril",
+            "O seu braço, puxado para trás"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "De pé reto, a perna não assenta no ombro.",
+            "Embaixo da coxa é onde ele quer você.",
+            "Longe e curvado, você ajuda ele.",
+            "Curvado, ele fica preso."
+          ]
+        },
+        {
+          "id": "ES50-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Você puxa o braço reto, e o ombro começa a doer. O que devia ter dobrado?",
+          "alternativas": [
+            "O cotovelo, junto da costela",
+            "O joelho",
+            "O punho, junto do pescoço",
+            "O pescoço, junto do peito"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Dobrado e colado, ele não vira chave.",
+            "O joelho não tira o ombro dali.",
+            "Punho dobrado é outro perigo.",
+            "Curvar a cabeça piora."
+          ]
+        },
+        {
+          "id": "ES50-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.0"
+          ],
+          "enunciado": "Por que agir com ele ainda de costas no chão?",
+          "alternativas": [
+            "Falta ele abrir a guarda",
+            "Ele ainda precisa sentar",
+            "Falta ele cansar a perna",
+            "Falta ele achar a sua gola"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Ela já abriu.",
+            "Sentado e com o seu quadril preso, a janela fechou.",
+            "Perna não cansa tão cedo.",
+            "A omoplata não usa gola."
+          ]
+        },
+        {
+          "id": "ES50-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "S25.passos.1"
+          ],
+          "enunciado": "Você demorou. A perna passou, e ele está sentando. O braço não sai mais. Qual é o plano?",
+          "alternativas": [
+            "Rolar pelo outro ombro",
+            "Puxar com mais força",
+            "Dobrar os joelhos e levantar com o braço preso",
+            "Tirar o braço por baixo da coxa dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "O rolamento desfaz o ângulo.",
+            "O ombro paga a conta.",
+            "Levantar puxa o seu ombro.",
+            "O braço não sai mais."
+          ]
+        },
+        {
+          "id": "ES50-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.2",
+            "passos.3"
+          ],
+          "enunciado": "A sua mão livre ficou no chão, e não na coxa dele. O que acontece quando você tira o braço?",
+          "alternativas": [
+            "A perna dele volta para o chão",
+            "O seu ombro entra na guarda",
+            "A perna fecha de novo",
+            "O quadril dele volta para o meio"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Ele quer a perna no seu ombro.",
+            "Ele já estava lá.",
+            "A mão na coxa segura a porta aberta.",
+            "Ele quer ficar de lado."
+          ]
+        },
+        {
+          "id": "ES50-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "S25.passos.0",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Rolar também defende a omoplata. O que você economiza tirando o braço cedo?",
+          "alternativas": [
+            "O trabalho de passar a guarda",
+            "Uma cambalhota",
+            "O espaço para dar a volta e passar a guarda",
+            "A pegada na coxa dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Ele continua igual.",
+            "Você fica onde estava, com postura.",
+            "Passar a guarda vem depois, nas duas.",
+            "Ela faz parte da saída cedo."
+          ]
+        },
+        {
+          "id": "ES50-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3",
+            "passos.4"
+          ],
+          "enunciado": "Tronco reto, cotovelo na costela, a coxa dele na sua mão. Por onde sai o braço?",
+          "alternativas": [
+            "Por cima da cabeça dele",
+            "Por baixo do quadril dele",
+            "Por dentro da perna dele",
+            "Por fora, esticado"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Fora do caminho.",
+            "Você se dobra e perde a postura.",
+            "É o caminho curto, junto do seu corpo.",
+            "Esticado, ele vira alavanca."
+          ]
+        },
+        {
+          "id": "ES50-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.0"
+          ],
+          "enunciado": "O braço saiu, mas você ficou curvado, e a perna já sobe do outro lado. O que ficou pela metade?",
+          "alternativas": [
+            "A pegada na coxa",
+            "A subida do tronco",
+            "A base dos pés",
+            "A subida do quadril"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Ela serviu para esse braço.",
+            "Reto e de frente, ele recomeça do zero.",
+            "Você está de joelhos.",
+            "Quadril alto e curvado não ajuda."
+          ]
+        }
+      ],
+      "ancora_memoria": "Senti a perna, subo, cotovelo na costela, tiro por dentro.",
+      "dica_drill": "Um minuto: o parceiro sobe a perna, e você ergue o tronco e recolhe o braço."
     }
   },
   {

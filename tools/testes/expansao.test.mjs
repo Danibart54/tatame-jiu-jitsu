@@ -79,7 +79,7 @@ test('guias de leitura são localizáveis e ficam fora do sorteio do quiz',async
     assert.ok(!g.videos && !g.perguntas);
     assert.deepEqual(buscarGuias(g.id,guias).map(x=>x.id),[g.id]);
   }
-  assert.ok(buscarGuias('guarda polvo',guias).some(g=>g.id==='GU01'));
+  for(const g of [guias[0],guias.at(-1)]) assert.ok(buscarGuias(g.nome,guias).some(x=>x.id===g.id)); // também pelo nome
 });
 
 test('com aviso de recusa, só o item com problema fica de fora e repetir não duplica nem reclama do que entrou',async()=>{

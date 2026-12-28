@@ -1,31 +1,5 @@
 [
   {
-    "id": "GU01",
-    "nome": "Entrada na guarda polvo (octopus)",
-    "grupo": "Guardas e raspagens",
-    "posicao_partida": "Meia guarda de lado",
-    "posicao_chegada": "Guarda polvo",
-    "passos": [
-      "Quando o passador virar o tronco para suas pernas, passe o braço por cima das costas dele.",
-      "Apoie o antebraço livre no chão e sente ao lado do quadril dele.",
-      "Abrace a cintura e acompanhe o movimento com o peito junto às costas."
-    ],
-    "cuidado": "Se ele recuperar a posição de frente, recomponha o escudo em vez de esticar o ombro."
-  },
-  {
-    "id": "GU02",
-    "nome": "Raspagem de quadril da guarda polvo",
-    "grupo": "Guardas e raspagens",
-    "posicao_partida": "Guarda polvo",
-    "posicao_chegada": "Meia guarda por cima",
-    "passos": [
-      "Aproxime seu pé livre do quadril e firme a mão de apoio atrás de você.",
-      "Puxe a cintura para perto, mantendo a perna dele presa.",
-      "Eleve o quadril e leve o peso dele para o lado em que falta apoio, acompanhando até ficar por cima."
-    ],
-    "cuidado": "Evite deixar o cotovelo de apoio travado."
-  },
-  {
     "id": "GU03",
     "nome": "Entrada na meia guarda borboleta",
     "grupo": "Guardas e raspagens",
@@ -51,33 +25,6 @@
     ],
     "cuidado": "Não sustente o peso do parceiro no pescoço.",
     "tecnica_id": "GM03"
-  },
-  {
-    "id": "GU05",
-    "nome": "Raspagem da meia borboleta com controle de pulso",
-    "grupo": "Guardas e raspagens",
-    "posicao_partida": "Meia guarda borboleta",
-    "posicao_chegada": "Meia guarda por cima",
-    "passos": [
-      "Segure o punho do lado para o qual pretende virar.",
-      "Aproxime o parceiro do seu peito e deite sobre o ombro desse lado.",
-      "Eleve a coxa oposta com o gancho enquanto recolhe o joelho de baixo e sobe."
-    ],
-    "cuidado": "Se a mão escapar e virar apoio, recentralize antes de tentar de novo."
-  },
-  {
-    "id": "GU06",
-    "nome": "Entrada na guarda de laço raso",
-    "grupo": "Guardas e raspagens",
-    "posicao_partida": "Guarda aberta de manga dupla",
-    "posicao_chegada": "Laço raso",
-    "passos": [
-      "Segure a manga por fora do punho e mantenha o cotovelo perto da costela.",
-      "Passe o pé de fora para dentro sobre o antebraço sem aprofundar na axila.",
-      "Apoie o peito do pé no bíceps e controle a distância com a outra perna."
-    ],
-    "cuidado": "Não prenda dedos dentro da manga.",
-    "tecnica_id": "GM05"
   },
   {
     "id": "GU07",
@@ -106,20 +53,6 @@
     ],
     "cuidado": "Só solte a manga quando a perna já estiver apoiada no ombro.",
     "tecnica_id": "GM05"
-  },
-  {
-    "id": "GU09",
-    "nome": "Entrada na guarda de lapela lula (squid guard)",
-    "grupo": "Guardas e raspagens",
-    "posicao_partida": "Guarda aberta com kimono",
-    "posicao_chegada": "Guarda lula",
-    "passos": [
-      "Solte a ponta da lapela do lado da perna avançada.",
-      "Passe o pano por baixo dessa coxa e entregue à mão que contorna a perna por fora.",
-      "Sente ao lado do tornozelo e use a sola livre no quadril para controlar a distância."
-    ],
-    "cuidado": "Não enrole o tecido nos dedos.",
-    "tecnica_id": "GM07"
   },
   {
     "id": "GU10",
@@ -247,20 +180,6 @@
     "cuidado": "Pare se o pé do parceiro ficar fixo sob o corpo dele."
   },
   {
-    "id": "GU19",
-    "nome": "Meia guarda para a posição de cachorro (dogfight)",
-    "grupo": "Guardas e raspagens",
-    "posicao_partida": "Meia guarda com esgrima",
-    "posicao_chegada": "Disputa lateral de joelhos",
-    "passos": [
-      "Ganhe a esgrima por baixo e alcance a cintura distante.",
-      "Puxe a perna presa para trás com o peito do pé e apoie o cotovelo livre.",
-      "Suba para os joelhos mantendo a cabeça junto ao peito do parceiro."
-    ],
-    "cuidado": "Evite subir com a cabeça baixa e longe do tronco.",
-    "tecnica_id": "R17"
-  },
-  {
     "id": "GU20",
     "nome": "Rolamento por baixo no dogfight (roll under)",
     "grupo": "Guardas e raspagens",
@@ -272,20 +191,6 @@
       "Role sobre o ombro acompanhando o peso e suba ainda abraçado à coxa."
     ],
     "cuidado": "Sem pressão para dentro, evite se jogar de costas.",
-    "tecnica_id": "R17"
-  },
-  {
-    "id": "GU21",
-    "nome": "Raspagem do joelho distante no dogfight",
-    "grupo": "Guardas e raspagens",
-    "posicao_partida": "Disputa lateral de joelhos",
-    "posicao_chegada": "Controle lateral",
-    "passos": [
-      "Conserve a esgrima e posicione a cabeça sob a linha do ombro.",
-      "Alcance o lado externo do joelho mais distante e puxe esse apoio para perto.",
-      "Avance o tronco na diagonal e libere a perna ao estabilizar de lado."
-    ],
-    "cuidado": "Não empurre de lado contra uma perna esticada.",
     "tecnica_id": "R17"
   },
   {
@@ -344,34 +249,6 @@
     "tecnica_id": "R21"
   },
   {
-    "id": "GU26",
-    "nome": "Guarda X para levantada com a perna no ombro",
-    "grupo": "Guardas e raspagens",
-    "posicao_partida": "Guarda X",
-    "posicao_chegada": "Em pé com perna elevada",
-    "passos": [
-      "Apoie a panturrilha próxima no ombro e controle acima do joelho.",
-      "Afaste a perna distante com os dois ganchos para liberar sua mão de apoio.",
-      "Faça a levantada técnica mantendo a perna no ombro e pare em equilíbrio."
-    ],
-    "cuidado": "Combine a altura da elevação para evitar queda sem controle.",
-    "tecnica_id": "R21"
-  },
-  {
-    "id": "GU27",
-    "nome": "Single-leg X para X completa",
-    "grupo": "Guardas e raspagens",
-    "posicao_partida": "Single-leg X",
-    "posicao_chegada": "Guarda X",
-    "passos": [
-      "Quando o parceiro tirar seu pé do quadril, acompanhe a mão dele com o joelho.",
-      "Passe o braço sob a perna próxima até acomodá-la no ombro.",
-      "Leve os dois ganchos à perna distante, um na coxa e outro atrás do joelho."
-    ],
-    "cuidado": "Não mantenha o tornozelo preso na axila ao girar para baixo.",
-    "tecnica_id": "GM03"
-  },
-  {
     "id": "GU28",
     "nome": "Single-leg X para guarda canela na canela",
     "grupo": "Guardas e raspagens",
@@ -384,20 +261,6 @@
     ],
     "cuidado": "Evite pendurar o peso no joelho do parceiro.",
     "tecnica_id": "GM12"
-  },
-  {
-    "id": "GU29",
-    "nome": "Entrada na guarda K pela guarda fechada",
-    "grupo": "Guardas e raspagens",
-    "posicao_partida": "Guarda fechada",
-    "posicao_chegada": "Guarda K",
-    "passos": [
-      "Controle um braço e abra a guarda com o pé oposto apoiado no quadril.",
-      "Gire de lado e passe o braço livre por baixo da coxa próxima.",
-      "Traga o joelho interno entre os corpos e encaixe o peito do pé atrás da coxa."
-    ],
-    "cuidado": "Não role sobre a cervical para buscar profundidade.",
-    "tecnica_id": "GM10"
   },
   {
     "id": "GU30",
@@ -481,19 +344,6 @@
     "tecnica_id": "R18"
   },
   {
-    "id": "GU36",
-    "nome": "Passagem over-under",
-    "grupo": "Passagens e controles",
-    "posicao_partida": "Guarda aberta deitada",
-    "posicao_chegada": "100 kg",
-    "passos": [
-      "Passe um braço por baixo da coxa e abrace a outra por cima.",
-      "Alongue a perna abraçada para trás com seu quadril e mantenha a cabeça junto à cintura.",
-      "Circule pelo lado da perna estendida e troque as pegadas pelo controle do tronco."
-    ],
-    "cuidado": "Evite prender o pé enquanto gira o joelho para o lado."
-  },
-  {
     "id": "GU37",
     "nome": "Passagem com as duas pernas abraçadas (double over)",
     "grupo": "Passagens e controles",
@@ -572,19 +422,6 @@
     "cuidado": "Se o parceiro apoiar a mão, solte o punho antes de girar."
   },
   {
-    "id": "GU43",
-    "nome": "Passagem em estrela com transferência de apoio",
-    "grupo": "Passagens e controles",
-    "posicao_partida": "Guarda aberta com uma perna atravessada",
-    "posicao_chegada": "Controle lateral",
-    "passos": [
-      "Apoie as palmas no tatame além da linha dos joelhos, fora do corpo do parceiro.",
-      "Transfira parte do peso para as mãos e passe um pé de cada vez pelo arco livre acima das canelas.",
-      "Aterre com os joelhos flexionados e conecte o peito à lateral do tronco."
-    ],
-    "cuidado": "Pratique a versão sem salto e suspenda se houver dor no punho."
-  },
-  {
     "id": "GU44",
     "nome": "Passagem de guarda com a calça atrás do quadril",
     "grupo": "Passagens e controles",
@@ -598,20 +435,6 @@
     "cuidado": "Agarre o tecido externo, sem inserir os dedos no cós."
   },
   {
-    "id": "GU45",
-    "nome": "Passagem da guarda X pela retirada do gancho superior",
-    "grupo": "Passagens e controles",
-    "posicao_partida": "Guarda X completa",
-    "posicao_chegada": "Controle lateral",
-    "passos": [
-      "Abaixe o centro de gravidade e controle a canela do gancho que toca seu quadril.",
-      "Conduza o gancho para baixo, aproxime os joelhos e pise fora do gancho inferior quando houver folga.",
-      "Recolha a perna apoiada no ombro e circule até o tronco antes de soltar as canelas."
-    ],
-    "cuidado": "Não rode o corpo sobre um pé ainda imobilizado.",
-    "tecnica_id": "GM03"
-  },
-  {
     "id": "GU46",
     "nome": "Passagem da guarda sentada com a manga entre as pernas",
     "grupo": "Passagens e controles",
@@ -623,20 +446,6 @@
       "Aproxime o ombro do quadril e circule pelo lado da manga presa, liberando-a ao controlar a cintura."
     ],
     "cuidado": "Não puxe o braço para trás das costas."
-  },
-  {
-    "id": "GU47",
-    "nome": "Passagem contra a guarda de canela com canela",
-    "grupo": "Passagens e controles",
-    "posicao_partida": "Canela com canela por cima",
-    "posicao_chegada": "Guarda passada de lado",
-    "passos": [
-      "Estabeleça apoio no ombro e controle a parte externa do joelho que acompanha sua canela.",
-      "Dê um passo curto para trás com a perna em contato enquanto abre a linha do joelho com a mão.",
-      "Quando o pé ficar livre, pise por fora da coxa e desça ao lado do quadril."
-    ],
-    "cuidado": "Não tente arrancar a perna se o tornozelo estiver abraçado.",
-    "tecnica_id": "GM12"
   },
   {
     "id": "GU48",
@@ -721,20 +530,6 @@
     "tecnica_id": "P12"
   },
   {
-    "id": "GU54",
-    "nome": "Passagem com desvio da lapela na guarda minhoca",
-    "grupo": "Passagens e controles",
-    "posicao_partida": "Guarda minhoca com a lapela ao redor da coxa",
-    "posicao_chegada": "Guarda aberta sem laço",
-    "passos": [
-      "Localize a mão que prende sua lapela e segure o tecido próximo a ela.",
-      "Dê um passo curto na direção da pegada para reduzir a tensão e recupere a ponta quando houver folga.",
-      "Desenrole o tecido da coxa e reassuma a base de frente para os joelhos."
-    ],
-    "cuidado": "Para sair do laço, movimente o tecido em vez de torcer a perna.",
-    "tecnica_id": "GM07"
-  },
-  {
     "id": "GU55",
     "nome": "Passagem do escudo de joelho pelo espaço da axila",
     "grupo": "Passagens e controles",
@@ -749,20 +544,6 @@
     "tecnica_id": "P08"
   },
   {
-    "id": "GU56",
-    "nome": "Transição do 100 kg para o kesa gatame modificado",
-    "grupo": "Passagens e controles",
-    "posicao_partida": "100 kg",
-    "posicao_chegada": "Kesa gatame modificado",
-    "passos": [
-      "Mantenha um braço sob a axila distante e recolha o braço próximo junto ao seu tronco.",
-      "Gire o quadril para ficar de frente para a cabeça e estenda a perna próxima dos ombros.",
-      "Dobre a perna de trás e distribua o peso entre os pés e a lateral do tórax."
-    ],
-    "cuidado": "Não use o pescoço como alavanca para sentar.",
-    "tecnica_id": "L18"
-  },
-  {
     "id": "GU57",
     "nome": "Do kesa gatame modificado ao 100 kg",
     "grupo": "Passagens e controles",
@@ -775,34 +556,6 @@
     ],
     "cuidado": "Evite girar apoiado sobre o cotovelo preso do parceiro.",
     "tecnica_id": "L18"
-  },
-  {
-    "id": "GU58",
-    "nome": "Do 100 kg ao kesa reverso",
-    "grupo": "Passagens e controles",
-    "posicao_partida": "100 kg",
-    "posicao_chegada": "Kesa reverso",
-    "passos": [
-      "Passe o braço do lado dos pés por cima dos quadris e controle a cintura distante.",
-      "Gire o quadril na direção da cabeça até ficar de frente para as pernas.",
-      "Abra a base em tesoura e mantenha as costas próximas à axila do parceiro."
-    ],
-    "cuidado": "Deixe o rosto do parceiro livre durante a rotação.",
-    "tecnica_id": "L18"
-  },
-  {
-    "id": "GU59",
-    "nome": "Montada pelo kesa reverso com bloqueio do quadril",
-    "grupo": "Passagens e controles",
-    "posicao_partida": "Kesa reverso",
-    "posicao_chegada": "Montada",
-    "passos": [
-      "Feche o espaço junto à axila com suas costas e bloqueie o quadril distante.",
-      "Quando o joelho distante baixar, passe a perna de cima sobre a cintura em arco curto.",
-      "Apoie o pé no tatame e gire o tronco para alinhar os dois joelhos ao quadril."
-    ],
-    "cuidado": "Evite balançar o calcanhar em direção ao rosto.",
-    "tecnica_id": "M01"
   },
   {
     "id": "GU60",
@@ -861,19 +614,6 @@
     "tecnica_id": "L19"
   },
   {
-    "id": "GU64",
-    "nome": "Da montada baixa ao joelho na barriga",
-    "grupo": "Passagens e controles",
-    "posicao_partida": "Montada baixa",
-    "posicao_chegada": "Joelho na barriga",
-    "passos": [
-      "Transfira o apoio às mãos no solo e desloque o peito para um lado.",
-      "Puxe a perna distante por cima da cintura com a ponta do pé recolhida.",
-      "Deixe a canela sobre a faixa e plante o outro pé afastado do quadril."
-    ],
-    "cuidado": "Reduza a carga na canela enquanto reposiciona o pé."
-  },
-  {
     "id": "GU65",
     "nome": "Da montada técnica à montada frontal",
     "grupo": "Passagens e controles",
@@ -886,19 +626,6 @@
     ],
     "cuidado": "Não imobilize o braço de baixo sob a canela ao trocar a base.",
     "tecnica_id": "M10"
-  },
-  {
-    "id": "GU66",
-    "nome": "Controle de montada com laço no braço (gift wrap)",
-    "grupo": "Passagens e controles",
-    "posicao_partida": "Montada de lado",
-    "posicao_chegada": "Montada com braço cruzado",
-    "passos": [
-      "Conduza o punho do braço superior à frente do peito do parceiro.",
-      "Passe o outro braço sob a cabeça e receba o punho, mantendo-o apoiado no peito.",
-      "Aproxime o joelho das costas e use a mão livre como apoio para equilibrar."
-    ],
-    "cuidado": "Conserve espaço para respirar e não puxe o punho contra o rosto."
   },
   {
     "id": "GU67",
@@ -979,20 +706,6 @@
       "Recue a cabeça pela abertura e recupere o contato nos bíceps."
     ],
     "cuidado": "Evite puxar a cabeça contra a pressão."
-  },
-  {
-    "id": "WQ03",
-    "nome": "Saída da pegada de nuca com dois contra um",
-    "grupo": "Wrestling e quedas",
-    "posicao_partida": "Em pé sob controle da nuca",
-    "posicao_chegada": "Dois contra um lateral",
-    "passos": [
-      "Cubra o punho que está na nuca com a mão oposta.",
-      "Gire o ombro por baixo do punho enquanto dá um passo lateral.",
-      "Envolva o braço acima do cotovelo e leve o punho ao peito."
-    ],
-    "cuidado": "Acompanhe a rotação com os pés para não torcer o punho.",
-    "tecnica_id": "NE01"
   },
   {
     "id": "WQ04",
@@ -1161,20 +874,6 @@
     "tecnica_id": "NE02"
   },
   {
-    "id": "WQ16",
-    "nome": "Entrada baixa no calcanhar (low single)",
-    "grupo": "Wrestling e quedas",
-    "posicao_partida": "Em pé fora do clinch",
-    "posicao_chegada": "Controle do tornozelo no chão",
-    "passos": [
-      "Aguarde o pé da frente dele receber o peso e mude de nível.",
-      "Deslize o joelho da frente pelo tatame e envolva o calcanhar com a mão do mesmo lado.",
-      "Com a cabeça erguida e ao lado da coxa, acompanhe o recuo dele até estabilizar o tornozelo."
-    ],
-    "cuidado": "Não use a cabeça para dobrar o joelho dele lateralmente.",
-    "tecnica_id": "Q07"
-  },
-  {
     "id": "WQ17",
     "nome": "Entrada por fora na perna da frente (sweep single)",
     "grupo": "Wrestling e quedas",
@@ -1186,20 +885,6 @@
       "Traga o pé de trás para perto enquanto vira o peito para o quadril dele."
     ],
     "cuidado": "Evite apoiar o joelho no chão e girar o tronco sobre ele.",
-    "tecnica_id": "Q07"
-  },
-  {
-    "id": "WQ18",
-    "nome": "Entrada alta na coxa (high crotch)",
-    "grupo": "Wrestling e quedas",
-    "posicao_partida": "Clinch com controle de cotovelo",
-    "posicao_chegada": "Controle alto de uma perna",
-    "passos": [
-      "Eleve o cotovelo do lado da perna que vai atacar.",
-      "Flexione as pernas e entre com a mão entre as coxas dele, alcançando atrás da perna próxima.",
-      "Cole o ombro ao quadril e aproxime o pé de trás para firmar a entrada."
-    ],
-    "cuidado": "Mantenha o pescoço alinhado e interrompa se a cabeça ficar presa.",
     "tecnica_id": "Q07"
   },
   {
@@ -1215,20 +900,6 @@
     ],
     "cuidado": "Não erga o parceiro para completar a troca.",
     "tecnica_id": "Q06"
-  },
-  {
-    "id": "WQ20",
-    "nome": "Single leg com giro para baixo (run the pipe)",
-    "grupo": "Wrestling e quedas",
-    "posicao_partida": "Single leg com a perna entre as coxas",
-    "posicao_chegada": "Guarda aberta por cima",
-    "passos": [
-      "Segure atrás da coxa e mantenha o joelho dele perto do peito.",
-      "Recue em semicírculo com o pé do lado da perna capturada.",
-      "Acompanhe o giro do tronco dele até o quadril tocar o tatame e solte a perna."
-    ],
-    "cuidado": "Deixe o pé preso acompanhar o joelho sem torcer.",
-    "tecnica_id": "Q07"
   },
   {
     "id": "WQ21",
@@ -1257,20 +928,6 @@
     ],
     "cuidado": "Não mergulhe com a cabeça para buscar o pé.",
     "tecnica_id": "Q07"
-  },
-  {
-    "id": "WQ23",
-    "nome": "Baiana com corte de ângulo (cut the corner)",
-    "grupo": "Wrestling e quedas",
-    "posicao_partida": "Entrada de baiana com as mãos atrás dos joelhos",
-    "posicao_chegada": "Controle lateral por cima",
-    "passos": [
-      "Encoste o ombro no quadril mantendo a coluna alinhada.",
-      "Dê um passo largo para o lado da cabeça e aproxime o pé de trás.",
-      "Desloque os joelhos dele para o lado oposto ao avanço dos ombros e acompanhe a queda."
-    ],
-    "cuidado": "Continue caminhando em vez de projetá-lo sobre a cabeça.",
-    "tecnica_id": "Q06"
   },
   {
     "id": "WQ24",
@@ -1754,20 +1411,6 @@
     "tecnica_id": "L05"
   },
   {
-    "id": "ES36",
-    "nome": "Saída da entrada do estrangulamento norte-sul",
-    "grupo": "Escapes e defesas",
-    "posicao_partida": "Norte-sul com axila sobre a testa",
-    "posicao_chegada": "Norte-sul com espaço nos ombros",
-    "passos": [
-      "Antes do encaixe, aponte o rosto para as costelas do parceiro.",
-      "Faça uma barreira no bíceps que busca envolver sua cabeça.",
-      "Caminhe com o quadril para o lado que mantém o rosto voltado para ele."
-    ],
-    "cuidado": "Não force a rotação do pescoço debaixo da axila.",
-    "tecnica_id": "L13"
-  },
-  {
     "id": "ES38",
     "nome": "Prevenir a gravata peruana nos quatro apoios",
     "grupo": "Escapes e defesas",
@@ -1885,20 +1528,6 @@
     ],
     "cuidado": "Não force a mão contra a dobra da articulação.",
     "tecnica_id": "FA12"
-  },
-  {
-    "id": "ES50",
-    "nome": "Saída da omoplata recuperando a linha do cotovelo",
-    "grupo": "Escapes e defesas",
-    "posicao_partida": "Guarda com coxa começando a cobrir o ombro",
-    "posicao_chegada": "Guarda aberta de frente",
-    "passos": [
-      "Aproxime a mão ameaçada do próprio abdômen antes da perna fechar.",
-      "Com a mão livre, contenha a coxa acima do joelho.",
-      "Retire o cotovelo por dentro da perna e realinhe o peito com o parceiro."
-    ],
-    "cuidado": "Se o braço estiver atrás das costas, pare o exercício.",
-    "tecnica_id": "G06"
   },
   {
     "id": "ES51",
@@ -2048,19 +1677,5 @@
     "defende": [
       "G12"
     ]
-  },
-  {
-    "id": "ES72",
-    "nome": "Chave de calcanhar interna na guarda 50/50",
-    "grupo": "Chaves de perna",
-    "posicao_partida": "Guarda 50/50 sem kimono com a perna dele presa",
-    "posicao_chegada": "Finalização na perna com o joelho controlado",
-    "passos": [
-      "Prenda o joelho dele entre as suas coxas antes de procurar o pé. Com o joelho solto, ele gira e escapa.",
-      "Vire de lado, sem ficar deitado de costas, e prenda o calcanhar com a região do punho, com o cotovelo junto ao corpo.",
-      "Leve o quadril contra o joelho dele bem devagar. A pressão vem do quadril, nunca de um puxão com os braços."
-    ],
-    "cuidado": "O joelho lesiona antes de doer. Treine só com parceiro que aceitou, pare no controle do calcanhar e solte no primeiro toque.",
-    "tecnica_id": "GM06"
   }
 ]

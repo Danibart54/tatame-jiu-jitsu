@@ -1,0 +1,3198 @@
+[
+  {
+    "id": "RP16",
+    "nome": "Arrasto de gola em pé",
+    "bloco": 21,
+    "nivel": 3,
+    "modalidade": "gi",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "Costas – atacando",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Em pé, puxar a gola na diagonal e pisar para fora, chegando nas costas",
+    "prerequisito": "Pegada funda na gola e controle da manga",
+    "passos": [
+      "Pegar a gola funda e a manga do outro lado",
+      "Puxar um pouco as duas para ele resistir",
+      "Puxar a gola com força, na diagonal, para o seu quadril",
+      "Pisar por fora do pé dele, na diagonal",
+      "Soltar a manga, dar a volta e abraçar por trás"
+    ],
+    "pontos_atencao": [
+      "Puxão e passo saem juntos",
+      "O passo é para fora, e não para trás",
+      "A gola só solta depois do abraço"
+    ],
+    "erro_comum": "Puxar a gola parado, com os pés no lugar",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Gira para voltar a ficar de frente",
+    "continuacao": "C12",
+    "conexoes": [
+      "F09",
+      "C05",
+      "C12",
+      "RP01",
+      "NE05"
+    ],
+    "videos": [
+      {
+        "youtube_id": "ibXd1S-Vnlg",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=ibXd1S-Vnlg",
+        "conferido": {
+          "titulo": "Cross Collar Drag Takedown for Jiu Jitsu",
+          "canal": "Grappler Station",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "jhvUH1fXZQk",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=jhvUH1fXZQk",
+        "conferido": {
+          "titulo": "Super Simple Takedown - The Collar Drag",
+          "canal": "Knight Jiu-Jitsu",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Ele pode cair de frente: treine com ele sabendo apoiar as mãos, sem puxar pelo pescoço.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "RP16",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-21-b.json",
+      "perguntas": [
+        {
+          "id": "RP16-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.1",
+            "passos.2"
+          ],
+          "enunciado": "Em pé, com gola e manga, ele está parado e firme. Como abrir a puxada forte?",
+          "alternativas": [
+            "Com um passo para dentro, entrando com o quadril",
+            "Com as duas mãos na gola",
+            "Com um giro, levantando o cotovelo dele",
+            "Com um puxão pequeno, para ele reagir"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Isso é entrada de queda de quadril.",
+            "O braço dele fica livre.",
+            "O cotovelo não quebra a postura.",
+            "Ele resiste para trás, relaxa, e vem inteiro na segunda."
+          ]
+        },
+        {
+          "id": "RP16-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Você puxou forte, ele veio, e vocês bateram peito com peito. O que não saiu do lugar?",
+          "alternativas": [
+            "Os seus pés",
+            "A sua mão na gola",
+            "O braço dele na manga",
+            "O quadril dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Quem fica na frente leva o corpo dele.",
+            "Ela fez a parte dela.",
+            "Preso é bom.",
+            "Ele veio inteiro."
+          ]
+        },
+        {
+          "id": "RP16-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.3"
+          ],
+          "enunciado": "Por que pisar por fora do pé dele?",
+          "alternativas": [
+            "Você prende o pé dele no chão",
+            "Você troca a frente dele pelo lado",
+            "Você entra embaixo do peso dele",
+            "Você levanta o quadril dele com o seu"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "É ao lado, e não em cima.",
+            "De fora, as costas estão a um passo.",
+            "Quem entra embaixo é a queda de quadril.",
+            "Isso é queda de quadril."
+          ]
+        },
+        {
+          "id": "RP16-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "C12.passos.0"
+          ],
+          "enunciado": "Você está abraçando por trás, e ele gira para ficar de frente. O que não pode acontecer?",
+          "alternativas": [
+            "O seu pé sair do chão",
+            "Abrir distância entre o peito e as costas",
+            "A sua mão largar a manga",
+            "A cabeça dele encostar na sua"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Você vai andar com ele.",
+            "Gire junto, colado.",
+            "A manga já podia sair.",
+            "Isso não solta você."
+          ]
+        },
+        {
+          "id": "RP16-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.4"
+          ],
+          "enunciado": "Você largou a gola no meio do passo, antes do abraço. O que ele faz?",
+          "alternativas": [
+            "Sai por baixo do seu braço, dando a volta",
+            "Fica de costas, esperando",
+            "Cai de rosto no tatame",
+            "Volta a ficar reto e se vira"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Ele não precisa: já está de frente.",
+            "Ninguém espera.",
+            "Livre, ele se apoia.",
+            "A gola segura o tronco até o braço chegar."
+          ]
+        },
+        {
+          "id": "RP16-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "RP01.passos.3",
+            "passos.3"
+          ],
+          "enunciado": "No arrasto sentado, é o quadril que sai da frente. O que faz esse papel em pé?",
+          "alternativas": [
+            "O ombro que empurra",
+            "O pé que pisa ao lado",
+            "A mão que segura a manga",
+            "O ombro que entra por baixo da axila"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Aqui ninguém empurra.",
+            "Mesma ideia, com o pé.",
+            "Ela tira o apoio.",
+            "Aqui você sai do lado, e não por baixo."
+          ]
+        },
+        {
+          "id": "RP16-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.4",
+            "passos.0"
+          ],
+          "enunciado": "A puxada funcionou, ele passou por você, e uma mão ainda segura a manga. O que essa mão faz?",
+          "alternativas": [
+            "Puxa a manga até rasgar",
+            "Entra por baixo e levanta a coxa dele",
+            "Vai para a cintura",
+            "Fica na manga até o chão"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Força no lugar errado.",
+            "Pode virar queda, mas falta segurar o tronco.",
+            "As duas se encontram no abraço.",
+            "Falta fechar o abraço."
+          ]
+        },
+        {
+          "id": "RP16-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.0",
+            "passos.2"
+          ],
+          "enunciado": "A cabeça dele não desceu na puxada. A sua mão estava na altura do peito. O que ajustar na pegada?",
+          "alternativas": [
+            "Dobrar o punho e fechar o cotovelo",
+            "Trocar para a manga do mesmo lado",
+            "Abrir a mão e empurrar",
+            "Ir mais para a nuca"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "O problema é a altura.",
+            "Falta a gola.",
+            "Você quer trazer.",
+            "Alto, a puxada quebra a postura."
+          ]
+        }
+      ],
+      "ancora_memoria": "Gola e manga, provoco, puxo na diagonal, piso fora, abraço.",
+      "dica_drill": "Um minuto: puxada e passo juntos, dos dois lados, sem subir nas costas."
+    }
+  },
+  {
+    "id": "RP73",
+    "nome": "Costas do dois contra um em pé",
+    "bloco": 21,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "Costas – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Com um braço dele preso nos seus dois, andar em volta até ficar atrás",
+    "prerequisito": "Dois contra um firme, com o cotovelo dele colado em você",
+    "passos": [
+      "Colar o braço dele no peito e a cabeça no ombro",
+      "Puxar o punho para baixo e para o seu lado",
+      "Andar em volta com passos curtos",
+      "Passar o seu quadril do quadril dele",
+      "Soltar o punho e fechar o abraço por trás"
+    ],
+    "pontos_atencao": [
+      "Quem anda é você, em volta dele",
+      "A mão do punho só solta depois do quadril passar",
+      "Peito nas costas ao chegar"
+    ],
+    "erro_comum": "Soltar o punho ainda de lado para ele",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Gira o quadril para ficar de frente outra vez",
+    "continuacao": "C12",
+    "conexoes": [
+      "C05",
+      "C12",
+      "NE01",
+      "WQ03",
+      "NE05"
+    ],
+    "videos": [
+      {
+        "youtube_id": "k_ZYAn-NOrU",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=k_ZYAn-NOrU",
+        "conferido": {
+          "titulo": "The Russian Tie: Essential Grip & First Back Take",
+          "canal": "TRITAC Martial Arts",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "9Mf-8sa-yGU",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=9Mf-8sa-yGU",
+        "conferido": {
+          "titulo": "Takedowns From The Russian Tie / 2 on 1",
+          "canal": "Merge Grappling",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Braço dele dobrado e colado: puxar esticado força o cotovelo.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "RP73",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-21-d.json",
+      "perguntas": [
+        {
+          "id": "RP73-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "passos.2"
+          ],
+          "enunciado": "O braço dele está colado no seu peito, e ele tenta ficar de frente. Quem deve se mexer?",
+          "alternativas": [
+            "Ele, em volta de você",
+            "Você, por dentro",
+            "Os dois, para a frente",
+            "Você, por fora"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Então ele escolhe o lado.",
+            "Por dentro você fica na frente dele.",
+            "De frente é onde ele é forte.",
+            "Quem gira por fora chega nas costas."
+          ]
+        },
+        {
+          "id": "RP73-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Você tentou abraçar as costas, e ele já estava de frente. O que você largou cedo?",
+          "alternativas": [
+            "O chão",
+            "O punho dele",
+            "O ombro dele",
+            "O punho do outro braço"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Os pés continuaram andando.",
+            "Ela segura o giro até o seu quadril passar.",
+            "O ombro acompanha o braço.",
+            "Esse você nunca teve."
+          ]
+        },
+        {
+          "id": "RP73-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.1",
+            "passos.3"
+          ],
+          "enunciado": "O que puxar o punho para baixo faz com ele?",
+          "alternativas": [
+            "Solta o pé daquele lado",
+            "Põe peso na perna de trás",
+            "Põe peso na perna da frente",
+            "Abre a guarda dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Leve, ele gira mais rápido.",
+            "Para trás ele puxaria o braço de volta.",
+            "Com peso na perna, ele demora a girar.",
+            "Vocês estão em pé."
+          ]
+        },
+        {
+          "id": "RP73-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "C12.passos.0"
+          ],
+          "enunciado": "Você chegou atrás, e o quadril dele gira de volta. O que não deixar abrir?",
+          "alternativas": [
+            "A distância até a perna dele",
+            "O espaço entre os seus dois pés",
+            "O espaço entre peito e costas",
+            "Um vão entre as suas mãos"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "A perna não é o alvo agora.",
+            "Pés abertos dão base.",
+            "Sem vão, ele gira e leva você junto.",
+            "Elas precisam se achar, e o peito segura antes."
+          ]
+        },
+        {
+          "id": "RP73-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.2"
+          ],
+          "enunciado": "Você ficou parado e puxou ele para girar. O que acontece?",
+          "alternativas": [
+            "O corpo dele vem de costas",
+            "Ele vem inteiro, de frente",
+            "Ele se vira de lado e cai",
+            "Ele fica no lugar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Só se você andar.",
+            "Puxar traz o corpo inteiro para você.",
+            "Falta tirar o apoio.",
+            "Puxado, ele vem."
+          ]
+        },
+        {
+          "id": "RP73-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "NE05.passos.2",
+            "objetivo"
+          ],
+          "enunciado": "O arm drag joga o braço e corre para trás. O que o dois contra um permite?",
+          "alternativas": [
+            "Andar com o braço ainda preso",
+            "Ficar de frente",
+            "Andar com o braço já solto",
+            "Andar com o braço dele no ombro"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "O braço continua seu durante o caminho.",
+            "De frente não há costas.",
+            "Solto, ele se vira na hora.",
+            "No ombro, o braço dele escapa por cima."
+          ]
+        },
+        {
+          "id": "RP73-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3",
+            "passos.4"
+          ],
+          "enunciado": "O seu quadril passou do dele. O punho ainda está na sua mão. E agora?",
+          "alternativas": [
+            "Soltar e fechar por trás",
+            "Soltar e ficar de frente",
+            "Segurar até ele cair",
+            "Troque de lado"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Agora o braço faz mais falta na cintura.",
+            "Você joga fora a volta.",
+            "Ele não cai por isso.",
+            "Você já está atrás."
+          ]
+        },
+        {
+          "id": "RP73-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.0",
+            "erro_comum"
+          ],
+          "enunciado": "Na metade do caminho, o cotovelo dele escapa pela frente. Como estava o braço dele?",
+          "alternativas": [
+            "Perto do seu peito",
+            "Dobrado, junto de você",
+            "Esticado, longe de você",
+            "Preso, embaixo da sua axila"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Assim ele não sai.",
+            "É assim que se segura.",
+            "Colado, ele não tem espaço para puxar.",
+            "Ali ele estaria preso."
+          ]
+        }
+      ],
+      "ancora_memoria": "Braço colado, puxo o punho, ando, quadril passa, abraço.",
+      "dica_drill": "Um minuto: do dois contra um, dê a volta até tocar as costas e pare."
+    }
+  },
+  {
+    "id": "RP95",
+    "nome": "Rolamento Imanari",
+    "bloco": 21,
+    "nivel": 5,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "Saddle (inside sankaku) – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Rolar para perto da perna da frente e cair com ela presa entre as suas",
+    "prerequisito": "Rolamento de ombro seguro dos dois lados",
+    "passos": [
+      "Baixar o corpo, como quem vai na baiana",
+      "Dar o passo na direção da perna da frente",
+      "Rolar de lado, por cima do ombro, perto do pé dele",
+      "Prender o joelho dele com a perna de perto",
+      "Passar a outra perna no quadril e fechar as duas"
+    ],
+    "pontos_atencao": [
+      "Rolar para dentro da base dele",
+      "Uma volta só, sem parar no meio",
+      "Fechar as pernas assim que chegar"
+    ],
+    "erro_comum": "Rolar longe e cair com as costas no chão, sem perna nenhuma",
+    "principios": [
+      {
+        "id": "timing",
+        "principal": true
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Recua a perna ou passa por cima de você",
+    "continuacao": "PE07",
+    "conexoes": [
+      "F02",
+      "Q07",
+      "PE08",
+      "PE07"
+    ],
+    "videos": [
+      {
+        "youtube_id": "BJ9c7L3lmPc",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=BJ9c7L3lmPc",
+        "conferido": {
+          "titulo": "How To Do The Perfect Imanari Roll by Masakazu Imanari",
+          "canal": "Bernardo Faria BJJ Fanatics",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "Zm7uOETsZ3g",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=Zm7uOETsZ3g",
+        "conferido": {
+          "titulo": "Masakazu Imanari teaches Imanari roll",
+          "canal": "Whoopass Camps",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "A perna dele pode torcer na entrada. Treine sem finalizar e solte se ele cair.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "RP95",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-21-c.json",
+      "perguntas": [
+        {
+          "id": "RP95-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "prerequisito",
+            "passos.2"
+          ],
+          "enunciado": "Você nunca rolou de ombro dos dois lados com segurança. O que fazer antes de tentar em alguém?",
+          "alternativas": [
+            "Treinar o salto no parceiro",
+            "Treinar a entrada depressa",
+            "Treinar a chave no parceiro",
+            "Treinar o rolamento sozinho"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Aqui ninguém pula.",
+            "Rápido sem base machuca.",
+            "A chave é o último passo.",
+            "Sem ele, a cabeça bate no chão."
+          ]
+        },
+        {
+          "id": "RP95-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Você rolou e parou de costas, com ele em pé longe. Para onde foi o rolamento?",
+          "alternativas": [
+            "Para trás das pernas dele",
+            "Para dentro da base dele",
+            "Para perto do pé dele",
+            "Para longe do pé dele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Atrás ainda alcança.",
+            "Dentro é o alvo.",
+            "Perto você teria a perna.",
+            "Longe, não há perna para prender."
+          ]
+        },
+        {
+          "id": "RP95-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.0",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Por que começar baixando o corpo como na baiana?",
+          "alternativas": [
+            "Ele espera outra coisa",
+            "Ele defende a mesma coisa",
+            "Ele deita sem defender",
+            "Ele ataca a sua perna"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "As mãos descem e a perna fica no lugar.",
+            "Aí ele recuaria a perna.",
+            "Ele não deita.",
+            "Você quer a dele."
+          ]
+        },
+        {
+          "id": "RP95-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "PE07.passos.0",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "Você caiu com a perna dele presa. Antes de pensar no calcanhar, o que conferir?",
+          "alternativas": [
+            "As mãos fechadas na cabeça dele",
+            "As pernas abertas nos dois lados",
+            "As pernas fechadas abaixo do pé",
+            "As pernas fechadas acima do joelho"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "A cabeça está longe.",
+            "Abertas, ele sai.",
+            "No pé, o joelho dele gira livre.",
+            "Com o joelho solto não há controle."
+          ]
+        },
+        {
+          "id": "RP95-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.1",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Você para no meio da volta para olhar. O que ele faz?",
+          "alternativas": [
+            "Deixa a perna e espera",
+            "Tira a perna e passa",
+            "Pega a gola e puxa",
+            "Rola junto e fecha a guarda"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Ele não vai esperar.",
+            "O giro inteiro não dá esse tempo.",
+            "Ele prefere sair dali.",
+            "Ele está em pé e livre."
+          ]
+        },
+        {
+          "id": "RP95-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "PE08.passos.0",
+            "objetivo"
+          ],
+          "enunciado": "O saddle também se monta do chão, com calma. Quando rolar em pé vale a pena?",
+          "alternativas": [
+            "Quando ele já está sentado",
+            "Quando ele não deixa você derrubar",
+            "Quando ele está de costas",
+            "Quando ele está muito cansado"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Sentado, entre com calma.",
+            "Pega de surpresa quem defende bem em cima.",
+            "De costas, pegue as costas.",
+            "Isso não abre a entrada."
+          ]
+        },
+        {
+          "id": "RP95-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "passos.3"
+          ],
+          "enunciado": "Ele recuou a perna no meio do seu rolamento. Qual é a saída mais segura?",
+          "alternativas": [
+            "Pular na outra perna dele",
+            "Terminar o giro e fechar a guarda",
+            "Ficar de costas e soltar tudo",
+            "Parar o giro e levantar o pescoço"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Pular nela machuca os dois.",
+            "Com os pés nele, você está protegido.",
+            "Ele passa direto.",
+            "Parar no ombro força o pescoço."
+          ]
+        },
+        {
+          "id": "RP95-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.4"
+          ],
+          "enunciado": "Ele caiu com o joelho preso entre as suas pernas e gritou. O que fazer?",
+          "alternativas": [
+            "Fechar as pernas na hora",
+            "Levantar com a perna dele",
+            "Girar as pernas devagar",
+            "Abrir as pernas e parar"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Fechar aumenta a torção.",
+            "Primeiro solte.",
+            "Girar é o que lesiona.",
+            "Presa, a queda torce o joelho."
+          ]
+        }
+      ],
+      "ancora_memoria": "Baixo o corpo, passo, rolo de ombro perto, prendo o joelho, fecho.",
+      "dica_drill": "Um minuto, sem parceiro em pé: role e feche as pernas em um colchonete."
+    }
+  },
+  {
+    "id": "RP96",
+    "nome": "Da single-leg X para o saddle",
+    "bloco": 21,
+    "nivel": 5,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "Single-leg X – por baixo",
+    "posicao_chegada": "Saddle (inside sankaku) – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Trocar a perna de fora por cima da coxa dele e fechar as duas em triângulo",
+    "prerequisito": "Single-leg X firme, com o pé dele preso no seu peito",
+    "passos": [
+      "Colar o pé dele no peito",
+      "Subir o quadril para tirar a base",
+      "Girar o corpo na direção da perna presa",
+      "Passar a perna de fora por cima da coxa dele",
+      "Fechar as pernas em triângulo, acima do joelho"
+    ],
+    "pontos_atencao": [
+      "Tirar a base antes de girar",
+      "As pernas fecham acima do joelho dele",
+      "Quadril colado no quadril dele"
+    ],
+    "erro_comum": "Girar com ele bem apoiado e perder a perna",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Tenta puxar o joelho para fora antes de fechar",
+    "continuacao": "PE07",
+    "conexoes": [
+      "G11",
+      "PE08",
+      "PE01",
+      "PE07"
+    ],
+    "videos": [
+      {
+        "youtube_id": "1w_p_kUhtII",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=1w_p_kUhtII",
+        "conferido": {
+          "titulo": "Saddle Entry from Single Leg X- GE Online Series - Episode 21 -",
+          "canal": "Grappling Education",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "1Z8fLJHdtKM",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=1Z8fLJHdtKM",
+        "conferido": {
+          "titulo": "Saddle Entry From Single Leg X Guard",
+          "canal": "The Jiu-Jitsu Therapist",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Com a perna fechada, qualquer giro torce o joelho. Pare no controle.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "RP96",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-21-c.json",
+      "perguntas": [
+        {
+          "id": "RP96-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.1"
+          ],
+          "enunciado": "Você está na single-leg X, e ele está firme nos dois pés. O que vem antes de girar?",
+          "alternativas": [
+            "Baixar o quadril dele",
+            "Soltar o pé dele",
+            "Subir o quadril dele",
+            "Puxar a gola dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Baixo, ele pesa em você.",
+            "Solto, ele sai andando.",
+            "Sem base, ele não tira o joelho.",
+            "A gola não levanta a perna."
+          ]
+        },
+        {
+          "id": "RP96-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "passos.0"
+          ],
+          "enunciado": "Você girou, e a perna dele não estava mais lá. O que não estava colado?",
+          "alternativas": [
+            "O pé dele no chão",
+            "O seu pé na cintura dele",
+            "O pé dele no seu peito",
+            "O braço dele no seu tronco"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "No chão ele anda.",
+            "Esse sai mesmo na troca.",
+            "Colado, ele vira junto com você.",
+            "O braço não segura a perna."
+          ]
+        },
+        {
+          "id": "RP96-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "objetivo"
+          ],
+          "enunciado": "Por que fechar as pernas acima do joelho, e não na canela?",
+          "alternativas": [
+            "A canela é mais fraca que o pé",
+            "A canela é por onde ele escapa",
+            "Pelo joelho é que ele ataca",
+            "Pelo joelho é que ele escapa"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Força não é o motivo.",
+            "A canela segue o joelho.",
+            "Quem ataca é você.",
+            "Trancado ali, a perna toda para."
+          ]
+        },
+        {
+          "id": "RP96-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "PE07.passos.0"
+          ],
+          "enunciado": "O triângulo fechou, e a perna dele está presa. Em treino comum, o que fazer antes de tocar no calcanhar?",
+          "alternativas": [
+            "Soltar o joelho dele",
+            "Combinar com o parceiro",
+            "Subir na montada",
+            "Girar o tronco depressa"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Solto, a torção fica pior.",
+            "Essa chave lesiona antes de doer.",
+            "Você está nas pernas.",
+            "É o que mais machuca."
+          ]
+        },
+        {
+          "id": "RP96-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2",
+            "reacao_parceiro"
+          ],
+          "enunciado": "O seu quadril ficou longe do dele. O que o joelho dele encontra?",
+          "alternativas": [
+            "Um vão para bater",
+            "Um peso para parar",
+            "Um pé para sair",
+            "Um espaço para sair"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Joelho não bate aqui.",
+            "A trava é o quadril perto.",
+            "O seu pé está no triângulo.",
+            "Colado, não há por onde puxar."
+          ]
+        },
+        {
+          "id": "RP96-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "PE01.passos.1",
+            "objetivo"
+          ],
+          "enunciado": "O ashi garami também prende essa perna. O que o saddle prende melhor?",
+          "alternativas": [
+            "A linha do ombro",
+            "O braço dele inteiro",
+            "O joelho dele inteiro",
+            "A linha do pé"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O ombro fica livre.",
+            "A mão não é presa.",
+            "As duas pernas fecham em volta.",
+            "O pé fica nos seus braços."
+          ]
+        },
+        {
+          "id": "RP96-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "passos.3"
+          ],
+          "enunciado": "Ele puxa o joelho para fora enquanto você passa a perna. O que acelera?",
+          "alternativas": [
+            "A sua perna por cima da coxa",
+            "A sua cabeça por cima dele",
+            "A sua mão por cima dele",
+            "A sua perna por baixo da coxa"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Ela fecha a porta antes do joelho sair.",
+            "Cabeça não fecha.",
+            "A mão segura o pé.",
+            "Por baixo, ele sai por cima."
+          ]
+        },
+        {
+          "id": "RP96-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.4"
+          ],
+          "enunciado": "No controle, ele virou o corpo depressa para fugir. O que você deve fazer com as pernas?",
+          "alternativas": [
+            "Apertar e não deixar girar",
+            "Apertar e puxar o pé",
+            "Afrouxar e deixar girar",
+            "Esticar e chutar longe"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Contra o giro, algo rasga.",
+            "Isso soma torção.",
+            "Presas, elas torcem o joelho dele.",
+            "Chutar machuca."
+          ]
+        }
+      ],
+      "ancora_memoria": "Pé no peito, subo, giro para a perna, passo por cima, triângulo.",
+      "dica_drill": "Um minuto: troque da single-leg X para o saddle e volte, sem chave."
+    }
+  },
+  {
+    "id": "RP97",
+    "nome": "Da canela na canela para a single-leg X",
+    "bloco": 21,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda sentada – por baixo",
+    "posicao_chegada": "Single-leg X – por baixo",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Puxar o peso dele para a perna da canela e escorregar o quadril para baixo",
+    "prerequisito": "Canela na canela, com a perna dele abraçada",
+    "passos": [
+      "Encostar a canela na dele e abraçar a perna",
+      "Segurar a manga ou o punho do mesmo lado",
+      "Puxar ele para a frente, em cima da canela",
+      "Escorregar o quadril para baixo dele",
+      "Enrolar a perna de dentro e pôr o outro pé no quadril"
+    ],
+    "pontos_atencao": [
+      "O peso dele vem antes da entrada",
+      "Quadril embaixo, e não na frente",
+      "Pé no quadril empurrando logo"
+    ],
+    "erro_comum": "Trocar as pernas com ele longe e leve",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Tira o peso da perna e dá um passo para trás",
+    "continuacao": "RA08",
+    "conexoes": [
+      "GM12",
+      "GM04",
+      "R24",
+      "RA08",
+      "RP69"
+    ],
+    "videos": [
+      {
+        "youtube_id": "BWuZVvfHrNw",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=BWuZVvfHrNw",
+        "conferido": {
+          "titulo": "04 Enter Single Leg X Guard From Shin To Shin",
+          "canal": "TurboNinjaKilla",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "MRRKotYuRY8",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=MRRKotYuRY8",
+        "conferido": {
+          "titulo": "SHIN TO SHIN TO ONE-LEG X - NO-GI OPEN GUARD",
+          "canal": "Tony Casarez",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "O pé fica no quadril, sem cruzar para o outro lado do corpo dele.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "RP97",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-21-d.json",
+      "perguntas": [
+        {
+          "id": "RP97-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.2"
+          ],
+          "enunciado": "A canela está na dele, e o peso dele está todo na outra perna. O que fazer antes de escorregar?",
+          "alternativas": [
+            "Empurrar ele para cima",
+            "Levar ele para a outra perna",
+            "Puxar ele para esta perna",
+            "Trazer esta perna para o lado"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Atrás ele recua.",
+            "Piora: esta fica livre.",
+            "Perna carregada não sai do lugar.",
+            "Ele tira a perna e anda."
+          ]
+        },
+        {
+          "id": "RP97-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Você trocou as pernas, e ele só deu um passo para trás. O que faltava na perna que você abraçou?",
+          "alternativas": [
+            "O seu peso",
+            "O peso dele",
+            "A mão livre dele",
+            "O pé do outro lado"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Você está embaixo.",
+            "Leve, a perna sai com um passo.",
+            "A mão não segura perna.",
+            "O pé vai no quadril depois."
+          ]
+        },
+        {
+          "id": "RP97-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "objetivo"
+          ],
+          "enunciado": "Por que o quadril tem que chegar embaixo dele?",
+          "alternativas": [
+            "Dali a mão descansa",
+            "Dali o empurrão afasta",
+            "De baixo ele não acha o pé",
+            "De baixo o empurrão levanta"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Descanso não é o motivo.",
+            "Afastar é quando está na frente.",
+            "Ver não muda nada.",
+            "Na frente, só afasta."
+          ]
+        },
+        {
+          "id": "RP97-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "RA08.passos.0",
+            "reacao_parceiro"
+          ],
+          "enunciado": "A single-leg X está montada, e ele fica reto em pé. Qual é o caminho para raspar?",
+          "alternativas": [
+            "Fechar a guarda e puxar",
+            "Soltar o pé e levantar",
+            "Levantar o quadril e empurrar",
+            "Baixar o quadril e puxar"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Você já tem a posição.",
+            "Solto, ele vai embora.",
+            "Alto, ele perde os dois pés de apoio.",
+            "Baixo, ele senta em você."
+          ]
+        },
+        {
+          "id": "RP97-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.4"
+          ],
+          "enunciado": "Você entrou embaixo, mas deixou o pé de fora no chão. O que ele faz?",
+          "alternativas": [
+            "Senta longe de você",
+            "Fecha a guarda em você",
+            "Levanta você do chão",
+            "Senta em cima de você"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Perto é mais fácil.",
+            "Ele está por cima.",
+            "Ele quer pesar.",
+            "O pé no quadril é a coluna que segura."
+          ]
+        },
+        {
+          "id": "RP97-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "RP69.passos.4",
+            "objetivo"
+          ],
+          "enunciado": "Da mesma guarda dá para raspar direto. Quando preferir esta troca?",
+          "alternativas": [
+            "Quando ele fica de costas",
+            "Quando ele fica em pé, reto",
+            "Quando ele está caindo na frente",
+            "Quando ele fica de joelhos"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "De costas, vá atrás.",
+            "Reto, ele não cai com o puxão.",
+            "Caindo, raspe.",
+            "De joelhos não há perna para subir."
+          ]
+        },
+        {
+          "id": "RP97-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "passos.1"
+          ],
+          "enunciado": "Ele quer dar um passo para trás. O que segura ele perto?",
+          "alternativas": [
+            "A manga junto com a perna",
+            "O pé junto com o chão",
+            "A manga e a mão no chão",
+            "A gola e a perna solta"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Duas âncoras: em cima e embaixo.",
+            "Falta segurar o tronco.",
+            "Embaixo ele fica livre.",
+            "Perna solta anda."
+          ]
+        },
+        {
+          "id": "RP97-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.3",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "O seu pé está no quadril, você empurra, e ele nem se mexe. O que ficou longe?",
+          "alternativas": [
+            "O seu quadril",
+            "A sua cabeça",
+            "O seu ombro",
+            "O joelho dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "De longe a perna chega esticada e fraca.",
+            "A cabeça fica longe mesmo.",
+            "O ombro fica no chão.",
+            "O joelho está entre as suas pernas."
+          ]
+        }
+      ],
+      "ancora_memoria": "Canela, abraço, puxo o peso, escorrego embaixo, pé no quadril.",
+      "dica_drill": "Um minuto: da canela na canela, entre e saia da single-leg X."
+    }
+  },
+  {
+    "id": "RP98",
+    "nome": "Da borboleta para a single-leg X",
+    "bloco": 21,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Guarda borboleta – por baixo",
+    "posicao_chegada": "Single-leg X – por baixo",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Levantar uma perna dele com o gancho e entrar com o quadril por baixo",
+    "prerequisito": "Borboleta sentada, com um gancho por dentro da coxa",
+    "passos": [
+      "Segurar o tornozelo do lado do gancho",
+      "Levantar essa perna com o gancho",
+      "Fugir com o quadril para fora",
+      "Entrar com o quadril por baixo dele",
+      "Pôr o pé de fora no quadril e apertar os joelhos"
+    ],
+    "pontos_atencao": [
+      "O tornozelo preso não deixa ele recuar",
+      "Levantar antes de entrar",
+      "Joelhos apertados na perna dele"
+    ],
+    "erro_comum": "Entrar de frente, sem levantar a perna",
+    "principios": [
+      {
+        "id": "kuzushi",
+        "principal": true
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Senta para trás ou empurra o joelho de fora",
+    "continuacao": "RA08",
+    "conexoes": [
+      "R09",
+      "GM04",
+      "R24",
+      "RA08",
+      "RP70"
+    ],
+    "videos": [
+      {
+        "youtube_id": "hRCQV_tATXA",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=hRCQV_tATXA",
+        "conferido": {
+          "titulo": "Single Leg X Entry From Butterfly Guard by Kyle \"The Bull\" Sleeman",
+          "canal": "BJJ Fanatics",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "C7TO2e5O3xs",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=C7TO2e5O3xs",
+        "conferido": {
+          "titulo": "3 Single Leg X Entries From Butterfly Guard",
+          "canal": "Aaron Benzrihem bjj",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Se ele cair sentado, abra os joelhos para não travar a perna dele.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "RP98",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-21-d.json",
+      "perguntas": [
+        {
+          "id": "RP98-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.1"
+          ],
+          "enunciado": "Você segura o tornozelo dele na borboleta. O que fazer antes de entrar por baixo?",
+          "alternativas": [
+            "Baixar a perna com o gancho",
+            "Levantar a perna com a mão",
+            "Levantar a perna com o gancho",
+            "Soltar a perna do gancho"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Baixa, não há vão.",
+            "A mão segura; quem levanta é o gancho.",
+            "O vão embaixo dela é a sua entrada.",
+            "Sem gancho ele se assenta."
+          ]
+        },
+        {
+          "id": "RP98-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Você entrou, e ele sentou em cima do seu gancho. De que jeito você entrou?",
+          "alternativas": [
+            "De frente para ele",
+            "De lado, fora do peso dele",
+            "Por baixo da perna dele",
+            "Depois de levantar"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Fugindo para fora, você passa ao lado do peso.",
+            "De lado é o certo.",
+            "Ali o peso não chega.",
+            "Esse é o tempo bom."
+          ]
+        },
+        {
+          "id": "RP98-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.0"
+          ],
+          "enunciado": "Por que segurar o tornozelo desde o começo?",
+          "alternativas": [
+            "Ele não consegue dar um grito",
+            "Ele não consegue dar o passo",
+            "Ele não consegue empurrar",
+            "Ele não consegue dar as costas"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Isso não segura ninguém.",
+            "Sem o passo, a perna fica ali para você.",
+            "As mãos dele estão livres.",
+            "Sentar ele ainda pode."
+          ]
+        },
+        {
+          "id": "RP98-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "RA08.passos.0",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Você chegou à single-leg X, e ele empurra o seu joelho de fora. O que fazer logo?",
+          "alternativas": [
+            "Baixar o quadril e abrir a perna",
+            "Soltar o pé e pegar a gola",
+            "Virar o quadril e dar as costas",
+            "Subir o quadril e tirar a base"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Ele passa por esse lado.",
+            "O pé no quadril é a trava.",
+            "Virado, ele passa.",
+            "No ar, ele larga o joelho para se segurar."
+          ]
+        },
+        {
+          "id": "RP98-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.4"
+          ],
+          "enunciado": "Os seus joelhos ficaram abertos depois da entrada. O que a perna dele faz?",
+          "alternativas": [
+            "Escapa junto com eles",
+            "Escapa por cima deles",
+            "Sai pelo meio deles",
+            "Fica presa neles"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Ela sai sozinha.",
+            "O meio é mais fácil.",
+            "Apertados, eles são a trava.",
+            "Abertos não prendem."
+          ]
+        },
+        {
+          "id": "RP98-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "RP70.passos.4",
+            "objetivo"
+          ],
+          "enunciado": "Da borboleta também se vai para a guarda X. Qual é a diferença ali?",
+          "alternativas": [
+            "Um gancho em cada perna",
+            "Os dois pés no quadril",
+            "Os dois pés no chão",
+            "Os dois ganchos na mesma perna"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Isso é a própria borboleta.",
+            "Isso é outra guarda aberta.",
+            "No chão não há guarda.",
+            "Aqui, um pé fica no quadril."
+          ]
+        },
+        {
+          "id": "RP98-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "passos.2"
+          ],
+          "enunciado": "Ele senta para trás quando você tenta entrar. O que isso oferece?",
+          "alternativas": [
+            "A chance de ficar por cima",
+            "A pausa para arrumar a manga",
+            "A volta para fechar a guarda",
+            "A entrada para ficar por baixo"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Sentado, ele já está meio raspado.",
+            "Pausa devolve a base.",
+            "Longe, as pernas não alcançam.",
+            "Sentado, não há vão embaixo."
+          ]
+        },
+        {
+          "id": "RP98-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.3",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "A perna subiu, mas quando você entrou ela já tinha descido. O que demorou?",
+          "alternativas": [
+            "O pé dele para descer",
+            "O seu gancho para subir",
+            "O seu quadril",
+            "A sua mão"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Ele foi rápido, não lento.",
+            "O gancho já tinha feito a parte dele.",
+            "Levantar e entrar são quase um tempo só.",
+            "A mão já estava no tornozelo."
+          ]
+        }
+      ],
+      "ancora_memoria": "Tornozelo, levanto com o gancho, fujo, entro embaixo, pé no quadril.",
+      "dica_drill": "Um minuto: da borboleta, entre na single-leg X e volte."
+    }
+  },
+  {
+    "id": "RP99",
+    "nome": "Entrar na 50/50 sentando",
+    "bloco": 21,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "50/50",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Sentar já com a perna da frente dele presa entre as suas",
+    "prerequisito": "Uma pegada firme na manga, no punho ou na nuca",
+    "passos": [
+      "Segurar a manga ou a nuca",
+      "Baixar e pegar o tornozelo da perna da frente",
+      "Sentar perto do pé dele",
+      "Passar a sua perna entre as pernas dele, enrolando por fora",
+      "Fechar o gancho atrás do joelho e ficar de frente"
+    ],
+    "pontos_atencao": [
+      "O tornozelo preso antes de sentar",
+      "Sentar perto, e não longe",
+      "Gancho atrás do joelho logo"
+    ],
+    "erro_comum": "Sentar longe e deixar ele puxar a perna",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      },
+      {
+        "id": "espaco",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Recua a perna antes de você sentar",
+    "continuacao": "RA10",
+    "conexoes": [
+      "GM13",
+      "GM06",
+      "R24",
+      "RA10"
+    ],
+    "videos": [
+      {
+        "youtube_id": "nNg9HrxUHqM",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=nNg9HrxUHqM",
+        "conferido": {
+          "titulo": "50/50 Entry from Open Guard by Fellipe Andrew",
+          "canal": "BJJ Fanatics",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Os dois ficam com o joelho preso. Ninguém gira o corpo de uma vez.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "RP99",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-21-d.json",
+      "perguntas": [
+        {
+          "id": "RP99-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.1"
+          ],
+          "enunciado": "Você tem a manga dele e quer sentar. O que a outra mão pega antes?",
+          "alternativas": [
+            "O tornozelo mais perto",
+            "A gola do outro lado",
+            "O tornozelo de trás",
+            "O chão atrás de você"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Com ele na mão, o pé não recua.",
+            "Em cima não segura o passo.",
+            "O da frente é o que você quer.",
+            "Apoiar cedo solta ele."
+          ]
+        },
+        {
+          "id": "RP99-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Você sentou e ficou esticado, segurando só a ponta do pé dele. O que errou?",
+          "alternativas": [
+            "O lado na hora de sentar",
+            "A altura na hora de sentar",
+            "A distância até o pé dele",
+            "A pegada na hora de sentar"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O lado estava certo.",
+            "Todo mundo senta no chão.",
+            "Perto, a perna entra dobrada.",
+            "A pegada só não chegou."
+          ]
+        },
+        {
+          "id": "RP99-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.4"
+          ],
+          "enunciado": "Por que o gancho vai atrás do joelho dele?",
+          "alternativas": [
+            "Ali a mão dele não alcança",
+            "Ali a perna não sai reta",
+            "Ali a perna não fica presa",
+            "Dali o pé não sai do chão"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "A mão dele ainda alcança.",
+            "Dobrada, ela fica presa em você.",
+            "É onde ela mais prende.",
+            "O pé pode tocar o chão."
+          ]
+        },
+        {
+          "id": "RP99-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "RA10.passos.1",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Os dois estão sentados, com as pernas presas uma na outra. Quem ganha a raspagem?",
+          "alternativas": [
+            "Quem deita o tronco primeiro",
+            "Quem solta primeiro o pé",
+            "Quem sobe o tronco primeiro",
+            "Quem aperta mais a perna"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Deitado, você vira o de baixo.",
+            "Soltar desfaz tudo.",
+            "Sentado e virado para a perna presa, você sobe.",
+            "Apertar trava os dois."
+          ]
+        },
+        {
+          "id": "RP99-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.2",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Você sentou sem segurar o pé, e ele percebeu. O que ele faz?",
+          "alternativas": [
+            "Avança e senta junto",
+            "Recua e puxa a guarda",
+            "Recua e passa a guarda",
+            "Avança e entrega o pé"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Ele prefere passar.",
+            "Você já está embaixo.",
+            "Com o pé preso, ele não recua.",
+            "Ele não entrega de graça."
+          ]
+        },
+        {
+          "id": "RP99-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "GM13.passos.2",
+            "objetivo"
+          ],
+          "enunciado": "Na puxada de guarda comum os pés vão no quadril. E aqui?",
+          "alternativas": [
+            "O pé já entra no braço",
+            "A perna já entra nas costas",
+            "A perna já entra na dele",
+            "A mão já entra no pé dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Isso é a aranha.",
+            "Isso é guarda fechada.",
+            "Você cai dentro da posição.",
+            "A mão ajuda, mas a perna prende."
+          ]
+        },
+        {
+          "id": "RP99-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "prerequisito"
+          ],
+          "enunciado": "Ele está com o peso atrás, pronto para recuar. O que fazer antes de sentar?",
+          "alternativas": [
+            "Empurrar ele para trás",
+            "Sentar mais depressa",
+            "Puxar ele para a frente",
+            "Soltar a manga dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Aí ele recua mais.",
+            "Rápido e longe dá no mesmo.",
+            "Com peso na frente, o pé fica plantado.",
+            "Solto, ele escolhe a distância."
+          ]
+        },
+        {
+          "id": "RP99-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.3"
+          ],
+          "enunciado": "Você enrolou a perna e virou o corpo de uma vez, e ele gritou. O que sofreu?",
+          "alternativas": [
+            "O ombro dele",
+            "A mão livre dele",
+            "O pescoço solto dele",
+            "O joelho dele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Nada prende o ombro.",
+            "A manga não machuca assim.",
+            "Ele está sentado, livre.",
+            "Preso, ele não acompanha o giro."
+          ]
+        }
+      ],
+      "ancora_memoria": "Pegada, tornozelo, sento perto, enrolo por fora, gancho no joelho.",
+      "dica_drill": "Um minuto: sente e entre na 50/50, sem chave, e levante."
+    }
+  },
+  {
+    "id": "WQ03",
+    "nome": "Da mão na nuca ao dois contra um",
+    "bloco": 21,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "Em pé",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Tirar a mão dele da nuca e prender esse braço com os seus dois",
+    "prerequisito": "Em pé, com a mão dele pesando na sua nuca",
+    "passos": [
+      "Subir o ombro do lado da mão que pesa em você",
+      "Empurrar o cotovelo dele para cima",
+      "Segurar o punho com a outra mão e virar o corpo",
+      "Entrar com a mão livre fundo na axila e colar o braço no peito",
+      "Pôr a cabeça no ombro dele e andar para esse lado"
+    ],
+    "pontos_atencao": [
+      "O cotovelo dele sai antes da mão",
+      "Braço dele colado no seu peito",
+      "Andar em volta, e não ficar de frente"
+    ],
+    "erro_comum": "Puxar só a mão dele, com o cotovelo ainda no seu peito",
+    "principios": [
+      {
+        "id": "pegadas",
+        "principal": true
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      },
+      {
+        "id": "postura",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Dá um passo à frente com a perna desse lado para puxar o braço",
+    "continuacao": "Q07",
+    "conexoes": [
+      "Q07",
+      "NE01",
+      "D15",
+      "NE05"
+    ],
+    "videos": [
+      {
+        "youtube_id": "56_m6088hjE",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=56_m6088hjE",
+        "conferido": {
+          "titulo": "Heavy Collar Tie - Outside Position with the Russian 2-on1",
+          "canal": "Brian Glick",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "aGtvhlx70rY",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=aGtvhlx70rY",
+        "conferido": {
+          "titulo": "How to Use the Russian Tie by Jeff Glover",
+          "canal": "BJJ Fanatics",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Prenda o braço dobrado: esticado no seu peito, ele força o cotovelo.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "WQ03",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-21-c.json",
+      "perguntas": [
+        {
+          "id": "WQ03-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "passos.1"
+          ],
+          "enunciado": "Em pé, a mão dele pesa na sua nuca, e o cotovelo aperta o seu peito. Qual parte do braço você move primeiro?",
+          "alternativas": [
+            "A mão, puxando para a frente",
+            "O punho, dobrando para dentro da sua axila",
+            "O ombro, empurrando para trás",
+            "O cotovelo dele, levantando"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "O cotovelo trava no seu peito.",
+            "O cotovelo ainda trava no seu peito.",
+            "Ele empurra de volta.",
+            "Com ele alto, a mão perde o peso."
+          ]
+        },
+        {
+          "id": "WQ03-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Você puxa o punho com as duas mãos, e o braço não sai. Onde ele está apoiado?",
+          "alternativas": [
+            "No seu próprio peito, pelo cotovelo",
+            "No quadril dele, pelo antebraço",
+            "No seu ombro, pela palma",
+            "Na faixa dele, pela outra mão"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Solte o apoio e o braço vem.",
+            "O antebraço está no alto.",
+            "A palma está na nuca.",
+            "A outra mão não segura este braço."
+          ]
+        },
+        {
+          "id": "WQ03-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.3"
+          ],
+          "enunciado": "O que muda quando o braço dele está grudado no seu tronco?",
+          "alternativas": [
+            "A cabeça dele fica fora de alcance",
+            "O tronco dele fica preso, e não o braço",
+            "O tronco ajuda as mãos",
+            "O peso dele sai do pé e sobe para você"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Ela fica bem perto.",
+            "O tronco gira; quem está preso é o braço.",
+            "Longe, seriam só as suas mãos.",
+            "O peso continua com ele."
+          ]
+        },
+        {
+          "id": "WQ03-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "Q07.passos.0"
+          ],
+          "enunciado": "Para soltar o braço, ele avançou a perna desse mesmo lado. O que ficou ao seu alcance?",
+          "alternativas": [
+            "O espaço por baixo da axila dele",
+            "As costas, por cima do ombro",
+            "A coxa que entrou no seu espaço",
+            "O pé de trás"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Você já está com o braço ali.",
+            "Ele acabou de se virar para você.",
+            "Ela veio para a frente sozinha: é o single leg.",
+            "Ele ficou longe, com a base dele."
+          ]
+        },
+        {
+          "id": "WQ03-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.4"
+          ],
+          "enunciado": "Você montou o dois contra um e ficou parado, de frente. O que a mão livre dele faz?",
+          "alternativas": [
+            "Alcança a sua cabeça",
+            "Alcança a sua perna de trás",
+            "Solta o braço preso sozinha",
+            "Empurra o seu joelho para dentro"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Andando para o lado, ela não chega.",
+            "Longe demais para quem está em pé.",
+            "Uma mão não vence duas.",
+            "O joelho está longe dela."
+          ]
+        },
+        {
+          "id": "WQ03-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "NE01.passos.0",
+            "prerequisito"
+          ],
+          "enunciado": "O dois contra um comum começa pegando o punho parado. De onde vem o punho aqui?",
+          "alternativas": [
+            "Do braço que ele deixou para trás",
+            "Da mão que ele pôs na sua nuca",
+            "Da mão que ele apoiou no chão",
+            "Da pegada dele na sua manga"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Esse está longe.",
+            "Ele entrega o braço para segurar você.",
+            "Vocês estão em pé.",
+            "Isso é outra quebra."
+          ]
+        },
+        {
+          "id": "WQ03-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.4",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "Braço dele no seu peito, a sua cabeça no ombro dele. Para onde andar?",
+          "alternativas": [
+            "Para baixo do braço dele, entrando na axila",
+            "Para trás, em linha reta",
+            "Para o lado que você já domina",
+            "Em volta dele, do lado livre"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Você soltaria o braço que prendeu.",
+            "Ele acompanha e se solta.",
+            "As costas dele aparecem.",
+            "É onde ele alcança você."
+          ]
+        },
+        {
+          "id": "WQ03-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.3",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "A mão que entrou na axila ficou rasa. Ele puxa, e o braço sai. O que faltou?",
+          "alternativas": [
+            "Apertar o punho dele com força",
+            "Trocar o lado da cabeça",
+            "Entrar até o alto da axila",
+            "Dobrar mais os seus joelhos"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O punho não segura o ombro.",
+            "A cabeça ajuda, mas o braço saiu antes.",
+            "Fundo, o cotovelo não escapa.",
+            "Altura não prende o braço."
+          ]
+        }
+      ],
+      "ancora_memoria": "Ombro alto, cotovelo dele sobe, pego o punho, entro na axila, ando.",
+      "dica_drill": "Um minuto: o parceiro põe a mão na sua nuca, e você chega ao dois contra um."
+    }
+  },
+  {
+    "id": "WQ16",
+    "nome": "Entrada baixa no calcanhar (low single)",
+    "bloco": 21,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "4 apoios – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Entrar rente ao chão, prender o calcanhar e empurrar a canela com o ombro",
+    "prerequisito": "Saber entrar com o joelho no chão sem bater o joelho",
+    "passos": [
+      "Medir a distância com a mão na cabeça dele",
+      "Mudar de nível e entrar com o joelho rente ao chão",
+      "Pegar o calcanhar da perna da frente",
+      "Encostar a cabeça e o ombro na canela e empurrar",
+      "Dar a volta por trás e alcançar o quadril de longe"
+    ],
+    "pontos_atencao": [
+      "A pegada é no calcanhar, e não no joelho",
+      "Cabeça do lado da perna, e não na frente",
+      "Não parar na perna: seguir para trás dele"
+    ],
+    "erro_comum": "Ficar parado abraçando o pé, com a cabeça na frente dele",
+    "principios": [
+      {
+        "id": "timing",
+        "principal": true
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Cai de joelhos e apoia as mãos no chão",
+    "continuacao": "C01",
+    "conexoes": [
+      "Q07",
+      "C01",
+      "NE10"
+    ],
+    "videos": [
+      {
+        "youtube_id": "L-_Xlo2nl2c",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=L-_Xlo2nl2c",
+        "conferido": {
+          "titulo": "The Low Single Leg Takedown",
+          "canal": "Wrestling University - Takedowns for Jiu Jitsu",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "A8ys3e6w69Q",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=A8ys3e6w69Q",
+        "conferido": {
+          "titulo": "John Smith teaches his legendary low single | 6x World & Olympic Champion",
+          "canal": "FloWrestling",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Deslize o joelho, sem bater. Empurre a canela para trás, nunca o joelho para o lado.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "WQ16",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-21-c.json",
+      "perguntas": [
+        {
+          "id": "WQ16-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "passos.1"
+          ],
+          "enunciado": "Ele está em pé, com a perna da frente pesada no chão. Você quer entrar embaixo. Como saber a hora de descer?",
+          "alternativas": [
+            "Com um pulo para a frente",
+            "Com a mão na cabeça dele, medindo",
+            "Com os olhos nos pés dele, parado",
+            "Com as mãos na faixa dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Você chega alto e desequilibrado.",
+            "Descer de longe é cair no chão.",
+            "Olhar para baixo avisa e curva você.",
+            "Isso é outra distância."
+          ]
+        },
+        {
+          "id": "WQ16-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "Você abraçou o pé, parou, e ele deitou o peito nas suas costas. O que faltou depois da pegada?",
+          "alternativas": [
+            "Ir para trás dele",
+            "Dobrar os joelhos e levantar com o pé no peito",
+            "Apertar o pé com os joelhos",
+            "Puxar o pé para o seu peito"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "A pegada é o começo do caminho.",
+            "Com o peso dele em cima, você não sobe.",
+            "Apertar parado chama o peso dele.",
+            "Com ele em cima, o pé não vem."
+          ]
+        },
+        {
+          "id": "WQ16-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.3",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Calcanhar preso, ombro na canela. Por que ele cai?",
+          "alternativas": [
+            "A outra perna tropeça em você",
+            "O joelho dele torce para dentro",
+            "O quadril dele sai do chão e gira em cima de você",
+            "O pé não acompanha a perna"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Pode ser, mas não é o plano.",
+            "Isso machuca; empurre para trás.",
+            "Isso é queda de quadril.",
+            "É uma alavanca bem comprida."
+          ]
+        },
+        {
+          "id": "WQ16-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "C01.passos.0"
+          ],
+          "enunciado": "Ele caiu de joelhos, com as mãos no chão, e você está atrás. O que vem agora?",
+          "alternativas": [
+            "Puxar o pé até ele deitar",
+            "Entrar por baixo do quadril e levantar ele",
+            "Voltar a ficar em pé, de frente",
+            "Pesar nas costas dele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Ele se levanta com a outra perna.",
+            "Ele já caiu: não precisa levantar.",
+            "Você devolve a queda.",
+            "Você já chegou nos 4 apoios por cima."
+          ]
+        },
+        {
+          "id": "WQ16-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.3"
+          ],
+          "enunciado": "A sua cabeça entrou bem na frente da perna dele. O que ele faz?",
+          "alternativas": [
+            "Cai mais depressa para trás",
+            "Entrega o calcanhar mais fácil",
+            "Empurra ela para baixo e sai",
+            "Perde o apoio do outro pé"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "A sua cabeça não empurra de frente.",
+            "Ele recua o pé.",
+            "Do lado da perna, ele não acha a sua cabeça.",
+            "O outro pé está livre."
+          ]
+        },
+        {
+          "id": "WQ16-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "Q07.passos.0",
+            "passos.2"
+          ],
+          "enunciado": "No single leg comum, você pega na altura do joelho. O que a pegada baixa evita?",
+          "alternativas": [
+            "O uso da cabeça e do ombro",
+            "A necessidade de mudar de nível",
+            "O peso do quadril dele em cima de você",
+            "A chance de ele cair de frente"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O ombro é o que empurra.",
+            "Aqui você desce até mais.",
+            "Lá embaixo, o sprawl chega atrasado.",
+            "Ele cai de joelhos com frequência."
+          ]
+        },
+        {
+          "id": "WQ16-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.4",
+            "objetivo"
+          ],
+          "enunciado": "O pé está preso e ele cambaleia, ainda em pé. A sua mão livre procura o quê?",
+          "alternativas": [
+            "O quadril de longe",
+            "O punho mais próximo",
+            "O tatame, na sua frente",
+            "A dobra do joelho livre, por dentro da perna"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Ela ajuda você a chegar atrás.",
+            "O punho não segura a queda.",
+            "Apoiado, você para.",
+            "Pode derrubar, mas não leva você para trás dele."
+          ]
+        },
+        {
+          "id": "WQ16-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.1",
+            "objetivo"
+          ],
+          "enunciado": "Você desceu, e o seu joelho bateu com força no tatame. Como ele devia chegar?",
+          "alternativas": [
+            "Depois do peito no chão",
+            "Primeiro, com todo o peso",
+            "Deslizando para a frente",
+            "Junto com o outro, parado"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Deitado, você não entra.",
+            "É assim que ele machuca.",
+            "O corpo entra; o joelho acompanha.",
+            "Dois joelhos parados travam você."
+          ]
+        }
+      ],
+      "ancora_memoria": "Meço, desço rente, calcanhar, ombro na canela, dou a volta.",
+      "dica_drill": "Um minuto: entrada baixa com o joelho deslizando, sem derrubar."
+    }
+  },
+  {
+    "id": "WQ18",
+    "nome": "Entrada alta na coxa (high crotch)",
+    "bloco": 21,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Entrar fundo e abraçar a coxa lá em cima, perto do quadril",
+    "prerequisito": "Saber mudar de nível com as costas retas",
+    "passos": [
+      "Abrir caminho com a mão na nuca ou com um puxão no braço",
+      "Mudar de nível, dobrando os joelhos",
+      "Dar um passo fundo entre os pés dele",
+      "Abraçar a coxa no alto, com as mãos juntas e a cabeça colada no quadril",
+      "Subir com a perna dele, sair para o lado e derrubar"
+    ],
+    "pontos_atencao": [
+      "Abraço no alto da coxa, e não no joelho",
+      "Cabeça colada no quadril",
+      "As pernas empurram, as costas ficam retas"
+    ],
+    "erro_comum": "Entrar longe e abraçar a perna perto do joelho",
+    "principios": [
+      {
+        "id": "timing",
+        "principal": true
+      },
+      {
+        "id": "postura",
+        "principal": false
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Cai de lado e tenta trazer o joelho para o meio",
+    "continuacao": "L20",
+    "conexoes": [
+      "Q07",
+      "Q06",
+      "WQ48",
+      "L20",
+      "WQ20",
+      "WQ23"
+    ],
+    "videos": [
+      {
+        "youtube_id": "HhOh7ltiTlU",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=HhOh7ltiTlU",
+        "conferido": {
+          "titulo": "High Crotch Take Down Basics",
+          "canal": "Iron Faith Wrestling",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "9je8g255lkU",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=9je8g255lkU",
+        "conferido": {
+          "titulo": "How to avoid the GUILLOTINE when SHOOTING in Jiu Jitsu (head outside shot aka 'High Crotch')",
+          "canal": "Wrestling University - Takedowns for Jiu Jitsu",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Olhe para a frente: cabeça baixa pede guilhotina. Desça com ele, sem soltar do alto.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "WQ18",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-21-c.json",
+      "perguntas": [
+        {
+          "id": "WQ18-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "passos.1"
+          ],
+          "enunciado": "As mãos dele estão na sua frente, na altura do peito. O que vem antes do passo?",
+          "alternativas": [
+            "Entrar por baixo com o ombro, direto nas mãos dele",
+            "Abraçar as duas pernas de longe",
+            "Baixar a cabeça e olhar o pé",
+            "Mexer nos braços dele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "As mãos param a sua cabeça.",
+            "De longe, ele recua.",
+            "É o convite para a guilhotina.",
+            "Sem isso, você entra na moldura dele."
+          ]
+        },
+        {
+          "id": "WQ18-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Você segurou perto do joelho, e o quadril dele fugiu para trás. O que a sua entrada não teve?",
+          "alternativas": [
+            "Aperto",
+            "Altura",
+            "Pressa",
+            "Fundura"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Apertar joelho não segura quadril.",
+            "Você precisava descer, e desceu.",
+            "Rápido e longe dá no mesmo.",
+            "Um passo entre os pés dele leva ao alto da coxa."
+          ]
+        },
+        {
+          "id": "WQ18-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.3"
+          ],
+          "enunciado": "O que se ganha prendendo a coxa lá em cima?",
+          "alternativas": [
+            "O braço dele fica preso junto",
+            "O seu joelho não toca no chão",
+            "O quadril dele vai aonde você for",
+            "O pé dele fica fácil de torcer"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Os braços estão livres.",
+            "Isso depende da entrada.",
+            "Quem tem o quadril tem o corpo.",
+            "Ninguém torce pé aqui."
+          ]
+        },
+        {
+          "id": "WQ18-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "L20.passos.0"
+          ],
+          "enunciado": "Ele caiu de lado, e o joelho já aponta para o meio. Como ficar em cima?",
+          "alternativas": [
+            "Dar a volta pela cabeça",
+            "Segurar esse joelho com as mãos",
+            "Levantar e soltar tudo",
+            "Voltar para as pernas dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "No norte-sul não há joelho no caminho.",
+            "O tronco dele senta.",
+            "A queda não rendeu nada.",
+            "Lá ele repõe a guarda."
+          ]
+        },
+        {
+          "id": "WQ18-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.3"
+          ],
+          "enunciado": "Entrou bem, abraçou alto, mas a sua cabeça ficou solta, longe dele. O que ele procura?",
+          "alternativas": [
+            "O seu pé de trás",
+            "A sua nuca",
+            "O espaço entre o seu braço e a coxa",
+            "A sua faixa"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Está longe dele.",
+            "Colada no quadril, não há por onde abraçar.",
+            "O abraço está alto e fechado.",
+            "Ela não para a queda."
+          ]
+        },
+        {
+          "id": "WQ18-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "Q07.passos.0",
+            "objetivo"
+          ],
+          "enunciado": "O single leg comum sobe com a perna no peito. Onde está a força da entrada alta?",
+          "alternativas": [
+            "Na manga e na gola",
+            "Perto do quadril",
+            "Perto do tornozelo",
+            "No giro das costas"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Aqui não há pegada no pano.",
+            "Mais perto do centro, mais controle.",
+            "Essa é a entrada baixa.",
+            "É queda de quadril."
+          ]
+        },
+        {
+          "id": "WQ18-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.4",
+            "WQ48.passos.0"
+          ],
+          "enunciado": "Ele joga o quadril para trás e pesa em você. A coxa está no seu abraço. Para onde ir?",
+          "alternativas": [
+            "Para o lado, com as costas retas",
+            "Para a frente, de cabeça baixa",
+            "Para baixo, deitando no chão",
+            "Para trás, soltando devagar"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "De lado, o peso dele passa por você.",
+            "Você entra na guilhotina.",
+            "Ele fecha a gravata.",
+            "Você perde a perna."
+          ]
+        },
+        {
+          "id": "WQ18-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.1"
+          ],
+          "enunciado": "Depois da entrada, você tenta erguer a perna dele e sente a lombar. O que fez o trabalho errado?",
+          "alternativas": [
+            "As costas, no lugar das pernas",
+            "O ombro, no lugar da cabeça",
+            "As mãos, no lugar dos cotovelos",
+            "O pé, no lugar do joelho"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Desça o quadril e suba com as pernas.",
+            "O ombro empurra mesmo.",
+            "As duas ajudam.",
+            "Os dois trabalham na entrada."
+          ]
+        }
+      ],
+      "ancora_memoria": "Abro caminho, desço, passo fundo, abraço no alto, saio para o lado.",
+      "dica_drill": "Um minuto: passo fundo e abraço no alto da coxa, sem derrubar."
+    }
+  },
+  {
+    "id": "WQ20",
+    "nome": "Single leg girando para baixo (run the pipe)",
+    "bloco": 21,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Com uma perna dele presa, recuar em curva e pesar com o peito até ele sentar",
+    "prerequisito": "Single leg com a perna dele no alto e a sua cabeça por dentro",
+    "passos": [
+      "Juntar as mãos na perna e colar a orelha nas costelas dele",
+      "Apertar a perna dele entre os seus joelhos",
+      "Empurrar um pouco, para ele pesar na outra perna",
+      "Recuar em curva, puxando a perna, com o peito pesado na coxa",
+      "Seguir a queda e ficar por cima"
+    ],
+    "pontos_atencao": [
+      "Cabeça por dentro, colada nele",
+      "Recuar em curva, e não reto",
+      "O peito desce junto com a perna"
+    ],
+    "erro_comum": "Puxar a perna só com os braços, em pé e reto",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "kuzushi",
+        "principal": false
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Senta e vira de lado, para longe de você",
+    "continuacao": "L19",
+    "conexoes": [
+      "Q07",
+      "Q06",
+      "NE08",
+      "L19",
+      "NE10"
+    ],
+    "videos": [
+      {
+        "youtube_id": "k14YFbu6nuM",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=k14YFbu6nuM",
+        "conferido": {
+          "titulo": "How To Run The Pipe | Single Leg Finish",
+          "canal": "Merge Grappling",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "mijr70QkK64",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=mijr70QkK64",
+        "conferido": {
+          "titulo": "Run the Pipe: Single Leg Finishes | No-Gi Class | Pearson Brazilian Jiu-Jitsu",
+          "canal": "Pearson Brazilian Jiu-Jitsu",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "O joelho dele dobra para trás, nunca para o lado. Desça devagar no treino.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "WQ20",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-21-c.json",
+      "perguntas": [
+        {
+          "id": "WQ20-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "passos.3"
+          ],
+          "enunciado": "Você tem uma perna dele no alto, e ele pula para longe. Como fazer ele parar de pular?",
+          "alternativas": [
+            "Empurrar de lado, no joelho",
+            "Levantar a perna dele e entrar por baixo",
+            "Empurrar um pouco o quadril dele",
+            "Puxar a gola dele para baixo"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O joelho não dobra para o lado: machuca.",
+            "Dá, mas ele ainda pula.",
+            "Um empurrão curto planta esse pé.",
+            "Ele abraça a sua cabeça."
+          ]
+        },
+        {
+          "id": "WQ20-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "Você puxa a perna com os braços e ele se equilibra. O que não desceu?",
+          "alternativas": [
+            "O ombro",
+            "O calcanhar",
+            "O joelho dele",
+            "O peito"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Ele vem junto com o peito.",
+            "O calcanhar dele está no alto porque você quer.",
+            "Ele já está preso entre os seus.",
+            "O peso na coxa é que senta ele."
+          ]
+        },
+        {
+          "id": "WQ20-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "objetivo"
+          ],
+          "enunciado": "Por que o recuo é em curva?",
+          "alternativas": [
+            "De lado, ele não tem apoio",
+            "A curva levanta o quadril dele do chão",
+            "A curva protege a sua orelha",
+            "De lado, sobra espaço para a sua cabeça"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Reto, ele pula atrás de você.",
+            "O quadril desce, não sobe.",
+            "A cabeça já está protegida.",
+            "A cabeça fica colada nele."
+          ]
+        },
+        {
+          "id": "WQ20-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "L19.passos.1"
+          ],
+          "enunciado": "Ele sentou e já vira de lado, tentando sair. Você está por cima. Qual controle anda junto com ele?",
+          "alternativas": [
+            "A pegada na calça",
+            "A guarda fechada",
+            "A chave de pé",
+            "O joelho na barriga"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Pano não segura o tronco.",
+            "Você está em cima.",
+            "Você troca o topo por um pé.",
+            "Ele acompanha quem se mexe muito."
+          ]
+        },
+        {
+          "id": "WQ20-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.0"
+          ],
+          "enunciado": "A sua cabeça foi parar do lado de fora do corpo dele. O que ele ganha?",
+          "alternativas": [
+            "Um apoio para o pé preso",
+            "A sua cintura",
+            "A cabeça ao alcance dos braços",
+            "O seu joelho da frente"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O pé está no ar.",
+            "A cintura está protegida pela perna presa.",
+            "Por dentro, ela empurra e fica a salvo.",
+            "O joelho não tem a ver com a cabeça."
+          ]
+        },
+        {
+          "id": "WQ20-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "Q07.passos.3",
+            "passos.3"
+          ],
+          "enunciado": "No single leg comum, você tira o outro pé do chão. O que derruba aqui?",
+          "alternativas": [
+            "O gancho da sua perna",
+            "A puxada da gola",
+            "O empurrão no joelho livre",
+            "O peso do seu peito, girando"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Isso é tropeço.",
+            "As mãos estão na perna.",
+            "É a batida no joelho.",
+            "O pé dele fica plantado, e o corpo desce."
+          ]
+        },
+        {
+          "id": "WQ20-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.1",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "A perna dele escorrega nas suas mãos enquanto vocês andam. O que ajuda a segurar?",
+          "alternativas": [
+            "A sua axila, no tornozelo dele",
+            "A sua cabeça, por cima dela",
+            "Os seus joelhos, apertando ela",
+            "O seu pé, pisando no dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "É outro jeito de segurar, para outra queda.",
+            "Lá em cima, ela fica exposta.",
+            "As pernas seguram, os braços descansam.",
+            "Um pé a menos no chão."
+          ]
+        },
+        {
+          "id": "WQ20-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.4",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "Ele sentou, você soltou a perna e ficou em pé, e ele recuperou a guarda. O que faltou?",
+          "alternativas": [
+            "Descer do outro lado",
+            "Cair por cima",
+            "Levantar a perna de novo, dando um passo por fora",
+            "Descer antes dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O lado não mudava nada: ele estava sozinho.",
+            "A queda acaba com você por cima.",
+            "Ele já estava sentado.",
+            "Antes dele, você fica embaixo."
+          ]
+        }
+      ],
+      "ancora_memoria": "Orelha na costela, joelhos apertam, empurro, recuo em curva.",
+      "dica_drill": "Um minuto: com a perna do parceiro presa, recue em curva sem derrubar."
+    }
+  },
+  {
+    "id": "WQ23",
+    "nome": "Baiana cortando o canto",
+    "bloco": 21,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "100 kg – por cima",
+    "objetivo_tipo": "derrubar",
+    "objetivo": "Com as duas pernas abraçadas, virar o canto e empurrar na diagonal",
+    "prerequisito": "Entrada da baiana feita: as duas pernas abraçadas e o peito nas coxas",
+    "passos": [
+      "Fechar os braços atrás das duas pernas, com o peito colado",
+      "Pisar com o pé de fora para o lado",
+      "Empurrar o quadril dele com a cabeça",
+      "Andar na diagonal com passos curtos",
+      "Descer com ele direto para o 100 kg"
+    ],
+    "pontos_atencao": [
+      "A cabeça é o volante: empurra para onde você vai",
+      "Diagonal, e não reto",
+      "Passos curtos, sem parar"
+    ],
+    "erro_comum": "Empurrar reto e parar quando ele joga o quadril para trás",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "base",
+        "principal": false
+      },
+      {
+        "id": "kuzushi",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Cai de lado e tenta virar para os joelhos",
+    "continuacao": "L18",
+    "conexoes": [
+      "Q06",
+      "Q11",
+      "L18",
+      "Q07"
+    ],
+    "videos": [
+      {
+        "youtube_id": "jaRRl23AmUE",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=jaRRl23AmUE",
+        "conferido": {
+          "titulo": "Double Leg Cutting The Corner",
+          "canal": "Gracie Barra HQ - California",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "OkEH9dnignA",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=OkEH9dnignA",
+        "conferido": {
+          "titulo": "Double Leg Take Down  The Flare or Cut-Corner - JiuJitsuMap.com",
+          "canal": "Jason Miller",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Cabeça do lado do quadril e olhando para a frente. Leve ele até o chão, sem jogar.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "WQ23",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-21-c.json",
+      "perguntas": [
+        {
+          "id": "WQ23-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.1",
+            "passos.2"
+          ],
+          "enunciado": "Você abraçou as duas pernas, empurrou reto, e ele aguentou. As mãos continuam firmes. O que mudar?",
+          "alternativas": [
+            "A pegada: soltar e pegar a cintura",
+            "O ritmo: ir mais devagar",
+            "O lado: sair da reta",
+            "A altura: levantar ele do chão"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Você larga o que já tem.",
+            "Devagar ele se arruma.",
+            "Para trás ele tem base; de lado, não.",
+            "Dá, mas pede muito mais força."
+          ]
+        },
+        {
+          "id": "WQ23-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "Os seus pés pararam, e o quadril dele caiu nas suas costas. O que ele aproveitou?",
+          "alternativas": [
+            "O espaço embaixo do seu braço",
+            "A pausa",
+            "O abraço fechado",
+            "O tempo de subida"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Ele não precisa de underhook para pesar.",
+            "Passo curto e contínuo não deixa ele se arrumar.",
+            "Fechado é o certo.",
+            "Você nem tentou subir."
+          ]
+        },
+        {
+          "id": "WQ23-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.2"
+          ],
+          "enunciado": "O que a sua cabeça faz no quadril dele?",
+          "alternativas": [
+            "Empurra para baixo",
+            "Empurra para o lado",
+            "Levanta o peso dele junto com o ombro",
+            "Empurra para trás"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Para baixo ele só dobra o corpo em cima de você.",
+            "Ela empurra para o lado, como um volante.",
+            "Aqui ninguém levanta: é empurrão.",
+            "Para trás ele tem os dois pés."
+          ]
+        },
+        {
+          "id": "WQ23-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "L18.passos.0"
+          ],
+          "enunciado": "Ele caiu de lado e já quer ficar de joelhos. Você está em cima. O que vem antes de atacar?",
+          "alternativas": [
+            "Controlar as mãos e a gola",
+            "Pesar no quadril e na cabeça",
+            "Buscar o armlock no braço livre",
+            "Pesar nas pernas e nos pés"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O quadril dele continua livre para virar.",
+            "Preso nos dois lados, ele não vira.",
+            "Sem controle, ele se vira.",
+            "O tronco dele sobe livre."
+          ]
+        },
+        {
+          "id": "WQ23-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.0",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Você virou o canto com os braços abertos, sem fechar atrás das pernas. O que ele faz?",
+          "alternativas": [
+            "Entrega as costas na mesma hora",
+            "Sai de lado e dá a volta em você",
+            "Cai com as duas pernas no ar",
+            "Solta uma perna e fica em pé"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Ele está se soltando.",
+            "Antes disso, ele solta a perna.",
+            "Para isso elas teriam que estar juntas.",
+            "Fechadas juntas, elas caem juntas."
+          ]
+        },
+        {
+          "id": "WQ23-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "Q06.passos.3",
+            "passos.3"
+          ],
+          "enunciado": "A baiana comum termina empurrando e puxando as pernas. Quando cortar o canto rende mais?",
+          "alternativas": [
+            "Quando ele segura você por trás",
+            "Quando ele aguenta de frente",
+            "Quando ele entra por baixo da sua axila",
+            "Quando você não tem as pernas"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Então abrir as mãos dele vem antes.",
+            "Ele espera o empurrão reto.",
+            "Aí a disputa é de braços.",
+            "O canto começa com elas."
+          ]
+        },
+        {
+          "id": "WQ23-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "A sua cabeça está do lado esquerdo do quadril dele. Para que lado andar?",
+          "alternativas": [
+            "Para trás, puxando as pernas",
+            "Para a direita, com a cabeça empurrando",
+            "Para o lado esquerdo",
+            "Para nenhum, levantando do chão"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Isso é outro fim.",
+            "Cabeça, ombro e pés na mesma direção.",
+            "O corpo briga com a cabeça, que empurra para a direita.",
+            "Dá, e pesa muito mais."
+          ]
+        },
+        {
+          "id": "WQ23-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.0",
+            "prerequisito"
+          ],
+          "enunciado": "Você corre para o lado, e o seu peito está longe das coxas dele. As mãos escorregam. O que veio cedo?",
+          "alternativas": [
+            "O passo, antes da cabeça baixa",
+            "A queda, antes da pegada",
+            "O giro, antes de colar o peito",
+            "O abraço, antes da entrada"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Cabeça baixa é perigo.",
+            "Ele nem caiu.",
+            "Colado, ele vem com você.",
+            "Sem entrada não haveria abraço."
+          ]
+        }
+      ],
+      "ancora_memoria": "Abraço as duas, piso para o lado, cabeça empurra, ando na diagonal.",
+      "dica_drill": "Um minuto: com as pernas do parceiro abraçadas, vire o canto sem derrubar."
+    }
+  }
+]

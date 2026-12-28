@@ -54,7 +54,7 @@ test('entre dois quadros seguidos nenhuma junta dá salto (queda pode mais) e ni
     assert.ok(depois.every((p) => p[1] > 4), `${s.tecnica_id} ${i} abaixo do tatame`);
     if (!i) continue;
     // O tronco anda até 300 (400 em queda). A ponta da perna vai mais longe quando o corpo gira, como na raspagem que termina por cima.
-    const a = banco.poses[quadros[i - 1].pose], b = banco.poses[quadros[i].pose], teto = /^(Q|NE|D)/.test(s.tecnica_id) ? 400 : 300;
+    const a = banco.poses[quadros[i - 1].pose], b = banco.poses[quadros[i].pose], teto = /^(W?Q|NE|D)/.test(s.tecnica_id) ? 400 : 300;
     let antes = juntas(a);
     antes.forEach((p, k) => assert.ok(longe(p, depois[k]) < teto * (k < 4 ? 1 : 1.4), `${s.tecnica_id} quadro ${i}: junta ${k} andou ${Math.round(longe(p, depois[k]))}`));
     // O que se vê na tela: em 1/25 da passagem, nenhuma junta pode pular.

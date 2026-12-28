@@ -1,5 +1,5 @@
 // Service worker: app instalável e utilizável offline (os vídeos precisam de internet).
-const VERSAO = 'tatame-v93-6cfeff947b';
+const VERSAO = 'tatame-v94-4102745735';
 const ARQUIVOS = [
   // Página e aparência
   './', 'css/alem.css', 'css/app.css', 'css/arvore.css', 'css/balanco.css', 'css/boneco.css', 'css/componentes.css', 'css/criador.css', 'css/faixas.css',
@@ -36,9 +36,10 @@ const ARQUIVOS = [
   'data/atlas.json', 'data/biblioteca.json', 'data/bonecos-01.json', 'data/bonecos-02.json', 'data/bonecos-03.json', 'data/bonecos-04.json',
   'data/bonecos-05.json', 'data/bonecos-06.json', 'data/bonecos-07.json', 'data/bonecos-08.json', 'data/bonecos-09.json', 'data/bonecos-10.json',
   'data/bonecos-11.json', 'data/bonecos-12.json', 'data/bonecos-13.json', 'data/bonecos-14.json', 'data/bonecos-15.json', 'data/bonecos-16.json',
-  'data/bonecos-17.json', 'data/bonecos-18.json', 'data/bonecos-22.json', 'data/bonecos-23.json', 'data/bonecos-24.json', 'data/bonecos-25.json',
-  'data/bonecos.json', 'data/lutas.json', 'data/novidades.json', 'data/posicoes.json', 'data/quiz-0.json', 'data/quiz-1.json', 'data/quiz-2.json',
-  'data/quiz-3.json', 'data/quiz-4.json', 'data/quiz-5.json', 'data/quiz-6.json', 'data/quiz-7.json', 'data/tecnicas.json', 'data/trilhas.json',
+  'data/bonecos-17.json', 'data/bonecos-18.json', 'data/bonecos-19.json', 'data/bonecos-20.json', 'data/bonecos-21.json', 'data/bonecos-22.json',
+  'data/bonecos-23.json', 'data/bonecos-24.json', 'data/bonecos-25.json', 'data/bonecos-26.json', 'data/bonecos.json', 'data/lutas.json',
+  'data/novidades.json', 'data/posicoes.json', 'data/quiz-0.json', 'data/quiz-1.json', 'data/quiz-2.json', 'data/quiz-3.json', 'data/quiz-4.json',
+  'data/quiz-5.json', 'data/quiz-6.json', 'data/quiz-7.json', 'data/quiz-8.json', 'data/tecnicas.json', 'data/trilhas.json',
 ];
 
 // Perguntas: 1,6 MB que não precisam segurar a abertura. Entram depois, quando o app avisa que já abriu.
