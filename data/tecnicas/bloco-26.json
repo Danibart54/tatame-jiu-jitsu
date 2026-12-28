@@ -1,0 +1,3709 @@
+[
+  {
+    "id": "ES72",
+    "nome": "Chave de calcanhar interna na 50/50",
+    "bloco": 26,
+    "nivel": 5,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "50/50",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Prender o joelho dele entre as suas pernas e girar o calcanhar com o corpo todo",
+    "prerequisito": "O joelho dele preso entre as suas coxas, passado da linha do seu quadril",
+    "passos": [
+      "Apertar os seus joelhos em volta da perna presa",
+      "Tirar as mãos dele do próprio calcanhar",
+      "Prender o calcanhar no antebraço, colado na sua costela",
+      "Fechar as mãos e encostar tudo no peito",
+      "Virar o tronco bem devagar e parar no primeiro sinal"
+    ],
+    "pontos_atencao": [
+      "Primeiro o joelho, depois o calcanhar",
+      "Quem gira é o corpo, e não o braço",
+      "Esconder o seu próprio calcanhar o tempo todo"
+    ],
+    "erro_comum": "Buscar o calcanhar com o joelho dele solto",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      },
+      {
+        "id": "protecao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Esconde o calcanhar e se senta para copiar o ataque",
+    "continuacao": "RA10",
+    "conexoes": [
+      "G11",
+      "PE07",
+      "GM06",
+      "RA10"
+    ],
+    "videos": [
+      {
+        "youtube_id": "2Zq_QJK9Y_A",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=2Zq_QJK9Y_A",
+        "conferido": {
+          "titulo": "Heel Hook Finishing Technique | With BJJ Black Belt Dean Lister",
+          "canal": "Gold BJJ",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "uCRNw_u0hCw",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=uCRNw_u0hCw",
+        "conferido": {
+          "titulo": "Serafin BJJ Move of the Week- 50/50 Heel Hook",
+          "canal": "Serafin BJJ",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "O joelho rompe antes de doer. Só com parceiro que aceitou, sem kimono, parando no controle do calcanhar. Nunca gire de uma vez, e solte no primeiro toque.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "ES72",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-26-a.json",
+      "perguntas": [
+        {
+          "id": "ES72-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "prerequisito"
+          ],
+          "enunciado": "Vocês estão na 50/50, e o calcanhar dele apareceu. O joelho dele ainda se mexe. O que vem primeiro?",
+          "alternativas": [
+            "Subir para ficar por cima dele",
+            "Virar de costas para fazer força",
+            "Apertar os seus joelhos na perna dele",
+            "Agarrar o calcanhar antes que ele esconda"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "É outra opção, mas solta o que você já prendeu.",
+            "De costas, o seu calcanhar é que aparece.",
+            "Joelho solto gira junto com o pé e escapa.",
+            "O pé vem, mas o joelho acompanha e nada segura."
+          ]
+        },
+        {
+          "id": "ES72-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Você girou o calcanhar, e ele rodou inteiro na mesma direção sem sentir nada. O que estava livre?",
+          "alternativas": [
+            "O ombro dele, encostado no chão",
+            "O pé dele, dentro do seu cotovelo",
+            "O joelho dele",
+            "A mão dele, na sua gola"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O ombro não segura a perna.",
+            "O pé estava bem preso, e girou com ele.",
+            "Com o joelho preso, o pé gira e o resto fica.",
+            "Aqui ninguém usa gola."
+          ]
+        },
+        {
+          "id": "ES72-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.4"
+          ],
+          "enunciado": "Por que virar com o tronco inteiro, em vez de torcer com o braço?",
+          "alternativas": [
+            "O tronco esconde o golpe do juiz",
+            "O braço não tem força para mover um pé",
+            "O braço fica proibido depois do controle",
+            "Assim você sente a trava e consegue parar"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Não há o que esconder.",
+            "Tem, e por isso é perigoso.",
+            "Não existe essa regra.",
+            "Braço puxa em tranco. Essa chave não perdoa tranco."
+          ]
+        },
+        {
+          "id": "ES72-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "RA10.passos.1"
+          ],
+          "enunciado": "Ele escondeu o calcanhar e se sentou, já de olho no seu pé. O que esse movimento abre?",
+          "alternativas": [
+            "Uma pausa, porque o ataque acabou",
+            "As costas dele, viradas para você",
+            "O pescoço dele, para a guilhotina",
+            "A sua subida por cima"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Agora quem ataca é ele.",
+            "Sentado de frente, ele não mostra as costas.",
+            "Ele está longe do seu braço.",
+            "Quem se senta para atacar deixa a raspagem da 50/50 no caminho."
+          ]
+        },
+        {
+          "id": "ES72-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2"
+          ],
+          "enunciado": "Você só pensa no pé dele, e o seu fica solto do lado. O que ele faz?",
+          "alternativas": [
+            "Perde a pegada e desiste",
+            "Levanta e sai andando",
+            "Passa a sua guarda por cima",
+            "Ataca o seu calcanhar do mesmo jeito"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Você acabou de dar um alvo a ele.",
+            "As pernas estão presas.",
+            "Enroscado, ele não passa.",
+            "A 50/50 é igual para os dois. O que você tem, ele tem."
+          ]
+        },
+        {
+          "id": "ES72-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "PE07.passos.0",
+            "objetivo"
+          ],
+          "enunciado": "A chave interna costuma sair do saddle. O que a 50/50 tem de mais arriscado para você?",
+          "alternativas": [
+            "O kimono atrapalha a pegada",
+            "A perna dele fica mais longe da sua mão",
+            "A sua perna fica tão exposta quanto a dele",
+            "O giro passa a ser com o braço"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Essa chave é só sem kimono.",
+            "A distância é parecida.",
+            "No saddle você ataca quase sem resposta. Aqui, não.",
+            "O giro é com o corpo nas duas."
+          ]
+        },
+        {
+          "id": "ES72-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.4",
+            "prerequisito"
+          ],
+          "enunciado": "Calcanhar preso, joelho preso, e o parceiro não bate. Você sente a perna dele travar. O que fazer?",
+          "alternativas": [
+            "Trocar de pé e recomeçar rápido",
+            "Puxar o pé para baixo do braço",
+            "Parar ali e soltar",
+            "Girar mais um pouco para ele sentir"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Rápido é o que não pode.",
+            "Aumenta a torção.",
+            "O joelho rompe antes de doer. Controle já vale como finalização.",
+            "Quando ele sentir, já machucou."
+          ]
+        },
+        {
+          "id": "ES72-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.1"
+          ],
+          "enunciado": "Toda vez que você chega ao calcanhar, uma mão dele já está lá. O que está pulando?",
+          "alternativas": [
+            "A briga com as mãos dele",
+            "O aperto com os dois pés no chão",
+            "O giro do tronco para o outro lado",
+            "A pegada na faixa dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Primeiro as mãos saem, depois o calcanhar entra no antebraço.",
+            "Os seus pés estão enroscados.",
+            "O giro vem no fim.",
+            "Sem kimono não há faixa."
+          ]
+        }
+      ],
+      "ancora_memoria": "Joelho preso, calcanhar no peito, corpo gira devagar.",
+      "dica_drill": "Um minuto: na 50/50 você prende o joelho do parceiro e leva o calcanhar ao peito, sem girar."
+    }
+  },
+  {
+    "id": "RP28",
+    "nome": "Kimura do norte-sul",
+    "bloco": 26,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Norte-sul – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Usar o ângulo do norte-sul para levar a mão dele em direção às costas com o cotovelo dobrado",
+    "prerequisito": "Peito pesado e um braço dele já separado do corpo",
+    "passos": [
+      "Pesar com o peito e segurar o punho dele",
+      "Passar o outro braço por baixo e pegar o próprio punho",
+      "Colar o cotovelo dele no seu peito, dobrado",
+      "Passar a perna por cima da cabeça dele e fechar o espaço",
+      "Virar o tronco e levar a mão dele para as costas"
+    ],
+    "pontos_atencao": [
+      "O cotovelo dele fica dobrado e colado em você",
+      "O giro vem do tronco, e não dos braços",
+      "O peito só alivia depois da pegada pronta"
+    ],
+    "erro_comum": "Puxar só com os braços, longe do peito",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Estica o braço para fugir da torção",
+    "continuacao": "RP29",
+    "conexoes": [
+      "L02",
+      "L20",
+      "L13",
+      "RP29"
+    ],
+    "videos": [
+      {
+        "youtube_id": "nPie9yUU4LM",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=nPie9yUU4LM",
+        "conferido": {
+          "titulo": "BJJ Beginners Tutorial - North South Kimura",
+          "canal": "Chess Club Jiu-Jitsu",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "2_vqiR20b3k",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=2_vqiR20b3k",
+        "conferido": {
+          "titulo": "Kimura From North South",
+          "canal": "CSW Association",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "O ombro machuca antes de avisar: leve devagar e solte no primeiro toque.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "RP28",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-26-a.json",
+      "perguntas": [
+        {
+          "id": "RP28-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "prerequisito"
+          ],
+          "enunciado": "Você está no norte-sul, e ele empurra o seu quadril com uma mão. O que esse braço oferece?",
+          "alternativas": [
+            "Um apoio para você subir e sair",
+            "Um punho longe do corpo, fácil de pegar",
+            "Um motivo para voltar à guarda dele",
+            "Um espaço para ele respirar melhor"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Sair desfaz a posição boa.",
+            "Braço que empurra sai de perto das costelas.",
+            "Você já passou a guarda.",
+            "É verdade, mas não é o seu ganho."
+          ]
+        },
+        {
+          "id": "RP28-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "A pegada está certa, você puxa com força e o braço dele não vira. Onde está o cotovelo dele?",
+          "alternativas": [
+            "Em cima da sua cabeça",
+            "Longe do seu peito",
+            "Embaixo do seu joelho",
+            "Dobrado e colado em você"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Com a pegada feita, ele não chega lá.",
+            "Colado em você, o cotovelo é o ponto em que tudo gira.",
+            "Isso prenderia mais, não menos.",
+            "Assim ele viraria."
+          ]
+        },
+        {
+          "id": "RP28-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.4"
+          ],
+          "enunciado": "Por que virar o tronco rende mais que puxar com os braços?",
+          "alternativas": [
+            "O chão empurra a mão dele para cima",
+            "O corpo todo gira em volta do ombro dele",
+            "O seu braço fica livre para apoiar no chão",
+            "O braço dele cansa quando você vira"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O chão não faz isso.",
+            "Braço contra braço empata. Tronco contra ombro, não.",
+            "Os dois braços seguem na pegada.",
+            "O golpe não depende de cansaço."
+          ]
+        },
+        {
+          "id": "RP28-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "RP29.passos.2"
+          ],
+          "enunciado": "Ele esticou o braço inteiro para fugir da torção. O que fazer com o braço reto?",
+          "alternativas": [
+            "Dobrar de novo na força",
+            "Soltar esse e pegar o outro com uma das mãos",
+            "Empurrar o braço para o lado dele",
+            "Girar o quadril e sentar no armlock"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Reto ele resiste muito bem.",
+            "Você abandona um braço pronto.",
+            "Você devolve o que ganhou.",
+            "Dobrado, kimura. Reto, armlock. Uma defesa abre a outra."
+          ]
+        },
+        {
+          "id": "RP28-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.3"
+          ],
+          "enunciado": "Você não passa a perna por cima da cabeça dele. Para onde ele foge?",
+          "alternativas": [
+            "Para cima, sentando junto com o giro",
+            "Para dentro da sua guarda",
+            "Para o lado das próprias pernas, com uma mão no chão",
+            "Para baixo do seu peito, sem ar"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "A perna fecha a saída por cima e mantém ele deitado.",
+            "Você está por cima.",
+            "O seu peso está no meio.",
+            "Isso é ficar preso."
+          ]
+        },
+        {
+          "id": "RP28-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "L02.passos.0",
+            "passos.0"
+          ],
+          "enunciado": "A kimura do 100 kg usa a mesma pegada. O que o norte-sul muda a seu favor?",
+          "alternativas": [
+            "A pegada: basta uma mão",
+            "A altura: você fica em pé",
+            "A regra: a torção vale mais pontos",
+            "O ângulo: o ombro dele fica mais aberto"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "São duas mãos nas duas.",
+            "Você está com o peito nele.",
+            "Finalização acaba a luta em qualquer posição.",
+            "De cabeça para o lado das pernas, sobra caminho para a torção."
+          ]
+        },
+        {
+          "id": "RP28-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.2"
+          ],
+          "enunciado": "A pegada está pela metade, e subir o corpo ajudaria a completar. Vale a pena?",
+          "alternativas": [
+            "Não: melhor voltar para a guarda",
+            "Vale: o braço não vai a lugar nenhum",
+            "Vale: ele cansa tentando empurrar",
+            "Fique pesado até a pegada fechar"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Você está ganhando a posição.",
+            "Vai, assim que o peso sair.",
+            "Sem peso ele não cansa, escapa.",
+            "Sem peso e sem pegada, ele vira e repõe a guarda."
+          ]
+        },
+        {
+          "id": "RP28-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.4"
+          ],
+          "enunciado": "Parceiros reclamam que a sua kimura dói de repente, sem aviso. O que está fazendo?",
+          "alternativas": [
+            "A volta inteira de uma vez",
+            "Colando o cotovelo no peito",
+            "Pesando com o peito em cima",
+            "Segurando o punho com as duas mãos"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "O ombro machuca antes de avisar. Vá aos poucos e pare.",
+            "Isso dá controle, não dor.",
+            "O peso não torce o ombro.",
+            "Essa é a pegada certa."
+          ]
+        }
+      ],
+      "ancora_memoria": "Peito pesa, pego o punho, cotovelo colado, viro.",
+      "dica_drill": "Um minuto: do norte-sul, você fecha a pegada da kimura e cola o cotovelo dele no peito, sem girar."
+    }
+  },
+  {
+    "id": "RP29",
+    "nome": "Armlock do norte-sul",
+    "bloco": 26,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Norte-sul – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Girar o quadril em volta do braço dele e cair no armlock sem perder o peso em cima",
+    "prerequisito": "Punho e cotovelo de um braço dele presos",
+    "passos": [
+      "Segurar o punho do braço mais perto",
+      "Abraçar o cotovelo dele junto das suas costelas",
+      "Girar o quadril para esse lado, passando a perna por cima do rosto",
+      "Sentar perto do ombro dele e apertar os joelhos",
+      "Polegar dele para cima e quadril subindo devagar"
+    ],
+    "pontos_atencao": [
+      "O peso só sai depois que o braço está preso",
+      "Sentar colado no ombro",
+      "Joelhos apertados impedem a fuga"
+    ],
+    "erro_comum": "Tirar o peito antes de prender o punho",
+    "principios": [
+      {
+        "id": "posicao",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Junta as mãos e encolhe o cotovelo",
+    "continuacao": "RP28",
+    "conexoes": [
+      "L03",
+      "L20",
+      "S06",
+      "RP28"
+    ],
+    "videos": [
+      {
+        "youtube_id": "eaK1RnJI-Is",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=eaK1RnJI-Is",
+        "conferido": {
+          "titulo": "North South Armbar by Firas Zahabi",
+          "canal": "BJJ Fanatics",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "NauP6SjqkdU",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=NauP6SjqkdU",
+        "conferido": {
+          "titulo": "North-South transition to Armbar",
+          "canal": "Fighterzone",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Estique devagar e solte no primeiro toque. Passe a perna sem bater no rosto dele.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "RP29",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-26-a.json",
+      "perguntas": [
+        {
+          "id": "RP29-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "passos.1"
+          ],
+          "enunciado": "Do norte-sul, um braço dele subiu para empurrar o seu peito. O que garantir antes de girar?",
+          "alternativas": [
+            "A sua perna já em cima do rosto",
+            "A gola dele, com a mão cruzada",
+            "Duas pegadas no mesmo braço",
+            "O pé dele, para ele não levantar"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Perna antes da pegada tira o peso.",
+            "Gola não segura o cotovelo.",
+            "Girar sem o braço preso é sair da posição de graça.",
+            "O pé está do outro lado."
+          ]
+        },
+        {
+          "id": "RP29-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "No meio do giro, ele virou de frente e já estava na meia guarda. O que saiu cedo demais?",
+          "alternativas": [
+            "O peso, antes da pegada",
+            "A sua mão do punho dele, por uma parte do giro",
+            "O seu pé do tatame",
+            "A cabeça dele do chão"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "O peso segura até o braço estar preso.",
+            "Pode ajudar, mas ele virou porque ninguém pesava.",
+            "O pé precisa sair para girar.",
+            "Isso é consequência."
+          ]
+        },
+        {
+          "id": "RP29-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.3"
+          ],
+          "enunciado": "Por que sentar bem perto do ombro dele?",
+          "alternativas": [
+            "Longe dali, o seu quadril não acha o cotovelo",
+            "O rosto dele não atrapalha a sua perna",
+            "O punho dele fica mais fraco",
+            "O chão fica mais macio ali"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Sem apoio no cotovelo, o braço só estica e não acontece nada.",
+            "A perna fica no rosto de propósito.",
+            "O punho não muda de força.",
+            "O chão não muda."
+          ]
+        },
+        {
+          "id": "RP29-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "RP28.passos.1"
+          ],
+          "enunciado": "Ele juntou as mãos e encolheu o cotovelo antes de você girar. O que essa forma do braço pede?",
+          "alternativas": [
+            "Trocar para a kimura, no mesmo braço",
+            "Mais força para esticar",
+            "O braço do outro lado, girando ao contrário",
+            "Uma volta inteira, até ficar com uma perna na guarda"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Dobrado e colado, o armlock espera. A kimura gosta do braço dobrado.",
+            "Duas mãos dele contra uma sua.",
+            "Você perde o braço que já tem.",
+            "Você troca cima por baixo."
+          ]
+        },
+        {
+          "id": "RP29-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2"
+          ],
+          "enunciado": "Você caiu no armlock com os joelhos abertos. Qual é a saída dele?",
+          "alternativas": [
+            "Levantar o quadril com as pernas",
+            "Escorregar o ombro pelo meio dos seus joelhos",
+            "Bater no seu pé até soltar",
+            "Puxar a perna de baixo e montar em você"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O quadril dele está longe.",
+            "Joelhos apertados não deixam o ombro passar.",
+            "Bater não solta braço.",
+            "As pernas dele estão longe do armlock."
+          ]
+        },
+        {
+          "id": "RP29-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "L03.passos.0",
+            "passos.2"
+          ],
+          "enunciado": "O armlock do 100 kg também gira por cima da cabeça. O que muda saindo do norte-sul?",
+          "alternativas": [
+            "A pegada passa a ser na gola",
+            "A volta é menor: você já está na cabeça dele",
+            "O fim é com o joelho no pescoço",
+            "O braço atacado passa a ser o de longe, sem trocar de lado"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Punho e cotovelo, nas duas.",
+            "Quanto menor o giro, menos tempo sem peso.",
+            "O fim é o mesmo: quadril no cotovelo.",
+            "É o braço que você prendeu."
+          ]
+        },
+        {
+          "id": "RP29-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.4"
+          ],
+          "enunciado": "O braço está esticado, e o polegar dele aponta para o chão. O que acertar antes de subir o quadril?",
+          "alternativas": [
+            "Apertar o punho com os dentes",
+            "Virar o polegar para o teto",
+            "Puxar o braço para o lado do pé dele",
+            "Abrir os joelhos para caber o ombro"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Isso não existe no jiu-jitsu.",
+            "Com o polegar para baixo, o cotovelo dobra para fora da sua pressão.",
+            "Isso tira o cotovelo do quadril.",
+            "Joelho aberto é fuga."
+          ]
+        },
+        {
+          "id": "RP29-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.2"
+          ],
+          "enunciado": "No giro, o seu calcanhar bate no rosto do parceiro. O que ajustar?",
+          "alternativas": [
+            "A mão: tampar os olhos dele",
+            "Passar a perna mais alto",
+            "O lado: girar devagar para perto das pernas dele",
+            "A pegada: soltar o punho antes"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Isso não protege ninguém.",
+            "Quadril alto passa a perna por cima sem bater.",
+            "Para lá não há armlock.",
+            "Solto, ele foge."
+          ]
+        }
+      ],
+      "ancora_memoria": "Punho, cotovelo, giro colado no ombro.",
+      "dica_drill": "Um minuto: do norte-sul, você prende punho e cotovelo e gira até sentar, sem esticar o braço."
+    }
+  },
+  {
+    "id": "RP30",
+    "nome": "Armlock do kesa-gatame",
+    "bloco": 26,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Kesa-gatame – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Esticar o braço preso no kesa por cima da sua perna, sem sair da posição",
+    "prerequisito": "O braço dele preso embaixo da sua axila",
+    "passos": [
+      "Firmar o kesa, com o quadril colado nas costelas dele",
+      "Segurar o punho do braço preso",
+      "Esticar esse braço por cima da sua coxa",
+      "Deixar o cotovelo dele logo depois da sua perna",
+      "Baixar o punho devagar, com o peito pesado"
+    ],
+    "pontos_atencao": [
+      "A coxa é o apoio que dobra o braço",
+      "O peito continua pesado",
+      "A palma dele fica virada para cima"
+    ],
+    "erro_comum": "Levantar o tronco para fazer força",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      },
+      {
+        "id": "base",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Dobra o braço para proteger o cotovelo",
+    "continuacao": "RP31",
+    "conexoes": [
+      "L03",
+      "L01",
+      "S13",
+      "RP31"
+    ],
+    "videos": [
+      {
+        "youtube_id": "3w6xQmLwcHM",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=3w6xQmLwcHM",
+        "conferido": {
+          "titulo": "Scarf Hold (Kesa Gatame) Submissions - Judo technique for BJJ",
+          "canal": "Seiryoku Zenyo",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "nKITSItbeyM",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=nKITSItbeyM",
+        "conferido": {
+          "titulo": "High Percentage Submission Attacks from Kesa Gatame",
+          "canal": "Stephan Kesting",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Estique devagar e solte no primeiro toque.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "RP30",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-26-a.json",
+      "perguntas": [
+        {
+          "id": "RP30-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.1",
+            "passos.2"
+          ],
+          "enunciado": "No kesa, o braço preso dele está quase reto, saindo da sua axila. O que ele pede?",
+          "alternativas": [
+            "Esticar por cima da sua coxa",
+            "Dobrar para trás da cabeça",
+            "Soltar e subir para a montada",
+            "Empurrar para dentro da barriga dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Já está meio esticado: falta o apoio embaixo.",
+            "Reto, ele não dobra fácil.",
+            "É possível, mas joga fora o braço.",
+            "Você ajuda ele a recolher."
+          ]
+        },
+        {
+          "id": "RP30-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Você se levantou para forçar o punho, e ele fez a ponte e saiu. O que ele esperava?",
+          "alternativas": [
+            "A perna esticada",
+            "O peito leve",
+            "A cabeça baixa",
+            "O punho solto"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "A perna já estava ali.",
+            "O peso no kesa é o que segura a ponte.",
+            "Cabeça baixa ajuda você.",
+            "O punho estava preso."
+          ]
+        },
+        {
+          "id": "RP30-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.3"
+          ],
+          "enunciado": "Por que o cotovelo precisa ficar logo depois da coxa?",
+          "alternativas": [
+            "Ali a mão dele não alcança o chão",
+            "Ali a coxa vira o apoio que estica",
+            "Ali uma parte do ombro dele sai do lugar",
+            "Ali ele sente cócega e solta"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O chão não o ajudaria.",
+            "Longe dali, o braço só descansa em cima da perna.",
+            "O alvo é o cotovelo.",
+            "Não é assim que funciona."
+          ]
+        },
+        {
+          "id": "RP30-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "RP31.passos.2"
+          ],
+          "enunciado": "Ele dobrou o braço para salvar o cotovelo. O que a sua perna faz com esse braço dobrado?",
+          "alternativas": [
+            "Empurra o joelho dele para longe",
+            "Sobe no peito dele e fica",
+            "Passa por cima e prende o punho",
+            "Sai de perto, para ele esticar"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O joelho dele não está no jogo.",
+            "Você perde o kesa.",
+            "Reto, armlock. Dobrado, americana com a perna.",
+            "Esperar devolve o braço a ele."
+          ]
+        },
+        {
+          "id": "RP30-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2"
+          ],
+          "enunciado": "A palma da mão dele está virada para baixo quando você desce o punho. O que acontece?",
+          "alternativas": [
+            "O ombro dele trava no chão",
+            "A sua coxa escorrega um pouco para trás",
+            "O punho dele fica mais pesado",
+            "O cotovelo dobra e alivia"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "O ombro não muda com isso.",
+            "A coxa não depende da palma.",
+            "Peso não muda.",
+            "Palma para cima deixa o cotovelo travado."
+          ]
+        },
+        {
+          "id": "RP30-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "L03.passos.0",
+            "passos.0"
+          ],
+          "enunciado": "O armlock do 100 kg exige girar e sentar. O que este dispensa?",
+          "alternativas": [
+            "Prender o punho dele",
+            "Pesar no corpo dele",
+            "Esticar o cotovelo devagar",
+            "Sair de cima dele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "O punho é preciso nos dois.",
+            "Sem peso, os dois falham.",
+            "Devagar vale para os dois.",
+            "Se falhar, você ainda está por cima."
+          ]
+        },
+        {
+          "id": "RP30-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "prerequisito"
+          ],
+          "enunciado": "Ele tenta tirar o braço da sua axila antes de tudo. O que resolver primeiro?",
+          "alternativas": [
+            "Trocar para o braço de longe",
+            "Fechar a axila e firmar o kesa",
+            "Levantar e recomeçar em pé",
+            "Esticar o que sobrou do braço"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Você abre a posição.",
+            "Sem o braço preso, nenhum dos ataques existe.",
+            "Você perde o controle.",
+            "O que sobrou é a mão: não chega ao cotovelo."
+          ]
+        },
+        {
+          "id": "RP30-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.4"
+          ],
+          "enunciado": "Seu parceiro bate, mas você só solta depois de um puxão a mais. O que mudar na descida do punho?",
+          "alternativas": [
+            "Descer com o corpo todo em cima",
+            "Descer aos poucos, pronto para soltar",
+            "Olhar para o outro lado",
+            "Segurar com a outra mão também"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Mais peso, menos freio.",
+            "Quem desce devagar consegue parar no toque.",
+            "Olhar para longe atrasa mais.",
+            "Mais mão não para mais rápido."
+          ]
+        }
+      ],
+      "ancora_memoria": "Kesa firme, punho na mão, cotovelo depois da coxa.",
+      "dica_drill": "Um minuto: do kesa, você segura o punho e estica o braço dele por cima da coxa, sem baixar."
+    }
+  },
+  {
+    "id": "RP31",
+    "nome": "Americana com as pernas do kesa-gatame",
+    "bloco": 26,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Kesa-gatame – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Prender o braço dobrado dele com a sua perna e girar o ombro sem usar as mãos",
+    "prerequisito": "O braço dele dobrado, com a mão perto da cabeça",
+    "passos": [
+      "Firmar o kesa e segurar a cabeça dele",
+      "Empurrar o punho dele para perto do chão",
+      "Passar a sua perna da frente por cima do antebraço dele",
+      "Prender o punho atrás do seu joelho",
+      "Afastar o quadril devagar, sem soltar a cabeça"
+    ],
+    "pontos_atencao": [
+      "A cabeça presa impede a ponte",
+      "O cotovelo dele não pode subir",
+      "A força vem do quadril e da perna"
+    ],
+    "erro_comum": "Soltar a cabeça para procurar o braço",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      },
+      {
+        "id": "quadril",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Estica o braço para tirar o punho da sua perna",
+    "continuacao": "RP30",
+    "conexoes": [
+      "L01",
+      "M06",
+      "S13",
+      "RP30"
+    ],
+    "videos": [
+      {
+        "youtube_id": "3w6xQmLwcHM",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=3w6xQmLwcHM",
+        "conferido": {
+          "titulo": "Scarf Hold (Kesa Gatame) Submissions - Judo technique for BJJ",
+          "canal": "Seiryoku Zenyo",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "nKITSItbeyM",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=nKITSItbeyM",
+        "conferido": {
+          "titulo": "High Percentage Submission Attacks from Kesa Gatame",
+          "canal": "Stephan Kesting",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "O ombro machuca antes de avisar: leve devagar e solte no primeiro toque.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "RP31",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-26-a.json",
+      "perguntas": [
+        {
+          "id": "RP31-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.1",
+            "prerequisito"
+          ],
+          "enunciado": "No kesa, ele dobra o braço e deixa a mão perto da própria orelha. O que essa posição permite?",
+          "alternativas": [
+            "Voltar para o 100 kg e respirar",
+            "Puxar a mão para o quadril dele",
+            "Esticar o braço por cima da coxa",
+            "Prender esse punho com a perna"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Você sai no melhor momento.",
+            "Para lá é a kimura, com outra pegada.",
+            "Dobrado, ele resiste a esticar.",
+            "A mão já está onde a americana quer."
+          ]
+        },
+        {
+          "id": "RP31-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Você largou a cabeça para puxar o braço dele, e ele rolou você. O que a cabeça presa fazia?",
+          "alternativas": [
+            "Segurava a ponte dele",
+            "Esticava o pescoço até doer",
+            "Tapava a visão dele",
+            "Deixava o braço dele leve"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Sem a cabeça no braço, ele tem apoio para rolar.",
+            "Kesa é controle, não dor.",
+            "Ver não rola ninguém.",
+            "O braço não depende da cabeça."
+          ]
+        },
+        {
+          "id": "RP31-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.4"
+          ],
+          "enunciado": "Por que essa americana costuma vencer um braço forte?",
+          "alternativas": [
+            "É o chão que torce o punho",
+            "É o susto que faz ele soltar",
+            "É a gravidade que cansa a mão dele",
+            "É a sua perna contra o braço dele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Quem torce é o ombro, pela sua perna.",
+            "Susto não prende ninguém.",
+            "O punho está preso, não pendurado.",
+            "Perna e quadril ganham de braço sem fazer força."
+          ]
+        },
+        {
+          "id": "RP31-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "RP30.passos.2"
+          ],
+          "enunciado": "Ele esticou o braço e tirou o punho de baixo da sua perna. O que fazer com o braço reto?",
+          "alternativas": [
+            "Esperar ele dobrar outra vez",
+            "Levar para cima da coxa",
+            "Empurrar de volta até dobrar",
+            "Soltar o kesa e montar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Ele não vai dobrar de graça.",
+            "As duas chaves se completam: dobrou, americana; esticou, armlock.",
+            "Reto, ele é mais forte que a sua mão.",
+            "Ele acompanha a sua saída."
+          ]
+        },
+        {
+          "id": "RP31-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.1"
+          ],
+          "enunciado": "O cotovelo dele sobe junto quando você afasta o quadril. O que sobra da chave?",
+          "alternativas": [
+            "Um armlock pronto, sem ajuste",
+            "Só um empurrão, sem torção no ombro",
+            "Uma torção mais forte em uma parte do punho",
+            "Uma pressão maior na cabeça"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Para armlock o braço precisa estar reto.",
+            "O cotovelo no chão é o ponto fixo da volta.",
+            "O punho está solto da volta.",
+            "A cabeça não muda com isso."
+          ]
+        },
+        {
+          "id": "RP31-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "L01.passos.0",
+            "passos.2"
+          ],
+          "enunciado": "A americana do 100 kg usa as duas mãos em figura quatro. O que muda com a perna?",
+          "alternativas": [
+            "O braço dele passa a ficar reto",
+            "As mãos ficam livres para segurar a cabeça",
+            "O alvo passa a ser o joelho dele",
+            "O peso sai de cima do peito"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Dobrado, nas duas.",
+            "A perna faz o trabalho das duas mãos.",
+            "O alvo é o ombro, nas duas.",
+            "O peso continua."
+          ]
+        },
+        {
+          "id": "RP31-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3"
+          ],
+          "enunciado": "A sua perna está em cima do antebraço, mas a mão dele ainda se mexe. O que falta prender?",
+          "alternativas": [
+            "O pé dele, com a outra perna",
+            "O polegar dele, com a mão",
+            "O ombro, com a cabeça",
+            "O punho, atrás do seu joelho"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "O pé dele não ajuda a fugir.",
+            "Dedo não se prende.",
+            "O ombro já está no chão.",
+            "Punho solto escorrega para fora."
+          ]
+        },
+        {
+          "id": "RP31-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.4"
+          ],
+          "enunciado": "Você afasta o quadril de uma vez, e ele grita antes de bater. O que está errado?",
+          "alternativas": [
+            "O peso: faltou subir o peito",
+            "A pressa: o ombro não avisa",
+            "O lado: devia ir para a cabeça",
+            "A pegada: faltou segurar a faixa"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Subir solta a posição.",
+            "Quadril é forte. Alguns centímetros já bastam.",
+            "Para a cabeça não há torção.",
+            "A faixa não faz parte."
+          ]
+        }
+      ],
+      "ancora_memoria": "Cabeça presa, punho desce, perna por cima, quadril sai.",
+      "dica_drill": "Um minuto: do kesa, você leva o punho dele ao chão e passa a perna por cima, sem afastar o quadril."
+    }
+  },
+  {
+    "id": "RP32",
+    "nome": "Choi bar",
+    "bloco": 26,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Meia guarda – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Prender o braço que ele passou por cima do seu e virar isso em armlock",
+    "prerequisito": "Seu braço por dentro e o braço dele atravessado no seu corpo",
+    "passos": [
+      "Ganhar o braço por dentro, com o joelho na frente",
+      "Prender com as duas mãos o braço dele que veio por cima",
+      "Sair com o quadril para o lado e fazer ângulo",
+      "Passar a perna por cima do ombro ou do pescoço dele",
+      "Apertar os joelhos e subir o quadril no cotovelo"
+    ],
+    "pontos_atencao": [
+      "Duas mãos no braço antes da perna",
+      "Sem ângulo não há armlock",
+      "Os joelhos fecham a saída do cotovelo"
+    ],
+    "erro_comum": "Passar a perna com o braço dele ainda livre",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Puxa o cotovelo para dentro e dobra o braço",
+    "continuacao": "RP43",
+    "conexoes": [
+      "G02",
+      "G03",
+      "NE02",
+      "RP43"
+    ],
+    "videos": [
+      {
+        "youtube_id": "nJfHMYp0dB8",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=nJfHMYp0dB8",
+        "conferido": {
+          "titulo": "How to do CHOI BAR from Knee Shield by Yongwon Choi",
+          "canal": "Bernardo Faria BJJ Fanatics",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "T03QAbdVfzI",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=T03QAbdVfzI",
+        "conferido": {
+          "titulo": "Choi Bar from half guard - the lower body upper body dilemma",
+          "canal": "Bart_the_grappler",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Estique devagar e solte no primeiro toque. Quem defende não deve arrancar o braço: o cotovelo pode sair do lugar.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "RP32",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-26-a.json",
+      "perguntas": [
+        {
+          "id": "RP32-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "passos.1"
+          ],
+          "enunciado": "Você ganhou o braço por dentro, e ele cobriu com o dele por cima, atravessado no seu peito. O que esse braço virou?",
+          "alternativas": [
+            "Um peso: empurre para longe",
+            "Uma barreira: desista do lado",
+            "O alvo: prenda com as duas mãos",
+            "Um abraço: aperte e espere"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Você joga fora o ataque.",
+            "Ele está mais exposto que você.",
+            "Ele defendeu a esgrima e deixou o cotovelo no seu peito.",
+            "Esperando, ele passa a guarda."
+          ]
+        },
+        {
+          "id": "RP32-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Você jogou a perna no pescoço, e ele só tirou o braço e passou. O que faltou antes da perna?",
+          "alternativas": [
+            "Segurar o braço dele",
+            "Encostar as costas no chão",
+            "Pegar a faixa por trás",
+            "Trazer o joelho para o seu peito"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Sem o braço preso, a perna no alto abre a sua guarda.",
+            "De costas não há ângulo.",
+            "A faixa não prende o cotovelo.",
+            "O joelho no peito abre espaço, mas não prende braço."
+          ]
+        },
+        {
+          "id": "RP32-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.2"
+          ],
+          "enunciado": "Por que sair com o quadril antes de passar a perna?",
+          "alternativas": [
+            "De lado, a perna chega ao ombro dele",
+            "Do lado, ele não vê o golpe",
+            "De longe, o braço dele cresce",
+            "Embaixo, a sua perna pesa mais para subir"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Embaixo dele, a perna não alcança e o quadril não empurra.",
+            "Ver não muda o ângulo.",
+            "O braço é o mesmo.",
+            "O peso é o mesmo; o que falta é alcance."
+          ]
+        },
+        {
+          "id": "RP32-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "RP43.passos.1"
+          ],
+          "enunciado": "Ele dobrou o braço e puxou o cotovelo para dentro. Você continua com o punho dele. O que cabe agora?",
+          "alternativas": [
+            "Empurrar a cabeça com o pé",
+            "Esticar na marra",
+            "Trocar para a kimura nesse braço",
+            "Soltar uma das mãos e fechar a guarda"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Pé na cabeça não ajuda e machuca.",
+            "Ele puxa com as costas inteiras.",
+            "Dobrado, o armlock perde força. A kimura usa o mesmo punho.",
+            "Você larga um braço já ganho."
+          ]
+        },
+        {
+          "id": "RP32-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2"
+          ],
+          "enunciado": "O armlock está armado, mas há um vão entre os seus joelhos. O que some por ali?",
+          "alternativas": [
+            "O cotovelo dele",
+            "O peso dele",
+            "A sua pegada na gola",
+            "O seu pé"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Joelhos apertados fecham o túnel.",
+            "O peso continua ali.",
+            "A gola não está no golpe.",
+            "O seu pé não é o problema."
+          ]
+        },
+        {
+          "id": "RP32-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "G03.passos.0",
+            "passos.3"
+          ],
+          "enunciado": "O armlock invertido aperta o cotovelo com os braços. O que faz a força aqui?",
+          "alternativas": [
+            "O quadril, com as pernas prendendo",
+            "A mão dele, que empurra o chão",
+            "O peito, que cai em cima",
+            "A cabeça, que gira para o lado"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Pernas e quadril vencem mais fácil que braços.",
+            "Ele não ajuda você.",
+            "Você está por baixo.",
+            "A cabeça não estica braço."
+          ]
+        },
+        {
+          "id": "RP32-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.4"
+          ],
+          "enunciado": "A perna já está no ombro dele, e o cotovelo está em cima do seu quadril. Como terminar sem machucar?",
+          "alternativas": [
+            "Um tranco curto, com uma das mãos no punho",
+            "Rolar junto até o outro lado",
+            "Subir o quadril aos poucos, até ele bater",
+            "Torcer o punho para baixo"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Tranco é como se quebra um cotovelo.",
+            "Rolar tira o seu apoio.",
+            "O cotovelo trava de repente nessa posição.",
+            "Punho é outra chave."
+          ]
+        },
+        {
+          "id": "RP32-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "prerequisito",
+            "passos.0"
+          ],
+          "enunciado": "Você nunca vê esse braço atravessado. O parceiro sempre fica com ele no chão. O que falta provocar?",
+          "alternativas": [
+            "O seu cansaço, que faz ele chegar",
+            "A sua queda de costas, com uma mão no tatame",
+            "O grito dele, que distrai",
+            "A sua esgrima, que obriga ele a cobrir"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Cansar não é plano.",
+            "Deitado, você ajuda ele a pesar.",
+            "Isso não muda o braço.",
+            "Ele só passa o braço por cima quando você ganha por dentro."
+          ]
+        }
+      ],
+      "ancora_memoria": "Dentro, duas mãos no braço, saio e passo a perna.",
+      "dica_drill": "Um minuto: da meia guarda, você prende o braço que veio por cima e sai com o quadril, sem passar a perna."
+    }
+  },
+  {
+    "id": "RP33",
+    "nome": "Triângulo das costas",
+    "bloco": 26,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Costas – atacando",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Fechar o triângulo por trás, com o pescoço e um braço dele dentro",
+    "prerequisito": "As duas mãos dele ocupadas defendendo o mata-leão",
+    "passos": [
+      "Ameaçar o mata-leão até as duas mãos dele subirem",
+      "Prender um punho dele e puxar o braço para dentro",
+      "Tirar o gancho desse lado e passar a perna por cima do ombro",
+      "Fechar o triângulo com o pé atrás do outro joelho",
+      "Fazer ângulo para o lado do braço preso e apertar os joelhos"
+    ],
+    "pontos_atencao": [
+      "Um braço dentro e outro fora",
+      "O peito não descola das costas durante a passagem",
+      "Pé atrás do joelho, nunca pé com pé"
+    ],
+    "erro_comum": "Fechar com os dois braços dele dentro",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "timing",
+        "principal": false
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Puxa o braço preso para tentar tirar",
+    "continuacao": "C09",
+    "conexoes": [
+      "C06",
+      "G05",
+      "C11",
+      "C09"
+    ],
+    "videos": [
+      {
+        "youtube_id": "isImZMQEoRQ",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=isImZMQEoRQ",
+        "conferido": {
+          "titulo": "The Rear Triangle: 3 Entries & 3 Finishes - Drew Weatherhead Brazilian Jiu Jitsu",
+          "canal": "Because Jitsu",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "iAzE7redBNs",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=iAzE7redBNs",
+        "conferido": {
+          "titulo": "Back Attacks 4: How to Systematically Apply the Triangle Choke from Rear Mount",
+          "canal": "Stephan Kesting",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Pescoço: aperte aos poucos e solte no primeiro toque.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "RP33",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-26-a.json",
+      "perguntas": [
+        {
+          "id": "RP33-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "passos.1"
+          ],
+          "enunciado": "Você está nas costas, e ele defende o pescoço com as duas mãos no seu braço. O que isso deixa livre?",
+          "alternativas": [
+            "O ombro dele: ninguém guarda a sua perna",
+            "O pé dele, para uma chave de perna",
+            "O quadril dele, para você soltar os ganchos",
+            "A faixa dele, para você descansar"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "As duas mãos estão ocupadas com o seu braço.",
+            "Você larga o pescoço por muito menos.",
+            "Soltar os dois ganchos devolve as costas.",
+            "Descansar dá tempo a ele."
+          ]
+        },
+        {
+          "id": "RP33-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "O triângulo fechou, você aperta e ele conversa normalmente. O que há de errado dentro dele?",
+          "alternativas": [
+            "O seu joelho, virado para fora",
+            "A sua mão, no lugar do pé",
+            "O pescoço dele, sozinho",
+            "Os dois braços dele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Isso afrouxa pouco.",
+            "A mão não fecha triângulo.",
+            "Só o pescoço também apertaria.",
+            "Um dentro e um fora: o ombro dele vira parte do aperto."
+          ]
+        },
+        {
+          "id": "RP33-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.0",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Por que ameaçar o mata-leão antes, se o plano é usar as pernas?",
+          "alternativas": [
+            "A regra pede dois ataques seguidos",
+            "O seu braço precisa aquecer",
+            "O braço dele cansa de tanto puxar",
+            "As mãos dele sobem e largam o resto"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Não existe essa regra.",
+            "Não é esse o motivo.",
+            "Um segundo não cansa.",
+            "Quem defende em cima não defende a perna."
+          ]
+        },
+        {
+          "id": "RP33-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "C09.passos.0"
+          ],
+          "enunciado": "Com o triângulo fechado, ele puxa o braço preso para tirar. O que esse braço esticado oferece?",
+          "alternativas": [
+            "Um descanso, porque ele parou de defender",
+            "Um armlock, sem abrir as pernas",
+            "Uma passagem para o 100 kg",
+            "Um motivo para abrir e refazer"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Ele está justamente fugindo.",
+            "O triângulo segura, e o braço que foge estica.",
+            "Você larga uma finalização.",
+            "Abrir dá o que ele quer."
+          ]
+        },
+        {
+          "id": "RP33-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Você afasta o peito das costas dele para passar a perna. O que ele faz nesse espaço?",
+          "alternativas": [
+            "Fecha as pernas nas suas",
+            "Apoia a cabeça no chão e espera",
+            "Vira de frente para você",
+            "Senta e puxa a guarda"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Ele prefere virar.",
+            "Ninguém espera com a porta aberta.",
+            "Um gancho fora e o peito longe: é a porta de saída.",
+            "Ele está de costas para você."
+          ]
+        },
+        {
+          "id": "RP33-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "G05.passos.0",
+            "passos.4"
+          ],
+          "enunciado": "O triângulo da guarda aperta de frente. O que é igual aqui, mesmo por trás?",
+          "alternativas": [
+            "A pegada na faixa dele segura tudo",
+            "O seu quadril precisa estar embaixo dele",
+            "O ombro dele fecha um lado do pescoço",
+            "A cabeça dele encosta na sua barriga"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "A faixa não entra.",
+            "Nas costas isso muda.",
+            "Perna de um lado, ombro dele do outro.",
+            "Por trás, ela fica de costas para você."
+          ]
+        },
+        {
+          "id": "RP33-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "A perna passou pelo ombro, e você cruzou os pés, um em cima do outro. Aperta ou ajusta?",
+          "alternativas": [
+            "Aperta: basta puxar a cabeça",
+            "Aperta: cruzado já é triângulo",
+            "Ajusta: o pé vai atrás do outro joelho",
+            "Ajusta: solta tudo e volta à guarda"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Sem tranca, puxar não fecha.",
+            "Cruzado, ele abre com as mãos.",
+            "Pé com pé abre e força o tornozelo.",
+            "Você perde as costas."
+          ]
+        },
+        {
+          "id": "RP33-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.4"
+          ],
+          "enunciado": "O triângulo está bem trancado, um braço só dentro, e ainda falta pressão. O que o seu corpo não fez?",
+          "alternativas": [
+            "O ângulo para o lado do braço preso",
+            "A ponte, com o quadril alto",
+            "A força, com os dois braços",
+            "O giro, até ficar por baixo dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Reto atrás dele, sobra espaço no pescoço.",
+            "Ponte empurra ele para fora.",
+            "O aperto é das pernas.",
+            "Não é preciso trocar de posição."
+          ]
+        }
+      ],
+      "ancora_memoria": "Ameaço, prendo um braço, perna no ombro, fecho.",
+      "dica_drill": "Um minuto: das costas, você prende um punho e passa a perna por cima do ombro, sem fechar."
+    }
+  },
+  {
+    "id": "RP34",
+    "nome": "Triângulo invertido do 100 kg",
+    "bloco": 26,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "100 kg – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Fechar as pernas no pescoço e em um braço dele, vindo do lado",
+    "prerequisito": "Um braço dele cruzado na frente do próprio pescoço",
+    "passos": [
+      "Levar um braço dele para o outro lado do pescoço",
+      "Segurar esse braço com o peso do peito",
+      "Passar a perna de perto por cima da cabeça dele",
+      "Fechar com o pé atrás do outro joelho",
+      "Atravessar o corpo e apertar os joelhos, com o quadril na direção da cabeça"
+    ],
+    "pontos_atencao": [
+      "O braço dele cruza antes de a perna passar",
+      "A perna fecha no pescoço, e não no alto da cabeça",
+      "Segurar o braço que ficou livre"
+    ],
+    "erro_comum": "Fechar em cima da testa, longe do pescoço",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Puxa o braço de volta para o lado dele",
+    "continuacao": "L02",
+    "conexoes": [
+      "L10",
+      "L11",
+      "L13",
+      "L02"
+    ],
+    "videos": [
+      {
+        "youtube_id": "cqQX3RPnsfs",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=cqQX3RPnsfs",
+        "conferido": {
+          "titulo": "Inverted Triangle Choke from Side Control",
+          "canal": "TrainFightWin",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "Ho7Ele6JEdY",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=Ho7Ele6JEdY",
+        "conferido": {
+          "titulo": "Triangle Choke from Side Mount | BJJ in Downingtown PA",
+          "canal": "Paramount Brazilian Jiu-Jitsu",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Pescoço: aperte aos poucos e solte no primeiro toque. Se o peso dele cair na própria cabeça, abra as pernas.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "RP34",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-26-b.json",
+      "perguntas": [
+        {
+          "id": "RP34-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "passos.1"
+          ],
+          "enunciado": "Do 100 kg, ele empurra o seu ombro, e o braço dele atravessa na frente do próprio pescoço. O que esse braço permite?",
+          "alternativas": [
+            "Tirar a mão dele da sua frente",
+            "Uma perna por cima da cabeça",
+            "Voltar para a guarda e atacar de lá",
+            "Esticar as pernas e relaxar o peito"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Tirando, você perde a chance.",
+            "O braço cruzado já faz metade do aperto.",
+            "Você troca uma posição boa por uma pior.",
+            "Sem peso, o braço volta."
+          ]
+        },
+        {
+          "id": "RP34-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Você aperta com tudo, e ele só reclama da testa. Onde as pernas fecharam?",
+          "alternativas": [
+            "No braço que ficou de fora",
+            "No alto da cabeça",
+            "No meio do peito",
+            "No pescoço, bem justas"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O braço de fora não está no triângulo.",
+            "Osso não fecha artéria. A perna precisa descer até o pescoço.",
+            "No peito ele não reclamaria da testa.",
+            "Ali ele teria batido."
+          ]
+        },
+        {
+          "id": "RP34-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.4",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Por que atravessar o corpo depois de fechar?",
+          "alternativas": [
+            "O seu peso sai de cima dele",
+            "O braço dele fica mais comprido",
+            "De través, a perna encosta dos dois lados",
+            "O pé dele não alcança o chão"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O peso ajuda, e não atrapalha.",
+            "O braço já está preso.",
+            "Alinhado com ele, sobra um buraco de um lado.",
+            "O pé dele não muda o aperto."
+          ]
+        },
+        {
+          "id": "RP34-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "L02.passos.0"
+          ],
+          "enunciado": "Ele puxou o braço cruzado de volta, colado no peito. Você ainda está pesado em cima. O que atacar?",
+          "alternativas": [
+            "O braço que recuou",
+            "O pescoço, com o punho na garganta",
+            "Nada: volte e espere outro empurrão",
+            "A perna, girando para o pé dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Quem recolhe o braço deixa ele dobrado e perto.",
+            "Pressão de punho não é finalização limpa.",
+            "O braço está pronto agora.",
+            "Você abre mão do 100 kg."
+          ]
+        },
+        {
+          "id": "RP34-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2"
+          ],
+          "enunciado": "As pernas fecharam, mas ninguém cuidou do braço livre dele. Onde essa mão vai parar?",
+          "alternativas": [
+            "No chão, com uma parte do peso em cima",
+            "No seu pé, sem perder o controle da perna",
+            "Na sua faixa, para puxar você",
+            "Dentro do triângulo, para afrouxar"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Ninguém descansa sendo estrangulado.",
+            "Isso não abre triângulo.",
+            "Puxar não afrouxa a perna.",
+            "Uma mão no vão tira a pressão do pescoço."
+          ]
+        },
+        {
+          "id": "RP34-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "G05.passos.0",
+            "passos.2"
+          ],
+          "enunciado": "No triângulo da guarda, você puxa a cabeça para baixo. O que faz esse papel aqui, por cima?",
+          "alternativas": [
+            "O quadril, empurrando de cima",
+            "A mão na gola dele, puxando para cima",
+            "O joelho no peito dele",
+            "O pé no quadril dele, empurrando"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "De cima, o peso substitui o puxão.",
+            "Para cima, o pescoço sai.",
+            "Joelho no peito não fecha pescoço.",
+            "Empurrar abre distância."
+          ]
+        },
+        {
+          "id": "RP34-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3"
+          ],
+          "enunciado": "Ele fez a ponte, e o peso dos dois caiu em cima do pescoço dele. O que você faz?",
+          "alternativas": [
+            "Rola junto, com as pernas fechadas em uma parte da volta",
+            "Segura parado até ele bater",
+            "Abre as pernas na hora",
+            "Aperta, porque agora está justo"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O giro torce o pescoço preso.",
+            "Ele pode não conseguir bater.",
+            "Peso no pescoço dobrado é lesão, não finalização.",
+            "Justo e perigoso."
+          ]
+        },
+        {
+          "id": "RP34-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.1",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Quando a sua perna sobe, o braço dele já voltou para o lugar. O que soltou o braço?",
+          "alternativas": [
+            "A sua mão, que ficou no chão",
+            "A perna, que passou por cima",
+            "O seu peito, que subiu junto",
+            "A cabeça dele, que virou"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "A mão no chão dá apoio.",
+            "Esse é o caminho certo.",
+            "O peito segura o braço até a perna chegar.",
+            "Virar a cabeça não puxa o braço."
+          ]
+        }
+      ],
+      "ancora_memoria": "Braço cruza, peito segura, perna passa, atravesso.",
+      "dica_drill": "Um minuto: do 100 kg, você cruza um braço dele no pescoço e passa a perna por cima da cabeça, sem fechar."
+    }
+  },
+  {
+    "id": "RP35",
+    "nome": "Omoplata da montada",
+    "bloco": 26,
+    "nivel": 4,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Montada – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Girar da montada para prender o ombro dele com a perna quando ele espera o armlock",
+    "prerequisito": "Montada em S, com um braço dele preso no seu peito",
+    "passos": [
+      "Subir para a montada em S com o braço dele preso",
+      "Levar a mão dele para perto do seu quadril",
+      "Passar a perna por cima e girar para o lado do braço",
+      "Sentar ao lado dele e segurar a cintura",
+      "Levar o quadril à frente devagar, com o braço dele dobrado"
+    ],
+    "pontos_atencao": [
+      "O cotovelo dele fica preso acima da sua perna",
+      "A cintura presa impede o rolamento",
+      "O giro começa no quadril"
+    ],
+    "erro_comum": "Girar sem segurar a cintura, e ele rolar para fora",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Estica o braço e tenta puxar o cotovelo",
+    "continuacao": "M07",
+    "conexoes": [
+      "G06",
+      "M07",
+      "M04",
+      "CA08"
+    ],
+    "videos": [
+      {
+        "youtube_id": "ZbKtmA1kTxk",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=ZbKtmA1kTxk",
+        "conferido": {
+          "titulo": "Omoplata Attack from the Mount",
+          "canal": "Semper Fortis Jiu Jitsu",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "cL0j21uqCRk",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=cL0j21uqCRk",
+        "conferido": {
+          "titulo": "Brazilian Jiu-Jitsu: Omoplata Submission from Mount Position",
+          "canal": "PitBlackBelt",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "O ombro machuca antes de avisar: leve devagar e solte no primeiro toque.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "RP35",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-26-b.json",
+      "perguntas": [
+        {
+          "id": "RP35-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "passos.1"
+          ],
+          "enunciado": "Da montada em S, ele junta as mãos porque espera o armlock. O braço está dobrado e colado. O que combina com isso?",
+          "alternativas": [
+            "Puxar até as mãos abrirem",
+            "Montar mais baixo, nas pernas",
+            "Sair e voltar para o 100 kg",
+            "Girar para a omoplata"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Duas mãos dele aguentam muito.",
+            "Longe do braço, o ataque some.",
+            "Você perde a montada sem motivo.",
+            "Dobrado é ruim para o armlock e ótimo para a omoplata."
+          ]
+        },
+        {
+          "id": "RP35-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Você sentou na omoplata, e ele deu uma cambalhota e saiu. Onde devia estar o seu braço?",
+          "alternativas": [
+            "Atrás do seu próprio joelho",
+            "No tornozelo dele, puxando",
+            "Na cintura dele",
+            "No tatame, para se apoiar"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Isso só aperta você.",
+            "O pé não segura cambalhota.",
+            "A cintura presa não deixa ele rolar.",
+            "Apoio não prende ele."
+          ]
+        },
+        {
+          "id": "RP35-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.4"
+          ],
+          "enunciado": "Por que o cotovelo dele tem de ficar acima da sua perna?",
+          "alternativas": [
+            "O braço fica mais leve para você",
+            "A perna aquece o braço dele",
+            "O punho dele trava no chão",
+            "A perna prende o ombro, e só ele gira"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Peso do braço não conta.",
+            "Isso não faz diferença.",
+            "O punho está perto do seu quadril.",
+            "Cotovelo preso faz a volta chegar ao ombro."
+          ]
+        },
+        {
+          "id": "RP35-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "M07.passos.1"
+          ],
+          "enunciado": "Ele esticou o braço para tirar o cotovelo da sua perna. Você ainda está em cima. O que ele entregou?",
+          "alternativas": [
+            "O próprio cotovelo",
+            "A kimura com pegada dupla",
+            "O caminho livre para as costas, com uma mão",
+            "O controle da montada, sem o braço"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Fugiu do ombro e deu o cotovelo.",
+            "Reto, a kimura não vira.",
+            "O braço reto está na sua frente.",
+            "Você está montado."
+          ]
+        },
+        {
+          "id": "RP35-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.1"
+          ],
+          "enunciado": "A mão dele fica longe do seu quadril quando você gira. O que a sua perna encontra?",
+          "alternativas": [
+            "O joelho dele, com uma parte dobrada",
+            "O chão, sem nada embaixo",
+            "O pescoço, já fechado",
+            "Pouco: o braço sai por baixo dela"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "O joelho está do outro lado.",
+            "O braço está ali, mas solto.",
+            "Pescoço é outro golpe.",
+            "A mão perto do quadril é que põe o ombro no lugar."
+          ]
+        },
+        {
+          "id": "RP35-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "G06.passos.0",
+            "passos.2"
+          ],
+          "enunciado": "Da guarda, a omoplata começa debaixo dele. O que você já tem saindo da montada?",
+          "alternativas": [
+            "A cintura dele já abraçada",
+            "Ele de costas no chão",
+            "O ombro dele já virado",
+            "A mão dele na sua gola"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Isso ainda precisa ser feito.",
+            "Da guarda, ele ainda pode ficar em pé ou empilhar você.",
+            "O giro é que vira o ombro.",
+            "Isso não ajuda."
+          ]
+        },
+        {
+          "id": "RP35-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3",
+            "passos.4"
+          ],
+          "enunciado": "Você sentou, a cintura está presa, e o ombro dele encostou no chão. Como terminar?",
+          "alternativas": [
+            "Puxar o punho dele para cima",
+            "Dar um tranco e soltar",
+            "Levar o quadril à frente aos poucos",
+            "Deitar de costas e puxar"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Isso tira a mão do lugar.",
+            "Tranco no ombro é lesão.",
+            "O ombro trava em poucos centímetros.",
+            "De costas, a pressão some."
+          ]
+        },
+        {
+          "id": "RP35-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "prerequisito",
+            "passos.0"
+          ],
+          "enunciado": "Você tenta girar da montada comum e nunca chega ao ombro. O que está faltando antes?",
+          "alternativas": [
+            "Soltar o braço e girar vazio",
+            "Fechar os ganchos por baixo",
+            "Sentar mais perto do quadril",
+            "Subir para a montada em S"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Sem braço não há golpe.",
+            "Os ganchos prendem as suas pernas.",
+            "Isso afasta do braço.",
+            "Da montada baixa, a perna está longe do ombro."
+          ]
+        }
+      ],
+      "ancora_memoria": "S, mão no quadril, giro e cintura.",
+      "dica_drill": "Um minuto: da montada em S, você leva a mão dele ao quadril e gira até sentar, sem levantar o braço."
+    }
+  },
+  {
+    "id": "RP36",
+    "nome": "Monoplata",
+    "bloco": 26,
+    "nivel": 5,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Montada – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Prender o ombro dele com uma perna só passada entre o braço e a cabeça",
+    "prerequisito": "Montada alta e um braço dele esticado no seu corpo",
+    "passos": [
+      "Subir a montada e prender um braço dele no peito",
+      "Controlar a cabeça ou o outro braço",
+      "Passar a perna por cima da cabeça e enfiar o pé entre o braço e a orelha",
+      "Fechar as pernas em volta do ombro",
+      "Virar um pouco de lado e afastar o quadril devagar"
+    ],
+    "pontos_atencao": [
+      "O braço dele colado em você do começo ao fim",
+      "A perna fecha na linha do ombro",
+      "A outra mão dele não pode pegar a sua perna"
+    ],
+    "erro_comum": "Apressar o fim com o cotovelo dele solto",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      },
+      {
+        "id": "angulo",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Agarra a sua perna com a mão livre",
+    "continuacao": "M07",
+    "conexoes": [
+      "M04",
+      "M07",
+      "G06",
+      "RP35"
+    ],
+    "videos": [
+      {
+        "youtube_id": "PBi5Ub5mYyA",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=PBi5Ub5mYyA",
+        "conferido": {
+          "titulo": "Let’s Get Ugly from Mount with this Powerful BJJ Shoulder Lock",
+          "canal": "Chewjitsu",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "dexkycKZ3Go",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=dexkycKZ3Go",
+        "conferido": {
+          "titulo": "Monoplata is underutilised in mount",
+          "canal": "Jeremy Skinner - Atomic Dojo",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "O ombro machuca antes de avisar: leve devagar e solte no primeiro toque.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "RP36",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-26-b.json",
+      "perguntas": [
+        {
+          "id": "RP36-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "prerequisito"
+          ],
+          "enunciado": "Na montada alta, ele abraça as suas costas para não deixar você bater ou se afastar. O que esse abraço dá?",
+          "alternativas": [
+            "Uma chance de ele virar você",
+            "Um motivo para descer o quadril",
+            "Um tempo para você respirar com uma mão no chão",
+            "O ombro dele, aberto para a sua perna"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Só se você ficar parado.",
+            "Descer solta a montada alta.",
+            "Respirar não aproveita nada.",
+            "Quem abraça deixa o braço longe das costelas."
+          ]
+        },
+        {
+          "id": "RP36-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "A perna passou e fechou, mas o cotovelo dele escapou por baixo. O que foi apressado?",
+          "alternativas": [
+            "O joelho, que ficou no chão",
+            "O começo, quando subiu a montada",
+            "O fim, antes de colar o braço",
+            "A mão, que segurou a cabeça"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Joelho no chão é apoio.",
+            "Subir com calma não solta o cotovelo.",
+            "O braço preso no peito vem antes de tudo.",
+            "A cabeça presa ajuda."
+          ]
+        },
+        {
+          "id": "RP36-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.2"
+          ],
+          "enunciado": "Por que o pé entra entre o braço e a orelha?",
+          "alternativas": [
+            "Ali a perna abraça só o ombro",
+            "Ali o chão segura o seu pé",
+            "Ali a sua perna descansa",
+            "Ali ele não consegue ouvir"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Com a cabeça junto, a perna aperta o pescoço, e não o ombro.",
+            "O pé vai para o outro lado do ombro.",
+            "Ela trabalha o tempo todo.",
+            "Isso não muda a chave."
+          ]
+        },
+        {
+          "id": "RP36-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "M07.passos.1"
+          ],
+          "enunciado": "A outra mão dele agarrou a sua perna no meio da passagem. O braço de antes segue preso no seu peito. O que fazer?",
+          "alternativas": [
+            "Puxar a perna com força",
+            "Largar tudo e sair da montada",
+            "Armlock no braço que ele esqueceu",
+            "Bater na mão até abrir"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Ele segura com o corpo todo.",
+            "Ele se defendeu só de um ataque.",
+            "Uma mão foi para a perna. O braço preso ficou sem ajuda.",
+            "Bater não é técnica."
+          ]
+        },
+        {
+          "id": "RP36-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.1"
+          ],
+          "enunciado": "Você passa a perna sem controlar a cabeça nem o outro braço. O que ele faz com a mão livre?",
+          "alternativas": [
+            "Empurra o próprio ombro para fora",
+            "Ajeita o próprio kimono",
+            "Apoia no chão e senta",
+            "Segura a sua perna no ar"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Ele não alcança.",
+            "Ele vai se defender.",
+            "Você ainda está sentado nele.",
+            "No ar, a perna é fácil de parar."
+          ]
+        },
+        {
+          "id": "RP36-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "RP35.passos.3",
+            "passos.3"
+          ],
+          "enunciado": "A omoplata termina com você sentado ao lado, segurando a cintura. E a monoplata?",
+          "alternativas": [
+            "Termina na guarda, por baixo dele",
+            "Termina nas costas, com os ganchos",
+            "Termina em cima do ombro, com as pernas fechadas",
+            "Termina em pé, puxando o braço"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Você continua por cima.",
+            "Costas são outra posição.",
+            "Uma perna prende o ombro ali mesmo, sem a volta inteira.",
+            "O golpe é no chão."
+          ]
+        },
+        {
+          "id": "RP36-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.4"
+          ],
+          "enunciado": "Está tudo fechado, e o ombro dele endureceu. Ele ainda não bateu. O que fazer com o quadril?",
+          "alternativas": [
+            "Subir e cair sentado",
+            "Afastar mais, de uma vez",
+            "Parar onde está e esperar",
+            "Balançar o quadril para um dos lados"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Queda em cima do ombro é lesão.",
+            "De uma vez rasga.",
+            "Ombro duro já é o limite.",
+            "Balanço vira tranco."
+          ]
+        },
+        {
+          "id": "RP36-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "prerequisito",
+            "passos.0"
+          ],
+          "enunciado": "A sua perna bate no peito dele e não chega à cabeça. O que ajustar antes de tentar?",
+          "alternativas": [
+            "A força do chute",
+            "O lado do braço preso",
+            "A pegada na gola dele",
+            "A altura da montada"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Chutar acerta o rosto.",
+            "O lado não muda o alcance.",
+            "Gola não aproxima a perna.",
+            "Quadril baixo deixa a perna curta."
+          ]
+        }
+      ],
+      "ancora_memoria": "Braço no peito, perna entre orelha e braço, fecho.",
+      "dica_drill": "Um minuto: da montada alta, você prende o braço no peito e passa a perna por cima da cabeça, sem fechar."
+    }
+  },
+  {
+    "id": "RP38",
+    "nome": "Guilhotina da montada",
+    "bloco": 26,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Montada – por cima",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Abraçar o pescoço quando ele levanta a cabeça e usar o peso da montada para apertar",
+    "prerequisito": "Montada alta e a cabeça dele fora do chão",
+    "passos": [
+      "Subir a montada e prender um braço dele",
+      "Esperar a cabeça subir quando ele empurra ou se vira",
+      "Passar o braço por trás da cabeça e pôr o punho na garganta",
+      "Juntar as mãos e colar os cotovelos no corpo",
+      "Pesar o peito por cima da cabeça e subir o antebraço devagar"
+    ],
+    "pontos_atencao": [
+      "O osso do punho fica embaixo do queixo",
+      "A cabeça dele presa embaixo do seu peito",
+      "Os joelhos seguram a montada"
+    ],
+    "erro_comum": "Apertar por cima do queixo, só com os braços",
+    "principios": [
+      {
+        "id": "timing",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Agarra o seu braço com as duas mãos e abre os cotovelos",
+    "continuacao": "M07",
+    "conexoes": [
+      "G07",
+      "M04",
+      "M09",
+      "M07"
+    ],
+    "videos": [
+      {
+        "youtube_id": "QX3LInfVqcI",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=QX3LInfVqcI",
+        "conferido": {
+          "titulo": "Guillotine Choke From Mount - ZombieProofBJJ (NoGi)",
+          "canal": "ZombieProofBJJ",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "knBeuHQKAvI",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=knBeuHQKAvI",
+        "conferido": {
+          "titulo": "Side Control to Mounted Guillotine by Marcelo Garcia",
+          "canal": "BJJ Fanatics",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Pescoço: aperte aos poucos e solte no primeiro toque. Não puxe a cabeça para cima com um tranco.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "RP38",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-26-b.json",
+      "perguntas": [
+        {
+          "id": "RP38-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.1",
+            "passos.2"
+          ],
+          "enunciado": "Na montada, ele levanta a cabeça para olhar e empurrar o seu quadril. O que aparece nesse segundo?",
+          "alternativas": [
+            "O fim da sua montada",
+            "A saída dele por um dos seus joelhos",
+            "Um pescoço fora do chão",
+            "O pé dele, para uma chave"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Ele só empurrou.",
+            "Pode vir depois; agora é o pescoço.",
+            "Com a cabeça no chão, o braço não passa por trás.",
+            "O pé está nas suas costas."
+          ]
+        },
+        {
+          "id": "RP38-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Você aperta até tremer, e ele faz careta de dor no queixo. O que ajustar?",
+          "alternativas": [
+            "A força: usar os dois braços juntos",
+            "A montada: descer até a cintura",
+            "O lugar do punho: embaixo do queixo",
+            "A cabeça: virar para o outro lado"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Mais força no queixo só dói mais.",
+            "Longe, o braço não segura a cabeça.",
+            "Em cima do queixo é dor, não estrangulamento.",
+            "Virar torce o pescoço."
+          ]
+        },
+        {
+          "id": "RP38-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.4"
+          ],
+          "enunciado": "Por que o seu peito precisa ficar por cima da cabeça dele?",
+          "alternativas": [
+            "O seu braço fica mais comprido",
+            "O ar do quimono dele acaba",
+            "Senão a cabeça dele sai por trás",
+            "Ele não vê uma das suas mãos chegando"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Braço não cresce.",
+            "Kimono não respira por ninguém.",
+            "Peso em cima e osso embaixo fecham os dois lados.",
+            "Ver não abre a pegada."
+          ]
+        },
+        {
+          "id": "RP38-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "M07.passos.1"
+          ],
+          "enunciado": "Ele agarrou o seu braço com as duas mãos, com os cotovelos longe do corpo. O que esses cotovelos oferecem?",
+          "alternativas": [
+            "Um caminho para o pé dele",
+            "Uma guarda fechada por baixo",
+            "Uma chance de soltar e respirar",
+            "O armlock da montada"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "As pernas estão atrás de você.",
+            "Você está montado.",
+            "Soltar dá tempo a ele.",
+            "Quem defende o pescoço de cotovelo aberto dá o braço."
+          ]
+        },
+        {
+          "id": "RP38-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2"
+          ],
+          "enunciado": "Você aperta e estica as pernas, deixando os joelhos leves. O que ele consegue?",
+          "alternativas": [
+            "Só esperar, sem perder o controle do pescoço",
+            "Rolar, com o seu braço preso no pescoço",
+            "Sentar e pegar um dos seus pés",
+            "Tirar o próprio kimono"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Sem base, o aperto cai.",
+            "Com o braço embaixo dele, você não tem mão para apoiar.",
+            "Ele rola antes disso.",
+            "Isso não resolve nada."
+          ]
+        },
+        {
+          "id": "RP38-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "G07.passos.0",
+            "passos.4"
+          ],
+          "enunciado": "A guilhotina da guarda usa as pernas para segurar o corpo. O que segura o corpo dele na montada?",
+          "alternativas": [
+            "A gola dele, presa no seu dente",
+            "Você sentado em cima, com os joelhos justos",
+            "A mão dele, presa na sua faixa",
+            "O chão, que puxa uma parte dos pés dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Isso não existe.",
+            "Por cima, a gravidade ajuda você.",
+            "A mão dele quer sair.",
+            "O chão não prende pés."
+          ]
+        },
+        {
+          "id": "RP38-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "passos.3"
+          ],
+          "enunciado": "O braço passou por trás da cabeça, mas as mãos ainda não se juntaram. Ele começa a baixar o queixo. Qual é a pressa certa?",
+          "alternativas": [
+            "Empurrar o queixo com o cotovelo",
+            "Entrar com o punho antes do queixo",
+            "Soltar e descer para o quadril dele",
+            "Puxar a cabeça para cima com um tranco"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Isso só machuca.",
+            "Queixo no peito tampa a garganta.",
+            "Você perde a cabeça dele.",
+            "Tranco no pescoço machuca."
+          ]
+        },
+        {
+          "id": "RP38-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "prerequisito",
+            "passos.0"
+          ],
+          "enunciado": "A cabeça dele nunca sai do chão quando você está montado. O que não está incomodando?",
+          "alternativas": [
+            "A sua faixa, que está apertada",
+            "A sua montada, que está baixa",
+            "O seu olhar, que está para baixo",
+            "O tatame, que está macio"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "A faixa não muda isso.",
+            "Montada alta e um braço preso obrigam ele a se mexer.",
+            "Olhar não levanta ninguém.",
+            "O chão é igual para os dois."
+          ]
+        }
+      ],
+      "ancora_memoria": "Cabeça sobe, braço por trás, peito em cima.",
+      "dica_drill": "Um minuto: da montada alta, você abraça a cabeça quando ela sobe e junta as mãos, sem apertar."
+    }
+  },
+  {
+    "id": "RP41",
+    "nome": "Ezequiel das costas sem kimono",
+    "bloco": 26,
+    "nivel": 4,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "Costas – atacando",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Estrangular pelas costas com o punho, mesmo com um braço dele na defesa",
+    "prerequisito": "Cinto de segurança firme e as mãos dele no seu braço de cima",
+    "passos": [
+      "Ameaçar o mata-leão com o braço de cima",
+      "Passar esse braço mais fundo, além do ombro dele",
+      "Pôr a outra mão atrás da cabeça dele",
+      "Fechar o punho na outra mão, com o braço dele preso no meio",
+      "Juntar os cotovelos e abrir o peito devagar"
+    ],
+    "pontos_atencao": [
+      "O osso do punho encosta no lado do pescoço",
+      "O braço que defende fica preso no aperto",
+      "O peito não descola das costas"
+    ],
+    "erro_comum": "Fechar em cima do queixo, com os cotovelos abertos",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Baixa o queixo e puxa o seu cotovelo com as duas mãos",
+    "continuacao": "CA07",
+    "conexoes": [
+      "C06",
+      "M08",
+      "C05",
+      "CA07"
+    ],
+    "videos": [
+      {
+        "youtube_id": "NPT2Z2jfIWo",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=NPT2Z2jfIWo",
+        "conferido": {
+          "titulo": "How To Do Rear Ezekiel Choke In Gi & No-Gi",
+          "canal": "Resenha BJJ",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "WnNtD9kPBvs",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=WnNtD9kPBvs",
+        "conferido": {
+          "titulo": "Rear Ezekiel by Craig Jones",
+          "canal": "BJJ Fanatics",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Pescoço: aperte aos poucos e solte no primeiro toque.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "RP41",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-26-b.json",
+      "perguntas": [
+        {
+          "id": "RP41-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "passos.1"
+          ],
+          "enunciado": "Duas mãos dele no seu braço de cima, queixo baixo: o mata-leão não entra. O que esse braço ainda faz?",
+          "alternativas": [
+            "Puxar até uma das mãos dele abrir",
+            "Empurrar o queixo para cima",
+            "Entra mais um palmo",
+            "Sai e volta para a cintura, sem perder o controle"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Duas mãos seguram bem.",
+            "Isso só dói e ele resiste.",
+            "O braço dele vira parte do aperto.",
+            "Você sai do pescoço sem precisar."
+          ]
+        },
+        {
+          "id": "RP41-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "O punho fechou, mas o aperto pega no queixo e os seus cotovelos estão abertos. O que fazer?",
+          "alternativas": [
+            "Trocar os ganchos de lado",
+            "Descer o punho e juntar os cotovelos",
+            "Abrir mais, para caber a cabeça",
+            "Subir o punho até a testa"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Os ganchos não mudam o punho.",
+            "Cotovelo aberto deixa vão. No queixo, não há artéria.",
+            "Mais espaço, menos aperto.",
+            "Na testa não há nada a apertar."
+          ]
+        },
+        {
+          "id": "RP41-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.3"
+          ],
+          "enunciado": "Por que o braço que defende acaba atrapalhando ele?",
+          "alternativas": [
+            "O próprio braço dele aperta um lado",
+            "Ele não consegue mais controlar o outro",
+            "Ele fica longe demais para ajudar",
+            "Ele ainda tampa uma parte da visão dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Defesa dentro do laço vira aperto.",
+            "Não depende de cansaço.",
+            "Está perto demais, esse é o problema.",
+            "Ver não solta o laço."
+          ]
+        },
+        {
+          "id": "RP41-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "CA07.passos.0"
+          ],
+          "enunciado": "Ele largou o resto e puxa o seu cotovelo com as duas mãos. O queixo subiu um pouco. O que cabe nesse espaço?",
+          "alternativas": [
+            "A montada, girando com uma mão no chão",
+            "Nada: espere ele baixar o queixo",
+            "A chave de pé, soltando os ganchos",
+            "O mata-leão curto, com as mãos juntas"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Você larga um pescoço que abriu.",
+            "Com o queixo baixo fica pior.",
+            "Soltar os ganchos devolve as costas.",
+            "Pouco espaço pede a versão curta."
+          ]
+        },
+        {
+          "id": "RP41-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2"
+          ],
+          "enunciado": "Você inclina para trás para apertar e o peito descola das costas dele. Para onde vai a força?",
+          "alternativas": [
+            "Para o ombro dele, que ainda não trava",
+            "Para os ganchos, que apertam",
+            "Para o seu punho, que gira",
+            "Para as costas dele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "O ombro não é o alvo.",
+            "Os ganchos afrouxam.",
+            "O punho não gira sozinho.",
+            "Colado, abrir o peito fecha o laço."
+          ]
+        },
+        {
+          "id": "RP41-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "C06.passos.0",
+            "passos.3"
+          ],
+          "enunciado": "O mata-leão tranca a mão no bíceps. O que tranca aqui?",
+          "alternativas": [
+            "A testa, contra a orelha",
+            "As suas mãos juntas, com a cabeça no meio",
+            "A gola dele, passada por cima",
+            "O joelho, atrás da cabeça"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "A cabeça ajuda, mas não tranca.",
+            "Sem manga e sem bíceps: mão com mão.",
+            "Sem kimono não há gola.",
+            "O joelho segura o quadril."
+          ]
+        },
+        {
+          "id": "RP41-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.4"
+          ],
+          "enunciado": "O laço está justo, e ele ainda não bateu. Como somar pressão sem dar tranco?",
+          "alternativas": [
+            "Rolar de lado até ele ceder",
+            "Fazer força com as costas",
+            "Balançar a cabeça dele para um dos lados",
+            "Puxar o punho com um golpe só"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Rolar solta os ganchos.",
+            "As costas fazem força sem solavanco.",
+            "Balançar torce o pescoço.",
+            "Golpe seco machuca a garganta."
+          ]
+        },
+        {
+          "id": "RP41-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.2"
+          ],
+          "enunciado": "A cabeça dele escorrega para trás, por cima do seu ombro, toda vez que você fecha. O que está solto?",
+          "alternativas": [
+            "A nuca dele, sem a sua mão",
+            "O joelho, que ainda não controla o quadril dele",
+            "O braço que está com uma parte no queixo",
+            "O pé que devia estar no chão"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Sem essa mão, a cabeça foge do laço.",
+            "O joelho não segura cabeça.",
+            "Esse já trabalha.",
+            "Os seus pés estão nos ganchos."
+          ]
+        }
+      ],
+      "ancora_memoria": "Fundo, mão atrás, punho fecha, peito abre.",
+      "dica_drill": "Um minuto: das costas, você passa o braço além do ombro e põe a outra mão atrás da cabeça, sem fechar."
+    }
+  },
+  {
+    "id": "RP43",
+    "nome": "Kimura da meia guarda por baixo",
+    "bloco": 26,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Meia guarda – por baixo",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Prender o braço que ele apoia ou usa para abraçar a sua cabeça e girar o ombro",
+    "prerequisito": "De lado, com a perna dele presa e um punho dele na mão",
+    "passos": [
+      "Ficar de lado e prender o punho dele",
+      "Passar o outro braço por cima do braço dele e pegar o próprio punho",
+      "Colar o cotovelo dele no seu peito",
+      "Andar com os ombros até ficar atravessado",
+      "Levar a mão dele para as costas, devagar, com a perna ainda presa"
+    ],
+    "pontos_atencao": [
+      "De costas no chão não há giro",
+      "A perna presa não deixa ele acompanhar",
+      "Punho e cotovelo colados no seu corpo"
+    ],
+    "erro_comum": "Tentar girar deitado de costas, embaixo dele",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "alavanca",
+        "principal": false
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Joga o peso para a frente e segura a própria roupa ou coxa",
+    "continuacao": "R11",
+    "conexoes": [
+      "G04",
+      "R13",
+      "R11"
+    ],
+    "videos": [
+      {
+        "youtube_id": "jffNNmehe6Q",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=jffNNmehe6Q",
+        "conferido": {
+          "titulo": "Kimura Setup from Half Guard Bottom | No Gi BJJ",
+          "canal": "Rituals Jiu Jitsu",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "whRsIFwEfzc",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=whRsIFwEfzc",
+        "conferido": {
+          "titulo": "How to FINISH the Kimura from Half Guard",
+          "canal": "Stephan Kesting",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "O ombro machuca antes de avisar: leve devagar e solte no primeiro toque.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "RP43",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-26-b.json",
+      "perguntas": [
+        {
+          "id": "RP43-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "passos.1"
+          ],
+          "enunciado": "Na meia guarda por baixo, ele apoia uma mão no chão perto do seu quadril. O que essa mão oferece?",
+          "alternativas": [
+            "Um espaço para virar de bruços",
+            "Só um lugar para apoiar um dos pés",
+            "A kimura",
+            "Uma folga na faixa dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "De bruços, você dá as costas.",
+            "Pé na mão não ataca nada.",
+            "Mão com peso em cima demora a fugir.",
+            "A faixa não mudou."
+          ]
+        },
+        {
+          "id": "RP43-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "A pegada está fechada, mas você está chapado de costas, e o braço não vira. O que muda isso?",
+          "alternativas": [
+            "Soltar a perna dele e chutar",
+            "Empurrar só o peito dele, sem mexer o quadril",
+            "Virar de lado",
+            "Puxar o punho com mais força"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Ele passa a guarda.",
+            "A testa não abre ângulo.",
+            "De lado, o ombro dele fica no caminho da volta.",
+            "Embaixo dele, força não acha ângulo."
+          ]
+        },
+        {
+          "id": "RP43-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.4"
+          ],
+          "enunciado": "Por que não soltar a perna dele enquanto gira o ombro?",
+          "alternativas": [
+            "Com ela presa, o pé dele dorme",
+            "Com ela presa, o punho fica reto",
+            "Solta, a perna deixa ele rolar",
+            "Com ela presa, você ainda cansa um pouco menos"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Pé dormente não ajuda ninguém.",
+            "A perna não muda o punho.",
+            "Quem roda junto com a kimura não sente a torção.",
+            "O motivo é o giro dele."
+          ]
+        },
+        {
+          "id": "RP43-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "R11.passos.0"
+          ],
+          "enunciado": "Ele jogou o peso para a frente e agarrou a própria coxa. A kimura parou. O que esse peso permite?",
+          "alternativas": [
+            "Soltar e abraçar o pescoço",
+            "Esperar até a mão cansar",
+            "Empurrar o joelho para passar",
+            "Raspar para o lado do braço preso"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Você larga o braço que o segura.",
+            "O peso dele cansa você antes.",
+            "Você está por baixo.",
+            "A mão dele está ocupada segurando a coxa."
+          ]
+        },
+        {
+          "id": "RP43-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2"
+          ],
+          "enunciado": "O cotovelo dele fica longe do seu peito, lá no alto. O que ele faz com esse espaço?",
+          "alternativas": [
+            "Encosta a cabeça no chão e para",
+            "Fecha uma das pernas em você",
+            "Estica o braço e tira a mão",
+            "Pega a sua faixa por trás"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Parar não ajuda ele.",
+            "Ele está por cima.",
+            "Cotovelo solto é braço que foge.",
+            "O punho está preso."
+          ]
+        },
+        {
+          "id": "RP43-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "G04.passos.0",
+            "passos.3"
+          ],
+          "enunciado": "Na guarda fechada, você se senta para pegar a kimura. O que faz esse papel na meia guarda?",
+          "alternativas": [
+            "Levantar o quadril com a ponte",
+            "Pegar a gola com a outra mão",
+            "Fechar as pernas, sem perder o controle das costas",
+            "Virar de lado, com os ombros andando"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "A ponte empurra, mas não dá o ângulo.",
+            "As duas mãos estão na pegada.",
+            "Na meia você só tem uma perna dele.",
+            "O peso dele não deixa sentar. Andar de lado resolve."
+          ]
+        },
+        {
+          "id": "RP43-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.4"
+          ],
+          "enunciado": "A mão dele já saiu do chão e está indo para as costas. O ombro começa a travar. Como terminar?",
+          "alternativas": [
+            "Rolando devagar por cima do braço dele",
+            "Rápido, antes que ele perceba",
+            "Aos poucos, até ele bater",
+            "Com um puxão de uma das mãos no punho"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Você cai em cima do ombro dele.",
+            "Ele percebe tarde demais.",
+            "O ombro sai do lugar sem avisar.",
+            "Puxão é tranco."
+          ]
+        },
+        {
+          "id": "RP43-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "prerequisito",
+            "passos.0"
+          ],
+          "enunciado": "Ele sempre abraça a sua cabeça e achata você antes da pegada. O que está perdendo no começo?",
+          "alternativas": [
+            "O pé livre, que saiu do quadril",
+            "O seu lado: você deixou ele te chapar",
+            "A força do aperto na perna",
+            "A pegada, com uma das mãos na lapela dele"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "O pé no quadril ajuda, mas não impede o abraço.",
+            "Primeiro ficar de lado. Chapado, só resta defender.",
+            "A perna presa não impede o abraço.",
+            "A lapela não segura a cabeça."
+          ]
+        }
+      ],
+      "ancora_memoria": "De lado, punho, cotovelo colado, ando com os ombros.",
+      "dica_drill": "Um minuto: da meia guarda, você fecha a pegada da kimura e anda com os ombros, sem girar o braço."
+    }
+  },
+  {
+    "id": "RP44",
+    "nome": "Aoki lock",
+    "bloco": 26,
+    "nivel": 5,
+    "modalidade": "nogi",
+    "obrigatoria": false,
+    "posicao_partida": "Ashi garami – atacando",
+    "posicao_chegada": "Finalização",
+    "objetivo_tipo": "finalizar",
+    "objetivo": "Prender o pé virado para fora embaixo da axila e girar com o corpo",
+    "prerequisito": "O joelho dele preso entre as suas pernas e o pé virado para fora",
+    "passos": [
+      "Prender o pé dele alto, embaixo da axila",
+      "Pôr o antebraço no tendão, logo acima do calcanhar",
+      "Usar a sua perna para virar o joelho dele para fora",
+      "Fechar os braços em volta da canela, sem folga",
+      "Subir o quadril e virar o tronco bem devagar"
+    ],
+    "pontos_atencao": [
+      "O pé virado para fora vem antes do aperto",
+      "O joelho dele fica preso entre as suas pernas",
+      "A torção chega ao joelho: trate como chave de calcanhar"
+    ],
+    "erro_comum": "Apertar como chave de pé reta, sem virar o pé",
+    "principios": [
+      {
+        "id": "alavanca",
+        "principal": true
+      },
+      {
+        "id": "posicao",
+        "principal": false
+      },
+      {
+        "id": "protecao",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Endireita o pé e puxa a perna para trás",
+    "continuacao": "PE02",
+    "conexoes": [
+      "G11",
+      "PE02",
+      "PE07"
+    ],
+    "videos": [
+      {
+        "youtube_id": "jBppuUpPFN0",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=jBppuUpPFN0",
+        "conferido": {
+          "titulo": "Aoki/Ankle Lock. Set ups, Finishes, & More Details!",
+          "canal": "Pica Pau Jiu Jitsu & Grappling",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "Z6xE3JMLqTA",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=Z6xE3JMLqTA",
+        "conferido": {
+          "titulo": "Forget Heel Hooks, This Submission Is Even Nastier (Joe Watson)",
+          "canal": "Bernardo Faria BJJ Fanatics",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Torce tornozelo e joelho antes de doer. Só com parceiro que aceitou e sem kimono. Pare no controle, vá devagar e solte no primeiro toque.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "RP44",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-26-b.json",
+      "perguntas": [
+        {
+          "id": "RP44-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "passos.2"
+          ],
+          "enunciado": "Do ashi garami, o pé dele está embaixo da sua axila e aponta para fora. O que esse pé virado sugere?",
+          "alternativas": [
+            "A aoki, em vez da chave reta",
+            "Desvirar o pé e começar de novo",
+            "Subir em cima e passar a guarda",
+            "Largar o pé e pegar o joelho"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Virado para fora, a chave reta não pega bem.",
+            "Você desfaz o que ajuda.",
+            "É outro plano, e solta a perna.",
+            "O pé já está preso."
+          ]
+        },
+        {
+          "id": "RP44-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Você arqueou forte, como na chave de pé reta, e nada aconteceu. O que o pé precisava?",
+          "alternativas": [
+            "Estar com o calcanhar solto",
+            "Estar fora da axila",
+            "Estar mais perto do chão",
+            "Estar virado para fora antes"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Solto, ele sai.",
+            "Fora, não há pegada.",
+            "Perto do chão ele foge.",
+            "Aqui a pressão vem da volta, não do puxão."
+          ]
+        },
+        {
+          "id": "RP44-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.2"
+          ],
+          "enunciado": "Por que o joelho dele precisa ficar preso entre as suas pernas?",
+          "alternativas": [
+            "Senão o seu braço dorme",
+            "Senão o pé dele esquenta",
+            "Senão ele pega a sua gola",
+            "Preso em cima, só a parte de baixo vira"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Não é esse o motivo.",
+            "Isso não muda nada.",
+            "A gola não entra: é sem kimono.",
+            "A mesma regra da chave de calcanhar."
+          ]
+        },
+        {
+          "id": "RP44-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "PE02.passos.0"
+          ],
+          "enunciado": "Ele endireitou o pé e puxou a perna. O pé continua na sua axila, agora com os dedos para cima. O que cabe?",
+          "alternativas": [
+            "A espera, até ele virar de novo",
+            "A mesma aoki, com mais força",
+            "A chave de pé reta",
+            "A subida, largando a perna"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Ele não vai virar para ajudar.",
+            "Reto, a volta não pega.",
+            "Pé reto, chave reta. Pé virado, aoki.",
+            "O pé ainda está preso."
+          ]
+        },
+        {
+          "id": "RP44-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.3"
+          ],
+          "enunciado": "Você fecha os braços com folga em volta da canela. O que ele faz nesse espaço?",
+          "alternativas": [
+            "Fica preso do mesmo jeito",
+            "Aperta uma das suas mãos com o pé",
+            "Senta e pega as suas costas",
+            "Escorrega o calcanhar para fora"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Com folga, não.",
+            "O pé não aperta nada.",
+            "As pernas estão enroscadas.",
+            "Folga na canela é porta para o calcanhar."
+          ]
+        },
+        {
+          "id": "RP44-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "PE02.passos.1",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "A chave de pé reta costuma doer no tornozelo antes do limite. Por que esta pede mais cuidado?",
+          "alternativas": [
+            "O pé fica mais longe da mão",
+            "O kimono aperta a canela",
+            "O quadril dele fica embaixo",
+            "A volta chega ao joelho"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "A distância é a mesma.",
+            "Ela é treinada sem kimono.",
+            "Isso não muda o risco.",
+            "Pelo formato parece chave reta; pelo risco, é chave de calcanhar."
+          ]
+        },
+        {
+          "id": "RP44-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.4",
+            "prerequisito"
+          ],
+          "enunciado": "No treino, um colega novo cai no seu ashi garami, e o pé dele já veio virado. O que fazer?",
+          "alternativas": [
+            "Segurar a posição e não terminar",
+            "Trocar para a chave de calcanhar",
+            "Terminar com metade da força",
+            "Terminar rápido, para ele aprender"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Quem não conhece a chave não sabe a hora de bater.",
+            "O risco é igual ou maior.",
+            "Metade já basta para machucar.",
+            "Aprende com o joelho rompido."
+          ]
+        },
+        {
+          "id": "RP44-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.1",
+            "passos.0"
+          ],
+          "enunciado": "O pé dele desce da sua axila até o cotovelo sempre que você gira. O que está frouxo?",
+          "alternativas": [
+            "A perna de fora, que está presa",
+            "A sua mão no chão, atrás",
+            "O pé: devia estar alto, com o antebraço no tendão",
+            "O seu queixo, longe do peito"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Ela segura o joelho.",
+            "A mão não segura o pé.",
+            "Alto e apoiado, ele não escorrega.",
+            "O queixo não entra na pegada."
+          ]
+        }
+      ],
+      "ancora_memoria": "Pé alto na axila, joelho para fora, braços fechados, devagar.",
+      "dica_drill": "Um minuto: do ashi garami, você prende o pé embaixo da axila e fecha os braços, sem subir o quadril."
+    }
+  }
+]
