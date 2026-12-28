@@ -1,6 +1,6 @@
 import { validarAcervo } from '../public/js/jogos/boneco.js';
 import { validarConsertos } from '../public/js/jogos/conserta.js';
-import { validarPesos } from '../public/js/jogos/leitura.js';
+import { validarPesos, opcoesProntas } from '../public/js/jogos/leitura.js';
 import { compactar } from '../public/js/jogos/acervo.js';
 import { assinatura as assinaturaBonecos, gerarAtlas, posesMontadas, sequencias as sequenciasBonecos } from './boneco/montar.mjs';
 // Gera public/data/tecnicas.json, trilhas.json, lutas.json e novidades.json a partir de data/ (a única fonte, ADR 005).
@@ -909,6 +909,7 @@ try {
   for(const b of porBloco)for(const s of b.sequencias)if(bonecos.consertos.some(x=>x.tecnica_id===s.tecnica_id))s.conserta=true;
   bonecos.pesos=validarPesos(lerJson('boneco/pesos.json',[]),banco,saidaTecnicas)
     .filter(x=>bonecos.sequencias.some(s=>s.tecnica_id===x.tecnica_id)).map(({fontes,...x})=>x);
+  bonecos.antes=opcoesProntas(bonecos);
 } catch(e){erros.push(e.message);}
 if (erros.length) {
   console.error(`ERROS (${erros.length}):\n  ` + erros.join('\n  '));

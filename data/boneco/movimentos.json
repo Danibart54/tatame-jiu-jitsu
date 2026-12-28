@@ -28,6 +28,7 @@
     {"passo":1,"destaque":["voce.braco_e","voce.tronco"],"base":"f02-0","voce":{"q":[-44,160,0],"tr":-30,"cab":-95,"giro":-20,"pe_e":[-60,14,36],"pe_d":[-130,20,-30],"mao_e":[10,14,-40],"cot_e":[70,60,20],"mao_d":[88,14,-50]}},
     {"passo":2,"destaque":["voce.tronco","voce.perna_e"],"base":"f02-1","voce":{"q":[70,152,0],"tr":-118,"cab":-188,"giro":36,"pe_e":[150,150,20],"pe_d":[96,220,-20],"joe_e":[130,190,30],"joe_d":[120,210,-44],"mao_e":[-20,16,-30],"cot_e":null,"mao_d":[10,16,-90]}},
     {"passo":2,"destaque":["voce.tronco","voce.braco_d"],"base":"f02-2","voce":{"q":[170,30,0],"tr":-186,"cab":-206,"giro":-16,"pe_e":[250,40,30],"pe_d":[216,14,-30],"joe_e":[240,100,40],"joe_d":[240,60,-60],"mao_e":[110,70,20],"mao_d":[80,14,-96]}},
+    {"passo":3,"destaque":["voce.tronco"],"base":"k-solo-sentado","mover":[180,0,0]},
     {"passo":3,"destaque":["voce.perna_e","voce.perna_d"],"base":"k-solo-base","posicao":"em-pe","mover":[250,0,0]}
   ],
   "erro": [
@@ -197,6 +198,7 @@
     {"passo":0,"destaque":["voce.tronco","voce.perna_e"],"base":"f03-1","posicao":"exercicio-individual"},
     {"passo":0,"destaque":["voce.tronco"],"base":"f03-2","voce":{"mao_e":[-72,86,35],"mao_d":[-88,29,22]}},
     {"passo":1,"destaque":["voce.perna_d"],"base":"f03-3","voce":{"pe_e":[74,14,6],"joe_e":[70,86,30],"joe_d":[-85,24,20],"pe_d":[-20,24,-55],"mao_e":[-73,82,45],"mao_d":[-75,27,36]}},
+    {"passo":2,"destaque":["voce.tronco"],"base":"k-solo-deitado","voce":{"q":[-8,30,0]}},
     {"passo":2,"destaque":["voce.tronco"],"base":"f03-2","voce":{"q":[-8,34,-74],"giro":74,"rumo":38,"pe_d":[74,14,-6],"joe_d":[70,86,-30],"pe_e":[96,16,30],"joe_e":[66,20,20],"mao_d":[-72,86,-35],"mao_e":[-88,29,-22],"cot_e":null,"cot_d":null}},
     {"passo":3,"destaque":["voce.perna_e","voce.perna_d"],"base":"pos-guarda-aberta","posicao":"guarda-aberta-por-baixo","sozinho":true,"voce":{"pe_e":[92,120,34],"pe_d":[92,120,-34],"joe_e":[24,110,60],"joe_d":[24,110,-60],"mao_e":[0,110,40],"mao_d":[0,110,-40],"cot_e":[-60,70,70],"cot_d":[-60,70,-70]}}
   ],
@@ -3443,7 +3445,8 @@
   "erro": [
     {"passo":0,"base":"pos-de-la-riva","trocar":1},
     {"passo":1,"destaque":["parceiro.tronco"],"base":"r08-2","trocar":1},
-    {"passo":1,"destaque":["voce.tronco"],"base":"k-caiu","trocar":1}
+    {"passo":1,"destaque":["voce.tronco"],"base":"r08-3","trocar":1},
+    {"passo":1,"destaque":["voce.tronco"],"base":"r08-4","trocar":1}
   ]
  },
  "PA06": {

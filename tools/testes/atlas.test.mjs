@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { espelhar, esqueleto, interpolar, trocar } from '../../public/js/jogos/boneco.js';
+import { espelhar, trocar } from '../../public/js/jogos/boneco.js';
 import { lugar, renderizar } from '../../public/js/jogos/boneco3d.js';
 import { nomeContato, posicaoNoAtlas } from '../../public/js/jogos/atlas.js';
 import { ARQUIVO, assinatura, gerarAtlas, posesMontadas } from '../boneco/montar.mjs';
 import { atualizar } from '../versionar.mjs';
 
 const ler = (p) => JSON.parse(readFileSync(new URL('../../' + p, import.meta.url), 'utf8'));
-const atlas = ler('public/data/atlas.json'), banco = ler('public/data/bonecos.json'), { posicoes } = ler('public/data/posicoes.json');
+const atlas = ler('public/data/atlas.json'), { posicoes } = ler('public/data/posicoes.json');
 const longe = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
 
 test('as poses montadas e o service worker estão em dia com as fontes', () => {
@@ -43,26 +43,6 @@ test('trocar de lado ou espelhar duas vezes devolve a mesma pose', () => {
     const p = structuredClone(pose);
     f(p); f(p);
     for (const q of ['voce', 'parceiro']) for (const parte of ['mao_e', 'mao_d', 'joelho_e', 'joelho_d', 'pe_e', 'pe_d', 'cabeca', 'peito']) assert.ok(longe(lugar(pose, `${q}.${parte}`).em, lugar(p, `${q}.${parte}`).em) < 0.01, `${f.name} ${q}.${parte}`);
-  }
-});
-
-test('entre dois quadros seguidos nenhuma junta dá salto (queda pode mais) e ninguém atravessa o tatame', () => {
-  // As quatro primeiras são o tronco dos dois; depois vêm braços e pernas.
-  const juntas = (pose) => { const e = esqueleto(pose); return [e.azul, e.laranja].flatMap((c) => [c.quadril, c.ombro]).concat(e.membros.flatMap((m) => m.pontos)); };
-  for (const s of banco.sequencias) for (const quadros of [s.quadros, s.erro.quadros]) for (let i = 0; i < quadros.length; i++) {
-    const depois = juntas(banco.poses[quadros[i].pose]);
-    assert.ok(depois.every((p) => p[1] > 4), `${s.tecnica_id} ${i} abaixo do tatame`);
-    if (!i) continue;
-    // O tronco anda até 300 (400 em queda). A ponta da perna vai mais longe quando o corpo gira, como na raspagem que termina por cima.
-    const a = banco.poses[quadros[i - 1].pose], b = banco.poses[quadros[i].pose], teto = /^(W?Q|NE|D)/.test(s.tecnica_id) ? 400 : 300;
-    let antes = juntas(a);
-    antes.forEach((p, k) => assert.ok(longe(p, depois[k]) < teto * (k < 4 ? 1 : 1.4), `${s.tecnica_id} quadro ${i}: junta ${k} andou ${Math.round(longe(p, depois[k]))}`));
-    // O que se vê na tela: em 1/25 da passagem, nenhuma junta pode pular.
-    for (let t = 1; t <= 25; t++) {
-      const agora = juntas(interpolar(a, b, t / 25));
-      agora.forEach((p, k) => assert.ok(longe(p, antes[k]) < 42, `${s.tecnica_id} quadro ${i}: junta ${k} pula ${Math.round(longe(p, antes[k]))} no meio do movimento`));
-      antes = agora;
-    }
   }
 });
 

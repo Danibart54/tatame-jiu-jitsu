@@ -219,6 +219,11 @@ test('três segundos antes: uma certa e duas bem diferentes, do passo seguinte d
     assert.ok(m.proximo > m.passo && quadros[m.ate].passo === m.proximo);
     for (const o of m.opcoes) for (const p of m.opcoes) if (o !== p) assert.ok(L.diferenca(banco.poses[o.pose], banco.poses[p.pose]) >= L.DIFERENCA);
   }
+  // O gerador deixa as opções prontas; o celular só sorteia.
+  assert.deepEqual(banco.antes, Object.fromEntries(lista.map((m) => [m.id, m.opcoes.map((o) => [o.pose, o.tipo])])));
+  const r = L.rodadaAntes(banco, {}, 7);
+  assert.equal(r.length, L.RODADA);
+  for (const m of r) assert.deepEqual(m.opcoes.map((o) => o.pose).sort(), banco.antes[m.id].map(([pose]) => pose).sort());
   const [a] = lista;
   assert.ok(!L.rodadaAntes(banco, Object.fromEntries(lista.slice(0, 5).map((m) => [m.id, { resultado: 'acertou', em: '1' }])), 7).some((m) => m.id === a.id), 'o que nunca apareceu vem antes');
 });

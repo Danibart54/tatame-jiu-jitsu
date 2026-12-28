@@ -78,7 +78,9 @@ test('abrir um quiz antes do download guarda o pacote e a segunda leitura vem do
 test('a instalação guarda todo módulo que a abertura precisa: sem isso o app não abre sem internet', async () => {
   const w = montar(servir('a'));
   await w.disparar('install');
-  const vistos = new Set(), fila = ['js/app.js'];
+  const pagina = readFileSync(new URL('../../public/index.html', import.meta.url), 'utf8');
+  const vistos = new Set(), fila = [...pagina.matchAll(/<script[^>]* src="(js\/[^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(fila, ['js/nucleo/versao.js', 'js/app.js'], 'quem vigia a versão nova abre antes do app');
   while (fila.length) {
     const arq = fila.pop();
     if (vistos.has(arq)) continue;

@@ -252,18 +252,8 @@ async function iniciar() {
     // Com o app já na tela, baixa as perguntas que faltam para estudar sem internet.
     const completar = () => navigator.serviceWorker.ready.then((r) => r.active?.postMessage('baixar-perguntas'));
     setTimeout(completar, 3000);
-    // Versão nova instalada: entra já, se você ainda não tocou em nada; senão, na próxima troca de tela.
-    const tinhaVersao = !!navigator.serviceWorker.controller;
-    let mexeu = false, nova = false;
-    addEventListener('pointerdown', () => { mexeu = true; }, { once: true, capture: true });
-    addEventListener('keydown', () => { mexeu = true; }, { once: true, capture: true });
-    addEventListener('hashchange', () => { if (nova) location.reload(); });
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      completar();
-      if (!tinhaVersao || nova) return;
-      nova = true;
-      if (!mexeu) location.reload();
-    });
+    // Quem troca a tela para a versão nova é nucleo/versao.js, que o index.html abre antes deste arquivo.
+    navigator.serviceWorker.addEventListener('controllerchange', completar);
     // No iPhone o app fica aberto por dias: ao voltar para ele, pergunta se há versão nova.
     document.addEventListener('visibilitychange', () => { if (!document.hidden) navigator.serviceWorker.getRegistration().then((r) => r?.update()).catch(() => {}); });
     navigator.serviceWorker.addEventListener('message', (e) => { if (e.data === 'abrir-hoje') irPara('#/hoje'); });

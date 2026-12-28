@@ -136,15 +136,12 @@ function alternativas(m, banco) {
   return escolhidas.length < 2 ? null : [{ pose: certa, tipo: 'certo' }, ...escolhidas.map((id) => ({ pose: id, tipo: erros.has(id) ? 'erro' : 'outra' }))];
 }
 
-/** Escolhe primeiro e só então procura as opções: com centenas de passagens, medir todas travava o celular. */
+/** As opções de cada passagem, que são sempre as mesmas. Quem mede é o gerador (campo `antes` de bonecos.json): comparar milhares de poses travava o celular. */
+export const opcoesProntas = (banco) => Object.fromEntries(momentos(banco).map((m) => [m.id, m.opcoes.map((o) => [o.pose, o.tipo])]));
 export function rodadaAntes(banco, feitos, chave) {
-  const s = sorteador(chave), rodada = [];
-  for (const m of escolher(passagens(banco), feitos, s, Infinity)) {
-    const x = comOpcoes(m, banco);
-    if (x) rodada.push({ ...x, opcoes: s.misturar(x.opcoes) });
-    if (rodada.length === RODADA) break;
-  }
-  return rodada;
+  const s = sorteador(chave);
+  return escolher(passagens(banco).filter((m) => banco.antes[m.id]), feitos, s)
+    .map((m) => ({ ...m, opcoes: s.misturar(banco.antes[m.id].map(([pose, tipo]) => ({ pose, tipo }))) }));
 }
 
 /* ---------- Onde está o peso? ---------- */

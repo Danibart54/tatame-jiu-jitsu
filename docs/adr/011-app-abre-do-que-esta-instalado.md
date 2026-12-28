@@ -28,3 +28,11 @@ A mudança publicada aparece alguns segundos depois de abrir, e não mais no pri
 ## Se der errado
 
 Trocar `DIRETO` para `true` em `public/sw.js` e publicar: tudo volta a vir da rede, sem apagar dado de ninguém.
+
+## Complemento de 28/12/2026: quem escuta a troca abre antes do app
+
+O app só passava a escutar o `controllerchange` depois de montar a tela. Em celular lento, a versão nova podia terminar de se instalar antes disso: o aviso se perdia e a tela antiga seguia aberta, lendo arquivos da versão nova, até a próxima abertura. Isso apareceu em 2 de 11 rodadas do `medir-uso.mjs` e foi reproduzido com o processador oito vezes mais lento (troca aos 2254 ms, escuta aos 2374 ms).
+
+- `public/js/nucleo/versao.js` cuida só disso, e o `index.html` o chama logo antes do `app.js`. As regras são as mesmas: recarrega já se ninguém tocou em nada; senão, na próxima troca de tela.
+- O lugar foi escolhido por medida, com o processador quatro vezes mais lento. No topo da página, com `async`, reabrir ficou cerca de 0,2 s mais lento. No fim, com 32 aberturas de cada, não houve custo: média de 921 ms com o arquivo e 963 ms sem. A escuta começou até 327 ms; antes, até 1261 ms.
+- Testes: `tools/testes/versao.test.mjs` e a ordem dos scripts em `sw.test.mjs`.
