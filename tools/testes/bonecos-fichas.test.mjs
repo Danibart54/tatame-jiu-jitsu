@@ -21,7 +21,7 @@ test('toda técnica tem boneco no arquivo do seu bloco, com um quadro por passo 
   }
 });
 
-test('nenhum corpo afunda no tatame em nenhum dos 300 bonecos', () => {
+test('nenhum corpo afunda no tatame em nenhum dos bonecos', () => {
   const ruins = [];
   for (const [b, { poses }] of arquivos) for (const [id, pose] of Object.entries(poses)) {
     const e = esqueleto(pose), corpos = pose.sozinho ? [e.azul] : [e.azul, e.laranja];

@@ -13,7 +13,7 @@ Ver o andamento e conferir a lista: `node tools/expansao-500.mjs` (`--lista 1` m
 
 ## Caminho de cada técnica
 1. **Ficha** em `fichas/<id>.json`, com duas fontes que concordem. Texto próprio, sem copiar.
-2. **Vídeo** achado e conferido (ver a decisão em `proposals/FILA.md`).
+2. **Vídeo** com link, canal e título conferidos na página; o trecho é marcado depois pela curadoria. Ao aplicar, rode `node tools/videos.mjs catalogar`.
 3. **Quiz** de 8 perguntas com o selo de entendimento e a prova cega.
 4. **Boneco** com um quadro por passo e o erro, seguindo `docs/conferir-bonecos.md`.
 5. **Ligações**, trilha, apelidos no glossário e retirada do guia que virou ficha.
@@ -21,7 +21,6 @@ Ver o andamento e conferir a lista: `node tools/expansao-500.mjs` (`--lista 1` m
 
 O primeiro lote é um piloto de 5 da onda 1. Ele mede o custo de cada etapa antes dos lotes maiores.
 
-## O que precisa mudar no código antes do primeiro lote
-- `tools/gerar-dados.mjs`: blocos 19 a 26 e uma fase nova, com níveis de 1 a 5 (hoje a fase Evolução só aceita 4 e 5).
-- Um teste espera exatamente 300 técnicas (`saude.test.mjs`); a conta passa a vir da base.
-- Medir com `tools/medir-uso.mjs` a cada lote: `tecnicas.json` já tem 2,4 MB e as perguntas somam 1,8 MB.
+## A cada lote
+Os blocos 19 a 26 já existem no gerador e aparecem quando recebem a primeira ficha. Meça com `tools/medir-uso.mjs`:
+`tecnicas.json` já tem 2,4 MB e as perguntas somam 1,8 MB.

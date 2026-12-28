@@ -10,14 +10,14 @@ function iniciar(t) {
   return t.mock.method(globalThis, 'fetch', async url => Response.json(ler(url)));
 }
 
-test('seis pacotes recompõem o catálogo integral sem perder perguntas nem repetir downloads', async t => {
+test('os pacotes recompõem o catálogo integral sem perder perguntas nem repetir downloads', async t => {
   const fetch = iniciar(t);
   const integral = ler('data/tecnicas.json');
   assert.equal(base.tecnicas.length, integral.tecnicas.length);
   assert.ok(base.tecnicas.every(x => !x.perguntas));
   await Promise.all([carregarPerguntas(base.tecnicas), carregarPerguntas(base.tecnicas)]);
   await carregarPerguntas(base.tecnicas);
-  assert.equal(fetch.mock.callCount(), 6);
+  assert.equal(fetch.mock.callCount(), new Set(base.tecnicas.map(x => x.pacote)).size);
   base.tecnicas.forEach(({ pacote, ...ficha }, i) => assert.deepEqual(ficha, integral.tecnicas[i], ficha.id));
 });
 

@@ -9,6 +9,7 @@ const versaoSw = codigo.match(/VERSAO = '([^']+)'/)[1];
 const chave = x => new URL(typeof x === 'string' ? x : x.url, 'https://app.test/').pathname;
 
 /** Service worker de mentira: caches em memória e uma rede que anota os pedidos. */
+const nPacotes = new Set(codigo.match(/data\/quiz-\d+\.json/g)).size;
 function montar(rede, antigos = {}) {
   const guardados = new Map(), eventos = {}, pedidos = [];
   const abrir = nome => {
@@ -36,13 +37,13 @@ function montar(rede, antigos = {}) {
 }
 const servir = versao => () => Response.json({ versao });
 
-test('a instalação não espera as perguntas e o aviso do app completa os seis pacotes uma vez', async () => {
+test('a instalação não espera as perguntas e o aviso do app completa os pacotes uma vez', async () => {
   const w = montar(servir('a'));
   await w.disparar('install');
   assert.ok(w.atual().has('/data/biblioteca.json'));
   assert.ok(!w.pedidos.some(p => p.includes('quiz-') || p.includes('tecnicas.json')));
   await w.disparar('message', { data: 'baixar-perguntas' });
-  assert.equal(w.quizzes().length, 6);
+  assert.equal(w.quizzes().length, nPacotes);
   const antes = w.pedidos.length;
   await w.disparar('message', { data: 'baixar-perguntas' });
   assert.equal(w.pedidos.length, antes);
@@ -53,7 +54,7 @@ test('pacote de outra versão ou com falha não é guardado', async () => {
     : p.endsWith('quiz-1.json') ? new Response(null, { status: 503 }) : Response.json({ versao: 'a' }));
   await w.disparar('install');
   await w.disparar('message', { data: 'baixar-perguntas' });
-  assert.deepEqual(w.quizzes().sort(), ['/data/quiz-2.json', '/data/quiz-3.json', '/data/quiz-4.json', '/data/quiz-5.json']);
+  assert.deepEqual(w.quizzes().sort(), Array.from({ length: nPacotes - 2 }, (_, i) => `/data/quiz-${i + 2}.json`));
 });
 
 test('atualização só de código herda as perguntas; conteúdo novo não herda', async () => {
