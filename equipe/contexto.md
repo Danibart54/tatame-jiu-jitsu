@@ -5,9 +5,9 @@ O `CLAUDE.md` tem as regras do produto. Aqui fica o que os agentes mais erravam 
 ## Números de hoje
 
 <!-- numeros:inicio -->
-- **316 técnicas** em 20 blocos: exame (1 a 10), evolução (11 a 16) e sem kimono (17 e 18).
+- **325 técnicas** em 20 blocos: exame (1 a 10), evolução (11 a 16) e sem kimono (17 e 18).
 - Obrigatórias do exame: D05, S01, S02, S04, S08, S09.
-- 2528 perguntas nas fichas · 316 técnicas com boneco · 65 posições · 793 ligações.
+- 2600 perguntas nas fichas · 325 técnicas com boneco · 65 posições · 830 ligações.
 - Lutas aprovadas em `data/lutas/`: 5. Em análise, em `inbox/lutas/`: 5.
 - Telas: cinco abas (Hoje, Estudar, Jogar, Calendário, Progresso). Tema claro branco quente, tema escuro marinho.
 <!-- numeros:fim -->

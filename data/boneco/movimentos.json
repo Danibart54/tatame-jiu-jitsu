@@ -4758,5 +4758,142 @@
     {"passo":1,"base":"pe03-2","trocar":1},
     {"passo":3,"destaque":["parceiro.tronco"],"base":"pe03-3","trocar":1}
   ]
+ },
+ "ES26": {
+  "camera": [-34,24],
+  "fim": "Parado nos 4 apoios, ele termina a volta e a gola aperta.",
+  "fontes": ["https://bjjgraph.org/Submissions/Clock-Choke/from-Rodeo-Ride/Defender","https://digitsu.com/t/clock-choke"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.braco_e","voce.braco_d"],"base":"fa04-0","posicao":"4-apoios-por-baixo","trocar":1,"voce":{"mao_e":"p.punho_e","mao_d":"p.antebraco_e","cab":212}},
+    {"passo":1,"destaque":["voce.braco_e","voce.braco_d"],"base":"es26-0","parceiro":{"mao_e":[-96,60,50],"cot_e":null}},
+    {"passo":2,"destaque":["voce.tronco","voce.perna_e"],"base":"rp27-2"},
+    {"passo":3,"destaque":["voce.tronco","voce.perna_e","voce.perna_d"],"base":"pos-guarda-aberta","posicao":"guarda-aberta-por-baixo"}
+  ],
+  "erro": [
+    {"passo":0,"base":"fa04-1","trocar":1},
+    {"passo":1,"base":"fa04-2","trocar":1},
+    {"passo":2,"destaque":["parceiro.perna_e","parceiro.perna_d"],"base":"fa04-3","trocar":1},
+    {"passo":2,"destaque":["parceiro.tronco"],"base":"fa04-4","trocar":1}
+  ]
+ },
+ "ES27": {
+  "camera": [-34,18],
+  "fim": "Com a gola funda na mão dele, puxar os dois lados já aperta.",
+  "fontes": ["https://bjjgraph.org/Submissions/Bow-and-Arrow-Choke/from-Back-Control/Defender","https://digitsu.com/t/collar-choke-defense"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.braco_e"],"base":"c07-0","posicao":"costas-defendendo","trocar":1,"voce":{"mao_e":"v.gola@6,0,0","cot_e":null,"mao_d":"p.punho_d"}},
+    {"passo":1,"destaque":["voce.braco_e","voce.braco_d"],"base":"c07-1","trocar":1,"voce":{"mao_e":"p.punho_e","mao_d":"p.antebraco_e","cot_e":null,"cot_d":null}},
+    {"passo":2,"destaque":["voce.braco_d"],"base":"es27-1","voce":{"mao_d":"p.punho_d"}},
+    {"passo":3,"destaque":["voce.tronco"],"base":"s21-2","posicao":"costas-defendendo"}
+  ],
+  "erro": [
+    {"passo":0,"base":"c07-1","trocar":1,"voce":{"mao_e":"p.tornozelo_e","mao_d":"p.tornozelo_d","cot_e":null,"cot_d":null}},
+    {"passo":1,"destaque":["parceiro.braco_e","parceiro.braco_d"],"base":"c07-3","trocar":1}
+  ]
+ },
+ "ES33": {
+  "camera": [-28,24],
+  "fim": "Subindo a cabeça com o antebraço na frente, o pescoço aperta contra ele.",
+  "fontes": ["https://bjjgraph.org/Submissions/Ezekiel-Choke/from-Mount/Defender","https://digitsu.com/t/ezekiel-choke","https://bjjgraph.org/Submissions/Cross-Collar-Choke/from-Closed-Guard/Defender"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.tronco"],"base":"g10-0","posicao":"guarda-fechada-por-cima","trocar":1},
+    {"passo":1,"destaque":["voce.braco_e","voce.braco_d"],"base":"es33-0","voce":{"mao_e":"p.antebraco_e","mao_d":"p.punho_e","cot_e":null,"cot_d":null},"parceiro":{"mao_e":"v.pescoco@26,14,-6","cot_e":null}},
+    {"passo":2,"destaque":["voce.braco_e","voce.braco_d"],"base":"es33-1","parceiro":{"mao_e":[-20,70,40],"cot_e":null}},
+    {"passo":3,"destaque":["voce.tronco"],"base":"p01-1","posicao":"guarda-fechada-por-cima"}
+  ],
+  "erro": [
+    {"passo":1,"base":"g10-1","trocar":1},
+    {"passo":3,"destaque":["parceiro.braco_e","parceiro.braco_d"],"base":"g10-3","trocar":1,"voce":{"cab":196}}
+  ]
+ },
+ "ES34": {
+  "camera": [-140,40],
+  "fim": "Com as mãos no peito dele, a gola passa atrás do pescoço e o cotovelo desce.",
+  "fontes": ["https://bjjgraph.org/Submissions/Paper-Cutter-Choke/from-Kuzure-Kesa-Gatame/Defender","https://digitsu.com/t/paper-cutter-choke"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.braco_d"],"base":"fa05-0","posicao":"100kg-por-baixo","trocar":1,"voce":{"mao_d":"v.gola@6,0,-4","cot_d":null,"mao_e":"p.quadril_e@20,4,0"}},
+    {"passo":1,"destaque":["voce.braco_e","voce.braco_d"],"base":"es34-0","voce":{"mao_e":"p.punho_e","mao_d":"p.antebraco_e","cot_e":null}},
+    {"passo":2,"destaque":["voce.tronco"],"base":"s03-1"},
+    {"passo":3,"destaque":["voce.perna_e"],"base":"s12-2","posicao":"meia-guarda-por-baixo"}
+  ],
+  "erro": [
+    {"passo":0,"base":"fa05-0","trocar":1,"voce":{"mao_e":"p.peito@24,0,10","mao_d":"p.peito@24,0,-10","cot_e":null,"cot_d":null}},
+    {"passo":1,"destaque":["parceiro.braco_d","parceiro.tronco"],"base":"fa05-3","trocar":1}
+  ]
+ },
+ "ES40": {
+  "camera": [-34,30],
+  "fim": "Com a cabeça baixa e o quadril dele livre, a perna fecha a volta.",
+  "fontes": ["https://bjjgraph.org/Submissions/Buggy-Choke/Defender","https://digitsu.com/t/buggy-choke"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.tronco"],"base":"pos-100kg","posicao":"100kg-por-cima","voce":{"tr":20,"cab":28}},
+    {"passo":1,"destaque":["voce.braco_d"],"base":"es40-0","voce":{"mao_d":"p.ombro_d@14,0,0","cot_d":[-120,60,40]}},
+    {"passo":2,"destaque":["voce.braco_d"],"base":"es40-1","voce":{"tr":34,"cab":42,"mao_d":"p.peito@24,0,0","cot_d":null},"parceiro":{"joe_d":[-10,110,-40],"pe_d":[40,110,-20]}},
+    {"passo":3,"destaque":["voce.braco_e","voce.tronco"],"base":"l18-1","posicao":"100kg-por-cima"}
+  ],
+  "erro": [
+    {"passo":0,"base":"fa09-0","trocar":1},
+    {"passo":2,"destaque":["parceiro.perna_e","parceiro.perna_d"],"base":"fa09-3","trocar":1}
+  ]
+ },
+ "ES41": {
+  "camera": [-40,22],
+  "fim": "Com a cabeça presa, subir só empurra a garganta contra a canela.",
+  "fontes": ["https://bjjgraph.org/Submissions/Gogoplata/from-Gogoplata-Control/Defender","https://digitsu.com/t/gogoplata"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.tronco"],"base":"fa06-0","posicao":"guarda-fechada-por-cima","trocar":1,"voce":{"tr":136,"cab":128},"parceiro":{"mao_e":"v.ombro_e","mao_d":"v.ombro_d"}},
+    {"passo":1,"destaque":["voce.braco_e","voce.braco_d"],"base":"es41-0","voce":{"mao_e":"p.punho_e","mao_d":"p.punho_d","cot_e":null,"cot_d":null}},
+    {"passo":2,"destaque":["voce.tronco"],"base":"es41-1","voce":{"q":[74,52,0],"tr":112,"cab":104},"parceiro":{"q":[-18,34,0],"pe_e":[60,120,40],"pe_d":[60,120,-40],"mao_e":"v.antebraco_e","mao_d":"v.antebraco_d"}},
+    {"passo":3,"destaque":["voce.braco_e","voce.braco_d","voce.tronco"],"base":"p01-1","posicao":"guarda-fechada-por-cima"}
+  ],
+  "erro": [
+    {"passo":0,"base":"fa06-1","trocar":1},
+    {"passo":2,"destaque":["parceiro.braco_e","parceiro.braco_d"],"base":"fa06-3","trocar":1}
+  ]
+ },
+ "ES53": {
+  "camera": [-38,26],
+  "fim": "Com o cotovelo longe do corpo, ele sobe o braço e gira o ombro.",
+  "fontes": ["https://bjjgraph.org/Submissions/Mir-Lock/from-Side-Control/Defender","https://digitsu.com/t/mir-lock"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.braco_e"],"base":"fa13-0","posicao":"guarda-fechada-por-cima","trocar":1,"voce":{"mao_e":[16,60,40],"cot_e":[10,50,60]}},
+    {"passo":1,"destaque":["voce.braco_e"],"base":"es53-0","voce":{"mao_e":"v.barriga@30,0,10","cot_e":[20,40,56]}},
+    {"passo":2,"destaque":["voce.braco_d"],"base":"es53-1","voce":{"mao_d":"p.punho_e","cot_d":null}},
+    {"passo":3,"destaque":["voce.tronco","voce.braco_e"],"base":"p01-1","posicao":"guarda-fechada-por-cima"}
+  ],
+  "erro": [
+    {"passo":0,"base":"fa13-1","trocar":1},
+    {"passo":2,"destaque":["parceiro.braco_e","parceiro.braco_d"],"base":"fa13-3","trocar":1}
+  ]
+ },
+ "ES54": {
+  "camera": [-34,28],
+  "fim": "Com o cotovelo aberto, a perna passa por cima e prende o braço.",
+  "fontes": ["https://bjjgraph.org/Submissions/Tarikoplata/from-Closed-Guard/Defender","https://digitsu.com/t/tarikoplata","https://digitsu.com/t/kimura-defense"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.braco_e","voce.braco_d"],"base":"fa10-0","posicao":"4-apoios-por-baixo","trocar":1,"voce":{"mao_e":[-60,40,8],"cot_e":[-20,30,40],"mao_d":"v.mao_e","cot_d":[-50,16,-40],"q":[42,88,0]}},
+    {"passo":1,"destaque":["voce.braco_e"],"base":"es54-0","voce":{"cot_e":[-10,20,34]}},
+    {"passo":2,"destaque":["voce.braco_d"],"base":"es54-1","voce":{"mao_d":"p.punho_e","cot_d":null}},
+    {"passo":3,"destaque":["voce.tronco"],"base":"es54-0","posicao":"4-apoios-por-baixo","voce":{"mao_e":[-108,14,38],"mao_d":[-108,14,-38],"cot_e":[-54,16,40],"cot_d":[-54,16,-40]},"parceiro":{"mao_e":"v.barriga@20,0,22","mao_d":"v.ombro_d","cot_e":null,"cot_d":null}}
+  ],
+  "erro": [
+    {"passo":0,"base":"fa10-0","trocar":1},
+    {"passo":1,"destaque":["parceiro.perna_d"],"base":"fa10-2","trocar":1}
+  ]
+ },
+ "ES57": {
+  "camera": [-16,28],
+  "fim": "Com o pé solto na mão dele, a figura 4 fecha e o pé torce.",
+  "fontes": ["https://bjjgraph.org/Submissions/Toe-Hold/from-Ashi-Garami/Defender","https://digitsu.com/t/toe-hold"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.perna_e"],"base":"pe04-0","posicao":"ashi-garami-defendendo","trocar":1,"voce":{"pe_e":[-14,64,34],"joe_e":[36,90,40]}},
+    {"passo":1,"destaque":["voce.braco_e","voce.braco_d"],"base":"pe10-1","voce":{"mao_e":"p.punho_e","mao_d":"p.punho_d"}},
+    {"passo":2,"destaque":["voce.tronco","voce.perna_e"],"base":"pe10-3"},
+    {"passo":3,"destaque":["voce.perna_e","voce.perna_d"],"base":"pe10-4","posicao":"guarda-aberta-por-baixo"}
+  ],
+  "erro": [
+    {"passo":0,"base":"pe04-1","trocar":1},
+    {"passo":1,"destaque":["parceiro.braco_e","parceiro.braco_d"],"base":"pe04-3","trocar":1}
+  ]
  }
 }

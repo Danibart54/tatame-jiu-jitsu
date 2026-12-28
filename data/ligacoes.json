@@ -1081,6 +1081,10 @@
     {
       "id": "L09",
       "tipo": "variacao"
+    },
+    {
+      "id": "ES33",
+      "tipo": "defesa"
     }
   ],
   "G11": [
@@ -2127,6 +2131,10 @@
     {
       "id": "S08",
       "tipo": "defesa"
+    },
+    {
+      "id": "ES27",
+      "tipo": "defesa"
     }
   ],
   "C08": [
@@ -2989,6 +2997,10 @@
     {
       "id": "PE03",
       "tipo": "continuacao"
+    },
+    {
+      "id": "ES57",
+      "tipo": "defesa"
     }
   ],
   "PE05": [
@@ -3213,12 +3225,20 @@
     {
       "id": "FA05",
       "tipo": "vizinho"
+    },
+    {
+      "id": "ES26",
+      "tipo": "defesa"
     }
   ],
   "FA05": [
     {
       "id": "M01",
       "tipo": "continuacao"
+    },
+    {
+      "id": "ES34",
+      "tipo": "defesa"
     }
   ],
   "FA06": [
@@ -3233,6 +3253,10 @@
     {
       "id": "FA12",
       "tipo": "vizinho"
+    },
+    {
+      "id": "ES41",
+      "tipo": "defesa"
     }
   ],
   "FA07": [
@@ -3263,12 +3287,20 @@
     {
       "id": "S12",
       "tipo": "continuacao"
+    },
+    {
+      "id": "ES40",
+      "tipo": "defesa"
     }
   ],
   "FA10": [
     {
       "id": "CA04",
       "tipo": "continuacao"
+    },
+    {
+      "id": "ES54",
+      "tipo": "defesa"
     }
   ],
   "FA11": [
@@ -3489,6 +3521,10 @@
     {
       "id": "G02",
       "tipo": "continuacao"
+    },
+    {
+      "id": "ES53",
+      "tipo": "defesa"
     }
   ],
   "GM13": [
@@ -3780,6 +3816,136 @@
     },
     {
       "id": "P08",
+      "tipo": "vizinho"
+    }
+  ],
+  "ES26": [
+    {
+      "id": "P22",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "RP27",
+      "tipo": "vizinho"
+    },
+    {
+      "id": "S09",
+      "tipo": "vizinho"
+    }
+  ],
+  "ES27": [
+    {
+      "id": "S21",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "S24",
+      "tipo": "vizinho"
+    },
+    {
+      "id": "ES42",
+      "tipo": "vizinho"
+    }
+  ],
+  "ES33": [
+    {
+      "id": "P01",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "ES32",
+      "tipo": "variacao"
+    },
+    {
+      "id": "ES42",
+      "tipo": "vizinho"
+    },
+    {
+      "id": "P01",
+      "tipo": "vizinho"
+    }
+  ],
+  "ES34": [
+    {
+      "id": "R17",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "ES68",
+      "tipo": "variacao"
+    },
+    {
+      "id": "S12",
+      "tipo": "vizinho"
+    }
+  ],
+  "ES40": [
+    {
+      "id": "L18",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "L18",
+      "tipo": "vizinho"
+    }
+  ],
+  "ES41": [
+    {
+      "id": "P02",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "S17",
+      "tipo": "vizinho"
+    },
+    {
+      "id": "P01",
+      "tipo": "vizinho"
+    }
+  ],
+  "ES53": [
+    {
+      "id": "P01",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "S19",
+      "tipo": "variacao"
+    },
+    {
+      "id": "P01",
+      "tipo": "vizinho"
+    }
+  ],
+  "ES54": [
+    {
+      "id": "S09",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "ES66",
+      "tipo": "vizinho"
+    },
+    {
+      "id": "S19",
+      "tipo": "vizinho"
+    },
+    {
+      "id": "S09",
+      "tipo": "vizinho"
+    }
+  ],
+  "ES57": [
+    {
+      "id": "P22",
+      "tipo": "continuacao"
+    },
+    {
+      "id": "PE10",
+      "tipo": "vizinho"
+    },
+    {
+      "id": "PE11",
       "tipo": "vizinho"
     }
   ]
