@@ -5831,5 +5831,224 @@
     {"passo":1,"base":"rp44-1"},
     {"passo":4,"destaque":["parceiro.perna_e"],"base":"pe02-erro-1"}
   ]
+ },
+ "GU36": {
+  "camera": [-32,26],
+  "fim": "Reto e com o quadril alto, o joelho dele volta para o meio.",
+  "fontes": ["https://digitsu.com/t/over-under-pass","https://bjjgraph.org/Transitions/Over-Under-Pass"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.braco_e"],"base":"p11-1","posicao":"guarda-aberta-por-cima","voce":{"mao_e":"p.quadril_e","mao_d":"p.joelho_d","cot_d":null},"parceiro":{"pe_e":[96,60,60],"joe_e":[52,96,50],"pe_d":[90,20,-60],"joe_d":[60,60,-60],"giro":0}},
+    {"passo":1,"destaque":["voce.braco_d"],"base":"gu36-0","voce":{"mao_d":"v.mao_e","cot_d":null}},
+    {"passo":2,"destaque":["voce.tronco"],"base":"gu36-1","voce":{"q":[84,60,-6],"tr":168,"cab":176},"parceiro":{"pe_d":[86,14,-70],"joe_d":[56,40,-70]}},
+    {"passo":3,"destaque":["voce.perna_e","voce.perna_d"],"base":"k-ao-lado"},
+    {"passo":4,"destaque":["voce.tronco"],"base":"k-100p","posicao":"100kg-por-cima"}
+  ],
+  "erro": [
+    {"passo":2,"base":"gu36-1"},
+    {"passo":3,"destaque":["parceiro.perna_d"],"base":"gu36-1","voce":{"q":[96,100,0],"tr":164,"cab":170},"parceiro":{"joe_d":[40,96,-30],"pe_d":[84,60,-50]}}
+  ]
+ },
+ "GU43": {
+  "camera": [-20,16],
+  "fim": "Parado no alto, você não tem base nem defesa.",
+  "fontes": ["https://evolve-mma.com/blog/how-to-perform-the-cartwheel-pass-in-bjj/","https://bjjgraph.org/Transitions/Cartwheel-Pass"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.perna_e"],"base":"pos-guarda-sentada","posicao":"guarda-sentada-por-cima","trocar":1,"voce":{"q":[70,120,0],"pe_e":[16,14,0],"joe_e":null,"pe_d":[130,14,-30],"joe_d":null}},
+    {"passo":1,"destaque":["voce.braco_e"],"base":"gu43-0","voce":{"q":[60,104,0],"tr":196,"cab":210,"mao_e":[-20,14,60],"cot_e":null}},
+    {"passo":2,"destaque":["voce.braco_d"],"base":"gu43-1","voce":{"mao_d":"p.ombro_d","cot_d":null}},
+    {"passo":3,"destaque":["voce.perna_e","voce.perna_d"],"base":"gu43-2","voce":{"q":[-40,210,70],"tr":268,"cab":280,"pe_e":[60,280,110],"pe_d":[-60,310,30],"joe_e":null,"joe_d":null,"mao_e":[-50,14,80]}},
+    {"passo":3,"destaque":["voce.perna_e","voce.perna_d"],"base":"gu43-3","voce":{"q":[-170,110,40],"tr":330,"cab":340,"pe_e":[-250,40,60],"pe_d":[-240,60,0],"mao_e":[-70,14,70]}},
+    {"passo":4,"destaque":["voce.braco_e","voce.braco_d"],"base":"pos-costas","posicao":"costas-atacando","mover":[-60,0,0]}
+  ],
+  "erro": [
+    {"passo":2,"base":"gu43-2"},
+    {"passo":3,"destaque":["voce.tronco"],"base":"gu43-3"},
+    {"passo":3,"destaque":["parceiro.braco_e"],"base":"gu43-3","parceiro":{"mao_e":"v.joelho_e","tr":84,"cab":78}}
+  ]
+ },
+ "GU45": {
+  "camera": [-24,20],
+  "fim": "Alto e puxando a perna, ele estica e você voa.",
+  "fontes": ["https://digitsu.com/t/x-guard-pass","https://bjjgraph.org/Transitions/Smash-Pass-from-X-Guard"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.tronco"],"base":"pos-guarda-x","posicao":"guarda-x-por-cima","trocar":1,"voce":{"q":[76,122,0],"tr":124,"cab":126,"pe_d":[-70,14,-76],"pe_e":[156,14,44],"joe_e":null,"joe_d":null}},
+    {"passo":1,"destaque":["voce.braco_e"],"base":"gu45-0","voce":{"mao_e":"p.peito@30,0,10","cot_e":null,"tr":140,"cab":140}},
+    {"passo":2,"destaque":["voce.braco_d","parceiro.perna_e"],"base":"gu45-1","voce":{"mao_d":"p.joelho_e","cot_d":null},"parceiro":{"pe_e":[120,60,70],"joe_e":[80,60,90]}},
+    {"passo":3,"destaque":["voce.perna_e"],"base":"p04-2"},
+    {"passo":3,"destaque":["voce.perna_d"],"base":"p04-3"},
+    {"passo":4,"destaque":["voce.tronco"],"base":"k-100p","posicao":"100kg-por-cima"}
+  ],
+  "erro": [
+    {"passo":0,"base":"pos-guarda-x","trocar":1},
+    {"passo":0,"destaque":["voce.tronco"],"base":"pos-guarda-x","trocar":1,"voce":{"q":[70,166,0],"tr":84,"cab":80,"pe_e":[140,40,50],"joe_e":null}}
+  ]
+ },
+ "GU47": {
+  "camera": [-20,18],
+  "fim": "Por cima da canela, você ajuda ele a levantar você.",
+  "fontes": ["https://bjjgraph.org/Transitions/Pass-Shin-to-Shin-Guard","https://digitsu.com/t/shin-to-shin-guard"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.braco_e","voce.braco_d"],"base":"gm12-0","posicao":"guarda-aberta-por-cima","trocar":1,"voce":{"mao_e":"p.punho_e","mao_d":"p.gola","cot_e":null,"cot_d":null}},
+    {"passo":1,"destaque":["voce.perna_d"],"base":"gu47-0","voce":{"q":[106,118,-40],"rumo":-16,"pe_d":[150,14,-90],"joe_d":null}},
+    {"passo":2,"destaque":["voce.perna_e"],"base":"gu47-1","voce":{"q":[84,110,-60],"rumo":-34,"pe_e":[70,14,-50],"joe_e":null}},
+    {"passo":3,"destaque":["voce.perna_e","voce.tronco"],"base":"p04-3"},
+    {"passo":4,"destaque":["voce.tronco"],"base":"k-100p","posicao":"100kg-por-cima"}
+  ],
+  "erro": [
+    {"passo":0,"base":"gu47-0"},
+    {"passo":1,"destaque":["parceiro.perna_e"],"base":"gm12-2","trocar":1}
+  ]
+ },
+ "GU54": {
+  "camera": [-14,22],
+  "fim": "Com a lapela na mão dele, a sua perna não anda.",
+  "fontes": ["https://digitsu.com/t/worm-guard-pass","https://bjjgraph.org/Transitions/Lapel-Strip-from-Worm-Guard"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.tronco"],"base":"pos-worm-guard","posicao":"worm-guard-por-cima","trocar":1},
+    {"passo":1,"destaque":["voce.braco_e"],"base":"gu54-0","voce":{"mao_e":"p.punho_d","cot_e":null}},
+    {"passo":2,"destaque":["voce.braco_e","voce.braco_d"],"base":"gu54-1","voce":{"mao_d":"p.punho_d","cot_d":null}},
+    {"passo":3,"destaque":["voce.braco_d"],"base":"pos-de-la-riva","trocar":1,"voce":{"mao_d":"v.quadril_d","cot_d":null}},
+    {"passo":4,"destaque":["voce.perna_e"],"base":"pa05-1"},
+    {"passo":4,"destaque":["voce.perna_d"],"base":"k-passando"},
+    {"passo":4,"destaque":["voce.tronco"],"base":"k-ao-lado"},
+    {"passo":4,"destaque":["voce.tronco"],"base":"k-100p","posicao":"100kg-por-cima"}
+  ],
+  "erro": [
+    {"passo":0,"base":"pos-worm-guard","trocar":1},
+    {"passo":4,"destaque":["voce.tronco"],"base":"pos-worm-guard","trocar":1,"voce":{"tr":160,"cab":166}}
+  ]
+ },
+ "GU56": {
+  "camera": [-36,24],
+  "fim": "Com o peito no alto, ele encaixa o joelho.",
+  "fontes": ["https://digitsu.com/t/kuzure-kesa-gatame","https://bjjgraph.org/Positions/Side-Control/Kuzure-Kesa-Gatame/Top","https://evolve-mma.com/blog/understanding-the-kesa-gatame-pin-in-bjj/"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.braco_d"],"base":"pos-100kg","posicao":"100kg-por-cima"},
+    {"passo":1,"destaque":["voce.braco_e"],"base":"pos-100kg","voce":{"mao_e":"p.cotovelo_e","cot_e":null}},
+    {"passo":2,"destaque":["voce.tronco"],"base":"pos-kesa-gatame","voce":{"mao_d":"p.ombro_d@-20,-10,0","cot_d":null,"pe_e":[-60,14,150],"joe_e":[-50,40,110]}},
+    {"passo":3,"destaque":["voce.perna_e","voce.perna_d"],"base":"gu56-2","voce":{"pe_e":[-116,14,150],"joe_e":[-90,40,96]}},
+    {"passo":4,"destaque":["voce.tronco"],"base":"gu56-3","posicao":"kesa-gatame-por-cima","voce":{"tr":42,"cab":70}}
+  ],
+  "erro": [
+    {"passo":1,"base":"gu56-1"},
+    {"passo":2,"destaque":["voce.tronco"],"base":"gu56-2","voce":{"tr":86,"cab":88,"q":[-20,44,84]},"parceiro":{"pe_e":[60,40,50],"joe_e":[20,90,60]}}
+  ]
+ },
+ "GU58": {
+  "camera": [-36,26],
+  "fim": "Reto e longe, uma ponte vira você.",
+  "fontes": ["https://digitsu.com/t/reverse-kesa-gatame","https://bjjgraph.org/Positions/Side-Control/Ushiro-Kesa-Gatame/Top"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.braco_e"],"base":"gu56-1","posicao":"100kg-por-cima"},
+    {"passo":1,"destaque":["voce.tronco"],"base":"gu58-0","voce":{"q":[-40,46,86],"rumo":-60,"tr":30,"cab":30,"giro":20,"mao_d":"p.quadril_d","cot_d":null,"mao_e":"p.braco_e","cot_e":null,"pe_e":[-100,14,150],"joe_e":null,"pe_d":[-10,14,170],"joe_d":null}},
+    {"passo":2,"destaque":["voce.tronco"],"base":"gu58-1","voce":{"q":[-30,28,74],"rumo":-30,"tr":46,"cab":44,"giro":40,"pe_e":[-110,14,130],"joe_e":[-70,44,110],"pe_d":[60,14,150],"joe_d":[20,44,120]}},
+    {"passo":3,"destaque":["voce.braco_d","voce.perna_d"],"base":"gu58-2","voce":{"mao_d":[60,14,-50],"pe_d":[84,14,140]}},
+    {"passo":4,"destaque":["voce.tronco"],"base":"gu58-3","posicao":"100kg-por-cima","voce":{"tr":36,"cab":34}}
+  ],
+  "erro": [
+    {"passo":2,"base":"gu58-2"},
+    {"passo":4,"destaque":["voce.tronco"],"base":"gu58-2","voce":{"tr":88,"cab":88,"q":[-30,28,100]},"parceiro":{"q":[34,56,0],"tr":196}}
+  ]
+ },
+ "GU59": {
+  "camera": [-36,24],
+  "fim": "Com o quadril no alto, ele se vira por baixo.",
+  "fontes": ["https://bjjgraph.org/Transitions/Kesa-Gatame-to-Mount","https://bjjgraph.org/Transitions/Kuzure-Kesa-Gatame-to-Mount","https://digitsu.com/t/kuzure-kesa-gatame"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.tronco"],"base":"pos-kesa-gatame","posicao":"kesa-gatame-por-cima"},
+    {"passo":1,"destaque":["voce.braco_e"],"base":"gu59-0","voce":{"mao_e":"p.quadril_d","cot_e":null}},
+    {"passo":2,"destaque":["voce.tronco"],"base":"gu59-1","voce":{"q":[-20,52,54],"tr":60,"rumo":-150,"pe_d":[40,14,110],"joe_d":null}},
+    {"passo":3,"destaque":["voce.perna_d"],"base":"m01-2"},
+    {"passo":4,"destaque":["voce.perna_e","voce.perna_d"],"base":"pos-montada","posicao":"montada-por-cima"}
+  ],
+  "erro": [
+    {"passo":1,"base":"gu59-1"},
+    {"passo":3,"destaque":["voce.tronco"],"base":"gu59-2","voce":{"q":[-20,96,60],"tr":80,"cab":84},"parceiro":{"giro":-40,"pe_e":[60,40,50],"joe_e":[20,90,60]}}
+  ]
+ },
+ "GU64": {
+  "camera": [-30,20],
+  "fim": "Sem as pegadas, o tronco dele fica livre e ele escapa.",
+  "fontes": ["https://bjjgraph.org/Transitions/Mount-to-Knee-on-Belly/Attacker","https://digitsu.com/t/knee-on-belly","https://jitsuiq.com/positions/mount/knee-on-belly.html"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.braco_e","voce.braco_d"],"base":"pos-montada","posicao":"montada-por-cima","voce":{"mao_e":"p.gola","mao_d":"p.cintura","cot_e":null,"cot_d":null}},
+    {"passo":1,"destaque":["voce.perna_e"],"base":"gu64-0","voce":{"pe_e":[0,14,110],"joe_e":[-20,80,80],"q":[6,70,10]}},
+    {"passo":2,"destaque":["voce.tronco"],"base":"gu64-1","voce":{"q":[0,88,20],"tr":130,"cab":130}},
+    {"passo":3,"destaque":["voce.perna_d"],"base":"m02-1"},
+    {"passo":4,"destaque":["voce.perna_e","voce.tronco"],"base":"pos-joelho-na-barriga","posicao":"joelho-na-barriga-por-cima"}
+  ],
+  "erro": [
+    {"passo":1,"base":"gu64-1"},
+    {"passo":2,"destaque":["voce.braco_e","voce.braco_d"],"base":"gu64-1","voce":{"mao_e":[-110,14,60],"mao_d":[-110,14,-60],"tr":140},"parceiro":{"giro":-30,"q":[44,30,-20]}}
+  ]
+ },
+ "GU66": {
+  "camera": [-40,28],
+  "fim": "Com a mão rasa, ele estica o braço e sai.",
+  "fontes": ["https://digitsu.com/t/gift-wrap","https://bjjgraph.org/Transitions/Gift-Wrap"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.braco_e"],"base":"m04-1","posicao":"montada-por-cima","voce":{"mao_e":"p.punho_e","cot_e":null},"parceiro":{"mao_e":[-70,90,40],"cot_e":null}},
+    {"passo":1,"destaque":["voce.braco_e"],"base":"gu66-0","parceiro":{"mao_e":[-110,60,-30],"cot_e":[-90,80,20]}},
+    {"passo":2,"destaque":["voce.braco_d"],"base":"gu66-1","voce":{"mao_d":"p.punho_e","cot_d":[-140,40,-60],"tr":140,"cab":140}},
+    {"passo":3,"destaque":["voce.tronco"],"base":"gu66-2","voce":{"tr":152,"cab":152,"mao_e":"p.ombro_e","cot_e":null}},
+    {"passo":4,"destaque":["voce.braco_e"],"base":"gu66-3","posicao":"montada-por-cima","voce":{"mao_e":"p.cotovelo_d"}}
+  ],
+  "erro": [
+    {"passo":1,"base":"gu66-1"},
+    {"passo":2,"destaque":["parceiro.braco_e"],"base":"gu66-1","voce":{"mao_d":"p.cabeca","tr":120,"mao_e":[-60,90,60]},"parceiro":{"mao_e":[-20,110,60],"cot_e":null}}
+  ]
+ },
+ "RP10": {
+  "camera": [-32,26],
+  "fim": "Sem peso em cima, as pernas dele abrem de novo.",
+  "fontes": ["https://digitsu.com/t/folding-pass","https://www.bjjee.com/articles/this-folding-pass-by-kaynan-duarte-works-great-against-knee-shield/"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.braco_e"],"base":"p11-0","posicao":"guarda-aberta-por-cima","voce":{"mao_d":"p.quadril_d","cot_d":null}},
+    {"passo":1,"destaque":["voce.braco_e","parceiro.perna_e"],"base":"p11-1"},
+    {"passo":2,"destaque":["voce.tronco"],"base":"rp10-1","voce":{"q":[86,70,10],"tr":170,"cab":176},"parceiro":{"pe_e":[60,14,-70],"pe_d":[50,14,-100],"joe_e":[40,48,-50],"joe_d":[26,40,-90]}},
+    {"passo":3,"destaque":["voce.braco_d"],"base":"rp10-2","voce":{"mao_d":"p.ombro_d","cot_d":null}},
+    {"passo":4,"destaque":["voce.perna_e","voce.perna_d"],"base":"k-ao-lado"},
+    {"passo":4,"destaque":["voce.tronco"],"base":"k-100p","posicao":"100kg-por-cima"}
+  ],
+  "erro": [
+    {"passo":1,"base":"rp10-1"},
+    {"passo":4,"destaque":["parceiro.perna_e","parceiro.perna_d"],"base":"p11-0","voce":{"q":[80,110,60],"tr":130,"cab":130}}
+  ]
+ },
+ "RP14": {
+  "camera": [-22,30],
+  "fim": "Reto e com o joelho dele livre, a perna não sai.",
+  "fontes": ["https://digitsu.com/t/50-50-pass","https://bjjgraph.org/Transitions/50-50-Pass"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.braco_d"],"base":"pos-50-50","posicao":"50-50","trocar":1},
+    {"passo":1,"destaque":["voce.braco_e","voce.braco_d"],"base":"rp14-0","voce":{"tr":118,"cab":120,"mao_e":"p.joelho_e","mao_d":"p.joelho_e@0,0,-12","cot_e":null,"cot_d":null}},
+    {"passo":2,"destaque":["voce.tronco"],"base":"rp14-1","voce":{"q":[70,60,0],"tr":134,"cab":134}},
+    {"passo":3,"destaque":["voce.perna_e"],"base":"p13-1"},
+    {"passo":4,"destaque":["voce.braco_e","voce.braco_d"],"base":"pos-leg-drag"},
+    {"passo":4,"destaque":["voce.tronco"],"base":"k-ao-lado"},
+    {"passo":4,"destaque":["voce.tronco"],"base":"k-100p","posicao":"100kg-por-cima"}
+  ],
+  "erro": [
+    {"passo":0,"base":"pos-50-50","trocar":1},
+    {"passo":3,"destaque":["voce.tronco"],"base":"pos-50-50","trocar":1,"voce":{"tr":36,"cab":46,"q":[86,28,0]}}
+  ]
+ },
+ "RP15": {
+  "camera": [-20,20],
+  "fim": "Contra a canela, você sobe e perde a base.",
+  "fontes": ["https://digitsu.com/t/k-guard-pass","https://bjjgraph.org/Transitions/Pass-K-Guard"],
+  "quadros": [
+    {"passo":0,"destaque":["voce.perna_d"],"base":"pos-k-guard","posicao":"k-guard-por-cima","trocar":1},
+    {"passo":1,"destaque":["voce.braco_e"],"base":"rp15-0","voce":{"mao_e":"p.canela_d","cot_e":null},"parceiro":{"pe_d":[100,60,-50],"joe_d":[50,84,-50]}},
+    {"passo":2,"destaque":["voce.perna_e"],"base":"rp15-1","voce":{"q":[116,120,30],"pe_e":[110,14,96],"joe_e":null},"parceiro":{"pe_e":[90,60,20],"joe_e":[50,96,60],"mao_d":[40,60,10],"mao_e":[30,60,50],"cot_e":null,"cot_d":null}},
+    {"passo":3,"destaque":["voce.braco_d"],"base":"p13-1"},
+    {"passo":4,"destaque":["voce.tronco"],"base":"pos-leg-drag"},
+    {"passo":4,"destaque":["voce.tronco"],"base":"k-ao-lado"},
+    {"passo":4,"destaque":["voce.tronco"],"base":"k-100p","posicao":"100kg-por-cima"}
+  ],
+  "erro": [
+    {"passo":0,"base":"pos-k-guard","trocar":1},
+    {"passo":1,"destaque":["voce.tronco"],"base":"pos-k-guard","trocar":1,"voce":{"q":[80,146,0],"tr":150,"cab":154}}
+  ]
  }
 }

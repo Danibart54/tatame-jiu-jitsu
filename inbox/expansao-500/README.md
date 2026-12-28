@@ -45,3 +45,10 @@ Os blocos 19 a 26 já existem no gerador e aparecem quando recebem a primeira fi
 - Judô: a Wikipédia em inglês descreve bem poucos golpes. O bjjgraph tem os que aparecem no jiu-jitsu. Sem os dois, a técnica espera.
 - Duas mangas presas tiram a mão que bate no chão: a ficha manda treinar só a entrada.
 - Queda por cima do quadril precisa de três momentos no ar (`k-voa-1`, `2` e `3`); com dois, o teste acusa salto.
+
+## Aprendido na onda 3 (28/12/2026)
+
+- Página do bjjgraph que não existe responde com "Not Found" e uns 26 KB: confira o texto, não só se abriu.
+- Finalização nova precisa de defesa ligada (`ligacoes.json`); o teste das regras cobra.
+- Antes de escrever, compare com a base: `GU37`, `GU42` e `RP42` repetem técnicas que já existem com outro nome.
+- Posição usada pela primeira vez como partida ou chegada entra em `data/posicoes.json` (`textos` da posição e o mapa do fim).
