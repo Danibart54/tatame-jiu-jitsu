@@ -59,3 +59,4 @@ Os blocos 19 a 26 já existem no gerador e aparecem quando recebem a primeira fi
 - Duas páginas com o mesmo nome podem ensinar coisas diferentes (`GU31`, `GU09`): compare o que cada uma prende.
 - Título de vídeo não prova a técnica: `RP05` ficou de fora porque o texto e a aula mostram fins diferentes.
 - Quando a pergunta puxa pelas palavras, escreva uma errada quase gêmea da certa: funciona melhor do que trocar a certa.
+- Lista sem fonte? Inverta: parta das páginas que existem em dois sites e veja o que falta na base. Rendeu 29 técnicas de uma vez.

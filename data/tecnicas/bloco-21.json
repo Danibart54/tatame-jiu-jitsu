@@ -268,6 +268,274 @@
     }
   },
   {
+    "id": "RP73",
+    "nome": "Costas do dois contra um em pé",
+    "bloco": 21,
+    "nivel": 3,
+    "modalidade": "ambos",
+    "obrigatoria": false,
+    "posicao_partida": "Em pé",
+    "posicao_chegada": "Costas – atacando",
+    "objetivo_tipo": "controlar",
+    "objetivo": "Com um braço dele preso nos seus dois, andar em volta até ficar atrás",
+    "prerequisito": "Dois contra um firme, com o cotovelo dele colado em você",
+    "passos": [
+      "Colar o braço dele no peito e a cabeça no ombro",
+      "Puxar o punho para baixo e para o seu lado",
+      "Andar em volta com passos curtos",
+      "Passar o seu quadril do quadril dele",
+      "Soltar o punho e fechar o abraço por trás"
+    ],
+    "pontos_atencao": [
+      "Quem anda é você, em volta dele",
+      "A mão do punho só solta depois do quadril passar",
+      "Peito nas costas ao chegar"
+    ],
+    "erro_comum": "Soltar o punho ainda de lado para ele",
+    "principios": [
+      {
+        "id": "angulo",
+        "principal": true
+      },
+      {
+        "id": "pegadas",
+        "principal": false
+      },
+      {
+        "id": "timing",
+        "principal": false
+      }
+    ],
+    "reacao_parceiro": "Gira o quadril para ficar de frente outra vez",
+    "continuacao": "C12",
+    "conexoes": [
+      "C05",
+      "C12",
+      "NE01",
+      "WQ03",
+      "NE05"
+    ],
+    "videos": [
+      {
+        "youtube_id": "k_ZYAn-NOrU",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=k_ZYAn-NOrU",
+        "conferido": {
+          "titulo": "The Russian Tie: Essential Grip & First Back Take",
+          "canal": "TRITAC Martial Arts",
+          "em": "2026-12-28"
+        }
+      },
+      {
+        "youtube_id": "9Mf-8sa-yGU",
+        "idioma": "en",
+        "fonte": "https://www.youtube.com/watch?v=9Mf-8sa-yGU",
+        "conferido": {
+          "titulo": "Takedowns From The Russian Tie / 2 on 1",
+          "canal": "Merge Grappling",
+          "em": "2026-12-28"
+        }
+      }
+    ],
+    "seguranca": "Braço dele dobrado e colado: puxar esticado força o cotovelo.",
+    "origem": "inbox/expansao-500 (onda 1)",
+    "aprovado_em": "2026-12-28",
+    "quiz": {
+      "id_tecnica": "RP73",
+      "aprovado_em": "2026-12-28",
+      "entendimento": "2026-12-28",
+      "origem": "inbox/quiz/bloco-21-d.json",
+      "perguntas": [
+        {
+          "id": "RP73-Q1",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "passos.2"
+          ],
+          "enunciado": "O braço dele está colado no seu peito, e ele tenta ficar de frente. Quem deve se mexer?",
+          "alternativas": [
+            "Ele, em volta de você",
+            "Você, por dentro",
+            "Os dois, para a frente",
+            "Você, por fora"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Então ele escolhe o lado.",
+            "Por dentro você fica na frente dele.",
+            "De frente é onde ele é forte.",
+            "Quem gira por fora chega nas costas."
+          ]
+        },
+        {
+          "id": "RP73-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Você tentou abraçar as costas, e ele já estava de frente. O que você largou cedo?",
+          "alternativas": [
+            "O chão",
+            "O punho dele",
+            "O ombro dele",
+            "O punho do outro braço"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Os pés continuaram andando.",
+            "Ela segura o giro até o seu quadril passar.",
+            "O ombro acompanha o braço.",
+            "Esse você nunca teve."
+          ]
+        },
+        {
+          "id": "RP73-Q3",
+          "tipo": "principio",
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.1",
+            "passos.3"
+          ],
+          "enunciado": "O que puxar o punho para baixo faz com ele?",
+          "alternativas": [
+            "Solta o pé daquele lado",
+            "Põe peso na perna de trás",
+            "Põe peso na perna da frente",
+            "Abre a guarda dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Leve, ele gira mais rápido.",
+            "Para trás ele puxaria o braço de volta.",
+            "Com peso na perna, ele demora a girar.",
+            "Vocês estão em pé."
+          ]
+        },
+        {
+          "id": "RP73-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "reacao_parceiro",
+            "C12.passos.0"
+          ],
+          "enunciado": "Você chegou atrás, e o quadril dele gira de volta. O que não deixar abrir?",
+          "alternativas": [
+            "A distância até a perna dele",
+            "O espaço entre os seus dois pés",
+            "O espaço entre peito e costas",
+            "Um vão entre as suas mãos"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "A perna não é o alvo agora.",
+            "Pés abertos dão base.",
+            "Sem vão, ele gira e leva você junto.",
+            "Elas precisam se achar, e o peito segura antes."
+          ]
+        },
+        {
+          "id": "RP73-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.2"
+          ],
+          "enunciado": "Você ficou parado e puxou ele para girar. O que acontece?",
+          "alternativas": [
+            "O corpo dele vem de costas",
+            "Ele vem inteiro, de frente",
+            "Ele se vira de lado e cai",
+            "Ele fica no lugar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Só se você andar.",
+            "Puxar traz o corpo inteiro para você.",
+            "Falta tirar o apoio.",
+            "Puxado, ele vem."
+          ]
+        },
+        {
+          "id": "RP73-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "NE05.passos.2",
+            "objetivo"
+          ],
+          "enunciado": "O arm drag joga o braço e corre para trás. O que o dois contra um permite?",
+          "alternativas": [
+            "Andar com o braço ainda preso",
+            "Ficar de frente",
+            "Andar com o braço já solto",
+            "Andar com o braço dele no ombro"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "O braço continua seu durante o caminho.",
+            "De frente não há costas.",
+            "Solto, ele se vira na hora.",
+            "No ombro, o braço dele escapa por cima."
+          ]
+        },
+        {
+          "id": "RP73-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3",
+            "passos.4"
+          ],
+          "enunciado": "O seu quadril passou do dele. O punho ainda está na sua mão. E agora?",
+          "alternativas": [
+            "Soltar e fechar por trás",
+            "Soltar e ficar de frente",
+            "Segurar até ele cair",
+            "Troque de lado"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Agora o braço faz mais falta na cintura.",
+            "Você joga fora a volta.",
+            "Ele não cai por isso.",
+            "Você já está atrás."
+          ]
+        },
+        {
+          "id": "RP73-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.0",
+            "erro_comum"
+          ],
+          "enunciado": "Na metade do caminho, o cotovelo dele escapa pela frente. Como estava o braço dele?",
+          "alternativas": [
+            "Perto do seu peito",
+            "Dobrado, junto de você",
+            "Esticado, longe de você",
+            "Preso, embaixo da sua axila"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Assim ele não sai.",
+            "É assim que se segura.",
+            "Colado, ele não tem espaço para puxar.",
+            "Ali ele estaria preso."
+          ]
+        }
+      ],
+      "ancora_memoria": "Braço colado, puxo o punho, ando, quadril passa, abraço.",
+      "dica_drill": "Um minuto: do dois contra um, dê a volta até tocar as costas e pare."
+    }
+  },
+  {
     "id": "WQ03",
     "nome": "Da mão na nuca ao dois contra um",
     "bloco": 21,
