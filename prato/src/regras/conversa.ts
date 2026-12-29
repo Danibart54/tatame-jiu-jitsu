@@ -111,7 +111,8 @@ export function entender(mensagem: string, { hora = 12 } = {}): Mensagem {
   const refeicao = REFEICAO.find(([re]) => re.test(s))?.[1] ?? refeicaoDaHora(hora);
   const corpo = s.replace(TIRA_REFEICAO, ' , ').replace(VERBO, ' ').replace(ENFEITE, ' ').replace(/ +/g, ' ').replace(/^[\s,:-]+|[\s,:-]+$/g, '');
   // "Omelete de 3 ovos" são os ovos, e não uma omelete mais os ovos.
-  const itens: Lido[] = pedacos(corpo.replace(/\bomelete (?:com|de|feit[ao] com) (\w+) ovos?\b/g, '$1 ovos mexidos')).map((texto) => {
+  // Bife acebolado são dois alimentos: o bife e a cebola na gordura.
+  const itens: Lido[] = pedacos(corpo.replace(/ (?:bem )?acebolad[oa]s?\b/g, ' e cebola refogada').replace(/\bomelete (?:com|de|feit[ao] com) (\w+) ovos?\b/g, '$1 ovos mexidos')).map((texto) => {
     const { quantidade, medida, resto } = lerQuantidade(texto);
     const achados = palavras(resto).length ? buscar(resto, 5) : [];
     const [melhor] = achados;

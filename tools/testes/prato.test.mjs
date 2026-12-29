@@ -31,8 +31,8 @@ test('o chat entende frases comuns', () => {
   assert.equal(r.refeicao, 'almoco');
   assert.deepEqual(nomes(r), ['Arroz branco cozido 150', 'Feijão carioca cozido 140', 'Peito de frango grelhado 100', 'Alface 40']);
   assert.deepEqual(r.itens.map((i) => i.estimada), [false, false, false, true]);
-  assert.deepEqual(nomes(comida('2 ovos mexidos com pão francês e café com leite')), ['Ovo frito 100', 'Pão francês 50', 'Café sem açúcar 50', 'Leite integral 200']);
-  assert.deepEqual(nomes(comida('omelete com 3 ovos')), ['Ovo frito 150']);
+  assert.deepEqual(nomes(comida('2 ovos mexidos com pão francês e café com leite')), ['Ovo mexido 100', 'Pão francês 50', 'Café sem açúcar 50', 'Leite integral 200']);
+  assert.deepEqual(nomes(comida('omelete com 3 ovos')), ['Ovo mexido 150']);
   assert.deepEqual(nomes(comida('baião de dois')), ['Baião de dois 150']);
   assert.deepEqual(nomes(comida('arroz 200g; 1/2 mamão')), ['Arroz branco cozido 200', 'Mamão papaia 155']);
   assert.deepEqual(nomes(comida('2 pães de forma')), ['Pão de forma integral 50']);
@@ -42,6 +42,10 @@ test('o chat entende frases comuns', () => {
 test('o que não está na tabela volta como dúvida, nunca vira outro alimento calado', () => {
   const r = comida('biriba frita e 5g de creatina');
   assert.ok(r.itens.every((i) => i.alimento === null));
+});
+test('pratos que faltavam: cada um acha o alimento dele, e o acebolado são dois', () => {
+  for (const [frase, esperado] of [['purê de batata', 'Purê de batata'], ['1 pedaço de lasanha', 'Lasanha à bolonhesa'], ['2 fatias de pizza de calabresa', 'Pizza de calabresa'], ['1 fatia de pizza', 'Pizza de queijo'], ['frango à parmegiana', 'Frango à parmegiana'], ['pão torrado', 'Pão de forma torrado'], ['2 salsichas', 'Salsicha cozida'], ['1 sanduíche natural', 'Sanduíche de frango com salada'], ['batata cozida', 'Batata cozida'], ['ovo frito', 'Ovo frito'], ['6 nuggets', 'Nuggets de frango']]) assert.equal(comida(frase).itens[0].nome, esperado, frase);
+  assert.deepEqual(nomes(comida('1 bife acebolado com arroz')).map((x) => x.replace(/ [\d.]+$/, '')), ['Bife de patinho grelhado', 'Cebola refogada', 'Arroz branco cozido']);
 });
 test('peso, água, resumo e desfazer não viram comida', () => {
   assert.deepEqual(comida('peso 82,4'), { tipo: 'peso', kg: 82.4 });
