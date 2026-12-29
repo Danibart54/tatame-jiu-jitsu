@@ -20,7 +20,7 @@ export function diasCheios(estado, repousoKcal, inicio, fim) {
 
 export function analisar(estado, plano, data) {
   const pf = estado.perfil, ms = medidas(estado), pesos = ms.filter((m) => m.peso > 0), peso = pesos.at(-1)?.peso ?? 0;
-  const r = peso ? repouso({ sexo: pf.sexo, peso, altura: pf.altura, anos: idade(pf.nascimento, data) }) : 1500;
+  const r = peso ? repouso({ sexo: pf.sexo, peso, altura: pf.altura, anos: idade(pf.nascimento, data), gordura: serieGordura(ms, pf)[0]?.pontos.at(-1).valor }) : 1500;
   const ontem = somarDias(data, -1), dias = diasCheios(estado, r, somarDias(data, -14), ontem), pontos = [], boas = [];
   const add = (forca, id, titulo, motivo, acao, extra = {}) => pontos.push({ forca, id, titulo, motivo, acao, ...extra });
   const ritmo = ritmoPeso(pesos, data), kcalPorDia = Object.fromEntries(diasCheios(estado, r, somarDias(data, -28), ontem).map((d) => [d.data, d.kcal]));
@@ -55,6 +55,7 @@ export function analisar(estado, plano, data) {
     const agua = dias.map((d) => estado.agua[d.data]?.ml ?? 0).filter(Boolean);
     if (agua.length >= 4 && media(agua) < plano.agua.descanso * 0.7) add(35, 'agua', 'Pouca água', `Média de ${n1(media(agua) / 1000)} litro por dia, e a meta é ${n1(plano.agua.descanso / 1000)}.`, 'Deixe uma garrafa de 500 ml por perto e encha quatro vezes.');
   }
+  if (plano.faltaFita) add(90, 'fita', 'Falta medir a gordura', 'O peso sozinho não diz quanto é músculo, então o plano ainda não corta calorias.', 'Meça cintura e pescoço com uma fita métrica. Leva um minuto.', { href: '#/corpo' });
   // Peso parado: só com pesagem e anotação suficientes, e já com o gasto medido em você.
   if (gasto.kcal && Math.abs(gasto.kcal - plano.gasto) > 120) add(60, 'ajuste', 'Seu gasto real parece diferente da conta', `Você comeu ${n0(gasto.comeu)} kcal por dia em ${gasto.dias} dias e o peso mudou ${n1(gasto.ritmo)} kg por semana. Isso aponta para ${n0(gasto.kcal)} kcal de gasto, e o plano usa ${n0(plano.gasto)}.`, 'Use o gasto medido para refazer as metas. Se deixou de anotar coisas, ignore este aviso.', { usarGasto: gasto.kcal });
   if (pesos.filter((p) => p.data > somarDias(data, -14)).length < 3) add(40, 'pesar', 'Pese-se mais vezes', 'O peso sobe e desce até 2 kg só com água. Com poucas pesagens não dá para ver a direção.', 'Suba na balança 3 vezes por semana, ao acordar, e escreva “peso 80,5” no chat.', { href: '#/corpo' });

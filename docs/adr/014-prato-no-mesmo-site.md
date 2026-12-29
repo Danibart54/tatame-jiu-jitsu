@@ -42,6 +42,6 @@ TACO (Unicamp), medidas caseiras do IBGE e 32 itens do USDA que a TACO não traz
 ## Limites
 
 - **A IA não foi testada com modelo de verdade** nesta etapa: só o caminho, com respostas simuladas. Confira com fotos reais depois do passo 3.
-- As contas são estimativas para adulto saudável. O piso de calorias usa a massa magra; sem fita nem balança, ela vem de um palpite pelo IMC (Deurenberg, 1991).
+- As contas são estimativas para adulto saudável. Nenhuma usa IMC: saem da massa magra medida pela fita, pela balança ou por dobras. Sem essa medida o plano só mantém.
 - As fontes foram conferidas por resumo e registro oficial, não pela leitura integral dos artigos.
 - Limpar os dados do navegador apaga as fotos do corpo.

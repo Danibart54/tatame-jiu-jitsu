@@ -17,10 +17,11 @@ try {
 
   await ir('#/perfil', 'document.querySelector("[data-perfil]")');
   await js('document.querySelector("[name=sexo][value=h]").checked=true;document.querySelector("[name=objetivo][value=perder]").checked=true');
-  for (const [k, v] of [['nascimento', '1995-05-10'], ['altura', '1,78'], ['peso', '85'], ['metaPeso', '78']]) await escrever(`#${k}`, v);
+  for (const [k, v] of [['nascimento', '1995-05-10'], ['altura', '1,78'], ['peso', '85'], ['metaPeso', '78'], ['cintura', '92'], ['pescoco', '39']]) await escrever(`#${k}`, v);
   await js('document.querySelector("[data-perfil]").requestSubmit()');
   assert.ok(await ate('location.hash==="#/plano" && document.querySelector(".tabela-metas")'), 'o plano não apareceu');
   assert.ok(await js('document.querySelectorAll(".refeicao").length===4'));
+  assert.ok(await js('document.body.textContent.includes("massa magra de") && document.querySelector(".rotulo").textContent==="Perder gordura"'), 'a conta não usou a massa magra');
   passo('perfil vira plano com quatro refeições');
 
   await js('document.querySelector("[data-comi=almoco]").click()');

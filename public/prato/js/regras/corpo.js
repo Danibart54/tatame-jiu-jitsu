@@ -6,12 +6,14 @@ export const idade = (nascimento, data) => {
   const [a, m, d] = nascimento.split('-').map(Number), [A, M, D] = data.split('-').map(Number);
   return A - a - (M < m || (M === m && D < d) ? 1 : 0);
 };
-export const imc = (peso, alturaCm) => (peso && alturaCm ? peso / (alturaCm / 100) ** 2 : 0);
-/** Peso que dá um certo IMC nesta altura. */
-export const pesoNoImc = (x, alturaCm) => x * (alturaCm / 100) ** 2;
+// Nada aqui usa IMC (regra do dono, 29/12/2026): ele não separa músculo de gordura e erra feio em quem treina.
+export const massaMagra = (peso, gordura) => peso * (1 - gordura / 100);
 
-/** Gasto em repouso, Mifflin-St Jeor (1990). */
-export const repouso = ({ sexo, peso, altura, anos }) => 10 * peso + 6.25 * altura - 5 * anos + (sexo === 'h' ? 5 : -161);
+/**
+ * Gasto em repouso. Com a gordura medida, Cunningham (1991), que conta só a massa magra: mais músculo, mais gasto.
+ * Sem medida, Mifflin-St Jeor (1990), por peso, altura, idade e sexo.
+ */
+export const repouso = ({ sexo, peso, altura, anos, gordura }) => (gordura > 0 ? 370 + 21.6 * massaMagra(peso, gordura) : 10 * peso + 6.25 * altura - 5 * anos + (sexo === 'h' ? 5 : -161));
 
 /** Rotina fora do treino, sobre o repouso. O treino entra à parte, para não contar duas vezes. */
 export const ROTINAS = { sentado: ['Sentado quase o dia todo', 1.35], misto: ['Parte do dia em pé ou andando', 1.5], ativo: ['Trabalho físico ou em pé o dia todo', 1.7] };
@@ -19,8 +21,8 @@ export const ROTINAS = { sentado: ['Sentado quase o dia todo', 1.35], misto: ['P
 export const MET_AULA = (10.3 + 5.3) / 2;
 export const gastoTreino = (peso, minutos) => (MET_AULA - 1) * peso * (minutos / 60);
 
-export function gastoDiario({ sexo, peso, altura, anos, rotina, treinosSemana, minutosTreino }) {
-  const r = repouso({ sexo, peso, altura, anos }), treino = gastoTreino(peso, minutosTreino);
+export function gastoDiario({ sexo, peso, altura, anos, gordura, rotina, treinosSemana, minutosTreino }) {
+  const r = repouso({ sexo, peso, altura, anos, gordura }), treino = gastoTreino(peso, minutosTreino);
   return { repouso: r, semTreino: r * ROTINAS[rotina][1], treino, media: r * ROTINAS[rotina][1] + treino * treinosSemana / 7 };
 }
 
@@ -34,8 +36,6 @@ export function gorduraFita({ sexo, altura, cintura, pescoco, quadril }) {
   const g = 495 / densidade - 450;
   return g > 2 && g < 65 ? Math.round(g * 10) / 10 : null;
 }
-/** Sem fita nem balança: palpite pelo IMC (Deurenberg, 1991). Serve só para calcular o piso de calorias; nunca aparece como medida sua. */
-export const gorduraPeloImc = ({ sexo, peso, altura, anos }) => Math.min(50, Math.max(sexo === 'h' ? 8 : 16, 1.2 * imc(peso, altura) + 0.23 * anos - (sexo === 'h' ? 10.8 : 0) - 5.4));
 /** A série de gordura de um método só: fita e balança não se misturam, porque cada uma erra para um lado. */
 export function serieGordura(medidas, perfil) {
   const fita = medidas.map((m) => ({ data: m.data, valor: gorduraFita({ ...perfil, ...m }) })).filter((x) => x.valor);
@@ -43,6 +43,14 @@ export function serieGordura(medidas, perfil) {
   for (const m of medidas) if (m.gordura > 0) (outros[m.metodo || 'outro'] ??= []).push({ data: m.data, valor: m.gordura });
   const series = [...(fita.length ? [{ metodo: 'fita', pontos: fita }] : []), ...Object.entries(outros).map(([metodo, pontos]) => ({ metodo, pontos }))];
   return series.sort((a, b) => (a.pontos.at(-1).data < b.pontos.at(-1).data ? 1 : -1));
+}
+
+/** Massa magra ao longo do tempo: cada medida de gordura com o peso mais perto dela, até 7 dias. */
+export function serieMagra(pontos, pesos) {
+  return pontos.map(({ data, valor }) => {
+    const p = pesos.filter((x) => Math.abs(diferencaDias(x.data, data)) <= 7).sort((a, b) => Math.abs(diferencaDias(a.data, data)) - Math.abs(diferencaDias(b.data, data)))[0];
+    return p ? { data, valor: Math.round(massaMagra(p.peso, valor) * 10) / 10 } : null;
+  }).filter(Boolean);
 }
 
 /** Média que segue o peso e ignora o sobe e desce de água: cada dia puxa 10% da diferença. */
