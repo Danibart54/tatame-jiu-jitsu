@@ -45,6 +45,12 @@ function mostrarConta() {
   info.textContent = s.estado === 'erro' ? N.textoSituacao() : '';
 }
 
+/** Com o teclado aberto, a barra de abas sai da frente do que você escreve. */
+function vigiarTeclado() {
+  const v = window.visualViewport;
+  v?.addEventListener('resize', () => document.body.classList.toggle('teclado', innerHeight - v.height > 140 && document.activeElement?.matches('input:not([type=radio], [type=checkbox])')));
+}
+
 async function iniciar() {
   aplicarTema(lerLocal('tatame.progresso.v1')?.config?.tema);
   E.iniciar();
@@ -66,6 +72,7 @@ async function iniciar() {
   let uid;
   N.aoMudarSituacao(() => { mostrarConta(); const novo = N.usuarioAtual()?.uid ?? null; if (novo !== uid) { uid = novo; if (rota()[0] === 'perfil') desenhar(); } });
   acompanharVirada(() => { esquecerTreinos(); desenhar(); });
+  vigiarTeclado();
   mostrarConta();
   desenhar(true);
   N.iniciar();

@@ -7,20 +7,22 @@ import { alimento } from '../regras/alimentos.js';
 import { DIAS, dicaDe, listaDeCompras, montarSemana, NOME_GRUPO, opcoes } from '../regras/cardapio.js';
 import { OBJETIVOS, semanasAteMeta } from '../regras/plano.js';
 import { FONTES } from '../regras/fontes.js';
-import { quantia, refazerIndice } from './comida.js';
+import { quantia, refazerIndice, refeicaoAgora } from './comida.js';
 
 const f1 = (id) => `<a href="#/fontes">${esc(FONTES.find((f) => f.id === id).tema.toLowerCase())}</a>`;
 export function desenhar(el, [param]) {
   refazerIndice();
   const p = planoAtual(), pf = E.obter().perfil, peso = E.ultima('peso')?.peso;
   if (!p || p.impedido) {
-    el.innerHTML = `<h2 class="titulo-tela" tabindex="-1">Plano</h2><section class="cartao destaque"><h3>${p ? 'Este plano precisa de um profissional' : 'Falta o seu perfil'}</h3>${p ? p.impedido.map((x) => `<p>${esc(x)}</p>`).join('') + '<p>O Prato continua anotando comida, água, peso e fotos. Leve esses registros para a consulta.</p>' : '<p>O cardápio sai da sua altura, peso, idade, rotina e objetivo.</p>'}<a class="botao" href="#/perfil">Abrir perfil</a></section>`;
+    el.innerHTML = `<h2 class="titulo-tela" tabindex="-1">Plano</h2><section class="cartao painel-plano"><h3>${p ? 'Este plano precisa de um profissional' : 'Falta o seu perfil'}</h3>${p ? p.impedido.map((x) => `<p>${esc(x)}</p>`).join('') + '<p>O Prato continua anotando comida, água, peso e fotos. Leve esses registros para a consulta.</p>' : '<p>O cardápio sai da sua altura, peso, idade, rotina e objetivo.</p>'}<a class="botao" href="#/perfil">Abrir perfil</a></section>`;
     return;
   }
   const dia = Math.max(0, DIAS.findIndex(([id]) => id === param)), d = param && DIAS[dia][0] === param ? dia : diaDaSemana(hoje()), semana = montarSemana(p, pf, E.obter().cardapio.trocas), s = semana[d], sem = semanasAteMeta(p, peso, pf.metaPeso);
+  // Abre só a refeição da hora: no celular, a lista inteira aberta dá sete telas de rolagem.
+  const agora = refeicaoAgora(), aberta = s.refeicoes.some((r) => r.id === agora) ? agora : 'almoco';
   const linhaMeta = (nome, m) => `<tr><th scope="row">${nome}</th><td>${n0(m.kcal)}</td><td>${n0(m.p)} g</td><td>${n0(m.c)} g</td><td>${n0(m.g)} g</td></tr>`;
   el.innerHTML = `<div class="cabeca-tela"><h2 class="titulo-tela" tabindex="-1">Plano</h2></div><div class="colunas"><div>
-    <section class="cartao destaque"><p class="rotulo">${esc(OBJETIVOS[p.objetivo])}</p><h3 class="nome-plano">${n0(p.media.kcal)} kcal por dia, em média</h3>
+    <section class="cartao painel-plano"><p class="rotulo">${esc(OBJETIVOS[p.objetivo])}</p><h3 class="nome-plano">${n0(p.media.kcal)} <small>kcal por dia, em média</small></h3>
       <p>${p.porSemana < -0.05 ? `Ritmo esperado: perto de ${n1(-p.porSemana)} kg a menos por semana.` : p.porSemana > 0.05 ? `Ritmo esperado: perto de ${n1(p.porSemana)} kg a mais por semana.` : 'Seu peso deve ficar parecido.'}${sem ? ` Faltam cerca de ${sem} semanas para ${n1(pf.metaPeso)} kg.` : ''}</p>
       <div class="tabela-rolavel"><table class="tabela-metas"><thead><tr><th></th><th>kcal</th><th>Proteína</th><th>Carbo.</th><th>Gordura</th></tr></thead><tbody>${linhaMeta('Treino', p.treino)}${linhaMeta('Descanso', p.descanso)}</tbody></table></div></section>
     ${p.faltaFita ? '<a class="botao secundario largo mt-3" href="#/corpo">Medir cintura e pescoço</a>' : ''}
@@ -32,10 +34,10 @@ export function desenhar(el, [param]) {
       <p class="apoio">São estimativas para adulto saudável e não substituem consulta. Com 14 dias de registro, a Evolução compara a conta com o que aconteceu de verdade.</p><a class="botao texto" href="#/fontes">Ver as fontes</a></details>
     <details class="cartao"><summary>Como deixar fácil</summary><ul class="dicas"><li>Cozinhe duas vezes por semana, domingo e quarta: um tipo de carne ou frango, arroz e um legume.</li><li>Congele feijão em potes de uma concha.</li><li>Lave e seque as folhas de uma vez; guarde com papel-toalha.</li><li>Almoço e jantar são o mesmo prato montado com proteínas trocadas. Sobrou? Vira a próxima refeição.</li><li>Comeu fora do cardápio? Anote e siga na próxima refeição. Não pule nem compense.</li></ul></details>
     </div><div>
-    <section class="cartao"><div class="cartao-cabeca"><h3>Cardápio</h3><button type="button" class="botao texto" data-compras>${ICONES.compras} Lista de compras</button></div>
+    <section class="cardapio"><div class="cartao-cabeca"><h3>Cardápio</h3><button type="button" class="botao texto" data-compras>${ICONES.compras} Lista de compras</button></div>
       <div class="chips rolavel" role="group" aria-label="Dia da semana">${semana.map((x, i) => `<a class="chip" href="#/plano/${x.id}" ${i === d ? 'aria-current="true"' : ''}>${x.nome.slice(0, 3)}${x.treino ? '<span class="ponto-treino" title="treino"></span><span class="visual-oculto"> treino</span>' : ''}</a>`).join('')}</div>
       <p class="apoio mt-3">${s.nome}, ${s.treino ? 'dia de treino' : 'descanso'}: ${n0(s.total.kcal)} kcal, ${n0(s.total.p)} g de proteína, ${n0(s.total.fibra)} g de fibra. Pesos de comida já pronta.</p>${s.falta.p > (s.treino ? p.treino : p.descanso).p * 0.12 ? `<p class="aviso-caixa">${ICONES.alerta}<span>Com o que você não come, faltam ${n0(s.falta.p)} g de proteína para a meta deste dia. ${pf.refeicoesDia < 5 ? 'Aumente o número de refeições no perfil' : 'Repita a fonte de proteína no lanche'} ou inclua uma proteína em pó que sirva para você.</span></p>` : ''}
-      ${s.refeicoes.map((r) => `<section class="refeicao"><div class="refeicao-topo"><h4>${E.nomeRefeicao(r.id)}</h4><span class="apoio">${n0(E.somar(r.itens).kcal)} kcal</span></div><ul class="lista">${r.itens.map((i) => `<li class="linha sem-quebra item-plano"><span class="corpo"><span class="nome">${esc(i.nome)}</span><br><span class="meta">${esc(quantia(i))}</span></span><button type="button" class="icone-botao" data-trocar="${esc(i.chave)}" data-grupo="${i.grupo}" data-atual="${esc(i.alimentoId)}" aria-label="Trocar ${esc(i.nome)}">${ICONES.trocar}</button></li>`).join('')}</ul><button type="button" class="botao secundario" data-comi="${r.id}">Comi isto hoje</button></section>`).join('')}
+      ${s.refeicoes.map((r) => `<details class="refeicao" ${r.id === aberta ? 'open' : ''}><summary>${E.nomeRefeicao(r.id)}<span class="apoio">${n0(E.somar(r.itens).kcal)} kcal</span></summary><ul class="lista">${r.itens.map((i) => `<li class="linha sem-quebra item-plano"><span class="corpo"><span class="nome">${esc(i.nome)}</span><br><span class="meta">${esc(quantia(i))}</span></span><button type="button" class="icone-botao" data-trocar="${esc(i.chave)}" data-grupo="${i.grupo}" data-atual="${esc(i.alimentoId)}" aria-label="Trocar ${esc(i.nome)}">${ICONES.trocar}</button></li>`).join('')}</ul><button type="button" class="botao secundario largo" data-comi="${r.id}">Comi isto hoje</button></details>`).join('')}
       ${Object.keys(E.obter().cardapio.trocas).length ? '<button type="button" class="botao texto" data-zerar>Desfazer todas as trocas</button>' : ''}</section></div></div>`;
   const de = (q, f) => el.querySelectorAll(q).forEach((b) => { b.onclick = () => f(b); });
   de('[data-trocar]', (b) => {

@@ -6,30 +6,28 @@
   <title>Prato</title>
   <meta name="description" content="Diário de alimentação por conversa e foto, plano alimentar com fontes e evolução do corpo.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#f8f7f2" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0e1a2c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3f7f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c1812" media="(prefers-color-scheme: dark)">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icone.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icone-192.png">
-  <link rel="preload" href="../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/app.css">
-  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/prato.css">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo">
-    <h1 class="topo-titulo"><a href="#/hoje" aria-label="Prato, ir para Hoje">Prato</a></h1>
-    <nav class="abas" aria-label="Seções">
-      <a href="#/hoje" data-aba="hoje"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></svg></span><span>Hoje</span></a>
-      <a href="#/conversa" data-aba="conversa"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v11h-9l-5 4v-4H4zM8 9h8M8 12.500h5"/></svg></span><span>Conversa</span></a>
-      <a href="#/plano" data-aba="plano"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 5H5v16h14V5h-1M9 3h6v4H9zM8.500 12h7M8.500 16h5"/></svg></span><span>Plano</span></a>
-      <a href="#/corpo" data-aba="corpo"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a2 2 0 1 0 .01 0M4 11l8-1.500 8 1.500M12 9.500V15M12 15l-5 6M12 15l5 6"/></svg></span><span>Corpo</span></a>
-      <a href="#/evolucao" data-aba="evolucao"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20h18M4 15l5-5 4 3 7-8M15 5h5v5"/></svg></span><span>Evolução</span></a>
-    </nav>
+    <h1 class="topo-titulo"><a href="#/hoje" aria-label="Prato, ir para Hoje">prat<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12V4.500a7.500 7.500 0 0 1 6.500 11.250z" fill="var(--m-p)"/><path d="M12 12l6.500 3.750a7.500 7.500 0 0 1-13 0z" fill="var(--m-c)"/><path d="M12 12L5.500 15.750A7.500 7.500 0 0 1 12 4.500z" fill="var(--m-g)"/></svg></a></h1>
     <span class="topo-info"><span id="sync-info" class="sync-info" role="status"></span></span>
     <button type="button" id="botao-conta" class="botao-conta" hidden></button>
   </header>
+  <nav class="abas" aria-label="Seções">
+    <a href="#/hoje" data-aba="hoje"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></svg></span><span>Hoje</span></a>
+    <a href="#/plano" data-aba="plano"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 5H5v16h14V5h-1M9 3h6v4H9zM8.500 12h7M8.500 16h5"/></svg></span><span>Plano</span></a>
+    <a href="#/conversa" data-aba="conversa" class="central"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v11h-9l-5 4v-4H4zM8 9h8M8 12.500h5"/></svg></span><span>Anotar</span></a>
+    <a href="#/corpo" data-aba="corpo"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a2 2 0 1 0 .01 0M4 11l8-1.500 8 1.500M12 9.500V15M12 15l-5 6M12 15l5 6"/></svg></span><span>Corpo</span></a>
+    <a href="#/evolucao" data-aba="evolucao"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20h18M4 15l5-5 4 3 7-8M15 5h5v5"/></svg></span><span>Evolução</span></a>
+  </nav>
   <main id="conteudo" tabindex="-1"><p class="carregando">Abrindo…</p></main>
   <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
   <dialog id="folha" class="folha"></dialog>

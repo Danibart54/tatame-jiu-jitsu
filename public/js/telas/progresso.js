@@ -197,7 +197,7 @@ function placarTreino() {
 
 /** Recado curto que leva ao Prato, o app de nutrição que mora em /prato/ (ADR 014). */
 const recadoPrato = () => `<aside class="recado-prato" aria-label="Prato, app de alimentação">
-      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#FFFBF3"/><circle cx="50" cy="50" r="33" fill="none" stroke="#102B50" stroke-width="2"/><path d="M50 17a33 33 0 0 1 28.600 49.500L50 50z" fill="#CC1A26"/><path d="M78.600 66.500a33 33 0 0 1-57.200 0L50 50z" fill="#FFC72E"/></svg>
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#FFFFFF"/><g stroke="#FFFFFF" stroke-width="3"><path d="M50 50V14a36 36 0 0 1 31.200 54z" fill="#B01E63"/><path d="M50 50l31.200 18a36 36 0 0 1-62.400 0z" fill="#D79E0B"/><path d="M50 50L18.800 68A36 36 0 0 1 50 14z" fill="#4A5FC1"/></g><circle cx="50" cy="50" r="13" fill="#FFFFFF"/></svg>
       <p>O próximo rola começa no prato.</p>
       <a class="botao" href="prato/#/hoje">Bora comer bem ${ICONES.seta}</a>
     </aside>`;

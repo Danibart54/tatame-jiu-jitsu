@@ -38,7 +38,7 @@ export function atualizar(sw, nova = false) {
 const SW_PRATO = new URL('prato/sw.js', PUBLIC);
 export function arquivosDoPrato() {
   const seus = readdirSync(new URL('prato/', PUBLIC), { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => `${e.parentPath}/${e.name}`.replaceAll('\\', '/').replaceAll('//', '/')).map((p) => p.slice(p.lastIndexOf('/prato/') + 7)).filter((a) => a !== 'sw.js');
-  const achados = new Set(['../css/app.css', '../css/componentes.css', '../fonts/dm-sans.woff2', '../fonts/fraunces.woff2', '../fonts/permanent-marker.woff2']), fila = seus.filter((a) => a.endsWith('.js')).map((a) => `prato/${a}`), vistos = new Set();
+  const achados = new Set(), fila = seus.filter((a) => a.endsWith('.js')).map((a) => `prato/${a}`), vistos = new Set();
   while (fila.length) {
     const a = fila.pop();
     if (vistos.has(a)) continue;

@@ -9,7 +9,8 @@ import { ligarGasto, pontoHtml } from './hoje.js';
 import { METODOS } from './corpo.js';
 import { refazerIndice } from './comida.js';
 
-let dias = 90;
+const GRAFICOS = [['peso', 'Peso'], ['magra', 'Massa magra'], ['gordura', 'Gordura'], ['cintura', 'Cintura'], ['kcal', 'Calorias'], ['proteina', 'Proteína']];
+let dias = 90, ver = 'peso';
 export function desenhar(el) {
   refazerIndice();
   const h = hoje(), e = E.obter(), p = planoAtual(), a = analisar(e, p, h), ms = E.medidas(), pf = e.perfil, desde = somarDias(h, -dias), ok = p && !p.impedido;
@@ -18,9 +19,9 @@ export function desenhar(el) {
     <section class="cartao"><h3>O que melhorar</h3><p class="apoio">Pelos seus últimos 14 dias, ${a.dias === 1 ? '1 deles' : `${a.dias} deles`} com registro completo.</p>${a.pontos.map(pontoHtml).join('') || '<p>Nada pedindo mudança agora. Siga igual.</p>'}</section>
     ${a.boas.length ? `<section class="cartao"><h3>O que já vai bem</h3><ul class="boas">${a.boas.map((x) => `<li>${ICONES.check}<span>${esc(x)}</span></li>`).join('')}</ul></section>` : ''}
     <section class="cartao"><h3>Seu gasto de verdade</h3>${a.gasto.kcal ? `<p class="num num-m">${n0(a.gasto.kcal)} <span class="de">kcal por dia</span></p><p>É o que você comeu (${n0(a.gasto.comeu)} por dia) corrigido pela mudança do peso (${n1(a.gasto.ritmo)} kg por semana), em ${a.gasto.dias} dias.${ok ? ` O plano usa ${n0(p.gasto)}.` : ''}</p><p class="apoio">Esquecer de anotar deixa este número menor do que é.</p>` : `<p>Em vez de fórmula, dá para medir pelo que você come e pelo peso. ${falta ? `Faltam ${[falta.dias && `${falta.dias} ${falta.dias === 1 ? 'dia anotado' : 'dias anotados'} por inteiro`, falta.pesagens && `${falta.pesagens} ${falta.pesagens === 1 ? 'pesagem' : 'pesagens'}`].filter(Boolean).join(' e ') || 'pelo menos 13 dias entre a primeira e a última pesagem'}.` : ''}</p>`}</section></div>
-    <div><div class="chips" role="group" aria-label="Período">${[[30, '30 dias'], [90, '3 meses'], [365, '1 ano']].map(([d, n]) => `<button type="button" class="chip" data-dias="${d}" aria-pressed="${d === dias}">${n}</button>`).join('')}</div>
-    ${[['peso', 'Peso'], ['gordura', 'Gordura corporal'], ['magra', 'Massa magra'], ['cintura', 'Cintura'], ['kcal', 'Calorias'], ['proteina', 'Proteína']].map(([id, n]) => `<section class="cartao mt-3"><h3>${n}</h3><div data-g="${id}"></div></section>`).join('')}</div></div>`;
-  const g = (id, cfg) => grafico(el.querySelector(`[data-g="${id}"]`), cfg);
+    <div><section class="cartao"><div class="chips rolavel" role="group" aria-label="Gráfico">${GRAFICOS.map(([id, n]) => `<button type="button" class="chip" data-ver="${id}" aria-pressed="${id === ver}">${n}</button>`).join('')}</div><h3 class="mt-3">${GRAFICOS.find((x) => x[0] === ver)[1]}</h3><div data-g="${ver}"></div>
+      ${['kcal', 'proteina'].includes(ver) ? '' : `<div class="segmento mt-3" role="group" aria-label="Período">${[[30, '30 dias'], [90, '3 meses'], [365, '1 ano']].map(([d, n]) => `<button type="button" class="chip" data-dias="${d}" aria-pressed="${d === dias}">${n}</button>`).join('')}</div>`}</section></div></div>`;
+  const g = (id, cfg) => { if (id === ver) grafico(el.querySelector(`[data-g="${id}"]`), cfg); };
   // Linha do tempo por dia: buraco no registro aparece como buraco, e não como dois pontos colados.
   const porDia = (l, valor) => { if (!l.length) return { rotulos: [], valores: [] }; const n = diferencaDias(l[0].data, l.at(-1).data) + 1, m = new Map(l.map((x) => [x.data, x])), ds = Array.from({ length: n }, (_, i) => somarDias(l[0].data, i)); return { ds, rotulos: ds.map(dataCurta), valores: ds.map((d) => (m.has(d) ? valor(m.get(d)) : null)) }; };
   const kg = (v) => `${n1(v)} kg`, pc = (v) => `${n1(v)}%`, cm = (v) => `${n1(v)} cm`;
@@ -38,5 +39,6 @@ export function desenhar(el) {
   g('kcal', { ...barras('kcal'), formato: n0, titulo: 'Calorias por dia, últimos 30 dias', coluna: 'kcal', meta: ok ? p.media.kcal : 0, nomeMeta: 'Média do plano' });
   g('proteina', { ...barras('p'), formato: (v) => `${n0(v)} g`, titulo: 'Proteína por dia, últimos 30 dias', coluna: 'Proteína', meta: ok ? p.media.p : 0 });
   el.querySelectorAll('[data-dias]').forEach((b) => { b.onclick = () => { dias = +b.dataset.dias; desenhar(el); }; });
+  el.querySelectorAll('[data-ver]').forEach((b) => { b.onclick = () => { ver = b.dataset.ver; const x = b.parentElement.scrollLeft; desenhar(el); el.querySelector('[data-ver]').parentElement.scrollLeft = x; el.querySelector(`[data-ver="${ver}"]`).focus({ preventScroll: true }); }; });
   ligarGasto(el, () => desenhar(el));
 }

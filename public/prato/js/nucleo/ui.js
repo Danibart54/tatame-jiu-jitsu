@@ -68,10 +68,17 @@ export function barraMacro(k, nome, tem, meta) {
   const f = meta ? tem / meta : 0;
   return `<div class="macro" data-k="${k}"><div class="macro-nomes"><span>${nome}</span><span><strong>${n0(tem)}</strong>${meta ? ` / ${n0(meta)} g` : ' g'}</span></div><span class="trilho" aria-hidden="true"><i style="width:${Math.min(100, f * 100).toFixed(1)}%"></i></span></div>`;
 }
-/** Anel das calorias. O número do meio diz o que falta ou o que passou. */
-export function anel(tem, meta) {
-  const f = meta ? Math.min(1, tem / meta) : 0, r = 52, c = 2 * Math.PI * r, passou = meta && tem > meta * 1.05;
-  return `<svg class="anel${passou ? ' passou' : ''}" viewBox="0 0 120 120" role="img" aria-label="${n0(tem)} de ${n0(meta)} quilocalorias"><circle class="fundo" cx="60" cy="60" r="${r}"/>${f > 0 ? `<circle class="cheio" cx="60" cy="60" r="${r}" stroke-dasharray="${(c * f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 60 60)"/>` : ''}<text x="60" y="60" class="anel-num">${n0(Math.abs(meta - tem))}</text><text x="60" y="78" class="anel-rot">${tem > meta ? 'kcal acima' : 'kcal faltam'}</text></svg>`;
+const ponto = (r, g) => { const a = (g - 90) * Math.PI / 180; return `${(120 + r * Math.cos(a)).toFixed(1)} ${(120 + r * Math.sin(a)).toFixed(1)}`; };
+/** Fatia de uma rosca, de `r0` até `r1`, entre dois ângulos. */
+const fatia = (r0, r1, a, b) => `M${ponto(r0, a)}L${ponto(r1, a)}A${r1} ${r1} 0 0 1 ${ponto(r1, b)}L${ponto(r0, b)}A${r0} ${r0} 0 0 0 ${ponto(r0, a)}Z`;
+/**
+ * O prato do dia, visto de cima. A borda conta as calorias; cada terço enche do meio para fora com um nutriente
+ * (a área pintada é proporcional). O número do meio diz o que falta ou o que passou.
+ */
+export function prato(tem, metas) {
+  const f = Math.min(1, tem.kcal / metas.kcal), r = 107, c = 2 * Math.PI * r, passou = tem.kcal > metas.kcal * 1.05, r0 = 45, r1 = 90;
+  const setores = ['p', 'c', 'g'].map((k, i) => { const x = Math.min(1, tem[k] / metas[k] || 0), a = i * 120 + 1.5, b = (i + 1) * 120 - 1.5; return `<path class="vaga" data-k="${k}" d="${fatia(r0, r1, a, b)}"/>${x > 0.02 ? `<path data-k="${k}" d="${fatia(r0, Math.sqrt(r0 ** 2 + x * (r1 ** 2 - r0 ** 2)), a, b)}"/>` : ''}`; }).join('');
+  return `<svg class="prato${passou ? ' passou' : ''}" viewBox="0 0 240 240" role="img" aria-label="Prato do dia: ${n0(tem.kcal)} de ${n0(metas.kcal)} quilocalorias"><circle class="louca" cx="120" cy="120" r="118"/><circle class="borda" cx="120" cy="120" r="${r}"/>${f > 0.005 ? `<circle class="cheio" cx="120" cy="120" r="${r}" stroke-dasharray="${(c * f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 120 120)"/>` : ''}<circle class="vinco" cx="120" cy="120" r="96"/>${setores}<text x="120" y="126" class="prato-num">${n0(Math.abs(metas.kcal - tem.kcal))}</text><text x="120" y="143" class="prato-rot">${tem.kcal > metas.kcal ? 'kcal acima' : 'kcal faltam'}</text></svg>`;
 }
 
 // ---------- gráficos ----------
