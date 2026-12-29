@@ -114,7 +114,7 @@ console.log('Vínculos entre perguntas e vídeos (ADR 007)');
 
   const mudarVideo = ajustar(a => { a.videos_adicionar[0].youtube_id = 'abcdefghijk'; });
   falhaCom(rodar(mudarVideo), 'vídeo novo sem trecho aprovado');
-  // Expansão (28/12/2026): só no Repertório o vídeo entra com canal e título conferidos, sem trecho.
+  // Decisão do dono (29/12/2026): em qualquer bloco o vídeo entra sem trecho, mas só com canal, título e data conferidos.
   const naExpansao = (bloco, conferido) => rodar((dir) => {
     const ficha = structuredClone(lerJ(dir, 'tecnicas/bloco-03.json').find((t) => t.id === 'S22'));
     const { quiz, ...resto } = ficha;
@@ -128,12 +128,13 @@ console.log('Vínculos entre perguntas e vídeos (ADR 007)');
   const conferido = { titulo: 'Aula', canal: 'Canal', em: '2026-12-28' };
   falhaCom(naExpansao(25), 'sem trecho aprovado nem canal e título conferidos');
   falhaCom(naExpansao(25, { ...conferido, canal: ' ' }), 'sem trecho aprovado nem canal');
-  falhaCom(naExpansao(16, conferido), 'sem trecho aprovado nem canal');
+  falhaCom(naExpansao(3), 'sem trecho aprovado nem canal e título conferidos');
+  assert.ok(!naExpansao(3, conferido).saida.includes('sem trecho aprovado'), 'bloco do exame também aceita vídeo conferido');
   const aberta = naExpansao(25, conferido);
   assert.equal(aberta.codigo, 0, aberta.saida);
   assert.deepEqual(aberta.publicado.blocos.find((b) => b.id === 25), { id: 25, nome: 'Defesa de finalizações', fase: 'repertorio' });
   assert.ok(!JSON.stringify(aberta.publicado).includes('"conferido"'), 'a conferência do vídeo não vai para o app');
-  ok('vídeo sem trecho só entra no Repertório, com canal, título e data da conferência');
+  ok('vídeo sem trecho só entra com canal, título e data da conferência, em qualquer bloco');
   const ficha = f => editarFicha('01', 'F01', f);
   const vincular = campos => ficha(t => Object.assign(t.quiz.perguntas[0], campos));
   const youtube_id = 'I30j5WPkC4Q';

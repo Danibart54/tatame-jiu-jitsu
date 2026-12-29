@@ -654,8 +654,8 @@ const saidaTecnicas = tecnicas.map((t) => {
     if (conhecidos[youtube_id]?.tecnicas.some(x => x.id === t.id)) continue;
     const aprovado = analises[youtube_id]?.trechos?.some(x => x &&
       !erroEvidencia({youtube_id, timestamp_seg:x.inicio_seg}, t.id, analises));
-    // Decisão do dono, 28/12/2026: na expansão, o vídeo entra com canal e título conferidos, e a curadoria marca o trecho depois.
-    const c = bloco(t.bloco)?.fase === 'repertorio' && t.videos.find((v) => v.youtube_id === youtube_id).conferido;
+    // Decisão do dono, 28 e 29/12/2026: em qualquer bloco, o vídeo entra com canal e título conferidos, e a curadoria marca o trecho depois.
+    const c = t.videos.find((v) => v.youtube_id === youtube_id).conferido;
     exigir(aprovado || (c && RE_DATA.test(c.em ?? '') && [c.titulo, c.canal].every((x) => typeof x === 'string' && x.trim())),
       localFicha(t) + ': vídeo novo sem trecho aprovado nem canal e título conferidos: ' + youtube_id);
   }
