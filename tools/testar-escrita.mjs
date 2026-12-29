@@ -21,7 +21,7 @@ for (const largura of [360, 1280]) {
     await clicar('[data-tamanho="curto"]');
     await clicar('[data-escrever]');
     await conferir('document.activeElement.id === "de-memoria" && document.querySelector("[data-comparar]").disabled');
-    await js(`(() => { const c = document.querySelector('#de-memoria'); c.value = 'Primeiro eu <b>controlo</b> a pegada.\\nDepois subo o quadril.'; c.dispatchEvent(new Event('input')); })()`);
+    await js(`(() => { const c = document.querySelector('#de-memoria'); Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(c, 'Primeiro eu <b>controlo</b> a pegada.\\nDepois subo o quadril.'); c.dispatchEvent(new Event('input', { bubbles: true })); })()`);
     await foto('escrever');
     // Fechar e abrir de novo não perde o que foi escrito.
     await enviar('Page.reload');

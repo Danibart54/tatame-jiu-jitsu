@@ -1,5 +1,5 @@
 // Checagens do "esqueleto" do app, sem navegador e sem dependência: node tools/checar-app.mjs
-// 1. Contraste AA (WCAG 2.2) calculado das cores de public/css/app.css, nos temas claro e escuro,
+// 1. Contraste AA (WCAG 2.2) calculado das cores dos dois apps (app/src/estilo/tema.css e public/css/app.css), nos temas claro e escuro,
 //    para os pares de design/tokens.md (texto 4,5:1; borda/indicador que informa 3:1).
 // 2. Os dois blocos do tema escuro (automático e escolhido) são iguais.
 // 3. Todo item da lista ARQUIVOS de public/sw.js existe, e todo JS/CSS/dado de public/ está na lista.
@@ -15,8 +15,7 @@ const avisos = [];
 const ok = (msg) => console.log('  ✓ ' + msg);
 
 // ---------- leitura das variáveis do CSS ----------
-const css = readFileSync(join(PUBLIC, 'css', 'app.css'), 'utf8').replace(/^\uFEFF/, '');
-const semComentarios = css.replace(/\/\*[\s\S]*?\*\//g, '');
+let semComentarios = '';
 
 /** Corpo do primeiro bloco `{ ... }` depois do seletor (os blocos de tema não têm chaves dentro). */
 function bloco(seletorRegex) {
@@ -34,21 +33,7 @@ function variaveis(corpo) {
   return r;
 }
 
-const raiz = variaveis(bloco(/:root\s*\{/));
-const escuroAuto = variaveis(bloco(/:root:not\(\[data-tema="claro"\]\)\s*\{/));
-const escuroEscolhido = variaveis(bloco(/:root\[data-tema="escuro"\]\s*\{/));
-
-console.log('Tema escuro: automático = escolhido');
-if (!escuroAuto.size || !escuroEscolhido.size) falhas.push('não achei os dois blocos do tema escuro em app.css');
-else {
-  const nomes = new Set([...escuroAuto.keys(), ...escuroEscolhido.keys()]);
-  const dif = [...nomes].filter((n) => escuroAuto.get(n) !== escuroEscolhido.get(n));
-  if (dif.length) falhas.push(`tema escuro: os blocos automático e escolhido diferem em ${dif.map((n) => `${n} (${escuroAuto.get(n) ?? 'falta'} x ${escuroEscolhido.get(n) ?? 'falta'})`).join(', ')}`);
-  else ok(`os dois blocos têm as mesmas ${nomes.size} variáveis com os mesmos valores`);
-}
-
 // ---------- contraste ----------
-const temas = { claro: raiz, escuro: new Map([...raiz, ...escuroAuto]) };
 function resolver(tema, valor, prof = 0) {
   const m = /^var\((--[\w-]+)\)$/.exec(valor ?? '');
   if (m && prof < 10) return resolver(tema, tema.get(m[1]), prof + 1);
@@ -113,28 +98,48 @@ const PARES = [
   ['link / aviso', '--primaria-texto', '--sol-suave', TEXTO],
 ];
 
+
+/** O Tatame usa app/src/estilo/tema.css; o Prato, public/css/app.css. Os nomes das variáveis são os mesmos. */
+for (const [nomeApp, arquivo] of [['Tatame', '../app/src/estilo/tema.css'], ['Prato', 'css/app.css']]) {
+console.log(`\n${nomeApp}`);
+semComentarios = readFileSync(join(PUBLIC, arquivo), 'utf8').replace(/^\uFEFF/, '').replace(/\/\*[\s\S]*?\*\//g, '');
+const raiz = variaveis(bloco(/:root\s*\{/));
+const escuroAuto = variaveis(bloco(/:root:not\(\[data-tema="claro"\]\)\s*\{/));
+const escuroEscolhido = variaveis(bloco(/:root\[data-tema="escuro"\]\s*\{/));
+
+console.log('Tema escuro: automático = escolhido');
+if (!escuroAuto.size || !escuroEscolhido.size) falhas.push(`não achei os dois blocos do tema escuro em ${arquivo}`);
+else {
+  const nomes = new Set([...escuroAuto.keys(), ...escuroEscolhido.keys()]);
+  const dif = [...nomes].filter((n) => escuroAuto.get(n) !== escuroEscolhido.get(n));
+  if (dif.length) falhas.push(`tema escuro: os blocos automático e escolhido diferem em ${dif.map((n) => `${n} (${escuroAuto.get(n) ?? 'falta'} x ${escuroEscolhido.get(n) ?? 'falta'})`).join(', ')}`);
+  else ok(`os dois blocos têm as mesmas ${nomes.size} variáveis com os mesmos valores`);
+}
+
+const temas = { claro: raiz, escuro: new Map([...raiz, ...escuroAuto]) };
 console.log('Contraste AA nos temas claro e escuro');
 let medidos = 0;
 for (const [nomeTema, vars] of Object.entries(temas)) {
   for (const [nome, frente, fundo, minimo, contorno] of PARES) {
     const a = rgb(resolver(vars, vars.get(frente)));
     const b = rgb(resolver(vars, vars.get(fundo)));
-    if (!a || !b) { falhas.push(`${nomeTema}: ${nome} – não consegui ler ${!a ? frente : fundo} como cor (#rrggbb)`); continue; }
+    if (!a || !b) { falhas.push(`${nomeApp} ${nomeTema}: ${nome} – não consegui ler ${!a ? frente : fundo} como cor (#rrggbb)`); continue; }
     let r = contraste(a, b);
     let via = '';
     const c = contorno ? rgb(resolver(vars, vars.get(contorno))) : null;
     if (r < minimo && c && contraste(c, b) > r) { r = contraste(c, b); via = ` (pelo contorno ${contorno})`; }
     medidos++;
-    if (r < minimo) falhas.push(`${nomeTema}: ${nome} = ${r.toFixed(2)}:1 (mínimo ${minimo}:1)${via}`);
+    if (r < minimo) falhas.push(`${nomeApp} ${nomeTema}: ${nome} = ${r.toFixed(2)}:1 (mínimo ${minimo}:1)${via}`);
   }
 }
-if (!falhas.some((f) => /^(claro|escuro):/.test(f))) ok(`${medidos} pares medidos (${PARES.length} por tema), nenhum abaixo do mínimo`);
+if (!falhas.some((f) => / (claro|escuro):/.test(f))) ok(`${medidos} pares medidos (${PARES.length} por tema), nenhum abaixo do mínimo`);
 
 // Largura fixa acima de 360 px (o app é feito para celular de 360 px): só aviso.
 // (as condições de @media, como "(min-width: 700px)", não são largura de elemento.)
 for (const m of semComentarios.matchAll(/(?<![-\w(]\s*)(width|min-width)\s*:\s*(\d+)px/g)) {
   if (semComentarios[m.index - 1] === '(') continue;
-  if (Number(m[2]) > 360) avisos.push(`app.css tem "${m[0]}" (largura fixa acima de 360 px)`);
+  if (Number(m[2]) > 360) avisos.push(`${arquivo} tem "${m[0]}" (largura fixa acima de 360 px)`);
+}
 }
 
 // ---------- service worker ----------
@@ -156,7 +161,7 @@ function listar(dir) {
 }
 const precisam = listar(PUBLIC)
   .map((p) => relative(PUBLIC, p).split('\\').join('/'))
-  .filter((p) => /^(js\/.*\.js|css\/.*\.css|data\/.*\.json)$/.test(p));
+  .filter((p) => /^((js|app)\/.*\.js|app\/.*\.css|data\/.*\.json)$/.test(p)); // public/css é só do Prato, que tem a lista dele
 const fora = precisam.filter((p) => !arquivos.includes(p));
 if (fora.length) falhas.push(`sw.js: arquivos de public/ fora de ARQUIVOS (não funcionam offline): ${fora.join(', ')}`);
 else ok(`todo JS, CSS e dado de public/ (${precisam.length}) está em ARQUIVOS`);
@@ -165,7 +170,7 @@ else ok(`todo JS, CSS e dado de public/ (${precisam.length}) está em ARQUIVOS`)
 const quebrados = [];
 for (const p of precisam.filter((x) => x.endsWith('.js'))) {
   const txt = readFileSync(join(PUBLIC, p), 'utf8');
-  for (const m of txt.matchAll(/(?:import|from)\s*\(?\s*'(\.{1,2}\/[^']+)'/g)) {
+  for (const m of txt.matchAll(/(?:import|from)\s*\(?\s*['"`](\.{1,2}\/[^'"`]+)['"`]/g)) {
     const alvo = join(PUBLIC, p, '..', m[1]);
     if (!existsSync(alvo)) quebrados.push(`${p} → ${m[1]}`);
   }

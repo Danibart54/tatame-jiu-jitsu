@@ -6,19 +6,21 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const PUBLIC = new URL('../public/', import.meta.url), SW = new URL('sw.js', PUBLIC);
+// public/css e as letras antigas são só do Prato, que tem o service worker dele.
+const SO_PRATO = ['fonts/dm-sans.woff2', 'fonts/fraunces.woff2', 'fonts/permanent-marker.woff2'];
 const GRUPOS = [
-  ['Página e aparência', (a) => !/^(js|data)\//.test(a)],
-  ['Núcleo', (a) => a === 'js/app.js' || a.startsWith('js/nucleo/')],
+  ['Página e aparência', (a) => !/^(app|js|data)\//.test(a)],
+  ['Núcleo', (a) => a.startsWith('js/nucleo/')],
   ['Regras de treino e estudo', (a) => a.startsWith('js/regras/')],
   ['Jogos e boneco', (a) => a.startsWith('js/jogos/')],
-  ['Telas', (a) => a.startsWith('js/telas/')],
+  ['Interface montada (fontes em app/)', (a) => a.startsWith('app/')],
   ['Dados', (a) => a.startsWith('data/')],
 ];
 
 export function arquivosDoApp() {
   const todos = readdirSync(PUBLIC, { recursive: true, withFileTypes: true }).filter((e) => e.isFile())
     .map((e) => `${e.parentPath}/${e.name}`.replaceAll('\\', '/').replaceAll('//', '/')).map((p) => p.slice(p.lastIndexOf('/public/') + 8))
-    .filter((a) => /\.(html|webmanifest|css|js|json|woff2|svg|png|webp)$/.test(a) && a !== 'sw.js' && !a.startsWith('prato/') && !/^icons\/(apple|maskable)/.test(a) && a !== '404.html');
+    .filter((a) => /\.(html|webmanifest|css|js|json|woff2|svg|png|webp)$/.test(a) && a !== 'sw.js' && !/^(prato|css)\//.test(a) && !SO_PRATO.includes(a) && !/^icons\/(apple|maskable)/.test(a) && a !== '404.html');
   return todos.sort((a, b) => a.localeCompare(b, 'en'));
 }
 export function montarLista(arquivos = arquivosDoApp()) {

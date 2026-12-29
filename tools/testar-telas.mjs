@@ -1,7 +1,7 @@
 // Abre todas as telas do app num navegador sem janela, no celular e no computador, e confere:
 // a tela abre com conteúdo, sem erro de JavaScript, sem arquivo faltando e sem passar da largura.
 // Uso: node tools/testar-telas.mjs   (usa o Chrome ou o Edge instalado; CHROME_PATH aponta para outro)
-// As rotas vêm de public/js/app.js: tela nova entra no teste sozinha. Sem login e sem rede externa.
+// As rotas vêm de public/js/nucleo/rotas.js: tela nova entra no teste sozinha. Sem login e sem rede externa.
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
@@ -9,6 +9,7 @@ import { tmpdir } from 'node:os';
 import { dirname, extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cabecalhosDe } from './navegador.mjs';
+import { ALEM, ROTAS } from '../public/js/nucleo/rotas.js';
 
 const publico = join(dirname(fileURLToPath(import.meta.url)), '..', 'public');
 const navegador = [process.env.CHROME_PATH,
@@ -21,10 +22,7 @@ if (!navegador) {
 }
 
 // ---------- rotas ----------
-const app = readFileSync(join(publico, 'js/app.js'), 'utf8');
-const bloco = app.match(/const telas = \{([\s\S]*?)\n {2}\};/)?.[1] ?? '';
-const nomes = [...bloco.matchAll(/^ {4}([a-z]+): \(\) =>/gm)].map((m) => m[1]);
-if (nomes.length < 10) throw Error('Não achei as rotas em public/js/app.js.');
+const nomes = Object.keys(ROTAS);
 const base = JSON.parse(readFileSync(join(publico, 'data/tecnicas.json'), 'utf8'));
 const trilhas = JSON.parse(readFileSync(join(publico, 'data/trilhas.json'), 'utf8'));
 const posicoes = JSON.parse(readFileSync(join(publico, 'data/posicoes.json'), 'utf8'));
@@ -39,8 +37,7 @@ const duplas = ['G04','G06','G07','M05','M07','G02','G05','L01','C01','C06','C08
 animadas.push(...duplas.map(id=>'#/tecnica/'+id));
 rotas.push(...animadas);
 // Cada assunto de Além do tatame é uma tela.
-const subtelas = /const TELAS = \{([^}]*)\}/.exec(readFileSync(join(publico, 'js/telas/alem.js'), 'utf8'))[1];
-rotas.push(...[...subtelas.matchAll(/(\w+):/g)].map((m) => '#/alem/' + m[1]));
+rotas.push(...ALEM.map((a) => '#/alem/' + a));
 
 // ---------- servidor só da pasta public ----------
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
@@ -152,7 +149,7 @@ try {
               outro.click();
               await espera(()=>!outro.isConnected);
               if(outro.isConnected || !q('[data-reacao].mov-reagir') || !q('.mov-detalhe strong').textContent ||
-                !area.classList.contains('mov-espelho') || q('[data-papel][aria-pressed=true]').dataset.papel!==outro.dataset.papel ||
+                !area.querySelector('.mov-espelho') || q('[data-papel][aria-pressed=true]').dataset.papel!==outro.dataset.papel ||
                 area.scrollWidth>area.clientWidth+1) return false;
             }
             if(q('[data-papel][aria-pressed=true]').dataset.papel!==inicial) return false;
@@ -189,6 +186,7 @@ try {
         const comeco = await ate(() => q('[data-comecar]'), 'início'); let id = comeco.dataset.comecar, decisoes = 0; comeco.click();
         for (;;) {
           (await ate(() => q('[data-seguir]'), 'técnica ' + id)).click();
+          await ate(() => q('.resultado') || todos('.alternativa').length === 3, 'reação ou fim em ' + id);
           if (q('.resultado')) break;
           await ate(() => todos('.alternativa').length === 3, 'opções de ' + id);
           if (${semBoneco} !== !!q('.passos-cena, .palco-cena[hidden]')) return 'modo do boneco trocado';

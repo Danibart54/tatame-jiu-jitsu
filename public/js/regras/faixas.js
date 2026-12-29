@@ -1,3 +1,5 @@
+import { deChave, hoje, paraChave } from '../nucleo/datas.js';
+
 // Metas absolutas: ampliar a biblioteca não muda os graus já atingidos.
 // Em cada linha, a entrada na faixa e os quatro graus de estudo.
 export const FAIXAS_ESTUDO = [
@@ -25,4 +27,28 @@ export function faixaAtual(estado, tecnicas) {
   const ultima = marcos.filter(m => m.teste() || estado.conquistas?.[m.id]).at(-1);
   const seguinte = marcos.find(m => m.meta > (ultima?.meta ?? 0));
   return { cor: ultima?.cor ?? 'branca', grau: ultima?.grau ?? 0, atual, seguinte, marcos };
+}
+
+/** Marcos do aluno, do mais novo para o mais antigo: primeiro treino, técnicas dominadas e conquistas. */
+export function jornada(estado, tecnicas, conquistas, limite = hoje()) {
+  const eventos = [];
+  const valida = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) &&
+    d <= limite && paraChave(deChave(d)) === d;
+  function primeiro(datas, nome) {
+    const data = datas.filter(valida).sort()[0];
+    if (data) eventos.push({ data, nome });
+  }
+  const arquivo = Object.values(estado.analisesArquivadas?.anos ?? {});
+  primeiro([...arquivo.flatMap(a => Object.keys(a.dias ?? {})),
+    ...(estado.analises ?? []).map(a => a.data)], 'Primeira análise registrada');
+  primeiro((estado.treinos ?? []).map(t => t.data), 'Primeiro treino registrado');
+  for (const t of tecnicas) {
+    const p = estado.progresso?.[t.id];
+    if (p?.dominada && valida(p.dominadaEm)) eventos.push({ data: p.dominadaEm, nome: t.nome, id: t.id });
+  }
+  for (const c of conquistas) {
+    const data = estado.conquistas?.[c.id];
+    if (valida(data)) eventos.push({ data, nome: c.nome });
+  }
+  return eventos.sort((a, b) => b.data.localeCompare(a.data));
 }

@@ -79,16 +79,16 @@ test('a instalação guarda todo módulo que a abertura precisa: sem isso o app 
   const w = montar(servir('a'));
   await w.disparar('install');
   const pagina = readFileSync(new URL('../../public/index.html', import.meta.url), 'utf8');
-  const vistos = new Set(), fila = [...pagina.matchAll(/<script[^>]* src="(js\/[^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(fila, ['js/nucleo/versao.js', 'js/app.js'], 'quem vigia a versão nova abre antes do app');
+  const vistos = new Set(), fila = [...pagina.matchAll(/<script[^>]* src="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(fila, ['js/nucleo/versao.js', 'app/app.js'], 'quem vigia a versão nova abre antes do app');
   while (fila.length) {
     const arq = fila.pop();
     if (vistos.has(arq)) continue;
     vistos.add(arq);
     const js = readFileSync(new URL('../../public/' + arq, import.meta.url), 'utf8');
-    for (const m of js.matchAll(/^\s*(?:(?:import|export)\s[^;]*?from|import)\s*'(\.[^']+)'/gm)) fila.push(posix.join(posix.dirname(arq), m[1]));
+    for (const m of js.matchAll(/(?:^|[;}])\s*(?:(?:import|export)\b[^;()]*?from|import)\s*['"](\.[^'"]+)['"]/gm)) fila.push(posix.join(posix.dirname(arq), m[1]));
   }
-  assert.ok(vistos.size > 60);
+  assert.ok(vistos.size > 40);
   assert.deepEqual([...vistos].filter(a => !w.atual().has('/' + a)), []);
 });
 
@@ -96,11 +96,11 @@ test('resposta com erro não apaga a cópia guardada', async () => {
   let fora = false;
   const w = montar(() => (fora ? new Response('erro', { status: 503 }) : Response.json({ versao: 'a' })));
   await w.disparar('install');
-  const request = { method: 'GET', url: 'https://app.test/js/app.js' };
+  const request = { method: 'GET', url: 'https://app.test/app/app.js' };
   fora = true;
   await w.disparar('fetch', { request });
   await new Promise((r) => setTimeout(r, 5));
-  assert.equal(w.atual().get('/js/app.js').status, 200);
+  assert.equal(w.atual().get('/app/app.js').status, 200);
   fora = false;
   await w.disparar('fetch', { request: { ...request, url: 'https://app.test/data/bonecos-01.json' } });
   await new Promise((r) => setTimeout(r, 5));
@@ -113,7 +113,7 @@ test('com a rede presa ou cortada, o app abre do que está instalado, sem espera
   await w.disparar('install');
   await w.disparar('message', { data: 'baixar-perguntas' });
   presa = true;
-  for (const url of ['', 'js/app.js', 'js/telas/movimento.js', 'data/biblioteca.json', 'data/bonecos-07.json', 'data/quiz-1.json']) {
+  for (const url of ['', 'app/app.js', 'js/jogos/movimento.js', 'data/biblioteca.json', 'data/bonecos-07.json', 'data/quiz-1.json']) {
     const r = await Promise.race([w.disparar('fetch', { request: { method: 'GET', url: 'https://app.test/' + url } }), new Promise((ok) => setTimeout(ok, 300))]);
     assert.ok(r?.ok, url || 'página');
   }

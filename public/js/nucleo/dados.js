@@ -1,6 +1,7 @@
 import { interpretar } from './linguagem.js';
 // Base de técnicas (somente leitura), carregada dos arquivos JSON em /data.
 
+/** @type {Record<string, any>} */
 export const base = {
   versao: '',
   blocos: [],
