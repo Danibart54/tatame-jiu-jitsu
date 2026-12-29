@@ -2,12 +2,8 @@
 // A lista é escrita por node tools/versionar.mjs. Nada de fora do site passa por aqui: login, banco e IA vão direto.
 const CACHE = 'prato-v1';
 const ARQUIVOS = [
-  './', '../js/nucleo/armazenamento.js', '../js/nucleo/datas.js', '../js/nucleo/firebase-config.js', '../js/nucleo/limpar.js', '../js/nucleo/pacote.js',
-  '../js/nucleo/tema.js', 'css/prato.css', 'data/alimentos.json', 'fonts/bricolage.woff2', 'fonts/figtree.woff2', 'icons/icone-192.png',
-  'icons/icone-512.png', 'icons/icone.svg', 'index.html', 'js/app.js', 'js/nucleo/contexto.js', 'js/nucleo/estado.js', 'js/nucleo/fotos.js',
-  'js/nucleo/ia.js', 'js/nucleo/nuvem.js', 'js/nucleo/ui.js', 'js/regras/alimentos.js', 'js/regras/cardapio.js', 'js/regras/conversa.js',
-  'js/regras/corpo.js', 'js/regras/fontes.js', 'js/regras/melhorar.js', 'js/regras/plano.js', 'js/telas/comida.js', 'js/telas/conversa.js',
-  'js/telas/corpo.js', 'js/telas/evolucao.js', 'js/telas/hoje.js', 'js/telas/perfil.js', 'js/telas/plano.js', 'manifest.webmanifest',
+  './', '../js/nucleo/firebase-config.js', 'app.js', 'data/alimentos.json', 'fonts/bricolage.woff2', 'fonts/figtree.woff2', 'icons/icone-192.png',
+  'icons/icone-512.png', 'icons/icone.svg', 'index.css', 'index.html', 'manifest.webmanifest',
 ];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARQUIVOS.map((a) => new Request(a, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('prato-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });

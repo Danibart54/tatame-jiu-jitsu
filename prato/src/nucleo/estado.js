@@ -1,8 +1,8 @@
 // O que o Prato guarda: perfil, o que você comeu, medidas, água, alimentos seus e refeições prontas.
 // Tudo é "coleção de itens com id e editadoEm". Juntar dois aparelhos é ficar, item a item, com a edição mais nova;
 // apagar deixa uma marca (excluido), para o item não voltar do outro aparelho.
-import { comForma } from '../../../js/nucleo/limpar.js';
-import { hoje } from '../../../js/nucleo/datas.js';
+import { comForma } from '../../../public/js/nucleo/limpar.js';
+import { hoje } from '../../../public/js/nucleo/datas.js';
 
 export const CHAVE = 'prato.dados.v1';
 export const VERSAO = 1;
@@ -66,7 +66,7 @@ export function mesclar(a, b) {
 let estado = inicial(), enviar = () => {};
 const ouvintes = new Set();
 export const obter = () => estado;
-export const aoMudar = (fn) => ouvintes.add(fn);
+export const aoMudar = (fn) => { ouvintes.add(fn); return () => ouvintes.delete(fn); };
 export const aoEnviar = (fn) => { enviar = fn; };
 const agora = () => new Date().toISOString();
 export const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);

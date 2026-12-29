@@ -1,5 +1,5 @@
 // Contas do corpo: gasto, gordura estimada e tendência do peso. Funções puras; as fontes estão em fontes.js.
-import { diferencaDias, somarDias } from '../../../js/nucleo/datas.js';
+import { diferencaDias, somarDias } from '../../../public/js/nucleo/datas.js';
 
 export const idade = (nascimento, data) => {
   if (!nascimento) return 0;

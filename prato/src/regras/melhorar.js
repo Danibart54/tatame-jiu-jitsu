@@ -1,6 +1,6 @@
 // O que melhorar, a partir do que você registrou. No máximo três pontos, do que mais pesa para o que menos pesa.
 // Cada ponto diz o motivo em números seus e uma ação pequena. Sem registro suficiente, não inventa conclusão.
-import { somarDias, inicioSemana, diferencaDias } from '../../../js/nucleo/datas.js';
+import { somarDias, inicioSemana, diferencaDias } from '../../../public/js/nucleo/datas.js';
 import { lista, medidas, somar } from '../nucleo/estado.js';
 import { alimento } from './alimentos.js';
 import { gastoMedido, idade, repouso, ritmoPeso, serieGordura } from './corpo.js';

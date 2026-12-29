@@ -1,6 +1,6 @@
 // O que várias telas precisam: metas de um dia, tipo do dia e a ponte com o Tatame.
 import * as E from './estado.js';
-import { hoje, inicioSemana, diferencaDias } from '../../../js/nucleo/datas.js';
+import { hoje, inicioSemana, diferencaDias } from '../../../public/js/nucleo/datas.js';
 import { montarPlano } from '../regras/plano.js';
 import { serieGordura } from '../regras/corpo.js';
 import { diasDeTreino } from '../regras/cardapio.js';

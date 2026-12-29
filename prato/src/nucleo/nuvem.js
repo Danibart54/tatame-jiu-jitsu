@@ -1,9 +1,8 @@
 // Prato na nuvem: o mesmo login do Tatame (Firebase, conta Google), em um documento só dele: usuarios/{uid}/apps/prato.
 // Salva no aparelho na hora e envia 1,5 s depois. Antes de gravar, junta com o que está lá (E.mesclar).
 import * as E from './estado.js';
-import { empacotar, desempacotar, LIMITE_NUVEM } from '../../../js/nucleo/pacote.js';
-import { firebaseConfig } from '../../../js/nucleo/firebase-config.js';
-import { registrarErro } from '../../../js/nucleo/armazenamento.js';
+import { empacotar, desempacotar, LIMITE_NUVEM } from '../../../public/js/nucleo/pacote.js';
+import { registrarErro } from '../../../public/js/nucleo/armazenamento.js';
 
 const CONTA = 'prato.conta';
 const TESTE = 'prato.nuvem.teste'; // só no localhost: nuvem de mentira, para os testes
@@ -11,7 +10,7 @@ let nuvem = null, usuario = null, parar = null, timer = null, fila = Promise.res
 const situacao = { estado: 'desligado', detalhe: '' }, ouvintes = new Set();
 export const usuarioAtual = () => usuario;
 export const obterSituacao = () => ({ ...situacao });
-export const aoMudarSituacao = (f) => ouvintes.add(f);
+export const aoMudarSituacao = (f) => { ouvintes.add(f); return () => ouvintes.delete(f); };
 export const cracha = async () => (usuario ? nuvem.cracha() : null);
 const mudar = (estado, detalhe = '') => { Object.assign(situacao, { estado, detalhe }); ouvintes.forEach((f) => f(obterSituacao())); };
 const emTeste = () => ['localhost', '127.0.0.1'].includes(location.hostname) && localStorage.getItem(TESTE);
@@ -22,7 +21,9 @@ async function texto(estado) {
   return t;
 }
 async function criarFirebase() {
-  const [{ initializeApp }, A, F] = await Promise.all(['app', 'auth', 'firestore'].map((x) => import(`https://www.gstatic.com/firebasejs/10.12.2/firebase-${x}.js`)));
+  // A configuração é a mesma do Tatame e fica fora do pacote: um lugar só para mudar.
+  const { firebaseConfig } = await import(/* @vite-ignore */ '/js/nucleo/firebase-config.js');
+  const [{ initializeApp }, A, F] = await Promise.all(['app', 'auth', 'firestore'].map((x) => import(/* @vite-ignore */ `https://www.gstatic.com/firebasejs/10.12.2/firebase-${x}.js`)));
   const app = initializeApp(firebaseConfig), auth = A.getAuth(app), db = F.getFirestore(app), ref = (uid) => F.doc(db, 'usuarios', uid, 'apps', 'prato');
   return {
     aoMudarUsuario: (cb) => A.onAuthStateChanged(auth, (u) => cb(u ? { uid: u.uid, nome: u.displayName, email: u.email } : null)),
