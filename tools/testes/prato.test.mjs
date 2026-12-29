@@ -169,6 +169,13 @@ test('toda fonte tem endereço e diz o que o app usa; o plano só cita fonte que
   for (const m of readFileSync(new URL('telas/Plano.tsx', J), 'utf8').matchAll(/<F id="(\w+)"/g)) assert.ok(FONTES.some((f) => f.id === m[1]), m[1]);
 });
 
+test('a IA recebe os nomes da tabela, e todo nome volta para o próprio alimento', async () => {
+  const { NOMES } = await import('../../nuvem/prato/nomes.mjs'), { buscar, definirBase } = await import('../../prato/src/regras/alimentos.ts'), json = montar(), l = JSON.parse(json).alimentos;
+  definirBase(l);
+  assert.equal(NOMES, l.map((a) => a.n).join('; '), 'rode node tools/prato/montar-alimentos.mjs');
+  assert.deepEqual(l.filter((a) => { const [b] = buscar(a.n, 1); return b?.alimento.id !== a.id || b.certeza !== 1; }).map((a) => a.n), []);
+  for (const rota of ['comida', 'texto']) { let pedido; await W.pensar({ run: async (_, p) => { pedido = p; return { response: '{"itens":[]}' }; } }, rota, []); assert.ok(pedido.messages[0].content.includes(NOMES), rota); }
+});
 test('servidor: só sai o que tem a forma certa', () => {
   assert.deepEqual(W.acharJson('claro! ```json\n{"a":1}\n```'), { a: 1 });
   assert.throws(() => W.acharJson('não sei'));

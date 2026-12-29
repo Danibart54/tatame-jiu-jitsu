@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const RAIZ = new URL('../../', import.meta.url), SAIDA = new URL('prato/public/data/alimentos.json', RAIZ);
+const RAIZ = new URL('../../', import.meta.url), SAIDA = new URL('prato/public/data/alimentos.json', RAIZ), NOMES = new URL('nuvem/prato/nomes.mjs', RAIZ);
 const ler = (n) => JSON.parse(readFileSync(new URL(`data/prato/${n}.json`, RAIZ), 'utf8'));
 const num = (x) => Math.round(x * 10) / 10;
 
@@ -26,13 +26,17 @@ export function montar() {
   return `{"fontes":${JSON.stringify([taco.fonte, extra.fonte])},"alimentos":[\n${lista.map((x) => JSON.stringify(x)).join(',\n')}\n]}\n`;
 }
 
+/** Os nomes que a IA pode escolher. Só nomes: as calorias nunca saem daqui. */
+export const nomesParaIa = (json) => `// Gerado por tools/prato/montar-alimentos.mjs: os nomes da tabela, para a IA dizer o alimento do mesmo jeito. Não edite.\nexport const NOMES = ${JSON.stringify(JSON.parse(json).alimentos.map((x) => x.n).join('; '))};\n`;
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const novo = montar();
   if (process.argv.includes('--conferir')) {
-    const igual = novo === readFileSync(SAIDA, 'utf8').replaceAll('\r', '');
+    const igual = novo === readFileSync(SAIDA, 'utf8').replaceAll('\r', '') && nomesParaIa(novo) === readFileSync(NOMES, 'utf8').replaceAll('\r', '');
     console.log(igual ? 'alimentos.json em dia.' : 'alimentos.json desatualizado: rode node tools/prato/montar-alimentos.mjs');
     process.exit(igual ? 0 : 1);
   }
   writeFileSync(SAIDA, novo);
+  writeFileSync(NOMES, nomesParaIa(novo));
   console.log(`${JSON.parse(novo).alimentos.length} alimentos · ${Math.round(novo.length / 1024)} KB`);
 }
