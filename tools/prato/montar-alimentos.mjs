@@ -1,10 +1,10 @@
-// Junta as três fontes de data/prato/ em public/prato/data/alimentos.json, que o app Prato lê.
+// Junta as três fontes de data/prato/ em prato/public/data/alimentos.json. Depois, npm run build em prato/ leva ao site.
 // Uso: node tools/prato/montar-alimentos.mjs             escreve
 //      node tools/prato/montar-alimentos.mjs --conferir  só diz se está em dia
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const RAIZ = new URL('../../', import.meta.url), SAIDA = new URL('public/prato/data/alimentos.json', RAIZ);
+const RAIZ = new URL('../../', import.meta.url), SAIDA = new URL('prato/public/data/alimentos.json', RAIZ);
 const ler = (n) => JSON.parse(readFileSync(new URL(`data/prato/${n}.json`, RAIZ), 'utf8'));
 const num = (x) => Math.round(x * 10) / 10;
 
