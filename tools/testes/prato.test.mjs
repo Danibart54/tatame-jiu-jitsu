@@ -10,7 +10,7 @@ const { montar } = await import('../prato/montar-alimentos.mjs'), { atualizarPra
 const publicado = readFileSync(new URL('data/alimentos.json', R), 'utf8'), base = JSON.parse(publicado).alimentos, H = '2026-12-29';
 A.definirBase(base);
 const perfil = { sexo: 'h', nascimento: '1995-05-10', altura: 178, objetivo: 'perder', ritmo: 'normal', rotina: 'sentado', treinosSemana: 3, minutosTreino: 60, metaPeso: 78, condicoes: [], evitar: [], refeicoesDia: 4, gastoMedido: 0 };
-const plano = (o = {}, x = {}) => P.montarPlano({ ...perfil, ...o }, { peso: 85, data: H, ...x });
+const plano = (o = {}, x = {}) => P.montarPlano({ ...perfil, ...o }, { peso: 85, gordura: 22, data: H, ...x });
 const comida = (frase, hora = 13) => T.entender(frase, { hora }), nomes = (r) => r.itens.map((i) => `${i.alimento ? i.nome : `?${i.texto}`} ${i.gramas ?? ''}`.trim());
 
 test('a tabela publicada sai das fontes, sem alimento sem energia nem número absurdo', () => {
@@ -59,6 +59,7 @@ test('a IA só dá nome e gramas: o nutriente sai da tabela', () => {
 test('contas do corpo batem com as fórmulas publicadas', () => {
   assert.equal(C.repouso({ sexo: 'h', peso: 80, altura: 180, anos: 30 }), 1780);
   assert.equal(C.repouso({ sexo: 'm', peso: 60, altura: 165, anos: 30 }), 1320.25);
+  assert.equal(C.repouso({ sexo: 'h', peso: 80, altura: 180, anos: 30, gordura: 25 }), 370 + 21.6 * 60);
   assert.equal(C.idade('1995-12-30', H), 30);
   const g = C.gorduraFita({ sexo: 'h', altura: 178, cintura: 90, pescoco: 39 });
   assert.ok(g > 18 && g < 21, g);
@@ -73,8 +74,8 @@ test('ritmo e gasto medido acham o valor verdadeiro e pedem dados quando falta',
 });
 
 test('o plano respeita as travas em qualquer corpo adulto', () => {
-  for (const sexo of ['h', 'm']) for (const altura of [150, 165, 180, 195]) for (const x of [18.6, 22, 27, 33, 42]) for (const objetivo of ['perder', 'manter', 'ganhar']) for (const ritmo of ['leve', 'firme']) for (const treinosSemana of [0, 3, 7]) {
-    const peso = Math.round(C.pesoNoImc(x, altura)), p = plano({ sexo, altura, objetivo, ritmo, treinosSemana, metaPeso: 0 }, { peso }), q = JSON.stringify({ sexo, altura, peso, objetivo, treinosSemana });
+  for (const sexo of ['h', 'm']) for (const altura of [150, 165, 180, 195]) for (const [peso, gordura] of [[48, 19], [65, 19], [85, 12], [85, 25], [110, 14], [110, 38], [150, 45]]) for (const objetivo of ['perder', 'manter', 'ganhar']) for (const ritmo of ['leve', 'firme']) for (const treinosSemana of [0, 3, 7]) {
+    const p = plano({ sexo, altura, objetivo, ritmo, treinosSemana, metaPeso: 0 }, { peso, gordura }), q = JSON.stringify({ sexo, altura, peso, gordura, objetivo, treinosSemana });
     assert.ok(p.mudanca >= -511, `corte de ${p.mudanca}: ${q}`);
     assert.ok(p.media.kcal >= p.estimado.repouso - 10 && p.descanso.kcal >= p.estimado.repouso - 10, `abaixo do repouso: ${q}`);
     assert.ok(p.porSemana > -peso * 0.0075, `rápido demais: ${q}`);
@@ -87,14 +88,13 @@ test('o plano respeita as travas em qualquer corpo adulto', () => {
 test('quem precisa de profissional não recebe dieta', () => {
   assert.ok(plano({ nascimento: '2010-01-01' }).impedido);
   for (const c of Object.keys(P.CONDICOES)) assert.ok(plano({ condicoes: [c] }).impedido, c);
-  assert.ok(plano({}, { peso: 50 }).impedido, 'peso muito baixo');
+  assert.ok(plano({}, { gordura: 4 }).impedido, 'gordura perigosamente baixa');
   assert.equal(plano({ altura: 0 }), null);
 });
 test('emagrecer para quando já não faz sentido', () => {
   assert.equal(plano({ metaPeso: 86 }).objetivo, 'manter');
-  assert.equal(plano({}, { peso: 58 }).objetivo, 'manter');
   assert.equal(plano({}, { gordura: 9 }).objetivo, 'manter');
-  assert.match(plano({ metaPeso: 55 }).avisos.join(), /abaixo do peso saudável/);
+  assert.match(plano({ metaPeso: 55 }).avisos.join(), /custaria músculo. Use pelo menos 74 kg/);
   assert.ok(plano({ gastoMedido: 1000 }).gasto >= plano().estimado.media * 0.79, 'anotação incompleta não derruba a meta');
 });
 
@@ -211,4 +211,19 @@ test('o app só fala com o servidor da política, e a política existe nas três
   const css = readFileSync(new URL('css/prato.css', R), 'utf8');
   assert.ok(!/orange|#f[79]a?8?[0-9a-f]*b?6b/i.test(css), 'sem laranja');
   for (const n of readdirSync(new URL('js/telas/', R))) assert.ok(!/localStorage\.setItem\('tatame/.test(readFileSync(new URL(`js/telas/${n}`, R), 'utf8')), 'o Tatame é só lido');
+});
+test('o recado em Progresso leva ao Prato, com endereço que existe', () => {
+  const href = /recadoPrato = [\s\S]*?href="([^"]+)"/.exec(readFileSync(new URL('../js/telas/progresso.js', R), 'utf8'))[1];
+  assert.equal(href, 'prato/#/hoje');
+  assert.ok(readFileSync(new URL('index.html', R), 'utf8').includes('<title>Prato</title>'));
+});
+test('nada usa IMC: músculo aumenta a comida, e sem gordura medida o plano não corta', () => {
+  const pasta = (u) => readdirSync(u, { recursive: true }).filter((f) => /\.(js|mjs)$/.test(f)).map((f) => [f, readFileSync(new URL(f, u), 'utf8')]);
+  for (const [f, t] of [...pasta(J), ...pasta(new URL('../../nuvem/prato/', import.meta.url))]) for (const l of t.split('\n')) assert.ok(!/\bimc\b|\bbmi\b/i.test(l) || /Nada aqui usa IMC|Nunca calcule, cite ou use IMC|não usamos IMC|usa IMC/.test(l) , `${f}: ${l.slice(0, 80)}`);
+  // Mesmo peso e altura: o musculoso gasta e come mais, com a mesma idade.
+  const forte = plano({ objetivo: 'manter' }, { peso: 95, gordura: 12 }), gordo = plano({ objetivo: 'manter' }, { peso: 95, gordura: 32 });
+  assert.ok(forte.gasto > gordo.gasto + 300 && forte.media.p > gordo.media.p, `${forte.gasto} e ${gordo.gasto}`);
+  const sem = plano({}, { gordura: null });
+  assert.ok(sem.faltaFita && sem.objetivo === 'manter' && sem.mudanca > -10 && /cintura e pescoço/.test(sem.avisos.join()));
+  assert.deepEqual(C.serieMagra([{ data: H, valor: 20 }, { data: '2026-01-01', valor: 20 }], [{ data: '2026-12-27', peso: 80 }]), [{ data: H, valor: 64 }]);
 });

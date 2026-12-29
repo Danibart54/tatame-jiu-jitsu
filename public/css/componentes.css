@@ -245,6 +245,14 @@ p.etiqueta { margin-bottom: var(--e-2); }
 @media (max-width: 999px) { .estudo-pratica > .entradas { margin-bottom: var(--e-4); } }
 .video-mais [data-comparar]:not(:empty) + .linha { margin-top: var(--e-2); }
 
+/* ---------- Recado do Prato, em Progresso ---------- */
+.recado-prato { display: flex; align-items: center; gap: var(--e-3); margin-block: var(--e-4); padding: 10px 12px; border-radius: var(--raio-cartao); background: var(--placa); }
+.recado-prato > svg { flex: none; width: 40px; }
+.recado-prato p { flex: 1; margin: 0; color: var(--sobre-placa); font: 700 1.0625rem/1.2 var(--fonte-titulo); letter-spacing: -.02em; }
+.recado-prato .botao { flex: none; gap: 4px; min-height: 44px; padding: 8px 10px 8px 14px; border-radius: 999px; background: var(--sol); color: var(--sobre-sol); font-size: .9375rem; --foco: #FFFFFF; }
+.recado-prato .icone { width: 18px; height: 18px; }
+@media (max-width: 360px) { .recado-prato { flex-wrap: wrap; } .recado-prato p { flex-basis: 60%; } .recado-prato .botao { flex: 1 1 100%; } }
+
 /* ---------- Conquistas e gráficos ---------- */
 .conquista { outline: 0; border: 1px solid var(--costura); border-radius: var(--raio-controle); }
 .conquista.ganha { border-color: var(--sol); }

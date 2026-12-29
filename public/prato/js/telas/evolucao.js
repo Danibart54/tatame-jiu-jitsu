@@ -4,7 +4,7 @@ import { hoje, somarDias, dataCurta, diferencaDias } from '../../../js/nucleo/da
 import { esc, grafico, ICONES, n0, n1 } from '../nucleo/ui.js';
 import { planoAtual } from '../nucleo/contexto.js';
 import { analisar } from '../regras/melhorar.js';
-import { serieGordura, tendencia } from '../regras/corpo.js';
+import { serieGordura, serieMagra, tendencia } from '../regras/corpo.js';
 import { ligarGasto, pontoHtml } from './hoje.js';
 import { METODOS } from './corpo.js';
 import { refazerIndice } from './comida.js';
@@ -19,7 +19,7 @@ export function desenhar(el) {
     ${a.boas.length ? `<section class="cartao"><h3>O que já vai bem</h3><ul class="boas">${a.boas.map((x) => `<li>${ICONES.check}<span>${esc(x)}</span></li>`).join('')}</ul></section>` : ''}
     <section class="cartao"><h3>Seu gasto de verdade</h3>${a.gasto.kcal ? `<p class="num num-m">${n0(a.gasto.kcal)} <span class="de">kcal por dia</span></p><p>É o que você comeu (${n0(a.gasto.comeu)} por dia) corrigido pela mudança do peso (${n1(a.gasto.ritmo)} kg por semana), em ${a.gasto.dias} dias.${ok ? ` O plano usa ${n0(p.gasto)}.` : ''}</p><p class="apoio">Esquecer de anotar deixa este número menor do que é.</p>` : `<p>Em vez de fórmula, dá para medir pelo que você come e pelo peso. ${falta ? `Faltam ${[falta.dias && `${falta.dias} ${falta.dias === 1 ? 'dia anotado' : 'dias anotados'} por inteiro`, falta.pesagens && `${falta.pesagens} ${falta.pesagens === 1 ? 'pesagem' : 'pesagens'}`].filter(Boolean).join(' e ') || 'pelo menos 13 dias entre a primeira e a última pesagem'}.` : ''}</p>`}</section></div>
     <div><div class="chips" role="group" aria-label="Período">${[[30, '30 dias'], [90, '3 meses'], [365, '1 ano']].map(([d, n]) => `<button type="button" class="chip" data-dias="${d}" aria-pressed="${d === dias}">${n}</button>`).join('')}</div>
-    ${[['peso', 'Peso'], ['gordura', 'Gordura corporal'], ['cintura', 'Cintura'], ['kcal', 'Calorias'], ['proteina', 'Proteína']].map(([id, n]) => `<section class="cartao mt-3"><h3>${n}</h3><div data-g="${id}"></div></section>`).join('')}</div></div>`;
+    ${[['peso', 'Peso'], ['gordura', 'Gordura corporal'], ['magra', 'Massa magra'], ['cintura', 'Cintura'], ['kcal', 'Calorias'], ['proteina', 'Proteína']].map(([id, n]) => `<section class="cartao mt-3"><h3>${n}</h3><div data-g="${id}"></div></section>`).join('')}</div></div>`;
   const g = (id, cfg) => grafico(el.querySelector(`[data-g="${id}"]`), cfg);
   // Linha do tempo por dia: buraco no registro aparece como buraco, e não como dois pontos colados.
   const porDia = (l, valor) => { if (!l.length) return { rotulos: [], valores: [] }; const n = diferencaDias(l[0].data, l.at(-1).data) + 1, m = new Map(l.map((x) => [x.data, x])), ds = Array.from({ length: n }, (_, i) => somarDias(l[0].data, i)); return { ds, rotulos: ds.map(dataCurta), valores: ds.map((d) => (m.has(d) ? valor(m.get(d)) : null)) }; };
@@ -28,6 +28,8 @@ export function desenhar(el) {
   g('peso', { ...pd, linha: (pd.ds ?? []).map((d) => mt.get(d) ?? null), tipo: 'pontos', formato: kg, titulo: 'Peso por dia, com a tendência', coluna: 'Peso', nomePonto: 'Pesagem', meta: pf.metaPeso && t.length && Math.abs(pf.metaPeso - t.at(-1).peso) < 4 ? pf.metaPeso : 0, vazio: 'Escreva “peso 80,5” na conversa para começar.' });
   const sg = serieGordura(ms, pf)[0], gd = porDia((sg?.pontos ?? []).filter((x) => x.data >= desde), (x) => x.valor);
   g('gordura', { ...gd, tipo: 'pontos', formato: pc, titulo: `Gordura corporal, por ${METODOS[sg?.metodo] ?? 'fita'}`, coluna: `Gordura (${METODOS[sg?.metodo] ?? 'fita'})`, vazio: 'Meça cintura e pescoço em Corpo para ver a estimativa.' });
+  const mg = porDia(serieMagra(sg?.pontos ?? [], ms.filter((m) => m.peso)).filter((x) => x.data >= desde), (x) => x.valor);
+  g('magra', { ...mg, tipo: 'pontos', formato: kg, titulo: 'Massa magra: peso sem a gordura', coluna: 'Massa magra', vazio: 'Aparece quando houver peso e gordura medidos na mesma semana.' });
   const ci = porDia(ms.filter((m) => m.cintura && m.data >= desde), (m) => m.cintura);
   g('cintura', { ...ci, tipo: 'pontos', formato: cm, titulo: 'Cintura', coluna: 'Cintura', vazio: 'Sem medidas de cintura no período.' });
   const n = Math.min(dias, 30), ds = Array.from({ length: n }, (_, i) => somarDias(h, i - n + 1)), somas = new Map(ds.map((d) => [d, null]));

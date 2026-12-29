@@ -14,10 +14,12 @@ const varios = (nome, titulo, ops, sel) => `<fieldset><legend>${titulo}</legend>
 
 export function desenhar(el) {
   const p = E.obter().perfil, peso = E.ultima('peso')?.peso, u = N.usuarioAtual(), meus = E.lista('alimentos'), prontas = E.lista('prontas');
+  const ultimo = (k) => { const v = E.ultima(k)?.[k]; return v ? n1(v) : ''; };
   const campo = (id, nome, tipo, valor, extra = '') => `<div><label class="campo" for="${id}">${nome}</label><input id="${id}" name="${id}" type="${tipo}" value="${esc(valor)}" ${extra}></div>`;
   el.innerHTML = `<h2 class="titulo-tela" tabindex="-1">Perfil</h2><div class="colunas"><div><form class="cartao" data-perfil novalidate>
       ${radio('sexo', 'Sexo biológico (muda a conta do gasto)', [['h', 'Homem'], ['m', 'Mulher']], p.sexo)}
       <div class="grade-2">${campo('nascimento', 'Nascimento', 'date', p.nascimento, `max="${hoje()}"`)}${campo('altura', 'Altura (cm)', 'text', p.altura || '', 'inputmode="numeric" placeholder="175"')}${campo('peso', 'Peso (kg)', 'text', peso ? n1(peso) : '', 'inputmode="decimal" placeholder="80,5"')}${campo('metaPeso', 'Meta de peso (kg)', 'text', p.metaPeso ? n1(p.metaPeso) : '', 'inputmode="decimal" placeholder="opcional"')}</div>
+      <fieldset><legend>Fita métrica (cm)</legend><p class="apoio">Mostra quanto do seu peso é músculo. As metas usam isso, e não só o peso.</p><div class="grade-2">${campo('cintura', 'Cintura', 'text', ultimo('cintura'), 'inputmode="decimal" placeholder="no umbigo"')}${campo('pescoco', 'Pescoço', 'text', ultimo('pescoco'), 'inputmode="decimal"')}${campo('quadril', 'Quadril (só mulher)', 'text', ultimo('quadril'), 'inputmode="decimal"')}</div></fieldset>
       ${radio('objetivo', 'Objetivo', Object.entries(OBJETIVOS), p.objetivo)}${radio('ritmo', 'Ritmo para perder gordura', Object.entries(RITMOS).map(([k, [n, v]]) => [k, `${n}: ${(v * 100).toLocaleString('pt-BR')}% do peso por semana`]), p.ritmo)}
       ${radio('rotina', 'Fora do treino, seu dia é', Object.entries(ROTINAS).map(([k, [n]]) => [k, n]), p.rotina)}
       <div class="grade-2">${campo('treinosSemana', 'Treinos por semana', 'number', p.treinosSemana, 'min="0" max="14"')}${campo('minutosTreino', 'Minutos por treino', 'number', p.minutosTreino, 'min="0" max="240" step="15"')}</div>
@@ -35,7 +37,11 @@ export function desenhar(el) {
     const d = new FormData(e.target), altura = lerNumero(d.get('altura')), alturaCm = altura > 0 && altura < 3 ? altura * 100 : altura, ps = lerNumero(d.get('peso'));
     const erro = !d.get('sexo') ? 'Escolha o sexo biológico.' : !d.get('nascimento') || d.get('nascimento') > hoje() || d.get('nascimento') < '1915-01-01' ? 'Confira a data de nascimento.' : alturaCm < 120 || alturaCm > 230 ? 'Confira a altura, em centímetros.' : ps < 30 || ps > 300 ? 'Confira o peso.' : !d.get('objetivo') ? 'Escolha o objetivo.' : '';
     if (erro) { toast(erro); return; }
-    if (n1(ps) !== n1(peso)) E.medir(hoje(), { peso: ps });
+    const LIM = { cintura: [45, 200], pescoco: [25, 70], quadril: [60, 200] }, fita = Object.fromEntries(Object.keys(LIM).map((k) => [k, lerNumero(d.get(k))]).filter(([, v]) => v > 0)), torta = Object.entries(fita).find(([k, v]) => v < LIM[k][0] || v > LIM[k][1]);
+    if (torta) { toast(`Confira a medida de ${{ cintura: 'cintura', pescoco: 'pescoço', quadril: 'quadril' }[torta[0]]}, em centímetros.`); return; }
+    // Uma medida nova leva a fita inteira para hoje: a conta precisa de cintura e pescoço do mesmo dia.
+    const mudou = Object.entries(fita).some(([k, v]) => n1(v) !== ultimo(k));
+    if (n1(ps) !== n1(peso) || mudou) E.medir(hoje(), { peso: ps, ...(mudou ? fita : {}) });
     const salvo = E.definirPerfil({ sexo: d.get('sexo'), nascimento: d.get('nascimento'), altura: Math.round(alturaCm), metaPeso: lerNumero(d.get('metaPeso')), objetivo: d.get('objetivo'), ritmo: d.get('ritmo') ?? 'normal', rotina: d.get('rotina') ?? 'sentado', treinosSemana: Math.min(14, lerNumero(d.get('treinosSemana'))), minutosTreino: Math.min(240, lerNumero(d.get('minutosTreino'))), refeicoesDia: +d.get('refeicoesDia') || 4, evitar: d.getAll('evitar'), condicoes: d.getAll('condicoes') });
     if (!salvo) toast('Sem espaço neste aparelho para salvar.');
     location.hash = '#/plano';

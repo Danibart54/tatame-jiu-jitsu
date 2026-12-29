@@ -195,6 +195,13 @@ function placarTreino() {
   </section>`;
 }
 
+/** Recado curto que leva ao Prato, o app de nutrição que mora em /prato/ (ADR 014). */
+const recadoPrato = () => `<aside class="recado-prato" aria-label="Prato, app de alimentação">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#FFFBF3"/><circle cx="50" cy="50" r="33" fill="none" stroke="#102B50" stroke-width="2"/><path d="M50 17a33 33 0 0 1 28.600 49.500L50 50z" fill="#CC1A26"/><path d="M78.600 66.500a33 33 0 0 1-57.200 0L50 50z" fill="#FFC72E"/></svg>
+      <p>O próximo rola começa no prato.</p>
+      <a class="botao" href="prato/#/hoje">Bora comer bem ${ICONES.seta}</a>
+    </aside>`;
+
 export function renderProgresso(el, irPara) {
   const est = E.obter();
   const pr = E.prontidaoExame();
@@ -235,6 +242,7 @@ export function renderProgresso(el, irPara) {
       <button type="button" aria-controls="jogo-medalhas">Conquistas</button>
       <button type="button" aria-controls="ajustes">Ajustes</button>
     </nav>
+    ${recadoPrato()}
     <div id="resumo">
     ${placarTreino()}
     ${painelMensal(est, hoje())}

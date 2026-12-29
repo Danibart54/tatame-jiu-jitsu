@@ -81,11 +81,12 @@ Rascunhos de quiz ficam em `inbox/quiz/bloco-NN.json` (um por bloco) e entram co
 - Progresso salvo no navegador e sincronizado no Firestore (`usuarios/{uid}`) com login Google. Acima de 500 KB viaja compactado (`nucleo/pacote.js`, ADR 013); no aparelho e no backup é sempre JSON.
 
 ## Regras do Prato
+- **Nada de IMC, em lugar nenhum** (regra do dono, 29/12/2026): ele confunde músculo com gordura. Repouso, proteína, piso, meta de peso e travas saem da massa magra. Sem gordura medida, o plano não corta calorias: pede a fita.
 - **O diário aceita tudo; a dieta tem travas** (`regras/plano.js`): corte de até 500 kcal e 0,7% do peso por semana, nunca abaixo do repouso nem de 30 kcal por kg de massa magra. Menor de 18, gestante, doença ou transtorno alimentar: o app só registra. Não afrouxe sem fonte nova em `regras/fontes.js`.
 - **A IA nunca dá nutriente nem muda o plano.** Ela diz nome e gramas, a tabela calcula e a pessoa confere. A leitura de foto do corpo é uma faixa, fora dos gráficos.
 - **Fotos do corpo ficam só no aparelho** (IndexedDB): fora da nuvem, do backup e do repositório. Só saem quando a pessoa pede a leitura e confirma, a cada vez.
 - O que não está na tabela volta como dúvida, com opções. Porção não dita aparece como “porção estimada”.
-- O Prato só lê o Tatame (treino do dia); nunca grava em `tatame.*`.
+- O Prato só lê o Tatame (treino do dia); nunca grava em `tatame.*`. Um recado curto com botão leva a ele, no alto de Progresso (`recadoPrato`).
 
 ## Segurança
 - Camadas no ADR 012: `nucleo/limpar.js` na entrada do progresso, `esc()` em todo texto da tela, política no `firebase.json` e tetos no servidor. Serviço externo novo entra na política e em `vigiar.mjs`. Rode `node tools/atacar.mjs` ao mexer em dado salvo, HTML ou endereço externo.

@@ -22,9 +22,10 @@ export function tipoDoDia(data) {
   if (treinosDoTatame().has(data)) return { tipo: 'treino', origem: 'tatame' };
   return { tipo: diasDeTreino(e.perfil.treinosSemana).includes(diaDaSemana(data)) ? 'treino' : 'descanso', origem: 'plano' };
 }
+/** A última gordura medida, de qualquer método, ou null. */
+export const gorduraAtual = () => serieGordura(E.medidas(), E.obter().perfil)[0]?.pontos.at(-1).valor ?? null;
 export function planoAtual(data = hoje()) {
-  const e = E.obter(), peso = E.ultima('peso')?.peso ?? 0, serie = serieGordura(E.medidas(), e.perfil)[0];
-  return montarPlano(e.perfil, { peso, gordura: serie?.pontos.at(-1).valor ?? null, data });
+  return montarPlano(E.obter().perfil, { peso: E.ultima('peso')?.peso ?? 0, gordura: gorduraAtual(), data });
 }
 export function metasDoDia(data) {
   const p = planoAtual();
