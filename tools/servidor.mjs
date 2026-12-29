@@ -12,10 +12,11 @@ const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 
 
 createServer(async (req, res) => {
   const caminho = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^([/\\])+/, '');
-  const arquivo = join(raiz, caminho || 'index.html');
+  // Pasta mostra o index.html dela, como no Firebase Hosting (é assim que /prato/ abre).
+  const arquivo = join(raiz, /[\\/]$/.test(caminho) ? join(caminho, 'index.html') : caminho || 'index.html');
   if (!arquivo.startsWith(raiz + sep)) { res.writeHead(403).end(); return; }
   try {
-    let dados = await readFile(arquivo.endsWith('\\') || arquivo.endsWith('/') ? join(arquivo, 'index.html') : arquivo);
+    let dados = await readFile(arquivo);
     if (arquivo.endsWith('sw.js')) dados = String(dados).replace('const DIRETO = false', 'const DIRETO = true');
     res.writeHead(200, { 'Content-Type': TIPOS[extname(arquivo)] ?? 'application/octet-stream', 'Cache-Control': 'no-cache', ...cabecalhosDe('/' + caminho.replaceAll('\\', '/')) }).end(dados);
   } catch {

@@ -52,17 +52,18 @@ function arquitetura(arquivos,{ler,indicar,registrar}) {
   const presentes=new Set(arquivos);
   const hosting=ler('firebase.json',true)?.hosting;
   if(hosting?.public!=='public') indicar('firebase.json','Restrinja o Hosting à pasta public.',true);
-  const worker=ler('public/sw.js');
-  const lista=worker.match(/\bARQUIVOS\s*=\s*\[([\s\S]*?)\]/)?.[1]??'';
-  const cache=new Set([...lista.matchAll(/['"]([^'"]+)['"]/g)].map(m=>posix.join('public',m[1])));
-  for(const arq of cache) {
-    if(arq!=='public/' && !presentes.has(arq)) indicar('public/sw.js','Remova do cache ou restaure '+arq+'.',true);
+  // Cada app tem o service worker dele: o do Prato responde por public/prato/, o do Tatame pelo resto.
+  const listaDe=(sw)=>new Set([...((presentes.has(sw)?ler(sw):'').match(/\bARQUIVOS\s*=\s*\[([\s\S]*?)\]/)?.[1]??'').matchAll(/['"]([^'"]+)['"]/g)].map(m=>posix.join(posix.dirname(sw),m[1])));
+  const SWS=['public/sw.js','public/prato/sw.js'], caches=new Map(SWS.map(sw=>[sw,listaDe(sw)]));
+  const donoDe=arq=>arq.startsWith('public/prato/')?SWS[1]:SWS[0];
+  for(const [sw,cache] of caches) for(const arq of cache) {
+    if(!arq.endsWith('/') && !presentes.has(arq)) indicar(sw,'Remova do cache ou restaure '+arq+'.',true);
   }
   let modulos=0;
   for(const arq of arquivos) {
-    if(arq==='public/sw.js') continue;
-    if(/\.(?:m?js|css|json|html)$/.test(arq) && !cache.has(arq))
-      indicar('public/sw.js','Inclua '+arq+' no cache offline.',true);
+    if(SWS.includes(arq)) continue;
+    if(/\.(?:m?js|css|json|html)$/.test(arq) && !caches.get(donoDe(arq)).has(arq))
+      indicar(donoDe(arq),'Inclua '+arq+' no cache offline.',true);
     if(!/\.m?js$/.test(arq)) continue;
     modulos++;
     const codigo=ler(arq);
@@ -73,7 +74,7 @@ function arquitetura(arquivos,{ler,indicar,registrar}) {
         indicar(arq,'Remova a dependência da interface em '+destino+'.');
     }
   }
-  return {modulos,itensCache:cache.size};
+  return {modulos,itensCache:[...caches.values()].reduce((n,c)=>n+c.size,0)};
 }
 
 function interfaceVisual(arquivos,{ler,indicar}) {

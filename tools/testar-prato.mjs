@@ -1,0 +1,66 @@
+// Abre o Prato no navegador e usa como uma pessoa: perfil, conversa, plano, medida, ataque por texto, dois aparelhos e sem internet.
+// Uso: node tools/testar-prato.mjs
+import assert from 'node:assert/strict';
+import { abrirNavegador } from './navegador.mjs';
+
+const n = await abrirNavegador({ cabecalhos: true }), { js, ate, enviar } = n, URL0 = `${n.origem}/prato/`;
+const ir = async (h, espera) => { await js(`location.hash='${h}'`); assert.ok(await ate(espera), `${h} não abriu`); };
+const passo = (t) => console.log(`  ✓ ${t}`);
+const escrever = (sel, v) => js(`(()=>{const e=document.querySelector('${sel}');e.value=${JSON.stringify(v)};e.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+const falar = async (t) => { await escrever('#falar', t); await js('document.querySelector(".chat-pe form").requestSubmit()'); };
+try {
+  await enviar('Page.addScriptToEvaluateOnNewDocument', { source: 'window.__erros=[];addEventListener("error",e=>__erros.push(e.message));addEventListener("unhandledrejection",e=>__erros.push(String(e.reason?.message??e.reason)));addEventListener("securitypolicyviolation",e=>__erros.push("política: "+e.violatedDirective+" "+e.blockedURI));' });
+  await enviar('Page.navigate', { url: URL0 });
+  assert.ok(await ate('document.querySelector(".titulo-tela")'), 'não abriu');
+  await ir('#/plano', 'document.body.innerText.includes("Falta o seu perfil")');
+  passo('usuário novo vê o que falta');
+
+  await ir('#/perfil', 'document.querySelector("[data-perfil]")');
+  await js('document.querySelector("[name=sexo][value=h]").checked=true;document.querySelector("[name=objetivo][value=perder]").checked=true');
+  for (const [k, v] of [['nascimento', '1995-05-10'], ['altura', '1,78'], ['peso', '85'], ['metaPeso', '78']]) await escrever(`#${k}`, v);
+  await js('document.querySelector("[data-perfil]").requestSubmit()');
+  assert.ok(await ate('location.hash==="#/plano" && document.querySelector(".tabela-metas")'), 'o plano não apareceu');
+  assert.ok(await js('document.querySelectorAll(".refeicao").length===4'));
+  passo('perfil vira plano com quatro refeições');
+
+  await js('document.querySelector("[data-comi=almoco]").click()');
+  await ir('#/conversa', 'document.querySelector("#falar")');
+  await falar('jantei 150g de arroz e 1 filé de frango');
+  assert.ok(await ate('document.querySelectorAll(".fala [data-editar]").length===2'));
+  await falar('<img src=x onerror=window.__furou=1> com arroz');
+  await falar('peso 84,5');
+  await falar('bebi 500ml de água');
+  assert.ok(await ate('document.body.innerText.includes("Peso de 84,5 kg guardado")'));
+  await ir('#/hoje', 'document.querySelector(".resumo-dia")');
+  assert.ok(await js('document.querySelector(".agua").innerText.includes("0,5")'));
+  passo('conversa anota comida, peso e água, e o diário mostra');
+
+  // Texto malicioso em tudo que aceita texto.
+  const mau = '"><img src=x onerror=window.__furou=1>';
+  await js(`(async()=>{const E=await import('/prato/js/nucleo/estado.js'),d=(await import('/js/nucleo/datas.js')).hoje(),m=${JSON.stringify(mau)};E.guardar('alimentos',{nome:m,porcao:30,kcal:100,p:1,c:1,g:1,fibra:0,fonte:m});E.guardar('prontas',{nome:m,itens:[{nome:m,gramas:10,kcal:1,p:0,c:0,g:0,fibra:0}]});E.guardar('comidas',{nome:m,data:d,refeicao:'ceia',gramas:10,kcal:10,p:1,c:1,g:1,fibra:0,alimentoId:m});E.guardar('medidas',{data:d,peso:84,gordura:20,metodo:m});})()`);
+  for (const h of ['hoje', 'conversa', 'plano', 'corpo', 'evolucao', 'perfil', 'fontes']) {
+    await ir(`#/${h}`, `document.querySelector('.titulo-tela') && document.title.startsWith(${JSON.stringify({ hoje: 'Hoje', conversa: 'Conversa', plano: 'Plano', corpo: 'Corpo', evolucao: 'Evolução', perfil: 'Perfil', fontes: 'Fontes' }[h])})`);
+    await new Promise((r) => { setTimeout(r, 120); });
+    const r = await js(`({largo:document.documentElement.scrollWidth>innerWidth,sem:[...document.querySelectorAll('button,a,input,select')].filter(e=>e.offsetParent&&!(e.textContent.trim()||e.getAttribute('aria-label')||e.labels?.length)).map(e=>e.outerHTML.slice(0,90)),pequenos:[...document.querySelectorAll('main button,main .botao')].filter(e=>e.offsetParent&&!e.matches('.ligacao')&&e.getBoundingClientRect().height<40).map(e=>e.outerHTML.slice(0,90)),lixo:/undefined|NaN|\\[object/.test(document.body.innerText)})`);
+    assert.deepEqual(r, { largo: false, sem: [], pequenos: [], lixo: false }, h);
+  }
+  assert.equal(await js('window.__furou'), undefined, 'texto virou código');
+  passo('sete telas: sem código injetado, sem estouro, tudo com nome e tamanho de dedo');
+
+  // Dois aparelhos: o que o outro gravou chega, e o apagado daqui não volta.
+  await js(`(async()=>{const E=await import('/prato/js/nucleo/estado.js'),d=(await import('/js/nucleo/datas.js')).hoje();const id=E.guardar('comidas',{nome:'Some',data:d,refeicao:'ceia',gramas:1,kcal:1,p:0,c:0,g:0,fibra:0});const la=JSON.parse(JSON.stringify(E.obter()));la.comidas.outro={nome:'Do outro aparelho',data:d,refeicao:'ceia',gramas:50,kcal:77,p:0,c:0,g:0,fibra:0,editadoEm:new Date().toISOString()};E.excluir('comidas',id);localStorage.setItem('prato.nuvem.teste.dados',JSON.stringify(la));localStorage.setItem('prato.nuvem.teste','1');})()`);
+  await enviar('Page.navigate', { url: `${URL0}?2#/hoje` });
+  assert.ok(await ate('document.body.innerText.includes("Do outro aparelho")'), 'o registro do outro aparelho não chegou');
+  assert.ok(await js('!document.querySelector("main").innerText.includes("Some")'), 'o apagado voltou');
+  assert.ok(await ate('Object.values(JSON.parse(localStorage.getItem("prato.nuvem.teste.dados")).comidas).some(x=>x.excluido)'), 'a exclusão não subiu');
+  passo('dois aparelhos se juntam sem ressuscitar o apagado');
+
+  assert.ok(await ate('navigator.serviceWorker.controller'), 'service worker não assumiu');
+  const erros = (await js('window.__erros')).filter((e) => !/dynamically imported|gstatic|Failed to fetch/.test(e));
+  assert.deepEqual(erros, []);
+  await n.derrubar();
+  await enviar('Page.reload');
+  assert.ok(await ate('document.querySelector(".resumo-dia")'), 'não abriu sem internet');
+  passo('abre com os dados sem internet e sem erro no console');
+  console.log('\nPrato: tudo certo.');
+} finally { await n.fechar(); }

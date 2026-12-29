@@ -22,6 +22,7 @@ PWA em português do Brasil, JavaScript puro (módulos ES, sem build), publicado
 | código e interface (arquiteto, designer visual) | `public/js/`: `nucleo/` (estado, dados, sincronização, interface comum), `regras/` (treino e estudo), `jogos/` (Jogar e boneco) e `telas/`. Estilos em `public/css/`. Pastas no ADR 008 |
 | testes de unidade | `tools/testes/*.test.mjs`; `tools/videos/` é só curadoria e revisões |
 | scripts de vídeo (analista de vídeo) | `scripts/transcrever.py` e `scripts/extrair_fotos.py`. Rode com o Python do ambiente curto `%USERPROFILE%\.jj\venv\Scripts\python.exe` (já tem yt-dlp e faster-whisper; o Python da Microsoft Store não instala o Whisper por causa do limite de caminho do Windows). ffmpeg instalado pelo winget. Saída em `videos/` e `reports/videos/`, fora do git. **Só vídeos do dono ou autorizados** |
+| **Prato** (nutrição, ADR 014) | App próprio no mesmo site, em `/prato/`: `public/prato/`. Regras puras em `js/regras/` (corpo, plano, cardápio, conversa, melhorar, fontes). Alimentos: `data/prato/*.json` → `node tools/prato/montar-alimentos.mjs` → `public/prato/data/alimentos.json`. Servidor de IA e de produtos em `nuvem/prato/`. Testes: `tools/testes/prato.test.mjs` e `node tools/testar-prato.mjs`. O painel que junta Prato e Tatame é a próxima etapa |
 | branch própria | Repositório git público em https://github.com/Danibart54/tatame-jiu-jitsu (branch `main`). Cada agente que mexe em código trabalha em branch própria e abre PR; a sessão principal revisa, testa e publica |
 
 Nenhum agente escreve em `data/` nem em `public/`: tudo entra por `inbox/` ou `proposals/`
@@ -78,6 +79,13 @@ Rascunhos de quiz ficam em `inbox/quiz/bloco-NN.json` (um por bloco) e entram co
 - **Lembrete diário** (ADR 010): `nuvem/lembrete/` no Cloudflare grátis; no app, `public/js/nucleo/lembrete.js` e o cartão em Ajustes. Guarda só endereço de aviso, horário, fuso e dia cumprido. Nunca mande treinos, caderno, nome ou e-mail.
 - **O app abre do que está instalado** (ADR 011): cada versão é um pacote inteiro; a nova baixa por trás e entra na próxima troca de tela. No servidor de testes, `DIRETO` busca sempre da pasta.
 - Progresso salvo no navegador e sincronizado no Firestore (`usuarios/{uid}`) com login Google. Acima de 500 KB viaja compactado (`nucleo/pacote.js`, ADR 013); no aparelho e no backup é sempre JSON.
+
+## Regras do Prato
+- **O diário aceita tudo; a dieta tem travas** (`regras/plano.js`): corte de até 500 kcal e 0,7% do peso por semana, nunca abaixo do repouso nem de 30 kcal por kg de massa magra. Menor de 18, gestante, doença ou transtorno alimentar: o app só registra. Não afrouxe sem fonte nova em `regras/fontes.js`.
+- **A IA nunca dá nutriente nem muda o plano.** Ela diz nome e gramas, a tabela calcula e a pessoa confere. A leitura de foto do corpo é uma faixa, fora dos gráficos.
+- **Fotos do corpo ficam só no aparelho** (IndexedDB): fora da nuvem, do backup e do repositório. Só saem quando a pessoa pede a leitura e confirma, a cada vez.
+- O que não está na tabela volta como dúvida, com opções. Porção não dita aparece como “porção estimada”.
+- O Prato só lê o Tatame (treino do dia); nunca grava em `tatame.*`.
 
 ## Segurança
 - Camadas no ADR 012: `nucleo/limpar.js` na entrada do progresso, `esc()` em todo texto da tela, política no `firebase.json` e tetos no servidor. Serviço externo novo entra na política e em `vigiar.mjs`. Rode `node tools/atacar.mjs` ao mexer em dado salvo, HTML ou endereço externo.

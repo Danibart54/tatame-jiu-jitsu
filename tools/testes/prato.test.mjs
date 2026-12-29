@@ -1,0 +1,214 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+
+const guarda = new Map();
+globalThis.localStorage = { getItem: (k) => guarda.get(k) ?? null, setItem: (k, v) => { guarda.set(k, String(v)); }, removeItem: (k) => { guarda.delete(k); } };
+const R = new URL('../../public/prato/', import.meta.url), J = new URL('js/', R);
+const E = await import(new URL('nucleo/estado.js', J)), A = await import(new URL('regras/alimentos.js', J)), T = await import(new URL('regras/conversa.js', J)), C = await import(new URL('regras/corpo.js', J)), P = await import(new URL('regras/plano.js', J)), K = await import(new URL('regras/cardapio.js', J)), M = await import(new URL('regras/melhorar.js', J)), { FONTES } = await import(new URL('regras/fontes.js', J));
+const { montar } = await import('../prato/montar-alimentos.mjs'), { atualizarPrato } = await import('../versionar.mjs'), W = await import('../../nuvem/prato/worker.mjs'), { somarDias } = await import('../../public/js/nucleo/datas.js');
+const publicado = readFileSync(new URL('data/alimentos.json', R), 'utf8'), base = JSON.parse(publicado).alimentos, H = '2026-12-29';
+A.definirBase(base);
+const perfil = { sexo: 'h', nascimento: '1995-05-10', altura: 178, objetivo: 'perder', ritmo: 'normal', rotina: 'sentado', treinosSemana: 3, minutosTreino: 60, metaPeso: 78, condicoes: [], evitar: [], refeicoesDia: 4, gastoMedido: 0 };
+const plano = (o = {}, x = {}) => P.montarPlano({ ...perfil, ...o }, { peso: 85, data: H, ...x });
+const comida = (frase, hora = 13) => T.entender(frase, { hora }), nomes = (r) => r.itens.map((i) => `${i.alimento ? i.nome : `?${i.texto}`} ${i.gramas ?? ''}`.trim());
+
+test('a tabela publicada sai das fontes, sem alimento sem energia nem número absurdo', () => {
+  assert.equal(montar(), publicado.replaceAll('\r', ''));
+  assert.ok(base.length > 600);
+  assert.equal(new Set(base.map((x) => x.id)).size, base.length);
+  for (const x of base) {
+    assert.ok(x.g.every((v) => Number.isFinite(v) && v >= 0) && x.g[0] <= 900 && x.g[1] + x.g[2] + x.g[3] <= 102, x.n);
+    // Energia e nutrientes contam a mesma história (álcool e fibra explicam a folga).
+    const conta = x.g[1] * 4 + x.g[2] * 4 + x.g[3] * 9;
+    if (x.g[0] > 60 && !/destilado|cerveja|vinho|cachaça|fermento em pó/i.test(x.n)) assert.ok(conta > x.g[0] * 0.7 && conta < x.g[0] * 1.45, `${x.n}: ${x.g[0]} e ${Math.round(conta)}`);
+  }
+});
+
+test('o chat entende frases comuns', () => {
+  const r = comida('almocei 150g de arroz, 1 concha de feijão, 1 filé de frango grelhado e salada', 9);
+  assert.equal(r.refeicao, 'almoco');
+  assert.deepEqual(nomes(r), ['Arroz branco cozido 150', 'Feijão carioca cozido 140', 'Peito de frango grelhado 100', 'Alface 40']);
+  assert.deepEqual(r.itens.map((i) => i.estimada), [false, false, false, true]);
+  assert.deepEqual(nomes(comida('2 ovos mexidos com pão francês e café com leite')), ['Ovo frito 100', 'Pão francês 50', 'Café sem açúcar 50', 'Leite integral 200']);
+  assert.deepEqual(nomes(comida('omelete com 3 ovos')), ['Ovo frito 150']);
+  assert.deepEqual(nomes(comida('baião de dois')), ['Baião de dois 150']);
+  assert.deepEqual(nomes(comida('arroz 200g; 1/2 mamão')), ['Arroz branco cozido 200', 'Mamão papaia 155']);
+  assert.deepEqual(nomes(comida('2 pães de forma')), ['Pão de forma integral 50']);
+  assert.equal(comida('0,5 kg de melancia').itens[0].gramas, 500);
+  assert.equal(comida('pão', 7).refeicao, 'cafe');
+});
+test('o que não está na tabela volta como dúvida, nunca vira outro alimento calado', () => {
+  const r = comida('biriba frita e 5g de creatina');
+  assert.ok(r.itens.every((i) => i.alimento === null));
+});
+test('peso, água, resumo e desfazer não viram comida', () => {
+  assert.deepEqual(comida('peso 82,4'), { tipo: 'peso', kg: 82.4 });
+  assert.deepEqual(comida('bebi 500ml de água'), { tipo: 'agua', ml: 500 });
+  assert.deepEqual(comida('tomei 2 copos de água'), { tipo: 'agua', ml: 500 });
+  assert.equal(comida('água de coco').tipo, 'comida');
+  for (const [f, t] of [['quanto falta hoje?', 'resumo'], ['o que comer no jantar?', 'sugestao'], ['apaga o último', 'desfazer'], ['posso treinar em jejum?', 'pergunta'], ['', 'nada'], ['<script>', 'comida']]) assert.equal(comida(f).tipo, t, f);
+});
+test('a IA só dá nome e gramas: o nutriente sai da tabela', () => {
+  const [a, b] = T.daIa([{ nome: 'arroz branco cozido', gramas: 100, kcal: 9999 }, { nome: 'xyzw', gramas: 50 }]);
+  assert.equal(a.kcal, 128);
+  assert.equal(b.alimento, null);
+  assert.deepEqual(T.daIa('lixo'), []);
+});
+
+test('contas do corpo batem com as fórmulas publicadas', () => {
+  assert.equal(C.repouso({ sexo: 'h', peso: 80, altura: 180, anos: 30 }), 1780);
+  assert.equal(C.repouso({ sexo: 'm', peso: 60, altura: 165, anos: 30 }), 1320.25);
+  assert.equal(C.idade('1995-12-30', H), 30);
+  const g = C.gorduraFita({ sexo: 'h', altura: 178, cintura: 90, pescoco: 39 });
+  assert.ok(g > 18 && g < 21, g);
+  assert.equal(C.gorduraFita({ sexo: 'm', altura: 165, cintura: 75, pescoco: 32 }), null, 'mulher precisa do quadril');
+  assert.equal(C.gorduraFita({ sexo: 'h', altura: 178, cintura: 38, pescoco: 39 }), null);
+});
+test('ritmo e gasto medido acham o valor verdadeiro e pedem dados quando falta', () => {
+  const pesos = Array.from({ length: 27 }, (_, i) => ({ data: somarDias(H, i - 27), peso: 85 - i * 0.5 / 7 })), kcal = Object.fromEntries(pesos.map((p) => [p.data, 2000]));
+  assert.ok(Math.abs(C.ritmoPeso(pesos, H).semana + 0.5) < 0.01);
+  assert.ok(Math.abs(C.gastoMedido({ kcalPorDia: kcal, pesos, data: H, repouso: 1800 }).kcal - 2550) < 12);
+  assert.ok(C.gastoMedido({ kcalPorDia: {}, pesos: pesos.slice(0, 2), data: H, repouso: 1800 }).falta);
+});
+
+test('o plano respeita as travas em qualquer corpo adulto', () => {
+  for (const sexo of ['h', 'm']) for (const altura of [150, 165, 180, 195]) for (const x of [18.6, 22, 27, 33, 42]) for (const objetivo of ['perder', 'manter', 'ganhar']) for (const ritmo of ['leve', 'firme']) for (const treinosSemana of [0, 3, 7]) {
+    const peso = Math.round(C.pesoNoImc(x, altura)), p = plano({ sexo, altura, objetivo, ritmo, treinosSemana, metaPeso: 0 }, { peso }), q = JSON.stringify({ sexo, altura, peso, objetivo, treinosSemana });
+    assert.ok(p.mudanca >= -511, `corte de ${p.mudanca}: ${q}`);
+    assert.ok(p.media.kcal >= p.estimado.repouso - 10 && p.descanso.kcal >= p.estimado.repouso - 10, `abaixo do repouso: ${q}`);
+    assert.ok(p.porSemana > -peso * 0.0075, `rápido demais: ${q}`);
+    assert.ok(p.media.p / peso <= 2.1 && p.media.p >= 50, `proteína: ${q}`);
+    assert.ok(p.media.g * 9 / p.media.kcal >= 0.2 && p.media.g * 9 / p.media.kcal <= 0.36, `gordura: ${q}`);
+    const semana = (p.treino.kcal * treinosSemana + p.descanso.kcal * (7 - treinosSemana)) / 7;
+    assert.ok(Math.abs(semana - p.media.kcal) < 80, `média ${semana}: ${q}`);
+  }
+});
+test('quem precisa de profissional não recebe dieta', () => {
+  assert.ok(plano({ nascimento: '2010-01-01' }).impedido);
+  for (const c of Object.keys(P.CONDICOES)) assert.ok(plano({ condicoes: [c] }).impedido, c);
+  assert.ok(plano({}, { peso: 50 }).impedido, 'peso muito baixo');
+  assert.equal(plano({ altura: 0 }), null);
+});
+test('emagrecer para quando já não faz sentido', () => {
+  assert.equal(plano({ metaPeso: 86 }).objetivo, 'manter');
+  assert.equal(plano({}, { peso: 58 }).objetivo, 'manter');
+  assert.equal(plano({}, { gordura: 9 }).objetivo, 'manter');
+  assert.match(plano({ metaPeso: 55 }).avisos.join(), /abaixo do peso saudável/);
+  assert.ok(plano({ gastoMedido: 1000 }).gasto >= plano().estimado.media * 0.79, 'anotação incompleta não derruba a meta');
+});
+
+test('o cardápio fecha as metas e obedece ao que a pessoa evita', () => {
+  const marca = (id) => A.alimento(id);
+  for (const evitar of [[], ['carnevermelha'], ['carne'], ['animal'], ['lactose', 'gluten'], ['peixe', 'porco', 'ovo', 'castanha']]) for (const refeicoesDia of [3, 4, 5]) for (const objetivo of ['perder', 'ganhar']) {
+    const pf = { ...perfil, evitar, refeicoesDia, objetivo, metaPeso: 0 }, p = plano(pf), s = K.montarSemana(p, pf);
+    assert.equal(s.filter((d) => d.treino).length, 3);
+    for (const d of s) {
+      const m = d.treino ? p.treino : p.descanso;
+      assert.ok(Math.abs(d.total.kcal - m.kcal) < m.kcal * 0.06, `${evitar} ${refeicoesDia} ${d.id}: ${d.total.kcal} de ${m.kcal}`);
+      assert.ok(d.total.p > m.p * (evitar.includes('animal') || evitar.includes('carne') ? 0.62 : 0.85), `${evitar} ${d.id}: proteína ${d.total.p} de ${m.p}`);
+      for (const i of d.refeicoes.flatMap((r) => r.itens)) {
+        const cat = marca(i.alimentoId).cat ?? '';
+        if (evitar.includes('carne') || evitar.includes('animal')) assert.ok(!/carnes|pescados/i.test(cat), i.nome);
+        if (evitar.includes('animal')) assert.ok(!/ovos|leite/i.test(cat) && !/whey/i.test(i.nome), i.nome);
+        if (evitar.includes('lactose')) assert.ok(!/leite/i.test(cat) && !/whey/i.test(i.nome), i.nome);
+        if (evitar.includes('gluten')) assert.ok(!/pão|macarrão|aveia/i.test(i.nome), i.nome);
+      }
+    }
+    assert.ok(K.listaDeCompras(s).every((x) => x.itens.every((i) => !/NaN|undefined|^0 /.test(i.texto))));
+  }
+});
+test('trocar um item muda só ele e o dia continua fechando; troca proibida é ignorada', () => {
+  const p = plano(), s = K.montarSemana(p, perfil, { 'seg.almoco.prato': 't377' });
+  assert.ok(s[0].refeicoes[1].itens.some((i) => i.alimentoId === 't377'));
+  assert.ok(Math.abs(s[0].total.kcal - p.treino.kcal) < 80);
+  assert.ok(!K.montarSemana(p, { ...perfil, evitar: ['carnevermelha'] }, { 'seg.almoco.prato': 't377' })[0].refeicoes[1].itens.some((i) => i.alimentoId === 't377'));
+});
+test('a sugestão cabe no que falta', () => {
+  const metas = plano().descanso, s = K.sugerir({ metas, comido: { kcal: metas.kcal - 400, p: 100 }, refeicao: 'jantar', dia: 0, perfil, trocas: {} });
+  assert.ok(E.somar(s.itens).kcal <= 480, String(E.somar(s.itens).kcal));
+});
+
+test('o estado sobrevive a arquivo estragado e junta aparelhos sem ressuscitar o apagado', () => {
+  for (const x of [null, 1, 'x', [], { comidas: 'x', perfil: 3 }, { comidas: { a: null, b: { data: 'ontem' } }, medidas: { m: { data: H, peso: 'NaN' } }, perfil: { condicoes: 'x', altura: '<b>' } }]) assert.doesNotThrow(() => E.limpar(x));
+  const i = (editadoEm, o) => ({ data: H, refeicao: 'almoco', nome: 'Arroz', gramas: 100, kcal: 128, p: 2, c: 28, g: 0, fibra: 1, editadoEm, ...o });
+  const a = { comidas: { x: i('1'), y: i('3', { gramas: 50 }) } }, b = { comidas: { x: { excluido: true, editadoEm: '2' }, y: i('2'), z: i('1') } };
+  for (const r of [E.mesclar(a, b), E.mesclar(b, a)]) {
+    assert.deepEqual(E.lista('comidas', r).map((x) => x.id).sort(), ['y', 'z']);
+    assert.equal(r.comidas.y.gramas, 50);
+  }
+  assert.ok(!('__proto__x' in E.limpar(JSON.parse('{"comidas":{"__proto__":{"data":"2026-12-29"}}}')).comidas));
+});
+test('backup vai e volta; arquivo de outro app é recusado', () => {
+  E.iniciar();
+  E.guardar('comidas', { data: H, refeicao: 'cafe', nome: 'Pão', gramas: 50, kcal: 150, p: 4, c: 29, g: 1, fibra: 1, alimentoId: 't53' });
+  E.medir(H, { peso: 80 }); E.medir(H, { cintura: 85 });
+  assert.deepEqual(E.medidas(), [{ data: H, peso: 80, cintura: 85 }]);
+  const t = E.exportar();
+  E.importar(t);
+  assert.equal(E.comidasDoDia(H).length, 1);
+  assert.throws(() => E.importar('{"estado":{}}'), /não é um backup/);
+});
+
+test('a análise não conclui com pouco registro e avisa o que é urgente primeiro', () => {
+  const vazio = E.limpar({ perfil }), p = plano();
+  assert.equal(M.analisar(vazio, p, H).pontos[0].id, 'anotar');
+  const e = E.limpar({ perfil });
+  for (let d = 1; d <= 27; d++) {
+    const data = somarDias(H, -d);
+    e.medidas[`m${d}`] = { data, peso: 85 + d * 0.2, editadoEm: '1' };
+    e.comidas[`a${d}`] = { data, refeicao: 'almoco', alimentoId: 't480', nome: 'Refrigerante', gramas: 3000, kcal: 1100, p: 0, c: 260, g: 0, fibra: 0, editadoEm: '1' };
+  }
+  const r = M.analisar(e, p, H);
+  assert.deepEqual(r.pontos.slice(0, 2).map((x) => x.id), ['rapido', 'pouco']);
+  assert.ok(M.ehUltra('t480') && !M.ehUltra('t3') && M.ehFrutaOuVerdura('t182') && !M.ehFrutaOuVerdura('t93'));
+});
+test('toda fonte tem endereço e diz o que o app usa; o plano só cita fonte que existe', () => {
+  for (const f of FONTES) assert.ok(/^https:\/\//.test(f.url) && f.usa && f.titulo && f.onde, f.id);
+  for (const m of readFileSync(new URL('js/telas/plano.js', R), 'utf8').matchAll(/f1\('(\w+)'\)/g)) assert.ok(FONTES.some((f) => f.id === m[1]), m[1]);
+});
+
+test('servidor: só sai o que tem a forma certa', () => {
+  assert.deepEqual(W.acharJson('claro! ```json\n{"a":1}\n```'), { a: 1 });
+  assert.throws(() => W.acharJson('não sei'));
+  const c = W.CONFERE.comida({ itens: [{ nome: 'arroz', gramas: '150', certeza: 'certeza' }, { nome: '' }, null, { nome: 'x', gramas: 99999 }] });
+  assert.deepEqual(c.itens, [{ nome: 'arroz', gramas: 150, certeza: 'baixa' }, { nome: 'x', gramas: 3000, certeza: 'baixa' }]);
+  assert.deepEqual(W.CONFERE.corpo({ faixa: [17, 18] }).faixa, [15, 20], 'faixa estreita demais é aberta');
+  assert.equal(W.CONFERE.corpo({ faixa: [90, 99] }).faixa, null);
+  assert.throws(() => W.montarPartes('comida', { foto: 'https://x.test/a.jpg' }), /Foto inválida/);
+  assert.throws(() => W.montarPartes('corpo', { fotos: [] }));
+  assert.deepEqual(W.produtoDe({ code: '7891000100103', product_name: 'Leite', brands: ['Marca'], nutriments: { 'energy-kj_100g': 251, proteins_100g: 3 } }), { codigo: '7891000100103', nome: 'Leite (Marca)', kcal: 60, p: 3, c: 0, g: 0, fibra: 0, porcao: null });
+  assert.equal(W.produtoDe({ code: '7891000100103', product_name: 'Sem tabela', nutriments: {} }), null);
+});
+test('servidor: modelo fora do ar passa para o próximo e a cota acabada diz isso', async () => {
+  const usados = [], ia = { run: async (m) => { usados.push(m); if (usados.length === 1) throw Error('model deprecated'); return { choices: [{ message: { content: '{"itens":[{"nome":"pão","gramas":50}]}' } }] }; } };
+  assert.equal((await W.pensar(ia, 'comida', [])).itens[0].nome, 'pão');
+  assert.deepEqual(usados, W.MODELOS.slice(0, 2));
+  let n = 0;
+  await assert.rejects(W.pensar({ run: async () => { n++; throw Error('you have used up your daily free allocation of 10,000 neurons'); } }, 'comida', []), /cota grátis/);
+  assert.equal(n, 1);
+});
+test('servidor: sem login ou de outro site, nada passa', async () => {
+  const f = W.default.fetch, q = (caminho, h = {}) => new Request(`https://prato-ia.test${caminho}`, { headers: h });
+  assert.equal((await f(q('/'), {})).status, 200);
+  assert.equal((await f(q('/produto/7891000100103'), {})).status, 403);
+  assert.equal((await f(q('/produto/7891000100103', { Origin: 'https://outro.site' }), {})).status, 403);
+  assert.equal((await f(q('/produto/7891000100103', { Origin: 'https://jiu-jitsu-machine.web.app' }), {})).status, 401);
+});
+
+test('service worker em dia, e o do Tatame não toca no Prato', () => {
+  const sw = readFileSync(new URL('sw.js', R), 'utf8').replaceAll('\r', '');
+  assert.equal(atualizarPrato(sw), sw, 'rode node tools/versionar.mjs');
+  const raiz = readFileSync(new URL('../sw.js', R), 'utf8');
+  assert.ok(raiz.includes("k.startsWith('tatame-')") && !/'prato\//.test(raiz));
+});
+test('o app só fala com o servidor da política, e a política existe nas três formas do endereço', () => {
+  const { headers } = JSON.parse(readFileSync(new URL('../../firebase.json', import.meta.url), 'utf8')).hosting, ia = readFileSync(new URL('js/nucleo/ia.js', R), 'utf8'), servidor = /SERVIDOR = '([^']+)'/.exec(ia)[1];
+  for (const s of ['/prato', '/prato/', '/prato/index.html']) {
+    const csp = headers.find((h) => h.source === s).headers.find((h) => h.key === 'Content-Security-Policy').value;
+    assert.ok(csp.includes(servidor) && csp.startsWith("default-src 'none'"));
+  }
+  const css = readFileSync(new URL('css/prato.css', R), 'utf8');
+  assert.ok(!/orange|#f[79]a?8?[0-9a-f]*b?6b/i.test(css), 'sem laranja');
+  for (const n of readdirSync(new URL('js/telas/', R))) assert.ok(!/localStorage\.setItem\('tatame/.test(readFileSync(new URL(`js/telas/${n}`, R), 'utf8')), 'o Tatame é só lido');
+});
