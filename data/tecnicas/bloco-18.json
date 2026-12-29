@@ -70,159 +70,197 @@
     },
     "quiz": {
       "id_tecnica": "NC01",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-18.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-18-a.json",
       "perguntas": [
         {
           "id": "NC01-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Sem kimono, o passador tenta cortar o joelho. Qual é o objetivo da retenção de guarda?",
-          "alternativas": [
-            "Manter joelhos e pés entre os dois, trocando as pernas de lugar",
-            "Cruzar as pernas atrás dele e travar o quadril até ele desistir de passar",
-            "Virar de bruços e levantar rápido, sem recolocar as pernas",
-            "Segurar os punhos dele para ele não conseguir avançar"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "pontos_atencao.1"
           ],
-          "correta": 0,
+          "enunciado": "Ele começa a chegar perto do seu lado. O que pôr no meio antes de mexer o quadril?",
+          "alternativas": [
+            "Os dois pés, no chão ao lado",
+            "As costas, bem coladas no chão",
+            "Os antebraços, no ombro e no quadril",
+            "As mãos, na gola e na manga"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: com joelhos e pés no meio, ele não consegue colar o peito.",
-            "Cruzar atrás é a guarda fechada, outra posição; a retenção troca as pernas.",
-            "Virar de bruços expõe as costas e entrega a passagem.",
-            "Segurar os punhos não impede o avanço do corpo dele."
+            "O peito dele chega.",
+            "Parado, ele passa.",
+            "A moldura segura o peso enquanto você se move.",
+            "Não há roupa para segurar."
           ]
         },
         {
           "id": "NC01-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Ele corta o joelho para passar. Qual é a primeira ação da retenção, sem kimono?",
-          "alternativas": [
-            "Colocar molduras com os antebraços no ombro e no quadril dele",
-            "Fugir o quadril para longe antes de colocar qualquer moldura nele",
-            "Esticar as duas pernas para empurrá-lo para longe",
-            "Virar de bruços para levantar antes que ele chegue"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
           ],
-          "correta": 0,
+          "enunciado": "Ele passou andando, e você só olhou. O que as suas pernas não fizeram?",
+          "alternativas": [
+            "Cruzar no chão",
+            "Empurrar o tatame",
+            "Ficar esticadas",
+            "Trocar de lugar"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: as molduras criam o espaço para trocar as pernas.",
-            "Fugir o quadril sem moldura deixa ele colar o peito junto.",
-            "Pernas esticadas são fáceis de passar por cima.",
-            "Virar de bruços entrega as costas na passagem."
+            "Cruzadas não barram.",
+            "No chão ele passa por cima.",
+            "Retas, ele afasta com a mão.",
+            "Sem pegada, é o joelho por dentro que barra."
           ]
         },
         {
           "id": "NC01-Q3",
           "tipo": "principio",
-          "enunciado": "Molduras e pernas trocando de lugar mantêm distância entre os troncos. Qual é o princípio principal?",
-          "alternativas": [
-            "Espaço",
-            "Pegadas",
-            "Timing",
-            "Ângulo"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.2",
+            "objetivo"
           ],
-          "correta": 0,
+          "enunciado": "O que muda quando ele cola o peito no seu?",
+          "alternativas": [
+            "O peso não chega mais em você",
+            "A cabeça não sai mais do lugar",
+            "Os seus braços ficam de fora",
+            "As suas pernas ficam de fora"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: manter distância entre os corpos é a ideia central.",
-            "Sem kimono, as pegadas na roupa nem existem aqui.",
-            "O timing ajuda, mas não é o centro desta retenção.",
-            "Ângulo é o princípio de quem passa em diagonal."
+            "Ele chega todo.",
+            "Ela pesa em você.",
+            "Não existe gola.",
+            "Defenda antes, com o joelho e a moldura."
           ]
         },
         {
           "id": "NC01-Q4",
-          "tipo": "erro",
-          "enunciado": "O que acontece se você ficar de costas no chão, esperando, sem trocar as pernas?",
-          "alternativas": [
-            "Ele corta o joelho, cola o peito e fecha a passagem",
-            "Ele fica sem ângulo e precisa recuar para a guarda",
-            "Você poupa força enquanto ele gasta a dele sem conseguir avançar",
-            "Seus pés no quadril travam a passagem sozinhos"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "NE06.passos.1",
+            "reacao_parceiro"
           ],
-          "correta": 0,
+          "enunciado": "Ele cortou o joelho, mas parou curvado, com uma perna perto. Você já está sentado. O que fazer?",
+          "alternativas": [
+            "Apoiar a mão e virar de costas",
+            "Baixar o quadril e deitar",
+            "Apoiar a mão e segurar a cabeça",
+            "Apoiar a mão e subir na perna"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: sem trocar as pernas, o joelho dele entra e o peito cola.",
-            "Ele só perde o ângulo se você o tirar, trocando as pernas.",
-            "Parado, quem poupa força é ele, que está avançando.",
-            "Pés parados no quadril são empurrados para o lado."
+            "Entrega as costas.",
+            "Ele termina o corte.",
+            "Segurar a cabeça não para a passagem.",
+            "Quem está sem pegada também pode levantar."
           ]
         },
         {
           "id": "NC01-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Você recolocou a guarda e ficou sentado de frente. Qual é a sequência mais direta?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.2",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Você foge o quadril sem moldura nenhuma. O que ele faz?",
           "alternativas": [
-            "Levantar da guarda sentada (wrestle-up, NE06) para voltar por cima",
-            "Passagem toreando (NC03), segurando nos joelhos dele para correr em ângulo",
-            "Passagem cortando o joelho (NC02), com crossface",
-            "Ficar de costas esperando nova passagem dele"
+            "Acompanha e pesa em cima",
+            "Fica para trás",
+            "Cai de lado",
+            "Recua e volta ao começo"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: da guarda sentada você sobe e volta para o 100 kg.",
-            "O toreando é a passagem de quem está por cima, contra você.",
-            "O corte do joelho também é a passagem de quem está por cima.",
-            "Esperar de costas é o erro que a retenção quer evitar."
-          ],
-          "tecnica_relacionada": "NE06"
+            "Sem moldura, a distância não aparece.",
+            "Nada segura ele.",
+            "Ele está bem apoiado.",
+            "Ele está ganhando."
+          ]
         },
         {
           "id": "NC01-Q6",
-          "tipo": "situacao",
-          "enunciado": "Na luta, ele corre em ângulo empurrando seus joelhos para o lado. Sem kimono, o que você faz?",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "P18.passos.1",
+            "objetivo"
+          ],
+          "enunciado": "Com kimono, a manga e a gola seguram o passador. O que faz esse papel aqui?",
           "alternativas": [
-            "Girar a perna por dentro e voltar de frente com os pés no quadril",
-            "Esperar de costas até ele soltar os joelhos para recomeçar",
-            "Prender o punho dele e puxar até ele cair para cima",
-            "Virar de bruços para levantar com a cabeça erguida"
+            "Os dedos e o polegar",
+            "O pescoço e o queixo",
+            "As costas e o quadril",
+            "O joelho e o antebraço"
           ],
-          "correta": 0,
+          "correta": 3,
           "explicacoes": [
-            "Certo: o pummel recoloca o joelho e os pés no meio.",
-            "Esperar deixa ele fechar a passagem em ângulo.",
-            "Puxar o punho não impede a corrida dele em ângulo.",
-            "Virar de bruços entrega as costas e o 100 kg."
-          ],
-          "tecnica_relacionada": "NC03"
+            "Na pele eles escorregam.",
+            "Só se protegem.",
+            "Sozinhos eles não barram.",
+            "O corpo vira a sua pegada."
+          ]
         },
         {
           "id": "NC01-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual é a diferença entre a retenção de guarda e o levantar da guarda sentada (NE06)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.1",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Ele tirou o seu joelho do meio com a mão. O que a perna faz na hora?",
           "alternativas": [
-            "A retenção evita a passagem; o wrestle-up sobe para ficar por cima",
-            "A retenção sobe para ficar por cima; o wrestle-up evita a passagem",
-            "As duas terminam com você de bruços, atrás dele",
-            "A retenção é de quem passa; o wrestle-up, de quem defende"
+            "Dá a volta por fora e para",
+            "Dá a volta na outra e cruza",
+            "Cai no chão e espera",
+            "Gira por dentro e volta"
           ],
-          "correta": 0,
+          "correta": 3,
           "explicacoes": [
-            "Certo: uma segura a guarda, a outra usa a guarda sentada para subir.",
-            "Está invertido: quem sobe é o wrestle-up.",
-            "Nenhuma das duas termina de bruços.",
-            "As duas são de quem está por baixo."
-          ],
-          "tecnica_relacionada": "NE06"
+            "Por fora ele passa.",
+            "Cruzada, você não gira.",
+            "Ele anda por ali.",
+            "É o mesmo pummel dos braços."
+          ]
         },
         {
           "id": "NC01-Q8",
           "tipo": "erro",
-          "enunciado": "Seu joelho ficou por fora do quadril dele, na retenção. Qual é o problema?",
-          "alternativas": [
-            "Ele passa a perna por cima e cola o peito; o joelho deve ficar por dentro",
-            "Ele perde o equilíbrio, pois o joelho por fora alivia o peso",
-            "Nada: o joelho por fora cria mais espaço e é o ideal",
-            "Você perde a moldura do ombro, mas o quadril fica livre"
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.3",
+            "passos.2"
           ],
-          "correta": 0,
+          "enunciado": "Você fugiu do quadril e respirou, e ele passou pelo outro lado. O que faltou fazer?",
+          "alternativas": [
+            "Virar de bruços, com as mãos",
+            "Voltar de frente, com os pés nele",
+            "Ficar de lado e pôr os braços",
+            "Ficar de costas e esticar as pernas"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: joelho por dentro, entre os dois troncos, fecha o caminho.",
-            "O peso dele continua sobre você; quem perde o equilíbrio é você.",
-            "Por fora, o espaço que você cria é o dele.",
-            "A moldura do ombro e o joelho são partes do mesmo bloqueio."
+            "Ele sobe nas costas.",
+            "A retenção acaba quando a guarda está de volta.",
+            "De lado, um lado fica aberto.",
+            "Retas, ele joga para o lado."
           ]
         }
       ],
-      "ancora_memoria": "Moldura, joelho por dentro, pés no quadril.",
-      "dica_drill": "1 minuto em dupla: o parceiro avança devagar para cortar o joelho. Coloque as molduras, gire a perna por dentro e volte de frente com os pés no quadril. Alterne os lados."
+      "ancora_memoria": "Molduras, joelho por dentro, fujo o quadril, volto de frente.",
+      "dica_drill": "Um minuto: ele anda em volta, você troca as pernas sem usar pegada."
     }
   },
   {
@@ -294,158 +332,197 @@
     "origem": "tools/fonte-congelada/nogi.mjs",
     "quiz": {
       "id_tecnica": "NC02",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-18.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-18-a.json",
       "perguntas": [
         {
           "id": "NC02-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Meia guarda por cima, sem kimono, com crossface e underhook firmes. O que o seu joelho vai fazer?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "prerequisito"
+          ],
+          "enunciado": "Você está na meia guarda por cima, sem kimono. O que ganhar antes de cortar o joelho?",
           "alternativas": [
-            "Deslizar sobre a coxa dele até chegar ao 100 kg",
-            "Subir na barriga dele antes de a perna soltar",
-            "Empurrar a perna dele para o chão e recuar",
-            "Apoiar no chão, longe do quadril dele"
+            "A cabeça e o braço de longe",
+            "O chão, com uma mão de cada lado",
+            "Os dois joelhos dele",
+            "O braço de perto e o pé"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: o joelho corta a coxa e abre o caminho para o controle de lado.",
-            "Com a perna presa, subir tira a sua base.",
-            "Recuar devolve a guarda que você já estava passando.",
-            "Longe do quadril, ele recoloca o joelho entre vocês."
+            "Sem eles, ele vira de lado e sobe.",
+            "Você só se apoia.",
+            "É outra passagem.",
+            "O lado de longe fica aberto."
           ]
         },
         {
           "id": "NC02-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Antes de cortar o joelho, o que você precisa ter, sem kimono?",
-          "alternativas": [
-            "Underhook do lado de longe e a cabeça dele controlada",
-            "Os dois braços dele presos acima da cabeça",
-            "Os joelhos dele empurrados para o chão, em pé",
-            "Cinto de segurança e ganchos nas costas dele"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.1"
           ],
-          "correta": 0,
+          "enunciado": "O joelho passou, e ele entrou por baixo e subiu. Como estava o seu quadril?",
+          "alternativas": [
+            "Baixo, colado na coxa",
+            "Alto, com um vão embaixo",
+            "Alto, mas sem vão embaixo",
+            "Para a frente, no peito"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: underhook e crossface seguram o tronco dele.",
-            "Prender os braços acima da cabeça é da ideia do NC10, não do corte.",
-            "Segurar os joelhos em pé é o início do toreando.",
-            "Cinto e ganchos são da posição das costas."
+            "É o certo.",
+            "Baixo, não sobra vão para o braço dele.",
+            "Sem vão, o braço não entraria.",
+            "Pesado, ele não subiria."
           ]
         },
         {
           "id": "NC02-Q3",
           "tipo": "principio",
-          "enunciado": "Cabeça virada para longe e joelho cortando em diagonal. Qual é o princípio principal?",
-          "alternativas": [
-            "Ângulo",
-            "Espaço",
-            "Pegadas",
-            "Postura"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.1"
           ],
-          "correta": 0,
+          "enunciado": "Por que virar o rosto dele para o outro lado?",
+          "alternativas": [
+            "O braço dele fica mais forte",
+            "O corpo não vira contra a cabeça",
+            "Com o rosto virado, a perna abre",
+            "O corpo vira junto com você"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: você passa por uma diagonal que ele não cobre.",
-            "Espaço é o princípio de quem retém a guarda por baixo.",
-            "Sem kimono, não há pegadas de roupa nesta passagem.",
-            "Postura ajuda, mas a ideia central é a diagonal."
+            "Ele perde força.",
+            "Ele fica de costas no chão.",
+            "A perna você vence com o joelho.",
+            "Você quer ele parado."
           ]
         },
         {
           "id": "NC02-Q4",
-          "tipo": "erro",
-          "enunciado": "O que acontece se você cortar o joelho alto, sem controle da parte de cima?",
-          "alternativas": [
-            "Ele faz o underhook, vira de lado e recoloca a guarda",
-            "Ele fica com a cabeça virada e não consegue se defender",
-            "Você ganha o 100 kg, pois o joelho alto abre espaço",
-            "Ele solta a sua perna para não perder o equilíbrio"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "L18.passos.1",
+            "passos.3"
           ],
-          "correta": 0,
+          "enunciado": "O pé saiu, e você já tem o crossface. O que ele vira na chegada?",
+          "alternativas": [
+            "A pegada na perna dele",
+            "O empurrão no quadril",
+            "O controle da cabeça no 100 kg",
+            "O apoio da mão no chão"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: sem controle de cabeça e underhook, ele vira de lado.",
-            "A cabeça virada só acontece com o seu crossface.",
-            "O joelho alto deixa o espaço para ele, não para você.",
-            "Nada obriga ele a soltar; ele aproveita o espaço."
+            "A perna já ficou para trás.",
+            "Empurrar abre espaço.",
+            "É só manter o que já está lá.",
+            "Soltar a cabeça dá a fuga."
           ]
         },
         {
           "id": "NC02-Q5",
-          "tipo": "continuacao",
-          "enunciado": "A passagem terminou e a sua perna está livre. O que vem agora?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "reacao_parceiro",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "Ele ganha o underhook no lado do seu joelho. O que ele faz em seguida?",
           "alternativas": [
-            "Controle do 100 kg (L18), firmando a posição",
-            "Voltar à meia guarda para tentar a passagem de novo",
-            "Levantar e recuar em pé para recomeçar a luta",
-            "Guilhotina de cotovelo alto (NC05), por cima dele"
+            "Vira de lado e para",
+            "Vira de lado e sobe",
+            "Fecha a guarda",
+            "Solta a sua perna"
           ],
-          "correta": 0,
+          "correta": 1,
           "explicacoes": [
-            "Certo: firme o 100 kg antes de qualquer ataque.",
-            "Voltar à meia guarda desfaz a passagem que você conquistou.",
-            "Levantar joga fora a posição ganha.",
-            "A guilhotina de cotovelo alto parte da guarda fechada, por baixo."
-          ],
-          "tecnica_relacionada": "L18"
+            "Com o braço ganho, ele continua.",
+            "O seu underhook é que trava essa virada.",
+            "O seu joelho está no meio.",
+            "Ela ajuda ele a subir."
+          ]
         },
         {
           "id": "NC02-Q6",
-          "tipo": "situacao",
-          "enunciado": "Seu joelho já passou por cima da coxa dele, mas a perna de trás continua presa. O que fazer?",
-          "alternativas": [
-            "Livrar o pé preso e fechar o 100 kg",
-            "Sentar para dentro da meia guarda e esperar",
-            "Levantar o tronco e puxar a perna com a mão",
-            "Empurrar o joelho dele para o chão e recuar"
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "P10.passos.0",
+            "objetivo"
           ],
-          "correta": 0,
+          "enunciado": "Com kimono a gola e a manga ajudam o corte. O que segura ele aqui?",
+          "alternativas": [
+            "O pé no quadril dele",
+            "A força dos dedos no punho",
+            "O ombro no rosto e o braço por baixo",
+            "O peso do quadril e a mão no chão"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: soltar a perna fecha a passagem e o 100 kg.",
-            "Sentar na meia guarda desfaz o corte do joelho.",
-            "Levantar o tronco solta o controle e o crossface.",
-            "Recuar devolve a guarda para ele."
+            "Você está por cima.",
+            "Escorregam.",
+            "O controle vem do corpo, não do pano.",
+            "A cabeça e o ombro dele ficam soltos."
           ]
         },
         {
           "id": "NC02-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Meia guarda por cima, cabeça dele presa. Qual é a diferença entre cortar o joelho (NC02) e o triângulo de braço (NC10)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "A cabeça e o braço estão com você. Como o joelho atravessa?",
           "alternativas": [
-            "O corte passa para o 100 kg; o triângulo de braço estrangula",
-            "Os dois terminam em estrangulamento; muda só a pegada",
-            "O corte é feito por baixo; o triângulo, por cima",
-            "O corte usa o braço dele para cima; o triângulo, o underhook"
+            "Entrando embaixo da coxa",
+            "Pulando por cima da coxa",
+            "Escorregando em cima da coxa",
+            "Deslizando longe da coxa"
           ],
-          "correta": 0,
+          "correta": 2,
           "explicacoes": [
-            "Certo: um termina em posição, o outro em finalização.",
-            "O corte de joelho termina em posição, não em estrangulamento.",
-            "Os dois são feitos por cima, na meia guarda.",
-            "Está invertido: o triângulo de braço levanta o braço dele."
-          ],
-          "tecnica_relacionada": "NC10"
+            "Do outro lado está a guarda.",
+            "O salto abre espaço.",
+            "Colado, o seu peso vai junto.",
+            "Longe, você perde o peso."
+          ]
         },
         {
           "id": "NC02-Q8",
-          "tipo": "situacao",
-          "enunciado": "Na passagem cortando o joelho, para que serve o crossface?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.2",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Ele ficou de lado, de frente para você, com o escudo de volta. O que você não ganhou?",
           "alternativas": [
-            "Virar a cabeça dele para longe e impedir que ele vire de lado",
-            "Puxar a cabeça dele para perto e abrir espaço no quadril",
-            "Segurar a perna de trás dele para soltar o seu joelho",
-            "Levantar o braço dele para encaixar uma finalização"
+            "O underhook, no lado de longe",
+            "A faixa",
+            "O tornozelo, no lado de baixo",
+            "O pescoço, por trás"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: cabeça virada trava o tronco e ele não vira.",
-            "Puxar a cabeça para perto deixa ele se mexer e recolocar a guarda.",
-            "A perna de trás é solta por você, não pelo crossface.",
-            "Levantar o braço é o começo do triângulo de braço, outra técnica."
+            "É ele que prega o ombro no chão.",
+            "Não existe aqui.",
+            "O pé não vira o corpo.",
+            "Já é o crossface."
           ]
         }
       ],
-      "ancora_memoria": "Cabeça longe, quadril baixo, joelho corta.",
-      "dica_drill": "1 minuto em dupla: da meia guarda, faça o underhook e o crossface, deslize o joelho por cima da coxa devagar e feche o 100 kg. Alterne os lados."
+      "ancora_memoria": "Underhook de longe, crossface, joelho desliza baixo, solto o pé, 100 kg.",
+      "dica_drill": "Um minuto: ganhe a cabeça e o braço, deslize até a metade e volte."
     }
   },
   {
@@ -519,158 +596,197 @@
     "origem": "tools/fonte-congelada/nogi.mjs",
     "quiz": {
       "id_tecnica": "NC03",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-18.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-18-a.json",
       "perguntas": [
         {
           "id": "NC03-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Sem kimono, você em pé segura os joelhos dele. Qual é o objetivo do toreando?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "prerequisito"
+          ],
+          "enunciado": "Você está em pé, sem calça para segurar. Onde pôr as mãos nas pernas dele?",
           "alternativas": [
-            "Jogar as pernas para um lado e correr para o outro até o 100 kg",
-            "Sentar entre as pernas dele e levantar uma delas",
-            "Cortar o joelho por cima da coxa com underhook e crossface",
-            "Prender cabeça e braço dele para estrangular de lado"
+            "Na canela ou no joelho, por fora",
+            "Nos dedos dos pés",
+            "Na faixa, dos dois lados",
+            "No quadril, por dentro"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: as pernas vão para um lado e você passa pelo outro.",
-            "Sentar entre as pernas é a posição de quem retém, não de quem passa.",
-            "Cortar o joelho com crossface é a passagem NC02, da meia guarda.",
-            "Prender cabeça e braço é o triângulo de braço, uma finalização."
+            "No osso, a mão empurra sem escorregar.",
+            "Escapam no primeiro chute.",
+            "Não há faixa.",
+            "As pernas ficam na sua frente."
           ]
         },
         {
           "id": "NC03-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual é a posição de partida do toreando sem kimono?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Você jogou as pernas, e os pés voltaram para o seu quadril. O que os seus pés fizeram?",
           "alternativas": [
-            "Em pé, com postura alta e mãos nos joelhos ou nas canelas",
-            "Dentro da meia guarda, com underhook e crossface prontos",
-            "Sentado no chão, com os pés no quadril dele",
-            "Nas costas dele, com cinto de segurança e ganchos"
+            "Ficaram parados",
+            "Andaram em ângulo",
+            "Correram cedo demais",
+            "Deram um passo longo"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: em pé e com as mãos nos joelhos você consegue empurrar as pernas.",
-            "Underhook e crossface são a base do corte de joelho (NC02).",
-            "Sentado com pés no quadril é a posição de quem defende.",
-            "Cinto e ganchos são das costas, outra posição."
+            "Empurrar e correr são um movimento só.",
+            "Assim você passa.",
+            "Junto é o certo.",
+            "Longo ajuda."
           ]
         },
         {
           "id": "NC03-Q3",
           "tipo": "principio",
-          "enunciado": "As pernas dele foram para um lado e você corre para o outro, na diagonal. Qual é o princípio principal?",
-          "alternativas": [
-            "Ângulo",
-            "Espaço",
-            "Alavanca",
-            "Pegadas"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.1"
           ],
-          "correta": 0,
+          "enunciado": "Por que correr em ângulo, e não reto para a frente?",
+          "alternativas": [
+            "Em ângulo você cansa menos",
+            "Em ângulo você entra nos pés",
+            "No ângulo, os pés dele ficam para trás",
+            "Em ângulo ele não vê você"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: o ângulo tira você do alcance dos pés dele.",
-            "Espaço é o princípio de quem retém a guarda por baixo.",
-            "Alavanca é para torcer ou dobrar; aqui você só desvia.",
-            "As pegadas nos joelhos ajudam, mas o centro é o ângulo."
+            "Não é pelo cansaço.",
+            "Isso é ir reto.",
+            "Reto, você entra nas pernas dele.",
+            "Ele vê, mas não chega."
           ]
         },
         {
           "id": "NC03-Q4",
-          "tipo": "erro",
-          "enunciado": "O que acontece se você esperar parado depois de empurrar as pernas dele?",
-          "alternativas": [
-            "Ele gira e recoloca os pés, voltando para a guarda",
-            "Ele fica sem ação, pois as pernas já estão de lado",
-            "Você ganha tempo para prender o quadril com calma",
-            "Ele perde o equilíbrio e cai para o lado oposto"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "NC02.passos.2",
+            "reacao_parceiro"
           ],
-          "correta": 0,
+          "enunciado": "Ele gira e recoloca um pé, e você já está perto da coxa. O que usar?",
+          "alternativas": [
+            "O recuo, até ficar longe",
+            "O joelho, cortando por cima",
+            "A queda, em cima dos pés",
+            "O mesmo empurrão, com mais força"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: parado, você dá tempo de ele girar e recolocar os pés.",
-            "Pernas de lado só ajudam se você correr logo.",
-            "O tempo extra é dele, não seu.",
-            "Ele está no chão; não cai para lugar nenhum."
+            "Ele monta a guarda toda.",
+            "A coxa está baixa e o caminho é curto.",
+            "Ali ele levanta você.",
+            "Ele já espera por esse."
           ]
         },
         {
           "id": "NC03-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Você empurrou as pernas, mas ele travou a meia guarda por baixo. Qual técnica do bloco vem agora?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.2"
+          ],
+          "enunciado": "Você chegou ao lado sem prender o quadril. O que ele faz?",
           "alternativas": [
-            "Passagem cortando o joelho (NC02), com underhook e crossface",
-            "Retenção de guarda sem kimono (NC01), para não perder a posição",
-            "Raspagem de quadril para guilhotina (NC09), por baixo dele",
-            "Guilhotina de cotovelo alto (NC05), por baixo dele"
+            "Fica de costas para você",
+            "Segura o seu pé",
+            "Levanta e sai andando",
+            "Gira e fica de frente"
           ],
-          "correta": 0,
+          "correta": 3,
           "explicacoes": [
-            "Certo: contra a meia guarda, você corta o joelho por cima.",
-            "A retenção é de quem está por baixo, o seu parceiro.",
-            "A raspagem para guilhotina parte da guarda fechada, por baixo.",
-            "A guilhotina de cotovelo alto também parte de baixo."
-          ],
-          "tecnica_relacionada": "NC02"
+            "De frente ele se defende melhor.",
+            "Girar resolve mais.",
+            "Você está perto demais.",
+            "A mão no quadril para esse giro."
+          ]
         },
         {
           "id": "NC03-Q6",
-          "tipo": "situacao",
-          "enunciado": "Você empurrou as duas pernas dele para a esquerda dele. Para onde você corre?",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "P03.passos.0",
+            "objetivo"
+          ],
+          "enunciado": "No toreando de kimono você segura a calça. O que você perde sem ela?",
           "alternativas": [
-            "Para o lado contrário, em ângulo, prendendo o quadril dele",
-            "Para o mesmo lado, para empurrar com mais força",
-            "Para a frente, em linha reta, entre os joelhos dele",
-            "Para trás, saindo do alcance e esperando ele levantar"
+            "O tempo de segurar a perna",
+            "A força de empurrar a perna",
+            "Espaço para correr",
+            "A altura de ficar em pé"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: as pernas vão para um lado e você corre pelo outro.",
-            "Correr para o mesmo lado fica no caminho dos pés dele.",
-            "Em linha reta, você entra no alcance das pernas dele.",
-            "Recuar devolve a distância e a guarda para ele."
+            "Por isso é jogar e correr, sem segurar.",
+            "Você empurra igual.",
+            "O tatame é o mesmo.",
+            "Você continua em pé."
           ]
         },
         {
           "id": "NC03-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual é a diferença entre o toreando (NC03) e o corte do joelho (NC02)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3",
+            "passos.2"
+          ],
+          "enunciado": "O quadril dele está preso na sua mão. Como fechar a passagem?",
           "alternativas": [
-            "O toreando parte em pé, segurando os joelhos; o corte, da meia guarda",
-            "O toreando exige crossface e underhook; o corte, só as mãos nos joelhos",
-            "O toreando termina em finalização; o corte, em posição",
-            "Os dois partem da meia guarda, mudando só o lado"
+            "Sentar ao lado dele",
+            "Ficar em pé e olhar",
+            "Pular para o outro lado",
+            "Cair no 100 kg ou no joelho na barriga"
           ],
-          "correta": 0,
+          "correta": 3,
           "explicacoes": [
-            "Certo: um começa em pé na guarda aberta, o outro na meia guarda.",
-            "Está invertido: crossface e underhook são do corte.",
-            "Os dois terminam em posição, no 100 kg.",
-            "O toreando parte da guarda aberta, não da meia guarda."
-          ],
-          "tecnica_relacionada": "NC02"
+            "Sentado, você não pesa.",
+            "A mão sozinha cede.",
+            "Você abre o quadril.",
+            "Peso logo, antes de ele se arrumar."
+          ]
         },
         {
           "id": "NC03-Q8",
-          "tipo": "situacao",
-          "enunciado": "Ele já começa a girar para recolocar os pés. O que você prende antes de ele terminar?",
-          "alternativas": [
-            "O quadril dele, com a mão",
-            "O pé da frente, com as duas mãos",
-            "A cabeça dele, com um braço",
-            "O punho dele, para virar o corpo"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.1"
           ],
-          "correta": 0,
+          "enunciado": "Você empurrou, e as pernas dele voltaram como mola. Para onde você jogou?",
+          "alternativas": [
+            "Para baixo, no chão",
+            "Para longe do seu corpo",
+            "Só para o lado",
+            "Para baixo e para o lado"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: o quadril preso impede que ele gire e recoloque os pés.",
-            "O pé da frente solta fácil e deixa o quadril livre.",
-            "Prender a cabeça é de outra passagem, na meia guarda.",
-            "O punho não impede o giro do quadril."
+            "No chão elas demorariam.",
+            "Longe também ajuda.",
+            "Para baixo e para o lado, elas batem no chão e demoram.",
+            "É a direção certa."
           ]
         }
       ],
-      "ancora_memoria": "Pernas para um lado, corra para o outro.",
-      "dica_drill": "1 minuto em dupla: o parceiro deitado com pés no seu quadril. Segure os joelhos, empurre para um lado, corra em ângulo para o outro e prenda o quadril. Alterne os lados."
+      "ancora_memoria": "Joelhos na mão, jogo para baixo e para o lado, corro em ângulo, prendo o quadril.",
+      "dica_drill": "Um minuto: jogue, dê três passos em ângulo e volte."
     }
   },
   {
@@ -741,158 +857,197 @@
     "origem": "tools/fonte-congelada/nogi.mjs",
     "quiz": {
       "id_tecnica": "NC04",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-18.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-18-a.json",
       "perguntas": [
         {
           "id": "NC04-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Nas costas, ele protege o pescoço com as mãos. Qual é o objetivo da luta de mãos?",
-          "alternativas": [
-            "Tirar a mão que defende o pescoço para encaixar o mata-leão",
-            "Prender os dois punhos dele juntos e esticar os braços",
-            "Trocar de lado antes de colocar os ganchos",
-            "Apertar direto o pescoço, mesmo com as mãos dele no caminho"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "pontos_atencao.0"
           ],
-          "correta": 0,
+          "enunciado": "Você está nas costas, e as mãos dele cobrem o pescoço. O que segurar?",
+          "alternativas": [
+            "Os dedos de uma delas",
+            "O cotovelo, por cima",
+            "As duas, ao mesmo tempo",
+            "O punho de uma delas"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: com o caminho livre, o braço entra por baixo do queixo.",
-            "Esticar os dois braços não abre o pescoço e ocupa as suas duas mãos.",
-            "Os ganchos já estão colocados; trocar de lado desfaz o controle.",
-            "Apertar com as mãos no caminho só gasta a sua força."
+            "Soltam fácil, e forçar dedo machuca.",
+            "A mão continua no queixo.",
+            "Falta braço para o pescoço.",
+            "Pelo punho, a mão inteira obedece."
           ]
         },
         {
           "id": "NC04-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "O que você precisa ter antes da luta de mãos nas costas?",
-          "alternativas": [
-            "As costas dele, com ganchos e cinto de segurança",
-            "Os dois braços dele presos atrás das costas",
-            "Uma guilhotina já encaixada na frente dele",
-            "Os pés fora da cintura dele, para ter liberdade"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "passos.1"
           ],
-          "correta": 0,
+          "enunciado": "Você empurra o braço no pescoço há um minuto, e nada. Contra o que está brigando?",
+          "alternativas": [
+            "Contra o seu gancho",
+            "Contra uma mão só",
+            "Contra as duas mãos dele",
+            "Contra o ombro dele"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: costas firmes primeiro, depois as mãos.",
-            "Prender os dois braços atrás é difícil e deixa o pescoço dele livre.",
-            "A guilhotina é da frente, outra posição.",
-            "Sem os ganchos, ele gira e escapa das costas."
+            "Ele ajuda.",
+            "Uma você venceria.",
+            "Tire uma, e a outra não basta.",
+            "Quem barra são as mãos."
           ]
         },
         {
           "id": "NC04-Q3",
           "tipo": "principio",
-          "enunciado": "Controlar o punho, e não os dedos, para puxar a mão dele. Qual é o princípio principal?",
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.1",
+            "objetivo"
+          ],
+          "enunciado": "Por que levar a mão dele até o quadril?",
           "alternativas": [
-            "Pegadas",
-            "Espaço",
-            "Alavanca",
-            "Base"
+            "É o lugar mais longe do pescoço",
+            "É o lugar de onde ela ajuda você",
+            "De lá ela aperta a barriga",
+            "De lá ela volta mais rápido"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: a pegada certa no punho decide a luta de mãos.",
-            "Espaço é o princípio de quem defende por baixo.",
-            "Alavanca ajuda, mas o centro aqui é onde você segura.",
-            "Base é da posição por cima, não desta disputa."
+            "Nesse tempo o braço entra.",
+            "Ela atrapalha pouco ali.",
+            "Não dá.",
+            "É o mais longe."
           ]
         },
         {
           "id": "NC04-Q4",
-          "tipo": "erro",
-          "enunciado": "O que acontece se você forçar o braço contra as duas mãos dele?",
-          "alternativas": [
-            "Você gasta força e ele mantém o pescoço protegido",
-            "As mãos dele soltam porque o braço pressiona o queixo",
-            "O mata-leão fecha mais rápido, pois a força vence",
-            "Ele desiste da defesa para evitar uma lesão"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "C06.passos.2",
+            "reacao_parceiro"
           ],
-          "correta": 0,
+          "enunciado": "Ele troca as mãos, mas o seu braço já passou do queixo. O que fazer?",
+          "alternativas": [
+            "Virar para a montada",
+            "Tirar os braços e buscar a mão",
+            "Soltar os ganchos",
+            "Fechar os braços e apertar"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: duas mãos defendendo vencem um braço só.",
-            "As mãos dele não soltam; elas travam seu braço.",
-            "A força contra duas mãos não fecha nada.",
-            "Ele continua defendendo; não há motivo para desistir."
+            "O pescoço já é seu.",
+            "Você devolve o encaixe.",
+            "O quadril dele sai.",
+            "Passou do queixo, a troca chegou tarde."
           ]
         },
         {
           "id": "NC04-Q5",
-          "tipo": "continuacao",
-          "enunciado": "A mão dele que defendia o pescoço foi para o quadril. O que vem depois?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.2"
+          ],
+          "enunciado": "A sua cabeça se afasta enquanto as mãos brigam. O que ele usa?",
           "alternativas": [
-            "Passar o braço por baixo do queixo e fechar o mata-leão (C06)",
-            "Soltar o cinto de segurança e trocar de lado",
-            "Voltar para a frente dele e prender a cabeça",
-            "Fechar um D'Arce (FA01) por baixo do braço dele"
+            "O peso, para sentar",
+            "O espaço, para virar a cabeça",
+            "O espaço, para fechar as pernas",
+            "O tempo, para pegar o pé"
           ],
-          "correta": 0,
+          "correta": 1,
           "explicacoes": [
-            "Certo: com a mão fora, o braço entra e o mata-leão fecha.",
-            "Soltar o cinto desfaz o controle que você acabou de ter.",
-            "Voltar para a frente perde as costas.",
-            "O D'Arce parte da gravata de frente, não das costas."
-          ],
-          "tecnica_relacionada": "C06"
+            "Ele já está sentado.",
+            "Colada, ela fecha esse lado sem usar mão.",
+            "Você está atrás.",
+            "Longe da cabeça."
+          ]
         },
         {
           "id": "NC04-Q6",
-          "tipo": "situacao",
-          "enunciado": "Ele troca as mãos para defender o pescoço. O que você faz?",
-          "alternativas": [
-            "Prender o punho dessa mão e puxar para o quadril, uma por vez",
-            "Soltar o cinto para pegar as duas mãos ao mesmo tempo",
-            "Segurar só os dedos dele e puxar até abrir",
-            "Mudar de lado e recomeçar o controle das costas"
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "CA07.passos.1",
+            "objetivo"
           ],
-          "correta": 0,
+          "enunciado": "O mata-leão curto aceita o braço preso. O que esta luta de mãos busca?",
+          "alternativas": [
+            "O aperto com o braço preso",
+            "O caminho livre para o braço todo",
+            "O descanso dos dois braços",
+            "A troca das costas pela montada"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: uma mão de cada vez, pelo punho.",
-            "Soltar o cinto abre espaço para ele girar.",
-            "Os dedos escapam e a pegada fica fraca.",
-            "Mudar de lado gasta tempo e perde o ganho de posição."
+            "Isso é o curto.",
+            "Sem mãos na frente, entra o completo.",
+            "Não há descanso.",
+            "Você fica nas costas."
           ]
         },
         {
           "id": "NC04-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual é a diferença entre a luta de mãos (NC04) e cinto e ganchos (C05)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.2"
+          ],
+          "enunciado": "Uma mão dele já está presa embaixo. O que fazer com a outra?",
           "alternativas": [
-            "Cinto e ganchos seguram as costas; a luta de mãos libera o pescoço",
-            "A luta de mãos segura as costas; cinto e ganchos liberam o pescoço",
-            "As duas servem para estrangular direto, sem tirar as mãos",
-            "A luta de mãos é feita antes de pegar as costas"
+            "Prender também com a mesma mão",
+            "Entrar com o braço antes que ela ajude",
+            "Soltar a primeira e trocar",
+            "Esperar ela cansar"
           ],
-          "correta": 0,
+          "correta": 1,
           "explicacoes": [
-            "Certo: primeiro o controle, depois as mãos.",
-            "Está invertido: quem segura as costas é o cinto e os ganchos.",
-            "Nenhuma das duas estrangula; a finalização vem depois.",
-            "A luta de mãos só vem depois que as costas estão firmes."
-          ],
-          "tecnica_relacionada": "C05"
+            "Uma mão não segura duas.",
+            "Uma defesa só chega atrasada.",
+            "Volta para duas mãos na defesa.",
+            "A presa se solta."
+          ]
         },
         {
           "id": "NC04-Q8",
-          "tipo": "situacao",
-          "enunciado": "No treino, você fecha o mata-leão e ele bate. O que você faz?",
-          "alternativas": [
-            "Soltar na hora, sem apertar mais",
-            "Aliviar só um pouco e esperar ele bater de novo",
-            "Terminar o aperto para ter certeza",
-            "Perguntar se ele está bem antes de soltar"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.0"
           ],
-          "correta": 0,
+          "enunciado": "Você puxou, e a mão dele escapou e voltou ao pescoço. Onde você segurava?",
+          "alternativas": [
+            "No punho",
+            "Junto do cotovelo",
+            "Nos dedos",
+            "No antebraço"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: o primeiro toque é sinal para soltar.",
-            "Esperar um segundo toque coloca o pescoço dele em risco.",
-            "Apertar mais pode apagar ou lesionar o parceiro.",
-            "Perguntar antes de soltar atrasa a soltura."
+            "Dali ela não voltaria.",
+            "A mão voltaria, mas sem escapar da sua.",
+            "No punho a mão não escorrega.",
+            "Ainda controla bem."
           ]
         }
       ],
-      "ancora_memoria": "Punho, uma mão de cada vez, depois o pescoço.",
-      "dica_drill": "1 minuto em dupla: nas costas com ganchos, o parceiro defende com as mãos. Prenda o punho, puxe para o quadril e coloque o braço sob o queixo, sem apertar. Alterne as mãos."
+      "ancora_memoria": "Prendo o punho, desço a mão, braço no queixo, fecho.",
+      "dica_drill": "Um minuto: tire uma mão, encoste no queixo e devolva."
     }
   },
   {
@@ -964,158 +1119,197 @@
     "origem": "tools/fonte-congelada/nogi.mjs",
     "quiz": {
       "id_tecnica": "NC05",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-18.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-18-a.json",
       "perguntas": [
         {
           "id": "NC05-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Guarda fechada, sem kimono, e o seu braço já está sob o queixo dele. O que esta guilhotina busca?",
-          "alternativas": [
-            "Estrangular com o antebraço na garganta e o cotovelo acima do ombro dele",
-            "Torcer o braço dele para trás, na altura do ombro, até ele bater",
-            "Prender a cabeça com os dois braços e rolar para as costas dele",
-            "Afastar a cabeça dele para abrir espaço e levantar do chão"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "pontos_atencao.0"
           ],
-          "correta": 0,
+          "enunciado": "O pescoço está no seu braço, e as mãos estão fechadas. Para onde vai o cotovelo?",
+          "alternativas": [
+            "Para o chão, ao lado",
+            "Para cima do ombro dele",
+            "Por baixo da axila dele",
+            "Para junto da sua costela"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: o cotovelo alto fecha o antebraço sobre a garganta.",
-            "Torcer o ombro é outra família de finalização, a de braço.",
-            "Rolar para as costas é o giro (go-behind), não a guilhotina.",
-            "Afastar a cabeça para levantar é uma saída, não um ataque."
+            "Você solta o pescoço.",
+            "Alto, o antebraço corta sem puxar a cabeça.",
+            "Vira outra pegada.",
+            "Baixo, você só puxa o pescoço."
           ]
         },
         {
           "id": "NC05-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual é a posição de partida da guilhotina de cotovelo alto?",
-          "alternativas": [
-            "Guarda fechada, com o braço sob o queixo e a cabeça dele baixa",
-            "Gravata de frente por cima, com as mãos entrelaçadas sob o queixo dele",
-            "Montada por cima, com os dois braços dele presos",
-            "Meia guarda por cima, com o braço dele para cima"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.2"
           ],
-          "correta": 0,
+          "enunciado": "Ele reclamou da nuca e não bateu. Como você fez força?",
+          "alternativas": [
+            "Para o lado, de cotovelo alto",
+            "Aos poucos, com o antebraço",
+            "Reto para cima, de cotovelo baixo",
+            "Com o quadril, virando de lado"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: de baixo, na guarda fechada, com a cabeça dele baixa.",
-            "A gravata de frente por cima é a partida da guilhotina de dez dedos (NC07).",
-            "Montada é por cima e não tem relação com esta guilhotina.",
-            "Meia guarda por cima é a partida do triângulo de braço (NC10)."
+            "Assim ele bateria.",
+            "É o certo.",
+            "Isso dobra o pescoço sem apertar.",
+            "O quadril ajuda o ângulo."
           ]
         },
         {
           "id": "NC05-Q3",
           "tipo": "principio",
-          "enunciado": "Ajustar cotovelo e antebraço antes de apertar. Qual é o princípio principal da técnica?",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "objetivo"
+          ],
+          "enunciado": "O que tem que encostar na garganta?",
           "alternativas": [
-            "Posição",
-            "Espaço",
-            "Base",
-            "Postura"
+            "O osso do seu antebraço",
+            "A palma da mão",
+            "O músculo do ombro",
+            "A dobra do cotovelo"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: posição certa primeiro, aperto depois.",
-            "Espaço é o princípio de quem retém a guarda por baixo.",
-            "Base é de quem está por cima, em passagens.",
-            "Postura ajuda a defender, mas aqui o foco é onde fica o braço."
+            "É a parte fina que fecha o espaço.",
+            "Larga e mole.",
+            "É o Von Flue.",
+            "Isso é por trás, no mata-leão."
           ]
         },
         {
           "id": "NC05-Q4",
-          "tipo": "erro",
-          "enunciado": "O que acontece se você puxar para cima com o cotovelo baixo?",
-          "alternativas": [
-            "Só força o pescoço dele e o antebraço não fecha a garganta",
-            "O aperto fica mais forte, porque o braço sobe reto até o queixo dele",
-            "Ele precisa bater logo, pois a pegada fica mais curta",
-            "Ele solta a cabeça e você ganha as costas dele"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "NC06.passos.0",
+            "reacao_parceiro"
           ],
-          "correta": 0,
+          "enunciado": "Ele empurra a cabeça para o lado, e um braço dele entra junto. O que fazer?",
+          "alternativas": [
+            "Soltar e recomeçar a guarda",
+            "Puxar mais forte para cima",
+            "Empurrar o braço para fora",
+            "Aceitar o braço e fechar com ele"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: sem cotovelo alto, você força o pescoço em vez de estrangular.",
-            "Subir reto, com cotovelo baixo, não aperta mais.",
-            "Pegada curta não faz ninguém bater; pode só machucar.",
-            "Nada leva às costas; ele continua com a cabeça presa."
+            "O pescoço ainda está com você.",
+            "Força a coluna.",
+            "Você abre a pegada.",
+            "A guilhotina arm-in usa esse braço."
           ]
         },
         {
           "id": "NC05-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Ele enfia uma das mãos na sua pegada, junto à cabeça, e o aperto folga. Qual variação você usa?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "reacao_parceiro",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "Você demora a apertar, e ele leva o corpo para o lado contrário ao seu braço. O que ele ganha?",
           "alternativas": [
-            "Guilhotina com braço dentro (NC06), fechando palma com palma",
-            "Guilhotina de dez dedos (NC07), a partir da gravata de frente",
-            "Estrangulamento Von Flue (NC08), por cima do 100 kg",
-            "Estrangulamento D'Arce (FA01), a partir da gravata de frente"
+            "O armlock, no seu braço",
+            "A passagem, sem aperto",
+            "As costas, por trás",
+            "Mais aperto no pescoço"
           ],
-          "correta": 0,
+          "correta": 1,
           "explicacoes": [
-            "Certo: com o braço dentro, a pegada vira a do arm-in.",
-            "A dez dedos parte da gravata de frente, por cima, outra posição.",
-            "O Von Flue é a resposta de quem defende a guilhotina.",
-            "O D'Arce parte da gravata de frente, não da guarda fechada."
-          ],
-          "tecnica_relacionada": "NC06"
+            "Ele quer sair primeiro.",
+            "Vire com ele ou solte e recomponha.",
+            "Você está de frente.",
+            "Desse lado o aperto some."
+          ]
         },
         {
           "id": "NC05-Q6",
-          "tipo": "situacao",
-          "enunciado": "A cabeça dele começa a escapar e ele tenta passar a guarda. O que você ajusta?",
-          "alternativas": [
-            "Manter o antebraço na garganta e puxar para o lado e para cima",
-            "Soltar o punho e empurrar o quadril dele com as mãos",
-            "Abaixar o cotovelo e puxar só para cima",
-            "Esticar as pernas para afastá-lo e soltar o pescoço"
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "G07.passos.2",
+            "objetivo"
           ],
-          "correta": 0,
+          "enunciado": "A guilhotina comum estica e puxa. O que o cotovelo alto muda?",
+          "alternativas": [
+            "O aperto vira puxão reto",
+            "O aperto vem da gola, e não do braço",
+            "O aperto passa para as pernas",
+            "O aperto vira corte de lado"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: puxar para o lado e para cima mantém o pescoço preso.",
-            "Soltar o punho desfaz a pegada.",
-            "Com o cotovelo baixo, o antebraço sai da garganta.",
-            "Esticar as pernas abre espaço para a passagem dele."
+            "É o cotovelo baixo.",
+            "Sem kimono não há gola.",
+            "As pernas só seguram.",
+            "Menos força, e menos carga na nuca."
           ]
         },
         {
           "id": "NC05-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual é a diferença entre a guilhotina de cotovelo alto (NC05) e a com braço dentro (NC06)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "prerequisito"
+          ],
+          "enunciado": "Ele baixou a cabeça dentro da sua guarda. O que o seu braço busca?",
           "alternativas": [
-            "No NC06 um braço dele fica preso junto ao pescoço; no NC05, só o pescoço",
-            "No NC05 um braço dele fica preso junto ao pescoço; no NC06, só o pescoço",
-            "O NC05 é feito por cima da gravata; o NC06, por baixo",
-            "O NC06 usa as mãos entrelaçadas longe do pescoço"
+            "O espaço atrás do ombro",
+            "O espaço no meio das pernas",
+            "O espaço em cima da nuca",
+            "O espaço embaixo do queixo"
           ],
-          "correta": 0,
+          "correta": 3,
           "explicacoes": [
-            "Certo: o arm-in prende pescoço e braço juntos.",
-            "Está invertido: o braço dentro é a marca do NC06.",
-            "Os dois partem da guarda fechada, por baixo.",
-            "Mãos longe do pescoço deixam espaço; é o erro, não a técnica."
-          ],
-          "tecnica_relacionada": "NC06"
+            "É para as costas.",
+            "É raspagem.",
+            "Por cima não há garganta.",
+            "Dali o antebraço chega à garganta."
+          ]
         },
         {
           "id": "NC05-Q8",
-          "tipo": "situacao",
-          "enunciado": "No treino, qual é a forma segura de terminar a guilhotina de cotovelo alto?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.1",
+            "passos.2"
+          ],
+          "enunciado": "O cotovelo subiu, e o braço escorregou do pescoço. O que não estava fechado?",
           "alternativas": [
-            "Puxar para o lado e para cima devagar, soltando no primeiro toque",
-            "Dar um tranco curto no pescoço para fechar logo",
-            "Apertar firme até ele bater duas vezes",
-            "Puxar rápido e soltar só depois de a cabeça virar"
+            "A mão no punho",
+            "A guarda na cintura",
+            "O queixo no peito",
+            "O pé no quadril"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: aperto lento e soltura no primeiro toque protegem o pescoço.",
-            "O tranco força a coluna cervical e pode lesionar.",
-            "Esperar o segundo toque é arriscado para o parceiro.",
-            "Puxar rápido tira o tempo de ele avisar."
+            "Ela é a trava que aguenta a subida.",
+            "A guarda segura o corpo dele.",
+            "O queixo não trava.",
+            "O pé não segura o braço."
           ]
         }
       ],
-      "ancora_memoria": "Cotovelo alto, antebraço na garganta, devagar.",
-      "dica_drill": "1 minuto em dupla: da guarda fechada, o parceiro baixa a cabeça sem resistir. Envolva o pescoço, feche a mão sobre o punho, levante o cotovelo e puxe de leve para o lado. Solte ao primeiro toque. Alterne os lados."
+      "ancora_memoria": "Braço no queixo, mão no punho, cotovelo por cima do ombro, devagar.",
+      "dica_drill": "Um minuto: encaixe, suba o cotovelo e solte sem apertar."
     }
   },
   {
@@ -1192,159 +1386,196 @@
     "origem": "tools/fonte-congelada/nogi.mjs",
     "quiz": {
       "id_tecnica": "NC06",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-18.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-18-a.json",
       "perguntas": [
         {
           "id": "NC06-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Sem kimono, qual é a ideia da guilhotina com braço dentro (arm-in)?",
-          "alternativas": [
-            "Estrangular prendendo a cabeça e um braço dele na mesma pegada",
-            "Prender os dois braços dele de uma vez para ele não poder se defender",
-            "Estrangular só a cabeça e deixar o braço dele livre",
-            "Travar o ombro dele para torcer o braço até ele bater"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "prerequisito"
           ],
-          "correta": 0,
+          "enunciado": "A cabeça dele baixou, e um braço veio junto. O que fazer com esse braço?",
+          "alternativas": [
+            "Torcer para as costas",
+            "Deixar dentro do abraço",
+            "Prender com o seu pé",
+            "Tirar antes de fechar"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: cabeça e um braço presos juntos fecham o espaço.",
-            "A técnica prende um braço, junto com a cabeça, não os dois.",
-            "Com o braço livre, é a guilhotina de cotovelo alto (NC05).",
-            "Torcer o ombro é finalização de braço, outra família."
+            "Isso é kimura.",
+            "O ombro dele ajuda a fechar o aperto.",
+            "O pé cuida do quadril.",
+            "Você perde tempo e o pescoço."
           ]
         },
         {
           "id": "NC06-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "O que precisa estar dentro da sua pegada antes de fechar o arm-in?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "As mãos estavam fechadas, e sobrava ar para ele. Onde estava a pegada?",
           "alternativas": [
-            "A cabeça e um braço dele, juntos",
-            "Só a cabeça, com os dois braços dele fora",
-            "Os dois braços dele, sem a cabeça",
-            "O braço e a perna do mesmo lado dele"
+            "Baixa, longe do pescoço",
+            "Perto da orelha",
+            "Alta, colada no pescoço",
+            "Junto do queixo"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: cabeça e um braço entram juntos na pegada.",
-            "Só a cabeça é a guilhotina de cotovelo alto (NC05).",
-            "Sem a cabeça, não há estrangulamento.",
-            "A perna dele não faz parte da pegada."
+            "Perto, não sobra folga para ele respirar.",
+            "Perto da orelha ainda aperta.",
+            "Colada fecharia.",
+            "Embaixo do queixo é o lugar."
           ]
         },
         {
           "id": "NC06-Q3",
           "tipo": "principio",
-          "enunciado": "Cabeça e braço presos juntos, antes de apertar com os cotovelos. Qual é o princípio principal?",
-          "alternativas": [
-            "Posição",
-            "Espaço",
-            "Ângulo",
-            "Pegadas"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.3"
           ],
-          "correta": 0,
+          "enunciado": "Por que apertar com os cotovelos, e não com as mãos?",
+          "alternativas": [
+            "Eles abrem os dois lados juntos",
+            "Eles fecham os dois lados juntos",
+            "Eles puxam a cabeça para cima",
+            "Eles seguram o quadril dele"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: a posição da cabeça e do braço vem antes do aperto.",
-            "Espaço é o princípio de quem retém a guarda por baixo.",
-            "Ângulo é o princípio de passagens e giros.",
-            "O timing ajuda, mas o centro é a posição da pegada."
+            "Aberto solta.",
+            "A mão só puxa e cansa.",
+            "Isso força a coluna.",
+            "Isso é das pernas."
           ]
         },
         {
           "id": "NC06-Q4",
-          "tipo": "erro",
-          "enunciado": "O que acontece se a pegada ficar longe do pescoço, deixando espaço?",
-          "alternativas": [
-            "Ele tira o braço e a cabeça e escapa",
-            "O aperto fecha mais rápido, porque o braço alonga",
-            "Ele precisa bater, pois o braço preso dói mais",
-            "Você prende o ombro e ele não consegue virar"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "NC05.passos.2",
+            "reacao_parceiro"
           ],
-          "correta": 0,
+          "enunciado": "Ele puxou o braço para fora, e o pescoço ficou sozinho. O que ajustar?",
+          "alternativas": [
+            "Soltar o pescoço e puxar o braço",
+            "Subir o cotovelo por cima do ombro",
+            "Abrir a guarda e levantar",
+            "Levar o cotovelo para perto da barriga"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: o espaço é a saída dele.",
-            "Pegada longe não fecha mais rápido; afrouxa.",
-            "O braço preso, com espaço, não força ele a bater.",
-            "Sem pegada colada, o ombro dele fica livre."
+            "Você troca o certo pelo duvidoso.",
+            "Sem o braço no meio, a de cotovelo alto entra.",
+            "O quadril dele foge.",
+            "Perde o corte."
           ]
         },
         {
           "id": "NC06-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Ele tira o braço para fora da pegada. Qual guilhotina você fecha agora?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.3"
+          ],
+          "enunciado": "Você dá um tranco puxando a cabeça. O que recebe a força?",
           "alternativas": [
-            "Guilhotina de cotovelo alto (NC05), só com o pescoço",
-            "Guilhotina de dez dedos (NC07), em pé na gravata de frente dele",
-            "Mata-leão (C06), já nas costas dele",
-            "Estrangulamento Von Flue (NC08), com o ombro"
+            "A barriga dele",
+            "O seu próprio punho",
+            "O osso do ombro, ao lado",
+            "A coluna do pescoço"
           ],
-          "correta": 0,
+          "correta": 3,
           "explicacoes": [
-            "Certo: com o braço fora, resta a pegada só do pescoço.",
-            "A dez dedos parte da gravata de frente, outra posição.",
-            "O mata-leão exige as costas, que você não tem.",
-            "O Von Flue é a defesa de quem sofre a guilhotina."
-          ],
-          "tecnica_relacionada": "NC05"
+            "Longe.",
+            "O risco é dele.",
+            "Ele divide pouco.",
+            "Aperte aos poucos, fechando os lados."
+          ]
         },
         {
           "id": "NC06-Q6",
-          "tipo": "situacao",
-          "enunciado": "Na luta, ele tenta puxar o braço para fora da guilhotina. O que você faz?",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "FA01.passos.1",
+            "passos.1"
+          ],
+          "enunciado": "O D'Arce também fecha cabeça e braço. Como as suas mãos se fecham aqui?",
           "alternativas": [
-            "Apertar com os cotovelos e fechar a guarda ou prender o quadril",
-            "Soltar o pescoço e puxar só o braço dele",
-            "Afastar as mãos do pescoço para dar espaço",
-            "Afrouxar a guarda para ele subir a cabeça"
+            "Uma palma na outra",
+            "Dedo na gola, por dentro",
+            "Mão no joelho, embaixo",
+            "Uma mão no bíceps"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: cotovelos fecham o espaço e a guarda prende o corpo.",
-            "Soltar o pescoço desfaz a guilhotina.",
-            "Afastar as mãos é o erro de abrir espaço.",
-            "Afrouxar a guarda dá a ele a saída."
-          ],
-          "tecnica_relacionada": "NC05"
+            "No D'Arce é a mão no bíceps.",
+            "Não há kimono.",
+            "Não aperta.",
+            "É o D'Arce."
+          ]
         },
         {
           "id": "NC06-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual é a diferença entre o arm-in (NC06) e a guilhotina de dez dedos (NC07)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "reacao_parceiro"
+          ],
+          "enunciado": "As mãos estão fechadas, e ele tenta recuar o quadril. O que segura ele?",
           "alternativas": [
-            "O arm-in parte da guarda fechada, por baixo; a dez dedos, da gravata de frente, por cima",
-            "O arm-in parte da gravata de frente, por cima, e a dez dedos, da guarda fechada, por baixo, sem kimono",
-            "As duas partem da gravata de frente e mudam só o braço",
-            "O arm-in entrelaça os dedos; a dez dedos prende o braço dele"
+            "Os pés, no chão",
+            "As mãos, no quadril",
+            "O queixo, na nuca",
+            "As pernas, na guarda"
           ],
-          "correta": 0,
+          "correta": 3,
           "explicacoes": [
-            "Certo: posições diferentes, pegadas diferentes.",
-            "Está invertido: a dez dedos é da gravata de frente.",
-            "A posição de partida das duas é diferente.",
-            "Está invertido: quem entrelaça os dedos é a dez dedos."
-          ],
-          "tecnica_relacionada": "NC07"
+            "No chão, ele recua.",
+            "Elas estão no pescoço.",
+            "Não segura o corpo.",
+            "Preso o quadril, a cabeça não sai."
+          ]
         },
         {
           "id": "NC06-Q8",
-          "tipo": "situacao",
-          "enunciado": "No treino, o parceiro bate com a guilhotina apertada. O que você faz?",
-          "alternativas": [
-            "Solta a pegada na hora, sem terminar o aperto",
-            "Dá mais um aperto curto antes de soltar",
-            "Gira o corpo para fechar de vez",
-            "Mantém o aperto até ele dizer pela voz"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.0"
           ],
-          "correta": 0,
+          "enunciado": "Ele apoiou o braço no chão e tirou a cabeça. O que ficou de fora do abraço?",
+          "alternativas": [
+            "O cotovelo, longe da costela",
+            "O queixo dele",
+            "O joelho dele",
+            "O braço dele"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: o primeiro toque manda soltar já.",
-            "O aperto extra pode apagar ou lesionar.",
-            "Girar o corpo aumenta a força no pescoço.",
-            "Esperar a voz demora; o toque é o aviso."
+            "O cotovelo é seu.",
+            "O queixo sozinho não apoia.",
+            "O joelho não entra.",
+            "Dentro, ele não tem como apoiar."
           ]
         }
       ],
-      "ancora_memoria": "Cabeça e braço juntos, cotovelos apertam.",
-      "dica_drill": "1 minuto em dupla: da guarda fechada, o parceiro baixa a cabeça com um braço dentro. Envolva os dois, feche palma com palma perto do pescoço e feche a guarda sem apertar. Solte ao primeiro toque."
+      "ancora_memoria": "Pescoço e braço juntos, palma com palma, guarda, cotovelos apertam.",
+      "dica_drill": "Um minuto: encaixe com o braço dentro, feche e solte."
     }
   },
   {
@@ -1418,158 +1649,196 @@
     "origem": "tools/fonte-congelada/nogi.mjs",
     "quiz": {
       "id_tecnica": "NC07",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-18.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-18-a.json",
       "perguntas": [
         {
           "id": "NC07-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Você está por cima, na gravata de frente, sem kimono. Qual é o objetivo da guilhotina de dez dedos?",
-          "alternativas": [
-            "Estrangular com as mãos entrelaçadas por baixo do queixo dele",
-            "Girar para as costas dele, prendendo a cabeça e um braço dele",
-            "Torcer o braço dele para trás do ombro até ele bater",
-            "Puxar a cabeça para trás com uma só mão e sentar"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.1",
+            "passos.0"
           ],
-          "correta": 0,
+          "enunciado": "O braço passou por baixo do queixo, e você está na gravata de frente. Como fechar as mãos?",
+          "alternativas": [
+            "Com a mão na gola",
+            "Mão com mão, nas costas",
+            "Mão com bíceps, por trás",
+            "Com os dedos entrelaçados"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: as duas mãos entrelaçadas fecham o antebraço na garganta.",
-            "Girar para as costas é o go-behind (NE04), não uma finalização.",
-            "Torcer o braço é outra família de finalização.",
-            "Puxar a cabeça com uma mão só não fecha estrangulamento."
+            "Sem kimono não dá.",
+            "Lá não aperta.",
+            "Isso é o D'Arce.",
+            "É daí que vem o nome."
           ]
         },
         {
           "id": "NC07-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Da gravata de frente por cima, o que você precisa ter antes de entrelaçar as mãos?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Você puxou, e o aperto foi no peito dele. Onde as mãos se fecharam?",
           "alternativas": [
-            "O braço sob o queixo e as duas mãos livres",
-            "A cabeça dele erguida e as mãos dele no seu peito",
-            "As costas dele, com ganchos e cinto de segurança",
-            "A guarda fechada dele, com a cabeça presa"
+            "Abaixo do pescoço",
+            "Atrás da orelha",
+            "Embaixo do queixo",
+            "Em cima da nuca"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: braço sob o queixo e mãos livres para entrelaçar.",
-            "Com a cabeça erguida, o queixo dele sai do alcance.",
-            "Ganchos e cinto são da posição das costas.",
-            "A guarda fechada é a partida da guilhotina de baixo (NC05)."
+            "O antebraço precisa tocar a garganta.",
+            "O aperto não iria ao peito.",
+            "É o lugar certo.",
+            "Também não."
           ]
         },
         {
           "id": "NC07-Q3",
           "tipo": "principio",
-          "enunciado": "Antebraço na garganta e peito na cabeça dele. Qual é o princípio principal?",
-          "alternativas": [
-            "Posição",
-            "Espaço",
-            "Pegadas",
-            "Ângulo"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.2"
           ],
-          "correta": 0,
+          "enunciado": "Para que o seu peito vai na cabeça dele?",
+          "alternativas": [
+            "Para ela levantar",
+            "Para a cabeça não fugir para trás",
+            "Para ela não baixar",
+            "Para a cabeça rodar de lado"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: o corpo certo no lugar certo vem antes de apertar.",
-            "Espaço é o princípio de quem retém a guarda por baixo.",
-            "Base ajuda, mas o centro é a posição do antebraço e do peito.",
-            "Ângulo é o princípio de passagens e giros."
+            "Levantar é o que ele quer.",
+            "Vira a parede contra a qual você puxa.",
+            "Baixa é onde você quer.",
+            "Girando, ele escapa."
           ]
         },
         {
           "id": "NC07-Q4",
-          "tipo": "erro",
-          "enunciado": "O que acontece se você entrelaçar as mãos longe do pescoço dele?",
-          "alternativas": [
-            "Sobra espaço, ele esconde o queixo e gira para sair",
-            "O aperto fecha mais rápido, porque os braços alongam",
-            "Ele precisa bater, pois as mãos longe machucam mais",
-            "O peito cola na cabeça e ele não consegue se mexer"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "FA01.passos.0",
+            "reacao_parceiro"
           ],
-          "correta": 0,
+          "enunciado": "Ele esconde o queixo e gira, e abre um espaço na axila. O que o seu braço faz?",
+          "alternativas": [
+            "Passa pela cintura e pega a perna",
+            "Volta ao queixo, com força",
+            "Entra pela axila, até o pescoço",
+            "Passa pela cabeça e apoia no chão"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: mãos longe deixam espaço e ele esconde o queixo.",
-            "Braços longos afrouxam o aperto, não fecham mais rápido.",
-            "Mãos longe do pescoço não obrigam ninguém a bater.",
-            "Colar o peito é o ponto certo, mas não resolve mãos longe."
+            "Você larga a cabeça.",
+            "O queixo está fechado.",
+            "É o começo do D'Arce.",
+            "Ele se levanta."
           ]
         },
         {
           "id": "NC07-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Ele esconde o queixo e gira. Qual ataque da gravata de frente vem depois?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.3"
+          ],
+          "enunciado": "Você puxa as mãos com um tranco. O que o parceiro sente primeiro?",
           "alternativas": [
-            "Estrangulamento D'Arce (FA01), passando o braço sob a axila dele",
-            "Estrangulamento Von Flue (NC08), com o ombro no pescoço dele por cima",
-            "Mata-leão (C06), já com as costas dele",
-            "Guilhotina de cotovelo alto (NC05), por baixo dele"
+            "Uma falta de ar, aos poucos",
+            "Um estalo na nuca",
+            "O ombro estalar",
+            "Um estalo no joelho"
           ],
-          "correta": 0,
+          "correta": 1,
           "explicacoes": [
-            "Certo: o D'Arce ataca a mesma gravata de frente quando ele gira.",
-            "O Von Flue é a defesa de quem sofre a guilhotina.",
-            "O mata-leão exige as costas, que você ainda não pegou.",
-            "A de cotovelo alto parte da guarda fechada, por baixo."
-          ],
-          "tecnica_relacionada": "FA01"
+            "Aos poucos é sem tranco.",
+            "Devagar, o aperto chega antes da torção.",
+            "O ombro está fora da pegada.",
+            "Longe da pegada."
+          ]
         },
         {
           "id": "NC07-Q6",
-          "tipo": "situacao",
-          "enunciado": "Você está na gravata de frente e ele tenta se levantar. O que você faz?",
-          "alternativas": [
-            "Colar o peito na cabeça dele e puxar as mãos para o peito",
-            "Soltar as mãos e empurrar os ombros dele para trás para abrir espaço",
-            "Levantar o seu peito para puxar mais alto",
-            "Afastar o quadril para dar espaço ao aperto"
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "NC05.passos.2",
+            "passos.2"
           ],
-          "correta": 0,
+          "enunciado": "A de cotovelo alto se faz da guarda. O que muda com esta?",
+          "alternativas": [
+            "Você ataca de lado, pelo 100 kg",
+            "Você ataca de cima, pela frente",
+            "Você está nas costas dele",
+            "Você está por baixo, na guarda"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: o peito pesando na cabeça segura ele embaixo.",
-            "Soltar as mãos desfaz a pegada.",
-            "Levantar o peito tira o peso da cabeça dele.",
-            "Afastar o quadril deixa ele se levantar."
+            "É o Von Flue.",
+            "O peso do peito entra no lugar das pernas.",
+            "De trás é o mata-leão.",
+            "É a outra."
           ]
         },
         {
           "id": "NC07-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual é a diferença entre a guilhotina de dez dedos (NC07) e a de cotovelo alto (NC05)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "O peito está na cabeça, e os dedos estão fechados. Como terminar?",
           "alternativas": [
-            "A dez dedos parte da gravata de frente, por cima; a de cotovelo alto, da guarda fechada, por baixo",
-            "A dez dedos parte da guarda fechada, por baixo, e a de cotovelo alto, da gravata de frente, por cima",
-            "As duas partem da gravata de frente e mudam só a altura do cotovelo",
-            "A dez dedos prende o braço dele; a de cotovelo alto, os dois braços"
+            "Abrir as mãos e sentar",
+            "Trazer as mãos ao peito, aos poucos",
+            "Empurrar as mãos para baixo",
+            "Trazer as mãos ao peito, de uma vez"
           ],
-          "correta": 0,
+          "correta": 1,
           "explicacoes": [
-            "Certo: posições diferentes: uma por cima, a outra por baixo.",
-            "Está invertido: a dez dedos é da gravata por cima.",
-            "A posição de partida das duas não é a mesma.",
-            "Nenhuma das duas prende os braços de propósito; o foco é o pescoço."
-          ],
-          "tecnica_relacionada": "NC05"
+            "O aperto acaba.",
+            "Curto e lento, ele tem tempo de bater.",
+            "Para baixo, sai do pescoço.",
+            "Rápido machuca a coluna."
+          ]
         },
         {
           "id": "NC07-Q8",
-          "tipo": "situacao",
-          "enunciado": "No treino, ele esconde o queixo e gira, e você sente o pescoço dele torcer. O que faz?",
-          "alternativas": [
-            "Soltar as mãos e reposicionar, sem forçar",
-            "Puxar com mais força para ele não sair",
-            "Entrelaçar mais fundo e apertar rápido",
-            "Rolar sobre ele para fechar de vez"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.1",
+            "reacao_parceiro"
           ],
-          "correta": 0,
+          "enunciado": "Ele saiu para trás, com a cabeça inteira. O que estava longe?",
+          "alternativas": [
+            "O seu pé",
+            "O seu peito",
+            "A mão dele",
+            "O peito dele"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: soltar e reposicionar protege o pescoço do parceiro.",
-            "Forçar o pescoço que gira pode lesionar.",
-            "Apertar rápido tira o tempo de ele bater.",
-            "Rolar sobre o pescoço dele aumenta o risco de lesão."
+            "O pé longe até dá mais peso.",
+            "Encostado, ele não tem para onde puxar.",
+            "Isso ajudaria você.",
+            "Ele estava de quatro apoios."
           ]
         }
       ],
-      "ancora_memoria": "Peito na cabeça, mãos fundas, puxe devagar.",
-      "dica_drill": "1 minuto em dupla: o parceiro de quatro, com a cabeça abaixada. Passe o braço sob o queixo, entrelace os dedos, cole o peito na cabeça dele e puxe as mãos ao peito sem apertar. Alterne os lados."
+      "ancora_memoria": "Braço no queixo, dedos entrelaçados, peito na cabeça, mãos ao peito, devagar.",
+      "dica_drill": "Um minuto: encaixe, encoste o peito e solte."
     }
   },
   {
@@ -1640,158 +1909,197 @@
     "origem": "tools/fonte-congelada/nogi.mjs",
     "quiz": {
       "id_tecnica": "NC08",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-18.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-18-a.json",
       "perguntas": [
         {
           "id": "NC08-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Ele segura a guilhotina e você já passou para o 100 kg. Qual é a ideia do Von Flue?",
-          "alternativas": [
-            "Estrangular com o seu ombro no pescoço dele, usando o peso do corpo",
-            "Torcer o cotovelo dele para ele soltar a guilhotina e liberar a cabeça",
-            "Voltar para a guarda e puxar a cabeça para trás",
-            "Rolar por cima dele para ficar com o braço de baixo livre"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "pontos_atencao.0"
           ],
-          "correta": 0,
+          "enunciado": "Ele segura a guilhotina com o braço direito, e você está passando. Para que lado?",
+          "alternativas": [
+            "Para o lado direito dele",
+            "Para o lado de trás, até ficar em pé",
+            "Para lado nenhum, no meio das pernas",
+            "Para o lado do braço esquerdo dele"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: o ombro e o peso fecham o pescoço dele.",
-            "Torcer o cotovelo é outra finalização, de braço.",
-            "Voltar para a guarda mantém você dentro da guilhotina.",
-            "Rolar sobre ele não ataca o pescoço dele."
+            "Desse lado ele aperta mais.",
+            "Puxar a cabeça fecha a guilhotina.",
+            "Na guarda ele tem força.",
+            "É o lado contrário ao braço que prende a cabeça."
           ]
         },
         {
           "id": "NC08-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual é a condição para o Von Flue funcionar?",
-          "alternativas": [
-            "Ele segura a guilhotina e você já passou para o 100 kg",
-            "Ele está de guarda fechada, com os pés cruzados nas suas costas",
-            "Você está nas costas dele, com ganchos",
-            "Ele está em pé, com a cabeça sob o seu braço"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "passos.2"
           ],
-          "correta": 0,
+          "enunciado": "Você pesou o ombro, e quem sentiu o aperto foi você. Onde o seu corpo estava?",
+          "alternativas": [
+            "Em cima do peito",
+            "Do lado certo, fora da guarda",
+            "Do lado do braço que está livre",
+            "Do lado do braço dele"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: com a guarda passada, o ombro chega ao pescoço dele.",
-            "Com os pés cruzados, você ainda não passou a guarda.",
-            "Nas costas, o ataque é o mata-leão, outra posição.",
-            "Em pé, a defesa é outra, como a da guilhotina contra a baiana."
+            "Seria o caminho.",
+            "Fora e do lado certo funciona.",
+            "Ali quem aperta é você.",
+            "Ali é ele que tem a alavanca."
           ]
         },
         {
           "id": "NC08-Q3",
           "tipo": "principio",
-          "enunciado": "Ombro no pescoço e peso do corpo no lugar certo. Qual é o princípio principal?",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.3"
+          ],
+          "enunciado": "De onde vem o aperto do Von Flue?",
           "alternativas": [
-            "Posição",
-            "Espaço",
-            "Pegadas",
-            "Base"
+            "Do ombro com o peso do corpo",
+            "Da mão que puxa a gola",
+            "Das pernas na cintura",
+            "Do antebraço na garganta"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: o lado e o ombro certos fecham o estrangulamento.",
-            "Espaço é o princípio de quem retém a guarda por baixo.",
-            "Sem kimono, a ideia não é segurar, e sim encaixar o ombro.",
-            "A base ajuda, mas o centro é onde o ombro fica."
+            "E do braço dele, que não soltou.",
+            "Não há kimono.",
+            "Você já passou delas.",
+            "Isso é a guilhotina."
           ]
         },
         {
           "id": "NC08-Q4",
-          "tipo": "erro",
-          "enunciado": "O que acontece se você ficar do lado do braço da guilhotina, e não do lado oposto?",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "L18.passos.2",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Ele percebe e solta a sua cabeça. O que você já tem?",
           "alternativas": [
-            "A pegada dele continua apertando e o seu ombro não chega ao pescoço",
-            "O ombro encaixa mais fundo no pescoço dele e ele precisa bater bem logo",
-            "Ele solta a guilhotina sozinho, pois perde o ângulo",
-            "Você passa para as costas dele com facilidade"
+            "O 100 kg, para estabilizar",
+            "As costas dele, para subir",
+            "A guilhotina, para devolver",
+            "A guarda dele, para passar"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: do lado errado você segue na guilhotina dele.",
-            "O ombro não chega ao pescoço; quem aperta é a guilhotina.",
-            "Nada o faz soltar; a pegada dele segue firme.",
-            "Do lado do braço, você fica preso e não vai às costas."
+            "Bloqueie o quadril e siga a luta.",
+            "Ele está de costas no chão.",
+            "Você está de peito nele.",
+            "Você já passou."
           ]
         },
         {
           "id": "NC08-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Ele solta a guilhotina para se defender do seu ombro. O que vem depois?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.1",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Você tenta arrancar a cabeça enquanto passa. O que a guilhotina faz?",
           "alternativas": [
-            "Controle do 100 kg (L18), firmando a posição",
-            "Voltar para a guarda dele para tentar de novo",
-            "Levantar e recuar para recomeçar em pé",
-            "Guilhotina de cotovelo alto (NC05), por cima dele"
+            "Abre sozinha",
+            "Fica igual",
+            "Vai para o ombro",
+            "Fecha mais"
           ],
-          "correta": 0,
+          "correta": 3,
           "explicacoes": [
-            "Certo: ele soltou e você segura o 100 kg.",
-            "Voltar para a guarda joga fora a passagem.",
-            "Levantar e recuar desfaz o ganho de posição.",
-            "A de cotovelo alto parte de baixo, da guarda fechada."
-          ],
-          "tecnica_relacionada": "L18"
+            "Puxar é o que ele espera.",
+            "O puxão ajuda ele.",
+            "Ela sobe no pescoço.",
+            "Cabeça no peito dele, o braço perde força."
+          ]
         },
         {
           "id": "NC08-Q6",
-          "tipo": "situacao",
-          "enunciado": "Você está no 100 kg com a cabeça colada ao peito dele, e ele segura a guilhotina. O que faz?",
-          "alternativas": [
-            "Empurrar o ombro no pescoço dele e pressionar com o peso, devagar",
-            "Puxar a cabeça para trás com força para tentar sair do aperto dele",
-            "Levantar o quadril para tirar o peso de cima dele",
-            "Trocar para o lado do braço dele de novo"
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "S20.passos.3",
+            "objetivo"
           ],
-          "correta": 0,
+          "enunciado": "A defesa da guilhotina tira o aperto e termina no 100 kg. O que o Von Flue acrescenta?",
+          "alternativas": [
+            "Ele precisa da força do braço",
+            "Ele começa da guarda fechada",
+            "Ele usa a teimosia do outro",
+            "Ele dispensa passar a guarda"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: ombro no pescoço e peso do corpo, sem tranco.",
-            "Puxar a cabeça aperta mais a guilhotina dele.",
-            "Tirar o peso devolve o espaço para ele.",
-            "Trocar de lado leva você de volta ao erro."
+            "É o peso que faz.",
+            "Você está fora dela.",
+            "Se ele largar logo, é só a defesa.",
+            "Passar é o começo."
           ]
         },
         {
           "id": "NC08-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual é a diferença entre o Von Flue (NC08) e a guilhotina de cotovelo alto (NC05)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Você está no 100 kg, e ele ainda abraça a sua cabeça. Onde pôr o ombro?",
           "alternativas": [
-            "O Von Flue responde à guilhotina, por cima; o NC05 é ataque feito de baixo",
-            "O Von Flue é feito de baixo, na guarda fechada, e o NC05, por cima do 100 kg",
-            "O Von Flue usa o braço no pescoço dele e o NC05 usa o ombro",
-            "Os dois partem do 100 kg e mudam só a pressão do corpo"
+            "No osso do quadril dele",
+            "No chão, ao lado",
+            "Na barriga dele",
+            "No pescoço dele"
           ],
-          "correta": 0,
+          "correta": 3,
           "explicacoes": [
-            "Certo: um é a resposta por cima, o outro é o ataque por baixo.",
-            "Está invertido: o Von Flue é por cima.",
-            "Está invertido: o NC05 usa o braço; o NC08, o ombro.",
-            "O NC05 parte da guarda fechada, por baixo."
-          ],
-          "tecnica_relacionada": "NC05"
+            "Não alcança o pescoço.",
+            "O peso some.",
+            "Baixo demais.",
+            "Entre o braço dele e o seu ombro, o pescoço fecha."
+          ]
         },
         {
           "id": "NC08-Q8",
-          "tipo": "situacao",
-          "enunciado": "Como aplicar a pressão do ombro do Von Flue no treino?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.3"
+          ],
+          "enunciado": "O ombro estava no lugar, e você cansou o braço sem resultado. O que ficou nos seus joelhos?",
           "alternativas": [
-            "Devagar, com o peso do corpo, soltando no primeiro toque",
-            "Com um impulso rápido do quadril para fechar logo",
-            "Com o antebraço empurrando a garganta dele",
-            "Com um balanço do corpo para ganhar força"
+            "O peso",
+            "A pegada",
+            "O aperto",
+            "A cabeça"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: pressão lenta e soltura no primeiro toque.",
-            "O impulso rápido tira o tempo de ele bater.",
-            "Empurrar a garganta com o antebraço é outro aperto e perigoso.",
-            "O balanço dá tranco no pescoço do parceiro."
+            "Tire dos joelhos e ponha no ombro, aos poucos.",
+            "A pegada é dele.",
+            "O aperto vem do ombro.",
+            "Ela está no peito dele."
           ]
         }
       ],
-      "ancora_memoria": "Passou, lado certo, ombro no pescoço.",
-      "dica_drill": "1 minuto em dupla: o parceiro segura a guilhotina frouxa. Passe para o 100 kg, cole a cabeça no peito dele e apoie o ombro no pescoço sem pressionar. Solte quando ele sinalizar. Alterne os lados."
+      "ancora_memoria": "Passo para o lado contrário, cabeça no peito, ombro no pescoço, peso devagar.",
+      "dica_drill": "Um minuto: ele segura a cabeça, você passa e encosta o ombro."
     }
   },
   {
@@ -1867,158 +2175,196 @@
     "origem": "tools/fonte-congelada/nogi.mjs",
     "quiz": {
       "id_tecnica": "NC09",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-18.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-18-a.json",
       "perguntas": [
         {
           "id": "NC09-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Na guarda fechada, sem kimono, você senta rápido contra ele. Que dupla ameaça isso cria?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.1",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Você subiu para a raspagem de quadril, e ele pôs a mão no chão atrás. O que fazer?",
           "alternativas": [
-            "Raspar pelo quadril ou pegar o pescoço se ele apoiar a mão",
-            "Abrir a guarda ou levantar pelo lado da mão dele",
-            "Puxar os dois punhos ou rolar para as costas",
-            "Empurrar o peito ou cruzar os pés mais alto"
+            "Buscar o pescoço",
+            "Voltar a deitar",
+            "Puxar a mão do chão",
+            "Empurrar mais o quadril"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: se ele não apoia, cai; se apoia, o pescoço fica aberto.",
-            "Abrir a guarda deixa ele levantar antes de você.",
-            "Rolar para as costas não acontece com ele de frente.",
-            "Empurrar o peito ajuda a postura que ele quer."
+            "A mão que defenderia está no chão.",
+            "Você perde a chance que criou.",
+            "O peso dele está nela.",
+            "Com o apoio, a raspagem morreu."
           ]
         },
         {
           "id": "NC09-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Ele está com a postura alta na sua guarda fechada. Qual é a primeira ação?",
-          "alternativas": [
-            "Sentar rápido e armar a raspagem de quadril",
-            "Envolver o pescoço dele antes de ele reagir",
-            "Soltar a guarda e esperar o apoio da mão dele",
-            "Puxar a cabeça dele para baixo e rolar de costas"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "passos.1"
           ],
-          "correta": 0,
+          "enunciado": "Você cansou empurrando, e ele nem se moveu. O que já tinha acontecido?",
+          "alternativas": [
+            "Ele já tinha baixado o queixo",
+            "Ele já tinha caído de lado",
+            "Ele já tinha apoiado a mão",
+            "Ele já tinha soltado a guarda"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: a raspagem armada é que faz ele apoiar a mão.",
-            "Sem a raspagem armada, o pescoço dele não está exposto.",
-            "Soltar a guarda desfaz a posição e o ataque.",
-            "Rolar de costas puxando a cabeça é outra técnica, fora desta."
+            "O queixo não segura a raspagem.",
+            "Então você teria raspado.",
+            "O apoio é o sinal para trocar de ataque.",
+            "A guarda é sua."
           ]
         },
         {
           "id": "NC09-Q3",
           "tipo": "principio",
-          "enunciado": "Esperar a mão dele apoiar no chão para trocar de ataque. Qual é o princípio principal?",
-          "alternativas": [
-            "Timing",
-            "Espaço",
-            "Base",
-            "Ângulo"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.2",
+            "objetivo"
           ],
-          "correta": 0,
+          "enunciado": "Por que juntar a raspagem com a guilhotina?",
+          "alternativas": [
+            "A defesa de uma também para a outra",
+            "A defesa de uma entrega a outra",
+            "As duas usam a gola",
+            "As duas cansam menos"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: a troca vale no instante em que ele apoia a mão.",
-            "Espaço é o princípio de quem retém a guarda por baixo.",
-            "Base é de quem passa por cima.",
-            "Ângulo é de passagens e giros, não desta troca."
+            "Aí não valeria a pena.",
+            "Com a mão no chão, cadê a mão do pescoço?",
+            "Sem kimono.",
+            "O motivo é o dilema."
           ]
         },
         {
           "id": "NC09-Q4",
-          "tipo": "erro",
-          "enunciado": "O que acontece se você insistir na raspagem depois de ele apoiar a mão?",
-          "alternativas": [
-            "Ele segura a raspagem com a mão no chão e você perde a guilhotina",
-            "A raspagem sai mais fácil, porque ele perdeu a base do tronco dele",
-            "A mão apoiada solta sozinha e ele cai de lado",
-            "Ele fica com o pescoço mais protegido, mas você monta"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "NC05.passos.2",
+            "passos.3"
           ],
-          "correta": 0,
+          "enunciado": "O pescoço está no seu braço, e ele tenta se erguer. O que deixa o aperto melhor?",
+          "alternativas": [
+            "O cotovelo junto da barriga",
+            "A mão aberta na nuca",
+            "O pé no chão, longe",
+            "O cotovelo por cima do ombro"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: com a mão firme, a raspagem trava e a chance da guilhotina passa.",
-            "A mão no chão é justamente o que segura a raspagem.",
-            "Uma mão apoiada não solta por si só.",
-            "Com a mão firme, você não monta."
+            "Só puxa a cabeça.",
+            "Não fecha.",
+            "O quadril dele foge.",
+            "Alto, ele corta sem puxar a cabeça."
           ]
         },
         {
           "id": "NC09-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Você envolveu o pescoço e fechou a guarda. Qual é a sequência natural?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.0"
+          ],
+          "enunciado": "Você senta devagar, sem ameaça de verdade. O que ele faz?",
           "alternativas": [
-            "Guilhotina de cotovelo alto (NC05), puxando devagar",
-            "Mata-leão (C06), depois de pegar as costas e os ganchos",
-            "Estrangulamento D'Arce (FA01), pelo braço dele",
-            "Estrangulamento Von Flue (NC08), de cima"
+            "Apoia a mão na hora",
+            "Não precisa apoiar",
+            "Cai para trás",
+            "Entrega o pescoço"
           ],
-          "correta": 0,
+          "correta": 1,
           "explicacoes": [
-            "Certo: com o pescoço envolvido, vem a guilhotina de cotovelo alto.",
-            "O mata-leão exige as costas, que você não tem.",
-            "O D'Arce parte da gravata de frente por cima.",
-            "O Von Flue é a resposta de quem sofre a guilhotina."
-          ],
-          "tecnica_relacionada": "NC05"
+            "Só apoia quem está caindo.",
+            "Sem susto, a mão continua defendendo.",
+            "Devagar não derruba.",
+            "O pescoço aparece com o apoio."
+          ]
         },
         {
           "id": "NC09-Q6",
-          "tipo": "situacao",
-          "enunciado": "Você sentou para a raspagem e ele apoiou a mão no chão. O que você faz?",
-          "alternativas": [
-            "Envolver o pescoço com o braço e puxar a guilhotina devagar",
-            "Empurrar mais forte o quadril para tentar raspar",
-            "Soltar o braço dele e voltar para a guarda fechada",
-            "Virar de bruços para levantar e recomeçar"
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "R03.passos.0",
+            "objetivo"
           ],
-          "correta": 0,
+          "enunciado": "A raspagem de quadril sozinha quer derrubar. O que ela é nesta técnica?",
+          "alternativas": [
+            "A defesa",
+            "O descanso",
+            "O fim",
+            "A isca"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: a mão apoiada abre o pescoço para a guilhotina.",
-            "Empurrar mais é o erro de insistir na raspagem.",
-            "Soltar e voltar desperdiça a abertura que ele deu.",
-            "Virar de bruços entrega as costas."
+            "Você está atacando.",
+            "Dá trabalho.",
+            "O fim é a guilhotina.",
+            "Se ele não apoiar, ela derruba mesmo."
           ]
         },
         {
           "id": "NC09-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual é a diferença entre a raspagem de quadril simples (R03) e esta (NC09)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "passos.1"
+          ],
+          "enunciado": "O braço já deu a volta no pescoço. O que não deixa ele recuar?",
           "alternativas": [
-            "A simples termina montado; esta troca para a guilhotina se ele apoia a mão",
-            "A simples termina na guilhotina de cotovelo alto; esta termina montado em cima dele",
-            "As duas terminam montado, mudando só o lado da mão",
-            "Esta é feita em pé; a simples, sentado"
+            "O queixo, ou o peito colado",
+            "A mão, presa no chão",
+            "O pé, solto no ar",
+            "A guarda, ou o quadril preso"
           ],
-          "correta": 0,
+          "correta": 3,
           "explicacoes": [
-            "Certo: a NC09 acrescenta o plano B da guilhotina.",
-            "Está invertido: a raspagem simples termina montado.",
-            "A NC09 termina em finalização quando ele apoia a mão.",
-            "As duas partem da guarda fechada, sentados."
-          ],
-          "tecnica_relacionada": "R03"
+            "O corpo dele sai.",
+            "Ela só levantou você.",
+            "Solto ele recua.",
+            "Sem o quadril dele, a cabeça escapa."
+          ]
         },
         {
           "id": "NC09-Q8",
-          "tipo": "situacao",
-          "enunciado": "Ao puxar a guilhotina depois da raspagem, como você aperta no treino?",
-          "alternativas": [
-            "Devagar, soltando no primeiro toque",
-            "Com um tranco curto, para fechar logo",
-            "Com impulso de quadril, para ele não escapar",
-            "Firme até ele bater duas vezes"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.3"
           ],
-          "correta": 0,
+          "enunciado": "O parceiro saiu com o pescoço duro no dia seguinte. O que você fez no fim?",
+          "alternativas": [
+            "Parou logo no tapa",
+            "Prendeu o quadril com as pernas",
+            "Subiu para a raspagem",
+            "Puxou de repente, com tranco"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: aperto lento protege o pescoço do parceiro.",
-            "O tranco força a coluna cervical e pode lesionar.",
-            "O impulso tira o tempo de ele avisar.",
-            "O segundo toque é tarde demais para o pescoço."
+            "É o certo.",
+            "Isso é seguro.",
+            "Não toca o pescoço.",
+            "Aperte devagar e pare no tapa."
           ]
         }
       ],
-      "ancora_memoria": "Raspa, apoiou a mão, guilhotina.",
-      "dica_drill": "1 minuto em dupla: da guarda fechada, sente para a raspagem de quadril. Quando o parceiro apoiar a mão, envolva o pescoço e feche a guarda, sem apertar. Alterne os lados."
+      "ancora_memoria": "Sento, ameaço a raspagem, ele apoia, abraço o pescoço, prendo, aperto devagar.",
+      "dica_drill": "Um minuto: ameace a raspagem, toque o pescoço e volte."
     }
   },
   {
@@ -2092,158 +2438,197 @@
     },
     "quiz": {
       "id_tecnica": "NC10",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-18.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-18-a.json",
       "perguntas": [
         {
           "id": "NC10-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Você está na meia guarda por cima e o braço dele subiu junto à cabeça. O que o triângulo de braço pede?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Ele empurra o seu peito com a mão na meia guarda. Para onde levar esse braço?",
           "alternativas": [
-            "Soltar a perna da meia guarda e só então apertar",
-            "Apertar logo, com a perna ainda na meia guarda",
-            "Baixar o braço dele e cortar o joelho por cima",
-            "Sentar na meia guarda e puxar a cabeça dele"
+            "Para cima, junto da cabeça",
+            "Para o seu ombro, por cima",
+            "Para baixo, junto do quadril",
+            "Para fora, longe do corpo"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: com a perna livre, você cai de lado e o aperto ganha força.",
-            "Preso na meia guarda, o aperto perde ângulo e ele vira.",
-            "Baixar o braço desfaz o triângulo que já estava pronto.",
-            "Sentar tira o peso de cima do pescoço dele."
+            "O ombro dele vira um lado do aperto.",
+            "Longe da cabeça ele escapa.",
+            "Longe do pescoço.",
+            "Isso pede armlock ou kimura."
           ]
         },
         {
           "id": "NC10-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "O que precisa estar pronto antes do triângulo de braço na meia guarda?",
-          "alternativas": [
-            "Braço dele levantado junto à cabeça e a cabeça presa",
-            "Underhook do lado de longe e o joelho pronto para cortar",
-            "Mãos nos joelhos dele, com você em pé",
-            "Cinto de segurança e ganchos nas costas dele"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.2"
           ],
-          "correta": 0,
+          "enunciado": "Você apertou com tudo, e ele aguentou sem bater. Onde estava a sua perna?",
+          "alternativas": [
+            "Montada, do outro lado",
+            "Esticada, longe dele",
+            "Já fora, ao lado dele",
+            "Ainda presa na meia"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: braço para cima e cabeça presa formam o triângulo.",
-            "Underhook com joelho pronto é a base do corte (NC02).",
-            "Segurar os joelhos em pé é o início do toreando (NC03).",
-            "Cinto e ganchos são da posição das costas."
+            "Também funcionaria.",
+            "Longe ainda dá ângulo.",
+            "Dali o aperto funciona.",
+            "Preso, o seu corpo não chega ao ângulo."
           ]
         },
         {
           "id": "NC10-Q3",
           "tipo": "principio",
-          "enunciado": "Passar a perna para fora antes de apertar. Qual é o princípio principal?",
-          "alternativas": [
-            "Posição",
-            "Espaço",
-            "Pegadas",
-            "Timing"
+          "raciocinio": "explicar",
+          "apoio": [
+            "objetivo",
+            "pontos_atencao.0"
           ],
-          "correta": 0,
+          "enunciado": "O que aperta os dois lados do pescoço?",
+          "alternativas": [
+            "As suas duas mãos",
+            "A gola e a manga",
+            "O seu braço e o ombro dele",
+            "A sua perna e o chão"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: a posição da perna e do braço decide se o aperto funciona.",
-            "Espaço é o princípio de quem retém a guarda por baixo.",
-            "A pegada fechada ajuda, mas o centro é a posição do corpo.",
-            "O timing ajuda, mas o centro é a posição."
+            "As mãos só travam.",
+            "Sem kimono.",
+            "Por isso o braço dele fica colado na cabeça.",
+            "A perna nem encosta."
           ]
         },
         {
           "id": "NC10-Q4",
-          "tipo": "erro",
-          "enunciado": "O que acontece se você apertar ainda preso na meia guarda?",
-          "alternativas": [
-            "O aperto perde força e ele usa a perna presa para virar e escapar",
-            "O aperto fica mais forte, pois a perna presa o segura",
-            "Ele precisa bater, pois a perna presa dói mais",
-            "Você ganha o 100 kg sem terminar a passagem"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "L04.passos.3",
+            "passos.2"
           ],
-          "correta": 0,
+          "enunciado": "A pegada está fechada, e a perna acabou de sair. Onde o seu corpo termina?",
+          "alternativas": [
+            "Colado e baixo, atrás dele",
+            "Fechado e baixo, embaixo dele",
+            "Em cima dele, reto e alto",
+            "Baixo e pesado, do lado dele"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: com a perna dentro, o aperto não fecha e ele vira.",
-            "Estando preso, o seu corpo não ajuda o aperto.",
-            "A perna presa não obriga ele a bater.",
-            "Preso na meia guarda, você ainda não passou."
+            "Ele está de costas no chão.",
+            "Você está por cima.",
+            "Alto, o aperto afrouxa.",
+            "É o final do triângulo de braço comum."
           ]
         },
         {
           "id": "NC10-Q5",
-          "tipo": "continuacao",
-          "enunciado": "A sua perna saiu e você caiu de lado, com o braço dele ainda junto ao pescoço. Qual é a sequência natural?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "reacao_parceiro",
+            "passos.1"
+          ],
+          "enunciado": "Você empurra o braço para cima, mas não fecha a pegada logo. O que ele faz?",
           "alternativas": [
-            "Katagatame (triângulo de mão, L04), do 100 kg",
-            "Passagem cortando o joelho (NC02), a partir da meia guarda",
-            "Raspagem de quadril (R03), a partir da guarda fechada",
-            "Guilhotina de cotovelo alto (NC05), por baixo dele"
+            "Deixa o braço no alto",
+            "Leva o braço para as costas",
+            "Tira a perna do meio",
+            "Puxa o braço para o peito"
           ],
-          "correta": 0,
+          "correta": 3,
           "explicacoes": [
-            "Certo: do 100 kg, o braço dele atravessa o pescoço no katagatame.",
-            "O corte de joelho parte da meia guarda; você já saiu dela.",
-            "A raspagem de quadril parte de baixo, da guarda fechada.",
-            "A guilhotina de cotovelo alto também parte de baixo."
-          ],
-          "tecnica_relacionada": "L04"
+            "Ele sente o perigo.",
+            "Seria pior para ele.",
+            "Ela é a defesa dele.",
+            "A sua cabeça segura o braço enquanto a mão chega."
+          ]
         },
         {
           "id": "NC10-Q6",
-          "tipo": "situacao",
-          "enunciado": "Você empurrou o braço dele para cima da cabeça. Qual é o próximo passo?",
-          "alternativas": [
-            "Passar o braço por trás do pescoço e fechar a pegada",
-            "Apertar logo, com a perna ainda presa na meia guarda",
-            "Soltar o braço dele para cortar o joelho",
-            "Sentar na meia guarda e esperar ele reagir"
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "FA01.passos.0",
+            "passos.1"
           ],
-          "correta": 0,
+          "enunciado": "O D'Arce entra pela axila, com ele de frente. Por onde o seu braço entra aqui?",
+          "alternativas": [
+            "Por dentro da perna",
+            "Pela axila, com ele de frente",
+            "Pela nuca, com ele de costas",
+            "Por cima do peito"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: a pegada fechada vem antes de passar a perna.",
-            "Apertar preso na meia guarda é o erro comum.",
-            "Soltar o braço desfaz o triângulo de braço.",
-            "Esperar dá tempo de ele abaixar o braço."
+            "Não chega ao pescoço.",
+            "É o D'Arce.",
+            "Você está por cima, e ele olha para o teto.",
+            "Por cima não fecha."
           ]
         },
         {
           "id": "NC10-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual é a diferença entre o triângulo de braço (NC10) e o katagatame do 100 kg (L04)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Cabeça e braço estão presos, mas a sua perna continua na meia. O que fazer?",
           "alternativas": [
-            "O NC10 sai da meia guarda por cima; o L04, já do 100 kg",
-            "O NC10 aperta de dentro da meia guarda; o L04, já montado",
-            "O NC10 começa no 100 kg; o L04, na meia guarda por cima",
-            "Os dois partem da meia guarda e mudam só a pegada"
+            "Soltar a pegada e tirar a perna",
+            "Manter a pegada e tirar a perna",
+            "Apertar assim mesmo",
+            "Voltar para a guarda dele"
           ],
-          "correta": 0,
+          "correta": 1,
           "explicacoes": [
-            "Certo: o aperto é parecido; o que muda é de onde você sai e a perna que precisa soltar antes.",
-            "No NC10 a perna sai da meia guarda antes do aperto, e o L04 é do 100 kg.",
-            "Está invertido: o NC10 é que parte da meia guarda.",
-            "O L04 parte do 100 kg, não da meia guarda."
-          ],
-          "tecnica_relacionada": "L04"
+            "Ele baixa o braço.",
+            "Com o tronco preso, ele não consegue impedir.",
+            "Você cansa sem ângulo.",
+            "É andar para trás."
+          ]
         },
         {
           "id": "NC10-Q8",
-          "tipo": "situacao",
-          "enunciado": "No treino, o parceiro bate quando você aperta o triângulo de braço. O que você faz?",
-          "alternativas": [
-            "Soltar a pegada na hora, sem terminar o aperto",
-            "Dar mais um aperto curto antes de soltar",
-            "Segurar até ele parar de se mexer",
-            "Pedir que ele confirme antes de soltar"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.0",
+            "reacao_parceiro"
           ],
-          "correta": 0,
+          "enunciado": "Ele respirava bem dentro do aperto. O que havia entre o ombro dele e a cabeça?",
+          "alternativas": [
+            "O queixo dele",
+            "O seu braço",
+            "O chão",
+            "Um espaço"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: o primeiro toque manda soltar já.",
-            "O aperto extra pode apagar ou lesionar.",
-            "Segurar até parar é esperar o apagão.",
-            "Confirmar demora; o toque já é o aviso."
+            "O queixo está na frente.",
+            "Ele fica do outro lado.",
+            "O chão fica atrás.",
+            "O braço dele colado na cabeça tira a folga."
           ]
         }
       ],
-      "ancora_memoria": "Braço para cima, perna para fora, aperta.",
-      "dica_drill": "1 minuto em dupla: da meia guarda por cima, o parceiro com o braço levantado. Passe o braço atrás do pescoço, feche a pegada, tire a perna e caia de lado, sem apertar. Alterne os lados."
+      "ancora_memoria": "Braço dele na cabeça, fecho por trás, tiro a perna, caio de lado, aperto.",
+      "dica_drill": "Um minuto: suba o braço, feche a pegada e solte."
     }
   }
 ]

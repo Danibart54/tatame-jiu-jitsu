@@ -70,158 +70,197 @@
     },
     "quiz": {
       "id_tecnica": "FA01",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-16.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-16-a.json",
       "perguntas": [
         {
           "id": "FA01-Q1",
-          "tipo": "objetivo",
-          "enunciado": "O que o D'Arce busca?",
-          "alternativas": [
-            "Torcer o ombro prendendo o braço dele nas costas, com a perna",
-            "Estrangular com o braço por baixo da axila e do pescoço dele",
-            "Estrangular com as duas mãos entrelaçadas sob o queixo dele",
-            "Estrangular sentado ao lado, com as pernas nas costas e na nuca"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "pontos_atencao.0"
           ],
-          "correta": 1,
+          "enunciado": "Você tem a gravata de frente, com o braço dele dentro. Até onde vai o seu braço?",
+          "alternativas": [
+            "Até o ombro encostar nele",
+            "Até a mão tocar o queixo",
+            "Até o punho chegar na nuca",
+            "Até o cotovelo sair do outro lado"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "É a tarikoplata (FA10), que torce o ombro e não estrangula.",
-            "Isso é certo: o braço entra fundo e o ombro fecha o pescoço.",
-            "É a guilhotina de dez dedos (NC07), com outra pegada.",
-            "É a gravata peruana (FA08), que usa a pressão das pernas."
+            "Fundo, sobra mão para chegar ao bíceps.",
+            "Raso, ele esconde o pescoço.",
+            "A nuca não é o alvo.",
+            "Passa do ponto e abre folga."
           ]
         },
         {
           "id": "FA01-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual é o pré-requisito para entrar no D'Arce?",
-          "alternativas": [
-            "Cabeça dele controlada de frente e um braço dentro do laço",
-            "Costas já pegadas, com os dois ganchos fechados",
-            "Guarda fechada, com a gola dele já cruzada no seu punho",
-            "100 kg firme, com o joelho sobre a barriga dele"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
           ],
-          "correta": 0,
+          "enunciado": "Você apertou, e ele só baixou o queixo e respirou. Como o braço entrou?",
+          "alternativas": [
+            "Por trás, com a mão na cabeça",
+            "Por baixo, pela axila",
+            "Fundo, na linha do ombro",
+            "Raso, parando no queixo"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: sem o braço dele dentro, não há por onde o seu braço passar.",
-            "Das costas você usa o mata-leão, não o D'Arce.",
-            "É a entrada do estrangulamento de gola (G01), outra posição.",
-            "No 100 kg o braço dele não está dentro de uma gravata de frente."
+            "A outra mão vai lá mesmo.",
+            "É o caminho certo.",
+            "Assim ele não respiraria bem.",
+            "Um palmo a mais, e o pescoço fica sem proteção."
           ]
         },
         {
           "id": "FA01-Q3",
           "tipo": "principio",
-          "enunciado": "Como o D'Arce fecha o aperto no pescoço?",
-          "alternativas": [
-            "Puxando o braço para trás com força, sem fechar as mãos",
-            "Levantando o quadril e empurrando a cabeça dele para longe",
-            "Girando o punho dele para dentro até o pescoço ceder",
-            "Espremendo os cotovelos, com o ombro colado ao pescoço dele"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "objetivo"
           ],
-          "correta": 3,
+          "enunciado": "O que fecha o lado do pescoço que o seu braço não alcança?",
+          "alternativas": [
+            "A cabeça sua, apoiada na dele",
+            "O joelho seu, apoiado no chão",
+            "O próprio ombro dele",
+            "A gola do kimono"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Puxar só com o braço cansa e deixa um vão para ele respirar.",
-            "Empurrar a cabeça abre espaço e desfaz o encaixe no pescoço.",
-            "Girar o punho é a chave de punho (FA12), outra técnica.",
-            "Certo: posição e pegada fecham o espaço; não é força do braço."
+            "Ela ajuda, mas não fecha.",
+            "O joelho só dá base.",
+            "Por isso o braço dele fica dentro da gravata.",
+            "Funciona até sem kimono."
           ]
         },
         {
           "id": "FA01-Q4",
-          "tipo": "erro",
-          "enunciado": "Seu braço passa raso, na altura do queixo. O que acontece?",
-          "alternativas": [
-            "O aperto fica igual e só o lado do ombro muda",
-            "O braço dele sobe e você ganha as costas na hora",
-            "Ele esconde o pescoço e o aperto não pega",
-            "Você prende o ombro dele e vira uma chave de braço"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "FA02.passos.0",
+            "reacao_parceiro"
           ],
-          "correta": 2,
+          "enunciado": "Ele recolhe o braço e ergue a cabeça. Por onde o seu braço pode entrar agora?",
+          "alternativas": [
+            "Pela axila, saindo na mão",
+            "Pelo pescoço, saindo na axila",
+            "Pelas costas, saindo na faixa",
+            "Pelo lado da perna, até o joelho"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Raso, o ombro não encaixa; o aperto perde força.",
-            "Ganhar as costas pede outra ação; raso, o braço só escorrega.",
-            "Certo: raso, o braço não fecha o ombro contra o pescoço.",
-            "O braço raso não prende o ombro de ninguém."
+            "A mão não estrangula.",
+            "É o caminho do anaconda.",
+            "Longe do pescoço.",
+            "Isso é uma queda."
           ]
         },
         {
           "id": "FA01-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Ele esconde o braço e levanta a cabeça, mas a sua pegada continua fechada. Como recuperar o aperto?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.3"
+          ],
+          "enunciado": "Você puxa o pescoço para cima em vez de espremer. O que ele ganha?",
           "alternativas": [
-            "Abrir a pegada e puxar a cabeça com força",
-            "Rolar sobre o ombro para o lado do braço preso",
-            "Soltar a cabeça e voltar a ficar em pé",
-            "Sentar de frente e cruzar os pés na cintura dele"
+            "Aperto mais rápido",
+            "Folga dos lados",
+            "Dor na barriga",
+            "Força nas pernas"
           ],
           "correta": 1,
           "explicacoes": [
-            "Abrir a pegada deixa o pescoço livre.",
-            "Certo: o rolamento aproveita a mesma pegada; é a anaconda (FA02).",
-            "Em pé, você recomeça do zero.",
-            "De frente, o ângulo do aperto desaparece."
-          ],
-          "tecnica_relacionada": "FA02"
+            "Puxando, o aperto some.",
+            "Espremer fecha os dois lados de uma vez.",
+            "Puxar não chega lá.",
+            "As pernas não mudam."
+          ]
         },
         {
           "id": "FA01-Q6",
-          "tipo": "situacao",
-          "enunciado": "O parceiro levanta a cabeça e esconde o braço. Qual ajuste mantém o D'Arce?",
-          "alternativas": [
-            "Descer o ombro e entrar mais fundo sob a axila",
-            "Soltar a pegada no bíceps para ganhar espaço",
-            "Levantar o queixo dele com a mão livre para abrir espaço",
-            "Ficar em pé e esperar ele baixar a cabeça de novo"
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "FA02.passos.2",
+            "passos.3"
           ],
-          "correta": 0,
+          "enunciado": "No anaconda você rola para o lado do braço preso. O que termina o D'Arce?",
+          "alternativas": [
+            "Sentar de frente e espremer",
+            "Deitar de lado e espremer",
+            "Rolar por cima do ombro",
+            "Ficar em pé e puxar"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: mais fundo, o ombro volta a fechar o pescoço.",
-            "Sem a pegada no bíceps, o braço de baixo fica solto.",
-            "Levantar o queixo dele ajuda ele a tirar a cabeça.",
-            "Esperar solta o controle e ele endireita a postura."
+            "Isso é a guilhotina.",
+            "O corpo fica junto, sem rolamento.",
+            "É o final do outro.",
+            "Em pé, ele levanta junto."
           ]
         },
         {
           "id": "FA01-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual a diferença de pegada entre o D'Arce e a guilhotina de dez dedos?",
-          "alternativas": [
-            "D'Arce: mãos entrelaçadas sob o queixo. Dez dedos: braço sob a axila",
-            "As duas passam o braço sob a axila; só muda o lado do corpo",
-            "As duas entrelaçam as mãos; o D'Arce só gira o quadril",
-            "D'Arce: braço sob a axila, mão no bíceps. Dez dedos: mãos entrelaçadas"
-          ],
-          "correta": 3,
-          "explicacoes": [
-            "Está invertido: as mãos entrelaçadas são da NC07.",
-            "A guilhotina de dez dedos não passa o braço sob a axila.",
-            "O D'Arce não entrelaça as mãos; segura o próprio bíceps.",
-            "Certo: o D'Arce usa o bíceps como alavanca; a NC07 usa os dez dedos."
-          ],
-          "tecnica_relacionada": "NC07"
-        },
-        {
-          "id": "FA01-Q8",
           "tipo": "situacao",
-          "enunciado": "No treino, o parceiro bate no seu corpo durante o D'Arce. O que você faz?",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.1",
+            "passos.2"
+          ],
+          "enunciado": "A mão saiu do outro lado do pescoço. Onde ela se prende?",
           "alternativas": [
-            "Alivia um pouco a pressão e espera ele bater de novo",
-            "Termina o aperto devagar, já que falta pouco",
-            "Solta o aperto na hora e abre o braço",
-            "Solta só a mão de cima e mantém o braço apertando"
+            "No punho do outro braço dele",
+            "No joelho do outro lado",
+            "No próprio bíceps",
+            "Na própria gola"
           ],
           "correta": 2,
           "explicacoes": [
-            "Aliviar um pouco mantém o risco; ele já avisou.",
-            "Terminar depois do toque é o jeito de machucar o parceiro.",
-            "Certo: o toque é o sinal; soltar na hora protege o pescoço.",
-            "Manter o braço apertando segue estrangulando."
+            "Ele controla a pegada.",
+            "O pescoço afrouxa.",
+            "Aí o outro braço fecha atrás da cabeça.",
+            "Sem trava nenhuma."
+          ]
+        },
+        {
+          "id": "FA01-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.1",
+            "prerequisito"
+          ],
+          "enunciado": "Tudo fechou, mas apertava só de um lado. O que ficou fora da gravata?",
+          "alternativas": [
+            "A sua cabeça",
+            "O seu bíceps",
+            "O braço dele, com o ombro",
+            "O pé dele"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Ela não aperta.",
+            "O bíceps é a trava.",
+            "Sem ele dentro, falta uma parede.",
+            "O pé não entra."
           ]
         }
       ],
-      "ancora_memoria": "Braço fundo sob a axila, cotovelos juntos: espreme, não puxa.",
-      "dica_drill": "1 minuto em dupla, sem apertar: da gravata de frente, passe o braço fundo sob a axila e o pescoço, pegue o bíceps e feche a mão atrás da cabeça. Troque o lado a cada 15 segundos."
+      "ancora_memoria": "Braço fundo pela axila, bíceps, mão na cabeça, caio de lado, espremo.",
+      "dica_drill": "Um minuto: encaixe até o ombro, feche sem apertar e solte."
     }
   },
   {
@@ -291,158 +330,197 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "quiz": {
       "id_tecnica": "FA02",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-16.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-16-a.json",
       "perguntas": [
         {
           "id": "FA02-Q1",
-          "tipo": "objetivo",
-          "enunciado": "O que a anaconda busca?",
-          "alternativas": [
-            "Estrangular sentado ao lado, com as pernas nas costas e na nuca",
-            "Estrangular por baixo do pescoço e do braço, rolando para apertar",
-            "Estrangular com as mãos entrelaçadas sob o queixo dele",
-            "Torcer o ombro prendendo o braço dele nas costas"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.1"
           ],
-          "correta": 1,
+          "enunciado": "O braço passou pelo pescoço e pela axila. O que fazer antes de rolar?",
+          "alternativas": [
+            "Levantar o joelho",
+            "Cruzar as pernas",
+            "Soltar o braço dele",
+            "Prender a mão no bíceps"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "É a gravata peruana (FA08), que não rola.",
-            "Certo: o rolamento fecha o aperto com o braço preso dele.",
-            "É a guilhotina de dez dedos (NC07), sem rolamento.",
-            "É a tarikoplata (FA10), que torce o ombro."
+            "Você perde peso.",
+            "Isso vem de outra finalização.",
+            "Sem ele dentro, não há anaconda.",
+            "Fechada, a pegada aguenta o rolamento."
           ]
         },
         {
           "id": "FA02-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual é o pré-requisito para a anaconda?",
-          "alternativas": [
-            "Gravata de frente com o braço dele dentro da sua gravata",
-            "Gravata de frente com o braço dele livre, fora da pegada",
-            "Costas pegadas, com um gancho e o braço dele preso",
-            "Guarda fechada, com a cabeça dele no seu peito"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.1"
           ],
-          "correta": 0,
+          "enunciado": "Você rolou, e o pescoço dele saiu no meio. Para onde foi o rolamento?",
+          "alternativas": [
+            "Para o lado em que o braço estava preso",
+            "Para o lado em que estava o ombro",
+            "Para a frente dele",
+            "Para o lado do braço solto"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: o braço dele precisa estar dentro para ficar preso.",
-            "Com o braço livre, ele defende o pescoço com o ombro.",
-            "Das costas, a anaconda não tem como ser aplicada.",
-            "É a posição da guilhotina por baixo (NC06), não da anaconda."
+            "É o lado certo.",
+            "Rolar no ombro é o certo.",
+            "Ainda seguraria um pouco.",
+            "Do lado do braço preso, o laço aperta."
           ]
         },
         {
           "id": "FA02-Q3",
           "tipo": "principio",
-          "enunciado": "O que precisa estar pronto antes de rolar na anaconda?",
-          "alternativas": [
-            "O quadril alto para ele não conseguir sentar",
-            "A cabeça dele solta, para ele subir o tronco",
-            "O outro braço dele já preso nas costas dele",
-            "A pegada fechada no seu próprio bíceps"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.3"
           ],
-          "correta": 3,
+          "enunciado": "O que os cotovelos fazem no aperto final?",
+          "alternativas": [
+            "Apoiam no chão",
+            "Fecham, um perto do outro",
+            "Puxam para a barriga",
+            "Vão longe um do outro"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "O quadril alto é detalhe da gogoplata, não da anaconda.",
-            "Cabeça solta dá a ele espaço para escapar.",
-            "Prender o braço nas costas é o plano da tarikoplata.",
-            "Certo: pegada antes do rolamento; rolar com a mão aberta solta o pescoço."
+            "No chão não espremem.",
+            "O pescoço e o ombro ficam espremidos no meio.",
+            "Vira puxão, sem fechar os lados.",
+            "Aberto não aperta."
           ]
         },
         {
           "id": "FA02-Q4",
-          "tipo": "erro",
-          "enunciado": "Você rola para o lado errado. O que costuma acontecer?",
-          "alternativas": [
-            "O aperto fecha mais, porque o braço dele se estica",
-            "Você cai nas costas dele e já pega os dois ganchos",
-            "Você solta o pescoço e perde o aperto",
-            "Ele fica com o braço preso e você ganha a montada"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "FA01.passos.0",
+            "reacao_parceiro"
           ],
-          "correta": 2,
+          "enunciado": "Ele sentou para não ir com você. O braço dele continua dentro. O que tentar?",
+          "alternativas": [
+            "A queda, pelas pernas",
+            "A guarda, de costas",
+            "O rolamento, com mais força",
+            "O D'Arce, pela axila"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "O braço preso dele fica livre e o aperto afrouxa.",
-            "Rolar errado não leva você às costas, só desmonta a pegada.",
-            "Certo: rolar para o lado errado desfaz a pegada no pescoço.",
-            "A montada não vem do rolamento errado."
+            "Ele já está no chão.",
+            "Você larga o domínio.",
+            "Sentado ele não rola.",
+            "Muda o lado por onde o braço entra."
           ]
         },
         {
           "id": "FA02-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Ele senta e você não consegue rolar. Que técnica, passando o braço sob a axila dele e caindo de lado, você tenta?",
-          "alternativas": [
-            "Gravata peruana",
-            "Estrangulamento D'Arce",
-            "Guilhotina de dez dedos",
-            "Guilhotina com braço dentro"
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "reacao_parceiro",
+            "pontos_atencao.0"
           ],
-          "correta": 1,
-          "explicacoes": [
-            "A peruana (FA08) usa as pernas sentado ao lado, sem o braço sob a axila.",
-            "Certo: o D'Arce (FA01) cai de lado e aperta espremendo os cotovelos.",
-            "A NC07 usa mãos entrelaçadas sob o queixo, sem passar sob a axila.",
-            "A NC06 sai da guarda por baixo, não da gravata por cima."
-          ],
-          "tecnica_relacionada": "FA01"
-        },
-        {
-          "id": "FA02-Q6",
-          "tipo": "situacao",
-          "enunciado": "Você fechou a pegada e o braço preso dele está do seu lado direito. Para onde rola?",
+          "enunciado": "Você começa a rolar com a pegada ainda aberta. O que ele consegue?",
           "alternativas": [
-            "Para o mesmo lado do braço preso",
-            "Para o lado esquerdo, para esticar o braço preso",
-            "Para trás, por cima das costas dele",
-            "Para lugar nenhum: aperta de pé, puxando o braço"
+            "Puxar a cabeça para fora",
+            "Puxar a pegada para dentro",
+            "Puxar você para o giro",
+            "Prender o seu pé"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: rolar para o braço preso mantém a pegada fechada.",
-            "Esticar o braço longe do rolamento solta o pescoço.",
-            "Rolar por cima das costas não fecha a pegada.",
-            "Puxar de pé deixa o rolamento de lado e perde alavanca."
+            "Sem trava, o giro abre o laço.",
+            "Ele quer abrir.",
+            "Ele não vai ajudar.",
+            "O pé está longe."
+          ]
+        },
+        {
+          "id": "FA02-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "FA01.passos.0",
+            "passos.0"
+          ],
+          "enunciado": "O D'Arce começa pela axila. Por onde este começa?",
+          "alternativas": [
+            "Pela axila, até sair no pescoço",
+            "Pela gola",
+            "Pela cintura",
+            "Pelo pescoço, até sair na axila"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Esse é o D'Arce.",
+            "Vale sem kimono.",
+            "Não aperta pescoço.",
+            "O caminho é o contrário."
           ]
         },
         {
           "id": "FA02-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual a diferença de ação final entre a anaconda e o D'Arce?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "passos.1"
+          ],
+          "enunciado": "A pegada está travada. Como levar ele para o lado do braço preso?",
           "alternativas": [
-            "Anaconda cai de lado e aperta; D'Arce rola sobre o ombro",
-            "Anaconda usa as pernas nas costas; D'Arce usa só as mãos",
-            "As duas rolam sobre o ombro; só muda quem fica por cima",
-            "Anaconda rola sobre o ombro; D'Arce cai de lado e aperta"
+            "Empurrando com o seu joelho",
+            "Rolando em cima do seu ombro",
+            "Andando em volta da cabeça",
+            "Puxando ele para cima"
           ],
-          "correta": 3,
+          "correta": 1,
           "explicacoes": [
-            "Está invertido: o rolamento é da anaconda.",
-            "As pernas nas costas são da peruana (FA08).",
-            "O D'Arce não rola; cai de lado.",
-            "Certo: a anaconda precisa do rolamento; o D'Arce não."
-          ],
-          "tecnica_relacionada": "FA01"
+            "Ele cai solto.",
+            "O corpo dele vem amarrado ao seu.",
+            "Isso é o relógio.",
+            "Ele fica em pé."
+          ]
         },
         {
           "id": "FA02-Q8",
-          "tipo": "situacao",
-          "enunciado": "No treino, ele bate duas vezes no seu ombro durante a anaconda. O que você faz?",
-          "alternativas": [
-            "Termina o rolamento primeiro, depois solta",
-            "Alivia um pouco e pergunta se ele quer continuar",
-            "Para de rolar e abre o aperto na hora",
-            "Solta só um braço e mantém o outro apertando"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "prerequisito",
+            "passos.3"
           ],
-          "correta": 2,
+          "enunciado": "Vocês rolaram, você espremeu, e ele ainda falava. O que não estava dentro do laço?",
+          "alternativas": [
+            "O seu bíceps",
+            "O joelho dele",
+            "A mão da gola",
+            "O braço dele"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Terminar o rolamento mantém o aperto depois do toque.",
-            "Perguntar com o aperto ligado mantém o risco.",
-            "Certo: o toque é o sinal; abrir na hora protege o pescoço.",
-            "Um braço apertando ainda estrangula o pescoço dele."
+            "Ele é a trava.",
+            "O joelho não entra.",
+            "A gola não faz falta.",
+            "O ombro é a segunda parede do aperto."
           ]
         }
       ],
-      "ancora_memoria": "Pega o bíceps, rola para o braço preso, fecha os cotovelos.",
-      "dica_drill": "1 minuto em dupla, sem apertar: da gravata de frente, passe o braço sob o pescoço e o braço dele, feche o bíceps e role devagar para o lado do braço preso. Troque o lado a cada 15 segundos."
+      "ancora_memoria": "Braço pelo pescoço e axila, bíceps, rolo para o braço preso, espremo.",
+      "dica_drill": "Um minuto: feche a pegada, role e solte."
     }
   },
   {
@@ -512,158 +590,197 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "quiz": {
       "id_tecnica": "FA03",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-16.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-16-a.json",
       "perguntas": [
         {
           "id": "FA03-Q1",
-          "tipo": "objetivo",
-          "enunciado": "O que o estrangulamento rodado busca?",
-          "alternativas": [
-            "Estrangular com o braço sob a axila, na gravata de frente",
-            "Estrangular com a gola quando ele abaixa a cabeça",
-            "Torcer o punho dele preso no seu peito",
-            "Estrangular nos 4 apoios andando em volta da cabeça"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.1"
           ],
-          "correta": 1,
+          "enunciado": "A sua mão está funda na gola. Que momento esperar para fechar o laço?",
+          "alternativas": [
+            "A cabeça dele descer para passar",
+            "A cabeça dele subir com a postura",
+            "Ele tirar o pé para passar",
+            "A mão dele soltar a sua calça"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "É o D'Arce (FA01), sem gola e sem guarda aberta.",
-            "Certo: a cabeça que desce entra no laço de gola.",
-            "É a chave de punho (FA12), que torce a articulação.",
-            "É o relógio (FA04), em outra posição."
+            "Baixa, ela entra no laço sozinha.",
+            "Alta, ela sai do laço.",
+            "O pé não importa aqui.",
+            "A mão não mostra o pescoço."
           ]
         },
         {
           "id": "FA03-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual pegada precisa estar pronta antes do rolado?",
-          "alternativas": [
-            "Gola do lado oposto, cruzada e funda no pescoço",
-            "Gola do mesmo lado, rasa, perto do ombro",
-            "Duas mangas, para controlar os braços dele",
-            "Cabeça dele presa sob o seu braço, sem gola"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
           ],
-          "correta": 0,
+          "enunciado": "A cabeça passou pelo laço e saiu do outro lado, livre. Como estava a gola na sua mão?",
+          "alternativas": [
+            "Funda, perto da nuca",
+            "Rasa, no peito dele",
+            "Firme, com o polegar fora",
+            "Torcida, mas funda"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: gola funda é o que fecha o laço no pescoço.",
-            "Rasa e no mesmo lado, o laço fica largo.",
-            "Duas mangas controlam braços, mas não montam o laço.",
-            "Sem a gola, não há laço para fechar."
+            "Funda prenderia.",
+            "Funda, o laço nasce apertado.",
+            "Perto da orelha é bom.",
+            "Torcida e funda até ajuda."
           ]
         },
         {
           "id": "FA03-Q3",
           "tipo": "principio",
-          "enunciado": "Por que esperar a cabeça dele descer antes de passar o laço?",
-          "alternativas": [
-            "Com a cabeça alta, o laço fecha mais forte",
-            "Cabeça baixa deixa ele sem equilíbrio para cair",
-            "Você ganha força de braço enquanto ele abaixa",
-            "Timing: a cabeça baixa entra no laço sem luta"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.3"
           ],
-          "correta": 3,
+          "enunciado": "Por que rolar em vez de só puxar a gola?",
+          "alternativas": [
+            "O giro encurta o laço",
+            "O giro protege a sua gola",
+            "O giro alarga o laço",
+            "O giro leva ele para longe"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "Com a cabeça alta, ele tira a cabeça do laço.",
-            "O objetivo é encaixar o laço, não só derrubar.",
-            "O ganho vem do encaixe no momento certo, não de força.",
-            "Certo: timing, o encaixe sai quando ele já se abaixou."
+            "O seu corpo inteiro puxa no lugar do braço.",
+            "A sua não está em jogo.",
+            "Largo, a cabeça sai.",
+            "Longe, o laço afrouxa."
           ]
         },
         {
           "id": "FA03-Q4",
-          "tipo": "erro",
-          "enunciado": "Você pega a gola rasa e tenta o rolado. O que acontece?",
-          "alternativas": [
-            "O aperto fecha mais rápido, porque o tecido é curto",
-            "Ele fica preso e perde o equilíbrio para os lados",
-            "O laço fica largo e ele tira a cabeça",
-            "Você muda para a gola cruzada sem esforço"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "G01.passos.1",
+            "reacao_parceiro"
           ],
-          "correta": 2,
+          "enunciado": "Ele levanta a cabeça e escapa do laço, mas a primeira gola continua na sua mão. O que buscar?",
+          "alternativas": [
+            "O chão, para se levantar",
+            "A mesma gola, com as duas mãos",
+            "A manga, para abrir a guarda",
+            "A outra gola, com a outra mão"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Gola rasa deixa mais folga, não menos.",
-            "Não há prisão; o laço largo deixa a cabeça sair.",
-            "Certo: gola rasa deixa folga no pescoço.",
-            "A pegada não muda sozinha: a técnica só se perde."
+            "Ele está fugindo do laço, não atacando.",
+            "Um lado só não fecha.",
+            "Você perde o ataque.",
+            "Duas golas cruzadas dão outro estrangulamento."
           ]
         },
         {
           "id": "FA03-Q5",
-          "tipo": "continuacao",
-          "enunciado": "A cabeça saiu do laço, mas a gola continua funda na sua mão. Como seguir atacando?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "reacao_parceiro",
+            "passos.2"
+          ],
+          "enunciado": "Você tenta passar o laço com ele de cabeça erguida. O que acontece?",
           "alternativas": [
-            "Soltar a gola e segurar os dois tornozelos",
-            "Cruzar a outra mão na gola e puxar os cotovelos",
-            "Girar de bruços e levantar com a gola",
-            "Esticar o braço e empurrar o pescoço"
+            "O ombro entra junto",
+            "O laço segura a cabeça no alto",
+            "O laço não alcança a cabeça",
+            "A gola rasga"
           ],
-          "correta": 1,
+          "correta": 2,
           "explicacoes": [
-            "Soltar a gola joga fora a pegada mais difícil.",
-            "Certo: a primeira pegada já é metade da gola cruzada (G01).",
-            "De bruços, você oferece as costas.",
-            "Braço esticado abre espaço em vez de apertar."
-          ],
-          "tecnica_relacionada": "G01"
+            "O ombro fica longe.",
+            "Alta ela está fora.",
+            "Espere ela baixar.",
+            "O pano aguenta."
+          ]
         },
         {
           "id": "FA03-Q6",
-          "tipo": "situacao",
-          "enunciado": "Ele passa a guarda aberta em pé, com a postura alta. O que você faz com o loop?",
-          "alternativas": [
-            "Mantém a gola funda e espera a cabeça descer",
-            "Rola logo, antes de a cabeça descer",
-            "Solta a gola e pega as duas mangas para controlar",
-            "Puxa a gola para o alto para abrir o laço"
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "G08.passos.0",
+            "objetivo"
           ],
-          "correta": 0,
+          "enunciado": "O estrangulamento de gola com as duas mãos vai buscar o pescoço. O que faz o loop aqui?",
+          "alternativas": [
+            "Puxa ele até a guarda fechada",
+            "Ataca só com as pernas",
+            "Espera ele entregar o pescoço",
+            "Prende os dois braços dele"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: sem a cabeça baixa, o laço não encaixa.",
-            "Rolar antes do tempo deixa o laço largo e ele sai.",
-            "Soltar a gola abandona a técnica; as mangas não fecham laço.",
-            "Puxar para cima afasta o pescoço do laço."
+            "Não precisa fechar.",
+            "As mãos fazem o laço.",
+            "O passador entra sozinho no laço.",
+            "Os braços ficam livres."
           ]
         },
         {
           "id": "FA03-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual a diferença entre o rolado e a gola cruzada (G01)?",
-          "alternativas": [
-            "Rolado: as duas mãos cruzadas na gola. G01: laço com um braço",
-            "As duas esperam a cabeça subir e rolam para fechar",
-            "Rolado: usa as pernas no pescoço. G01: só a manga",
-            "Rolado: espera a cabeça descer e passa pelo laço. G01: mãos cruzadas"
-          ],
-          "correta": 3,
-          "explicacoes": [
-            "Está invertido: as duas mãos cruzadas são da G01.",
-            "O rolado espera a cabeça descer.",
-            "A G01 é gola, e o rolado não usa as pernas.",
-            "Certo: o rolado é um laço no momento da passagem; a G01 usa as duas mãos."
-          ],
-          "tecnica_relacionada": "G01"
-        },
-        {
-          "id": "FA03-Q8",
           "tipo": "situacao",
-          "enunciado": "No treino, ele bate na sua perna durante o rolado. O que você faz?",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "prerequisito"
+          ],
+          "enunciado": "Você está na guarda aberta e quer preparar o loop. Que gola pegar?",
           "alternativas": [
-            "Termina o rolamento e solta depois",
-            "Alivia metade da pressão e espera ele bater de novo",
-            "Para de rolar, abre o laço e solta a gola",
-            "Solta a gola, mas segura a cabeça dele apertando"
+            "As duas, com a mão no peito",
+            "A sua, com a mão por baixo",
+            "A do outro lado, com a mão por dentro",
+            "A do mesmo lado, com a mão por fora"
           ],
           "correta": 2,
           "explicacoes": [
-            "Terminar depois do toque mantém o aperto.",
-            "Ele já avisou; aliviar metade mantém o risco.",
-            "Certo: o toque é o sinal; abrir o laço na hora protege o pescoço.",
-            "Segurar a cabeça apertando mantém o risco para o pescoço."
+            "Falta mão para o laço.",
+            "A sua gola não aperta ele.",
+            "Cruzada, ela dá a volta no pescoço.",
+            "Não cruza o pescoço."
+          ]
+        },
+        {
+          "id": "FA03-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.3"
+          ],
+          "enunciado": "A cabeça estava no laço, e você ficou puxando parado até cansar. O que faltou?",
+          "alternativas": [
+            "Passar a mão para a outra gola",
+            "Levantar o corpo do chão",
+            "Fechar as pernas nele",
+            "Rolar o corpo por baixo dele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "O laço some.",
+            "Você abre o laço.",
+            "Ajuda, mas não fecha o laço.",
+            "O giro tira a folga que o braço não tira."
           ]
         }
       ],
-      "ancora_memoria": "Gola funda, espera a cabeça descer, passa o laço e rola.",
-      "dica_drill": "1 minuto em dupla, sem apertar: da guarda aberta, pegue a gola cruzada funda e, quando o parceiro abaixar a cabeça, passe-a pelo laço e role devagar. Troque o lado a cada 15 segundos."
+      "ancora_memoria": "Gola funda, espero a cabeça baixar, laço, rolo, aperto.",
+      "dica_drill": "Um minuto: ele baixa a cabeça, você passa o laço e solta."
     }
   },
   {
@@ -736,158 +853,197 @@
     },
     "quiz": {
       "id_tecnica": "FA04",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-16.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-16-a.json",
       "perguntas": [
         {
           "id": "FA04-Q1",
-          "tipo": "objetivo",
-          "enunciado": "O que o relógio busca?",
-          "alternativas": [
-            "Estrangular do 100 kg, baixando o cotovelo no pescoço",
-            "Estrangular nos 4 apoios, andando em volta da cabeça dele",
-            "Estrangular da guarda, passando a cabeça por um laço",
-            "Estrangular sob a axila, caindo de lado e apertando"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "pontos_atencao.0"
           ],
-          "correta": 1,
+          "enunciado": "Ele está de quatro apoios. Como a mão chega à gola?",
+          "alternativas": [
+            "Por cima da cabeça, até perto da testa",
+            "Por baixo da barriga, até perto da faixa",
+            "Por baixo do pescoço, até perto da nuca",
+            "Por trás do ombro, até perto da manga"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "É o papel cortado (FA05), que parte do 100 kg.",
-            "Certo: o giro em círculo aperta a gola no pescoço.",
-            "É o rolado (FA03), que parte da guarda aberta.",
-            "É o D'Arce (FA01), da gravata de frente."
+            "Por cima ela não aperta.",
+            "Longe do pescoço.",
+            "Funda, ela vira a lâmina do aperto.",
+            "A manga não estrangula."
           ]
         },
         {
           "id": "FA04-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual é o pré-requisito do relógio?",
-          "alternativas": [
-            "Gola funda nos 4 apoios dele",
-            "Gola rasa, perto do ombro dele",
-            "Braço dele solto e a cabeça já levantada",
-            "Gravata de frente com o braço dele dentro"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.2"
           ],
-          "correta": 0,
+          "enunciado": "O seu braço cansou, e ele ainda está firme. O que as suas pernas não fizeram?",
+          "alternativas": [
+            "Fechar na cintura dele",
+            "Subir nas costas dele",
+            "Andar em volta dele",
+            "Parar ao lado dele"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: a gola funda e a posição por cima abrem a técnica.",
-            "Gola rasa deixa folga e o aperto não fecha.",
-            "Cabeça levantada é o que ele faz para defender.",
-            "Essa é a entrada de D'Arce e anaconda, outro caminho."
+            "Isso são ganchos.",
+            "O peito já está ali.",
+            "O passo é que aperta, como um ponteiro.",
+            "Parado é o defeito."
           ]
         },
         {
           "id": "FA04-Q3",
           "tipo": "principio",
-          "enunciado": "O que mantém o aperto enquanto você anda em volta dele?",
-          "alternativas": [
-            "Puxar a gola só com o braço, parado",
-            "Andar rápido, para ele não reagir",
-            "Levantar o quadril para sair de cima dele",
-            "O peso nas costas dele e a gola funda"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.2"
           ],
-          "correta": 3,
+          "enunciado": "O que o seu peso nas costas impede?",
+          "alternativas": [
+            "Que ele segure a gola",
+            "Que ele levante a cabeça",
+            "Que ele bata no chão",
+            "Que ele feche os olhos"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Ficar parado puxando só com o braço é o erro comum.",
-            "Andar rápido solta a gola e dá espaço para ele virar.",
-            "Sair de cima tira o peso que fecha o aperto.",
-            "Certo: a posição com peso fecha o aperto; o braço não puxa sozinho."
+            "Ele ainda pode tentar.",
+            "Presa embaixo, ela não foge da gola.",
+            "Ele precisa poder bater.",
+            "Baixa é onde você quer."
           ]
         },
         {
           "id": "FA04-Q4",
-          "tipo": "erro",
-          "enunciado": "Você fica parado, puxando a gola só com o braço. O que acontece?",
-          "alternativas": [
-            "O aperto fica mais forte, porque o braço se esforça",
-            "Ele cai de lado e você chega às costas sem esforço",
-            "Ele levanta a cabeça e vira, sem sentir pressão",
-            "Você ganha a montada ao soltar a gola"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "C01.passos.0",
+            "reacao_parceiro"
           ],
-          "correta": 2,
+          "enunciado": "Ele ergue a cabeça e tenta virar, com você em cima. O que esse giro abre?",
+          "alternativas": [
+            "O pé dele, para torcer",
+            "As costas",
+            "O joelho",
+            "A guarda"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Só o braço cansa e deixa um vão no pescoço.",
-            "As costas pedem passos próprios; parado, ele escapa.",
-            "Certo: sem o peso e o giro, falta alavanca no pescoço.",
-            "A montada não vem de ficar parado."
+            "Você perderia a posição.",
+            "Troque o estrangulamento pelo controle.",
+            "Longe das suas mãos.",
+            "Você está por cima."
           ]
         },
         {
           "id": "FA04-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Ele levanta a cabeça e tenta virar. Como não perder o controle?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.1",
+            "reacao_parceiro"
+          ],
+          "enunciado": "O braço dele do lado da gola ficou solto. O que ele faz quando você anda?",
           "alternativas": [
-            "Dar mais um passo e puxar só o braço",
-            "Largar a gola e colocar cinto e ganchos",
-            "Deitar ao lado e segurar a perna dele",
-            "Soltar tudo e voltar para a guarda"
+            "Ajuda você a girar",
+            "Prende a sua perna no chão",
+            "Apoia e senta",
+            "Dorme mais rápido"
           ],
-          "correta": 1,
+          "correta": 2,
           "explicacoes": [
-            "Só com o braço, ele termina de virar.",
-            "Certo: quando o aperto falha, as costas ainda estão ao seu alcance (C01).",
-            "A perna não impede o tronco de girar.",
-            "Voltar para a guarda entrega a posição de cima."
-          ],
-          "tecnica_relacionada": "C01"
+            "Ninguém ajuda.",
+            "O mais útil é apoiar.",
+            "Preso, ele não tem como parar o giro.",
+            "Solto ele se defende."
+          ]
         },
         {
           "id": "FA04-Q6",
-          "tipo": "situacao",
-          "enunciado": "Você tem a gola funda nos 4 apoios, mas o braço dele está livre. O que você faz primeiro?",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "L14.passos.0",
+            "objetivo"
+          ],
+          "enunciado": "O estrangulamento com a gola no 100 kg usa o peso parado. O que este usa?",
           "alternativas": [
-            "Trava esse braço com a outra mão ou com a perna",
-            "Anda em círculo logo, sem prender nada",
-            "Solta a gola e pega o pulso dele",
-            "Levanta o peso para ele não sentir pressão"
+            "O caminhar",
+            "O puxão",
+            "O abraço",
+            "O salto"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: sem o braço preso, ele defende com o ombro.",
-            "Sem prender o braço, o giro só dá espaço.",
-            "Soltar a gola abandona a técnica.",
-            "Levantar o peso tira a pressão do aperto."
+            "Cada passo estica mais a gola.",
+            "O braço cansa.",
+            "Isso é gravata.",
+            "Saltar tira o peso."
           ]
         },
         {
           "id": "FA04-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual a diferença de posição de entrada entre o relógio e o papel cortado?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "A gola está funda, e o peso está nele. Para onde andar?",
           "alternativas": [
-            "Relógio: no 100 kg. Papel cortado: nos 4 apoios",
-            "As duas partem da guarda aberta, por baixo",
-            "As duas partem da montada, pegando as costas",
-            "Relógio: nos 4 apoios. Papel cortado: no 100 kg"
+            "Por cima dele, de uma vez",
+            "Em volta dos pés, devagar",
+            "Para longe das costas, depressa",
+            "Em volta da cabeça, devagar"
           ],
           "correta": 3,
           "explicacoes": [
-            "Está invertido: o relógio é nos 4 apoios.",
-            "Nenhuma das duas parte da guarda.",
-            "Nenhuma das duas parte da montada.",
-            "Certo: a entrada define a ação; a gola funda é comum."
-          ],
-          "tecnica_relacionada": "FA05"
+            "Você sai de cima.",
+            "Do lado errado, a gola solta.",
+            "O laço afrouxa.",
+            "É ali que o laço encurta."
+          ]
         },
         {
           "id": "FA04-Q8",
-          "tipo": "situacao",
-          "enunciado": "No treino, ele bate no chão enquanto você anda em volta. O que você faz?",
-          "alternativas": [
-            "Dá mais um passo para fechar a volta e depois solta",
-            "Mantém a gola e só tira o braço dele",
-            "Para de andar, abre a gola e alivia o peso",
-            "Solta a gola e sobe o peso sobre o pescoço"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.0",
+            "pontos_atencao.1"
           ],
-          "correta": 2,
+          "enunciado": "Você andou, e a gola escorregou pelo queixo. O que estava errado desde o início?",
+          "alternativas": [
+            "O peito, pesado demais",
+            "A mão, perto da nuca",
+            "O pé, longe demais",
+            "A mão, longe da nuca"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Mais um passo depois do toque mantém o aperto.",
-            "Manter a gola apertada continua estrangulando.",
-            "Certo: o toque é o sinal; soltar na hora protege o pescoço.",
-            "Peso no pescoço depois do toque é arriscado."
+            "Peso ajuda.",
+            "Funda não sobe.",
+            "O pé longe dá até mais peso.",
+            "Rasa, a gola sobe em vez de fechar."
           ]
         }
       ],
-      "ancora_memoria": "Gola funda, peso nas costas, anda em círculo como ponteiro.",
-      "dica_drill": "1 minuto em dupla, sem apertar: nos 4 apoios dele, pegue a gola funda, prenda o braço e ande devagar em volta da cabeça. Troque o lado a cada 15 segundos."
+      "ancora_memoria": "Gola funda por baixo, prendo o braço, peso nas costas, ando em círculo.",
+      "dica_drill": "Um minuto: ponha o peso e dê três passos, sem apertar."
     }
   },
   {
@@ -961,158 +1117,197 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "quiz": {
       "id_tecnica": "FA05",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-16.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-16-a.json",
       "perguntas": [
         {
           "id": "FA05-Q1",
-          "tipo": "objetivo",
-          "enunciado": "O que o papel cortado busca?",
-          "alternativas": [
-            "Estrangular nos 4 apoios andando em volta da cabeça",
-            "Estrangular do 100 kg com o antebraço no pescoço",
-            "Estrangular de baixo do 100 kg prendendo cabeça e braço",
-            "Torcer o ombro com o punho dele colado no chão"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "prerequisito"
           ],
-          "correta": 1,
+          "enunciado": "Você está firme no 100 kg. O que preparar antes de levar o antebraço ao pescoço?",
+          "alternativas": [
+            "A mão na faixa dele",
+            "O braço dele esticado",
+            "O joelho na barriga dele",
+            "A mão funda na gola de trás"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "É o relógio (FA04), nos 4 apoios.",
-            "Certo: o antebraço desce no pescoço como uma lâmina.",
-            "É o buggy (FA09), por baixo do 100 kg.",
-            "É a americana (L01), que torce o ombro."
+            "A faixa não segura o pescoço.",
+            "É outra finalização.",
+            "Você tira o peso do peito.",
+            "Ela segura o pescoço enquanto o outro braço corta."
           ]
         },
         {
           "id": "FA05-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual é o pré-requisito do papel cortado?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "O corte estava indo bem, e ele virou para você e escapou. O que você levantou?",
           "alternativas": [
-            "Gola funda e 100 kg firme",
-            "Gola rasa e o 100 kg meio aberto, com espaço",
-            "Costas pegadas, com os dois ganchos fechados",
-            "Guarda fechada, com as duas mangas controladas"
+            "O peito, para fazer força",
+            "A gola",
+            "A cabeça",
+            "O cotovelo, para fazer força"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: sem a gola funda e o peso firme, o cotovelo não corta.",
-            "Gola rasa e espaço deixam ele girar e fugir.",
-            "Das costas, a finalização é outra, como o mata-leão.",
-            "Na guarda você não está por cima do 100 kg."
+            "O peso é que mantém ele parado.",
+            "A gola segue na mão.",
+            "Só a cabeça não solta ele.",
+            "O cotovelo desce, mas não segura o corpo."
           ]
         },
         {
           "id": "FA05-Q3",
           "tipo": "principio",
-          "enunciado": "Para onde o cotovelo desce no papel cortado?",
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.2",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Por que o cotovelo desce até o chão?",
           "alternativas": [
-            "Para o teto, puxando o pescoço para cima",
-            "Para o lado, empurrando o ombro dele para fora",
-            "Para trás, na direção dos seus próprios pés",
-            "Em direção ao chão, como uma lâmina de guilhotina"
+            "O antebraço vira um apoio",
+            "O antebraço solta a gola ao descer",
+            "O antebraço prende o ombro ao descer",
+            "O antebraço vira a lâmina"
           ],
           "correta": 3,
           "explicacoes": [
-            "Para cima, o cotovelo abre espaço e solta o pescoço.",
-            "Para o lado, você empurra o ombro e não aperta o pescoço.",
-            "Para trás, o antebraço sai do pescoço.",
-            "Certo: a alavanca do cotovelo no chão fecha o pescoço."
+            "Não é para descansar.",
+            "Ela tem que ficar.",
+            "O alvo é o pescoço.",
+            "Embaixo, ele fecha contra a gola."
           ]
         },
         {
           "id": "FA05-Q4",
-          "tipo": "erro",
-          "enunciado": "Você levanta o peso para apertar mais. O que ele faz?",
-          "alternativas": [
-            "Fica preso e o aperto cresce com o espaço extra",
-            "Estica o braço e deixa você passar para a montada",
-            "Gira e foge do 100 kg, soltando o pescoço",
-            "Bate de leve e você vence sem esforço"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "M01.passos.1",
+            "reacao_parceiro"
           ],
-          "correta": 2,
+          "enunciado": "Ele gira de lado para fugir do corte. Que espaço o quadril dele abre para você?",
+          "alternativas": [
+            "O de levantar e recomeçar",
+            "O de sentar e fazer a guarda",
+            "O de pegar o pé de baixo",
+            "O de passar a perna e montar"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Mais espaço dá folga ao pescoço e ele escapa.",
-            "Passar para a montada pede o peso mantido.",
-            "Certo: sem o peso do 100 kg, ele tem espaço para girar.",
-            "Sem peso, a finalização não vem."
+            "Você larga o controle.",
+            "Você está melhor em cima.",
+            "O pé está longe.",
+            "Quem vira abre o caminho da montada."
           ]
         },
         {
           "id": "FA05-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Ele vira para fugir do aperto e tira o braço da frente. Como aproveitar o 100 kg?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.2"
+          ],
+          "enunciado": "A gola está frouxa quando o cotovelo desce. O que o pescoço dele faz?",
           "alternativas": [
-            "Soltar o quadril e girar para as pernas dele",
-            "Passar o joelho pela barriga e montar",
-            "Levantar o peito e puxar a gola para cima",
-            "Sentar ao lado e cruzar os pés no chão"
+            "Vira para baixo sozinho",
+            "Fica preso no meio",
+            "Sobe até o seu peito",
+            "Escorrega para o lado"
           ],
-          "correta": 1,
+          "correta": 3,
           "explicacoes": [
-            "Sem o controle do quadril, ele repõe a guarda.",
-            "Certo: sem o braço no caminho, o joelho passa e você avança de posição (M01).",
-            "Peito alto tira o peso e completa a fuga dele.",
-            "Sentado, você perde a pressão de cima."
-          ],
-          "tecnica_relacionada": "M01"
+            "Ele já está no chão.",
+            "Frouxa não prende.",
+            "O seu peso está ali.",
+            "Esticada, a gola segura do outro lado."
+          ]
         },
         {
           "id": "FA05-Q6",
-          "tipo": "situacao",
-          "enunciado": "Você tem a gola funda, mas o parceiro começa a virar o quadril para fugir. O que faz?",
-          "alternativas": [
-            "Mantém o peso e só depois baixa o cotovelo",
-            "Baixa o cotovelo mais rápido, antes de ele sair",
-            "Solta a gola para segurar o quadril dele",
-            "Levanta o peito para puxar a gola com mais força"
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "FA04.passos.3",
+            "objetivo"
           ],
-          "correta": 0,
+          "enunciado": "O relógio aperta andando em volta da cabeça. O que aperta aqui?",
+          "alternativas": [
+            "O quadril girando",
+            "A cabeça empurrando",
+            "O cotovelo descendo",
+            "A perna passando"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: o peso mantido vem antes do corte.",
-            "Mais rápido solta o peso e ele escapa.",
-            "Soltar a gola abandona o estrangulamento.",
-            "Levantar o peito tira o peso que prende ele."
+            "O quadril mantém o peso.",
+            "Não estrangula.",
+            "O corpo fica onde está.",
+            "Isso é a montada."
           ]
         },
         {
           "id": "FA05-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual a diferença de ação entre o papel cortado e o baseball (L05)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.1",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "A gola está funda na sua mão. O que o outro braço faz sem tirar o peso?",
           "alternativas": [
-            "Papel cortado: mãos invertidas, girando. Baseball: antebraço que baixa",
-            "As duas partem dos 4 apoios, andando em volta da cabeça",
-            "As duas dispensam a gola e usam só as pernas",
-            "Papel cortado: antebraço baixa no pescoço. Baseball: mãos invertidas, girando"
+            "Põe o cotovelo na cintura",
+            "Leva a mão até o chão",
+            "Leva a mão ao joelho dele",
+            "Leva o antebraço ao pescoço"
           ],
           "correta": 3,
           "explicacoes": [
-            "Está invertido: as mãos invertidas são do baseball.",
-            "As duas partem do 100 kg, não dos 4 apoios.",
-            "As duas usam a gola; as pernas ficam fora.",
-            "Certo: o papel cortado corta com o cotovelo; o baseball gira as mãos."
-          ],
-          "tecnica_relacionada": "L05"
+            "Longe do alvo.",
+            "O pescoço fica aberto.",
+            "Falta a lâmina.",
+            "O peito continua pesado."
+          ]
         },
         {
           "id": "FA05-Q8",
-          "tipo": "situacao",
-          "enunciado": "No treino, ele bate no seu braço durante o papel cortado. O que você faz?",
-          "alternativas": [
-            "Baixa o cotovelo mais uma vez, para garantir",
-            "Mantém a gola e só alivia o peso do 100 kg",
-            "Levanta o cotovelo e solta a gola na hora",
-            "Muda para a montada sem soltar a gola"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.2",
+            "passos.1"
           ],
-          "correta": 2,
+          "enunciado": "Você desceu o cotovelo, e ele reclamou do queixo, não do pescoço. Onde o antebraço encostou?",
+          "alternativas": [
+            "No peito, abaixo do pescoço",
+            "Do lado, no ombro",
+            "No pescoço, abaixo do queixo",
+            "Alto demais, no rosto"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Mais uma vez depois do toque machuca o parceiro.",
-            "Manter a gola apertada continua estrangulando.",
-            "Certo: o toque é o sinal; soltar na hora protege o pescoço.",
-            "Mudar de posição sem soltar mantém o risco."
+            "Ele não sentiria no queixo.",
+            "O ombro não reclama.",
+            "É o lugar certo.",
+            "Encaixe embaixo do queixo antes de descer."
           ]
         }
       ],
-      "ancora_memoria": "Gola funda, peso preso no 100 kg, cotovelo desce como lâmina.",
-      "dica_drill": "1 minuto em dupla, sem apertar: do 100 kg, pegue a gola funda, leve o antebraço ao pescoço e baixe o cotovelo devagar, mantendo o peso. Troque o lado a cada 15 segundos."
+      "ancora_memoria": "Gola funda por baixo, antebraço no pescoço, cotovelo desce, peso fica.",
+      "dica_drill": "Um minuto: encaixe, encoste o cotovelo e solte."
     }
   },
   {
@@ -1184,158 +1379,196 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "quiz": {
       "id_tecnica": "FA06",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-16.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-16-a.json",
       "perguntas": [
         {
           "id": "FA06-Q1",
-          "tipo": "objetivo",
-          "enunciado": "O que a gogoplata busca?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "prerequisito",
+            "passos.0"
+          ],
+          "enunciado": "Ele está na sua guarda. O que preparar para a canela chegar ao pescoço?",
           "alternativas": [
-            "Torcer o ombro dele com as pernas, girando o quadril",
-            "Estrangular com a canela atravessando a garganta dele",
-            "Torcer o ombro do braço preso depois do triângulo",
-            "Estrangular com as duas mãos cruzadas na gola"
+            "A guarda aberta, com ele em pé",
+            "A guarda alta, com ele curvado",
+            "A guarda baixa, com ele reto",
+            "A guarda alta, com ele longe"
           ],
           "correta": 1,
           "explicacoes": [
-            "É a omoplata (G06), que torce o ombro.",
-            "Certo: a canela cruza a garganta e a pegada na nuca fecha.",
-            "É a baratoplata (FA11), que torce o ombro.",
-            "É a gola cruzada (G01), com as mãos."
+            "Em pé o pescoço some.",
+            "Alto o quadril, o caminho da canela encurta.",
+            "Longe, a canela não chega.",
+            "A distância acaba com o encaixe."
           ]
         },
         {
           "id": "FA06-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual é a posição de partida da gogoplata?",
-          "alternativas": [
-            "Guarda alta, com a perna perto do pescoço dele",
-            "Guarda aberta, com os pés nos quadris dele",
-            "100 kg por cima, com o joelho na barriga",
-            "Costas pegadas, com o gancho no quadril dele"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
           ],
-          "correta": 0,
+          "enunciado": "Você puxou, e ele só travou os dentes. Onde a canela estava?",
+          "alternativas": [
+            "No ombro",
+            "Na garganta",
+            "No queixo",
+            "No peito"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: a perna alta chega à garganta sem esforço.",
-            "Com os pés nos quadris, a perna está longe do pescoço.",
-            "Por cima, a canela não alcança a garganta.",
-            "Nas costas, o estrangulamento é de braço, não de canela."
+            "É parte do caminho.",
+            "Ali ele bateria.",
+            "Embaixo do queixo é que fica a garganta.",
+            "Ele nem travaria os dentes."
           ]
         },
         {
           "id": "FA06-Q3",
           "tipo": "principio",
-          "enunciado": "Como a pressão da gogoplata deve ser feita?",
-          "alternativas": [
-            "Puxando a cabeça de uma vez, com o corpo todo",
-            "Chutando a canela para frente contra a garganta",
-            "Soltando a cabeça e só empurrando a canela",
-            "Puxando a cabeça dele contra a canela, devagar"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.3"
           ],
-          "correta": 3,
+          "enunciado": "O que o quadril alto dá ao aperto?",
+          "alternativas": [
+            "Força da canela contra a garganta",
+            "Espaço para ele levantar",
+            "Descanso para as mãos na nuca",
+            "Base para você sentar"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "Puxão rápido força a coluna cervical e pode lesionar.",
-            "Chutar a garganta é perigoso e não é a técnica.",
-            "Sem a mão puxando a cabeça, a canela não aperta.",
-            "Certo: o aperto lento protege o pescoço e a coluna."
+            "Baixo, a perna só encosta.",
+            "Espaço é o que ele quer.",
+            "Elas puxam o tempo todo.",
+            "Você fica deitado."
           ]
         },
         {
           "id": "FA06-Q4",
-          "tipo": "erro",
-          "enunciado": "Sua canela fica no queixo dele, e não na garganta. O que acontece?",
-          "alternativas": [
-            "A pressão fica maior, porque o queixo é duro",
-            "Ele fica preso e sem como levantar a postura",
-            "Não há pressão no pescoço e ele levanta a postura",
-            "Você vira uma omoplata sem precisar girar"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "G05.passos.1",
+            "reacao_parceiro"
           ],
-          "correta": 2,
+          "enunciado": "Ele ergue a postura, e a sua perna segue alta, perto do pescoço. O que ela pode fechar?",
+          "alternativas": [
+            "Um ashi garami",
+            "Um triângulo",
+            "Um gancho nas costas",
+            "Um lockdown"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "A canela no queixo só empurra a cabeça.",
-            "Preso no queixo, ele ainda levanta a postura.",
-            "Certo: no queixo, a canela não fecha a garganta.",
-            "A omoplata exige outra ação, com prisão do braço."
+            "Muito longe do pescoço.",
+            "Um braço dentro, outro fora, e a perna já está lá.",
+            "Ele está de frente.",
+            "É da meia guarda."
           ]
         },
         {
           "id": "FA06-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Ele levanta a postura e tira o pescoço da canela, com um braço ainda dentro. O que você fecha?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2"
+          ],
+          "enunciado": "Você puxa a cabeça com um tranco. O que sofre além da garganta?",
           "alternativas": [
-            "Os pés na cintura, puxando o braço livre",
-            "As pernas em volta do pescoço e desse braço",
-            "A mão no punho, empurrando o pescoço dele",
-            "Os joelhos no peito, soltando as duas pegadas"
+            "O joelho da sua perna",
+            "A articulação do ombro dele",
+            "As vértebras do pescoço dele",
+            "O tendão da sua mão"
           ],
-          "correta": 1,
+          "correta": 2,
           "explicacoes": [
-            "Descer as pernas para a cintura solta a guarda alta.",
-            "Certo: um braço dentro e outro fora é o desenho do triângulo (G05).",
-            "Empurrar o pescoço ajuda ele a levantar mais.",
-            "Soltar as pegadas deixa ele sair em postura."
-          ],
-          "tecnica_relacionada": "G05"
+            "Ele trabalha, mas o risco maior é dele.",
+            "O braço está livre.",
+            "Por isso é devagar e só com o professor.",
+            "A mão aguenta."
+          ]
         },
         {
           "id": "FA06-Q6",
-          "tipo": "situacao",
-          "enunciado": "Você está na guarda alta e ele abaixa a cabeça. Onde fica seu quadril ao entrar na gogoplata?",
-          "alternativas": [
-            "Alto, perto do rosto dele",
-            "Baixo, deitado no chão",
-            "Afastado, com os pés no chão",
-            "Virado de lado, de costas para ele"
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "G05.passos.2",
+            "objetivo"
           ],
-          "correta": 0,
+          "enunciado": "O triângulo aperta com a coxa e o ombro dele. Com o que este aperta?",
+          "alternativas": [
+            "Com a sola do pé",
+            "Com o osso da canela",
+            "Com a dobra do joelho",
+            "Com o antebraço"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: quadril alto aproxima a canela da garganta.",
-            "Com o quadril baixo, a canela fica longe da garganta.",
-            "Afastado, você perde alcance e controle da cabeça.",
-            "De costas, você perde a pegada na nuca."
+            "O pé só apoia.",
+            "Ela atravessa a garganta.",
+            "Isso é o triângulo.",
+            "O braço puxa a cabeça."
           ]
         },
         {
           "id": "FA06-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual a diferença de alvo entre a gogoplata e a omoplata (G06)?",
-          "alternativas": [
-            "Gogoplata torce o ombro; omoplata estrangula a garganta",
-            "As duas estrangulam, com pernas diferentes",
-            "As duas torcem o ombro; só muda o lado do corpo",
-            "Gogoplata estrangula a garganta; omoplata torce o ombro"
-          ],
-          "correta": 3,
-          "explicacoes": [
-            "Está invertido: a omoplata torce o ombro.",
-            "A omoplata não estrangula; torce o ombro.",
-            "A gogoplata estrangula a garganta, então não é só ombro.",
-            "Certo: a gogoplata é estrangulamento; a omoplata é torção de ombro."
-          ],
-          "tecnica_relacionada": "G06"
-        },
-        {
-          "id": "FA06-Q8",
           "tipo": "situacao",
-          "enunciado": "No treino, ele bate na sua perna durante a gogoplata. O que você faz?",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "passos.1"
+          ],
+          "enunciado": "A canela atravessou a garganta. O que as mãos fazem?",
           "alternativas": [
-            "Puxa a cabeça mais uma vez, para garantir",
-            "Mantém a canela e só solta as mãos da nuca",
-            "Solta a cabeça dele, tira a canela e abre as mãos",
-            "Alivia a canela e segura a cabeça por alguns segundos"
+            "Abrem atrás de você, no chão",
+            "Seguram o próprio joelho",
+            "Fecham atrás da cabeça dele",
+            "Abrem na frente do peito dele"
           ],
           "correta": 2,
           "explicacoes": [
-            "Puxar de novo depois do toque machuca o pescoço.",
-            "A canela na garganta ainda aperta.",
-            "Certo: o toque é o sinal; soltar na hora protege o pescoço.",
-            "Segurar a cabeça com a canela ainda é risco."
+            "Ele levanta e sai.",
+            "Falta alguém puxar a cabeça.",
+            "Elas trazem o pescoço até a canela.",
+            "Empurrar solta a canela."
+          ]
+        },
+        {
+          "id": "FA06-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.0",
+            "reacao_parceiro"
+          ],
+          "enunciado": "A canela quase entrou, mas ele ficou reto e tirou o pescoço. O que você não segurou?",
+          "alternativas": [
+            "O joelho, embaixo do braço",
+            "O pé no quadril",
+            "A cabeça, embaixo e perto",
+            "A faixa apertada"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O joelho segue a canela.",
+            "A perna estava no alto.",
+            "Com ela presa, a postura não sobe.",
+            "Não segura a postura."
           ]
         }
       ],
-      "ancora_memoria": "Canela na garganta, quadril alto, puxa devagar.",
-      "dica_drill": "1 minuto em dupla, sem apertar: da guarda alta, leve a canela à altura da garganta do parceiro e leve as mãos à nuca dele, sem puxar. Troque a perna a cada 15 segundos."
+      "ancora_memoria": "Guarda alta, puxo a cabeça, canela na garganta, mãos na nuca, devagar.",
+      "dica_drill": "Um minuto: leve a canela até o ombro dele e volte."
     }
   },
   {
@@ -1410,158 +1643,196 @@
     },
     "quiz": {
       "id_tecnica": "FA07",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-16.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-16-a.json",
       "perguntas": [
         {
           "id": "FA07-Q1",
-          "tipo": "objetivo",
-          "enunciado": "O que a gravata japonesa busca?",
-          "alternativas": [
-            "Estrangular com as pernas pressionando costas e nuca",
-            "Estrangular com a pressão do peito nas costas dele",
-            "Estrangular rolando sobre o ombro do braço preso",
-            "Estrangular com as mãos entrelaçadas sob o queixo"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.0"
           ],
-          "correta": 1,
+          "enunciado": "Você está na gravata de frente. Por onde o braço passa antes de sentar?",
+          "alternativas": [
+            "Fundo, pelo pescoço e pelo braço",
+            "Fundo, só pela cintura",
+            "Raso, por cima da nuca",
+            "Raso, só pelo queixo"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "É a gravata peruana (FA08), com as pernas.",
-            "Certo: o peito pesa nas costas e o braço fecha o pescoço.",
-            "É a anaconda (FA02), que rola sobre o ombro.",
-            "É a guilhotina de dez dedos (NC07), sem peso do peito."
+            "Os dois dentro do mesmo laço.",
+            "Sem pescoço, não há aperto.",
+            "Falta entrar por baixo.",
+            "O queixo sai."
           ]
         },
         {
           "id": "FA07-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual é o pré-requisito da japonesa?",
-          "alternativas": [
-            "Gravata de frente com o braço por baixo do pescoço dele",
-            "Gravata de frente com a mão apenas no ombro dele",
-            "Guarda fechada, com as mãos na gola dele",
-            "Costas pegadas, com os ganchos nos quadris"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.1"
           ],
-          "correta": 0,
+          "enunciado": "Você sentou certo e puxou muito, e nada. O que ficou longe dele?",
+          "alternativas": [
+            "O braço, longe do pescoço",
+            "A sua mão",
+            "O pé, longe do quadril",
+            "O peito, longe das costas"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: o braço fundo sob o pescoço permite sentar de lado.",
-            "Só no ombro, o braço não chega ao pescoço.",
-            "Na guarda, você não está por cima das costas dele.",
-            "Nas costas, o peito já está nas costas e é outra técnica."
+            "O braço estava puxando.",
+            "A faixa não entra.",
+            "O pé não aperta.",
+            "É o peso em cima que fecha o aperto."
           ]
         },
         {
           "id": "FA07-Q3",
           "tipo": "principio",
-          "enunciado": "O que torna a japonesa mais forte que só puxar o braço?",
-          "alternativas": [
-            "A velocidade com que você puxa o braço",
-            "A pegada nas duas mangas dele, apertada",
-            "O quadril alto, longe das costas dele",
-            "A posição: o peito deitado nas costas dele"
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.2",
+            "objetivo"
           ],
-          "correta": 3,
+          "enunciado": "De onde vem a força desta gravata?",
+          "alternativas": [
+            "Das pernas, que fecham a cintura",
+            "Do peito, que desce nas costas dele",
+            "Do quadril, que levanta ele",
+            "Do braço, que puxa a cabeça"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Velocidade não compensa a falta de posição.",
-            "As mangas não fecham o pescoço nesta técnica.",
-            "Longe das costas, não há pressão do peito.",
-            "Certo: a pressão do corpo substitui a força do braço."
+            "As pernas não fecham.",
+            "O braço só segura o laço.",
+            "Você está sentado.",
+            "Sozinho ele cansa."
           ]
         },
         {
           "id": "FA07-Q4",
-          "tipo": "erro",
-          "enunciado": "Você aperta só com o braço, sem apoiar o peito. O que acontece?",
-          "alternativas": [
-            "O aperto fecha mais, porque o braço trabalha sozinho",
-            "Ele fica preso no chão e não consegue se mover",
-            "Cansa o braço e ele gira para fugir",
-            "Você ganha as costas na hora"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "FA01.passos.0",
+            "reacao_parceiro"
           ],
-          "correta": 2,
+          "enunciado": "Ele gira de lado para fugir, com o braço ainda dentro. O que o giro prepara?",
+          "alternativas": [
+            "O D'Arce, com o mesmo braço preso",
+            "A kimura, com o outro braço dele",
+            "O leg drag",
+            "A montada"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "Só o braço não fecha: falta o peso.",
-            "Sem o peito, ele ainda gira para o lado.",
-            "Certo: sem o peito, falta pressão e ele escapa.",
-            "As costas exigem outros passos e outra posição."
+            "De lado, basta aprofundar e buscar o bíceps.",
+            "O braço dele está no laço.",
+            "As pernas estão longe.",
+            "Você está na cabeça dele."
           ]
         },
         {
           "id": "FA07-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Ele gira e foge. Qual técnica da mesma gravata, com as mãos atrás da cabeça dele, você faz caindo de lado, sem rolar?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2"
+          ],
+          "enunciado": "Você deita o peito com força de uma vez. O que ele não consegue evitar?",
           "alternativas": [
-            "Estrangulamento anaconda",
-            "Estrangulamento D'Arce",
-            "Gravata peruana",
-            "Guilhotina de dez dedos"
+            "O aperto na barriga",
+            "A queda para trás",
+            "O tranco no pescoço",
+            "O giro do joelho"
           ],
-          "correta": 1,
+          "correta": 2,
           "explicacoes": [
-            "A FA02 rola sobre o ombro, com a mão no bíceps.",
-            "Certo: o D'Arce (FA01) fecha a mão atrás da cabeça e cai de lado.",
-            "A FA08 usa as pernas sentado ao lado.",
-            "A NC07 usa mãos entrelaçadas sob o queixo."
-          ],
-          "tecnica_relacionada": "FA01"
+            "Não é o perigo.",
+            "Ele está no chão.",
+            "A coluna do pescoço não aguenta tranco.",
+            "O joelho não entra."
+          ]
         },
         {
           "id": "FA07-Q6",
-          "tipo": "situacao",
-          "enunciado": "Ele gira para o lado para fugir da japonesa. O que você mantém?",
-          "alternativas": [
-            "O braço fundo e o peito nas costas dele",
-            "O braço raso, para soltar rápido",
-            "O peito afastado, para girar junto com ele",
-            "Uma pegada só na manga, sem o pescoço"
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "FA08.passos.2",
+            "passos.1"
           ],
-          "correta": 0,
+          "enunciado": "A gravata peruana usa as pernas por cima. O que esta usa no lugar?",
+          "alternativas": [
+            "As pernas na nuca",
+            "O corpo sentado de lado",
+            "Os ganchos na coxa",
+            "O tronco, com o corpo em pé"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: a posição fecha o caminho e segue a técnica.",
-            "Braço raso solta o pescoço e perde o aperto.",
-            "Afastar o peito tira a pressão.",
-            "Só a manga abandona o controle do pescoço."
+            "É a outra.",
+            "De lado, o peito cai certo nas costas.",
+            "Isso é nas costas.",
+            "Em pé o peso some."
           ]
         },
         {
           "id": "FA07-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual a diferença entre a japonesa e a peruana (FA08) depois que você senta ao lado?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.1",
+            "passos.0"
+          ],
+          "enunciado": "O braço está fundo. Como o seu corpo se coloca?",
           "alternativas": [
-            "Japonesa: pernas nas costas e na nuca. Peruana: peito nas costas",
-            "As duas usam o peito nas costas e as mãos sob o queixo",
-            "As duas partem da guarda e giram o quadril",
-            "Japonesa: peito nas costas. Peruana: pernas nas costas e na nuca"
+            "Sentado, de frente para ele",
+            "Sentado de lado, em ângulo reto",
+            "Em pé, atrás dele",
+            "Deitado de costas, em linha reta"
           ],
-          "correta": 3,
+          "correta": 1,
           "explicacoes": [
-            "Está invertido: as pernas são da peruana.",
-            "A peruana usa as pernas, e não o peito.",
-            "As duas partem da gravata de frente por cima.",
-            "Certo: o peso vem do peito na japonesa e das pernas na peruana."
-          ],
-          "tecnica_relacionada": "FA08"
+            "Isso é a guilhotina.",
+            "Atravessado, o peito alcança as costas.",
+            "Alto demais.",
+            "Você perde o peso."
+          ]
         },
         {
           "id": "FA07-Q8",
-          "tipo": "situacao",
-          "enunciado": "No treino, ele bate no seu peito durante a japonesa. O que você faz?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.0",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Ele tirou a cabeça antes de você deitar o peito. O que estava raso?",
           "alternativas": [
-            "Aperta mais uma vez e depois solta",
-            "Mantém o braço e só tira o peso do peito",
-            "Levanta o peito, solta o braço e abre o aperto",
-            "Troca para o D'Arce sem soltar o braço"
+            "O peito, em volta das costas",
+            "O joelho no meio",
+            "O braço, em volta do pescoço",
+            "O pé, em volta do quadril"
           ],
           "correta": 2,
           "explicacoes": [
-            "Mais uma vez depois do toque machuca o parceiro.",
-            "Manter o braço fundo continua apertando.",
-            "Certo: o toque é o sinal; soltar na hora protege o pescoço.",
-            "Trocar de aperto depois do toque mantém o risco."
+            "O peito nem tinha chegado.",
+            "O joelho não faz o laço.",
+            "Fundo, a cabeça não acha a saída.",
+            "O pé não segura a cabeça."
           ]
         }
       ],
-      "ancora_memoria": "Braço fundo, peito nas costas: a pressão é do corpo, não do braço.",
-      "dica_drill": "1 minuto em dupla, sem apertar: da gravata de frente, passe o braço sob o pescoço e o braço dele, sente de lado e deite o peito nas costas dele. Troque o lado a cada 15 segundos."
+      "ancora_memoria": "Braço fundo no pescoço e axila, sento de lado, peito nas costas, devagar.",
+      "dica_drill": "Um minuto: encaixe, sente ao lado e solte sem apertar."
     }
   },
   {
@@ -1637,158 +1908,196 @@
     },
     "quiz": {
       "id_tecnica": "FA08",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-16.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-16-a.json",
       "perguntas": [
         {
           "id": "FA08-Q1",
-          "tipo": "objetivo",
-          "enunciado": "O que a gravata peruana busca?",
-          "alternativas": [
-            "Estrangular com o peito pesando nas costas dele",
-            "Estrangular com as pernas pressionando costas e nuca",
-            "Estrangular rolando sobre o ombro do braço preso",
-            "Estrangular fechando as mãos entrelaçadas sob o queixo"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "prerequisito"
           ],
-          "correta": 1,
+          "enunciado": "Ele está na sua gravata de frente. O que precisa estar no laço antes de sentar?",
+          "alternativas": [
+            "Os dois braços",
+            "Só a cabeça",
+            "A cabeça e um pé",
+            "A cabeça e um braço"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "É a gravata japonesa (FA07), com o peito.",
-            "Certo: as pernas fazem a pressão, com a cabeça controlada.",
-            "É a anaconda (FA02), com o rolamento.",
-            "É a guilhotina de dez dedos (NC07), sem as pernas."
+            "O pescoço fica livre.",
+            "Sozinha ela escapa.",
+            "O pé está do outro lado.",
+            "Com o braço dentro, ele não tira a cabeça."
           ]
         },
         {
           "id": "FA08-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual controle você precisa antes de sentar ao lado?",
-          "alternativas": [
-            "Controle da cabeça e de um braço dele",
-            "Só uma manga dele, sem controle da cabeça",
-            "As duas pernas dele presas entre as suas",
-            "Gancho nos quadris dele pelas costas"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.1"
           ],
-          "correta": 0,
+          "enunciado": "O laço estava ótimo, e a pressão não vinha. Onde estavam as suas pernas?",
+          "alternativas": [
+            "Dobradas, em cima dele",
+            "Cruzadas, em cima da nuca",
+            "No chão, longe dele",
+            "Nas costas e na nuca"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: sem cabeça e braço controlados, ele escapa ao ver você sentar.",
-            "Só a manga não controla a cabeça.",
-            "Presas as pernas, você não consegue sentar ao lado.",
-            "Nas costas, a peruana não é aplicada."
+            "Ainda pesariam.",
+            "Alguma pressão haveria.",
+            "Em cima das costas, elas é que apertam.",
+            "É o lugar certo."
           ]
         },
         {
           "id": "FA08-Q3",
           "tipo": "principio",
-          "enunciado": "O que fecha o aperto da peruana, além das mãos unidas em volta da cabeça e do braço?",
-          "alternativas": [
-            "O puxão forte do braço de cima, de uma vez",
-            "A velocidade da sentada ao lado dele",
-            "A pegada nas duas mangas dele, apertada",
-            "A posição das pernas nas costas e na nuca dele"
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.2",
+            "objetivo"
           ],
-          "correta": 3,
+          "enunciado": "O que cada perna faz nesta gravata?",
+          "alternativas": [
+            "As duas sobem o peito, abertas",
+            "As duas baixam a cintura, cruzadas",
+            "Uma baixa as costas, a outra a cabeça",
+            "Uma segura o joelho, outra o pé"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Puxar com o braço solta a pegada.",
-            "Sentar rápido solta a cabeça e ele escapa.",
-            "As mangas não participam da peruana.",
-            "Certo: a pressão das pernas, aplicada devagar, fecha o aperto."
+            "Empurrar abre o laço.",
+            "Isso é a guarda.",
+            "As costas não sobem e o laço fecha.",
+            "As pernas dele não entram."
           ]
         },
         {
           "id": "FA08-Q4",
-          "tipo": "erro",
-          "enunciado": "Suas pernas ficam longe das costas dele. O que acontece?",
-          "alternativas": [
-            "O aperto cresce, porque as pernas ficam livres",
-            "Ele fica sem ar e bate imediatamente",
-            "Não há pressão e ele levanta a cabeça",
-            "Você ganha a montada sem esforço"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "FA02.passos.0",
+            "reacao_parceiro"
           ],
-          "correta": 2,
+          "enunciado": "Ele levanta a cabeça antes de as pernas chegarem. O laço ainda está lá. O que combina?",
+          "alternativas": [
+            "O anaconda, com a mão no bíceps",
+            "O armlock, com a perna no rosto",
+            "A montada",
+            "O toe hold"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "Pernas livres e longe não apertam nada.",
-            "Longe, não há pressão no pescoço.",
-            "Certo: sem as pernas nas costas, falta a pressão.",
-            "A montada não depende deste erro."
+            "Cabeça e braço já estão dentro.",
+            "O braço está dobrado no laço.",
+            "Você está na frente dele.",
+            "Longe demais."
           ]
         },
         {
           "id": "FA08-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Ele levanta a cabeça e as pernas não alcançam. Qual técnica da mesma gravata, com rolamento sobre o ombro do braço preso, você tenta?",
-          "alternativas": [
-            "Estrangulamento D'Arce, caindo de lado",
-            "Estrangulamento anaconda",
-            "Gravata japonesa, sentando de lado",
-            "Guilhotina de dez dedos, sem rolar"
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.3"
           ],
-          "correta": 1,
-          "explicacoes": [
-            "O D'Arce (FA01) cai de lado, sem rolar sobre o ombro.",
-            "Certo: a anaconda (FA02) rola para o lado do braço preso.",
-            "A FA07 senta de lado e deita o peito, sem rolar.",
-            "A NC07 usa as mãos entrelaçadas, sem rolar."
-          ],
-          "tecnica_relacionada": "FA02"
-        },
-        {
-          "id": "FA08-Q6",
-          "tipo": "situacao",
-          "enunciado": "Você sentou ao lado, mas a cabeça dele ficou solta. O que falta?",
+          "enunciado": "Você estica as pernas de uma vez em cima da nuca. O que acontece?",
           "alternativas": [
-            "Controlar a cabeça e o braço dele antes de sentar",
-            "Sentar mais rápido, antes de ele reagir",
-            "Soltar o braço dele para ganhar espaço",
-            "Levantar o quadril e ficar de pé"
+            "O pescoço dele dobra demais",
+            "O ombro dele sai sem controle",
+            "A sua mão escapa logo",
+            "O seu joelho dói primeiro"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: o controle vem antes de sentar ao lado.",
-            "Mais rápido não resolve a cabeça solta.",
-            "Soltar o braço dá a ele uma defesa.",
-            "De pé, as pernas não chegam às costas dele."
+            "As pernas são fortes: aperte aos poucos.",
+            "Ele continua no laço.",
+            "As mãos estão unidas.",
+            "O risco é do pescoço dele."
+          ]
+        },
+        {
+          "id": "FA08-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "FA07.passos.2",
+            "passos.3"
+          ],
+          "enunciado": "A gravata japonesa aperta com o peito. O que aperta aqui?",
+          "alternativas": [
+            "Os cotovelos, que fecham para dentro",
+            "A canela, que corta por baixo",
+            "As pernas, que empurram para baixo",
+            "A gola"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Isso é o anaconda.",
+            "Isso é a gogoplata.",
+            "E as mãos unidas só mantêm o laço.",
+            "Vale sem kimono."
           ]
         },
         {
           "id": "FA08-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual a diferença entre a peruana e o D'Arce (FA01)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.1"
+          ],
+          "enunciado": "A cabeça e o braço estão no laço. O que fazer com as mãos antes de sentar?",
           "alternativas": [
-            "Peruana: cai de lado e aperta. D'Arce: pernas pressionam",
-            "As duas usam as pernas, só muda o lado",
-            "As duas usam o peito nas costas e a pegada no bíceps",
-            "Peruana: pernas nas costas e na nuca. D'Arce: cai de lado"
+            "Puxar o pé",
+            "Juntar uma na outra, bem firme",
+            "Abrir uma e outra, no chão",
+            "Segurar a faixa"
           ],
-          "correta": 3,
+          "correta": 1,
           "explicacoes": [
-            "Está invertido: as pernas são da peruana.",
-            "O D'Arce não usa as pernas.",
-            "O peito nas costas é da japonesa (FA07).",
-            "Certo: a peruana usa as pernas; o D'Arce usa os cotovelos."
-          ],
-          "tecnica_relacionada": "FA01"
+            "Longe do pescoço.",
+            "Unidas, o laço aguenta o seu peso.",
+            "O laço some.",
+            "A cabeça sai."
+          ]
         },
         {
           "id": "FA08-Q8",
-          "tipo": "situacao",
-          "enunciado": "No treino, ele bate na sua perna durante a peruana. O que você faz?",
-          "alternativas": [
-            "Aperta as pernas mais uma vez e depois solta",
-            "Solta a pegada, mas mantém as pernas apertando",
-            "Abre as pernas e solta a pegada na hora",
-            "Alivia pouco, mantendo a nuca presa"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.1",
+            "pontos_atencao.1"
           ],
-          "correta": 2,
+          "enunciado": "As pernas não alcançavam as costas dele. Onde você sentou?",
+          "alternativas": [
+            "Longe, na frente dele",
+            "Embaixo, no peito dele",
+            "Colado, no ombro dele",
+            "Perto, ao lado dele"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "Mais uma vez depois do toque machuca o parceiro.",
-            "As pernas apertando ainda pressionam a nuca.",
-            "Certo: o toque é o sinal; soltar na hora protege o pescoço.",
-            "Manter a nuca presa continua em risco."
+            "Ao lado e perto, as pernas caem em cima.",
+            "Embaixo as pernas ainda sobem.",
+            "Colado também alcança.",
+            "Dali elas alcançam."
           ]
         }
       ],
-      "ancora_memoria": "Mãos unidas, senta ao lado, pernas nas costas e na nuca.",
-      "dica_drill": "1 minuto em dupla, sem apertar: da gravata de frente, lace a cabeça e um braço e una as mãos, sente ao lado e leve as pernas às costas e à nuca, sem pressionar. Troque o lado a cada 15 segundos."
+      "ancora_memoria": "Laço na cabeça e braço, mãos unidas, sento, perna nas costas e na nuca, devagar.",
+      "dica_drill": "Um minuto: laço, sente, encoste as pernas e solte."
     }
   },
   {
@@ -1860,158 +2169,196 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "quiz": {
       "id_tecnica": "FA09",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-16.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-16-a.json",
       "perguntas": [
         {
           "id": "FA09-Q1",
-          "tipo": "objetivo",
-          "enunciado": "O que o buggy busca?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "prerequisito"
+          ],
+          "enunciado": "Você está embaixo do 100 kg, e a cabeça dele está perto do seu peito. Por onde passa o seu braço?",
           "alternativas": [
-            "Estrangular por cima do 100 kg, com o antebraço no pescoço",
-            "Estrangular por baixo do 100 kg, prendendo cabeça e braço",
-            "Estrangular com o braço sob a axila, na gravata de frente",
-            "Recuperar a guarda sem finalizar"
+            "Por dentro da perna dele",
+            "Por trás do pescoço dele",
+            "Por cima da sua cabeça",
+            "Por baixo do quadril dele"
           ],
           "correta": 1,
           "explicacoes": [
-            "É o papel cortado (FA05), por cima do 100 kg.",
-            "Certo: cabeça e braço presos juntos fecham o pescoço.",
-            "É o D'Arce (FA01), em outra posição.",
-            "É a reposição de guarda (S03), que não finaliza."
+            "Longe do pescoço.",
+            "É o começo do laço por baixo.",
+            "Você se abre.",
+            "Isso é fuga, não aperto."
           ]
         },
         {
           "id": "FA09-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual é o pré-requisito do buggy?",
-          "alternativas": [
-            "Por baixo do 100 kg, com cabeça e braço dele no seu peito",
-            "Por cima do 100 kg, com o joelho na barriga",
-            "Na guarda fechada, com as duas mangas controladas",
-            "De costas, com o parceiro no seu gancho"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.1"
           ],
-          "correta": 0,
+          "enunciado": "Você apertou com os dois braços, e ele levantou tranquilo. O que ficou parado?",
+          "alternativas": [
+            "O seu quadril",
+            "As suas mãos",
+            "As suas pernas",
+            "O seu queixo"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: cabeça e braço próximos ao peito permitem prender os dois.",
-            "Por cima, você não está na posição do buggy.",
-            "Na guarda, a cabeça e o braço dele não estão colados ao seu peito.",
-            "Nas costas, o buggy não é aplicado."
+            "O quadril acompanha as pernas.",
+            "As mãos apertavam.",
+            "Cruzadas atrás do braço, elas fecham por você.",
+            "O queixo não aperta."
           ]
         },
         {
           "id": "FA09-Q3",
           "tipo": "principio",
-          "enunciado": "O que reforça o aperto do buggy além dos braços?",
-          "alternativas": [
-            "O quadril colado ao chão, sem usar as pernas",
-            "O braço livre empurrando o rosto dele",
-            "Um puxão rápido na cabeça dele",
-            "As pernas cruzadas por trás do seu próprio braço"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.0",
+            "objetivo"
           ],
-          "correta": 3,
+          "enunciado": "Por que o braço dele precisa ficar junto da cabeça?",
+          "alternativas": [
+            "O ombro abre o outro lado",
+            "A mão dele fica na sua gola",
+            "O ombro dele aperta o próprio pescoço",
+            "O peso dele sai de você"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Sem as pernas, a pegada fica aberta.",
-            "Empurrar o rosto abre espaço e solta o pescoço.",
-            "Puxão rápido solta a pegada e força o pescoço.",
-            "Certo: as pernas fecham o espaço que o braço sozinho deixa."
+            "Fora do laço ele solta.",
+            "A gola não importa.",
+            "Como nos outros triângulos de braço.",
+            "O peso continua ali."
           ]
         },
         {
           "id": "FA09-Q4",
-          "tipo": "erro",
-          "enunciado": "Você tenta o buggy só com os braços, sem cruzar as pernas. O que acontece?",
-          "alternativas": [
-            "O aperto fecha mais, porque os braços trabalham sozinhos",
-            "Ele fica preso e perde a base para os lados",
-            "Falta aperto e ele levanta a cabeça e afasta o peso",
-            "Você sai do 100 kg e passa a guarda"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "S12.passos.0",
+            "reacao_parceiro"
           ],
-          "correta": 2,
+          "enunciado": "Ele ergue a cabeça e tira o peso de cima. O que esse espaço permite?",
+          "alternativas": [
+            "Pôr o braço de novo e apertar",
+            "Pôr o joelho no meio e recompor",
+            "Pôr as costas para ele e descansar",
+            "Esticar as pernas no chão"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Só os braços não fecham o buggy.",
-            "Ele não perde a base; levanta a cabeça.",
-            "Certo: sem as pernas cruzadas, o espaço no pescoço continua.",
-            "Sem as pernas, nada sai do 100 kg."
+            "A cabeça já saiu.",
+            "Ele fugiu do aperto e abriu a sua saída.",
+            "Ele sobe nas costas.",
+            "O espaço se fecha."
           ]
         },
         {
           "id": "FA09-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Ele levanta a cabeça e afasta o peso. Como usar esse espaço para se defender?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.0",
+            "reacao_parceiro"
+          ],
+          "enunciado": "O braço dele ficou fora do laço. O que ele faz com esse braço?",
           "alternativas": [
-            "Esticar os braços e empurrar o peito",
-            "Virar de lado e prender uma perna dele",
-            "Continuar apertando só com os braços",
-            "Virar de bruços e esconder a cabeça"
+            "Fecha a guarda",
+            "Descansa e dorme",
+            "Apoia, puxa e prende o pé",
+            "Empurra e tira a cabeça"
           ],
-          "correta": 1,
+          "correta": 3,
           "explicacoes": [
-            "Braços esticados viram alvo de chave.",
-            "Certo: com menos peso, dá para girar e chegar à meia guarda (S12).",
-            "Sem as pernas, o aperto já não segura ele.",
-            "De bruços, você entrega as costas."
-          ],
-          "tecnica_relacionada": "S12"
+            "Ele está por cima.",
+            "Sem aperto não apaga.",
+            "Ele quer salvar o pescoço.",
+            "Preso, ele vira parte do aperto."
+          ]
         },
         {
           "id": "FA09-Q6",
-          "tipo": "situacao",
-          "enunciado": "Você está por baixo do 100 kg, e o parceiro deixa cabeça e braço perto do seu peito. Qual o primeiro passo?",
-          "alternativas": [
-            "Prender cabeça e braço dele juntos",
-            "Empurrar o ombro dele para abrir distância",
-            "Cruzar as pernas antes de prender a cabeça",
-            "Virar de bruços para sair do 100 kg"
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "S12.passos.2",
+            "objetivo"
           ],
-          "correta": 0,
+          "enunciado": "Quase tudo que se faz embaixo do 100 kg é fuga. O que esta tem de diferente?",
+          "alternativas": [
+            "Ela leva à montada",
+            "Ela finaliza de baixo",
+            "Ela aperta com a gola",
+            "Ela só ganha tempo"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: prender cabeça e braço juntos abre o buggy.",
-            "Empurrar abre espaço, e o buggy pede o contrário.",
-            "Sem a cabeça presa, as pernas não têm onde fechar.",
-            "Virar de bruços entrega as costas."
+            "Não direto.",
+            "E a defesa dele abre a fuga.",
+            "Vale sem kimono.",
+            "É uma finalização."
           ]
         },
         {
           "id": "FA09-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual a diferença de posição entre o buggy e o papel cortado (FA05)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "passos.1"
+          ],
+          "enunciado": "O seu braço passou, e o dele está preso. Onde as pernas se cruzam?",
           "alternativas": [
-            "Buggy: por cima do 100 kg. Papel cortado: por baixo",
-            "Os dois partem da guarda fechada, com a gola cruzada",
-            "Os dois partem dos 4 apoios, por cima",
-            "Buggy: por baixo do 100 kg. Papel cortado: por cima"
+            "Em volta da cintura dele",
+            "Atrás do seu próprio braço",
+            "Em cima das costas dele",
+            "No chão, ao lado"
           ],
-          "correta": 3,
+          "correta": 1,
           "explicacoes": [
-            "Está invertido: o papel cortado é por cima.",
-            "Nenhum dos dois parte da guarda fechada.",
-            "Nenhum dos dois parte dos 4 apoios.",
-            "Certo: a posição muda tudo; os dois são estrangulamentos."
-          ],
-          "tecnica_relacionada": "FA05"
+            "Vira guarda, sem aperto.",
+            "Elas puxam o laço para fechar.",
+            "Não puxam o laço.",
+            "Paradas não ajudam."
+          ]
         },
         {
           "id": "FA09-Q8",
-          "tipo": "situacao",
-          "enunciado": "No treino, ele bate no chão durante o buggy. O que você faz?",
-          "alternativas": [
-            "Aperta as pernas mais uma vez e depois solta",
-            "Solta o braço, mas mantém as pernas fechadas",
-            "Abre as pernas e solta a cabeça dele",
-            "Alivia a pegada e mantém a cabeça presa um pouco"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.2"
           ],
-          "correta": 2,
+          "enunciado": "O parceiro saiu com o pescoço torto e dolorido. Como você apertou?",
+          "alternativas": [
+            "Soltando logo no tapa",
+            "Com tudo, de uma vez",
+            "Com o braço dele dentro",
+            "Aos poucos, com as pernas"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Mais uma vez depois do toque machuca o parceiro.",
-            "As pernas fechadas ainda mantêm o aperto.",
-            "Certo: o toque é o sinal; soltar na hora protege o pescoço.",
-            "Manter a cabeça presa continua em risco."
+            "Isso protege.",
+            "Aperte aos poucos e solte no tapa.",
+            "É como deve ser.",
+            "É o certo."
           ]
         }
       ],
-      "ancora_memoria": "Cabeça e braço juntos, pernas cruzadas: o buggy fecha por baixo.",
-      "dica_drill": "1 minuto em dupla, sem apertar: por baixo do 100 kg, prenda cabeça e braço dele juntos, cruze as pernas atrás do seu braço e só encoste. Troque o lado a cada 15 segundos."
+      "ancora_memoria": "Braço na nuca, braço dele junto, pernas cruzam no meu braço, fecho devagar.",
+      "dica_drill": "Um minuto: encaixe o braço e cruze as pernas, sem apertar."
     }
   },
   {
@@ -2085,158 +2432,197 @@
     },
     "quiz": {
       "id_tecnica": "FA10",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-16.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-16-a.json",
       "perguntas": [
         {
           "id": "FA10-Q1",
-          "tipo": "objetivo",
-          "enunciado": "O que a tarikoplata busca?",
-          "alternativas": [
-            "Estrangular com a canela atravessando a garganta",
-            "Torcer o ombro prendendo o braço dele nas costas, com a perna",
-            "Torcer o ombro depois de defenderem o triângulo",
-            "Torcer o punho preso no seu peito"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "prerequisito"
           ],
-          "correta": 1,
+          "enunciado": "Ele está de quatro apoios, e você tem a kimura. Para onde levar o braço dele?",
+          "alternativas": [
+            "Para a barriga",
+            "Para o chão",
+            "Para as costas",
+            "Para a cabeça"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "É a gogoplata (FA06), um estrangulamento.",
-            "Certo: o braço nas costas e o cotovelo preso torcem o ombro.",
-            "É a baratoplata (FA11), em outra situação.",
-            "É a chave de punho (FA12), que torce o punho."
+            "Ele segura a própria faixa.",
+            "No chão ele apoia.",
+            "Lá a sua perna consegue alcançar o cotovelo.",
+            "Para cima é outra chave."
           ]
         },
         {
           "id": "FA10-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Nos quatro apoios dele, o que você precisa ter antes de buscar a tarikoplata?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Você passou a perna, e o braço dele sumiu. O que você soltou antes da hora?",
           "alternativas": [
-            "Pegada de kimura firme no braço dele",
-            "Gola funda, com a mão sob o pescoço",
-            "Cabeça e braço dele presos na gravata",
-            "Os dois ganchos fechados no quadril dele"
+            "A kimura",
+            "A gola",
+            "A perna, sem o braço no lugar",
+            "O quadril"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: é a figura quatro que leva o braço às costas antes de a perna entrar.",
-            "A gola funda serve ao relógio (FA04), não ao ombro.",
-            "A gravata prepara o D'Arce (FA01), que estrangula.",
-            "Ganchos servem para as costas e deixam o braço solto."
+            "Só troque quando o cotovelo estiver preso.",
+            "Não há gola aqui.",
+            "A perna ainda ia chegar.",
+            "O quadril não segura braço."
           ]
         },
         {
           "id": "FA10-Q3",
           "tipo": "principio",
-          "enunciado": "Que princípio sustenta a tarikoplata?",
-          "alternativas": [
-            "Velocidade: um giro rápido supera a defesa",
-            "Distância: ficar longe do corpo dele",
-            "Peso de cima: deitar sobre as costas dele",
-            "Alavanca: o cotovelo preso gira o ombro devagar"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "objetivo"
           ],
-          "correta": 3,
+          "enunciado": "O que a perna faz que a mão fazia antes?",
+          "alternativas": [
+            "Trava a sua faixa",
+            "Prende o cotovelo no lugar",
+            "Prende o pescoço no lugar",
+            "Trava o joelho dele"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Giro rápido machuca o ombro; o certo é lento.",
-            "Longe do corpo, a alavanca se perde.",
-            "Só o peso não prende o cotovelo nem gira o ombro.",
-            "Certo: o cotovelo preso pela perna é o ponto de apoio."
+            "Não controla nada.",
+            "Com a perna, sobra mão para girar o braço.",
+            "Isso é outra finalização.",
+            "O joelho não entra."
           ]
         },
         {
           "id": "FA10-Q4",
-          "tipo": "erro",
-          "enunciado": "Você solta a kimura antes de prender o cotovelo com a perna. O que acontece?",
-          "alternativas": [
-            "O ombro dele fica mais preso, sem a kimura",
-            "Ele rola para a posição mais fraca dele",
-            "O braço escapa e a alavanca no ombro some",
-            "Você aperta o ombro mais forte com a perna"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "CA04.passos.1",
+            "reacao_parceiro"
           ],
-          "correta": 2,
+          "enunciado": "Ele rola para aliviar o ombro, e a kimura continua firme. Para onde ela leva você?",
+          "alternativas": [
+            "Para o meio das pernas dele",
+            "Para trás dele, nas costas",
+            "Para os pés dele",
+            "Para longe do braço"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Sem a pegada, o braço fica livre.",
-            "Soltar a kimura não deixa ele em desvantagem.",
-            "Certo: sem a pegada e o cotovelo preso, não há alavanca.",
-            "A perna sozinha, sem o cotovelo preso, não aperta."
+            "Você já está melhor que isso.",
+            "Ele escapa da chave e mostra as costas.",
+            "O braço está em cima.",
+            "Você larga a alça."
           ]
         },
         {
           "id": "FA10-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Ele rola para aliviar o ombro, e a sua pegada no braço continua firme. O que você faz?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.3"
+          ],
+          "enunciado": "Você gira o braço depressa, com o cotovelo travado. O que ele não consegue?",
           "alternativas": [
-            "Solta o braço e volta a buscar a gola",
-            "Cola o cotovelo no peito e segue para as costas",
-            "Estica o braço dele e cai para trás",
-            "Puxa o braço com força no sentido contrário"
+            "Ver o seu rosto",
+            "Abrir as pernas",
+            "Respirar bem",
+            "Bater a tempo"
           ],
-          "correta": 1,
+          "correta": 3,
           "explicacoes": [
-            "Soltar o braço deixa ele terminar de sair.",
-            "Certo: a mesma pegada vira alça e acompanha o rolamento (CA04).",
-            "Esticar desfaz a figura quatro.",
-            "Puxar contra o giro força o ombro sem controle."
-          ],
-          "tecnica_relacionada": "CA04"
+            "Isso não importa.",
+            "As pernas dele estão livres.",
+            "Não aperta o pescoço.",
+            "O ombro não tem para onde ir."
+          ]
         },
         {
           "id": "FA10-Q6",
-          "tipo": "situacao",
-          "enunciado": "Você tem a kimura nos 4 apoios, mas o braço dele não vai às costas. O que faz?",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "L02.passos.3",
+            "passos.1"
+          ],
+          "enunciado": "Na kimura comum os dois braços fazem tudo. O que muda na tarikoplata?",
           "alternativas": [
-            "Não força o ombro e muda para outra técnica",
-            "Força o braço para as costas até passar",
-            "Solta a kimura e puxa a mão dele para o chão",
-            "Gira o braço rápido para surpreender"
+            "A perna passa a prender o braço",
+            "Um braço sai do trabalho",
+            "A cabeça entra no trabalho",
+            "A gola passa a prender o braço"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: forçar o braço para as costas machuca o ombro.",
-            "Forçar o ombro lesiona; é o erro.",
-            "Soltar a kimura perde a alavanca.",
-            "Girar rápido machuca o ombro e solta a alavanca."
+            "O aperto não depende mais da força da mão.",
+            "As mãos ainda giram.",
+            "A cabeça não trava.",
+            "Vale sem kimono."
           ]
         },
         {
           "id": "FA10-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual a diferença entre a tarikoplata e a kimura da guarda (G04)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "passos.1"
+          ],
+          "enunciado": "A perna prendeu o cotovelo. Onde o seu corpo fica para terminar?",
           "alternativas": [
-            "Tarikoplata: na guarda, figura 4. G04: nos 4 apoios, braço nas costas",
-            "As duas estrangulam e só mudam a posição inicial",
-            "As duas partem dos 4 apoios, por cima",
-            "Tarikoplata: nos 4 apoios, braço nas costas. G04: guarda, figura 4"
+            "No chão, deitado ao lado",
+            "Em pé atrás dele",
+            "Sentado longe dele",
+            "Montado em cima dele"
           ],
-          "correta": 3,
+          "correta": 0,
           "explicacoes": [
-            "Está invertido: a tarikoplata é nos 4 apoios.",
-            "Nenhuma das duas estrangula; as duas torcem o ombro.",
-            "A G04 parte da guarda fechada, por baixo.",
-            "Certo: posição e ação mudam; as duas torcem o ombro."
-          ],
-          "tecnica_relacionada": "G04"
+            "Dali o quadril ajuda a segurar.",
+            "Você perde a trava.",
+            "Longe a perna sai.",
+            "A perna solta o cotovelo."
+          ]
         },
         {
           "id": "FA10-Q8",
-          "tipo": "situacao",
-          "enunciado": "No treino, ele bate no chão durante a tarikoplata. O que você faz?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.1",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Ele rolou e saiu inteiro, com a sua mão ainda no punho. O que não estava preso?",
           "alternativas": [
-            "Dá mais um giro curto e depois solta",
-            "Mantém a perna e só solta a kimura",
-            "Para o giro e solta o cotovelo na hora",
-            "Gira devagar até o parceiro bater de novo"
+            "O pé",
+            "O joelho, no seu quadril",
+            "O cotovelo, na sua perna",
+            "O pescoço"
           ],
           "correta": 2,
           "explicacoes": [
-            "Mais um giro depois do toque machuca o ombro.",
-            "A perna presa ainda mantém a pressão no ombro.",
-            "Certo: o toque é o sinal; soltar na hora protege o ombro.",
-            "Esperar outro toque mantém o risco."
+            "O pé não rola o ombro.",
+            "O joelho dele fica livre mesmo.",
+            "Só o punho não segura o ombro.",
+            "Não faz parte."
           ]
         }
       ],
-      "ancora_memoria": "Kimura firme, perna prende o cotovelo, só então gira devagar.",
-      "dica_drill": "1 minuto em dupla, sem torcer: nos 4 apoios, da kimura leve o braço às costas, prenda o cotovelo com a perna e só encoste na rotação. Troque o lado a cada 15 segundos."
+      "ancora_memoria": "Kimura, braço nas costas, perna prende o cotovelo, deito, giro devagar.",
+      "dica_drill": "Um minuto: da kimura, ponha a perna no cotovelo e volte."
     }
   },
   {
@@ -2308,158 +2694,197 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "quiz": {
       "id_tecnica": "FA11",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-16.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-16-a.json",
       "perguntas": [
         {
           "id": "FA11-Q1",
-          "tipo": "objetivo",
-          "enunciado": "O que a baratoplata busca?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "prerequisito"
+          ],
+          "enunciado": "Ele defendeu o triângulo, e um braço ficou preso nas suas pernas. Para onde vai o quadril?",
           "alternativas": [
-            "Estrangular com a canela atravessando a garganta",
-            "Torcer o ombro quando ele defende o triângulo",
-            "Torcer o punho preso no seu peito",
-            "Torcer o ombro prendendo o braço nas costas, nos 4 apoios"
+            "Para o lado do braço solto",
+            "Para o lado do braço preso",
+            "Para longe dele",
+            "Para baixo, no chão"
           ],
           "correta": 1,
           "explicacoes": [
-            "É a gogoplata (FA06), um estrangulamento.",
-            "Certo: o braço preso vira alavanca quando o triângulo falha.",
-            "É a chave de punho (FA12), que torce o punho.",
-            "É a tarikoplata (FA10), em outra posição."
+            "Você se afasta da chave.",
+            "O ombro dele fica na sua frente.",
+            "O braço sai.",
+            "Parado, ele termina a defesa."
           ]
         },
         {
           "id": "FA11-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual é o pré-requisito da baratoplata?",
-          "alternativas": [
-            "Triângulo defendido, com o braço dele preso",
-            "Triângulo fechado, com o pescoço já apertado",
-            "Guarda aberta, com os pés nos quadris dele",
-            "100 kg por baixo, com o braço dele solto"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
           ],
-          "correta": 0,
+          "enunciado": "Você girou o tronco, e o braço dele dobrou e saiu. O que a perna não fechou?",
+          "alternativas": [
+            "A mão dele, por dentro",
+            "O quadril dele",
+            "O cotovelo dele",
+            "O pescoço dele, por trás"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: o braço preso é o que você vai torcer.",
-            "Com o triângulo fechado, você finaliza por ele.",
-            "Sem o braço preso, não há o que torcer.",
-            "Por baixo do 100 kg, o braço solto não serve."
+            "A mão sozinha não faz a chave.",
+            "Ajuda, mas não prende o braço.",
+            "Travado, o giro vai todo para o ombro.",
+            "O triângulo já tinha acabado."
           ]
         },
         {
           "id": "FA11-Q3",
           "tipo": "principio",
-          "enunciado": "O que a baratoplata usa para torcer o ombro?",
-          "alternativas": [
-            "Força: um giro rápido do quadril",
-            "Distância: afastar o corpo para esticar o braço",
-            "Peso: deitar de bruços sobre o braço dele",
-            "Alavanca: o cotovelo preso e o giro lento do tronco"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.2"
           ],
-          "correta": 3,
+          "enunciado": "Por que sentar antes de girar o tronco?",
+          "alternativas": [
+            "Sentado você foge do braço",
+            "Sentado você pesa no ombro dele",
+            "Sentado, a sua perna fica mais leve",
+            "Sentado você solta a cabeça"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Giro rápido machuca o ombro; o certo é lento.",
-            "Afastar solta o cotovelo e a alavanca.",
-            "Deitar de bruços sai da posição de guarda.",
-            "Certo: o cotovelo preso funciona como apoio da alavanca."
+            "Você quer ele perto.",
+            "Deitado, só a perna faz força.",
+            "Ela continua presa.",
+            "Você segura a cabeça ou a faixa."
           ]
         },
         {
           "id": "FA11-Q4",
-          "tipo": "erro",
-          "enunciado": "Você gira o corpo sem prender o cotovelo com a perna. O que acontece?",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "G05.passos.2",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Ele puxa o braço e ergue o corpo, e a sua perna volta ao pescoço. O que ajustar?",
           "alternativas": [
-            "O ombro dele aperta mais, por ficar solto",
-            "O triângulo fecha sozinho com o giro",
-            "O braço sai e ele levanta a postura",
-            "Você passa para as costas dele sem esforço"
+            "A montada, por cima",
+            "A chave de pé, embaixo",
+            "O triângulo, outra vez",
+            "A guarda aberta, no quadril"
           ],
           "correta": 2,
           "explicacoes": [
-            "Solto, o braço não aperta nada.",
-            "O giro sem o cotovelo preso não fecha o triângulo.",
-            "Certo: sem o cotovelo preso, ele tira o braço.",
-            "As costas não vêm desse giro."
+            "Ele está em cima.",
+            "O pé está longe.",
+            "A defesa de um abre o outro.",
+            "Você perde a perna no pescoço."
           ]
         },
         {
           "id": "FA11-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Ele tira o cotovelo e levanta a postura, com a sua perna ainda no pescoço dele. Como continuar?",
-          "alternativas": [
-            "Soltar as pernas e empurrar o quadril",
-            "Puxar a cabeça e fechar a perna no joelho",
-            "Girar de bruços e segurar o pé dele",
-            "Esticar a perna e puxar o punho livre"
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.3"
           ],
-          "correta": 1,
-          "explicacoes": [
-            "Soltar as pernas dá a passagem para ele.",
-            "Certo: a cabeça baixa devolve o triângulo que ele tinha defendido (G05).",
-            "De bruços, você perde a perna no pescoço.",
-            "Perna esticada deixa o pescoço sair."
-          ],
-          "tecnica_relacionada": "G05"
-        },
-        {
-          "id": "FA11-Q6",
-          "tipo": "situacao",
-          "enunciado": "O parceiro defende o triângulo, e o braço dele fica preso do seu lado direito. Para onde gira o quadril?",
+          "enunciado": "O cotovelo está travado, e você gira com pressa. O que pode acontecer?",
           "alternativas": [
-            "Para esse mesmo lado",
-            "Para o lado oposto ao braço preso",
-            "Para trás, deitando as costas no chão",
-            "Para frente, empurrando o ombro dele"
+            "O ombro ceder antes do tapa",
+            "O pescoço dele apertar",
+            "O joelho abrir antes do tapa",
+            "O braço escapar antes do tapa"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: girar para o braço preso aproxima o cotovelo da perna.",
-            "Para o oposto, o braço sai da pegada.",
-            "Deitar para trás solta o braço.",
-            "Empurrar o ombro abre espaço e solta o braço."
+            "Devagar, ele escolhe parar.",
+            "Não é estrangulamento.",
+            "O risco é do ombro dele.",
+            "Travado ele não sai."
+          ]
+        },
+        {
+          "id": "FA11-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "G06.passos.0",
+            "objetivo"
+          ],
+          "enunciado": "A omoplata também ataca o ombro da guarda. De onde vem a baratoplata?",
+          "alternativas": [
+            "Do triângulo que ele defendeu",
+            "Da gola que ele soltou",
+            "Da montada que ele virou",
+            "Da raspagem que ele parou"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Ela aproveita o braço que ficou.",
+            "A gola não entra.",
+            "Você está embaixo.",
+            "Não começa aí."
           ]
         },
         {
           "id": "FA11-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual a diferença de efeito entre a baratoplata e o triângulo?",
-          "alternativas": [
-            "Baratoplata: estrangula. Triângulo: torce o ombro",
-            "Os dois estrangulam, com pernas diferentes",
-            "Os dois torcem o ombro, só muda o lado do corpo",
-            "Baratoplata: torce o ombro. Triângulo: estrangula"
-          ],
-          "correta": 3,
-          "explicacoes": [
-            "Está invertido: o triângulo é que estrangula o pescoço.",
-            "A baratoplata torce o ombro, e não estrangula.",
-            "O triângulo estrangula, e não torce o ombro.",
-            "Certo: um é torção de ombro; o outro é estrangulamento."
-          ],
-          "tecnica_relacionada": "G05"
-        },
-        {
-          "id": "FA11-Q8",
           "tipo": "situacao",
-          "enunciado": "No treino, ele bate na sua perna durante a baratoplata. O que você faz?",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "passos.1"
+          ],
+          "enunciado": "O cotovelo está preso na sua perna. O que segurar enquanto você senta?",
           "alternativas": [
-            "Termina o giro do tronco e depois solta",
-            "Solta o braço, mas mantém o giro devagar",
-            "Para o giro, solta o cotovelo e abre as pernas",
-            "Alivia metade e espera ele bater de novo"
+            "O chão dos dois lados",
+            "O pé ou o joelho dele",
+            "A faixa ou a cabeça dele",
+            "A sua gola ou a manga"
           ],
           "correta": 2,
           "explicacoes": [
-            "Terminar o giro depois do toque machuca o ombro.",
-            "O giro devagar ainda mantém a pressão.",
-            "Certo: o toque é o sinal; soltar na hora protege o ombro.",
-            "Esperar outro toque mantém o risco."
+            "Ele rola e sai.",
+            "Longe de quem quer rolar.",
+            "Impede que ele role para aliviar.",
+            "Ele fica solto."
+          ]
+        },
+        {
+          "id": "FA11-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.2",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "A chave estava encaixada, e ele rolou para a frente e escapou. O que ninguém segurava?",
+          "alternativas": [
+            "A sua gola",
+            "O pulso dele",
+            "O seu próprio pé",
+            "A cabeça e a faixa dele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Não param ele.",
+            "O braço já estava na trava.",
+            "Eles seguravam o cotovelo.",
+            "Uma mão na cabeça ou na faixa para o rolamento."
           ]
         }
       ],
-      "ancora_memoria": "Triângulo defendido? Gira o quadril, prende o cotovelo, senta e gira.",
-      "dica_drill": "1 minuto em dupla, sem torcer: com o triângulo defendido, gire o quadril, prenda o cotovelo com a perna e sente antes de girar o tronco. Troque o lado a cada 15 segundos."
+      "ancora_memoria": "Triângulo defendido, giro o quadril, perna prende o cotovelo, sento, giro devagar.",
+      "dica_drill": "Um minuto: do triângulo, prenda o cotovelo e sente."
     }
   },
   {
@@ -2530,158 +2955,195 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "quiz": {
       "id_tecnica": "FA12",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-16.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-16-a.json",
       "perguntas": [
         {
           "id": "FA12-Q1",
-          "tipo": "objetivo",
-          "enunciado": "O que a chave de punho busca?",
-          "alternativas": [
-            "Estrangular com a canela atravessando a garganta",
-            "Torcer o punho quando ele segura você para defender",
-            "Torcer o ombro quando ele defende o triângulo",
-            "Estrangular com a gola, passando a cabeça por um laço"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "prerequisito"
           ],
-          "correta": 1,
+          "enunciado": "Ele segura a sua gola para defender. O que fazer com a mão dele?",
+          "alternativas": [
+            "Prender no seu peito",
+            "Levar dali para o pescoço",
+            "Tirar do seu peito",
+            "Levar dali para o chão"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "É a gogoplata (FA06), um estrangulamento.",
-            "Certo: a mão dele fica presa e o punho dobra.",
-            "É a baratoplata (FA11), que torce o ombro.",
-            "É o rolado (FA03), que estrangula com a gola."
+            "O peito é a parede da chave.",
+            "Você ajuda ele a apertar.",
+            "Longe, o punho não dobra.",
+            "Ele ganha apoio."
           ]
         },
         {
           "id": "FA12-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual é o pré-requisito da chave de punho?",
-          "alternativas": [
-            "A mão dele presa contra o seu peito",
-            "A mão dele solta, longe do seu corpo",
-            "As duas mãos dele na sua gola, sem controle",
-            "O pé dele preso contra o seu quadril"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
           ],
-          "correta": 0,
+          "enunciado": "Você dobrou o punho, e ele só recuou a mão. O que faltava?",
+          "alternativas": [
+            "A mão dele aberta",
+            "Baixar o cotovelo antes de dobrar",
+            "O seu quadril no alto",
+            "A mão dele presa"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: sem a mão presa, o punho escapa.",
-            "Com a mão solta, ele escapa.",
-            "Sem prender a mão, você não dobra o punho.",
-            "O pé preso não leva ao punho."
+            "Aberta ou fechada, ela sai.",
+            "Não é o que segura.",
+            "Ajuda pouco aqui.",
+            "Solta, ela acompanha a sua força."
           ]
         },
         {
           "id": "FA12-Q3",
           "tipo": "principio",
-          "enunciado": "Por que a chave de punho pede pressão lenta?",
-          "alternativas": [
-            "O punho é uma articulação forte e aguenta giros rápidos",
-            "Devagar, a alavanca no punho fica mais forte",
-            "Devagar, a mão dele fica mais presa ao seu peito",
-            "O punho lesiona rápido e o toque deve ser respeitado"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.1"
           ],
-          "correta": 3,
+          "enunciado": "Em que direção o punho cede?",
+          "alternativas": [
+            "Girado como chave de porta",
+            "Dobrado para dentro",
+            "Esticado com o braço",
+            "Puxado para a frente"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "O punho é pequeno e frágil.",
-            "A alavanca é a mesma; devagar só evita lesão.",
-            "A mão presa depende da posição, não da velocidade.",
-            "Certo: a alavanca é forte numa articulação pequena."
+            "Girar é outra torção.",
+            "A palma vai na direção do antebraço dele.",
+            "Esticado o punho aguenta.",
+            "Puxar só solta a mão."
           ]
         },
         {
           "id": "FA12-Q4",
-          "tipo": "erro",
-          "enunciado": "Você tenta dobrar o punho com a mão dele solta. O que acontece?",
-          "alternativas": [
-            "O punho dobra mais forte, porque está livre",
-            "Ele fica preso no seu peito e para de reagir",
-            "A mão sai e ele ganha espaço",
-            "Você passa para a montada na hora"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "G01.passos.0",
+            "reacao_parceiro"
           ],
-          "correta": 2,
+          "enunciado": "Ele largou a sua gola para salvar o punho. O que ficou sem defesa?",
+          "alternativas": [
+            "O joelho dele",
+            "A gola dele",
+            "A sua faixa",
+            "O pé dele"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Livre, o punho só escorrega e a alavanca some.",
-            "A mão solta não fica presa ao seu peito.",
-            "Certo: sem a mão presa, a alavanca não existe.",
-            "Nada nesse erro leva à montada."
+            "Fora do caminho.",
+            "Era essa mão que atrapalhava o estrangulamento.",
+            "Não ajuda você.",
+            "O pé está longe."
           ]
         },
         {
           "id": "FA12-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Ele solta a pegada. Que finalização da guarda usa as duas mãos cruzadas na gola?",
-          "alternativas": [
-            "Estrangulamento de gola paralela",
-            "Estrangulamento cruzado (G01)",
-            "Estrangulamento rodado",
-            "Triângulo"
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2"
           ],
-          "correta": 1,
-          "explicacoes": [
-            "A G08 usa as mãos em paralelo, sem cruzar.",
-            "Certo: a G01 usa as duas mãos cruzadas na gola.",
-            "A FA03 passa a cabeça dele por um laço.",
-            "O triângulo (G05) usa as pernas, não a gola."
-          ],
-          "tecnica_relacionada": "G01"
-        },
-        {
-          "id": "FA12-Q6",
-          "tipo": "situacao",
-          "enunciado": "Ele segura sua gola, e você prende a mão dele no peito. Qual o próximo passo?",
+          "enunciado": "Você aperta no mesmo ritmo de um armlock. Qual é o problema?",
           "alternativas": [
-            "Dobrar o punho dele para dentro, devagar",
-            "Empurrar a mão dele para cima, com força",
-            "Soltar a mão dele e pegar a manga",
-            "Puxar a mão dele para longe, rápido"
+            "O punho machuca bem mais cedo",
+            "O ombro cansa antes",
+            "O punho aguenta muito mais",
+            "O cotovelo dobra antes"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: com a mão presa, dobra-se o punho com cuidado.",
-            "Empurrar solta a mão presa no seu peito.",
-            "Soltar a mão abandona a técnica por completo.",
-            "Puxar rápido solta a mão e machuca o punho."
+            "É pequeno: quase não há aviso.",
+            "O ombro nem trabalha.",
+            "É o contrário.",
+            "Ele não recebe a força."
+          ]
+        },
+        {
+          "id": "FA12-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "G02.passos.3",
+            "objetivo"
+          ],
+          "enunciado": "O armlock precisa do quadril e das pernas. O que basta para a mão de vaca?",
+          "alternativas": [
+            "As pernas que você cruzou",
+            "O quadril que você subiu",
+            "A pegada que ele já fez",
+            "A gola que você puxou"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Não precisam.",
+            "Isso é o armlock.",
+            "Ele segura, e você usa.",
+            "Ela não dobra punho."
           ]
         },
         {
           "id": "FA12-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual a diferença de alvo entre a chave de punho e a kimura da guarda (G04)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "passos.1"
+          ],
+          "enunciado": "A mão está presa, e o punho está dobrado. Com o que aumentar a pressão?",
           "alternativas": [
-            "Chave de punho: o ombro, em figura 4. G04: o punho no peito",
-            "As duas torcem o punho, só muda o lado do corpo",
-            "As duas estrangulam, uma com a gola e outra com a manga",
-            "Chave de punho: o punho preso no peito. G04: o ombro, em figura 4"
+            "Com a cabeça",
+            "Com o antebraço",
+            "Com o joelho",
+            "Com os dedos"
           ],
-          "correta": 3,
+          "correta": 1,
           "explicacoes": [
-            "Está invertido: a G04 torce o ombro.",
-            "A G04 torce o ombro, e não o punho.",
-            "Nenhuma das duas estrangula: ambas torcem articulação.",
-            "Certo: alvos e pegadas diferentes; as duas são da guarda."
-          ],
-          "tecnica_relacionada": "G04"
+            "A cabeça só atrapalha.",
+            "Ele empurra mais que os dedos, e com controle.",
+            "Sem controle nenhum.",
+            "Dedo cansa."
+          ]
         },
         {
           "id": "FA12-Q8",
-          "tipo": "situacao",
-          "enunciado": "No treino, ele bate duas vezes na sua perna durante a chave de punho. O que você faz?",
-          "alternativas": [
-            "Termina a dobra e depois solta",
-            "Alivia metade da pressão e espera",
-            "Solta o punho na hora e abre o antebraço",
-            "Solta o punho, mas mantém a mão presa e dobrada"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.2"
           ],
-          "correta": 2,
+          "enunciado": "O parceiro ficou com o punho dolorido por dias. O que você não deu a ele?",
+          "alternativas": [
+            "Tempo de bater",
+            "Tempo para montar um ataque",
+            "Espaço para puxar o braço",
+            "Espaço para respirar"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "Terminar a dobra depois do toque lesiona o punho.",
-            "Esperar mantém o risco para o punho.",
-            "Certo: o toque é o sinal; soltar na hora protege o punho.",
-            "Mão presa e dobrada ainda mantém a pressão."
+            "Pare no primeiro sinal, mesmo sem tapa.",
+            "O punho não pede isso.",
+            "Puxar machucaria mais.",
+            "Não é estrangulamento."
           ]
         }
       ],
-      "ancora_memoria": "Mão presa no peito, punho para dentro, devagar: o punho lesiona rápido.",
-      "dica_drill": "1 minuto em dupla, sem dobrar: quando o parceiro segurar a sua gola, prenda a mão dele no seu peito e só encoste o antebraço no punho. Troque o lado a cada 15 segundos."
+      "ancora_memoria": "Mão dele no peito, dobro o punho, antebraço, bem devagar.",
+      "dica_drill": "Um minuto: prenda a mão no peito, dobre de leve e solte."
     }
   },
   {
@@ -2757,160 +3219,196 @@
     ],
     "quiz": {
       "id_tecnica": "FA13",
-      "aprovado_em": "2026-12-16",
-      "origem": "inbox/quiz/FA13.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-16-a.json",
       "perguntas": [
         {
           "id": "FA13-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Da guarda fechada, com o braço dele preso no overhook, qual é o objetivo do Mir lock?",
-          "alternativas": [
-            "Estrangular puxando a gola dele com a mão do overhook",
-            "Torcer o ombro dele levando o cotovelo dele para dentro",
-            "Hiperestender o cotovelo girando o quadril",
-            "Raspar e cair montado"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "prerequisito"
           ],
-          "correta": 1,
+          "enunciado": "Ele está na sua guarda fechada, com o braço no chão ao lado. O que abre o caminho desta chave?",
+          "alternativas": [
+            "Puxar ele e abraçar o braço por cima",
+            "Empurrar ele e segurar a mão por baixo",
+            "Abrir a guarda e pisar no quadril",
+            "Soltar o braço e buscar a outra gola"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "Isso é o estrangulamento com overhook (G12), outra saída da mesma pegada.",
-            "Certo: é uma chave de ombro que gira, parecida com a americana.",
-            "Hiperestender o cotovelo é o armlock (G02).",
-            "Raspar é outra família; o Mir lock é finalização."
+            "Curvado, ele não tira o cotovelo.",
+            "Longe o braço estica e sai.",
+            "Você perde o controle da postura.",
+            "É outro ataque."
           ]
         },
         {
           "id": "FA13-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "O que precisa estar pronto antes de montar o Mir lock?",
-          "alternativas": [
-            "Pé no quadril dele e guarda aberta para ganhar ângulo",
-            "Pegada em figura 4 no punho dele",
-            "Postura dele quebrada e overhook firme no braço",
-            "Ele em pé dentro da sua guarda"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
           ],
-          "correta": 2,
+          "enunciado": "Você ia juntar as mãos, e o braço dele já não estava lá. Como estava o overhook?",
+          "alternativas": [
+            "Apertado",
+            "Frouxo",
+            "Fundo",
+            "Alto"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "O Mir lock parte da guarda fechada; abrir cedo dá espaço para ele tirar o braço.",
-            "Figura 4 no punho é a kimura (G04).",
-            "Certo: sem postura quebrada (G15) e overhook firme, o braço escapa.",
-            "Em pé ele tem postura e afasta o braço; você precisa dele perto."
+            "Apertado ele ficaria.",
+            "Colado, o braço não tem por onde sair.",
+            "Fundo segura bem.",
+            "Alto ainda prende."
           ]
         },
         {
           "id": "FA13-Q3",
           "tipo": "principio",
-          "enunciado": "Mãos travadas e antebraços levando o cotovelo para dentro: qual é o princípio principal?",
-          "alternativas": [
-            "Alavanca",
-            "Base",
-            "Desequilíbrio (kuzushi)",
-            "Espaço e moldura (frames)"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.1"
           ],
-          "correta": 0,
+          "enunciado": "Por que a mão dele fica presa no seu ombro?",
+          "alternativas": [
+            "A mão parada faz ele levantar",
+            "A mão parada faz o pescoço fechar",
+            "Ela é o alvo da torção",
+            "Ela é o ponto fixo da torção"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: com o punho preso, os antebraços giram o ombro sem força bruta.",
-            "Base é para quem está em pé ou por cima.",
-            "Kuzushi é tirar a base para derrubar ou raspar.",
-            "Frames criam espaço; aqui você quer o braço dele colado."
+            "Você quer ele baixo.",
+            "Não estrangula.",
+            "Isso é a mão de vaca.",
+            "Com uma ponta fixa, mexer no cotovelo gira o ombro."
           ]
         },
         {
           "id": "FA13-Q4",
-          "tipo": "erro",
-          "enunciado": "O que acontece se o overhook ficar solto antes de você travar as mãos?",
-          "alternativas": [
-            "Ele puxa o braço para fora e a chave some",
-            "A chave aperta mais rápido, porque o braço fica mais livre",
-            "Ele fica preso do mesmo jeito",
-            "Você passa direto para a montada"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "G02.passos.3",
+            "reacao_parceiro"
           ],
-          "correta": 0,
+          "enunciado": "Ele estica o braço para salvar o ombro. O que um braço reto dentro da guarda pede?",
+          "alternativas": [
+            "A raspagem",
+            "A kimura",
+            "O armlock",
+            "O triângulo de mão"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: é o mesmo erro do G12; overhook solto deixa o braço escapar.",
-            "Sem o braço preso, não há o que torcer.",
-            "O braço só fica preso enquanto o overhook aperta.",
-            "Overhook solto não leva à montada; só dá espaço para ele."
+            "Você larga o braço.",
+            "Ela pede o braço dobrado.",
+            "Esticado, ele já fez metade do trabalho.",
+            "Você está por baixo."
           ]
         },
         {
           "id": "FA13-Q5",
-          "tipo": "continuacao",
-          "enunciado": "No Mir lock, ele estica o braço para tirar o cotovelo da chave. O que vem depois?",
-          "alternativas": [
-            "Armlock da guarda fechada",
-            "Kimura com figura 4 no punho",
-            "Soltar tudo e quebrar a postura de novo",
-            "Raspagem tesoura"
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2"
           ],
-          "correta": 0,
-          "explicacoes": [
-            "Certo: braço esticado é o que o armlock (G02) precisa, como na americana para o armlock.",
-            "A kimura também precisa do braço dobrado; esticado, ela perde a alavanca.",
-            "Recomeçar joga fora o braço que ele acabou de entregar.",
-            "A tesoura (R01) não responde ao braço esticado; ela pede outra pegada e outro ângulo."
-          ],
-          "tecnica_relacionada": "G02"
-        },
-        {
-          "id": "FA13-Q6",
-          "tipo": "situacao",
-          "enunciado": "No treino, você encaixou o Mir lock e sente o ombro dele começar a girar. Como aperta?",
+          "enunciado": "Você leva o cotovelo para dentro com força. Quanto tempo ele tem para reagir?",
           "alternativas": [
-            "Num tranco rápido, para ele não ter tempo de defender",
-            "Aos poucos, soltando o ombro no primeiro tapa",
-            "Só depois que ele bater duas vezes",
-            "Com toda a força, já que é treino"
+            "O mesmo da kimura",
+            "Quase nenhum",
+            "O bastante para sair",
+            "O tempo de um estrangulamento"
           ],
           "correta": 1,
           "explicacoes": [
-            "Tranco em chave de ombro machuca antes de ele conseguir bater.",
-            "Certo: chave de ombro dá pouco aviso; pressão lenta e soltar no tapa.",
-            "Um tapa basta; esperar o segundo arrisca lesão.",
-            "Força total no treino é o jeito mais rápido de machucar o parceiro."
+            "A kimura gira mais antes de chegar.",
+            "Poucos centímetros já machucam o ombro.",
+            "Ela entra rápido.",
+            "Aqui é na hora."
+          ]
+        },
+        {
+          "id": "FA13-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "G04.passos.2",
+            "objetivo"
+          ],
+          "enunciado": "Na kimura da guarda, a figura quatro leva a mão dele às costas. O que se mexe aqui?",
+          "alternativas": [
+            "A mão, para as costas",
+            "O cotovelo, para dentro",
+            "O ombro, para o chão",
+            "O punho, para baixo"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Isso é a kimura.",
+            "A mão fica parada no seu ombro.",
+            "O ombro só recebe a torção.",
+            "Dobrar o punho é outra chave."
           ]
         },
         {
           "id": "FA13-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual é a diferença entre o Mir lock e a kimura da guarda (G04)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "passos.1"
+          ],
+          "enunciado": "O braço dele está dentro do seu abraço, com a mão no seu ombro. Como as suas mãos se fecham?",
           "alternativas": [
-            "Kimura: figura 4 no punho; Mir lock: overhook e mãos travadas",
-            "Os dois são estrangulamentos, só muda a mão que puxa a gola",
-            "O Mir lock ataca o cotovelo dele; a kimura ataca o punho dele",
-            "A kimura só funciona sem kimono; o Mir lock usa a roupa"
+            "Uma em cada manga",
+            "Os dedos na faixa",
+            "Palma com palma, em volta dele",
+            "Mão no chão, uma de cada lado"
           ],
-          "correta": 0,
+          "correta": 2,
           "explicacoes": [
-            "Certo: as duas torcem o ombro, mas a pegada e a entrada mudam.",
-            "Nenhuma das duas estrangula; as duas são chaves de ombro.",
-            "As duas atacam o ombro; chave de punho é a mão de vaca (G09).",
-            "A kimura funciona com e sem kimono."
-          ],
-          "tecnica_relacionada": "G04"
+            "Não fecha o abraço.",
+            "O cotovelo fica livre.",
+            "Assim os antebraços apertam juntos.",
+            "O braço sai."
+          ]
         },
         {
           "id": "FA13-Q8",
-          "tipo": "situacao",
-          "enunciado": "Você tem o overhook, mas ele mantém a postura alta e afasta o tronco. O que faz antes do Mir lock?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.3"
+          ],
+          "enunciado": "Você apertou certo, e a mão dele escorregou e o braço girou junto. O que não estava fixo?",
           "alternativas": [
-            "Quebra a postura dele puxando com as pernas para perto",
-            "Abre a guarda e empurra ele para longe com os pés",
-            "Solta o overhook para pegar a gola",
-            "Ataca o Mir lock mesmo com a postura alta"
+            "O pé, no seu quadril",
+            "O punho, no seu ombro",
+            "A sua faixa",
+            "O joelho, no lado dele"
           ],
-          "correta": 0,
+          "correta": 1,
           "explicacoes": [
-            "Certo: a quebra de postura (G15) traz o braço e o ombro dele para perto.",
-            "Abrir e empurrar dá espaço para ele tirar o braço.",
-            "Soltar o overhook desfaz a base da chave.",
-            "Com a postura alta, o braço dele tem espaço para escapar."
-          ],
-          "tecnica_relacionada": "G15"
+            "Não faz parte da chave.",
+            "Prenda com a cabeça e o ombro antes de fechar.",
+            "A faixa não segura braço.",
+            "A guarda estava fechada."
+          ]
         }
       ],
-      "ancora_memoria": "Overhook firme, mãos juntas, cotovelo para dentro.",
-      "dica_drill": "1 minuto em dupla: da guarda fechada, quebre a postura, pegue o overhook, prenda o punho dele no seu ombro e trave as mãos. Gire só até o parceiro sentir e solte. Alterne os lados.",
-      "reequilibrado_em": "2026-12-17"
+      "ancora_memoria": "Quebro a postura, overhook, punho no ombro, palma com palma, cotovelo para dentro.",
+      "dica_drill": "Um minuto: overhook, junte as mãos e solte sem girar."
     }
   },
   {
@@ -2986,160 +3484,196 @@
     "aprovado_em": "2026-12-17",
     "quiz": {
       "id_tecnica": "FA14",
-      "aprovado_em": "2026-12-17",
-      "origem": "inbox/quiz/FA14.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-16-a.json",
       "perguntas": [
         {
           "id": "FA14-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Você está de quatro e sente o braço dele passando por baixo da sua axila. Qual é o objetivo da defesa?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "O braço dele começa a passar pela sua axila. O que as suas mãos buscam?",
           "alternativas": [
-            "Esperar o aperto e então puxar o braço dele para fora",
-            "Brigar pelo punho dele antes de a pegada fechar",
-            "Esticar o corpo e deitar de barriga para baixo",
-            "Agarrar as pernas dele para derrubar"
+            "O bíceps do outro braço",
+            "O punho que está passando",
+            "O chão para levantar",
+            "A gola do lado livre"
           ],
           "correta": 1,
           "explicacoes": [
-            "Depois do aperto a pegada já fechou; brigar tarde é o erro comum.",
-            "Certo: sem o punho livre, ele não leva a mão ao bíceps e o laço não fecha.",
-            "Corpo esticado deixa você pesado na cabeça e facilita o aperto.",
-            "Ir às pernas com o pescoço preso não desfaz o laço."
+            "É a mão dele que procura esse lugar.",
+            "Sem chegar ao bíceps, ele não fecha nada.",
+            "O laço fecha enquanto isso.",
+            "A gola não para o laço."
           ]
         },
         {
           "id": "FA14-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual é a primeira coisa a fazer quando o braço dele entra sob a sua axila?",
-          "alternativas": [
-            "Rolar na hora para qualquer lado",
-            "Soltar o braço preso para empurrar o quadril dele",
-            "Segurar com as duas mãos o punho que estrangula",
-            "Esperar ele cair de lado para reagir"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
           ],
-          "correta": 2,
+          "enunciado": "Você puxou o braço dele com toda a força, e não adiantou. Quando você começou?",
+          "alternativas": [
+            "Com o braço ainda passando",
+            "Com a pegada já travada",
+            "Com a mão longe do bíceps",
+            "Com ele ainda em pé"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Rolar sem controlar o punho pode deixar o laço mais fundo.",
-            "Soltar o braço deixa ele ajustar o laço com calma.",
-            "Certo: duas mãos no punho impedem que a mão dele chegue ao bíceps.",
-            "Quando ele cai de lado, o aperto já está montado."
+            "É a hora boa.",
+            "Antes disso, um puxão no punho resolve.",
+            "Ainda dava tempo.",
+            "Cedo assim daria certo."
           ]
         },
         {
           "id": "FA14-Q3",
           "tipo": "principio",
-          "enunciado": "Brigar pelo punho antes de o laço fechar aplica qual princípio principal?",
-          "alternativas": [
-            "Desequilíbrio (kuzushi)",
-            "Proteção (pescoço e braços)",
-            "Base",
-            "Posição antes da finalização"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.1"
           ],
-          "correta": 1,
+          "enunciado": "O que o cotovelo colado no corpo tira do ataque dele?",
+          "alternativas": [
+            "A força das pernas dele",
+            "O peso por onde ele apertaria",
+            "O vão por onde a cabeça passaria",
+            "O espaço para passar a mão"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Kuzushi é tirar a base dele; aqui você está se defendendo.",
-            "Certo: a defesa inteira existe para proteger o pescoço antes do aperto.",
-            "Base ajuda a não ser esmagado, mas não abre um laço no pescoço.",
-            "Esse princípio é de quem ataca, para estabilizar antes de finalizar."
+            "As pernas não mudam.",
+            "O peso continua.",
+            "A cabeça já está lá.",
+            "Sem vão na axila, o braço dele fica raso."
           ]
         },
         {
           "id": "FA14-Q4",
-          "tipo": "erro",
-          "enunciado": "O que acontece se você deixar a mão dele chegar ao próprio bíceps?",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "S09.passos.2",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Ele desiste do laço e corre para as suas costas. O que as mãos defendem agora?",
           "alternativas": [
-            "Nada: você ainda tira o braço na força",
-            "Ele perde a gravata e você pega as costas",
-            "A pegada fecha e brigar contra o aperto já é tarde",
-            "Ele é obrigado a soltar para não machucar o braço"
+            "A faixa",
+            "O joelho",
+            "O pescoço, no braço de cima",
+            "O tornozelo"
           ],
           "correta": 2,
           "explicacoes": [
-            "Com o laço fechado, força no braço não abre o laço.",
-            "Com a mão no bíceps ele fica mais firme, não mais fraco.",
-            "Certo: esse é o erro comum; a defesa vale antes de a pegada fechar.",
-            "A mão no bíceps é exatamente o que ele quer; não há motivo para soltar."
+            "A faixa não finaliza.",
+            "O joelho está seguro.",
+            "O perigo mudou de lugar, a prioridade não.",
+            "Os pés vêm depois."
           ]
         },
         {
           "id": "FA14-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Você defendeu o laço, e ele volta para a gravata de frente buscando as suas costas. O que vem depois?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.2"
+          ],
+          "enunciado": "Ele joga as pernas para trás e pesa, e você estica o corpo. O que acontece com o pescoço?",
           "alternativas": [
-            "Deitar de barriga para baixo e esperar",
-            "Puxar o braço preso para trás com força",
-            "Levantar só a cabeça e empurrar o peito dele com as mãos",
-            "Defesa de quatro apoios (S09) para repor a guarda"
-          ],
-          "correta": 3,
-          "explicacoes": [
-            "De barriga para baixo você entrega as costas.",
-            "Puxar o braço sem plano não impede o giro dele para as costas.",
-            "Levantar só a cabeça, com o peso dele no seu ombro, abre outra gravata.",
-            "Certo: de quatro, a S09 recompõe a guarda antes de ele contornar."
-          ],
-          "tecnica_relacionada": "S09"
-        },
-        {
-          "id": "FA14-Q6",
-          "tipo": "situacao",
-          "enunciado": "Ele deu sprawl e você ficou de quatro, com o corpo esticado. Ele começa a passar o braço. O que faz?",
-          "alternativas": [
-            "Traz os joelhos sob o quadril e briga pelo punho",
-            "Estica mais o corpo para fugir do braço dele",
-            "Encosta a cabeça no tatame para esconder o pescoço",
-            "Abraça a perna dele e fica parado esperando"
-          ],
-          "correta": 0,
-          "explicacoes": [
-            "Certo: joelhos sob o quadril dão mobilidade, e o punho impede o laço.",
-            "Esticar mais deixa você sem base e com o peso na cabeça.",
-            "Cabeça no tatame deixa o braço dele entrar fundo.",
-            "Parado, você dá tempo para ele fechar o laço."
-          ],
-          "tecnica_relacionada": "Q11"
-        },
-        {
-          "id": "FA14-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Por que a mesma defesa serve para o D'Arce (FA01) e para o anaconda (FA02)?",
-          "alternativas": [
-            "Os dois são chaves de braço que torcem o seu ombro preso",
-            "Os dois só funcionam com kimono, puxando a gola",
-            "São o mesmo laço de braço e cabeça; muda a entrada",
-            "Os dois prendem só o pescoço, sem o braço dentro"
+            "Some, e o laço não acha",
+            "Baixa, e o laço passa por cima",
+            "Estica, e o laço fecha fácil",
+            "Fica longe do braço dele"
           ],
           "correta": 2,
           "explicacoes": [
-            "Os dois estrangulam; o seu braço preso só ajuda a fechar o laço.",
-            "Os dois funcionam com e sem kimono.",
-            "Certo: muda a entrada, mas é o mesmo laço com o seu braço dentro.",
-            "Sem braço dentro seria a guilhotina de dez dedos (NC07)."
+            "Encolhido é que esconde.",
+            "O laço vem por baixo.",
+            "Com os joelhos embaixo, você ainda se mexe.",
+            "Esticar aproxima do laço."
+          ]
+        },
+        {
+          "id": "FA14-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "S20.passos.0",
+            "objetivo"
           ],
-          "tecnica_relacionada": "FA02"
+          "enunciado": "Na guilhotina só o pescoço está preso. O que muda no D'Arce e no anaconda?",
+          "alternativas": [
+            "O laço pega só o rosto",
+            "O laço vem por trás",
+            "A perna também entra no laço dele",
+            "O braço também entra no laço dele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Ele quer o pescoço.",
+            "Ele está na frente.",
+            "As pernas ficam livres.",
+            "Por isso o cotovelo colado é parte da defesa."
+          ]
+        },
+        {
+          "id": "FA14-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3",
+            "passos.2"
+          ],
+          "enunciado": "Você segura o punho, com os joelhos embaixo do quadril. Como tirar o resto do aperto?",
+          "alternativas": [
+            "Parar e esperar",
+            "Esticar e empurrar o chão",
+            "Baixar a testa e puxar",
+            "Rolar e trazer a guarda"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Ele ajusta com calma.",
+            "Esticado, o laço fecha.",
+            "Baixar a cabeça entrega o pescoço.",
+            "O giro muda o ângulo do laço."
+          ]
         },
         {
           "id": "FA14-Q8",
-          "tipo": "situacao",
-          "enunciado": "No treino, ele já fechou o laço, caiu de lado e você sente o aperto chegar. O que faz?",
-          "alternativas": [
-            "Aguenta para ganhar tempo",
-            "Bate antes de apagar",
-            "Puxa a cabeça para trás com força",
-            "Espera ele cansar"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.3"
           ],
-          "correta": 1,
+          "enunciado": "Você acordou sem saber o que houve. O que deixou passar?",
+          "alternativas": [
+            "O momento de levantar",
+            "A hora de puxar o braço",
+            "A hora de rolar",
+            "A hora de bater"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Aguentar um estrangulamento encaixado pode fazer você apagar.",
-            "Certo: com o laço fechado e o aperto chegando, bater é a defesa segura.",
-            "Puxar a cabeça com o laço fechado aperta ainda mais.",
-            "Você apaga muito antes de ele cansar."
+            "Em pé o laço continua.",
+            "Travado, puxar não solta.",
+            "Encaixado, rolar já não salvava.",
+            "O estrangulamento apaga em segundos, sem dor."
           ]
         }
       ],
-      "ancora_memoria": "Punho antes do bíceps, cotovelo colado.",
-      "dica_drill": "1 minuto em dupla: de quatro, o parceiro passa o braço do D'Arce devagar, sem apertar. Você briga pelo punho com as duas mãos e cola o cotovelo. Troquem a cada 3 entradas.",
-      "reequilibrado_em": "2026-12-17"
+      "ancora_memoria": "Duas mãos no punho, cotovelo colado, joelhos embaixo, rolo e recomponho.",
+      "dica_drill": "Um minuto: ele passa o braço, você pega o punho e fecha o cotovelo."
     }
   }
 ]
