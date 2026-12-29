@@ -1,0 +1,10 @@
+[Unit]
+Description=Backup validado do PostgreSQL do Tatame
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+UMask=0077
+Environment=PG_CONTAINER=tatame-local BACKUP_DIR=/var/backups/tatame
+ExecStart=/usr/local/sbin/tatame-backup
