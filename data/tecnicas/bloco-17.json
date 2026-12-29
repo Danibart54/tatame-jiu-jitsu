@@ -67,158 +67,197 @@
     "origem": "tools/fonte-congelada/nogi.mjs",
     "quiz": {
       "id_tecnica": "NE01",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-17.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-17-a.json",
       "perguntas": [
         {
           "id": "NE01-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Sem kimono não há onde segurar. Qual é a meta do controle de punho e 2 contra 1?",
-          "alternativas": [
-            "Prender um braço dele com as duas mãos, para atacar depois",
-            "Estrangular o pescoço dele ainda em pé, com o braço livre",
-            "Sentar no chão e puxar a guarda segurando o punho dele",
-            "Empurrar o parceiro para longe e recomeçar a disputa da distância"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.1",
+            "pontos_atencao.0"
           ],
-          "correta": 0,
+          "enunciado": "Você segurou o punho dele. Onde vai a sua outra mão para ele não girar e sair?",
+          "alternativas": [
+            "Na nuca dele, por trás da cabeça",
+            "Nos dedos, um por um",
+            "No mesmo punho, por cima",
+            "No alto do braço, acima do cotovelo"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: duas mãos num braço dão controle para entrar na queda ou nas costas.",
-            "O pescoço não é o alvo aqui; o foco é o braço, e a entrada vem depois.",
-            "Sentar e puxar guarda é outro plano; aqui o controle serve para atacar em pé.",
-            "Empurrar para longe desfaz o controle, que é justamente o que se quer manter."
+            "É outro controle.",
+            "Segurar dedo não controla nada.",
+            "O cotovelo continua livre.",
+            "Com o cotovelo preso, a mão dele não tem para onde ir."
           ]
         },
         {
           "id": "NE01-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual é a primeira ação do controle de punho e 2 contra 1?",
-          "alternativas": [
-            "Mão em cima do punho dele, com o polegar junto aos dedos",
-            "Abraçar o braço dele acima do cotovelo, antes de tocar o punho",
-            "Abaixar a cabeça até a cintura dele e travar as pernas",
-            "Travar as duas mãos nas costas dele e colar o quadril"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.1"
           ],
-          "correta": 0,
+          "enunciado": "Ele rodou a mão e se soltou num instante. Como estavam os seus braços?",
+          "alternativas": [
+            "Dobrados, perto do peito",
+            "Em volta do braço dele",
+            "Esticados, longe do peito",
+            "Por baixo do cotovelo dele"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: o punho controlado é a base; o abraço acima do cotovelo vem em seguida.",
-            "O abraço acima do cotovelo é o segundo passo; sem o punho, o braço escapa.",
-            "Abaixar a cabeça para a cintura expõe o pescoço e não prende nenhum braço.",
-            "Travar as costas é o body lock (NE12), outra técnica, de outra pegada."
+            "Perto ele não sairia fácil.",
+            "Abraçado é o certo.",
+            "Colado no peito, o braço dele não gira.",
+            "Isso controla bem."
           ]
         },
         {
           "id": "NE01-Q3",
           "tipo": "principio",
-          "enunciado": "Por que controlar acima do cotovelo, e não só o punho?",
-          "alternativas": [
-            "O punho gira e escapa; acima do cotovelo o braço perde o giro",
-            "O cotovelo é mais fino que o punho, então a sua mão fecha em volta",
-            "Perto do cotovelo você consegue esticar os braços e ficar longe",
-            "Assim a mão dele não alcança o seu pescoço nem o seu ombro"
+          "raciocinio": "explicar",
+          "apoio": [
+            "objetivo",
+            "pontos_atencao.1"
           ],
-          "correta": 0,
+          "enunciado": "Por que usar as duas mãos em um braço só?",
+          "alternativas": [
+            "Você fica longe das costas dele",
+            "Sobram os braços para ele se defender",
+            "Você fica com as pernas mais leves",
+            "Ele fica com um braço para defender"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: acima do cotovelo ele perde a alavanca da mão e o braço fica colado em você.",
-            "O cotovelo não é mais fácil de fechar na mão; o que importa é tirar o giro do braço.",
-            "Esticar os braços é o erro comum: ele gira o punho e solta.",
-            "O objetivo é prender o braço; proteger o pescoço vem da cabeça perto do ombro."
+            "Você quer chegar perto delas.",
+            "Um deles já saiu do jogo.",
+            "As pernas não mudam.",
+            "Do lado preso, você ataca sem resposta."
           ]
         },
         {
           "id": "NE01-Q4",
-          "tipo": "erro",
-          "enunciado": "Você segura só o punho, com os braços esticados. O que tende a acontecer?",
-          "alternativas": [
-            "Ele gira a mão, se solta e puxa o cotovelo para trás",
-            "Ele fica preso e não consegue reagir ao seu controle",
-            "Você ganha o ângulo e chega às costas sem esforço",
-            "O braço dele cola no seu peito e a queda fica pronta"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "NE05.passos.2",
+            "reacao_parceiro"
           ],
-          "correta": 0,
+          "enunciado": "Ele gira o punho e puxa o cotovelo para trás com o corpo. O que fazer com o braço dele?",
+          "alternativas": [
+            "Subir por cima da cabeça dele",
+            "Cruzar na frente do seu corpo",
+            "Empurrar de volta para o peito dele",
+            "Soltar e segurar a cintura"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: com o punho sozinho e os braços longe, a mão dele gira e escapa.",
-            "Um punho só é fácil de soltar; ele reage girando a mão.",
-            "O ângulo vem de colar o braço no peito, não de esticar os braços.",
-            "O braço só cola no peito quando você abraça acima do cotovelo."
+            "Você perde o cotovelo.",
+            "Ele abre o lado, e você chega às costas.",
+            "Ele se fecha e recomeça.",
+            "Ele se vira de frente antes."
           ]
         },
         {
           "id": "NE01-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Você prendeu o braço dele no peito, ainda em pé. Qual é a sequência mais direta?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.2"
+          ],
+          "enunciado": "A sua cabeça fica no meio do peito dele, longe do ombro. O que o outro braço dele alcança?",
           "alternativas": [
-            "Puxar o braço através do seu corpo e dar um passo para o lado",
-            "Soltar o braço e dar dois passos para trás, voltando à distância",
-            "Sentar no chão e puxar a guarda com o braço dele preso",
-            "Empurrar o parceiro com os dois braços esticados, sem mover os pés"
+            "As suas costas",
+            "O próprio punho",
+            "O seu tornozelo",
+            "O seu pescoço"
           ],
-          "correta": 0,
+          "correta": 3,
           "explicacoes": [
-            "Certo: puxar o braço e mudar de ângulo é o arm drag em pé (NE05).",
-            "Soltar o braço joga fora o controle que você acabou de ganhar.",
-            "Sentar e puxar guarda abandona a vantagem de estar em pé com o braço preso.",
-            "Empurrar com os braços esticados repete o erro de ficar longe e sem ângulo."
-          ],
-          "tecnica_relacionada": "NE05"
+            "O braço dele não dá a volta.",
+            "Isso ele tenta sempre, com a cabeça onde for.",
+            "Longe demais para ele.",
+            "Perto do ombro preso, ela fica protegida."
+          ]
         },
         {
           "id": "NE01-Q6",
-          "tipo": "situacao",
-          "enunciado": "Você controla o punho, mas ele gira a mão e puxa o cotovelo. O que você ajusta?",
-          "alternativas": [
-            "Sobe a mão para acima do cotovelo e cola o braço no peito",
-            "Estica mais os braços para segurar o punho com firmeza",
-            "Solta e abaixa a cabeça na frente do peito dele",
-            "Puxa o punho com mais força, sem mexer os pés"
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "NE02.passos.1",
+            "objetivo"
           ],
-          "correta": 0,
+          "enunciado": "O underhook controla por baixo da axila. O que o 2 contra 1 controla?",
+          "alternativas": [
+            "O pescoço todo, da nuca ao queixo",
+            "Um braço todo, do punho ao ombro",
+            "Os braços dele, os dois juntos",
+            "Uma perna inteira"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: acima do cotovelo ele não gira mais, e o braço fica preso ao seu peito.",
-            "Esticar os braços é o erro comum e facilita o giro do punho.",
-            "Abaixar a cabeça na frente do peito dele convida a guilhotina.",
-            "Mais força no punho, parado, não resolve: falta o segundo braço no cotovelo."
+            "É o clinch.",
+            "O tronco vem atrás dele.",
+            "Só um, e basta.",
+            "Isso é uma queda."
           ]
         },
         {
           "id": "NE01-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Sem kimono, qual é a diferença entre o 2 contra 1 e o underhook (NE02)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3",
+            "objetivo"
+          ],
+          "enunciado": "O braço dele está colado no seu peito, e ele está parado. O que fazer com o controle?",
           "alternativas": [
-            "No 2 contra 1 as duas mãos prendem um só braço; no underhook o seu braço passa por baixo da axila dele",
-            "No 2 contra 1 o braço passa por baixo da axila; no underhook as duas mãos seguram o punho",
-            "Os dois são o mesmo controle, só muda o lado do corpo em que você trabalha",
-            "No 2 contra 1 você usa as pernas para prender; no underhook, só os braços"
+            "Atacar logo daquele lado",
+            "Segurar até o tempo acabar",
+            "Puxar a mão até ela soltar",
+            "Trocar para o outro braço"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: o 2 contra 1 trava um braço com as duas mãos; o underhook entra sob a axila.",
-            "Isso inverte as duas técnicas: o underhook é que passa sob a axila.",
-            "São controles diferentes, com pegadas e objetivos próprios.",
-            "Os dois são feitos em pé com os braços; as pernas não prendem nada aqui."
-          ],
-          "tecnica_relacionada": "NE02"
+            "O controle é passagem, não descanso.",
+            "Parado, ele acha a saída.",
+            "Ela é o seu controle.",
+            "Você devolve o que ganhou."
+          ]
         },
         {
           "id": "NE01-Q8",
-          "tipo": "situacao",
-          "enunciado": "Ao prender o braço dele, onde fica a sua cabeça?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.1"
+          ],
+          "enunciado": "O punho estava firme, mas ele dobrou o braço e bateu com o ombro em você. Que parte ficou livre?",
           "alternativas": [
-            "Perto do ombro dele, protegida do lado do braço preso",
-            "Baixa, bem na frente do peito dele, olhando para o chão",
-            "Erguida e afastada, com o pescoço à mostra",
-            "Atrás da nuca dele, com a testa na sua nuca"
+            "O cotovelo",
+            "O pescoço do lado preso",
+            "O quadril",
+            "O pé do lado preso"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: cabeça no ombro dele protege o pescoço e mantém o braço colado.",
-            "Cabeça baixa na frente do peito dele é a porta aberta para a guilhotina.",
-            "Cabeça afastada expõe o pescoço e perde a ligação com o braço preso.",
-            "Ainda não há acesso atrás da nuca dele; isso só vem depois das costas."
+            "É a mão de cima que o segura.",
+            "Não é ele que dobra o braço.",
+            "O ombro foi que veio.",
+            "O pé só acompanhou."
           ]
         }
       ],
-      "ancora_memoria": "Punho, cotovelo, peito: duas mãos num braço só.",
-      "dica_drill": "1 minuto em dupla, sem kimono: controle o punho, abrace o braço acima do cotovelo e cole no peito. Solte e repita, trocando o lado a cada vez."
+      "ancora_memoria": "Punho, abraço acima do cotovelo, braço no peito, ataco.",
+      "dica_drill": "Um minuto: pegue o 2 contra 1, segure três segundos e troque."
     }
   },
   {
@@ -289,158 +328,197 @@
     "origem": "tools/fonte-congelada/nogi.mjs",
     "quiz": {
       "id_tecnica": "NE02",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-17.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-17-a.json",
       "perguntas": [
         {
           "id": "NE02-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Na luta de braços em pé, qual é a meta de ganhar o underhook?",
-          "alternativas": [
-            "Controlar a postura e o quadril dele por baixo do braço",
-            "Prender os dois punhos e abrir os braços dele",
-            "Puxar a cabeça dele para baixo e sair de lado",
-            "Travar as mãos nas costas e erguê-lo do chão"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.1",
+            "objetivo"
           ],
-          "correta": 0,
+          "enunciado": "Vocês estão peito com peito, brigando com os braços. Por onde passa o seu?",
+          "alternativas": [
+            "Por baixo, até o joelho dele",
+            "Por fora, até a cintura dele",
+            "Por cima, até a nuca dele",
+            "Por dentro, até as costas dele"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: o braço por baixo da axila controla a postura e tira a base dele.",
-            "Prender dois punhos é outro controle; o underhook trabalha sob a axila.",
-            "Puxar a cabeça é o snap down (NE03), de outra pegada.",
-            "Travar as costas é o body lock (NE12), que vem depois dos dois underhooks."
+            "Isso é entrar nas pernas.",
+            "Por fora ele fica com o melhor lugar.",
+            "É o overhook, mais de defesa.",
+            "Por baixo, você manda na postura."
           ]
         },
         {
           "id": "NE02-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Antes de passar o braço por baixo da axila, o que vem primeiro?",
-          "alternativas": [
-            "Postura baixa e a testa encostada na dele",
-            "Os dois braços esticados, empurrando o peito dele",
-            "Ficar em pé reto, com a cabeça longe da dele",
-            "Sentar no chão e puxar a guarda com o braço"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
           ],
-          "correta": 0,
+          "enunciado": "Ele ganhou os dois lados por baixo quase sem esforço. Onde estava a sua cabeça?",
+          "alternativas": [
+            "Do lado do underhook",
+            "Perto, embaixo do queixo",
+            "Encostada na dele",
+            "Longe, para trás"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: postura baixa e cabeça colada preparam a entrada do braço.",
-            "Empurrar com os braços esticados deixa espaço para ele entrar por baixo.",
-            "Cabeça longe é o erro comum: ele ganha os dois braços por baixo.",
-            "Sentar abandona a luta em pé, que é onde o underhook vale."
+            "É o lugar dela.",
+            "Baixa ainda protege.",
+            "É o certo.",
+            "Encostada, ela fecha o espaço por onde o braço entra."
           ]
         },
         {
           "id": "NE02-Q3",
           "tipo": "principio",
-          "enunciado": "Por que levantar o cotovelo do underhook?",
-          "alternativas": [
-            "Tira a base dele e abre o quadril dele para você",
-            "Aproxima a sua cabeça do chão e protege o pescoço",
-            "Solta a axila dele, para trocar o lado do braço",
-            "Dá espaço para ele ganhar o underhook também"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.2"
           ],
-          "correta": 0,
+          "enunciado": "O que muda quando o cotovelo sobe com o braço por baixo?",
+          "alternativas": [
+            "O quadril dele sobe junto",
+            "A cabeça dele abaixa",
+            "O ombro dele desce junto",
+            "O ombro dele sobe junto"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: o cotovelo alto levanta o ombro dele e quebra a base.",
-            "A cabeça deve ficar colada na dele, não perto do chão.",
-            "Soltar a axila perde o underhook que você acabou de ganhar.",
-            "Dar espaço a ele é justamente o que o cotovelo alto evita."
+            "O quadril fica; o ombro é que sobe.",
+            "Quem baixa a cabeça é o snap down.",
+            "Descer dá força a ele.",
+            "Com o ombro no alto, ele perde o peso dos pés."
           ]
         },
         {
           "id": "NE02-Q4",
-          "tipo": "erro",
-          "enunciado": "Você deixa a cabeça longe dele. O que tende a acontecer?",
-          "alternativas": [
-            "Ele ganha os dois braços por baixo e controla você",
-            "Você ganha o ângulo e passa para as costas dele com facilidade",
-            "Ele perde a base e desiste do underhook que tinha tentado",
-            "O seu underhook fica mais profundo e mais forte no braço dele"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "NE10.passos.0",
+            "reacao_parceiro"
           ],
-          "correta": 0,
+          "enunciado": "Ele briga para pôr o braço por dentro e pesa na perna da frente. O que a sua mão puxa?",
+          "alternativas": [
+            "A sua própria mão, para trás",
+            "A cintura dele, para você",
+            "O cotovelo dele, para cima",
+            "A cabeça dele, para baixo"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: com espaço entre as cabeças, os braços dele entram por baixo.",
-            "Cabeça longe tira o ângulo; o ângulo vem da cabeça colada.",
-            "Ele não perde a base: você é que perde o controle da postura.",
-            "Sem a cabeça colada, o underhook fica fraco e é fácil de roubar."
+            "Você dá o lugar.",
+            "O tornozelo fica longe.",
+            "O peso sai da perna.",
+            "Preso o peso na frente, o tornozelo fica parado para você."
           ]
         },
         {
           "id": "NE02-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Do underhook, você puxa a cabeça dele para baixo e o peso dele está na perna da frente. Qual é a sequência mais direta?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.3",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "Você perdeu o braço de dentro e não girou o seu de novo. O que ele controla?",
           "alternativas": [
-            "Pegar o calcanhar da perna da frente e empurrar com o ombro",
-            "Sentar no chão e puxar a guarda segurando a cabeça dele",
-            "Fazer o sprawl e girar a cabeça dele para soltar a perna presa",
-            "Travar a cintura por trás e voltar ao chão junto com ele"
+            "A sua mão",
+            "O seu tornozelo",
+            "O seu quadril",
+            "O próprio quadril, com o abraço"
           ],
-          "correta": 0,
+          "correta": 2,
           "explicacoes": [
-            "Certo: peso na perna da frente com a cabeça baixa é a entrada do ankle pick (NE10).",
-            "Sentar e puxar guarda deixa de usar a vantagem de estar em pé.",
-            "O sprawl é a defesa contra a perna agarrada (NE08), não um ataque.",
-            "Travar por trás exige estar atrás dele, e aqui você está de frente."
-          ],
-          "tecnica_relacionada": "NE10"
+            "O tronco vale mais.",
+            "Ele está em cima.",
+            "O pummel devolve o espaço antes disso.",
+            "O abraço fecha em você."
+          ]
         },
         {
           "id": "NE02-Q6",
-          "tipo": "situacao",
-          "enunciado": "Ele passa o braço por dentro e recupera o underhook. O que você faz?",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "NE01.passos.1",
+            "objetivo"
+          ],
+          "enunciado": "O 2 contra 1 prende um braço. O que o underhook disputa?",
           "alternativas": [
-            "Faz o mesmo giro com o seu braço, sem parar (pummel)",
-            "Solta tudo e recua alguns passos, deixando ele avançar",
-            "Estica os dois braços e empurra o peito dele para longe",
-            "Ergue a cabeça e espera ele soltar o braço"
+            "O lugar de dentro",
+            "A mão no punho",
+            "O lado de fora do abraço",
+            "O pé do lado de dentro"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: o pummel rápido retoma o braço por baixo antes de ele se firmar.",
-            "Recuar entrega o controle da postura e do quadril a ele.",
-            "Empurrar com os braços esticados abre espaço para os dois underhooks dele.",
-            "Cabeça erguida e longe é o erro comum e dá o braço a ele."
+            "Quem está por dentro escolhe a queda.",
+            "É o outro controle.",
+            "Por fora se defende.",
+            "O pé vem depois."
           ]
         },
         {
           "id": "NE02-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual é a diferença entre o underhook e a passagem por baixo do braço (NE09)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Você vai começar a luta de braços. O que encosta nele primeiro?",
           "alternativas": [
-            "No underhook o braço fica sob a axila para controlar; na passagem a cabeça cruza por baixo do braço para ir atrás",
-            "No underhook a cabeça cruza por baixo do braço dele; na passagem o braço entra sob a axila e fica",
-            "Os dois levam direto às costas, só muda o lado do corpo",
-            "O underhook usa as duas mãos no punho; a passagem usa a cintura"
+            "A sua testa, do lado da cabeça",
+            "O seu queixo, em cima do ombro",
+            "O quadril, na barriga",
+            "O seu joelho, por dentro da coxa"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: um controla o braço por baixo; o outro troca de lado com a cabeça.",
-            "Isso inverte as técnicas: a cabeça passa sob o braço na NE09.",
-            "O underhook controla a postura; não leva direto às costas.",
-            "O underhook não segura punho; ele passa sob a axila."
-          ],
-          "tecnica_relacionada": "NE09"
+            "Ela ocupa o espaço que ele usaria.",
+            "O pescoço fica aberto.",
+            "Perto demais sem controle.",
+            "Tira um pé do chão."
+          ]
         },
         {
           "id": "NE02-Q8",
-          "tipo": "situacao",
-          "enunciado": "Você ganhou o underhook, mas ele tem o overhook sobre o seu braço. O que você cuida?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.2",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Você ganhou o braço por dentro e, dois segundos depois, já era dele. O que você fez?",
           "alternativas": [
-            "Cabeça do lado do underhook e cotovelo alto",
-            "Cabeça do lado oposto ao braço e cotovelo baixo, perto do corpo",
-            "Soltar o braço e abaixar a cabeça no peito dele",
-            "Esticar o braço e empurrar o ombro dele para longe"
+            "Parou de disputar",
+            "Atacou logo a perna",
+            "Subiu o cotovelo",
+            "Continuou a disputar"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: cabeça no lado do underhook e cotovelo alto mantêm o controle.",
-            "Cabeça do lado oposto abre o ângulo para o overhook dele fechar.",
-            "Abaixar a cabeça no peito dele expõe o pescoço e perde o braço.",
-            "Esticar o braço tira o cotovelo do alto e afrouxa o underhook."
+            "O pummel é uma troca que não termina.",
+            "Atacar tira ele do pummel.",
+            "Isso segura o lugar.",
+            "Continuar mantém o lugar."
           ]
         }
       ],
-      "ancora_memoria": "Testa colada, braço por baixo, cotovelo alto; perdeu, gira de novo.",
-      "dica_drill": "1 minuto em dupla: testa na testa, disputem o underhook. Ganhou o braço, suba o cotovelo; perdeu, gire por dentro (pummel). Troque o lado a cada 15 segundos."
+      "ancora_memoria": "Testa na têmpora, braço por dentro, cotovelo alto, pummel sem parar.",
+      "dica_drill": "Um minuto: troquem o underhook sem força, um de cada vez."
     }
   },
   {
@@ -515,158 +593,196 @@
     "origem": "tools/fonte-congelada/nogi.mjs",
     "quiz": {
       "id_tecnica": "NE03",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-17.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-17-a.json",
       "perguntas": [
         {
           "id": "NE03-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Sem kimono, qual é a meta do snap down?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.1"
+          ],
+          "enunciado": "A sua mão está na nuca dele. Que momento usar para puxar?",
           "alternativas": [
-            "Puxar a cabeça dele para baixo e fechar a gravata de frente",
-            "Passar por baixo do braço e chegar às costas dele, por trás",
-            "Pegar o calcanhar da perna da frente e cair por cima dele, de frente",
-            "Travar a cintura por trás e voltar ao chão"
+            "Quando ele vem para a frente",
+            "Quando ele solta os braços",
+            "Quando ele recua e endireita",
+            "Quando ele para e endireita"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: a cabeça desce e você fecha a gravata de frente com o peito pesando.",
-            "Isso é a passagem por baixo do braço (NE09), com outra pegada.",
-            "Isso é o ankle pick (NE10), que ataca o tornozelo e não a cabeça.",
-            "Isso é o body lock por trás (NE07), que exige estar atrás dele."
+            "O peso dele faz a metade do caminho.",
+            "O braço não diz nada do peso.",
+            "Você puxa contra o peso dele.",
+            "Reto ele resiste."
           ]
         },
         {
           "id": "NE03-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual é a primeira ação do snap down?",
-          "alternativas": [
-            "Segurar a nuca e o cotovelo do mesmo lado",
-            "Dar o passo e abaixar para as pernas dele",
-            "Envolver a cabeça com o peito pesando",
-            "Jogar o quadril para trás e esticar a perna"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
           ],
-          "correta": 0,
+          "enunciado": "Você puxou forte, e ele só balançou a cabeça. O que ficou parado?",
+          "alternativas": [
+            "Os pés dele",
+            "Os seus pés",
+            "O seu queixo",
+            "As suas mãos"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: nuca e cotovelo dão o controle antes de puxar.",
-            "Abaixar para as pernas é a entrada de outra queda, sem a cabeça controlada.",
-            "Envolver a cabeça é o último passo, depois que as mãos dele tocam o chão.",
-            "Esticar a perna para trás é o sprawl, uma defesa e não esta entrada."
+            "É o que você queria.",
+            "O passo para trás é que traz o corpo dele.",
+            "Ele fica baixo mesmo.",
+            "Elas puxaram."
           ]
         },
         {
           "id": "NE03-Q3",
           "tipo": "principio",
-          "enunciado": "Por que dar o passo para trás junto com a puxada?",
-          "alternativas": [
-            "O corpo todo puxa e tira o equilíbrio; só o braço é fraco",
-            "O passo dá tempo para ele levantar a cabeça sozinho e reagir",
-            "O passo prende as pernas dele no chão, para ele não sair",
-            "Assim o braço fica livre para pegar o tornozelo da frente"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.3"
           ],
-          "correta": 0,
+          "enunciado": "Para que serve o peito em cima da cabeça depois do puxão?",
+          "alternativas": [
+            "Para o seu braço descansar",
+            "Para ele cair de costas",
+            "Para a cabeça ficar embaixo",
+            "Para ela subir com você"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: o passo usa o peso do corpo e desequilibra (kuzushi).",
-            "Dar tempo a ele é o contrário do que se quer: a puxada precisa ser firme.",
-            "O passo não prende as pernas dele; ele desce porque perde o equilíbrio.",
-            "Pegar o tornozelo é a NE10, outra técnica."
+            "O braço ainda abraça.",
+            "Ele fica de quatro apoios.",
+            "Sem peso, ele levanta e recomeça.",
+            "Alta ele escapa."
           ]
         },
         {
           "id": "NE03-Q4",
-          "tipo": "erro",
-          "enunciado": "Você puxa a cabeça sem mover os pés. O que tende a acontecer?",
-          "alternativas": [
-            "Ele levanta a cabeça e volta a ficar em pé",
-            "As mãos dele tocam o chão e você envolve a cabeça",
-            "Ele perde a base e cai de lado",
-            "Você chega às costas sem esforço"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "NE04.passos.1",
+            "reacao_parceiro"
           ],
-          "correta": 0,
+          "enunciado": "Ele tenta erguer a cabeça para ficar em pé, com um braço ainda preso. Para onde você vai?",
+          "alternativas": [
+            "Para trás, bem longe",
+            "Para o lado do braço preso",
+            "Para baixo, nas pernas",
+            "Girando para o lado do braço solto"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: só com o braço, a força dele vence e a postura volta.",
-            "Sem o passo, as mãos dele não chegam ao chão.",
-            "Sem o desequilíbrio do passo, ele não perde a base.",
-            "As costas só vêm depois da gravata fechada e do giro."
+            "Ele termina de levantar.",
+            "Sem esse braço, ele não segura o giro até as costas.",
+            "Você larga a cabeça.",
+            "O braço solto barra você."
           ]
         },
         {
           "id": "NE03-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Você fechou a gravata de frente por cima e quer chegar às costas, sem finalizar. Qual é a sequência mais direta?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.2"
+          ],
+          "enunciado": "Você puxa e cai com todo o peso em cima dele. O que pode acontecer?",
           "alternativas": [
-            "Prender cabeça e braço, girar curto e passar o joelho por trás do ombro",
-            "Soltar a cabeça e girar longe, para fora do alcance",
-            "Sentar de frente e abrir a guarda por baixo",
-            "Levantar a cabeça dele e voltar à distância em pé"
+            "O seu joelho escorrega",
+            "Ele levanta com você",
+            "O pescoço dele sofre o baque",
+            "A gravata se solta"
           ],
-          "correta": 0,
+          "correta": 2,
           "explicacoes": [
-            "Certo: o giro para as costas (go-behind, NE04) é a continuação ligada ao controle.",
-            "Girar longe dá tempo para ele sentar e virar de frente.",
-            "Sentar de frente joga fora a posição por cima.",
-            "Levantar a cabeça desfaz a gravata que você acabou de fechar."
-          ],
-          "tecnica_relacionada": "NE04"
+            "O risco maior é dele.",
+            "Ele desce.",
+            "Controle a descida até as mãos dele tocarem o chão.",
+            "Não é o mais grave."
+          ]
         },
         {
           "id": "NE03-Q6",
-          "tipo": "situacao",
-          "enunciado": "Qual é o melhor momento para o snap down?",
-          "alternativas": [
-            "Quando ele avança, pois o impulso ajuda a descer a cabeça",
-            "Quando ele recua em postura reta e firme, com a cabeça alta",
-            "Quando ele está sentado no chão, apoiado nas duas mãos",
-            "Quando ele já travou os dois underhooks em você"
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "NE10.passos.0",
+            "objetivo"
           ],
-          "correta": 0,
+          "enunciado": "O ankle pick também puxa a cabeça para baixo. Onde este termina?",
+          "alternativas": [
+            "Nas duas pernas",
+            "Na cabeça dele, com a gravata",
+            "Na guarda fechada",
+            "No tornozelo"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: o avanço dele soma ao seu puxão (timing).",
-            "Com a postura reta e firme, a cabeça dele não desce.",
-            "Sentado no chão, não há snap down: a posição já é outra.",
-            "Com os dois underhooks dele, você não tem como puxar a cabeça."
+            "Isso é o double leg.",
+            "Você fica com a cabeça em vez da perna.",
+            "Você fica por cima.",
+            "É o final do outro."
           ]
         },
         {
           "id": "NE03-Q7",
-          "tipo": "comparacao",
-          "enunciado": "O snap down e o ankle pick (NE10) começam puxando a cabeça. Qual é a diferença?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "prerequisito"
+          ],
+          "enunciado": "Vocês estão em pé, sem kimono. O que segurar para fazer o snap down?",
           "alternativas": [
-            "O snap down termina na gravata de frente; o ankle pick pega o calcanhar e derruba",
-            "O snap down pega o calcanhar; o ankle pick fecha a gravata de frente",
-            "O snap down usa só as pernas; o ankle pick usa só os braços",
-            "Os dois terminam com a cintura travada por trás"
+            "Os dois ombros",
+            "A nuca e um tornozelo",
+            "A cintura e um joelho",
+            "A nuca e um cotovelo"
           ],
-          "correta": 0,
+          "correta": 3,
           "explicacoes": [
-            "Certo: a mesma puxada leva a finais diferentes, conforme a reação dele.",
-            "Isso inverte as duas técnicas, que têm finais diferentes.",
-            "As duas usam braços e pernas em conjunto.",
-            "Nenhuma das duas termina com a cintura travada por trás."
-          ],
-          "tecnica_relacionada": "NE10"
+            "Ombro não desce fácil.",
+            "É outra queda.",
+            "A cabeça continua alta.",
+            "Uma puxa a cabeça, a outra tira o apoio."
+          ]
         },
         {
           "id": "NE03-Q8",
-          "tipo": "situacao",
-          "enunciado": "No treino do snap down, como proteger o parceiro?",
-          "alternativas": [
-            "Controlar a descida e cair ao lado, sem o peso em cima dele",
-            "Puxar a cabeça o mais rápido possível, até ele cair no chão",
-            "Apertar a gravata assim que a cabeça dele descer até você",
-            "Cair com o peito pesando sobre as costas dele, para segurar"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.3",
+            "pontos_atencao.2"
           ],
-          "correta": 0,
+          "enunciado": "As mãos dele tocaram o chão, e um segundo depois ele estava em pé. O que faltou descer?",
+          "alternativas": [
+            "O seu joelho",
+            "A mão dele",
+            "A sua testa",
+            "O seu peito"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: descida controlada e queda ao lado evitam lesão no pescoço e nas costas.",
-            "Puxar o mais rápido possível pode machucar o pescoço de quem desce.",
-            "No drill, a gravata é segurada sem apertar.",
-            "Cair com o peso em cima dele pode ferir as costas e o pescoço."
+            "O joelho não segura a cabeça.",
+            "Ela já tocou.",
+            "Baixar a testa mostra o pescoço.",
+            "É a hora de pesar e fechar a gravata."
           ]
         }
       ],
-      "ancora_memoria": "Passo para trás, cabeça desce, peito fecha.",
-      "dica_drill": "1 minuto em dupla: segure a nuca e o cotovelo, dê o passo para trás e desça a cabeça devagar. Quando as mãos tocarem o chão, envolva a cabeça sem apertar. Troque o lado."
+      "ancora_memoria": "Nuca e cotovelo, passo para trás, cabeça para baixo, peito em cima.",
+      "dica_drill": "Um minuto: puxe com o passo, encoste o peito e volte."
     }
   },
   {
@@ -737,158 +853,197 @@
     "origem": "tools/fonte-congelada/nogi.mjs",
     "quiz": {
       "id_tecnica": "NE04",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-17.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-17-a.json",
       "perguntas": [
         {
           "id": "NE04-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Qual é a meta do giro para as costas (go-behind), sem kimono?",
-          "alternativas": [
-            "Contornar o parceiro de quatro apoios e chegar atrás dele",
-            "Apertar a gravata de frente com força até ele bater",
-            "Puxar a cabeça dele para baixo e fechar a gravata de frente",
-            "Pegar o tornozelo da frente e derrubar por cima dele"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.1",
+            "passos.0"
           ],
-          "correta": 0,
+          "enunciado": "Você tem a cabeça e um braço dele. Para que lado começar o giro?",
+          "alternativas": [
+            "Para trás dos seus pés",
+            "Para o do braço preso",
+            "Por cima da cabeça dele",
+            "Para o lado do braço que sobrou"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: a gravata de frente serve de ponte para contornar e chegar às costas.",
-            "Apertar é outro objetivo (finalizar); o go-behind busca a posição.",
-            "Puxar a cabeça é o snap down (NE03), que vem antes.",
-            "Pegar o tornozelo é o ankle pick (NE10), em pé."
+            "Você se afasta das costas.",
+            "Ali ele não tem com que barrar.",
+            "No ar não há peso.",
+            "Esse braço agarra a sua perna."
           ]
         },
         {
           "id": "NE04-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual é a condição antes de girar para as costas?",
-          "alternativas": [
-            "Gravata de frente com peso no peito e um braço dele controlado",
-            "Os dois braços dele livres e o pescoço dele sem nenhum controle",
-            "Você sentado no chão, de frente para ele, com a guarda aberta",
-            "As mãos dele travadas na sua cintura, apertando o seu quadril"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.1"
           ],
-          "correta": 0,
+          "enunciado": "Você deu a volta, e ele já estava sentado de frente. Como foi o seu caminho?",
+          "alternativas": [
+            "Baixo e pesado nele",
+            "Rápido e junto dele",
+            "Curto, sem vão entre vocês",
+            "Largo e longe dele"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: peso no peito e um braço controlado impedem que ele sente de frente.",
-            "Com os braços livres, ele reage e atrapalha o seu giro.",
-            "Sentado de frente, você perde o peso e o ângulo.",
-            "Mãos travadas na sua cintura mudam a situação para outro controle."
+            "Pesado, ele fica no chão.",
+            "Junto e rápido funciona.",
+            "Assim ele não sentaria a tempo.",
+            "Curto e colado, você chega antes."
           ]
         },
         {
           "id": "NE04-Q3",
           "tipo": "principio",
-          "enunciado": "Por que bloquear o ombro dele com o peito durante o giro?",
-          "alternativas": [
-            "Ele não consegue virar nem sentar de frente enquanto você contorna",
-            "O peito aperta o pescoço e ele desiste na hora",
-            "Assim você consegue girar longe, com mais espaço",
-            "O peito no ombro liberta o braço que estava preso"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.1"
           ],
-          "correta": 0,
+          "enunciado": "O que o peso no ombro dele faz durante o giro?",
+          "alternativas": [
+            "Deixa as suas mãos livres",
+            "Deixa ele ficar de pé",
+            "Ajuda você a dar o passo longo",
+            "Deixa ele de quatro apoios"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: o peso no ombro mantém a posição e abre o ângulo (quadril).",
-            "O objetivo é a posição; o aperto no pescoço não é o plano.",
-            "Girar longe é o erro comum: ele senta de frente.",
-            "O braço preso deve continuar preso durante o giro."
+            "As mãos ainda seguram.",
+            "O peso impede.",
+            "O giro é curto.",
+            "Com o ombro baixo, ele não senta nem levanta."
           ]
         },
         {
           "id": "NE04-Q4",
-          "tipo": "erro",
-          "enunciado": "Você gira longe do parceiro, sem peso no ombro. O que tende a acontecer?",
-          "alternativas": [
-            "Ele senta de frente e fica de novo de frente para você",
-            "Você chega às costas com o quadril controlado e seguro",
-            "Ele perde o braço preso e cai de lado, sem reagir",
-            "A gravata fica mais forte durante o giro, sem esforço"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "C05.passos.0",
+            "reacao_parceiro"
           ],
-          "correta": 0,
+          "enunciado": "Você chegou por trás, e ele senta para virar. O que fecha primeiro?",
+          "alternativas": [
+            "A guarda, no quadril dele",
+            "A mão, no pé dele",
+            "O cinto, no peito dele",
+            "A gravata, na cabeça dele"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: com o giro longo, ele senta e recupera a frente.",
-            "Sem o peso no ombro, você não controla o quadril ao chegar.",
-            "Ele só perde o braço se você o soltar; não é consequência do giro longo.",
-            "Ao girar longe, a gravata perde pressão e o controle da cabeça."
+            "Você está por trás.",
+            "O tronco vira.",
+            "Tronco preso, ele senta com você nas costas.",
+            "Você teria que voltar para a frente."
           ]
         },
         {
           "id": "NE04-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Você passou o joelho por trás do ombro e está nas costas. Qual é a continuação indicada?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.3"
+          ],
+          "enunciado": "Você chegou atrás, mas não segurou nada. O que o quadril dele faz?",
           "alternativas": [
-            "Fechar o cinto de segurança e os ganchos",
-            "Voltar à gravata de frente por cima, soltando as costas",
-            "Girar de novo para a frente dele, voltando ao início",
-            "Soltar tudo e voltar para a luta em pé, sem controle"
+            "Para, e ele fica de lado",
+            "Desce, e ele fica de bruços",
+            "Gira, e ele fica de frente",
+            "Sobe no seu peito"
           ],
-          "correta": 0,
+          "correta": 2,
           "explicacoes": [
-            "Certo: nas costas, você fecha o cinto de segurança e os ganchos (C05).",
-            "Voltar à gravata joga fora as costas que você acabou de ganhar.",
-            "Girar para a frente desfaz o ângulo conquistado.",
-            "Soltar tudo e levantar abandona a posição dominante."
-          ],
-          "tecnica_relacionada": "C05"
+            "Ele não vai esperar.",
+            "Isso daria as costas a você.",
+            "Cintura ou cinto param esse giro.",
+            "Longe disso."
+          ]
         },
         {
           "id": "NE04-Q6",
-          "tipo": "situacao",
-          "enunciado": "Ao chegar às costas, ele tenta virar de frente. O que você controla primeiro?",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "C01.passos.0",
+            "objetivo"
+          ],
+          "enunciado": "Nos 4 apoios comuns você já está por cima das costas. De onde este começa?",
           "alternativas": [
-            "O quadril dele, segurando a cintura ou o cinto de segurança",
-            "A cabeça dele, puxando para trás para esticar o pescoço",
-            "Os pés dele, esticando as pernas dele para o lado",
-            "O ombro dele, soltando o peito para dar espaço a ele"
+            "Da frente, com a cabeça na mão",
+            "De trás dele",
+            "Do lado, com a faixa na mão",
+            "De baixo dele"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: controlar o quadril impede que ele vire de frente.",
-            "Puxar a cabeça para trás expõe o pescoço sem controlar o quadril.",
-            "Esticar as pernas dele não impede o giro do quadril.",
-            "Soltar o peito tira o peso que mantém a posição."
+            "O trabalho é dar a volta sem soltar.",
+            "É onde termina.",
+            "Do lado falta pouco.",
+            "Você está por cima."
           ]
         },
         {
           "id": "NE04-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual é a diferença entre o snap down (NE03) e o go-behind (NE04)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "O peito está no ombro, e você já saiu da frente. O que passa para trás do ombro dele?",
           "alternativas": [
-            "O snap down leva à gravata de frente; o go-behind sai dela para as costas",
-            "O snap down leva direto às costas; o go-behind leva à gravata de frente",
-            "Os dois começam com ele de quatro apoios e você por baixo",
-            "O snap down usa só as pernas; o go-behind usa só as mãos"
+            "O seu pé livre",
+            "A sua mão",
+            "A sua cabeça",
+            "O seu joelho"
           ],
-          "correta": 0,
+          "correta": 3,
           "explicacoes": [
-            "Certo: o snap down cria a gravata; o go-behind aproveita ela para ir atrás.",
-            "Isso inverte a ordem: a gravata vem antes das costas.",
-            "O snap down começa em pé; só o go-behind parte do quatro apoios.",
-            "As duas usam braços e quadril em conjunto."
-          ],
-          "tecnica_relacionada": "NE03"
+            "No alto você cai.",
+            "A mão sozinha não segura.",
+            "Ela fica na frente do corpo.",
+            "Ele ocupa o lugar e não deixa ele voltar."
+          ]
         },
         {
           "id": "NE04-Q8",
-          "tipo": "situacao",
-          "enunciado": "No treino do go-behind, como cuidar do pescoço do parceiro?",
-          "alternativas": [
-            "Segurar a cabeça sem apertar e girar devagar",
-            "Girar rápido, puxando o queixo para trás",
-            "Apertar a gravata para ele sentir o controle",
-            "Cair com o peso do peito sobre o pescoço"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "prerequisito",
+            "passos.0"
           ],
-          "correta": 0,
+          "enunciado": "No começo do giro, ele abraçou a sua perna e derrubou você. Que braço era?",
+          "alternativas": [
+            "O que você tinha preso",
+            "O que ficou fora da gravata",
+            "O seu, que saiu da gravata",
+            "O que ficou atrás das costas"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: segurar sem apertar e girar devagar evita lesão no pescoço.",
-            "Puxar o queixo para trás pode ferir o pescoço de quem gira.",
-            "Apertar no drill não é treino de controle: pode causar lesão ou desmaio.",
-            "O peso sobre o pescoço comprime a região e é perigoso."
+            "Preso ele não abraça.",
+            "Gire para o lado contrário a ele.",
+            "O seu não abraça a sua perna.",
+            "De trás ele não alcança."
           ]
         }
       ],
-      "ancora_memoria": "Peito no ombro, gira curto, joelho atrás, cintura presa.",
-      "dica_drill": "1 minuto em dupla: com a gravata de frente por cima, sem apertar, prenda cabeça e braço, gire curto e passe o joelho por trás do ombro. Chegue às costas e troque."
+      "ancora_memoria": "Cabeça e braço, peito no ombro, giro curto, joelho passa, cintura.",
+      "dica_drill": "Um minuto: gire até as costas, volte e troque de lado."
     }
   },
   {
@@ -959,158 +1114,197 @@
     "origem": "tools/fonte-congelada/nogi.mjs",
     "quiz": {
       "id_tecnica": "NE05",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-17.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-17-a.json",
       "perguntas": [
         {
           "id": "NE05-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Qual é a meta do arm drag em pé, sem kimono?",
-          "alternativas": [
-            "Puxar o braço dele através do seu corpo para chegar às costas ou às pernas",
-            "Prender os dois braços dele junto ao peito para controlar a luta em pé",
-            "Passar a cabeça por baixo do braço dele e travar a cintura de frente",
-            "Puxar a cabeça dele para baixo e fechar a gravata de frente por cima"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.1",
+            "passos.0"
           ],
-          "correta": 0,
+          "enunciado": "Você está em pé e segura o punho dele com a mão cruzada. Onde vai a outra?",
+          "alternativas": [
+            "Atrás do outro braço, no tríceps",
+            "No joelho da frente",
+            "Atrás da cabeça, na nuca",
+            "No tríceps do mesmo braço"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: o braço puxado muda o ângulo e abre as costas ou as pernas.",
-            "Prender os dois braços ao peito é o 2 contra 1 de outra intenção; o arm drag puxa um braço.",
-            "Passar a cabeça por baixo do braço é o duck under (NE09), outra técnica.",
-            "Puxar a cabeça para baixo é o snap down (NE03), que muda a pegada."
+            "Você abre os dois lados.",
+            "É uma queda.",
+            "O braço escapa.",
+            "As duas mãos levam o mesmo braço."
           ]
         },
         {
           "id": "NE05-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual é a primeira ação do arm drag em pé?",
-          "alternativas": [
-            "Controlar o punho dele com a mão cruzada",
-            "Dar o passo para o lado antes de encostar no braço dele",
-            "Abraçar a cintura dele por trás, já na primeira ação",
-            "Travar a cabeça dele sob a sua axila e girar para o lado"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
           ],
-          "correta": 0,
+          "enunciado": "O braço dele passou, e ele continuou de frente para você. O que não saiu do lugar?",
+          "alternativas": [
+            "O pé dele",
+            "O seu pé",
+            "O seu punho",
+            "A sua testa"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: o punho controlado vem primeiro; o tríceps e o passo vêm depois.",
-            "O passo sem o controle do braço só desloca você e não puxa nada.",
-            "A cintura por trás é o final da técnica, depois de passar para as costas.",
-            "Prender a cabeça é um controle de gravata, não o início do arm drag."
+            "Parado, ele ajuda você.",
+            "O passo é que põe você atrás dele.",
+            "Ele puxou.",
+            "A cabeça segue o pé."
           ]
         },
         {
           "id": "NE05-Q3",
           "tipo": "principio",
-          "enunciado": "Por que puxar o braço e mover os pés ao mesmo tempo?",
-          "alternativas": [
-            "O ângulo muda de uma vez e você sai da linha de frente dele",
-            "Os pés dele ficam presos pela sua puxada e ele não consegue girar",
-            "O braço puxado derruba sozinho, pelo peso do seu corpo",
-            "Assim você solta o tríceps mais cedo e libera a mão"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.3"
           ],
-          "correta": 0,
+          "enunciado": "Por que a cabeça vai perto das costas dele?",
+          "alternativas": [
+            "Ela puxa o braço dele mais longe",
+            "Ela vê melhor as pernas dele",
+            "Ela descansa durante a entrada",
+            "Ela fecha o lado por onde ele viraria"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: mãos e pés juntos criam o ângulo (principal) antes de ele reagir.",
-            "A puxada não prende os pés dele; é o seu deslocamento que muda a posição.",
-            "Só o braço puxado não derruba: o ganho está no ângulo, não na queda.",
-            "O tríceps deve continuar preso até você chegar ao ângulo."
+            "Quem puxa é a mão.",
+            "O motivo é o espaço.",
+            "Não é descanso.",
+            "Longe, sobra espaço para ele encarar você."
           ]
         },
         {
           "id": "NE05-Q4",
-          "tipo": "erro",
-          "enunciado": "Você puxa o braço, mas fica parado no lugar. O que tende a acontecer?",
-          "alternativas": [
-            "Ele gira de frente e o ângulo se perde",
-            "Você chega às costas dele com o braço bem controlado",
-            "Ele perde a base e cai de lado com a puxada",
-            "O tríceps dele fica travado e ele para de reagir"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "NE10.passos.2",
+            "reacao_parceiro"
           ],
-          "correta": 0,
+          "enunciado": "Ele gira para ficar de frente e pisa forte com o pé perto de você. O que atacar?",
+          "alternativas": [
+            "O punho do outro lado",
+            "O joelho de trás",
+            "O tornozelo desse pé",
+            "O pescoço, pela frente"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: sem o passo, não há ângulo, e ele gira de frente.",
-            "As costas exigem o passo; parado, você continua de frente.",
-            "Puxar o braço parado não tira a base dele.",
-            "Ele continua livre para girar e reagir ao puxão."
+            "Recomeça a luta de mãos.",
+            "Longe e sem peso.",
+            "Com o peso nele, o pé não foge.",
+            "Ele acabou de se arrumar em cima."
           ]
         },
         {
           "id": "NE05-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Ele girou para você e o ângulo se perdeu, mas a nuca está ao alcance. O que aproveita esse giro?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.3"
+          ],
+          "enunciado": "Você chegou ao lado e parou para respirar. O que ele faz nesse segundo?",
           "alternativas": [
-            "Puxar a cabeça e pegar o calcanhar que pisou à frente",
-            "Sentar no chão e puxar a guarda segurando o braço dele",
-            "Repetir o arm drag puxando o mesmo braço, sem mover os pés",
-            "Travar a cintura por trás dele e voltar ao chão em seguida"
+            "Cai de costas",
+            "Senta na sua frente",
+            "Dá o outro braço",
+            "Vira e se arruma"
           ],
-          "correta": 0,
+          "correta": 3,
           "explicacoes": [
-            "Certo: peso na perna da frente com a nuca controlada é a entrada do ankle pick (NE10).",
-            "Sentar e puxar guarda abandona a vantagem de estar em pé.",
-            "Repetir parado cai no mesmo erro: sem passo, não há ângulo.",
-            "Ele já está de frente, então não há como travar a cintura por trás."
-          ],
-          "tecnica_relacionada": "NE10"
+            "Sem ataque, ele não cai.",
+            "Em pé, ele prefere ficar em pé.",
+            "Ninguém entrega.",
+            "Abrace a cintura no mesmo movimento."
+          ]
         },
         {
           "id": "NE05-Q6",
-          "tipo": "situacao",
-          "enunciado": "Você demora para entrar e ele vira de frente. O que você melhora no arm drag?",
-          "alternativas": [
-            "Atacar logo, com a cabeça perto das costas dele",
-            "Esperar ele parar totalmente para só então puxar o braço",
-            "Puxar o braço mais devagar, para segurar melhor o punho",
-            "Manter a cabeça afastada das costas, por segurança"
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "RA11.passos.2",
+            "passos.2"
           ],
-          "correta": 0,
+          "enunciado": "O arm drag da guarda sai de lado com o quadril. Em pé, o que leva você para trás?",
+          "alternativas": [
+            "O giro no chão",
+            "O passo para o lado",
+            "O salto nas costas",
+            "O puxão na nuca"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: o arm drag depende de timing, e a cabeça perto das costas fecha o ângulo.",
-            "Esperar parar dá tempo para ele se firmar e girar de frente.",
-            "Puxar devagar dá tempo para a reação dele.",
-            "Cabeça longe das costas mantém o espaço aberto e ele vira."
+            "Você está em pé.",
+            "Os pés fazem o papel do quadril.",
+            "Saltar tira o controle.",
+            "É o snap down."
           ]
         },
         {
           "id": "NE05-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual é a diferença entre o arm drag (NE05) e o duck under (NE09)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3",
+            "objetivo"
+          ],
+          "enunciado": "Você está atrás do ombro dele, ainda em pé. O que abraçar?",
           "alternativas": [
-            "No arm drag você puxa o braço dele através do seu corpo; no duck under a sua cabeça passa por baixo do braço",
-            "No arm drag a cabeça passa por baixo do braço dele; no duck under você puxa o braço pelo seu corpo",
-            "Os dois levam a uma gravata de frente, mudando só o lado que você usa",
-            "O arm drag usa as pernas para tirar o braço; o duck under, o tronco"
+            "A perna de perto, ou a cintura",
+            "O pescoço ou o queixo",
+            "O braço ou o punho",
+            "O próprio joelho"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: um puxa o braço, o outro troca de lado com a cabeça.",
-            "Isso inverte as duas técnicas: o duck under é que passa a cabeça.",
-            "Nenhuma das duas termina na gravata de frente: ambas buscam as costas.",
-            "As duas são feitas em pé com braços e passos, sem prender com as pernas."
-          ],
-          "tecnica_relacionada": "NE09"
+            "As duas acabam no chão, com você por cima.",
+            "Sem as costas ainda, ele se vira.",
+            "Você já passou deles.",
+            "Não segura ele."
+          ]
         },
         {
           "id": "NE05-Q8",
-          "tipo": "situacao",
-          "enunciado": "Ele empurra o seu peito com o braço esticado. Qual é uma boa reação?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.2"
+          ],
+          "enunciado": "Você deu o passo, mas o braço dele bateu no seu peito e travou. O que atrasou?",
           "alternativas": [
-            "Cruzar a mão no punho e puxar o braço",
-            "Empurrar de volta com mais força, travando os cotovelos",
-            "Abaixar a cabeça bem na frente do peito dele",
-            "Recuar um passo e soltar todo o controle do braço"
+            "O puxão",
+            "O abraço",
+            "A queda",
+            "O passo"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: o empurrão estica o braço dele e facilita o arm drag.",
-            "Empurrar de volta vira disputa de força e perde o ângulo.",
-            "A cabeça na frente do peito dele expõe o pescoço à guilhotina.",
-            "Recuar e soltar desperdiça o braço esticado que ele ofereceu."
+            "Os dois saem na mesma hora.",
+            "Não era a hora dele.",
+            "Vem no fim.",
+            "Ele foi cedo, não tarde."
           ]
         }
       ],
-      "ancora_memoria": "Puxa o braço e muda de ângulo: pés e mãos juntos.",
-      "dica_drill": "1 minuto em dupla: controle o punho com a mão cruzada, pegue o tríceps e puxe o braço dele pelo seu corpo, dando o passo ao mesmo tempo. Pare nas costas e troque o lado."
+      "ancora_memoria": "Punho, tríceps, puxo e dou o passo, cabeça nas costas, cintura.",
+      "dica_drill": "Um minuto: puxe, dê o passo, toque as costas e volte."
     }
   },
   {
@@ -1181,158 +1375,197 @@
     "origem": "tools/fonte-congelada/nogi.mjs",
     "quiz": {
       "id_tecnica": "NE06",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-17.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-17-a.json",
       "perguntas": [
         {
           "id": "NE06-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Qual é a meta do wrestle-up, da guarda sentada?",
-          "alternativas": [
-            "Levantar agarrando a perna dele e derrubar",
-            "Puxar a cabeça e fechar a gravata de frente por baixo",
-            "Ficar sentado e abrir a guarda para raspar o parceiro",
-            "Pendurar-se no braço dele e armar uma chave de braço"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.1"
           ],
-          "correta": 0,
+          "enunciado": "Você está sentado, com o underhook. O que fazer antes de agarrar a perna?",
+          "alternativas": [
+            "Deitar as costas no chão",
+            "Soltar o braço que controla",
+            "Tirar o quadril do chão",
+            "Cruzar as pernas embaixo"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: você sai do chão, agarra a perna e termina na queda.",
-            "A gravata de frente é outra técnica (NE03), feita em pé.",
-            "Ficar sentado e raspar é a raspagem da guarda sentada (R24), outra ideia.",
-            "A chave de braço não faz parte do wrestle-up, que busca ficar em pé."
+            "Você perde a altura.",
+            "Ele pesa em cima.",
+            "No chão, você não alcança nem empurra.",
+            "Cruzadas não sobem."
           ]
         },
         {
           "id": "NE06-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "O que você precisa antes de tirar o quadril do chão?",
-          "alternativas": [
-            "Controle de um braço ou underhook, e uma mão apoiada atrás",
-            "Os dois pés travados atrás das costas dele",
-            "As duas mãos na nuca dele, com as costas no chão",
-            "Os joelhos juntos e os braços esticados à frente"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "passos.1"
           ],
-          "correta": 0,
+          "enunciado": "Você puxa, puxa, e ele nem se mexe. O que o seu corpo está fazendo?",
+          "alternativas": [
+            "Já está de joelhos",
+            "Continua sentado",
+            "Sai do chão, com a perna abraçada",
+            "Sai com o quadril"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: o braço controlado e o apoio atrás dão a base para subir.",
-            "Os pés travados atrás das costas dele são da guarda fechada, não do wrestle-up.",
-            "Sem o apoio atrás, você não tira o quadril do chão.",
-            "Joelhos juntos e braços à frente travam o quadril no chão."
+            "De joelhos ele cairia.",
+            "Quem derruba são as pernas, subindo.",
+            "Faltou dizer que ela veio antes.",
+            "É o começo certo."
           ]
         },
         {
           "id": "NE06-Q3",
           "tipo": "principio",
-          "enunciado": "Por que tirar o quadril do chão antes de agarrar a perna?",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Por que a cabeça vai do lado de fora da perna?",
           "alternativas": [
-            "Com o quadril solto, você sobe junto com a pegada",
-            "Assim o parceiro não alcança a sua cabeça e perde o ângulo",
-            "O quadril no chão dá mais peso à pegada na perna",
-            "Isso prende o pé dele no chão enquanto você sobe"
+            "Fora, ele não fecha a guilhotina",
+            "Lá a sua mão descansa mais",
+            "Fora, ele não toca o seu joelho",
+            "Lá o pé dele não sai do chão"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: quadril solto é o princípio principal, e a subida vem junto com a pegada.",
-            "A cabeça dele ainda a alcança; o ganho é a mobilidade do quadril.",
-            "Quadril no chão é o erro comum: você fica sentado e puxa só com os braços.",
-            "A pegada na perna não prende o pé dele; ela ajuda você a subir."
+            "Por dentro, você entrega o pescoço.",
+            "Não muda a mão.",
+            "O perigo é no pescoço.",
+            "O pé depende do seu abraço."
           ]
         },
         {
           "id": "NE06-Q4",
-          "tipo": "erro",
-          "enunciado": "Você fica sentado tentando puxar só com os braços. O que tende a acontecer?",
-          "alternativas": [
-            "Ele empurra a sua cabeça e pode tentar a guilhotina",
-            "Você levanta com facilidade e derruba com a pegada",
-            "Ele perde a base e cai sentado à sua frente",
-            "A perna dele fica presa e ele para de reagir"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "Q07.passos.1",
+            "reacao_parceiro"
           ],
-          "correta": 0,
+          "enunciado": "Ele empurra a sua cabeça e quer a guilhotina, e você já tem a perna. O que fazer?",
+          "alternativas": [
+            "Ficar curvado e empurrar o quadril",
+            "Ficar em pé com a perna no peito",
+            "Sentar de novo e esperar",
+            "Soltar a perna e puxar a mão"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: sem tirar o quadril, você fica exposto à cabeça empurrada e à guilhotina.",
-            "Só com os braços, você não consegue subir.",
-            "Ele só perde a base se você subir junto com a pegada.",
-            "Sem a pegada firme na perna, ele continua livre para reagir."
+            "Baixar entrega a guilhotina.",
+            "Com um pé só, ele não tem força para apertar.",
+            "O pescoço continua ali.",
+            "Você larga o ataque."
           ]
         },
         {
           "id": "NE06-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Você subiu de joelhos, agarrando uma perna só dele. Qual é a sequência mais direta?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.2"
+          ],
+          "enunciado": "Você segura a perna, mas demora a subir. O que ele tem tempo de fazer?",
           "alternativas": [
-            "Terminar a queda de uma perna, o single leg",
-            "Soltar a perna e sentar de novo no chão",
-            "Estrangular com a guilhotina sem soltar a perna",
-            "Girar para as costas e travar o cinto de segurança"
+            "Cair para trás sozinho",
+            "Dar as costas a você",
+            "Sentar na sua frente",
+            "Jogar o quadril em cima"
           ],
-          "correta": 0,
+          "correta": 3,
           "explicacoes": [
-            "Certo: com uma perna agarrada, a continuação é o single leg (Q07).",
-            "Soltar e sentar desfaz a subida que você acabou de ganhar.",
-            "A guilhotina não faz parte dessa sequência.",
-            "Do chão com uma perna agarrada, as costas ainda não estão abertas."
-          ],
-          "tecnica_relacionada": "Q07"
+            "Sem empurrão ele não cai.",
+            "Ele se defende de frente.",
+            "Ele está melhor em pé.",
+            "Pegada e subida são um movimento só."
+          ]
         },
         {
           "id": "NE06-Q6",
-          "tipo": "situacao",
-          "enunciado": "Você sobe e ele empurra a sua cabeça tentando a guilhotina. O que você faz?",
-          "alternativas": [
-            "Mantém a cabeça do lado de fora da perna e sobe com a pegada",
-            "Para de subir e puxa a cabeça dele para junto do peito",
-            "Solta a perna e se joga de costas no chão, desistindo da subida",
-            "Levanta o queixo e solta a perna para defender com as mãos"
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "R24.passos.2",
+            "objetivo"
           ],
-          "correta": 0,
+          "enunciado": "A levantada técnica deixa você em pé e longe. O que esta procura?",
+          "alternativas": [
+            "Puxar ele para a guarda",
+            "Subir já com a perna dele",
+            "Subir sem tocar nele",
+            "Sentar e levar a perna junto"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: cabeça por fora tira o pescoço da guilhotina e deixa a subida seguir.",
-            "Puxar a cabeça dele para o peito expõe o seu próprio pescoço.",
-            "Cair de costas desperdiça a subida e dá a ele a posição por cima.",
-            "Soltar a perna e subir o queixo deixa o pescoço exposto."
+            "Você quer sair de baixo.",
+            "Você sobe atacando, não fugindo.",
+            "Isso é a outra.",
+            "Aqui você sai do chão."
           ]
         },
         {
           "id": "NE06-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual é a diferença entre o wrestle-up e o single leg (Q07)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "prerequisito"
+          ],
+          "enunciado": "Ele está em pé na sua frente, e você está sentado. O que preparar para subir?",
           "alternativas": [
-            "O wrestle-up começa com você sentado e sobe; o single leg já começa em pé",
-            "O wrestle-up começa em pé; o single leg começa com você sentado",
-            "Os dois começam sentados, mudando só a mão que apoia",
-            "O wrestle-up só usa as pernas; o single leg só usa os braços"
+            "Um pé no quadril e outro atrás",
+            "Um braço dele e a sua mão no chão",
+            "Um pé preso e nenhum apoio atrás",
+            "Um joelho preso e um apoio na frente"
           ],
-          "correta": 0,
+          "correta": 1,
           "explicacoes": [
-            "Certo: o wrestle-up leva do chão para a queda, e o single leg é a queda em si.",
-            "Isso inverte a ordem das técnicas.",
-            "O single leg não parte do chão sentado.",
-            "As duas técnicas usam braços e quadril, e o single leg termina na perna."
-          ],
-          "tecnica_relacionada": "Q07"
+            "Isso é outra guarda.",
+            "Um segura ele, o outro levanta você.",
+            "Sem apoio você não sobe.",
+            "Ele fica livre."
+          ]
         },
         {
           "id": "NE06-Q8",
-          "tipo": "situacao",
-          "enunciado": "Numa luta sem kimono, você está sentado e ele avança sobre você. Qual é o melhor momento para subir?",
-          "alternativas": [
-            "Quando você tem o braço dele e ele se inclina",
-            "Quando ele está longe e de pé, sem nenhum contato com você",
-            "Quando você está deitado de costas, sem apoio das mãos",
-            "Quando ele já prendeu os seus dois braços e o pescoço"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.3",
+            "passos.2"
           ],
-          "correta": 0,
+          "enunciado": "Você ficou de joelhos com a perna abraçada e parou ali até ele pesar. O que faltou?",
+          "alternativas": [
+            "Começar a queda",
+            "Trocar a perna pelo braço",
+            "Voltar para o chão",
+            "Terminar a queda"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: braço controlado e ele inclinado dão o apoio e o espaço para tirar o quadril.",
-            "Sem contato, você não tem pegada nem apoio para subir.",
-            "Deitado de costas e sem apoio, você não tira o quadril do chão.",
-            "Com os braços e o pescoço presos, a subida fica sem controle."
+            "Ela já tinha começado.",
+            "A perna é o seu ataque.",
+            "É recomeçar do zero.",
+            "De joelhos é metade do caminho."
           ]
         }
       ],
-      "ancora_memoria": "Quadril fora do chão, perna na mão, sobe junto.",
-      "dica_drill": "1 minuto em dupla: sentado no chão, ganhe o underhook ou o braço, apoie a mão de trás, tire o quadril e agarre a perna dele. Suba de joelhos e pare. Troque o lado."
+      "ancora_memoria": "Underhook, mão de trás, quadril sai, abraço a perna, subo, derrubo.",
+      "dica_drill": "Um minuto: tire o quadril do chão, toque a perna e volte."
     }
   },
   {
@@ -1404,158 +1637,196 @@
     "origem": "tools/fonte-congelada/nogi.mjs",
     "quiz": {
       "id_tecnica": "NE07",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-17.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-17-a.json",
       "perguntas": [
         {
           "id": "NE07-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Qual é a meta do body lock por trás com a volta ao chão (mat return)?",
-          "alternativas": [
-            "Derrubá-lo de novo com controle e chegar às costas dele",
-            "Levantá-lo alto e jogá-lo de costas no chão",
-            "Passar a cabeça por baixo do braço e travar a cintura de frente",
-            "Pegar o calcanhar e cair por cima dele, de frente"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.0"
           ],
-          "correta": 0,
+          "enunciado": "Você está em pé atrás dele. Em que altura as mãos se travam?",
+          "alternativas": [
+            "Na frente do peito",
+            "Atrás das costas dele",
+            "Na frente do quadril",
+            "Em volta dos joelhos"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: a descida é controlada e termina nas costas, com os ganchos.",
-            "Levantar alto e jogar no chão é o erro comum e perigoso.",
-            "Passar por baixo do braço é o duck under (NE09), que vem antes.",
-            "Pegar o calcanhar é o ankle pick (NE10), por outro caminho."
+            "Alto, ele se solta e vira.",
+            "Não fecham nada.",
+            "Embaixo, você move o peso inteiro dele.",
+            "Baixo demais para levar o tronco."
           ]
         },
         {
           "id": "NE07-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual é a primeira ação do body lock por trás?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "Você o ergueu e caiu com ele por cima do seu peito. Para onde você sentou?",
           "alternativas": [
-            "Travar as mãos baixas na frente do quadril dele, por trás",
-            "Prender o joelho dele e sentar para o lado de uma vez",
-            "Colocar os ganchos antes de travar as mãos",
-            "Puxar a cabeça dele para baixo e fechar a gravata"
+            "Para trás",
+            "Para a frente",
+            "Para o lado",
+            "Para baixo dele"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: as mãos travadas na altura do quadril são a base do controle.",
-            "O joelho preso vem depois de colar o peito e travar as mãos.",
-            "Os ganchos só entram depois da queda, no chão.",
-            "A gravata de frente é de outra técnica, com ele de frente."
+            "Para o lado, ele cai ao seu lado e você sobe.",
+            "Ele não cairia em cima de você.",
+            "É o certo.",
+            "Seria outra entrada."
           ]
         },
         {
           "id": "NE07-Q3",
           "tipo": "principio",
-          "enunciado": "Por que prender o joelho e sentar para o lado, e não para trás?",
-          "alternativas": [
-            "O giro de lado tira a base dele e o leva junto",
-            "Sentando de lado, ele tem tempo para virar de frente",
-            "Sentar para trás aperta mais as suas mãos travadas",
-            "Sentar de lado deixa as suas costas livres para ele atacar"
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.2",
+            "objetivo"
           ],
-          "correta": 0,
+          "enunciado": "O que o seu joelho preso no dele tira?",
+          "alternativas": [
+            "O ar que ele precisa",
+            "O peso que está em você",
+            "O passo dele, na hora de cair",
+            "A mão que solta a sua"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: o joelho preso e o giro de lado desequilibram (kuzushi) e levam ele junto.",
-            "Sentando de lado, a queda é rápida e ele não consegue virar.",
-            "Sentar para trás faz ele cair de peso sobre você, sem o controle de lado.",
-            "As suas costas ficam protegidas, pois ele está de costas para você."
+            "Não aperta o tronco.",
+            "O peso continua.",
+            "Sem dar o passo, ele desce com você.",
+            "As mãos ficam livres."
           ]
         },
         {
           "id": "NE07-Q4",
-          "tipo": "erro",
-          "enunciado": "Você o levanta alto e cai de costas. O que tende a acontecer?",
-          "alternativas": [
-            "Ele cai de mau jeito, você perde o controle e há risco de lesão",
-            "Ele cai à sua frente e você chega às costas com facilidade",
-            "As mãos dele se travam e ele para de reagir",
-            "Você coloca os ganchos com mais facilidade ainda"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "C05.passos.2",
+            "passos.3"
           ],
-          "correta": 0,
+          "enunciado": "Vocês caíram de lado, e o seu peito segue colado. O que colocar logo?",
+          "alternativas": [
+            "O joelho, na barriga",
+            "Os ganchos, nas coxas",
+            "As mãos, no chão",
+            "O pé, na nuca"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: levantar alto tira o controle e põe os dois em risco.",
-            "Levantando alto, você cai de costas e não chega às costas dele.",
-            "Ele não trava nada; quem perde o controle é você.",
-            "Cair de costas atrapalha os ganchos, não ajuda."
+            "Você está atrás dele.",
+            "Antes que ele se vire de frente.",
+            "Você larga o tronco.",
+            "Perigoso e inútil."
           ]
         },
         {
           "id": "NE07-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Você desceu junto e chegou às costas dele no chão. Qual é a sequência mais direta?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "reacao_parceiro",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "O seu peito se afasta enquanto ele briga com as suas mãos. O que ele consegue?",
           "alternativas": [
-            "Fechar o cinto de segurança e os ganchos",
-            "Soltar a cintura e levantar para a luta em pé",
-            "Girar para a frente e fechar a guarda fechada",
-            "Travar os pés à frente da barriga dele e rolar"
+            "Apertar o próprio nó",
+            "Cair mais depressa",
+            "Girar e ficar de frente",
+            "Girar e levantar você"
           ],
-          "correta": 0,
+          "correta": 2,
           "explicacoes": [
-            "Certo: nas costas, você fecha o cinto de segurança e os ganchos (C05).",
-            "Soltar e levantar abandona a posição dominante que você acabou de ganhar.",
-            "Girar para a frente desfaz as costas que você conquistou.",
-            "Rolar com os pés à frente joga fora o controle das costas."
-          ],
-          "tecnica_relacionada": "C05"
+            "Não ajuda ele.",
+            "Ele quer ficar em pé.",
+            "Colado, não sobra espaço para o giro.",
+            "Você está atrás dele."
+          ]
         },
         {
           "id": "NE07-Q6",
-          "tipo": "situacao",
-          "enunciado": "Ele tenta soltar suas mãos e virar de frente. O que você mantém?",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "NE12.passos.3",
+            "passos.2"
+          ],
+          "enunciado": "No body lock pela frente vocês caem peito com peito. O que muda por trás?",
           "alternativas": [
-            "Mãos baixas no quadril e peito colado nas costas",
-            "Mãos altas, perto do pescoço dele, e peito afastado",
-            "Braços esticados, longe do corpo dele, para empurrar",
-            "Mãos soltas, para pegar a cabeça dele em seguida"
+            "Você senta e leva ele de lado",
+            "Você gira e dá as costas",
+            "Você salta por trás, na cabeça",
+            "Você empurra de frente, por cima"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: mãos baixas e peito colado fecham o espaço para ele girar.",
-            "Mãos altas e peito afastado abrem o espaço e as mãos soltam.",
-            "Braços esticados e longe perdem o controle da cintura.",
-            "Soltar as mãos devolve a ele a liberdade de girar."
+            "E fica nas costas.",
+            "Quem tem as costas é você.",
+            "Saltar perde a base.",
+            "Isso é o da frente."
           ]
         },
         {
           "id": "NE07-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual é a diferença entre o body lock por trás (NE07) e o body lock pela frente (NE12)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3"
+          ],
+          "enunciado": "Ele é mais leve, e daria para erguer e jogar. O que fazer no treino?",
           "alternativas": [
-            "No NE07 ele está de costas e você cai atrás; no NE12 vocês caem peito com peito",
-            "No NE07 vocês caem peito com peito; no NE12 ele está de costas para você",
-            "Os dois travam a cintura de costas, só muda o lado do giro",
-            "O NE07 prende só a cabeça dele; o NE12 prende só o braço"
+            "Empurrar ele de cara no chão",
+            "Descer junto, com controle",
+            "Erguer até o peito e soltar",
+            "Cair com o peso em cima dele"
           ],
-          "correta": 0,
+          "correta": 1,
           "explicacoes": [
-            "Certo: por trás você termina nas costas; pela frente, por cima, na meia guarda.",
-            "Isso inverte as duas técnicas: por trás ele está de costas para você.",
-            "No NE12 as mãos travam pela frente, com ele de frente para você.",
-            "As duas travam a cintura, e não só a cabeça ou um braço."
-          ],
-          "tecnica_relacionada": "NE12"
+            "O rosto e o pescoço sofrem.",
+            "Jogar alto machuca e é proibido em muita regra.",
+            "Ele cai sem proteção.",
+            "O peso machuca na chegada."
+          ]
         },
         {
           "id": "NE07-Q8",
-          "tipo": "situacao",
-          "enunciado": "No treino do mat return, como proteger o parceiro?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.0",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Ele abriu as suas mãos e virou de frente. Onde elas estavam travadas?",
           "alternativas": [
-            "Sentar para o lado e descer junto, devagar",
-            "Levantá-lo alto para a queda ser mais limpa",
-            "Soltar as mãos no ar e deixá-lo cair sozinho",
-            "Cair de bruços sobre ele, com todo o peso do corpo"
+            "No meio da barriga",
+            "Junto do umbigo e baixas",
+            "No osso do quadril",
+            "Coladas no quadril"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: descer junto e devagar mantém o controle e evita lesão.",
-            "Levantar alto aumenta a altura da queda e o risco de lesão.",
-            "Soltar no ar deixa ele cair sem proteção.",
-            "Cair de bruços com o peso todo sobre ele pode machucar."
+            "No quadril, ele tem menos força para abrir.",
+            "Baixo é bom.",
+            "É o lugar mais firme.",
+            "Coladas não abrem."
           ]
         }
       ],
-      "ancora_memoria": "Mãos baixas, peito colado, senta de lado e cai junto.",
-      "dica_drill": "1 minuto em dupla: do body lock por trás, mãos baixas e peito colado, prenda o joelho dele e sente de lado, descendo devagar junto com ele. Chegue às costas e troque."
+      "ancora_memoria": "Mãos baixas, peito colado, prendo o joelho, sento de lado, ganchos.",
+      "dica_drill": "Um minuto: trave, prenda o joelho e sente devagar com ele."
     }
   },
   {
@@ -1637,158 +1908,197 @@
     "origem": "tools/fonte-congelada/nogi.mjs",
     "quiz": {
       "id_tecnica": "NE08",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-17.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-17-a.json",
       "perguntas": [
         {
           "id": "NE08-Q1",
-          "tipo": "objetivo",
-          "enunciado": "O parceiro agarrou uma perna sua em pé. Qual é a sua meta?",
-          "alternativas": [
-            "Defender a queda com o overhook (whizzer) e o sprawl",
-            "Agarrar a perna dele de volta para derrubar primeiro",
-            "Sentar no chão e puxar a guarda com a perna presa",
-            "Ficar reto e puxar a perna para trás, sem usar os braços"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "pontos_atencao.1"
           ],
-          "correta": 0,
+          "enunciado": "Ele acabou de abraçar a sua perna. O que o seu braço faz desse lado?",
+          "alternativas": [
+            "Empurra o próprio joelho",
+            "Passa por cima do braço dele",
+            "Passa por baixo do queixo",
+            "Segura a mão no chão"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: o whizzer e o sprawl param a queda antes de ela acontecer.",
-            "Contra-atacar a perna deixa a sua própria perna presa e sem defesa.",
-            "Sentar com a perna presa entrega a queda e a posição por cima.",
-            "Puxar só a perna, sem os braços, é o erro comum: ele a segura e sobe."
+            "O braço dele continua firme.",
+            "O whizzer tira o ombro dele de baixo de você.",
+            "Sem quadril pesado, ele levanta você.",
+            "Ele sobe com a perna."
           ]
         },
         {
           "id": "NE08-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "O que você faz assim que ele agarra a perna?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Você ficou pulando num pé só até cair. O que faltou pôr no ombro dele?",
           "alternativas": [
-            "Passa o braço por cima do braço dele e pressiona o ombro",
-            "Pula numa perna só até ele se cansar e soltar",
-            "Empurra a cabeça dele para fora, antes de qualquer outra coisa",
-            "Espera em pé reto, até ele terminar a pegada"
+            "O seu quadril, com o peso",
+            "O queixo",
+            "O seu pé, com o calcanhar",
+            "O peso da mão"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: o overhook (whizzer) vem primeiro e trava o ombro e o braço dele.",
-            "Pular numa perna só é o erro comum e entrega a queda.",
-            "Empurrar a cabeça funciona melhor depois de jogar o quadril e o whizzer.",
-            "Esperar em pé reto deixa ele subir a pegada e completar a queda."
+            "Pesado, ele não consegue subir com a perna.",
+            "O queixo não pesa.",
+            "O pé está preso.",
+            "A mão sozinha não segura."
           ]
         },
         {
           "id": "NE08-Q3",
           "tipo": "principio",
-          "enunciado": "Por que jogar o quadril pesado no ombro dele?",
-          "alternativas": [
-            "O peso quebra o impulso dele e impede que ele suba",
-            "O quadril solto deixa ele subir mais rápido",
-            "Assim a sua perna presa fica livre sem esforço",
-            "O peso no ombro protege as suas costas da queda"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.3"
           ],
-          "correta": 0,
+          "enunciado": "O que acontece com a queda dele quando a cabeça vai para fora?",
+          "alternativas": [
+            "Ele aperta mais a pegada",
+            "O empurrão dele pega a outra perna",
+            "Ele perde a direção do empurrão",
+            "O empurrão dele acha a direção"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: o peso no ombro tira o impulso dele (base) e impede a subida.",
-            "Quadril pesado não ajuda ele a subir, e sim bloqueia.",
-            "A perna presa só se solta depois de esticar para trás.",
-            "O peso no ombro serve para parar a queda, não para amortecê-la."
+            "Sem a cabeça, a pegada afrouxa.",
+            "Longe, ele não alcança.",
+            "O corpo vai atrás da cabeça.",
+            "Isso é com a cabeça colada."
           ]
         },
         {
           "id": "NE08-Q4",
-          "tipo": "erro",
-          "enunciado": "Você fica em pé reto, pulando numa perna só. O que tende a acontecer?",
-          "alternativas": [
-            "Ele sobe a pegada, ganha o ângulo e derruba você",
-            "Ele solta a perna por cansaço, sem esforço",
-            "O seu whizzer aperta e o ombro dele cede",
-            "Você ganha base e consegue esticar a perna presa"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "NE03.passos.1",
+            "reacao_parceiro"
           ],
-          "correta": 0,
+          "enunciado": "Ele sobe a perna e troca de pegada, com a cabeça baixa. O que puxar?",
+          "alternativas": [
+            "O braço, por cima do ombro",
+            "A cintura, puxando para você",
+            "O pé, puxando com as duas mãos",
+            "A cabeça, com um passo atrás"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: reto e pulando, você fica sem base e ele completa a queda.",
-            "Ele não solta por cansaço; você é quem perde a base.",
-            "Sem o whizzer, não há aperto no ombro dele.",
-            "Sem quadril pesado, a perna presa não estica."
+            "Ele fica reto.",
+            "Você ajuda o empurrão.",
+            "Vira cabo de guerra.",
+            "Baixa, ela já está no caminho da gravata."
           ]
         },
         {
           "id": "NE08-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Você defendeu e a perna soltou. A cabeça dele ficou baixa. Qual é a sequência mais direta?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.2",
+            "passos.1"
+          ],
+          "enunciado": "Você põe o whizzer, mas a perna continua dobrada na mão dele. O que ele faz?",
           "alternativas": [
-            "Puxar a cabeça e cair na gravata (snap down)",
-            "Pegar o calcanhar da perna dele e empurrar com o ombro",
-            "Sentar no chão e puxar a guarda, soltando a cabeça",
-            "Repetir o whizzer e o sprawl, mantendo a cabeça dele no lugar"
+            "Troca pelo seu braço",
+            "Solta e se afasta",
+            "Levanta e anda com ela",
+            "Senta no chão"
           ],
-          "correta": 0,
+          "correta": 2,
           "explicacoes": [
-            "Certo: com a cabeça dele baixa, o snap down (NE03) fecha a gravata de frente.",
-            "Pegar o calcanhar é o ankle pick (NE10), que não fecha gravata.",
-            "Sentar e puxar guarda abandona a vantagem em pé.",
-            "Repetir a defesa não leva a nenhuma posição de ataque."
-          ],
-          "tecnica_relacionada": "NE03"
+            "A perna vale mais.",
+            "Ele tem o que queria.",
+            "Esticada para trás, ela escorrega do abraço.",
+            "Em pé ele está melhor."
+          ]
         },
         {
           "id": "NE08-Q6",
-          "tipo": "situacao",
-          "enunciado": "Ele sobe a perna presa e muda a pegada. O que você faz?",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "Q11.passos.0",
+            "objetivo"
+          ],
+          "enunciado": "O sprawl joga as duas pernas para trás. O que o whizzer acrescenta quando ele já tem uma?",
           "alternativas": [
-            "Mantém o whizzer apertado e o quadril pesado",
-            "Solta o whizzer para pegar a pegada dele com as duas mãos",
-            "Levanta a perna presa e tenta girar para o outro lado",
-            "Abaixa a cabeça perto dos joelhos dele para fazer peso"
+            "A força do braço no ombro dele",
+            "Uma gravata no pescoço",
+            "Uma mão no tatame",
+            "Um pé contra o joelho dele"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: whizzer e quadril mantêm a pressão enquanto a cabeça dele sai.",
-            "Soltar o whizzer tira o freio do ombro dele.",
-            "Levantar a perna presa ajuda ele a subir a pegada.",
-            "Cabeça baixa perto dos joelhos expõe o pescoço à guilhotina."
+            "Só o quadril não solta a perna presa.",
+            "Vem depois, se ele baixar.",
+            "Só apoia.",
+            "O pé está no abraço."
           ]
         },
         {
           "id": "NE08-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual é a diferença entre esta defesa e o sprawl contra a baiana (Q11)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3",
+            "passos.2"
+          ],
+          "enunciado": "O whizzer está firme, e a perna está quase saindo. Como terminar?",
           "alternativas": [
-            "Esta defende a pegada de uma perna, com whizzer; a Q11 defende as duas pernas",
-            "Esta defende as duas pernas; a Q11 defende uma perna com whizzer",
-            "As duas defendem a mesma pegada, mudando só o lado do corpo",
-            "Esta só usa as pernas; a Q11 só usa os braços e o pescoço"
+            "Sentar e puxar a guarda",
+            "Soltar o braço e saltar para trás",
+            "Puxar a cabeça e parar",
+            "Empurrar a cabeça e girar"
           ],
-          "correta": 0,
+          "correta": 3,
           "explicacoes": [
-            "Certo: uma perna pede o whizzer e o sprawl; as duas pernas pedem o sprawl.",
-            "Isso inverte as duas defesas, trocando uma perna por duas pernas.",
-            "As pegadas são diferentes: uma perna e duas pernas.",
-            "As duas usam braços e quadril, e não só pernas ou só pescoço."
-          ],
-          "tecnica_relacionada": "Q11"
+            "Você perde o que defendeu.",
+            "Solto, ele entra mais.",
+            "Você traz ele de volta.",
+            "O giro arranca o pé do abraço."
+          ]
         },
         {
           "id": "NE08-Q8",
-          "tipo": "situacao",
-          "enunciado": "No treino, ele agarra sua perna. Como fazer o sprawl com cuidado?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "prerequisito",
+            "passos.0"
+          ],
+          "enunciado": "Você sabia a defesa, e ele já estava com você no ar. O que veio tarde?",
           "alternativas": [
-            "Descer o quadril no ombro dele, sem pesar na nuca",
-            "Cair com o peso do quadril sobre o pescoço dele",
-            "Torcer o joelho dele ao esticar a perna presa",
-            "Segurar a cabeça dele e girar com força para soltar a perna"
+            "A sua reação",
+            "O tapa",
+            "A sua queda",
+            "A pegada dele"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: peso no ombro, e não na nuca, defende sem ferir o pescoço dele.",
-            "Peso no pescoço pode machucar quem está embaixo.",
-            "Torcer o joelho do parceiro pode causar lesão grave.",
-            "Girar a cabeça com força pode ferir o pescoço dele."
+            "Assim que ele toca a perna, o braço passa por cima.",
+            "Não é finalização.",
+            "Cair não é a defesa.",
+            "Ela veio cedo."
           ]
         }
       ],
-      "ancora_memoria": "Whizzer apertado, quadril pesado, perna para trás.",
-      "dica_drill": "1 minuto em dupla: o parceiro agarra uma perna sua devagar. Passe o whizzer, jogue o quadril no ombro dele, estique a perna para trás e empurre a cabeça para fora. Troque."
+      "ancora_memoria": "Braço por cima, quadril pesa, perna para trás, cabeça para fora, giro.",
+      "dica_drill": "Um minuto: ele abraça a perna, você põe o whizzer e estica."
     }
   },
   {
@@ -1870,158 +2180,197 @@
     "origem": "tools/fonte-congelada/nogi.mjs",
     "quiz": {
       "id_tecnica": "NE09",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-17.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-17-a.json",
       "perguntas": [
         {
           "id": "NE09-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Qual é a meta do duck under, sem kimono?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "prerequisito",
+            "passos.0"
+          ],
+          "enunciado": "Ele empurra você com o braço no seu ombro. O que fazer com esse cotovelo?",
           "alternativas": [
-            "Passar a cabeça por baixo do braço dele e chegar às costas",
-            "Puxar o braço dele pelo seu corpo e mudar de ângulo",
-            "Pegar o tornozelo da frente e derrubar por cima dele",
-            "Puxar a cabeça para baixo e fechar a gravata de frente"
+            "Levantar com a mão",
+            "Colar no peito dele",
+            "Prender na axila",
+            "Puxar para baixo"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: a cabeça cruza por baixo do braço e você sai atrás dele.",
-            "Puxar o braço pelo seu corpo é o arm drag (NE05), outra técnica.",
-            "Pegar o tornozelo é o ankle pick (NE10), que ataca a perna.",
-            "Fechar a gravata é o snap down (NE03), que prende a cabeça dele."
+            "O braço vira uma porta aberta.",
+            "Não sobra espaço.",
+            "É outro controle.",
+            "Fecha a passagem."
           ]
         },
         {
           "id": "NE09-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual é a primeira ação do duck under?",
-          "alternativas": [
-            "Levantar o cotovelo dele com a mão",
-            "Passar a cabeça por baixo antes de tocar no braço",
-            "Dar o passo para trás dele, sem nenhum controle",
-            "Travar a cintura dele por trás"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
           ],
-          "correta": 0,
+          "enunciado": "Você abaixou, e ele fechou uma guilhotina. Por onde a sua cabeça passou?",
+          "alternativas": [
+            "Por baixo do braço",
+            "Por fora do ombro",
+            "Pela frente dele",
+            "Por trás das costas"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: levantar o cotovelo cria o espaço por onde a cabeça passa.",
-            "Sem levantar o braço antes, a cabeça fica exposta, na frente dele.",
-            "O passo para trás dele só vem depois que a cabeça já cruzou.",
-            "Travar a cintura é o último passo, depois de chegar atrás."
+            "É o caminho certo.",
+            "Por fora ele não abraça.",
+            "Por baixo do braço, o pescoço sai do outro lado.",
+            "Lá não há guilhotina."
           ]
         },
         {
           "id": "NE09-Q3",
           "tipo": "principio",
-          "enunciado": "Por que abaixar com as pernas, e não curvando as costas?",
-          "alternativas": [
-            "As pernas mantêm a postura e levam o corpo por baixo",
-            "As costas curvadas passam mais rápido e dão mais ângulo",
-            "As pernas esticadas deixam a cabeça longe da cintura dele",
-            "As costas curvadas protegem o pescoço da guilhotina"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.1"
           ],
-          "correta": 0,
+          "enunciado": "Por que descer com as pernas, e não dobrar as costas?",
+          "alternativas": [
+            "As costas ficam no campo dele",
+            "Com as pernas, você ainda anda",
+            "As pernas ficam mais descansadas",
+            "As costas levam você para a frente"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: dobrar as pernas mantém a postura e leva o corpo todo para o outro lado.",
-            "Curvar as costas deixa a cabeça baixa na frente dele.",
-            "Pernas esticadas não abaixam o corpo; a ideia é dobrá-las.",
-            "Costas curvadas deixam o pescoço mais exposto, não protegido."
+            "É pior para você.",
+            "Curvado, você para embaixo dele.",
+            "Elas trabalham bastante.",
+            "Curvado você perde a força."
           ]
         },
         {
           "id": "NE09-Q4",
-          "tipo": "erro",
-          "enunciado": "Você abaixa a cabeça na frente dele, sem passo. O que tende a acontecer?",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "NE07.passos.0",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Ele fecha o braço, mas você já está atrás do quadril. O que travar?",
           "alternativas": [
-            "Ele fecha a guilhotina no seu pescoço",
-            "Você chega às costas dele sem esforço",
-            "Ele perde o braço e solta a pegada",
-            "A cintura dele fica travada nas suas mãos"
+            "As mãos, na cintura",
+            "A mão, no braço que fechou",
+            "A cabeça, no chão",
+            "As pernas, no pescoço"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: cabeça baixa na frente dele é o erro comum, e a guilhotina entra.",
-            "Sem o passo atrás dele, você não sai da frente.",
-            "Ele não perde o braço; quem fica exposto é você.",
-            "Sem passar para trás, não há cintura para travar."
+            "Dali você leva ele ao chão.",
+            "Ele vira para esse lado.",
+            "Você perde a posição.",
+            "Vocês estão em pé."
           ]
         },
         {
           "id": "NE09-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Você passou por baixo e chegou atrás dele, ainda em pé. Qual é a sequência mais direta?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.2"
+          ],
+          "enunciado": "A cabeça passou, mas o passo foi curto. Onde você fica?",
           "alternativas": [
-            "Travar a cintura por trás e voltar ao chão com ele (NE07)",
-            "Soltar a cintura e recuar, voltando à distância inicial dele",
-            "Virar de frente e fechar a gravata de frente",
-            "Sentar no chão e puxar a guarda por baixo"
+            "Longe, onde nada alcança",
+            "Embaixo, onde a guarda fecha",
+            "Ao lado, onde o braço alcança",
+            "Atrás dele, com a cintura"
           ],
-          "correta": 0,
+          "correta": 2,
           "explicacoes": [
-            "Certo: atrás dele, em pé, o body lock leva ao chão com controle.",
-            "Recuar joga fora as costas que você acabou de ganhar.",
-            "Virar de frente desfaz o ângulo conquistado.",
-            "Sentar e puxar guarda abandona a posição dominante."
-          ],
-          "tecnica_relacionada": "NE07"
+            "Curto não afasta.",
+            "Você está em pé.",
+            "Um passo fundo leva você para trás.",
+            "Isso pede o passo longo."
+          ]
         },
         {
           "id": "NE09-Q6",
-          "tipo": "situacao",
-          "enunciado": "Em que momento o duck under funciona melhor?",
-          "alternativas": [
-            "Quando ele empurra e o braço dele está esticado e alto",
-            "Quando ele mantém os dois braços fechados junto ao corpo",
-            "Quando ele está sentado no chão, de frente para você",
-            "Quando ele já travou a sua cintura por trás"
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "NE05.passos.2",
+            "passos.1"
           ],
-          "correta": 0,
+          "enunciado": "No arm drag o braço dele cruza na sua frente. O que acontece com o braço aqui?",
+          "alternativas": [
+            "Estica, e você ataca o cotovelo",
+            "Sobe, e você passa por baixo",
+            "Fica parado, e você recua",
+            "Desce, e você passa por cima"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: o braço esticado e alto abre o espaço para a cabeça passar.",
-            "Com os braços fechados, não há espaço por baixo.",
-            "Sentado no chão, a posição já é outra e não há duck under.",
-            "Se ele travou a sua cintura por trás, você é que está atrás."
+            "Não é uma chave.",
+            "Quem se move é você, não o braço.",
+            "Recuar não leva às costas.",
+            "Por cima não dá."
           ]
         },
         {
           "id": "NE09-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual é a diferença entre o duck under (NE09) e o arm drag (NE05)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "Você saiu atrás dele. O que não pode esperar?",
           "alternativas": [
-            "No duck under a sua cabeça passa por baixo do braço; no arm drag você puxa o braço pelo seu corpo",
-            "No duck under você puxa o braço pelo seu corpo; no arm drag a cabeça passa por baixo",
-            "Os dois fecham a gravata de frente e mudam só o lado do corpo",
-            "O duck under usa só as pernas; o arm drag, só as mãos"
+            "O descanso no ombro",
+            "Abraçar o pescoço",
+            "O gancho na perna",
+            "Abraçar a cintura"
           ],
-          "correta": 0,
+          "correta": 3,
           "explicacoes": [
-            "Certo: um troca de lado com a cabeça, o outro com o braço puxado.",
-            "Isso inverte as duas técnicas: o arm drag é que puxa o braço.",
-            "Nenhuma das duas fecha a gravata de frente: ambas buscam as costas.",
-            "As duas usam braços, pernas e passos juntos."
-          ],
-          "tecnica_relacionada": "NE05"
+            "Descanso é a chance dele.",
+            "Em pé e solto, ele escapa.",
+            "Vem quando ele estiver no chão.",
+            "Ele vira no segundo seguinte."
+          ]
         },
         {
           "id": "NE09-Q8",
-          "tipo": "situacao",
-          "enunciado": "Você passou a cabeça por baixo e deu o passo atrás dele. O que fazer em seguida?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.0",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Ele baixou o braço e prendeu a sua cabeça debaixo dele. O que você não fez com a mão?",
           "alternativas": [
-            "Travar a cintura logo, para ele não virar de frente",
-            "Esperar ele virar de frente para continuar o movimento",
-            "Soltar a cintura e levantar a cabeça dele",
-            "Voltar a ficar de frente e segurar os punhos dele"
+            "Segurar o cotovelo no alto",
+            "Segurar a nuca dele",
+            "Segurar o cotovelo embaixo",
+            "Segurar o seu joelho"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: cintura travada logo impede o giro e abre a volta ao chão.",
-            "Esperar dá tempo a ele para virar de frente.",
-            "Soltar a cintura e levantar a cabeça desfaz o controle.",
-            "Voltar de frente joga fora o passo que você ganhou."
+            "Ele só fecha quando você larga.",
+            "Baixa fecha o espaço.",
+            "Embaixo a porta nem abre.",
+            "Não abre o braço dele."
           ]
         }
       ],
-      "ancora_memoria": "Cotovelo para cima, abaixa com as pernas, passo atrás dele.",
-      "dica_drill": "1 minuto em dupla: levante o cotovelo dele com a mão, abaixe com as pernas, passe a cabeça por baixo e dê o passo para trás dele. Trave a cintura e solte. Troque o lado."
+      "ancora_memoria": "Levanto o cotovelo, desço as pernas, cabeça passa, passo fundo, cintura.",
+      "dica_drill": "Um minuto: levante o cotovelo, passe a cabeça e volte."
     }
   },
   {
@@ -2104,158 +2453,197 @@
     "origem": "tools/fonte-congelada/nogi.mjs",
     "quiz": {
       "id_tecnica": "NE10",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-17.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-17-a.json",
       "perguntas": [
         {
           "id": "NE10-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Qual é a meta do ankle pick, sem kimono?",
-          "alternativas": [
-            "Puxar a cabeça para baixo e pegar o tornozelo da frente para derrubar",
-            "Passar a cabeça por baixo do braço dele e chegar às costas",
-            "Travar o joelho por fora com a mão e empurrar na diagonal",
-            "Fechar a gravata de frente, com o peito pesando na cabeça"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.0"
           ],
-          "correta": 0,
+          "enunciado": "Ele está com um pé à frente. O que fazer antes de descer para o pé?",
+          "alternativas": [
+            "Largar a cabeça e olhar para o pé",
+            "Levar o braço para o lado de cima",
+            "Empurrar a cabeça para trás",
+            "Levar a cabeça para o lado do pé"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: a cabeça puxada tira o peso da perna e o tornozelo fica ao alcance.",
-            "Passar por baixo do braço é o duck under (NE09), outra técnica.",
-            "Travar o joelho com a mão é o knee tap (NE11), que não pega o tornozelo.",
-            "Fechar a gravata é o snap down (NE03), que termina na cabeça."
+            "Ele vê e recua.",
+            "O peso não desce.",
+            "O pé fica leve e foge.",
+            "O peso cai em cima e prende o pé."
           ]
         },
         {
           "id": "NE10-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "O que você precisa antes de abaixar para o tornozelo?",
-          "alternativas": [
-            "Nuca controlada e peso dele na perna da frente",
-            "Underhook fechado e a cabeça longe da dele",
-            "O peso dele na perna de trás e a postura reta e firme",
-            "As mãos travadas na cintura dele por trás"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "reacao_parceiro"
           ],
-          "correta": 0,
+          "enunciado": "Você se abaixou, e o pé dele já tinha ido embora. O que faltava nesse pé?",
+          "alternativas": [
+            "O tatame",
+            "O peso dele",
+            "O seu ombro",
+            "A sua mão"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: nuca controlada e peso na perna da frente deixam o tornozelo livre.",
-            "Cabeça longe da dele tira o controle e não abre a perna.",
-            "Peso na perna de trás deixa a perna da frente leve, não é o ponto.",
-            "Travar a cintura por trás é o body lock (NE07), de outra posição."
+            "O pé estava no chão.",
+            "Leve, qualquer um tira o pé.",
+            "O ombro vem no fim.",
+            "Ela ainda ia chegar."
           ]
         },
         {
           "id": "NE10-Q3",
           "tipo": "principio",
-          "enunciado": "Por que puxar a cabeça antes de abaixar?",
-          "alternativas": [
-            "Leva o peso dele à frente e tira a base da perna",
-            "Dá tempo para ele recuar a perna e se firmar",
-            "Aproxima a sua cabeça do tornozelo, sem mudar o peso dele",
-            "Assim você segura os dois tornozelos ao mesmo tempo"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.3"
           ],
-          "correta": 0,
+          "enunciado": "A mão segura o calcanhar. O que faz ele cair?",
+          "alternativas": [
+            "O seu joelho, que toca o chão",
+            "A mão, puxando para cima",
+            "A sua cabeça, que encosta no peito",
+            "O ombro, contra o joelho"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: o puxão antes (kuzushi) tira o peso da perna que você vai pegar.",
-            "Dar tempo a ele é o contrário: o puxão precisa ser firme e rápido.",
-            "Sem mudar o peso dele, a perna continua pesada e firme no chão.",
-            "A técnica pega o tornozelo da frente, não os dois."
+            "Só baixa você.",
+            "Só levantar, ele pula num pé.",
+            "Ela não empurra tanto.",
+            "O pé fica, e o corpo vai para trás."
           ]
         },
         {
           "id": "NE10-Q4",
-          "tipo": "erro",
-          "enunciado": "Você abaixa sem tirar o peso da perna dele. O que tende a acontecer?",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "L18.passos.2",
+            "passos.3"
+          ],
+          "enunciado": "Ele caiu sentado e tenta virar de lado. O que travar para firmar o 100 kg?",
           "alternativas": [
-            "Ele levanta a perna, recua e você fica exposto",
-            "Ele cai de lado assim que você toca o tornozelo",
-            "Você pega o calcanhar com facilidade e empurra o joelho",
-            "A perna dele fica presa e ele para de reagir"
+            "O quadril, com um dos braços",
+            "A mão de longe",
+            "O próprio joelho",
+            "O tornozelo, com um dos braços"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: com o peso na perna, ele a levanta e recua, e você fica baixo.",
-            "Ele só cai se perder o peso da perna antes.",
-            "Com o peso na perna, o calcanhar não sai do chão para ser pego.",
-            "A perna não fica presa: ele a levanta e recua."
+            "Sem quadril, ele não põe a perna no meio.",
+            "A mão não traz a guarda.",
+            "Ele continua livre.",
+            "O pé já cumpriu o papel."
           ]
         },
         {
           "id": "NE10-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Você derrubou e ficou por cima. Qual é a sequência mais direta?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "reacao_parceiro",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Você pegou pela frente do pé, não pelo calcanhar. O que ele faz?",
           "alternativas": [
-            "Estabilizar o controle do 100 kg",
-            "Soltar a perna e voltar a ficar em pé",
-            "Sentar de lado e puxar a guarda por baixo",
-            "Girar para a frente dele e fechar a guarda"
+            "Trava no lugar",
+            "Puxa a perna e sai",
+            "Recolhe a perna e cai",
+            "Recolhe a perna e pisa"
           ],
-          "correta": 0,
+          "correta": 1,
           "explicacoes": [
-            "Certo: depois da queda, você firma o 100 kg por cima (L18).",
-            "Voltar a ficar em pé joga fora a posição conquistada.",
-            "Sentar e puxar guarda entrega a posição por cima.",
-            "Fechar a guarda é da posição por baixo, não de quem derrubou."
-          ],
-          "tecnica_relacionada": "L18"
+            "Livre, ele recua.",
+            "Atrás do calcanhar, a sua mão é um gancho.",
+            "Pela frente, nada segura o pé.",
+            "Sair é mais simples."
+          ]
         },
         {
           "id": "NE10-Q6",
-          "tipo": "situacao",
-          "enunciado": "Você já pegou o calcanhar da perna da frente. Para onde empurra com o ombro?",
-          "alternativas": [
-            "Contra o joelho dele, do mesmo lado",
-            "Contra o peito dele, para trás, soltando o calcanhar",
-            "Contra a cabeça dele, para cima, levantando o corpo",
-            "Contra a cintura dele, puxando o quadril para você"
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "NE11.passos.2",
+            "passos.2"
           ],
-          "correta": 0,
+          "enunciado": "No knee tap a mão trava o joelho. Qual ponto você prende aqui?",
+          "alternativas": [
+            "A coxa da perna da frente",
+            "O calcanhar da perna de trás",
+            "A cintura, dos dois lados",
+            "O calcanhar da perna da frente"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: o ombro no joelho tira o apoio da perna e ele cai.",
-            "Empurrar o peito para trás com o calcanhar solto desfaz a pegada.",
-            "Empurrar a cabeça para cima devolve a ele a postura.",
-            "Puxar o quadril para você não derruba, e solta o calcanhar."
+            "Na coxa ele ainda anda.",
+            "Longe e sem peso.",
+            "É o body lock.",
+            "Mais baixo, com menos força para derrubar."
           ]
         },
         {
           "id": "NE10-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual é a diferença entre o ankle pick e o knee tap (NE11)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.1",
+            "passos.2"
+          ],
+          "enunciado": "A cabeça dele desceu. Como chegar ao calcanhar?",
           "alternativas": [
-            "O ankle pick pega atrás do calcanhar; o knee tap trava o joelho por fora com a mão",
-            "O ankle pick trava o joelho com a mão; o knee tap pega atrás do calcanhar",
-            "Os dois pegam o calcanhar, mudando só o lado do corpo",
-            "O ankle pick só usa as pernas; o knee tap só usa os braços"
+            "Dar o passo e dobrar os joelhos",
+            "Sentar e esticar o braço",
+            "Pular e agarrar as duas pernas",
+            "Ficar no lugar e dobrar as costas"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: o ankle pick agarra o calcanhar; o knee tap só trava o joelho.",
-            "Isso inverte as duas técnicas: o ankle pick é que agarra o calcanhar.",
-            "O knee tap não agarra o calcanhar; só trava o joelho.",
-            "As duas usam braços e pernas em conjunto, com a cabeça puxada."
-          ],
-          "tecnica_relacionada": "NE11"
+            "Perto e baixo, o braço alcança sem esticar.",
+            "Sentado, ele passa.",
+            "Você larga a cabeça.",
+            "A sua cabeça cai na guilhotina."
+          ]
         },
         {
           "id": "NE10-Q8",
-          "tipo": "situacao",
-          "enunciado": "No treino do ankle pick, como cuidar do parceiro na queda?",
-          "alternativas": [
-            "Empurrar com o ombro e cair ao lado, controlando a descida",
-            "Empurrar o joelho dele para dentro, com força, para acabar logo",
-            "Cair com todo o peso sobre a perna que você pegou",
-            "Puxar o calcanhar para cima, para ele cair de costas"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.3"
           ],
-          "correta": 0,
+          "enunciado": "Você segurou o calcanhar, e ele ficou pulando num pé só. O que não veio para a frente?",
+          "alternativas": [
+            "A sua nuca",
+            "A sua mão",
+            "O pé dele",
+            "O seu ombro"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: queda ao lado e descida controlada protegem o parceiro.",
-            "Forçar o joelho para dentro pode causar lesão no joelho.",
-            "Cair com o peso sobre a perna pode ferir o tornozelo e o joelho.",
-            "Puxar o calcanhar para cima faz ele cair sem proteção."
+            "O pescoço não empurra.",
+            "A mão fica parada mesmo.",
+            "O pé está preso.",
+            "Empurre enquanto a mão prende."
           ]
         }
       ],
-      "ancora_memoria": "Cabeça puxa, peso sai, mão no calcanhar, ombro empurra.",
-      "dica_drill": "1 minuto em dupla: com a nuca controlada, puxe a cabeça para baixo e para o lado, abaixe e toque atrás do calcanhar da perna da frente. Pare ali. Nas 3 últimas, empurre o joelho com o ombro e caia ao lado, devagar."
+      "ancora_memoria": "Cabeça para baixo e para o lado, desço, calcanhar, ombro empurra.",
+      "dica_drill": "Um minuto: puxe a cabeça, toque o calcanhar e volte."
     }
   },
   {
@@ -2328,160 +2716,196 @@
     ],
     "quiz": {
       "id_tecnica": "NE11",
-      "aprovado_em": "2026-12-16",
-      "origem": "inbox/quiz/NE11.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-17-a.json",
       "perguntas": [
         {
           "id": "NE11-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Você está em pé com a mão na nuca dele. Qual é a ideia do knee tap?",
-          "alternativas": [
-            "Agarrar as duas pernas e tirar ele do chão de uma vez",
-            "Pôr o peso dele numa perna e travar esse joelho com a mão",
-            "Varrer o pé dele com a sola do seu pé",
-            "Puxar a cabeça até ele cair de joelhos"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.1"
           ],
-          "correta": 1,
+          "enunciado": "A sua mão está na nuca dele. O que fazer antes de tocar no joelho?",
+          "alternativas": [
+            "Pôr as mãos embaixo e agachar",
+            "Pôr o peso dele na outra perna",
+            "Levantar a cabeça dele",
+            "Levar o peso para essa perna"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Agarrar as duas pernas é a baiana (Q06), que exige entrar fundo nas pernas.",
-            "Certo: com o peso na perna e o joelho travado, ele não dá o passo para se salvar.",
-            "Varrer o pé com a sola é rasteira (de-ashi-barai, Q17), outra técnica.",
-            "Só puxar a cabeça leva ao snap down (NE03), não derruba de lado."
+            "Você perde o controle de cima.",
+            "Leve, ela recua.",
+            "Reto, ele se equilibra.",
+            "Pesada, ela não consegue dar o passo."
           ]
         },
         {
           "id": "NE11-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Você controla a nuca no knee tap. Em qual instante o bloqueio da perna dificulta mais o passo de recuperação?",
-          "alternativas": [
-            "Quando ele transfere o peso para a perna alvo",
-            "Quando ele acaba de levantar o pé desse lado",
-            "Quando ele apoia o peso na perna oposta",
-            "Quando ele recua a perna alvo antes do contato"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
           ],
-          "correta": 0,
+          "enunciado": "A mão chegou ao joelho, e ele só trocou o pé de lugar. Onde estava o peso dele?",
+          "alternativas": [
+            "Na sua nuca",
+            "Na outra perna",
+            "No meio da sua mão",
+            "Nessa mesma perna"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "A perna carregada não pode dar o passo de recuperação de imediato.",
-            "Com o pé no ar, ele ainda pode escolher onde apoiar.",
-            "A perna que você quer bloquear continua leve e móvel.",
-            "Se ele já recuou, o apoio saiu do alcance do bloqueio."
+            "O peso estava nos pés.",
+            "A cabeça tem que puxar para a perna bloqueada.",
+            "Ali ele cairia.",
+            "Assim ele não trocaria."
           ]
         },
         {
           "id": "NE11-Q3",
           "tipo": "principio",
-          "enunciado": "Puxar a cabeça dele para o lado antes de travar o joelho aplica qual princípio?",
-          "alternativas": [
-            "Proteção (pescoço e braços)",
-            "Espaço e moldura (frames)",
-            "Desequilíbrio (kuzushi)",
-            "Posição antes da finalização"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "objetivo"
           ],
-          "correta": 2,
+          "enunciado": "O que a mão no joelho faz, se ela não puxa?",
+          "alternativas": [
+            "Ergue a perna do chão",
+            "Dobra o joelho para dentro",
+            "Protege a sua cabeça",
+            "Fecha o caminho do passo"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Proteção é cuidar do seu pescoço e braços; aqui você está atacando.",
-            "Frames criam distância; o knee tap precisa de você perto.",
-            "Certo: o puxão tira a base e prende o peso numa perna; é o princípio principal.",
-            "Esse princípio vale no chão, para estabilizar antes de finalizar."
+            "É outra queda.",
+            "Perigoso: machuca o joelho dele.",
+            "A cabeça se protege pelo lado.",
+            "Ele tropeça na própria perna."
           ]
         },
         {
           "id": "NE11-Q4",
-          "tipo": "erro",
-          "enunciado": "O que acontece se você tocar o joelho sem antes puxar a cabeça dele?",
-          "alternativas": [
-            "Ele cai do mesmo jeito, só que mais devagar e para o lado",
-            "Ele tira a perna do lugar e você fica abaixado, sem queda",
-            "Você chega direto às costas dele pelo lado da perna",
-            "Ele é obrigado a sentar na guarda"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "NE03.passos.1",
+            "reacao_parceiro"
           ],
-          "correta": 1,
+          "enunciado": "Ele foge com o quadril e se curva para a frente. O que a mão da nuca faz?",
+          "alternativas": [
+            "Puxa a cabeça para baixo",
+            "Segura no lugar, sem dar passo",
+            "Empurra para cima, com um passo à frente",
+            "Solta e volta ao começo"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "Sem peso na perna, o toque não derruba: ele só dá um passo.",
-            "Certo: esse é o erro comum; a perna sem peso escapa e você fica exposto.",
-            "O toque no joelho não leva às costas; isso pede o duck under (NE09) ou o body lock.",
-            "Ele não tem motivo para sentar; continua em pé e em base."
+            "Curvado, ele já está meio na gravata.",
+            "Parado, ele se arruma.",
+            "Você devolve a postura.",
+            "A chance passa."
           ]
         },
         {
           "id": "NE11-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Você puxou a cabeça, mas ele afasta o quadril e se curva para a frente. O que vem depois?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.3"
+          ],
+          "enunciado": "Você empurra reto para trás, e não na direção da perna travada. O que ele tem?",
           "alternativas": [
-            "Insistir no toque no mesmo joelho",
-            "Soltar tudo e voltar para a base em pé",
-            "Sentar e puxar a guarda",
-            "Snap down para a gravata de frente"
+            "A sua cabeça para puxar",
+            "O outro pé para apoiar",
+            "O joelho para bater em você",
+            "As duas pernas para cair"
           ],
-          "correta": 3,
+          "correta": 1,
           "explicacoes": [
-            "Com o quadril longe, o joelho dele fica fora do seu alcance.",
-            "Soltar desperdiça a cabeça baixa dele, que é uma oportunidade.",
-            "Puxar a guarda troca uma posição de ataque por uma por baixo, sem usar a reação dele.",
-            "Certo: cabeça baixa e quadril para trás são a deixa do snap down (NE03)."
-          ],
-          "tecnica_relacionada": "NE03"
+            "Não é o que segura ele.",
+            "Na diagonal da perna travada não há apoio.",
+            "A perna está pesada.",
+            "Um está livre."
+          ]
         },
         {
           "id": "NE11-Q6",
-          "tipo": "situacao",
-          "enunciado": "Ele avança e põe o peso na perna da frente. Você está com a nuca dele. O que faz?",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "Q06.passos.2",
+            "passos.2"
+          ],
+          "enunciado": "O double leg abraça as duas pernas. O que este gasta?",
           "alternativas": [
-            "Puxa a cabeça para o lado dessa perna e trava o joelho",
-            "Espera ele recuar o peso para atacar a outra perna",
-            "Solta a nuca e recua um passo para recomeçar as pegadas",
-            "Puxa ele para cima e para trás"
+            "Uma mão no joelho, sem ir tão fundo",
+            "Os dois joelhos no chão",
+            "A cabeça no meio do peito",
+            "As duas mãos nas costas"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: ele mesmo carregou a perna; você só completa o desequilíbrio (timing).",
-            "Esperar desperdiça o momento em que o peso já está onde você quer.",
-            "Recomeçar joga fora a pegada e o peso dele, que já estão prontos.",
-            "Puxar para trás tira o peso da perna da frente, o contrário do que você quer."
+            "Se falhar, você continua em pé.",
+            "Você nem precisa ajoelhar.",
+            "Ela vai ao lado.",
+            "É o body lock."
           ]
         },
         {
           "id": "NE11-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual é a diferença entre o knee tap e o hiza-guruma (Q18)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2"
+          ],
+          "enunciado": "O peso está na perna certa. Como a mão chega ao joelho?",
           "alternativas": [
-            "Knee tap trava o joelho com a mão; hiza-guruma, com o pé",
-            "Os dois agarram o tornozelo dele e puxam o pé para o alto",
-            "O knee tap só funciona com kimono, puxando a gola",
-            "O hiza-guruma leva às costas; o knee tap, à guarda"
+            "Aberta, por cima, puxando",
+            "Por fora, aberta e parada",
+            "Por trás, fechada e subindo",
+            "Fechada, por dentro, empurrando"
           ],
-          "correta": 0,
+          "correta": 1,
           "explicacoes": [
-            "Certo: a ideia de travar o joelho é a mesma; a ferramenta muda.",
-            "Agarrar o tornozelo é o ankle pick (NE10).",
-            "O knee tap funciona com e sem kimono; sem kimono, a pegada é na nuca.",
-            "Os dois terminam com você por cima, no 100 kg."
-          ],
-          "tecnica_relacionada": "Q18"
+            "Puxar tira o bloqueio.",
+            "Ela só fecha a porta.",
+            "É o single leg.",
+            "O joelho vira para dentro e machuca."
+          ]
         },
         {
           "id": "NE11-Q8",
-          "tipo": "comparacao",
-          "enunciado": "Comparando a entrada do knee tap com a da baiana (Q06), o que muda na aproximação?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.3",
+            "passos.1"
+          ],
+          "enunciado": "O joelho estava travado, e ele ficou de pé, só torto. O que o seu corpo não fez?",
           "alternativas": [
-            "Você pode ficar mais alto, sem entrar fundo nas pernas",
-            "Você precisa baixar mais para alcançar os dois tornozelos",
-            "Você troca o controle da nuca por um mergulho nas pernas",
-            "Você entra de joelhos e levanta as duas pernas juntas"
+            "Puxar a nuca para trás",
+            "Agachar até o chão",
+            "Recuar depois do toque",
+            "Empurrar por cima do joelho"
           ],
-          "correta": 0,
+          "correta": 3,
           "explicacoes": [
-            "A mão bloqueia um joelho enquanto o controle superior orienta o desequilíbrio.",
-            "O alvo da mão é o joelho, não os dois tornozelos.",
-            "A pegada na nuca ajuda a carregar a perna que será bloqueada.",
-            "A entrada combina a condução do tronco com o bloqueio de um joelho."
-          ],
-          "tecnica_relacionada": "Q06"
+            "Para trás ele fica reto.",
+            "Baixo demais.",
+            "Recuar tira a pressão.",
+            "O peso vai na direção da perna presa."
+          ]
         }
       ],
-      "ancora_memoria": "Cabeça para o lado, mão no joelho, empurra na diagonal.",
-      "dica_drill": "1 minuto em dupla: com a pegada na nuca, puxe a cabeça para um lado e toque o joelho daquele lado, sem derrubar. Alterne os lados. Nas 3 últimas, complete a queda devagar, com o parceiro caindo em ukemi lateral (F10).",
-      "reequilibrado_em": "2026-12-17"
+      "ancora_memoria": "Nuca, puxo para a perna, travo o joelho por fora, empurro na diagonal.",
+      "dica_drill": "Um minuto: leve o peso, encoste a mão no joelho e solte."
     }
   },
   {
@@ -2561,160 +2985,196 @@
     ],
     "quiz": {
       "id_tecnica": "NE12",
-      "aprovado_em": "2026-12-16",
-      "origem": "inbox/quiz/NE12.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-17-a.json",
       "perguntas": [
         {
           "id": "NE12-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Por que o body lock pela frente é uma boa queda para quem gosta de jogar por cima?",
-          "alternativas": [
-            "Porque você cai peito com peito e já prende ele no chão por cima",
-            "Porque termina direto nas costas dele, sem passar por nada",
-            "Porque derruba sem precisar ficar perto dele",
-            "Porque obriga ele a puxar a guarda fechada"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.0"
           ],
-          "correta": 0,
+          "enunciado": "Você ganhou os dois underhooks. Onde travar as mãos?",
+          "alternativas": [
+            "Altas, entre os ombros",
+            "Na frente, na barriga",
+            "Atrás da nuca",
+            "Baixas, na lombar"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: caindo colado, sobra pouco espaço para ele levantar ou repor a guarda.",
-            "As costas só aparecem se ele virar; aí é o body lock por trás (NE07).",
-            "É o contrário: o body lock depende de estar colado nele.",
-            "Ninguém é obrigado a puxar guarda; a queda termina com você por cima."
+            "Alto, ele põe os braços no meio.",
+            "De frente não fecha.",
+            "É o clinch.",
+            "Embaixo, o quadril dele vem com o abraço."
           ]
         },
         {
           "id": "NE12-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Antes de tentar a queda, o que precisa estar pronto?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Ele enfiou os antebraços no meio e afastou você. O que estava longe?",
           "alternativas": [
-            "Uma mão na nuca e a outra no punho dele",
-            "As duas mãos em uma perna dele",
-            "Mãos travadas baixas nas costas dele e quadril colado",
-            "Pegada na gola e na manga, com os dois braços esticados"
+            "A cabeça dele",
+            "O seu pé",
+            "O seu quadril",
+            "A sua mão"
           ],
           "correta": 2,
           "explicacoes": [
-            "Nuca e punho preparam o snap down ou o knee tap, não o body lock.",
-            "Mãos numa perna são o single leg (Q07).",
-            "Certo: sem as mãos travadas e o quadril junto, não existe body lock.",
-            "Braço esticado mantém distância, o contrário do que essa queda pede."
+            "Isso depende do quadril.",
+            "A base larga ajuda.",
+            "Colado, não cabe moldura.",
+            "As mãos estavam travadas."
           ]
         },
         {
           "id": "NE12-Q3",
           "tipo": "principio",
-          "enunciado": "Qual princípio explica \"quadril colado no dele antes de derrubar\"?",
-          "alternativas": [
-            "Ângulo",
-            "Controle de quadril",
-            "Espaço e moldura (frames)",
-            "Proteção (pescoço e braços)"
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.2",
+            "objetivo"
           ],
-          "correta": 1,
+          "enunciado": "Para que a sua perna prende a dele antes do giro?",
+          "alternativas": [
+            "Para o pé dele não achar o chão",
+            "Para você cair embaixo",
+            "Para ele ter o passo de volta",
+            "Para o joelho dele dobrar ao lado"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "Sair em ângulo ajuda no passo, mas a queda nasce do quadril colado.",
-            "Certo: quem controla o quadril controla a queda; é o princípio principal.",
-            "Frames criam espaço; aqui você quer tirar o espaço.",
-            "Proteção é para quem se defende; aqui você ataca."
+            "Sem o passo, o giro derruba.",
+            "Você quer cair em cima.",
+            "Com o passo, ele se salva.",
+            "Isso machuca."
           ]
         },
         {
           "id": "NE12-Q4",
-          "tipo": "erro",
-          "enunciado": "O que acontece se você travar as mãos alto, nas costelas, com o quadril longe?",
-          "alternativas": [
-            "Ele cai mais rápido, porque o seu abraço alto fica mais forte",
-            "Nada muda, o abraço é o que importa",
-            "Você ganha as costas dele na hora",
-            "Ele recua a cintura, põe os braços no seu peito e escapa"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "NE07.passos.0",
+            "reacao_parceiro"
           ],
-          "correta": 3,
+          "enunciado": "Ele gira de costas para fugir do abraço. O que fazer com as mãos?",
+          "alternativas": [
+            "Manter travadas, agora na barriga",
+            "Abrir e segurar os ombros",
+            "Fechar de novo, em volta da cabeça",
+            "Abrir e recuar"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "Abraço alto não tira a base; ele continua em pé.",
-            "Muda tudo: sem quadril colado, o abraço não derruba.",
-            "As costas só aparecem se ele virar; com o quadril longe, ele só se afasta.",
-            "Certo: esse é o erro comum; quadril longe dá espaço para os frames dele."
+            "Você passou para trás dele.",
+            "Solto ele escapa.",
+            "O quadril sai.",
+            "Ele deu as costas a você."
           ]
         },
         {
           "id": "NE12-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Você controla a cintura e o parceiro gira até ficar de costas. Como acompanhar a rotação sem abrir espaço entre os quadris?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.3"
+          ],
+          "enunciado": "Você levanta ele e bate com ele no chão. Qual é o resultado?",
           "alternativas": [
-            "Soltar o abraço e recomeçar a luta de pegadas em pé",
-            "Seguir o quadril e conservar o abraço por trás",
-            "Sentar e puxar a guarda com ele de costas",
-            "Trocar para o knee tap no joelho da frente"
-          ],
-          "correta": 1,
-          "explicacoes": [
-            "Soltar desperdiça o melhor presente que ele pode dar: as costas.",
-            "O contato com a cintura permite acompanhar o giro e estabelecer o controle traseiro.",
-            "Puxar a guarda troca uma posição de ataque por uma por baixo.",
-            "O knee tap precisa dele de frente, com o peso numa perna."
-          ],
-          "tecnica_relacionada": "NE07"
-        },
-        {
-          "id": "NE12-Q6",
-          "tipo": "situacao",
-          "enunciado": "Vocês caem e você aterrissa por cima, na meia guarda dele, ainda abraçado. O que faz primeiro?",
-          "alternativas": [
-            "Solta o abraço e levanta para passar a guarda em pé",
-            "Parte direto para uma finalização de braço",
-            "Mantém o peito colado e domina a meia guarda",
-            "Volta a ficar em pé para tentar outra queda"
-          ],
-          "correta": 2,
-          "explicacoes": [
-            "Soltar e levantar dá o espaço que ele precisa para repor a guarda.",
-            "Atacar sem estabilizar fura a regra: posição antes da finalização.",
-            "Certo: domínio da meia guarda (P08) e depois a passagem body lock (PA02).",
-            "Você já está por cima; voltar em pé joga a queda fora."
-          ],
-          "tecnica_relacionada": "P08"
-        },
-        {
-          "id": "NE12-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual é a diferença entre o body lock pela frente e a baiana (Q06)?",
-          "alternativas": [
-            "A baiana agarra as pernas; o body lock prende o tronco",
-            "Os dois agarram as duas pernas dele para derrubar",
-            "O body lock exige kimono para puxar; a baiana não exige",
-            "A baiana termina nas costas; o body lock, na guarda"
+            "Ele se machuca, e você sai da luta",
+            "Nada, porque ele sabe cair",
+            "Queda perfeita, e pontos",
+            "Advertência, sem lesão"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: pegadas diferentes; peito com peito, ele tem menos chance de levantar.",
-            "Só a baiana vai nas pernas.",
-            "O body lock não usa a roupa; funciona com e sem kimono.",
-            "A baiana termina por cima, no 100 kg, não nas costas."
-          ],
-          "tecnica_relacionada": "Q06"
+            "Caia junto, peito com peito.",
+            "Nem quem sabe cair se protege disso.",
+            "Isso é bate-estaca.",
+            "É falta grave, e a queda machuca."
+          ]
         },
         {
-          "id": "NE12-Q8",
-          "tipo": "situacao",
-          "enunciado": "No fim da queda, você tirou o parceiro do chão. Como termina a queda?",
+          "id": "NE12-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "NE07.passos.2",
+            "passos.4"
+          ],
+          "enunciado": "O body lock por trás acaba nas costas. Onde este acaba?",
           "alternativas": [
-            "Solta ele lá de cima, para cair mais forte",
-            "Projeta ele de cabeça para garantir os pontos",
-            "Desce junto com ele, de lado, sem soltar o abraço",
-            "Larga o abraço no alto e deixa ele cair sozinho no tatame"
+            "Na montada, sem a perna",
+            "Por baixo, na guarda",
+            "Em cima, já na meia guarda",
+            "Em pé, ainda com a cintura"
           ],
           "correta": 2,
           "explicacoes": [
-            "Soltar de cima é perigoso; levantar e bater no chão (slam) é proibido.",
-            "Projetar de cabeça é proibido e pode lesionar o pescoço.",
-            "Certo: cair junto e com controle protege o parceiro e já deixa você por cima.",
-            "Sem o abraço, você perde o controle e ele cai sem proteção."
+            "A perna dele ainda atrapalha.",
+            "Você cai por cima.",
+            "A perna que você prendeu fica no meio.",
+            "Vocês caem juntos."
+          ]
+        },
+        {
+          "id": "NE12-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "A perna está presa, e o quadril colado. Como cair?",
+          "alternativas": [
+            "Reto, puxando ele por cima",
+            "Girando sem ele, de mãos abertas",
+            "Pulando nele, de pernas fechadas",
+            "Girando com ele, de mãos travadas"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Você acaba embaixo.",
+            "Você cai, ele fica.",
+            "É puxar para a guarda, e perigoso.",
+            "O abraço só solta depois da chegada."
+          ]
+        },
+        {
+          "id": "NE12-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.4",
+            "passos.3"
+          ],
+          "enunciado": "Vocês caíram bem, e ele logo pôs a guarda. O que você teve pressa de fazer?",
+          "alternativas": [
+            "Pesar, antes de passar",
+            "Colar a cabeça no peito",
+            "Passar a guarda antes de firmar",
+            "Segurar o abraço"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "É a ordem certa.",
+            "Isso domina.",
+            "Pese na meia guarda primeiro.",
+            "Também domina."
           ]
         }
       ],
-      "ancora_memoria": "Mãos baixas, quadril colado, cai junto.",
-      "dica_drill": "1 minuto em dupla: do over-under, trave as mãos atrás das costas dele, cole o quadril e puxe a lombar dele para você, sem derrubar. Solte e repita, trocando o lado do underhook. Nas 2 últimas, complete a queda devagar e caia junto.",
-      "reequilibrado_em": "2026-12-17"
+      "ancora_memoria": "Mãos na lombar, quadril colado, prendo a perna, giro e caio junto.",
+      "dica_drill": "Um minuto: trave, cole o quadril, prenda a perna e volte."
     }
   },
   {
@@ -2790,160 +3250,196 @@
     "aprovado_em": "2026-12-17",
     "quiz": {
       "id_tecnica": "NE13",
-      "aprovado_em": "2026-12-17",
-      "origem": "inbox/quiz/NE13.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-17-a.json",
       "perguntas": [
         {
           "id": "NE13-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Ele segura a sua cabeça na gravata de frente. Qual é a ideia do sucker drag?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Ele acaba de abraçar a sua cabeça pela frente. O que cuidar antes de sair?",
           "alternativas": [
-            "Agarrar as duas pernas dele e derrubar mesmo com a cabeça presa",
-            "Puxar o braço dele por cima da sua cabeça e ir às costas",
-            "Deitar de costas e puxar a guarda",
-            "Empurrar a cabeça dele para trás com as mãos"
+            "As costas, com a mão no quadril",
+            "O pescoço, com o queixo e a mão",
+            "O braço dele, com um puxão",
+            "As pernas, com os pés no chão"
           ],
           "correta": 1,
           "explicacoes": [
-            "Ir às pernas com a cabeça presa entrega a guilhotina para ele.",
-            "Certo: a cabeça sai por baixo do braço dele e você passa por trás.",
-            "Puxar a guarda com a cabeça presa ajuda a guilhotina dele.",
-            "Empurrar a cabeça dele não tira o braço que abraça o seu pescoço."
+            "O pescoço está mais perto dele.",
+            "Sem aperto, sobra tempo para a saída.",
+            "Sem proteger, ele fecha.",
+            "O aperto vem primeiro."
           ]
         },
         {
           "id": "NE13-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Ele acabou de pegar a sua cabeça na gravata de frente. Qual é a primeira coisa a fazer?",
-          "alternativas": [
-            "Girar a cabeça para fora logo de cara, antes de tudo",
-            "Ficar de quatro e esperar",
-            "Proteger o pescoço: queixo baixo e mão no punho dele",
-            "Levar as duas mãos às pernas dele para tentar a queda"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.2"
           ],
-          "correta": 2,
+          "enunciado": "Você ia sair, e a gravata já apertava. O que você fez nos primeiros segundos?",
+          "alternativas": [
+            "Subiu logo, de queixo baixo",
+            "Esperou no chão, de cabeça baixa",
+            "Puxou logo, de braço no alto",
+            "Girou a cabeça, para o lado de fora"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Girar a cabeça antes de proteger o pescoço pode ajudar a pegada dele a fechar.",
-            "Esperar dá tempo para ele escolher o ataque.",
-            "Certo: pescoço protegido primeiro; a saída vem depois.",
-            "Com as duas mãos nas pernas, o seu pescoço fica livre para ele."
+            "Assim daria tempo.",
+            "É antes de a pegada fechar que se sai.",
+            "Também é a saída.",
+            "É a saída."
           ]
         },
         {
           "id": "NE13-Q3",
           "tipo": "principio",
-          "enunciado": "Levantar o tronco, com o quadril sob os ombros, aplica qual princípio principal?",
-          "alternativas": [
-            "Postura",
-            "Alavanca",
-            "Espaço e moldura (frames)",
-            "Posição antes da finalização"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.1"
           ],
-          "correta": 0,
+          "enunciado": "O que o quadril embaixo dos ombros dá a você?",
+          "alternativas": [
+            "Descanso para a cabeça",
+            "Força para erguer o tronco",
+            "Força para apertar o pescoço",
+            "Espaço para ele passar"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: com a postura alta, o peso dele sai da sua cabeça e você consegue se mexer.",
-            "Alavanca é usar um apoio para torcer ou dobrar; aqui você se levanta.",
-            "Frames afastam o corpo dele; aqui você precisa ficar perto para passar por trás.",
-            "Esse princípio é de quem ataca, antes de finalizar."
+            "O pescoço ainda precisa da mão.",
+            "Esticado, o peso dele prega você no chão.",
+            "Você está se defendendo.",
+            "Encolhido, ele acha menos caminho."
           ]
         },
         {
           "id": "NE13-Q4",
-          "tipo": "erro",
-          "enunciado": "O que acontece se você ficar de quatro, esticado e com a cabeça baixa?",
-          "alternativas": [
-            "Ele perde o equilíbrio por cima e cai para o lado",
-            "Você ganha tempo para respirar e se organizar embaixo",
-            "Ele é obrigado a soltar a sua cabeça para não cair junto de você",
-            "Ele fecha a pegada e escolhe guilhotina, D'Arce ou anaconda"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "C05.passos.0",
+            "reacao_parceiro"
           ],
-          "correta": 3,
+          "enunciado": "Você saiu por trás, e ele baixa o quadril para virar. O que fazer com os braços?",
+          "alternativas": [
+            "Cruzar no seu peito, sem ele",
+            "Segurar as pernas dele",
+            "Fechar no peito dele",
+            "Empurrar a cabeça dele"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Ele está por cima, com o peso em você; quem perde a base é você.",
-            "Parado, você perde tempo em vez de ganhar.",
-            "Nada obriga ele a soltar; a pegada dele só melhora.",
-            "Certo: cabeça baixa e corpo esticado são o cenário dos ataques dele."
+            "Ele fica livre.",
+            "O tronco vira.",
+            "O cinto segura o tronco antes do giro.",
+            "Empurrar afasta."
           ]
         },
         {
           "id": "NE13-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Você passou por trás e chegou às costas. Ele abaixa o quadril para virar de frente. O que vem depois?",
-          "alternativas": [
-            "Soltar tudo e levantar para recomeçar em pé",
-            "Cinto de segurança e ganchos (C05)",
-            "Voltar para a frente dele e brigar pela cabeça",
-            "Puxar a guarda com ele virando de frente"
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2"
           ],
-          "correta": 1,
-          "explicacoes": [
-            "Soltar desperdiça as costas que você acabou de pegar.",
-            "Certo: o cinto e os ganchos seguram as costas antes de ele virar.",
-            "Voltar para a frente devolve a gravata para ele.",
-            "Puxar a guarda troca as costas por uma posição pior."
-          ],
-          "tecnica_relacionada": "C05"
-        },
-        {
-          "id": "NE13-Q6",
-          "tipo": "situacao",
-          "enunciado": "Você levantou a postura, mas ele ainda abraça a sua cabeça com um braço. Qual é o próximo passo?",
+          "enunciado": "A guilhotina já encaixou e aperta, e você insiste na saída. O que vem?",
           "alternativas": [
-            "Passar a mão dele por cima e girar a cabeça para fora",
-            "Abaixar de novo a cabeça para proteger o pescoço",
-            "Soltar o punho dele para empurrar o quadril com as mãos",
-            "Pular para a guarda fechada com a cabeça presa"
+            "Um apagão, em poucos segundos",
+            "Uma folga, e o braço escorrega",
+            "Você ganha as costas",
+            "Ele cansa e solta"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: com a postura alta, o braço dele passa por cima e a cabeça sai.",
-            "Abaixar a cabeça desfaz a postura que você conquistou.",
-            "Soltar o punho libera o braço dele para apertar.",
-            "Pular na guarda com a cabeça presa ajuda a guilhotina dele."
+            "Bata. Esta saída é só para antes do encaixe.",
+            "Encaixado, não escorrega.",
+            "Era para antes.",
+            "O aperto chega antes."
+          ]
+        },
+        {
+          "id": "NE13-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "S20.passos.2",
+            "passos.2"
+          ],
+          "enunciado": "Na guilhotina no chão a saída é passar a guarda. Qual é a saída aqui?",
+          "alternativas": [
+            "Levar o quadril para longe e esticar",
+            "Tirar a cabeça para trás dele",
+            "Tirar as pernas para a guarda",
+            "Levar a cabeça para dentro e para baixo"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Esticado é pior.",
+            "Ninguém está na guarda: o caminho são as costas.",
+            "A cabeça segue presa.",
+            "Baixo, a gravata fecha."
           ]
         },
         {
           "id": "NE13-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual é a diferença entre o sucker drag e o go-behind (NE04)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "passos.1"
+          ],
+          "enunciado": "A postura subiu, e o pescoço está seguro. O que fazer com o braço que abraça você?",
           "alternativas": [
-            "Os dois são feitos por quem está por cima, prendendo a cabeça dele",
-            "O go-behind é uma finalização de braço; o sucker drag, uma passagem",
-            "Go-behind é de quem prende a cabeça; sucker drag, de quem está preso",
-            "O sucker drag termina na guarda; o go-behind, nas costas"
+            "Prender na axila",
+            "Soltar e empurrar o quadril",
+            "Puxar por cima da cabeça",
+            "Puxar para o peito"
           ],
           "correta": 2,
           "explicacoes": [
-            "O sucker drag é de quem está com a cabeça presa.",
-            "O go-behind é um giro para as costas, não uma finalização de braço.",
-            "Certo: é o mesmo momento da luta, visto de cada lado.",
-            "O sucker drag termina nas costas dele."
-          ],
-          "tecnica_relacionada": "NE04"
+            "A cabeça fica dentro.",
+            "Ele refaz a pegada.",
+            "A cabeça gira para fora por baixo dele.",
+            "Você fecha a gravata."
+          ]
         },
         {
           "id": "NE13-Q8",
-          "tipo": "situacao",
-          "enunciado": "No treino, a guilhotina dele já encaixou e o aperto chegou. O que você faz?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.3",
+            "passos.2"
+          ],
+          "enunciado": "A cabeça saiu, e ele se virou e abraçou você de frente outra vez. O que os seus pés não fizeram?",
           "alternativas": [
-            "Tenta o sucker drag na força",
-            "Aguenta até ele cansar",
-            "Puxa a cabeça para trás de uma vez",
-            "Bate"
+            "Voltar para a frente",
+            "Sair do chão",
+            "Andar para o lado e para trás",
+            "Ficar no mesmo lugar"
           ],
-          "correta": 3,
+          "correta": 2,
           "explicacoes": [
-            "A saída é para antes de a pegada fechar; na força, com aperto, você arrisca apagar.",
-            "Você apaga antes de ele cansar.",
-            "Puxar de uma vez com o pescoço preso pode lesionar.",
-            "Certo: com o aperto já no pescoço, bater é o seguro."
-          ],
-          "tecnica_relacionada": "NC07"
+            "De frente ele abraça.",
+            "Longe, vocês recomeçam.",
+            "A saída só termina com você nas costas.",
+            "Foi o que aconteceu."
+          ]
         }
       ],
-      "ancora_memoria": "Pescoço, postura, braço por cima, costas.",
-      "dica_drill": "1 minuto em dupla: o parceiro segura a gravata de frente sem apertar. Proteja o pescoço, levante a postura, puxe o braço dele por cima da cabeça e passe às costas. Alterne os lados.",
-      "reequilibrado_em": "2026-12-17"
+      "ancora_memoria": "Queixo baixo, mão no punho, quadril embaixo, braço por cima da cabeça, costas.",
+      "dica_drill": "Um minuto: ele abraça sem apertar, você sobe a postura e sai."
     }
   }
 ]

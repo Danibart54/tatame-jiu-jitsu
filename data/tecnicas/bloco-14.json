@@ -70,164 +70,197 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "quiz": {
       "id_tecnica": "PE01",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-14.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-14-a.json",
       "perguntas": [
         {
           "id": "PE01-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Você está na single-leg X e a perna dele fica entre as suas. O que o ashi garami busca?",
-          "alternativas": [
-            "Derrubar o parceiro com uma rasteira de lado",
-            "Controlar a perna dele e preparar uma chave de pé",
-            "Levantar e passar a guarda pelo lado dele",
-            "Estrangular com as pernas enquanto ele está em pé"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.1",
+            "pontos_atencao.1"
           ],
-          "correta": 1,
-          "explicacoes": [
-            "Rasteira é queda em pé; aqui você prende a perna no chão.",
-            "Certo: o ashi garami prende a perna para controlar e abrir caminho às chaves.",
-            "Passar a guarda é o plano de quem está por cima, não de quem prende a perna.",
-            "Estrangular com as pernas não faz parte desta posição."
-          ],
-          "tecnica_relacionada": "PE02"
-        },
-        {
-          "id": "PE01-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Antes de fechar o ashi garami, o que você já precisa ter?",
+          "enunciado": "A perna dele está no meio das suas. Onde vai o pé da sua perna de fora?",
           "alternativas": [
-            "A perna dele entre as suas e o pé abraçado",
-            "As duas mãos na gola dele, puxando",
-            "O quadril dele travado contra o chão",
-            "Os dois pés dele presos nos seus ganchos"
+            "No quadril dele",
+            "No chão, ao lado",
+            "No peito dele",
+            "No joelho livre dele"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: perna entre as suas e pé abraçado é o ponto de partida.",
-            "A gola ajuda em outras posições, não é o pré-requisito do ashi garami.",
-            "Travar o quadril dele no chão é objetivo de outra posição de cima.",
-            "Prender os dois pés dele é característica de ganchos, não do ashi garami."
+            "Ele impede que ele caia em cima de você.",
+            "No chão ele se aproxima à vontade.",
+            "Alto, a sua perna perde a pressão.",
+            "Os seus joelhos se abrem."
+          ]
+        },
+        {
+          "id": "PE01-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
           ],
-          "tecnica_relacionada": "GM04"
+          "enunciado": "Ele puxou a perna e saiu sem esforço. Como estavam os seus joelhos?",
+          "alternativas": [
+            "Juntos",
+            "Abertos",
+            "Virados para fora",
+            "Bem dobrados"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Juntos ele não sairia.",
+            "Juntos, eles viram um torno em volta da coxa.",
+            "Virados juntos ainda prendem.",
+            "Dobrado e fechado ainda segura."
+          ]
         },
         {
           "id": "PE01-Q3",
           "tipo": "principio",
-          "enunciado": "Por que abraçar o pé dele logo na entrada do ashi garami?",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.0",
+            "objetivo"
+          ],
+          "enunciado": "O que essa posição controla de verdade?",
           "alternativas": [
-            "O pé abraçado deixa você levantar para passar",
-            "Com o pé solto você aperta os joelhos mais forte",
-            "O pé na axila prepara o estrangulamento de gola",
-            "O controle do pé impede que ele recolha a perna"
-          ],
-          "correta": 3,
-          "explicacoes": [
-            "Levantar para passar solta a perna que você acabou de prender.",
-            "Soltar o pé tira o controle; os joelhos apertam igual com ou sem ele.",
-            "Gola e pé são ataques diferentes; o pé prepara chave de pé.",
-            "Certo: pegada no pé é o princípio principal; sem ela a perna sai."
-          ],
-          "tecnica_relacionada": "PE02"
-        },
-        {
-          "id": "PE01-Q4",
-          "tipo": "erro",
-          "enunciado": "Você entra no ashi garami com os joelhos abertos. O que acontece?",
-          "alternativas": [
-            "O pé dele fica mais preso na sua axila",
-            "O quadril dele recebe mais pressão do seu pé",
-            "Ele puxa a coxa e tira a perna da prisão",
-            "Ele perde a base e cai para o lado"
-          ],
-          "correta": 2,
-          "explicacoes": [
-            "Com os joelhos abertos o pé não fica mais preso, fica mais solto.",
-            "A pressão do pé no quadril depende de joelhos fechados, não abertos.",
-            "Certo: joelhos abertos soltam a coxa e a perna escapa.",
-            "Ele não perde a base; você é que perde o controle da coxa."
-          ],
-          "tecnica_relacionada": "PE01"
-        },
-        {
-          "id": "PE01-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Do ashi garami firme, qual ataque reto ao tornozelo vem em seguida?",
-          "alternativas": [
-            "Defesa da chave de pé reta, sentando e pisando",
-            "Chave de pé reta, com o antebraço no tendão",
-            "Entrada pela meia guarda, sentando com underhook",
-            "Estima lock, com o pé dele preso na sua barriga"
+            "O pescoço dele",
+            "O joelho dele",
+            "O braço dele",
+            "A respiração dele"
           ],
           "correta": 1,
           "explicacoes": [
-            "Defesa da chave reta (PE10) é o lado de quem é atacado.",
-            "Certo: a chave de pé reta (PE02) é a sequência natural do ashi garami.",
-            "Entrada pela meia guarda (PE12) vem antes do ashi garami, não depois.",
-            "Estima lock (PE09) é um ataque vizinho, de outra posição."
-          ],
-          "tecnica_relacionada": "PE02"
+            "Ele está longe daí.",
+            "Quem segura o joelho segura a perna toda.",
+            "As mãos dele ficam livres.",
+            "O peso não está nele."
+          ]
         },
         {
-          "id": "PE01-Q6",
-          "tipo": "situacao",
-          "enunciado": "No ashi garami, ele puxa o joelho para o peito e tenta recolher a perna. O que você faz?",
+          "id": "PE01-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "PE02.passos.0",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Ele tenta recolher a perna. O que vira a primeira parte da chave reta?",
           "alternativas": [
-            "Fecha os joelhos na coxa e mantém o pé abraçado",
-            "Solta o pé para ter as mãos livres",
-            "Abre os joelhos para dar espaço à perna dele",
-            "Gira o corpo para longe do joelho dele"
+            "O pé dele, fechado na axila",
+            "A mão dele presa no peito",
+            "O joelho dele, colado no chão",
+            "O seu pé preso no peito"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: joelhos fechados e pé abraçado seguram a perna.",
-            "Soltar o pé tira o controle justo quando ele tenta fugir.",
-            "Abrir os joelhos é o erro comum e solta a perna.",
-            "Girar o corpo com a perna presa expõe seu joelho e solta a prisão."
-          ],
-          "tecnica_relacionada": "PE10"
+            "Quanto mais ele puxa, mais o pé se encaixa.",
+            "A mão não tem relação.",
+            "No chão, ele ganha base.",
+            "Ele fica no quadril."
+          ]
         },
         {
-          "id": "PE01-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual a diferença entre o ashi garami e o saddle?",
-          "alternativas": [
-            "O ashi garami fecha o triângulo e prende o joelho",
-            "O saddle usa o pé dele no seu quadril de apoio",
-            "Os dois só mudam na pegada de gola",
-            "O saddle fecha um triângulo de pernas por dentro"
+          "id": "PE01-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.2"
           ],
-          "correta": 3,
-          "explicacoes": [
-            "Isso troca os nomes: o triângulo por dentro é do saddle.",
-            "Pé no quadril é do ashi garami, não do saddle.",
-            "Nenhum dos dois usa gola; a diferença está nas pernas.",
-            "Certo: o saddle (PE08) prende o joelho por dentro com triângulo de pernas."
-          ],
-          "tecnica_relacionada": "PE08"
-        },
-        {
-          "id": "PE01-Q8",
-          "tipo": "situacao",
-          "enunciado": "Você controla a perna dele no ashi garami e vai testar uma chave. Qual cuidado vale?",
+          "enunciado": "Você se distrai e solta o pé dele. O que ele tira daí?",
           "alternativas": [
-            "Acelerar para ele não ter tempo de bater",
-            "Girar o corpo para prender melhor a perna",
-            "Aplicar devagar e soltar no primeiro toque dele",
-            "Esperar que ele bata só quando sentir dor"
+            "Só o sapato",
+            "A sua perna inteira, do chão",
+            "A perna inteira, do pé à coxa",
+            "Nada, o joelho basta"
           ],
           "correta": 2,
           "explicacoes": [
-            "Acelerar tira o tempo de bater e é como o joelho se machuca.",
-            "Girar com a perna presa torce o joelho dele.",
-            "Certo: chaves de perna lesionam antes de doer; devagar e soltar já.",
-            "Bater só com dor é tarde: o dano vem antes da dor."
+            "No tatame não há sapato.",
+            "Primeiro ele salva a dele.",
+            "O pé na axila fecha a saída.",
+            "Sem o pé, os joelhos cedem."
+          ]
+        },
+        {
+          "id": "PE01-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "PE08.passos.1",
+            "passos.1"
           ],
-          "tecnica_relacionada": "PE02"
+          "enunciado": "No saddle, as pernas fecham um triângulo na coxa. O que esta aqui deixa aberto?",
+          "alternativas": [
+            "O pescoço, sem a mão na gola",
+            "As costas, sem o gancho na coxa",
+            "A saída por baixo, sem o pé no quadril",
+            "A saída por cima, se o pé sair do peito"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Não é o alvo.",
+            "Vocês estão de frente.",
+            "Aqui não há triângulo; o pé faz a barreira.",
+            "O pé não vai no peito."
+          ]
+        },
+        {
+          "id": "PE01-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3",
+            "passos.0"
+          ],
+          "enunciado": "As pernas estão no lugar, e o pé dele está abraçado. O que tira a base dele?",
+          "alternativas": [
+            "Dobrar a perna dele",
+            "Levantar o seu tronco",
+            "Soltar a perna dele",
+            "Esticar a perna dele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Dobrada, ele agacha e pesa.",
+            "Alto você fica perto das mãos dele.",
+            "Solta ela foge.",
+            "Reta, ela não sustenta o corpo."
+          ]
+        },
+        {
+          "id": "PE01-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.1",
+            "erro_comum"
+          ],
+          "enunciado": "Ele chegou perto e pesou o corpo em cima da sua barriga. O que parou de trabalhar?",
+          "alternativas": [
+            "A mão no tornozelo",
+            "O joelho de dentro",
+            "O ombro no chão",
+            "O pé no quadril"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Ela segura, não afasta.",
+            "Ele cuida do lado.",
+            "Ele não empurra ninguém.",
+            "Empurrando, ele guarda a distância."
+          ]
         }
       ],
-      "ancora_memoria": "Joelhos juntos, pé abraçado, perna presa.",
-      "dica_drill": "1 minuto em dupla: na single-leg X, entre no ashi garami devagar. Feche os joelhos, abrace o pé e peça para ele tentar recolher a perna. Troquem a cada 30 segundos."
+      "ancora_memoria": "Perna no meio, pé no quadril, pé dele na axila, joelhos juntos.",
+      "dica_drill": "Um minuto: monte, aperte os joelhos, alivie e troque, sem chave."
     }
   },
   {
@@ -299,164 +332,196 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "quiz": {
       "id_tecnica": "PE02",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-14.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-14-a.json",
       "perguntas": [
         {
           "id": "PE02-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Você está no ashi garami com o pé dele na axila. O que a chave de pé reta busca?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.1",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "O pé dele está na sua axila. Em que ponto o osso do antebraço encosta?",
           "alternativas": [
-            "Torcer o joelho para fora pelo calcanhar",
-            "Hiperestender o tornozelo com o antebraço no tendão",
-            "Esmagar a panturrilha com a canela atrás do joelho",
-            "Torcer o pé para dentro em figura quatro"
+            "No meio da panturrilha",
+            "No tendão, acima do calcanhar",
+            "No osso, um pouco acima do peito do pé",
+            "Na sola do pé"
           ],
           "correta": 1,
           "explicacoes": [
-            "Torcer o joelho pelo calcanhar é a chave de calcanhar (PE06).",
-            "Certo: a chave reta hiperestende o tornozelo pela alavanca do antebraço.",
-            "Esmagar a panturrilha é o calf slicer (PE05), a partir do truck.",
-            "Figura quatro no pé é o toe hold (PE04)."
-          ],
-          "tecnica_relacionada": "PE04"
+            "Só aperta o músculo.",
+            "É ali que a alavanca pega.",
+            "Do lado errado da perna.",
+            "A sola não dobra assim."
+          ]
         },
         {
           "id": "PE02-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Antes de arquear para finalizar, o que precisa estar firme?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "passos.1"
+          ],
+          "enunciado": "Você arqueou tudo, e ele nem ligou. Onde estava o seu braço?",
           "alternativas": [
-            "O ashi garami e o pé dele preso na axila",
-            "O joelho dele solto para ele girar",
-            "O quadril acima do joelho, como no kneebar",
-            "O saddle fechado com o calcanhar exposto"
+            "Junto da axila",
+            "Preso no peito",
+            "Bem no tendão",
+            "Fora do tendão"
           ],
-          "correta": 0,
+          "correta": 3,
           "explicacoes": [
-            "Certo: sem ashi garami e pé na axila não há alavanca.",
-            "Joelho solto deixa a perna escapar; você quer controle.",
-            "Quadril acima do joelho é a preparação da chave de joelho (PE03).",
-            "Saddle fechado é a base da chave de calcanhar interna (PE07)."
-          ],
-          "tecnica_relacionada": "PE01"
+            "O pé vai mesmo ali.",
+            "Preso no peito é bom.",
+            "Ele teria batido.",
+            "Um dedo de diferença muda tudo."
+          ]
         },
         {
           "id": "PE02-Q3",
           "tipo": "principio",
-          "enunciado": "Onde o antebraço encosta para a alavanca da chave reta funcionar?",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.3"
+          ],
+          "enunciado": "Para que servem os joelhos fechados enquanto você arqueia?",
           "alternativas": [
-            "No calcanhar, alto, para prender mais forte",
-            "Na panturrilha, para esmagar o músculo",
-            "No joelho, para travar a perna dele",
-            "No tendão do tornozelo, com o pé fechado na axila"
-          ],
-          "correta": 3,
-          "explicacoes": [
-            "No calcanhar o braço fica alto e perde a alavanca; é o erro comum.",
-            "Esmagar a panturrilha é o calf slicer, com a canela.",
-            "Travar o joelho é outra técnica, a chave de joelho.",
-            "Certo: alavanca no tendão, não no calcanhar."
-          ],
-          "tecnica_relacionada": "PE02"
-        },
-        {
-          "id": "PE02-Q4",
-          "tipo": "erro",
-          "enunciado": "Você pega o pé alto, no calcanhar, na chave reta. O que acontece?",
-          "alternativas": [
-            "O pé escorrega para o ombro e vira kneebar",
-            "A pressão vai toda para o joelho dele",
-            "Falta alavanca no tornozelo e a pressão não chega",
-            "Nada muda, porque o calcanhar também fecha a chave"
-          ],
-          "correta": 2,
-          "explicacoes": [
-            "O kneebar precisa de coxa presa e quadril alto, não de um pé escorregado.",
-            "Desviar a pressão para o joelho não é a mecânica da chave reta.",
-            "Certo: sem o antebraço no tendão, a alavanca se perde.",
-            "Muda sim: pegar no calcanhar é justamente o erro comum."
-          ],
-          "tecnica_relacionada": "PE03"
-        },
-        {
-          "id": "PE02-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Ele senta para aliviar o tornozelo e a chave reta falha. Qual é a sequência mais direta?",
-          "alternativas": [
-            "Defesa da chave reta, pisando no quadril dele",
-            "Toe hold, com a figura quatro perto dos dedos",
-            "Estima lock, com o pé encostado no seu quadril",
-            "Entrada pela meia guarda, sentando com underhook"
+            "Para o pé dele não vir junto",
+            "Para a perna não acompanhar",
+            "Para a perna dele vir junto",
+            "Para o pé dele sair"
           ],
           "correta": 1,
           "explicacoes": [
-            "A defesa (PE10) é o que ele faz, não a sua continuação de ataque.",
-            "Certo: o toe hold (PE04) é a sequência natural da chave reta.",
-            "Estima lock (PE09) é vizinho, de outra posição.",
-            "Entrada pela meia guarda (PE12) vem antes do ashi garami."
+            "O pé precisa vir: é ele que dobra.",
+            "Parada a perna, só o pé dobra.",
+            "Se ela vem, a pressão some.",
+            "Você quer o pé preso."
+          ]
+        },
+        {
+          "id": "PE02-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "PE09.passos.0",
+            "reacao_parceiro"
           ],
-          "tecnica_relacionada": "PE04"
+          "enunciado": "Ele sentou e pôs o pé livre no seu quadril para atacar também. O que você tem à mão?",
+          "alternativas": [
+            "As costas dele, que viraram",
+            "O pé dele, que encostou no quadril",
+            "A gola dele, que ficou à mostra",
+            "O braço dele, para esticar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Ele está de frente.",
+            "É a entrada do Estima lock, onde a regra permite.",
+            "A troca aqui é de pernas.",
+            "Longe do seu alcance."
+          ]
+        },
+        {
+          "id": "PE02-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2"
+          ],
+          "enunciado": "Você arqueia de uma vez, com toda a força. O que pode acontecer antes do tapa?",
+          "alternativas": [
+            "O tornozelo escapar da axila",
+            "O tornozelo dele se machucar",
+            "O quadril se machucar",
+            "O joelho se soltar"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Bem encaixado, ele não escapa.",
+            "Devagar, ele tem tempo de avisar.",
+            "O quadril não recebe a força.",
+            "Os joelhos estão presos."
+          ]
         },
         {
           "id": "PE02-Q6",
-          "tipo": "situacao",
-          "enunciado": "Na luta, ele já sentou para proteger o tornozelo. Você mantém o ashi garami. O que faz?",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "PE04.passos.2",
+            "passos.2"
+          ],
+          "enunciado": "O toe hold torce o pé com as duas mãos. Que força esta chave usa?",
           "alternativas": [
-            "Troca para figura quatro no pé, com o joelho preso",
-            "Solta a perna e levanta para passar a guarda",
-            "Gira o corpo com o joelho dele preso",
-            "Estica o tornozelo com pressão rápida"
+            "Os dedos dobrados para dentro",
+            "O pé esticado pelo arqueio das costas",
+            "A panturrilha esmagada pela canela",
+            "O calcanhar girado para o lado"
           ],
-          "correta": 0,
+          "correta": 1,
           "explicacoes": [
-            "Certo: manter o joelho preso e mudar para o toe hold segue o plano.",
-            "Soltar a perna joga fora o controle que você construiu.",
-            "Girar com o joelho preso é o erro que lesiona.",
-            "Pressão rápida no tornozelo é perigosa e ele já está protegido."
-          ],
-          "tecnica_relacionada": "PE04"
+            "Dedo não é alvo.",
+            "Quem faz é o quadril e as costas, não os braços.",
+            "Isso é o calf slicer.",
+            "Isso é outra chave, bem mais perigosa."
+          ]
         },
         {
           "id": "PE02-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual a diferença entre a chave reta e o Estima lock?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "O pé está encaixado, mas ele vem para cima para aliviar. O que o seu pé faz?",
           "alternativas": [
-            "A reta atinge o joelho; o Estima, o tornozelo",
-            "As duas usam o pé dele encostado no seu quadril",
-            "A reta é de guarda fechada e o Estima, de montada",
-            "A reta prende o pé na axila; o Estima, na barriga"
+            "Traz o quadril dele",
+            "Empurra o quadril dele",
+            "Desce para o chão",
+            "Prende o outro braço"
           ],
-          "correta": 3,
+          "correta": 1,
           "explicacoes": [
-            "Troca os alvos: a reta atinge o tornozelo.",
-            "O pé no quadril é a deixa do Estima, não da reta.",
-            "Nenhuma das duas parte de guarda fechada ou montada.",
-            "Certo: na reta o pé fica na axila; no Estima (PE09), preso na sua barriga."
-          ],
-          "tecnica_relacionada": "PE09"
+            "Perto, a chave afrouxa.",
+            "Longe, ele não consegue tirar a pressão.",
+            "Ele cai em cima de você.",
+            "O braço não alivia a chave."
+          ]
         },
         {
           "id": "PE02-Q8",
-          "tipo": "situacao",
-          "enunciado": "Seu parceiro sente a pressão no tornozelo e bate. O que você faz?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.0"
+          ],
+          "enunciado": "Tudo estava no lugar, mas a perna dele girou e saiu. O que abriu?",
           "alternativas": [
-            "Termina o arqueio, pois ele já está batendo",
-            "Mantém a pressão até ele bater de novo",
-            "Solta na hora, devagar, sem mais arqueio",
-            "Solta de uma vez, puxando o pé para trás"
+            "Os joelhos dele, em volta de você",
+            "O pé do quadril",
+            "Os joelhos, em volta da coxa",
+            "As suas costas"
           ],
           "correta": 2,
           "explicacoes": [
-            "Mais arqueio depois do toque é como o tornozelo se machuca.",
-            "Esperar a segunda batida ignora o primeiro sinal.",
-            "Certo: soltar na hora e devagar evita lesão.",
-            "Soltar puxando o pé de uma vez também machuca."
-          ],
-          "tecnica_relacionada": "PE10"
+            "Não são eles que seguram a perna.",
+            "O pé ainda estava lá.",
+            "Fechados, a perna não roda.",
+            "Arquear é a força."
+          ]
         }
       ],
-      "ancora_memoria": "Antebraço no tendão, arqueio devagar.",
-      "dica_drill": "1 minuto em dupla: do ashi garami, prenda o pé na axila e encaixe o antebraço no tendão. Só encoste, sem arquear. O parceiro confere onde está o antebraço. Troquem."
+      "ancora_memoria": "Pé na axila, antebraço no tendão, fecho, joelhos juntos, arqueio devagar.",
+      "dica_drill": "Um minuto: encaixe tudo e pare antes de arquear. Solte e troque."
     }
   },
   {
@@ -529,164 +594,196 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "quiz": {
       "id_tecnica": "PE03",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-14.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-14-a.json",
       "perguntas": [
         {
           "id": "PE03-Q1",
-          "tipo": "objetivo",
-          "enunciado": "A coxa dele está presa entre as suas pernas. O que a chave de joelho faz?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.2"
+          ],
+          "enunciado": "A perna dele está abraçada no seu peito. Onde o seu quadril precisa ficar?",
           "alternativas": [
-            "Gira o calcanhar para fora, com as mãos fechadas",
-            "Hiperestende o joelho com o quadril acima dele",
-            "Esmaga a panturrilha com a canela atrás do joelho",
-            "Torce o pé para dentro em figura quatro"
+            "Bem em cima do joelho",
+            "Acima do joelho dele",
+            "Embaixo do joelho dele",
+            "Do lado do tornozelo"
           ],
           "correta": 1,
           "explicacoes": [
-            "Girar o calcanhar é a chave de calcanhar (PE06).",
-            "Certo: o kneebar hiperestende o joelho.",
-            "Esmagar a panturrilha é o calf slicer (PE05).",
-            "Figura quatro no pé é o toe hold (PE04)."
-          ],
-          "tecnica_relacionada": "PE04"
+            "Sem alavanca e com risco.",
+            "O joelho dele fica livre para esticar contra você.",
+            "Embaixo, só a canela se mexe.",
+            "Longe demais."
+          ]
         },
         {
           "id": "PE03-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual posição precisa estar pronta antes de arquear?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Você arqueou, e o joelho dele dobrou normalmente. O que estava no lugar errado?",
           "alternativas": [
-            "Coxa presa e quadril acima do joelho dele",
-            "Calcanhar na dobra do cotovelo e joelho dele preso",
-            "Canela atrás do joelho dele e tornozelo preso",
-            "Pé na axila e antebraço no tendão"
+            "O seu quadril, baixo",
+            "O pé dele, no ombro",
+            "Os seus braços, fechados",
+            "O seu quadril, alto"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: coxa presa e quadril acima do joelho dão o apoio.",
-            "Calcanhar no cotovelo é da chave de calcanhar (PE06).",
-            "Canela atrás do joelho é o calf slicer (PE05).",
-            "Pé na axila é a chave reta (PE02)."
-          ],
-          "tecnica_relacionada": "PE01"
+            "Suba até passar da linha do joelho.",
+            "Pé no ombro é o certo.",
+            "Fechados seguram.",
+            "Alto é onde funciona."
+          ]
         },
         {
           "id": "PE03-Q3",
           "tipo": "principio",
-          "enunciado": "Por que o quadril precisa passar do joelho dele antes de arquear?",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.1"
+          ],
+          "enunciado": "O que os joelhos fechados impedem?",
           "alternativas": [
-            "Deixa a perna dele solta para você girar",
-            "Libera as mãos para segurar a gola dele",
-            "Impede que ele tire o pé do seu ombro",
-            "Cria o ponto de apoio da alavanca sobre o joelho"
-          ],
-          "correta": 3,
-          "explicacoes": [
-            "Perna solta tira a alavanca; você quer a coxa presa.",
-            "A gola não entra nesta técnica de perna.",
-            "O pé no ombro é só ponto de apoio; o quadril é que cria a alavanca.",
-            "Certo: o quadril sobre o joelho é o apoio da alavanca."
-          ],
-          "tecnica_relacionada": "PE03"
-        },
-        {
-          "id": "PE03-Q4",
-          "tipo": "erro",
-          "enunciado": "Seu quadril fica abaixo do joelho dele na chave de joelho. O que acontece?",
-          "alternativas": [
-            "A alavanca fica forte demais e ele bate cedo",
-            "A pressão vai para o tornozelo, como na chave reta",
-            "Fica sem alavanca e ele consegue tirar a perna",
-            "Você ganha o controle das costas dele"
-          ],
-          "correta": 2,
-          "explicacoes": [
-            "Sem apoio a pressão não aumenta, diminui.",
-            "A pressão não migra sozinha para o tornozelo.",
-            "Certo: quadril baixo é o erro comum e a alavanca some.",
-            "Costas são outra posição, nada a ver com esta."
-          ],
-          "tecnica_relacionada": "PE01"
-        },
-        {
-          "id": "PE03-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Ele gira e tira o joelho da chave. Qual ataque vem em seguida, agora no pé?",
-          "alternativas": [
-            "Chave de calcanhar interna, a partir do saddle",
-            "Toe hold, voltando ao pé com a figura quatro",
-            "Defesa da chave de calcanhar, soltando o joelho",
-            "Entrada pela meia guarda, sentando com underhook"
-          ],
-          "correta": 1,
-          "explicacoes": [
-            "Chave interna (PE07) vem antes do kneebar, não depois.",
-            "Certo: o toe hold (PE04) é a sequência natural do kneebar.",
-            "Defesa de calcanhar (PE11) é a reação de quem está sendo atacado.",
-            "Entrada pela meia guarda (PE12) é o início do caminho, não a sequência."
-          ],
-          "tecnica_relacionada": "PE04"
-        },
-        {
-          "id": "PE03-Q6",
-          "tipo": "situacao",
-          "enunciado": "No ashi garami, ele estica a perna e a coxa fica livre. Como avança para o kneebar?",
-          "alternativas": [
-            "Abraça contra o peito e sobe o quadril",
-            "Gira o corpo e arqueia sem prender a coxa",
-            "Solta o pé e foge para fora do ashi garami",
-            "Arqueia só com o pé na axila, sem a coxa"
+            "Que a coxa dele escape para o lado",
+            "Que ele respire bem",
+            "Que o pé dele encoste no ombro",
+            "Que o quadril suba demais"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: perna no peito, coxa presa e quadril acima do joelho.",
-            "Arquear sem a coxa presa perde a alavanca e solta a perna.",
-            "Soltar o pé desfaz o controle que você tem.",
-            "Só com o pé na axila, a chave é a reta, não o kneebar."
-          ],
-          "tecnica_relacionada": "PE01"
+            "Girando a coxa, o joelho sai da linha.",
+            "Não há peso no peito.",
+            "Você quer o pé ali.",
+            "Subir é preciso."
+          ]
         },
         {
-          "id": "PE03-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual a diferença entre a chave de joelho e o calf slicer?",
-          "alternativas": [
-            "O kneebar usa a canela atrás do joelho; o slicer, o quadril",
-            "Os dois partem do truck, com a mesma pegada",
-            "O kneebar gira o calcanhar; o slicer estica o tornozelo",
-            "O kneebar usa o quadril sobre o joelho; o slicer, a canela"
+          "id": "PE03-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "PE04.passos.0",
+            "reacao_parceiro"
           ],
-          "correta": 3,
-          "explicacoes": [
-            "Troca os apoios: a canela de cunha é do calf slicer.",
-            "O kneebar sai do ashi garami, não do truck.",
-            "Nenhum dos dois gira o calcanhar; isso é a chave de calcanhar.",
-            "Certo: kneebar com quadril alto; calf slicer (PE05) com canela de cunha."
-          ],
-          "tecnica_relacionada": "PE05"
-        },
-        {
-          "id": "PE03-Q8",
-          "tipo": "situacao",
-          "enunciado": "Você sente que ele gira o corpo com o joelho preso na sua chave. O que faz?",
+          "enunciado": "Ele gira e o joelho sai da linha. O pé continua perto das suas mãos. O que segurar?",
           "alternativas": [
-            "Segue o giro dele para manter a chave fechada",
-            "Arqueia mais rápido antes que ele saia",
-            "Para e solta, porque girar lesiona o joelho",
-            "Aperta os joelhos e espera ele bater"
+            "O lado de dentro, perto da coxa",
+            "O lado de trás, perto do calcanhar",
+            "O lado de fora, perto dos dedos",
+            "O lado da frente, perto do joelho"
           ],
           "correta": 2,
           "explicacoes": [
-            "Seguir o giro aumenta a torção no joelho.",
-            "Arquear mais rápido machuca antes de ele conseguir bater.",
-            "Certo: o giro com o joelho preso lesiona; pare e solte.",
-            "Esperar a batida com o joelho girando é tarde."
+            "A coxa já escapou.",
+            "Outra chave, com outra regra.",
+            "É a pegada do toe hold.",
+            "Na canela ele puxa e sai."
+          ]
+        },
+        {
+          "id": "PE03-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2"
           ],
-          "tecnica_relacionada": "PE03"
+          "enunciado": "Ele fica quieto, sem dor, enquanto você arqueia rápido. O que pode estar acontecendo?",
+          "alternativas": [
+            "O joelho machucar antes da dor",
+            "O músculo cansar primeiro",
+            "O joelho aguentar bem",
+            "A chave passar longe da dor"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Por isso é devagar, mesmo sem reação.",
+            "O perigo é no joelho.",
+            "Não confie no silêncio.",
+            "Pode ser, mas não se testa com força."
+          ]
+        },
+        {
+          "id": "PE03-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "PE02.passos.1",
+            "objetivo"
+          ],
+          "enunciado": "A chave reta ataca o tornozelo. O que muda no abraço da perna aqui?",
+          "alternativas": [
+            "Ele prende só a ponta do pé",
+            "Ele prende as duas pernas",
+            "Ele prende a perna toda no peito",
+            "Ele prende só o tendão"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "Isso torce o pé.",
+            "Uma perna basta.",
+            "O alvo subiu para o joelho.",
+            "Isso é a reta."
+          ]
+        },
+        {
+          "id": "PE03-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "O quadril passou do joelho e a coxa está presa. Onde fica o pé dele para o arqueio?",
+          "alternativas": [
+            "No seu ombro, perto da orelha",
+            "No tatame, perto do seu lado",
+            "No seu umbigo, perto da faixa",
+            "Na sua axila, de lado"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Alto, ele faz a alavanca mais longa.",
+            "Solto, ele dobra o joelho.",
+            "Curta demais a alavanca.",
+            "É lugar de outra chave."
+          ]
+        },
+        {
+          "id": "PE03-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.1",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Ele rodou o corpo e o joelho dele saiu para fora. O que não estava apertado?",
+          "alternativas": [
+            "As suas mãos no pé",
+            "As suas pernas na coxa",
+            "O seu ombro no chão",
+            "O peito, em volta da canela"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "A mão não segura a coxa.",
+            "Juntas, elas rodam com ele.",
+            "Ele gira junto.",
+            "Ajuda, mas o joelho sai por baixo."
+          ]
         }
       ],
-      "ancora_memoria": "Quadril passa do joelho, só então arqueia.",
-      "dica_drill": "1 minuto em dupla, sem pressão: do ashi garami, abrace a perna, suba o quadril acima do joelho dele e pare. O parceiro confere. Volte ao ashi garami e repita do outro lado."
+      "ancora_memoria": "Abraço a perna, prendo a coxa, quadril acima do joelho, arqueio devagar.",
+      "dica_drill": "Um minuto: monte e pare antes de arquear. Só com o professor."
     }
   },
   {
@@ -758,164 +855,196 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "quiz": {
       "id_tecnica": "PE04",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-14.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-14-a.json",
       "perguntas": [
         {
           "id": "PE04-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Você controla a perna dele e fecha a pegada perto dos dedos. O que o toe hold busca?",
-          "alternativas": [
-            "Hiperestender o joelho com o quadril alto",
-            "Torcer o pé para dentro em figura quatro",
-            "Esmagar a panturrilha com a canela atrás do joelho",
-            "Girar o calcanhar para dentro, a partir do saddle"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.0"
           ],
-          "correta": 1,
-          "explicacoes": [
-            "Hiperestender o joelho é o kneebar (PE03).",
-            "Certo: o toe hold torce o pé para dentro.",
-            "Esmagar a panturrilha é o calf slicer (PE05).",
-            "Girar o calcanhar é a chave interna (PE07)."
-          ],
-          "tecnica_relacionada": "PE03"
-        },
-        {
-          "id": "PE04-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Antes de girar o pé, o que precisa estar pronto?",
+          "enunciado": "O pé dele está à mostra. Em que parte pôr a primeira mão?",
           "alternativas": [
-            "Joelho dele preso e figura quatro fechada no pé",
-            "Calcanhar na dobra do cotovelo e saddle fechado",
-            "Quadril acima do joelho dele e coxa presa",
-            "Canela atrás do joelho e tornozelo preso"
+            "Perto dos dedinhos",
+            "Em cima do tornozelo",
+            "No meio da sola",
+            "Em volta do calcanhar"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: joelho preso e figura quatro dão a alavanca.",
-            "Calcanhar no cotovelo é da chave de calcanhar.",
-            "Quadril acima do joelho é do kneebar.",
-            "Canela atrás do joelho é do calf slicer."
+            "Longe do tornozelo, a alavanca cresce.",
+            "O pé continua livre.",
+            "No meio falta alavanca.",
+            "Ali vai o outro braço."
+          ]
+        },
+        {
+          "id": "PE04-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
           ],
-          "tecnica_relacionada": "PE01"
+          "enunciado": "Você fez força, e o pé dele quase não virou. Onde a mão estava?",
+          "alternativas": [
+            "No outro punho",
+            "Na metade do pé",
+            "Na ponta, junto dos dedos",
+            "No próprio peito"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Essa é a figura quatro.",
+            "Suba até os dedos.",
+            "Dali ele viraria fácil.",
+            "Perto do peito ajuda."
+          ]
         },
         {
           "id": "PE04-Q3",
           "tipo": "principio",
-          "enunciado": "Qual pegada inicial dá mais alavanca ao toe hold?",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "objetivo"
+          ],
+          "enunciado": "Por que prender o joelho antes de virar o pé?",
           "alternativas": [
-            "Mão no meio do pé e outro braço atrás do joelho",
-            "As duas mãos no calcanhar, puxando o pé para fora",
-            "Mão na canela e outro braço sob o tornozelo",
-            "Mão de fora perto dos dedos, outro braço atrás do calcanhar"
+            "Preso, ele não respira bem",
+            "Preso, a mão fica livre",
+            "Solto, o corpo todo gira junto",
+            "Solto, o pé fica mais duro"
           ],
-          "correta": 3,
+          "correta": 2,
           "explicacoes": [
-            "No meio do pé você perde a alavanca; é o erro comum.",
-            "Puxar o calcanhar com as duas mãos é mecânica de chave de calcanhar.",
-            "Segurar a canela não prende o pé para torcer.",
-            "Certo: perto dos dedos o braço de alavanca é mais longo."
-          ],
-          "tecnica_relacionada": "PE04"
+            "Não há peso no peito.",
+            "As duas estão na pegada.",
+            "Rodando junto, ele apaga a torção.",
+            "O pé não muda."
+          ]
         },
         {
           "id": "PE04-Q4",
-          "tipo": "erro",
-          "enunciado": "Você segura o pé no meio, longe dos dedos. O que acontece?",
-          "alternativas": [
-            "A figura quatro aperta mais forte e ele bate cedo",
-            "O joelho dele fica mais bem preso",
-            "Perde a alavanca e a figura quatro não aperta",
-            "O pé gira para fora e ele escapa"
-          ],
-          "correta": 2,
-          "explicacoes": [
-            "Pegada no meio do pé não aperta mais; ela afrouxa.",
-            "O joelho preso depende das pernas, não da pegada no pé.",
-            "Certo: sem a mão perto dos dedos a alavanca some.",
-            "A direção do giro não muda; o que falta é a alavanca."
-          ],
-          "tecnica_relacionada": "PE01"
-        },
-        {
-          "id": "PE04-Q5",
           "tipo": "continuacao",
-          "enunciado": "Ele gira o corpo junto com o pé e escapa do toe hold. Qual é a sequência mais direta?",
+          "raciocinio": "decidir",
+          "apoio": [
+            "PE03.passos.0",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Ele roda o corpo com o pé e a perna fica reta na sua frente. O que os braços fazem?",
           "alternativas": [
-            "Chave de pé reta, com o antebraço no tendão",
-            "Chave de joelho, abraçando a perna no peito",
-            "Entrada pela meia guarda, sentando com underhook",
-            "Defesa da chave reta, sentando e pisando"
+            "Soltam e buscam a gola",
+            "Trazem a perna para o peito",
+            "Levam a perna para longe",
+            "Abraçam a outra perna dele"
           ],
           "correta": 1,
           "explicacoes": [
-            "Chave reta (PE02) vem antes do toe hold na sequência.",
-            "Certo: o kneebar (PE03) é a sequência natural do toe hold.",
-            "Entrada pela meia guarda (PE12) é o início do caminho.",
-            "Defesa da chave reta (PE10) é o lado de quem sofre o ataque."
-          ],
-          "tecnica_relacionada": "PE03"
+            "A gola está longe.",
+            "Reta e abraçada, ela pede a chave de joelho.",
+            "Você larga a chance.",
+            "A que ficou reta é a que está na sua mão."
+          ]
         },
         {
-          "id": "PE04-Q6",
-          "tipo": "situacao",
-          "enunciado": "Na luta, ele senta e puxa o pé. O que mantém o toe hold vivo?",
+          "id": "PE04-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.3"
+          ],
+          "enunciado": "Você sente resistência e dá um tranco no pé. O que ele não tem tempo de fazer?",
           "alternativas": [
-            "Joelho preso e a figura quatro bem fechada",
-            "Soltar o joelho para acompanhar o giro dele",
-            "Girar o pé mais rápido para vencer a reação",
-            "Trocar a pegada para o meio do pé"
+            "Bater antes da lesão",
+            "Levantar do chão",
+            "Atacar o seu pé",
+            "Fechar a guarda"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: joelho preso e figura fechada mantêm o controle.",
-            "Soltar o joelho tira o controle e libera a fuga.",
-            "Girar mais rápido é perigoso e não resolve o controle.",
-            "Meio do pé é o erro comum da pegada."
+            "Girando devagar, ele escolhe a hora.",
+            "Preso, ele não levanta.",
+            "Atacar não é o problema.",
+            "A guarda não protege o pé."
+          ]
+        },
+        {
+          "id": "PE04-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "PE02.passos.1",
+            "passos.2"
           ],
-          "tecnica_relacionada": "PE03"
+          "enunciado": "A chave reta usa o antebraço no tendão. O que fecha a pegada aqui?",
+          "alternativas": [
+            "A mão no próprio punho",
+            "Uma mão batendo na outra palma",
+            "A mão na própria gola",
+            "A mão no joelho dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Os dois braços viram uma chave só.",
+            "Fecha a reta, não esta.",
+            "Funciona em outro ataque.",
+            "O joelho é preso com as pernas."
+          ]
         },
         {
           "id": "PE04-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual a diferença entre o toe hold e a chave de pé reta?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.1",
+            "passos.2"
+          ],
+          "enunciado": "A primeira mão está no pé. Por onde vai o segundo braço?",
           "alternativas": [
-            "O toe hold usa o antebraço no tendão; a reta, a figura quatro",
-            "Os dois hiperestendem o tornozelo do mesmo jeito",
-            "O toe hold ataca o joelho e a reta, o calcanhar",
-            "O toe hold gira o pé em figura quatro; a reta usa o antebraço"
+            "Por dentro, em volta da coxa",
+            "Por trás do calcanhar",
+            "Por cima dos dedos",
+            "Por baixo do joelho"
           ],
-          "correta": 3,
+          "correta": 1,
           "explicacoes": [
-            "Troca as pegadas: o antebraço no tendão é da reta.",
-            "Só a reta hiperestende o tornozelo; o toe hold torce.",
-            "Nenhuma das duas ataca o joelho ou o calcanhar.",
-            "Certo: toe hold torce o pé; a reta (PE02) estende o tornozelo com o antebraço."
-          ],
-          "tecnica_relacionada": "PE02"
+            "Não fecha com o punho.",
+            "Ele volta e agarra o punho da primeira mão.",
+            "Já existe uma mão ali.",
+            "Longe do pé."
+          ]
         },
         {
           "id": "PE04-Q8",
-          "tipo": "situacao",
-          "enunciado": "Você gira o pé dele em figura quatro. Qual é a velocidade correta no treino?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.1",
+            "reacao_parceiro"
+          ],
+          "enunciado": "A pegada estava ótima, mas ele rolou com o pé e escapou. O que faltou?",
           "alternativas": [
-            "Rápida, para ele não ter tempo de reagir",
-            "Média, parando só se ele bater duas vezes",
-            "Devagar, parando ao primeiro toque ou aviso dele",
-            "Em tranco curto, para sentir o limite dele"
+            "O joelho dele, preso",
+            "A força, no giro",
+            "O seu peso, entre os ombros",
+            "O punho seu, mais alto"
           ],
-          "correta": 2,
+          "correta": 0,
           "explicacoes": [
-            "Girar rápido lesiona antes de ele conseguir bater.",
-            "Esperar duas batidas ignora o primeiro aviso.",
-            "Certo: devagar e parar ao primeiro sinal.",
-            "Tranco curto é o jeito mais comum de machucar o pé."
-          ],
-          "tecnica_relacionada": "PE04"
+            "Com a perna travada, ele não consegue rolar com o pé.",
+            "Mais força machuca.",
+            "A cabeça não prende.",
+            "A mão estava certa."
+          ]
         }
       ],
-      "ancora_memoria": "Mão perto dos dedos, figura quatro, gira devagar.",
-      "dica_drill": "1 minuto em dupla, sem girar: do ashi garami, segure o pé perto dos dedos e feche a figura quatro. O parceiro confere a mão. Troque de pé."
+      "ancora_memoria": "Mão perto dos dedos, braço por trás, figura quatro, joelho preso, giro lento.",
+      "dica_drill": "Um minuto: feche a figura quatro e solte sem girar."
     }
   },
   {
@@ -987,164 +1116,196 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "quiz": {
       "id_tecnica": "PE05",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-14.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-14-a.json",
       "perguntas": [
         {
           "id": "PE05-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Você está no truck com a canela atrás do joelho dele. O que o calf slicer busca?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.0"
+          ],
+          "enunciado": "Você está no truck, com a perna dele presa. Onde entra a sua canela?",
           "alternativas": [
-            "Hiperestender o joelho com o quadril acima dele",
-            "Esmagar a panturrilha com uma cunha",
-            "Torcer o pé para dentro em figura quatro",
-            "Girar o calcanhar para dentro a partir do saddle"
+            "Atrás da perna, no meio do músculo",
+            "Na frente, em cima do joelho",
+            "No fim, em cima do tornozelo",
+            "Atrás do joelho, no fundo da dobra"
           ],
-          "correta": 1,
+          "correta": 3,
           "explicacoes": [
-            "Hiperestender o joelho é o kneebar (PE03).",
-            "Certo: a canela vira a cunha que esmaga a panturrilha.",
-            "Figura quatro no pé é o toe hold (PE04).",
-            "Girar o calcanhar é a chave interna (PE07)."
-          ],
-          "tecnica_relacionada": "PE03"
+            "No músculo só incomoda.",
+            "Na frente a perna não dobra.",
+            "Lá vão as mãos.",
+            "Ali o osso vira a cunha."
+          ]
         },
         {
           "id": "PE05-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Antes de dobrar a perna dele, o que precisa estar pronto?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Você dobrou a perna dele até o fim, e nada aconteceu. Como estava a canela?",
           "alternativas": [
-            "Canela funda atrás do joelho e tornozelo controlado",
-            "Coxa presa entre suas pernas e quadril alto",
-            "Figura quatro fechada perto dos dedos do pé",
-            "Saddle fechado com o calcanhar exposto"
+            "Torta, mas fechada na dobra",
+            "Firme, com o tornozelo preso",
+            "Rasa, quase fora da dobra",
+            "Funda, bem no meio da dobra"
           ],
-          "correta": 0,
+          "correta": 2,
           "explicacoes": [
-            "Certo: canela funda e tornozelo preso fecham o calf slicer.",
-            "Coxa presa e quadril alto são do kneebar (PE03).",
-            "Figura quatro nos dedos é do toe hold (PE04).",
-            "Saddle fechado é da chave interna (PE07)."
-          ],
-          "tecnica_relacionada": "CA03"
+            "Torta e funda ainda pega.",
+            "O tornozelo é outra parte.",
+            "Funda, ela não deixa a perna fechar.",
+            "Ele sentiria na hora."
+          ]
         },
         {
           "id": "PE05-Q3",
           "tipo": "principio",
-          "enunciado": "Por que a canela precisa ficar funda na dobra do joelho?",
+          "raciocinio": "explicar",
+          "apoio": [
+            "objetivo",
+            "passos.2"
+          ],
+          "enunciado": "De onde vem a pressão desta finalização?",
           "alternativas": [
-            "Evita que ele pise no seu pé",
-            "Deixa o tornozelo dele livre para girar",
-            "Mantém as costas dele coladas no chão",
-            "Vira a cunha que dobra a perna dele"
+            "A perna estica contra o quadril",
+            "O pé gira para dentro",
+            "O calcanhar gira para fora",
+            "A perna fecha em cima do osso"
           ],
           "correta": 3,
           "explicacoes": [
-            "Pisar no seu pé não é a preocupação desta chave.",
-            "Tornozelo livre atrapalha; você quer o tornozelo controlado.",
-            "As costas dele não são o foco aqui; o alvo é a perna.",
-            "Certo: canela funda é a alavanca do calf slicer."
-          ],
-          "tecnica_relacionada": "PE05"
+            "Isso é a chave de joelho.",
+            "Isso é o toe hold.",
+            "Isso é o heel hook.",
+            "O músculo fica espremido no meio."
+          ]
         },
         {
           "id": "PE05-Q4",
-          "tipo": "erro",
-          "enunciado": "Você coloca a canela rasa, perto da coxa dele. O que acontece?",
-          "alternativas": [
-            "A pressão passa para o calcanhar e dói mais",
-            "Você trava o joelho dele e vira kneebar",
-            "Sem alavanca, a perna dele estica e escapa",
-            "Ele gira e fica nas suas costas"
-          ],
-          "correta": 2,
-          "explicacoes": [
-            "A pressão não migra para o calcanhar; ela simplesmente não chega.",
-            "O kneebar precisa de coxa presa e quadril alto, não de canela rasa.",
-            "Certo: canela rasa é o erro comum e a alavanca some.",
-            "Ficar nas suas costas não é consequência direta de canela rasa."
-          ],
-          "tecnica_relacionada": "PE03"
-        },
-        {
-          "id": "PE05-Q5",
           "tipo": "continuacao",
-          "enunciado": "Ele estica a perna para fugir. Qual é a sequência mais direta?",
+          "raciocinio": "decidir",
+          "apoio": [
+            "PE03.passos.1",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Ele estica a perna com força para fugir da canela. O que as suas pernas prendem?",
           "alternativas": [
-            "Chave de calcanhar externa, pelo ashi garami",
-            "Kneebar, abraçando o joelho contra o peito",
-            "Defesa da chave reta, sentando e pisando",
-            "Entrada pela meia guarda, sentando com underhook"
-          ],
-          "correta": 1,
-          "explicacoes": [
-            "Chave externa (PE06) é de outra posição de entrada.",
-            "Certo: a ficha liga o calf slicer ao kneebar (PE03).",
-            "Defesa da chave reta (PE10) é o lado de quem é atacado.",
-            "Entrada pela meia guarda (PE12) é o início de outro caminho."
-          ],
-          "tecnica_relacionada": "PE03"
-        },
-        {
-          "id": "PE05-Q6",
-          "tipo": "situacao",
-          "enunciado": "Ele estica a perna quando você coloca a canela. O que faz?",
-          "alternativas": [
-            "Prende o tornozelo e dobra de volta",
-            "Solta a canela e persegue o pé dele",
-            "Gira o corpo para o lado do joelho dele",
-            "Puxa rápido antes que ele estique"
-          ],
-          "correta": 0,
-          "explicacoes": [
-            "Certo: tornozelo preso e perna dobrada sobre a canela.",
-            "Soltar a canela perde a cunha que você já tinha.",
-            "Girar o corpo com o joelho dele preso é perigoso.",
-            "Puxar rápido machuca antes de ele poder bater."
-          ],
-          "tecnica_relacionada": "PE05"
-        },
-        {
-          "id": "PE05-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual a diferença entre o calf slicer e a chave de joelho?",
-          "alternativas": [
-            "O slicer usa o quadril alto; o kneebar, a canela",
-            "Os dois usam o pé dele na axila",
-            "O slicer gira o calcanhar e o kneebar torce o pé",
-            "O slicer usa a canela de cunha; o kneebar, o quadril alto"
+            "O pescoço do lado esticado",
+            "O próprio pé",
+            "O chão, para sair",
+            "A coxa da perna esticada"
           ],
           "correta": 3,
           "explicacoes": [
-            "Troca os apoios: o quadril alto é do kneebar.",
-            "Pé na axila é da chave reta (PE02).",
-            "Nenhum dos dois gira calcanhar nem torce o pé.",
-            "Certo: canela de cunha no slicer; quadril sobre o joelho no kneebar (PE03)."
+            "Longe das suas pernas.",
+            "Prender você não ajuda.",
+            "Você larga a perna.",
+            "Perna reta e coxa presa pedem a chave de joelho."
+          ]
+        },
+        {
+          "id": "PE05-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.1"
           ],
-          "tecnica_relacionada": "PE03"
+          "enunciado": "O tornozelo ficou solto. O que ele faz com a perna?",
+          "alternativas": [
+            "Dobra e aperta a cunha",
+            "Estica e escapa da canela",
+            "Gira e prende a sua mão",
+            "Cruza e fecha as pernas"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Ele não vai ajudar você.",
+            "Com o tornozelo na mão, ela não abre.",
+            "O caminho simples é esticar.",
+            "A outra perna está longe."
+          ]
+        },
+        {
+          "id": "PE05-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "PE02.passos.2",
+            "passos.3"
+          ],
+          "enunciado": "Na chave reta você arqueia para trás. O que faz a força aqui?",
+          "alternativas": [
+            "Puxar o pé para o quadril dele",
+            "Levar o pé dele para o lado",
+            "Empurrar o pé para longe",
+            "Levantar o joelho do chão"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Fechar a perna, e não esticar.",
+            "Torcer é outra chave.",
+            "Isso abre a dobra.",
+            "O joelho só acompanha."
+          ]
+        },
+        {
+          "id": "PE05-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.2"
+          ],
+          "enunciado": "A canela está funda, e a perna começa a fechar. Como continuar?",
+          "alternativas": [
+            "Com força, enquanto ele não bate",
+            "De uma vez, antes que ele fuja",
+            "Parado, até ele cansar",
+            "Bem devagar, esperando o tapa"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "O silêncio não é sinal de folga.",
+            "Tranco machuca.",
+            "Parado, ele estica.",
+            "A dor pode chegar depois da lesão."
+          ]
         },
         {
           "id": "PE05-Q8",
-          "tipo": "situacao",
-          "enunciado": "Qual a forma correta de puxar no calf slicer, no treino?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.1",
+            "reacao_parceiro"
+          ],
+          "enunciado": "A canela estava funda, mas a perna dele abriu e saiu. O que a sua mão não tinha?",
           "alternativas": [
-            "Puxar rápido para ele não esticar a perna",
-            "Puxar até a perna dele parar de dobrar",
-            "Puxar devagar e soltar no primeiro toque dele",
-            "Puxar devagar, mas girando o corpo com ele preso"
+            "O joelho dele",
+            "O tornozelo da mesma perna",
+            "A gola dele",
+            "O outro pé dele"
           ],
-          "correta": 2,
+          "correta": 1,
           "explicacoes": [
-            "Rápido machuca antes de ele conseguir bater.",
-            "Levar a perna ao limite é esperar a lesão.",
-            "Certo: devagar e soltando no primeiro toque.",
-            "Girar o corpo com a perna presa torce o joelho."
-          ],
-          "tecnica_relacionada": "PE05"
+            "A canela já está lá.",
+            "É ele que mantém a perna dobrada.",
+            "A gola não segura perna.",
+            "A outra perna não abre esta."
+          ]
         }
       ],
-      "ancora_memoria": "Canela funda, tornozelo preso, puxa devagar.",
-      "dica_drill": "1 minuto em dupla, sem puxar: do truck, ponha a canela funda na dobra do joelho e prenda o tornozelo. O parceiro confere a profundidade. Troque de perna."
+      "ancora_memoria": "Canela na dobra, tornozelo preso, dobro a perna, puxo devagar.",
+      "dica_drill": "Um minuto: ponha a canela na dobra e tire. Sem puxar."
     }
   },
   {
@@ -1221,164 +1382,196 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "quiz": {
       "id_tecnica": "PE06",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-14.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-14-a.json",
       "perguntas": [
         {
           "id": "PE06-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Você tem o ashi garami com o joelho dele preso. O que a chave de calcanhar externa busca?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.0"
+          ],
+          "enunciado": "O calcanhar dele apareceu. O que conferir antes de tocar nele?",
           "alternativas": [
-            "Hiperestender o tornozelo com o antebraço",
-            "Girar o calcanhar para fora",
-            "Hiperestender o joelho com o quadril alto",
-            "Esmagar a panturrilha com a canela"
+            "Se o braço dele está bem livre",
+            "Se a gola está perto",
+            "Se o joelho dele está bem preso",
+            "Se a sua cabeça está bem baixa"
           ],
-          "correta": 1,
+          "correta": 2,
           "explicacoes": [
-            "Hiperestender o tornozelo é a chave reta (PE02).",
-            "Certo: a chave externa gira o calcanhar para fora.",
-            "Hiperestender o joelho é o kneebar (PE03).",
-            "Esmagar a panturrilha é o calf slicer (PE05)."
-          ],
-          "tecnica_relacionada": "PE07"
+            "O braço dele não decide.",
+            "É uma técnica sem kimono.",
+            "Sem isso, ele roda e a chave some ou machuca.",
+            "Isso não controla a perna."
+          ]
         },
         {
           "id": "PE06-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual posição precisa estar pronta antes de fechar as mãos?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "passos.3"
+          ],
+          "enunciado": "Você girou, e o joelho dele escapou no meio. Com o que você fez força?",
           "alternativas": [
-            "Joelho preso e calcanhar exposto",
-            "Pé na axila com o antebraço no tendão",
-            "Canela atrás do joelho e tornozelo preso",
-            "Quadril acima do joelho e coxa abraçada"
+            "Com as pernas fechadas",
+            "Só com os braços",
+            "Com o tronco inteiro",
+            "Com o quadril perto"
           ],
-          "correta": 0,
+          "correta": 1,
           "explicacoes": [
-            "Certo: sem o joelho travado ele gira e escapa, e sem o calcanhar à mostra não há pegada.",
-            "Pé na axila é da chave reta (PE02).",
-            "Canela atrás do joelho é do calf slicer (PE05).",
-            "Quadril acima do joelho é do kneebar (PE03)."
-          ],
-          "tecnica_relacionada": "PE01"
+            "Elas seguram o joelho.",
+            "O tronco gira, e as pernas continuam apertando.",
+            "O tronco é o certo.",
+            "Perto ajuda."
+          ]
         },
         {
           "id": "PE06-Q3",
           "tipo": "principio",
-          "enunciado": "O que dá a alavanca na chave de calcanhar externa?",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.1"
+          ],
+          "enunciado": "Por que o calcanhar fica na dobra do cotovelo, e não na mão?",
           "alternativas": [
-            "Força dos braços puxando o pé para trás",
-            "Peso do corpo em cima do tornozelo dele",
-            "Pé dele apoiado no seu ombro",
-            "Joelho preso pelas pernas e calcanhar no cotovelo"
+            "O pé dele fica mais solto",
+            "O braço inteiro fica livre",
+            "A dobra segura sem fazer força",
+            "A dobra puxa o joelho para cima"
           ],
-          "correta": 3,
+          "correta": 2,
           "explicacoes": [
-            "Puxar só com os braços é o erro comum e solta o joelho.",
-            "O peso no tornozelo não é a mecânica da chave de calcanhar.",
-            "Pé no ombro é apoio do kneebar, não da chave de calcanhar.",
-            "Certo: pernas controlam o joelho e o calcanhar fica na dobra do cotovelo."
-          ],
-          "tecnica_relacionada": "PE06"
+            "Solto não há controle.",
+            "Ele fica ocupado, segurando.",
+            "A mão cansa e escorrega; a dobra não.",
+            "O joelho está nas pernas."
+          ]
         },
         {
           "id": "PE06-Q4",
-          "tipo": "erro",
-          "enunciado": "Você gira só com os braços e solta o joelho dele. O que acontece?",
-          "alternativas": [
-            "A chave fecha mais forte e ele bate cedo",
-            "O calcanhar sai da dobra e vira chave reta",
-            "Ele acompanha a rotação e tira a perna",
-            "Ele perde o equilíbrio e você monta"
-          ],
-          "correta": 2,
-          "explicacoes": [
-            "Soltar o joelho tira a alavanca; não aumenta a pressão.",
-            "O calcanhar saindo não vira a chave reta sozinho.",
-            "Certo: joelho solto deixa ele acompanhar o giro e sair.",
-            "Montar não é consequência de soltar o joelho."
-          ],
-          "tecnica_relacionada": "PE01"
-        },
-        {
-          "id": "PE06-Q5",
           "tipo": "continuacao",
-          "enunciado": "Ele gira o corpo para aliviar a chave externa. Qual ataque vem em seguida, também de calcanhar?",
+          "raciocinio": "decidir",
+          "apoio": [
+            "PE07.passos.0",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Ele gira para aliviar, e a sua perna passa para o lado de dentro. O que montar?",
           "alternativas": [
-            "Chave de pé reta, com antebraço no tendão",
-            "Heel hook interno, pelo saddle",
-            "Chave de joelho, abraçando a perna no peito",
-            "Esmaga-panturrilha, com a canela de cunha"
+            "O 100 kg",
+            "O saddle",
+            "A guarda fechada",
+            "A montada"
           ],
           "correta": 1,
           "explicacoes": [
-            "Chave reta (PE02) ataca o tornozelo, não é de calcanhar.",
-            "Certo: a ficha liga a externa à interna (PE07).",
-            "Kneebar (PE03) ataca o joelho, não é de calcanhar.",
-            "Calf slicer (PE05) ataca a panturrilha, não o calcanhar."
-          ],
-          "tecnica_relacionada": "PE07"
+            "Você larga a perna.",
+            "O controle fica mais forte que no ashi comum.",
+            "Você está preso na perna dele.",
+            "Longe dali."
+          ]
         },
         {
-          "id": "PE06-Q6",
-          "tipo": "situacao",
-          "enunciado": "O calcanhar está exposto, mas o joelho dele continua escapando. O que você ajusta?",
+          "id": "PE06-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2"
+          ],
+          "enunciado": "A dor demora a aparecer nesta chave. O que isso pede de quem defende?",
           "alternativas": [
-            "Fecha as pernas em volta do joelho antes de pegar",
-            "Fecha as mãos e gira, o joelho acompanha",
-            "Pega o calcanhar primeiro, prende o joelho depois",
-            "Abre as pernas para dar espaço ao calcanhar"
-          ],
-          "correta": 0,
-          "explicacoes": [
-            "Certo: primeiro o joelho preso, depois a pegada.",
-            "Girar com o joelho solto é o erro comum e ele escapa.",
-            "Inverter a ordem deixa o joelho livre para fugir.",
-            "Abrir as pernas solta o joelho e a perna sai."
-          ],
-          "tecnica_relacionada": "PE01"
-        },
-        {
-          "id": "PE06-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual a diferença entre a chave de calcanhar externa e a interna?",
-          "alternativas": [
-            "A externa sai do saddle; a interna, do ashi garami",
-            "As duas saem do truck, com a mesma pegada",
-            "A externa ataca o tornozelo e a interna, o joelho",
-            "A externa sai do ashi garami; a interna, do saddle"
-          ],
-          "correta": 3,
-          "explicacoes": [
-            "Troca as entradas: o saddle é da interna.",
-            "Nenhuma sai do truck; o truck é do calf slicer.",
-            "As duas atacam o joelho girando o calcanhar.",
-            "Certo: externa pelo ashi garami; interna (PE07) pelo saddle fechado."
-          ],
-          "tecnica_relacionada": "PE07"
-        },
-        {
-          "id": "PE06-Q8",
-          "tipo": "situacao",
-          "enunciado": "Antes de treinar chave de calcanhar com um parceiro, o que combinar?",
-          "alternativas": [
-            "Bater só quando sentir muita dor",
-            "Aplicar com tranco para testar a reação",
-            "Aplicar devagar e bater cedo",
-            "Girar o corpo para aumentar a pressão"
+            "Respirar fundo e resistir",
+            "Girar cedo, com toda a força",
+            "Bater antes de doer",
+            "Esperar a dor, e então bater"
           ],
           "correta": 2,
           "explicacoes": [
-            "Esperar muita dor é tarde: o dano vem antes.",
-            "Tranco é o jeito mais comum de lesionar o joelho.",
-            "Certo: devagar e bater cedo, porque o joelho lesiona sem dor.",
-            "Girar o corpo com o joelho preso aumenta o risco."
+            "Resistindo, a chave fecha.",
+            "Girar preso é o que lesiona.",
+            "O joelho machuca primeiro.",
+            "Aí já passou da hora."
+          ]
+        },
+        {
+          "id": "PE06-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "PE07.passos.0",
+            "passos.0"
           ],
-          "tecnica_relacionada": "PE11"
+          "enunciado": "A chave interna parte do saddle. De onde sai a externa?",
+          "alternativas": [
+            "Do ashi garami, com o pé no quadril",
+            "Do 100 kg, com o peito em cima",
+            "Do lockdown",
+            "Da montada"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "O calcanhar aparece do lado de fora.",
+            "Dali não se controla a perna.",
+            "Prende a perna, sem mostrar o calcanhar.",
+            "O pé está longe."
+          ]
+        },
+        {
+          "id": "PE06-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "passos.1"
+          ],
+          "enunciado": "O calcanhar está na dobra do cotovelo. O que as mãos fazem?",
+          "alternativas": [
+            "Fecham uma na outra, no peito",
+            "Se afastam uma da outra",
+            "Fecham em volta dos dedos",
+            "Fecham em volta do joelho dele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Fechadas, o calcanhar fica preso no peito.",
+            "Abertas, o calcanhar sai.",
+            "Dedo não é a pegada.",
+            "As pernas já cuidam dele."
+          ]
+        },
+        {
+          "id": "PE06-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.0",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Ele rodou duas vezes e ficou de pé, livre. O que as suas pernas deixaram?",
+          "alternativas": [
+            "O joelho dele rodar",
+            "O pé dele parado",
+            "O braço dele preso",
+            "O quadril dele ficar baixo"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Apertado entre as suas, ele não acompanha o giro.",
+            "Parado, ele não sairia.",
+            "O braço não estava nelas.",
+            "No chão ele roda menos."
+          ]
         }
       ],
-      "ancora_memoria": "Joelho preso primeiro, calcanhar depois.",
-      "dica_drill": "1 minuto em dupla, sem pressão: do ashi garami, feche o joelho dele entre as pernas e só então encoste o calcanhar na dobra do cotovelo. O parceiro confere a ordem. Troque."
+      "ancora_memoria": "Joelho preso, calcanhar na dobra, mãos fechadas, giro lento do tronco.",
+      "dica_drill": "Um minuto: prenda, encoste o braço e solte. Nunca gire no treino leve."
     }
   },
   {
@@ -1449,164 +1642,196 @@
     },
     "quiz": {
       "id_tecnica": "PE07",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-14.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-14-a.json",
       "perguntas": [
         {
           "id": "PE07-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Você está no saddle fechado e o calcanhar dele está exposto. O que a chave interna busca?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.0"
+          ],
+          "enunciado": "Você quer o calcanhar por dentro. O que fechar antes de tudo?",
           "alternativas": [
-            "Hiperestender o tornozelo com o antebraço",
-            "Girar o calcanhar para dentro",
-            "Esmagar a panturrilha com a canela",
-            "Torcer o pé em figura quatro, perto dos dedos"
+            "As mãos, em volta dos dedos",
+            "O abraço, em volta do pescoço",
+            "O abraço, em volta do quadril",
+            "As pernas, em volta da coxa"
           ],
-          "correta": 1,
+          "correta": 3,
           "explicacoes": [
-            "Hiperestender o tornozelo é a chave reta (PE02).",
-            "Certo: a chave interna gira o calcanhar para dentro.",
-            "Esmagar a panturrilha é o calf slicer (PE05).",
-            "Figura quatro no pé é o toe hold (PE04)."
-          ],
-          "tecnica_relacionada": "PE06"
+            "Dedo não é alvo.",
+            "Nada a ver com a perna.",
+            "Ele ainda tira o joelho.",
+            "O saddle prende o joelho para você."
+          ]
         },
         {
           "id": "PE07-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual posição precisa estar pronta antes de pegar o calcanhar?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Ele estava girando, você aplicou mesmo assim, e perdeu o joelho. O que devia ter feito?",
           "alternativas": [
-            "Saddle fechado e calcanhar exposto",
-            "Ashi garami com o pé dele na axila",
-            "Truck com a canela atrás do joelho",
-            "Meia guarda por baixo com underhook"
+            "Girar mais forte para o mesmo lado",
+            "Fechar os joelhos antes de girar",
+            "Abrir os joelhos antes de girar",
+            "Seguir só com os braços"
           ],
-          "correta": 0,
+          "correta": 1,
           "explicacoes": [
-            "Certo: o saddle prende o joelho e expõe o calcanhar.",
-            "Pé na axila é da chave reta (PE02).",
-            "Truck com canela é do calf slicer (PE05).",
-            "Meia guarda com underhook é a entrada do ashi garami (PE12)."
-          ],
-          "tecnica_relacionada": "PE08"
+            "É assim que se lesiona alguém.",
+            "Quem gira solto machuca ou perde.",
+            "O pé sozinho sai.",
+            "Sem pernas não há controle."
+          ]
         },
         {
           "id": "PE07-Q3",
           "tipo": "principio",
-          "enunciado": "Por que fechar o saddle antes de pegar o calcanhar?",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "objetivo"
+          ],
+          "enunciado": "Por que esta chave é tratada como a mais perigosa?",
           "alternativas": [
-            "Deixa o quadril dele livre para você arquear",
-            "Libera as mãos para segurar a gola dele",
-            "Evita que ele pise no seu quadril",
-            "Prende o joelho e impede o giro dele"
-          ],
-          "correta": 3,
-          "explicacoes": [
-            "Quadril livre não ajuda nesta chave de rotação.",
-            "Gola não faz parte desta técnica.",
-            "Pisar no quadril é preocupação do ashi garami, não do saddle.",
-            "Certo: o saddle prende o joelho, a base da alavanca."
-          ],
-          "tecnica_relacionada": "PE08"
-        },
-        {
-          "id": "PE07-Q4",
-          "tipo": "erro",
-          "enunciado": "Você aplica a chave interna enquanto ele ainda gira e solta o joelho. O que acontece?",
-          "alternativas": [
-            "A chave fecha mais rápido e fica mais segura",
-            "O calcanhar sobe e vira kneebar",
-            "Ele escapa ou se machuca",
-            "Ele fica preso sem poder reagir"
-          ],
-          "correta": 2,
-          "explicacoes": [
-            "Soltar o joelho torna a chave mais perigosa, não mais segura.",
-            "O kneebar precisa de coxa presa, não surge de um calcanhar solto.",
-            "Certo: sem o joelho controlado, a fuga ou a lesão vêm.",
-            "Com o joelho solto ele reage e sai."
-          ],
-          "tecnica_relacionada": "PE08"
-        },
-        {
-          "id": "PE07-Q5",
-          "tipo": "continuacao",
-          "enunciado": "A chave interna não fecha e ele gira de barriga para baixo. Qual é a sequência mais direta?",
-          "alternativas": [
-            "Saddle, fechando o triângulo por dentro",
-            "Chave de joelho, abraçando a perna no peito",
-            "Chave de calcanhar externa, pelo ashi garami",
-            "Esmaga-panturrilha, pelo truck"
-          ],
-          "correta": 1,
-          "explicacoes": [
-            "O saddle (PE08) vem antes da chave interna.",
-            "Certo: a ficha liga a chave interna ao kneebar (PE03).",
-            "A externa (PE06) também vem antes na sequência.",
-            "O calf slicer (PE05) parte do truck, outra posição."
-          ],
-          "tecnica_relacionada": "PE03"
-        },
-        {
-          "id": "PE07-Q6",
-          "tipo": "situacao",
-          "enunciado": "Dentro do saddle, ele tenta girar de barriga para baixo. O que você faz?",
-          "alternativas": [
-            "Mantém o triângulo fechado",
-            "Abre o triângulo para acompanhar o giro",
-            "Solta o pé e agarra a gola dele",
-            "Gira junto sem controlar o joelho"
+            "O joelho está todo travado",
+            "O tornozelo não tem onde parar",
+            "O pé não tem como ser visto",
+            "O braço faz mais força"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: triângulo fechado e pé controlado seguram o joelho.",
-            "Abrir o triângulo é o erro comum e ele escapa.",
-            "Soltar o pé tira o controle; gola não ajuda aqui.",
-            "Girar sem o joelho controlado expõe o joelho a lesão."
-          ],
-          "tecnica_relacionada": "PE08"
+            "Travado, a torção vai inteira para dentro dele.",
+            "O perigo é no joelho.",
+            "A distância não muda o risco.",
+            "O braço faz pouca força."
+          ]
         },
         {
-          "id": "PE07-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual a diferença entre o saddle e a chave de calcanhar interna?",
-          "alternativas": [
-            "O saddle gira o calcanhar; a interna só prende",
-            "São a mesma coisa, só muda a pegada das mãos",
-            "A interna parte do ashi garami e o saddle, do truck",
-            "O saddle é o controle; a interna é a finalização"
+          "id": "PE07-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "PE03.passos.2",
+            "reacao_parceiro"
           ],
-          "correta": 3,
-          "explicacoes": [
-            "Troca as funções: quem gira o calcanhar é a chave interna.",
-            "Não são iguais: um é posição e o outro é finalização.",
-            "A interna parte do saddle, e o saddle vem do ashi garami.",
-            "Certo: o saddle (PE08) é a posição; a chave interna sai dela."
-          ],
-          "tecnica_relacionada": "PE08"
-        },
-        {
-          "id": "PE07-Q8",
-          "tipo": "situacao",
-          "enunciado": "Com o calcanhar na dobra do cotovelo, como você gira o tronco?",
+          "enunciado": "Ele vira de barriga para baixo, e a perna fica reta. Para onde vai o seu quadril?",
           "alternativas": [
-            "Rápido, para ele não girar",
-            "Até sentir o joelho dele travar",
-            "Devagar, parando no primeiro toque dele",
-            "Com um tranco curto, para testar"
+            "Para o lado da cabeça",
+            "Para baixo do tornozelo",
+            "Para cima do joelho dele",
+            "Para longe da perna dele"
           ],
           "correta": 2,
           "explicacoes": [
-            "Rápido machuca o joelho antes de ele bater.",
-            "Esperar o joelho travar já é tarde: a lesão vem antes da dor.",
-            "Certo: devagar e parando ao primeiro sinal.",
-            "Tranco curto é o jeito comum de lesionar."
+            "Você sai da perna.",
+            "Baixo, sem alavanca.",
+            "Daí sai a chave de joelho.",
+            "Longe você perde tudo."
+          ]
+        },
+        {
+          "id": "PE07-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2"
           ],
-          "tecnica_relacionada": "PE11"
+          "enunciado": "O parceiro não sente dor e brinca que está tudo bem. O que você faz?",
+          "alternativas": [
+            "Gira mais um pouco",
+            "Para ali, sem girar mais",
+            "Pede para ele girar",
+            "Gira rápido e solta"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "É assim que o ligamento vai.",
+            "A falta de dor não quer dizer segurança.",
+            "Girar preso machuca.",
+            "Tranco é o pior jeito."
+          ]
+        },
+        {
+          "id": "PE07-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "PE06.passos.0",
+            "objetivo"
+          ],
+          "enunciado": "Na chave externa, o calcanhar vai para fora. Para onde ele vai aqui?",
+          "alternativas": [
+            "Para baixo",
+            "Para dentro",
+            "Para o lado de trás",
+            "Para o lado de cima"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Não há alavanca.",
+            "E o joelho, no saddle, não acompanha.",
+            "Isso estica o pé, como na reta.",
+            "Levantar não torce."
+          ]
+        },
+        {
+          "id": "PE07-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.1",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "O saddle está fechado, e o calcanhar aparece. Que parte do braço o recebe?",
+          "alternativas": [
+            "A dobra do cotovelo",
+            "A palma da mão",
+            "O ombro",
+            "A axila"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Fundo ali, ele não escorrega.",
+            "A mão cansa e solta.",
+            "O ombro recebe o pé na chave de joelho.",
+            "A axila é da chave reta."
+          ]
+        },
+        {
+          "id": "PE07-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "reacao_parceiro",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Ele girou de barriga e tirou a perna inteira. O que estava aberto?",
+          "alternativas": [
+            "O braço dele",
+            "A pegada das mãos",
+            "O triângulo das pernas",
+            "A sua guarda"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "O braço não prende a perna.",
+            "As mãos não seguram a perna inteira.",
+            "Fechado, ele leva você junto no giro.",
+            "Aqui não há guarda."
+          ]
         }
       ],
-      "ancora_memoria": "Saddle fechado, joelho preso, gira devagar.",
-      "dica_drill": "1 minuto em dupla, sem girar: entre no saddle, feche o triângulo e controle o pé. Quando ele tentar girar de barriga para baixo, aperte o triângulo e solte. Troque de perna."
+      "ancora_memoria": "Saddle fechado, calcanhar na dobra, mãos fechadas, joelhos juntos, giro lento.",
+      "dica_drill": "Um minuto: feche o saddle e abra. Sem girar o tronco."
     }
   },
   {
@@ -1680,164 +1905,197 @@
     },
     "quiz": {
       "id_tecnica": "PE08",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-14.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-14-a.json",
       "perguntas": [
         {
           "id": "PE08-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Você está no ashi garami e quer controlar o joelho dele. O que o saddle faz?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Você está no ashi garami e quer mais controle do joelho. Por onde passa a sua perna?",
           "alternativas": [
-            "Cruza os pés atrás da cintura dele",
-            "Fecha um triângulo de pernas por dentro",
-            "Prende o pé na axila para esticar o tornozelo",
-            "Abraça a perna no peito para o joelho"
+            "Por baixo das suas costas",
+            "Por cima do peito dele",
+            "Por fora, ao lado do quadril",
+            "Por dentro das pernas dele"
           ],
-          "correta": 1,
+          "correta": 3,
           "explicacoes": [
-            "Cruzar os pés na cintura é guarda fechada, não o saddle.",
-            "Certo: o triângulo por dentro prende o joelho.",
-            "Pé na axila é da chave reta (PE02).",
-            "Abraçar a perna no peito prepara o kneebar (PE03)."
-          ],
-          "tecnica_relacionada": "PE07"
+            "Não prende nada.",
+            "Perto do peito ela é tirada.",
+            "Fica no ashi comum.",
+            "Dali ela fecha com a outra em volta da coxa."
+          ]
         },
         {
           "id": "PE08-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual caminho leva ao saddle?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "passos.1"
+          ],
+          "enunciado": "As pernas estavam em volta da coxa, e ele tirou o joelho mesmo assim. O que faltou?",
           "alternativas": [
-            "Entrada pelo ashi garami ou pelo backstep",
-            "Entrada pelas costas, com cinto e ganchos",
-            "Entrada pela montada, com os joelhos no chão",
-            "Entrada pela guarda fechada, com a gola"
+            "Fechar uma perna na outra",
+            "Levantar as duas para o alto",
+            "Virar as duas para o lado",
+            "Abrir uma perna longe da outra"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: a ficha indica entrada pelo ashi garami ou pelo backstep.",
-            "Costas com ganchos é outra posição.",
-            "Montada é posição de cima, distante do saddle.",
-            "Guarda fechada com gola não leva à perna dele."
-          ],
-          "tecnica_relacionada": "PE01"
+            "Sem fechar, o joelho acha a saída.",
+            "No alto elas não apertam.",
+            "Virar não fecha.",
+            "Aberto é o defeito."
+          ]
         },
         {
           "id": "PE08-Q3",
           "tipo": "principio",
-          "enunciado": "Qual detalhe do corpo faz o saddle prender o joelho?",
+          "raciocinio": "explicar",
+          "apoio": [
+            "objetivo",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Por que o joelho dele fica mais preso aqui que no ashi garami?",
           "alternativas": [
-            "Quadril colado no chão e pernas abertas",
-            "Corpo reto, de frente para ele",
-            "Pés cruzados atrás da cabeça dele",
-            "Joelhos juntos e corpo em ângulo"
+            "O seu pé empurra o quadril",
+            "O seu peso esmaga o peito",
+            "As duas pernas suas cercam a coxa",
+            "A sua mão puxa a gola"
           ],
-          "correta": 3,
+          "correta": 2,
           "explicacoes": [
-            "Pernas abertas soltam o joelho dele.",
-            "De frente e reto, você perde o ângulo e o triângulo.",
-            "Pés atrás da cabeça não prendem o joelho.",
-            "Certo: joelhos juntos e corpo em ângulo (quadril) fecham o triângulo."
-          ],
-          "tecnica_relacionada": "PE08"
+            "Isso é do ashi garami.",
+            "Você está nas pernas.",
+            "Cercado, o joelho perde todas as saídas.",
+            "Não há gola aqui."
+          ]
         },
         {
           "id": "PE08-Q4",
-          "tipo": "erro",
-          "enunciado": "Seu triângulo de pernas está aberto no saddle. O que ele faz?",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "PE07.passos.1",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Ele gira de barriga, e o calcanhar aparece perto do seu peito. O que ele permite, se a regra e o professor deixarem?",
           "alternativas": [
-            "Fica preso, pois o pé está controlado",
-            "Passa para as suas costas na hora",
-            "Tira o joelho e escapa",
-            "Perde a base e cai de lado"
+            "Afastar o calcanhar do peito",
+            "Soltar e buscar as costas",
+            "Encaixar o calcanhar no braço",
+            "Prender embaixo da cabeça"
           ],
           "correta": 2,
           "explicacoes": [
-            "Com o triângulo aberto o pé controlado não segura o joelho.",
-            "Ir às suas costas não decorre de um triângulo aberto.",
-            "Certo: triângulo aberto é o erro comum e o joelho sai.",
-            "Ele não perde a base; você é que perde o controle."
-          ],
-          "tecnica_relacionada": "PE11"
+            "Você perde o controle do pé.",
+            "O controle da perna vale mais.",
+            "É a entrada da chave interna.",
+            "A cabeça não controla nada."
+          ]
         },
         {
           "id": "PE08-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Com o saddle fechado e o calcanhar exposto, qual é a sequência mais direta?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.3",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "A outra perna dele ficou solta. O que ele faz com ela?",
           "alternativas": [
-            "Chave de pé reta, pelo ashi garami",
-            "Chave de calcanhar interna",
-            "Esmaga-panturrilha, pelo truck",
-            "Toe hold, segurando perto dos dedos"
-          ],
-          "correta": 1,
-          "explicacoes": [
-            "Chave reta (PE02) sai do ashi garami, não do saddle.",
-            "Certo: a ficha liga o saddle à chave interna (PE07).",
-            "Calf slicer (PE05) sai do truck, outra posição.",
-            "Toe hold (PE04) sai do ashi garami e não está ligado ao saddle."
-          ],
-          "tecnica_relacionada": "PE07"
-        },
-        {
-          "id": "PE08-Q6",
-          "tipo": "situacao",
-          "enunciado": "Ele tenta girar de barriga para baixo para sair do saddle. O que você faz?",
-          "alternativas": [
-            "Aperta o triângulo e controla o pé",
-            "Abre o triângulo para deixar ele girar",
-            "Solta o pé e segura a gola dele",
-            "Gira o corpo com ele para manter a pegada"
-          ],
-          "correta": 0,
-          "explicacoes": [
-            "Certo: apertar o triângulo e controlar o pé segura o joelho.",
-            "Abrir o triângulo é o erro comum.",
-            "Soltar o pé tira o controle do joelho.",
-            "Girar com o joelho preso é perigoso para ele."
-          ],
-          "tecnica_relacionada": "PE07"
-        },
-        {
-          "id": "PE08-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual a diferença entre o saddle e o ashi garami?",
-          "alternativas": [
-            "O ashi garami fecha o triângulo, focando o joelho",
-            "O saddle usa o pé dele no seu quadril de apoio",
-            "Os dois focam o tornozelo, mudando só o lado",
-            "O saddle fecha o triângulo por dentro, focando o joelho"
+            "Prende o seu pescoço",
+            "Cruza e fica mais preso",
+            "Estica e deixa parada no chão",
+            "Empurra você e abre espaço"
           ],
           "correta": 3,
           "explicacoes": [
-            "Troca os nomes: o triângulo por dentro é do saddle.",
-            "Pé no quadril é do ashi garami (PE01).",
-            "O saddle foca o joelho, não o tornozelo.",
-            "Certo: o saddle prende o joelho por dentro com triângulo."
-          ],
-          "tecnica_relacionada": "PE01"
+            "O pescoço está longe.",
+            "Ele usaria a perna melhor.",
+            "Ninguém espera nesse aperto.",
+            "Presa também, ele não tem com que empurrar."
+          ]
         },
         {
-          "id": "PE08-Q8",
-          "tipo": "situacao",
-          "enunciado": "No saddle fechado, ele gira forte e o joelho dele fica preso. O que faz?",
+          "id": "PE08-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "GM06.passos.2",
+            "objetivo"
+          ],
+          "enunciado": "Na 50/50 os dois ficam iguais. O que o saddle tem de melhor?",
           "alternativas": [
-            "Aperta mais para ele não escapar",
-            "Gira junto para manter a chave",
-            "Solta o triângulo na hora",
-            "Segura até ele bater"
+            "A sua perna não fica presa",
+            "O quadril dele fica livre",
+            "O pé dele fica longe da mão",
+            "As suas pernas ficam presas nele"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Ele não tem a mesma arma de volta.",
+            "Livre, ele fugiria.",
+            "O pé fica perto.",
+            "Isso é a 50/50."
+          ]
+        },
+        {
+          "id": "PE08-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "O triângulo fechou. O que as mãos seguram?",
+          "alternativas": [
+            "O próprio pé",
+            "O punho dele",
+            "O pé dele",
+            "O chão ao seu lado"
           ],
           "correta": 2,
           "explicacoes": [
-            "Apertar mais torce o joelho que está preso.",
-            "Girar junto aumenta a torção do joelho preso.",
-            "Certo: soltar o triângulo libera o joelho antes da lesão.",
-            "Esperar a batida deixa o joelho cedendo sem dor."
+            "A trava já se segura.",
+            "O punho não tira a perna.",
+            "Com ele na mão, a perna não estica nem gira.",
+            "O pé dele fica livre."
+          ]
+        },
+        {
+          "id": "PE08-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.2",
+            "reacao_parceiro"
           ],
-          "tecnica_relacionada": "PE11"
+          "enunciado": "Ele girou, e você ficou por baixo, sem ângulo. Como estava o seu corpo?",
+          "alternativas": [
+            "De lado, atravessado nele",
+            "Perto, colado na perna",
+            "Reto, em linha com o dele",
+            "Fechado, com os joelhos juntos"
+          ],
+          "correta": 2,
+          "explicacoes": [
+            "É o jeito certo.",
+            "Perto ajuda.",
+            "Atravessado, o giro dele não leva você.",
+            "Joelhos juntos seguram."
+          ]
         }
       ],
-      "ancora_memoria": "Triângulo por dentro, joelhos juntos.",
-      "dica_drill": "1 minuto em dupla: do ashi garami, passe para o saddle, feche o triângulo e controle o pé. Parceiro tenta virar de barriga para baixo; você aperta e solta. Troque."
+      "ancora_memoria": "Perna por dentro, fecho o triângulo, seguro o pé, prendo a outra perna.",
+      "dica_drill": "Um minuto: do ashi garami, feche o saddle e volte."
     }
   },
   {
@@ -1897,159 +2155,195 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "quiz": {
       "id_tecnica": "PE09",
-      "aprovado_em": "2026-12-17",
-      "origem": "inbox/quiz/PE09.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-14-a.json",
       "perguntas": [
         {
           "id": "PE09-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Você está passando a guarda e o pé de fora dele encosta no seu quadril. Qual é a ideia do Estima lock?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "prerequisito"
+          ],
+          "enunciado": "Ele encostou o pé no seu quadril enquanto ataca a sua perna. O que fazer com esse pé?",
           "alternativas": [
-            "Torcer o joelho dele para fora com o calcanhar",
-            "Prender o pé na sua barriga e comprimir",
-            "Subir para as costas dele pela lateral",
-            "Estrangular com a gola enquanto passa"
+            "Tirar dali, para a cabeça",
+            "Prender ali, contra o corpo",
+            "Empurrar para o chão",
+            "Deixar ali, sem mexer"
           ],
           "correta": 1,
           "explicacoes": [
-            "Torcer o joelho é a família do heel hook (PE06, PE07), não o Estima lock.",
-            "Certo: o pé preso na sua barriga vira o ponto de apoio da compressão.",
-            "Com o pé dele no seu quadril, você está nas pernas, longe das costas.",
-            "Estrangulamento não tem relação com o pé no seu quadril."
+            "No caminho ele escapa.",
+            "Preso, ele vira a sua chance.",
+            "Você só se defende.",
+            "Parado, ele continua o ataque."
           ]
         },
         {
           "id": "PE09-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual momento abre o Estima lock?",
-          "alternativas": [
-            "Ele de quatro, se defendendo",
-            "Você montado nele, peito colado",
-            "O pé dele encostando no seu quadril",
-            "Ele te prendendo no ashi garami"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.2"
           ],
-          "correta": 2,
+          "enunciado": "Você virou a ponta do pé, e o pé inteiro escorregou. O que não segurava?",
+          "alternativas": [
+            "A mão, que virava a ponta",
+            "A sua perna, contra o quadril",
+            "O braço, que puxava a perna",
+            "O joelho dele, no chão"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "De quatro, o pé dele não está no seu quadril.",
-            "Montado, você já passou; o pé dele está longe.",
-            "Certo: o pé encostado é a deixa da chave.",
-            "No ashi garami quem ataca a perna é ele; as suas chaves vêm de outro lugar."
+            "A mão estava virando.",
+            "O pé precisa de uma parede para torcer.",
+            "É o ataque dele.",
+            "Não é a parede do pé."
           ]
         },
         {
           "id": "PE09-Q3",
           "tipo": "principio",
-          "enunciado": "Entrar no instante em que o pé dele encosta no seu quadril aplica qual princípio principal?",
-          "alternativas": [
-            "Timing",
-            "Base",
-            "Espaço e moldura (frames)",
-            "Proteção"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.2"
           ],
-          "correta": 0,
+          "enunciado": "Por que segurar a ponta do pé, e não o calcanhar?",
+          "alternativas": [
+            "Na ponta, ele não sente a torção",
+            "De perto, a mão cansa menos",
+            "De perto, pouca força vira muito",
+            "Na ponta, pouca força já torce"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: o pé encosta por pouco tempo; a chave é rápida e de surpresa.",
-            "Base é ficar firme; aqui o que decide é o momento.",
-            "Frames criam distância; você quer o pé dele colado em você.",
-            "Proteção é defesa; aqui você ataca."
+            "Ele sente, e rápido.",
+            "O que conta é a torção.",
+            "Perto do eixo, falta alavanca.",
+            "O pé é a própria alavanca."
           ]
         },
         {
           "id": "PE09-Q4",
-          "tipo": "erro",
-          "enunciado": "No Estima lock, por que é perigoso acelerar a pressão logo após encaixar a pegada?",
-          "alternativas": [
-            "Ele escapa com mais facilidade da pegada",
-            "O pé pode sofrer lesão antes do sinal de desistência",
-            "A pressão rápida faz o tornozelo girar para fora da chave",
-            "Você perde a passagem que estava fazendo"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "PE04.passos.0",
+            "reacao_parceiro"
           ],
-          "correta": 1,
+          "enunciado": "Ele larga a sua perna e recolhe a dele. O pé passa perto das suas mãos. O que segurar?",
+          "alternativas": [
+            "O joelho dobrado",
+            "O osso da canela",
+            "A barra da calça",
+            "A borda de fora, nos dedos"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "O tranco não ajuda ele a escapar; o problema é a lesão.",
-            "Aplique pressão gradual apenas com supervisão e solte ao primeiro sinal do parceiro.",
-            "A aceleração pode transmitir força à articulação antes que o parceiro consiga reagir.",
-            "O risco do tranco é a lesão, não a passagem."
+            "Longe do pé.",
+            "Pela canela ele puxa e sai.",
+            "Pano estica e ele foge.",
+            "Do Estima você passa ao toe hold."
           ]
         },
         {
           "id": "PE09-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Ele recolhe o joelho e tira o pé antes de a sua pegada fechar. O que vem depois?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2"
+          ],
+          "enunciado": "Você aplica no susto, com um tranco. O que o parceiro consegue fazer?",
           "alternativas": [
-            "Sentar e puxar para a sua guarda",
-            "Recuar e recomeçar a passagem em pé",
-            "Insistir na pegada do pé que já saiu",
-            "Passar cortando sobre a coxa (P04)"
+            "Bater com calma",
+            "Atacar, porque sobra tempo antes",
+            "Tirar o pé na hora",
+            "Nada, a lesão chega antes"
           ],
           "correta": 3,
           "explicacoes": [
-            "Puxar a guarda joga fora a passagem que você estava fazendo.",
-            "Recuar devolve o espaço para ele recompor a guarda.",
-            "O pé já saiu; insistir só faz você perder tempo.",
-            "Certo: sem o pé no seu quadril, o caminho da passagem abriu."
-          ],
-          "tecnica_relacionada": "P04"
+            "A dor vem depois.",
+            "Não sobra tempo.",
+            "O pé está preso.",
+            "Por isso se vira aos poucos."
+          ]
         },
         {
           "id": "PE09-Q6",
-          "tipo": "situacao",
-          "enunciado": "Você prendeu o pé dele contra a barriga e fechou a pegada. Qual é o próximo movimento?",
-          "alternativas": [
-            "Girar o quadril para dentro e subir o calcanhar",
-            "Soltar a pegada e segurar a ponta do pé",
-            "Afastar o pé do seu corpo para ganhar ângulo",
-            "Cair para trás e entrar no ashi garami"
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "PE04.passos.2",
+            "passos.1"
           ],
-          "correta": 0,
+          "enunciado": "O toe hold fecha uma figura quatro. O que as mãos fazem no Estima?",
+          "alternativas": [
+            "Seguram o calcanhar no cotovelo",
+            "Seguram juntas a ponta do pé",
+            "Seguram uma o punho da outra",
+            "Seguram uma em cada perna"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: o giro do quadril e o calcanhar levantado fazem a compressão.",
-            "Soltar a pegada desfaz o que prende o pé.",
-            "Longe do corpo, o pé perde o ponto de apoio.",
-            "Cair no ashi garami troca a chave por outra posição."
+            "Isso é o heel hook.",
+            "O quadril prende, e as mãos só viram.",
+            "É a figura quatro.",
+            "Uma perna basta."
           ]
         },
         {
           "id": "PE09-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual é a diferença entre o Estima lock e a chave de pé reta (PE02)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3"
+          ],
+          "enunciado": "O pé está preso e a ponta na sua mão. Até quando virar?",
           "alternativas": [
-            "As duas atacam o joelho, e não o tornozelo",
-            "A chave reta é aplicada em pé, passando a guarda dele",
-            "O Estima sai da passagem; a reta, do ashi garami",
-            "O Estima lock só existe na luta sem kimono"
+            "Até o pé dele tocar o chão",
+            "Até ele bater, bem devagar",
+            "Até ele reclamar de dor",
+            "Até ouvir o pé estalar"
           ],
-          "correta": 2,
+          "correta": 1,
           "explicacoes": [
-            "As duas são chaves de pé.",
-            "A chave reta é aplicada do ashi garami, sentado.",
-            "Certo: muda de onde a chave sai, e por isso muda quem está por cima.",
-            "O Estima lock aparece com e sem kimono."
-          ],
-          "tecnica_relacionada": "PE02"
+            "Não existe essa medida.",
+            "O ritmo é seu, o fim é dele.",
+            "Pode ser tarde.",
+            "O estalo já é a lesão."
+          ]
         },
         {
           "id": "PE09-Q8",
-          "tipo": "situacao",
-          "enunciado": "No treino, o parceiro bate no meio da compressão. O que você faz?",
-          "alternativas": [
-            "Termina o movimento e depois solta",
-            "Solta só depois de levantar o calcanhar",
-            "Pergunta se ele está bem antes de soltar",
-            "Solta na hora"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.2"
           ],
-          "correta": 3,
+          "enunciado": "O parceiro ficou bravo, com o tornozelo dolorido. O que você fez?",
+          "alternativas": [
+            "Virou aos poucos",
+            "Virou de uma vez só",
+            "Prendeu cedo o pé",
+            "Virou e parou no tapa"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Terminar o movimento depois do tapa pode lesionar o pé.",
-            "Qualquer pressão depois do tapa é desnecessária.",
-            "Pergunte se ele está bem só depois; primeiro solte o pé.",
-            "Certo: o tapa encerra a chave na hora."
+            "Calma não machuca.",
+            "O tapa precisa caber no meio do movimento.",
+            "Prender é seguro.",
+            "É o certo."
           ]
         }
       ],
-      "ancora_memoria": "Pé no quadril? Abraça na barriga, gira e levanta o calcanhar.",
-      "dica_drill": "1 minuto em dupla: o parceiro joga single-leg X e encosta o pé de fora no seu quadril. Abrace o pé contra a barriga e feche a pegada, sem comprimir. Solte, passe e repita.",
-      "reequilibrado_em": "2026-12-17"
+      "ancora_memoria": "Prendo o pé no quadril, seguro a ponta, viro para dentro, devagar.",
+      "dica_drill": "Um minuto: prenda o pé, segure a ponta e solte sem virar."
     }
   },
   {
@@ -2120,164 +2414,197 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "quiz": {
       "id_tecnica": "PE10",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-14.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-14-a.json",
       "perguntas": [
         {
           "id": "PE10-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Ele pegou o seu pé no ashi garami. Qual é o objetivo da defesa da chave reta?",
-          "alternativas": [
-            "Prender a perna dele para atacar o kneebar",
-            "Livrar o pé antes da pressão no tendão",
-            "Girar para fora e levantar para passar",
-            "Esperar a pressão e só então bater"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "pontos_atencao.0"
           ],
-          "correta": 1,
-          "explicacoes": [
-            "Atacar o kneebar é o plano de quem está por cima na perna.",
-            "Certo: o foco é soltar o pé antes da pressão no tendão.",
-            "Girar para fora expõe o joelho a outra chave.",
-            "Esperar a pressão é tarde; bater e sair cedo protege o tornozelo."
-          ],
-          "tecnica_relacionada": "PE02"
-        },
-        {
-          "id": "PE10-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Ele prende o seu pé na axila. Qual é a primeira ação?",
+          "enunciado": "Ele prendeu o seu pé na axila. O que fazer com os dedos na mesma hora?",
           "alternativas": [
-            "Apontar os dedos do pé para cima",
-            "Esticar o pé para empurrar o quadril dele",
-            "Girar o corpo para fora, expondo o joelho",
-            "Segurar a gola e deixar o pé esticado"
+            "Puxar para cima, para a canela",
+            "Deixar o pé mole",
+            "Virar para o lado de fora",
+            "Esticar como bailarina"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: pé apontado para cima tira a alavanca do tendão.",
-            "Pé esticado é justo o que a chave reta procura.",
-            "Girar para fora é o erro comum e expõe o joelho.",
-            "Gola ajuda a sentar, mas o pé esticado entrega o tendão."
+            "O pé dobrado não deixa o tendão exposto.",
+            "Mole, ele encaixa onde quer.",
+            "Isso mostra o joelho.",
+            "Esticado é o que ele quer."
+          ]
+        },
+        {
+          "id": "PE10-Q2",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
           ],
-          "tecnica_relacionada": "PE02"
+          "enunciado": "Você escapou da chave reta e caiu em uma pior, no joelho. O que você fez?",
+          "alternativas": [
+            "Pisou no quadril dele",
+            "Sentou de frente para ele",
+            "Segurou o braço dele",
+            "Rodou para o lado de fora"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Isso abre espaço.",
+            "É o seguro.",
+            "Isso trava a pegada.",
+            "Sente de frente para ele em vez de rodar."
+          ]
         },
         {
           "id": "PE10-Q3",
           "tipo": "principio",
-          "enunciado": "Por que sentar rápido, antes de ele arquear?",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.1"
+          ],
+          "enunciado": "Por que sentar tira a força da chave?",
           "alternativas": [
-            "Sentado, você prepara a chave de calcanhar dele",
-            "Sentado, o joelho dele fica livre para girar",
-            "Antes do arqueio o pé dele ainda não importa",
-            "Depois do arqueio, a pressão já está no tendão"
-          ],
-          "correta": 3,
-          "explicacoes": [
-            "Sentar serve para defender, não para atacar o calcanhar dele.",
-            "Joelho livre não é o objetivo; você quer o pé livre.",
-            "O pé importa desde o início, por isso se aponta cedo.",
-            "Certo: o tempo é o princípio; sentar cedo evita a pressão."
-          ],
-          "tecnica_relacionada": "PE10"
-        },
-        {
-          "id": "PE10-Q4",
-          "tipo": "erro",
-          "enunciado": "Você gira para fora para escapar da chave reta. O que acontece?",
-          "alternativas": [
-            "Alivia o tornozelo e protege o joelho",
-            "Ele perde o ashi garami e você passa",
-            "Expõe o joelho a outra chave de perna",
-            "O pé fica solto e você levanta"
-          ],
-          "correta": 2,
-          "explicacoes": [
-            "Girar protege o tornozelo mas põe o joelho em risco.",
-            "Girar não desfaz o ashi garami dele.",
-            "Certo: girar para fora é o erro comum e expõe o joelho.",
-            "Girar com a perna presa não solta o pé."
-          ],
-          "tecnica_relacionada": "PE11"
-        },
-        {
-          "id": "PE10-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Pé livre e guarda recomposta no ashi garami. Qual é a sequência mais direta?",
-          "alternativas": [
-            "Chave de pé reta, com antebraço no tendão",
-            "Single-leg X, por baixo",
-            "Guarda 50/50, com as pernas entrelaçadas",
-            "Toe hold, com figura quatro no pé dele"
+            "Ele só arqueia se você pesar",
+            "Ele só arqueia se você estiver longe",
+            "Ele só arqueia se tiver o seu braço",
+            "Ele só arqueia se você deitar de lado"
           ],
           "correta": 1,
           "explicacoes": [
-            "A chave reta (PE02) é o ataque que você acabou de defender.",
-            "Certo: a ficha liga a defesa à single-leg X (GM04).",
-            "50/50 (GM06) é a continuação da defesa de calcanhar, não da reta.",
-            "Toe hold (PE04) também é ataque dele, não sua continuação."
-          ],
-          "tecnica_relacionada": "GM04"
+            "A força é das costas dele.",
+            "Perto, as costas dele não têm para onde ir.",
+            "O braço não entra.",
+            "O lado não importa."
+          ]
         },
         {
-          "id": "PE10-Q6",
-          "tipo": "situacao",
-          "enunciado": "Na luta, ele fecha a pegada no tornozelo e começa a arquear. O que você faz?",
+          "id": "PE10-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "PE09.passos.0",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Ele ajusta a pegada e deixa um pé encostado no seu quadril. O que isso oferece?",
           "alternativas": [
-            "Bate cedo, antes da pressão",
-            "Aguenta para tentar sentar depois",
-            "Estica o pé para empurrar o quadril dele",
-            "Gira para fora com o joelho preso"
+            "Prender esse pé e atacar",
+            "Chutar esse pé e correr",
+            "Empurrar esse pé com a mão",
+            "Esquecer esse pé e deitar"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: bater cedo protege o tornozelo; a dor chega depois do dano.",
-            "Aguentar deixa a pressão chegar ao tendão.",
-            "Esticar o pé dá a ele a alavanca que ele quer.",
-            "Girar com o joelho preso arrisca o joelho."
-          ],
-          "tecnica_relacionada": "PE10"
+            "O Estima lock começa daí, onde a regra permite.",
+            "A sua perna ainda está presa.",
+            "A mão faz falta na pegada.",
+            "Deitado ele arqueia."
+          ]
         },
         {
-          "id": "PE10-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual a diferença entre defender a chave reta e defender a de calcanhar?",
+          "id": "PE10-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2",
+            "reacao_parceiro"
+          ],
+          "enunciado": "A pressão já chegou no tendão, e você insiste em sair. O que se arrisca?",
           "alternativas": [
-            "Na reta esconde o calcanhar; no calcanhar, aponta o pé",
-            "As duas pedem girar forte para o lado de fora",
-            "As duas pedem esticar a perna dele",
-            "Na reta aponta o pé e senta; no calcanhar esconde o calcanhar"
+            "O pescoço, que ele vai pegar",
+            "A guarda, que ele vai passar",
+            "Nada, ela vai passar",
+            "O tornozelo, por minutos de orgulho"
           ],
           "correta": 3,
           "explicacoes": [
-            "Troca as defesas: esconder o calcanhar é da chave de calcanhar.",
-            "Girar forte é o erro comum nas duas.",
-            "Esticar a perna dele não é defesa de nenhuma das duas.",
-            "Certo: reta aponta o pé e senta; calcanhar (PE11) esconde o calcanhar e solta o joelho."
-          ],
-          "tecnica_relacionada": "PE11"
+            "Ele está nas pernas.",
+            "Perder a guarda não machuca.",
+            "Pressão no tendão é aviso.",
+            "Bata e recomece."
+          ]
         },
         {
-          "id": "PE10-Q8",
-          "tipo": "situacao",
-          "enunciado": "Você foi pego na chave reta e não consegue sair. O que faz?",
+          "id": "PE10-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "PE11.passos.0",
+            "passos.0"
+          ],
+          "enunciado": "Contra a chave de calcanhar você esconde o calcanhar. O que muda contra a reta?",
           "alternativas": [
-            "Aguenta até sentir dor forte",
-            "Gira com força para soltar o pé",
-            "Bate no parceiro ou no chão",
-            "Empurra mais forte para vencer o arqueio"
+            "O que se protege é o tendão",
+            "O que se protege é a panturrilha",
+            "O que se protege é o joelho",
+            "O que se protege é o quadril"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Dedos para cima fecham esse lugar.",
+            "Isso é no calf slicer.",
+            "Isso é na de calcanhar.",
+            "Não nesta chave."
+          ]
+        },
+        {
+          "id": "PE10-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "passos.3"
+          ],
+          "enunciado": "Você sentou e segurou o braço dele. Como tirar o pé?",
+          "alternativas": [
+            "Deitar de novo e puxar",
+            "Rodar o corpo e puxar",
+            "Pisar no quadril dele e puxar",
+            "Puxar reto, com toda a força"
           ],
           "correta": 2,
           "explicacoes": [
-            "Esperar dor forte já é tarde.",
-            "Girar com força arrisca o joelho.",
-            "Certo: bater cedo protege o tornozelo.",
-            "Forçar contra o arqueio aumenta a pressão no tendão."
+            "Deitado, ele arqueia.",
+            "Rodar mostra o joelho.",
+            "O empurrão abre a axila.",
+            "Reto, você encaixa a chave."
+          ]
+        },
+        {
+          "id": "PE10-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "prerequisito",
+            "pontos_atencao.1"
           ],
-          "tecnica_relacionada": "PE10"
+          "enunciado": "Você sabia a defesa, e mesmo assim bateu. O que chegou tarde?",
+          "alternativas": [
+            "A hora de pisar no chão",
+            "A hora de sentar",
+            "O momento de bater",
+            "A hora de fechar a guarda"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Levantar não era a saída.",
+            "Depois que ele arqueia, não há mais tempo.",
+            "Bater cedo é o certo.",
+            "A perna está presa."
+          ]
         }
       ],
-      "ancora_memoria": "Pé para cima, senta cedo, bate cedo.",
-      "dica_drill": "1 minuto em dupla: ele prende seu pé na axila devagar. Aponte os dedos para cima, sente, pise no quadril e puxe o pé. Ele só encosta, sem arquear. Troquem a cada 30 segundos."
+      "ancora_memoria": "Dedos para cima, sento, seguro ele, piso no quadril, puxo o pé.",
+      "dica_drill": "Um minuto: ele encaixa sem força, você aponta, senta e tira."
     }
   },
   {
@@ -2349,164 +2676,197 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "quiz": {
       "id_tecnica": "PE11",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-14.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-14-a.json",
       "perguntas": [
         {
           "id": "PE11-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Ele fechou o saddle e procura o seu calcanhar. O que você precisa conseguir primeiro?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "prerequisito"
+          ],
+          "enunciado": "Ele fechou o saddle e procura o seu pé. O que fazer com o calcanhar?",
           "alternativas": [
-            "Girar forte para sair da chave de uma vez",
-            "Esconder o pé e soltar o joelho",
-            "Sentar e pisar no quadril para livrar o pé",
-            "Prender o pé dele para atacar primeiro"
+            "Afastar da coxa dele",
+            "Encostar na coxa dele",
+            "Pôr na mão dele",
+            "Apontar para o teto"
           ],
           "correta": 1,
           "explicacoes": [
-            "Girar forte com o joelho preso é o erro comum.",
-            "Certo: calcanhar escondido e joelho livre antes do giro.",
-            "Pisar no quadril é a defesa da chave reta (PE10).",
-            "Contra-atacar com o joelho preso piora a situação."
-          ],
-          "tecnica_relacionada": "PE08"
+            "Longe, ele aparece inteiro.",
+            "Escondido, o braço não entra por trás.",
+            "Você entrega a chave.",
+            "No alto o braço pega fácil."
+          ]
         },
         {
           "id": "PE11-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual é a condição para a defesa funcionar?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Você girou com força e sentiu o joelho. O que ainda estava preso?",
           "alternativas": [
-            "Reconhecer cedo e não girar contra a chave",
-            "Esperar a pegada fechar para então reagir",
-            "Ter o pé apontado para cima e sentar",
-            "Ter o calcanhar já na dobra do cotovelo dele"
+            "O joelho, no meio das pernas dele",
+            "O quadril, no chão",
+            "O pé, longe das pernas dele",
+            "A mão, no punho dele"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: a defesa vale antes de a pegada fechar; depois disso, a rotação lesiona o joelho.",
-            "Esperar a pegada fechar é tarde.",
-            "Pé para cima e sentar é a defesa da chave reta (PE10).",
-            "Calcanhar no cotovelo dele é a chave já pronta, não uma defesa."
-          ],
-          "tecnica_relacionada": "PE07"
+            "Primeiro ele sai da linha, depois você gira.",
+            "O chão não prende.",
+            "Solto não machuca.",
+            "A mão defende."
+          ]
         },
         {
           "id": "PE11-Q3",
           "tipo": "principio",
-          "enunciado": "Qual é o momento certo para defender o calcanhar?",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.2"
+          ],
+          "enunciado": "Por que soltar o joelho vem antes de virar o corpo?",
           "alternativas": [
-            "Quando a dor ficar forte no joelho",
-            "Depois de ele girar o tronco um pouco",
-            "Quando ele soltar o joelho preso",
-            "Antes de ele fechar a pegada no cotovelo"
-          ],
-          "correta": 3,
-          "explicacoes": [
-            "Esperar a dor é tarde: o joelho lesiona sem dor.",
-            "Depois do giro, o joelho já está sob torção.",
-            "Quando ele solta o joelho, o perigo já passou.",
-            "Certo: o momento é antes de o calcanhar fechar; o timing é o princípio."
-          ],
-          "tecnica_relacionada": "PE11"
-        },
-        {
-          "id": "PE11-Q4",
-          "tipo": "erro",
-          "enunciado": "Você gira forte com o joelho preso para escapar. O que acontece?",
-          "alternativas": [
-            "O joelho se solta e a perna sai ilesa",
-            "O calcanhar fica escondido pela rotação",
-            "O joelho torce e pode lesionar",
-            "Ele perde o saddle e você levanta"
-          ],
-          "correta": 2,
-          "explicacoes": [
-            "O giro não solta o joelho; ele continua preso.",
-            "A rotação expõe o calcanhar, não o esconde.",
-            "Certo: girar com o joelho preso é o erro que lesiona.",
-            "Ele não perde o saddle com o seu giro."
-          ],
-          "tecnica_relacionada": "PE08"
-        },
-        {
-          "id": "PE11-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Joelho livre e perna para fora. Qual é a sequência mais direta?",
-          "alternativas": [
-            "Single-leg X, com o pé no quadril dele",
-            "Guarda 50/50, virando de frente para ele",
-            "Saddle, fechando o triângulo por dentro",
-            "Chave de calcanhar interna, pelo saddle"
+            "Preso, ele fica mais seguro",
+            "Livre, ele acompanha o giro",
+            "Livre, ele machuca o parceiro",
+            "Preso, ele gira junto com você"
           ],
           "correta": 1,
           "explicacoes": [
-            "Single-leg X (GM04) é a continuação da defesa da chave reta.",
-            "Certo: a ficha liga a defesa ao 50/50 (GM06).",
-            "Saddle (PE08) é a posição de ataque dele.",
-            "Chave interna (PE07) é o ataque que você acabou de defender."
-          ],
-          "tecnica_relacionada": "GM06"
+            "É o contrário.",
+            "Preso, só o corpo roda, e o joelho torce.",
+            "Não é o motivo.",
+            "Preso ele não roda."
+          ]
         },
         {
-          "id": "PE11-Q6",
-          "tipo": "situacao",
-          "enunciado": "Ele fechou o saddle e você está de costas com o joelho preso. Qual o primeiro passo?",
-          "alternativas": [
-            "Esconder o calcanhar, com o pé na coxa dele",
-            "Girar de barriga para baixo rápido",
-            "Esticar a perna para empurrar o quadril dele",
-            "Segurar o pé dele e puxar para cima"
+          "id": "PE11-Q4",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "GM06.passos.1",
+            "reacao_parceiro"
           ],
-          "correta": 0,
+          "enunciado": "O joelho saiu da linha, mas as pernas ainda estão enroscadas. O que dá para montar?",
+          "alternativas": [
+            "A montada, com os joelhos",
+            "A 50/50, com a perna por fora",
+            "A guarda fechada, com os pés",
+            "O saddle, passando por dentro"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: esconder o calcanhar tira a pegada dele.",
-            "Girar rápido com o joelho preso lesiona.",
-            "Esticar a perna expõe o calcanhar.",
-            "Puxar o pé dele não tira o seu joelho do triângulo."
-          ],
-          "tecnica_relacionada": "PE08"
+            "Longe demais.",
+            "Você fica igual a ele, em vez de estar por baixo da chave.",
+            "As pernas estão presas.",
+            "Ainda é ele que controla."
+          ]
         },
         {
-          "id": "PE11-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual a diferença entre esta defesa e a da chave reta?",
+          "id": "PE11-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.0",
+            "reacao_parceiro"
+          ],
+          "enunciado": "O calcanhar já está na dobra do braço dele, sem dor nenhuma. O que fazer?",
           "alternativas": [
-            "Aqui aponta o pé; na reta, esconde o calcanhar",
-            "Nas duas o primeiro passo é girar de lado",
-            "Nas duas a ideia é esticar a perna",
-            "Aqui esconde o calcanhar; na reta, aponta o pé"
+            "Esperar a dor",
+            "Girar rápido",
+            "Puxar o pé",
+            "Bater agora"
           ],
           "correta": 3,
           "explicacoes": [
-            "Troca as defesas: apontar o pé é da chave reta.",
-            "Girar de lado é o erro comum em ambas.",
-            "Esticar a perna expõe o calcanhar e o tornozelo.",
-            "Certo: calcanhar escondido aqui; pé apontado na defesa da reta (PE10)."
-          ],
-          "tecnica_relacionada": "PE10"
+            "Aí é tarde.",
+            "É o que rompe o joelho.",
+            "Puxar aperta a pegada.",
+            "Nesta chave a dor chega depois da lesão."
+          ]
         },
         {
-          "id": "PE11-Q8",
-          "tipo": "situacao",
-          "enunciado": "Você sente a pegada fechando no seu calcanhar. O que faz?",
+          "id": "PE11-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "PE10.passos.1",
+            "passos.1"
+          ],
+          "enunciado": "Na defesa da chave reta você senta para tirar a distância. O que as mãos fazem aqui?",
           "alternativas": [
-            "Espera a dor para ter certeza",
-            "Gira forte para se soltar",
-            "Bate cedo, antes de sentir dor",
-            "Segura firme e tenta ganhar tempo"
+            "Puxam a gola dele",
+            "Apoiam atrás no chão",
+            "Abrem as mãos dele",
+            "Afastam a cabeça dele"
           ],
           "correta": 2,
           "explicacoes": [
-            "Esperar a dor é tarde, o joelho cede antes dela.",
-            "Girar forte com o joelho preso arrisca a lesão.",
-            "Certo: bater cedo, porque o joelho lesiona sem dor.",
-            "Ganhar tempo com a pegada fechada é como o joelho se machuca."
+            "Aqui se treina sem kimono.",
+            "A pegada continua.",
+            "Sem mãos fechadas não há giro.",
+            "A cabeça está longe da pegada."
+          ]
+        },
+        {
+          "id": "PE11-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3",
+            "pontos_atencao.2"
           ],
-          "tecnica_relacionada": "PE11"
+          "enunciado": "A pegada abriu, e o joelho está livre. Como terminar?",
+          "alternativas": [
+            "Deixar a perna e fechar a guarda",
+            "Deixar a perna e atacar o braço",
+            "Tirar a perna e ficar de costas",
+            "Tirar a perna e ficar de frente"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "A perna ainda está ao alcance dele.",
+            "Ele volta à chave.",
+            "Ele sobe nas suas costas.",
+            "De frente, a guarda protege as pernas."
+          ]
+        },
+        {
+          "id": "PE11-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.0",
+            "passos.1"
+          ],
+          "enunciado": "Você lutava com as mãos dele, e a chave entrou mesmo assim. O que ficou à mostra?",
+          "alternativas": [
+            "O cotovelo",
+            "O pescoço, virado para ele",
+            "A palma da mão",
+            "O calcanhar, virado para ele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Ele quer o pé.",
+            "Ele está nas pernas.",
+            "A mão estava trabalhando.",
+            "Escondido, as mãos não acham o que pegar."
+          ]
         }
       ],
-      "ancora_memoria": "Esconde o calcanhar, solta o joelho, bate cedo.",
-      "dica_drill": "1 minuto em dupla: ele no saddle, só encostando. Esconda o calcanhar na coxa dele, tire a pegada com as mãos e liberte o joelho devagar. Troquem a cada 30 segundos."
+      "ancora_memoria": "Escondo o calcanhar, tiro a mão, libero o joelho, só então viro.",
+      "dica_drill": "Um minuto: parceiro parado, esconda o calcanhar e libere o joelho."
     }
   },
   {
@@ -2579,164 +2939,197 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "quiz": {
       "id_tecnica": "PE12",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-14.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-14-a.json",
       "perguntas": [
         {
           "id": "PE12-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Você está na meia guarda por baixo. O que esta entrada busca?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.0"
+          ],
+          "enunciado": "Você está na meia guarda com o underhook. O que fazer antes de mexer as pernas?",
           "alternativas": [
-            "Passar a guarda pelo lado dele",
-            "Chegar ao ashi garami",
-            "Raspar para ficar por cima de pé",
-            "Pegar as costas dele por trás"
+            "Descer e fechar as pernas",
+            "Subir e sentar de lado",
+            "Soltar o underhook",
+            "Deitar de costas"
           ],
           "correta": 1,
           "explicacoes": [
-            "Passar a guarda é o plano de quem está por cima.",
-            "Certo: a entrada leva da meia guarda ao ashi garami.",
-            "Raspar para cima é a raspagem de meia guarda (R17), outro plano.",
-            "Pegar as costas não faz parte desta entrada."
-          ],
-          "tecnica_relacionada": "PE01"
+            "A perna dele está no meio.",
+            "Deitado, o peso dele prende as suas pernas.",
+            "É ele que levanta você.",
+            "De costas ele amassa."
+          ]
         },
         {
           "id": "PE12-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "O que precisa estar pronto na meia guarda antes de passar as pernas?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Você tentou passar a perna, e ele pesou no seu peito. Onde estavam as suas costas?",
           "alternativas": [
-            "Underhook feito e pouco peso nela",
-            "Os dois pés cruzados atrás dele",
-            "A gola dele na sua mão de fora",
-            "O quadril dele colado no seu"
+            "Na coxa dele",
+            "Viradas para ele",
+            "De lado, no alto",
+            "No chão"
           ],
-          "correta": 0,
+          "correta": 3,
           "explicacoes": [
-            "Certo: underhook e a perna leve abrem o caminho.",
-            "Pés cruzados atrás dele são da guarda fechada.",
-            "A gola não é o pré-requisito desta entrada.",
-            "Quadril colado impede você de passar as pernas."
-          ],
-          "tecnica_relacionada": "R17"
+            "Ali você está embaixo, protegido.",
+            "Você estava de frente.",
+            "Assim ele não pesa.",
+            "Sente primeiro, e o espaço aparece."
+          ]
         },
         {
           "id": "PE12-Q3",
           "tipo": "principio",
-          "enunciado": "Por que sentar de lado antes de passar as pernas?",
+          "raciocinio": "explicar",
+          "apoio": [
+            "prerequisito",
+            "passos.1"
+          ],
+          "enunciado": "Por que a perna dele precisa estar leve?",
           "alternativas": [
-            "Deixa o quadril dele mais colado ao seu",
-            "Permite que você segure a gola com as duas mãos",
-            "Evita que ele pise no seu pé",
-            "Cria ângulo e tira o peso dele de cima"
+            "Leve, ela solta o seu braço",
+            "Pesada, ela deixa a sua passar",
+            "Leve, ela deixa a sua passar",
+            "Pesada, ela cansa mais rápido"
           ],
-          "correta": 3,
+          "correta": 2,
           "explicacoes": [
-            "Quadril colado mantém você amassado na meia guarda.",
-            "A gola não participa desta entrada.",
-            "Pisar no seu pé não é a preocupação.",
-            "Certo: o ângulo é o princípio e alivia a pressão."
-          ],
-          "tecnica_relacionada": "PE12"
+            "O braço está embaixo do dele.",
+            "O peso fecha tudo.",
+            "Com peso, não há espaço para trocar as pernas.",
+            "Não dá para esperar isso."
+          ]
         },
         {
           "id": "PE12-Q4",
-          "tipo": "erro",
-          "enunciado": "Você fica deitado na meia guarda tentando passar as pernas. O que acontece?",
-          "alternativas": [
-            "Ele perde a base e você raspa fácil",
-            "As pernas passam com mais facilidade",
-            "Ele te amassa e fecha o espaço",
-            "Você chega direto ao saddle"
-          ],
-          "correta": 2,
-          "explicacoes": [
-            "Ele não perde a base quando você está deitado.",
-            "Deitado, o espaço fecha e as pernas passam menos.",
-            "Certo: deitado você é amassado; sentar vem antes.",
-            "O saddle exige o ashi garami antes."
-          ],
-          "tecnica_relacionada": "GM12"
-        },
-        {
-          "id": "PE12-Q5",
           "tipo": "continuacao",
-          "enunciado": "Pernas passadas e pé abraçado. Como impedir que ele recolha a perna?",
-          "alternativas": [
-            "Abrir os joelhos e puxar o pé para cima",
-            "Juntar os joelhos na coxa e empurrar o quadril",
-            "Soltar o pé e abraçar a cintura dele",
-            "Levantar logo e pisar ao lado dele"
+          "raciocinio": "decidir",
+          "apoio": [
+            "PE01.passos.2",
+            "reacao_parceiro"
           ],
-          "correta": 1,
-          "explicacoes": [
-            "Joelhos abertos são a saída mais fácil para ele.",
-            "Certo: joelhos juntos prendem a coxa e o pé no quadril mantém a distância (PE01).",
-            "Sem o pé, ele recolhe a perna na hora.",
-            "Levantar solta o controle que você acabou de montar."
-          ],
-          "tecnica_relacionada": "PE01"
-        },
-        {
-          "id": "PE12-Q6",
-          "tipo": "situacao",
-          "enunciado": "Ele pisa forte e tenta passar a sua guarda. O que você faz?",
+          "enunciado": "Ele pisa forte para passar, com a perna no meio das suas. O que abraçar?",
           "alternativas": [
-            "Senta de lado com o underhook",
-            "Fica deitado e segura o joelho dele",
-            "Estica as duas pernas para empurrar",
-            "Vira de costas para ele"
+            "O pé que pisou",
+            "O próprio joelho",
+            "A cintura que chegou",
+            "O pescoço que baixou"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: sentar com o underhook cria ângulo e a perna passa.",
-            "Deitado, ele passa por cima da sua guarda.",
-            "Esticar as pernas dá a ele a passagem.",
-            "Virar de costas entrega a posição."
-          ],
-          "tecnica_relacionada": "PE01"
+            "Abraçado na axila, ele fecha o ashi garami.",
+            "Nada prende ele.",
+            "Ele passa andando.",
+            "Você larga as pernas."
+          ]
         },
         {
-          "id": "PE12-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual a diferença entre a raspagem da meia guarda e esta entrada?",
+          "id": "PE12-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.2"
+          ],
+          "enunciado": "Você entrou, mas os joelhos ficaram separados. O que a perna dele faz?",
           "alternativas": [
-            "A raspagem busca o ashi garami; esta, ficar por cima",
-            "As duas buscam as costas dele",
-            "As duas começam deitado e sem underhook",
-            "A raspagem busca ficar por cima; esta, o ashi garami"
+            "Sai pelo meio",
+            "Cai para o lado",
+            "Dobra para cima",
+            "Fica presa no meio"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Juntos, eles travam a coxa.",
+            "Ele tem base.",
+            "O caminho livre é para trás.",
+            "Abertos não prendem."
+          ]
+        },
+        {
+          "id": "PE12-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "GM12.passos.3",
+            "passos.0"
+          ],
+          "enunciado": "A canela na canela também leva às pernas dele. De que situação esta entrada sai?",
+          "alternativas": [
+            "Com ele deitado, embaixo de você",
+            "Com ele em pé, longe de você",
+            "Com ele de costas para você",
+            "De baixo, com ele em cima de você"
           ],
           "correta": 3,
           "explicacoes": [
-            "Troca os objetivos: a raspagem é que vai por cima.",
-            "Nenhuma das duas busca as costas.",
-            "As duas começam com o underhook e o ângulo.",
-            "Certo: a raspagem (R17) vai por cima; esta entrada busca o ashi garami."
+            "Por cima, passe.",
+            "Longe, use a canela.",
+            "Pegue as costas.",
+            "É a saída de quem já está na meia guarda."
+          ]
+        },
+        {
+          "id": "PE12-Q7",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "passos.1"
           ],
-          "tecnica_relacionada": "R17"
+          "enunciado": "A perna de dentro já passou. Onde vai o outro pé para ele não pesar?",
+          "alternativas": [
+            "No joelho dele",
+            "No chão, atrás",
+            "No osso do ombro dele",
+            "No quadril dele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Os seus joelhos se separam.",
+            "No chão ele deita em você.",
+            "Alto demais para o começo.",
+            "Ele empurra e segura a distância."
+          ]
         },
         {
           "id": "PE12-Q8",
-          "tipo": "situacao",
-          "enunciado": "Com o pé dele abraçado, você vai esticar a perna. Qual cuidado vale?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.3"
+          ],
+          "enunciado": "As pernas entraram certas, e ele simplesmente deu um passo e saiu. O que não estava na sua mão?",
           "alternativas": [
-            "Esticar rápido para ele não recolher",
-            "Girar o corpo para prender mais forte",
-            "Esticar devagar, sem torcer joelho nem tornozelo",
-            "Puxar só o joelho, sem controlar o pé"
+            "O pé dele",
+            "A manga do braço de cima",
+            "O seu joelho",
+            "A cabeça dele"
           ],
-          "correta": 2,
+          "correta": 0,
           "explicacoes": [
-            "Rápido machuca quando a perna está presa.",
-            "Girar com a perna presa torce o joelho dele.",
-            "Certo: devagar e sem torcer, porque a perna dele está presa.",
-            "Puxar o joelho sem o pé perde o controle da perna."
-          ],
-          "tecnica_relacionada": "PE01"
+            "Abrace assim que as pernas entrarem.",
+            "A manga não segura o passo.",
+            "A sua perna já trabalha.",
+            "Longe da perna."
+          ]
         }
       ],
-      "ancora_memoria": "Senta de lado, passa as pernas, abraça o pé.",
-      "dica_drill": "1 minuto em dupla: na meia guarda com underhook, sente de lado, passe a perna de dentro e a de fora e abrace o pé. Ele só pisa leve. Troquem a cada 30 segundos."
+      "ancora_memoria": "Underhook, sento de lado, perna no meio, pé no quadril, abraço o pé.",
+      "dica_drill": "Um minuto: da meia guarda, sente, passe a perna e volte."
     }
   },
   {
@@ -2805,160 +3198,195 @@
     "aprovado_em": "2026-12-17",
     "quiz": {
       "id_tecnica": "PE13",
-      "aprovado_em": "2026-12-17",
-      "origem": "inbox/quiz/PE13.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-14-a.json",
       "perguntas": [
         {
           "id": "PE13-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Na single-leg X, ele abaixa e abraça o seu pé de fora contra a barriga. Qual é o objetivo da defesa?",
-          "alternativas": [
-            "Empurrar ainda mais o pé no quadril dele",
-            "Segurar a cabeça dele com as duas mãos",
-            "Tirar o pé antes de a pegada dele fechar",
-            "Esticar a perna e esperar"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "passos.1"
           ],
-          "correta": 2,
+          "enunciado": "O seu pé está no quadril dele, e ele abaixa abraçando esse pé. O que fazer já?",
+          "alternativas": [
+            "Dobrar o joelho e tirar o pé",
+            "Virar o corpo e dar as costas",
+            "Deixar e atacar",
+            "Esticar o joelho e firmar o pé"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "Empurrar o pé contra ele entrega o pé para a pegada.",
-            "A cabeça dele não é o problema; o problema é o seu pé preso.",
-            "Certo: sem o pé na barriga dele, não existe Estima lock.",
-            "Perna esticada e parada é exatamente o que ele quer."
+            "Antes de a pegada fechar, o pé sai fácil.",
+            "Ainda não é hora de rolar.",
+            "A chave fecha antes.",
+            "Empurrar cola o pé nele."
           ]
         },
         {
           "id": "PE13-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual é o sinal de que o Estima lock está vindo?",
-          "alternativas": [
-            "Ele abaixa e abraça o seu pé",
-            "Ele levanta e dá um passo para trás",
-            "Ele segura a sua gola com as duas mãos",
-            "Ele senta no tatame e puxa a guarda"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
           ],
-          "correta": 0,
+          "enunciado": "Você foi pego no tornozelo sem perceber nada. Que sinal deixou passar?",
+          "alternativas": [
+            "Ele recuou com o pé solto",
+            "Ele subiu e ficou reto",
+            "Ele desceu com o pé na barriga",
+            "Ele soltou as duas mãos"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: abaixar e abraçar o pé é o começo da pegada.",
-            "Se afastando, ele não alcança o seu pé.",
-            "Com as duas mãos na gola, ele não está abraçando o pé.",
-            "Sentado, ele sai da passagem e da posição da chave."
+            "Longe não fecha.",
+            "Reto, ele não alcança.",
+            "Quando ele baixa assim, o pé tem que sair.",
+            "Solto não há chave."
           ]
         },
         {
           "id": "PE13-Q3",
           "tipo": "principio",
-          "enunciado": "Recolher o joelho e tirar o pé antes do aperto aplica qual princípio principal?",
-          "alternativas": [
-            "Alavanca",
-            "Base",
-            "Proteção",
-            "Posição antes da finalização"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "objetivo"
           ],
-          "correta": 2,
+          "enunciado": "O que decide se a defesa é fácil ou difícil?",
+          "alternativas": [
+            "O pé sair antes da pegada",
+            "Sair depois de a pegada fechar",
+            "Ter o kimono mais solto",
+            "Ter mais força na perna"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "Alavanca é o que ele usa para torcer o seu pé.",
-            "Base é de quem está em pé ou por cima; você está na guarda.",
-            "Certo: a defesa existe para proteger o pé antes da chave.",
-            "Esse princípio é de quem ataca, antes de finalizar."
+            "Depois, só resta aliviar ou bater.",
+            "Depois ele já torce.",
+            "O pano não protege.",
+            "Força contra torção machuca."
           ]
         },
         {
           "id": "PE13-Q4",
-          "tipo": "erro",
-          "enunciado": "O que acontece se você deixar o pé parado no quadril dele enquanto ele passa baixo?",
-          "alternativas": [
-            "Ele perde a base e cai sentado para trás",
-            "Ele abraça o pé e encaixa o Estima lock",
-            "Ele é obrigado a recuar e recomeçar",
-            "Você ganha a raspagem na hora"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "P18.passos.1",
+            "reacao_parceiro"
           ],
-          "correta": 1,
+          "enunciado": "Ele largou o pé e correu para o lado. O que o seu quadril faz?",
+          "alternativas": [
+            "Fica parado no chão",
+            "Sobe em cima dele",
+            "Foge para longe dele",
+            "Vira de costas para ele"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Passando baixo, ele está com a base firme.",
-            "Certo: esse é o erro comum; o pé parado vira alvo.",
-            "O pé parado não empurra ninguém; ele segue passando.",
-            "Para raspar, o pé precisa empurrar, não ficar parado."
+            "Parado, ele fecha o 100 kg.",
+            "Você está por baixo.",
+            "O espaço deixa o joelho voltar para dentro.",
+            "Ele pega as costas."
           ]
         },
         {
           "id": "PE13-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Você tirou o pé a tempo, e ele tenta passar pelo lado. O que vem depois?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2"
+          ],
+          "enunciado": "A pegada fechou, e a torção começou. O que acontece se você só aguentar?",
           "alternativas": [
-            "Ficar deitado de costas e esperar",
-            "Devolver o pé de fora para o quadril dele",
-            "Virar de barriga para baixo",
-            "Fugir o quadril e recompor (P18)"
+            "O pé acostuma antes de doer",
+            "O joelho sai sozinho",
+            "O parceiro cansa primeiro",
+            "O pé machuca antes de doer"
           ],
           "correta": 3,
           "explicacoes": [
-            "Parado de costas, você deixa ele passar.",
-            "O pé de volta no quadril dele reabre a chave.",
-            "De barriga para baixo, você entrega as costas.",
-            "Certo: a fuga de quadril recompõe a guarda antes de ele passar."
-          ],
-          "tecnica_relacionada": "P18"
+            "Não acostuma.",
+            "O pé está preso.",
+            "Ele usa o corpo inteiro.",
+            "Role para o dedão ou bata."
+          ]
         },
         {
           "id": "PE13-Q6",
-          "tipo": "situacao",
-          "enunciado": "No treino, a pegada dele já fechou e você sente o pé torcer. O que faz?",
-          "alternativas": [
-            "Puxa o pé com força",
-            "Aguenta para tentar raspar",
-            "Bate cedo",
-            "Espera ver se dói mais"
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "PE10.passos.0",
+            "passos.2"
           ],
-          "correta": 2,
+          "enunciado": "Na chave reta você puxa os dedos para cima. O que alivia quando esta já fechou?",
+          "alternativas": [
+            "Rolar para o lado da torção",
+            "Sentar e esperar",
+            "Rolar contra o lado da torção",
+            "Esticar o joelho"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "Puxar com força com o pé preso aumenta a torção.",
-            "Raspar com o pé torcendo arrisca lesão.",
-            "Certo: chave de pé lesiona antes de doer; com a pressão chegando, bata.",
-            "Quando doer mais, o pé pode já estar lesionado."
+            "Na direção do dedão, o pé desenrola.",
+            "Parado, ela continua.",
+            "Contra, ela aperta.",
+            "Esticado, o pé fica mais preso."
           ]
         },
         {
           "id": "PE13-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual é a diferença entre esta defesa e a defesa da chave de pé reta (PE10)?",
-          "alternativas": [
-            "O Estima vem na passagem; a PE10, do ashi garami",
-            "As duas defendem chaves de joelho, e não de pé",
-            "Na PE10 é você quem está passando a guarda dele",
-            "O Estima lock só existe na luta sem kimono"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.3",
+            "pontos_atencao.0"
           ],
-          "correta": 0,
-          "explicacoes": [
-            "Certo: a ameaça vem de lugares diferentes, por isso a defesa muda.",
-            "As duas defendem chaves de pé, não de joelho.",
-            "Na PE10 você está preso no ashi garami, não passando.",
-            "O Estima lock aparece com e sem kimono."
-          ],
-          "tecnica_relacionada": "PE10"
-        },
-        {
-          "id": "PE13-Q8",
-          "tipo": "comparacao",
-          "enunciado": "Por que o Estima lock pega justamente quem joga single-leg X (GM04)?",
+          "enunciado": "O pé saiu. Onde deixar para não cair na mesma chave?",
           "alternativas": [
-            "Porque a single-leg X deixa o seu pescoço livre",
-            "Porque o seu pé fica no quadril de quem passa",
-            "Porque na single-leg X você não pode mexer as pernas",
-            "Porque a single-leg X só funciona com kimono"
+            "De volta no quadril, parado",
+            "Longe da barriga dele",
+            "Embaixo do braço dele",
+            "Encostado na barriga dele"
           ],
           "correta": 1,
           "explicacoes": [
-            "O Estima lock é chave de pé; o pescoço não entra.",
-            "Certo: o pé no quadril dele é o ponto de entrada da chave.",
-            "Você pode e deve mexer as pernas; recolher o joelho é a defesa.",
-            "A single-leg X funciona com e sem kimono."
+            "Parado, ele abraça de novo.",
+            "Ele precisa do pé colado no corpo.",
+            "Isso é a chave reta.",
+            "É recomeçar o problema."
+          ]
+        },
+        {
+          "id": "PE13-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.2"
           ],
-          "tecnica_relacionada": "GM04"
+          "enunciado": "Você rolou para sair, e doeu mais. O que faltou combinar ou acertar?",
+          "alternativas": [
+            "A altura, que é a do ombro",
+            "O lado, que é o do dedão",
+            "A força, que é a do quadril",
+            "A mão, que é a de cima"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "A altura não alivia.",
+            "Para o outro lado, você fecha a chave nele mesmo.",
+            "Força no lado errado piora.",
+            "A mão não torce o pé."
+          ]
         }
       ],
-      "ancora_memoria": "Ele abaixou e abraçou? Joelho para dentro, pé para fora.",
-      "dica_drill": "1 minuto em dupla: você na single-leg X com o pé de fora no quadril dele. Ele abaixa devagar para abraçar o pé; você recolhe o joelho antes de a pegada fechar. Troquem a cada 5.",
-      "reequilibrado_em": "2026-12-17"
+      "ancora_memoria": "Vejo ele abaixar, recolho o joelho. Já fechou? Rolo para o dedão ou bato.",
+      "dica_drill": "Um minuto: ele abraça sem apertar, você recolhe na hora."
     }
   },
   {
@@ -3029,159 +3457,197 @@
     "aprovado_em": "2026-12-17",
     "quiz": {
       "id_tecnica": "PE14",
-      "aprovado_em": "2026-12-17",
-      "origem": "inbox/quiz/PE14.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-14-a.json",
       "perguntas": [
         {
           "id": "PE14-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Você está na K-guard. Qual é o objetivo desta técnica?",
-          "alternativas": [
-            "Pegar as costas dele pelo crab ride",
-            "Entrar no ashi garami colado à perna dele",
-            "Levantar e passar a guarda dele",
-            "Estrangular o pescoço dele com as pernas"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.0"
           ],
-          "correta": 1,
+          "enunciado": "A K-guard está montada. O que fazer antes de girar?",
+          "alternativas": [
+            "Abraçar a perna mais longe",
+            "Pegar a gola com a mão",
+            "Soltar a perna de dentro",
+            "Abraçar a perna mais perto"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "O crab ride (CA09) é a outra saída da K-guard; aqui o destino são as pernas.",
-            "Certo: a K-guard é a entrada clássica para o ashi garami.",
-            "Na K-guard você está por baixo; não há guarda dele para passar.",
-            "A K-guard leva às pernas ou às costas, não a estrangulamento com as pernas."
+            "Longe, você se estica e perde o K.",
+            "A gola não leva para as pernas.",
+            "Sem ela não existe K-guard.",
+            "O abraço leva você junto da perna dele."
           ]
         },
         {
           "id": "PE14-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Da K-guard, qual é a primeira ação para entrar nas pernas dele?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Você entrou nas pernas, e ele deu um passo e passou. O que não estava ligado nele?",
           "alternativas": [
-            "Soltar a perna de dentro",
-            "Ficar de frente para ele",
-            "Agarrar a gola dele com as duas mãos",
-            "Abraçar a perna mais próxima"
+            "A sua gola",
+            "O seu joelho",
+            "O seu pé",
+            "O seu tronco"
           ],
           "correta": 3,
           "explicacoes": [
-            "A perna de dentro é o que segura a K-guard; soltar desfaz a posição.",
-            "De frente, você perde o ângulo e ele passa (erro da K-guard, GM10).",
-            "A gola não liga o seu tronco à perna dele.",
-            "Certo: o abraço na perna é a primeira ligação com ela."
+            "Isso ajudaria ele.",
+            "No chão ele não prende.",
+            "O pé vem no final.",
+            "Com as mãos fechadas, o passo dele carrega você."
           ]
         },
         {
           "id": "PE14-Q3",
           "tipo": "principio",
-          "enunciado": "Fechar as mãos para ligar o seu tronco à perna dele aplica qual princípio principal?",
-          "alternativas": [
-            "Pegadas (controle)",
-            "Base",
-            "Postura",
-            "Espaço e moldura (frames)"
+          "raciocinio": "explicar",
+          "apoio": [
+            "passos.1",
+            "objetivo"
           ],
-          "correta": 0,
+          "enunciado": "O que as mãos fechadas em volta da perna mudam no giro?",
+          "alternativas": [
+            "O corpo gira separado da perna",
+            "O corpo todo gira grudado nela",
+            "O braço descansa no giro",
+            "A perna gira e o corpo fica"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: a pegada fechada faz o seu corpo e a perna dele se mexerem juntos.",
-            "Base é de quem está em equilíbrio por cima.",
-            "Postura é manter a coluna alinhada; aqui você está sentado de lado, atacando.",
-            "Frames afastam; aqui você quer a perna dele colada em você."
+            "Longe, você cai de lado.",
+            "A perna vira o eixo.",
+            "O braço trabalha o tempo todo.",
+            "Ele está em pé e firme."
           ]
         },
         {
           "id": "PE14-Q4",
-          "tipo": "erro",
-          "enunciado": "Na transição da K-guard, você gira com o tronco afastado da perna. Que reação do passador esse espaço facilita?",
-          "alternativas": [
-            "Usar a sua pegada firme como apoio para girar",
-            "Ficar preso com o joelho entre as suas coxas",
-            "Soltar-se e contornar as suas pernas",
-            "Cair sentado ao perder o apoio do pé preso"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "PE02.passos.0",
+            "reacao_parceiro"
           ],
-          "correta": 2,
+          "enunciado": "O ashi fechou, e ele recua puxando a perna. O que esse puxão coloca na sua axila?",
+          "alternativas": [
+            "O joelho dele",
+            "O pé dele",
+            "A mão que ele apoia",
+            "O seu próprio pé"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "O cenário descreve uma conexão frouxa, sem esse ponto de apoio.",
-            "Prender a linha do joelho exige manter a perna perto do corpo.",
-            "Sem conexão com o tronco, a perna pode escapar durante a rotação.",
-            "O giro isolado deixa o parceiro recuperar o apoio do pé."
+            "O joelho está nas suas pernas.",
+            "Dali sai a chave reta, se a sua faixa permite.",
+            "A mão fica no alto.",
+            "O seu está no quadril."
           ]
         },
         {
           "id": "PE14-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Você fechou o ashi garami com o pé dele abraçado, e ele tenta tirar a perna e recuar. O que vem depois?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.3"
+          ],
+          "enunciado": "Você girou bem, mas fechou com os joelhos afastados. O que ele ainda consegue?",
           "alternativas": [
-            "Voltar para a guarda fechada",
-            "Chave de pé reta (PE02)",
-            "Soltar o pé para pegar a gola",
-            "Levantar e passar"
+            "Dar a chave reta",
+            "Tirar a perna do meio",
+            "Pegar as costas",
+            "Prender a perna"
           ],
           "correta": 1,
           "explicacoes": [
-            "Voltar para a guarda fechada joga fora a perna dele.",
-            "Certo: com o pé abraçado no ashi garami, a chave reta é o próximo passo.",
-            "Soltar o pé deixa ele escapar.",
-            "Você está atacando a perna por baixo; levantar desfaz o ashi garami."
-          ],
-          "tecnica_relacionada": "PE02"
+            "Ele nem tem o seu pé.",
+            "Joelhos juntos são a tranca.",
+            "Primeiro ele se solta.",
+            "Quem prende é você."
+          ]
         },
         {
           "id": "PE14-Q6",
-          "tipo": "situacao",
-          "enunciado": "Você abraçou a perna e fechou as mãos, mas ainda está sentado de frente para ele. O que faz?",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "CA09.passos.0",
+            "passos.2"
+          ],
+          "enunciado": "Da K-guard também se vai às costas. O que decide ficar nas pernas?",
           "alternativas": [
-            "Gira o quadril por baixo dele",
-            "Solta a perna e recomeça a entrada",
-            "Levanta e fica de frente para ele",
-            "Puxa ele para cima do seu peito"
+            "Ter a perna dele abraçada",
+            "As costas dele, já à mostra",
+            "O pescoço dele, já baixo",
+            "A gola dele, já na sua mão"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: o giro do quadril leva a perna dele para dentro das suas.",
-            "Soltar desperdiça a pegada que você já tem.",
-            "De frente e de pé, você sai da K-guard.",
-            "Puxar ele para cima de você é convite para ele passar."
+            "Com ela ligada a você, o ashi está mais perto.",
+            "Então vá para as costas.",
+            "O caminho é por baixo.",
+            "A gola não muda nada."
           ]
         },
         {
           "id": "PE14-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Ao comparar as entradas PE14 e PE12 para o mesmo controle de perna, o que distingue os pontos de partida?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "passos.1"
+          ],
+          "enunciado": "As mãos estão fechadas na perna. Para onde vai o quadril?",
           "alternativas": [
-            "Ambas começam na meia guarda, com pegadas diferentes",
-            "A PE14 começa na meia guarda e a PE12 na K-guard",
-            "A PE14 sai da K-guard e a PE12 da meia guarda",
-            "Ambas começam na K-guard, variando apenas o lado"
+            "Para cima dele, subindo",
+            "Para baixo dele, girando",
+            "Para longe dele, em fuga",
+            "Para o chão, parando"
           ],
-          "correta": 2,
+          "correta": 1,
           "explicacoes": [
-            "A meia guarda é o ponto de partida da PE12, não da PE14.",
-            "As guardas estão invertidas em relação às duas entradas.",
-            "As duas chegam ao ashi garami por configurações iniciais diferentes das pernas.",
-            "A PE12 já parte com uma perna presa na meia guarda."
-          ],
-          "tecnica_relacionada": "PE12"
+            "Subir desfaz a guarda.",
+            "Embaixo, a sua perna chega ao lado de dentro.",
+            "Longe, os braços soltam.",
+            "Parado, ele pesa."
+          ]
         },
         {
           "id": "PE14-Q8",
-          "tipo": "situacao",
-          "enunciado": "No treino, você fechou o ashi garami e parte para a chave. Como aplica?",
-          "alternativas": [
-            "Num tranco, para ele não ter tempo",
-            "Só solta depois do segundo tapa",
-            "Com força máxima, já que é treino",
-            "Devagar, soltando no primeiro tapa"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.3",
+            "pontos_atencao.2"
           ],
-          "correta": 3,
+          "enunciado": "Você chegou às pernas, e ele sentou em cima de você. Que pé não achou o lugar?",
+          "alternativas": [
+            "O que ia no quadril",
+            "O que ia no pescoço dele",
+            "O que ia no chão",
+            "O que ia na mão dele"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "Tranco em chave de perna lesiona antes de ele conseguir bater.",
-            "Um tapa basta; esperar o segundo arrisca lesão.",
-            "Força máxima no treino é o jeito mais rápido de machucar o parceiro.",
-            "Certo: chave de perna lesiona antes de doer; devagar e soltar no tapa."
+            "Ele segura o corpo longe.",
+            "Pé no pescoço não faz parte.",
+            "No chão não segura ninguém.",
+            "A mão não é o apoio."
           ]
         }
       ],
-      "ancora_memoria": "Abraça a perna, fecha as mãos, gira por baixo.",
-      "dica_drill": "1 minuto em dupla: da K-guard, abrace a perna, feche as mãos, gire por baixo e feche o ashi garami, sem atacar o pé. Volte à K-guard e repita, alternando os lados.",
-      "reequilibrado_em": "2026-12-17"
+      "ancora_memoria": "Braço na perna, mãos fechadas, giro por baixo, ashi garami, joelhos juntos.",
+      "dica_drill": "Um minuto: abrace, feche as mãos, gire até a metade e volte."
     }
   }
 ]

@@ -68,158 +68,197 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "quiz": {
       "id_tecnica": "PA01",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-13.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-13-a.json",
       "perguntas": [
         {
           "id": "PA01-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Você controla as pernas dele em pé. Qual é a ideia do long step?",
-          "alternativas": [
-            "Girar de costas sobre a perna presa dele, soltando-a",
-            "Dar um passo longo para trás e contornar a guarda",
-            "Arrastar as duas pernas dele para um lado só, sem passo",
-            "Sentar no chão e entrar pela perna de baixo dele"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.1"
           ],
-          "correta": 1,
+          "enunciado": "O joelho dele está preso no seu peso. Como tem que ser o passo da perna de fora?",
+          "alternativas": [
+            "Curto e bem no alto",
+            "Curto e rente ao chão",
+            "Comprido e bem no alto",
+            "Comprido e rente ao chão"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Girar de costas é a passagem de costas (PA04).",
-            "Certo: o passo longo por cima da perna de baixo tira você do alcance.",
-            "Arrastar as pernas é o leg drag (P13), com outra pegada.",
-            "Sentar no chão abre mão do peso por cima."
+            "Junta os dois defeitos.",
+            "Curto, você para na frente do joelho dele.",
+            "Alto, o seu peso sai de cima.",
+            "Ele passa a linha dos joelhos de uma vez só."
           ]
         },
         {
           "id": "PA01-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Antes do passo longo, onde você coloca o peso?",
-          "alternativas": [
-            "Nos seus calcanhares, com o tronco bem alto",
-            "Na perna de fora dele, longe do quadril",
-            "No quadril dele, sobre a perna de dentro",
-            "Nas suas mãos, apoiadas no chão ao lado"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "reacao_parceiro"
           ],
-          "correta": 2,
+          "enunciado": "Você passou a perna, e o joelho dele voltou para o meio. O que faltou no passo?",
+          "alternativas": [
+            "Tamanho",
+            "Pressa",
+            "Altura",
+            "Força"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "Tronco alto e sem peso deixa ele se mexer e recolocar o joelho.",
-            "Sem peso no quadril, ele ajusta a guarda durante o passo.",
-            "Certo: o peso no quadril prende a perna de dentro dele.",
-            "Mãos no chão tiram o peso do quadril e travam o passo."
+            "Longo, o seu quadril cai depois da perna dele.",
+            "Rápido e curto dá no mesmo.",
+            "Alto abriria mais espaço.",
+            "Força não encurta o caminho."
           ]
         },
         {
           "id": "PA01-Q3",
           "tipo": "principio",
-          "enunciado": "Por que a cabeça vai para o lado oposto ao passo?",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.0"
+          ],
+          "enunciado": "Por que o peso fica no quadril dele enquanto o seu pé viaja?",
           "alternativas": [
-            "Cria ângulo e tira você da linha das pernas dele",
-            "Deixa o quadril mais alto para dar o passo",
-            "Ajuda a pegar a gola do adversário primeiro",
-            "Alivia o peso que você põe na perna dele"
+            "Assim ele fica parado enquanto o seu pé anda",
+            "Assim ele foge para o lado do passo",
+            "Assim o seu pé fica mais leve no chão",
+            "Assim ele abre a guarda e senta"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: o princípio é ângulo; fora da linha, ele não acompanha.",
-            "Quadril alto perde o peso sobre ele e atrasa o passo.",
-            "A gola não muda o ângulo; o ângulo vem do corpo.",
-            "Você precisa de peso na perna dele, não de alívio."
+            "É a hora em que ele tentaria escapar.",
+            "Você quer ele parado.",
+            "O motivo é prender ele.",
+            "Sentado ele defende melhor."
           ]
         },
         {
           "id": "PA01-Q4",
-          "tipo": "erro",
-          "enunciado": "Você dá um passo curto e baixa o quadril. O que ele faz?",
-          "alternativas": [
-            "Levanta o quadril e raspa pelo lado do passo",
-            "Gira para pegar as suas costas pelo outro lado",
-            "Solta as pernas e fica deitado, sem reagir",
-            "Recoloca o joelho na sua frente e refaz a guarda"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "L18.passos.2",
+            "reacao_parceiro"
           ],
-          "correta": 3,
+          "enunciado": "Você virou o quadril e baixou, e ele tenta enfiar o joelho de volta. O que bloquear?",
+          "alternativas": [
+            "O ombro dele, com o pé",
+            "O quadril dele, com o braço",
+            "O pé dele, com a cabeça",
+            "O pescoço dele, com a perna"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Raspar exige que você esteja alto e sem peso; aqui o erro é o passo curto.",
-            "Pegar as costas não decorre do passo curto.",
-            "Parado ele não ficaria; o passo curto dá espaço para ele agir.",
-            "Certo: o passo curto deixa o joelho dele voltar."
+            "Longe do problema.",
+            "Parado o quadril, o joelho não chega.",
+            "A cabeça não segura o pé.",
+            "O joelho segue livre."
           ]
         },
         {
           "id": "PA01-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Você contornou a guarda com o passo e girou o quadril. O que vem agora?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.2"
+          ],
+          "enunciado": "A sua cabeça fica do mesmo lado do passo. O que acontece com o seu peso?",
           "alternativas": [
-            "Voltar para a guarda aberta e tentar de novo",
-            "Estabilizar o 100 kg com o peito pesado",
-            "Cortar o joelho sobre a coxa dele outra vez",
-            "Girar de costas e passar a perna livre por cima"
+            "Cai todo para o lado do passo",
+            "Volta para a perna de trás",
+            "Fica todo no meio do passo",
+            "Desce todo para o joelho dele"
           ],
-          "correta": 1,
+          "correta": 0,
           "explicacoes": [
-            "Voltar ao início joga fora a passagem feita.",
-            "Certo: a continuação é o controle do 100 kg (L18).",
-            "Cortar o joelho (P04) é outra passagem, já sem espaço aqui.",
-            "Girar de costas é a PA04, usada contra a meia guarda."
-          ],
-          "tecnica_relacionada": "L18"
+            "Ele empurra e você roda; do lado oposto ela equilibra.",
+            "O pé de trás já saiu.",
+            "Isso pede a cabeça do outro lado.",
+            "O joelho já ficou para trás."
+          ]
         },
         {
           "id": "PA01-Q6",
-          "tipo": "situacao",
-          "enunciado": "No meio do passo, ele tenta recolocar o joelho. O que você faz?",
-          "alternativas": [
-            "Para o passo e volta ao ponto de partida do ataque",
-            "Levanta o tronco e puxa a perna dele com as mãos",
-            "Mantém o peso no quadril e alonga o passo para trás",
-            "Empurra o joelho dele com as duas mãos juntas"
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "P04.passos.1",
+            "passos.1"
           ],
-          "correta": 2,
+          "enunciado": "O corte de joelho cruza por cima da coxa. Quando ele barra o corte com as mãos, o que este oferece?",
+          "alternativas": [
+            "O giro por trás, para o outro lado",
+            "O corte reto, pelo mesmo lado",
+            "O salto alto, por cima dos joelhos",
+            "O recuo inteiro, até ficar em pé"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "Parar entrega o tempo que ele precisa.",
-            "Tronco alto tira o peso do quadril dele.",
-            "Certo: peso no quadril e passo longo vencem o joelho.",
-            "Empurrar com as duas mãos solta o controle do quadril."
+            "O passo longo foge da moldura em vez de brigar com ela.",
+            "É ali que ele barrou.",
+            "Alto você perde o peso.",
+            "Você devolve a guarda."
           ]
         },
         {
           "id": "PA01-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual ação define a passagem de costas (PA04), e não o long step?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "prerequisito"
+          ],
+          "enunciado": "Você está dentro da guarda aberta e quer dar o passo longo. O que garantir antes?",
           "alternativas": [
-            "Dar um passo longo por cima da perna de baixo",
-            "Pressionar o joelho dele com o peso do corpo",
-            "Fechar o 100 kg no final da passagem",
-            "Girar de costas sobre a perna presa dele"
+            "O peso na gola, puxando para cima",
+            "O joelho de dentro preso no peso",
+            "O peso longe do joelho de fora",
+            "O seu pé de fora parado"
           ],
-          "correta": 3,
+          "correta": 1,
           "explicacoes": [
-            "O passo longo é do PA01.",
-            "Pressionar o joelho é o primeiro passo do PA01.",
-            "Os dois terminam no 100 kg; isso não separa.",
-            "Certo: o giro de costas é do PA04, contra a meia guarda."
-          ],
-          "tecnica_relacionada": "PA04"
+            "Ele sobe com você.",
+            "Preso, ele não acompanha o seu passo.",
+            "Solto não ajuda.",
+            "É ele que vai andar."
+          ]
         },
         {
           "id": "PA01-Q8",
-          "tipo": "situacao",
-          "enunciado": "Seu passo longo ficou alto e ele escapa. Qual ajuste faz mais sentido?",
-          "alternativas": [
-            "Passo mais baixo, com o quadril girando junto",
-            "Passo mais curto, para ficar perto do joelho dele",
-            "Passo mais alto, para sair da linha das pernas",
-            "Soltar o quadril dele e pegar a gola com a mão"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.3",
+            "passos.2"
           ],
-          "correta": 0,
+          "enunciado": "O passo saiu longo, mas você ficou de costas para ele, sentado longe. O que faltou?",
+          "alternativas": [
+            "Tirar a mão do joelho dele",
+            "Subir o quadril depois do passo",
+            "Dar o passo com a outra perna",
+            "Baixar o quadril junto dele"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: baixo e girando, o quadril dele não acompanha.",
-            "Mais curto é o erro comum: o joelho volta.",
-            "Alto perde o peso e facilita a raspagem.",
-            "Soltar o quadril tira o controle antes do passo."
+            "A mão é o seu controle.",
+            "Alto você fica mais solto.",
+            "A perna foi a certa.",
+            "O passo termina com o seu corpo encostado."
           ]
         }
       ],
-      "ancora_memoria": "Peso no quadril, passo longo e baixo.",
-      "dica_drill": "1 minuto em dupla: o parceiro fica na guarda aberta. Pressione o joelho dele, dê o passo longo para trás, gire o quadril e feche o 100 kg. Troque de lado."
+      "ancora_memoria": "Peso no joelho, passo longo e baixo, viro o quadril, 100 kg.",
+      "dica_drill": "Um minuto: pressione, dê o passo longo, baixe e volte."
     }
   },
   {
@@ -290,158 +329,197 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "quiz": {
       "id_tecnica": "PA02",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-13.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-13-a.json",
       "perguntas": [
         {
           "id": "PA02-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Qual é a meta do body lock ao passar a meia guarda?",
-          "alternativas": [
-            "Colar o quadril dele no chão e avançar",
-            "Soltar a cintura e atacar a perna presa",
-            "Cortar o joelho sobre a coxa dele de lado",
-            "Empurrar os joelhos dele para um lado só"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "prerequisito",
+            "passos.0"
           ],
-          "correta": 0,
+          "enunciado": "Você está na meia guarda, com espaço entre os braços dele. O que os seus braços fazem?",
+          "alternativas": [
+            "Abrem em volta dos joelhos",
+            "Travam atrás do pescoço",
+            "Travam atrás da cintura",
+            "Apoiam ao lado da cabeça"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: abraçar a cintura e usar o peso controla o quadril.",
-            "Soltar a cintura abre espaço e perde o controle.",
-            "Cortar o joelho é a P10, sem o abraço na cintura.",
-            "Empurrar os joelhos é a passagem amassando (PA10)."
+            "Joelho é de outra passagem.",
+            "O quadril ainda foge.",
+            "Com a cintura presa, ele não foge o quadril.",
+            "No chão, não prendem nada."
           ]
         },
         {
           "id": "PA02-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual é a primeira coisa antes de passar com o body lock?",
-          "alternativas": [
-            "Pegar a manga dele com a mão de fora do corpo",
-            "Sentar de lado, longe do quadril dele agora",
-            "Travar as mãos atrás da cintura e colar o quadril",
-            "Levantar o tronco para ganhar espaço livre"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
           ],
-          "correta": 2,
+          "enunciado": "A cintura estava presa, e mesmo assim ele rolou você por cima. Onde estava a sua cabeça?",
+          "alternativas": [
+            "Baixa, perto da faixa dele",
+            "Alta, longe do peito dele",
+            "Baixa, colada no peito dele",
+            "De lado, com a orelha no peito"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Manga não trava o quadril dele.",
-            "Longe do quadril, ele consegue girar e escapar.",
-            "Certo: mãos travadas e quadril colado dão o controle.",
-            "Tronco alto dá espaço para ele entrar."
+            "Baixa ainda segura.",
+            "No peito, ela pesa e serve de apoio.",
+            "Assim ele não roda você.",
+            "É o jeito certo."
           ]
         },
         {
           "id": "PA02-Q3",
           "tipo": "principio",
-          "enunciado": "Por que a cabeça fica no peito dele durante a passagem?",
-          "alternativas": [
-            "Faz o braço dele soltar a manga sozinho",
-            "Deixa a base pesada e evita a raspagem",
-            "Permite soltar as mãos da cintura dele",
-            "Tira o quadril dele da frente do seu"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.2"
           ],
-          "correta": 1,
+          "enunciado": "Por que soltar a perna com movimentos curtos?",
+          "alternativas": [
+            "A perna dele cansa primeiro",
+            "O seu peso deixa a mão soltar",
+            "O seu peso vai saindo de cima dele",
+            "O peso não sai de cima dele"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "O braço dele não solta por isso.",
-            "Certo: cabeça no peito é base; ele não consegue empurrar para cima.",
-            "As mãos precisam seguir travadas na cintura dele.",
-            "O quadril dele deve ficar pressionado, não tirado."
+            "Pode cansar, mas não é o motivo.",
+            "As mãos ficam travadas.",
+            "Leve, ele recompõe.",
+            "Um puxão grande levanta o seu quadril."
           ]
         },
         {
           "id": "PA02-Q4",
-          "tipo": "erro",
-          "enunciado": "Você passa o body lock com a cabeça alta. O que acontece?",
-          "alternativas": [
-            "Ele perde o quadril e fica preso embaixo",
-            "Ele solta a perna e você passa direto",
-            "Ele gira de costas e você fecha o 100 kg",
-            "Ele empurra o seu quadril e raspa você"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "L18.passos.0",
+            "passos.3"
           ],
-          "correta": 3,
+          "enunciado": "A perna saiu, e as mãos ainda estão na cintura. O que levar até ele antes de soltar?",
+          "alternativas": [
+            "A cabeça",
+            "O seu peito, pesado",
+            "O pé",
+            "O seu joelho, no chão"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Preso embaixo seria o resultado de você estar pesado.",
-            "A perna só solta com o peso em cima.",
-            "Girar de costas é manobra sua, não dele.",
-            "Certo: cabeça alta tira a base e permite a raspagem."
+            "O tronco dele levanta.",
+            "Com o peito colado, você troca as mãos sem pressa.",
+            "A perna já ficou para trás.",
+            "No chão ele não pesa."
           ]
         },
         {
           "id": "PA02-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Você soltou uma perna e passou o joelho por cima. O que vem agora?",
-          "alternativas": [
-            "Voltar à meia guarda para abraçar de novo",
-            "Controlar o 100 kg com peso no peito dele",
-            "Girar de costas pela perna que ainda está presa",
-            "Soltar a cintura e levantar o tronco"
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "reacao_parceiro",
+            "pontos_atencao.1"
           ],
-          "correta": 1,
-          "explicacoes": [
-            "Voltar à meia guarda desfaz a passagem.",
-            "Certo: o body lock continua no controle do 100 kg (L18).",
-            "Girar de costas é o backstep (PA04), outro caminho.",
-            "Soltar a cintura devolve o espaço a ele."
-          ],
-          "tecnica_relacionada": "L18"
-        },
-        {
-          "id": "PA02-Q6",
-          "tipo": "situacao",
-          "enunciado": "Ele coloca a meia guarda quando você trava a cintura. O que fazer?",
+          "enunciado": "Você alivia o quadril para puxar o pé. O que ele faz com as pernas?",
           "alternativas": [
-            "Tirar o quadril e puxar a perna com muita força",
-            "Levantar o tronco para puxar a perna com as mãos",
-            "Manter o quadril colado e soltar a perna aos poucos",
-            "Soltar as mãos e empurrar o joelho dele de lado"
+            "Levanta e fica em pé",
+            "Abre as pernas e deixa passar",
+            "Fecha a meia guarda de novo",
+            "Estica as pernas no chão"
           ],
           "correta": 2,
           "explicacoes": [
-            "Tirar o quadril dá espaço para a raspagem.",
-            "Tronco alto perde o peso no peito dele.",
-            "Certo: soltar aos poucos libera a perna sem perder o controle.",
-            "Soltar as mãos acaba com o body lock."
+            "A cintura está presa.",
+            "Ninguém solta de graça.",
+            "O quadril pesado não deixa as pernas trabalharem.",
+            "Esticado ele não segura."
+          ]
+        },
+        {
+          "id": "PA02-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "P11.passos.1",
+            "objetivo"
+          ],
+          "enunciado": "Muitas passagens da meia guarda começam pela cabeça dele. O que esta prende primeiro?",
+          "alternativas": [
+            "O pescoço, pela nuca",
+            "O punho",
+            "O tornozelo, pela calça",
+            "O quadril, pela cintura"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Isso é o cross-face.",
+            "O punho não segura o corpo.",
+            "O pé não para o quadril.",
+            "Sem quadril, nenhuma fuga começa."
           ]
         },
         {
           "id": "PA02-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual detalhe separa o body lock (PA02) da passagem amassando (PA10)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.1",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "As mãos estão travadas, e ele começa a fugir de lado. O que fazer com o quadril dele?",
           "alternativas": [
-            "No PA02 as pernas dele são empurradas para um lado",
-            "No PA10 as mãos travam a cintura dele por trás",
-            "No PA02 o joelho corta por cima da coxa dele",
-            "No PA02 as mãos travam a cintura; no PA10, o peso nas pernas"
+            "Empurrar para longe",
+            "Deixar livre",
+            "Trazer para cima",
+            "Pesar até ele encostar no chão"
           ],
           "correta": 3,
           "explicacoes": [
-            "Juntar as pernas para um lado é o PA10.",
-            "As mãos travadas atrás são do PA02, não do PA10.",
-            "Cortar o joelho é a P10, não o body lock.",
-            "Certo: a pegada na cintura é do PA02; empurrar pernas é do PA10."
-          ],
-          "tecnica_relacionada": "PA10"
+            "Longe ele recompõe.",
+            "Livre ele foge.",
+            "No ar ele vira.",
+            "Colado no tatame, ele não anda."
+          ]
         },
         {
           "id": "PA02-Q8",
-          "tipo": "situacao",
-          "enunciado": "Uma perna já passou e as mãos continuam travadas na cintura. Qual é o melhor destino?",
-          "alternativas": [
-            "Ir para o 100 kg ou a montada, com peso por cima",
-            "Voltar em pé e soltar o abraço da cintura dele",
-            "Ficar de joelhos na frente dele, sem peso nenhum",
-            "Sentar ao lado e puxar a perna dele para fora"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.2",
+            "prerequisito"
           ],
-          "correta": 0,
+          "enunciado": "Você tentou passar o joelho por cima, e o quadril dele foi junto para longe. O que não estava bem fechado?",
+          "alternativas": [
+            "A pegada na manga",
+            "As mãos na cintura",
+            "O abraço do pescoço",
+            "O apoio dos joelhos"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: a passagem termina com peso por cima, no 100 kg ou na montada.",
-            "Em pé você solta o controle.",
-            "Sem peso na frente, ele refaz a guarda.",
-            "Sentar e puxar a perna não fecha a posição."
+            "Não há manga nesta passagem.",
+            "Folgado, o quadril escorrega por dentro.",
+            "Aqui os braços ficam na cintura.",
+            "O joelho estava andando."
           ]
         }
       ],
-      "ancora_memoria": "Cabeça no peito, mãos na cintura, quadril pesado.",
-      "dica_drill": "1 minuto em dupla: o parceiro fecha a meia guarda. Trave as mãos na cintura, cabeça no peito dele, solte a perna aos poucos e vá para o 100 kg."
+      "ancora_memoria": "Mãos travadas na cintura, cabeça no peito, quadril pesado, solto a perna aos poucos.",
+      "dica_drill": "Um minuto: trave a cintura, pese e mexa só o joelho."
     }
   },
   {
@@ -511,158 +589,197 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "quiz": {
       "id_tecnica": "PA03",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-13.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-13-a.json",
       "perguntas": [
         {
           "id": "PA03-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Contra a borboleta, qual é a meta do float pass?",
-          "alternativas": [
-            "Passar flutuando sobre os ganchos, com peso no peito",
-            "Cortar o joelho sobre a coxa dele, de lado",
-            "Sentar na frente e quebrar os ganchos dele",
-            "Arrastar as pernas dele para o lado, em leg drag"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.0"
           ],
-          "correta": 0,
+          "enunciado": "Ele está na borboleta, com os dois ganchos. Onde pôr o seu peso?",
+          "alternativas": [
+            "Nos ganchos dele, embaixo",
+            "Nas suas mãos",
+            "No peito dele",
+            "Nos seus joelhos"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: você fica leve sobre os ganchos e gira o quadril.",
-            "Cortar o joelho é de outra guarda (meia guarda).",
-            "Sentar na frente deixa os ganchos levantarem você.",
-            "Arrastar as pernas é o leg drag (P13)."
+            "É ali que ele tem força.",
+            "Nele não sobra peso nenhum.",
+            "Deitado e pesado, ele perde a força do gancho.",
+            "De joelhos você senta em cima dos ganchos."
           ]
         },
         {
           "id": "PA03-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Antes de flutuar, onde fica o seu peso?",
-          "alternativas": [
-            "Nos joelhos, bem perto dos ganchos dele",
-            "Nos calcanhares, com o tronco inclinado para trás",
-            "No chão, ao lado da perna dele, sem contato",
-            "No peito dele, com controle do braço ou da calça"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.1"
           ],
-          "correta": 3,
+          "enunciado": "Ele levantou você no ar com facilidade. Onde o seu quadril estava?",
+          "alternativas": [
+            "Em cima dos ganchos",
+            "Mais alto que a cabeça",
+            "Do lado do quadril dele",
+            "Longe dos ganchos"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "Peso nos joelhos é o erro comum: os ganchos levantam você.",
-            "Para trás você perde o controle dele.",
-            "No chão ao lado você sai da frente sem controle.",
-            "Certo: peso no peito controla e deixa o quadril livre."
+            "Longe deles, o pé não acha onde empurrar.",
+            "Alto o gancho não chega.",
+            "Ali você já estava passando.",
+            "Longe ele não levanta."
           ]
         },
         {
           "id": "PA03-Q3",
           "tipo": "principio",
-          "enunciado": "Por que o quadril sai do alcance dos ganchos?",
-          "alternativas": [
-            "Assim o braço dele solta a calça sozinho",
-            "Os ganchos só levantam quem está sobre as pernas",
-            "Assim ele deixa de usar os ganchos",
-            "Assim o peito pesa menos sobre ele"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.2",
+            "objetivo"
           ],
-          "correta": 1,
+          "enunciado": "O que quer dizer flutuar nesta passagem?",
+          "alternativas": [
+            "Seguir o gancho até ficar em pé",
+            "Pular o gancho de uma vez",
+            "Vencer o gancho sem sair do lugar",
+            "Mudar de lado junto com o gancho"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "O braço não solta por causa do quadril.",
-            "Certo: base leve e quadril fora tiram a alavanca dele.",
-            "Ele continua com os ganchos; você só fica fora.",
-            "O peito deve pesar; o quadril é que sai."
+            "Você perde o contato.",
+            "Saltar tira todo o peso.",
+            "Parado você é alvo.",
+            "A força dele vira o seu deslocamento."
           ]
         },
         {
           "id": "PA03-Q4",
-          "tipo": "erro",
-          "enunciado": "Você fica de joelhos na frente da borboleta. O que acontece?",
-          "alternativas": [
-            "Ele perde os ganchos e você passa",
-            "Ele deita as pernas e você fecha o 100 kg",
-            "Ele ergue você com as pernas e raspa",
-            "Ele pega suas costas por trás do giro"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "L18.passos.1",
+            "passos.3"
           ],
-          "correta": 2,
+          "enunciado": "O seu quadril já passou para o lado. O que o braço faz quando você desce?",
+          "alternativas": [
+            "Segura o gancho que sobrou",
+            "Controla a cabeça dele",
+            "Puxa a manga para cima",
+            "Apoia longe, no chão"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Ele só perde os ganchos se você flutuar.",
-            "Deitar as pernas é o que você quer, não o que ele faz.",
-            "Certo: de joelhos, o peso fica nas pernas e vira alavanca para ele.",
-            "Pegar as costas não decorre desse erro."
+            "Os ganchos ficaram para trás.",
+            "Com a cabeça presa, ele não vira para você.",
+            "Puxar levanta ele.",
+            "Longe não pesa."
           ]
         },
         {
           "id": "PA03-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Você flutuou e girou o quadril sobre os ganchos. O que vem agora?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "reacao_parceiro",
+            "passos.2"
+          ],
+          "enunciado": "Ele chuta um gancho para cima com força. Para onde o seu quadril vai, se estiver leve?",
           "alternativas": [
-            "Baixar e controlar o 100 kg com peso por cima",
-            "Voltar para a frente e prender os ganchos de novo",
-            "Cortar o joelho e entrar na meia guarda",
-            "Girar de costas pela perna presa dele"
+            "Para o outro lado dele",
+            "Para baixo, entre os pés",
+            "Para o lado do mesmo gancho",
+            "Para trás, longe dele"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: baixar no 100 kg (L18) fecha a passagem.",
-            "Voltar ao início desperdiça o giro.",
-            "Cortar o joelho é de meia guarda, não de borboleta.",
-            "Girar de costas é o backstep (PA04)."
-          ],
-          "tecnica_relacionada": "L18"
+            "O chute empurra você para fora das pernas.",
+            "Volta ao começo.",
+            "Ali você é levantado.",
+            "Você perde o peito."
+          ]
         },
         {
           "id": "PA03-Q6",
-          "tipo": "situacao",
-          "enunciado": "Ele levanta os ganchos quando você aproxima o peito. O que fazer?",
-          "alternativas": [
-            "Jogar o peso nos joelhos para segurá-lo no lugar",
-            "Manter o peso no peito e girar o quadril, leve e rápido",
-            "Dar um passo longo e sair da frente dele",
-            "Recuar o quadril para aumentar o espaço entre vocês"
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "PA02.passos.0",
+            "passos.2"
           ],
-          "correta": 1,
+          "enunciado": "O body lock também vence a borboleta. O que ele pede que este dispensa?",
+          "alternativas": [
+            "Chegar ao 100 kg",
+            "Pesar em cima do tronco",
+            "Ficar longe dos ganchos",
+            "Travar as mãos na cintura"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Peso nos joelhos é o erro comum.",
-            "Certo: peso no peito e quadril girando vencem o gancho.",
-            "Sair da frente sem controle devolve a guarda.",
-            "Recuar o quadril tira o peito de cima dele."
+            "Os dois acabam ali.",
+            "Os dois pedem peso.",
+            "Vale para os dois.",
+            "Aqui o que prende é o peso no peito."
           ]
         },
         {
           "id": "PA03-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual é a diferença entre o float pass (PA03) e a passagem sobre a borboleta (P12)?",
-          "alternativas": [
-            "O PA03 usa leveza e peso no peito",
-            "O PA03 pressiona só as pernas dele, com o ombro",
-            "O P12 gira de costas sobre a perna presa dele",
-            "O P12 começa com body lock na cintura dele"
-          ],
-          "correta": 0,
-          "explicacoes": [
-            "Certo: flutuar com peso no peito é a marca do PA03.",
-            "Pressionar as pernas é o amassando (PA10).",
-            "Girar de costas é o backstep (PA04).",
-            "Body lock é o PA02, outra guarda."
-          ],
-          "tecnica_relacionada": "P12"
-        },
-        {
-          "id": "PA03-Q8",
           "tipo": "situacao",
-          "enunciado": "Qual pista mostra que o float pass está certo?",
+          "raciocinio": "decidir",
+          "apoio": [
+            "prerequisito",
+            "passos.0"
+          ],
+          "enunciado": "Você vai entrar com o peito, e ele está sentado com as mãos livres. O que controlar antes?",
           "alternativas": [
-            "Seus joelhos estão cravados perto dos ganchos dele",
-            "Peso no peito dele e quadril longe dos ganchos",
-            "Seu tronco está para trás e o quadril bem baixo",
-            "Suas mãos estão no chão e o peito está afastado"
+            "A orelha ou o queixo",
+            "Um braço ou a calça",
+            "Um pé ou o seu joelho",
+            "Uma lapela ou a faixa"
           ],
           "correta": 1,
           "explicacoes": [
-            "Joelhos perto dos ganchos é o erro comum.",
-            "Certo: peito pesado, quadril fora e movimento leve.",
-            "Tronco para trás tira o peso do peito.",
-            "Mãos no chão e peito afastado perdem o controle."
+            "Empurrar o rosto não controla.",
+            "Uma ponta presa impede ele de girar com você.",
+            "Controle seu não segura ninguém.",
+            "Seguram o pano, e os braços dele continuam livres."
+          ]
+        },
+        {
+          "id": "PA03-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.1",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Você pesou no peito, mas ele ainda sentou de volta. O que apoiou no chão cedo demais?",
+          "alternativas": [
+            "Os pés dele",
+            "O joelho, ao lado dele",
+            "As costas dele",
+            "A sua cabeça"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "Pé no chão não é gancho.",
+            "Eles roubaram o peso do peito dele.",
+            "As costas no chão são o que você quer.",
+            "A cabeça ainda pesa."
           ]
         }
       ],
-      "ancora_memoria": "Peito pesado, quadril fora dos ganchos.",
-      "dica_drill": "1 minuto em dupla: o parceiro fecha a borboleta com ganchos. Peso no peito, quadril fora, flutue girando para o lado e baixe no 100 kg. Troque de lado."
+      "ancora_memoria": "Peito pesa, quadril longe dos ganchos, giro leve, desço no 100 kg.",
+      "dica_drill": "Um minuto: pese no peito e ande de um lado ao outro, sem joelho no chão."
     }
   },
   {
@@ -733,158 +850,197 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "quiz": {
       "id_tecnica": "PA04",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-13.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-13-a.json",
       "perguntas": [
         {
           "id": "PA04-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Contra a meia guarda, qual é a meta da passagem de costas?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.1"
+          ],
+          "enunciado": "A sua perna está presa na meia guarda. Como girar de costas com segurança?",
           "alternativas": [
-            "Girar sobre a perna presa",
-            "Abraçar a cintura e colar o quadril dele no chão",
-            "Cortar o joelho por cima da coxa dele, de lado",
-            "Passar o braço sob a perna de baixo dele, fundo"
+            "Colado no corpo dele",
+            "Longe do corpo dele",
+            "Em pé, por cima dele",
+            "De joelhos, ao lado dele"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: o giro libera a perna presa.",
-            "Abraçar a cintura é o body lock (PA02).",
-            "Cortar o joelho é a P10.",
-            "Braço sob a perna é o leg weave (PA12)."
+            "Sem espaço, ele não entra atrás de você.",
+            "É o espaço que mostra as suas costas.",
+            "Em pé o quadril dele fica solto.",
+            "Nem começa o giro."
           ]
         },
         {
           "id": "PA04-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "O que você precisa ter antes de girar de costas?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Você girou, e ele abraçou as suas costas. O que havia entre vocês?",
           "alternativas": [
-            "Controle das duas mangas e tronco bem alto",
-            "Controle do quadril dele e peso em cima",
-            "Espaço livre entre o seu quadril e o dele",
-            "As pernas dele travadas atrás das suas costas"
+            "Um joelho no meio",
+            "Um espaço entre os quadris",
+            "Um abraço entre os corpos",
+            "Um peso no peito"
           ],
           "correta": 1,
           "explicacoes": [
-            "Mangas não impedem que ele acompanhe o giro.",
-            "Certo: sem o quadril controlado, o giro vira exposição.",
-            "Espaço dá a ele o tempo de pegar as costas.",
-            "Pernas dele travadas atrás seriam a guarda fechada."
+            "O joelho dele atrapalharia ele também.",
+            "O braço dele entrou por ali.",
+            "Apertado ele não sobe.",
+            "Pesado, ele ficaria no chão."
           ]
         },
         {
           "id": "PA04-Q3",
           "tipo": "principio",
-          "enunciado": "Por que girar perto dele e não longe?",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.0"
+          ],
+          "enunciado": "Por que a mão continua no quadril dele durante o giro?",
           "alternativas": [
-            "Longe, o peso fica todo no peito dele",
-            "Longe, a perna presa solta mais rápido",
-            "Perto, ele não consegue seguir e pegar as costas",
-            "Perto, o giro vira passo longo para trás"
+            "Ela solta a sua perna presa",
+            "Ela segura o seu equilíbrio",
+            "Ela sente e para a virada",
+            "Ela empurra e abre distância"
           ],
           "correta": 2,
           "explicacoes": [
-            "Longe tira o peso de cima dele.",
-            "A perna presa solta com o giro, não com a distância.",
-            "Certo: ângulo e timing com o corpo colado fecham a porta.",
-            "Passo longo é outra passagem (PA01)."
+            "Quem solta é o giro.",
+            "Ajuda, mas não é o principal.",
+            "De costas, a mão é o seu olho.",
+            "Distância é o que ele quer."
           ]
         },
         {
           "id": "PA04-Q4",
-          "tipo": "erro",
-          "enunciado": "Você gira de costas, mas longe dele. O que ele faz?",
-          "alternativas": [
-            "Aproveita o espaço e coloca os ganchos",
-            "Prende o seu pescoço e puxa a guarda fechada para si",
-            "Perde a perna presa e você fecha o 100 kg fácil",
-            "Levanta a sua base e passa por baixo de você agora"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "L18.passos.3",
+            "passos.3"
           ],
-          "correta": 0,
+          "enunciado": "Você soltou a perna e voltou de frente. O que encostar nele para fechar o 100 kg?",
+          "alternativas": [
+            "Os dois cotovelos",
+            "Os dois joelhos",
+            "Os dois pés",
+            "As duas mãos"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: costas expostas e longe dão a ele a pegada nas costas.",
-            "Puxar a guarda fechada não cabe ao giro de costas.",
-            "Se você girasse perto, o 100 kg viria.",
-            "Passar por baixo não decorre do giro longo."
+            "Abertos eles deixam ele virar.",
+            "Colados, não sobra vão para o joelho dele.",
+            "Os pés abrem espaço.",
+            "As mãos têm outro trabalho."
           ]
         },
         {
           "id": "PA04-Q5",
-          "tipo": "continuacao",
-          "enunciado": "A perna presa soltou e você voltou de frente. O que vem agora?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.2"
+          ],
+          "enunciado": "A perna demora a sair, e você continua de costas. O que ele começa a fazer?",
           "alternativas": [
-            "Girar de costas de novo para checar a perna",
-            "Cortar o joelho e entrar na meia guarda dele",
-            "Soltar o quadril e voltar à guarda aberta dele",
-            "Fechar e controlar o 100 kg, com peso"
+            "Cair de costas",
+            "Soltar a sua perna",
+            "Subir atrás de você",
+            "Fechar as pernas em você"
           ],
-          "correta": 3,
+          "correta": 2,
           "explicacoes": [
-            "Girar de novo expõe as costas sem necessidade.",
-            "Cortar o joelho é de meia guarda, que você já passou.",
-            "Soltar o quadril devolve o espaço a ele.",
-            "Certo: terminar a passagem é controlar o 100 kg (L18)."
-          ],
-          "tecnica_relacionada": "L18"
+            "Ele já está no chão.",
+            "Prender é a chance dele.",
+            "Volte de frente ou saia do giro antes.",
+            "Você está de costas para ele."
+          ]
         },
         {
           "id": "PA04-Q6",
-          "tipo": "situacao",
-          "enunciado": "Você começa o giro e ele tenta pegar as suas costas. O que fazer?",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "PA01.passos.1",
+            "passos.1"
+          ],
+          "enunciado": "O long step também anda para trás. O que faz você girar de costas aqui?",
           "alternativas": [
-            "Parar o giro e levantar o tronco logo em seguida",
-            "Manter o controle do quadril e girar colado",
-            "Soltar o quadril para girar mais rápido que ele",
-            "Esticar o braço para empurrar a cabeça dele"
+            "Uma mão presa na manga",
+            "Uma perna presa na meia guarda",
+            "Um braço preso no pescoço",
+            "Um gancho no seu quadril"
           ],
           "correta": 1,
           "explicacoes": [
-            "Parar no meio deixa você de costas e parado.",
-            "Certo: quadril controlado e giro curto fecham a pegada.",
-            "Sem o quadril, ele acompanha o seu giro.",
-            "Empurrar a cabeça abre o espaço que ele quer."
+            "Isso se resolve com o punho.",
+            "O giro arranca a perna que o passo sozinho não solta.",
+            "Com o pescoço preso, não gire.",
+            "É outra guarda."
           ]
         },
         {
           "id": "PA04-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual é a diferença entre o backstep (PA04) e o long step (PA01)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "prerequisito",
+            "passos.0"
+          ],
+          "enunciado": "Ele prendeu a sua perna e está se mexendo muito. O que fazer antes de girar?",
           "alternativas": [
-            "No PA04 você prende as pernas dele com o ombro",
-            "No PA01 você começa na meia guarda profunda",
-            "No PA04 você gira de costas; no PA01 passa de frente",
-            "No PA01 você abraça a cintura dele"
+            "Aliviar até o quadril dele sair",
+            "Parar o quadril dele com peso",
+            "Puxar a perna com força",
+            "Levantar de uma vez"
           ],
-          "correta": 2,
+          "correta": 1,
           "explicacoes": [
-            "Prender com o ombro é o leg weave (PA12).",
-            "Meia guarda profunda é o PA09.",
-            "Certo: o giro de costas é do PA04.",
-            "Abraçar a cintura é o body lock (PA02)."
-          ],
-          "tecnica_relacionada": "PA01"
+            "Ele vai para onde quer.",
+            "Girar em cima de quem se mexe dá as costas.",
+            "Puxar cansa e avisa.",
+            "Em pé, ele raspa."
+          ]
         },
         {
           "id": "PA04-Q8",
-          "tipo": "situacao",
-          "enunciado": "Quanto tempo as suas costas ficam viradas para ele durante a passagem?",
-          "alternativas": [
-            "O mínimo possível, com giro curto",
-            "O tempo que for preciso para soltar a perna dele",
-            "Até ele soltar a meia guarda por conta própria",
-            "Só no fim, depois de soltar o quadril dele"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.1",
+            "passos.2"
           ],
-          "correta": 0,
+          "enunciado": "Você girou, e a perna continuou presa. O que a perna livre não fez?",
+          "alternativas": [
+            "Chutar o pé dele",
+            "Voltar para o meio dele",
+            "Cruzar por cima dele",
+            "Ficar parada no chão"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: costas expostas são o risco; giro curto o reduz.",
-            "Tempo longo dá a ele a chance de pegar as costas.",
-            "Esperar que ele solte não é parte da técnica.",
-            "Soltar o quadril antes do fim perde o controle."
+            "Chute não abre as pernas.",
+            "No meio, as duas ficam presas.",
+            "Do outro lado, ela puxa o quadril que solta a presa.",
+            "Parada ela não ajuda."
           ]
         }
       ],
-      "ancora_memoria": "Gire colado, controle o quadril, costas pouco tempo.",
-      "dica_drill": "1 minuto em dupla: o parceiro fecha a meia guarda. Controle o quadril, gire de costas bem perto, solte a perna e volte de frente no 100 kg. Devagar."
+      "ancora_memoria": "Peso no quadril, giro colado, passo a perna livre, solto a presa, volto de frente.",
+      "dica_drill": "Um minuto: gire de costas colado nele e volte."
     }
   },
   {
@@ -958,158 +1114,197 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "quiz": {
       "id_tecnica": "PA05",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-13.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-13-a.json",
       "perguntas": [
         {
           "id": "PA05-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Ele prende a De La Riva no seu tornozelo. Qual é a meta?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.0"
+          ],
+          "enunciado": "Ele tem o gancho e segura o seu tornozelo. O que soltar primeiro?",
           "alternativas": [
-            "Sentar no chão e atacar a perna dele",
-            "Arrastar o gancho para o lado do seu corpo",
-            "Desfazer o gancho e passar pelo lado",
-            "Puxar o tornozelo para trás até ele soltar"
+            "O pé do quadril",
+            "O gancho da coxa",
+            "A mão do tornozelo",
+            "A mão da manga"
           ],
           "correta": 2,
           "explicacoes": [
-            "Sentar no chão perde o peso e a postura por cima.",
-            "Arrastar o gancho para o lado mantém ele ativo.",
-            "Certo: neutralizar o gancho abre o caminho para o lado.",
-            "Puxar para trás estica a sua perna e ajuda a raspagem dele."
+            "Sai junto quando você baixa.",
+            "Com o pé preso, ele volta na hora.",
+            "Livre o pé, você pode girar o joelho.",
+            "Ela incomoda menos agora."
           ]
         },
         {
           "id": "PA05-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual é a primeira ação contra o gancho De La Riva?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "Você pensou um pouco em pé, com o gancho dentro, e caiu. O que deu tempo a ele?",
           "alternativas": [
-            "Soltar a pegada dele no seu tornozelo",
-            "Girar o joelho enganchado para dentro",
-            "Baixar o quadril e já passar pelo lado",
-            "Pegar a gola dele com as duas mãos"
+            "Ficar parado",
+            "Girar o joelho",
+            "Tirar a pegada",
+            "Baixar o quadril"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: quebrar as pegadas vem primeiro.",
-            "Joelho para dentro ajuda ele a manter o gancho; o certo é para fora, depois de soltar a pegada.",
-            "Passar com a pegada ainda ativa leva a raspagem.",
-            "A gola não desfaz o gancho do tornozelo."
+            "Com o gancho dentro, cada segundo é dele.",
+            "Girar solta o gancho.",
+            "É o começo certo.",
+            "Baixo você teria base."
           ]
         },
         {
           "id": "PA05-Q3",
           "tipo": "principio",
-          "enunciado": "Por que girar o joelho enganchado para fora?",
-          "alternativas": [
-            "Isso prende a perna dele contra o seu corpo",
-            "Isso desfaz o gancho e libera a sua perna",
-            "Isso afasta o quadril dele do seu quadril",
-            "Isso levanta a sua perna do chão e dá leveza"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.1"
           ],
-          "correta": 1,
+          "enunciado": "Por que virar o joelho para fora solta o gancho?",
+          "alternativas": [
+            "O seu joelho perde o contato com ele",
+            "A mão dele perde o apoio na manga",
+            "O pé dele perde o apoio na coxa",
+            "O pé dele ganha apoio na coxa"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Prender a perna dele é a pegada no joelho, depois.",
-            "Certo: com o joelho para fora, o pé dele perde o apoio e escorrega da sua perna.",
-            "O quadril dele só se afasta se você soltar o controle.",
-            "Levantar a perna tira a base e facilita a raspagem."
+            "Bom, mas não solta gancho.",
+            "A mão é outro problema.",
+            "A coxa sai da curva do gancho.",
+            "Isso acontece com o joelho para dentro."
           ]
         },
         {
           "id": "PA05-Q4",
-          "tipo": "erro",
-          "enunciado": "Você fica em pé, parado, com o gancho encaixado. O que acontece?",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "PA06.passos.0",
+            "reacao_parceiro"
+          ],
+          "enunciado": "O gancho saiu, mas ele o pôs de novo, agora por dentro. O que a sua mão busca?",
           "alternativas": [
-            "Ele perde o gancho sozinho e você passa",
-            "Ele solta o tornozelo e foge para trás",
-            "Ele abre a guarda e você fecha o 100 kg",
-            "Ele usa o gancho para raspar ou puxar você"
+            "O seu próprio joelho",
+            "O tornozelo que ficou por fora",
+            "A gola atrás do pescoço",
+            "O joelho de dentro dele"
           ],
           "correta": 3,
           "explicacoes": [
-            "O gancho não se desfaz sem a sua ação.",
-            "Ele não solta se você não quebrar a pegada.",
-            "Fechar o 100 kg exige ter passado antes.",
-            "Certo: parado, você dá tempo e alavanca para ele."
+            "Quem está solto é o dele.",
+            "Não é ele que bloqueia.",
+            "A gola não tira gancho.",
+            "Com ele na mão, a Reverse De La Riva não firma."
           ]
         },
         {
           "id": "PA05-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Ao perder o gancho de fora, ele encaixa outro por dentro da sua perna. O que você faz?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.2"
+          ],
+          "enunciado": "Você solta o gancho e sai andando em pé, sem baixar. O que ele consegue?",
           "alternativas": [
-            "Domina o joelho de dentro e troca de lado",
-            "Trava as mãos na cintura e baixa a cabeça",
-            "Junta as pernas dele e deita por cima",
-            "Volta a virar o joelho para fora e espera"
+            "Ficar embaixo, parado",
+            "Pegar as suas costas",
+            "Pôr outro gancho",
+            "Perder a guarda"
           ],
-          "correta": 0,
+          "correta": 2,
           "explicacoes": [
-            "Certo: a resposta muda junto com o gancho; é a passagem da PA06.",
-            "A cintura está longe enquanto o gancho segura você.",
-            "Com o gancho encaixado, as pernas não se juntam.",
-            "Virar para fora desfaz o gancho de fora, não este."
-          ],
-          "tecnica_relacionada": "PA06"
+            "Ele tem as pernas livres.",
+            "Longe demais para isso.",
+            "Baixo, o seu quadril fecha o espaço das pernas.",
+            "Quem perde a chance é você."
+          ]
         },
         {
           "id": "PA05-Q6",
-          "tipo": "situacao",
-          "enunciado": "Você soltou o tornozelo e virou o joelho para fora. O que vem a seguir?",
-          "alternativas": [
-            "Levantar o quadril para ganhar espaço livre",
-            "Segurar o joelho dele e baixar o quadril",
-            "Dar as costas para ele e sair andando de lado",
-            "Pegar de novo o tornozelo dele para checar o gancho"
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "PA11.passos.1",
+            "objetivo"
           ],
-          "correta": 1,
+          "enunciado": "No headquarters você prende a perna dele com o joelho. Quando vale desfazer o gancho antes?",
+          "alternativas": [
+            "Quando ele já está bem fundo",
+            "Quando ele está sentado longe",
+            "Quando ele ainda não entrou",
+            "Quando ele já deitou de lado"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "Quadril alto perde o peso e dá espaço ao gancho.",
-            "Certo: joelho segurado e quadril baixo preparam a passagem.",
-            "Dar as costas deixa ele refazer a guarda.",
-            "Voltar ao tornozelo repete o começo sem avançar."
+            "Com ele fundo, o seu joelho não chega ao meio.",
+            "Longe não há o que soltar.",
+            "Sem gancho, entre direto.",
+            "Caído, passe."
           ]
         },
         {
           "id": "PA05-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual pista separa esta passagem (PA05) da passagem leg drag (P13)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "passos.1"
+          ],
+          "enunciado": "O joelho virou e o gancho caiu. O que segurar para ele não repor?",
           "alternativas": [
-            "As pernas dele são arrastadas para um lado só",
-            "Você abraça a cintura dele com as duas mãos",
-            "A pegada dele no seu tornozelo e o joelho para fora",
-            "Você gira de costas sobre a perna presa dele"
+            "A faixa dele",
+            "O seu joelho",
+            "A manga do braço que caiu",
+            "O joelho da perna que caiu"
           ],
-          "correta": 2,
+          "correta": 3,
           "explicacoes": [
-            "Arrastar as pernas é a marca do leg drag (P13).",
-            "Abraçar a cintura é o body lock (PA02).",
-            "Certo: tornozelo preso e joelho para fora são do PA05.",
-            "Girar de costas é o backstep (PA04)."
-          ],
-          "tecnica_relacionada": "P13"
+            "A faixa não para a perna.",
+            "Falta controlar a dele.",
+            "A perna continua livre.",
+            "Guiando o joelho, você leva a perna para o lado."
+          ]
         },
         {
           "id": "PA05-Q8",
-          "tipo": "situacao",
-          "enunciado": "Qual ajuste evita ficar parado em pé com o gancho encaixado?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.0",
+            "prerequisito"
+          ],
+          "enunciado": "Você virou o joelho para fora, e a perna nem saiu do lugar. O que ainda segurava você?",
           "alternativas": [
-            "Quebrar a pegada primeiro e depois baixar o quadril",
-            "Esperar a pegada dele ficar mais fraca",
-            "Passar rápido antes de soltar o tornozelo",
-            "Andar para trás levando o gancho junto"
+            "A mão no seu tornozelo",
+            "O pé no seu quadril",
+            "A mão na sua gola",
+            "O peso no seu pé de trás"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: pegada quebrada, quadril baixo, depois a passagem.",
-            "Esperar dá tempo para ele raspar.",
-            "Passar com a pegada ativa leva a raspagem.",
-            "Recuar com o gancho encaixado só arrasta ele com você."
+            "Presa embaixo, a perna não gira em cima.",
+            "Ele mede distância, não prende o giro.",
+            "A gola está longe da perna.",
+            "Isso ajuda a girar."
           ]
         }
       ],
-      "ancora_memoria": "Quebre a pegada, joelho para fora, quadril baixo.",
-      "dica_drill": "1 minuto em dupla: o parceiro prende a De La Riva. Solte o tornozelo, gire o joelho para fora, segure o joelho dele e baixe o quadril antes de passar."
+      "ancora_memoria": "Tiro a mão do tornozelo, joelho para fora, seguro o joelho dele, baixo, passo.",
+      "dica_drill": "Um minuto: solte a pegada, gire o joelho e volte."
     }
   },
   {
@@ -1180,158 +1375,197 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "quiz": {
       "id_tecnica": "PA06",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-13.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-13-a.json",
       "perguntas": [
         {
           "id": "PA06-Q1",
-          "tipo": "objetivo",
-          "enunciado": "O gancho dele é a Reverse De La Riva. Qual é a meta?",
-          "alternativas": [
-            "Desfazer o gancho e passar pelo outro lado",
-            "Passar andando para o lado do gancho dele",
-            "Prender a perna do gancho na sua cintura",
-            "Sentar no chão e atacar a perna dele depois"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.0"
           ],
-          "correta": 0,
+          "enunciado": "O gancho dele está por dentro, e você quer passar. O que segurar primeiro?",
+          "alternativas": [
+            "A manga do braço de cima",
+            "A gola que está solta",
+            "O joelho da perna do gancho",
+            "O pé que está no quadril"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: tirar o gancho e mudar de lado abre a passagem.",
-            "Andar para o lado do gancho é o erro comum.",
-            "Prender a perna na cintura trava você no gancho.",
-            "Sentar perde o peso e a postura por cima."
+            "A manga não prende a sua coxa.",
+            "Vem mais tarde.",
+            "Quem manda no joelho manda no gancho.",
+            "O gancho continua."
           ]
         },
         {
           "id": "PA06-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "O que você precisa controlar antes do passo longo ou do leg drag?",
-          "alternativas": [
-            "As duas mangas dele, com o tronco bem alto",
-            "O joelho de dentro dele, com a sua mão",
-            "A gola dele, com o quadril levantado e leve",
-            "O pé do gancho, com o joelho no chão e parado"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.2"
           ],
-          "correta": 1,
+          "enunciado": "Você andou, e o gancho só ficou mais fundo. Para que lado foi?",
+          "alternativas": [
+            "Para baixo, em cima do gancho",
+            "Para trás, bem longe",
+            "Para o lado contrário do gancho",
+            "Para o mesmo lado do gancho"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Mangas e tronco alto soltam o controle do joelho.",
-            "Certo: mão no joelho de dentro guia o resto.",
-            "A gola não decide a linha das pernas.",
-            "Pegar só o pé deixa o joelho livre para ele."
+            "Baixar pesa nele.",
+            "Longe ele afrouxa.",
+            "Longe do gancho ele se solta.",
+            "Você empurrou a coxa para dentro dele."
           ]
         },
         {
           "id": "PA06-Q3",
           "tipo": "principio",
-          "enunciado": "Por que mudar de lado rápido?",
-          "alternativas": [
-            "Assim o peso sai de cima das pernas dele agora",
-            "Assim a sua mão solta o joelho dele de uma vez",
-            "Ele fica sem tempo para refazer o gancho",
-            "Assim você fica alinhado ao gancho dele"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.2"
           ],
-          "correta": 2,
+          "enunciado": "O que o seu peso baixo tira dele?",
+          "alternativas": [
+            "O vão para girar embaixo",
+            "O apoio do cotovelo dele",
+            "O vão para respirar melhor",
+            "O lugar da sua outra mão"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "O peso deve seguir para baixo, sobre as pernas.",
-            "A mão no joelho de dentro continua.",
-            "Certo: o ângulo novo chega antes de ele ajustar o gancho.",
-            "Alinhado ao gancho é o erro comum."
+            "Sem vão, não há inversão.",
+            "O cotovelo ajuda pouco ali.",
+            "Incomoda, mas não é o objetivo.",
+            "A sua mão está no joelho."
           ]
         },
         {
           "id": "PA06-Q4",
-          "tipo": "erro",
-          "enunciado": "Você anda para o lado do gancho. O que acontece?",
-          "alternativas": [
-            "Ele perde a guarda e você passa fácil",
-            "Ele solta o gancho e fica de costas para você",
-            "Ele fecha o 100 kg com você por baixo dele",
-            "Ele acompanha com o gancho e mantém a guarda"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "PA01.passos.1",
+            "reacao_parceiro"
           ],
-          "correta": 3,
+          "enunciado": "Ele baixa a cabeça para girar por baixo de você. Para onde vai a sua perna de fora?",
+          "alternativas": [
+            "Para a frente, entre as dele",
+            "Para o lugar, bem parada",
+            "Para trás, num passo longo",
+            "Para cima, no peito dele"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Perder a guarda exigiria você mudar de lado.",
-            "Ele não vira de costas por isso.",
-            "O 100 kg por cima é sua posição, não dele.",
-            "Certo: andar para o lado do gancho segue o plano dele."
+            "É por ali que ele passa.",
+            "Parada, ele a abraça.",
+            "O giro dele não acha mais a sua perna.",
+            "Você fica num pé só."
           ]
         },
         {
           "id": "PA06-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Com o joelho de dentro dominado, você quer contornar a guarda com uma perna só para trás. Qual passagem encaixa?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.2",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Você passou, mas as pernas dele ficaram uma de cada lado. O que ele ainda tem?",
           "alternativas": [
-            "A passagem long step, com o quadril girando baixo",
-            "A passagem de costas sobre a perna presa dele",
-            "A passagem amassando as pernas dele no chão",
-            "O body lock com as mãos na cintura dele"
+            "A guarda",
+            "As costas",
+            "Nada",
+            "O pescoço"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: o passo longo (PA01) contorna as pernas a partir desse controle.",
-            "Girar de costas é o PA04, de meia guarda.",
-            "Amassar pernas é o PA10, com pernas juntas.",
-            "O body lock é o PA02, de meia guarda."
-          ],
-          "tecnica_relacionada": "PA01"
+            "Juntas de um lado, elas não protegem mais.",
+            "Você está de frente.",
+            "Uma perna entre vocês já basta.",
+            "As pernas não chegam ao pescoço."
+          ]
         },
         {
           "id": "PA06-Q6",
-          "tipo": "situacao",
-          "enunciado": "Ele inverte para o beijo do dragão quando você pega o joelho. O que fazer?",
-          "alternativas": [
-            "Soltar o joelho para ganhar espaço livre",
-            "Manter a mão no joelho e trocar de lado rápido",
-            "Empurrar o pé dele e ficar no lugar",
-            "Levantar o tronco e recuar a perna de trás"
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "PA05.passos.1",
+            "passos.0"
           ],
-          "correta": 1,
+          "enunciado": "Contra a De La Riva você gira o joelho para fora. Por que isso não resolve aqui?",
+          "alternativas": [
+            "O gancho está no braço",
+            "O gancho vem com menos força",
+            "O gancho vem do lado de dentro",
+            "O gancho está mais longe"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Soltar o joelho devolve a ele o ângulo.",
-            "Certo: a mão no joelho segue o controle e a troca de lado fecha a saída.",
-            "Ficar no lugar deixa a inversão completar.",
-            "Tronco alto perde o peso para baixo."
+            "No braço é o laço.",
+            "Tem a mesma força.",
+            "Para fora, você aperta o gancho em vez de soltar.",
+            "Está na mesma coxa."
           ]
         },
         {
           "id": "PA06-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual pegada separa a Reverse (PA06) da De La Riva (PA05)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.1",
+            "passos.0"
+          ],
+          "enunciado": "O joelho está na sua mão, e ele puxa a sua perna de trás. Que saída combina?",
           "alternativas": [
-            "Na Reverse você solta o tornozelo primeiro",
-            "Na De La Riva você usa o passo longo depois",
-            "Na Reverse você pega o joelho de dentro dele",
-            "Na De La Riva o joelho é o ponto de apoio dele"
+            "O peso no calcanhar ou o agachamento",
+            "O salto ou o corte por dentro",
+            "O recuo reto ou a parada",
+            "O passo longo ou o leg drag"
           ],
-          "correta": 2,
+          "correta": 3,
           "explicacoes": [
-            "Soltar o tornozelo é a primeira ação do PA05.",
-            "O passo longo é continuação do PA06.",
-            "Certo: a mão no joelho de dentro é do PA06.",
-            "O joelho para dentro é a ação do PA05, não o apoio."
-          ],
-          "tecnica_relacionada": "PA05"
+            "Parado, ele raspa.",
+            "Por dentro está o gancho.",
+            "Ele acompanha.",
+            "Os dois tiram a sua perna da linha dele."
+          ]
         },
         {
           "id": "PA06-Q8",
-          "tipo": "situacao",
-          "enunciado": "Qual ponto de atenção mantém o peso certo durante a passagem?",
-          "alternativas": [
-            "Peso para baixo, com a mão no joelho de dentro",
-            "Peso para trás, com os braços bem esticados",
-            "Peso nos calcanhares, com o tronco bem alto",
-            "Peso para o lado do gancho, sem usar a mão"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.1"
           ],
-          "correta": 0,
+          "enunciado": "Você segurou o joelho e trocou de lado devagar. O que ele teve tempo de fazer?",
+          "alternativas": [
+            "Virar para o lado errado",
+            "Fechar a guarda",
+            "Levantar do chão",
+            "Virar para o mesmo lado"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: peso para baixo prende as pernas dele.",
-            "Peso para trás deixa ele arrastar você.",
-            "Calcanhares e tronco alto perdem o controle do joelho.",
-            "Peso para o gancho segue o plano dele."
+            "Ele não ajuda.",
+            "Você já estava de lado.",
+            "O joelho dele está preso.",
+            "A troca rápida deixa o quadril dele para trás."
           ]
         }
       ],
-      "ancora_memoria": "Mão no joelho de dentro, mude de lado antes dele.",
-      "dica_drill": "1 minuto em dupla: o parceiro prende a Reverse De La Riva. Mão no joelho de dentro, passo longo, mude de lado rápido e feche o 100 kg. Troque de lado."
+      "ancora_memoria": "Mão no joelho de dentro, passo longo ou leg drag, pernas de um lado, 100 kg.",
+      "dica_drill": "Um minuto: segure o joelho e troque de lado, sem passar."
     }
   },
   {
@@ -1404,158 +1638,197 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "quiz": {
       "id_tecnica": "PA07",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-13.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-13-a.json",
       "perguntas": [
         {
           "id": "PA07-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Ele segura suas mangas e põe os pés nos seus bíceps. Qual é a meta?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.0"
+          ],
+          "enunciado": "Os dois pés dele estão nos seus bíceps, e ele segura as duas mangas. Por onde começar?",
           "alternativas": [
-            "Soltar os pés dele e avançar na guarda",
-            "Segurar os dois pés dele e atacar o joelho",
-            "Sentar no chão e puxar as pernas dele",
-            "Dar um passo longo e ignorar as mangas dele"
+            "Por uma manga, girando o punho",
+            "Pela gola, com a cabeça",
+            "Pelos dois pés, empurrando",
+            "Pelas duas mangas, com o corpo"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: soltar pegadas e pés abre a passagem.",
-            "Atacar o joelho é outra linha, de leg lock.",
-            "Sentar no chão perde a postura por cima.",
-            "Ignorar as mangas deixa os pés nos bíceps."
+            "Livre uma mão, ela resolve o resto.",
+            "As mãos ficam presas.",
+            "Você põe o peso nos pés dele.",
+            "Puxar estica a guarda dele."
           ]
         },
         {
           "id": "PA07-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual é a primeira ação contra a guarda aranha?",
-          "alternativas": [
-            "Levantar o quadril e correr para o lado dele",
-            "Quebrar uma pegada de manga, girando o punho",
-            "Puxar o braço para trás com muita força",
-            "Empurrar o joelho dele com as duas mãos juntas"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "passos.1"
           ],
-          "correta": 1,
+          "enunciado": "Você puxou o braço com força, e a guarda ficou mais esticada. Contra o que você puxava?",
+          "alternativas": [
+            "Contra o joelho no seu peito",
+            "Contra o seu próprio peso",
+            "Contra o pé no seu braço",
+            "Contra a mão na sua gola"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Correr de lado deixa os pés nos bíceps.",
-            "Certo: uma pegada de cada vez, com o giro do punho.",
-            "Puxar o braço contra o pé é o erro comum.",
-            "Empurrar o joelho sem soltar a manga trava você."
+            "O joelho não está ali.",
+            "O peso ajudaria.",
+            "Tire o pé da frente, e o braço sai.",
+            "As mãos dele estão nas mangas."
           ]
         },
         {
           "id": "PA07-Q3",
           "tipo": "principio",
-          "enunciado": "Por que soltar uma pegada por vez?",
-          "alternativas": [
-            "Assim ele perde o controle sem afastar você",
-            "Assim você ganha as duas mãos livres de uma vez",
-            "Assim os pés dele saem dos seus bíceps na hora",
-            "Assim você dispensa a postura alta durante a passagem"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "objetivo"
           ],
-          "correta": 0,
+          "enunciado": "O que a postura alta tira da guarda aranha?",
+          "alternativas": [
+            "A distância entre vocês",
+            "A chance de trocar de guarda",
+            "A força de puxar você",
+            "A força de segurar a manga"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: pegadas é o princípio; uma de cada vez mantém a distância certa.",
-            "As duas mãos livres de uma vez dão o salto dele.",
-            "Os pés só saem depois que você empurra para baixo.",
-            "A postura alta continua necessária contra a aranha."
+            "Alto, a distância até cresce.",
+            "Trocar ele ainda pode.",
+            "Reto, você leva o peso dele junto.",
+            "A mão continua fechada."
           ]
         },
         {
           "id": "PA07-Q4",
-          "tipo": "erro",
-          "enunciado": "Você puxa o braço contra o pé dele no bíceps. O que acontece?",
-          "alternativas": [
-            "O pé solta do bíceps e você passa direto",
-            "Ele perde a manga e fica sem controle nenhum",
-            "A alavanca dele fica maior e você é puxado",
-            "Ele abaixa as pernas e você fecha o 100 kg"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "PA08.passos.0",
+            "reacao_parceiro"
           ],
-          "correta": 2,
+          "enunciado": "Você soltou um lado, e ele enrolou a perna no outro braço. O que fazer com o quadril?",
+          "alternativas": [
+            "Recuar e esticar a perna dele",
+            "Virar e largar a perna dele",
+            "Subir e puxar o braço",
+            "Descer e pesar na perna dele"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "O pé não solta do bíceps puxando assim.",
-            "A manga continua na mão dele.",
-            "Certo: puxar contra o pé aumenta a alavanca dele.",
-            "Ele não abaixa as pernas sozinho."
+            "Longe, o laço fica fundo.",
+            "O braço continua preso.",
+            "Puxar aperta o laço.",
+            "O laço afrouxa quando a perna dele dobra."
           ]
         },
         {
           "id": "PA07-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Você soltou a manga e ele enrolou a perna no seu braço. O que vem agora?",
-          "alternativas": [
-            "A passagem contra a guarda laço",
-            "A passagem de costas sobre a perna presa",
-            "O controle do 100 kg com peso",
-            "A passagem amassando as pernas dele"
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.3"
           ],
-          "correta": 0,
-          "explicacoes": [
-            "Certo: a continuação é o PA08, contra o laço.",
-            "Girar de costas é o PA04, de meia guarda.",
-            "O 100 kg só vem depois de passar.",
-            "Amassar pernas é o PA10, de meia guarda."
-          ],
-          "tecnica_relacionada": "PA08"
-        },
-        {
-          "id": "PA07-Q6",
-          "tipo": "situacao",
-          "enunciado": "Você soltou uma manga. O que faz a mão agora?",
+          "enunciado": "Você soltou as pegadas e correu para o lado sem pegar nada. O que a perna dele faz?",
           "alternativas": [
-            "Volta à manga para tentar de novo",
-            "Empurra o pé dele para baixo e segura a perna",
-            "Segura a gola dele e puxa o corpo",
-            "Empurra o joelho dele para fora do tronco"
+            "Prende a outra perna",
+            "Volta para a sua frente",
+            "Empurra ele para longe",
+            "Fica parada no chão"
           ],
           "correta": 1,
           "explicacoes": [
-            "Voltar à manga repete o começo.",
-            "Certo: pé para baixo e perna controlada antes de passar.",
-            "Puxar a gola traz você para dentro do alcance dele.",
-            "Empurrar o joelho para fora abre espaço para ele."
+            "Ela quer achar você.",
+            "Com ela na mão, você escolhe onde ela fica.",
+            "O pé procura o seu quadril.",
+            "Perna livre sempre volta."
+          ]
+        },
+        {
+          "id": "PA07-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "P07.passos.0",
+            "prerequisito"
+          ],
+          "enunciado": "O toreando começa segurando as calças. Por que não dá para ir direto a ele aqui?",
+          "alternativas": [
+            "As pernas estão nas suas costas",
+            "As calças estão longe",
+            "Os joelhos estão no chão",
+            "As mangas estão nas mãos dele"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Isso é guarda fechada.",
+            "Os pés estão no seu braço.",
+            "No chão seria mais fácil.",
+            "Primeiro a manga, depois a calça."
           ]
         },
         {
           "id": "PA07-Q7",
           "tipo": "situacao",
-          "enunciado": "Na luta, ele usa a aranha para manter você longe. Qual ajuste fica melhor?",
-          "alternativas": [
-            "Postura alta e uma pegada quebrada por vez",
-            "Postura baixa e as duas mangas ao mesmo tempo",
-            "Postura alta e puxar o braço contra o pé",
-            "Postura baixa e sentar para pegar o tornozelo"
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.1",
+            "passos.2"
           ],
-          "correta": 0,
+          "enunciado": "Uma mão está livre. O que ela faz com o pé que ficou no seu braço?",
+          "alternativas": [
+            "Leva para o peito",
+            "Leva para baixo",
+            "Puxa para cima",
+            "Deixa no lugar"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: postura alta e pegada por pegada.",
-            "Duas mangas de uma vez perdem o controle.",
-            "Puxar contra o pé é o erro comum.",
-            "Sentar no chão perde a posição por cima."
+            "No peito ele empurra.",
+            "Embaixo, ele não estica mais você.",
+            "Alto ele volta para o bíceps.",
+            "Parado, ele ainda controla."
           ]
         },
         {
           "id": "PA07-Q8",
-          "tipo": "comparacao",
-          "enunciado": "Qual detalhe separa a aranha (PA07) da guarda laço (PA08)?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.0",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Você tentou soltar as duas mangas juntas e caiu para a frente. O que se perdeu?",
           "alternativas": [
-            "Aranha: o laço prende o seu braço atrás",
-            "Laço: os pés ficam apoiados nos seus bíceps",
-            "Aranha: você pressiona a perna do laço dele",
-            "Aranha: pés nos bíceps; laço: perna por cima do braço"
+            "A sua pegada",
+            "O seu joelho",
+            "A sua postura",
+            "O pé dele"
           ],
-          "correta": 3,
+          "correta": 2,
           "explicacoes": [
-            "O laço prender o braço é característica do PA08.",
-            "Pés nos bíceps é da aranha, não do laço.",
-            "Pressionar a perna do laço é do PA08.",
-            "Certo: pés nos bíceps é aranha; perna por cima do braço é laço."
-          ],
-          "tecnica_relacionada": "PA08"
+            "Você ainda não tinha pegada.",
+            "Você estava em pé.",
+            "Uma de cada vez, você continua firme.",
+            "Os pés ainda estavam no braço."
+          ]
         }
       ],
-      "ancora_memoria": "Um punho por vez, pé para baixo, depois passa.",
-      "dica_drill": "1 minuto em dupla (kimono): o parceiro prende a aranha. Gire o punho para soltar uma manga, empurre o pé para baixo, segure a perna e passe."
+      "ancora_memoria": "Giro o punho, solto uma manga, baixo o pé, controlo a perna, passo.",
+      "dica_drill": "Um minuto: solte uma manga, baixe o pé e devolva."
     }
   },
   {
@@ -1626,158 +1899,197 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "quiz": {
       "id_tecnica": "PA08",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-13.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-13-a.json",
       "perguntas": [
         {
           "id": "PA08-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Ele fez o laço no seu braço. Qual é a meta da passagem?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "A perna dele está enrolada no seu braço. O que fazer antes de mexer no braço?",
           "alternativas": [
-            "Soltar a perna enrolada sem deixar o braço preso",
-            "Puxar o braço para trás com muita força",
-            "Deitar sobre a perna para raspar",
-            "Trocar para a guarda aranha dele"
+            "Pesar na perna do laço",
+            "Pôr o peso na outra perna",
+            "Aliviar a perna do laço",
+            "Pesar na mão dele"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: o laço sai com giro e pressão, sem puxar.",
-            "Puxar para trás é o erro comum; ele raspa.",
-            "Deitar sobre a perna perde a postura por cima.",
-            "Trocar para a aranha não faz sentido para você passar."
+            "Dobrada, ela perde o aperto.",
+            "O laço nem sente.",
+            "Leve, ele afunda mais.",
+            "O laço continua fundo."
           ]
         },
         {
           "id": "PA08-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Antes de girar o braço do laço, o que você faz?",
-          "alternativas": [
-            "Levanta o tronco e puxa o braço preso",
-            "Baixa o quadril e pressiona a perna",
-            "Gira para o lado oposto do laço dele",
-            "Solta as mangas e abre a base de novo"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
           ],
-          "correta": 1,
+          "enunciado": "Você deu um puxão e voou por cima dele. O que o puxão fez com o laço?",
+          "alternativas": [
+            "Soltou e deixou você livre",
+            "Apertou e parou os dois",
+            "Fechou e trouxe você junto",
+            "Abriu e trouxe a perna dele"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Puxar o braço preso é o erro comum.",
-            "Certo: baixo e pressionando, a perna do laço perde força.",
-            "O lado oposto ao laço deixa o braço preso.",
-            "Soltar as mangas não resolve o laço."
+            "Livre você não voaria.",
+            "Parado não há raspagem.",
+            "O braço para trás puxa o seu próprio peso.",
+            "A perna ficou no lugar."
           ]
         },
         {
           "id": "PA08-Q3",
           "tipo": "principio",
-          "enunciado": "Por que passar para o lado do laço, e não para o oposto?",
-          "alternativas": [
-            "O braço preso solta sozinho com isso",
-            "Os pés dele saem dos seus bíceps logo",
-            "A perna dele fica presa e sem alavanca",
-            "O quadril dele fica alto e leve para raspar"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.3"
           ],
-          "correta": 2,
+          "enunciado": "Por que passar para o lado do laço, e não para o outro?",
+          "alternativas": [
+            "A perna livre fica desse lado",
+            "O quadril dele sobe desse lado",
+            "A outra perna já não barra",
+            "A perna do laço já não barra"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "O braço só solta com o giro do braço.",
-            "Pés nos bíceps é da aranha, não do laço.",
-            "Certo: base e pressão deixam a perna do laço sem força.",
-            "O quadril dele não fica leve por isso."
+            "Ela está do outro.",
+            "Alto ele ajudaria a defesa.",
+            "Essa ainda está solta e barra você.",
+            "Do outro lado há uma perna livre esperando."
           ]
         },
         {
           "id": "PA08-Q4",
-          "tipo": "erro",
-          "enunciado": "Você puxa o braço preso para trás. O que acontece?",
-          "alternativas": [
-            "Ele usa o laço para raspar você",
-            "O braço solta e você passa direto",
-            "Ele perde a perna e fica sem o laço agora",
-            "Ele troca para a aranha e você passa fácil"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "L18.passos.0",
+            "passos.2"
           ],
-          "correta": 0,
+          "enunciado": "O braço saiu e a perna dele está no chão. O que fecha a passagem?",
+          "alternativas": [
+            "O pé, ao lado do quadril",
+            "O peito, em cima do peito",
+            "O joelho, em cima da mão",
+            "A mão, em cima do pé"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: puxar traz seu peso para ele e a raspagem funciona.",
-            "O braço não solta puxando assim.",
-            "A perna do laço segue firme.",
-            "Trocar de guarda não é o resultado disso."
+            "Em pé ele recompõe.",
+            "Com peso, ele não enrola de novo.",
+            "A mão não é a guarda.",
+            "O pé já não alcança você."
           ]
         },
         {
           "id": "PA08-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Você desfez o laço e prendeu a perna no chão. O que vem depois?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "reacao_parceiro",
+            "passos.2"
+          ],
+          "enunciado": "O braço saiu, mas você não segurou a perna dele. O que ela faz?",
           "alternativas": [
-            "A passagem de costas pela perna dele",
-            "Controlar o 100 kg com peso por cima",
-            "Voltar ao laço para checar o braço",
-            "A passagem contra a aranha, de novo"
+            "Enrola outra vez",
+            "Fecha nas suas costas",
+            "Afrouxa outra vez",
+            "Fica no seu ombro"
           ],
-          "correta": 1,
+          "correta": 0,
           "explicacoes": [
-            "Girar de costas é o PA04, outra guarda.",
-            "Certo: a continuação é o controle do 100 kg (L18).",
-            "Voltar ao laço desfaz o ganho.",
-            "A aranha é a anterior (PA07), não a seguinte."
-          ],
-          "tecnica_relacionada": "L18"
+            "Presa no chão, ela não dá a volta.",
+            "Você está baixo e perto.",
+            "Livre, ela ganha força.",
+            "O laço é mais rápido."
+          ]
         },
         {
           "id": "PA08-Q6",
-          "tipo": "situacao",
-          "enunciado": "Ele recoloca o laço quando você solta o braço. O que fazer?",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "PA07.passos.0",
+            "passos.1"
+          ],
+          "enunciado": "Na guarda aranha você solta a manga girando o punho. O que gira aqui?",
           "alternativas": [
-            "Puxar o braço com mais força ainda",
-            "Levantar o tronco e sair do alcance dele",
-            "Baixar o quadril, pressionar e girar de novo",
-            "Soltar a perna e pegar a gola dele depois"
+            "O corpo todo, de costas",
+            "A perna toda, desde o quadril",
+            "O braço inteiro",
+            "Só os dedos"
           ],
           "correta": 2,
           "explicacoes": [
-            "Puxar com força é o erro comum.",
-            "Tronco alto perde a pressão na perna.",
-            "Certo: repete a pressão e o giro com o quadril baixo.",
-            "Soltar a perna tira o controle que você tinha."
+            "De costas você perde a passagem.",
+            "A sua perna não está no laço.",
+            "A perna dá a volta no braço, não só no punho.",
+            "Dedos não vencem a perna."
           ]
         },
         {
           "id": "PA08-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual pista separa o laço (PA08) da aranha (PA07)?",
-          "alternativas": [
-            "No laço, a perna passa por cima do braço",
-            "No laço, os pés ficam nos seus bíceps",
-            "Na aranha, o laço prende o braço",
-            "Na aranha, a perna do laço é pressionada"
-          ],
-          "correta": 0,
-          "explicacoes": [
-            "Certo: perna por cima do braço é o laço.",
-            "Pés nos bíceps é da aranha.",
-            "O laço prender o braço é do PA08.",
-            "Pressionar a perna do laço é do PA08."
-          ],
-          "tecnica_relacionada": "PA07"
-        },
-        {
-          "id": "PA08-Q8",
           "tipo": "situacao",
-          "enunciado": "Você sente o braço preso no laço. Qual é a reação certa?",
+          "raciocinio": "decidir",
+          "apoio": [
+            "prerequisito",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Ele puxa a manga e tenta trazer a sua cabeça para baixo. O que manter?",
           "alternativas": [
-            "Puxar o braço para trás e levantar o tronco",
-            "Girar o braço para soltar, com o quadril baixo",
-            "Empurrar o joelho dele e esticar o braço preso",
-            "Soltar o outro braço para ajudar a puxar o laço"
+            "As costas curvas e o pé no alto",
+            "As costas retas e o peso na perna",
+            "As costas curvas e o peso na mão",
+            "As costas retas e o peso atrás"
           ],
           "correta": 1,
           "explicacoes": [
-            "Puxar e levantar leva à raspagem.",
-            "Certo: giro de braço com quadril baixo solta o laço.",
-            "Esticar o braço deixa o laço apertado.",
-            "Soltar o outro braço tira o seu apoio."
+            "Você cai para a frente.",
+            "Reto e pesado, você não vai junto.",
+            "Curvo ele puxa mais.",
+            "Atrás o laço afunda."
+          ]
+        },
+        {
+          "id": "PA08-Q8",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.1",
+            "passos.0"
+          ],
+          "enunciado": "Você girou o braço, e ele nem se mexeu. O que ainda apertava?",
+          "alternativas": [
+            "A mão dele, na gola",
+            "A perna dele, esticada",
+            "A perna dele, dobrada",
+            "O pé dele, no quadril"
+          ],
+          "correta": 1,
+          "explicacoes": [
+            "A gola não prende o braço.",
+            "O seu peso precisa dobrar essa perna antes.",
+            "Dobrada ela afrouxa.",
+            "Ele só mede distância."
           ]
         }
       ],
-      "ancora_memoria": "Quadril baixo, perna pressionada, braço gira.",
-      "dica_drill": "1 minuto em dupla: o parceiro faz o laço no seu braço. Baixe o quadril, pressione a perna do laço, gire o braço e passe pelo lado do laço."
+      "ancora_memoria": "Quadril baixo, peso na perna, giro o braço, prendo a perna, passo.",
+      "dica_drill": "Um minuto: baixe, gire o braço para fora e volte."
     }
   },
   {
@@ -1848,158 +2160,197 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "quiz": {
       "id_tecnica": "PA09",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-13.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-13-a.json",
       "perguntas": [
         {
           "id": "PA09-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Ele entrou debaixo de você na meia guarda profunda. Qual é a meta?",
-          "alternativas": [
-            "Ganhar base e controlar a cabeça para sair",
-            "Pegar a perna livre e levantá-la do chão",
-            "Sentar em cima dele e puxar o seu joelho",
-            "Afundar o quadril para trás e travar o corpo"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.0"
           ],
-          "correta": 0,
+          "enunciado": "Ele mergulhou embaixo e abraçou a sua perna. O que fazer com o quadril?",
+          "alternativas": [
+            "Subir, com os pés abertos",
+            "Baixar, com as pernas juntas",
+            "Descer, com os pés abertos",
+            "Subir, com as pernas juntas"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: base larga e cabeça controlada neutralizam a entrada.",
-            "Levantar a perna livre dele é o erro comum.",
-            "Sentar em cima não tira a perna presa.",
-            "Afundar o quadril para trás deixa ele subir."
+            "Alto ele entra mais fundo.",
+            "Juntas, você roda fácil.",
+            "Pesado e largo, ele não levanta você.",
+            "É o pior dos quatro."
           ]
         },
         {
           "id": "PA09-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual é a primeira ação contra a meia guarda profunda?",
-          "alternativas": [
-            "Levantar o tronco e girar para o lado dele",
-            "Abrir a base larga e sentar o quadril",
-            "Pegar a perna livre dele para levantar",
-            "Esticar os braços e empurrar a cabeça dele"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
           ],
-          "correta": 1,
+          "enunciado": "Ele pegou o seu pé livre e virou você. O que ele encontrou fácil?",
+          "alternativas": [
+            "O pé, longe da mão dele",
+            "O joelho, no chão",
+            "O peito, em cima dele",
+            "O pé, perto da mão dele"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Tronco alto facilita a raspagem garçom.",
-            "Certo: base larga e quadril baixo evitam a raspagem.",
-            "A perna livre levantada é o erro que a técnica evita.",
-            "Esticar os braços tira o peso de cima dele."
+            "Longe ele não alcança.",
+            "Firme ele não levanta.",
+            "O peso atrapalha.",
+            "Afaste a perna livre e sente o quadril."
           ]
         },
         {
           "id": "PA09-Q3",
           "tipo": "principio",
-          "enunciado": "Por que manter o quadril baixo?",
-          "alternativas": [
-            "Ele deixa de segurar a sua perna presa",
-            "A sua mão solta o braço dele sozinha",
-            "Ele não consegue levantar a sua perna para raspar",
-            "A sua cabeça fica mais alta que o quadril"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.1"
           ],
-          "correta": 2,
+          "enunciado": "O que muda quando você controla a cabeça dele?",
+          "alternativas": [
+            "Ele fica sem usar a mão",
+            "Ele solta a sua perna na hora",
+            "Ele começa a entrar mais fundo",
+            "Ele não desce mais para baixo"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "A perna presa só solta quando você trocar o quadril.",
-            "A mão solta o braço por ação, não por altura.",
-            "Certo: base é o princípio; quadril baixo tira a alavanca dele.",
-            "Cabeça mais alta que o quadril aumenta o risco."
+            "As mãos estão na sua perna.",
+            "Falta trocar o quadril.",
+            "Presa, ela não anda.",
+            "O corpo vai aonde a cabeça vai."
           ]
         },
         {
           "id": "PA09-Q4",
-          "tipo": "erro",
-          "enunciado": "Você fica alto sobre a meia guarda profunda. O que ele faz?",
-          "alternativas": [
-            "Perde o controle e você fecha o 100 kg",
-            "Solta a perna presa e fica de costas",
-            "Abre a guarda e você corta o joelho",
-            "Levanta a sua perna e raspa você com a garçom"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "L18.passos.3",
+            "passos.3"
           ],
-          "correta": 3,
+          "enunciado": "A perna saiu, e ele ainda está de lado, encolhido. Como fechar o espaço?",
+          "alternativas": [
+            "Com o pé em cima dele",
+            "Com a mão no tornozelo",
+            "Encostando os joelhos nele",
+            "Com os joelhos longe dele"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Perder o controle exige você estar baixo.",
-            "Ele não solta a perna presa por isso.",
-            "Cortar o joelho não decorre do erro.",
-            "Certo: alto, você é levantado pela perna livre."
+            "Alto, ele escapa por baixo.",
+            "O tronco fica solto.",
+            "Sem vão, ele não volta para baixo.",
+            "Longe ele mergulha de novo."
           ]
         },
         {
           "id": "PA09-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Você trocou o quadril e soltou a perna presa. O que vem depois?",
-          "alternativas": [
-            "Controlar o 100 kg com peso por cima",
-            "Voltar para a base larga e esperar",
-            "Girar de costas sobre a perna presa dele",
-            "Abraçar a cintura com as duas mãos"
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "reacao_parceiro",
+            "passos.0"
           ],
-          "correta": 0,
-          "explicacoes": [
-            "Certo: a continuação é o controle do 100 kg (L18).",
-            "Voltar ao início desfaz a passagem.",
-            "Girar de costas é o backstep (PA04), outra situação.",
-            "Abraçar a cintura é o body lock (PA02)."
-          ],
-          "tecnica_relacionada": "L18"
-        },
-        {
-          "id": "PA09-Q6",
-          "tipo": "situacao",
-          "enunciado": "Ele tenta a raspagem garçom pegando a sua perna livre. O que fazer?",
+          "enunciado": "Você deixa a perna livre pisando perto da cabeça dele. O que vem em seguida?",
           "alternativas": [
-            "Levantar a perna livre para escapar",
-            "Manter a base larga e o quadril sentado",
-            "Dar um passo longo e sair de cima",
-            "Soltar a cabeça dele e empurrar o quadril"
+            "Ele fecha a guarda",
+            "Ele levanta o seu pé",
+            "Ele solta a sua perna",
+            "Ele bate na hora"
           ],
           "correta": 1,
           "explicacoes": [
-            "Levantar a perna entrega a alavanca a ele.",
-            "Certo: base larga e quadril baixo travam a raspagem.",
-            "Sair de cima perde o controle da cabeça.",
-            "Soltar a cabeça deixa ele subir."
+            "Ele quer virar você.",
+            "É a raspagem garçom começando.",
+            "Ele ganhou uma alça.",
+            "Não há finalização."
+          ]
+        },
+        {
+          "id": "PA09-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "P10.passos.2",
+            "passos.2"
+          ],
+          "enunciado": "Na meia guarda comum você cruza o joelho para sair. O que solta a perna aqui?",
+          "alternativas": [
+            "O puxão do pé",
+            "A força do braço",
+            "O salto, para sair de cima",
+            "O quadril, trocando de lado"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "Puxar reto não vence as pernas.",
+            "O braço cuida da cabeça.",
+            "No ar ele raspa.",
+            "Ele está embaixo, e o joelho não tem por onde cruzar."
           ]
         },
         {
           "id": "PA09-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual detalhe separa esta passagem (PA09) da meia guarda comum (P10)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.1",
+            "prerequisito"
+          ],
+          "enunciado": "A base está larga e firme. O que as mãos buscam?",
           "alternativas": [
-            "Aqui você corta o joelho sobre a coxa dele",
-            "Aqui você abraça a cintura e cola o quadril",
-            "Aqui ele está debaixo de você, e a cabeça dele é o foco",
-            "Aqui você arrasta as pernas dele para um lado"
+            "A sua perna ou o seu pé",
+            "O chão, longe dos dois",
+            "A cabeça ou o braço dele",
+            "Os pés dele, ou as pernas"
           ],
           "correta": 2,
           "explicacoes": [
-            "Cortar o joelho sobre a coxa é a P10.",
-            "Abraçar a cintura é o body lock (PA02).",
-            "Certo: na meia guarda profunda, base e controle da cabeça vêm primeiro.",
-            "Arrastar as pernas é o leg drag (P13)."
-          ],
-          "tecnica_relacionada": "P10"
+            "A perna sai com o quadril.",
+            "As mãos ficam sem trabalho.",
+            "Assim ele para de se arrumar embaixo.",
+            "Eles se soltam depois."
+          ]
         },
         {
           "id": "PA09-Q8",
-          "tipo": "situacao",
-          "enunciado": "Qual cuidado evita que a perna livre seja levantada?",
-          "alternativas": [
-            "Base larga e mão no quadril dele",
-            "Perna esticada e peso nos calcanhares",
-            "Tronco alto e mãos soltas no chão",
-            "Joelho dentro e peso nas mãos"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.2",
+            "pontos_atencao.1"
           ],
-          "correta": 0,
+          "enunciado": "Você trocou o quadril, mas ele veio junto e continuou embaixo. O que ficou leve?",
+          "alternativas": [
+            "A sua cabeça",
+            "O pé dele",
+            "O quadril dele",
+            "O seu quadril, no alto"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: base larga e mão no quadril travam a perna livre.",
-            "Perna esticada e peso nos calcanhares tira a base.",
-            "Tronco alto e mãos soltas dão espaço à garçom.",
-            "Peso nas mãos tira o peso do quadril."
+            "A cabeça pesa pouco mesmo.",
+            "Ele usa as pernas.",
+            "O dele está preso no seu peso.",
+            "Pesado, ele troca sem levar o outro."
           ]
         }
       ],
-      "ancora_memoria": "Base larga, quadril sentado, cabeça dele controlada.",
-      "dica_drill": "1 minuto em dupla: o parceiro entra na meia guarda profunda. Abra a base, sente o quadril, controle a cabeça, troque o quadril e solte a perna. Devagar."
+      "ancora_memoria": "Base larga, sento o quadril, controlo a cabeça, troco o quadril, solto a perna.",
+      "dica_drill": "Um minuto: ele levanta a sua perna, você senta a base e volta."
     }
   },
   {
@@ -2069,158 +2420,197 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "quiz": {
       "id_tecnica": "PA10",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-13.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-13-a.json",
       "perguntas": [
         {
           "id": "PA10-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Qual é a meta da passagem amassando (smash pass)?",
-          "alternativas": [
-            "Juntar as pernas dele de um lado e avançar",
-            "Abraçar a cintura e colar o quadril dele",
-            "Cortar o joelho por cima da coxa dele",
-            "Girar de costas sobre a perna presa dele"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "pontos_atencao.1"
           ],
-          "correta": 0,
+          "enunciado": "Você está na meia guarda por cima. O que fazer com os joelhos dele?",
+          "alternativas": [
+            "Abrir e deixar no lugar",
+            "Fechar e levar para o lado",
+            "Abrir e levar para os lados",
+            "Juntar e levar para o peito"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: pernas juntas e peso em cima levam à passagem.",
-            "Abraçar a cintura é o body lock (PA02).",
-            "Cortar o joelho é a P10, com outra ação.",
-            "Girar de costas é o backstep (PA04)."
+            "Ele repõe o escudo.",
+            "Empilhados, os dois param de defender.",
+            "Abertos, ele tem guarda.",
+            "No peito, eles empurram você."
           ]
         },
         {
           "id": "PA10-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Antes de amassar, o que você precisa ter?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.0"
+          ],
+          "enunciado": "Você juntou as pernas, e ele as trouxe de volta na hora. O que não estava em cima delas?",
           "alternativas": [
-            "Os braços dele presos acima da cabeça dele",
-            "Pernas dele juntas e quadril controlado",
-            "As mãos travadas atrás da cintura dele",
-            "O tronco alto, sem nenhum peso nas pernas"
+            "O seu pé",
+            "O seu peso",
+            "A cabeça dele",
+            "A sua mão"
           ],
           "correta": 1,
           "explicacoes": [
-            "Braços presos não é o ponto desta passagem.",
-            "Certo: pernas juntas e quadril controlado preparam o peso.",
-            "Mãos atrás da cintura é o body lock.",
-            "Tronco alto sem peso é o erro comum."
+            "O pé fica no chão.",
+            "Só a mão não segura duas pernas.",
+            "Ela está do outro lado.",
+            "A mão estava lá."
           ]
         },
         {
           "id": "PA10-Q3",
           "tipo": "principio",
-          "enunciado": "Por que o peso vai primeiro nas pernas e depois no peito?",
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.2"
+          ],
+          "enunciado": "Por que pesar nas pernas antes de ir ao peito?",
           "alternativas": [
-            "Assim o quadril dele sobe sem esforço nenhum",
-            "Assim as mãos dele soltam a sua gola logo",
-            "Sem pressão, os joelhos dele voltam a abrir",
-            "Assim você dispensa o ombro no quadril dele"
+            "Elas cansam o seu braço",
+            "Elas são o ataque dele",
+            "As pernas são a defesa",
+            "Elas dão mais pontos"
           ],
           "correta": 2,
           "explicacoes": [
-            "O quadril dele deve ficar pressionado, não levantar.",
-            "A gola não é o ponto desta passagem.",
-            "Certo: o peso fixa as pernas; o peito vem depois.",
-            "O ombro no quadril continua necessário."
+            "O peso é que descansa o braço.",
+            "O problema é a defesa.",
+            "Presas, o caminho até o peito fica limpo.",
+            "O ponto vem com a passagem."
           ]
         },
         {
           "id": "PA10-Q4",
-          "tipo": "erro",
-          "enunciado": "Você junta as pernas dele sem colocar peso. O que acontece?",
-          "alternativas": [
-            "Ele perde as pernas e você fecha o 100 kg",
-            "Ele gira de costas e você passa fácil",
-            "Ele solta o quadril e fica preso embaixo",
-            "Ele põe o joelho na frente e refaz a guarda"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "L18.passos.1",
+            "passos.2"
           ],
-          "correta": 3,
+          "enunciado": "O seu peito chegou, com as pernas dele ainda empilhadas. O que o braço de cima busca?",
+          "alternativas": [
+            "A própria faixa",
+            "A canela dele, por baixo",
+            "A cabeça dele",
+            "O chão longe"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "O 100 kg exige peso nas pernas.",
-            "Girar de costas não decorre do erro.",
-            "Preso embaixo seria o resultado de ter colocado peso.",
-            "Certo: sem peso, ele recoloca o escudo de joelho."
+            "Não controla ninguém.",
+            "Você já pesa ali.",
+            "Com ela, ele não vira para tirar as pernas.",
+            "O tronco dele fica livre."
           ]
         },
         {
           "id": "PA10-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Você amassou, levou o peito ao dele e passou. O que vem agora?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "reacao_parceiro",
+            "passos.1"
+          ],
+          "enunciado": "Ele quer enfiar o joelho de cima entre vocês. Quando isso dá certo?",
           "alternativas": [
-            "Controlar o 100 kg com o peso no peito",
-            "Voltar a empurrar os joelhos dele de novo",
-            "Soltar o quadril e levantar o tronco logo",
-            "Abraçar a cintura para começar tudo de novo"
+            "Quando o seu ombro encosta",
+            "Quando as pernas ficam com peso",
+            "Quando a sua cabeça está baixa",
+            "Quando o seu peso sai das pernas"
           ],
-          "correta": 0,
+          "correta": 3,
           "explicacoes": [
-            "Certo: a continuação é o controle do 100 kg (L18).",
-            "Voltar a empurrar joelhos repete o começo.",
-            "Soltar o quadril dá espaço a ele.",
-            "Abraçar a cintura é o body lock, outra técnica."
-          ],
-          "tecnica_relacionada": "L18"
+            "Encostado, ele aperta.",
+            "Pesadas, elas não sobem.",
+            "Baixa ajuda você.",
+            "Um palmo de folga já basta para o escudo."
+          ]
         },
         {
           "id": "PA10-Q6",
-          "tipo": "situacao",
-          "enunciado": "Na luta, ele coloca o escudo de joelho quando você amassa. O que fazer?",
-          "alternativas": [
-            "Soltar as pernas e tentar o body lock agora",
-            "Ombro no quadril e peso mantido nas pernas",
-            "Levantar o tronco para ganhar espaço livre",
-            "Empurrar o joelho dele para o lado oposto"
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "PA02.passos.0",
+            "passos.0"
           ],
-          "correta": 1,
+          "enunciado": "O body lock prende a cintura para passar a meia guarda. Quando amassar as pernas é melhor?",
+          "alternativas": [
+            "Quando os joelhos estão bem abertos",
+            "Quando ele já está de costas",
+            "Quando os joelhos já estão juntos",
+            "Quando os braços já estão embaixo"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Soltar as pernas devolve a guarda a ele.",
-            "Certo: ombro no quadril e peso nas pernas fecham o escudo.",
-            "Tronco alto dá espaço ao escudo.",
-            "Empurrar o joelho para o lado abre a guarda."
+            "Abertos, entre na cintura.",
+            "Pegue as costas.",
+            "Metade do trabalho está feita.",
+            "Aí feche a cintura."
           ]
         },
         {
           "id": "PA10-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual detalhe separa o amassando (PA10) da passagem por cima das pernas (P11)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.1"
+          ],
+          "enunciado": "As pernas estão juntas, e o quadril dele tenta fugir. O que segura ele?",
           "alternativas": [
-            "No PA10 você usa o passo longo para trás",
-            "No P11 você abraça a cintura dele por trás",
-            "PA10: meia guarda dele; P11: guarda aberta",
-            "No PA10 você prende uma perna com o braço"
+            "A mão, sem o seu peso",
+            "O joelho, longe do corpo",
+            "O seu ombro",
+            "A sua cabeça"
           ],
           "correta": 2,
           "explicacoes": [
-            "O passo longo é do PA01.",
-            "Abraçar a cintura é do PA02.",
-            "Certo: a posição de partida é a diferença.",
-            "Prender uma perna com o braço é do leg weave (PA12)."
-          ],
-          "tecnica_relacionada": "P11"
+            "Mão sem peso cede.",
+            "Longe não segura.",
+            "Pesado no quadril, ele para a fuga.",
+            "A cabeça sozinha não basta."
+          ]
         },
         {
           "id": "PA10-Q8",
-          "tipo": "situacao",
-          "enunciado": "Qual ordem do peso está certa na passagem amassando?",
-          "alternativas": [
-            "Primeiro nas pernas dele, depois no peito",
-            "Primeiro no peito, depois nas pernas",
-            "Primeiro nas mãos, depois no quadril",
-            "Primeiro no quadril, depois nos joelhos"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.3",
+            "passos.2"
           ],
-          "correta": 0,
+          "enunciado": "Você passou das pernas, e ele virou de frente e recompôs. O que demorou?",
+          "alternativas": [
+            "A mão a soltar",
+            "O peito a chegar",
+            "O pé a levantar",
+            "O joelho a sair"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Certo: o peso fixa as pernas antes do peito.",
-            "Peito antes das pernas deixa as pernas livres.",
-            "Mãos primeiro tira o peso do corpo.",
-            "Quadril e joelhos não são o foco aqui."
+            "Soltar cedo é pior.",
+            "Das pernas ao peito, o peso não pode parar.",
+            "O pé fica baixo mesmo.",
+            "O joelho já tinha passado."
           ]
         }
       ],
-      "ancora_memoria": "Peso nas pernas primeiro, depois o peito.",
-      "dica_drill": "1 minuto em dupla: o parceiro fecha a meia guarda. Empurre os joelhos para um lado, ponha o peso nas pernas, ombro no quadril, leve o peito ao dele e passe."
+      "ancora_memoria": "Joelhos de um lado, peso nas pernas, peito no peito, estabilizo.",
+      "dica_drill": "Um minuto: junte os joelhos, pese e suba até o peito."
     }
   },
   {
@@ -2291,158 +2681,197 @@
     "origem": "tools/fonte-congelada/evolucao.mjs",
     "quiz": {
       "id_tecnica": "PA11",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-13.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-13-a.json",
       "perguntas": [
         {
           "id": "PA11-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Qual é a meta do Headquarters (HQ)?",
-          "alternativas": [
-            "Ter base e controle antes de escolher o lado",
-            "Passar rápido sem prender a perna dele de início",
-            "Puxar a guarda para ficar por baixo dele",
-            "Arrastar as duas pernas dele de uma vez só"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "objetivo"
           ],
-          "correta": 0,
+          "enunciado": "Ele abre a guarda e muda de gancho o tempo todo. Onde pôr o joelho para ter base?",
+          "alternativas": [
+            "Longe das pernas, do lado",
+            "Em cima, no peito dele",
+            "No meio, entre as pernas",
+            "No chão, atrás de você"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Certo: o HQ controla a perna e dá tempo de escolher o lado.",
-            "Passar sem prender a perna dá espaço para ele.",
-            "Puxar guarda é o contrário do objetivo.",
-            "Arrastar as duas pernas é o leg drag (P13)."
+            "Longe, você recomeça toda vez.",
+            "As pernas ainda estão na frente.",
+            "Dali você responde a qualquer guarda.",
+            "Atrás ele não prende nada."
           ]
         },
         {
           "id": "PA11-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "O que você precisa antes de entrar no HQ?",
-          "alternativas": [
-            "Tronco curvado e as duas mãos no chão",
-            "Joelho por dentro da perna e mão no joelho",
-            "Pés apoiados e as pernas dele bem livres",
-            "Joelho por fora da perna e braço esticado"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "passos.3"
           ],
-          "correta": 1,
+          "enunciado": "Você entrou bem, ficou firme, e ele raspou mesmo assim. O que você não fez?",
+          "alternativas": [
+            "Entrar com o joelho",
+            "Pôr a mão no joelho",
+            "Decidir abrir a base",
+            "Escolher um lado"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Tronco curvado e mãos no chão perdem a postura.",
-            "Certo: joelho por dentro e mão no joelho dão o controle.",
-            "Pernas dele livres não é controle.",
-            "Joelho por fora e braço esticado não prendem a perna."
+            "Você entrou bem.",
+            "As mãos ajudam, mas não decidem.",
+            "A base estava firme.",
+            "O HQ é uma parada curta."
           ]
         },
         {
           "id": "PA11-Q3",
           "tipo": "principio",
-          "enunciado": "Por que manter base larga e postura reta no HQ?",
-          "alternativas": [
-            "Ele não consegue segurar a sua gola agora",
-            "Você precisa soltar o joelho dele logo",
-            "Ele não consegue raspar nem puxar você",
-            "Você fica com o quadril alto e leve"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.1"
           ],
-          "correta": 2,
+          "enunciado": "O que você ganha ao prender uma perna dele com o joelho?",
+          "alternativas": [
+            "Ele fica com uma só para defender",
+            "Sobram as pernas para ele defender",
+            "Ele fica com o seu pé",
+            "Sobra um braço para ele defender"
+          ],
+          "correta": 0,
           "explicacoes": [
-            "A gola não é a ameaça principal aqui.",
-            "O joelho dele precisa seguir controlado.",
-            "Certo: base é o princípio; postura reta evita a raspagem.",
-            "Quadril alto e leve facilita a raspagem."
+            "Meia guarda aberta é meio problema.",
+            "Uma já parou.",
+            "Quem prende é você.",
+            "O joelho não pega braço."
           ]
         },
         {
           "id": "PA11-Q4",
-          "tipo": "erro",
-          "enunciado": "Você fica parado no HQ, esperando. O que acontece?",
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "PA12.passos.0",
+            "reacao_parceiro"
+          ],
+          "enunciado": "Ele tenta enfiar um gancho por fora, e a perna de baixo ficou à mostra. O que passa por ali?",
           "alternativas": [
-            "Ele perde a perna e você passa direto",
-            "Ele solta a guarda e você fecha o 100 kg",
-            "Ele gira e você pega as costas dele fácil",
-            "Ele raspa você ou muda a pegada"
+            "O seu joelho",
+            "O pé, por cima dela",
+            "A sua cabeça",
+            "O seu braço"
           ],
           "correta": 3,
           "explicacoes": [
-            "Ele não perde a perna se você não age.",
-            "O 100 kg exige que você passe antes.",
-            "Pegar as costas não decorre do erro.",
-            "Certo: o HQ pede movimento; parado, ele raspa."
+            "O joelho está no meio, segurando.",
+            "O pé é a sua base.",
+            "A cabeça ali leva triângulo.",
+            "Preso nela, você começa o leg weave."
           ]
         },
         {
           "id": "PA11-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Você prendeu a perna de fora e escolheu o lado. O que vem agora?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.2"
+          ],
+          "enunciado": "Você baixa a cabeça e curva as costas no HQ. O que a mão dele alcança?",
           "alternativas": [
-            "A passagem leg weave, braço sob a perna",
-            "A passagem de costas sobre a perna presa dele",
-            "A passagem amassando as pernas dele no chão",
-            "O float pass sobre os ganchos de borboleta"
+            "O joelho dele, ou o pé",
+            "O chão atrás dele",
+            "A sua gola ou a nuca",
+            "A sua faixa ou o pé"
           ],
-          "correta": 0,
+          "correta": 2,
           "explicacoes": [
-            "Certo: o leg weave (PA12) é a sequência natural.",
-            "Girar de costas é o PA04, de meia guarda.",
-            "Amassar pernas é o PA10, de meia guarda.",
-            "Float pass é o PA03, contra a borboleta."
-          ],
-          "tecnica_relacionada": "PA12"
+            "Isso ele sempre alcança.",
+            "Não tem a ver com você.",
+            "Reto, você fica fora do alcance.",
+            "Ela está mais perto com você reto."
+          ]
         },
         {
           "id": "PA11-Q6",
-          "tipo": "situacao",
-          "enunciado": "Do HQ, ele tenta a De La Riva. O que fazer?",
-          "alternativas": [
-            "Tirar o joelho e levantar o quadril",
-            "Manter o joelho dentro e quebrar a pegada dele",
-            "Sentar de lado ao lado dele",
-            "Soltar a perna e pegar a manga"
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "PA05.passos.1",
+            "objetivo"
           ],
-          "correta": 1,
+          "enunciado": "Você já conhece a resposta para cada gancho. O que o HQ dá antes disso?",
+          "alternativas": [
+            "Um lugar para descansar embaixo",
+            "Um jeito de finalizar no gancho",
+            "Um lugar seguro para esperar o gancho",
+            "Um jeito de fugir em pé"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Tirar o joelho entrega o gancho.",
-            "Certo: joelho dentro e pegada quebrada seguem para o PA05.",
-            "Sentar de lado perde a posição.",
-            "Soltar a perna tira o controle que o HQ dá."
+            "Parar muito perde a posição.",
+            "O HQ não finaliza.",
+            "Você decide depois de ver a guarda dele.",
+            "Você entra, não foge."
           ]
         },
         {
           "id": "PA11-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual detalhe separa o HQ (PA11) da passagem cruzando o joelho (P04)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "pontos_atencao.2"
+          ],
+          "enunciado": "O joelho entrou. Onde pôr as mãos para ele não sentar?",
           "alternativas": [
-            "No HQ você corta sobre a coxa dele agora",
-            "No P04 você prende a perna com o joelho",
-            "HQ: prende a perna; P04: corta a coxa",
-            "No HQ você gira de costas sobre a perna presa"
+            "No chão e no seu joelho",
+            "No joelho e no quadril",
+            "Na faixa e no seu quadril",
+            "No pé e na própria gola"
           ],
-          "correta": 2,
+          "correta": 1,
           "explicacoes": [
-            "Cortar a coxa é do P04.",
-            "Prender a perna com o joelho é do HQ.",
-            "Certo: o HQ é posição de controle; o P04 corta já.",
-            "Girar de costas é o backstep (PA04)."
-          ],
-          "tecnica_relacionada": "P04"
+            "Ele senta à vontade.",
+            "Elas mandam na perna e no corpo.",
+            "Só uma toca nele.",
+            "O corpo dele fica livre."
+          ]
         },
         {
           "id": "PA11-Q8",
-          "tipo": "situacao",
-          "enunciado": "Qual pista mostra um HQ bem montado?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.2",
+            "erro_comum"
+          ],
+          "enunciado": "Ele empurrou o seu joelho de lado, e você caiu. Como estavam os seus pés?",
           "alternativas": [
-            "Joelho dentro, mãos no joelho e no quadril",
-            "Joelho fora, mão no chão e tronco bem alto",
-            "Joelho dentro, mãos atrás e tronco curvado",
-            "Joelho no chão e o quadril alto e leve"
+            "Juntos, um perto do outro",
+            "Fora do tatame",
+            "Embaixo dele",
+            "Abertos, um longe do outro"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: joelho dentro e duas mãos controlam a perna.",
-            "Joelho fora e mão no chão não prendem a perna.",
-            "Mãos atrás e tronco curvado quebram a postura.",
-            "Quadril alto e leve facilita a raspagem."
+            "Largos, eles seguram o empurrão.",
+            "Isso para a luta.",
+            "Embaixo do quadril até ajuda.",
+            "Largo ele não derruba."
           ]
         }
       ],
-      "ancora_memoria": "Joelho dentro, mão no joelho, escolha o lado.",
-      "dica_drill": "1 minuto em dupla: o parceiro fica em guarda aberta. Entre com o joelho por dentro, mão no joelho e no quadril, postura reta, escolha o lado e siga para o leg weave."
+      "ancora_memoria": "Joelho no meio, prendo a perna de fora, mãos no joelho e no quadril, escolho.",
+      "dica_drill": "Um minuto: entre no HQ, prenda, troque de lado."
     }
   },
   {
@@ -2515,158 +2944,197 @@
     },
     "quiz": {
       "id_tecnica": "PA12",
-      "aprovado_em": "2026-12-21",
-      "origem": "inbox/quiz/bloco-13.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-13-a.json",
       "perguntas": [
         {
           "id": "PA12-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Qual é a ideia do leg weave?",
-          "alternativas": [
-            "Prender uma perna com o braço, outra com o ombro",
-            "Prender as duas pernas dele com os dois braços",
-            "Cortar o joelho por cima da coxa dele de lado",
-            "Girar de costas sobre a perna presa dele"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.0",
+            "pontos_atencao.0"
           ],
-          "correta": 0,
+          "enunciado": "Você está no headquarters. Até onde vai o braço que passa por baixo da perna?",
+          "alternativas": [
+            "Fundo, até pegar o pescoço",
+            "Raso, só até o joelho dele",
+            "Raso, só com a mão no pé",
+            "Fundo, até pegar do outro lado"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: braço sob a perna de baixo e ombro na de cima.",
-            "Prender com dois braços perde o ombro.",
-            "Cortar o joelho é a P10.",
-            "Girar de costas é o backstep (PA04)."
+            "Longe demais.",
+            "Raso, a perna escapa.",
+            "O pé sai da mão.",
+            "Fundo, ele amarra as duas pernas."
           ]
         },
         {
           "id": "PA12-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual é a primeira ação do leg weave?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "reacao_parceiro"
+          ],
+          "enunciado": "O braço estava bom, mas ele empurrou o seu rosto e desmanchou tudo. O que você não fez?",
           "alternativas": [
-            "Pressionar o ombro na cabeça dele agora mesmo",
-            "Passar o braço por baixo da perna de baixo",
-            "Passar o joelho por cima das pernas logo em seguida",
-            "Empurrar a perna de cima com uma das mãos só"
+            "Tirar o braço",
+            "Trocar de lado",
+            "Empurrar de volta",
+            "Levantar a cabeça"
           ],
           "correta": 1,
           "explicacoes": [
-            "Ombro na cabeça dele não é o ponto.",
-            "Certo: o braço fundo sob a perna começa a técnica.",
-            "Passar o joelho vem depois, ao girar o quadril.",
-            "Empurrar com a mão perde a alavanca do ombro."
+            "Você perde o controle das pernas.",
+            "Quando ele empurra, passe por onde a mão saiu.",
+            "Vira disputa de força.",
+            "Alta, ela é mais fácil de empurrar."
           ]
         },
         {
           "id": "PA12-Q3",
           "tipo": "principio",
-          "enunciado": "Por que o braço entra fundo sob a perna de baixo?",
-          "alternativas": [
-            "Assim o ombro solta a perna de cima sozinho",
-            "Assim o quadril dele sai do chão para cima",
-            "Cria alavanca e prende a perna no corpo",
-            "Assim a sua cabeça fica mais alta que o quadril"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.1",
+            "passos.1"
           ],
-          "correta": 2,
+          "enunciado": "O que o ombro pesado faz com a perna de cima?",
+          "alternativas": [
+            "Levanta para o alto",
+            "Deixa ela longe da outra",
+            "Vira para a sua frente",
+            "Deixa ela presa na outra"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "O ombro deve seguir pesado na perna de cima.",
-            "O quadril deve girar, não subir.",
-            "Certo: alavanca é o princípio; fundo, a perna fica presa.",
-            "Com a cabeça alta você perde a passagem."
+            "No alto ele chuta.",
+            "Separadas, elas defendem.",
+            "Na frente ela bloqueia.",
+            "Uma perna segura a outra para você."
           ]
         },
         {
           "id": "PA12-Q4",
-          "tipo": "erro",
-          "enunciado": "Ele empurra a sua cabeça e você cede. O que acontece?",
-          "alternativas": [
-            "Ele perde a perna e você passa direto",
-            "Ele solta o quadril e fica preso",
-            "Você fecha o 100 kg sem esforço",
-            "A passagem se perde e ele refaz a guarda"
+          "tipo": "continuacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "PA10.passos.1",
+            "reacao_parceiro"
           ],
-          "correta": 3,
+          "enunciado": "Ele empurra a sua cabeça para longe, com as pernas ainda juntas. O que usar para passar?",
+          "alternativas": [
+            "A força, no braço que empurra",
+            "A mão, na gola dele",
+            "O peso, em cima das pernas",
+            "O pé, em cima do braço"
+          ],
+          "correta": 2,
           "explicacoes": [
-            "Perder a perna só acontece com o ombro pesado.",
-            "Preso fica quem cede, não ele.",
-            "O 100 kg depende de manter o ombro.",
-            "Certo: ceder à cabeça tira o ombro da perna dele."
+            "Você entra no jogo dele.",
+            "A gola não segura as pernas.",
+            "Com o corpo pesado, a cabeça não precisa estar perto.",
+            "Você perde a base."
           ]
         },
         {
           "id": "PA12-Q5",
-          "tipo": "continuacao",
-          "enunciado": "Você girou o quadril e passou o joelho por cima. O que vem agora?",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.2",
+            "pontos_atencao.1"
+          ],
+          "enunciado": "Você passa o joelho por cima, mas tira o ombro. O que a perna de cima faz?",
           "alternativas": [
-            "A passagem amassando as pernas dele",
-            "O HQ, com o joelho entre as pernas dele",
-            "O float pass sobre os ganchos dele",
-            "O body lock com as mãos na cintura dele"
+            "Volta para o outro lado",
+            "Abraça o seu pescoço",
+            "Volta para o meio de vocês",
+            "Fica presa embaixo"
           ],
-          "correta": 0,
+          "correta": 2,
           "explicacoes": [
-            "Certo: a sequência natural é o amassando (PA10).",
-            "O HQ (PA11) vem antes do leg weave.",
-            "Float pass é o PA03, de borboleta.",
-            "Body lock é o PA02, outra guarda."
-          ],
-          "tecnica_relacionada": "PA10"
+            "Ele quer a guarda.",
+            "Ela procura o vão mais perto.",
+            "O ombro só sai quando o quadril já passou.",
+            "Sem ombro ela está solta."
+          ]
         },
         {
           "id": "PA12-Q6",
-          "tipo": "situacao",
-          "enunciado": "Ele empurra a sua cabeça quando você prende a perna. O que fazer?",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "PA02.passos.0",
+            "passos.0"
+          ],
+          "enunciado": "No body lock os dois braços vão à cintura. O que cada braço faz aqui?",
           "alternativas": [
-            "Soltar a perna e levantar o tronco logo",
-            "Trocar de lado e manter o ombro pesado na perna",
-            "Empurrar a cabeça dele de volta com força",
-            "Esticar o braço para o chão ao lado dele"
+            "Os dois por cima, no joelho",
+            "Um por baixo, e o ombro na outra",
+            "Os dois amarram embaixo, no quadril",
+            "Um pesa no pescoço, outro no chão"
           ],
           "correta": 1,
           "explicacoes": [
-            "Soltar a perna devolve a guarda.",
-            "Certo: trocar de lado mantém o controle sem lutar com a cabeça.",
-            "Empurrar a cabeça dele de volta abre o seu espaço.",
-            "Esticar o braço para o chão tira o peso."
+            "Por cima não amarram.",
+            "Braço e ombro trançam as duas pernas.",
+            "Isso é outra passagem.",
+            "As pernas ficam livres."
           ]
         },
         {
           "id": "PA12-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual detalhe separa o leg weave (PA12) da passagem por cima das pernas (P11)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.2",
+            "passos.1"
+          ],
+          "enunciado": "As duas pernas estão trançadas. O que levar para o outro lado?",
           "alternativas": [
-            "No PA12 você empurra os dois joelhos juntos agora",
-            "No P11 você começa no HQ com o joelho dentro",
-            "PA12: braço sob a perna e ombro na outra",
-            "No PA12 você abraça a cintura dele por trás"
+            "O pé e depois a mão",
+            "O quadril, e o joelho atrás",
+            "A cabeça e depois o pé",
+            "O ombro e depois a cabeça"
           ],
-          "correta": 2,
+          "correta": 1,
           "explicacoes": [
-            "Empurrar joelhos juntos é a amassando (PA10).",
-            "O HQ (PA11) é a posição que vem antes do PA12.",
-            "Certo: braço sob a perna e ombro na outra é a marca do PA12.",
-            "Abraçar a cintura é o body lock (PA02)."
-          ],
-          "tecnica_relacionada": "P11"
+            "A mão está presa nas pernas.",
+            "O quadril abre o caminho do joelho.",
+            "A cabeça sozinha é empurrada.",
+            "Tirar o ombro solta a perna."
+          ]
         },
         {
           "id": "PA12-Q8",
-          "tipo": "situacao",
-          "enunciado": "Qual posição você tem antes de entrar no leg weave?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "pontos_atencao.0",
+            "prerequisito"
+          ],
+          "enunciado": "A perna de baixo escapou pelo seu cotovelo. O que ficou errado no braço?",
           "alternativas": [
-            "O HQ, com o joelho dentro e espaço para o braço",
-            "A meia guarda, com as pernas dele fechadas",
-            "A guarda aberta, com os pés dele no seu quadril",
-            "A montada, com as pernas dele bem presas"
+            "Entrou só até a metade",
+            "Apertou com muita força",
+            "Ficou do lado de cima",
+            "Entrou fundo demais"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: o HQ (PA11) dá o espaço para o braço entrar.",
-            "Meia guarda fechada é de outras passagens.",
-            "Pés no quadril é a guarda aberta, antes do HQ.",
-            "Montada já é uma posição depois da passagem."
+            "A dobra do braço precisa ficar atrás dela.",
+            "Apertar ajuda.",
+            "Por cima é o ombro.",
+            "Fundo é bom."
           ]
         }
       ],
-      "ancora_memoria": "Braço fundo, ombro pesado, troque se empurrar.",
-      "dica_drill": "1 minuto em dupla: o parceiro fica deitado. Do HQ, passe o braço sob a perna de baixo, ombro na de cima, gire o quadril e passe. Troque de lado se ele empurrar a cabeça."
+      "ancora_memoria": "Braço fundo por baixo, ombro na de cima, giro o quadril, joelho passa.",
+      "dica_drill": "Um minuto: enfie o braço, pese o ombro e troque de lado."
     }
   },
   {
@@ -2742,161 +3210,196 @@
     "aprovado_em": "2026-12-17",
     "quiz": {
       "id_tecnica": "PA13",
-      "aprovado_em": "2026-12-17",
-      "origem": "inbox/quiz/PA13.json",
+      "aprovado_em": "2026-12-29",
+      "entendimento": "2026-12-29",
+      "origem": "inbox/quiz/bloco-13-a.json",
       "perguntas": [
         {
           "id": "PA13-Q1",
-          "tipo": "objetivo",
-          "enunciado": "Ele te pegou na single-leg X e você está em pé. Qual é o objetivo desta passagem?",
-          "alternativas": [
-            "Tirar o pé do quadril e avançar o joelho",
-            "Sentar no chão e atacar a perna dele",
-            "Puxar a perna presa com força",
-            "Ficar alto esperando ele cansar"
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "pontos_atencao.0",
+            "passos.0"
           ],
-          "correta": 0,
+          "enunciado": "Ele prendeu a sua perna, com um pé no seu quadril. O que fazer antes de mexer no pé dele?",
+          "alternativas": [
+            "Girar o joelho para fora",
+            "Subir o quadril",
+            "Baixar a cabeça",
+            "Baixar o quadril"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Certo: o pé no quadril é a alavanca dele; sem ela, você passa.",
-            "Sentar para atacar a perna é outro jogo; esta técnica é uma passagem.",
-            "Puxar a perna para trás tira o seu equilíbrio e ajuda a raspagem.",
-            "Alto e parado, você está na posição que ele quer para raspar."
+            "Girar machuca o joelho preso.",
+            "Alto é o que ele quer.",
+            "O quadril continua alto, e ele levanta você.",
+            "Baixo, ele não consegue levantar a sua perna."
           ]
         },
         {
           "id": "PA13-Q2",
-          "tipo": "prerequisito",
-          "enunciado": "Qual é a primeira coisa a fazer quando ele fecha a single-leg X na sua perna?",
-          "alternativas": [
-            "Levantar a perna presa no ar",
-            "Baixar o centro de gravidade",
-            "Dar um passo para trás com a perna livre",
-            "Pular por cima das pernas dele"
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "erro_comum",
+            "pontos_atencao.1"
           ],
-          "correta": 1,
+          "enunciado": "Você tentou passar, e ele levantou a sua perna e derrubou você. O que continuava em você?",
+          "alternativas": [
+            "O peito seu, no joelho",
+            "O pé no tatame",
+            "A mão no tatame",
+            "O pé no quadril"
+          ],
+          "correta": 3,
           "explicacoes": [
-            "Levantar a perna presa ajuda ele a tirar o seu equilíbrio.",
-            "Certo: baixo e com equilíbrio, você resiste à raspagem e pode trabalhar o pé.",
-            "Passo para trás com a perna presa deixa você numa perna só.",
-            "Pular com a perna presa é cair na raspagem dele."
+            "Ali você já estaria passando.",
+            "No chão ele não empurra você.",
+            "O apoio até ajuda.",
+            "É a alavanca da raspagem; tire antes de andar."
           ]
         },
         {
           "id": "PA13-Q3",
           "tipo": "principio",
-          "enunciado": "Baixar o quadril antes de mexer no pé dele aplica qual princípio principal?",
-          "alternativas": [
-            "Alavanca",
-            "Espaço e moldura (frames)",
-            "Base",
-            "Proteção"
+          "raciocinio": "explicar",
+          "apoio": [
+            "pontos_atencao.2",
+            "passos.2"
           ],
-          "correta": 2,
+          "enunciado": "O que muda quando o seu peito passa do joelho dele?",
+          "alternativas": [
+            "As suas costas ficam à mostra",
+            "As pernas ficam atrás de você",
+            "A sua perna fica mais presa",
+            "As pernas dele ficam na frente"
+          ],
+          "correta": 1,
           "explicacoes": [
-            "Alavanca é a arma dele aqui: o pé no seu quadril.",
-            "Frames criam distância; aqui você quer ficar perto para passar.",
-            "Certo: com o centro de gravidade baixo, ele não tira o seu equilíbrio.",
-            "Proteção é cuidar do pescoço e dos braços; aqui o risco é a raspagem."
+            "Você está de peito para ele.",
+            "Ele não consegue mais empurrar nem enganchar.",
+            "Ela está saindo.",
+            "Isso é antes da linha."
           ]
         },
         {
           "id": "PA13-Q4",
-          "tipo": "erro",
-          "enunciado": "O que acontece se você ficar alto, com o pé dele ainda no seu quadril?",
-          "alternativas": [
-            "Ele perde a guarda",
-            "Você passa mais rápido",
-            "Ele é obrigado a soltar o tornozelo",
-            "Ele levanta a sua perna e raspa"
-          ],
-          "correta": 3,
-          "explicacoes": [
-            "Alto, você dá a ele o melhor ângulo; ele não perde nada.",
-            "Alto e com o pé dele no quadril, você não passa.",
-            "Nada obriga ele a soltar; a posição favorece ele.",
-            "Certo: esse é o erro comum; é a raspagem da single-leg X (RA08)."
-          ],
-          "tecnica_relacionada": "RA08"
-        },
-        {
-          "id": "PA13-Q5",
           "tipo": "continuacao",
-          "enunciado": "Você passou e chegou ao 100 kg, mas ele gira para o lado tentando recompor a guarda. O que vem depois?",
-          "alternativas": [
-            "Levantar e recomeçar a passagem",
-            "Atacar uma finalização na hora",
-            "Estabilização após a passagem (P17)",
-            "Afrouxar o peito para ajustar a pegada"
+          "raciocinio": "decidir",
+          "apoio": [
+            "P17.passos.2",
+            "reacao_parceiro"
           ],
-          "correta": 2,
-          "explicacoes": [
-            "Levantar devolve o espaço para ele recompor a guarda.",
-            "Finalizar antes de estabilizar dá a ele a chance de recompor.",
-            "Certo: primeiro estabiliza o 100 kg, depois ataca.",
-            "Afrouxar o peito é exatamente o espaço que ele procura."
-          ],
-          "tecnica_relacionada": "P17"
-        },
-        {
-          "id": "PA13-Q6",
-          "tipo": "situacao",
-          "enunciado": "Você segurou o pé dele pela ponta. Como tira esse pé do seu quadril?",
+          "enunciado": "Você passou, e ele gira de lado para recompor. O que controlar?",
           "alternativas": [
-            "Puxa o pé para cima com força",
-            "Projeta o quadril para frente e abaixa",
-            "Gira o joelho preso para fora",
-            "Dá um passo para trás"
+            "O pé e a manga",
+            "A cabeça e o quadril",
+            "O punho e a faixa",
+            "A cabeça e o pé"
           ],
           "correta": 1,
           "explicacoes": [
-            "Puxar o pé para cima ajuda ele a levantar a sua perna.",
-            "Certo: quadril para frente e mais baixo faz o pé escorregar para fora.",
-            "Girar o joelho para fora com a perna presa expõe o joelho a chaves.",
-            "Passo para trás com a perna presa tira o seu equilíbrio."
+            "O giro sai do quadril.",
+            "As duas pontas presas param o giro.",
+            "Não seguram o corpo.",
+            "O quadril fica livre para girar."
+          ]
+        },
+        {
+          "id": "PA13-Q5",
+          "tipo": "detalhe",
+          "raciocinio": "prever",
+          "apoio": [
+            "passos.0"
+          ],
+          "enunciado": "A sua perna está presa, e você gira forte o joelho para fora. O que corre risco?",
+          "alternativas": [
+            "O seu joelho",
+            "O joelho dele",
+            "O seu punho",
+            "O seu ombro"
+          ],
+          "correta": 0,
+          "explicacoes": [
+            "Preso em cima e embaixo, ele torce.",
+            "O dele não está travado.",
+            "A mão solta quando quiser.",
+            "O ombro está livre."
+          ]
+        },
+        {
+          "id": "PA13-Q6",
+          "tipo": "comparacao",
+          "raciocinio": "comparar",
+          "apoio": [
+            "PA05.passos.0",
+            "passos.1"
+          ],
+          "enunciado": "Contra a De La Riva você solta primeiro a mão do tornozelo. O que sai primeiro aqui?",
+          "alternativas": [
+            "A lapela em volta da perna",
+            "O gancho por fora da coxa",
+            "A mão atrás da nuca",
+            "O pé dele, que está no quadril"
+          ],
+          "correta": 3,
+          "explicacoes": [
+            "É outra guarda.",
+            "Esse é o da De La Riva.",
+            "Em pé ele nem alcança.",
+            "É ele que tira o seu equilíbrio."
           ]
         },
         {
           "id": "PA13-Q7",
-          "tipo": "comparacao",
-          "enunciado": "Qual é a diferença entre esta passagem e a raspagem da single-leg X (RA08)?",
+          "tipo": "situacao",
+          "raciocinio": "decidir",
+          "apoio": [
+            "passos.1",
+            "passos.0"
+          ],
+          "enunciado": "Você está baixo e equilibrado. Onde segurar o pé dele para tirar do quadril?",
           "alternativas": [
-            "A RA08 é o jogo de baixo; esta, o de cima",
-            "As duas são feitas por quem está por baixo",
-            "A RA08 termina com os dois na guarda fechada",
-            "Esta passagem começa com você nas costas dele"
+            "Na ponta",
+            "No calcanhar",
+            "No joelho",
+            "No meio"
           ],
           "correta": 0,
           "explicacoes": [
-            "Certo: é a mesma posição, cada técnica de um lado.",
-            "Esta passagem é de quem está em pé, por cima.",
-            "A RA08 termina com quem raspa no 100 kg, por cima.",
-            "Esta passagem começa na single-leg X, em pé."
-          ],
-          "tecnica_relacionada": "RA08"
+            "Pela ponta, um empurrão pequeno já vence.",
+            "Atrás, falta alavanca.",
+            "O pé continua apoiado.",
+            "No meio falta alavanca."
+          ]
         },
         {
           "id": "PA13-Q8",
-          "tipo": "situacao",
-          "enunciado": "Você está passando e o pé de fora dele encosta no seu quadril. O que essa situação abre para você?",
+          "tipo": "erro",
+          "raciocinio": "diagnosticar",
+          "apoio": [
+            "passos.2",
+            "passos.3"
+          ],
+          "enunciado": "O pé saiu, você cortou o joelho, e ele prendeu você na meia guarda. O que ficou para trás?",
           "alternativas": [
-            "Agarrar a cabeça dele para encaixar o mata-leão",
-            "Soltar o pé e recuar para recomeçar a passagem",
-            "Sentar na guarda fechada dele para trabalhar",
-            "Abraçar o pé para o Estima lock (PE09)"
+            "A cabeça dele, antes do ombro",
+            "O peito, antes do joelho dele",
+            "O pé e a canela",
+            "A mão na manga"
           ],
-          "correta": 3,
+          "correta": 1,
           "explicacoes": [
-            "A cabeça dele está longe; você está na altura das pernas.",
-            "Recuar desperdiça o pé que ele entregou.",
-            "Ele está na single-leg X, não na guarda fechada.",
-            "Certo: o pé encostado no seu quadril é o momento do Estima lock."
-          ],
-          "tecnica_relacionada": "PE09"
+            "O problema é o seu tronco.",
+            "Leve o tronco além da linha antes de cortar.",
+            "Eles vão por último.",
+            "Ajuda, mas não abre o caminho."
+          ]
         }
       ],
-      "ancora_memoria": "Baixo primeiro, pé para fora, peito além do joelho.",
-      "dica_drill": "1 minuto em dupla: o parceiro fecha a single-leg X. Baixe o quadril, segure o pé pela ponta, projete o quadril para frente e tire o pé. Passe o peito além do joelho e volte. Alterne os lados.",
-      "reequilibrado_em": "2026-12-17"
+      "ancora_memoria": "Baixo, empurro a perna, tiro o pé do quadril, peito além do joelho, 100 kg.",
+      "dica_drill": "Um minuto: baixe, tire o pé do quadril e recue."
     }
   }
 ]
