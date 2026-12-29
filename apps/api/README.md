@@ -83,7 +83,7 @@ O primeiro uso aguarda uma renovação diária do provedor. O banco limita a uma
 
 ## Imagem de execução
 
-Na raiz do repositório, com Docker BuildKit, execute `docker build -f apps/api/Dockerfile -t tatame-api .`. A imagem usa um usuário sem privilégios e escuta na porta 3000. Faça migrações separadamente com o pacote de desenvolvimento. Injete somente as variáveis necessárias a cada processo. O banco precisa estar acessível a partir da rede do contêiner. Use `node dist/worker.js` como comando separado se a curadoria estiver habilitada. A imagem não contém credenciais e não executa migração, importação nem publicação ao iniciar.
+Na raiz do repositório, com Docker BuildKit, execute `docker build -f apps/api/Dockerfile -t tatame-api .`. A imagem usa um usuário sem privilégios e escuta na porta 3000. Faça migrações separadamente com o pacote de desenvolvimento. Injete somente as variáveis necessárias a cada processo. O banco precisa estar acessível a partir da rede do contêiner. Use `node dist/worker.js` como comando separado se a curadoria estiver habilitada. A imagem não contém credenciais. No serviço tatame-jiu-jitsu.onrender.com com RENDER=true, conexão direta TLS para Neon e esquema public, a inicialização aplica as migrations se não houver tabelas. Faz a primeira carga apenas com o catálogo vazio. Uma base alheia interrompe a preparação. Um catálogo já preenchido é preservado. Outros destinos continuam com migração e importação manuais. Use uma base exclusiva do Tatame e confira a branch no Neon antes de configurar DATABASE_URL. A publicação do frontend e a migração do Firestore são independentes.
 
 ## Fases 1 a 5
 
@@ -91,7 +91,7 @@ A API agora reúne quatro módulos de domínio no NestJS. O serviço de conhecim
 
 ### Eventos e cache
 
-Cada gravação de treino ou tentativa cria eventos na mesma transação. As transições terminais do worker e a importação do catálogo também produzem eventos. A API consome até 100 a cada dois segundos com bloqueio de linhas e soma contadores na mesma transação da confirmação. Os contadores refletem ocorrências históricas. O progresso individual continua sendo calculado pelos registros atuais, sem esperar pelo consumidor.
+Cada gravação de treino ou tentativa cria eventos na mesma transação. As transições terminais do worker e a importação do catálogo também produzem eventos. No Render o processamento é disparado ao iniciar e após gravações, sem manter consultas periódicas no banco ocioso. Nos demais ambientes a API consome até 100 por lote a cada dois segundos com bloqueio de linhas e soma contadores na mesma transação da confirmação. Os contadores refletem ocorrências históricas. O progresso individual continua sendo calculado pelos registros atuais, sem esperar pelo consumidor.
 
 O cache em memória é limitado a 128 respostas por processo. A chave pública inclui a última versão do catálogo e a URL, com validade máxima de 24 horas ou seis horas para a lista de vídeos. O cache privado usa também UID, evento mais recente e dia de São Paulo, com validade de 60 segundos. O navegador recebe no-store em rotas privadas. A leitura dos identificadores no PostgreSQL é intencional para garantir atualização entre instâncias.
 

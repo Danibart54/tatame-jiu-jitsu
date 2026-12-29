@@ -44,15 +44,30 @@ export class Dispatcher implements OnModuleInit, OnModuleDestroy {
   private running?: Promise<unknown>;
   onModuleInit() {
     if (process.env.NODE_ENV === 'test') return;
-    this.timer = setInterval(() => {
-      if (!this.running)
-        this.running = dispatch(this.db)
-          .catch(() => console.error('Falha ao consumir eventos'))
-          .finally(() => {
-            this.running = undefined;
-          });
-    }, 2000);
+    if (process.env.RENDER === 'true') {
+      this.wake();
+      return;
+    }
+    this.timer = setInterval(() => this.wake(), 2000);
     this.timer.unref();
+  }
+  private pending = false;
+  // Em hospedagem com suspensão, evitar manter o PostgreSQL ativo sem tráfego.
+  wake() {
+    this.pending = true;
+    if (this.running) return;
+    this.running = this.drain()
+      .catch(() => console.error('Falha ao consumir eventos'))
+      .finally(() => {
+        this.running = undefined;
+        if (this.pending) this.wake();
+      });
+  }
+  private async drain() {
+    do {
+      this.pending = false;
+      if ((await dispatch(this.db)) === 100) this.pending = true;
+    } while (this.pending);
   }
   async onModuleDestroy() {
     clearInterval(this.timer);
