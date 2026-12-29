@@ -40,7 +40,7 @@ test('a triagem ignora parecer vencido e distingue divergência, espera e vídeo
 });
 
 test('lotes 3 a 8 cobrem os treze pares do exame, incluindo reação e erros', async () => {
-  const { pares } = await import('../../public/js/telas/movimento.js');
+  const { pares } = await import('../../public/js/jogos/movimento.js');
   const ids = pares.flatMap(([a,d]) => [a,d]);
   assert.equal(new Set(ids).size, 26);
   const ler = nome => JSON.parse(readFileSync('public/data/' + nome + '.json'));

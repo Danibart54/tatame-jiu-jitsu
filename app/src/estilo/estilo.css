@@ -1,0 +1,73 @@
+/* Ordem das camadas: o que vem depois vence. `comum` são peças com nome próprio (boneco, player, jogos), também usadas pelo núcleo. */
+@layer theme, base, comum, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "./comum/app.css" layer(comum);
+@import "./comum/balanco.css" layer(comum);
+@import "./comum/planejamento.css" layer(comum);
+@import "./comum/filme.css" layer(comum);
+@import "./comum/treinador.css" layer(comum);
+@import "./comum/jogar.css" layer(comum);
+@import "./comum/componentes.css" layer(comum);
+@import "./comum/boneco.css" layer(comum);
+@import "./comum/alem.css" layer(comum);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./tema.css";
+@import "./pecas.css" layer(components);
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #fff;
+  --color-fundo: var(--fundo);
+  --color-peca: var(--superficie);
+  --color-peca-2: var(--superficie-2);
+  --color-tinta: var(--texto);
+  --color-apoio: var(--texto-2);
+  --color-acao: var(--primaria);
+  --color-sobre-acao: var(--sobre-primaria);
+  --color-elo: var(--primaria-texto);
+  --color-sol: var(--sol);
+  --color-sobre-sol: var(--sobre-sol);
+  --color-sol-suave: var(--sol-suave);
+  --color-fita: var(--fita);
+  --color-tapete: var(--tapete);
+  --color-placa: var(--placa);
+  --color-sobre-placa: var(--sobre-placa);
+  --color-certo: var(--certo);
+  --color-certo-suave: var(--certo-suave);
+  --color-erro: var(--erro);
+  --color-erro-suave: var(--erro-suave);
+  --color-costura: var(--costura);
+  --color-borda: var(--borda-campo);
+  --font-sans: var(--fonte-texto);
+  --radius-peca: var(--raio-cartao);
+  --radius-controle: var(--raio-controle);
+  --radius-faixa: var(--raio-faixa);
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 46rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+}
+
+@layer base {
+  :is(main, .folha) :is(ul, ol) { padding-left: 1.25rem; margin: 0 0 .75rem; }
+  :is(main, .folha) ul { list-style: disc; }
+  :is(main, .folha) ol { list-style: decimal; }
+  button { cursor: pointer; }
+}
+
+/* Letra larga e pesada, de placar de campeonato. */
+@utility letreiro { font-family: var(--fonte-titulo); font-weight: 850; font-stretch: 118%; letter-spacing: -.025em; line-height: 1; }
+/* Número comprido de placar: estreito, alto e sempre da mesma largura. */
+@utility digito { font-family: var(--fonte-titulo); font-weight: 800; font-stretch: 66%; font-variant-numeric: tabular-nums; line-height: .82; letter-spacing: -.02em; }
+
+/* Uma tela sai e a outra entra, como quem troca de lado no tatame. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(tela) { animation: sair 110ms ease-in both; }
+  ::view-transition-new(tela) { animation: chegar 260ms cubic-bezier(.2, .8, .2, 1) both; }
+}
+@keyframes sair { to { opacity: 0; } }
+@keyframes chegar { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }

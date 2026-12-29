@@ -70,7 +70,7 @@ function arquitetura(arquivos,{ler,indicar,registrar}) {
     for(const m of codigo.matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)['"](\.{1,2}\/[^'"]+)['"]/g)) {
       const destino=posix.join(posix.dirname(arq),m[1].split(/[?#]/)[0]);
       if(!presentes.has(destino)) indicar(arq,'Corrija a referência a '+destino+'.',true);
-      else if(/^public\/js\/(?:(?:nucleo|regras)\/)?(estado|dados|evolucao|datas)\.js$/.test(arq) && /^public\/js\/(telas\/|(?:nucleo\/)?ui\.js)/.test(destino))
+      else if(/^public\/js\/(?:(?:nucleo|regras)\/)?(estado|dados|evolucao|datas)\.js$/.test(arq) && /^public\/(app\/|js\/(telas\/|(?:nucleo\/)?ui\.js))/.test(destino))
         indicar(arq,'Remova a dependência da interface em '+destino+'.');
     }
   }
@@ -78,7 +78,7 @@ function arquitetura(arquivos,{ler,indicar,registrar}) {
 }
 
 function interfaceVisual(arquivos,{ler,indicar}) {
-  const pagina='public/index.html',estilo='public/css/app.css';
+  const pagina='public/index.html',estilo='public/app/app.css';
   const html=ler(pagina).replace(/<!--[\s\S]*?-->/g,'');
   const css=ler(estilo).replace(/\/\*[\s\S]*?\*\//g,'');
   if(!/<html\b[^>]*\slang=['"]pt-BR['"]/i.test(html)) indicar(pagina,'Informe lang="pt-BR" para os leitores de tela.');

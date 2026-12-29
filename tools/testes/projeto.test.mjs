@@ -19,12 +19,12 @@ function exemplo(t) {
   ];
   gravar('firebase.json',{hosting:{public:'public'}});
   gravar('public/index.html','<html lang="pt-BR"><meta content="width=device-width"><main><img alt=""></main></html>');
-  gravar('public/css/app.css',':focus-visible {outline:solid}');
+  gravar('public/app/app.css',':focus-visible {outline:solid}');
   gravar('public/js/estado.js','export const valor=1');
   gravar('public/js/telas/hoje.js',"import {valor} from '../estado.js';");
   gravar('public/data/tecnicas.json',{tecnicas,redirecionados:{G03:'G01'}});
   gravar('public/data/trilhas.json',{sequencia:[{id:'seq',ids:['G01','G02']}],principio:[],bloco:[]});
-  gravar('public/sw.js',"const ARQUIVOS=['./','index.html','css/app.css','js/estado.js','js/telas/hoje.js','data/tecnicas.json','data/trilhas.json'];");
+  gravar('public/sw.js',"const ARQUIVOS=['./','index.html','app/app.css','js/estado.js','js/telas/hoje.js','data/tecnicas.json','data/trilhas.json'];");
   return {gravar,tecnicas,revisar:()=>inspecionar(raiz)};
 }
 
@@ -40,7 +40,7 @@ test('revisão de projeto produz três assinaturas estáveis, independentes da d
   const mudancas=()=>revisar().filter((r,i)=>r.assinatura!==antes[i].assinatura).map(r=>r.etapa);
   gravar('videos/curadoria.json','privado');
   assert.deepEqual(mudancas(),[]);
-  gravar('public/css/app.css','body {transition:all 1s}');
+  gravar('public/app/app.css','body {transition:all 1s}');
   assert.deepEqual(mudancas(),['interface']);
   gravar('public/data/trilhas.json',{sequencia:[{id:'seq',ids:['G88']}],principio:[],bloco:[]});
   assert.deepEqual(mudancas(),['interface','organizar']);
@@ -61,7 +61,7 @@ test('designer aponta problemas de acessibilidade no HTML, CSS e mídia gerada p
   const {gravar,revisar}=exemplo(t);
   gravar('public/index.html','<html><meta content="width=device-width,user-scalable=no"><img src="a.svg"></html>');
   gravar('public/js/telas/hoje.js','const player="<iframe></iframe>";');
-  gravar('public/css/app.css',':root{--sol:#ffff00} body {font-size:13px; transition:all 1s}');
+  gravar('public/app/app.css',':root{--sol:#ffff00} body {font-size:13px; transition:all 1s}');
   const {resultado}=revisar()[1];
   const texto=resultado.alertas.join('\n');
   for(const trecho of ['lang','main','ampliar','alt','iframe','foco','movimento reduzido','16 px','--sol']) assert.ok(texto.includes(trecho));

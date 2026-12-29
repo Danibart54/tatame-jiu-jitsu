@@ -29,7 +29,7 @@ async function comparar() {
     }
   }));
   // A proteção do site são os cabeçalhos do firebase.json: sem eles no ar, a publicação não está pronta.
-  for (const p of ['/', '/index.html', '/js/app.js', '/prato/', '/jornada/']) {
+  for (const p of ['/', '/index.html', '/app/app.js', '/prato/', '/jornada/']) {
     const h = (await fetch(SITE + p.slice(1), { method: 'HEAD', cache: 'no-store' }).catch(() => null))?.headers;
     for (const [k, v] of Object.entries(cabecalhosDe(p))) if (h?.get(k) !== v) diferentes.push(`cabeçalho ${k} em ${p}`);
   }

@@ -4,7 +4,7 @@
 
 ## Decisão
 
-As telas do Prato são em React, montadas pelo Vite, com TypeScript estrito. O Tatame continua em JavaScript puro (ADR 001): são quase 50 telas e os bonecos em 3D, e trocar não daria nada a quem usa.
+As telas do Prato são em React, montadas pelo Vite, com TypeScript estrito. No mesmo dia o dono pediu a troca também no Tatame (ADR 016).
 
 | Parte | Onde | Tecnologia |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ As contas não conhecem o React: dá para testar sem navegador e, um dia, levar 
 
 ## Como a montagem não fica velha
 
-A publicação envia o que está no Git, então `public/prato/` é versionado. `npm run build` confere os tipos, monta e grava em `prato/montagem.json` (e `jornada/montagem.json`, ADR 016) a impressão digital do código. O teste refaz a conta e reprova se alguém mudou o código sem montar. Assim o GitHub não precisa instalar o React.
+A publicação envia o que está no Git, então `public/prato/` é versionado. `npm run build` confere os tipos, monta e grava em `prato/montagem.json` (e `jornada/montagem.json`, ADR 017) a impressão digital do código. O teste refaz a conta e reprova se alguém mudou o código sem montar. Assim o GitHub não precisa instalar o React.
 
 Os arquivos montados têm nome fixo, porque o service worker lista cada um.
 

@@ -1,6 +1,6 @@
 # ADR 008 – Pastas do app e dos testes
 
-- **Status:** aceita (pedido do dono, 22/12/2026: compactar sem mudar o fluxo).
+- **Status:** aceita; `telas/` e `app.js` saíram de `public/js/` no ADR 016.
 
 ## Decisão
 

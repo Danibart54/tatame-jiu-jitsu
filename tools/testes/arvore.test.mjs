@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { planoB, caminhoArvore, ramosArvore } from '../../public/js/telas/arvore.js';
+import { planoB, caminhoArvore, ramosArvore } from '../../public/js/regras/arvore.js';
 
 const dados = JSON.parse(readFileSync(new URL('../../public/data/biblioteca.json', import.meta.url)));
 const fichas = new Map(dados.tecnicas.map(t => [t.id,t]));

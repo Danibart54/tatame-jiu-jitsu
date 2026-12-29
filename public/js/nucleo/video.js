@@ -6,7 +6,7 @@ import { montarRelato } from './relatar.js';
 import { obter, trocarVideo, videosDaTecnica, videoFalhando, registrarFalhaVideo, registrarVideoTocou, ERROS_EMBED, trechosDoVideo, trechoPrincipal, ETAPAS_VIDEO, marcarTrecho, excluirTrecho } from './estado.js';
 import { extrairId } from './dados.js';
 import { segundoAtual, velocidades, iniciarLoop } from './player.js';
-import { montarComparacao } from '../telas/comparar.js';
+import { montarComparacao } from './comparar.js';
 export { extrairId };
 import { esc, toast } from './ui.js';
 

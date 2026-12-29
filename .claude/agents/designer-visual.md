@@ -12,7 +12,7 @@ Leia `equipe/contexto.md` (o projeto em uma página) e `equipe/metodo.md` (como 
 
 ## Passos
 
-1. Leia o começo de `design/tokens.md` (interface atual) e `public/css/componentes.css`. Quase sempre a peça já existe.
+1. Leia o começo de `design/tokens.md` (interface atual) e `app/src/pecas/pecas.tsx`. Quase sempre a peça já existe.
 2. Fotografe antes: `node tools/fotografar.mjs`.
 3. Escreva a ação principal da tela em uma frase. O resto da tela serve a ela.
 4. Mude com tokens e peças comuns. Cor ou medida solta no JavaScript não entra.

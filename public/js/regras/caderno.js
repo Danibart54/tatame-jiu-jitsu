@@ -31,7 +31,7 @@ const simples = (s) => String(s ?? '').normalize('NFD').replace(/\p{M}/gu, '').t
  * Linha do tempo do caderno, da mais nova para a mais antiga: anotações e as dúvidas escritas nos treinos.
  * `nome(id)` dá o nome da técnica, para a busca achar por ela também.
  */
-export function linhaDoTempo(notas, treinos, { busca = '', duvidas = false, nome = () => '' } = {}) {
+export function linhaDoTempo(notas, treinos, { busca = '', duvidas = false, nome = (_id) => '' } = {}) {
   const itens = [
     ...(duvidas ? [] : notas.map((n) => ({ tipo: 'nota', ...n }))),
     ...treinos.filter((t) => (duvidas ? duvidaAberta(t) : String(t.duvidas ?? '').trim())).map((t) => ({ tipo: 'duvida', aberta: duvidaAberta(t), id: t.id, data: t.data, texto: t.duvidas.trim(), tecnicaIds: t.tecnicaIds ?? [], criadoEm: t.criadoEm ?? '' })),

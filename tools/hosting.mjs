@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { setTimeout as esperar } from 'node:timers/promises';
 
@@ -52,7 +52,9 @@ export function preparar(sha, pasta) {
     mkdirSync(dirname(arquivo), { recursive: true });
     writeFileSync(arquivo, git('cat-file', 'blob', blob), { flag: 'wx' });
   }
-  for (const nome of ['index.html', 'sw.js', 'js/app.js']) readFileSync(join(pasta, 'public', nome));
+  for (const nome of ['index.html', 'sw.js']) readFileSync(join(pasta, 'public', nome));
+  // Até a v100 a entrada era js/app.js: restaurar uma versão antiga continua valendo.
+  if (!['app/app.js', 'js/app.js'].some(nome => existsSync(join(pasta, 'public', nome)))) throw Error('Falta a entrada do app em public/.');
   const { headers } = JSON.parse(readFileSync('firebase.json', 'utf8')).hosting;
   writeFileSync(join(pasta, 'firebase.json'), JSON.stringify({ hosting: { public: 'public', headers } }));
   console.log(entradas.length, 'arquivos preparados para', sha);
