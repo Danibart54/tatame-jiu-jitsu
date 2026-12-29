@@ -85,7 +85,7 @@ Rascunhos de quiz ficam em `inbox/quiz/bloco-NN.json` (um por bloco) e entram co
 - **A IA nunca dá nutriente nem muda o plano.** Ela diz nome e gramas, a tabela calcula e a pessoa confere. A leitura de foto do corpo é uma faixa, fora dos gráficos.
 - **Fotos do corpo ficam só no aparelho** (IndexedDB): fora da nuvem, do backup e do repositório. Só saem quando a pessoa pede a leitura e confirma, a cada vez.
 - O que não está na tabela volta como dúvida, com opções. Porção não dita aparece como “porção estimada”.
-- O Prato só lê o Tatame (treino do dia); nunca grava em `tatame.*`.
+- O Prato só lê o Tatame (treino do dia); nunca grava em `tatame.*`. Um recado curto com botão leva a ele, no alto de Progresso (`recadoPrato`).
 
 ## Segurança
 - Camadas no ADR 012: `nucleo/limpar.js` na entrada do progresso, `esc()` em todo texto da tela, política no `firebase.json` e tetos no servidor. Serviço externo novo entra na política e em `vigiar.mjs`. Rode `node tools/atacar.mjs` ao mexer em dado salvo, HTML ou endereço externo.
