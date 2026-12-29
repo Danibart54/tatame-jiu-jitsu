@@ -124,7 +124,7 @@ export default function Hoje() {
       <section aria-labelledby="t-foco" className="relative overflow-hidden bg-tapete text-white [--foco:#FFC72E]">
         <div className="mx-auto grid max-w-[calc(var(--largura)+2*var(--margem))] px-[var(--margem)] pt-5 pb-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-8 lg:pt-8 lg:pb-9">
           <div className="lg:col-start-1 lg:row-start-1">
-            <div className="mb-3 flex flex-wrap items-end justify-between gap-x-3 gap-y-2.5 lg:mb-5">
+            <div className="mb-3 flex flex-wrap items-end justify-between gap-x-3 gap-y-2.5 lg:mb-5 lg:justify-start lg:gap-x-10 [&>p]:lg:text-left">
               <div><h2 className="m-0 text-xl">Hoje</h2><p className="m-0 text-sm">{dataLonga(data)}</p></div>
               <TextoRitmo className="text-right" /><div className="basis-full"><SeteDias claro semTexto /></div>
             </div>
@@ -135,7 +135,7 @@ export default function Hoje() {
             <h4 className="letreiro m-0 text-[clamp(2rem,9.2vw,3.75rem)] text-balance [overflow-wrap:anywhere] lg:text-[clamp(2.5rem,4.2vw,3.75rem)]"><a className="text-inherit no-underline hover:underline" href={`#/tecnica/${destaque.id}`}>{destaque.nome}</a></h4>
             <p className="mt-3 mb-0 flex flex-wrap items-center gap-x-2 font-semibold">{destaque.posicao_partida}<span role="img" aria-label="leva a"><Icone nome="seta" className="size-5 text-sol" grosso={3.4} /></span>{destaque.posicao_chegada}</p>
           </div>
-          <PalcoVivo t={destaque} className="mx-auto -mt-7 mb-7 w-full lg:mt-0 max-w-[560px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:my-auto lg:max-w-none" />
+          <PalcoVivo t={destaque} className="mx-auto -mt-7 mb-7 w-full max-w-[560px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:mb-auto lg:mr-0 lg:ml-10 lg:w-[calc(100%-2.5rem)] lg:max-w-none lg:self-center" />
           <div className="relative lg:col-start-1 lg:row-start-2 lg:self-end">
             {!guia && <p className="mt-0 mb-4 max-w-xl text-[.9375rem]">{porque}</p>}
             <div className="flex flex-wrap gap-2">

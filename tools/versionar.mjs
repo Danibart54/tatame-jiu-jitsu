@@ -6,8 +6,6 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const PUBLIC = new URL('../public/', import.meta.url), SW = new URL('sw.js', PUBLIC);
-// public/css e as letras antigas são só do Prato, que tem o service worker dele.
-const SO_PRATO = ['fonts/dm-sans.woff2', 'fonts/fraunces.woff2', 'fonts/permanent-marker.woff2'];
 const GRUPOS = [
   ['Página e aparência', (a) => !/^(app|js|data)\//.test(a)],
   ['Núcleo', (a) => a.startsWith('js/nucleo/')],
@@ -20,7 +18,7 @@ const GRUPOS = [
 export function arquivosDoApp() {
   const todos = readdirSync(PUBLIC, { recursive: true, withFileTypes: true }).filter((e) => e.isFile())
     .map((e) => `${e.parentPath}/${e.name}`.replaceAll('\\', '/').replaceAll('//', '/')).map((p) => p.slice(p.lastIndexOf('/public/') + 8))
-    .filter((a) => /\.(html|webmanifest|css|js|json|woff2|svg|png|webp)$/.test(a) && a !== 'sw.js' && !/^(prato|css)\//.test(a) && !SO_PRATO.includes(a) && !/^icons\/(apple|maskable)/.test(a) && a !== '404.html');
+    .filter((a) => /\.(html|webmanifest|css|js|json|woff2|svg|png|webp)$/.test(a) && a !== 'sw.js' && !a.startsWith('prato/') && !/^icons\/(apple|maskable)/.test(a) && a !== '404.html');
   return todos.sort((a, b) => a.localeCompare(b, 'en'));
 }
 export function montarLista(arquivos = arquivosDoApp()) {
@@ -36,11 +34,11 @@ export function atualizar(sw, nova = false) {
     .replace(/'tatame-v(\d+)-[0-9a-f]+'/, (_, n) => `'tatame-v${+n + (nova ? 1 : 0)}-${base}'`);
 }
 
-/** O Prato tem service worker próprio: os arquivos dele mais os do Tatame que ele usa, achados pelos imports. */
+/** O Prato tem service worker próprio: os arquivos montados (ADR 015) mais a configuração do Firebase, que é a do Tatame. */
 const SW_PRATO = new URL('prato/sw.js', PUBLIC);
 export function arquivosDoPrato() {
   const seus = readdirSync(new URL('prato/', PUBLIC), { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => `${e.parentPath}/${e.name}`.replaceAll('\\', '/').replaceAll('//', '/')).map((p) => p.slice(p.lastIndexOf('/prato/') + 7)).filter((a) => a !== 'sw.js');
-  const achados = new Set(['../css/app.css', '../css/componentes.css', '../fonts/dm-sans.woff2', '../fonts/fraunces.woff2', '../fonts/permanent-marker.woff2']), fila = seus.filter((a) => a.endsWith('.js')).map((a) => `prato/${a}`), vistos = new Set();
+  const achados = new Set(['../js/nucleo/firebase-config.js']), fila = seus.filter((a) => a.endsWith('.js')).map((a) => `prato/${a}`), vistos = new Set();
   while (fila.length) {
     const a = fila.pop();
     if (vistos.has(a)) continue;

@@ -1,6 +1,6 @@
 # ADR 001 – JavaScript puro em módulos ES, sem build
 
-- **Status:** aceita (registro retroativo de uma decisão já em produção)
+- **Status:** substituída pelo ADR 016 nas telas; continua valendo para `public/js/nucleo`, `regras` e `jogos`
 - **Data do registro:** 2026-12-16
 - **Autor do registro:** arquiteto-projeto (11)
 

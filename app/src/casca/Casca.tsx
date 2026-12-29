@@ -26,7 +26,7 @@ export async function entrarComGoogle() {
 const Marca = () => (
   <a href="#/hoje" aria-label="Tatame, ir para Hoje" onClick={() => { if (location.hash === '#/hoje') scrollTo(0, 0); }} className="flex min-h-11 items-center gap-2.5 text-inherit no-underline">
     {/* A mesma faixa com nó do ícone instalado no celular. */}
-    <svg viewBox="0 0 80 50" aria-hidden="true" className="w-11 shrink-0"><g fill="currentColor" stroke="currentColor" strokeLinejoin="round" strokeWidth="2"><path d="M4 8Q21 14 38 13Q58 13 76 7L78 19Q61 24 41 23Q18 25 2 20Z" /><path d="M36 16Q19 25 7 40L17 47Q26 33 44 23L64 46L74 39Q65 25 45 16Z" /><path d="M28 11L44 7L53 16L45 28L31 25Z" stroke="#0B1E46" /><path d="M32 23L44 9M38 26L50 13M6 11L24 15M56 16L74 11M19 35L27 28" fill="none" stroke="#0B1E46" strokeWidth="1.3" /><path d="M58 32L67 25" stroke="#FFC72E" strokeWidth="6" /></g></svg>
+    <svg viewBox="0 0 80 50" aria-hidden="true" className="w-11 shrink-0"><g fill="currentColor" stroke="currentColor" strokeLinejoin="round" strokeWidth="2"><path d="M4 8Q21 14 38 13Q58 13 76 7L78 19Q61 24 41 23Q18 25 2 20Z" /><path d="M36 16Q19 25 7 40L17 47Q26 33 44 23L64 46L74 39Q65 25 45 16Z" /><path d="M28 11L44 7L53 16L45 28L31 25Z" stroke="#0B1E46" /><path d="M32 23L44 9M38 26L50 13M6 11L24 15M56 16L74 11M19 35L27 28" fill="none" stroke="#0B1E46" strokeWidth="1.3" /><path d="M57.7 38.8L68.1 31.5Q70.2 33.7 72.1 36.2L61.8 43.4Z" fill="#E5323E" stroke="none" /></g></svg>
     <span className="letreiro text-[1.375rem]">Tatame</span>
   </a>
 );

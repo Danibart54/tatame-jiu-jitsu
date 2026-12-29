@@ -55,8 +55,7 @@ function arquitetura(arquivos,{ler,indicar,registrar}) {
   // Cada app tem o service worker dele: o do Prato responde por public/prato/, o do Tatame pelo resto.
   const listaDe=(sw)=>new Set([...((presentes.has(sw)?ler(sw):'').match(/\bARQUIVOS\s*=\s*\[([\s\S]*?)\]/)?.[1]??'').matchAll(/['"]([^'"]+)['"]/g)].map(m=>posix.join(posix.dirname(sw),m[1])));
   const SWS=['public/sw.js','public/prato/sw.js'], caches=new Map(SWS.map(sw=>[sw,listaDe(sw)]));
-  // public/css/ e as letras antigas só servem ao Prato; a interface do Tatame traz o estilo dela em public/app/.
-  const donoDe=arq=>arq.startsWith('public/prato/')||caches.get(SWS[1]).has(arq)&&arq.startsWith('public/css/')?SWS[1]:SWS[0];
+  const donoDe=arq=>arq.startsWith('public/prato/')?SWS[1]:SWS[0];
   for(const [sw,cache] of caches) for(const arq of cache) {
     if(!arq.endsWith('/') && !presentes.has(arq)) indicar(sw,'Remova do cache ou restaure '+arq+'.',true);
   }
@@ -79,7 +78,7 @@ function arquitetura(arquivos,{ler,indicar,registrar}) {
 }
 
 function interfaceVisual(arquivos,{ler,indicar}) {
-  const pagina='public/index.html',estilo=arquivos.includes('public/css/app.css')?'public/css/app.css':'public/app/app.css';
+  const pagina='public/index.html',estilo='public/app/app.css';
   const html=ler(pagina).replace(/<!--[\s\S]*?-->/g,'');
   const css=ler(estilo).replace(/\/\*[\s\S]*?\*\//g,'');
   if(!/<html\b[^>]*\slang=['"]pt-BR['"]/i.test(html)) indicar(pagina,'Informe lang="pt-BR" para os leitores de tela.');

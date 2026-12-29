@@ -1,5 +1,5 @@
 // Checagens do "esqueleto" do app, sem navegador e sem dependência: node tools/checar-app.mjs
-// 1. Contraste AA (WCAG 2.2) calculado das cores dos dois apps (app/src/estilo/tema.css e public/css/app.css), nos temas claro e escuro,
+// 1. Contraste AA (WCAG 2.2) calculado das cores de app/src/estilo/tema.css (o Prato tem o teste dele), nos temas claro e escuro,
 //    para os pares de design/tokens.md (texto 4,5:1; borda/indicador que informa 3:1).
 // 2. Os dois blocos do tema escuro (automático e escolhido) são iguais.
 // 3. Todo item da lista ARQUIVOS de public/sw.js existe, e todo JS/CSS/dado de public/ está na lista.
@@ -99,8 +99,7 @@ const PARES = [
 ];
 
 
-/** O Tatame usa app/src/estilo/tema.css; o Prato, public/css/app.css. Os nomes das variáveis são os mesmos. */
-for (const [nomeApp, arquivo] of [['Tatame', '../app/src/estilo/tema.css'], ['Prato', 'css/app.css']]) {
+for (const [nomeApp, arquivo] of [['Tatame', '../app/src/estilo/tema.css']]) {
 console.log(`\n${nomeApp}`);
 semComentarios = readFileSync(join(PUBLIC, arquivo), 'utf8').replace(/^\uFEFF/, '').replace(/\/\*[\s\S]*?\*\//g, '');
 const raiz = variaveis(bloco(/:root\s*\{/));
@@ -161,7 +160,7 @@ function listar(dir) {
 }
 const precisam = listar(PUBLIC)
   .map((p) => relative(PUBLIC, p).split('\\').join('/'))
-  .filter((p) => /^((js|app)\/.*\.js|app\/.*\.css|data\/.*\.json)$/.test(p)); // public/css é só do Prato, que tem a lista dele
+  .filter((p) => /^((js|app)\/.*\.js|app\/.*\.css|data\/.*\.json)$/.test(p));
 const fora = precisam.filter((p) => !arquivos.includes(p));
 if (fora.length) falhas.push(`sw.js: arquivos de public/ fora de ARQUIVOS (não funcionam offline): ${fora.join(', ')}`);
 else ok(`todo JS, CSS e dado de public/ (${precisam.length}) está em ARQUIVOS`);

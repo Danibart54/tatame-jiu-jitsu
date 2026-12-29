@@ -1,5 +1,5 @@
 /* As cores do tatame. Vermelho da fita, azul do kimono, amarelo-sol e tinta marinho. Sem laranja nem pêssego.
-   Os nomes são os mesmos de public/css/app.css (o Prato usa aquele); aqui valem os valores da interface nova.
+   tools/checar-app.mjs mede o contraste dos dois temas a cada teste.
    O contraste de cada par é medido por tools/checar-app.mjs. */
 :root {
   --fonte-titulo: Archivo, "Arial Black", system-ui, sans-serif;
