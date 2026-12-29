@@ -1,5 +1,7 @@
 # Componentes do Tatame
 
+> **Histórico (v78).** Desde a interface em React, as peças vivem em `app/src/pecas/` e os tokens em `app/src/estilo/tema.css` (ADR 016). Os caminhos abaixo são da época.
+
 Versão 1.0, **v3-A** (aprovada e implementada em 16/12/2026). Usa só os tokens de `design/tokens.md`. Estilos em `public/css/app.css`; auxiliares em `public/js/nucleo/ui.js`. Capturas do implementado: `proposals/design/capturas/implementado-*.png`.
 
 ## Peças comuns (v78, `public/css/componentes.css`)

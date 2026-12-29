@@ -1,0 +1,65 @@
+// Os tipos que atravessam o app. O nome é o mesmo que se usa nas telas.
+
+/** Data como "AAAA-MM-DD", no fuso de quem usa. */
+export type Dia = string;
+export type Sexo = 'h' | 'm';
+export type Objetivo = 'perder' | 'manter' | 'ganhar';
+export type Ritmo = 'leve' | 'normal' | 'firme';
+export type Rotina = 'sentado' | 'misto' | 'ativo';
+export type TipoDia = 'treino' | 'descanso';
+export type RefeicaoId = 'cafe' | 'lanche1' | 'almoco' | 'lanche2' | 'jantar' | 'ceia';
+
+export interface Nutrientes { kcal: number; p: number; c: number; g: number; fibra: number }
+/** Por 100 g: kcal, proteína, carboidrato, gordura e fibra. */
+export type Por100 = [number, number, number, number, number];
+
+export interface Alimento { id: string; n: string; g: Por100; a?: string[]; t?: string; cat?: string; m?: Record<string, number>; d?: number; meu?: boolean; codigo?: string }
+/** Uma quantidade de um alimento, já com a conta feita. */
+export interface Porcao extends Nutrientes { alimentoId: string; nome: string; gramas: number }
+
+export interface Editado { editadoEm: string; excluido?: undefined }
+export interface Apagado { excluido: true; editadoEm: string }
+export type Guardado<T> = (T & Editado) | Apagado;
+
+export interface Comida extends Porcao { data: Dia; refeicao: RefeicaoId; origem: string }
+export interface Medida { data: Dia; peso?: number; cintura?: number; pescoco?: number; quadril?: number; gordura?: number; metodo?: string }
+export interface AlimentoMeu extends Nutrientes { nome: string; porcao: number; codigo: string; fonte: string }
+export interface Pronta { nome: string; itens: Porcao[] }
+export interface Perfil {
+  sexo: Sexo | ''; nascimento: Dia; altura: number; objetivo: Objetivo | ''; ritmo: Ritmo; rotina: Rotina; treinosSemana: number; minutosTreino: number; metaPeso: number;
+  condicoes: string[]; evitar: string[]; refeicoesDia: 3 | 4 | 5; gastoMedido: number; editadoEm: string;
+}
+export interface Colecoes { comidas: Comida; medidas: Medida; agua: { ml: number }; alimentos: AlimentoMeu; prontas: Pronta; dias: { tipo: TipoDia | '' } }
+export type Colecao = keyof Colecoes;
+export type Estado = { versao: number; perfil: Perfil; cardapio: { trocas: Record<string, string>; editadoEm: string }; atualizadoEm: string } & { [C in Colecao]: Record<string, Guardado<Colecoes[C]>> };
+/** Item de uma coleção com o id junto. */
+export type ComId<T> = T & Editado & { id: string };
+
+export interface Metas { kcal: number; p: number; c: number; g: number }
+export interface Gasto { repouso: number; semTreino: number; treino: number; media: number }
+export interface Plano {
+  impedido?: undefined; objetivo: Objetivo; media: Metas; treino: Metas; descanso: Metas; fibra: number; agua: Record<TipoDia, number>; gasto: number; estimado: Gasto; medido: boolean;
+  magra: number | null; gordura: number | null; faltaFita: boolean; mudanca: number; porSemana: number; piso: number; avisos: string[]; carboPorKg: Record<TipoDia, number>;
+}
+export interface Impedido { impedido: string[] }
+
+export interface Ponto { data: Dia; valor: number }
+export interface Serie { metodo: string; pontos: Ponto[] }
+export interface Pesagem { data: Dia; peso: number }
+export interface RitmoPeso { semana: number; pesagens: number; dias: number }
+export interface GastoReal { kcal?: number; comeu?: number; ritmo?: number; dias?: number; falta?: { dias: number; pesagens: number } }
+
+export interface Melhora { forca: number; id: string; titulo: string; motivo: string; acao: string; href?: string; usarGasto?: number }
+export interface ItemCardapio extends Porcao { chave: string; grupo: Grupo }
+export type Grupo = 'prato' | 'extra' | 'manha' | 'tarde' | 'carbo' | 'pao' | 'feijao' | 'legume' | 'folha' | 'fruta' | 'gordura' | 'lanchinho';
+export interface DiaCardapio { refeicoes: { id: RefeicaoId; itens: ItemCardapio[] }[]; total: Nutrientes; falta: { kcal: number; p: number } }
+export interface DiaSemana extends DiaCardapio { id: string; nome: string; treino: boolean }
+export interface Sugestao { refeicao: RefeicaoId; itens: Porcao[] }
+
+/** O que o chat (ou a foto) entendeu de um alimento. Sem `alimento`, não está na tabela. */
+export interface NaoAchei { texto: string; alimento: null; opcoes: Alimento[]; quantidade: number | null; medida: string | null }
+export interface Entendido extends Porcao { texto: string; alimento: Alimento; opcoes: Alimento[]; estimada?: boolean; duvida?: boolean; quantidade?: number | null; medida?: string | null }
+export type Lido = NaoAchei | Entendido;
+export type Mensagem =
+  | { tipo: 'nada' | 'desfazer' | 'ajuda' | 'resumo' } | { tipo: 'peso'; kg: number } | { tipo: 'agua'; ml: number } | { tipo: 'sugestao'; refeicao: RefeicaoId } | { tipo: 'pergunta'; texto: string }
+  | { tipo: 'comida'; refeicao: RefeicaoId; itens: Lido[] };

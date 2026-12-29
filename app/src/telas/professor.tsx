@@ -1,0 +1,57 @@
+import { base, tecnica } from '@tatame/nucleo/dados.js';
+import { hoje } from '@tatame/nucleo/datas.js';
+import * as E from '@tatame/nucleo/estado.js';
+import { sugestoesComFoco } from '@tatame/regras/foco.js';
+import { responderProfessor } from '@tatame/regras/professor-particular.js';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { pegarRecado } from '../base/rota';
+import { Tela } from '../casca/Tela';
+import { Dobra } from '../pecas/Dobra';
+import { Icone } from '../pecas/Icone';
+import { Atalho, Botao, Cabeca, Chip, Modalidade, Peca, Selo } from '../pecas/pecas';
+import type { Props } from './indice';
+
+const EXEMPLOS = ['O que treinar hoje?', 'Quais são minhas lacunas?', 'O que estudar para o exame?', 'Estou tomando muito single leg', 'Sempre tomo americana nos 100 kg', 'Como passar a guarda?'];
+const ETIQUETAS: Record<string, string> = { plano: 'Plano do dia', defesa: 'Defesa', orientacao: 'Converse no treino', guia: 'Defesa em guia', dificuldade: 'Dificuldade no treino', quiz: 'Reforço do quiz', lacuna: 'Defesa para estudar', revisao: 'Revisão', aplicacao: 'Levar ao tatame' };
+type Troca = { pergunta: string; r: any };
+
+const Resposta = ({ r }: { r: any }) => (
+  <article className="prof-resposta mr-6 rounded-peca rounded-tl-none bg-peca p-4"><p>{r.texto}</p>{r.amostra && <p className="rounded-controle bg-sol-suave p-2 text-[.9375rem]">{r.amostra}</p>}
+    {!!r.passos?.length && <ol>{r.passos.map((p: string) => <li key={p}>{p}</li>)}</ol>}{r.seguranca && <p className="apoio">{r.seguranca}</p>}{r.registro && <a href="#/hoje">Registrar treino do dia</a>}
+    {r.guia && <a className="prof-ficha" href={`#/guia/${r.guia.id}`}>{r.guia.nome}<Icone nome="seta" className="size-5" /></a>}{(r.fontes ?? []).map((t: any) => <a key={t.id} className="prof-ficha" href={`#/tecnica/${t.id}`}><span>{t.nome}</span><Modalidade t={t} /></a>)}</article>
+);
+
+export default function Professor({ param }: Props) {
+  const [{ sugestoes, lacunas }] = useState<any>(() => sugestoesComFoco(E.obter(), base.tecnicas, hoje())), [indice, setIndice] = useState(0), [conversa, setConversa] = useState<Troca[]>([]), [texto, setTexto] = useState(''), contexto = useRef<any>(undefined), fim = useRef<HTMLDivElement>(null), campo = useRef<HTMLInputElement>(null);
+  const perguntar = (valor: string) => {
+    const pergunta = valor.trim().slice(0, 240);
+    if (!pergunta) { campo.current!.focus(); return; }
+    const r: any = responderProfessor(pergunta, E.obter(), contexto.current);
+    contexto.current = r.contexto;
+    setConversa((c) => [...c, { pergunta, r }]); setTexto('');
+  };
+  useEffect(() => { const p = pegarRecado(); if (p) perguntar(p); }, []);
+  useEffect(() => { if (conversa.length) fim.current!.lastElementChild!.previousElementSibling!.scrollIntoView({ block: 'nearest' }); }, [conversa]);
+  const c = contexto.current, ultima = conversa.at(-1)?.r, s = sugestoes[indice], t = s && tecnica(s.id);
+  const proximas = ultima?.perguntas ?? (c ? ['Passo a passo', 'Erro comum', 'E depois?', ...(c.opcoes.length ? ['Outra opção'] : []), ...(c.id === c.ataque ? ['Como defender?'] : [])] : EXEMPLOS);
+  return (
+    <Tela><Cabeca titulo="Professor particular" voltar={['#/estudar', 'Estudar']}><p>Respostas locais, com as fichas do Tatame e seus registros. A conversa é apagada ao sair desta tela.</p></Cabeca>
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-start">
+        <section aria-label="Conversa" className="grid gap-3">
+          <div ref={fim} role="log" aria-label="Conversa com o professor" className="grid gap-3">{conversa.flatMap((x, i) => [<p key={`p${i}`} className="m-0 ml-10 justify-self-end rounded-peca rounded-br-none bg-acao px-4 py-3 text-sobre-acao">{x.pergunta}</p>, <Resposta key={`r${i}`} r={x.r} />])}</div>
+          <form className="rounded-peca bg-placa p-4 text-white" onSubmit={(e: FormEvent) => { e.preventDefault(); perguntar(texto); }}><label htmlFor="prof-duvida" className="text-lg font-bold">O que aconteceu no treino?</label>
+            <div className="mt-2 flex flex-wrap gap-2"><input ref={campo} id="prof-duvida" type="text" required maxLength={240} autoComplete="off" placeholder="Ex. Como defender o double leg?" value={texto} onChange={(e) => setTexto(e.target.value)} className="!w-auto min-w-0 flex-[1_1_220px]" /><Botao tom="sol" type="submit">Perguntar</Botao></div></form>
+          <div><h3 className="text-base">{c ? 'Continue o estudo' : 'Perguntas rápidas'}</h3><div className="flex flex-wrap gap-2">{proximas.map((p: string) => <Chip key={p} onClick={() => perguntar(p)}>{p}</Chip>)}</div>
+            {!!conversa.length && <Botao tom="texto" className="prof-reset" onClick={() => { contexto.current = undefined; setConversa([]); setTexto(''); campo.current!.focus(); }}>Limpar conversa</Botao>}</div>
+        </section>
+        <section aria-label="Estudo personalizado" className="grid gap-4">
+          <Peca titulo="Seu próximo passo" ao_lado={sugestoes.length > 1 && <span className="flex items-center gap-1 text-sm">{[-1, 1].map((d) => <button key={d} type="button" data-mover={d} aria-label={d < 0 ? 'Sugestão anterior' : 'Próxima sugestão'} className="grid size-11 cursor-pointer place-items-center rounded-controle hover:bg-peca-2" style={{ order: d }} onClick={() => setIndice((indice + d + sugestoes.length) % sugestoes.length)}><Icone nome={d < 0 ? 'voltar' : 'seta'} /></button>)}<span>{indice + 1} de {sugestoes.length}</span></span>}>
+            <div aria-live="polite">{t ? <><Selo tom="sol">{ETIQUETAS[s.guiaId ? 'guia' : s.tipo] ?? 'Estudo'}</Selo><h4 className="mt-2 text-xl">{t.nome}</h4><p>{s.motivo}</p><p className="font-semibold">{s.acao}</p>
+              <div className="flex flex-wrap gap-2"><Atalho href={`#/tecnica/${t.id}`}>{s.tipo === 'orientacao' ? 'Consultar ataque' : 'Estudar técnica'}</Atalho>{s.tipo !== 'orientacao' && <Atalho tom="leve" href={`#/laboratorio/${t.id}`}>Praticar</Atalho>}{s.guiaId && <Atalho tom="leve" href={`#/guia/${s.guiaId}`}>Ler a defesa</Atalho>}<Atalho tom="leve" href={`#/arvore/${s.ataqueId ?? t.id}`}>Ver árvore</Atalho></div></>
+              : <><p>Faça um quiz ou registre as técnicas que tentou no treino. Vou usar seus acertos e dificuldades para sugerir o que praticar.</p><div className="flex flex-wrap gap-2"><Atalho href="#/hoje">Ir para Hoje</Atalho><Atalho tom="leve" href="#/laboratorio">Explorar posições</Atalho></div></>}</div></Peca>
+          <Dobra aberta={param === 'lacunas'} titulo="Lacunas técnicas" resumo={lacunas.length} className="rounded-peca bg-peca px-4">
+            <p className="apoio">Comparo os ataques dominados no app ou aplicados em dois treinos nos últimos 30 dias com o estudo das defesas. O histórico indica o que revisar, sem medir sua habilidade no tatame.</p>
+            {lacunas.length ? <ul className="m-0 list-none divide-y divide-costura p-0">{lacunas.map((l: any) => { const a = tecnica(l.ataqueId), d = tecnica(l.defesaId); return <li key={l.ataqueId} className="py-3"><a className="font-semibold" href={`#/arvore/${a.id}`}>{a.nome}</a><p className="my-1">{l.motivo}</p>{d ? <a href={`#/tecnica/${d.id}`}>Estudar {d.nome}</a> : l.guiaId ? <a href={`#/guia/${l.guiaId}`}>Ler o guia da defesa</a> : <span className="apoio">Peça uma defesa ao professor no próximo treino.</span>}</li>; })}</ul>
+              : <p>Nenhuma lacuna identificada com os registros atuais. Registre as técnicas que aplicou e estude as defesas para acompanhar os dois lados.</p>}</Dobra></section></div></Tela>
+  );
+}

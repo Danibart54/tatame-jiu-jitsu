@@ -1,6 +1,7 @@
 import { interpretar } from './linguagem.js';
 // Base de técnicas (somente leitura), carregada dos arquivos JSON em /data.
 
+/** @type {Record<string, any>} */
 export const base = {
   versao: '',
   blocos: [],
@@ -21,13 +22,14 @@ export const base = {
   posicaoPorTexto: new Map(), // texto de posicao_partida/chegada → id da posição
 };
 
-export async function carregarBase() {
+/** `raiz`: de onde ler, para quem abre a base de outra pasta do site (a Jornada). */
+export async function carregarBase(raiz = '') {
   // lutas.json e novidades.json são opcionais: sem eles o app segue sem lutas e sem novidades.
-  const opcional = (url) => fetch(url).then((r) => (r.ok ? r.json() : [])).then((x) => (Array.isArray(x) ? x : [])).catch(() => []);
-  const objeto = (url) => fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const opcional = (url) => fetch(raiz + url).then((r) => (r.ok ? r.json() : [])).then((x) => (Array.isArray(x) ? x : [])).catch(() => []);
+  const objeto = (url) => fetch(raiz + url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const [t, tr, lutas, novidades, posicoes] = await Promise.all([
-    objeto('data/biblioteca.json').then(t => t?.tecnicas ? t : fetch('data/tecnicas.json').then(r => r.json())),
-    fetch('data/trilhas.json').then((r) => r.json()),
+    objeto('data/biblioteca.json').then(t => t?.tecnicas ? t : fetch(raiz + 'data/tecnicas.json').then(r => r.json())),
+    fetch(raiz + 'data/trilhas.json').then((r) => r.json()),
     opcional('data/lutas.json'),
     opcional('data/novidades.json'),
     objeto('data/posicoes.json'),

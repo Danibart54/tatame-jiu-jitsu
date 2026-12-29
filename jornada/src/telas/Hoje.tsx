@@ -1,0 +1,91 @@
+import { useState, useSyncExternalStore, type FormEvent } from 'react';
+import * as E from '../../../prato/src/nucleo/estado.ts';
+import { metasDoDia, planoAtual, tipoDoDia } from '../../../prato/src/nucleo/contexto.ts';
+import { n0, n1 } from '../../../prato/src/nucleo/util.ts';
+import { Icone, MACROS, Redondo, Segmento, Trilho } from '../../../prato/src/pecas/base.tsx';
+import { toast } from '../../../prato/src/pecas/loja.ts';
+import type { Dia } from '../../../prato/src/tipos.ts';
+import { dataLonga, diferencaDias, hoje, somarDias } from '../../../public/js/nucleo/datas.js';
+import { PERGUNTAS_CORPO, leituraDoCorpo } from '../../../public/js/regras/alem.js';
+import { anotar, dias as juntarOsDias, ligacoes } from '../dados.ts';
+import { AmostraFio, Tranca, resumoDoDia } from '../pecas/Tranca.tsx';
+import { trancados } from '../regras/dias.ts';
+import type { Ligacao } from '../regras/ligacoes.ts';
+import * as T from '../tatame.ts';
+import { registrarTreino } from './Treino.tsx';
+
+const LARGO = matchMedia('(min-width: 600px)');
+const useLargo = () => useSyncExternalStore((f) => { LARGO.addEventListener('change', f); return () => LARGO.removeEventListener('change', f); }, () => LARGO.matches);
+const plural = (n: number, um: string, muitos: string) => `${n0(n)} ${n === 1 ? um : muitos}`;
+const duracao = (min: number) => (min < 60 ? `${min} min` : `${Math.floor(min / 60)}h${min % 60 ? String(min % 60).padStart(2, '0') : ''}`);
+const FORCA: Record<string, string> = { leve: 'leve', media: 'médio', forte: 'forte' };
+
+function CartaoTatame({ dia, agora }: { dia: Dia; agora: boolean }) {
+  const treinos = T.treinosDoDia(dia), min = treinos.reduce((s, t) => s + (Number(t.duracaoMin) || 0), 0), m = T.meta(), s = T.sequencia(), foco = agora ? T.foco(dia) : null, exame = agora ? T.exame() : null, n = agora ? m.feitas : T.analisesDoDia(dia);
+  return <section className="cartao lado-tatame" aria-labelledby="t-tatame">
+    <div className="cartao-cabeca"><h3 id="t-tatame"><AmostraFio fio="tatame" />Tatame</h3>{agora && s.atual > 0 && <span className="apoio">{plural(s.atual, 'dia seguido', 'dias seguidos')}</span>}</div>
+    {treinos.length ? <><p className="num">{min ? duracao(min) : plural(treinos.length, 'treino', 'treinos')} <span className="de">de treino{treinos.length === 1 && FORCA[treinos[0].intensidade ?? ''] ? ` ${FORCA[treinos[0].intensidade!]}` : ''}</span></p><button type="button" className="botao texto" data-treino onClick={() => registrarTreino(dia)}>Registrar outro</button></>
+      : <><p className="num vago">Sem treino <span className="de">{agora ? 'até agora' : 'neste dia'}</span></p><button type="button" className="botao" data-treino onClick={() => registrarTreino(dia)}><Icone n="mais" />Registrar treino</button></>}
+    <div className="medidor"><div className="linha entre"><span>Análises</span><span><strong>{n}</strong>{agora && ` de ${m.total}`}</span></div>{agora && <Trilho f={m.feitas / m.total} />}</div>
+    {foco && <a className="atalho" href={`/#/tecnica/${foco.id}`}><span><strong>{foco.nome}</strong><span className="apoio">{foco.motivo}</span></span><Icone n="seta" /></a>}
+    {exame && <p className="apoio">{exame.data === dia ? 'O exame é hoje.' : `Exame em ${plural(diferencaDias(dia, exame.data), 'dia', 'dias')}.`} {(() => { const p = T.prontidao(); return `${p.obrigatorias.length - p.faltam.length} de ${p.obrigatorias.length} obrigatórias dominadas.`; })()}</p>}
+  </section>;
+}
+
+function Anotar() {
+  const [texto, setTexto] = useState('');
+  const enviar = (e: FormEvent) => {
+    e.preventDefault();
+    if (!texto.trim()) return;
+    const r = anotar(texto);
+    toast(r.texto, r.href ? { texto: 'Abrir o Prato', fazer: () => { location.href = r.href!; } } : r.desfazer && { texto: 'Desfazer', fazer: r.desfazer });
+    setTexto('');
+  };
+  return <form className="barra-anotar" onSubmit={enviar}><input id="comi" type="text" autoComplete="off" enterKeyHint="send" aria-label="O que você comeu?" placeholder="Ex.: 2 ovos e 1 banana" value={texto} onChange={(e) => setTexto(e.target.value)} /><button className="icone-botao enviar" aria-label="Anotar"><Icone n="enviar" /></button></form>;
+}
+function CartaoPrato({ dia, agora }: { dia: Dia; agora: boolean }) {
+  const itens = E.comidasDoDia(dia), tem = E.somar(itens), metas = metasDoDia(dia), plano = planoAtual(), agua = E.aguaDoDia(dia);
+  return <section className="cartao lado-prato" aria-labelledby="t-prato">
+    <div className="cartao-cabeca"><h3 id="t-prato"><AmostraFio fio="prato" />Prato</h3>{metas && <span className="apoio">{tipoDoDia(dia).tipo === 'treino' ? 'metas de treino' : 'metas de descanso'}</span>}</div>
+    <p className={itens.length ? 'num' : 'num vago'}>{itens.length ? n0(tem.kcal) : 'Nada anotado'} <span className="de">{metas ? `de ${n0(metas.kcal)} kcal` : itens.length ? 'kcal' : agora ? 'ainda' : 'neste dia'}</span></p>
+    {agora && <Anotar />}
+    {metas && MACROS.map(([k, nome]) => <div className="medidor" key={k}><div className="linha entre"><span>{nome}</span><span><strong>{n0(tem[k])}</strong> de {n0(metas[k])} g</span></div><Trilho f={tem[k] / metas[k]} /></div>)}
+    <div className="medidor"><div className="linha entre sem-quebra"><span>Água</span><span className="linha sem-quebra"><span><strong>{n1(agua / 1000)}</strong>{metas && ` de ${n1(metas.agua / 1000)}`} L</span>{agora && <button type="button" className="chip" data-agua onClick={() => { E.beber(250); toast('Mais 250 ml de água.', { texto: 'Desfazer', fazer: () => { E.beber(-250); } }); }}>+ 250 ml</button>}</span></div></div>
+    {!plano && <a className="atalho" href="/prato/#/perfil"><span><strong>Falta o seu perfil no Prato</strong><span className="apoio">Com ele, as metas do dia aparecem aqui.</span></span><Icone n="seta" /></a>}
+  </section>;
+}
+
+function ComoEstou({ dia }: { dia: Dia }) {
+  const c = T.corpoDoDia(dia), r = leituraDoCorpo(c) as { titulo: string; texto: string } | null, [aberto, abrir] = useState(false);
+  return <section className="cartao" aria-labelledby="t-corpo"><div className="cartao-cabeca"><h3 id="t-corpo">Como você está?</h3>{r && <button type="button" className="botao texto" onClick={() => abrir(!aberto)}>{aberto ? 'Pronto' : 'Mudar'}</button>}</div>
+    {r && <p><strong>{r.titulo}.</strong> {r.texto}</p>}
+    {(!r || aberto) && <div className="perguntas">{(PERGUNTAS_CORPO as [keyof T.Corpo, string, string[]][]).map(([k, pergunta, op]) => <fieldset key={k}><legend>{pergunta}</legend><Segmento rotulo={pergunta} opcoes={op.map((o, i) => [i, o] as [number, string])} valor={c[k] ?? -1} aoEscolher={(v) => { if (!r && [...PERGUNTAS_CORPO].every(([q]) => q === k || c[q as keyof T.Corpo] != null)) abrir(false); T.responderCorpo(dia, { [k]: v }); }} /></fieldset>)}</div>}
+  </section>;
+}
+
+function usarAjuste(l: Ligacao) {
+  const antes = E.obter().perfil, volta = 'objetivo' in l.ajuste!.aplicar ? { objetivo: antes.objetivo } : { treinosSemana: antes.treinosSemana };
+  E.definirPerfil(l.ajuste!.aplicar);
+  toast('Plano do Prato atualizado.', { texto: 'Desfazer', fazer: () => { E.definirPerfil(volta); } });
+}
+function Ligacoes() {
+  const l = ligacoes();
+  return <section className="ligacoes" aria-labelledby="t-lig"><h3 id="t-lig">O que os dois mostram juntos</h3>
+    {l.length ? l.map((x) => <article className={`cartao${x.boa ? ' boa' : ''}`} key={x.id} data-ligacao={x.id}><h4><Icone n={x.boa ? 'check' : 'alerta'} />{x.titulo}</h4><p>{x.motivo}</p><p className="acao">{x.acao}</p>{x.ajuste ? <button type="button" className="botao secundario" onClick={() => usarAjuste(x)}>{x.ajuste.texto}</button> : x.href && <a className="botao secundario" href={x.href}>Ver no Prato</a>}</article>)
+      : <p className="cartao">Nada pedindo mudança agora. Com treino e comida anotados por umas duas semanas, as ligações aparecem aqui.</p>}
+  </section>;
+}
+
+export default function Hoje() {
+  const h = hoje(), n = useLargo() ? 14 : 7, [escolhido, escolher] = useState<Dia>(''), lista = juntarOsDias(somarDias(h, 1 - n), h), dia = lista.some((d) => d.data === escolhido) ? escolhido : h, agora = dia === h, t = trancados(lista), atual = lista.find((d) => d.data === dia)!;
+  return <>
+    <section className="palco" aria-labelledby="titulo">
+      <div className="palco-dentro"><div className="palco-topo"><h2 className="titulo-tela" id="titulo" tabIndex={-1}>{agora ? 'Hoje' : dataLonga(dia).split(',')[0]}</h2>{!agora && <Redondo icone="x" nome="Voltar para hoje" onClick={() => escolher('')} />}</div>
+        <p className="palco-frase" role="status">{agora ? <><strong>{t} de {n} dias</strong> com treino ou estudo e comida anotada.</> : <>{dataLonga(dia)}: {resumoDoDia(atual)}.</>}</p>
+        <Tranca dias={lista} dia={dia} aoEscolher={escolher} />
+        <p className="legenda"><span><AmostraFio fio="tatame" />Tatame</span><span><AmostraFio fio="prato" />Prato</span><span>Cruzou: os dois no mesmo dia</span></p></div>
+    </section>
+    <div className="dupla"><CartaoTatame dia={dia} agora={agora} /><CartaoPrato dia={dia} agora={agora} /></div>
+    {agora && <div className="dupla larga"><ComoEstou dia={dia} /><Ligacoes /></div>}
+  </>;
+}

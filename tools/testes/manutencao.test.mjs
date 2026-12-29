@@ -6,7 +6,7 @@ import { planoExame, REFORCO_DIA } from '../../public/js/regras/exame.js';
 import { deChave, somarDias } from '../../public/js/nucleo/datas.js';
 import { base } from '../../public/js/nucleo/dados.js';
 import * as E from '../../public/js/nucleo/estado.js';
-import { selecaoDoDia } from '../../public/js/telas/hoje.js';
+import { selecaoDoDia } from '../../public/js/regras/dia.js';
 
 const { tecnicas } = JSON.parse(readFileSync(new URL('../../public/data/tecnicas.json', import.meta.url)));
 const roteiro = tecnicas.filter((t) => t.bloco <= 10), obrigatorias = roteiro.filter((t) => t.obrigatoria);

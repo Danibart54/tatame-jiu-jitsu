@@ -13,7 +13,7 @@ for (const largura of [360,1280]) {
     await enviar('Page.navigate',{url:origem+'/#/estudar'});
     await clicar('.galeria-exame summary');
     for (let i=0;i<4;i++) {
-      await js(`{const s=document.querySelector('.galeria-exame select');s.value='${i}';s.dispatchEvent(new Event('change'))}`);
+      await js(`{const s=document.querySelector('.galeria-exame select');s.value='${i}';s.dispatchEvent(new Event('change',{bubbles:true}))}`);
       await conferir('document.querySelectorAll(".grade-exame button").length===10');
       await js('document.querySelector(".grade-exame button").scrollIntoView({block:"center"})');
       await conferir('document.querySelector(".grade-exame canvas")');
@@ -24,7 +24,7 @@ for (const largura of [360,1280]) {
     await clicar('#folha [data-relacionada=Q13]');
     await conferir('document.querySelector("#folha a")?.hash==="#/tecnica/Q13#movimento"');
     await clicar('#folha [data-fechar]');
-    await js(`{const b=document.querySelector('#busca-bib');b.value='C06';b.dispatchEvent(new Event('input'))}`);
+    await js(`{const b=document.querySelector('#busca-bib');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(b,'C06');b.dispatchEvent(new Event('input',{bubbles:true}))}`);
     await clicar('[data-bib] [data-ampliar=C06]');
     await clicar('#folha [data-relacionada=S21]');
     await clicar('#folha a');

@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {cenariosLaboratorio,retornoLaboratorio} from '../../public/js/telas/laboratorio.js';
+import {cenariosLaboratorio,retornoLaboratorio} from '../../public/js/regras/laboratorio.js';
 
 const {tecnicas} = JSON.parse(readFileSync(new URL('../../public/data/tecnicas.json',import.meta.url)));
 test('laboratório oferece situação e erro para cada ficha sem modificar a base',()=>{

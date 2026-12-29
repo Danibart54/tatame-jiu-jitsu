@@ -54,7 +54,7 @@ test('site: a página sai com política de segurança e o resto com os cabeçalh
     assert.doesNotMatch(/connect-src[^;]*/.exec(csp)[0], /\*/, 'só os serviços usados, nunca um domínio inteiro');
   }
   assert.equal(cabecalhosDe('/index.html')['content-security-policy'], cabecalhosDe('/')['content-security-policy'], 'as duas entradas têm a mesma política');
-  assert.equal(cabecalhosDe('/js/app.js')['x-content-type-options'], 'nosniff');
+  assert.equal(cabecalhosDe('/app/app.js')['x-content-type-options'], 'nosniff');
   // A tela de login do Google é servida pelo Firebase em /__/ e quebra se receber a política do app.
   assert.equal(cabecalhosDe('/__/auth/handler')['content-security-policy'], undefined);
   assert.equal(cabecalhosDe('/sw.js')['content-security-policy'], undefined);

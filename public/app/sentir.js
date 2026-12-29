@@ -1,0 +1,1 @@
+import*as e from"../js/nucleo/estado.js";import*as t from"../js/regras/filmar.js";var n=n=>t.fonteDoProfessor(e.videosDaTecnica(n),(t=>n=>e.trechoPrincipal(n.youtube_id,t.id)??n.recortes?.[0]??null)(n),e.videoFalhando),r=e=>!!n(e)?.marcado;export{n,r as t};

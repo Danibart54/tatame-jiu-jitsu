@@ -1,0 +1,83 @@
+// Jornada: o que junta os dois apps, as ligações, as cores e a montagem.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { somarDias } from '../../public/js/nucleo/datas.js';
+import { juntarDias, juntarPesos, juntarSemanas, trancados } from '../../jornada/src/regras/dias.ts';
+import { ligar, MINIMO } from '../../jornada/src/regras/ligacoes.ts';
+import { marcaDoCodigo } from '../prato/marca.mjs';
+import { arquivosDoReact, atualizarReact } from '../versionar.mjs';
+
+const RAIZ = new URL('../../', import.meta.url), ler = (p) => readFileSync(new URL(p, RAIZ), 'utf8').replaceAll('\r', '');
+const H = '2026-12-29', d = (n) => somarDias(H, -n), comida = (data, kcal, c = 100) => ({ id: data + kcal, data, kcal, p: 50, c, g: 20, fibra: 5, nome: 'x', gramas: 1, alimentoId: '', refeicao: 'almoco', origem: '', editadoEm: '' });
+const juntar = (o = {}, n = 6) => juntarDias({ treinos: [], analises: () => 0, contou: () => false, corpo: () => ({}), comidas: [], agua: () => 0, repouso: 1800, ...o }, d(n), H);
+
+test('cada lado conta por cuidado, não por acertar a meta', () => {
+  const l = juntar({ treinos: [{ id: 'a', data: d(2), duracaoMin: 60 }, { id: 'b', data: d(2), duracaoMin: 30 }], contou: (x) => x === d(2) || x === d(1), comidas: [comida(d(2), 4000), comida(d(1), 400), comida(d(9), 2000)] });
+  assert.equal(l.length, 7);
+  const dia = (n) => l.find((x) => x.data === d(n));
+  assert.deepEqual([dia(2).minutos, dia(2).treinos, dia(2).tatame, dia(2).prato], [90, 2, true, true], 'comer acima da meta não quebra a trança');
+  assert.equal(dia(1).prato, false, 'dia com um lanche só não está anotado');
+  assert.equal(trancados(l), 1);
+});
+test('peso dos dois apps vira uma linha só, e o do Prato vence no mesmo dia', () => {
+  assert.deepEqual(juntarPesos([{ data: d(1), peso: 84 }, { data: d(0), cintura: 90 }], [{ data: d(3), kg: 86 }, { data: d(1), kg: 99 }, { data: d(2), kg: 3 }]), [{ data: d(3), peso: 86 }, { data: d(1), peso: 84 }]);
+});
+test('semana sem medida fica vazia, sem número inventado', () => {
+  const s = ['2026-12-14', '2026-12-21', '2026-12-28'].map((seg) => ({ seg, treinos: 1, horas: 1, dominadas: 2, acerto: null }));
+  const r = juntarSemanas(s, juntar({ comidas: [comida('2026-12-23', 2000), comida('2026-12-24', 2000), comida('2026-12-29', 2000)] }), [{ data: '2026-12-15', peso: 85 }], [], { sexo: 'h', altura: 178 });
+  assert.deepEqual(r.map((x) => [x.proteina, x.peso, x.gordura]), [[null, 85, null], [50, null, null], [null, null, null]]);
+});
+
+const plano = { objetivo: 'perder', mudanca: -400, gasto: 2500, treino: { kcal: 2400, p: 160, c: 280, g: 65 }, descanso: { kcal: 2100, p: 160, c: 210, g: 65 } };
+const entrada = (o = {}) => ({ dias: juntar({}, 90), treinosDesde: null, plano, perfil: { treinosSemana: 3 }, peso: 85, ritmo: null, exame: null, gordura: [], hoje: H, diasComDor: 0, ...o }), ids = (o) => ligar(entrada(o)).map((x) => x.id);
+test('sem dados, nenhuma ligação', () => { assert.deepEqual(ids(), []); assert.deepEqual(ids({ plano: null }), []); });
+test('exame perto pausa o corte, e só o corte', () => {
+  assert.deepEqual(ids({ exame: somarDias(H, 10) }), ['exame']);
+  assert.deepEqual(ligar(entrada({ exame: somarDias(H, 10) }))[0].ajuste.aplicar, { objetivo: 'manter' });
+  for (const o of [{ exame: somarDias(H, 15) }, { exame: d(1) }, { exame: somarDias(H, 5), plano: { ...plano, objetivo: 'manter', mudanca: 0 } }]) assert.deepEqual(ids(o), []);
+});
+test('dor repetida vem antes do peso caindo rápido', () => {
+  const ritmo = { semana: -1.2, pesagens: 8, dias: 28 };
+  assert.deepEqual(ids({ ritmo }), ['rapido']);
+  assert.deepEqual(ids({ ritmo, diasComDor: 3 }), ['dor']);
+});
+test('o número de treinos do plano é acertado pelo que aconteceu', () => {
+  const treinos = Array.from({ length: 28 }, (_, i) => i + 1).filter((i) => i % 7 === 0).map((i) => ({ id: `t${i}`, data: d(i), duracaoMin: 60 }));
+  const l = ligar(entrada({ dias: juntar({ treinos }, 90), treinosDesde: d(60) }));
+  assert.deepEqual(l[0].ajuste.aplicar, { treinosSemana: 1 });
+  assert.deepEqual(ids({ dias: juntar({ treinos }, 90), treinosDesde: d(10) }), [], 'com menos de quatro semanas, não conclui');
+});
+test('energia e comida só se ligam com dias bastantes dos dois lados', () => {
+  const monta = (n) => { const comidas = [], energia = {}; for (let i = 0; i < n; i++) { comidas.push(comida(d(4 * i + 2), 2400), comida(d(4 * i + 4), 1200)); energia[d(4 * i + 1)] = 2; energia[d(4 * i + 3)] = 1; } return juntar({ comidas, corpo: (x) => (x in energia ? { energia: energia[x] } : {}) }, 90); };
+  assert.ok(ids({ dias: monta(MINIMO) }).includes('energia'));
+  assert.ok(!ids({ dias: monta(MINIMO - 1) }).includes('energia'));
+});
+test('no máximo três ligações, da mais urgente para a menos', () => {
+  const treinos = Array.from({ length: 8 }, (_, i) => ({ id: `t${i}`, data: d(i * 3 + 1), duracaoMin: 60 })), comidas = Array.from({ length: 28 }, (_, i) => comida(d(i), 2000, 90));
+  const l = ligar(entrada({ dias: juntar({ treinos, comidas, contou: () => true }, 90), treinosDesde: d(60), perfil: { treinosSemana: 5 }, exame: somarDias(H, 3), gordura: [{ data: d(50), valor: 24 }, { data: d(2), valor: 21 }] }));
+  assert.deepEqual(l.map((x) => x.id), ['exame', 'treinos', 'carbo']);
+  assert.ok(!/\bIMC\b/.test(JSON.stringify(l)));
+});
+
+test('montagem e service worker em dia', () => {
+  assert.equal(JSON.parse(ler('jornada/montagem.json')).codigo, marcaDoCodigo('jornada'), 'rode npm run build em prato/');
+  const sw = ler('public/jornada/sw.js');
+  assert.equal(atualizarReact(sw, 'jornada'), sw, 'rode node tools/versionar.mjs');
+  assert.ok(sw.includes("startsWith('jornada-')") && ler('public/sw.js').includes('(prato|jornada)'));
+  const lista = arquivosDoReact('jornada');
+  for (const a of ['../js/nucleo/estado.js', '../js/nucleo/firebase-config.js', '../data/biblioteca.json', '../prato/data/alimentos.json', 'app.js']) assert.ok(lista.includes(a), a);
+  assert.ok(!/firebaseConfig\s*=\s*\{/.test(ler('public/jornada/app.js')), 'a chave do Firebase fica em um arquivo só');
+});
+test('a Jornada não grava por conta própria: só pelas funções dos dois apps', () => {
+  for (const a of ['main.tsx', 'dados.ts', 'tatame.ts', 'telas/Hoje.tsx', 'telas/Treino.tsx', 'telas/Evolucao.tsx']) assert.ok(!/setItem|indexedDB/.test(ler(`jornada/src/${a}`)), a);
+});
+test('as cores da Jornada têm contraste nos dois temas', () => {
+  const css = ler('jornada/src/estilo.css'), blocos = [...css.matchAll(/:root[^{]*\{([^}]*--fundo[^}]*)\}/g)].map((m) => Object.fromEntries([...m[1].matchAll(/(--[\w-]+):\s*(#[0-9A-Fa-f]{6})/g)].map((x) => [x[1].slice(2), x[2]])));
+  assert.equal(blocos.length, 3);
+  assert.deepEqual(blocos[1], blocos[2]);
+  const luz = (h) => { const [r, g, b] = [1, 3, 5].map((i) => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const razao = (a, b) => { const [x, y] = [luz(a), luz(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  const PARES = [['tinta', 'fundo', 4.5], ['tinta', 'carta', 4.5], ['tinta', 'carta-2', 4.5], ['tinta-2', 'fundo', 4.5], ['tinta-2', 'carta', 4.5], ['tinta-2', 'carta-2', 4.5], ['sobre-acao', 'acao', 4.5], ['giz', 'noite', 4.5], ['giz-2', 'noite', 4.5], ['giz', 'noite-2', 4.5], ['tatame', 'carta', 3], ['prato', 'carta', 3], ['alerta', 'carta', 3], ['bom', 'carta', 3], ['borda', 'carta', 3]];
+  for (const [i, t] of [blocos[0], { ...blocos[0], ...blocos[1] }].entries()) for (const [a, b, min] of PARES) assert.ok(razao(t[a], t[b]) >= min, `${i ? 'escuro' : 'claro'}: ${a} sobre ${b} = ${razao(t[a], t[b]).toFixed(2)}`);
+});

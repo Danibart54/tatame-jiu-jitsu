@@ -1,0 +1,80 @@
+/* Peças com nome, usadas pelas telas novas (via componentes) e pelas antigas. Layout é com as classes do Tailwind. */
+body { font: 440 1rem/1.5 var(--fonte-texto); padding-bottom: 0; background: var(--fundo); }
+h1, h2, h3, h4 { font-weight: 780; font-stretch: 108%; letter-spacing: -.02em; line-height: 1.12; text-wrap: balance; }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.0625rem; font-weight: 720; }
+main { max-width: none; padding: 0; margin: 0; }
+:root { --margem: 16px; --largura: 1180px; --intervalo: 16px; }
+@media (min-width: 64rem) { :root { --margem: 32px; --altura-abas: 0px; } }
+@media (max-width: 63.99rem) { :root { --altura-abas: 68px; } }
+.num, .meta-valor { font-family: var(--fonte-titulo); font-weight: 800; font-stretch: 72%; letter-spacing: -.01em; }
+.titulo-tela { font-size: clamp(2.125rem, 7vw, 3.25rem); font-weight: 850; font-stretch: 118%; letter-spacing: -.035em; line-height: .98; margin: 0 0 10px; }
+
+/* Botões: a peça afunda um pouco quando pisada. */
+.botao, button.botao { border-radius: var(--raio-controle); font-weight: 720; min-height: 48px; border: 0; box-shadow: inset 0 -3px 0 rgb(0 0 0 / .18); transition: transform 90ms, box-shadow 90ms; }
+.botao:active { transform: translateY(2px); box-shadow: inset 0 0 0 rgb(0 0 0 / 0); }
+.botao.sol { background: var(--sol); color: var(--sobre-sol); }
+.botao.secundario { background: var(--superficie); color: var(--primaria-texto); box-shadow: inset 0 0 0 2px var(--primaria-linha); }
+.botao.discreto { box-shadow: inset 0 0 0 1.5px var(--borda-campo); }
+.botao.texto { box-shadow: none; font-weight: 640; }
+.botao.empilhado { flex-direction: column; gap: 2px; }
+.chip { border-radius: var(--raio-controle); font-weight: 560; }
+.chip[aria-pressed="true"] { border-color: var(--primaria); }
+.chip[aria-pressed="true"]::before { background: currentColor; mask: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+.selo { border-radius: 4px; font-size: .8125rem; font-weight: 640; }
+.cartao { border: 0; border-radius: var(--raio-cartao); padding: clamp(16px, 2.2vw, 24px); }
+.voltar { border: 0; border-radius: var(--raio-controle); background: transparent; padding-left: 0; }
+.voltar:hover { background: transparent; text-decoration: underline; text-underline-offset: 4px; }
+input[type="search"] { border-radius: var(--raio-controle); }
+.marca-ic { border-radius: var(--raio-controle); }
+.entrada, .atalho { border: 0; }
+.folha { background: var(--fundo); }
+.folha-topo { border-bottom: 1px solid var(--costura); }
+.folha-topo h2 { font-size: 1.375rem; }
+.toasts { bottom: calc(var(--altura-abas) + env(safe-area-inset-bottom) + 14px); z-index: 60; }
+.toast { background: var(--placa); color: var(--sobre-placa); border-left: 6px solid var(--sol); border-radius: 6px; }
+@media (min-width: 64rem) { .toasts { left: auto; right: 28px; transform: none; bottom: 28px; } }
+.destaque, .destaque-jogo { --superficie: #1C3570; --superficie-2: #24428A; --costura: #35539B; --primaria-texto: #FFD24D; --primaria-linha: #FFC72E; --primaria: #FFC72E; --sobre-primaria: #0B1E46; --texto: #fff; --texto-2: #D3DDF5; --borda-campo: #A5B7E0; --foco: #FFC72E; color: #fff; }
+
+/* ---------- A faixa: a meta do dia amarrada de ponta a ponta ---------- */
+.faixa { position: relative; display: flex; align-items: stretch; height: 54px; background: var(--cor-faixa, #fff); color: var(--sobre-faixa, #0B1E46); }
+.faixa::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(180deg, transparent 0 9px, rgb(11 30 70 / .13) 9px 10px); }
+.faixa[data-cor="branca"] { --cor-faixa: #FFFFFF; --sobre-faixa: #0B1E46; }
+.faixa[data-cor="azul"] { --cor-faixa: #1D4ED8; --sobre-faixa: #FFFFFF; }
+.faixa[data-cor="roxa"] { --cor-faixa: #7E22CE; --sobre-faixa: #FFFFFF; }
+.faixa[data-cor="marrom"] { --cor-faixa: #78350F; --sobre-faixa: #FFFFFF; }
+.faixa[data-cor="preta"] { --cor-faixa: #161616; --sobre-faixa: #FFFFFF; }
+.faixa-ponta { position: relative; display: flex; align-items: stretch; gap: 9px; padding: 0 16px; background: #111; }
+.faixa[data-cor="preta"] .faixa-ponta { background: var(--fita); }
+.faixa-grau { position: relative; width: 13px; background: rgb(255 255 255 / .17); }
+.faixa-grau::after { content: ""; position: absolute; inset: 0; background: #fff; transform: scaleY(0); transform-origin: top; }
+.faixa-grau[data-feito]::after { transform: none; }
+.faixa-grau[data-agora] { box-shadow: 0 0 0 2px var(--sol); }
+@media (prefers-reduced-motion: no-preference) { .faixa-grau::after { transition: transform 480ms cubic-bezier(.2, .8, .2, 1); } }
+
+/* ---------- O palco: o tatame visto da beirada, com a luta em cima ---------- */
+.palco-vivo { position: relative; perspective: 900px; perspective-origin: 50% 18%; }
+.palco-chao { position: absolute; left: 50%; bottom: 0; width: 150%; aspect-ratio: 1.5; transform: translateX(-50%) rotateX(66deg); transform-origin: 50% 100%;
+  background-color: var(--chao, #F4F6FC);
+  background-image: linear-gradient(90deg, var(--emenda, rgb(11 30 70 / .16)) 2px, transparent 2px), linear-gradient(var(--emenda, rgb(11 30 70 / .16)) 2px, transparent 2px), conic-gradient(var(--chao-2, #E2E9F9) 25%, transparent 0 50%, var(--chao-2, #E2E9F9) 0 75%, transparent 0);
+  background-size: 12.5% 20%, 12.5% 20%, 25% 40%; border: 1.6vw solid var(--sol); border-radius: 4px; }
+.palco-vivo .boneco3d-palco { background: none; border: 0; }
+
+/* ---------- Tatame de encaixe: cada peça morde a vizinha ---------- */
+.encaixe { position: relative; }
+.encaixe::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; bottom: -10px; height: 11px; background: inherit; pointer-events: none;
+  mask: repeat-x left 9px top / 44px 12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='12'%3E%3Cpath d='M7 0h16l4.500 9.500q.6 2.500-2 2.500H4.500q-2.600 0-2-2.500z'/%3E%3C/svg%3E"); }
+
+/* Peça amarela: o que é amarelo no tema escuro (botão, link, borda) vira marinho para não sumir. */
+.em-sol { --primaria: #0B1E46; --sobre-primaria: #fff; --primaria-texto: #0B1E46; --primaria-linha: #0B1E46; --primaria-contorno: #0B1E46; --texto: #0B1E46; --texto-2: #2F3F68; --superficie: #FFE59A; --borda-campo: #0B1E46; --foco: #0B1E46; }
+
+/* Título que recebe o foco só para o leitor de tela não ganha moldura. */
+:is(h1, h2, h3, h4, span)[tabindex="-1"]:focus-visible { outline: none; }
+
+/* Caixa de marcar igual em todo navegador e nos dois temas. */
+@media (forced-colors: none) {
+  input[type="checkbox"] { appearance: none; flex: none; width: 24px; height: 24px; margin: 0; border: 2px solid var(--borda-campo); border-radius: 4px; background: var(--superficie); cursor: pointer; vertical-align: middle; }
+  input[type="checkbox"]:checked { border-color: var(--fita); background: var(--fita) center / 18px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+  input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
+}
+.mov-extras select { min-width: 4.5rem; padding: 0 2rem 0 .75rem; }

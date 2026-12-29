@@ -11,6 +11,7 @@ const raiz = fileURLToPath(new URL('..', import.meta.url));
 const unidade = readdirSync(new URL('testes/', import.meta.url)).filter(n => n.endsWith('.test.mjs')).map(n => 'tools/testes/' + n);
 export const ETAPAS = [
   ['Arquivos do app', ['tools/checar-app.mjs']],
+  ['Interface montada das fontes atuais', ['tools/interface.mjs']],
   ['Segredos e dados pessoais', ['tools/vigiar.mjs']],
   ['Base de técnicas', ['tools/gerar-dados.mjs', '--verificar']],
   ['Dados publicados iguais à base', ['tools/videos/fiscal.mjs']],
@@ -28,6 +29,7 @@ export const ETAPAS = [
   ['Leitor de tela, teclado e contraste', ['tools/medir-acesso.mjs'], 'lenta'],
   ['Ataques de propósito', ['tools/atacar.mjs'], 'lenta'],
   ['Prato no navegador', ['tools/testar-prato.mjs'], 'lenta'],
+  ['Jornada no navegador', ['tools/testar-jornada.mjs'], 'lenta'],
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -47,7 +49,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   // As mais demoradas entram primeiro. O navegador fica para o fim: disputando processador, ele falha por tempo.
   // Com 8 núcleos ou mais cabem três navegadores juntos; no GitHub (4 núcleos) vai um de cada vez.
   const fila = ETAPAS.map((e, k) => [e, k]).filter(([[nome, , lenta], k]) => !(rapido && lenta && (resultado[k] = { nome, estado: 'não executado' })));
-  const navegador = fila.filter(([[, args]]) => /testar-telas|testar-prato|testar-escrita|medir-acesso|atacar/.test(args[0])), juntas = fila.filter((x) => !navegador.includes(x)).reverse();
+  const navegador = fila.filter(([[, args]]) => /testar-telas|testar-prato|testar-jornada|testar-escrita|medir-acesso|atacar/.test(args[0])), juntas = fila.filter((x) => !navegador.includes(x)).reverse();
   const nucleos = availableParallelism(), dividir = (lista, n) => Promise.all(Array.from({ length: Math.max(1, n) }, async () => { while (lista.length) await rodar(...lista.shift()); }));
   await dividir(juntas, Math.min(5, nucleos - 1));
   await dividir(navegador.reverse(), nucleos >= 8 ? 3 : 1);

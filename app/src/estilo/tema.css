@@ -1,0 +1,61 @@
+/* As cores do tatame. Vermelho da fita, azul do kimono, amarelo-sol e tinta marinho. Sem laranja nem pêssego.
+   tools/checar-app.mjs mede o contraste dos dois temas a cada teste.
+   O contraste de cada par é medido por tools/checar-app.mjs. */
+:root {
+  --fonte-titulo: Archivo, "Arial Black", system-ui, sans-serif;
+  --fonte-texto: Archivo, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --raio-faixa: 2px; --raio-controle: 8px; --raio-cartao: 10px; --raio-folha: 18px;
+  --raio: var(--raio-cartao);
+
+  --primaria: #1440C4; --sobre-primaria: #FFFFFF; --primaria-borda: #0E2F95;
+  --fita: #CC1A26; --sobre-fita: #FFFFFF; --grau: #FFFFFF; --grau-hoje: #FFC72E;
+  --sol: #FFC72E; --sobre-sol: #0B1E46; --sobre-sol-2: #2A3654; --costura-sol: #8F6C00;
+  --placa: #0B1E46; --sobre-placa: #FFFFFF;
+  --tag-fundo: #FFC72E; --tag-texto: #0B1E46;
+  --faixa-branca: #FFFFFF; --faixa-azul: #1D4ED8; --faixa-roxa: #7E22CE; --faixa-marrom: #78350F; --faixa-preta: #111111;
+  --tapete: #C41522; --tapete-2: #B00F1B; --sobre-tapete: #FFFFFF;
+
+  --fundo: #E9EEF8; --superficie: #FFFFFF; --superficie-2: #F1F4FB;
+  --texto: #0B1E46; --texto-2: #4A5877;
+  --primaria-contorno: #0E2F95; --primaria-texto: #1440C4; --primaria-linha: #1440C4;
+  --placa-borda: #FFC72E;
+  --aba-ativa: #1440C4; --sobre-aba-ativa: #FFFFFF;
+  --sol-suave: #FFF3C9;
+  --coral-suave: #FDE7E9; --coral-texto: #A8121D;
+  --certo: #12683A; --certo-suave: #D8F3E0;
+  --erro: #A8121D; --erro-suave: #FDE3E6;
+  --costura: #D3DCEE; --borda-campo: #6C7A99; --foco: #0B1E46;
+  --fita-contorno: transparent;
+  --sombra-2: 0 14px 40px rgb(11 30 70 / .22);
+  --marca-grafico: var(--primaria-linha);
+  --grade: var(--costura);
+  --marca-treino: #1440C4; --marca-estudo: #CC1A26; --marca-mobilidade: #12683A; --tatame: #E9EEF8; --tatame-linha: #D3DCEE; /* chão dos bonecos */
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    --fundo: #071229; --superficie: #10203F; --superficie-2: #1A2D54;
+    --texto: #F6F8FF; --texto-2: #B4C3E2;
+    --primaria: #FFC72E; --sobre-primaria: #0B1E46; --primaria-borda: #D9A300; --primaria-contorno: #FFC72E; --primaria-texto: #FFD24D; --primaria-linha: #FFC72E;
+    --placa: #1440C4; --placa-borda: #FFC72E; --aba-ativa: #FFC72E; --sobre-aba-ativa: #0B1E46;
+    --sol-suave: #2F3326; --costura-sol: #D9B23A; --coral-suave: #3A1D30; --coral-texto: #FF9AA3;
+    --certo: #86E3A2; --certo-suave: #12402A; --erro: #FF9AA3; --erro-suave: #521722;
+    --costura: #2A3E69; --borda-campo: #93A6CC; --foco: #FFC72E; --fita-contorno: #FF8E96;
+    --tapete: #A3101C; --tapete-2: #8E0A15; --marca-treino: #8FB0FF; --marca-estudo: #FF9AA3; --marca-mobilidade: #86E3A2; --tatame: #B4C3E0; --tatame-linha: #8FA3C6;
+    --sombra-2: 0 14px 40px rgb(0 0 0 / .5);
+    color-scheme: dark;
+  }
+}
+:root[data-tema="escuro"] {
+  --fundo: #071229; --superficie: #10203F; --superficie-2: #1A2D54;
+  --texto: #F6F8FF; --texto-2: #B4C3E2;
+  --primaria: #FFC72E; --sobre-primaria: #0B1E46; --primaria-borda: #D9A300; --primaria-contorno: #FFC72E; --primaria-texto: #FFD24D; --primaria-linha: #FFC72E;
+  --placa: #1440C4; --placa-borda: #FFC72E; --aba-ativa: #FFC72E; --sobre-aba-ativa: #0B1E46;
+  --sol-suave: #2F3326; --costura-sol: #D9B23A; --coral-suave: #3A1D30; --coral-texto: #FF9AA3;
+  --certo: #86E3A2; --certo-suave: #12402A; --erro: #FF9AA3; --erro-suave: #521722;
+  --costura: #2A3E69; --borda-campo: #93A6CC; --foco: #FFC72E; --fita-contorno: #FF8E96;
+  --tapete: #A3101C; --tapete-2: #8E0A15; --marca-treino: #8FB0FF; --marca-estudo: #FF9AA3; --marca-mobilidade: #86E3A2; --tatame: #B4C3E0; --tatame-linha: #8FA3C6;
+  --sombra-2: 0 14px 40px rgb(0 0 0 / .5);
+  color-scheme: dark;
+}

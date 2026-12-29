@@ -4,9 +4,10 @@ import { readFileSync, readdirSync } from 'node:fs';
 
 const guarda = new Map();
 globalThis.localStorage = { getItem: (k) => guarda.get(k) ?? null, setItem: (k, v) => { guarda.set(k, String(v)); }, removeItem: (k) => { guarda.delete(k); } };
-const R = new URL('../../public/prato/', import.meta.url), J = new URL('js/', R);
-const E = await import(new URL('nucleo/estado.js', J)), A = await import(new URL('regras/alimentos.js', J)), T = await import(new URL('regras/conversa.js', J)), C = await import(new URL('regras/corpo.js', J)), P = await import(new URL('regras/plano.js', J)), K = await import(new URL('regras/cardapio.js', J)), M = await import(new URL('regras/melhorar.js', J)), { FONTES } = await import(new URL('regras/fontes.js', J));
-const { montar } = await import('../prato/montar-alimentos.mjs'), { atualizarPrato } = await import('../versionar.mjs'), W = await import('../../nuvem/prato/worker.mjs'), { somarDias } = await import('../../public/js/nucleo/datas.js');
+// As contas são TypeScript puro: o Node lê direto, sem montar nada.
+const R = new URL('../../public/prato/', import.meta.url), J = new URL('../../prato/src/', import.meta.url);
+const E = await import(new URL('nucleo/estado.ts', J)), A = await import(new URL('regras/alimentos.ts', J)), T = await import(new URL('regras/conversa.ts', J)), C = await import(new URL('regras/corpo.ts', J)), P = await import(new URL('regras/plano.ts', J)), K = await import(new URL('regras/cardapio.ts', J)), M = await import(new URL('regras/melhorar.ts', J)), { FONTES } = await import(new URL('regras/fontes.ts', J));
+const { montar } = await import('../prato/montar-alimentos.mjs'), { marcaDoCodigo } = await import('../prato/marca.mjs'), { atualizarReact } = await import('../versionar.mjs'), W = await import('../../nuvem/prato/worker.mjs'), { somarDias } = await import('../../public/js/nucleo/datas.js');
 const publicado = readFileSync(new URL('data/alimentos.json', R), 'utf8'), base = JSON.parse(publicado).alimentos, H = '2026-12-29';
 A.definirBase(base);
 const perfil = { sexo: 'h', nascimento: '1995-05-10', altura: 178, objetivo: 'perder', ritmo: 'normal', rotina: 'sentado', treinosSemana: 3, minutosTreino: 60, metaPeso: 78, condicoes: [], evitar: [], refeicoesDia: 4, gastoMedido: 0 };
@@ -165,9 +166,16 @@ test('a análise não conclui com pouco registro e avisa o que é urgente primei
 });
 test('toda fonte tem endereço e diz o que o app usa; o plano só cita fonte que existe', () => {
   for (const f of FONTES) assert.ok(/^https:\/\//.test(f.url) && f.usa && f.titulo && f.onde, f.id);
-  for (const m of readFileSync(new URL('js/telas/plano.js', R), 'utf8').matchAll(/f1\('(\w+)'\)/g)) assert.ok(FONTES.some((f) => f.id === m[1]), m[1]);
+  for (const m of readFileSync(new URL('telas/Plano.tsx', J), 'utf8').matchAll(/<F id="(\w+)"/g)) assert.ok(FONTES.some((f) => f.id === m[1]), m[1]);
 });
 
+test('a IA recebe os nomes da tabela, e todo nome volta para o próprio alimento', async () => {
+  const { NOMES } = await import('../../nuvem/prato/nomes.mjs'), { buscar, definirBase } = await import('../../prato/src/regras/alimentos.ts'), json = montar(), l = JSON.parse(json).alimentos;
+  definirBase(l);
+  assert.equal(NOMES, l.map((a) => a.n).join('; '), 'rode node tools/prato/montar-alimentos.mjs');
+  assert.deepEqual(l.filter((a) => { const [b] = buscar(a.n, 1); return b?.alimento.id !== a.id || b.certeza !== 1; }).map((a) => a.n), []);
+  for (const rota of ['comida', 'texto']) { let pedido; await W.pensar({ run: async (_, p) => { pedido = p; return { response: '{"itens":[]}' }; } }, rota, []); assert.ok(pedido.messages[0].content.includes(NOMES), rota); }
+});
 test('servidor: só sai o que tem a forma certa', () => {
   assert.deepEqual(W.acharJson('claro! ```json\n{"a":1}\n```'), { a: 1 });
   assert.throws(() => W.acharJson('não sei'));
@@ -198,27 +206,27 @@ test('servidor: sem login ou de outro site, nada passa', async () => {
 
 test('service worker em dia, e o do Tatame não toca no Prato', () => {
   const sw = readFileSync(new URL('sw.js', R), 'utf8').replaceAll('\r', '');
-  assert.equal(atualizarPrato(sw), sw, 'rode node tools/versionar.mjs');
+  assert.equal(atualizarReact(sw, 'prato'), sw, 'rode node tools/versionar.mjs');
   const raiz = readFileSync(new URL('../sw.js', R), 'utf8');
   assert.ok(raiz.includes("k.startsWith('tatame-')") && !/'prato\//.test(raiz));
 });
 test('o app só fala com o servidor da política, e a política existe nas três formas do endereço', () => {
-  const { headers } = JSON.parse(readFileSync(new URL('../../firebase.json', import.meta.url), 'utf8')).hosting, ia = readFileSync(new URL('js/nucleo/ia.js', R), 'utf8'), servidor = /SERVIDOR = '([^']+)'/.exec(ia)[1];
+  const { headers } = JSON.parse(readFileSync(new URL('../../firebase.json', import.meta.url), 'utf8')).hosting, ia = readFileSync(new URL('nucleo/ia.ts', J), 'utf8'), servidor = /SERVIDOR = '([^']+)'/.exec(ia)[1];
   for (const s of ['/prato', '/prato/', '/prato/index.html']) {
     const csp = headers.find((h) => h.source === s).headers.find((h) => h.key === 'Content-Security-Policy').value;
     assert.ok(csp.includes(servidor) && csp.startsWith("default-src 'none'"));
   }
-  const css = readFileSync(new URL('css/prato.css', R), 'utf8');
+  const css = readFileSync(new URL('estilo.css', J), 'utf8');
   assert.ok(!/orange|#f[79]a?8?[0-9a-f]*b?6b/i.test(css), 'sem laranja');
-  for (const n of readdirSync(new URL('js/telas/', R))) assert.ok(!/localStorage\.setItem\('tatame/.test(readFileSync(new URL(`js/telas/${n}`, R), 'utf8')), 'o Tatame é só lido');
+  for (const n of readdirSync(J, { recursive: true }).filter((f) => /\.tsx?$/.test(f))) { const c = readFileSync(new URL(n, J), 'utf8'); assert.ok(!/localStorage\.setItem\('tatame/.test(c), 'o Tatame é só lido'); assert.ok(!/dangerouslySetInnerHTML|\.innerHTML/.test(c), `${n}: texto só entra pelo React`); }
 });
 test('o recado em Progresso leva ao Prato, com endereço que existe', () => {
-  const href = /recadoPrato = [\s\S]*?href="([^"]+)"/.exec(readFileSync(new URL('../js/telas/progresso.js', R), 'utf8'))[1];
+  const href = /RecadoPrato = [\s\S]*?href="([^"]+)"/.exec(readFileSync(new URL('../../app/src/telas/progresso.tsx', import.meta.url), 'utf8'))[1];
   assert.equal(href, 'prato/#/hoje');
   assert.ok(readFileSync(new URL('index.html', R), 'utf8').includes('<title>Prato</title>'));
 });
 test('nada usa IMC: músculo aumenta a comida, e sem gordura medida o plano não corta', () => {
-  const pasta = (u) => readdirSync(u, { recursive: true }).filter((f) => /\.(js|mjs)$/.test(f)).map((f) => [f, readFileSync(new URL(f, u), 'utf8')]);
+  const pasta = (u) => readdirSync(u, { recursive: true }).filter((f) => /\.(tsx?|mjs)$/.test(f)).map((f) => [f, readFileSync(new URL(f, u), 'utf8')]);
   for (const [f, t] of [...pasta(J), ...pasta(new URL('../../nuvem/prato/', import.meta.url))]) for (const l of t.split('\n')) assert.ok(!/\bimc\b|\bbmi\b/i.test(l) || /Nada aqui usa IMC|Nunca calcule, cite ou use IMC|não usamos IMC|usa IMC/.test(l) , `${f}: ${l.slice(0, 80)}`);
   // Mesmo peso e altura: o musculoso gasta e come mais, com a mesma idade.
   const forte = plano({ objetivo: 'manter' }, { peso: 95, gordura: 12 }), gordo = plano({ objetivo: 'manter' }, { peso: 95, gordura: 32 });
@@ -226,4 +234,19 @@ test('nada usa IMC: músculo aumenta a comida, e sem gordura medida o plano não
   const sem = plano({}, { gordura: null });
   assert.ok(sem.faltaFita && sem.objetivo === 'manter' && sem.mudanca > -10 && /cintura e pescoço/.test(sem.avisos.join()));
   assert.deepEqual(C.serieMagra([{ data: H, valor: 20 }, { data: '2026-01-01', valor: 20 }], [{ data: '2026-12-27', peso: 80 }]), [{ data: H, valor: 64 }]);
+});
+test('o que está no site foi montado deste código', () => {
+  assert.equal(JSON.parse(readFileSync(new URL('../montagem.json', J), 'utf8')).codigo, marcaDoCodigo(), 'rode npm run build em prato/');
+  const css = readFileSync(new URL('index.css', R), 'utf8'), html = readFileSync(new URL('index.html', R), 'utf8');
+  assert.ok(!/fraunces|dm-sans|css\/app\.css/i.test(css + html), 'a identidade é própria: nada do CSS do Tatame');
+  assert.ok(!/<script(?![^>]*src=)/.test(html), 'sem script solto na página: a política do site bloqueia');
+});
+test('as cores do Prato têm contraste nos dois temas', () => {
+  const css = readFileSync(new URL('estilo.css', J), 'utf8'), blocos = [...css.matchAll(/:root[^{]*\{([^}]*--fundo[^}]*)\}/g)].map((m) => Object.fromEntries([...m[1].matchAll(/(--[\w-]+):\s*(#[0-9A-Fa-f]{6})/g)].map((x) => [x[1], x[2]])));
+  assert.equal(blocos.length, 3);
+  assert.deepEqual(blocos[1], blocos[2], 'o escuro automático e o escolhido são iguais');
+  const luz = (h) => { const [r, g, b] = [1, 3, 5].map((i) => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const razao = (a, b) => { const [x, y] = [luz(a), luz(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  const PARES = [['tinta', 'fundo', 4.5], ['tinta', 'carta', 4.5], ['tinta', 'carta-2', 4.5], ['tinta', 'folha-suave', 4.5], ['tinta-2', 'fundo', 4.5], ['tinta-2', 'carta', 4.5], ['tinta-2', 'folha-suave', 4.5], ['tinta-2', 'carta-2', 4.5], ['sobre-folha', 'folha', 4.5], ['folha-tinta', 'fundo', 4.5], ['folha-tinta', 'carta', 4.5], ['folha-tinta', 'folha-suave', 4.5], ['alerta-tinta', 'alerta', 4.5], ['erro', 'fundo', 4.5], ['erro', 'carta', 4.5], ['louca-tinta', 'louca', 4.5], ['borda', 'carta', 3], ['folha', 'carta', 3], ['m-p', 'carta', 3], ['m-c', 'carta', 3], ['m-g', 'carta', 3]];
+  for (const [i, t] of [blocos[0], { ...blocos[0], ...blocos[1] }].entries()) for (const [a, b, min] of PARES) assert.ok(razao(t[`--${a}`], t[`--${b}`]) >= min, `${i ? 'escuro' : 'claro'}: ${a} sobre ${b} = ${razao(t[`--${a}`], t[`--${b}`]).toFixed(2)}`);
 });
