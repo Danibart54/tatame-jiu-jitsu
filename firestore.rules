@@ -37,6 +37,16 @@ service cloud.firestore {
         && request.resource.data.analises.size() < 900000;
     }
 
+    // Prato (nutrição): perfil, diário, medidas e alimentos do dono, em um documento só. Fotos nunca vêm para cá.
+    match /usuarios/{uid}/apps/prato {
+      allow read, delete: if dono(uid);
+      allow create, update: if dono(uid)
+        && request.resource.data.keys().hasOnly(['app', 'estado', 'atualizadoEm'])
+        && request.resource.data.app == 'prato'
+        && request.resource.data.estado is string
+        && request.resource.data.estado.size() < 900000;
+    }
+
     // Todo o resto fica fechado.
     match /{documento=**} {
       allow read, write: if false;

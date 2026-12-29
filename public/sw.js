@@ -1,5 +1,5 @@
 // Service worker: app instalável e utilizável offline (os vídeos precisam de internet).
-const VERSAO = 'tatame-v101-98bd624813';
+const VERSAO = 'tatame-v102-98bd624813';
 const ARQUIVOS = [
   // Página e aparência
   './', 'css/alem.css', 'css/app.css', 'css/arvore.css', 'css/balanco.css', 'css/boneco.css', 'css/componentes.css', 'css/criador.css', 'css/faixas.css',
@@ -84,7 +84,7 @@ self.addEventListener('install', (e) => {
 });
 
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSAO).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('tatame-') && k !== VERSAO).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 // Lembrete diário (nuvem/lembrete): mostra o aviso e, no toque, abre a tela Hoje.
@@ -109,7 +109,7 @@ const DIRETO = false; // tools/servidor.mjs troca por true, para quem está mexe
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   // Só arquivos do próprio app; login e banco de dados (Firebase) nunca passam pelo cache.
-  if (DIRETO || e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.endsWith('/sw.js')) return;
+  if (DIRETO || e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.endsWith('/sw.js') || /^\/prato(\/|$)/.test(url.pathname)) return; // o Prato tem o service worker dele
   e.respondWith(caches.open(VERSAO).then(async (c) => {
     const guardado = await c.match(e.request);
     if (guardado) return guardado;
