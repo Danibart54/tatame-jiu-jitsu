@@ -1,10 +1,11 @@
 // Do perfil às metas do dia, com travas de saúde. Funções puras; cada número tem fonte em fontes.js.
-import { gastoDiario, idade, massaMagra } from './corpo.js';
+import type { Dia, Impedido, Metas, Objetivo, Perfil, Plano, Ritmo } from '../tipos.ts';
+import { gastoDiario, idade, massaMagra } from './corpo.ts';
 
-export const OBJETIVOS = { perder: 'Perder gordura', manter: 'Manter o peso', ganhar: 'Ganhar músculo' };
+export const OBJETIVOS: Record<Objetivo, string> = { perder: 'Perder gordura', manter: 'Manter o peso', ganhar: 'Ganhar músculo' };
 /** Parte do peso por semana. O estudo com atletas que perderam 0,7% ganhou massa magra; o de 1,4%, não. */
-export const RITMOS = { leve: ['Leve', 0.0025], normal: ['Normal', 0.005], firme: ['Firme', 0.007] };
-export const CONDICOES = {
+export const RITMOS: Record<Ritmo, [string, number]> = { leve: ['Leve', 0.0025], normal: ['Normal', 0.005], firme: ['Firme', 0.007] };
+export const CONDICOES: Record<string, string> = {
   gestante: 'Gravidez ou amamentação', rim: 'Doença nos rins', diabetes: 'Diabetes com insulina ou remédio que baixa o açúcar', transtorno: 'Transtorno alimentar, agora ou no passado', coracao: 'Doença do coração ou pressão sem controle', cirurgia: 'Cirurgia bariátrica',
 };
 export const DEFICIT_MAXIMO = 500, KCAL_POR_KG = 7700;
@@ -12,33 +13,33 @@ export const DEFICIT_MAXIMO = 500, KCAL_POR_KG = 7700;
 const MAGRO = { h: 10, m: 18 }, ALERTA = { h: 5, m: 12 };
 /** Gordura comum em quem treina: serve só para achar o peso de referência de quem tem gordura a mais. */
 const COMUM = { h: 20, m: 28 };
-const arred = (x, n) => Math.round(x / n) * n;
+const arred = (x: number, n: number) => Math.round(x / n) * n;
 
 /** Motivos para não montar dieta sozinho. Com qualquer um, o app só registra. */
-export function impedimentos(perfil, gordura, data) {
-  const l = [], anos = idade(perfil.nascimento, data);
+export function impedimentos(perfil: Perfil, gordura: number | null, data: Dia) {
+  const l: string[] = [], anos = idade(perfil.nascimento, data);
   if (perfil.nascimento && anos < 18) l.push('Menores de 18 anos precisam de plano feito por nutricionista.');
   for (const c of perfil.condicoes) if (CONDICOES[c]) l.push(`${CONDICOES[c]}: a dieta precisa ser feita com médico e nutricionista.`);
-  if (gordura != null && gordura < ALERTA[perfil.sexo]) l.push('Sua gordura medida está perigosamente baixa. Confira a medida; se estiver certa, procure um médico antes de mudar a alimentação.');
+  if (gordura != null && perfil.sexo && gordura < ALERTA[perfil.sexo]) l.push('Sua gordura medida está perigosamente baixa. Confira a medida; se estiver certa, procure um médico antes de mudar a alimentação.');
   return l;
 }
-export const perfilCompleto = (p, peso) => !!(p.sexo && p.nascimento && p.altura >= 120 && p.objetivo && peso >= 30);
+export const perfilCompleto = (p: Perfil, peso: number) => !!(p.sexo && p.nascimento && p.altura >= 120 && p.objetivo && peso >= 30);
 
 /**
  * Metas do dia. `gordura` é a porcentagem medida (fita, balança, dobras), ou null. Tudo que depende do corpo sai da massa magra.
  * Devolve { impedido } ou { kcal, treino, descanso, p, g, fibra, agua, gasto, avisos, conta }.
  */
-export function montarPlano(perfil, { peso, gordura = null, data }) {
-  if (!perfilCompleto(perfil, peso)) return null;
+export function montarPlano(perfil: Perfil, { peso, gordura = null, data }: { peso: number; gordura?: number | null; data: Dia }): Plano | Impedido | null {
+  if (!perfilCompleto(perfil, peso) || !perfil.sexo || !perfil.objetivo) return null;
   const impedido = impedimentos(perfil, gordura, data);
   if (impedido.length) return { impedido };
-  const h = perfil.sexo === 'h', anos = idade(perfil.nascimento, data), avisos = [], magra = gordura == null ? null : massaMagra(peso, gordura), minimo = MAGRO[perfil.sexo];
+  const h = perfil.sexo === 'h', anos = idade(perfil.nascimento, data), avisos: string[] = [], magra = gordura == null ? null : massaMagra(peso, gordura), minimo = MAGRO[perfil.sexo];
   const estimado = gastoDiario({ ...perfil, peso, anos, gordura });
   // O gasto medido em você vale mais do que a fórmula, mas só até 20% de distância dela: anotação incompleta derruba o número.
   const media = perfil.gastoMedido ? Math.min(estimado.media * 1.2, Math.max(estimado.media * 0.8, perfil.gastoMedido)) : estimado.media;
-  let { objetivo } = perfil, mudanca = 0;
+  let objetivo: Objetivo = perfil.objetivo, mudanca = 0;
   // Sem a gordura não dá para saber se há o que perder: o peso sozinho confunde músculo com gordura.
-  const faltaFita = objetivo === 'perder' && magra == null, magro = magra != null && gordura < minimo, naMeta = perfil.metaPeso && peso <= perfil.metaPeso;
+  const faltaFita = objetivo === 'perder' && magra == null, magro = gordura != null && gordura < minimo, naMeta = perfil.metaPeso && peso <= perfil.metaPeso;
   if (faltaFita) { avisos.push('Para cortar calorias com segurança, preciso saber quanto do seu peso é músculo. Meça cintura e pescoço em Corpo. Até lá, o plano é manter.'); objetivo = 'manter'; } else if (objetivo === 'perder' && (magro || naMeta)) {
     avisos.push(magro ? 'Sua gordura medida já está baixa. Emagrecer mais custa músculo, energia e hormônio: o plano ficou em manter.' : 'Você chegou ao peso da meta: o plano passou a manter.');
     objetivo = 'manter';
@@ -61,7 +62,7 @@ export function montarPlano(perfil, { peso, gordura = null, data }) {
   const ref = magra == null ? peso : Math.min(peso, magra / (1 - COMUM[perfil.sexo] / 100));
   const p = arred(ref * (magra == null ? 1.6 : { perder: 2, ganhar: 1.8, manter: 1.6 }[objetivo]), 5);
   const gorduraDia = arred(Math.min(Math.max(0.8 * ref, kcal * 0.25 / 9), kcal * 0.33 / 9), 5);
-  const comC = (k) => ({ kcal: k, p, g: gorduraDia, c: Math.max(0, arred((k - p * 4 - gorduraDia * 9) / 4, 5)) });
+  const comC = (k: number): Metas => ({ kcal: k, p, g: gorduraDia, c: Math.max(0, arred((k - p * 4 - gorduraDia * 9) / 4, 5)) });
   // Dia de treino come mais, dia de descanso come menos, e a média da semana é a mesma. A diferença é só carboidrato.
   const n = Math.min(7, perfil.treinosSemana), dif = n > 0 && n < 7 ? Math.min(300, estimado.treino * 0.6) : 0;
   let treino = arred(kcal + dif * (7 - n) / 7, 10), descanso = arred(kcal - dif * n / 7, 10);
@@ -74,7 +75,7 @@ export function montarPlano(perfil, { peso, gordura = null, data }) {
   };
 }
 /** Semanas até a meta, no ritmo do plano. */
-export function semanasAteMeta(plano, peso, meta) {
-  if (!meta || !plano || Math.abs(plano.porSemana) < 0.05 || Math.sign(meta - peso) !== Math.sign(plano.porSemana)) return null;
+export function semanasAteMeta(plano: Plano | null, peso: number | undefined, meta: number) {
+  if (!meta || !peso || !plano || Math.abs(plano.porSemana) < 0.05 || Math.sign(meta - peso) !== Math.sign(plano.porSemana)) return null;
   return Math.ceil(Math.abs(meta - peso) / Math.abs(plano.porSemana));
 }

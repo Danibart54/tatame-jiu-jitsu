@@ -1,32 +1,34 @@
 // Plano: as metas, o cardápio da semana, a lista de compras, a conta aberta e as fontes.
-import * as E from '../nucleo/estado.js';
+import type { ReactNode } from 'react';
+import type { DiaSemana, ItemCardapio, Metas } from '../tipos.ts';
+import * as E from '../nucleo/estado.ts';
 import { hoje } from '../../../public/js/nucleo/datas.js';
-import { n0, n1 } from '../nucleo/util.js';
-import { diaDaSemana, planoAtual } from '../nucleo/contexto.js';
-import { alimento } from '../regras/alimentos.js';
-import { DIAS, dicaDe, listaDeCompras, montarSemana, NOME_GRUPO, opcoes } from '../regras/cardapio.js';
-import { OBJETIVOS, semanasAteMeta } from '../regras/plano.js';
-import { FONTES } from '../regras/fontes.js';
-import { abrirFolha, fecharFolha, toast } from '../pecas/loja.js';
-import { Aviso, Icone, Item, Redondo } from '../pecas/base.jsx';
-import { incluirVarios, quantia, refeicaoAgora } from './Comida.jsx';
+import { n0, n1 } from '../nucleo/util.ts';
+import { diaDaSemana, planoAtual } from '../nucleo/contexto.ts';
+import { alimento } from '../regras/alimentos.ts';
+import { DIAS, dicaDe, listaDeCompras, montarSemana, NOME_GRUPO, opcoes } from '../regras/cardapio.ts';
+import { OBJETIVOS, semanasAteMeta } from '../regras/plano.ts';
+import { fonte, FONTES } from '../regras/fontes.ts';
+import { abrirFolha, fecharFolha, toast } from '../pecas/loja.ts';
+import { Aviso, Icone, Item, Redondo } from '../pecas/base.tsx';
+import { incluirVarios, quantia, refeicaoAgora } from './Comida.tsx';
 
-const F = ({ id }) => <a href="#/fontes">{FONTES.find((f) => f.id === id).tema.toLowerCase()}</a>;
+const F = ({ id }: { id: string }) => <a href="#/fontes">{fonte(id)!.tema.toLowerCase()}</a>;
 
-const trocar = (i, evitar) => abrirFolha(`Trocar ${NOME_GRUPO[i.grupo].toLowerCase()}`, <><p className="apoio">As gramas de tudo se ajustam para o dia continuar fechando.</p><ul className="lista">{opcoes(i.grupo, evitar).map(([id]) => <li key={id}><Item nome={alimento(id).n} fim={<Icone n={id === i.alimentoId ? 'check' : 'seta'} />} data-id={id} aria-current={id === i.alimentoId ? 'true' : undefined} onClick={() => { fecharFolha(); E.trocarNoCardapio(i.chave, id); }} /></li>)}</ul>{dicaDe(i.grupo) && <p className="apoio">{dicaDe(i.grupo)}</p>}</>);
-function compras(semana) {
+const trocar = (i: ItemCardapio, evitar: string[]) => abrirFolha(`Trocar ${NOME_GRUPO[i.grupo].toLowerCase()}`, <><p className="apoio">As gramas de tudo se ajustam para o dia continuar fechando.</p><ul className="lista">{opcoes(i.grupo, evitar).map(([id]) => <li key={id}><Item nome={alimento(id)!.n} fim={<Icone n={id === i.alimentoId ? 'check' : 'seta'} />} data-id={id} aria-current={id === i.alimentoId ? 'true' : undefined} onClick={() => { fecharFolha(); E.trocarNoCardapio(i.chave, id); }} /></li>)}</ul>{dicaDe(i.grupo) && <p className="apoio">{dicaDe(i.grupo)}</p>}</>);
+function compras(semana: DiaSemana[]) {
   const l = listaDeCompras(semana), texto = l.map((x) => `${x.secao}\n${x.itens.map((i) => `- ${i.nome}: ${i.texto}`).join('\n')}`).join('\n\n');
-  const copiar = async () => { try { if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ text: texto }); else { await navigator.clipboard.writeText(texto); toast('Lista copiada.'); } } catch (e) { if (e.name !== 'AbortError') toast('Não consegui copiar.'); } };
+  const copiar = async () => { try { if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ text: texto }); else { await navigator.clipboard.writeText(texto); toast('Lista copiada.'); } } catch (e) { if ((e as Error).name !== 'AbortError') toast('Não consegui copiar.'); } };
   abrirFolha('Compras da semana', <><p className="apoio">Uma pessoa, sete dias. Carnes e grãos já em peso cru.</p>{l.map((x) => <section key={x.secao}><h3 className="grupo-titulo">{x.secao}</h3><ul className="compras">{x.itens.map((i) => <li key={i.nome}><label><input type="checkbox" /><span>{i.nome}</span><span className="meta">{i.texto}</span></label></li>)}</ul></section>)}<button type="button" className="botao largo mt-3" onClick={copiar}>Mandar a lista</button></>);
 }
 
-export default function Plano({ param }) {
+export default function Plano({ param }: { param?: string }) {
   const p = planoAtual(), pf = E.obter().perfil, peso = E.ultima('peso')?.peso;
   if (!p || p.impedido) return <><h2 className="titulo-tela" tabIndex={-1}>Plano</h2><section className="cartao painel-plano"><h3>{p ? 'Este plano precisa de um profissional' : 'Falta o seu perfil'}</h3>{p ? <>{p.impedido.map((x) => <p key={x}>{x}</p>)}<p>O Prato continua anotando comida, água, peso e fotos. Leve esses registros para a consulta.</p></> : <p>O cardápio sai da sua altura, peso, idade, rotina e objetivo.</p>}<a className="botao" href="#/perfil">Abrir perfil</a></section></>;
   const pedido = DIAS.findIndex(([id]) => id === param), d = pedido >= 0 ? pedido : diaDaSemana(hoje()), semana = montarSemana(p, pf, E.obter().cardapio.trocas), s = semana[d], sem = semanasAteMeta(p, peso, pf.metaPeso);
   // Abre só a refeição da hora: no celular, a lista inteira aberta dá sete telas de rolagem.
   const agora = refeicaoAgora(), aberta = s.refeicoes.some((r) => r.id === agora) ? agora : 'almoco', falta = s.falta.p > (s.treino ? p.treino : p.descanso).p * 0.12;
-  const Linha = ({ nome, m }) => <tr><th scope="row">{nome}</th><td>{n0(m.kcal)}</td><td>{n0(m.p)} g</td><td>{n0(m.c)} g</td><td>{n0(m.g)} g</td></tr>;
+  const Linha = ({ nome, m }: { nome: string; m: Metas }) => <tr><th scope="row">{nome}</th><td>{n0(m.kcal)}</td><td>{n0(m.p)} g</td><td>{n0(m.c)} g</td><td>{n0(m.g)} g</td></tr>;
   return <><h2 className="titulo-tela" tabIndex={-1}>Plano</h2><div className="colunas"><div>
     <section className="cartao painel-plano"><p className="rotulo">{OBJETIVOS[p.objetivo]}</p><h3 className="nome-plano">{n0(p.media.kcal)} <small>kcal por dia, em média</small></h3>
       <p>{p.porSemana < -0.05 ? `Ritmo esperado: perto de ${n1(-p.porSemana)} kg a menos por semana.` : p.porSemana > 0.05 ? `Ritmo esperado: perto de ${n1(p.porSemana)} kg a mais por semana.` : 'Seu peso deve ficar parecido.'}{sem && ` Faltam cerca de ${sem} semanas para ${n1(pf.metaPeso)} kg.`}</p>
@@ -44,12 +46,12 @@ export default function Plano({ param }) {
       <li>Parado, seu corpo gasta cerca de <strong>{n0(p.estimado.repouso)} kcal</strong>{p.magra ? <>, pela sua massa magra de {n1(p.magra)} kg (<F id="cunningham" />)</> : <>, por peso, altura e idade (<F id="mifflin" />). Com a gordura medida, a conta passa a usar a massa magra</>}.</li>
       <li>Com a sua rotina, {n0(p.estimado.semTreino)}. Cada treino soma {n0(p.estimado.treino)} (<F id="compendio" />). Média da semana: <strong>{n0(p.estimado.media)}</strong>.</li>{p.medido && <li>Você escolheu usar o gasto medido pelos seus registros: <strong>{n0(p.gasto)}</strong>.</li>}
       <li>{p.mudanca < 0 ? <>O objetivo tira {n0(-p.mudanca)} kcal por dia (<F id="garthe" />, <F id="murphy" />).</> : p.mudanca > 0 ? <>O objetivo soma {n0(p.mudanca)} kcal por dia (<F id="iraki" />).</> : 'O objetivo é manter: nada a tirar nem somar.'} O piso é {n0(p.piso)} (<F id="reds" />).</li>
-      <li>Proteína: {p.media.p} g, {p.magra ? `ou ${n1(p.media.p / p.magra)} g por kg de massa magra` : `ou ${n1(p.media.p / peso)} g por kg`} (<F id="jager" />). Gordura: {p.media.g} g. O resto é carboidrato, com {n1(p.carboPorKg.treino)} g por kg no treino e {n1(p.carboPorKg.descanso)} no descanso (<F id="acsm" />).</li>
+      <li>Proteína: {p.media.p} g, {p.magra ? `ou ${n1(p.media.p / p.magra)} g por kg de massa magra` : `ou ${n1(p.media.p / (peso ?? 1))} g por kg`} (<F id="jager" />). Gordura: {p.media.g} g. O resto é carboidrato, com {n1(p.carboPorKg.treino)} g por kg no treino e {n1(p.carboPorKg.descanso)} no descanso (<F id="acsm" />).</li>
       <li>Fibra: pelo menos {p.fibra} g (<F id="oms" />). Bebida: {n1(p.agua.descanso / 1000)} L, e {n1(p.agua.treino / 1000)} no treino (<F id="agua" />).</li></ol>
       <p className="apoio">São estimativas para adulto saudável e não substituem consulta. Com 14 dias de registro, a Evolução compara a conta com o que aconteceu de verdade.</p><a className="botao texto" href="#/fontes">Ver as fontes</a></details>
   </div></div></>;
 }
-const Fora = ({ href, children }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
+const Fora = ({ href, children }: { href: string; children: ReactNode }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
 export const Fontes = () => <><a className="voltar" href="#/plano"><Icone n="voltar" /> Plano</a><h2 className="titulo-tela" tabIndex={-1}>De onde vem o plano</h2><p>Cada regra tem uma fonte, o que o app tirou dela e o que ela não garante.</p>
   <div className="entradas">{FONTES.map((f) => <article className="cartao" key={f.id}><p className="apoio sem-margem">{f.tema}</p><h3>{f.titulo}</h3><p>{f.usa}</p>{f.limite && <p className="apoio"><strong>Limite:</strong> {f.limite}</p>}<p className="apoio sem-margem"><Fora href={f.url}>{f.onde}</Fora></p></article>)}</div>
   <section className="cartao mt-4"><h3>Alimentos</h3><p>Valores da TACO, a tabela brasileira feita pela Unicamp (4ª edição, 2011), com medidas caseiras do IBGE. O que falta nela vem da tabela pública do governo dos Estados Unidos (USDA). Produtos com código de barras vêm do <Fora href="https://br.openfoodfacts.org">Open Food Facts</Fora>, sob licença ODbL.</p></section></>;

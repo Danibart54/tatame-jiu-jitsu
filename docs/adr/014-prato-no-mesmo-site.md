@@ -4,7 +4,7 @@
 
 ## Decisão
 
-O Prato é um app separado (página, ícone, abas e service worker próprios) dentro do mesmo site, em `/prato/`. Usa o mesmo login, o mesmo visual e os módulos comuns do Tatame.
+O Prato é um app separado (página, ícone, abas e service worker próprios) dentro do mesmo site, em `/prato/`. Usa o mesmo login e alguns módulos comuns do Tatame. O visual é próprio (`design/prato.md`) e as telas são em React (ADR 015).
 
 | Alternativa | Por que não |
 | --- | --- |

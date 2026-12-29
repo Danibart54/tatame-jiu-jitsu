@@ -1,6 +1,6 @@
-// Prato sem internet. Rede primeiro, porque o app é leve; sem rede (ou com ela presa por 3 s), vale a cópia guardada.
+// Prato sem internet. Rede primeiro, para a versão nova chegar logo; sem rede (ou com ela presa por 3 s), vale a cópia guardada.
 // A lista é escrita por node tools/versionar.mjs. Nada de fora do site passa por aqui: login, banco e IA vão direto.
-const CACHE = 'prato-v1';
+const CACHE = 'prato-v2';
 const ARQUIVOS = [
   './', '../js/nucleo/firebase-config.js', 'app.js', 'data/alimentos.json', 'fonts/bricolage.woff2', 'fonts/figtree.woff2', 'icons/icone-192.png',
   'icons/icone-512.png', 'icons/icone.svg', 'index.css', 'index.html', 'manifest.webmanifest',

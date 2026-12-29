@@ -6,8 +6,11 @@ import { abrirNavegador } from './navegador.mjs';
 const n = await abrirNavegador({ cabecalhos: true }), { js, ate, enviar } = n, URL0 = `${n.origem}/prato/`;
 const ir = async (h, espera) => { await js(`location.hash='${h}'`); assert.ok(await ate(espera), `${h} não abriu`); };
 const passo = (t) => console.log(`  ✓ ${t}`);
-const escrever = (sel, v) => js(`(()=>{const e=document.querySelector('${sel}');e.value=${JSON.stringify(v)};e.dispatchEvent(new Event('input',{bubbles:true}));})()`);
-const falar = async (t) => { await escrever('#falar', t); await js('document.querySelector(".chat-pe form").requestSubmit()'); };
+// O React guarda o valor do campo: escrever por ele exige o mesmo caminho que o teclado usa.
+const escrever = (sel, v) => js(`(()=>{const e=document.querySelector('${sel}');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(e,${JSON.stringify(v)});e.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+/** Mexe no que está guardado e abre de novo, como faria outro aparelho ou um backup. `f` recebe (estado, hoje, extra). */
+const mexer = async (f, extra, destino) => { await js(`(()=>{const d=new Date(),h=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),e=JSON.parse(localStorage.getItem('prato.dados.v1'));(${f})(e,h,${JSON.stringify(extra ?? null)});localStorage.setItem('prato.dados.v1',JSON.stringify(e));})()`); await enviar('Page.navigate', { url: `${URL0}?${Math.random()}#/${destino}` }); assert.ok(await ate('document.querySelector(".titulo-tela")'), 'não reabriu'); };
+const falar = async (t) => { await escrever('#falar', t); await js('document.querySelector(".chat-pe form").requestSubmit()'); await new Promise((r) => { setTimeout(r, 60); }); };
 try {
   await enviar('Page.addScriptToEvaluateOnNewDocument', { source: 'window.__erros=[];addEventListener("error",e=>__erros.push(e.message));addEventListener("unhandledrejection",e=>__erros.push(String(e.reason?.message??e.reason)));addEventListener("securitypolicyviolation",e=>__erros.push("política: "+e.violatedDirective+" "+e.blockedURI));' });
   await enviar('Page.navigate', { url: URL0 });
@@ -38,19 +41,27 @@ try {
 
   // Texto malicioso em tudo que aceita texto.
   const mau = '"><img src=x onerror=window.__furou=1>';
-  await js(`(async()=>{const E=await import('/prato/js/nucleo/estado.js'),d=(await import('/js/nucleo/datas.js')).hoje(),m=${JSON.stringify(mau)};E.guardar('alimentos',{nome:m,porcao:30,kcal:100,p:1,c:1,g:1,fibra:0,fonte:m});E.guardar('prontas',{nome:m,itens:[{nome:m,gramas:10,kcal:1,p:0,c:0,g:0,fibra:0}]});E.guardar('comidas',{nome:m,data:d,refeicao:'ceia',gramas:10,kcal:10,p:1,c:1,g:1,fibra:0,alimentoId:m});E.guardar('medidas',{data:d,peso:84,gordura:20,metodo:m});})()`);
+  await mexer((e, h, m) => {
+    const n = { kcal: 10, p: 1, c: 1, g: 1, fibra: 0, editadoEm: '2030' };
+    e.alimentos.x1 = { ...n, nome: m, porcao: 30, codigo: m, fonte: m }; e.prontas.x2 = { nome: m, editadoEm: '2030', itens: [{ ...n, nome: m, gramas: 10, alimentoId: m }] };
+    e.comidas.x3 = { ...n, nome: m, data: h, refeicao: 'ceia', gramas: 10, alimentoId: m, origem: m }; e.medidas.x4 = { data: h, peso: 84, gordura: 20, metodo: m, editadoEm: '2030' }; e.perfil.objetivo = 'perder'; e.comidas[m] = e.comidas.x3;
+  }, mau, 'hoje');
   for (const h of ['hoje', 'conversa', 'plano', 'corpo', 'evolucao', 'perfil', 'fontes']) {
     await ir(`#/${h}`, `document.querySelector('.titulo-tela') && document.title.startsWith(${JSON.stringify({ hoje: 'Hoje', conversa: 'Conversa', plano: 'Plano', corpo: 'Corpo', evolucao: 'Evolução', perfil: 'Perfil', fontes: 'Fontes' }[h])})`);
     await new Promise((r) => { setTimeout(r, 120); });
-    const r = await js(`({largo:document.documentElement.scrollWidth>innerWidth,sem:[...document.querySelectorAll('button,a,input,select')].filter(e=>e.offsetParent&&!(e.textContent.trim()||e.getAttribute('aria-label')||e.labels?.length)).map(e=>e.outerHTML.slice(0,90)),pequenos:[...document.querySelectorAll('main button,main .botao')].filter(e=>e.offsetParent&&!e.matches('.ligacao')&&e.getBoundingClientRect().height<40).map(e=>e.outerHTML.slice(0,90)),lixo:/undefined|NaN|\\[object/.test(document.body.innerText)})`);
+    const r = await js(`({largo:document.documentElement.scrollWidth>innerWidth,sem:[...document.querySelectorAll('button,a,input,select')].filter(e=>e.offsetParent&&!(e.textContent.trim()||e.getAttribute('aria-label')||e.labels?.length)).map(e=>e.outerHTML.slice(0,90)),pequenos:[...document.querySelectorAll('main button,main .botao,nav a')].filter(e=>e.offsetParent&&!e.matches('.ligacao')&&e.getBoundingClientRect().height<40).map(e=>e.outerHTML.slice(0,90)),lixo:/undefined|NaN|\\[object/.test(document.body.innerText)})`);
     assert.deepEqual(r, { largo: false, sem: [], pequenos: [], lixo: false }, h);
   }
   assert.equal(await js('window.__furou'), undefined, 'texto virou código');
   passo('sete telas: sem código injetado, sem estouro, tudo com nome e tamanho de dedo');
 
   // Dois aparelhos: o que o outro gravou chega, e o apagado daqui não volta.
-  await js(`(async()=>{const E=await import('/prato/js/nucleo/estado.js'),d=(await import('/js/nucleo/datas.js')).hoje();const id=E.guardar('comidas',{nome:'Some',data:d,refeicao:'ceia',gramas:1,kcal:1,p:0,c:0,g:0,fibra:0});const la=JSON.parse(JSON.stringify(E.obter()));la.comidas.outro={nome:'Do outro aparelho',data:d,refeicao:'ceia',gramas:50,kcal:77,p:0,c:0,g:0,fibra:0,editadoEm:new Date().toISOString()};E.excluir('comidas',id);localStorage.setItem('prato.nuvem.teste.dados',JSON.stringify(la));localStorage.setItem('prato.nuvem.teste','1');})()`);
-  await enviar('Page.navigate', { url: `${URL0}?2#/hoje` });
+  await mexer((e, h) => {
+    const n = { data: h, refeicao: 'ceia', gramas: 1, kcal: 1, p: 0, c: 0, g: 0, fibra: 0, alimentoId: '', origem: '' }, la = JSON.parse(JSON.stringify(e));
+    la.comidas.some = { ...n, nome: 'Some', editadoEm: '2026-01-01' }; la.comidas.outro = { ...n, nome: 'Do outro aparelho', kcal: 77, editadoEm: '2026-01-02' };
+    e.comidas.some = { excluido: true, editadoEm: '2026-01-03' };
+    localStorage.setItem('prato.nuvem.teste.dados', JSON.stringify(la)); localStorage.setItem('prato.nuvem.teste', '1');
+  }, null, 'hoje');
   assert.ok(await ate('document.body.innerText.includes("Do outro aparelho")'), 'o registro do outro aparelho não chegou');
   assert.ok(await js('!document.querySelector("main").innerText.includes("Some")'), 'o apagado voltou');
   assert.ok(await ate('Object.values(JSON.parse(localStorage.getItem("prato.nuvem.teste.dados")).comidas).some(x=>x.excluido)'), 'a exclusão não subiu');

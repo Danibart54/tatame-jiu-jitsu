@@ -22,7 +22,7 @@ PWA em português do Brasil, JavaScript puro (módulos ES, sem build), publicado
 | código e interface (arquiteto, designer visual) | `public/js/`: `nucleo/` (estado, dados, sincronização, interface comum), `regras/` (treino e estudo), `jogos/` (Jogar e boneco) e `telas/`. Estilos em `public/css/`. Pastas no ADR 008 |
 | testes de unidade | `tools/testes/*.test.mjs`; `tools/videos/` é só curadoria e revisões |
 | scripts de vídeo (analista de vídeo) | `scripts/transcrever.py` e `scripts/extrair_fotos.py`. Rode com o Python do ambiente curto `%USERPROFILE%\.jj\venv\Scripts\python.exe` (já tem yt-dlp e faster-whisper; o Python da Microsoft Store não instala o Whisper por causa do limite de caminho do Windows). ffmpeg instalado pelo winget. Saída em `videos/` e `reports/videos/`, fora do git. **Só vídeos do dono ou autorizados** |
-| **Prato** (nutrição, ADR 014) | App próprio no mesmo site, em `/prato/`: `public/prato/`. Regras puras em `js/regras/` (corpo, plano, cardápio, conversa, melhorar, fontes). Alimentos: `data/prato/*.json` → `node tools/prato/montar-alimentos.mjs` → `public/prato/data/alimentos.json`. Servidor de IA e de produtos em `nuvem/prato/`. Testes: `tools/testes/prato.test.mjs` e `node tools/testar-prato.mjs`. O painel que junta Prato e Tatame é a próxima etapa |
+| **Prato** (nutrição, ADR 014) | App próprio no mesmo site, em `/prato/`, em **React, Vite e TypeScript** (ADR 015; só ele, o Tatame segue em JavaScript puro). O código fica em `prato/src/`; `public/prato/` é montado: **não edite lá**. Mudou algo? `cd prato && npm ci && npm run build` (confere os tipos, monta e atualiza o service worker); o teste acusa montagem velha. Contas sem React em `src/regras/` e `src/nucleo/`, telas em `src/telas/`, peças em `src/pecas/`. Alimentos: `data/prato/*.json` (a montagem gera o resto). Visual em `design/prato.md`. Servidor de IA e de produtos em `nuvem/prato/`. Testes: `tools/testes/prato.test.mjs` e `node tools/testar-prato.mjs`. O painel que junta Prato e Tatame é a próxima etapa |
 | branch própria | Repositório git público em https://github.com/Danibart54/tatame-jiu-jitsu (branch `main`). Cada agente que mexe em código trabalha em branch própria e abre PR; a sessão principal revisa, testa e publica |
 
 Nenhum agente escreve em `data/` nem em `public/`: tudo entra por `inbox/` ou `proposals/`
@@ -56,7 +56,7 @@ Rascunhos de quiz ficam em `inbox/quiz/bloco-NN.json` (um por bloco) e entram co
   Treino registrado depois do dia não conta na sequência de dias.
 - Meta semanal: treinos + dias de estudo + mobilidade (1-2x por semana), conta semanas cumpridas.
 - Técnica nova fica fora dos blocos 1-10 (roteiro fechado do exame); o roteiro do exame só muda por decisão explícita do dono.
-- Visual **fita vermelha + amarelo-sol + marinho** (`design/tokens.md`): fita `#CC1A26`, amarelo-sol `#FFC72E` e tinta marinho `#102B50`, tema claro branco quente
+- Visual do Tatame: **fita vermelha + amarelo-sol + marinho** (`design/tokens.md`): fita `#CC1A26`, amarelo-sol `#FFC72E` e tinta marinho `#102B50`, tema claro branco quente
   e tema escuro marinho. **Sem laranja nem pêssego** (única exceção: `--faixa-marrom`, só no nível da técnica). Nos bonecos, você é azul e o parceiro é amarelo.
 - **Navegação**: cinco abas (Hoje, Estudar, Jogar, Calendário, Progresso); no celular, em barra fixa embaixo. Peças repetidas (voltar, recolhível, cartão de entrada, atalho) ficam em `public/css/componentes.css`; use-as em vez de criar outras.
 - **Pausa da semana** (lesão, viagem ou descanso): a semana atual ou a anterior pode ser pausada; não soma nem zera a sequência de semanas. Não mexe nos dias seguidos e não é escudo.
@@ -81,8 +81,9 @@ Rascunhos de quiz ficam em `inbox/quiz/bloco-NN.json` (um por bloco) e entram co
 - Progresso salvo no navegador e sincronizado no Firestore (`usuarios/{uid}`) com login Google. Acima de 500 KB viaja compactado (`nucleo/pacote.js`, ADR 013); no aparelho e no backup é sempre JSON.
 
 ## Regras do Prato
+- **Identidade própria** (pedido do dono, 29/12/2026): louça branca sobre toalha xadrez, verde-couve, Bricolage e Figtree. Nada do CSS nem das cores do Tatame. Celular primeiro, tema escuro inclusive.
 - **Nada de IMC, em lugar nenhum** (regra do dono, 29/12/2026): ele confunde músculo com gordura. Repouso, proteína, piso, meta de peso e travas saem da massa magra. Sem gordura medida, o plano não corta calorias: pede a fita.
-- **O diário aceita tudo; a dieta tem travas** (`regras/plano.js`): corte de até 500 kcal e 0,7% do peso por semana, nunca abaixo do repouso nem de 30 kcal por kg de massa magra. Menor de 18, gestante, doença ou transtorno alimentar: o app só registra. Não afrouxe sem fonte nova em `regras/fontes.js`.
+- **O diário aceita tudo; a dieta tem travas** (`regras/plano.ts`): corte de até 500 kcal e 0,7% do peso por semana, nunca abaixo do repouso nem de 30 kcal por kg de massa magra. Menor de 18, gestante, doença ou transtorno alimentar: o app só registra. Não afrouxe sem fonte nova em `regras/fontes.ts`.
 - **A IA nunca dá nutriente nem muda o plano.** Ela diz nome e gramas, a tabela calcula e a pessoa confere. A leitura de foto do corpo é uma faixa, fora dos gráficos.
 - **Fotos do corpo ficam só no aparelho** (IndexedDB): fora da nuvem, do backup e do repositório. Só saem quando a pessoa pede a leitura e confirma, a cada vez.
 - O que não está na tabela volta como dúvida, com opções. Porção não dita aparece como “porção estimada”.

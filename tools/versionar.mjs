@@ -37,7 +37,7 @@ export function atualizar(sw, nova = false) {
 /** O Prato tem service worker próprio: os arquivos montados (ADR 015) mais a configuração do Firebase, que é a do Tatame. */
 const SW_PRATO = new URL('prato/sw.js', PUBLIC);
 export function arquivosDoPrato() {
-  const seus = readdirSync(new URL('prato/', PUBLIC), { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => `${e.parentPath}/${e.name}`.replaceAll('\\', '/').replaceAll('//', '/')).map((p) => p.slice(p.lastIndexOf('/prato/') + 7)).filter((a) => a !== 'sw.js' && a !== 'montagem.json');
+  const seus = readdirSync(new URL('prato/', PUBLIC), { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => `${e.parentPath}/${e.name}`.replaceAll('\\', '/').replaceAll('//', '/')).map((p) => p.slice(p.lastIndexOf('/prato/') + 7)).filter((a) => a !== 'sw.js');
   const achados = new Set(['../js/nucleo/firebase-config.js']), fila = seus.filter((a) => a.endsWith('.js')).map((a) => `prato/${a}`), vistos = new Set();
   while (fila.length) {
     const a = fila.pop();
