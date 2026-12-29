@@ -44,7 +44,7 @@ export function PontaTecnica({ p, atual, tamanho = 'p' }: { p: any; atual?: bool
 export const Barra = ({ parte, cheia }: { parte: number; cheia?: boolean }) => <span className={cx('barra', cheia && 'cheia')} aria-hidden="true"><span style={{ width: `${Math.max(0, Math.min(100, parte * 100))}%` }} /></span>;
 
 type Fundo = 'peca' | 'placa' | 'sol' | 'tapete' | 'suave';
-const FUNDOS: Record<Fundo, string> = { peca: 'bg-peca text-tinta', placa: 'destaque bg-placa', sol: 'bg-sol text-sobre-sol', tapete: 'bg-tapete text-white', suave: 'bg-peca-2 text-tinta' };
+const FUNDOS: Record<Fundo, string> = { peca: 'bg-peca text-tinta', placa: 'destaque bg-placa', sol: 'em-sol bg-sol text-sobre-sol', tapete: 'bg-tapete text-white', suave: 'bg-peca-2 text-tinta' };
 /** Uma peça do tatame: o bloco que monta as telas. */
 export function Peca({ fundo = 'peca', titulo, ao_lado, id, className, children, nivel = 3 }: { fundo?: Fundo; titulo?: ReactNode; ao_lado?: ReactNode; id?: string; className?: string; children?: ReactNode; nivel?: 3 | 4 }) {
   const T = `h${nivel}` as 'h3';

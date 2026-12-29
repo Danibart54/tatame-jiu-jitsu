@@ -64,3 +64,17 @@ input[type="search"] { border-radius: var(--raio-controle); }
 .encaixe { position: relative; }
 .encaixe::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; bottom: -10px; height: 11px; background: inherit; pointer-events: none;
   mask: repeat-x left 9px top / 44px 12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='12'%3E%3Cpath d='M7 0h16l4.500 9.500q.6 2.500-2 2.500H4.500q-2.600 0-2-2.500z'/%3E%3C/svg%3E"); }
+
+/* Peça amarela: o que é amarelo no tema escuro (botão, link, borda) vira marinho para não sumir. */
+.em-sol { --primaria: #0B1E46; --sobre-primaria: #fff; --primaria-texto: #0B1E46; --primaria-linha: #0B1E46; --primaria-contorno: #0B1E46; --texto: #0B1E46; --texto-2: #2F3F68; --superficie: #FFE59A; --borda-campo: #0B1E46; --foco: #0B1E46; }
+
+/* Título que recebe o foco só para o leitor de tela não ganha moldura. */
+:is(h1, h2, h3, h4, span)[tabindex="-1"]:focus-visible { outline: none; }
+
+/* Caixa de marcar igual em todo navegador e nos dois temas. */
+@media (forced-colors: none) {
+  input[type="checkbox"] { appearance: none; flex: none; width: 24px; height: 24px; margin: 0; border: 2px solid var(--borda-campo); border-radius: 4px; background: var(--superficie); cursor: pointer; vertical-align: middle; }
+  input[type="checkbox"]:checked { border-color: var(--fita); background: var(--fita) center / 18px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+  input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
+}
+.mov-extras select { min-width: 4.5rem; padding: 0 2rem 0 .75rem; }

@@ -69,7 +69,7 @@ export default function Roleta() {
   const t = tecnica(vez.id);
   return casca(<>
     {vez.acabou && <Selo tom="sol" className="mb-2">Tempo!</Selo>}
-    <p className="apoio m-0">Bloco {t.bloco} · {nomeBloco(t.bloco)}{t.obrigatoria && <> · <strong>obrigatória</strong></>}</p><h2 className="titulo-tela" tabIndex={-1} data-foco>{t.nome}</h2><p>Começa em: <strong>{t.posicao_partida}</strong></p>
+    <p className="apoio m-0">Bloco {t.bloco} · {nomeBloco(t.bloco)}{t.obrigatoria && <> · <strong>obrigatória</strong></>}</p><h2 className="titulo-tela !mt-2" tabIndex={-1} data-foco>{t.nome}</h2><p>Começa em: <strong>{t.posicao_partida}</strong></p>
     {t.seguranca && <p className="simulado-cuidado"><strong>Cuidado:</strong> {t.seguranca}</p>}
     {vez.fase === 'pronta' && <><p>Prepare o espaço ou o parceiro. O relógio só começa quando você tocar.</p><Botao largo alto data-valendo onClick={() => setVez({ ...vez, fase: 'valendo' })}>Valendo, {S.SEGUNDOS_ROLETA} segundos</Botao></>}
     {vez.fase === 'valendo' && <><Relogio acabar={() => setVez({ ...vez, fase: 'conferir', acabou: true })} /><Botao largo alto className="mt-4" data-terminei onClick={() => setVez({ ...vez, fase: 'conferir' })}>Terminei</Botao></>}

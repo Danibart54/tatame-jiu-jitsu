@@ -52,7 +52,7 @@ export default function Simulador() {
     return (
       <Tela><div ref={casa} className="sim41"><Cabeca titulo={<span tabIndex={-1} data-foco>Simulador de combate</span>} voltar={['#/jogar', 'Jogar']}><p>Leia a reação do parceiro e decida como seguir. Cada erro abre um desafio de recuperação na mesma técnica.</p></Cabeca>
         <form className="grid gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(300px,1fr)] lg:items-start" onSubmit={(e) => { e.preventDefault(); comecar(); }}>
-          <fieldset className="!m-0"><legend className="text-xl font-bold">Escolha seu adversário</legend><div className="grid gap-1 sm:grid-cols-2">{Object.entries(ESTILOS).map(([id, e]: any) => (
+          <fieldset className="!m-0"><legend className="text-xl font-bold">Escolha seu adversário</legend><div className="grid gap-1 sm:grid-cols-3">{Object.entries(ESTILOS).map(([id, e]: any) => (
             <label key={id} className={cx('flex cursor-pointer flex-col gap-1 rounded-peca p-4 focus-within:outline-3 focus-within:outline-[var(--foco)]', id === estilo ? 'bg-sol text-sobre-sol' : 'bg-peca')}><input type="radio" name="estilo" value={id} checked={id === estilo} onChange={() => { setEstilo(id); setNivel(Number(nivelSugerido(historico, id))); setPartida(''); }} className="visual-oculto" /><strong className="text-lg leading-tight font-bold">{e.nome}</strong><span className="text-[.9375rem] leading-snug">{e.plano}</span></label>))}</div></fieldset>
           <Peca className="grid gap-4">
             <label className="font-semibold">Ritmo da sequência<select value={nivel} onChange={(e) => { setNivel(Number(e.target.value)); setPartida(''); }}>{Object.entries(NIVEIS).map(([i, n]: any) => <option key={i} value={i}>{n.nome} · {n.total} decisões</option>)}</select></label>

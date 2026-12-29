@@ -108,7 +108,7 @@ export default function Progresso({ ancora }: Props) {
   const abrir = (id: string) => { setSecao(id); history.replaceState(history.state, '', `#/progresso${id === 'resumo' ? '' : `#${id}`}`); };
   return (
     <><FaixaDeEstudo /><Tela>
-      <nav aria-label="Seções de progresso" className="mb-4 grid grid-cols-4 gap-1">{SECOES.map(([id, nome]) => <button key={id} type="button" aria-controls={id} aria-pressed={id === secao} onClick={() => abrir(id)} className={cx('min-h-12 cursor-pointer rounded-controle px-1 text-[.875rem] font-bold sm:text-base', id === secao ? 'bg-sol text-sobre-sol' : 'bg-peca text-tinta hover:bg-sol-suave')}>{nome}</button>)}</nav>
+      <nav aria-label="Seções de progresso" className="mb-4 grid grid-cols-4 gap-1">{SECOES.map(([id, nome]) => <button key={id} type="button" aria-controls={id} aria-pressed={id === secao} onClick={() => abrir(id)} className={cx('min-h-12 cursor-pointer rounded-controle px-0.5 text-[.875rem] font-bold max-[359px]:text-[.75rem] sm:text-base', id === secao ? 'bg-sol text-sobre-sol' : 'bg-peca text-tinta hover:bg-sol-suave')}>{nome}</button>)}</nav>
       <h3 className="visual-oculto">{SECOES.find(([id]) => id === secao)![1]}</h3>
       <div id={secao} className="scroll-mt-36 lg:scroll-mt-20">{secao === 'resumo' ? <Resumo abrirJogo={() => { abrir('meu-jogo'); setSaber(true); }} /> : secao === 'meu-jogo' ? <MeuJogo /> : secao === 'jogo-medalhas' ? <Conquistas /> : <Ajustes />}</div>
     </Tela></>
