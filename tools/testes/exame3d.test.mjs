@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { base } from '../../public/js/nucleo/dados.js';
 import { treinarDefesas } from '../../public/js/nucleo/estado.js';
-import { cenas, prova } from '../../public/js/telas/exame3d.js';
+import { cenas, prova } from '../../public/js/jogos/simulado-3d.js';
 
 const ler = nome=>JSON.parse(readFileSync('public/data/'+nome+'.json'));
 base.porId = new Map(ler('tecnicas').tecnicas.map(t=>[t.id,t]));

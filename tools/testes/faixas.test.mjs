@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { faixaAtual, marcosDominio } from '../../public/js/regras/faixas.js';
-import { jornada, faixasHtml } from '../../public/js/telas/faixas.js';
+import { jornada } from '../../public/js/regras/faixas.js';
 import { base } from '../../public/js/nucleo/dados.js';
 import * as E from '../../public/js/nucleo/estado.js';
 
@@ -38,13 +38,10 @@ test('perfil antigo preserva graduação na primeira revisão reaberta, na mescl
   assert.equal(E.mesclar(e,antes).conquistas['dominio-5'],'2025-02-10');
 });
 
-test('jornada combina arquivo anual e registros recentes sem inventar eventos ou injetar HTML', () => {
+test('jornada combina arquivo anual e registros recentes sem inventar eventos', () => {
   const e = { ...perfil(1), treinos: [{ data:'2099-01-01' }], analises: [{data:'2025-01-01'}],
     analisesArquivadas:{ anos:{2023:{dias:{'2023-05-07':[]}}} }, conquistas: {x:'2024-01-01',y:'2024-02-31'} };
   const marcos = [{ id:'x',nome:'<teste>' },{ id:'y',nome:'inválido' }];
   assert.deepEqual(jornada(e,tecnicas,marcos,'2026-01-01').map(x => x.data),['2025-01-10','2024-01-01','2023-05-07']);
-  const html = faixasHtml(e,tecnicas,marcos);
-  assert.ok(html.includes('&lt;teste&gt;') && !html.includes('<teste>'));
-  assert.ok(!faixasHtml(e,tecnicas,marcos,true).includes('Minha jornada'));
   assert.equal(jornada({},tecnicas,marcos).length,0);
 });

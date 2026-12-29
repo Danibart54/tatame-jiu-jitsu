@@ -16,7 +16,7 @@ concurrency:
 jobs:
   revisao:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -26,3 +26,5 @@ jobs:
           node-version: '24'
       - name: Rodar todas as conferências
         run: node tools/testar-tudo.mjs
+      - name: Conferir os tipos e montar a interface de novo
+        run: npm ci --prefix app --ignore-scripts --no-audit --no-fund && node tools/interface.mjs --remontar

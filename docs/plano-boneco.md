@@ -101,7 +101,7 @@ Para auditar o acervo inteiro, execute `node tools/boneco/auditor.mjs`. Nos quad
 
 O azul executa a técnica identificada acima da cena. A troca carrega o outro bloco sob demanda e vai ao quadro de comparação da outra ficha. Cada papel usa sua própria sequência. O vídeo, as anotações e a avaliação permanecem na ficha aberta. A pausa automática vale para a execução correta e pode ser desligada. Os quadros de comparação são referências didáticas. Não indicam um limite seguro para reagir a uma finalização.
 
-Para incluir pares, registre os dois IDs e os índices de reação em `public/js/telas/movimento.js`. Confira os passos das duas fichas, as vistas de detalhe e os cenários de troca em `tools/testar-telas.mjs`.
+Para incluir pares, registre os dois IDs e os índices de reação em `public/js/jogos/movimento.js`. Confira os passos das duas fichas, as vistas de detalhe e os cenários de troca em `tools/testar-telas.mjs`.
 
 ## Lote 4 · Saídas e defesas do exame
 

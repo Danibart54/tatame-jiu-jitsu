@@ -214,7 +214,7 @@ test('o app só fala com o servidor da política, e a política existe nas três
   for (const n of readdirSync(J, { recursive: true }).filter((f) => /\.tsx?$/.test(f))) { const c = readFileSync(new URL(n, J), 'utf8'); assert.ok(!/localStorage\.setItem\('tatame/.test(c), 'o Tatame é só lido'); assert.ok(!/dangerouslySetInnerHTML|\.innerHTML/.test(c), `${n}: texto só entra pelo React`); }
 });
 test('o recado em Progresso leva ao Prato, com endereço que existe', () => {
-  const href = /recadoPrato = [\s\S]*?href="([^"]+)"/.exec(readFileSync(new URL('../js/telas/progresso.js', R), 'utf8'))[1];
+  const href = /RecadoPrato = [\s\S]*?href="([^"]+)"/.exec(readFileSync(new URL('../../app/src/telas/progresso.tsx', import.meta.url), 'utf8'))[1];
   assert.equal(href, 'prato/#/hoje');
   assert.ok(readFileSync(new URL('index.html', R), 'utf8').includes('<title>Prato</title>'));
 });

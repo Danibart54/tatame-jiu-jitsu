@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { base } from '../../public/js/nucleo/dados.js';
 import * as E from '../../public/js/nucleo/estado.js';
-import { iniciarSessao, sessaoAtual, percursosDe } from '../../public/js/telas/analise.js';
+import { iniciarSessao, sessaoAtual, percursosDe } from '../../public/js/nucleo/sessao.js';
 
 const ler = caminho => JSON.parse(readFileSync(new URL('../../' + caminho, import.meta.url)));
 const tr = ler('public/data/trilhas.json');

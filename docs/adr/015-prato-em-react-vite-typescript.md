@@ -4,7 +4,7 @@
 
 ## Decisão
 
-As telas do Prato são em React, montadas pelo Vite, com TypeScript estrito. O Tatame continua em JavaScript puro (ADR 001): são quase 50 telas e os bonecos em 3D, e trocar não daria nada a quem usa.
+As telas do Prato são em React, montadas pelo Vite, com TypeScript estrito. No mesmo dia o dono pediu a troca também no Tatame (ADR 016).
 
 | Parte | Onde | Tecnologia |
 | --- | --- | --- |

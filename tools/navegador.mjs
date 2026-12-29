@@ -6,19 +6,18 @@ import { tmpdir } from 'node:os';
 import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
+import { ALEM, ROTAS } from '../public/js/nucleo/rotas.js';
 
 export const PUBLICO = join(fileURLToPath(new URL('../', import.meta.url)), 'public');
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
 const NAVEGADORES = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
   '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'];
 
-/** As telas do app, lidas de app.js: tela nova entra na medição sozinha. */
+/** As telas do app, lidas de nucleo/rotas.js: tela nova entra na medição sozinha. */
 export function rotas() {
-  const app = readFileSync(join(PUBLICO, 'js/app.js'), 'utf8'), dado = (x) => JSON.parse(readFileSync(join(PUBLICO, 'data', x), 'utf8'));
+  const dado = (x) => JSON.parse(readFileSync(join(PUBLICO, 'data', x), 'utf8'));
   const PARAM = { trilha: dado('trilhas.json').sequencia[0].id, tecnica: 'S04', guia: dado('tecnicas.json').guias[0]?.id, posicao: dado('posicoes.json').posicoes[2].id, sinta: 'S04', filmar: 'S01' };
-  const nomes = [...app.match(/const telas = \{([\s\S]*?)\n {2}\};/)[1].matchAll(/^ {4}([a-z]+): \(\) =>/gm)].map((m) => m[1]);
-  const alem = /const TELAS = \{([^}]*)\}/.exec(readFileSync(join(PUBLICO, 'js/telas/alem.js'), 'utf8'))[1];
-  return [...nomes.map((n) => `#/${n}${PARAM[n] ? `/${PARAM[n]}` : ''}`), ...[...alem.matchAll(/(\w+):/g)].map((m) => `#/alem/${m[1]}`)];
+  return [...Object.keys(ROTAS).map((n) => `#/${n}${PARAM[n] ? `/${PARAM[n]}` : ''}`), ...ALEM.map((a) => `#/alem/${a}`)];
 }
 
 /** Os cabeçalhos que o firebase.json manda para um endereço do site. */

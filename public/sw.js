@@ -1,37 +1,34 @@
 // Service worker: app instalável e utilizável offline (os vídeos precisam de internet).
-const VERSAO = 'tatame-v104-98bd624813';
+const VERSAO = 'tatame-v105-98bd624813';
 const ARQUIVOS = [
   // Página e aparência
-  './', 'css/alem.css', 'css/app.css', 'css/arvore.css', 'css/balanco.css', 'css/boneco.css', 'css/componentes.css', 'css/criador.css', 'css/faixas.css',
-  'css/filme.css', 'css/jogar.css', 'css/laboratorio.css', 'css/planejamento.css', 'css/treinador.css', 'fonts/dm-sans.woff2', 'fonts/fraunces.woff2',
-  'fonts/permanent-marker.woff2', 'icons/icone-192.png', 'icons/icone-512.png', 'icons/icone.svg', 'index.html', 'manifest.webmanifest',
+  './', 'fonts/archivo.woff2', 'icons/icone-192.png', 'icons/icone-512.png', 'icons/icone.svg', 'index.html', 'manifest.webmanifest',
   // Núcleo
-  'js/app.js', 'js/nucleo/armazenamento.js', 'js/nucleo/chaves.js', 'js/nucleo/dados.js', 'js/nucleo/datas.js', 'js/nucleo/estado.js',
+  'js/nucleo/armazenamento.js', 'js/nucleo/chaves.js', 'js/nucleo/comparar.js', 'js/nucleo/dados.js', 'js/nucleo/datas.js', 'js/nucleo/estado.js',
   'js/nucleo/firebase-config.js', 'js/nucleo/graficos.js', 'js/nucleo/leitor.js', 'js/nucleo/lembrete-config.js', 'js/nucleo/lembrete.js',
-  'js/nucleo/limpar.js', 'js/nucleo/linguagem.js', 'js/nucleo/pacote.js', 'js/nucleo/player.js', 'js/nucleo/relatar.js', 'js/nucleo/sincronizacao.js',
-  'js/nucleo/sorteio.js', 'js/nucleo/tema.js', 'js/nucleo/ui.js', 'js/nucleo/versao.js', 'js/nucleo/video.js',
+  'js/nucleo/limpar.js', 'js/nucleo/linguagem.js', 'js/nucleo/pacote.js', 'js/nucleo/player.js', 'js/nucleo/relatar.js', 'js/nucleo/rotas.js',
+  'js/nucleo/sessao.js', 'js/nucleo/sincronizacao.js', 'js/nucleo/sorteio.js', 'js/nucleo/tema.js', 'js/nucleo/ui.js', 'js/nucleo/versao.js',
+  'js/nucleo/video.js',
   // Regras de treino e estudo
-  'js/regras/adaptativo.js', 'js/regras/alem.js', 'js/regras/balanco.js', 'js/regras/buscas.js', 'js/regras/caderno.js', 'js/regras/comparar.js',
-  'js/regras/conquistas-jogo.js', 'js/regras/dna.js', 'js/regras/evolucao.js', 'js/regras/exame.js', 'js/regras/explorador.js', 'js/regras/faixas.js',
-  'js/regras/filmar.js', 'js/regras/foco.js', 'js/regras/manutencao.js', 'js/regras/mapa-jogo.js', 'js/regras/missoes.js',
-  'js/regras/mobilidade-dados.js', 'js/regras/padroes.js', 'js/regras/planejamento.js', 'js/regras/pretreino.js', 'js/regras/professor-particular.js',
-  'js/regras/professor.js', 'js/regras/rascunho-treino.js', 'js/regras/revisar-rola.js', 'js/regras/rolas.js', 'js/regras/simulado.js',
-  'js/regras/sinta.js', 'js/regras/treinador.js',
+  'js/regras/adaptativo.js', 'js/regras/alem.js', 'js/regras/arvore.js', 'js/regras/balanco.js', 'js/regras/buscas.js', 'js/regras/caderno.js',
+  'js/regras/comparar.js', 'js/regras/conquistas-jogo.js', 'js/regras/criador.js', 'js/regras/dia.js', 'js/regras/dna.js', 'js/regras/evolucao.js',
+  'js/regras/exame.js', 'js/regras/explorador.js', 'js/regras/faixas.js', 'js/regras/filmar.js', 'js/regras/foco.js', 'js/regras/laboratorio.js',
+  'js/regras/manutencao.js', 'js/regras/mapa-jogo.js', 'js/regras/missoes.js', 'js/regras/mobilidade-dados.js', 'js/regras/padroes.js',
+  'js/regras/planejamento.js', 'js/regras/pretreino.js', 'js/regras/professor-particular.js', 'js/regras/professor.js', 'js/regras/rascunho-treino.js',
+  'js/regras/revisar-rola.js', 'js/regras/rolas.js', 'js/regras/simulado.js', 'js/regras/sinta.js', 'js/regras/treinador.js',
   // Jogos e boneco
   'js/jogos/acervo.js', 'js/jogos/apoios.js', 'js/jogos/atlas.js', 'js/jogos/baralho.js', 'js/jogos/boneco.js', 'js/jogos/boneco3d.js',
   'js/jogos/capas-exame.js', 'js/jogos/cena.js', 'js/jogos/conserta.js', 'js/jogos/detalhe-worker.js', 'js/jogos/detalhe.js', 'js/jogos/domino.js',
-  'js/jogos/emenda.js', 'js/jogos/leitura.js', 'js/jogos/maos.js', 'js/jogos/pegada.js', 'js/jogos/principio-secreto.js', 'js/jogos/regra-do-dia.js',
-  'js/jogos/renderizador.js', 'js/jogos/simulador.js', 'js/jogos/vista3d.js', 'js/jogos/volume-gl.js',
-  // Telas
-  'js/telas/alem.js', 'js/telas/analise.js', 'js/telas/arvore.js', 'js/telas/balanco.js', 'js/telas/buscas.js', 'js/telas/cadeia.js',
-  'js/telas/caderno.js', 'js/telas/calendario.js', 'js/telas/comparar.js', 'js/telas/conserta.js', 'js/telas/criador.js', 'js/telas/dna.js',
-  'js/telas/domino.js', 'js/telas/estudar.js', 'js/telas/exame.js', 'js/telas/exame3d.js', 'js/telas/faixas.js', 'js/telas/filmar.js',
-  'js/telas/filme.js', 'js/telas/galeria-exame.js', 'js/telas/guias.js', 'js/telas/hoje.js', 'js/telas/jogar.js', 'js/telas/laboratorio.js',
-  'js/telas/leitura.js', 'js/telas/lembrete.js', 'js/telas/luta.js', 'js/telas/lutas.js', 'js/telas/mapa-conhecimento.js', 'js/telas/mapa-jogo.js',
-  'js/telas/missoes.js', 'js/telas/mobilidade.js', 'js/telas/movimento.js', 'js/telas/padroes.js', 'js/telas/planejamento.js', 'js/telas/posicoes.js',
-  'js/telas/pretreino.js', 'js/telas/principio.js', 'js/telas/professor-particular.js', 'js/telas/progresso.js', 'js/telas/regra.js',
-  'js/telas/relogio.js', 'js/telas/revisar-rola.js', 'js/telas/rolas.js', 'js/telas/roleta.js', 'js/telas/simulado.js', 'js/telas/simulador.js',
-  'js/telas/sinta.js', 'js/telas/tatame.js', 'js/telas/treino.js',
+  'js/jogos/emenda.js', 'js/jogos/leitura.js', 'js/jogos/maos.js', 'js/jogos/meu-baralho.js', 'js/jogos/movimento.js', 'js/jogos/pegada.js',
+  'js/jogos/principio-secreto.js', 'js/jogos/regra-do-dia.js', 'js/jogos/renderizador.js', 'js/jogos/simulado-3d.js', 'js/jogos/simulador.js',
+  'js/jogos/vista3d.js', 'js/jogos/volume-gl.js',
+  // Interface montada (fontes em app/)
+  'app/alem.js', 'app/Alternativas.js', 'app/analise.js', 'app/app.css', 'app/app.js', 'app/arvore.js', 'app/balanco.js', 'app/cadeia.js',
+  'app/caderno.js', 'app/calendario.js', 'app/conserta.js', 'app/Desenho.js', 'app/domino.js', 'app/estudar.js', 'app/exame3d.js', 'app/filmar.js',
+  'app/filme.js', 'app/folha.js', 'app/guias.js', 'app/jogar.js', 'app/laboratorio.js', 'app/leitura.js', 'app/luta.js', 'app/lutas.js',
+  'app/mobilidade.js', 'app/na-aula.js', 'app/placar.js', 'app/planejamento.js', 'app/posicoes.js', 'app/pretreino.js', 'app/principio.js',
+  'app/professor.js', 'app/progresso.js', 'app/registrar.js', 'app/roleta.js', 'app/sentir.js', 'app/simulador.js', 'app/sinta.js', 'app/tecnica.js',
+  'app/trilha.js', 'app/Video.js',
   // Dados
   'data/atlas.json', 'data/biblioteca.json', 'data/bonecos-01.json', 'data/bonecos-02.json', 'data/bonecos-03.json', 'data/bonecos-04.json',
   'data/bonecos-05.json', 'data/bonecos-06.json', 'data/bonecos-07.json', 'data/bonecos-08.json', 'data/bonecos-09.json', 'data/bonecos-10.json',

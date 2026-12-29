@@ -7,11 +7,11 @@ import { fileURLToPath } from 'node:url';
 
 const PUBLIC = new URL('../public/', import.meta.url), SW = new URL('sw.js', PUBLIC);
 const GRUPOS = [
-  ['Página e aparência', (a) => !/^(js|data)\//.test(a)],
-  ['Núcleo', (a) => a === 'js/app.js' || a.startsWith('js/nucleo/')],
+  ['Página e aparência', (a) => !/^(app|js|data)\//.test(a)],
+  ['Núcleo', (a) => a.startsWith('js/nucleo/')],
   ['Regras de treino e estudo', (a) => a.startsWith('js/regras/')],
   ['Jogos e boneco', (a) => a.startsWith('js/jogos/')],
-  ['Telas', (a) => a.startsWith('js/telas/')],
+  ['Interface montada (fontes em app/)', (a) => a.startsWith('app/')],
   ['Dados', (a) => a.startsWith('data/')],
 ];
 

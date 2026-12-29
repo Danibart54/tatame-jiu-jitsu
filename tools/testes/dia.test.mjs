@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { base, tecnica, serveNoFoco } from '../../public/js/nucleo/dados.js';
 import * as E from '../../public/js/nucleo/estado.js';
 import { acompanharVirada, somarDias } from '../../public/js/nucleo/datas.js';
-import { selecaoDoDia, filaPreAula } from '../../public/js/telas/hoje.js';
+import { selecaoDoDia, filaPreAula } from '../../public/js/regras/dia.js';
 
 Object.assign(base, JSON.parse(readFileSync(new URL('../../public/data/tecnicas.json', import.meta.url))));
 base.porId = new Map(base.tecnicas.map(t => [t.id, t]));

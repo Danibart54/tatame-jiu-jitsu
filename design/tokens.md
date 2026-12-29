@@ -1,23 +1,22 @@
 # Tokens do Tatame
 
-## Interface atual (v78, 25/12/2026)
+## Interface atual (React, 29/12/2026)
 
-Os valores de verdade ficam no começo de `public/css/app.css`; `node tools/checar-app.mjs` mede o contraste dos dois temas. Fraunces compõe os títulos, DM Sans os textos e Permanent Marker a marca.
+A ideia: **o app é um tatame**. As áreas são as cores da área de luta, as peças se encaixam e a meta do dia é uma faixa que ganha graus. Os valores ficam em `app/src/estilo/tema.css`; `node tools/checar-app.mjs` mede o contraste dos dois temas.
 
 | Uso | Claro | Escuro |
 |---|---|---|
-| Fundo | #F8F7F2 | #0E1A2C |
-| Superfície | #FFFFFF | #17263D |
-| Texto | #102B50 | #FFFBF0 |
-| Ação principal | #CC1A26 | #FFC72E |
-| Texto da ação | #FFFFFF | #102B50 |
-| Etiqueta e filtro ativo | #FFC72E | #FFC72E |
-| Fita | #CC1A26 | #CC1A26 |
-| Placa (cartão principal da tela) | #102B50 | #1C3D70 |
+| Fundo | #E9EEF8 | #071229 |
+| Marinho (casca, texto) | #0B1E46 | #0B1E46 |
+| Vermelho do tapete (Hoje) | #C41522 | #A3101C |
+| Azul (Estudar, ação) | #1440C4 | amarelo-sol na ação |
+| Amarelo-sol (marcado, botão principal) | #FFC72E | #FFC72E |
 
-**Nenhum laranja nem pêssego** em lugar nenhum. Única exceção: `--faixa-marrom`, no nível da técnica. Nos bonecos, você é azul e o parceiro é amarelo.
-
-Cinco abas: Hoje, Estudar, Jogar, Calendário e Progresso. Até 860 px elas ficam em uma barra fixa embaixo (`--altura-abas`); acima disso, no cabeçalho, que fica preso no topo. Todas as telas usam a mesma largura (`--largura`); as de uma tarefa só (simulado, caderno, jogos com boneco) ficam centradas e mais estreitas.
+- **Letra:** só Archivo, variável. `letreiro` (larga e pesada) nos títulos; `digito` (estreita) nos números de placar.
+- **Assinaturas:** palco com o boneco vivo em Hoje, faixa da meta com graus, placar azul contra amarelo no treino, jogos em peças de encaixe.
+- **Navegação:** trilho lateral no computador, barra embaixo no celular e busca em qualquer tela (Ctrl+K ou `/`).
+- **Nenhum laranja nem pêssego.** Única exceção: `--faixa-marrom`. Nos bonecos, você é azul e o parceiro é amarelo.
+- **Peças:** `app/src/pecas/`. Use-as antes de criar outra.
 
 ## Histórico da versão 1.0 (valores antigos)
 

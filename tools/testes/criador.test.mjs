@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buscarGuias } from '../../public/js/nucleo/dados.js';
-import { lerJogo, caminhoJogo, retirarRamo, orientarJogo } from '../../public/js/telas/criador.js';
+import { lerJogo, caminhoJogo, retirarRamo, orientarJogo } from '../../public/js/regras/criador.js';
 import { obter, migrar, lerBackup, mesclar } from '../../public/js/nucleo/estado.js';
 
 const nos = [
