@@ -1,4 +1,4 @@
-import { criarArmazenamento, registrarErro } from '@tatame/nucleo/armazenamento.js';
+import { criarArmazenamento, lerLocal, registrarErro } from '@tatame/nucleo/armazenamento.js';
 import { base, carregarBase } from '@tatame/nucleo/dados.js';
 import { acompanharVirada, hoje } from '@tatame/nucleo/datas.js';
 import * as E from '@tatame/nucleo/estado.js';
@@ -61,6 +61,8 @@ async function iniciar() {
   // Comemora quando o dia de hoje passa a contar na sequência.
   let contava = E.sequenciaDias().hojeFeito, dia = hoje();
   acompanharVirada(() => { contava = E.sequenciaDias().hojeFeito; if (dia !== hoje()) { dia = hoje(); if (rotaAtual() === 'pretreino') redesenhar(); } avisarMudanca(); });
+  // Voltou da Jornada, que também registra treino: abre de novo, para não gravar por cima com o que era antes.
+  addEventListener('pageshow', (e) => { if (e.persisted && (lerLocal('tatame.progresso.v1') as any)?.atualizadoEm !== (E.obter() as any).atualizadoEm) location.reload(); });
   E.aoSalvar(() => {
     const s = E.sequenciaDias();
     if (s.hojeFeito && !contava) toast(`${s.atual} dia(s) seguidos! Hoje já conta.`);
