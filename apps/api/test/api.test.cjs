@@ -25,7 +25,12 @@ before(async () => {
   db = new Db();
   await load(db, data);
   ({ app, doc } = await createApi(db, {
-    verify: async (uid) => ({ uid, admin: uid === 'admin' }),
+    verify: async (uid) => ({
+      uid,
+      admin: uid === 'admin',
+      auditor: uid === 'audit',
+      auth_time: Math.floor(Date.now() / 1000),
+    }),
   }));
   await app.init();
 });
@@ -336,4 +341,125 @@ test('trabalho abandonado é recuperado, resposta atrasada não substitui a nova
   const stored = await db.job.findUnique({ where: { id: job.id } });
   assert.equal(stored.state, 'quarantined');
   assert.equal(stored.metadata.disponivel, false);
+});
+test('cache privado por aluno, invalidação e eventos sem duplicação', async () => {
+  const { dispatch } = require('../dist/platform/events');
+  const progress = (uid) =>
+    app.inject({
+      url: '/api/v1/progress',
+      headers: { authorization: 'Bearer ' + uid },
+    });
+  assert.equal((await progress('leo')).json().sessions, 0);
+  assert.equal((await progress('leo')).headers['x-tatame-cache'], 'hit');
+  const body = {
+    id: uuid(),
+    operationId: uuid(),
+    durationMinutes: 90,
+    date: today(),
+    submissions: [{ techniqueId: 'G02', side: 'received' }],
+  };
+  await request('training', 'leo', 'POST', body);
+  await request('training', 'leo', 'POST', body);
+  assert.equal((await progress('leo')).json().sessions, 1);
+  assert.equal((await progress('outra')).json().sessions, 0);
+  assert.equal(await db.event.count({ where: { uid: 'leo' } }), 2);
+  await Promise.all([dispatch(db), dispatch(db)]);
+  assert.equal(await dispatch(db), 0);
+  const counters = await db.counter.findMany();
+  assert.equal(
+    counters.reduce((n, c) => n + c.value, 0),
+    await db.event.count(),
+  );
+});
+test('exportação, confirmação, exclusão e bloqueio de nova gravação', async () => {
+  const exported = await request('me/export', 'leo');
+  assert.equal(exported.training.length, 1);
+  assert.equal(exported.attempts.length, 0);
+  await request('me', 'leo', 'DELETE', undefined, 403);
+  const res = await app.inject({
+    url: '/api/v1/me',
+    method: 'DELETE',
+    headers: {
+      authorization: 'Bearer leo',
+      'x-confirm-erasure': 'DELETE-TATAME',
+    },
+  });
+  assert.equal(res.statusCode, 200);
+  await request('progress', 'leo', 'GET', undefined, 403);
+  assert.equal(await db.training.count({ where: { uid: 'leo' } }), 0);
+  assert.equal(await db.operation.count({ where: { uid: 'leo' } }), 0);
+  assert.equal(await db.attempt.count({ where: { uid: 'ana' } }), 1);
+});
+test('auditor tem leitura limitada, métricas não expõem UID', async () => {
+  await request('admin/status', 'bia', 'GET', undefined, 403);
+  await request(
+    'admin/videos/' + data.videos[0].id + '/jobs',
+    'audit',
+    'POST',
+    undefined,
+    403,
+  );
+  assert.ok((await request('admin/status', 'audit')).release.id);
+  assert.ok(
+    (await request('admin/log', 'audit')).some((a) => a.uid === 'admin'),
+  );
+  const res = await app.inject({
+    url: '/api/v1/admin/metrics',
+    headers: { authorization: 'Bearer audit' },
+  });
+  assert.match(res.body, /tatame_http_seconds/);
+  assert.ok(!res.body.includes(data.videos[0].id));
+});
+test('prioridades independentes do horário de entrada e trilha de auditoria', async () => {
+  const { priority } = require('../dist/curation/priority');
+  assert.deepEqual(
+    ['unavailable', 'unsafe', 'new', 'weak', 'new', 'preventive'].map(
+      (reason, i) => priority(reason, true, i === 2),
+    ),
+    [0, 1, 2, 3, 4, 5],
+  );
+  const older = await enqueue(db, data.videos[5].id, 'preventive');
+  const exam = data.videos.slice(6).find((v) => v.exam);
+  const urgent = await enqueue(db, exam.id, 'unavailable');
+  let picked = '';
+  await processOne(
+    db,
+    {
+      youtube: async (id) => {
+        picked = id;
+        return { disponivel: false, duracao_seg: 0 };
+      },
+    },
+    new Date(Date.now() + 5 * 86400000),
+  );
+  assert.equal(picked, urgent.videoId);
+  assert.equal(
+    (await db.job.findUnique({ where: { id: older.id } })).state,
+    'pending',
+  );
+});
+test('histórico versionado, reuso de vídeo e restauração do catálogo', async () => {
+  const { snapshot } = require('../dist/content/versions');
+  const before = await db.release.findFirst({ orderBy: { id: 'asc' } });
+  const packet = await snapshot(db, before.id);
+  assert.deepEqual(packet, data);
+  const previous = await enqueue(db, data.videos[0].id);
+  const changed = structuredClone(data);
+  changed.techniques[0].difficulty++;
+  changed.catalog.checksum = 'b'.repeat(64);
+  await load(db, changed);
+  assert.equal((await enqueue(db, data.videos[0].id)).id, previous.id);
+  assert.equal(
+    await db.contentVersion.count({
+      where: { kind: 'techniques', key: data.techniques[0].id },
+    }),
+    2,
+  );
+  assert.equal(
+    await db.contentVersion.count({ where: { kind: 'questions' } }),
+    data.questions.length,
+  );
+  await load(db, packet, 'restore:' + before.id);
+  assert.equal((await request('catalog')).revision, before.checksum);
+  assert.equal(await db.attempt.count(), 1);
 });

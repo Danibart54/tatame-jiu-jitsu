@@ -33,6 +33,8 @@ model Technique {
 }
 
 model Video {
+  signature  String           @default("")
+  exam       Boolean          @default(false)
   id         String           @id
   techniques TechniqueVideo[]
 }
@@ -142,6 +144,8 @@ enum State {
 }
 
 model Job {
+  priority  Int        @default(4)
+  current   Boolean    @default(true)
   id        String     @id @default(uuid()) @db.Uuid
   videoId   String
   revision  String
@@ -160,6 +164,7 @@ model Job {
 
   @@unique([videoId, revision])
   @@index([state, due])
+  @@index([current, state, priority, due])
 }
 
 model Decision {
@@ -181,4 +186,52 @@ model Usage {
   createdAt DateTime @default(now())
 
   @@index([provider, createdAt])
+}
+
+model Event {
+  id        Int       @id @default(autoincrement())
+  kind      String
+  uid       String?
+  entity    String
+  createdAt DateTime  @default(now())
+  handledAt DateTime?
+
+  @@index([handledAt, id])
+  @@index([uid, id])
+}
+
+model Counter {
+  key   String @id
+  value Int    @default(0)
+}
+
+model ContentVersion {
+  id        Int    @id @default(autoincrement())
+  kind      String
+  key       String
+  signature String
+  body      Json
+
+  @@unique([kind, key, signature])
+}
+
+model Release {
+  id        Int      @id @default(autoincrement())
+  checksum  String
+  actor     String
+  manifest  Json
+  createdAt DateTime @default(now())
+}
+
+model AdminLog {
+  id        Int      @id @default(autoincrement())
+  uid       String
+  action    String
+  target    String
+  createdAt DateTime @default(now())
+}
+
+model Erasure {
+  uid       String   @id
+  createdAt DateTime @default(now())
 }

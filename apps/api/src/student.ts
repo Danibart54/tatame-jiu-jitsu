@@ -1,3 +1,5 @@
+import { KnowledgeService } from './learning/knowledge';
+import { studentWrite } from './platform/events';
 import {
   BadRequestException,
   Body,
@@ -20,16 +22,8 @@ import {
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
 import { Uid } from './auth';
-import { Db, digest, lock } from './db';
-import {
-  code,
-  Page,
-  summary,
-  today,
-  uuid,
-  fields,
-  feedbackSchema,
-} from './catalog';
+import { Db, digest } from './db';
+import { code, Page, today, uuid, fields, feedbackSchema } from './catalog';
 
 const version = z.int().positive();
 const submission = z.strictObject({
@@ -47,14 +41,12 @@ class Create extends createZodDto(
   training.extend({ id: uuid, operationId: uuid }),
 ) {}
 class Change extends createZodDto(
-  training
-    .partial()
-    .extend({
-      notes: z.string().max(4000).optional(),
-      submissions: z.array(submission).max(150).optional(),
-      version,
-      operationId: uuid,
-    }),
+  training.partial().extend({
+    notes: z.string().max(4000).optional(),
+    submissions: z.array(submission).max(150).optional(),
+    version,
+    operationId: uuid,
+  }),
 ) {}
 class Remove extends createZodDto(
   z.strictObject({ version, operationId: uuid }),
@@ -190,7 +182,7 @@ export class Training {
     body: Create | Change | Remove,
   ) {
     return this.db.$transaction(async (tx) => {
-      await lock(tx, 'training:' + uid);
+      await studentWrite(tx, uid);
       const op = body.operationId,
         hash = digest([id, action, body]);
       const prior = await tx.operation.findUnique({
@@ -251,6 +243,29 @@ export class Training {
       await tx.operation.create({
         data: { uid, id: op, digest: hash, trainingId: id, version },
       });
+      await tx.event.create({
+        data: {
+          uid,
+          entity: id,
+          kind:
+            action === 'create'
+              ? 'TrainingCompleted'
+              : action === 'edit'
+                ? 'TrainingUpdated'
+                : 'TrainingDeleted',
+        },
+      });
+      if (action === 'create' && subs?.length)
+        await tx.event.createMany({
+          data: subs.map((s) => ({
+            uid,
+            entity: id,
+            kind:
+              s.side === 'received'
+                ? 'SubmissionReceived'
+                : 'SubmissionApplied',
+          })),
+        });
       return { id, version };
     });
   }
@@ -259,8 +274,19 @@ export class Training {
 @ApiBearerAuth()
 @Controller()
 export class Student {
-  constructor(private db: Db) {}
-  @Get('me') me(@Uid() uid: string) {
+  constructor(
+    private db: Db,
+    private knowledge: KnowledgeService,
+  ) {}
+  @Get('me')
+  @ApiOkResponse({
+    schema: {
+      type: 'object',
+      required: ['uid'],
+      properties: { uid: { type: 'string' } },
+    },
+  })
+  me(@Uid() uid: string) {
     return { uid };
   }
   @Get('quizzes/attempts') @ApiOkResponse({ type: [History] }) history(
@@ -311,90 +337,16 @@ export class Student {
   @Get('knowledge-map') @ApiOkResponse({ type: [Study] }) async map(
     @Uid() uid: string,
   ) {
-    const [techniques, attempts, subs] = await Promise.all([
-      this.db.technique.findMany({
-        select: {
-          ...summary,
-          outgoing: {
-            where: { kind: 'defesa' },
-            select: { target: { select: summary } },
-          },
-        },
-        orderBy: { id: 'asc' },
-      }),
-      this.db.attempt.groupBy({
-        where: { uid },
-        by: ['techniqueId'],
-        _sum: { score: true, total: true },
-        _max: { createdAt: true },
-        _count: true,
-      }),
-      this.db.submission.groupBy({
-        where: {
-          uid,
-          training: {
-            deleted: false,
-            date: { gte: today(new Date(Date.now() - 29 * 86400000)) },
-          },
-        },
-        by: ['techniqueId', 'side'],
-        _count: true,
-      }),
-    ]);
-    const byId = new Map(attempts.map((a) => [a.techniqueId, a]));
-    const counts = new Map(subs.map((s) => [s.techniqueId + s.side, s._count]));
-    return techniques.map(({ outgoing, ...t }) => {
-      const a = byId.get(t.id),
-        last = a?._max.createdAt;
-      const accuracy = a?._sum.total
-        ? Math.round((100 * (a._sum.score ?? 0)) / a._sum.total)
-        : null;
-      const days = last
-        ? Math.floor((Date.now() - last.getTime()) / 86400000)
-        : null;
-      return {
-        ...t,
-        accuracy,
-        attempts: a?._count ?? 0,
-        lastStudy: last ?? null,
-        reviewDue: days !== null && days >= ((accuracy ?? 0) < 80 ? 1 : 7),
-        applied30d: counts.get(t.id + 'applied') ?? 0,
-        received30d: counts.get(t.id + 'received') ?? 0,
-        defenses: outgoing.map((l) => l.target),
-      };
-    });
+    return this.knowledge.map(uid);
   }
   @Get('recommendations') @ApiOkResponse({ type: Suggestions }) async recommend(
     @Uid() uid: string,
   ) {
-    const map = await this.map(uid);
-    const defenses = map
-      .filter((t) => t.received30d && t.defenses.length)
-      .sort((a, b) => b.received30d - a.received30d)
-      .slice(0, 5);
-    const review = map
-      .filter((t) => t.reviewDue)
-      .sort((a, b) => a.accuracy! - b.accuracy!)
-      .slice(0, 5);
-    const next = map
-      .filter((t) => !t.attempts)
-      .sort(
-        (a, b) =>
-          Number(b.mandatory) - Number(a.mandatory) ||
-          a.difficulty - b.difficulty,
-      )
-      .slice(0, 5);
-    return { defenses, review, next };
+    return this.knowledge.recommend(uid);
   }
   @Get('graduation') @ApiOkResponse({ type: Exam }) async exam(
     @Uid() uid: string,
   ) {
-    const items = (await this.map(uid)).filter((t) => t.phase === 'exame');
-    return {
-      total: items.length,
-      required: items.filter((t) => t.mandatory).length,
-      studied: items.filter((t) => t.attempts).length,
-      items,
-    };
+    return this.knowledge.exam(uid);
   }
 }

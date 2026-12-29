@@ -75,7 +75,7 @@ O mapa separa acertos acumulados das finalizações dos últimos 30 dias. A revi
 
 ## Curadoria e custos
 
-As rotas de administração exigem a custom claim booleana admin no Firebase. A API só registra o pedido. A fila elimina duplicatas por vídeo e revisão do catálogo. Os agentes verificam disponibilidade e incorporação no Brasil, analisam o vídeo e auditam a evidência. Nota abaixo de 85, falta de evidência de alta confiança ou divergência de quiz levam à quarentena. Uma análise concluída não certifica perguntas sem evidência. O worker não altera o conteúdo publicado. O histórico anterior de curadoria privada não é importado. Confira a memória existente antes de enfileirar uma nova análise.
+As rotas de administração exigem a custom claim booleana admin no Firebase. A API só registra o pedido. A fila elimina duplicatas por vídeo e assinatura individual. Os agentes verificam disponibilidade e incorporação no Brasil, analisam o vídeo e auditam a evidência. Nota abaixo de 85, falta de evidência de alta confiança ou divergência de quiz levam à quarentena. Uma análise concluída não certifica perguntas sem evidência. O worker não altera o conteúdo publicado. O histórico anterior de curadoria privada não é importado. Confira a memória existente antes de enfileirar uma nova análise.
 
 Mantenha WORKER_ENABLED desativado durante a transição. Antes de usar `npm run worker`, interrompa o agendamento antigo para o mesmo projeto, confira o plano gratuito e as cotas no AI Studio e confirme uso exclusivo. Não habilite faturamento. Configure exclusivamente nesse processo as duas chaves e as opções de config.example. Use WORKER_ENABLED, FREE_TIER_CONFIRMED e EXCLUSIVE_QUOTA iguais a true, GEMINI_MODEL igual a gemini-3.6-flash e QUOTA_DIR absoluto, persistente e gravável. Não configure um modelo alternativo. Execute um worker com a mesma revisão dos arquivos importados. Não remova travas de transferência da curadoria antiga.
 
@@ -84,3 +84,36 @@ O primeiro uso aguarda uma renovação diária do provedor. O banco limita a uma
 ## Imagem de execução
 
 Na raiz do repositório, com Docker BuildKit, execute `docker build -f apps/api/Dockerfile -t tatame-api .`. A imagem usa um usuário sem privilégios e escuta na porta 3000. Faça migrações separadamente com o pacote de desenvolvimento. Injete somente as variáveis necessárias a cada processo. O banco precisa estar acessível a partir da rede do contêiner. Use `node dist/worker.js` como comando separado se a curadoria estiver habilitada. A imagem não contém credenciais e não executa migração, importação nem publicação ao iniciar.
+
+## Fases 1 a 5
+
+A API agora reúne quatro módulos de domínio no NestJS. O serviço de conhecimento concentra as regras de estudo, a curadoria mantém seu processo separado e o [SDK React](../../packages/sdk/README.md) é gerado pelo Orval a partir do contrato. O React existente não precisa mudar para executar o backend.
+
+### Eventos e cache
+
+Cada gravação de treino ou tentativa cria eventos na mesma transação. As transições terminais do worker e a importação do catálogo também produzem eventos. A API consome até 100 a cada dois segundos com bloqueio de linhas e soma contadores na mesma transação da confirmação. Os contadores refletem ocorrências históricas. O progresso individual continua sendo calculado pelos registros atuais, sem esperar pelo consumidor.
+
+O cache em memória é limitado a 128 respostas por processo. A chave pública inclui a última versão do catálogo e a URL, com validade máxima de 24 horas ou seis horas para a lista de vídeos. O cache privado usa também UID, evento mais recente e dia de São Paulo, com validade de 60 segundos. O navegador recebe no-store em rotas privadas. A leitura dos identificadores no PostgreSQL é intencional para garantir atualização entre instâncias.
+
+### Histórico e operação
+
+Após a migração 003, rode a importação mesmo com o mesmo catálogo para preencher as assinaturas individuais. A deduplicação passa a usar o vídeo, suas associações, metadados, nome e fase da técnica e perguntas. O histórico do catálogo usa um manifesto com registros imutáveis reaproveitados entre edições. Consulte GET /admin/releases e GET /admin/versions/techniques/G02. Outros tipos incluem questions, videos, refs, links e analyses. A execução de `ALLOW_CATALOG_IMPORT=yes npm run import -- 3` restaura a versão de ID 3 como nova versão, se existir. Faça backup antes. Os arquivos publicados e os dados originais do repositório permanecem intactos. O worker exige arquivos locais correspondentes à versão restaurada.
+
+O parâmetro reason em POST /admin/videos/{id}/jobs aceita unavailable, unsafe, contradiction, weak, new e preventive. Um alerta de indisponibilidade no exame tem prioridade P0 e um de segurança ou contradição P1. Para P2 usei como indicador de demanda 20 tentativas de quiz em 30 dias nas técnicas associadas. P3 cobre qualidade baixa ou indisponibilidade, P4 expansão e P5 prevenção. A prioridade só aumenta em trabalhos pendentes. POST /admin/jobs/{id}/retry reinicia uma quarentena da versão atual e preserva decisões, análises e reservas anteriores. Chamadas repetidas não reiniciam trabalhos em curso.
+
+### Segurança e monitoramento
+
+- Os papéis são custom claims booleanas verificadas no Firebase. Um aluno acessa os próprios dados. O auditor lê status, histórico administrativo, métricas e versões. Somente admin opera a fila.
+- GET /me/export inclui os dados individuais do PostgreSQL. DELETE /me exige o cabeçalho X-Confirm-Erasure com DELETE-TATAME e autenticação nos últimos cinco minutos. Remove os registros pessoais do backend e bloqueia novo uso do mesmo UID por meio de um identificador derivado. Não remove o login compartilhado do Firebase, o banco legado ou cópias de segurança. Antes de liberar esse fluxo aos alunos, defina retenção, reconciliação de exclusões após restauração e tratamento do legado.
+- GET /admin/status reúne eventos, atraso da fila, versão, conexões e consultas ativas com mais de um segundo. GET /admin/log mostra ações administrativas. GET /admin/metrics aceita um ID token com acesso de auditor e expõe métricas Prometheus. Para coleta contínua, o coletor deve renovar o token. Não exponha a rota anonimamente.
+- Logs Pino registram método, padrão da rota, tempo e status. Para habilitar spans do servidor, configure OTEL_EXPORTER_OTLP_TRACES_ENDPOINT com a URL confiável do coletor OTLP/HTTP. Não são enviados corpos nem tokens. O Grafana pode usar um Prometheus configurado pelo operador.
+
+### Backup e entrega
+
+Em um host Linux com PostgreSQL 16 em Docker, execute `PG_CONTAINER=tatame-local BACKUP_DIR=/var/backups/tatame bash ops/backup.sh`. O script exige o banco tatame e permissão de criar uma base temporária. Faz dump do esquema public, restaura em banco novo e remove apenas o banco temporário. O arquivo só é aceito após validação. Guarde o diretório em armazenamento criptografado com acesso restrito, retenção definida e réplica externa. Não use o repositório.
+
+Para agendar, instale ops/backup.sh como /usr/local/sbin/tatame-backup, ajuste o nome do contêiner em ops/tatame-backup.service e instale o serviço e o timer em /etc/systemd/system. Após conferir o destino, use `systemctl daemon-reload` e `systemctl enable --now tatame-backup.timer`. A execução diária é às 03h15 UTC. A instalação não ocorre ao iniciar a API.
+
+O [workflow de backend](../../.github/workflows/backend.yml) executa testes, conferência do contrato, auditoria, validação da restauração e homologação da imagem em banco descartável. Para uma mudança intencional na composição da biblioteca, confira as diferenças de IDs e só então execute `node ops/catalog-guard.cjs --record` após compilar. Atualize os testes de contagem quando necessário. A assinatura detecta trocas mesmo com contagem igual.
+
+A entrega de imagem no GHCR é opcional e desativada por padrão. Restrinja o ambiente backend-release à main. Somente o proprietário pode disparar manualmente com publish_image. A tag é o SHA completo e a própria imagem de entrega passa pelo smoke test. Implantar no servidor ainda exige definir o host, o banco e os segredos. O fluxo atual de Firebase Hosting continua independente.

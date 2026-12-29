@@ -1,12 +1,13 @@
 import 'reflect-metadata';
 import {
   Module,
+  Global,
   Catch,
   ArgumentsHost,
   HttpException,
   ExceptionFilter,
 } from '@nestjs/common';
-import { APP_GUARD, NestFactory } from '@nestjs/core';
+import { APP_GUARD, APP_INTERCEPTOR, NestFactory } from '@nestjs/core';
 import {
   FastifyAdapter,
   NestFastifyApplication,
@@ -17,10 +18,14 @@ import helmet from '@fastify/helmet';
 import { cleanupOpenApiDoc, ZodValidationPipe } from 'nestjs-zod';
 import { Db } from './db';
 import { Access, FirebaseVerifier } from './auth';
-import { Library, Quizzes } from './catalog';
-import { Training, Student } from './student';
-import { AdminApi } from './queue';
-
+import {
+  ContentModule,
+  LearningModule,
+  CurationModule,
+  OperationsModule,
+} from './modules';
+import { ReadCache } from './platform/cache';
+import { observe } from './platform/operations';
 // Uma exceção do Prisma pode incluir os dados da linha que falhou.
 @Catch()
 class SafeErrors implements ExceptionFilter {
@@ -55,11 +60,24 @@ export async function createApi(
   db = new Db(),
   verifier = new FirebaseVerifier(),
 ) {
+  @Global()
   @Module({
-    imports: [ThrottlerModule.forRoot([{ ttl: 60000, limit: 120 }])],
-    controllers: [Library, Quizzes, Training, Student, AdminApi],
+    providers: [{ provide: Db, useValue: db }, ReadCache],
+    exports: [Db, ReadCache],
+  })
+  class StorageModule {}
+  @Module({
+    imports: [
+      StorageModule,
+      ContentModule,
+      LearningModule,
+      CurationModule,
+      OperationsModule,
+      ThrottlerModule.forRoot([{ ttl: 60000, limit: 120 }]),
+    ],
+
     providers: [
-      { provide: Db, useValue: db },
+      { provide: APP_INTERCEPTOR, useExisting: ReadCache },
       { provide: FirebaseVerifier, useValue: verifier },
       { provide: APP_GUARD, useClass: ThrottlerGuard },
       { provide: APP_GUARD, useClass: Access },
@@ -81,7 +99,7 @@ export async function createApi(
   if (origins.length)
     app.enableCors({
       origin: origins,
-      allowedHeaders: ['Authorization', 'Content-Type'],
+      allowedHeaders: ['Authorization', 'Content-Type', 'X-Confirm-Erasure'],
       methods: ['GET', 'POST', 'PATCH', 'DELETE'],
     });
   await app.register(helmet, {
@@ -89,12 +107,7 @@ export async function createApi(
       directives: { 'upgrade-insecure-requests': null },
     },
   });
-  app
-    .getHttpAdapter()
-    .getInstance()
-    .addHook('onRequest', async (_req, reply) => {
-      reply.header('Cache-Control', 'no-store');
-    });
+  observe(app);
   const config = new DocumentBuilder()
     .setTitle('Tatame')
     .setVersion('1')

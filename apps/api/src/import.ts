@@ -1,3 +1,4 @@
+import { saveRelease, snapshot, fingerprint } from './content/versions';
 import { Db, digest, json, normalize, lock } from './db';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -85,7 +86,28 @@ export function source(dir = resolve('../../public/data')) {
   const links = tecnicas.flatMap((t) =>
     t.ligacoes.map((l) => ({ sourceId: t.id, targetId: l.id, kind: l.tipo })),
   );
-  const videos = [...new Set(refs.map((x) => x.videoId))].map((id) => ({ id }));
+  const videos = [...new Set(refs.map((x) => x.videoId))].map((id) => {
+    const bindings = refs
+      .filter((r) => r.videoId === id)
+      .map((r) => {
+        const t = techniques.find((t) => t.id === r.techniqueId)!;
+        return {
+          id: t.id,
+          name: t.name,
+          phase: t.phase,
+          video: r.data,
+          questions: questions
+            .filter((q) => q.techniqueId === t.id)
+            .map((q) => q.data),
+        };
+      })
+      .sort((a, b) => a.id.localeCompare(b.id));
+    return {
+      id,
+      signature: fingerprint(bindings),
+      exam: bindings.some((b) => b.phase === 'exame'),
+    };
+  });
   const catalog = {
     id: 'public',
     version: metadata.versao,
@@ -100,7 +122,7 @@ export function source(dir = resolve('../../public/data')) {
   return { catalog, techniques, questions, refs, links, videos };
 }
 
-export async function load(db: Db, s = source()) {
+export async function load(db: Db, s = source(), actor = 'import') {
   const { catalog, techniques, questions, refs, links, videos } = s;
   const expected = [
     techniques.length,
@@ -112,6 +134,7 @@ export async function load(db: Db, s = source()) {
   return db.$transaction(
     async (tx) => {
       await lock(tx, 'catalog');
+      await lock(tx, 'queue');
       const counts = () =>
         Promise.all([
           tx.technique.count(),
@@ -121,7 +144,7 @@ export async function load(db: Db, s = source()) {
           tx.video.count(),
         ]);
       const before = await tx.catalog.findUnique({ where: { id: catalog.id } });
-      if (before?.checksum === catalog.checksum) {
+      if (before?.checksum === catalog.checksum && (await tx.release.count())) {
         assert.deepEqual(await counts(), expected);
         return 'Já importado';
       }
@@ -130,6 +153,13 @@ export async function load(db: Db, s = source()) {
       await tx.video.deleteMany();
       await tx.technique.createMany({ data: techniques });
       await tx.video.createMany({ data: videos });
+      await saveRelease(tx, s, actor);
+      // Conservar decisões anteriores ao versionamento individual.
+      await tx.$executeRaw`UPDATE "Job" j SET revision=v.signature FROM "Video" v WHERE j."videoId"=v.id AND j.revision=${catalog.checksum} AND NOT EXISTS (SELECT 1 FROM "Job" old WHERE old."videoId"=v.id AND old.revision=v.signature)`;
+      await tx.$executeRaw`UPDATE "Job" j SET "current"=EXISTS(SELECT 1 FROM "Video" v WHERE j."videoId"=v.id AND j.revision=v.signature)`;
+      await tx.event.create({
+        data: { kind: 'CatalogImported', entity: catalog.checksum },
+      });
       await tx.techniqueVideo.createMany({ data: refs });
       await tx.link.createMany({ data: links });
       await tx.question.createMany({ data: questions });
@@ -149,13 +179,19 @@ if (require.main === module) {
   const run = async () => {
     if (process.env.ALLOW_CATALOG_IMPORT !== 'yes')
       throw Error('Confirme o destino com ALLOW_CATALOG_IMPORT=yes');
-    const s = source();
-    console.log(await load(db, s), s.catalog.version, {
-      techniques: s.techniques.length,
-      questions: s.questions.length,
-      videos: s.videos.length,
-      links: s.links.length,
-    });
+    const restore = process.argv[2];
+    if (restore && !/^[1-9]\d*$/.test(restore)) throw Error('Versão inválida');
+    const s = restore ? await snapshot(db, Number(restore)) : source();
+    console.log(
+      await load(db, s, restore ? 'restore:' + restore : 'import'),
+      s.catalog.version,
+      {
+        techniques: s.techniques.length,
+        questions: s.questions.length,
+        videos: s.videos.length,
+        links: s.links.length,
+      },
+    );
   };
   run()
     .catch((e) => {

@@ -1,3 +1,4 @@
+import { studentWrite } from './platform/events';
 import {
   BadRequestException,
   ConflictException,
@@ -18,7 +19,7 @@ import {
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
 import { Prisma } from '@prisma/client';
-import { Db, digest, lock, normalize } from './db';
+import { Db, digest, normalize } from './db';
 import { Public, Uid } from './auth';
 
 export const uuid = z.uuid().toLowerCase();
@@ -150,7 +151,9 @@ async function readQuiz(tx: Prisma.TransactionClient, id: string) {
 @Controller()
 export class Library {
   constructor(private db: Db) {}
-  @Get('health') async health() {
+  @Get('health')
+  @ApiOkResponse({ schema: { type: 'object', additionalProperties: true } })
+  async health() {
     await this.db.$queryRaw`SELECT 1`;
     return { status: 'ok' };
   }
@@ -171,10 +174,14 @@ export class Library {
       questions,
     };
   }
-  @Get('positions') async positions() {
+  @Get('positions')
+  @ApiOkResponse({ schema: { type: 'object', additionalProperties: true } })
+  async positions() {
     return ((await catalog(this.db)).metadata as any).posicoes;
   }
-  @Get('trails') async trails() {
+  @Get('trails')
+  @ApiOkResponse({ schema: { type: 'object', additionalProperties: true } })
+  async trails() {
     return ((await catalog(this.db)).metadata as any).trilhas;
   }
   @Get('techniques')
@@ -296,7 +303,7 @@ export class Quizzes {
   ) {
     const { attemptId: id, revision, answers } = body;
     return this.db.$transaction(async (tx) => {
-      await lock(tx, 'quiz:' + uid + id);
+      await studentWrite(tx, uid);
       const existing = await tx.attempt.findUnique({
         where: { uid_id: { uid, id } },
       });
@@ -345,6 +352,9 @@ export class Quizzes {
           total,
           feedback,
         },
+      });
+      await tx.event.create({
+        data: { uid, entity: id, kind: 'QuizCompleted' },
       });
       return feedback;
     });

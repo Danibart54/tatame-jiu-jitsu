@@ -1,6 +1,26 @@
-import { Admin } from './auth';
+import { ApiOkResponse, ApiCreatedResponse } from '@nestjs/swagger';
+import { fingerprint } from './content/versions';
+import { priority, Reason } from './curation/priority';
+import { ConflictException } from '@nestjs/common';
+import { createZodDto } from 'nestjs-zod';
+import { z } from 'zod';
+class Trigger extends createZodDto(
+  z.strictObject({
+    reason: z
+      .enum([
+        'unavailable',
+        'unsafe',
+        'contradiction',
+        'weak',
+        'new',
+        'preventive',
+      ])
+      .default('new'),
+  }),
+) {}
+import { Admin, Uid } from './auth';
 import { Db, json, lock } from './db';
-import { catalog, Page } from './catalog';
+import { Page } from './catalog';
 import {
   Controller,
   Get,
@@ -17,19 +37,58 @@ import { Prisma, Stage, State } from '@prisma/client';
 const day = 86400000;
 const limits = { gemini: 18, youtube: 100 };
 const maxInput = 198000;
-export async function enqueue(db: Db, videoId: string) {
+export async function enqueue(
+  db: Db,
+  videoId: string,
+  reason: Reason = 'new',
+  uid?: string,
+) {
   return db.$transaction(async (tx) => {
     await lock(tx, 'queue');
-    const { checksum: revision } = await catalog(tx);
-    if (!(await tx.video.findUnique({ where: { id: videoId } })))
-      throw new NotFoundException();
-    return tx.job.upsert({
-      where: { videoId_revision: { videoId, revision } },
-      update: {},
-      create: {
+    const video = await tx.video.findUnique({
+      where: { id: videoId },
+      include: { techniques: true },
+    });
+    if (!video) throw new NotFoundException();
+    const revision = video.signature;
+    if (!revision) throw new ConflictException('Atualize o catálogo');
+    const popular =
+      (await tx.attempt.count({
+        where: {
+          techniqueId: { in: video.techniques.map((t) => t.techniqueId) },
+          createdAt: { gte: new Date(Date.now() - 30 * day) },
+        },
+      })) >= 20;
+    const rank = priority(reason, video.exam, popular);
+    const where = { videoId_revision: { videoId, revision } };
+    const prior = await tx.job.findUnique({ where });
+    if (uid)
+      await tx.adminLog.create({
+        data: { uid, action: 'enqueue:' + reason, target: videoId },
+      });
+    if (prior) {
+      if (prior.state !== 'pending' || prior.priority <= rank) return prior;
+      return tx.job.update({
+        where,
+        data: {
+          priority: rank,
+          history: {
+            create: {
+              stage: prior.stage,
+              note: 'Prioridade P' + rank + ' por ' + reason,
+            },
+          },
+        },
+      });
+    }
+    return tx.job.create({
+      data: {
         videoId,
         revision,
-        history: { create: { stage: 'youtube', note: 'Vídeo enfileirado' } },
+        priority: rank,
+        history: {
+          create: { stage: 'youtube', note: 'P' + rank + ' por ' + reason },
+        },
       },
     });
   });
@@ -39,10 +98,71 @@ export async function enqueue(db: Db, videoId: string) {
 @Controller('admin')
 export class AdminApi {
   constructor(private db: Db) {}
-  @Post('videos/:id/jobs') add(@Param('id') id: string) {
-    return enqueue(this.db, id);
+  @ApiCreatedResponse({
+    schema: { type: 'object', additionalProperties: true },
+  })
+  @Post('videos/:id/jobs')
+  async add(
+    @Param('id') id: string,
+    @Query() query: Trigger,
+    @Uid() uid: string,
+  ) {
+    const { lease, ...job } = await enqueue(this.db, id, query.reason, uid);
+    return job;
   }
-  @Get('jobs') list(@Query() p: Page) {
+  @ApiCreatedResponse({
+    schema: { type: 'object', additionalProperties: true },
+  })
+  @Post('jobs/:id/retry')
+  retry(@Param('id', ParseUUIDPipe) id: string, @Uid() uid: string) {
+    return this.db.$transaction(async (tx) => {
+      await lock(tx, 'queue');
+      const prior = await tx.job.findUnique({ where: { id } });
+      if (prior?.analysis) {
+        const version = {
+          kind: 'analyses',
+          key: prior.videoId,
+          signature: fingerprint(prior.analysis),
+          body: prior.analysis,
+        };
+        await tx.contentVersion.createMany({
+          data: [version],
+          skipDuplicates: true,
+        });
+      }
+      const changed = await tx.job.updateMany({
+        where: { id, state: 'quarantined', current: true },
+        data: {
+          due: new Date(),
+          state: 'pending',
+          tries: 0,
+          reason: null,
+          stage: 'youtube',
+          analysis: Prisma.DbNull,
+          metadata: Prisma.DbNull,
+        },
+      });
+      if (!changed.count)
+        throw new ConflictException('Somente quarentena da versão atual');
+      await tx.adminLog.create({ data: { uid, action: 'retry', target: id } });
+      await tx.decision.create({
+        data: {
+          jobId: id,
+          stage: 'youtube',
+          note: 'Nova avaliação solicitada',
+        },
+      });
+      return { id };
+    });
+  }
+  @Get('jobs')
+  @ApiOkResponse({
+    schema: {
+      type: 'array',
+      items: { type: 'object', additionalProperties: true },
+    },
+  })
+  list(@Query() p: Page) {
     return this.db.job.findMany({
       take: p.limit,
       skip: p.offset,
@@ -50,7 +170,9 @@ export class AdminApi {
       omit: { analysis: true, metadata: true, lease: true },
     });
   }
-  @Get('jobs/:id') async detail(@Param('id', ParseUUIDPipe) id: string) {
+  @Get('jobs/:id')
+  @ApiOkResponse({ schema: { type: 'object', additionalProperties: true } })
+  async detail(@Param('id', ParseUUIDPipe) id: string) {
     const job = await this.db.job.findUnique({
       where: { id },
       include: { usage: true, history: { orderBy: { id: 'asc' } } },
@@ -59,7 +181,9 @@ export class AdminApi {
     if (!job) throw new NotFoundException();
     return job;
   }
-  @Get('agents') async agents() {
+  @Get('agents')
+  @ApiOkResponse({ schema: { type: 'object', additionalProperties: true } })
+  async agents() {
     const jobs = await this.db.job.groupBy({
       by: ['stage', 'state'],
       _count: true,
@@ -73,16 +197,30 @@ export class AdminApi {
     });
     return { jobs, usage24h: usage, limits24h: limits, maxInput };
   }
-  @Get('usage') usage(@Query() p: Page) {
+  @Get('usage')
+  @ApiOkResponse({
+    schema: {
+      type: 'array',
+      items: { type: 'object', additionalProperties: true },
+    },
+  })
+  usage(@Query() p: Page) {
     return this.db.usage.findMany({
       orderBy: { id: 'desc' },
       take: p.limit,
       skip: p.offset,
     });
   }
-  @Get('quality') async quality(@Query() p: Page) {
+  @Get('quality')
+  @ApiOkResponse({
+    schema: {
+      type: 'array',
+      items: { type: 'object', additionalProperties: true },
+    },
+  })
+  async quality(@Query() p: Page) {
     const rows = await this.db.job.findMany({
-      where: { stage: 'audit', revision: (await catalog(this.db)).checksum },
+      where: { stage: 'audit', current: true },
       select: {
         id: true,
         videoId: true,
@@ -104,7 +242,14 @@ export class AdminApi {
       };
     });
   }
-  @Get('history') history(@Query() p: Page) {
+  @Get('history')
+  @ApiOkResponse({
+    schema: {
+      type: 'array',
+      items: { type: 'object', additionalProperties: true },
+    },
+  })
+  history(@Query() p: Page) {
     return this.db.decision.findMany({
       orderBy: { id: 'desc' },
       take: p.limit,
@@ -152,11 +297,12 @@ async function acquire(db: Db, now: Date, pausedUntil: number) {
     }
     const next = await tx.job.findFirst({
       where: {
+        current: true,
         state: { in: ['pending', 'running'] },
         stage: { in: stages },
         due: { lte: now },
       },
-      orderBy: [{ due: 'asc' }, { id: 'asc' }],
+      orderBy: [{ priority: 'asc' }, { due: 'asc' }, { id: 'asc' }],
     });
     if (!next) return;
     const job = await tx.job.update({
@@ -168,7 +314,9 @@ async function acquire(db: Db, now: Date, pausedUntil: number) {
         tries: { increment: 1 },
       },
     });
-    const current = job.revision === (await catalog(tx)).checksum;
+    const current =
+      job.revision ===
+      (await tx.video.findUnique({ where: { id: job.videoId } }))?.signature;
     const refs = current
       ? await tx.techniqueVideo.findMany({
           where: { videoId: job.videoId },
@@ -212,7 +360,7 @@ export async function processOne(
       if (usage && actual !== undefined)
         await tx.usage.update({ where: { id: usage.id }, data: { actual } });
       const result = await tx.job.updateMany({
-        where: { id: job.id, lease: job.lease },
+        where: { id: job.id, lease: job.lease, current: true },
         data: {
           lease: null,
           state,
@@ -221,6 +369,32 @@ export async function processOne(
           ...extra,
         },
       });
+      if (result.count && extra.analysis) {
+        await tx.contentVersion.createMany({
+          data: [
+            {
+              kind: 'analyses',
+              key: job.videoId,
+              signature: fingerprint(extra.analysis),
+              body: json(extra.analysis),
+            },
+          ],
+          skipDuplicates: true,
+        });
+      }
+      if (result.count && (state === 'completed' || state === 'quarantined')) {
+        await tx.event.create({
+          data: {
+            kind:
+              state === 'completed'
+                ? 'VideoAnalyzed'
+                : note.startsWith('Indisponível')
+                  ? 'VideoUnavailable'
+                  : 'VideoQuarantined',
+            entity: job.id,
+          },
+        });
+      }
       if (result.count)
         await tx.decision.create({
           data: { jobId: job.id, stage: job.stage, note },

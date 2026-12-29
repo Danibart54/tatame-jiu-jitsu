@@ -1,3 +1,4 @@
+import { Db, digest } from './db';
 import {
   CanActivate,
   createParamDecorator,
@@ -13,13 +14,21 @@ import { getApps, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 
 export const Public = () => SetMetadata('access', 'public');
+export const Auditor = () => SetMetadata('access', 'audit');
 export const Admin = () => SetMetadata('access', 'admin');
 export const Uid = createParamDecorator(
   (_, ctx: ExecutionContext) => ctx.switchToHttp().getRequest().uid,
 );
 @Injectable()
 export class FirebaseVerifier {
-  async verify(token: string): Promise<{ uid: string; admin?: boolean }> {
+  async verify(
+    token: string,
+  ): Promise<{
+    uid: string;
+    admin?: boolean;
+    auditor?: boolean;
+    auth_time?: number;
+  }> {
     const projectId = process.env.FIREBASE_PROJECT_ID;
     if (!projectId || process.env.FIREBASE_AUTH_EMULATOR_HOST)
       throw new ServiceUnavailableException('Firebase Auth não configurado');
@@ -41,6 +50,7 @@ export class FirebaseVerifier {
 export class Access implements CanActivate {
   constructor(
     private reflector: Reflector,
+    private db: Db,
     private verifier: FirebaseVerifier,
   ) {}
   async canActivate(ctx: ExecutionContext) {
@@ -58,6 +68,13 @@ export class Access implements CanActivate {
     if (!claims.uid) throw new UnauthorizedException();
     if (mode === 'admin' && claims.admin !== true)
       throw new ForbiddenException();
+    if (mode === 'audit' && claims.admin !== true && claims.auditor !== true)
+      throw new ForbiddenException();
+    if (
+      await this.db.erasure.findUnique({ where: { uid: digest(claims.uid) } })
+    )
+      throw new ForbiddenException();
+    req.authTime = claims.auth_time;
     req.uid = claims.uid;
     return true;
   }
