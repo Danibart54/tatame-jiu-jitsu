@@ -148,9 +148,19 @@ export async function load(db: Db, s = source(), actor = 'import') {
         assert.deepEqual(await counts(), expected);
         return 'Já importado';
       }
-      // Apenas o catálogo deste banco é substituído. Uma falha reverte o lote inteiro.
-      await tx.technique.deleteMany();
-      await tx.video.deleteMany();
+      if (actor === 'bootstrap') {
+        if (
+          before ||
+          (await tx.catalog.count()) ||
+          (await tx.release.count()) ||
+          (await counts()).some((n) => n !== 0)
+        )
+          throw Error('Catálogo já contém dados');
+      } else {
+        // A substituição é exclusiva do comando de importação manual.
+        await tx.technique.deleteMany();
+        await tx.video.deleteMany();
+      }
       await tx.technique.createMany({ data: techniques });
       await tx.video.createMany({ data: videos });
       await saveRelease(tx, s, actor);

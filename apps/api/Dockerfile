@@ -12,6 +12,8 @@ FROM base
 ENV NODE_ENV=production HOST=0.0.0.0
 COPY --from=build /tatame/apps/api/node_modules ./node_modules
 COPY --from=build /tatame/apps/api/dist ./dist
+COPY --from=build /tatame/apps/api/prisma ./prisma
+RUN test -f node_modules/prisma/build/index.js
 COPY --chown=node:node public/data/tecnicas.json public/data/quiz-?.json public/data/trilhas.json public/data/posicoes.json /tatame/public/data/
 COPY --chown=node:node tools/videos/*.mjs /tatame/tools/videos/
 COPY --chown=node:node data/guias.json /tatame/data/
