@@ -70,6 +70,8 @@ async function iniciar() {
   addEventListener('hashchange', () => { if (folha.ler()) fecharFolha(); rota.mudar(lerRota()); });
   E.aoMudar((de) => { if (de === 'fora') { refazerIndice(); toast('Registros atualizados com os de outro aparelho.'); } });
   acompanharVirada(() => { esquecerTreinos(); refazer(); });
+  // Voltou da Jornada, que também anota comida: abre de novo, para não gravar por cima com o que era antes.
+  addEventListener('pageshow', (e) => { if (e.persisted && lerLocal(E.CHAVE)?.atualizadoEm !== E.obter().atualizadoEm) location.reload(); });
   vigiarTeclado();
   raiz.render(<App />);
   N.iniciar();

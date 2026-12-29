@@ -1,0 +1,5 @@
+{
+  "extends": "../prato/tsconfig.json",
+  "compilerOptions": { "types": ["../prato/node_modules/vite/client"], "paths": { "react": ["../prato/node_modules/@types/react"], "react/*": ["../prato/node_modules/@types/react/*"], "react-dom/*": ["../prato/node_modules/@types/react-dom/*"] } },
+  "include": ["src"]
+}

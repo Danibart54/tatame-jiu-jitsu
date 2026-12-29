@@ -7,7 +7,7 @@ globalThis.localStorage = { getItem: (k) => guarda.get(k) ?? null, setItem: (k, 
 // As contas são TypeScript puro: o Node lê direto, sem montar nada.
 const R = new URL('../../public/prato/', import.meta.url), J = new URL('../../prato/src/', import.meta.url);
 const E = await import(new URL('nucleo/estado.ts', J)), A = await import(new URL('regras/alimentos.ts', J)), T = await import(new URL('regras/conversa.ts', J)), C = await import(new URL('regras/corpo.ts', J)), P = await import(new URL('regras/plano.ts', J)), K = await import(new URL('regras/cardapio.ts', J)), M = await import(new URL('regras/melhorar.ts', J)), { FONTES } = await import(new URL('regras/fontes.ts', J));
-const { montar } = await import('../prato/montar-alimentos.mjs'), { marcaDoCodigo } = await import('../prato/marca.mjs'), { atualizarPrato } = await import('../versionar.mjs'), W = await import('../../nuvem/prato/worker.mjs'), { somarDias } = await import('../../public/js/nucleo/datas.js');
+const { montar } = await import('../prato/montar-alimentos.mjs'), { marcaDoCodigo } = await import('../prato/marca.mjs'), { atualizarReact } = await import('../versionar.mjs'), W = await import('../../nuvem/prato/worker.mjs'), { somarDias } = await import('../../public/js/nucleo/datas.js');
 const publicado = readFileSync(new URL('data/alimentos.json', R), 'utf8'), base = JSON.parse(publicado).alimentos, H = '2026-12-29';
 A.definirBase(base);
 const perfil = { sexo: 'h', nascimento: '1995-05-10', altura: 178, objetivo: 'perder', ritmo: 'normal', rotina: 'sentado', treinosSemana: 3, minutosTreino: 60, metaPeso: 78, condicoes: [], evitar: [], refeicoesDia: 4, gastoMedido: 0 };
@@ -169,6 +169,13 @@ test('toda fonte tem endereço e diz o que o app usa; o plano só cita fonte que
   for (const m of readFileSync(new URL('telas/Plano.tsx', J), 'utf8').matchAll(/<F id="(\w+)"/g)) assert.ok(FONTES.some((f) => f.id === m[1]), m[1]);
 });
 
+test('a IA recebe os nomes da tabela, e todo nome volta para o próprio alimento', async () => {
+  const { NOMES } = await import('../../nuvem/prato/nomes.mjs'), { buscar, definirBase } = await import('../../prato/src/regras/alimentos.ts'), json = montar(), l = JSON.parse(json).alimentos;
+  definirBase(l);
+  assert.equal(NOMES, l.map((a) => a.n).join('; '), 'rode node tools/prato/montar-alimentos.mjs');
+  assert.deepEqual(l.filter((a) => { const [b] = buscar(a.n, 1); return b?.alimento.id !== a.id || b.certeza !== 1; }).map((a) => a.n), []);
+  for (const rota of ['comida', 'texto']) { let pedido; await W.pensar({ run: async (_, p) => { pedido = p; return { response: '{"itens":[]}' }; } }, rota, []); assert.ok(pedido.messages[0].content.includes(NOMES), rota); }
+});
 test('servidor: só sai o que tem a forma certa', () => {
   assert.deepEqual(W.acharJson('claro! ```json\n{"a":1}\n```'), { a: 1 });
   assert.throws(() => W.acharJson('não sei'));
@@ -199,7 +206,7 @@ test('servidor: sem login ou de outro site, nada passa', async () => {
 
 test('service worker em dia, e o do Tatame não toca no Prato', () => {
   const sw = readFileSync(new URL('sw.js', R), 'utf8').replaceAll('\r', '');
-  assert.equal(atualizarPrato(sw), sw, 'rode node tools/versionar.mjs');
+  assert.equal(atualizarReact(sw, 'prato'), sw, 'rode node tools/versionar.mjs');
   const raiz = readFileSync(new URL('../sw.js', R), 'utf8');
   assert.ok(raiz.includes("k.startsWith('tatame-')") && !/'prato\//.test(raiz));
 });

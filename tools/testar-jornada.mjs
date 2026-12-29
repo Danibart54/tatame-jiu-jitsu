@@ -1,0 +1,105 @@
+// Abre a Jornada no navegador com registros dos dois apps e usa como uma pessoa: treino, comida, corpo, ajuste do plano, texto malicioso e sem internet.
+// Uso: node tools/testar-jornada.mjs
+import assert from 'node:assert/strict';
+import { abrirNavegador } from './navegador.mjs';
+
+const n = await abrirNavegador({ cabecalhos: true }), { js, ate, enviar } = n, URL0 = `${n.origem}/jornada/`;
+const passo = (t) => console.log(`  ✓ ${t}`), clicar = (s) => js(`document.querySelector(${JSON.stringify(s)}).click()`);
+const escrever = (sel, v) => js(`(()=>{const e=document.querySelector('${sel}');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(e,${JSON.stringify(v)});e.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+const ver = (t) => ate(`document.body.innerText.includes(${JSON.stringify(t)})`), tatame = (c) => js(`(()=>{const e=JSON.parse(localStorage.getItem('tatame.progresso.v1'));return ${c}})()`), prato = (c) => js(`(()=>{const e=JSON.parse(localStorage.getItem('prato.dados.v1'));return ${c}})()`);
+const DIA = "const D=(n)=>{const d=new Date();d.setDate(d.getDate()-n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};";
+try {
+  await enviar('Page.addScriptToEvaluateOnNewDocument', { source: 'window.__erros=[];addEventListener("error",e=>__erros.push(e.message));addEventListener("unhandledrejection",e=>__erros.push(String(e.reason?.message??e.reason)));addEventListener("securitypolicyviolation",e=>__erros.push("politica: "+e.blockedURI));' });
+  await enviar('Page.navigate', { url: URL0 });
+  assert.ok(await ate('document.querySelectorAll(".tranca button").length===7'), 'não abriu');
+  assert.ok(await ver('Falta o seu perfil no Prato'));
+  passo('sem registro nenhum, abre e diz o que falta');
+
+  await clicar('[data-treino]');
+  assert.ok(await ate('document.querySelector("[data-form-treino]")'));
+  await js('document.querySelector("[data-form-treino]").requestSubmit()');
+  assert.ok(await ver('Treino registrado.'));
+  assert.deepEqual(await tatame('[e.treinos.length,e.treinos[0].duracaoMin,e.treinos[0].tipos.join(),e.treinos[0].dor]'), [1, 60, 'aula,rola', 'nao']);
+  assert.ok(await ver('1h de treino'));
+  await clicar('.toast-acao');
+  assert.ok(await ver('Sem treino'));
+  assert.equal(await tatame('e.treinos.length'), 0);
+  passo('treino vai para o Tatame, e dá para desfazer');
+
+  await escrever('#comi', 'almocei 2 ovos e 1 banana');
+  await js('document.querySelector(".barra-anotar").requestSubmit()');
+  assert.ok(await ver('Almoço:'));
+  assert.equal(await prato('Object.values(e.comidas).filter(x=>!x.excluido).length'), 2);
+  await clicar('[data-agua]');
+  assert.ok(await ate('Object.values(JSON.parse(localStorage.getItem("prato.dados.v1")).agua)[0]?.ml===250'));
+  await js('document.querySelectorAll(".perguntas fieldset").forEach(f=>f.querySelector("button:last-child").click())');
+  assert.ok(await ver('Hoje é dia de cuidar'), 'a dor não mandou no conselho');
+  assert.deepEqual(await tatame('Object.values(e.alem.dias).map(x=>[x.sono,x.energia,x.dor])'), [[2, 2, 2]]);
+  passo('comida e água vão para o Prato, e o corpo vai para o Tatame');
+
+  // Dois meses de registros, com texto malicioso no que é escrito à mão e plano que não bate com a vida real.
+  await js(`(()=>{${DIA}const mau='"><img src=x onerror=window.__furou=1>',p=JSON.parse(localStorage.getItem('prato.dados.v1')),t=JSON.parse(localStorage.getItem('tatame.progresso.v1')),q='2020-01-01T00:00:00Z';
+    Object.assign(p.perfil,{sexo:'h',nascimento:'1995-05-10',altura:178,objetivo:'perder',treinosSemana:5,editadoEm:'2030-01-01'});
+    for(let i=0;i<60;i++){p.comidas['c'+i]={data:D(i),refeicao:'almoco',kcal:2000,p:140,c:120,g:60,fibra:20,gramas:100,nome:mau,alimentoId:'',origem:'',editadoEm:q};if(i%4===0)p.medidas['m'+i]={data:D(i),peso:85+i*0.02,editadoEm:q};if(i%20===1)p.medidas['f'+i]={data:D(i),cintura:92+i*0.05,pescoco:39,editadoEm:q};
+      if(i&&i%4===0)t.treinos.push({id:'t'+i,data:D(i),criadoEm:D(i)+'T12:00:00Z',editadoEm:q,tecnicaIds:[],tipos:['aula'],kimono:'gi',intensidade:mau,duracaoMin:60,dor:'nao',caderno:mau});}
+    t.planos[D(0)]={tecnicaId:'S04'};t.alem.dias={};localStorage.setItem('prato.dados.v1',JSON.stringify(p));localStorage.setItem('tatame.progresso.v1',JSON.stringify(t));})()`);
+  await enviar('Page.navigate', { url: `${URL0}?${Math.random()}#/hoje` });
+  assert.ok(await ate('document.querySelector("[data-ligacao=treinos] button")'), 'a ligação dos treinos não apareceu');
+  await clicar('[data-ligacao=treinos] button');
+  assert.ok(await ver('Plano do Prato atualizado.'));
+  assert.equal(await prato('e.perfil.treinosSemana'), 2);
+  await js('[...document.querySelectorAll(".toast-acao")].at(-1).click()');
+  assert.ok(await ate('JSON.parse(localStorage.getItem("prato.dados.v1")).perfil.treinosSemana===5'), 'desfazer não voltou o plano');
+  passo('a ligação acerta o plano do Prato, e dá para desfazer');
+
+  await clicar('.lado-tatame .atalho');
+  assert.ok(await ate('location.hash==="#/tecnica/S04" && location.pathname==="/" && document.querySelector("#conteudo h2")'), 'o foco não abriu a ficha no Tatame');
+  await js('history.back()');
+  assert.ok(await ate('location.pathname==="/jornada/" && document.querySelector(".tranca")'), 'voltar do Tatame não trouxe a Jornada');
+  await clicar('.abas a[href="/#/hoje"]');
+  assert.ok(await ate('location.pathname==="/" && document.querySelector("#conteudo h2")'));
+  await js(`(async()=>{const E=await import('/js/nucleo/estado.js'),D=await import('/js/nucleo/datas.js');E.salvarTreino({data:D.hoje(),tipos:['aula'],duracaoMin:'90',intensidade:'media',dor:'nao',tecnicaIds:[]});})()`);
+  await js('history.back()');
+  assert.ok(await ate('location.pathname==="/jornada/" && document.querySelector(".lado-tatame")?.innerText.includes("1h30 de treino")'), 'o treino feito no Tatame não apareceu ao voltar');
+  passo('o foco abre a ficha no Tatame, e o que muda lá aparece ao voltar');
+
+  await js('document.querySelectorAll(".tranca button")[2].click()');
+  assert.ok(await ate('!document.querySelector("#comi") && document.querySelector(".palco-topo button")'), 'dia passado não abriu');
+  await clicar('.palco-topo button');
+  assert.ok(await ate('document.querySelector("#comi")'));
+  for (const [largura, h] of [[390, 'hoje'], [320, 'hoje'], [320, 'evolucao'], [820, 'hoje'], [820, 'evolucao'], [390, 'evolucao']]) {
+    await enviar('Emulation.setDeviceMetricsOverride', { width: largura, height: 700, deviceScaleFactor: 1, mobile: true });
+    await js(`location.hash='#/${h}'`);
+    assert.ok(await ate(`document.title.startsWith('${h === 'hoje' ? 'Hoje' : 'Evolução'}')`));
+    await new Promise((r) => { setTimeout(r, 150); });
+    const r = await js(`({largo:document.documentElement.scrollWidth>innerWidth,sem:[...document.querySelectorAll('button,a,input')].filter(e=>e.offsetParent&&!(e.textContent.trim()||e.getAttribute('aria-label'))).length,pequenos:[...document.querySelectorAll('button,nav a,.botao,input')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<43).map(e=>e.className),lixo:/undefined|NaN|\\[object/.test(document.body.innerText)})`);
+    assert.deepEqual(r, { largo: false, sem: 0, pequenos: [], lixo: false }, `${h} em ${largura}`);
+  }
+  assert.equal(await js('document.querySelectorAll(".faixa svg").length'), 6 - await js('document.querySelectorAll(".faixa > .apoio").length'));
+  await clicar('.passo-semana button');
+  assert.ok(await ver('Semana de '));
+  assert.equal(await js('window.__furou'), undefined, 'texto virou código');
+  passo('telas: sem código injetado, sem estouro, tudo com nome e tamanho de dedo');
+
+  // Os dois apps na nuvem ao mesmo tempo: cada um envia o seu documento, e o treino daqui chega ao do Tatame.
+  await js(`localStorage.setItem('tatame.nuvem.teste','1');localStorage.setItem('tatame.nuvem.teste.logado','1');localStorage.setItem('prato.nuvem.teste','1');localStorage.removeItem('tatame.nuvem.teste.dados');localStorage.removeItem('prato.nuvem.teste.dados')`);
+  await js("location.hash='#/hoje'"); await enviar('Page.reload');
+  assert.ok(await ate('document.querySelector("[data-treino]")') && await ate('localStorage.getItem("tatame.nuvem.teste.dados") && localStorage.getItem("prato.nuvem.teste.dados")'), 'um dos dois não subiu');
+  const antes = await tatame('e.treinos.length');
+  await clicar("[data-treino]"); await ate('document.querySelector("[data-form-treino]")');
+  await js('document.querySelector("[data-form-treino]").requestSubmit()');
+  assert.ok(await ate(`JSON.parse(localStorage.getItem("tatame.nuvem.teste.dados")).treinos.length===${antes + 1}`), 'o treino não chegou à nuvem do Tatame');
+  assert.ok(await js('!("treinos" in JSON.parse(localStorage.getItem("prato.nuvem.teste.dados")))'));
+  await clicar('[data-conta]'); assert.ok(await ver('Aluno de teste')); await clicar('[data-fechar]');
+  await js("location.hash='#/evolucao'");
+  passo('nuvem: cada app envia o seu documento, com uma conta só');
+
+  assert.ok(await ate('navigator.serviceWorker.controller'), 'service worker não assumiu');
+  const erros = (await js('window.__erros')).filter((e) => !/dynamically imported|gstatic|Failed to fetch/.test(e));
+  assert.deepEqual(erros, []);
+  await n.derrubar();
+  await enviar('Page.reload');
+  assert.ok(await ate('document.querySelectorAll(".faixa").length===6'), 'não abriu sem internet');
+  passo('abre com os dados sem internet e sem erro no console');
+  console.log('\nJornada: tudo certo.');
+} finally { await n.fechar(); }

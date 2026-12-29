@@ -1,0 +1,41 @@
+// Junta os dois apps para as telas: uma leitura só, com as regras de cada um.
+import * as E from '../../prato/src/nucleo/estado.ts';
+import { gorduraAtual, planoAtual } from '../../prato/src/nucleo/contexto.ts';
+import { idade, repouso, ritmoPeso, serieGordura } from '../../prato/src/regras/corpo.ts';
+import { entender } from '../../prato/src/regras/conversa.ts';
+import type { Dia } from '../../prato/src/tipos.ts';
+import { hoje, somarDias } from '../../public/js/nucleo/datas.js';
+import * as T from './tatame.ts';
+import { juntarDias, juntarPesos, juntarSemanas, type DiaJunto } from './regras/dias.ts';
+import { ligar, type Ligacao } from './regras/ligacoes.ts';
+
+export const pesagens = () => juntarPesos(E.medidas(), T.pesos());
+/** O plano é o do Prato, sem outra conta: os dois apps mostram sempre as mesmas metas. */
+export const planoPronto = () => { const p = planoAtual(); return p && !p.impedido ? p : null; };
+function repousoAtual() {
+  const pf = E.obter().perfil, peso = pesagens().at(-1)?.peso;
+  return peso && pf.sexo && pf.altura ? repouso({ sexo: pf.sexo, peso, altura: pf.altura, anos: idade(pf.nascimento, hoje()), gordura: gorduraAtual() }) : 1500;
+}
+export const dias = (inicio: Dia, fim: Dia): DiaJunto[] => juntarDias({ treinos: T.treinos(), analises: T.analisesDoDia, contou: T.contou, corpo: T.corpoDoDia, comidas: E.lista('comidas'), agua: E.aguaDoDia, repouso: repousoAtual() }, inicio, fim);
+export const semanas = (n = 12) => { const s = T.series(n); return juntarSemanas(s, dias(s[0].seg, hoje()), pesagens(), E.medidas(), E.obter().perfil); };
+
+export function ligacoes(): Ligacao[] {
+  const h = hoje(), pf = E.obter().perfil, pesos = pesagens(), ts = T.treinos().map((t) => t.data).sort(), desde = somarDias(h, -14);
+  const doeu = new Set(T.treinos().filter((t) => t.dor === 'sim' && t.data > desde).map((t) => t.data));
+  for (let i = 0; i < 14; i++) { const d = somarDias(h, -i); if (T.corpoDoDia(d).dor === 2) doeu.add(d); }
+  return ligar({ dias: dias(somarDias(h, -90), h), treinosDesde: ts[0] ?? null, plano: planoPronto(), perfil: pf, peso: pesos.at(-1)?.peso ?? 0, ritmo: ritmoPeso(pesos, h), exame: T.exame()?.data ?? null, gordura: serieGordura(E.medidas(), pf)[0]?.pontos ?? [], hoje: h, diasComDor: doeu.size });
+}
+
+/** O recado do campo de anotar. Comida, peso e água entram aqui; o resto é conversa do Prato. */
+export function anotar(texto: string): { texto: string; desfazer?: () => void; href?: string } {
+  const d = new Date(), h = hoje(), r = entender(texto, { hora: d.getHours() + d.getMinutes() / 60 }), n = (x: number) => (Math.round(x * 10) / 10).toLocaleString('pt-BR');
+  if (r.tipo === 'peso') { const antes = E.medidas().find((m) => m.data === h)?.peso; E.medir(h, { peso: r.kg }); return { texto: `Peso de ${n(r.kg)} kg guardado.`, ...(antes ? { desfazer: () => E.medir(h, { peso: antes }) } : {}) }; }
+  if (r.tipo === 'agua') { E.beber(r.ml, h); return { texto: `Mais ${r.ml} ml de água.`, desfazer: () => E.beber(-r.ml, h) }; }
+  if (r.tipo === 'comida') {
+    const certos = r.itens.filter((i) => i.alimento !== null), faltam = r.itens.length - certos.length;
+    if (!certos.length) return { texto: `Não achei “${r.itens[0].texto}” na tabela. No Prato dá para buscar ou cadastrar.`, href: '/prato/#/conversa' };
+    const ids = E.guardarVarios('comidas', certos.map((i) => ({ ...i, data: h, refeicao: r.refeicao, origem: 'jornada' })));
+    return { texto: `${E.nomeRefeicao(r.refeicao)}: ${Math.round(E.somar(certos).kcal).toLocaleString('pt-BR')} kcal.${faltam ? ` Faltou ${faltam === 1 ? 'um item' : `${faltam} itens`} que não achei.` : ''}`, desfazer: () => E.excluir('comidas', ids), ...(faltam ? { href: '/prato/#/conversa' } : {}) };
+  }
+  return { texto: 'Isso eu deixo para a conversa do Prato.', href: '/prato/#/conversa' };
+}

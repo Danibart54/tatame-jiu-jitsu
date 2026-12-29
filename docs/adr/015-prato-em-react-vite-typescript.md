@@ -17,7 +17,7 @@ As contas não conhecem o React: dá para testar sem navegador e, um dia, levar 
 
 ## Como a montagem não fica velha
 
-A publicação envia o que está no Git, então `public/prato/` é versionado. `npm run build` confere os tipos, monta e grava em `prato/montagem.json` a impressão digital do código. O teste refaz a conta e reprova se alguém mudou o código sem montar. Assim o GitHub não precisa instalar o React.
+A publicação envia o que está no Git, então `public/prato/` é versionado. `npm run build` confere os tipos, monta e grava em `prato/montagem.json` (e `jornada/montagem.json`, ADR 017) a impressão digital do código. O teste refaz a conta e reprova se alguém mudou o código sem montar. Assim o GitHub não precisa instalar o React.
 
 Os arquivos montados têm nome fixo, porque o service worker lista cada um.
 

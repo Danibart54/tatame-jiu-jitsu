@@ -37,7 +37,9 @@ function pontos({ x, nomes, partes, principal }: Entrada, q: string[], alvo: str
 export function buscar(texto: string, max = 12): { alimento: Alimento; certeza: number }[] {
   const q = palavras(texto), alvo = q.join(' ');
   if (!q.length) return [];
-  return indice.map((i) => ({ alimento: i.x, p: pontos(i, q, alvo) })).filter((r) => r.p > 12).sort((a, b) => b.p - a.p || a.alimento.n.length - b.alimento.n.length).slice(0, max)
+  // Nome igual letra por letra vem antes: “com gordura” e “sem gordura” só diferem em palavras de ligação.
+  const igual = simples(texto);
+  return indice.map((i) => ({ alimento: i.x, p: pontos(i, q, alvo) + (simples(i.x.n) === igual ? 50 : 0) })).filter((r) => r.p > 12).sort((a, b) => b.p - a.p || a.alimento.n.length - b.alimento.n.length).slice(0, max)
     .map((r) => ({ alimento: r.alimento, certeza: r.p >= 100 ? 1 : Math.min(0.95, r.p / 80) }));
 }
 

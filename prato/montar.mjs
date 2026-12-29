@@ -1,13 +1,14 @@
-// Monta o Prato: npm run build (na pasta prato/). Confere os tipos, gera public/prato, anota de que código ele saiu e atualiza a lista do service worker.
+// Monta o Prato e a Jornada: npm run build (na pasta prato/). Confere os tipos, gera public/prato e public/jornada,
+// anota de que código cada um saiu e atualiza as listas dos service workers.
 import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { build } from 'vite';
-import { marcaDoCodigo } from '../tools/prato/marca.mjs';
+import { APPS, marcaDoCodigo } from '../tools/prato/marca.mjs';
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
-execFileSync(process.execPath, ['../tools/prato/montar-alimentos.mjs'], { stdio: 'inherit' });
-execFileSync(process.execPath, ['node_modules/typescript/bin/tsc', '-p', '.'], { stdio: 'inherit' });
-await build();
-writeFileSync('montagem.json', `${JSON.stringify({ codigo: marcaDoCodigo() })}\n`);
-execFileSync(process.execPath, ['../tools/versionar.mjs'], { stdio: 'inherit' });
+const node = (...a) => execFileSync(process.execPath, a, { stdio: 'inherit' });
+node('../tools/prato/montar-alimentos.mjs');
+for (const app of APPS) node('node_modules/typescript/bin/tsc', '-p', `../${app}`);
+for (const app of APPS) { await build({ mode: app }); writeFileSync(`../${app}/montagem.json`, `${JSON.stringify({ codigo: marcaDoCodigo(app) })}\n`); }
+node('../tools/versionar.mjs');
