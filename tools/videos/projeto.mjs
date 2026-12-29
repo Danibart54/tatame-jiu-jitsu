@@ -52,10 +52,10 @@ function arquitetura(arquivos,{ler,indicar,registrar}) {
   const presentes=new Set(arquivos);
   const hosting=ler('firebase.json',true)?.hosting;
   if(hosting?.public!=='public') indicar('firebase.json','Restrinja o Hosting à pasta public.',true);
-  // Cada app tem o service worker dele: o do Prato responde por public/prato/, o do Tatame pelo resto.
+  // Cada app tem o service worker dele: Prato e Jornada respondem pela pasta deles, o do Tatame pelo resto.
   const listaDe=(sw)=>new Set([...((presentes.has(sw)?ler(sw):'').match(/\bARQUIVOS\s*=\s*\[([\s\S]*?)\]/)?.[1]??'').matchAll(/['"]([^'"]+)['"]/g)].map(m=>posix.join(posix.dirname(sw),m[1])));
-  const SWS=['public/sw.js','public/prato/sw.js'], caches=new Map(SWS.map(sw=>[sw,listaDe(sw)]));
-  const donoDe=arq=>arq.startsWith('public/prato/')?SWS[1]:SWS[0];
+  const SWS=['public/sw.js','public/prato/sw.js','public/jornada/sw.js'], caches=new Map(SWS.map(sw=>[sw,listaDe(sw)]));
+  const donoDe=arq=>SWS.slice(1).find(sw=>arq.startsWith(posix.dirname(sw)+'/'))??SWS[0];
   for(const [sw,cache] of caches) for(const arq of cache) {
     if(!arq.endsWith('/') && !presentes.has(arq)) indicar(sw,'Remova do cache ou restaure '+arq+'.',true);
   }

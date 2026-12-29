@@ -1,7 +1,7 @@
 import { acompanharVirada, hoje } from './nucleo/datas.js';
 import { carregarBase, base } from './nucleo/dados.js';
 import * as E from './nucleo/estado.js';
-import { criarArmazenamento, registrarErro } from './nucleo/armazenamento.js';
+import { criarArmazenamento, lerLocal, registrarErro } from './nucleo/armazenamento.js';
 import { aplicarTema } from './nucleo/tema.js';
 import { toast, ICONES } from './nucleo/ui.js';
 import { cuidarDoFoco, focarTela } from './nucleo/leitor.js';
@@ -229,6 +229,8 @@ async function iniciar() {
     if (tela.dataset.diaHoje !== hoje()) desenhar();
   }
   acompanharVirada(atualizarDia);
+  // Voltou da Jornada, que também registra treino: abre de novo, para não gravar por cima com o que era antes.
+  window.addEventListener('pageshow', (e) => { if (e.persisted && lerLocal('tatame.progresso.v1')?.atualizadoEm !== E.obter().atualizadoEm) location.reload(); });
   E.aoSalvar(() => {
     const of = E.sequenciaDias();
     if (of.hojeFeito && !hojeContava) toast(`${of.atual} dia(s) seguidos! Hoje já conta.`);

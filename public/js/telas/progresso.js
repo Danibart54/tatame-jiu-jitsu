@@ -200,6 +200,7 @@ const recadoPrato = () => `<aside class="recado-prato" aria-label="Prato, app de
       <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#FFFFFF"/><g stroke="#FFFFFF" stroke-width="3"><path d="M50 50V14a36 36 0 0 1 31.200 54z" fill="#B01E63"/><path d="M50 50l31.200 18a36 36 0 0 1-62.400 0z" fill="#D79E0B"/><path d="M50 50L18.800 68A36 36 0 0 1 50 14z" fill="#4A5FC1"/></g><circle cx="50" cy="50" r="13" fill="#FFFFFF"/></svg>
       <p>O próximo rola começa no prato.</p>
       <a class="botao" href="prato/#/hoje">Bora comer bem ${ICONES.seta}</a>
+      <a class="recado-jornada" href="jornada/#/hoje">Ver treino e comida juntos</a>
     </aside>`;
 
 export function renderProgresso(el, irPara) {

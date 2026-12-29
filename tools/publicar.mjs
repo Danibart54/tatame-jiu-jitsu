@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { cabecalhosDe } from './navegador.mjs';
-import { atualizar, atualizarPrato } from './versionar.mjs';
+import { atualizar, APPS_REACT, atualizarReact } from './versionar.mjs';
 
 const raiz = fileURLToPath(new URL('..', import.meta.url)), SITE = 'https://jiu-jitsu-machine.web.app/', win = process.platform === 'win32';
 const env = { ...process.env, ...(win ? { Path: `${process.env.Path ?? process.env.PATH};C:\\Program Files\\Git\\cmd;C:\\Program Files\\GitHub CLI` } : {}) };
@@ -29,7 +29,7 @@ async function comparar() {
     }
   }));
   // A proteção do site são os cabeçalhos do firebase.json: sem eles no ar, a publicação não está pronta.
-  for (const p of ['/', '/index.html', '/js/app.js', '/prato/']) {
+  for (const p of ['/', '/index.html', '/js/app.js', '/prato/', '/jornada/']) {
     const h = (await fetch(SITE + p.slice(1), { method: 'HEAD', cache: 'no-store' }).catch(() => null))?.headers;
     for (const [k, v] of Object.entries(cabecalhosDe(p))) if (h?.get(k) !== v) diferentes.push(`cabeçalho ${k} em ${p}`);
   }
@@ -52,8 +52,7 @@ const escondidos = git('status', '--porcelain', '--ignored', 'public').split('\n
 if (escondidos.length) parar(`há arquivo ignorado pelo Git dentro de public/: ${escondidos.slice(0, 5).join(', ')}`);
 const sw = readFileSync(raiz + 'public/sw.js', 'utf8');
 if (atualizar(sw).replace(/\r/g, '') !== sw.replace(/\r/g, '')) parar('sw.js desatualizado: rode node tools/versionar.mjs.');
-const swPrato = readFileSync(raiz + 'public/prato/sw.js', 'utf8').replace(/\r/g, '');
-if (atualizarPrato(swPrato) !== swPrato) parar('prato/sw.js desatualizado: rode node tools/versionar.mjs.');
+for (const app of APPS_REACT) { const s = readFileSync(`${raiz}public/${app}/sw.js`, 'utf8').replace(/\r/g, ''); if (atualizarReact(s, app) !== s) parar(`${app}/sw.js desatualizado: rode node tools/versionar.mjs.`); }
 // A curadoria grava na main no fim da rodada. Um envio no meio dela faz o GitHub recusar o dela (foi o que houve em 25/12/2026).
 const curadoriaAberta = () => JSON.parse(rodar('gh', ['run', 'list', '--workflow', 'curadoria.yml', '--json', 'status', '--limit', '5'])).some((r) => r.status !== 'completed');
 for (let i = 0; curadoriaAberta(); i++) {

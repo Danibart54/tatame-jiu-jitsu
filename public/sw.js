@@ -1,5 +1,5 @@
 // Service worker: app instalável e utilizável offline (os vídeos precisam de internet).
-const VERSAO = 'tatame-v104-98bd624813';
+const VERSAO = 'tatame-v105-98bd624813';
 const ARQUIVOS = [
   // Página e aparência
   './', 'css/alem.css', 'css/app.css', 'css/arvore.css', 'css/balanco.css', 'css/boneco.css', 'css/componentes.css', 'css/criador.css', 'css/faixas.css',
@@ -109,7 +109,7 @@ const DIRETO = false; // tools/servidor.mjs troca por true, para quem está mexe
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   // Só arquivos do próprio app; login e banco de dados (Firebase) nunca passam pelo cache.
-  if (DIRETO || e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.endsWith('/sw.js') || /^\/prato(\/|$)/.test(url.pathname)) return; // o Prato tem o service worker dele
+  if (DIRETO || e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.endsWith('/sw.js') || /^\/(prato|jornada)(\/|$)/.test(url.pathname)) return; // Prato e Jornada têm o service worker deles
   e.respondWith(caches.open(VERSAO).then(async (c) => {
     const guardado = await c.match(e.request);
     if (guardado) return guardado;
