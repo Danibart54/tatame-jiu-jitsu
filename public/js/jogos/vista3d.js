@@ -65,13 +65,13 @@ function andar() {
 const naFila = (f) => { if (fila.push(f) === 1) setTimeout(andar); };
 
 /** Desenho parado, sem botões. Só pinta quando aparece na tela. */
-export function miniatura(el, pose, { camera = [-26, 20], rotulo = '', proporcao = 0.7, poses = [pose], silhueta = false, sombra = true, margem = 0.05 } = {}) {
+export function miniatura(el, pose, { camera = [-26, 20], rotulo = '', proporcao = 0.7, poses = [pose], silhueta = false, sombra = true, nitidez = devicePixelRatio || 1, margem = 0.05 } = {}) {
   const canvas = document.createElement('canvas');
   canvas.className = 'boneco3d-mini';
   canvas.style.aspectRatio = `1 / ${proporcao}`;
   if (rotulo) { canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', rotulo); } else canvas.setAttribute('aria-hidden', 'true');
   el.replaceChildren(canvas);
-  const pintar = () => pintarEm(canvas, pose, { largura: canvas.clientWidth || 160, proporcao, giro: camera[0], altura: camera[1], poses, destaque: [], fino: Math.min(2, devicePixelRatio || 1), margem, silhueta, sombra });
+  const pintar = () => pintarEm(canvas, pose, { largura: canvas.clientWidth || 160, proporcao, giro: camera[0], altura: camera[1], poses, destaque: [], fino: Math.min(2, nitidez), margem, silhueta, sombra });
   if (!('IntersectionObserver' in globalThis)) { requestAnimationFrame(pintar); return canvas; }
   const olho = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { olho.disconnect(); naFila(() => { if (canvas.isConnected) pintar(); }); } }, { rootMargin: '200px' });
   olho.observe(canvas);

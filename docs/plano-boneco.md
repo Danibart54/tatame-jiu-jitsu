@@ -114,3 +114,20 @@ Em Jogar, o simulado sorteia cinco situações diferentes entre 13 cenas. Inclui
 Em Estudar, o painel de defesas considera os últimos 30 dias, incluindo hoje. Mostra os três ataques mais sofridos com defesa cadastrada, desempata pela última ocorrência e usa os vínculos publicados. Só entram finalizações identificadas. O cálculo usa os treinos já registrados, sem novo histórico ou chamadas externas.
 
 Para testar o fluxo completo em perfil descartável, use `node tools/testar-exame3d.mjs`. Para comparar as silhuetas e verificar as sombras, use `node tools/testar-volume.mjs`. Meça desempenho separadamente com `node tools/medir-uso.mjs`.
+
+## Lotes 5 a 8 · Galeria do exame
+
+Em **Estudar → Posições do exame em 3D**, selecione o grupo e toque na miniatura para girar a pose. O nome leva à ficha. A prévia permite abrir o movimento completo ou consultar técnicas relacionadas pelos vínculos cadastrados. As miniaturas aparecem também nos resultados da busca. O vídeo da ficha conserva a capa original.
+
+| Lote | Grupo | Técnicas |
+| --- | --- | --- |
+| 5 | Costas e montada | C01, C05, C06, S21, C08, S24, C11, C13, M03, M10 |
+| 6 | Passagens de guarda | P01, P02, P04, P05, P07, P08, P10, P13, P14, P17 |
+| 7 | Raspagens | R02, R04, R05, R06, R09, R11, R17, R20, R23, R25 |
+| 8 | Quedas e projeções | Q01, Q05, Q08, Q09, Q10, Q13, Q15, Q16, Q17, Q18 |
+
+Os 283 quadros incluem as versões de erro. Os pares C01/S09, C06/S21, C08/S24, Q01/Q15 e Q05/Q13 usam os roteiros de ataque e defesa existentes. Em técnicas com variações, o desenho representa uma execução possível.
+
+Para refazer a [folha de miniaturas](../tools/boneco/capas-05-08.png), use `node tools/boneco/capas.mjs` depois da montagem e do ajuste dos focos. O programa testa a profundidade do contato e a área visível dos dois corpos, preservando as vistas ajustadas após inspeção. Ele gera o módulo compacto de índices e ângulos a partir das poses existentes. A folha de conferência fica fora do pacote público.
+
+Para testar, rode `node tools/boneco/focos.mjs`, `node --test tools/testes/visual.test.mjs` e `node tools/testar-exame3d.mjs`.

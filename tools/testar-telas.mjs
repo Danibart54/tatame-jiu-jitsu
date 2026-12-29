@@ -35,7 +35,7 @@ const rotas = nomes.map((n) => '#/' + n + (PARAM[n] ? '/' + PARAM[n] : ''));
 // Todas as poses passam pelos testes de unidade; no navegador basta uma ficha por bloco e as obrigatórias.
 const comBoneco=new Set(base.tecnicasComBoneco),blocos=new Set();
 const animadas=base.tecnicas.filter(t=>comBoneco.has(t.id)&&(t.obrigatoria||!blocos.has(t.bloco)&&blocos.add(t.bloco))).map(t=>'#/tecnica/'+t.id);
-const duplas = ['G04','G06','G07','M05','M07','G02','G05','L01'];
+const duplas = ['G04','G06','G07','M05','M07','G02','G05','L01','C01','C06','C08','Q01','Q05'];
 animadas.push(...duplas.map(id=>'#/tecnica/'+id));
 rotas.push(...animadas);
 // Cada assunto de Além do tatame é uma tela.
