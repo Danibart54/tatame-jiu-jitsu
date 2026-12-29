@@ -10,6 +10,8 @@ import { Trecho } from '../pecas/Video';
 
 const MODALIDADES: Record<string, string> = { gi: 'Kimono', nogi: 'Sem kimono' };
 export const eventoCurto = (l: any) => String(l.evento ?? '').split(' - ')[0];
+/** Outras grafias e apelidos vêm entre parênteses na base: ficam fora do título. */
+const semNota = (nome: string) => nome.replace(/\s*\([^)]*\)/g, '');
 const atletas = (l: any) => (l.atletas ?? []).map((a: any) => a.nome).join(' x ');
 
 function BotaoTrecho({ l, m, inteira = 'Ver a luta desde o início' }: { l: any; m?: any; inteira?: string }) {
@@ -61,8 +63,8 @@ export default function Lutas() {
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><p className="apoio m-0" role="status">{vistas.length === 1 ? '1 luta' : `${vistas.length} lutas`}</p><Atalho tom="leve" href="#/filme"><Icone nome="camera" />Analisar meu rola</Atalho></div>
       <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
         {vistas.map((l) => (
-          <Peca key={l.id ?? atletas(l) + l.ano} titulo={atletas(l)} ao_lado={<Selo>{MODALIDADES[l.modalidade] ?? l.modalidade}</Selo>} className="luta">
-            <p className="apoio m-0">{l.evento} · {l.ano}</p>
+          <Peca key={l.id ?? atletas(l) + l.ano} titulo={semNota(atletas(l))} ao_lado={<Selo>{MODALIDADES[l.modalidade] ?? l.modalidade}</Selo>} className="luta">
+            {semNota(atletas(l)) !== atletas(l) && <p className="apoio mb-1">Nomes completos: {atletas(l)}</p>}<p className="apoio m-0">{l.evento} · {l.ano}</p>
             {l.resultado && <p className="mt-2 mb-0"><strong>Resultado:</strong> {l.resultado.vencedor}, {l.resultado.metodo}.</p>}
             {!!l.licoes?.length && <><h4 className="mt-3">Lições</h4><ul className="licoes">{l.licoes.map((x: string) => <li key={x}>{x}</li>)}</ul></>}
             {(l.cadeias ?? []).map((c: any) => <p key={c.descricao} className="apoio mt-2 mb-0">{c.descricao}</p>)}

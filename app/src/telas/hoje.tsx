@@ -135,7 +135,7 @@ export default function Hoje() {
             <h4 className="letreiro m-0 text-[clamp(2rem,9.2vw,3.75rem)] text-balance [overflow-wrap:anywhere] lg:text-[clamp(2.5rem,4.2vw,3.75rem)]"><a className="text-inherit no-underline hover:underline" href={`#/tecnica/${destaque.id}`}>{destaque.nome}</a></h4>
             <p className="mt-3 mb-0 flex flex-wrap items-center gap-x-2 font-semibold">{destaque.posicao_partida}<span role="img" aria-label="leva a"><Icone nome="seta" className="size-5 text-sol" grosso={3.4} /></span>{destaque.posicao_chegada}</p>
           </div>
-          <PalcoVivo t={destaque} className="mx-auto -mt-7 mb-7 w-full max-w-[560px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:mb-auto lg:mr-0 lg:ml-10 lg:w-[calc(100%-2.5rem)] lg:max-w-none lg:self-center" />
+          <PalcoVivo t={destaque} className="mx-auto mt-1 mb-7 w-full max-w-[560px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:mb-auto lg:mr-0 lg:ml-10 lg:w-[calc(100%-2.5rem)] lg:max-w-none lg:self-center" />
           <div className="relative lg:col-start-1 lg:row-start-2 lg:self-end">
             {!guia && <p className="mt-0 mb-4 max-w-xl text-[.9375rem]">{porque}</p>}
             <div className="flex flex-wrap gap-2">
@@ -160,7 +160,7 @@ export default function Hoje() {
           <span><strong className="letreiro block text-[1.75rem]">{rascunhoNovo(data) ? 'Continuar treino não terminado' : treinou ? 'Registrar outro treino' : 'Registrar treino de hoje'}</strong>
             <span className="mt-2 block text-[.9375rem] font-medium">{treinou ? 'O de hoje está salvo e já conta na sequência.' : 'Leva 30 segundos. Conta o dia.'}</span></span>
         </button>
-        <a href="#/pretreino" className="encaixe flex min-h-[124px] flex-col justify-between rounded-peca bg-acao p-4 text-sobre-acao no-underline lg:col-span-2"><Icone nome="raio" className="size-7" grosso={2.4} /><span><strong className="block text-lg leading-tight font-bold">Ler antes do treino</strong><span className="text-sm">1 minuto</span></span></a>
+        <a href="#/pretreino" className="encaixe flex min-h-[124px] flex-col justify-between rounded-peca bg-[#1440C4] p-4 text-white no-underline [--foco:#FFC72E] lg:col-span-2"><Icone nome="raio" className="size-7" grosso={2.4} /><span><strong className="block text-lg leading-tight font-bold">Ler antes do treino</strong><span className="text-sm">1 minuto</span></span></a>
         <button type="button" data-revisar disabled={!pend.length} onClick={() => estudar('revisoes', {}, irPara)} className="encaixe flex min-h-[124px] cursor-pointer flex-col justify-between rounded-peca bg-peca p-4 text-left text-tinta disabled:cursor-default lg:col-span-2">
           <span className={cx('digito pt-1 text-[3.25rem]', pend.length ? 'text-[var(--coral-texto)]' : 'text-apoio')}>{pend.length}</span><span><strong className="block text-lg leading-tight font-bold">{pend.length === 1 ? 'Revisão' : 'Revisões'}</strong><span className="text-sm text-apoio">{pend.length ? 'Fazer agora' : 'Nada para hoje'}</span></span></button>
         <button type="button" data-pre-aula onClick={preAula} className="col-span-2 flex min-h-[84px] cursor-pointer items-center gap-4 rounded-peca bg-peca p-4 text-left text-tinta lg:col-span-4">
