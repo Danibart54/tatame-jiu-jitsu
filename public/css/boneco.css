@@ -145,3 +145,17 @@ main[data-tela="cadeia"] .cab-analise .mov-legenda { margin: 0; flex-wrap: nowra
 @media (max-width: 540px) {
   .mov-compara { grid-template-columns: minmax(0,1fr); }
 }
+
+/* Galeria do exame e prévias nos resultados da biblioteca. */
+.galeria-exame { margin-block: var(--e-2); }
+.galeria-exame label { display: flex; align-items: center; gap: var(--e-2); margin-top: var(--e-3); }
+.galeria-exame select { flex: 1; min-width: 0; min-height: 44px; }
+.grade-exame { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(120px, 100%),1fr)); gap: var(--e-3); }
+.grade-exame a { color: inherit; font-weight: 600; text-decoration: none; display: flex; align-items: center; min-height: 44px; font-size: .94rem; line-height: 1.25; }
+.capa-exame { display: block; width: 100%; aspect-ratio: 3 / 2; border: 1px solid var(--costura); background: var(--tatame); color: #102b50; padding: 0; border-radius: var(--raio-controle); cursor: zoom-in; }
+.capa-exame span { display: block; }
+.capa-exame:hover { border-color: var(--fita); }
+.resultado-exame { display: flex; align-items: center; gap: var(--e-2); min-width: 0; }
+.resultado-exame .item { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.resultado-exame .capa-exame { flex: 0 0 84px; width: 84px; }
+.grade-exame a:hover, .grade-exame a:focus-visible { text-decoration: underline; }

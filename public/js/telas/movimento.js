@@ -18,6 +18,11 @@ export const pares = [
   ['G02', 'S15', 1, 1, 'Una as mãos antes da extensão do braço e mantenha o peso à frente.'],
   ['G05', 'S17', 1, 1, 'Preserve a postura e feche os cotovelos antes do ajuste das pernas.'],
   ['L01', 'S23', 1, 1, 'Aproxime o cotovelo do corpo e vire para o parceiro antes da rotação.'],
+  ['C01', 'S09', 1, 1, 'Observe o controle do tronco antes da entrada dos ganchos.'],
+  ['C06', 'S21', 1, 1, 'Use as duas mãos para proteger o pescoço antes do fechamento.'],
+  ['C08', 'S24', 1, 1, 'Compare o controle da calça com a retirada da pegada.'],
+  ['Q01', 'Q15', 1, 1, 'Observe a altura do quadril e o controle da cintura durante a entrada.'],
+  ['Q05', 'Q13', 1, 1, 'Observe a posição das pernas antes da projeção.'],
 ];
 
 export function montarMovimento(el, t, banco, carregarPar, troca = null) {
