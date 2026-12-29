@@ -26,18 +26,26 @@ export function renderPosicoes(el, irPara) {
     return;
   }
   const faixas = posicoesPorFaixa();
+  // Conta uma vez por abertura do mapa, com o progresso atual do aluno.
+  const contagens = new Map(base.posicoes.map(p=>[p.id,{aprovadas:0,total:0}]));
+  for (const t of base.tecnicas) {
+    const c = contagens.get(posicaoDoTexto(t.posicao_partida)?.id);
+    if (!c) continue;
+    c.total++;
+    if (aprovada(t.id)) c.aprovadas++;
+  }
   faixaAberta ??= 'guarda';
   el.innerHTML = `
     <a class="voltar" href="#/estudar">${ICONES.voltar}Estudar</a>
     <h2 class="titulo-tela">Estou em…</h2>
     <p class="sutil">Escolha onde você está (ou onde ficou preso no rola) para ver o que fazer dali. O número mostra quantas técnicas daquela posição você já aprovou.</p>
     ${faixas.map((f) => {
-      const comAprovada = f.posicoes.filter((p) => contagemPosicao(p.id).aprovadas > 0).length;
+      const comAprovada = f.posicoes.filter((p) => contagens.get(p.id).aprovadas > 0).length;
       return `<details class="faixa-mapa" name="faixa-mapa" data-faixa="${f.id}"${f.id === faixaAberta ? ' open' : ''}>
         <summary><span class="faixa-nome">${esc(f.nome)}</span><span class="sutil pequeno">${comAprovada} de ${f.posicoes.length} posições com técnica aprovada</span></summary>
         <ul class="mapa-chips">
           ${f.posicoes.map((p) => {
-            const c = contagemPosicao(p.id);
+            const c = contagens.get(p.id);
             const rot = `${p.nome}: ${c.aprovadas} de ${c.total} técnicas aprovadas`;
             return `<li><a class="pos-chip${c.aprovadas ? '' : ' vazada'}" href="#/posicao/${esc(p.id)}" aria-label="${esc(rot)}">
               ${desenhoPosicaoHtml(p.id).replace('data-desenho', 'data-mudo data-desenho')}<span class="pos-nome">${esc(p.nome)}</span><span class="pos-conta" aria-hidden="true">${c.aprovadas}<span class="de">/${c.total}</span></span></a></li>`;

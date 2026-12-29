@@ -89,6 +89,7 @@ export function renderEstudar(el, irPara) {
     </section>` : ''}
     <div class="estudo-trilhas">
     ${painelDefesas()}
+    <details hidden class="cartao galeria-exame"></details>
     <a class="atalho-trilha" href="#/guias">Explorar ${base.guias.length} guias de estudo ${ICONES.seta}</a>
     <h3 class="titulo-trilhas">Trilhas</h3>
     ${trilhas.slice(0,2).map(tr => `<a class="atalho-trilha" href="#/trilha/${tr.id}">
@@ -171,6 +172,8 @@ export function renderEstudar(el, irPara) {
   });
   el.querySelectorAll('[data-aba-trilha]').forEach((b) => b.addEventListener('click', () => { abaTrilhas = b.dataset.abaTrilha; renderEstudar(el, irPara); el.querySelector(`[data-aba-trilha="${abaTrilhas}"]`).focus(); }));
 
+  const painel = el.querySelector('.galeria-exame');
+  let galeria, limparCapas;
   const input = el.querySelector('#busca-bib');
   const lista = el.querySelector('[data-bib]');
   el.querySelector('[data-perguntar]').onclick = () => irPara('#/professor', input.value.trim());
@@ -187,10 +190,12 @@ export function renderEstudar(el, irPara) {
     const quantidade = new Set(r.flatMap(t => t.videos.map(v => v.youtube_id))).size;
     resumo.textContent = !input.value.trim() ? '' : !r.length ? (guias.length ? 'Resultados em guias de estudo' : 'Nenhuma técnica encontrada.') :
       `${r.length === todas.length ? r.length : r.length + ' de ' + todas.length} técnica${todas.length === 1 ? '' : 's'} · ${quantidade} vídeo${quantidade === 1 ? '' : 's distintos'}`;
+    limparCapas?.();
     lista.innerHTML = r.map((t, i) => `
       ${i === dentro.length ? `<li class="apoio mt-3">Fora do foco “${esc(NOMES_FOCO[foco])}”</li>` : ''}
-      <li><a class="item" href="#/tecnica/${t.id}">${estadoIcone(t.id)}<span class="corpo"><span class="nome">${esc(t.nome)}</span><br>
+      <li class="resultado-exame">${galeria?.botaoCapa(t.id) ?? ''}<a class="item" href="#/tecnica/${t.id}">${estadoIcone(t.id)}<span class="corpo"><span class="nome">${esc(t.nome)}</span><br>
       <span class="meta">${esc(t.id)} · ${esc(nomeBloco(t.bloco))} · ${esc(NOMES_MODALIDADE[t.modalidade])} · ${t.videos.length} vídeo${t.videos.length === 1 ? '' : 's'}</span></span></a></li>`).join('');
+    limparCapas = galeria?.ligarCapas(lista);
   };
   for (const b of el.querySelectorAll('[data-busca-rapida]')) b.onclick = () => {
     input.value = b.textContent;
@@ -199,6 +204,14 @@ export function renderEstudar(el, irPara) {
   input.value = pesquisa;
   desenhar();
   input.addEventListener('input', desenhar);
+  // A busca textual continua disponível mesmo que o módulo 3D não carregue.
+  import('./galeria-exame.js').then(modulo => {
+    if (!painel.isConnected) return;
+    galeria = modulo;
+    galeria.montarGaleria(painel);
+    painel.hidden = false;
+    if (input.value.trim()) desenhar();
+  }, () => painel.remove());
 }
 
 export function renderTrilha(el, id, irPara) {

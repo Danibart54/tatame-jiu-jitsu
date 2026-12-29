@@ -79,7 +79,8 @@ function tela(el) {
     mexer(...SETAS[e.key].map((v) => v * PASSO));
   });
   ligarArrasto(el, cena);
-  pintar(el);
+  // Mostra primeiro a vista leve. pintarCena refina a imagem após 160 ms sem interação.
+  pintar(el, true);
   acoes(el);
 }
 

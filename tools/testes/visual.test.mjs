@@ -39,10 +39,10 @@ test('a triagem ignora parecer vencido e distingue divergência, espera e vídeo
   assert.equal(triagem([t],[],lote).resumo.semTrecho,1);
 });
 
-test('lotes 3 e 4 cobrem os oito pares do exame, incluindo reação e erros', async () => {
+test('lotes 3 a 8 cobrem os treze pares do exame, incluindo reação e erros', async () => {
   const { pares } = await import('../../public/js/telas/movimento.js');
   const ids = pares.flatMap(([a,d]) => [a,d]);
-  assert.equal(new Set(ids).size, 16);
+  assert.equal(new Set(ids).size, 26);
   const ler = nome => JSON.parse(readFileSync('public/data/' + nome + '.json'));
   const { tecnicas } = ler('tecnicas');
   for (const [a,d,ia,id,dica] of pares) {
@@ -70,4 +70,27 @@ test('reutilizar o trajeto mantém articulações, apoios e a troca de direção
       assert.deepEqual(transicao(p[a],p[b],t,memoria),transicao(p[a],p[b],t));
     }
   }
+});
+
+test('lotes 5 a 8 têm 40 capas do exame e 283 quadros com detalhe', async()=>{
+  const {lotes}=await import('../../public/js/jogos/capas-exame.js');
+  const ler=nome=>JSON.parse(readFileSync('public/data/'+nome+'.json'));
+  const {tecnicas}=ler('tecnicas'), ids=new Set();
+  assert.equal(lotes.length,4);
+  for(const [,grupo] of lotes) {
+    assert.equal(Object.keys(grupo).length,10);
+    for(const [id,[n,giro,altura]] of Object.entries(grupo)){
+      ids.add(id);
+      const t=tecnicas.find(t=>t.id===id);
+      assert.ok(t.bloco<=10);
+      const banco=ler('bonecos-'+String(t.bloco).padStart(2,'0'));
+      const s=banco.sequencias.find(s=>s.tecnica_id===id);
+      assert.ok(banco.poses[s.quadros[n].pose] && Number.isFinite(giro) && Number.isFinite(altura));
+      assert.equal(s.detalhes.length,s.quadros.length+s.erro.quadros.length);
+    }
+  }
+  assert.equal(ids.size,40);
+  const quadros=auditar([...ids]);
+  assert.equal(quadros.length,283);
+  assert.deepEqual(quadros.filter(x=>x.avisos.length),[]);
 });

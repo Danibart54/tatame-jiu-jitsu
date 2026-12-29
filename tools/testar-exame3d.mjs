@@ -10,7 +10,26 @@ for (const largura of [360,1280]) {
     await js(alvo+'.click()');
   };
   try {
-    await enviar('Page.navigate',{url:origem+'/#/jogar'});
+    await enviar('Page.navigate',{url:origem+'/#/estudar'});
+    await clicar('.galeria-exame summary');
+    for (let i=0;i<4;i++) {
+      await js(`{const s=document.querySelector('.galeria-exame select');s.value='${i}';s.dispatchEvent(new Event('change'))}`);
+      await conferir('document.querySelectorAll(".grade-exame button").length===10');
+      await js('document.querySelector(".grade-exame button").scrollIntoView({block:"center"})');
+      await conferir('document.querySelector(".grade-exame canvas")');
+      assert.ok(await js('document.documentElement.scrollWidth<=innerWidth+1'));
+    }
+    await clicar('.grade-exame [data-ampliar=Q05]');
+    await clicar('#folha [data-angulo=frente]');
+    await clicar('#folha [data-relacionada=Q13]');
+    await conferir('document.querySelector("#folha a")?.hash==="#/tecnica/Q13#movimento"');
+    await clicar('#folha [data-fechar]');
+    await js(`{const b=document.querySelector('#busca-bib');b.value='C06';b.dispatchEvent(new Event('input'))}`);
+    await clicar('[data-bib] [data-ampliar=C06]');
+    await clicar('#folha [data-relacionada=S21]');
+    await clicar('#folha a');
+    await conferir('document.querySelector("#movimento [data-papel=S21]")');
+    await js("location.hash='#/jogar'");
     await clicar('[data-exame3d] button');
     for (let i=0;i<5;i++){
       await conferir('document.querySelector("[data-cena] canvas")');
