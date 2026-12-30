@@ -21,6 +21,7 @@ export const TELAS: Record<string, ComponentType<any>> = {
   principio: lazy(() => import('./principio')),
   conserta: lazy(() => import('./conserta')),
   pretreino: lazy(() => import('./pretreino')),
+  semana: lazy(() => import('./semana')),
   sinta: lazy(() => import('./sinta')),
   filmar: lazy(() => import('./filmar')),
   domino: lazy(() => import('./domino')),

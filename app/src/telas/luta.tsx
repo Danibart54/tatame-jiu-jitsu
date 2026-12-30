@@ -9,6 +9,7 @@ import { toast } from '@tatame/nucleo/ui.js';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { irPara } from '../base/rota';
 import { Tela } from '../casca/Tela';
+import { CenaDaPergunta } from '../pecas/CenaDaPergunta';
 import { Alternativas } from '../pecas/Alternativas';
 import { Desenho } from '../pecas/Desenho';
 import { Dobra } from '../pecas/Dobra';
@@ -94,7 +95,7 @@ export default function LutaTela({ param }: Props) {
       {!!outras.length && <Dobra className="mt-3" titulo={`Cartas para outras posições (${outras.length})`}><ul className="outras">{outras.map((c: any) => { const t = tecnica(c.id); return <li key={c.id}>{t.nome}<span className="apoio">{B.ehDefesa(t) ? 'Entra quando ele atacar' : t.posicao_partida}</span></li>; })}</ul></Dobra>}</>;
   } else if (['pergunta', 'retorno', 'socorro'].includes(l.fase)) {
     const { j, pergunta: { q, ordem }, escolha } = l, feito = escolha != null, certo = feito && Number(escolha) === q.correta, socorro = l.fase === 'socorro';
-    corpo = <><p className="apoio m-0">{socorro ? 'Você não leu o golpe. Última chance, sua carta de defesa:' : 'Você jogou'}</p><h2 className="mb-2">{j.t.nome}</h2><p className="pergunta" tabIndex={-1} data-foco>{q.enunciado}</p>
+    corpo = <><p className="apoio m-0">{socorro ? 'Você não leu o golpe. Última chance, sua carta de defesa:' : 'Você jogou'}</p><h2 className="mb-2">{j.t.nome}</h2><p className="pergunta" tabIndex={-1} data-foco>{q.enunciado}</p><div className="mb-4"><CenaDaPergunta p={q} t={j.t} respondida={feito} /></div>
       <Alternativas titulo={q.enunciado} certa={String(q.correta)} escolha={escolha} opcoes={ordem.map((i: number) => ({ id: String(i), texto: q.alternativas[i] }))} aoEscolher={(op) => { const ok = Number(op) === q.correta; if (socorro) defender(ok, l.leitura, q.explicacoes[q.correta]); else mudar({ efeito: B.jogar(p, j.id, ok), escolha: op, fase: 'retorno' }); }} />
       {feito && <><Retorno certo={certo} titulo={certo ? 'A carta entrou' : 'A carta falhou'}>{q.explicacoes[escolha!]}{!certo && ` ${q.explicacoes[q.correta]}`}<p className="efeito">{certo ? efeito(l.efeito, true) : 'Você gastou fôlego e ele descansou.'}</p></Retorno>
         <Botao largo alto className="mt-3" data-seguir onClick={() => (p.fim ? encerrar() : vezDele())}>{p.fim ? 'Ver resultado' : 'Vez dele'}</Botao></>}</>;

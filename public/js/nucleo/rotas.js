@@ -2,7 +2,7 @@
 export const ABAS = ['hoje', 'estudar', 'jogar', 'calendario', 'progresso'];
 
 export const ROTAS = {
-  hoje: 'hoje', planejamento: 'hoje', mobilidade: 'hoje', pretreino: 'hoje', alem: 'hoje',
+  hoje: 'hoje', planejamento: 'hoje', mobilidade: 'hoje', pretreino: 'hoje', semana: 'hoje', alem: 'hoje',
   estudar: 'estudar', trilha: 'estudar', tecnica: 'estudar', analise: 'estudar', professor: 'estudar', guias: 'estudar', guia: 'estudar',
   arvore: 'estudar', laboratorio: 'estudar', simulado: 'estudar', caderno: 'estudar', lutas: 'estudar', posicoes: 'estudar', posicao: 'estudar', filme: 'estudar',
   jogar: 'jogar', luta: 'jogar', baralho: 'jogar', cadeia: 'jogar', domino: 'jogar', principio: 'jogar', simulador: 'jogar', conserta: 'jogar',

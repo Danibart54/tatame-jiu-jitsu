@@ -12,11 +12,13 @@ import { apagarRascunho, escopoRascunho, guardarRascunho, novaChave, rascunhoDoT
 import { EVENTOS_ROLA, FAIXAS, normalizarRolas, POSICOES_FINAL, sucessosDe } from '@tatame/regras/rolas.js';
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { abrirFolha, fecharFolha, pedirTecnica } from '../base/folha';
+import { preencher } from '@tatame/regras/fala.js';
 import { Dobra } from '../pecas/Dobra';
 import { Icone } from '../pecas/Icone';
 import { Botao, Chip, cx } from '../pecas/pecas';
 import { mostrarBalanco } from './balanco';
 import { EscolhaDeTecnicas } from './caderno';
+import { ConteComoFoi } from './contar';
 import { concluidas } from './missoes';
 import { RESULTADOS, resumoPlacar } from './placar';
 
@@ -158,6 +160,7 @@ function Formulario({ inicial, existente, sessao, fim, aoSalvar, recomecar }: { 
   return (
     <form ref={form} data-form data-form-treino onSubmit={salvar}>
       {sessao.retomadoEm && <div className="aviso-ajustes rascunho-treino"><p className="m-0">Continuando de onde você parou ({quando(sessao.retomadoEm)}).{sessao.mudouFora && <> <strong>Este treino mudou depois disso, em outro aparelho.</strong> Salvar aqui substitui aquela versão.</>}</p><Botao tom="leve" data-descartar onClick={() => { if (sessao.escopo !== escopoRascunho() || !confirm(edicao ? 'Descartar as alterações não salvas deste treino?' : 'Apagar este rascunho e começar do zero?')) return; fim.encerrado = true; apagarRascunho(sessao.chave); recomecar(); }}>{edicao ? 'Descartar alterações' : 'Começar do zero'}</Botao></div>}
+      {!edicao && <ConteComoFoi usar={(lido) => { setD((x: any) => { const novo: any = preencher(x, lido as any), sobra = lido.sobras.join('. '); return sobra ? { ...novo, tipos: novo.tipos.includes('rola') ? novo.tipos : [...novo.tipos, 'rola'], funcionouRola: [novo.funcionouRola, sobra].filter(Boolean).join('. ').slice(0, 160) } : novo; }); toast('Pronto. Confira abaixo e toque em Salvar treino.'); requestAnimationFrame(() => form.current?.querySelector('[data-placar]')?.scrollIntoView({ block: 'start' })); }} />}
       <label className="campo !mt-0" htmlFor="dia-treino">Dia do treino</label><input id="dia-treino" type="date" required min="2000-01-01" max={hoje()} defaultValue={d.data} aria-describedby="dia-por-extenso" onChange={(e) => trocarDia(e.target.value, e.target.validity.valid)} /><p className="apoio" id="dia-por-extenso">{dataLonga(d.data)}</p>
       <fieldset><legend>Posições do dia <span className="sutil font-normal">(uma ou mais)</span></legend><EscolhaDeTecnicas ids={d.tecnicaIds} aoMudar={(tecnicaIds) => mudar({ tecnicaIds })} titulo="Posição do dia" vazio="Escolher da base" mais="Outra posição" /></fieldset>
       <Grupo campo="tipos" legenda="Tipo de treino" dica="(marque todos que teve)" valor={d.tipos} escolher={tipo} />

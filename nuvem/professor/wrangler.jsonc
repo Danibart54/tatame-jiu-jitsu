@@ -1,0 +1,13 @@
+{
+  // Professor com IA do Tatame no Cloudflare (plano grátis). Publicar: npx wrangler@4.177.0 deploy --config nuvem/professor/wrangler.jsonc
+  "name": "tatame-professor",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // A IA roda na própria Cloudflare: sem chave e sem outro serviço no meio.
+  "ai": { "binding": "AI" },
+  // Só o contador de perguntas do dia. Sem id: o wrangler cria na primeira publicação.
+  "kv_namespaces": [{ "binding": "USO" }],
+  "observability": { "enabled": false }
+}

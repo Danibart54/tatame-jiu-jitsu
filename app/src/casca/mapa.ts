@@ -27,6 +27,7 @@ export const TELAS_NA_BUSCA = [
   t('guias', 'Guias de estudo', 'Movimentos em três passos', 'caderno'),
   t('mobilidade', 'Mobilidade', 'Sessões de 15 a 30 minutos', 'corpo'),
   t('alem', 'Além do tatame', 'Corpo, cabeça e cultura', 'coracao'),
+  t('semana', 'Resumo da semana', 'O que pegou e a prioridade', 'progresso'),
   t('pretreino', 'Antes do treino', 'Leitura de 1 minuto', 'raio'),
   t('progresso#meu-jogo', 'Meu jogo', 'Estilo, padrões e mapas', 'progresso'),
   t('progresso#jogo-medalhas', 'Conquistas', 'Faixas de estudo e marcos', 'trofeu'),

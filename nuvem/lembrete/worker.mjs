@@ -26,6 +26,14 @@ export function deveAvisar(m, agora) {
   const { dia, minuto } = relogio(agora, m.fuso), alvo = +m.hora.slice(0, 2) * 60 + +m.hora.slice(3);
   return minuto >= alvo && minuto < alvo + JANELA && m.feito !== dia && m.enviado !== dia ? dia : null;
 }
+/** No domingo, quem pediu recebe o aviso do resumo, mesmo com o dia já cumprido. Um aviso por dia: ele toma o lugar do outro. */
+export function avisoDaVez(m, agora) {
+  if (!m?.hora) return null;
+  const { dia } = relogio(agora, m.fuso);
+  if (m.semana === true && new Date(`${dia}T12:00:00Z`).getUTCDay() === 0) { const d = deveAvisar({ ...m, feito: undefined }, agora); return d && { dia: d, tipo: 'semana' }; }
+  const d = deveAvisar(m, agora);
+  return d && { dia: d, tipo: 'dia' };
+}
 export function inscricaoValida(x) {
   const s = x?.aparelho;
   let fusoOk = false;
@@ -94,6 +102,8 @@ export async function cifrar({ p256dh, auth }, mensagem) {
 
 const MENSAGENS = {
   dia: { titulo: 'Falta fechar o dia', texto: 'Uma rodada curta de quiz ou o registro do treino já conta.' },
+  // Nada do que foi treinado sai do aparelho: o resumo é montado lá, quando a pessoa abre.
+  semana: { titulo: 'Seu resumo da semana está pronto', texto: 'Um minuto para ver o que pegou e o que treinar agora.', abrir: 'semana' },
   teste: { titulo: 'Aviso funcionando', texto: 'É assim que o lembrete chega quando o dia ainda não contou.' },
 };
 /** Manda para todos os aparelhos do aluno. Devolve os que continuam valendo. */
@@ -163,7 +173,7 @@ async function atender(pedido, env) {
       dados.aparelhos = [...dados.aparelhos.filter((a) => a.endpoint !== endpoint), { endpoint, p256dh, auth }].slice(-APARELHOS);
       // Ligar depois do horário não dispara na hora: começa amanhã.
       const { dia, minuto } = relogio(Date.now(), corpo.fuso), passou = minuto >= +corpo.hora.slice(0, 2) * 60 + +corpo.hora.slice(3);
-      await gravar(kv, id, dados, { ...m, hora: corpo.hora, fuso: corpo.fuso, ...(passou ? { enviado: dia } : { enviado: undefined }) });
+      await gravar(kv, id, dados, { ...m, hora: corpo.hora, fuso: corpo.fuso, semana: corpo.semana === true || undefined, ...(passou ? { enviado: dia } : { enviado: undefined }) });
       return Response.json({ ok: true, hora: corpo.hora });
     }
     case 'POST /cumprido': {
@@ -203,19 +213,19 @@ export default {
     do {
       const pagina = await kv.list({ prefix: 'u:', cursor });
       for (const { name, metadata } of pagina.keys) {
-        const dia = deveAvisar(metadata, agora);
-        if (!dia) continue;
+        if (!avisoDaVez(metadata, agora)) continue;
         // Um aluno com problema não pode deixar os outros sem aviso.
         try {
           // A listagem pode vir atrasada: confere no registro se o dia não acabou de ser cumprido.
           const id = name.slice(2), { dados, m } = await ler(kv, id);
-          if (!deveAvisar(m, agora)) continue;
-          const { vivos, entregues } = await mandar(kv, dados.aparelhos, 'dia', agora);
+          const vez = avisoDaVez(m, agora);
+          if (!vez) continue;
+          const { vivos, entregues } = await mandar(kv, dados.aparelhos, vez.tipo, agora);
           // Serviço de aviso fora do ar: tenta na próxima rodada em vez de dar o dia por avisado.
           if (!entregues && vivos.length) continue;
           // O aluno pode ter mudado o horário ou ligado outro aparelho durante o envio: vale o que está guardado agora.
           const mortos = new Set(dados.aparelhos.filter((a) => !vivos.includes(a)).map((a) => a.endpoint)), atual = await ler(kv, id);
-          await gravar(kv, id, { aparelhos: atual.dados.aparelhos.filter((a) => !mortos.has(a.endpoint)) }, { ...atual.m, enviado: dia });
+          await gravar(kv, id, { aparelhos: atual.dados.aparelhos.filter((a) => !mortos.has(a.endpoint)) }, { ...atual.m, enviado: vez.dia });
         } catch { /* tenta de novo daqui a cinco minutos */ }
       }
       cursor = pagina.list_complete ? null : pagina.cursor;

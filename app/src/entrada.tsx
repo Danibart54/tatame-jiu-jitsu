@@ -34,7 +34,7 @@ function ligarRotas() {
 
 /** Telas que guardam algo pela metade: progresso vindo de outro aparelho não pode refazê-las. */
 const OCUPADAS = /planejamento|filme|analise|mobilidade|alem|cadeia|luta|principio|conserta|sombra|contato|antes|peso|filmar|sinta|domino|roleta|simulado|simulador|arvore|laboratorio|professor|tecnica/;
-const DE_CONTA = ['progresso', 'professor', 'calendario', 'planejamento', 'filme', 'caderno', 'pretreino'];
+const DE_CONTA = ['progresso', 'professor', 'calendario', 'planejamento', 'filme', 'caderno', 'pretreino', 'semana'];
 const redesenhar = refazerTela;
 
 async function iniciar() {
@@ -96,7 +96,7 @@ async function iniciar() {
     sw.addEventListener('controllerchange', completar);
     // No iPhone o app fica aberto por dias: ao voltar para ele, pergunta se há versão nova.
     document.addEventListener('visibilitychange', () => { if (!document.hidden) sw.getRegistration().then((r) => r?.update()).catch(() => {}); });
-    sw.addEventListener('message', (e) => { if (e.data === 'abrir-hoje') irPara('#/hoje'); });
+    sw.addEventListener('message', (e) => { if (e.data === 'abrir-hoje') irPara('#/hoje'); if (e.data === 'abrir-semana') irPara('#/semana'); });
     sw.register('sw.js').catch((e) => registrarErro(e, 'service worker'));
   }
 }
