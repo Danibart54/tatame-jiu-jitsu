@@ -23,7 +23,7 @@ test('a tabela publicada sai das fontes, sem alimento sem energia nem número ab
     assert.ok(x.g.every((v) => Number.isFinite(v) && v >= 0) && x.g[0] <= 900 && x.g[1] + x.g[2] + x.g[3] <= 102, x.n);
     // Energia e nutrientes contam a mesma história (álcool e fibra explicam a folga).
     const conta = x.g[1] * 4 + x.g[2] * 4 + x.g[3] * 9;
-    if (x.g[0] > 60 && !/destilado|cerveja|vinho|cachaça|fermento em pó/i.test(x.n)) assert.ok(conta > x.g[0] * 0.7 && conta < x.g[0] * 1.45, `${x.n}: ${x.g[0]} e ${Math.round(conta)}`);
+    if (x.g[0] > 60 && !/destilado|cerveja|vinho|cachaça|caipirinha|fermento em pó|farelo de aveia/i.test(x.n)) assert.ok(conta > x.g[0] * 0.7 && conta < x.g[0] * 1.45, `${x.n}: ${x.g[0]} e ${Math.round(conta)}`);
   }
 });
 
@@ -47,6 +47,27 @@ test('o que não está na tabela volta como dúvida, nunca vira outro alimento c
 test('pratos que faltavam: cada um acha o alimento dele, e o acebolado são dois', () => {
   for (const [frase, esperado] of [['purê de batata', 'Purê de batata'], ['1 pedaço de lasanha', 'Lasanha à bolonhesa'], ['2 fatias de pizza de calabresa', 'Pizza de calabresa'], ['1 fatia de pizza', 'Pizza de queijo'], ['frango à parmegiana', 'Frango à parmegiana'], ['pão torrado', 'Pão de forma torrado'], ['2 salsichas', 'Salsicha cozida'], ['1 sanduíche natural', 'Sanduíche de frango com salada'], ['batata cozida', 'Batata cozida'], ['ovo frito', 'Ovo frito'], ['6 nuggets', 'Nuggets de frango']]) assert.equal(comida(frase).itens[0].nome, esperado, frase);
   assert.deepEqual(nomes(comida('1 bife acebolado com arroz')).map((x) => x.replace(/ [\d.]+$/, '')), ['Bife de patinho grelhado', 'Cebola refogada', 'Arroz branco cozido']);
+});
+test('o que se come no Brasil está na tabela, e o que não está vira pergunta', () => {
+  const pratos = 'arroz parboilizado; risoto; arroz à grega; feijão branco; tutu de feijão; pirão; crepioca; pão sírio; pão na chapa; misto quente; bauru; x-salada; x-tudo; cachorro quente; escondidinho; panqueca de carne; torta de frango; quiche; bife à parmegiana; frango xadrez; moqueca; bobó de camarão; canja; caldo verde; galinhada; macarrão alho e óleo; vinagrete; salada de frutas; vitamina de banana; mingau de aveia; brigadeiro; pudim; bolo de cenoura; esfiha; pizza de frango com catupiry; batata recheada; sushi; temaki; hot roll; poke; sashimi; bacon; pernil; cupim; fraldinha; coração de galinha; ovo de codorna; gorgonzola; kefir; shitake; tâmara; coca zero; energético; cappuccino; gelatina; donut; doritos; costelinha de porco; linguiça calabresa; carne assada; hambúrguer caseiro; queijo coalho; proteína de soja; açaí com granola'.split('; ');
+  assert.deepEqual(pratos.filter((x) => (A.buscar(x, 1)[0]?.certeza ?? 0) < 0.9), []);
+  for (const x of ['caldo de mocotó', 'barra de proteína', 'maltodextrina']) assert.equal(comida(`comi 100 g de ${x}`).itens[0].alimento, null, `${x} não pode virar outra comida`);
+});
+test('receitas só usam ingrediente da tabela e rendem um peso possível', () => {
+  const { receitas } = JSON.parse(readFileSync(new URL('../../data/prato/receitas.json', import.meta.url), 'utf8'));
+  assert.equal(new Set(receitas.map((r) => r.id)).size, receitas.length);
+  for (const r of receitas) { const peso = Object.values(r.ingredientes).reduce((a, b) => a + b, 0); assert.ok(r.rende <= peso * 1.02 && r.rende >= peso * 0.78, `${r.n}: ${peso} g viram ${r.rende}`); assert.ok(r.d > 0 && r.a.length, r.n); }
+});
+test('toda troca do cardápio existe, respeita o que a pessoa evita e mantém o dia fechando', () => {
+  const G = Object.keys(K.NOME_GRUPO), pf = { ...perfil, metaPeso: 0 }, p = plano(pf), ruins = [];
+  for (const g of G) { const l = K.opcoes(g); assert.equal(new Set(l.map((o) => o[0])).size, l.length, `repetido em ${g}`); }
+  assert.ok(K.opcoes('prato').length >= 30 && K.opcoes('carbo').length >= 15 && K.opcoes('fruta').length >= 15);
+  assert.ok(K.opcoes('prato', ['animal']).every((o) => !/animal/.test(o[1])) && K.opcoes('pao', ['gluten']).length >= 3);
+  for (const [refeicao, grupos] of Object.entries({ cafe: ['manha', 'pao', 'fruta'], almoco: ['prato', 'carbo', 'feijao', 'legume', 'folha', 'gordura'], lanche2: ['tarde'] })) for (const g of grupos) for (const [id] of K.opcoes(g)) {
+    const d = K.montarSemana(p, pf, { [`seg.${refeicao}.${g}`]: id })[0], m = d.treino ? p.treino : p.descanso;
+    if (Math.abs(d.total.kcal - m.kcal) > m.kcal * 0.07 || d.total.p < m.p * 0.82) ruins.push(`${refeicao} ${g} ${A.alimento(id).n}: ${Math.round(d.total.kcal)} de ${m.kcal} kcal, ${Math.round(d.total.p)} de ${m.p} g`);
+  }
+  assert.deepEqual(ruins, []);
 });
 test('peso, água, resumo e desfazer não viram comida', () => {
   assert.deepEqual(comida('peso 82,4'), { tipo: 'peso', kg: 82.4 });
