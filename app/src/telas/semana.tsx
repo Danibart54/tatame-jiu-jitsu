@@ -2,7 +2,7 @@
 import { base, guiasDefesa, tecnica } from '@tatame/nucleo/dados.js';
 import { dataCurta, hoje, somarDias } from '@tatame/nucleo/datas.js';
 import * as E from '@tatame/nucleo/estado.js';
-import { comparar, resumoDaSemana, semanaDoResumo } from '@tatame/regras/semana.js';
+import { comparar, planoDaSemana, resumoDaSemana, semanaDoResumo } from '@tatame/regras/semana.js';
 import { useState } from 'react';
 import { useEstado } from '../base/estado';
 import { irPara } from '../base/rota';
@@ -14,6 +14,33 @@ import { abrirTreino } from './treino';
 
 const vezes = (n: number) => `${n} ${n === 1 ? 'vez' : 'vezes'}`;
 const horas = (m: number) => (m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? String(m % 60).padStart(2, '0') : ''}` : `${m} min`);
+
+function ProximosDias({ estado, data }: { estado: any; data: string }) {
+  const { plano, evolucao, exame, faltam, atrasadas } = planoDaSemana(estado, base.tecnicas, data);
+  const tipos: Record<string, string> = { defesa: 'Defesa', orientacao: 'Ataque sofrido', revisao: 'Revisão', exame: 'Exame', dificuldade: 'Treino', quiz: 'Quiz' };
+  return <div className="mt-4 grid gap-4" data-plano-semana>
+    <Peca titulo="Próximos 7 dias">
+      {exame && <p>Exame em {dataCurta(exame)} · {faltam} obrigatórias pendentes no seu foco.</p>}
+      {!!atrasadas && <p className="apoio">Revisões atrasadas ({atrasadas}). Tente lembrar os passos antes de abrir a ficha.</p>}
+      <ol className="lista">{plano.map((x: any) => {
+        const guia = x.guiaId && (guiasDefesa(x.ataqueId) as any[]).find(g => g.id === x.guiaId);
+        return <li key={x.id} className="py-3">
+          <span className="text-sm font-bold text-apoio">{x.data === data ? 'Hoje' : dataCurta(x.data)} · {tipos[x.tipo]}</span>
+          <a className="flex min-h-11 items-center text-lg font-bold" href={guia ? '#/guia/' + guia.id : '#/tecnica/' + x.id}>{guia?.nome ?? x.nome} →</a>
+          <p className="m-0 text-sm">{x.motivo}</p>
+        </li>;
+      })}</ol>
+      {!plano.length && <p className="apoio">{exame ? 'Sem sugestões nos dias de estudo até o exame.' : 'Registre treinos e quizzes para receber sugestões.'}</p>}
+    </Peca>
+    {!!evolucao.length && <Peca titulo="Acertos por posição">
+      <p className="apoio">Últimos 30 dias comparados aos 30 anteriores. A variação aparece a partir de cinco respostas em cada período.</p>
+      {evolucao.map((x: any) => <div key={x.nome} className="mb-3">
+        <LinhaPlacar nome={x.nome} valor={x.acertos} de={x.total} />
+        {x.variacao !== null && <span className="text-sm text-apoio">{x.variacao === 0 ? 'Mesmo aproveitamento' : (x.variacao > 0 ? '+' : '') + x.variacao + ' pontos percentuais'}</span>}
+      </div>)}
+    </Peca>}
+  </div>;
+}
 
 export default function Semana() {
   const estado: any = useEstado(), data = hoje(), ultima = semanaDoResumo(data), [seg, setSeg] = useState<string>(ultima);
@@ -34,6 +61,8 @@ export default function Semana() {
           {!!r.fracas.length && <Peca titulo="O que escapou no quiz"><ul className="lista">{r.fracas.map((x: any) => <li key={x.id}><ItemTecnica t={tecnica(x.id)} meta={`${x.acertos} de ${x.total}${x.revisao ? ', na revisão' : ''}`} /></li>)}</ul></Peca>}
           {!!r.duvidas.length && <Peca titulo="Leve para o professor">{r.duvidas.map((d: any) => <p key={d.id} className="nota-texto">{d.texto}</p>)}<Atalho tom="texto" href="#/caderno">Abrir o caderno</Atalho></Peca>}
           {!(r.n.fiz + r.n.sofri) && !!r.n.treinos && <p className="apoio m-0">Marque o placar do rola no registro do treino e este resumo mostra o que pega você.</p>}
-        </div>}</Tela>
+        </div>}
+      {atual && <ProximosDias estado={estado} data={data} />}
+    </Tela>
   );
 }

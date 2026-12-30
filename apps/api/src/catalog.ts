@@ -150,12 +150,23 @@ async function readQuiz(tx: Prisma.TransactionClient, id: string) {
 @Public()
 @Controller()
 export class Library {
+  private readyMs?: number;
+  onApplicationBootstrap() {
+    this.readyMs = Math.round(process.uptime() * 1000);
+  }
   constructor(private db: Db) {}
   @Get('health')
   @ApiOkResponse({ schema: { type: 'object', additionalProperties: true } })
   async health() {
     await this.db.$queryRaw`SELECT 1`;
-    return { status: 'ok' };
+    const sha = process.env.RENDER_GIT_COMMIT ?? '';
+    return {
+      status: 'ok',
+      ...(process.env.RENDER === 'true' && {
+        startupMs: this.readyMs,
+        revision: /^[a-f0-9]{40}$/.test(sha) ? sha.slice(0, 12) : undefined,
+      }),
+    };
   }
   @Get('catalog') @ApiOkResponse({ type: Counts }) async info() {
     const { version, checksum, importedAt, metadata } = await catalog(this.db);
