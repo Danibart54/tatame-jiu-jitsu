@@ -11,6 +11,8 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 're
 import { irPara } from '../base/rota';
 import { Tela } from '../casca/Tela';
 import { Alternativas } from '../pecas/Alternativas';
+import { CenaDaPergunta } from '../pecas/CenaDaPergunta';
+import { vistaDaPergunta } from '@tatame/regras/termos.js';
 import { Dobra } from '../pecas/Dobra';
 import { Icone } from '../pecas/Icone';
 import { Atalho, Botao, Chip, cx, Peca, Ponta, Selo } from '../pecas/pecas';
@@ -114,6 +116,7 @@ function Pergunta({ t, quiz, mudar, terminar }: { t: any; quiz: Quiz; mudar: (q:
   const estados = quiz.perguntas.map((_, i) => { const r = quiz.respostas[i]; return r == null ? (i === quiz.i ? 'h' : '') : r ? 'c' : 'x'; });
   const acertos = quiz.respostas.filter(Boolean).length;
   // Depois de responder, dá para rever o momento confirmado mesmo tendo acertado.
+  const vista: any = vistaDaPergunta(p);
   const trecho = resp === false || (resp === true && p.revisoes_video?.length) ? E.revisaoQuiz(p, t, quiz.youtubeId) : null;
   useLayoutEffect(() => { setAberto(''); if (primeira.current) { primeira.current = false; return; } enunciado.current!.focus({ preventScroll: true }); scrollTo(0, 0); }, [quiz.i]);
   useEffect(() => { if (respondida) proxima.current!.focus({ preventScroll: true }); }, [respondida, quiz.i]);
@@ -131,8 +134,9 @@ function Pergunta({ t, quiz, mudar, terminar }: { t: any; quiz: Quiz; mudar: (q:
       <div key={quiz.i} className="mx-auto w-full max-w-[calc(860px+2*var(--margem))] px-[var(--margem)] pt-6 lg:pt-10">
         <div className="flex items-start gap-4"><span aria-hidden="true" className="digito pt-1 text-[4.5rem] text-[var(--coral-texto)] lg:text-[6.5rem]">{quiz.i + 1}</span>
           <div className="min-w-0 pt-1">{p.vizinha && <Selo tom="sol" className="mb-2">Técnica vizinha: {tecnica(p.vizinha)?.nome}</Selo>}
-            <h2 ref={enunciado} tabIndex={-1} id="enunciado" className="pergunta m-0 text-[1.375rem] leading-[1.22] font-bold tracking-[-.015em] lg:text-[1.75rem]">{p.enunciado}</h2></div></div>
-        <div className="mt-6 lg:[&_.alternativas]:grid-cols-2">
+            <h2 ref={enunciado} tabIndex={-1} id="enunciado" className="pergunta m-0 text-[1.375rem] leading-[1.22] font-bold tracking-[-.015em] lg:text-[1.75rem]">{vista.texto}</h2></div></div>
+        <div className="mt-4">{vista.trecho && <div data-trecho-pergunta className="mb-2"><p className="mb-2 font-semibold">Veja este trecho e responda.</p><Trecho video={vista.trecho} titulo={`Trecho da pergunta sobre ${alvo.nome}`} /></div>}<CenaDaPergunta p={p} t={alvo} respondida={respondida} cena={!vista.trecho} /></div>
+        <div className="mt-4 lg:[&_.alternativas]:grid-cols-2">
           <Alternativas tituloId="enunciado" certa={String(p.ordem.findIndex((a: any) => a.certa))} escolha={respondida ? String(quiz.escolha) : null} opcoes={p.ordem.map((a: any, i: number) => ({ id: String(i), texto: a.texto }))}
             aoEscolher={(id) => { const respostas = [...quiz.respostas]; respostas[quiz.i] = p.ordem[Number(id)].certa; mudar({ ...quiz, respostas, escolha: Number(id) }); }} />
         </div>

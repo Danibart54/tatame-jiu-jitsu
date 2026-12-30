@@ -17,7 +17,7 @@ const ARQUIVOS = [
   'js/regras/laboratorio.js', 'js/regras/manutencao.js', 'js/regras/mapa-jogo.js', 'js/regras/missoes.js', 'js/regras/mobilidade-dados.js',
   'js/regras/padroes.js', 'js/regras/planejamento.js', 'js/regras/pretreino.js', 'js/regras/professor-ia.js', 'js/regras/professor-particular.js',
   'js/regras/professor.js', 'js/regras/rascunho-treino.js', 'js/regras/revisar-rola.js', 'js/regras/rolas.js', 'js/regras/semana.js',
-  'js/regras/simulado.js', 'js/regras/sinta.js', 'js/regras/treinador.js',
+  'js/regras/simulado.js', 'js/regras/sinta.js', 'js/regras/termos.js', 'js/regras/treinador.js',
   // Jogos e boneco
   'js/jogos/acervo.js', 'js/jogos/apoios.js', 'js/jogos/atlas.js', 'js/jogos/baralho.js', 'js/jogos/boneco.js', 'js/jogos/boneco3d.js',
   'js/jogos/capas-exame.js', 'js/jogos/cena.js', 'js/jogos/conserta.js', 'js/jogos/detalhe-worker.js', 'js/jogos/detalhe.js', 'js/jogos/domino.js',
@@ -26,11 +26,11 @@ const ARQUIVOS = [
   'js/jogos/vista3d.js', 'js/jogos/volume-gl.js',
   // Interface montada (fontes em app/)
   'app/alem.js', 'app/Alternativas.js', 'app/analise.js', 'app/app.css', 'app/app.js', 'app/arvore.js', 'app/balanco.js', 'app/cadeia.js',
-  'app/caderno.js', 'app/calendario.js', 'app/conserta.js', 'app/Desenho.js', 'app/domino.js', 'app/estudar.js', 'app/exame3d.js', 'app/filmar.js',
-  'app/filme.js', 'app/folha.js', 'app/guias.js', 'app/jogar.js', 'app/laboratorio.js', 'app/leitura.js', 'app/luta.js', 'app/lutas.js',
-  'app/mobilidade.js', 'app/na-aula.js', 'app/placar.js', 'app/planejamento.js', 'app/posicoes.js', 'app/pretreino.js', 'app/principio.js',
-  'app/professor.js', 'app/progresso.js', 'app/registrar.js', 'app/roleta.js', 'app/semana.js', 'app/sentir.js', 'app/simulador.js', 'app/sinta.js',
-  'app/tecnica.js', 'app/trilha.js', 'app/Video.js',
+  'app/caderno.js', 'app/calendario.js', 'app/CenaDaPergunta.js', 'app/conserta.js', 'app/Desenho.js', 'app/domino.js', 'app/estudar.js',
+  'app/exame3d.js', 'app/filmar.js', 'app/filme.js', 'app/folha.js', 'app/guias.js', 'app/jogar.js', 'app/laboratorio.js', 'app/leitura.js',
+  'app/luta.js', 'app/lutas.js', 'app/mobilidade.js', 'app/na-aula.js', 'app/placar.js', 'app/planejamento.js', 'app/posicoes.js', 'app/pretreino.js',
+  'app/principio.js', 'app/professor.js', 'app/progresso.js', 'app/registrar.js', 'app/roleta.js', 'app/semana.js', 'app/sentir.js', 'app/simulador.js',
+  'app/sinta.js', 'app/tecnica.js', 'app/trilha.js', 'app/Video.js',
   // Dados
   'data/atlas.json', 'data/biblioteca.json', 'data/bonecos-01.json', 'data/bonecos-02.json', 'data/bonecos-03.json', 'data/bonecos-04.json',
   'data/bonecos-05.json', 'data/bonecos-06.json', 'data/bonecos-07.json', 'data/bonecos-08.json', 'data/bonecos-09.json', 'data/bonecos-10.json',

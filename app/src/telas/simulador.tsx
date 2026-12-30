@@ -5,6 +5,7 @@ import * as E from '@tatame/nucleo/estado.js';
 import { embaralhar } from '@tatame/nucleo/ui.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Tela } from '../casca/Tela';
+import { CenaDaPergunta } from '../pecas/CenaDaPergunta';
 import { Alternativas } from '../pecas/Alternativas';
 import { Desenho } from '../pecas/Desenho';
 import { Dobra } from '../pecas/Dobra';
@@ -84,6 +85,6 @@ export default function Simulador() {
   return (
     <Tela><div ref={casa}><TopoJogo sair={[sair, 'Abandonar']} />{placar}
       <div className="grid gap-5 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.3fr)]"><div className="flex items-center gap-4 lg:flex-col lg:items-start"><Desenho pos={(posicaoDoTexto(t.posicao_partida) as any)?.id} className="!m-0 w-36 lg:w-72" /><div><p className="apoio m-0">{atual.recuperacao ? 'Recuperação' : 'Decisão'} {jogadas.length + 1} de {passos.length}</p><h2 tabIndex={-1} data-foco className="mb-1">{t.posicao_partida}</h2><p className="m-0">{t.nome}</p>{tempo && <Relogio key={jogadas.length} segundos={NIVEIS[nivel].segundos} esgotar={() => responder(null)} />}</div></div>
-        <div><h3 className="text-[1.375rem]">{q.enunciado}</h3><Alternativas titulo={q.enunciado} certa="" escolha={null} opcoes={ordem.map((i) => ({ id: String(i), texto: q.alternativas[i] }))} aoEscolher={(id) => responder(Number(id))} /></div></div></div></Tela>
+        <div><h3 className="text-[1.375rem]">{q.enunciado}</h3><div className="mb-4"><CenaDaPergunta p={q} t={t} cena={false} /></div><Alternativas titulo={q.enunciado} certa="" escolha={null} opcoes={ordem.map((i) => ({ id: String(i), texto: q.alternativas[i] }))} aoEscolher={(id) => responder(Number(id))} /></div></div></div></Tela>
   );
 }

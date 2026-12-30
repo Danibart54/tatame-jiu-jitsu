@@ -55,6 +55,20 @@ for (const largura of [360, 1280]) {
     await js(`document.querySelector('[aria-label="Semana anterior"]').click()`);
     await conferir('document.querySelector("main").textContent.includes("Nenhum treino ou quiz registrado")');
 
+    // Quiz: a pergunta mostra de onde a técnica parte e explica a figura 4.
+    await enviar('Page.navigate', { url: origem + '/?q#/tecnica/L02' });
+    await conferir(`[...document.querySelectorAll('main button')].some((b) => /Analisar esta/.test(b.textContent))`);
+    await js(`[...document.querySelectorAll('main button')].find((b) => /Analisar esta/.test(b.textContent)).click()`);
+    await conferir('document.querySelector("[data-comecar]")'); await js('document.querySelector("[data-comecar]").click()');
+    await conferir('document.querySelector("[data-cena-pergunta] figure canvas") || document.querySelector("[data-trecho-pergunta]")');
+    let explicou = false;
+    for (let i = 0; i < 5; i++) {
+      if (await js(`/figura 4/i.test(document.querySelector('#enunciado').textContent + document.querySelector('.alternativas').textContent)`)) { await conferir('document.querySelector("[data-termo=figura-4] canvas")'); explicou = true; }
+      await foto(`quiz-${i}`); await js('document.querySelector(".alternativa").click()'); await conferir('document.querySelector("[data-proxima]")'); await js('document.querySelector("[data-proxima]").click()');
+      await conferir(i < 4 ? '!document.querySelector("[data-proxima]")' : 'document.querySelector(".resultado")');
+    }
+    assert.ok(explicou, 'L02 sempre tem pergunta com figura 4');
+
     await enviar('Page.navigate', { url: origem + '/?c#/professor' });
     await conferir('document.querySelector("[data-ligar-ia]") && !document.querySelector("[data-ligar-ia]").checked');
     const perguntar = async (x) => { await escrever('#prof-duvida', x); await js('document.querySelector("#prof-duvida").form.requestSubmit()'); };
@@ -80,4 +94,4 @@ for (const largura of [360, 1280]) {
   } finally { await fechar(); }
 }
 ia.close();
-console.log('Contar o treino, resumo da semana e Professor com IA: tudo certo no celular e no computador.');
+console.log('Contar o treino, resumo da semana, cena da pergunta e Professor com IA: tudo certo no celular e no computador.');
