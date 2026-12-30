@@ -23,7 +23,7 @@ export function ligacoes(): Ligacao[] {
   const h = hoje(), pf = E.obter().perfil, pesos = pesagens(), ts = T.treinos().map((t) => t.data).sort(), desde = somarDias(h, -14);
   const doeu = new Set(T.treinos().filter((t) => t.dor === 'sim' && t.data > desde).map((t) => t.data));
   for (let i = 0; i < 14; i++) { const d = somarDias(h, -i); if (T.corpoDoDia(d).dor === 2) doeu.add(d); }
-  return ligar({ dias: dias(somarDias(h, -90), h), treinosDesde: ts[0] ?? null, plano: planoPronto(), perfil: pf, peso: pesos.at(-1)?.peso ?? 0, ritmo: ritmoPeso(pesos, h), exame: T.exame()?.data ?? null, gordura: serieGordura(E.medidas(), pf)[0]?.pontos ?? [], hoje: h, diasComDor: doeu.size });
+  return ligar({ dias: dias(somarDias(h, -90), h), treinosDesde: ts[0] ?? null, plano: planoPronto(), perfil: pf, peso: pesos.at(-1)?.peso ?? 0, ritmo: ritmoPeso(pesos, h), exame: T.exame()?.data ?? null, gordura: serieGordura(E.medidas(), pf).find((s) => s.metodo !== 'estimativa')?.pontos ?? [], hoje: h, diasComDor: doeu.size });
 }
 
 /** O recado do campo de anotar. Comida, peso e água entram aqui; o resto é conversa do Prato. */

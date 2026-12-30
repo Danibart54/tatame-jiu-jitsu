@@ -18,10 +18,13 @@ export interface Pessoa { sexo: Sexo | ''; peso: number; altura: number; anos: n
 export const repouso = ({ sexo, peso, altura, anos, gordura }: Pessoa) => (gordura && gordura > 0 ? 370 + 21.6 * massaMagra(peso, gordura) : 10 * peso + 6.25 * altura - 5 * anos + (sexo === 'h' ? 5 : -161));
 
 /** Rotina fora do treino, sobre o repouso. O treino entra à parte, para não contar duas vezes. */
-export const ROTINAS: Record<Rotina, [string, number]> = { sentado: ['Sentado quase o dia todo', 1.35], misto: ['Parte do dia em pé ou andando', 1.5], ativo: ['Trabalho físico ou em pé o dia todo', 1.7] };
-/** Compêndio 2024: 10,3 MET no ritmo moderado e 5,3 em ritmo de aula. Uma aula é meio a meio, e 1 MET já está no repouso. */
-export const MET_AULA = (10.3 + 5.3) / 2;
-export const gastoTreino = (peso: number, minutos: number) => (MET_AULA - 1) * peso * (minutos / 60);
+export const ROTINAS: Record<Rotina, [string, number]> = { sentado: ['Sentado quase o dia todo', 1.35], misto: ['Parte do dia em pé ou andando', 1.45], ativo: ['Trabalho pesado, em pé o dia todo', 1.6] };
+/**
+ * Compêndio 2024: 5,3 MET em ritmo de aula. O rola passa disso (10,3), mas a aula também tem explicação, espera e troca de parceiro.
+ * 1 MET já está no repouso. Do que sobra, o corpo compensa em média 28% gastando menos no resto do dia (Careau, 2021).
+ */
+export const MET_AULA = 5.3, FICA = 0.72;
+export const gastoTreino = (peso: number, minutos: number) => (MET_AULA - 1) * peso * (minutos / 60) * FICA;
 
 export function gastoDiario({ sexo, peso, altura, anos, gordura, rotina, treinosSemana, minutosTreino }: Pessoa & Pick<Perfil, 'rotina' | 'treinosSemana' | 'minutosTreino'>): Gasto {
   const r = repouso({ sexo, peso, altura, anos, gordura }), treino = gastoTreino(peso, minutosTreino);
@@ -44,7 +47,9 @@ export function serieGordura(medidas: Medida[], perfil: Pick<Perfil, 'sexo' | 'a
   const outros: Record<string, Ponto[]> = {};
   for (const m of medidas) if (m.gordura) (outros[m.metodo || 'outro'] ??= []).push({ data: m.data, valor: m.gordura });
   const series: Serie[] = [...(fita.length ? [{ metodo: 'fita', pontos: fita }] : []), ...Object.entries(outros).map(([metodo, pontos]) => ({ metodo, pontos }))];
-  return series.sort((a, b) => (a.pontos.at(-1)!.data < b.pontos.at(-1)!.data ? 1 : -1));
+  // O que você só estimou vale enquanto não houver medida de verdade.
+  const chute = (s: Serie) => +(s.metodo === 'estimativa'), fim = (s: Serie) => s.pontos.at(-1)!.data;
+  return series.sort((a, b) => chute(a) - chute(b) || (fim(a) < fim(b) ? 1 : fim(a) > fim(b) ? -1 : 0));
 }
 
 /** Massa magra ao longo do tempo: cada medida de gordura com o peso mais perto dela, até 7 dias. */

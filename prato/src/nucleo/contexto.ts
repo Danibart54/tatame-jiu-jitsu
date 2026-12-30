@@ -23,10 +23,11 @@ export function tipoDoDia(data: Dia): { tipo: TipoDia; origem: 'voce' | 'tatame'
   if (treinosDoTatame().has(data)) return { tipo: 'treino', origem: 'tatame' };
   return { tipo: diasDeTreino(e.perfil.treinosSemana).includes(diaDaSemana(data)) ? 'treino' : 'descanso', origem: 'plano' };
 }
-/** A última gordura medida, de qualquer método, ou null. */
-export const gorduraAtual = () => serieGordura(E.medidas(), E.obter().perfil)[0]?.pontos.at(-1)?.valor ?? null;
+/** A última gordura medida, de qualquer método, ou null. Sem medida, vale a estimativa da pessoa. */
+const serieAtual = () => serieGordura(E.medidas(), E.obter().perfil)[0];
+export const gorduraAtual = () => serieAtual()?.pontos.at(-1)?.valor ?? null;
 export function planoAtual(data = hoje()) {
-  return montarPlano(E.obter().perfil, { peso: E.ultima('peso')?.peso ?? 0, gordura: gorduraAtual(), data });
+  return montarPlano(E.obter().perfil, { peso: E.ultima('peso')?.peso ?? 0, gordura: gorduraAtual(), estimativa: serieAtual()?.metodo === 'estimativa', data });
 }
 export type MetasDoDia = Metas & { fibra: number; agua: number };
 export function metasDoDia(data: Dia): MetasDoDia | null {
