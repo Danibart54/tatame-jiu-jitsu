@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { Db } from './db';
-import { readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { load, source, curation } from './import';
 
 // Ativação inicial limitada ao serviço de produção do Tatame no Render.
@@ -40,11 +40,14 @@ async function refresh(db: Db) {
     select: { actor: true },
   });
   if (last?.actor.startsWith('restore:')) return 'preservado';
-  const packet = source();
+
   const now = await db.catalog.findUnique({ where: { id: 'public' } });
   if (!now) return 'preservado';
+  const manifest = __dirname + '/catalog.sha256';
+  const bundled = existsSync(manifest) && readFileSync(manifest, 'utf8').trim();
+  const packet = bundled === now.checksum ? null : source();
   const result =
-    now.checksum === packet.catalog.checksum
+    !packet || now.checksum === packet.catalog.checksum
       ? 'em dia'
       : await load(db, packet, 'deploy');
   await curation(db);

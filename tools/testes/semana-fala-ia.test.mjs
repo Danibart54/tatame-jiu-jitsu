@@ -111,3 +111,25 @@ test('aviso de domingo: só para quem pediu, uma vez, mesmo com o dia cumprido',
   assert.equal(avisoDaVez(m, as(HOJE, '19:00')), null);
   assert.deepEqual(avisoDaVez(m, as('2026-12-28', '20:05')), { dia: '2026-12-28', tipo: 'dia' });
 });
+
+test('plano semanal usa defesa vinculada, preserva a revisão futura e os registros', async () => {
+  const {planoDaSemana} = await import('../../public/js/regras/semana.js');
+  const aluno = {...estado, progresso:{S04:{revisao:{proxima:'2027-01-02'}}},analises:[]};
+  const antes = JSON.stringify(aluno);
+  const {plano} = planoDaSemana(aluno,t.tecnicas,HOJE);
+  assert.equal(plano[0].id,'S15');
+  assert.equal(plano.find(x=>x.tipo==='revisao').data,'2027-01-02');
+  assert.equal(new Set(plano.map(x=>x.id)).size,plano.length);
+  assert.equal(JSON.stringify(aluno),antes);
+});
+
+test('exame respeita disponibilidade e compara acertos por posição sem incluir o futuro', async () => {
+  const {planoDaSemana} = await import('../../public/js/regras/semana.js');
+  const aluno = {config:{exame:{desde:SEG,data:'2026-12-31',dias:[1,3]}},
+    analises:[quiz('1','2026-11-01','G02',1),quiz('2',HOJE,'G02',4),quiz('3','2026-12-28','G02',0)]};
+  const r=planoDaSemana(aluno,t.tecnicas,HOJE);
+  assert.deepEqual(r.plano.map(x=>x.data),['2026-12-28','2026-12-30']);
+  assert.equal(r.plano[0].tipo,'exame');
+  assert.equal(r.evolucao[0].variacao,60);
+  assert.equal(r.evolucao[0].total,5);
+});

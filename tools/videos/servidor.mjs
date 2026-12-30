@@ -48,6 +48,29 @@ async function receber(req, res, revisar) {
   }
 }
 
+// Somente por solicitação do operador. Nenhum ping periódico mantém o Render acordado.
+export async function medirApi(consultar = fetch) {
+  const { SERVIDOR_URL } = await import('../../public/js/nucleo/servidor-config.js');
+  const resultados = [];
+  for (const [rota, esperado] of [['health',200],['catalog',200],['me/state/version',401]]) {
+    const inicio = Date.now();
+    try {
+      const r = await consultar(SERVIDOR_URL + '/api/v1/' + rota, {
+        redirect:'error', credentials:'omit', cache:'no-store', signal:AbortSignal.timeout(120000)
+      });
+      let ok = r.status === esperado;
+      if(ok && rota === 'health') ok = (await r.json()).status === 'ok';
+      else if(ok && rota === 'catalog') ok = (await r.json()).techniques > 0;
+      else await r.body?.cancel();
+      resultados.push({rota,ok,status:r.status,ms:Date.now()-inicio});
+    } catch {
+      resultados.push({rota,ok:false,status:0,ms:Date.now()-inicio});
+      break;
+    }
+  }
+  return resultados;
+}
+
 /** Iniciar com .listen(porta, '127.0.0.1'). Nenhuma pasta do repositório é servida. */
 export function criarServidor({ listar, revisar, situacao, central, somenteLeitura=false }) {
   return createServer({ requestTimeout: 15000 }, async (req, res) => {
@@ -66,6 +89,7 @@ export function criarServidor({ listar, revisar, situacao, central, somenteLeitu
     try {
       if (req.method === 'POST' && req.url === '/api/revisar') return somenteLeitura ? json(res,403,{erro:'Cópia somente para consulta.'}) : await receber(req, res, revisar);
       if (req.method === 'GET') {
+        if (req.url === '/api/saude' && req.headers['x-tatame']==='1') return json(res,200,await medirApi());
         if (req.url === '/api/central' && central) return json(res,200,await central());
         if (req.url === '/api/cota' && situacao) return json(res, 200, situacao());
         if (req.url === '/api/videos') return json(res, 200, await listar());

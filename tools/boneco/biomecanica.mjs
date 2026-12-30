@@ -49,6 +49,9 @@ export function biomecanica() {
 }
 if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
   const r=biomecanica();
+  if(process.argv.includes('--json')) console.log(JSON.stringify(r));
+  else {
   console.log(r.length,'técnicas,',r.reduce((s,x)=>s+x.execucao.amostras+x.erro.amostras,0),'amostras,',r.filter(x=>x.avisos.length).length,'com alerta');
   for(const x of r) if(x.avisos.length) console.log(x.id,x.avisos.join(', '));
+  }
 }

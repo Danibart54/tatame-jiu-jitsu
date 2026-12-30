@@ -31,7 +31,8 @@ export function PalcoVivo({ t, className, proporcao = 0.66 }: { t: any; classNam
         setAndando(true);
         const passo = (agora: number) => {
           if (!vivo) return;
-          const tempo = agora - inicio;
+          // O horário do primeiro quadro pode preceder a chamada a performance.now().
+          const tempo = Math.max(0, agora - inicio);
           if (tempo >= total) { vista.mostrar(poses.at(-1)); setAndando(false); return; }
           const i = Math.floor(tempo / (PASSO + PARADA)), u = Math.min(1, (tempo % (PASSO + PARADA)) / PASSO);
           if (u < 1 || tempo % (PASSO + PARADA) < PASSO + 40) vista.mostrar(transicao(poses[i], poses[i + 1], u * u * u * (10 + u * (6 * u - 15)), memoria), { movendo: true });

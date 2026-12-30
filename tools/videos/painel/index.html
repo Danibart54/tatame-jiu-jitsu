@@ -21,8 +21,16 @@
     <section id="numeros" aria-label="Visão geral"></section>
     <details open>
       <summary>Saúde do projeto</summary>
+      <div class="linha">
+        <button id="medir-api">Testar API de produção</button>
+        <span id="resultado-api" role="status">Consulta pública sob demanda, sem login.</span>
+      </div>
       <div id="saude"></div>
       <p id="andamento" role="status"></p>
+      <details id="rodadas" hidden>
+        <summary id="balanco-rodadas">Execuções da curadoria</summary>
+        <div id="lista-rodadas"></div>
+      </details>
       <details><summary>Prioridades do exame e dos bonecos</summary><p id="prioridades"></p></details>
     </details>
     <section id="cota" aria-label="Consumo local do Gemini">

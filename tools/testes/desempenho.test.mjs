@@ -7,7 +7,7 @@ import {indicadores,eficiencia} from '../videos/desempenho.mjs';
 import {revisarProjeto} from '../videos/desenvolvimento.mjs';
 import {coordenador,responsaveis} from '../videos/coordenador.mjs';
 import {anguloProjetado,prepararCompeticao,estrategia} from '../videos/equipe-treino.mjs';
-import {perfis} from '../videos/central.mjs';
+import {perfis,resumoRodadas} from '../videos/central.mjs';
 import {base} from '../../public/js/nucleo/dados.js';
 
 test('cada perfil tem uma responsabilidade e indicadores próprios',()=>{
@@ -98,4 +98,15 @@ test('análise 2D descarta pontos coincidentes, ausentes, ocultos ou sem escala 
   const a={x:1,y:0,visibilidade:1},b={...a,x:0},c={...a,x:-1};
   assert.equal(anguloProjetado(a,b,c),180);
   for(const p of [null,b,{...c,visibilidade:0.1},{...c,y:NaN}]) assert.equal(anguloProjetado(a,b,p),null);
+});
+
+test('retomada bem-sucedida não esconde falha na agenda e a central não inclui logs',()=>{
+  const agora=Date.now(), data=new Date(agora).toISOString();
+  const r={event:'schedule',status:'completed',conclusion:'failure',createdAt:data,updatedAt:data,logs:'privado'};
+  const resumo=resumoRodadas([{...r,event:'workflow_dispatch',conclusion:'success'},r],agora);
+  assert.equal(resumo.falhas,1);
+  assert.ok(resumo.alerta);
+  assert.ok(!JSON.stringify(resumo).includes('privado'));
+  assert.match(resumoRodadas([r],agora+10*3600000).alerta,/9 h/);
+  assert.equal(resumoRodadas([{...r,conclusion:'success'}],agora).alerta,'');
 });

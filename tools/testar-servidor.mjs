@@ -29,6 +29,23 @@ try {
   assert.equal(primeiro.estado.treinos.length, exemplo.treinos.length);
   console.log(`  ✓ primeiro login leva o histórico: ${exemplo.treinos.length} treinos no servidor, conferidos com o aparelho`);
 
+  // Segunda auditoria depois de 24 h. Uma única renovação de login após 401.
+  await js(`{
+    const chave = 'tatame.servidor', m = JSON.parse(localStorage.getItem(chave));
+    localStorage.setItem(chave, JSON.stringify({ ...m, desde: Date.now()-90000000, verificadoEm: 0 }));
+    const original = window.fetch;
+    window.tentativas = 0;
+    window.fetch = (...args) => {
+      if (String(args[0]).endsWith('/me/state/version') && ++window.tentativas === 1) return Promise.resolve(new Response('', {status:401}));
+      return original(...args);
+    };
+  }`);
+  await agora();
+  await conferir(`window.tentativas === 2 && JSON.parse(localStorage.getItem('tatame.servidor')).pronto`);
+  await agora();
+  await conferir(`${cartao}?.textContent.includes('PostgreSQL prioritário')`);
+  console.log('  ✓ renova login uma vez e prioriza o servidor após duas conferências');
+
   await enviar('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
   await js(`import('./js/nucleo/estado.js').then((E) => { E.salvarTreino({ data: '2026-12-20', tipos: ['aula'], tecnicaIds: [], funcionou: 'sem internet' }); })`);
   await agora();
