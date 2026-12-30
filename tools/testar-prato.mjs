@@ -56,6 +56,26 @@ try {
   assert.equal(await meta(), antes, 'apagar o cardio devolve a meta de antes');
   passo('cardio com meta: entra pela conversa, vale em dobro e muda a comida só naquele dia');
 
+  // Rever o plano: marcar, aceitar uma mudança, desfazer e tirar uma comida.
+  const pf = (k) => js(`JSON.parse(localStorage.getItem("prato.dados.v1")).perfil.${k}`);
+  await ir('#/plano', 'document.querySelector("[data-rever]")');
+  await js('document.querySelector("[data-rever]").click()');
+  assert.ok(await ate('document.querySelector("[data-ponto=fome]")'));
+  await js('document.querySelector("[data-ponto=fome]").click()');
+  assert.ok(await ate('document.querySelector("[data-proposta=volume] button")'), 'a proposta não apareceu');
+  await js('document.querySelector("[data-proposta=volume] button").click()');
+  assert.ok(await ate('JSON.parse(localStorage.getItem("prato.dados.v1")).perfil.jeito.includes("volume")'));
+  await js('[...document.querySelectorAll(".toast-acao")].at(-1).click()');
+  assert.ok(await ate('!JSON.parse(localStorage.getItem("prato.dados.v1")).perfil.jeito.length'), 'desfazer não voltou');
+  await js('document.querySelector("[data-tirar]").click()');
+  assert.ok(await ate('document.querySelector("[data-devolver]")'), 'a comida não saiu do cardápio');
+  await js('document.querySelector("[data-devolver]").click()');
+  assert.ok(await ate('!document.querySelector("[data-devolver]")'));
+  assert.equal(await pf('evitar.length'), 0);
+  await js('document.querySelector("[data-guardar-revisao]").click()');
+  assert.ok(await ate('document.body.innerText.includes("você marcou: fico com fome")'), 'a revisão não ficou guardada');
+  passo('rever o plano: propõe, muda, desfaz, tira comida e guarda');
+
   // Texto malicioso em tudo que aceita texto.
   const mau = '"><img src=x onerror=window.__furou=1>';
   await mexer((e, h, m) => {
@@ -66,11 +86,19 @@ try {
   for (const h of ['hoje', 'conversa', 'plano', 'corpo', 'evolucao', 'perfil', 'fontes']) {
     await ir(`#/${h}`, `document.querySelector('.titulo-tela') && document.title.startsWith(${JSON.stringify({ hoje: 'Hoje', conversa: 'Conversa', plano: 'Plano', corpo: 'Corpo', evolucao: 'Evolução', perfil: 'Perfil', fontes: 'Fontes' }[h])})`);
     await new Promise((r) => { setTimeout(r, 120); });
-    const r = await js(`({largo:document.documentElement.scrollWidth>innerWidth,sem:[...document.querySelectorAll('button,a,input,select')].filter(e=>e.offsetParent&&!(e.textContent.trim()||e.getAttribute('aria-label')||e.labels?.length)).map(e=>e.outerHTML.slice(0,90)),pequenos:[...document.querySelectorAll('main button,main .botao,nav a')].filter(e=>e.offsetParent&&!e.matches('.ligacao')&&e.getBoundingClientRect().height<40).map(e=>e.outerHTML.slice(0,90)),lixo:/undefined|NaN|\\[object/.test(document.body.innerText)})`);
+    const r = await js(`({largo:document.documentElement.scrollWidth>visualViewport.width+1,sem:[...document.querySelectorAll('button,a,input,select')].filter(e=>e.offsetParent&&!(e.textContent.trim()||e.getAttribute('aria-label')||e.labels?.length)).map(e=>e.outerHTML.slice(0,90)),pequenos:[...document.querySelectorAll('main button,main .botao,nav a')].filter(e=>e.offsetParent&&!e.matches('.ligacao')&&e.getBoundingClientRect().height<40).map(e=>e.outerHTML.slice(0,90)),lixo:/undefined|NaN|\\[object/.test(document.body.innerText)})`);
     assert.deepEqual(r, { largo: false, sem: [], pequenos: [], lixo: false }, h);
   }
   assert.equal(await js('window.__furou'), undefined, 'texto virou código');
   passo('sete telas: sem código injetado, sem estouro, tudo com nome e tamanho de dedo');
+
+  // Tela estreita com a semana cheia de treinos: foi onde a página alargou sem ninguém ver.
+  await mexer((e) => { e.perfil.treinosSemana = 6; }, null, 'plano');
+  for (const largura of [320, 360, 390]) {
+    await enviar('Emulation.setDeviceMetricsOverride', { width: largura, height: 700, deviceScaleFactor: 1, mobile: true });
+    for (const h of ['hoje', 'plano', 'corpo', 'evolucao', 'perfil']) { await js(`location.hash='#/${h}'`); await new Promise((r) => { setTimeout(r, 120); }); assert.ok(await js(`document.documentElement.scrollWidth<=${largura}`), `${h} passa de ${largura} px: ${await js('document.documentElement.scrollWidth')}`); }
+  }
+  passo('nenhuma tela passa da largura em 320, 360 e 390 px');
 
   // Dois aparelhos: o que o outro gravou chega, e o apagado daqui não volta.
   await mexer((e, h) => {
