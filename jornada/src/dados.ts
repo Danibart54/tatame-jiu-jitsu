@@ -5,6 +5,8 @@ import { idade, repouso, ritmoPeso, serieGordura } from '../../prato/src/regras/
 import { entender } from '../../prato/src/regras/conversa.ts';
 import type { Dia } from '../../prato/src/tipos.ts';
 import { hoje, somarDias } from '../../public/js/nucleo/datas.js';
+import { guardarCardio, resumoCardio } from '../../prato/src/pecas/Cardio.tsx';
+import { semanaCardio } from '../../prato/src/regras/cardio.ts';
 import * as T from './tatame.ts';
 import { juntarDias, juntarPesos, juntarSemanas, type DiaJunto } from './regras/dias.ts';
 import { ligar, type Ligacao } from './regras/ligacoes.ts';
@@ -17,7 +19,7 @@ function repousoAtual() {
   return peso && pf.sexo && pf.altura ? repouso({ sexo: pf.sexo, peso, altura: pf.altura, anos: idade(pf.nascimento, hoje()), gordura: gorduraAtual() }) : 1500;
 }
 export const dias = (inicio: Dia, fim: Dia): DiaJunto[] => juntarDias({ treinos: T.treinos(), analises: T.analisesDoDia, contou: T.contou, corpo: T.corpoDoDia, comidas: E.lista('comidas'), agua: E.aguaDoDia, repouso: repousoAtual() }, inicio, fim);
-export const semanas = (n = 12) => { const s = T.series(n); return juntarSemanas(s, dias(s[0].seg, hoje()), pesagens(), E.medidas(), E.obter().perfil); };
+export const semanas = (n = 12) => { const s = T.series(n); const c = E.lista('cardios'); return juntarSemanas(s, dias(s[0].seg, hoje()), pesagens(), E.medidas(), E.obter().perfil).map((x) => ({ ...x, cardio: semanaCardio(c, x.seg).minutos })); };
 
 export function ligacoes(): Ligacao[] {
   const h = hoje(), pf = E.obter().perfil, pesos = pesagens(), ts = T.treinos().map((t) => t.data).sort(), desde = somarDias(h, -14);
@@ -30,6 +32,11 @@ export function ligacoes(): Ligacao[] {
 export function anotar(texto: string): { texto: string; desfazer?: () => void; href?: string } {
   const d = new Date(), h = hoje(), r = entender(texto, { hora: d.getHours() + d.getMinutes() / 60 }), n = (x: number) => (Math.round(x * 10) / 10).toLocaleString('pt-BR');
   if (r.tipo === 'peso') { const antes = E.medidas().find((m) => m.data === h)?.peso; E.medir(h, { peso: r.kg }); return { texto: `Peso de ${n(r.kg)} kg guardado.`, ...(antes ? { desfazer: () => E.medir(h, { peso: antes }) } : {}) }; }
+  if (r.tipo === 'cardio') {
+    if (!r.minutos) return { texto: 'Quantos minutos? Escreva, por exemplo, “corri 30 min”.' };
+    const id = guardarCardio(h, r.atividade, r.nivel, r.minutos), c = E.lista('cardios').find((x) => x.id === id);
+    return { texto: c ? `${resumoCardio(c)}.` : 'Cardio registrado.', desfazer: () => E.excluir('cardios', id) };
+  }
   if (r.tipo === 'agua') { E.beber(r.ml, h); return { texto: `Mais ${r.ml} ml de água.`, desfazer: () => E.beber(-r.ml, h) }; }
   if (r.tipo === 'comida') {
     const certos = r.itens.filter((i) => i.alimento !== null), faltam = r.itens.length - certos.length;

@@ -37,6 +37,14 @@ try {
   assert.deepEqual(await tatame('Object.values(e.alem.dias).map(x=>[x.sono,x.energia,x.dor])'), [[2, 2, 2]]);
   passo('comida e água vão para o Prato, e o corpo vai para o Tatame');
 
+  await clicar('[data-novo-cardio]');
+  assert.ok(await ate('document.querySelector("[data-form-cardio]")'));
+  await escrever('#minutos', '40');
+  await js('document.querySelector("[data-form-cardio]").requestSubmit()');
+  assert.ok(await ver('Cardio registrado.'));
+  assert.deepEqual(await prato('Object.values(e.cardios).map(x=>[x.atividade,x.minutos])'), [['caminhada', 40]]);
+  passo('cardio registrado na Jornada vai para o Prato');
+
   // Dois meses de registros, com texto malicioso no que é escrito à mão e plano que não bate com a vida real.
   await js(`(()=>{${DIA}const mau='"><img src=x onerror=window.__furou=1>',p=JSON.parse(localStorage.getItem('prato.dados.v1')),t=JSON.parse(localStorage.getItem('tatame.progresso.v1')),q='2020-01-01T00:00:00Z';
     Object.assign(p.perfil,{sexo:'h',nascimento:'1995-05-10',altura:178,objetivo:'perder',treinosSemana:5,editadoEm:'2030-01-01'});
@@ -75,7 +83,7 @@ try {
     const r = await js(`({largo:document.documentElement.scrollWidth>innerWidth,sem:[...document.querySelectorAll('button,a,input')].filter(e=>e.offsetParent&&!(e.textContent.trim()||e.getAttribute('aria-label'))).length,pequenos:[...document.querySelectorAll('button,nav a,.botao,input')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<43).map(e=>e.className),lixo:/undefined|NaN|\\[object/.test(document.body.innerText)})`);
     assert.deepEqual(r, { largo: false, sem: 0, pequenos: [], lixo: false }, `${h} em ${largura}`);
   }
-  assert.equal(await js('document.querySelectorAll(".faixa svg").length'), 6 - await js('document.querySelectorAll(".faixa > .apoio").length'));
+  assert.equal(await js('document.querySelectorAll(".faixa svg").length'), 7 - await js('document.querySelectorAll(".faixa > .apoio").length'));
   await clicar('.passo-semana button');
   assert.ok(await ver('Semana de '));
   assert.equal(await js('window.__furou'), undefined, 'texto virou código');
@@ -99,7 +107,7 @@ try {
   assert.deepEqual(erros, []);
   await n.derrubar();
   await enviar('Page.reload');
-  assert.ok(await ate('document.querySelectorAll(".faixa").length===6'), 'não abriu sem internet');
+  assert.ok(await ate('document.querySelectorAll(".faixa").length===7'), 'não abriu sem internet');
   passo('abre com os dados sem internet e sem erro no console');
   console.log('\nJornada: tudo certo.');
 } finally { await n.fechar(); }

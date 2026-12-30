@@ -6,19 +6,21 @@ import { dataCurta } from '../../../public/js/nucleo/datas.js';
 import { semanas } from '../dados.ts';
 import type { SemanaJunta } from '../regras/dias.ts';
 
-type Campo = 'horas' | 'dominadas' | 'proteina' | 'peso' | 'gordura' | 'magra';
+type Semana = SemanaJunta & { cardio: number };
+type Campo = 'cardio' | 'horas' | 'dominadas' | 'proteina' | 'peso' | 'gordura' | 'magra';
 interface Faixa { k: Campo; nome: string; dono: 'tatame' | 'prato' | 'corpo'; tipo: 'barra' | 'linha'; f: (v: number) => string; vazio: string }
 const FAIXAS: Faixa[] = [
   { k: 'horas', nome: 'Horas de treino', dono: 'tatame', tipo: 'barra', f: (v) => `${n1(v)} h`, vazio: 'Registre treinos para ver esta linha.' },
   { k: 'dominadas', nome: 'Técnicas dominadas', dono: 'tatame', tipo: 'linha', f: n0, vazio: '' },
   { k: 'proteina', nome: 'Proteína por dia', dono: 'prato', tipo: 'barra', f: (v) => `${n0(v)} g`, vazio: 'Precisa de dois dias anotados por semana.' },
+  { k: 'cardio', nome: 'Cardio na semana', dono: 'prato', tipo: 'barra', f: (v) => `${n0(v)} min`, vazio: 'Registre um cardio para ver esta linha.' },
   { k: 'peso', nome: 'Peso, em média', dono: 'corpo', tipo: 'linha', f: (v) => `${n1(v)} kg`, vazio: 'Anote o peso para ver esta linha.' },
   { k: 'gordura', nome: 'Gordura do corpo', dono: 'corpo', tipo: 'linha', f: (v) => `${n1(v)}%`, vazio: 'Meça a cintura e o pescoço no Prato.' },
   { k: 'magra', nome: 'Massa magra', dono: 'corpo', tipo: 'linha', f: (v) => `${n1(v)} kg`, vazio: 'Aparece junto com a gordura.' },
 ];
 const L = 360, A = 74, B = 6;
 
-function Linha({ faixa: { k, nome, dono, tipo, f, vazio }, dados, i, marcar }: { faixa: Faixa; dados: SemanaJunta[]; i: number; marcar: (i: number) => void }) {
+function Linha({ faixa: { k, nome, dono, tipo, f, vazio }, dados, i, marcar }: { faixa: Faixa; dados: Semana[]; i: number; marcar: (i: number) => void }) {
   const v = dados.map((d) => d[k]), tem = v.filter((x): x is number => x != null), nada = !tem.length || (tipo === 'barra' && Math.max(...tem) === 0);
   const min = tipo === 'barra' ? 0 : Math.min(...tem), max = Math.max(...tem), vao = Math.max(max - min, tipo === 'barra' ? 0.1 : 1), larg = L / v.length, x = (j: number) => (j + 0.5) * larg, y = (n: number) => A - B - (n - min) / vao * (A - B - 12), w = Math.min(24, larg - 4);
   // Medida do corpo não é semanal: sem registro na semana, vale a última antes dela, com a data.

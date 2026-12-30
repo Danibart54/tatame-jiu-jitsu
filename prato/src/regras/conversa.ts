@@ -1,5 +1,6 @@
 // Entende o que você escreve no chat: comida, peso, água, pedido de resumo. Sem internet e sem IA.
 // A regra de ouro: nunca adivinhar calado. Porção que você não disse volta com `estimada`, e alimento em dúvida volta com opções.
+import { lerCardio } from './cardio.ts';
 import type { Alimento, Lido, Mensagem, RefeicaoId } from '../tipos.ts';
 import { buscar, item, palavras, simples } from './alimentos.ts';
 
@@ -106,6 +107,8 @@ export function entender(mensagem: string, { hora = 12 } = {}): Mensagem {
     const q = agua[1] ? NUMEROS[agua[1]] ?? +agua[1] : 1, u = agua[2] ?? (q >= 50 ? 'ml' : 'copo');
     return { tipo: 'agua', ml: Math.round(q * (/^ml/.test(u) ? 1 : /^l/.test(u) ? 1000 : /^garraf/.test(u) ? 500 : 250)) };
   }
+  const cardio = /\?$/.test(mensagem.trim()) ? null : lerCardio(s);
+  if (cardio) return { tipo: 'cardio', ...cardio };
   if (/\?$/.test(mensagem.trim()) || /^(como|por que|porque|qual|quais|quando|posso|devo|e bom|faz mal)\b/.test(s)) return { tipo: 'pergunta', texto: mensagem.trim() };
 
   const refeicao = REFEICAO.find(([re]) => re.test(s))?.[1] ?? refeicaoDaHora(hora);

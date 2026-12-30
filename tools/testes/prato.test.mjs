@@ -7,6 +7,7 @@ globalThis.localStorage = { getItem: (k) => guarda.get(k) ?? null, setItem: (k, 
 // As contas são TypeScript puro: o Node lê direto, sem montar nada.
 const R = new URL('../../public/prato/', import.meta.url), J = new URL('../../prato/src/', import.meta.url);
 const E = await import(new URL('nucleo/estado.ts', J)), A = await import(new URL('regras/alimentos.ts', J)), T = await import(new URL('regras/conversa.ts', J)), C = await import(new URL('regras/corpo.ts', J)), P = await import(new URL('regras/plano.ts', J)), K = await import(new URL('regras/cardapio.ts', J)), M = await import(new URL('regras/melhorar.ts', J)), { FONTES } = await import(new URL('regras/fontes.ts', J));
+const CA = await import(new URL('regras/cardio.ts', J));
 const { montar } = await import('../prato/montar-alimentos.mjs'), { marcaDoCodigo } = await import('../prato/marca.mjs'), { atualizarReact } = await import('../versionar.mjs'), W = await import('../../nuvem/prato/worker.mjs'), { somarDias } = await import('../../public/js/nucleo/datas.js');
 const publicado = readFileSync(new URL('data/alimentos.json', R), 'utf8'), base = JSON.parse(publicado).alimentos, H = '2026-12-29';
 A.definirBase(base);
@@ -89,6 +90,38 @@ test('gordura estimada pela pessoa vale até haver medida, e o plano avisa', () 
   assert.equal(C.serieGordura([chute], pf)[0].metodo, 'estimativa');
   assert.equal(C.serieGordura([{ data: '2026-11-01', cintura: 92, pescoco: 40 }, chute], pf)[0].metodo, 'fita', 'a medida antiga vence o palpite novo');
   assert.match(P.montarPlano(perfil, { peso: 93, gordura: 18, estimativa: true, data: H }).avisos.join(), /estimativa sua/);
+});
+test('cardio: o gasto segue o Compêndio, e a frase comum vira sessão', () => {
+  assert.equal(CA.gastoCardio(93, 30, 7.5), 302, 'meia hora de trote, além do repouso');
+  for (const { niveis } of Object.values(CA.ATIVIDADES)) { const m = niveis.map((n) => n[2]); assert.deepEqual(m, [...m].sort((a, b) => a - b)); assert.ok(m.every((x) => x >= 3 && x <= 12.5)); }
+  const l = (t) => { const r = T.entender(t); return r.tipo === 'cardio' ? [r.atividade, r.nivel, r.minutos] : r.tipo; };
+  assert.deepEqual(l('corri 30 min'), ['corrida', 'moderado', 30]);
+  assert.deepEqual(l('caminhada leve de 1h30'), ['caminhada', 'leve', 90]);
+  assert.deepEqual(l('pedalei 1 hora e 15 minutos forte'), ['bicicleta', 'forte', 75]);
+  assert.deepEqual(l('fiz meia hora de elíptico'), ['eliptico', 'moderado', 30]);
+  assert.deepEqual(l('nadei'), ['natacao', 'leve', 0], 'sem tempo, o app pergunta');
+  assert.equal(l('almocei 150 g de arroz e 1 bife'), 'comida');
+  assert.equal(l('bebi 500 ml de água'), 'agua');
+  assert.equal(l('posso correr 30 min em jejum?'), 'pergunta');
+  assert.equal(CA.vale({ atividade: 'corrida', nivel: 'leve', minutos: 30 }), 60);
+  assert.equal(CA.vale({ atividade: 'caminhada', nivel: 'forte', minutos: 30 }), 30);
+  assert.deepEqual(CA.dividir(90), { vezes: 2, minutos: 45 });
+});
+test('cardio não conta em dobro nem fura as travas da dieta', () => {
+  for (const objetivo of ['perder', 'manter', 'ganhar']) for (const ritmo of ['leve', 'normal', 'firme']) for (const [peso, gordura] of [[55, 22], [70, 14], [93, 18], [120, 35]]) for (const gastoMedido of [0, 2600]) for (const kcal of [0, 80, 300, 700, 1500]) {
+    const p = plano({ objetivo, ritmo, gastoMedido, metaPeso: 0 }, { peso, gordura }), v = CA.devolver(p, kcal, peso), q = JSON.stringify({ objetivo, ritmo, peso, gastoMedido, kcal, v });
+    assert.ok(v >= 0 && v <= kcal + 5, q);
+    if (!p.medido) assert.ok(-(p.mudanca + v - kcal * C.FICA) <= Math.max(506, -p.mudanca + 6), `corte grande demais: ${q}`);
+    if (p.media.kcal >= p.piso) assert.ok(p.media.kcal + v - kcal >= p.piso - 6, `abaixo do piso: ${q}`);
+    if (objetivo === 'manter' && !p.medido && p.media.kcal - p.piso > kcal) assert.ok(Math.abs(v - kcal * C.FICA) <= 5, `manter devolve o que fica: ${q}`);
+  }
+});
+test('cardio sobrevive a arquivo estragado e junta aparelhos', () => {
+  const e = E.limpar({ perfil: { metaCardio: 9e9 }, cardios: { a: { data: H, atividade: 'corrida', nivel: 'xx', minutos: 30, kcal: 300, editadoEm: '1' }, b: { data: H, atividade: 'voar', minutos: 30 }, c: { data: 'x', atividade: 'remo', minutos: 5 }, d: { data: H, atividade: 'remo', minutos: 0 } } });
+  assert.deepEqual(Object.keys(e.cardios), ['a']);
+  assert.equal(e.cardios.a.nivel, 'moderado');
+  assert.equal(e.perfil.metaCardio, 1000);
+  assert.ok(E.mesclar(e, { cardios: { a: { excluido: true, editadoEm: '2' } } }).cardios.a.excluido);
 });
 test('ritmo e gasto medido acham o valor verdadeiro e pedem dados quando falta', () => {
   const pesos = Array.from({ length: 27 }, (_, i) => ({ data: somarDias(H, i - 27), peso: 85 - i * 0.5 / 7 })), kcal = Object.fromEntries(pesos.map((p) => [p.data, 2000]));

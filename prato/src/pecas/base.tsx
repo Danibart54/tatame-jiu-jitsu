@@ -6,7 +6,7 @@ import { n0 } from '../nucleo/util.ts';
 
 const TRACOS = {
   hoje: 'M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10', conversa: 'M4 5h16v11h-9l-5 4v-4H4zM8 9h8M8 12.500h5', plano: 'M6 5H5v16h14V5h-1M9 3h6v4H9zM8.500 12h7M8.500 16h5', corpo: 'M12 3a2 2 0 1 0 .01 0M4 11l8-1.500 8 1.500M12 9.500V15M12 15l-5 6M12 15l5 6', evolucao: 'M3 20h18M4 15l5-5 4 3 7-8M15 5h5v5',
-  mais: 'M12 5v14M5 12h14', x: 'M6 6l12 12M18 6L6 18', camera: 'M4 8h4l2-3h4l2 3h4v11H4zM12 10a3 3 0 1 0 .01 0', enviar: 'M4 12l16-8-6 16-3-7z', lixo: 'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13', agua: 'M12 3q7 8 7 12a7 7 0 0 1-14 0q0-4 7-12z', seta: 'M9 6l6 6-6 6', voltar: 'M15 6l-6 6 6 6',
+  cardio: 'M3 12h4l2.500-6 4.500 12 2.500-6H21', mais: 'M12 5v14M5 12h14', x: 'M6 6l12 12M18 6L6 18', camera: 'M4 8h4l2-3h4l2 3h4v11H4zM12 10a3 3 0 1 0 .01 0', enviar: 'M4 12l16-8-6 16-3-7z', lixo: 'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13', agua: 'M12 3q7 8 7 12a7 7 0 0 1-14 0q0-4 7-12z', seta: 'M9 6l6 6-6 6', voltar: 'M15 6l-6 6 6 6',
   trocar: 'M4 8h13l-3-3M20 16H7l3 3', check: 'M5 12.500l4.500 4.500L19 7.500', codigo: 'M4 5v14M8 5v14M11 5v14M15 5v14M20 5v14', balanca: 'M4 5h16v15H4zM8 9q4-3 8 0l-3 3h-2z', compras: 'M3 4h3l2 11h10l2-8H7M9 19.500v.01M17 19.500v.01', alerta: 'M12 4L2.500 20h19zM12 10v5M12 17.500v.01', pessoa: 'M12 4a4 4 0 1 0 .01 0M4 21q1-7 8-7t8 7',
 };
 export type NomeIcone = keyof typeof TRACOS;
