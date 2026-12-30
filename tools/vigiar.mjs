@@ -21,7 +21,7 @@ export const PADROES = [
   ['CPF', /\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/],
 ];
 // Para onde o app pode falar. Serviço novo entra aqui junto com o ADR que o explica.
-export const DESTINOS = [/(^|\.)gstatic\.com$/, /(^|\.)googleapis\.com$/, /(^|\.)google\.com$/, /(^|\.)firebaseapp\.com$/, /(^|\.)youtube(-nocookie)?\.com$/, /(^|\.)ytimg\.com$/, /^youtu\.be$/, /\.workers\.dev$/, /^www\.w3\.org$/, /^jiu-jitsu-machine\.web\.app$/];
+export const DESTINOS = [/(^|\.)gstatic\.com$/, /(^|\.)googleapis\.com$/, /(^|\.)google\.com$/, /(^|\.)firebaseapp\.com$/, /(^|\.)youtube(-nocookie)?\.com$/, /(^|\.)ytimg\.com$/, /^youtu\.be$/, /\.workers\.dev$/, /^www\.w3\.org$/, /^jiu-jitsu-machine\.web\.app$/, /^tatame-jiu-jitsu\.onrender\.com$/];
 
 /** Procura os padrões em um texto: [{ tipo, linha }]. Nunca devolve o trecho achado, para o relatório não repetir o vazamento. */
 export function procurar(texto, arquivo = '', termos = []) {

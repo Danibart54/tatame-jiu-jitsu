@@ -1,0 +1,120 @@
+name: Tatame backend
+on:
+  pull_request:
+    paths: &backend
+      - 'apps/api/**'
+      - 'packages/sdk/**'
+      - 'public/data/**'
+      - 'tools/videos/**'
+      - 'data/guias.json'
+      - '.github/workflows/backend.yml'
+  push:
+    branches: [main, feature/backend-api]
+    paths: *backend
+  workflow_dispatch:
+    inputs:
+      publish_image:
+        description: Publicar imagem homologada do backend no GitHub Container Registry
+        required: true
+        default: false
+        type: boolean
+permissions:
+  contents: read
+concurrency:
+  group: backend-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      db:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: local-ci
+          POSTGRES_DB: tatame
+        ports: ['55432:5432']
+        options: --health-cmd="pg_isready -U postgres -d tatame" --health-interval=5s --health-timeout=3s --health-retries=10
+    env:
+      DATABASE_URL: postgresql://postgres:local-ci@127.0.0.1:55432/tatame
+      IMAGE: tatame-api:${{ github.sha }}
+      WORKER_ENABLED: 'false'
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Dependências e segurança
+        run: |
+          npm ci
+          npm audit --audit-level=moderate
+          cd ../../packages/sdk
+          npm ci
+          npm audit --audit-level=moderate
+      - name: Banco, testes, biblioteca e restauração
+        env:
+          PG_CONTAINER: ${{ job.services.db.id }}
+          BACKUP_DIR: ${{ runner.temp }}/tatame-backup
+        run: |
+          npm run migrate
+          npm test
+          node ops/catalog-guard.cjs
+          ALLOW_CATALOG_IMPORT=yes npm run import
+          bash ops/backup.sh
+      - name: Contrato e cliente React
+        run: |
+          npm run openapi
+          cd ../../packages/sdk
+          npm run generate
+          npm run check
+          npm test
+          git diff --exit-code -- ../../apps/api/openapi.json src/generated.ts
+      - name: Homologar imagem sem credenciais externas
+        run: |
+          docker build -f Dockerfile -t "$IMAGE" ../..
+          bash ops/smoke.sh
+
+  publicar-imagem:
+    needs: validar
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.publish_image &&
+      github.ref == 'refs/heads/main' &&
+      github.actor == github.repository_owner &&
+      github.triggering_actor == github.repository_owner
+    environment: backend-release
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    env:
+      DATABASE_URL: postgresql://postgres:local-ci@127.0.0.1:55432/tatame
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Validar a imagem de entrega com dados públicos
+        working-directory: apps/api
+        run: |
+          docker run -d -p 127.0.0.1:55432:5432 --name pg-release -e POSTGRES_DB=tatame -e POSTGRES_PASSWORD=local-ci postgres:16-alpine
+          npm ci
+          npm run build
+          npm run migrate
+          ALLOW_CATALOG_IMPORT=yes npm run import
+          export IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}/api:$GITHUB_SHA"
+          docker build -f Dockerfile -t "$IMAGE" ../..
+          bash ops/smoke.sh
+      - name: Publicar somente a imagem testada
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "ghcr.io/${GITHUB_REPOSITORY,,}/api:$GITHUB_SHA"

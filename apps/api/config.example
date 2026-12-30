@@ -1,0 +1,15 @@
+DATABASE_URL=postgresql://postgres:CHANGE_ME@127.0.0.1:55432/tatame
+HOST=127.0.0.1
+PORT=3000
+CORS_ORIGINS=http://localhost:5173
+FIREBASE_PROJECT_ID=jiu-jitsu-machine
+# Credenciais padrão do Google (ADC) somente no servidor
+# GOOGLE_APPLICATION_CREDENTIALS=/caminho/fora/do/repositorio.json
+# Exclusivamente no processo de curadoria
+WORKER_ENABLED=false
+FREE_TIER_CONFIRMED=false
+EXCLUSIVE_QUOTA=false
+QUOTA_DIR=/var/lib/tatame/quota
+GEMINI_MODEL=gemini-3.6-flash
+GEMINI_API_KEY=
+YOUTUBE_API_KEY=

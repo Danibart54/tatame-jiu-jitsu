@@ -1,0 +1,260 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Catalog {
+  id         String   @id
+  version    String
+  checksum   String
+  metadata   Json
+  importedAt DateTime @default(now())
+}
+
+model Technique {
+  id         String           @id
+  name       String
+  block      Int
+  difficulty Int
+  phase      String
+  mandatory  Boolean
+  search     String
+  data       Json
+  questions  Question[]
+  videos     TechniqueVideo[]
+  outgoing   Link[]           @relation("source")
+  incoming   Link[]           @relation("target")
+
+  @@index([block, id])
+}
+
+model Video {
+  signature  String           @default("")
+  exam       Boolean          @default(false)
+  id         String           @id
+  techniques TechniqueVideo[]
+}
+
+model TechniqueVideo {
+  techniqueId String
+  videoId     String
+  ordinal     Int
+  data        Json
+  technique   Technique @relation(fields: [techniqueId], references: [id], onDelete: Cascade)
+  video       Video     @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@id([techniqueId, videoId])
+  @@index([videoId])
+}
+
+model Question {
+  id          String    @id
+  techniqueId String
+  ordinal     Int
+  text        String
+  options     String[]
+  correct     Int
+  explanation String
+  data        Json
+  technique   Technique @relation(fields: [techniqueId], references: [id], onDelete: Cascade)
+
+  @@unique([techniqueId, ordinal])
+}
+
+model Link {
+  sourceId String
+  targetId String
+  kind     String
+  source   Technique @relation("source", fields: [sourceId], references: [id], onDelete: Cascade)
+  target   Technique @relation("target", fields: [targetId], references: [id], onDelete: Cascade)
+
+  @@id([sourceId, targetId, kind])
+  @@index([targetId])
+}
+
+// O histórico referencia códigos editoriais, inclusive depois de uma retirada.
+model Training {
+  uid             String
+  id              String       @db.Uuid
+  date            String
+  durationMinutes Int
+  notes           String
+  version         Int          @default(1)
+  deleted         Boolean      @default(false)
+  updatedAt       DateTime     @updatedAt
+  // 'api' para o que nasceu aqui, 'app' para o extrato do progresso enviado pelo app.
+  origin          String       @default("api")
+  digest          String?
+  submissions     Submission[]
+
+  @@id([uid, id])
+  @@index([uid, date])
+}
+
+model Submission {
+  uid         String
+  trainingId  String   @db.Uuid
+  ordinal     Int
+  techniqueId String
+  side        String
+  position    String?
+  training    Training @relation(fields: [uid, trainingId], references: [uid, id], onDelete: Cascade)
+
+  @@id([uid, trainingId, ordinal])
+}
+
+model Attempt {
+  uid         String
+  id          String   @db.Uuid
+  techniqueId String
+  revision    String
+  answers     Json
+  score       Int
+  total       Int
+  feedback    Json
+  createdAt   DateTime @default(now())
+  origin      String   @default("api")
+
+  @@id([uid, id])
+  @@index([uid, techniqueId, createdAt])
+}
+
+// O progresso inteiro do app, no mesmo texto que ele guarda e envia.
+model StudentState {
+  uid       String   @id
+  version   Int      @default(1)
+  body      String
+  updatedAt DateTime @updatedAt
+}
+
+// Detalhe das análises de anos encerrados.
+model StudentArchive {
+  uid       String
+  year      Int
+  version   Int      @default(1)
+  body      String
+  updatedAt DateTime @updatedAt
+
+  @@id([uid, year])
+}
+
+model Operation {
+  uid        String
+  id         String   @db.Uuid
+  digest     String
+  trainingId String
+  version    Int
+  createdAt  DateTime @default(now())
+
+  @@id([uid, id])
+}
+
+enum Stage {
+  youtube
+  gemini
+  audit
+}
+
+enum State {
+  pending
+  running
+  completed
+  quarantined
+}
+
+model Job {
+  priority  Int        @default(4)
+  current   Boolean    @default(true)
+  id        String     @id @default(uuid()) @db.Uuid
+  videoId   String
+  revision  String
+  stage     Stage      @default(youtube)
+  state     State      @default(pending)
+  due       DateTime   @default(now())
+  tries     Int        @default(0)
+  lease     String?
+  metadata  Json?
+  analysis  Json?
+  reason    String?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  history   Decision[]
+  usage     Usage[]
+
+  @@unique([videoId, revision])
+  @@index([state, due])
+  @@index([current, state, priority, due])
+}
+
+model Decision {
+  id        Int      @id @default(autoincrement())
+  jobId     String   @db.Uuid
+  job       Job      @relation(fields: [jobId], references: [id])
+  stage     Stage
+  note      String
+  createdAt DateTime @default(now())
+}
+
+model Usage {
+  id        Int      @id @default(autoincrement())
+  jobId     String   @db.Uuid
+  job       Job      @relation(fields: [jobId], references: [id])
+  provider  String
+  reserved  Int
+  actual    Int?
+  createdAt DateTime @default(now())
+
+  @@index([provider, createdAt])
+}
+
+model Event {
+  id        Int       @id @default(autoincrement())
+  kind      String
+  uid       String?
+  entity    String
+  createdAt DateTime  @default(now())
+  handledAt DateTime?
+
+  @@index([handledAt, id])
+  @@index([uid, id])
+}
+
+model Counter {
+  key   String @id
+  value Int    @default(0)
+}
+
+model ContentVersion {
+  id        Int    @id @default(autoincrement())
+  kind      String
+  key       String
+  signature String
+  body      Json
+
+  @@unique([kind, key, signature])
+}
+
+model Release {
+  id        Int      @id @default(autoincrement())
+  checksum  String
+  actor     String
+  manifest  Json
+  createdAt DateTime @default(now())
+}
+
+model AdminLog {
+  id        Int      @id @default(autoincrement())
+  uid       String
+  action    String
+  target    String
+  createdAt DateTime @default(now())
+}
+
+model Erasure {
+  uid       String   @id
+  createdAt DateTime @default(now())
+}

@@ -1,14 +1,14 @@
 // Service worker: app instalável e utilizável offline (os vídeos precisam de internet).
-const VERSAO = 'tatame-v106-98bd624813';
+const VERSAO = 'tatame-v107-ca19e2ea2b';
 const ARQUIVOS = [
   // Página e aparência
   './', 'fonts/archivo.woff2', 'icons/icone-192.png', 'icons/icone-512.png', 'icons/icone.svg', 'index.html', 'manifest.webmanifest',
   // Núcleo
-  'js/nucleo/armazenamento.js', 'js/nucleo/chaves.js', 'js/nucleo/comparar.js', 'js/nucleo/dados.js', 'js/nucleo/datas.js', 'js/nucleo/estado.js',
-  'js/nucleo/firebase-config.js', 'js/nucleo/graficos.js', 'js/nucleo/leitor.js', 'js/nucleo/lembrete-config.js', 'js/nucleo/lembrete.js',
-  'js/nucleo/limpar.js', 'js/nucleo/linguagem.js', 'js/nucleo/pacote.js', 'js/nucleo/player.js', 'js/nucleo/relatar.js', 'js/nucleo/rotas.js',
-  'js/nucleo/sessao.js', 'js/nucleo/sincronizacao.js', 'js/nucleo/sorteio.js', 'js/nucleo/tema.js', 'js/nucleo/ui.js', 'js/nucleo/versao.js',
-  'js/nucleo/video.js',
+  'js/nucleo/armazenamento.js', 'js/nucleo/chaves.js', 'js/nucleo/comparar.js', 'js/nucleo/dados.js', 'js/nucleo/datas.js', 'js/nucleo/espelho.js',
+  'js/nucleo/estado.js', 'js/nucleo/firebase-config.js', 'js/nucleo/graficos.js', 'js/nucleo/leitor.js', 'js/nucleo/lembrete-config.js',
+  'js/nucleo/lembrete.js', 'js/nucleo/limpar.js', 'js/nucleo/linguagem.js', 'js/nucleo/pacote.js', 'js/nucleo/player.js', 'js/nucleo/relatar.js',
+  'js/nucleo/rotas.js', 'js/nucleo/servidor-config.js', 'js/nucleo/servidor.js', 'js/nucleo/sessao.js', 'js/nucleo/sincronizacao.js',
+  'js/nucleo/sorteio.js', 'js/nucleo/tema.js', 'js/nucleo/ui.js', 'js/nucleo/versao.js', 'js/nucleo/video.js',
   // Regras de treino e estudo
   'js/regras/adaptativo.js', 'js/regras/alem.js', 'js/regras/arvore.js', 'js/regras/balanco.js', 'js/regras/buscas.js', 'js/regras/caderno.js',
   'js/regras/comparar.js', 'js/regras/conquistas-jogo.js', 'js/regras/criador.js', 'js/regras/dia.js', 'js/regras/dna.js', 'js/regras/evolucao.js',

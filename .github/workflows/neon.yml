@@ -1,0 +1,63 @@
+name: Conferir destino do Neon
+on:
+  workflow_dispatch:
+    inputs:
+      organization:
+        description: ID da organização
+        required: true
+        type: string
+      project:
+        description: ID do projeto
+        required: true
+        type: string
+      branch:
+        description: ID da branch Neon
+        required: true
+        type: string
+permissions: {}
+jobs:
+  conferir:
+    if: >-
+      github.repository == 'Danibart54/tatame-jiu-jitsu' &&
+      github.actor == github.repository_owner && github.triggering_actor == github.repository_owner &&
+      github.ref == 'refs/heads/main'
+    environment: producao
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Validar organização, projeto e branch sem acessar dados de alunos
+        env:
+          KEY: ${{ secrets.NEON_API_KEY }}
+          ORG: ${{ inputs.organization }}
+          PROJECT: ${{ inputs.project }}
+          BRANCH: ${{ inputs.branch }}
+        run: |
+          node --input-type=module <<'JS'
+          const { KEY, ORG, PROJECT, BRANCH } = process.env;
+          function stop(reason) {
+            console.error(reason);
+            process.exit(1);
+          }
+          if (!KEY?.trim()) stop('Configure NEON_API_KEY no ambiente producao.');
+          if (![ORG, PROJECT, BRANCH].every(id => /^[a-z0-9-]{3,100}$/.test(id ?? '')))
+            stop('Identificador inválido.');
+          async function read(path) {
+            try {
+              const result = await fetch('https://console.neon.tech/api/v2/projects/' + path, {
+                method: 'GET', redirect: 'error', signal: AbortSignal.timeout(15000),
+                headers: { Authorization: 'Bearer ' + KEY.trim(), Accept: 'application/json' },
+              });
+              if (!result.ok) stop('Neon retornou HTTP ' + result.status + '. Confira acesso e IDs.');
+              return await result.json();
+            } catch {
+              stop('Falha de comunicação com o Neon.');
+            }
+          }
+          const project = (await read(PROJECT))?.project;
+          if (project?.id !== PROJECT || project.org_id !== ORG)
+            stop('Projeto ou organização divergente.');
+          const branch = (await read(PROJECT + '/branches/' + BRANCH))?.branch;
+          if (branch?.id !== BRANCH || branch.project_id !== PROJECT)
+            stop('Branch divergente.');
+          console.log('Organização, projeto e branch confirmados. Nenhum dado alterado.');
+          JS
