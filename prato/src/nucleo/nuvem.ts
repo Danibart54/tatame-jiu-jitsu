@@ -5,7 +5,7 @@ import type { Estado } from '../tipos.ts';
 import { empacotar, desempacotar, LIMITE_NUVEM } from '../../../public/js/nucleo/pacote.js';
 import { registrarErro } from '../../../public/js/nucleo/armazenamento.js';
 
-const CONTA = 'prato.conta';
+import { CONTA, contaInicial, contaValida, selecionarConta } from './privacidade.ts';
 const TESTE = 'prato.nuvem.teste'; // só no localhost: nuvem de mentira, para os testes
 export interface Usuario { uid: string; nome: string | null; email: string | null }
 export type SituacaoId = 'desligado' | 'saiu' | 'salvando' | 'sincronizado' | 'offline' | 'erro';
@@ -67,10 +67,17 @@ const recado = (e: unknown): [SituacaoId, string?] => (codigo(e) === 'unavailabl
 export function sincronizar() {
   clearTimeout(timer); timer = undefined;
   if (!nuvem || !usuario) return Promise.resolve();
+  const conta = usuario;
   fila = fila.then(async () => {
+    if (conta !== usuario || !contaValida()) return;
     mudar('salvando');
     try {
-      E.receberDeFora(await nuvem!.transacao(usuario!.uid, (la) => (la ? E.mesclar(E.obter(), la) : E.limpar(E.obter()))));
+      const junto = await nuvem!.transacao(conta.uid, (la) => {
+        if (usuario !== conta || !contaValida()) throw Error('A conta mudou.');
+        return la ? E.mesclar(E.obter(), la) : E.limpar(E.obter());
+      });
+      if (usuario !== conta || !contaValida()) return;
+      E.receberDeFora(junto);
       mudar('sincronizado');
     } catch (e) { const m = recado(e); if (m[0] === 'erro') registrarErro(e, 'prato: sincronizar'); mudar(...m); }
   });
@@ -85,16 +92,20 @@ async function carregar() {
   }
   const n = nuvem;
   n.aoMudarUsuario((u) => {
-    const antes = localStorage.getItem(CONTA);
-    if (u && antes && antes !== u.uid && E.obter().atualizadoEm && !confirm('Este aparelho guarda os registros de outra conta. Entrar com esta junta os dois. Continuar?')) { n.sair(); return; }
-    if (u) localStorage.setItem(CONTA, u.uid);
-    usuario = u; parar?.(); parar = null;
+    parar?.(); parar = null; clearTimeout(timer); usuario = null;
+    const assumir = !!u && !contaInicial && !localStorage.getItem('prato.donoLegado') &&
+      (!!emTeste() || (!E.obter().atualizadoEm && !localStorage.getItem('prato.conversa')) ||
+       confirm('Vincular os dados locais do Prato a esta conta e sincronizar o diário? Cancelar mantém os dados no modo visitante.'));
+    if (!selecionarConta(u?.uid ?? '', assumir)) { location.reload(); return; }
+    usuario = u;
     if (!u) { mudar('saiu'); return; }
-    parar = n.observar(u.uid, E.receberDeFora, (e) => { registrarErro(e, 'prato: observar nuvem'); mudar(...recado(e)); });
+    parar = n.observar(u.uid, dados => { if (usuario === u && contaValida()) E.receberDeFora(dados); }, (e) => { registrarErro(e, 'prato: observar nuvem'); mudar(...recado(e)); });
     sincronizar();
   });
 }
 export function iniciar() {
+  addEventListener('storage', e => { if ((e.key === CONTA || !e.key) && !contaValida()) location.reload(); });
+  addEventListener('pageshow', () => { if (!contaValida()) location.reload(); });
   E.aoEnviar(() => { if (usuario) { mudar('salvando'); clearTimeout(timer); timer = setTimeout(sincronizar, 1500); } });
   addEventListener('online', () => sincronizar());
   document.addEventListener('visibilitychange', () => { if (document.hidden && timer) sincronizar(); });
@@ -108,6 +119,15 @@ export async function entrar() {
     registrarErro(e, 'prato: entrar');
     throw Error((e as Error)?.message ?? 'Não foi possível entrar.');
   }
+}
+export async function apagarLocal() {
+  clearTimeout(timer);
+  parar?.(); parar = null;
+  const sairDaConta = !!usuario;
+  usuario = null;
+  localStorage.removeItem(E.CHAVE);
+  if (sairDaConta) await nuvem?.sair();
+  location.reload();
 }
 export async function sair() { if (timer) await sincronizar(); await nuvem?.sair(); }
 export const textoSituacao = ({ estado, detalhe } = situacao) => ({ desligado: 'Salvo só neste aparelho', saiu: 'Salvo só neste aparelho. Entre com o Google para guardar na nuvem.', salvando: 'Salvando…', sincronizado: 'Salvo na nuvem', offline: 'Sem internet: salvo neste aparelho, envia quando voltar', erro: `Não salvou na nuvem: ${detalhe}` }[estado] ?? '');

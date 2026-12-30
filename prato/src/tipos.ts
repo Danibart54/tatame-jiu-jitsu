@@ -21,7 +21,7 @@ export interface Editado { editadoEm: string; excluido?: undefined }
 export interface Apagado { excluido: true; editadoEm: string }
 export type Guardado<T> = (T & Editado) | Apagado;
 
-export interface Comida extends Porcao { data: Dia; refeicao: RefeicaoId; origem: string }
+export interface Comida extends Porcao { estimada?: boolean; data: Dia; refeicao: RefeicaoId; origem: string }
 export interface Medida { data: Dia; peso?: number; cintura?: number; pescoco?: number; quadril?: number; gordura?: number; metodo?: string }
 export interface AlimentoMeu extends Nutrientes { nome: string; porcao: number; codigo: string; fonte: string }
 export type Atividade = 'caminhada' | 'corrida' | 'bicicleta' | 'ergometrica' | 'eliptico' | 'remo' | 'escada' | 'corda' | 'natacao' | 'outro';
@@ -38,7 +38,7 @@ export interface Perfil {
   /** Como o cardápio é montado: `volume`, `poucas` e `conta` (regras/rever.ts); `variacao` troca o conjunto de comidas. */
   jeito: string[]; variacao: number; editadoEm: string;
 }
-export interface Colecoes { comidas: Comida; medidas: Medida; agua: { ml: number }; alimentos: AlimentoMeu; prontas: Pronta; dias: { tipo: TipoDia | '' }; cardios: Cardio; revisoes: Revisao }
+export interface Colecoes { metas: Metas & { fibra: number; agua: number; cardio: number; peso: number; tipo: TipoDia; objetivo: Objetivo }; comidas: Comida; medidas: Medida; agua: { ml: number }; alimentos: AlimentoMeu; prontas: Pronta; dias: { tipo: TipoDia | '' }; cardios: Cardio; revisoes: Revisao }
 export type Colecao = keyof Colecoes;
 export type Estado = { versao: number; perfil: Perfil; cardapio: { trocas: Record<string, string>; editadoEm: string }; atualizadoEm: string } & { [C in Colecao]: Record<string, Guardado<Colecoes[C]>> };
 /** Item de uma coleção com o id junto. */
@@ -48,7 +48,7 @@ export interface Metas { kcal: number; p: number; c: number; g: number }
 export interface Gasto { repouso: number; semTreino: number; treino: number; media: number }
 export interface Plano {
   impedido?: undefined; objetivo: Objetivo; media: Metas; treino: Metas; descanso: Metas; fibra: number; agua: Record<TipoDia, number>; gasto: number; estimado: Gasto; medido: boolean;
-  magra: number | null; gordura: number | null; faltaFita: boolean; mudanca: number; porSemana: number; piso: number; avisos: string[]; carboPorKg: Record<TipoDia, number>;
+  magra: number | null; gordura: number | null; faltaFita: boolean; mudanca: number; porSemana: number; piso: number; pisoTreino: number; pisoDescanso: number; avisos: string[]; carboPorKg: Record<TipoDia, number>;
 }
 export interface Impedido { impedido: string[] }
 
@@ -72,5 +72,6 @@ export interface NaoAchei { texto: string; alimento: null; opcoes: Alimento[]; q
 export interface Entendido extends Porcao { texto: string; alimento: Alimento; opcoes: Alimento[]; estimada?: boolean; duvida?: boolean; quantidade?: number | null; medida?: string | null }
 export type Lido = NaoAchei | Entendido;
 export type Mensagem =
+  | { tipo: 'rever'; aviso: string } | { tipo: 'varios'; partes: string[] }
   | { tipo: 'nada' | 'desfazer' | 'ajuda' | 'resumo' } | { tipo: 'peso'; kg: number } | { tipo: 'agua'; ml: number } | { tipo: 'cardio'; atividade: Atividade; nivel: NivelCardio; minutos: number } | { tipo: 'sugestao'; refeicao: RefeicaoId } | { tipo: 'pergunta'; texto: string }
   | { tipo: 'comida'; refeicao: RefeicaoId; itens: Lido[] };

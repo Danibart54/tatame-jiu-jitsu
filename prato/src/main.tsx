@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client';
 import './estilo.css';
 import * as E from './nucleo/estado.ts';
 import * as N from './nucleo/nuvem.ts';
-import { esquecerTreinos } from './nucleo/contexto.ts';
+import { registrarMeta, esquecerTreinos } from './nucleo/contexto.ts';
 import { definirBase } from './regras/alimentos.ts';
 import { acompanharVirada } from '../../public/js/nucleo/datas.js';
 import { lerLocal, registrarErro } from '../../public/js/nucleo/armazenamento.js';
@@ -57,6 +57,8 @@ const raiz = createRoot(document.getElementById('raiz')!);
 async function iniciar() {
   aplicarTema(lerLocal('tatame.progresso.v1')?.config?.tema);
   E.iniciar();
+  E.aoMudar(registrarMeta);
+  registrarMeta();
   try {
     const r = await fetch(`${import.meta.env.BASE_URL}data/alimentos.json`);
     if (!r.ok) throw Error(`alimentos: ${r.status}`);
@@ -69,7 +71,7 @@ async function iniciar() {
   refazerIndice();
   addEventListener('hashchange', () => { if (folha.ler()) fecharFolha(); rota.mudar(lerRota()); });
   E.aoMudar((de) => { if (de === 'fora') { refazerIndice(); toast('Registros atualizados com os de outro aparelho.'); } });
-  acompanharVirada(() => { esquecerTreinos(); refazer(); });
+  acompanharVirada(() => { esquecerTreinos(); registrarMeta(); refazer(); });
   // Voltou da Jornada, que também anota comida: abre de novo, para não gravar por cima com o que era antes.
   addEventListener('pageshow', (e) => { if (e.persisted && lerLocal(E.CHAVE)?.atualizadoEm !== E.obter().atualizadoEm) location.reload(); });
   vigiarTeclado();

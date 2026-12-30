@@ -10,7 +10,7 @@ export const DIAS: [string, string][] = [['seg', 'Segunda'], ['ter', 'Terça'], 
 const POR_DIA: Record<3 | 4 | 5, [RefeicaoId, number][]> = { 3: [['cafe', 0.28], ['almoco', 0.37], ['jantar', 0.35]], 4: [['cafe', 0.23], ['almoco', 0.32], ['lanche2', 0.17], ['jantar', 0.28]], 5: [['cafe', 0.21], ['almoco', 0.29], ['lanche2', 0.16], ['jantar', 0.26], ['ceia', 0.08]] };
 const PARTE: Record<RefeicaoId, number> = { cafe: 0.28, lanche1: 0.12, almoco: 0.38, lanche2: 0.2, jantar: 0.36, ceia: 0.12 };
 
-type Jeito = Pick<Perfil, 'jeito' | 'variacao'>;
+type Jeito = Pick<Perfil, 'jeito' | 'variacao'> & { salto?: number };
 const PADRAO: Jeito = { jeito: [], variacao: 0 }, semCarne = (evitar: string[]) => evitar.some((x) => x === 'carne' || x === 'animal');
 // `evitar` traz tipos de comida (EVITAR) e também o alimento que a pessoa tirou do cardápio, pelo id.
 const pode = (id: string, evitar: string[]) => !!alimento(id) && !evitar.includes(id) && !temNele(id).some((x) => evitar.includes(x));
@@ -50,7 +50,7 @@ function escolherModelo(refeicao: RefeicaoId, evitar: string[], dia: number, { j
   const inicio = variacao * n + passo % n, i = l.findIndex((_, k) => !jaTem.includes(l[(inicio + k) % l.length]));
   return serve.get(l[(inicio + (principal(refeicao) ? 0 : Math.max(0, i))) % l.length])!;
 }
-function escolherId(p: Parte, evitar: string[], dia: number, refeicao: RefeicaoId, { jeito, variacao }: Jeito): string | null {
+function escolherId(p: Parte, evitar: string[], dia: number, refeicao: RefeicaoId, { jeito, variacao, salto = 0 }: Jeito): string | null {
   let ids = idsDe(p, evitar);
   // Quem come carne não ganha tofu no rodízio por acaso; ele continua na lista de trocas.
   if (p.grupo === 'prato' && !semCarne(evitar)) { const c = ids.filter((id) => temNele(id).includes('carne')); if (c.length) ids = c; }
@@ -59,7 +59,7 @@ function escolherId(p: Parte, evitar: string[], dia: number, refeicao: RefeicaoI
   if (p.grupo === 'prato' && ids.length > 1) ids = ids.filter((id) => id !== 'u55');
   if (!ids.length) return null;
   const n = Math.min(ids.length, (jeito.includes('poucas') ? POUCAS : RODIZIO)[p.grupo] ?? 1), lento = principal(refeicao) && ['prato', 'carbo', 'feijao'].includes(p.grupo);
-  return ids[(variacao * n + ((lento ? Math.floor(dia / 2) : dia) + DESLOCA[refeicao]) % n) % ids.length];
+  return ids[(variacao * n + salto + ((lento ? Math.floor(dia / 2) : dia) + DESLOCA[refeicao]) % n) % ids.length];
 }
 
 interface Vaga { chave: string; grupo: Grupo; a: Alimento; ids: string[]; faixa: Faixa; por: boolean; q: number; gramas: number }
@@ -146,13 +146,28 @@ export function diasDeTreino(n: number): number[] {
 /** Se uma combinação não alcança as metas (muita coisa evitada, por exemplo), o dia tenta as variações seguintes e fica com a que chega mais perto. */
 function diaQueFecha(metas: Metas, dia: number, pf: Perfil, trocas: Record<string, string>): { como: Jeito; d: DiaCardapio } {
   let melhor: { como: Jeito; d: DiaCardapio } | null = null, menor = Infinity;
-  for (let i = 0; i < 6; i++) {
-    const como = { jeito: pf.jeito, variacao: pf.variacao + i }, d = montarDia({ metas, dia, refeicoesDia: pf.refeicoesDia, evitar: pf.evitar, trocas, como });
+  for (let i = 0; i < 24; i++) {
+    const como = { jeito: pf.jeito, variacao: pf.variacao + i, salto: Math.floor(i / 6) }, d = montarDia({ metas, dia, refeicoesDia: pf.refeicoesDia, evitar: pf.evitar, trocas, como });
     const erro = Math.max(0, Math.abs(d.total.kcal / metas.kcal - 1) - 0.04) + Math.max(0, 0.9 - d.total.p / metas.p);
     if (erro < menor) { menor = erro; melhor = { como, d }; }
     if (!erro) break;
   }
-  return melhor!;
+  // Último ajuste dentro das faixas do modelo. Não criar refeições extras ou
+  // recolocar ingredientes excluídos quando as combinações não atingirem a meta.
+  const escolhido = melhor!;
+  if (Math.abs(escolhido.d.falta.kcal) > metas.kcal * 0.04) {
+    const mesas: Mesa[] = [];
+    for (const [r,peso] of POR_DIA[pf.refeicoesDia]) mesas.push(porNaMesa(r,peso,dia,pf.evitar,trocas,escolhido.como,mesas.map(m=>m.modelo.id)));
+    const direcao = Math.sign(escolhido.d.falta.kcal);
+    for (const ajuste of [0.04,0.08,0.14]) {
+      ajustar(mesas,{...metas,kcal:metas.kcal*(1+direcao*ajuste)});
+      const refeicoes = mesas.map(servir), total = somar(refeicoes.flatMap(r=>r.itens));
+      const falta = {kcal:metas.kcal-total.kcal,p:Math.round(metas.p-total.p)};
+      if(Math.abs(falta.kcal)<Math.abs(escolhido.d.falta.kcal) && total.p>=Math.min(escolhido.d.total.p,metas.p*0.9))
+        escolhido.d={refeicoes,total,falta};
+    }
+  }
+  return escolhido;
 }
 export function montarSemana(plano: Plano, perfil: Perfil, trocas: Record<string, string> = {}): DiaSemana[] {
   const treinos = diasDeTreino(perfil.treinosSemana);

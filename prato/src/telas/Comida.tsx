@@ -22,16 +22,16 @@ export const valorDe = (e: FormEvent<HTMLFormElement>, nome: string) => (e.curre
 const semPonto = (v: number) => n1(v).replace('.', '');
 
 // ---------- quantidade ----------
-interface QuantidadeProps { a: Alimento; gramas: number; refeicao: RefeicaoId; botao: string; excluir?: () => void; pronto: (gramas: number, refeicao: RefeicaoId) => void }
+interface QuantidadeProps { a: Alimento; gramas: number; refeicao: RefeicaoId; botao: string; excluir?: () => void; pronto: (gramas: number, refeicao: RefeicaoId, estimada:boolean) => void }
 function Quantidade({ a, gramas, refeicao, botao, excluir, pronto }: QuantidadeProps) {
   const m = medidasDe(a);
   // Abre na medida de cozinha quando a quantidade bate certo com ela.
   const [md, setMd] = useState(() => Math.max(0, m.findIndex(([n, g], k) => k > 0 && ['unidade', 'fatia', 'filé', 'concha', 'colher de sopa', 'scoop', 'copo'].includes(n) && Math.abs(gramas / g - Math.round(gramas / g * 2) / 2) < 0.02 && gramas / g <= 12)));
   const [qt, setQt] = useState(() => semPonto(gramas / m[md][1])), [rf, setRf] = useState(refeicao);
   const total = lerNumero(qt) * m[md][1];
-  return <form onSubmit={(e) => { e.preventDefault(); if (!(total > 0) || total > 5000) { toast('Escreva uma quantidade entre 1 e 5.000 gramas.'); return; } fecharFolha(); pronto(total, rf); }}>
+  return <form onSubmit={(e) => { e.preventDefault(); if (!(total > 0) || total > 5000) { toast('Escreva uma quantidade entre 1 e 5.000 gramas.'); return; } fecharFolha(); pronto(total, rf, md !== 0); }}>
     <div className="grade-2"><Campo id="qt" nome="Quantidade" inputMode="decimal" value={qt} autoFocus onFocus={(e) => e.target.select()} onChange={(e) => setQt(e.target.value)} />
-      <div><label className="campo" htmlFor="md">Medida</label><select id="md" value={md} onChange={(e) => { const novo = +e.target.value; setQt(semPonto(total / m[novo][1])); setMd(novo); }}>{m.map(([n, g], i) => <option key={n} value={i}>{n === 'g' ? 'gramas' : `${n} (${n1(g)} g)`}</option>)}</select></div></div>
+      <div><label className="campo" htmlFor="md">Medida</label><select id="md" value={md} onChange={(e) => { const novo = +e.target.value; setQt(semPonto(total / m[novo][1])); setMd(novo); }}>{m.map(([n, g], i) => <option key={n} value={i}>{n === 'g' ? 'gramas' : `${n} (${n === 'ml' ? g.toLocaleString('pt-BR') : n1(g)} g)`}</option>)}</select></div></div>
     <label className="campo" htmlFor="rf">Refeição</label><Refeicoes id="rf" value={rf} onChange={(e) => setRf(e.target.value as RefeicaoId)} />
     <Nutri de={calcular(a, total)} />
     <div className="linha"><button className="botao">{botao}</button>{excluir && <button type="button" className="botao perigo" onClick={() => { fecharFolha(); excluir(); }}>Excluir</button>}</div>
@@ -47,17 +47,19 @@ export function editarComida(id: string) {
   folhaQuantidade(a, {
     gramas: x.gramas, refeicao: x.refeicao, botao: 'Salvar',
     excluir: () => { E.excluir('comidas', id); toast(`${x.nome} saiu do dia.`, { texto: 'Desfazer', fazer: () => E.guardar('comidas', x, id) }); },
-    pronto: (g, refeicao) => E.guardar('comidas', { ...x, ...item(a, g), nome: x.nome, refeicao }, id),
+    pronto: (g, refeicao, estimada) => E.guardar('comidas', { ...x, estimada, ...item(a, g), nome: x.nome, refeicao }, id),
   });
 }
-export function incluir(a: Alimento, data: Dia, refeicao: RefeicaoId, gramas: number, origem = 'busca') {
-  const id = E.guardar('comidas', { ...item(a, gramas), data, refeicao, origem });
+export function incluir(a: Alimento, data: Dia, refeicao: RefeicaoId, gramas: number, origem = 'busca', estimada = false) {
+  const [id] = E.guardarVarios('comidas', [{ ...item(a, gramas), data, refeicao, origem, estimada }]);
+  if (!id) return '';
   toast(`${a.n}: ${n0(calcular(a, gramas).kcal)} kcal em ${E.nomeRefeicao(refeicao).toLowerCase()}.`, { texto: 'Desfazer', fazer: () => E.excluir('comidas', id) });
   return id;
 }
 /** Grava vários itens de uma vez e deixa desfazer. */
 export function incluirVarios(itens: Partial<Comida>[], texto: string) {
   const ids = E.guardarVarios('comidas', itens);
+  if (!ids.length) return ids;
   toast(texto, { texto: 'Desfazer', fazer: () => E.excluir('comidas', ids) });
   return ids;
 }
@@ -73,7 +75,7 @@ interface BuscaProps { data: Dia; refeicao: RefeicaoId; texto: string; aoEscolhe
 function Busca({ data, refeicao, texto, aoEscolher }: BuscaProps) {
   const [q, setQ] = useState(texto), [web, setWeb] = useState<IA.Produto[] | null>(null), [buscando, setBuscando] = useState(false);
   const t = q.trim(), prontas = !t && !aoEscolher ? E.lista('prontas') : [], achados = t ? buscar(t, 25).map((x) => x.alimento) : recentes();
-  const escolher: Escolher = (a) => { if (aoEscolher) { fecharFolha(); aoEscolher(a); } else folhaQuantidade(a, { refeicao, pronto: (g, r) => incluir(a, data, r, g) }); };
+  const escolher: Escolher = (a) => { if (aoEscolher) { fecharFolha(); aoEscolher(a); } else folhaQuantidade(a, { refeicao, pronto: (g, r, est) => incluir(a, data, r, g, 'busca', est) }); };
   const procurarFora = async () => { setBuscando(true); try { setWeb((await IA.produtos(t)).produtos); } catch (e) { toast((e as Error).message); } finally { setBuscando(false); } };
   return <>
     <Campo id="bq" nome="Buscar alimento" type="search" placeholder="Ex.: frango grelhado" value={q} autoFocus onChange={(e) => { setQ(e.target.value); setWeb(null); }} />
@@ -171,5 +173,5 @@ function Conferir({ inicial, observacao, data, refeicao, foto, pronto }: FotoPro
       {i.alimento && <><input id={`g${k}`} aria-label={`Gramas de ${i.nome}`} inputMode="numeric" defaultValue={Math.round(i.gramas)} onBlur={(e) => setItens(por(k, { ...i, ...item(i.alimento, Math.min(5000, lerNumero(e.target.value) || 1)) }))} /><span>g</span></>}
       <Redondo icone="trocar" nome={`Trocar ${i.texto}`} data-trocar={k} onClick={() => folhaBusca({ texto: i.texto, aoEscolher: (a) => reabrir(por(k, { texto: i.texto, alimento: a, opcoes: [], ...item(a, (i.alimento ? i.gramas : i.quantidade) || a.d || 100) })) })} /><Redondo icone="x" nome={`Tirar ${i.texto}`} onClick={() => setItens(itens.filter((_, j) => j !== k))} /></li>)}</ul>
     {observacao && <p className="apoio">{observacao}</p>}<label className="campo" htmlFor="rfc">Refeição</label><Refeicoes id="rfc" value={rf} onChange={(e) => setRf(e.target.value as RefeicaoId)} />
-    {certos.length > 0 && <><Nutri de={E.somar(certos)} /><button type="button" className="botao largo" data-ok onClick={() => { const lista = certos.map((i) => ({ ...i, data, refeicao: rf, origem: 'foto' })); fecharFolha(); if (pronto) pronto(E.guardarVarios('comidas', lista), rf); else incluirVarios(lista, 'Refeição salva.'); }}>Salvar no dia</button></>}</>;
+    {certos.length > 0 && <><Nutri de={E.somar(certos)} /><button type="button" className="botao largo" data-ok onClick={() => { const lista = certos.map((i) => ({ ...i, data, refeicao: rf, origem: 'foto' })); fecharFolha(); if (pronto) { const ids = E.guardarVarios('comidas', lista); if (ids.length) pronto(ids, rf); } else incluirVarios(lista, 'Refeição salva.'); }}>Salvar no dia</button></>}</>;
 }

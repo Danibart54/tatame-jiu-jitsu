@@ -31,6 +31,8 @@ try {
   await js('document.querySelector("[data-comi=almoco]").click()');
   await ir('#/conversa', 'document.querySelector("#falar")');
   await falar('jantei 150g de arroz e 1 filé de frango');
+  assert.ok(await ate('document.querySelector(".nao-achei .chip") && document.querySelectorAll(".fala [data-editar]").length===1'));
+  await js('[...document.querySelectorAll(".nao-achei .chip")].find(b=>b.textContent==="Peito de frango grelhado").click()');
   assert.ok(await ate('document.querySelectorAll(".fala [data-editar]").length===2'));
   await falar('<img src=x onerror=window.__furou=1> com arroz');
   await falar('peso 84,5');

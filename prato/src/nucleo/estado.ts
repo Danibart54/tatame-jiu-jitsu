@@ -1,3 +1,4 @@
+import { chaveLocal } from './privacidade.ts';
 // O que o Prato guarda: perfil, o que você comeu, medidas, água, alimentos seus e refeições prontas.
 // Tudo é "coleção de itens com id e editadoEm". Juntar dois aparelhos é ficar, item a item, com a edição mais nova;
 // apagar deixa uma marca (excluido), para o item não voltar do outro aparelho.
@@ -7,17 +8,17 @@ import { PONTOS } from '../regras/rever.ts';
 import type { AlimentoMeu, Apagado, Atividade, Cardio, Colecao, Colecoes, Comida, ComId, Dia, Editado, Estado, Guardado, Medida, NivelCardio, Nutrientes, Perfil, PontoRevisto, Pronta, RefeicaoId, Revisao, TipoDia } from '../tipos.ts';
 import { hoje } from '../../../public/js/nucleo/datas.js';
 
-export const CHAVE = 'prato.dados.v1';
+export const CHAVE = chaveLocal('prato.dados.v1');
 export const VERSAO = 1;
 export const REFEICOES: [RefeicaoId, string][] = [['cafe', 'Café da manhã'], ['lanche1', 'Lanche da manhã'], ['almoco', 'Almoço'], ['lanche2', 'Lanche da tarde'], ['jantar', 'Jantar'], ['ceia', 'Ceia']];
 export const nomeRefeicao = (id: string) => REFEICOES.find((r) => r[0] === id)?.[1] ?? 'Refeição';
-export const COLECOES: Colecao[] = ['comidas', 'medidas', 'agua', 'alimentos', 'prontas', 'dias', 'cardios', 'revisoes'];
+export const COLECOES: Colecao[] = ['comidas', 'medidas', 'agua', 'alimentos', 'prontas', 'dias', 'cardios', 'revisoes', 'metas'];
 
 const PERFIL: Perfil = {
   sexo: '', nascimento: '', altura: 0, objetivo: '', ritmo: 'normal', rotina: 'sentado', treinosSemana: 3, minutosTreino: 60, metaPeso: 0,
   condicoes: [], evitar: [], refeicoesDia: 4, gastoMedido: 0, metaCardio: 0, jeito: [], variacao: 0, editadoEm: '',
 };
-export const inicial = (): Estado => ({ versao: VERSAO, perfil: { ...PERFIL, condicoes: [], evitar: [], jeito: [] }, comidas: {}, medidas: {}, agua: {}, alimentos: {}, prontas: {}, dias: {}, cardios: {}, revisoes: {}, cardapio: { trocas: {}, editadoEm: '' }, atualizadoEm: '' });
+export const inicial = (): Estado => ({ versao: VERSAO, perfil: { ...PERFIL, condicoes: [], evitar: [], jeito: [] }, comidas: {}, medidas: {}, agua: {}, alimentos: {}, prontas: {}, dias: {}, metas: {}, cardios: {}, revisoes: {}, cardapio: { trocas: {}, editadoEm: '' }, atualizadoEm: '' });
 
 const DATA = /^\d{4}-\d{2}-\d{2}$/, ID = /^[\w.:-]{1,60}$/;
 type Solto = Record<string, unknown>;
@@ -28,8 +29,13 @@ const ehDia = (x: unknown): x is Dia => typeof x === 'string' && DATA.test(x);
 const texto = (x: unknown, n = 120) => (typeof x === 'string' ? x.slice(0, n) : '');
 const nutri = (x: Solto): Nutrientes => ({ kcal: num(x.kcal), p: num(x.p), c: num(x.c), g: num(x.g), fibra: num(x.fibra) });
 const REGRAS: { [C in Colecao]: (x: Solto) => Colecoes[C] | null } = {
-  comidas: (x): Comida | null => (ehDia(x.data) ? { data: x.data, refeicao: REFEICOES.find((r) => r[0] === x.refeicao)?.[0] ?? 'lanche2', nome: texto(x.nome) || 'Alimento', gramas: num(x.gramas, 5000), ...nutri(x), alimentoId: idOu(x.alimentoId), origem: texto(x.origem, 12) } : null),
+  comidas: (x): Comida | null => (ehDia(x.data) ? { data: x.data, refeicao: REFEICOES.find((r) => r[0] === x.refeicao)?.[0] ?? 'lanche2', nome: texto(x.nome) || 'Alimento', gramas: num(x.gramas, 5000), ...nutri(x), alimentoId: idOu(x.alimentoId), origem: texto(x.origem, 12), ...(x.estimada === true ? {estimada:true} : {}) } : null),
   medidas: (x): Medida | null => (ehDia(x.data) ? { data: x.data, ...Object.fromEntries(['peso', 'cintura', 'pescoco', 'quadril', 'gordura'].filter((k) => num(x[k], 400) > 0).map((k) => [k, num(x[k], 400)])), ...(num(x.gordura) > 0 ? { metodo: texto(x.metodo, 20) } : {}) } : null),
+  metas: (x) => {
+    const objetivo = (['perder','manter','ganhar'] as const).find(o=>o===x.objetivo);
+    if (!objetivo || !num(x.kcal) || (x.tipo !== 'treino' && x.tipo !== 'descanso')) return null;
+    return { kcal:num(x.kcal), p:num(x.p), c:num(x.c), g:num(x.g), fibra:num(x.fibra), agua:num(x.agua), cardio:num(x.cardio), peso:num(x.peso), tipo:x.tipo, objetivo };
+  },
   agua: (x) => ({ ml: num(x.ml, 10000) }),
   alimentos: (x): AlimentoMeu => ({ nome: texto(x.nome) || 'Alimento meu', porcao: num(x.porcao, 3000) || 100, ...nutri(x), codigo: typeof x.codigo === 'string' && /^\d{6,14}$/.test(x.codigo) ? x.codigo : '', fonte: texto(x.fonte, 40) }),
   prontas: (x): Pronta => ({ nome: texto(x.nome, 60) || 'Refeição', itens: (Array.isArray(x.itens) ? x.itens : []).filter(objeto).slice(0, 30).map((i) => ({ nome: texto(i.nome), gramas: num(i.gramas, 5000), alimentoId: idOu(i.alimentoId), ...nutri(i) })) }),
@@ -51,7 +57,7 @@ export function limpar(salvo: unknown): Estado {
     refeicoesDia: [3, 4, 5].includes(p.refeicoesDia) ? p.refeicoesDia : 4, gastoMedido: num(p.gastoMedido, 8000), metaCardio: Math.round(num(p.metaCardio, 1000)), jeito: ['volume', 'poucas', 'conta'].filter((j) => p.jeito.includes(j)), variacao: Math.round(num(p.variacao, 999)), editadoEm: texto(p.editadoEm, 30),
   };
   for (const c of COLECOES) for (const [id, x] of Object.entries(objeto(e[c]) ? e[c] as Solto : {})) {
-    if (!ID.test(id) || id === '__proto__' || !objeto(x) || (['agua', 'dias'].includes(c) && !DATA.test(id))) continue;
+    if (!ID.test(id) || id === '__proto__' || !objeto(x) || (['agua', 'dias', 'metas'].includes(c) && !DATA.test(id))) continue;
     const alvo = r[c] as Record<string, Guardado<Colecoes[Colecao]>>;
     if (x.excluido) { alvo[id] = { excluido: true, editadoEm: texto(x.editadoEm, 30) }; continue; }
     const v = REGRAS[c](x);
@@ -122,8 +128,21 @@ export function guardar<C extends Colecao>(colecao: C, item: Partial<Colecoes[C]
   salvar();
   return id;
 }
+export function duplicado(itens: Partial<Comida>[], e = estado, agoraMs = Date.now()) {
+  if (!itens.length) return false;
+  const recentes = lista('comidas', e).filter(x => Math.abs(agoraMs - Date.parse(x.editadoEm)) < 120000);
+  return itens.every(i => {
+    const pos = recentes.findIndex(x => x.data === i.data && x.refeicao === i.refeicao && x.nome === i.nome && x.gramas === i.gramas && x.kcal === i.kcal);
+    if (pos < 0) return false;
+    recentes.splice(pos,1);
+    return true;
+  });
+}
 /** Vários de uma vez, com um salvamento só. */
 export function guardarVarios<C extends Colecao>(colecao: C, itens: Partial<Colecoes[C]>[]): string[] {
+  if (!itens.length) return [];
+  if (colecao === 'comidas' && duplicado(itens as Partial<Comida>[]) && typeof confirm === 'function' &&
+      !confirm('Essa porção já entrou nesta refeição nos últimos 2 minutos. Registrar de novo?')) return [];
   const ids = itens.map((x) => { const v = REGRAS[colecao](x as Solto), id = novoId(); if (v) (estado[colecao] as Record<string, Guardado<Colecoes[C]>>)[id] = { ...v, editadoEm: agora() }; return v ? id : ''; }).filter(Boolean);
   salvar();
   return ids;

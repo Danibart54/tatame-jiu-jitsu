@@ -34,9 +34,13 @@ export function analisar(estado: Estado, plano: Plano | Impedido | null, data: D
   if (ritmo && ritmo.semana < -peso * 0.01) add(100, 'rapido', 'Você está emagrecendo rápido demais', `O peso cai ${n1(-ritmo.semana)} kg por semana, mais de 1% do seu corpo. Parte disso costuma ser músculo.`, `Some uma porção de arroz ou pão por dia (perto de ${n0(Math.min(500, (-ritmo.semana - peso * 0.007) * 1100 + 100))} kcal) e confira em duas semanas.`);
   if (!plano || plano.impedido) return { pontos: pontos.slice(0, 3), ...resumo };
   // O cardio muda a meta do dia e o gasto real: as comparações levam os dois em conta.
-  const cardios = lista('cardios', estado), kcalCardio = (d: Dia) => cardios.reduce((s, c) => s + (c.data === d ? c.kcal : 0), 0), volta = dias.length ? media(dias.map((d) => devolver(plano, kcalCardio(d.data), peso))) : 0;
+  const cardios = lista('cardios', estado), kcalCardio = (d: Dia) => cardios.reduce((s, c) => s + (c.data === d ? c.kcal : 0), 0);
   const cardioPorDia = cardios.reduce((s, c) => s + (c.data > somarDias(data, -28) && c.data <= ontem ? c.kcal : 0), 0) * FICA / 28, gastoDoPlano = plano.gasto + (plano.medido ? 0 : cardioPorDia);
-  const alvo = { ...plano.media, kcal: plano.media.kcal + volta };
+  const metas = dias.map(d => {
+    const m = estado.metas?.[d.data];
+    return m && !m.excluido ? m : { ...plano.media, kcal:plano.media.kcal + devolver(plano,kcalCardio(d.data),peso) };
+  });
+  const alvo = metas.length ? { kcal:media(metas.map(m=>m.kcal)), p:media(metas.map(m=>m.p)) } : plano.media;
   if (dias.length >= 3 && resumo.medias && resumo.medias.kcal < plano.estimado.repouso * 0.95) add(95, 'pouco', 'Você está comendo menos do que o corpo gasta parado', `Média de ${n0(resumo.medias.kcal)} kcal nos dias anotados, e o seu repouso é ${n0(plano.estimado.repouso)}.`, 'Se anotou tudo, coma mais já hoje. Se esqueceu algo, anote óleo, bebida e beliscos.');
   if (dias.length < 5 || !resumo.medias) {
     add(80, 'anotar', 'Anote mais alguns dias', `${dias.length ? `Só ${dias.length} dos últimos 14 dias ${dias.length === 1 ? 'tem' : 'têm'}` : 'Nenhum dos últimos 14 dias tem'} registro completo. Com menos de 5, qualquer conclusão seria chute.`, 'Escreva no chat logo depois de comer. Uma frase por refeição basta.', { href: '#/conversa' });

@@ -31,6 +31,12 @@ export function ligacoes(): Ligacao[] {
 /** O recado do campo de anotar. Comida, peso e água entram aqui; o resto é conversa do Prato. */
 export function anotar(texto: string): { texto: string; desfazer?: () => void; href?: string } {
   const d = new Date(), h = hoje(), r = entender(texto, { hora: d.getHours() + d.getMinutes() / 60 }), n = (x: number) => (Math.round(x * 10) / 10).toLocaleString('pt-BR');
+  if (r.tipo === 'rever') return {texto:r.aviso};
+  if (r.tipo === 'varios') {
+    const resultados = r.partes.map(anotar);
+    return {texto:resultados.map(x=>x.texto).join(' '), href:resultados.find(x=>x.href)?.href,
+      desfazer:resultados.every(x=>x.desfazer) ? ()=>resultados.slice().reverse().forEach(x=>x.desfazer?.()) : undefined};
+  }
   if (r.tipo === 'peso') { const antes = E.medidas().find((m) => m.data === h)?.peso; E.medir(h, { peso: r.kg }); return { texto: `Peso de ${n(r.kg)} kg guardado.`, ...(antes ? { desfazer: () => E.medir(h, { peso: antes }) } : {}) }; }
   if (r.tipo === 'cardio') {
     if (!r.minutos) return { texto: 'Quantos minutos? Escreva, por exemplo, “corri 30 min”.' };
@@ -41,7 +47,8 @@ export function anotar(texto: string): { texto: string; desfazer?: () => void; h
   if (r.tipo === 'comida') {
     const certos = r.itens.filter((i) => i.alimento !== null), faltam = r.itens.length - certos.length;
     if (!certos.length) return { texto: `Não achei “${r.itens[0].texto}” na tabela. No Prato dá para buscar ou cadastrar.`, href: '/prato/#/conversa' };
-    const ids = E.guardarVarios('comidas', certos.map((i) => ({ ...i, data: h, refeicao: r.refeicao, origem: 'jornada' })));
+    const ids = E.guardarVarios('comidas', certos.map((i) => ({ ...i, estimada:i.estimada || i.medida !== "g", data: h, refeicao: r.refeicao, origem: 'jornada' })));
+    if (!ids.length) return { texto: "Mantive o registro anterior." };
     return { texto: `${E.nomeRefeicao(r.refeicao)}: ${Math.round(E.somar(certos).kcal).toLocaleString('pt-BR')} kcal.${faltam ? ` Faltou ${faltam === 1 ? 'um item' : `${faltam} itens`} que não achei.` : ''}`, desfazer: () => E.excluir('comidas', ids), ...(faltam ? { href: '/prato/#/conversa' } : {}) };
   }
   return { texto: 'Isso eu deixo para a conversa do Prato.', href: '/prato/#/conversa' };

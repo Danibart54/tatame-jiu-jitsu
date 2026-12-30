@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client';
 import './estilo.css';
 import * as E from '../../prato/src/nucleo/estado.ts';
 import * as N from '../../prato/src/nucleo/nuvem.ts';
-import { esquecerTreinos } from '../../prato/src/nucleo/contexto.ts';
+import { registrarMeta, esquecerTreinos } from '../../prato/src/nucleo/contexto.ts';
 import { definirBase, montar } from '../../prato/src/regras/alimentos.ts';
 import { Avisos, Folha, Icone, MarcaPrato } from '../../prato/src/pecas/base.tsx';
 import { abrirFolha, fecharFolha, folha, loja, refazer, toast, usar, useRegistros } from '../../prato/src/pecas/loja.ts';
@@ -58,12 +58,14 @@ async function iniciar() {
   addEventListener('storage', (e) => { if (e.key === E.CHAVE || e.key === 'tatame.progresso.v1') { velha = true; renovar(); } });
   folha.ouvir(renovar);
   E.iniciar();
+  E.aoMudar(registrarMeta);
+  registrarMeta();
   try {
     const r = await fetch('/prato/data/alimentos.json');
     if (!r.ok) throw Error(`alimentos: ${r.status}`);
     definirBase((await r.json()).alimentos);
     montar(E.lista('alimentos'));
-    await T.abrir(() => { esquecerTreinos(); refazer(); });
+    await T.abrir(() => { esquecerTreinos(); registrarMeta(); refazer(); });
   } catch (e) {
     registrarErro(e, 'jornada: abrir');
     raiz.render(<main><div className="cartao mt-4"><h2>Não consegui abrir</h2><p>Confira a internet e tente de novo. Seus registros estão guardados.</p><button type="button" className="botao" onClick={() => location.reload()}>Tentar de novo</button></div></main>);
@@ -71,7 +73,7 @@ async function iniciar() {
   }
   E.aoMudar(() => montar(E.lista('alimentos')));
   addEventListener('hashchange', () => { if (folha.ler()) fecharFolha(); rota.mudar(lerRota()); });
-  acompanharVirada(() => { esquecerTreinos(); refazer(); });
+  acompanharVirada(() => { esquecerTreinos(); registrarMeta(); refazer(); });
   window.visualViewport?.addEventListener('resize', () => document.body.classList.toggle('teclado', innerHeight - visualViewport!.height > 140));
   addEventListener('pageshow', (e) => { if (e.persisted && (T.mudouFora() || lerLocal(E.CHAVE)?.atualizadoEm !== E.obter().atualizadoEm)) location.reload(); });
   raiz.render(<App />);

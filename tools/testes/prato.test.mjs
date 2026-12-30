@@ -388,3 +388,47 @@ test('as cores do Prato têm contraste nos dois temas', () => {
   const PARES = [['tinta', 'fundo', 4.5], ['tinta', 'carta', 4.5], ['tinta', 'carta-2', 4.5], ['tinta', 'folha-suave', 4.5], ['tinta-2', 'fundo', 4.5], ['tinta-2', 'carta', 4.5], ['tinta-2', 'folha-suave', 4.5], ['tinta-2', 'carta-2', 4.5], ['sobre-folha', 'folha', 4.5], ['folha-tinta', 'fundo', 4.5], ['folha-tinta', 'carta', 4.5], ['folha-tinta', 'folha-suave', 4.5], ['alerta-tinta', 'alerta', 4.5], ['erro', 'fundo', 4.5], ['erro', 'carta', 4.5], ['louca-tinta', 'louca', 4.5], ['borda', 'carta', 3], ['folha', 'carta', 3], ['m-p', 'carta', 3], ['m-c', 'carta', 3], ['m-g', 'carta', 3]];
   for (const [i, t] of [blocos[0], { ...blocos[0], ...blocos[1] }].entries()) for (const [a, b, min] of PARES) assert.ok(razao(t[`--${a}`], t[`--${b}`]) >= min, `${i ? 'escuro' : 'claro'}: ${a} sobre ${b} = ${razao(t[`--${a}`], t[`--${b}`]).toFixed(2)}`);
 });
+
+test('a conversa separa ações e não registra negações, planos, perguntas ou preparos ambíguos', () => {
+  for (const s of ['não corri 30 min','amanhã vou comer uma banana','não bebi água']) assert.equal(comida(s).tipo,'rever');
+  assert.equal(comida('bebi 500ml de água?').tipo,'pergunta');
+  assert.equal(comida('corri 30 min e comi banana').tipo,'varios');
+  for (const s of ['100g de frango cru','100g de arroz cozido','tapioca sem manteiga','100 ml de arroz']) assert.equal(comida(s).itens[0].alimento,null,s);
+  assert.equal(comida('leite integral 200ml').itens[0].gramas,206);
+  assert.equal(comida('10 ml de azeite').itens[0].kcal,81);
+  assert.equal(E.somar(comida('150 g de arroz, 100 g de feijão e 120 g de peito de frango grelhado').itens).kcal,459);
+});
+
+test('repetição depende de horário, porção, refeição e quantidade de itens vivos', () => {
+  const e = E.inicial(), item = {data:H, refeicao:'cafe', nome:'Pão', gramas:50, kcal:150};
+  e.comidas.a = {...item,editadoEm:new Date().toISOString()};
+  assert.ok(E.duplicado([item],e));
+  assert.ok(!E.duplicado([item,item],e));
+  assert.ok(!E.duplicado([{...item,gramas:100}],e));
+  assert.ok(!E.duplicado([item],e,Date.now()+121000));
+  e.comidas.a.excluido=true;
+  assert.ok(!E.duplicado([item],e));
+});
+
+test('os dois dias respeitam o piso e o cardio adicional preserva a referência', () => {
+  const p=plano({treinosSemana:5,minutosTreino:90,gastoMedido:2100},{peso:80,gordura:16});
+  assert.ok(p.treino.kcal >= p.pisoTreino && p.descanso.kcal >= p.pisoDescanso);
+  assert.ok(p.treino.kcal >= 30*80*0.84+4.3*80*1.5);
+  assert.ok(p.treino.kcal+CA.devolver(p,450,80,'treino')-450 >= p.pisoTreino);
+});
+
+test('as metas históricas sobrevivem à troca de perfil e ao sincronismo',async()=>{
+  const ctx=await import(new URL('nucleo/contexto.ts',J)), data='2020-01-01';
+  const alvo={kcal:2310,p:145,c:275,g:70,agua:3000,cardio:100,fibra:30,tipo:'treino',peso:81,objetivo:'manter'};
+  E.guardar('metas',alvo,data);
+  E.definirPerfil({objetivo:'ganhar'});
+  assert.equal(ctx.metasDoDia(data).kcal,2310);
+  assert.equal(ctx.tipoDoDia(data).tipo,'treino');
+  assert.equal(E.mesclar(E.inicial(),E.obter()).metas[data].peso,81);
+});
+
+test('dados, conversa e fotos usam espaços distintos na troca de conta',async()=>{
+  const {sufixo}=await import(new URL('nucleo/privacidade.ts',J));
+  assert.equal(sufixo('a','a'),'');
+  assert.equal(new Set(['a','b','','visitante'].map(u=>sufixo(u,'a'))).size,4);
+});

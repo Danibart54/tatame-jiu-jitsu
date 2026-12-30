@@ -39,11 +39,11 @@ export function dividir(falta: number) { const vezes = Math.max(1, Math.ceil(fal
  * O piso vale sempre: a energia que sobra depois do exercício não desce dele.
  * Com o gasto medido em você, o cardio de costume já está na conta e não soma de novo.
  */
-export function devolver(p: Plano, kcal: number, peso: number): number {
+export function devolver(p: Plano, kcal: number, peso: number, tipo?: 'treino' | 'descanso'): number {
   if (kcal <= 0) return 0;
-  const fica = kcal * FICA, acimaDoPiso = kcal - Math.max(0, p.media.kcal - p.piso), maximo = Math.min(DEFICIT_MAXIMO, peso * RITMOS.firme[1] * KCAL_POR_KG / 7);
+  const fica = kcal * FICA, acimaDoPiso = kcal - Math.max(0, tipo ? p[tipo].kcal - (tipo === 'treino' ? p.pisoTreino : p.pisoDescanso) : p.media.kcal - p.piso), maximo = Math.min(DEFICIT_MAXIMO, peso * RITMOS.firme[1] * KCAL_POR_KG / 7);
   const volta = p.medido ? 0 : p.objetivo === 'perder' ? fica - Math.max(0, maximo + p.mudanca) : fica;
-  return Math.max(0, Math.round(Math.max(volta, Math.min(kcal, acimaDoPiso)) / 10) * 10);
+  return Math.max(0, Math.ceil(Math.max(volta, Math.min(kcal, acimaDoPiso))));
 }
 
 // ---------- "corri 30 min" ----------

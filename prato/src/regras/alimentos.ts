@@ -60,5 +60,14 @@ export function emMedida(a: Alimento | undefined, gramas: number): string {
   }
   return '';
 }
+// Aproximações culinárias em g/ml. Produtos cadastrados pelo rótulo preservam a unidade declarada.
+export function densidade(a: Alimento): number | undefined {
+  if (a.meu) return;
+  const nome = simples(a.n);
+  if (/^(azeite|oleo)\b/.test(nome)) return 0.92;
+  if (/^mel( de abelha)?$/.test(nome)) return 1.42;
+  if (/^leite (integral|semidesnatado|desnatado)$/.test(nome)) return 1.03;
+  if (/^(agua|cafe|cha|suco|refrigerante)\b/.test(nome)) return 1;
+}
 /** Medidas de um alimento para escolher na tela: [[nome, gramas]]. Grama sempre existe. */
-export const medidasDe = (a: Alimento): [string, number][] => [['g', 1], ...Object.entries(a?.m ?? {})];
+export const medidasDe = (a: Alimento): [string, number][] => [['g', 1], ...(densidade(a) ? [['ml', densidade(a)!] as [string,number]] : []), ...Object.entries(a?.m ?? {})];

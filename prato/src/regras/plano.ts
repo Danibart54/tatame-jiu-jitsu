@@ -53,11 +53,23 @@ export function montarPlano(perfil: Perfil, { peso, gordura = null, estimativa =
     if (pedido > -mudanca + 1) avisos.push('O ritmo pedido passava do corte seguro. Limitei a no máximo 500 kcal por dia, para proteger o músculo.');
   } else if (objetivo === 'ganhar') mudanca = media * 0.1;
 
-  // Pisos: nunca abaixo do repouso, nem deixando menos de 30 kcal por kg de massa magra depois de pagar o treino.
-  const piso = Math.max(estimado.repouso, magra == null ? 0 : 30 * magra + estimado.treino / FICA * perfil.treinosSemana / 7);
-  let kcal = media + mudanca;
-  if (kcal < piso) { kcal = Math.min(piso, media); if (objetivo === 'perder') avisos.push('Subi as calorias até o mínimo que protege hormônio, osso e treino. A perda fica mais lenta, e tudo bem.'); }
-  kcal = arred(kcal, 10);
+  // Separar repouso e dias ativos antes de calcular a média. A média não pode
+  // deixar o dia com exercício abaixo da referência ao redistribuir carboidrato.
+  const n = Math.min(7, Math.round(perfil.treinosSemana));
+  const acima = (v: number) => Math.ceil(v / 10) * 10;
+  const base = magra == null ? 0 : 30 * magra;
+  const pisoDescanso = acima(Math.max(estimado.repouso, base));
+  const custoAtivo = estimado.treino / FICA * Math.max(1, perfil.treinosSemana / 7);
+  const pisoTreino = Math.max(pisoDescanso, acima(base ? base + custoAtivo : 0));
+  const piso = acima((pisoTreino * n + pisoDescanso * (7 - n)) / 7);
+  const kcal = Math.max(piso, acima(media + mudanca));
+  if (media + mudanca < piso) {
+    avisos.push('A meta foi ajustada ao limite inferior estimado. Ele não garante que a ingestão seja adequada ao seu treino.');
+    if (media < piso) {
+      if (objetivo === 'perder') objetivo = 'manter';
+      avisos.push('O gasto informado ficou abaixo da referência. Confira se os registros estão completos e reveja o plano com nutricionista esportivo antes de reduzir a alimentação.');
+    }
+  }
 
   // A proteína segue a massa magra: é o peso que você teria com a gordura comum de quem treina, sem passar do peso de hoje.
   const ref = magra == null ? peso : Math.min(peso, magra / (1 - COMUM[perfil.sexo] / 100));
@@ -65,13 +77,14 @@ export function montarPlano(perfil: Perfil, { peso, gordura = null, estimativa =
   const gorduraDia = arred(Math.min(Math.max(0.8 * ref, kcal * 0.25 / 9), kcal * 0.33 / 9), 5);
   const comC = (k: number): Metas => ({ kcal: k, p, g: gorduraDia, c: Math.max(0, arred((k - p * 4 - gorduraDia * 9) / 4, 5)) });
   // Dia de treino come mais, dia de descanso come menos, e a média da semana é a mesma. A diferença é só carboidrato.
-  const n = Math.min(7, perfil.treinosSemana), dif = n > 0 && n < 7 ? Math.min(300, estimado.treino * 0.6) : 0;
-  let treino = arred(kcal + dif * (7 - n) / 7, 10), descanso = arred(kcal - dif * n / 7, 10);
-  if (descanso < estimado.repouso) { descanso = arred(Math.max(descanso, Math.min(kcal, estimado.repouso)), 10); treino = Math.max(treino, descanso); }
+  const dif = n > 0 && n < 7 ? Math.min(300, estimado.treino * 0.6) : 0;
+  const maxTreino = n ? Math.floor((7 * kcal - (7 - n) * pisoDescanso) / n) : Infinity;
+  const treino = Math.max(pisoTreino, Math.min(maxTreino, arred(kcal + dif * (7 - n) / 7, 10)));
+  const descanso = n === 7 ? kcal : Math.max(pisoDescanso, Math.round((7 * kcal - n * treino) / (7 - n)));
   return {
     objetivo, media: comC(kcal), treino: comC(treino), descanso: comC(descanso), fibra: Math.max(25, arred(kcal * 0.014, 1)),
     agua: { descanso: h ? 2000 : 1600, treino: (h ? 2000 : 1600) + arred(perfil.minutosTreino * 10, 100) },
-    gasto: Math.round(media), estimado, medido: !!perfil.gastoMedido, magra, gordura, faltaFita, mudanca: Math.round(kcal - media), porSemana: (kcal - media) * 7 / KCAL_POR_KG, piso: Math.round(piso), avisos,
+    gasto: Math.round(media), estimado, medido: !!perfil.gastoMedido, magra, gordura, faltaFita, mudanca: Math.round(kcal - media), porSemana: (kcal - media) * 7 / KCAL_POR_KG, piso, pisoTreino, pisoDescanso, avisos,
     carboPorKg: { treino: comC(treino).c / peso, descanso: comC(descanso).c / peso },
   };
 }

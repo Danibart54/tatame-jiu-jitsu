@@ -2,7 +2,7 @@
 // A regra de ouro: nunca adivinhar calado. Porção que você não disse volta com `estimada`, e alimento em dúvida volta com opções.
 import { lerCardio } from './cardio.ts';
 import type { Alimento, Lido, Mensagem, RefeicaoId } from '../tipos.ts';
-import { buscar, item, palavras, simples } from './alimentos.ts';
+import { buscar, densidade, item, palavras, simples } from './alimentos.ts';
 
 const NUMEROS: Record<string, number> = { um: 1, uma: 1, dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, doze: 12, meia: 0.5, meio: 0.5, metade: 0.5 };
 // jeito de escrever → medida da base
@@ -42,7 +42,7 @@ export function lerQuantidade(frase: string): { quantidade: number | null; medid
   s = s.replace(/^x\s+/, '');
   const peso = quantidade != null && /^(kg|quilos?|gramas?|grs?|g|ml|mililitros?|litros?|l)\b\.?\s*/.exec(s);
   if (peso) {
-    medida = 'g';
+    medida = /^(ml|mililitro|l)/.test(peso[1]) ? 'ml' : 'g';
     if (/^(kg|q)/.test(peso[1]) || /^l/.test(peso[1])) quantidade = quantidade! * 1000;
     s = s.slice(peso[0].length);
   } else for (const [re, nome] of MEDIDAS) {
@@ -58,13 +58,18 @@ export function lerQuantidade(frase: string): { quantidade: number | null; medid
   if (meia && quantidade) { quantidade += 0.5; s = s.slice(meia[0].length); }
   // "arroz 150g" também vale.
   const fim = quantidade == null ? /^(.*?)\s*[-:(]?\s*(\d+(?:\.\d+)?)\s*(kg|gramas?|grs?|g|ml|l)\b\)?$/.exec(s) : null;
-  if (fim && fim[1]) { quantidade = +fim[2] * (/^(kg|l)$/.test(fim[3]) ? 1000 : 1); medida = 'g'; s = fim[1].trim(); }
+  if (fim && fim[1]) { quantidade = +fim[2] * (/^(kg|l)$/.test(fim[3]) ? 1000 : 1); medida = /^(ml|l)$/.test(fim[3]) ? 'ml' : 'g'; s = fim[1].trim(); }
   return { quantidade, medida, resto: s.trim() };
 }
 
 /** Gramas de uma quantidade daquele alimento. `estimada` = você não disse ou a base não tem essa medida. */
 export function emGramas(a: Alimento, quantidade: number | null | undefined, medida: string | null | undefined): { gramas: number; estimada: boolean } {
   const q = quantidade ?? 1, m = a.m ?? {};
+  if (medida === 'ml') {
+    const fator = densidade(a);
+    if (!fator) throw Error('Informe o peso em gramas para esse alimento.');
+    return { gramas: Math.round(q * fator * 10) / 10, estimada: true };
+  }
   if (medida === 'g') return { gramas: q, estimada: false };
   if (medida) {
     const achou = (PARECIDAS[medida] ?? [medida]).find((k) => m[k]);
@@ -98,18 +103,29 @@ function pedacos(s: string): string[] {
 export function entender(mensagem: string, { hora = 12 } = {}): Mensagem {
   const s = limpo(mensagem);
   if (!s) return { tipo: 'nada' };
-  if (/^(desfaz(er)?|apaga(r)?( o ultimo| a ultima)?|remove(r)? o ultimo|cancela(r)?|errei)\b/.test(s)) return { tipo: 'desfazer' };
+  if (/\b(nao|nunca|nem|amanha|pretendo|planejo|vou|iria|ontem|depois vou|quero|ainda vou)\b/.test(s) && !/\?$/.test(mensagem.trim()))
+    return { tipo:'rever', aviso:'Não registrei nada. Para anotar, escreva só o que já consumiu ou fez no dia selecionado.' };
+  if (!mensagem.includes('?')) {
+    const partes = s.split(/(?:\s+e\s+|[,;]\s*|\n+)(?=(?:depois )?(?:comi|bebi|tomei|almocei|jantei|corri|pedalei|caminhei|nadei|pesei)\b)/).map(x=>x.trim()).filter(Boolean);
+    if (partes.length > 1) {
+      if (partes.length <= 6 && partes.every(x=>['comida','agua','cardio','peso'].includes(entender(x,{hora}).tipo))) return {tipo:'varios',partes};
+      return { tipo:'rever', aviso:'Envie cada registro em uma mensagem. Nada foi salvo.' };
+    }
+  }
+  if (!mensagem.includes('?') && /^(desfaz(er)?|apaga(r)?( o ultimo| a ultima)?|remove(r)? o ultimo|cancela(r)?|errei)\b/.test(s)) return { tipo: 'desfazer' };
   if (/^(ajuda|como funciona|o que voce faz|\?)/.test(s)) return { tipo: 'ajuda' };
-  const peso = /\b(?:peso|pesei|pesando|estou com|to com|balanca)\b[^0-9]{0,20}(\d{2,3}(?:\.\d{1,2})?)\s*(kg|quilos?)?\s*(hoje|agora)?$/.exec(s);
-  if (peso && +peso[1] >= 30 && +peso[1] <= 300 && !/\b(g|gramas)\b/.test(s)) return { tipo: 'peso', kg: +peso[1] };
   if (/\b(quanto (falta|ja|eu ja|comi|tenho)|resumo|como (estou|to|esta)( indo)?|quantas calorias|falta quanto|meu dia)\b/.test(s) && !/\d+ ?(g|ml)\b/.test(s)) return { tipo: 'resumo' };
   if (/\b(o que (eu )?(posso |devo |vou )?com(o|er)|sugest(ao|oes)|sugere|me indica|ideia de)\b/.test(s)) return { tipo: 'sugestao', refeicao: REFEICAO.find(([re]) => re.test(s))?.[1] ?? refeicaoDaHora(hora) };
+  if (mensagem.includes('?')) return { tipo:'pergunta', texto:mensagem.trim() };
+  const peso = /\b(?:peso|pesei|pesando|estou com|to com|balanca)\b[^0-9]{0,20}(\d{2,3}(?:\.\d{1,2})?)\s*(kg|quilos?)?\s*(hoje|agora)?$/.exec(s);
+  if (peso && +peso[1] >= 30 && +peso[1] <= 300 && !/\b(g|gramas)\b/.test(s)) return { tipo: 'peso', kg: +peso[1] };
   const agua = /\b(?:(\d+(?:\.\d+)?|um|uma|dois|duas|tres|meio|meia)\s*(ml|litros?|l|copos?|garrafas?|garrafinhas?)?\s*(?:de|d')?\s*)?agua\b(?! de coco| com gas e)/.exec(s);
   if (agua && !/agua (de coco|e sal)/.test(s) && pedacos(s.replace(VERBO, ' ').replace(TIRA_REFEICAO, ' ').trim()).length === 1) {
     const q = agua[1] ? NUMEROS[agua[1]] ?? +agua[1] : 1, u = agua[2] ?? (q >= 50 ? 'ml' : 'copo');
     return { tipo: 'agua', ml: Math.round(q * (/^ml/.test(u) ? 1 : /^l/.test(u) ? 1000 : /^garraf/.test(u) ? 500 : 250)) };
   }
   const cardio = /\?$/.test(mensagem.trim()) ? null : lerCardio(s);
+  if (cardio && /\b(comi|bebi|agua|almocei|jantei|tomei|lanchei)\b/.test(s)) return { tipo:'rever', aviso:'Separe a comida e o exercício em duas mensagens. Nada foi salvo.' };
   if (cardio) return { tipo: 'cardio', ...cardio };
   if (/\?$/.test(mensagem.trim()) || /^(como|por que|porque|qual|quais|quando|posso|devo|e bom|faz mal)\b/.test(s)) return { tipo: 'pergunta', texto: mensagem.trim() };
 
@@ -121,7 +137,16 @@ export function entender(mensagem: string, { hora = 12 } = {}): Mensagem {
     const { quantidade, medida, resto } = lerQuantidade(texto);
     const achados = palavras(resto).length ? buscar(resto, 5) : [];
     const [melhor] = achados;
-    if (!melhor || melhor.certeza < PARECIDO) return { texto: resto || texto, alimento: null, opcoes: achados.map((a) => a.alimento), quantidade, medida };
+    // Não escolher corte, preparo ou ingredientes que o aluno não informou.
+    const termo = simples(resto);
+    const generico = /^(frango cru|peito de frango cru|arroz cozido|carne|suco|tapioca|frango|peixe|carne moida crua)$/.test(termo);
+    const sem = /\bsem (.+)$/.exec(termo)?.[1];
+    const opcoes = achados.map(x=>x.alimento).filter(a=>!sem || simples(a.n).includes('sem '+sem));
+    if (generico || (sem && (!melhor || !simples(melhor.alimento.n).includes('sem '+sem))) ||
+        !Number.isFinite(quantidade ?? 1) || (quantidade != null && quantidade <= 0) ||
+        (medida === 'ml' && melhor && !densidade(melhor.alimento) ))
+      return { texto: resto, alimento:null, opcoes: medida === 'ml' && (!melhor || !densidade(melhor.alimento)) ? [] : opcoes, quantidade: Number.isFinite(quantidade) && quantidade! > 0 ? quantidade : null, medida };
+    if (!melhor || melhor.certeza < Math.max(PARECIDO,0.7)) return { texto: resto || texto, alimento: null, opcoes: achados.map((a) => a.alimento), quantidade, medida };
     const { gramas, estimada } = emGramas(melhor.alimento, quantidade, medida);
     return { texto: resto, ...item(melhor.alimento, Math.min(5000, gramas)), alimento: melhor.alimento, estimada, duvida: melhor.certeza < 0.7, opcoes: achados.slice(1).map((a) => a.alimento), quantidade, medida };
   });
