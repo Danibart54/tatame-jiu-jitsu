@@ -1,6 +1,9 @@
 import { base, tecnica } from '@tatame/nucleo/dados.js';
 import { hoje } from '@tatame/nucleo/datas.js';
 import * as E from '@tatame/nucleo/estado.js';
+import * as IA from '@tatame/nucleo/professor-ia.js';
+import { usuarioAtual } from '@tatame/nucleo/sincronizacao.js';
+import { montarPedido } from '@tatame/regras/professor-ia.js';
 import { sugestoesComFoco } from '@tatame/regras/foco.js';
 import { responderProfessor } from '@tatame/regras/professor-particular.js';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
@@ -13,7 +16,7 @@ import type { Props } from './indice';
 
 const EXEMPLOS = ['O que treinar hoje?', 'Quais são minhas lacunas?', 'O que estudar para o exame?', 'Estou tomando muito single leg', 'Sempre tomo americana nos 100 kg', 'Como passar a guarda?'];
 const ETIQUETAS: Record<string, string> = { plano: 'Plano do dia', defesa: 'Defesa', orientacao: 'Converse no treino', guia: 'Defesa em guia', dificuldade: 'Dificuldade no treino', quiz: 'Reforço do quiz', lacuna: 'Defesa para estudar', revisao: 'Revisão', aplicacao: 'Levar ao tatame' };
-type Troca = { pergunta: string; r: any };
+type Troca = { pergunta: string; r: any; ia?: 'pensando' | { r?: any; erro?: string } };
 
 const Resposta = ({ r }: { r: any }) => (
   <article className="prof-resposta mr-6 rounded-peca rounded-tl-none bg-peca p-4"><p>{r.texto}</p>{r.amostra && <p className="rounded-controle bg-sol-suave p-2 text-[.9375rem]">{r.amostra}</p>}
@@ -21,26 +24,39 @@ const Resposta = ({ r }: { r: any }) => (
     {r.guia && <a className="prof-ficha" href={`#/guia/${r.guia.id}`}>{r.guia.nome}<Icone nome="seta" className="size-5" /></a>}{(r.fontes ?? []).map((t: any) => <a key={t.id} className="prof-ficha" href={`#/tecnica/${t.id}`}><span>{t.nome}</span><Modalidade t={t} /></a>)}</article>
 );
 
+const RespostaIA = ({ ia }: { ia: NonNullable<Troca['ia']> }) => (
+  ia === 'pensando' ? <p className="apoio m-0 mr-6 rounded-peca bg-peca p-4" data-ia="pensando">A IA está lendo as fichas e os seus números…</p>
+    : ia.erro ? <p className="apoio m-0 mr-6" data-ia="erro">{ia.erro}</p>
+      : <article className="prof-resposta mr-6 rounded-peca border-l-4 border-l-[var(--primaria-linha)] bg-peca p-4" data-ia="pronta"><p className="mb-1 text-sm font-semibold text-apoio">Com IA, a partir das fichas e dos seus últimos 30 dias</p><p>{ia.r.texto}</p>{ia.r.acao && <p><strong>No próximo treino:</strong> {ia.r.acao}</p>}<p className="apoio">{ia.r.seguranca}</p>
+        {ia.r.fontes.map((t: any) => <a key={t.id} className="prof-ficha" href={`#/tecnica/${t.id}`}><span>{t.nome}</span><Modalidade t={t} /></a>)}<p className="apoio mb-0">A IA pode errar. Na dúvida, vale a ficha e o seu professor.</p></article>
+);
+
 export default function Professor({ param }: Props) {
-  const [{ sugestoes, lacunas }] = useState<any>(() => sugestoesComFoco(E.obter(), base.tecnicas, hoje())), [indice, setIndice] = useState(0), [conversa, setConversa] = useState<Troca[]>([]), [texto, setTexto] = useState(''), contexto = useRef<any>(undefined), fim = useRef<HTMLDivElement>(null), campo = useRef<HTMLInputElement>(null);
+  const [{ sugestoes, lacunas }] = useState<any>(() => sugestoesComFoco(E.obter(), base.tecnicas, hoje())), [indice, setIndice] = useState(0), [conversa, setConversa] = useState<Troca[]>([]), [texto, setTexto] = useState(''), contexto = useRef<any>(undefined), fim = useRef<HTMLDivElement>(null), campo = useRef<HTMLInputElement>(null), [comIA, setComIA] = useState(() => IA.existe() && IA.ligada());
   const perguntar = (valor: string) => {
     const pergunta = valor.trim().slice(0, 240);
     if (!pergunta) { campo.current!.focus(); return; }
     const r: any = responderProfessor(pergunta, E.obter(), contexto.current);
     contexto.current = r.contexto;
-    setConversa((c) => [...c, { pergunta, r }]); setTexto('');
+    // A resposta das fichas aparece na hora; a da IA chega depois e nunca a substitui.
+    const antes: any = conversa.at(-1), pedido: any = comIA && usuarioAtual() ? montarPedido(pergunta, E.obter(), hoje(), antes?.ia?.r ? { pergunta: antes.pergunta, resposta: antes.ia.r.texto } : undefined) : null, n = conversa.length;
+    setConversa((c) => [...c, { pergunta, r, ...(pedido ? { ia: 'pensando' as const } : comIA && !usuarioAtual() ? { ia: { erro: 'Entre com o Google em Ajustes para usar a IA.' } } : {}) }]); setTexto('');
+    if (pedido) IA.perguntar(pedido).then((x: any) => ({ r: x }), (e: Error) => ({ erro: e.message })).then((ia) => setConversa((c) => c.map((x, i) => (i === n && x.pergunta === pergunta ? { ...x, ia } : x))));
   };
   useEffect(() => { const p = pegarRecado(); if (p) perguntar(p); }, []);
-  useEffect(() => { if (conversa.length) fim.current!.lastElementChild!.previousElementSibling!.scrollIntoView({ block: 'nearest' }); }, [conversa]);
+  useEffect(() => { if (conversa.length) fim.current!.lastElementChild!.previousElementSibling!.scrollIntoView({ block: 'nearest' }); }, [conversa.length]);
+  const chegou = conversa.filter((x) => typeof x.ia === 'object' && x.ia.r).length;
+  useEffect(() => { if (chegou) [...fim.current!.querySelectorAll('[data-ia=pronta]')].at(-1)?.scrollIntoView({ block: 'nearest' }); }, [chegou]);
   const c = contexto.current, ultima = conversa.at(-1)?.r, s = sugestoes[indice], t = s && tecnica(s.id);
   const proximas = ultima?.perguntas ?? (c ? ['Passo a passo', 'Erro comum', 'E depois?', ...(c.opcoes.length ? ['Outra opção'] : []), ...(c.id === c.ataque ? ['Como defender?'] : [])] : EXEMPLOS);
   return (
-    <Tela><Cabeca titulo="Professor particular" voltar={['#/estudar', 'Estudar']}><p>Respostas locais, com as fichas do Tatame e seus registros. A conversa é apagada ao sair desta tela.</p></Cabeca>
+    <Tela><Cabeca titulo="Professor particular" voltar={['#/estudar', 'Estudar']}><p>Respostas com as fichas do Tatame e seus registros. A conversa é apagada ao sair desta tela.</p></Cabeca>
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-start">
         <section aria-label="Conversa" className="grid gap-3">
-          <div ref={fim} role="log" aria-label="Conversa com o professor" className="grid gap-3">{conversa.flatMap((x, i) => [<p key={`p${i}`} className="m-0 ml-10 justify-self-end rounded-peca rounded-br-none bg-acao px-4 py-3 text-sobre-acao">{x.pergunta}</p>, <Resposta key={`r${i}`} r={x.r} />])}</div>
+          <div ref={fim} role="log" aria-label="Conversa com o professor" className="grid gap-3">{conversa.flatMap((x, i) => [<p key={`p${i}`} className="m-0 ml-10 justify-self-end rounded-peca rounded-br-none bg-acao px-4 py-3 text-sobre-acao">{x.pergunta}</p>, <div key={`r${i}`} className="grid gap-3"><Resposta r={x.r} />{x.ia && <RespostaIA ia={x.ia} />}</div>])}</div>
           <form className="rounded-peca bg-placa p-4 text-white" onSubmit={(e: FormEvent) => { e.preventDefault(); perguntar(texto); }}><label htmlFor="prof-duvida" className="text-lg font-bold">O que aconteceu no treino?</label>
             <div className="mt-2 flex flex-wrap gap-2"><input ref={campo} id="prof-duvida" type="text" required maxLength={240} autoComplete="off" placeholder="Ex. Como defender o double leg?" value={texto} onChange={(e) => setTexto(e.target.value)} className="!w-auto min-w-0 flex-[1_1_220px]" /><Botao tom="sol" type="submit">Perguntar</Botao></div></form>
+          {IA.existe() && <label className="flex cursor-pointer items-start gap-3 rounded-peca bg-peca p-4"><input type="checkbox" data-ligar-ia checked={comIA} onChange={(e) => { IA.definir(e.target.checked); setComIA(e.target.checked); }} /><span><strong className="block">Responder também com IA</strong><span className="apoio">Envia à IA da Cloudflare a sua pergunta, a faixa e os números dos últimos 30 dias: treinos, placar e técnicas. Caderno, dúvidas, dor, apelidos e e-mail não vão. Até 20 perguntas por dia.</span></span></label>}
           <div><h3 className="text-base">{c ? 'Continue o estudo' : 'Perguntas rápidas'}</h3><div className="flex flex-wrap gap-2">{proximas.map((p: string) => <Chip key={p} onClick={() => perguntar(p)}>{p}</Chip>)}</div>
             {!!conversa.length && <Botao tom="texto" className="prof-reset" onClick={() => { contexto.current = undefined; setConversa([]); setTexto(''); campo.current!.focus(); }}>Limpar conversa</Botao>}</div>
         </section>

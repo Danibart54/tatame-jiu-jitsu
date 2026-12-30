@@ -14,6 +14,8 @@ const instalado = () => matchMedia('(display-mode: standalone)').matches || navi
 
 export const existe = () => !!LEMBRETE_URL;
 export const horario = () => ler()?.hora ?? null;
+/** Aviso do resumo aos domingos: ligado junto com o lembrete, e dá para tirar. */
+export const temSemana = () => ler()?.semana === true;
 /** O que falta para ligar: null, 'instalar', 'navegador', 'login' ou 'bloqueado'. */
 export function falta() {
   if (!('serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window)) return noIphone() && !instalado() ? 'instalar' : 'navegador';
@@ -32,7 +34,7 @@ async function pedir(caminho, corpo) {
 const deB64 = (s) => Uint8Array.from(atob(s.replaceAll('-', '+').replaceAll('_', '/')), (c) => c.charCodeAt(0));
 
 /** Liga ou muda o horário. Chame a partir de um toque: o iPhone só pede permissão assim. */
-export async function ligar(hora) {
+export async function ligar(hora, semana = true) {
   if (await Notification.requestPermission() !== 'granted') throw Error('Sem a permissão de avisos o lembrete não chega.');
   const sw = await navigator.serviceWorker.ready, { chave } = await (await fetch(LEMBRETE_URL + '/chave')).json();
   let s = await sw.pushManager.getSubscription();
@@ -40,8 +42,8 @@ export async function ligar(hora) {
   if (s && !igual(s.options.applicationServerKey, deB64(chave))) { await s.unsubscribe(); s = null; }
   s ??= await sw.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: deB64(chave) });
   const { endpoint, keys } = s.toJSON();
-  await pedir('/ligar', { hora, fuso: Intl.DateTimeFormat().resolvedOptions().timeZone, aparelho: { endpoint, p256dh: keys.p256dh, auth: keys.auth } });
-  gravar({ hora });
+  await pedir('/ligar', { hora, semana, fuso: Intl.DateTimeFormat().resolvedOptions().timeZone, aparelho: { endpoint, p256dh: keys.p256dh, auth: keys.auth } });
+  gravar({ hora, semana });
   await avisarCumprido();
 }
 export async function desligar() {
@@ -65,7 +67,7 @@ export async function manter() {
   const meu = ler();
   if (!LEMBRETE_URL || !meu || falta()) return;
   try {
-    if (Notification.permission === 'granted' && !await (await navigator.serviceWorker.ready).pushManager.getSubscription()) await ligar(meu.hora);
+    if (Notification.permission === 'granted' && !await (await navigator.serviceWorker.ready).pushManager.getSubscription()) await ligar(meu.hora, meu.semana === true);
     else await avisarCumprido();
   } catch { /* sem internet: tenta na próxima abertura */ }
 }
