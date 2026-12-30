@@ -1,21 +1,23 @@
 // Service worker: app instalável e utilizável offline (os vídeos precisam de internet).
-const VERSAO = 'tatame-v107-ca19e2ea2b';
+const VERSAO = 'tatame-v108-ca19e2ea2b';
 const ARQUIVOS = [
   // Página e aparência
   './', 'fonts/archivo.woff2', 'icons/icone-192.png', 'icons/icone-512.png', 'icons/icone.svg', 'index.html', 'manifest.webmanifest',
   // Núcleo
   'js/nucleo/armazenamento.js', 'js/nucleo/chaves.js', 'js/nucleo/comparar.js', 'js/nucleo/dados.js', 'js/nucleo/datas.js', 'js/nucleo/espelho.js',
   'js/nucleo/estado.js', 'js/nucleo/firebase-config.js', 'js/nucleo/graficos.js', 'js/nucleo/leitor.js', 'js/nucleo/lembrete-config.js',
-  'js/nucleo/lembrete.js', 'js/nucleo/limpar.js', 'js/nucleo/linguagem.js', 'js/nucleo/pacote.js', 'js/nucleo/player.js', 'js/nucleo/relatar.js',
-  'js/nucleo/rotas.js', 'js/nucleo/servidor-config.js', 'js/nucleo/servidor.js', 'js/nucleo/sessao.js', 'js/nucleo/sincronizacao.js',
-  'js/nucleo/sorteio.js', 'js/nucleo/tema.js', 'js/nucleo/ui.js', 'js/nucleo/versao.js', 'js/nucleo/video.js',
+  'js/nucleo/lembrete.js', 'js/nucleo/limpar.js', 'js/nucleo/linguagem.js', 'js/nucleo/pacote.js', 'js/nucleo/player.js',
+  'js/nucleo/professor-config.js', 'js/nucleo/professor-ia.js', 'js/nucleo/relatar.js', 'js/nucleo/rotas.js', 'js/nucleo/servidor-config.js',
+  'js/nucleo/servidor.js', 'js/nucleo/sessao.js', 'js/nucleo/sincronizacao.js', 'js/nucleo/sorteio.js', 'js/nucleo/tema.js', 'js/nucleo/ui.js',
+  'js/nucleo/versao.js', 'js/nucleo/video.js',
   // Regras de treino e estudo
   'js/regras/adaptativo.js', 'js/regras/alem.js', 'js/regras/arvore.js', 'js/regras/balanco.js', 'js/regras/buscas.js', 'js/regras/caderno.js',
   'js/regras/comparar.js', 'js/regras/conquistas-jogo.js', 'js/regras/criador.js', 'js/regras/dia.js', 'js/regras/dna.js', 'js/regras/evolucao.js',
-  'js/regras/exame.js', 'js/regras/explorador.js', 'js/regras/faixas.js', 'js/regras/filmar.js', 'js/regras/foco.js', 'js/regras/laboratorio.js',
-  'js/regras/manutencao.js', 'js/regras/mapa-jogo.js', 'js/regras/missoes.js', 'js/regras/mobilidade-dados.js', 'js/regras/padroes.js',
-  'js/regras/planejamento.js', 'js/regras/pretreino.js', 'js/regras/professor-particular.js', 'js/regras/professor.js', 'js/regras/rascunho-treino.js',
-  'js/regras/revisar-rola.js', 'js/regras/rolas.js', 'js/regras/simulado.js', 'js/regras/sinta.js', 'js/regras/treinador.js',
+  'js/regras/exame.js', 'js/regras/explorador.js', 'js/regras/faixas.js', 'js/regras/fala.js', 'js/regras/filmar.js', 'js/regras/foco.js',
+  'js/regras/laboratorio.js', 'js/regras/manutencao.js', 'js/regras/mapa-jogo.js', 'js/regras/missoes.js', 'js/regras/mobilidade-dados.js',
+  'js/regras/padroes.js', 'js/regras/planejamento.js', 'js/regras/pretreino.js', 'js/regras/professor-ia.js', 'js/regras/professor-particular.js',
+  'js/regras/professor.js', 'js/regras/rascunho-treino.js', 'js/regras/revisar-rola.js', 'js/regras/rolas.js', 'js/regras/semana.js',
+  'js/regras/simulado.js', 'js/regras/sinta.js', 'js/regras/termos.js', 'js/regras/treinador.js',
   // Jogos e boneco
   'js/jogos/acervo.js', 'js/jogos/apoios.js', 'js/jogos/atlas.js', 'js/jogos/baralho.js', 'js/jogos/boneco.js', 'js/jogos/boneco3d.js',
   'js/jogos/capas-exame.js', 'js/jogos/cena.js', 'js/jogos/conserta.js', 'js/jogos/detalhe-worker.js', 'js/jogos/detalhe.js', 'js/jogos/domino.js',
@@ -24,11 +26,11 @@ const ARQUIVOS = [
   'js/jogos/vista3d.js', 'js/jogos/volume-gl.js',
   // Interface montada (fontes em app/)
   'app/alem.js', 'app/Alternativas.js', 'app/analise.js', 'app/app.css', 'app/app.js', 'app/arvore.js', 'app/balanco.js', 'app/cadeia.js',
-  'app/caderno.js', 'app/calendario.js', 'app/conserta.js', 'app/Desenho.js', 'app/domino.js', 'app/estudar.js', 'app/exame3d.js', 'app/filmar.js',
-  'app/filme.js', 'app/folha.js', 'app/guias.js', 'app/jogar.js', 'app/laboratorio.js', 'app/leitura.js', 'app/luta.js', 'app/lutas.js',
-  'app/mobilidade.js', 'app/na-aula.js', 'app/placar.js', 'app/planejamento.js', 'app/posicoes.js', 'app/pretreino.js', 'app/principio.js',
-  'app/professor.js', 'app/progresso.js', 'app/registrar.js', 'app/roleta.js', 'app/sentir.js', 'app/simulador.js', 'app/sinta.js', 'app/tecnica.js',
-  'app/trilha.js', 'app/Video.js',
+  'app/caderno.js', 'app/calendario.js', 'app/CenaDaPergunta.js', 'app/conserta.js', 'app/Desenho.js', 'app/domino.js', 'app/estudar.js',
+  'app/exame3d.js', 'app/filmar.js', 'app/filme.js', 'app/folha.js', 'app/guias.js', 'app/jogar.js', 'app/laboratorio.js', 'app/leitura.js',
+  'app/luta.js', 'app/lutas.js', 'app/mobilidade.js', 'app/na-aula.js', 'app/placar.js', 'app/planejamento.js', 'app/posicoes.js', 'app/pretreino.js',
+  'app/principio.js', 'app/professor.js', 'app/progresso.js', 'app/registrar.js', 'app/roleta.js', 'app/semana.js', 'app/sentir.js', 'app/simulador.js',
+  'app/sinta.js', 'app/tecnica.js', 'app/trilha.js', 'app/Video.js',
   // Dados
   'data/atlas.json', 'data/biblioteca.json', 'data/bonecos-01.json', 'data/bonecos-02.json', 'data/bonecos-03.json', 'data/bonecos-04.json',
   'data/bonecos-05.json', 'data/bonecos-06.json', 'data/bonecos-07.json', 'data/bonecos-08.json', 'data/bonecos-09.json', 'data/bonecos-10.json',
@@ -88,15 +90,16 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('push', (e) => {
   let m = {};
   try { m = e.data?.json() ?? {}; } catch { /* aviso sem texto */ }
-  e.waitUntil(self.registration.showNotification(m.titulo ?? 'Falta fechar o dia', { body: m.texto ?? 'Uma rodada curta de quiz ou o registro do treino já conta.', icon: 'icons/icone-192.png', badge: 'icons/icone-192.png', tag: 'lembrete', lang: 'pt-BR' }));
+  e.waitUntil(self.registration.showNotification(m.titulo ?? 'Falta fechar o dia', { body: m.texto ?? 'Uma rodada curta de quiz ou o registro do treino já conta.', icon: 'icons/icone-192.png', badge: 'icons/icone-192.png', tag: 'lembrete', lang: 'pt-BR', data: { abrir: m.abrir === 'semana' ? 'semana' : 'hoje' } }));
 });
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
+  const tela = e.notification.data?.abrir === 'semana' ? 'semana' : 'hoje';
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async (abas) => {
-    const aba = abas[0], destino = new URL('./#/hoje', self.registration.scope).href;
+    const aba = abas[0], destino = new URL(`./#/${tela}`, self.registration.scope).href;
     if (!aba) return self.clients.openWindow(destino);
     await aba.focus();
-    aba.postMessage('abrir-hoje');
+    aba.postMessage(`abrir-${tela}`);
   }));
 });
 

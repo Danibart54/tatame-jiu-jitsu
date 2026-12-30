@@ -5,6 +5,7 @@ import { ramosArvore } from '@tatame/regras/arvore.js';
 import { cenariosLaboratorio, MODOS_LAB, retornoLaboratorio } from '@tatame/regras/laboratorio.js';
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Tela } from '../casca/Tela';
+import { CenaDaPergunta } from '../pecas/CenaDaPergunta';
 import { Alternativas } from '../pecas/Alternativas';
 import { Desenho } from '../pecas/Desenho';
 import { Retorno, useEtapa } from '../pecas/Jogo';
@@ -31,7 +32,7 @@ function Praticar({ t, lista, trocar }: { t: any; lista: any[]; trocar: () => vo
     <Tela><div ref={casa}><div className="mb-4 flex flex-wrap items-center justify-between gap-2"><Cabeca titulo={<span tabIndex={-1} data-foco>{t.nome}</span>} voltar={['#/estudar', 'Estudar']}><p>{origem(t)?.nome ?? t.posicao_partida}. Prática livre, sem nota.</p></Cabeca><Botao tom="leve" data-trocar onClick={trocar}>Trocar técnica</Botao></div>
       <div className="grid gap-5 lg:grid-cols-[minmax(0,.7fr)_minmax(0,1.3fr)] lg:items-start">
         <aside><Desenho pos={origem(t)?.id} className="!mx-0 !mt-0 !w-full max-w-[340px]" /><nav aria-label="Cenários desta técnica" className="mt-3 flex flex-wrap gap-1 lg:grid">{lista.map((x, j) => <button key={j} type="button" data-cenario={j} aria-current={i === j ? 'step' : undefined} onClick={() => ir(j)} className={cx('flex min-h-11 cursor-pointer items-center gap-2 rounded-controle px-3 text-left font-semibold', i === j ? 'bg-sol text-sobre-sol' : 'bg-peca')}><span className="digito pt-0.5 text-xl">{j + 1}</span>{(MODOS_LAB as any)[x.tipo]}</button>)}</nav></aside>
-        <div><h3 className="mb-4 text-[1.375rem]">{q.enunciado}</h3>
+        <div><h3 className="mb-3 text-[1.375rem]">{q.enunciado}</h3><div className="mb-4"><CenaDaPergunta p={q} t={t} respondida={escolha != null} cena={false} /></div>
           <Alternativas titulo={q.enunciado} certa={String(q.correta)} escolha={escolha == null ? null : String(escolha)} opcoes={ordem.map((j: number) => ({ id: String(j), texto: q.alternativas[j] }))} aoEscolher={(id) => setEscolha(Number(id))} />
           {r && <div ref={retorno} tabIndex={-1} className="outline-none"><Retorno certo={r.acertou} titulo={r.acertou ? 'Você acertou' : 'Revise sua escolha'}><p>{r.motivo}</p>{!r.acertou && <><strong>Resposta da ficha</strong>{!r.ajuste.includes(r.resposta) && <p className="mb-1">{r.resposta}</p>}<p className="m-0">{r.ajuste}</p></>}</Retorno>
             <div className="mt-3 flex flex-wrap gap-2">{lista.length > 1 && <Botao data-prosseguir onClick={() => ir((i + 1) % lista.length)}>{i + 1 < lista.length ? 'Próximo cenário' : 'Voltar ao primeiro cenário'}</Botao>}<Botao tom="contorno" data-repetir onClick={() => ir(i)}>Tentar de novo</Botao></div><Proximos t={t} q={q} errou={!r.acertou} /></div>}

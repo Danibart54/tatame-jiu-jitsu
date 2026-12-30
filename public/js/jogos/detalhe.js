@@ -7,7 +7,8 @@ const segmentos = {
   quadril: [0, 1], peito: [2, 3], cabeca: [5, 6], cotovelo: [7, 8],
   antebraco: [8], punho: [8, 9], mao: [9], joelho: [10, 11], canela: [11], pe: [11, 12],
 };
-export function detalhe(pose, [, alvo, giro, inclinacao, transparente], largura = 420, altura = 280) {
+/** `destaque`: partes coloridas, quando uma só não conta a história (os três braços da pegada em quatro). */
+export function detalhe(pose, [, alvo, giro, inclinacao, transparente, destaque], largura = 420, altura = 280) {
   const { em, raio, p } = lugar(pose, alvo);
   const [nome, lado] = alvo.slice(2).split('_');
   const inicio = (p === 'voce' ? 0 : 19) + (lado === 'd' ? 6 : 0);
@@ -17,7 +18,7 @@ export function detalhe(pose, [, alvo, giro, inclinacao, transparente], largura 
   const escala = altura / (['mao','punho'].includes(nome) ? 83 : 130 + raio * 2);
   const quadro = { cam, x: projetar(cam.direita), y: projetar(cam.cima), escala };
   const parte = partes3d(pose)[inicio + segmentos[nome][0]].parte;
-  const opcoes = { modelar: modelarMaos, largura, altura, quadro, sombra: false, destaque: [p + '.' + parte] };
+  const opcoes = { modelar: modelarMaos, largura, altura, quadro, sombra: false, destaque: destaque ?? [p + '.' + parte] };
   const pixels = renderizar(pose, opcoes);
   if (transparente) {
     // Torna transparentes somente as superfícies entre a câmera e o segmento.
@@ -35,6 +36,7 @@ export function pintarDetalhe(canvas, pose, dados, pronto) {
   const { width, height } = canvas, ctx = canvas.getContext('2d');
   const { pixels, raio } = pronto ?? detalhe(pose, dados, width, height);
   ctx.putImageData(new ImageData(pixels, width, height), 0, 0);
+  if (dados[5]) return; // com as partes já coloridas, o círculo só atrapalha
   const fator = width/420;
   ctx.beginPath();
   ctx.arc(width / 2, height / 2, raio + fator * (dados[1].includes('.mao_') ? 28 : 12), 0, 2 * Math.PI);

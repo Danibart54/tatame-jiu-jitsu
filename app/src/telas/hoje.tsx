@@ -1,5 +1,5 @@
 import { base, guiasDefesa, tecnica } from '@tatame/nucleo/dados.js';
-import { dataCurta, dataLonga, hoje, somarDias } from '@tatame/nucleo/datas.js';
+import { dataCurta, dataLonga, deChave, hoje, somarDias } from '@tatame/nucleo/datas.js';
 import * as E from '@tatame/nucleo/estado.js';
 import { estudar } from '@tatame/nucleo/sessao.js';
 import { escolherTecnica, toast } from '@tatame/nucleo/ui.js';
@@ -9,6 +9,7 @@ import { planoExame } from '@tatame/regras/exame.js';
 import { focoDoDia } from '@tatame/regras/foco.js';
 import { professorSemanal } from '@tatame/regras/professor.js';
 import { rascunhoNovo } from '@tatame/regras/rascunho-treino.js';
+import { resumoDaSemana, semanaDoResumo } from '@tatame/regras/semana.js';
 import { useState } from 'react';
 import { useEstado } from '../base/estado';
 import { irPara } from '../base/rota';
@@ -118,6 +119,8 @@ export default function Hoje() {
     estudar('pre-aula', { fila, data, tecnicaId: fila[0] }, irPara);
   };
   const treino = () => abrirTreino(data);
+  // Domingo e segunda: a semana acabou de fechar.
+  const resumoPronto = [0, 1].includes(deChave(data).getDay()) && !(resumoDaSemana(E.obter(), base.tecnicas, semanaDoResumo(data), data) as any).vazia;
 
   return (
     <div data-dia-hoje={data}>
@@ -168,6 +171,7 @@ export default function Hoje() {
       </div>
 
       <div className="mx-auto grid max-w-[calc(var(--largura)+2*var(--margem))] gap-4 px-[var(--margem)] pt-5 lg:grid-cols-6">
+        {resumoPronto && <a href="#/semana" data-resumo-semana className="flex min-h-[72px] items-center gap-4 rounded-peca bg-sol p-4 text-sobre-sol no-underline lg:col-span-6"><Icone nome="progresso" className="size-8" /><span className="flex-1"><strong className="block text-lg leading-tight">Sua semana em um minuto</strong><span className="text-sm">O que pegou e a prioridade agora</span></span><Icone nome="seta" className="size-6" grosso={3} /></a>}
         <Peca fundo="placa" titulo="Semana" className="lg:col-span-2" ao_lado={<span className="text-sm font-semibold text-sol">{semanas} {semanas === 1 ? 'semana seguida' : 'semanas seguidas'}</span>}>
           <div className="grid gap-1.5">
             <LinhaPlacar nome="Treinos" valor={semana.treinos} de={semana.metaTreinos} feito={semana.treinos >= semana.metaTreinos} />
@@ -177,7 +181,7 @@ export default function Hoje() {
           <p className="mt-3 mb-0 text-sm text-apoio">{semana.cumprida ? 'Meta cumprida nesta semana!' : semana.pausa ? 'Semana em pausa. A sequência está guardada.' : 'A sequência conta semanas cumpridas, não dias seguidos.'}</p>
           {golpe ? <p className="mt-2 mb-0 text-sm text-apoio">{golpe.nome} apareceu em {professor.participacao}% das finalizações sofridas na semana ({professor.jogo.vezes} de {professor.sofridas}). {!!E.treinarDefesas().length && <a href="#/estudar#defesas">Treinar defesas</a>}</p>
             : !!professor.sofridas && <p className="mt-2 mb-0 text-sm text-apoio">Identifique o golpe no placar do treino para receber a defesa certa.</p>}
-          <a className="mt-2 inline-flex min-h-11 items-center" href="#/progresso#ajustes">Ajustar meta</a>
+          <div className="mt-2 flex flex-wrap gap-x-5"><a className="inline-flex min-h-11 items-center" href="#/semana">Resumo da semana</a><a className="inline-flex min-h-11 items-center" href="#/progresso#ajustes">Ajustar meta</a></div>
           <Pausa semana={semana} data={data} />
         </Peca>
         <div className="grid content-start gap-4 lg:col-span-4 lg:grid-cols-2">
