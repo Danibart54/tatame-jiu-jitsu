@@ -203,6 +203,8 @@ export class Training {
         });
       } else {
         if (!old || old.deleted) throw new NotFoundException();
+        if (old.origin === 'app')
+          throw new ConflictException('Altere este treino pelo app');
         const { version, date, durationMinutes, notes } = body as Change;
         if (version !== old.version)
           throw new ConflictException('Versão desatualizada');
@@ -298,7 +300,7 @@ export class Student {
       orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
       take: p.limit,
       skip: p.offset,
-      omit: { uid: true },
+      omit: { uid: true, origin: true },
     });
   }
   @Get('progress') @ApiOkResponse({ type: Progress }) async progress(

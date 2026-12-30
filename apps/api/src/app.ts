@@ -84,9 +84,14 @@ export async function createApi(
     ],
   })
   class ApiModule {}
+  const adapter = new FastifyAdapter({ bodyLimit: 65536 });
+  // Só o progresso inteiro passa do limite comum.
+  adapter.getInstance().addHook('onRoute', (route) => {
+    if (route.url.startsWith('/api/v1/me/state')) route.bodyLimit = 1_600_000;
+  });
   const app = await NestFactory.create<NestFastifyApplication>(
     ApiModule,
-    new FastifyAdapter({ bodyLimit: 65536 }),
+    adapter,
     { logger: ['error', 'warn'], abortOnError: false },
   );
   app.setGlobalPrefix('api/v1');
@@ -100,7 +105,7 @@ export async function createApi(
     app.enableCors({
       origin: origins,
       allowedHeaders: ['Authorization', 'Content-Type', 'X-Confirm-Erasure'],
-      methods: ['GET', 'POST', 'PATCH', 'DELETE'],
+      methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
     });
   await app.register(helmet, {
     contentSecurityPolicy: {

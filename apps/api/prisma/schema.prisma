@@ -86,6 +86,9 @@ model Training {
   version         Int          @default(1)
   deleted         Boolean      @default(false)
   updatedAt       DateTime     @updatedAt
+  // 'api' para o que nasceu aqui, 'app' para o extrato do progresso enviado pelo app.
+  origin          String       @default("api")
+  digest          String?
   submissions     Submission[]
 
   @@id([uid, id])
@@ -114,9 +117,29 @@ model Attempt {
   total       Int
   feedback    Json
   createdAt   DateTime @default(now())
+  origin      String   @default("api")
 
   @@id([uid, id])
   @@index([uid, techniqueId, createdAt])
+}
+
+// O progresso inteiro do app, no mesmo texto que ele guarda e envia.
+model StudentState {
+  uid       String   @id
+  version   Int      @default(1)
+  body      String
+  updatedAt DateTime @updatedAt
+}
+
+// Detalhe das análises de anos encerrados.
+model StudentArchive {
+  uid       String
+  year      Int
+  version   Int      @default(1)
+  body      String
+  updatedAt DateTime @updatedAt
+
+  @@id([uid, year])
 }
 
 model Operation {

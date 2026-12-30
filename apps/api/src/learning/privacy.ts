@@ -30,6 +30,8 @@ export class Privacy {
           include: { submissions: true },
         }),
         attempts: await tx.attempt.findMany({ where: { uid } }),
+        state: await tx.studentState.findUnique({ where: { uid } }),
+        archives: await tx.studentArchive.findMany({ where: { uid } }),
         events: await tx.event.findMany({
           where: { uid },
           select: { kind: true, createdAt: true, entity: true },
@@ -64,6 +66,8 @@ export class Privacy {
       await tx.training.deleteMany({ where: { uid } });
       await tx.operation.deleteMany({ where: { uid } });
       await tx.attempt.deleteMany({ where: { uid } });
+      await tx.studentState.deleteMany({ where: { uid } });
+      await tx.studentArchive.deleteMany({ where: { uid } });
       await tx.event.deleteMany({ where: { uid } });
       await tx.adminLog.updateMany({
         where: { uid },
