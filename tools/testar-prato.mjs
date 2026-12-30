@@ -57,6 +57,16 @@ try {
   assert.equal(await meta(), antes, 'apagar o cardio devolve a meta de antes');
   passo('cardio com meta: entra pela conversa, vale em dobro e muda a comida só naquele dia');
 
+  // Refeição inteira: trocar o café por outra ideia e ver o nome e o preparo mudarem.
+  await ir('#/plano/seg', 'document.querySelector("[data-trocar-refeicao=cafe]")');
+  await js('document.querySelector("[data-trocar-refeicao=cafe]").click()');
+  assert.ok(await ate('document.querySelector("[data-modelo=tapioca]")'), 'a lista de refeições não abriu');
+  await js('document.querySelector("[data-modelo=tapioca]").click()');
+  assert.ok(await ate('/Tapioca com/.test(document.querySelector("details.refeicao summary").innerText)'), 'a refeição não trocou');
+  await js('[...document.querySelectorAll("button")].find((b) => /Desfazer todas/.test(b.innerText)).click()');
+  assert.ok(await ate('!/Tapioca com/.test(document.querySelector("details.refeicao summary").innerText)'));
+  passo('o cardápio é de refeições inteiras e dá para trocar a refeição toda');
+
   // Rever o plano: marcar, aceitar uma mudança, desfazer e tirar uma comida.
   const pf = (k) => js(`JSON.parse(localStorage.getItem("prato.dados.v1")).perfil.${k}`);
   await ir('#/plano', 'document.querySelector("[data-rever]")');

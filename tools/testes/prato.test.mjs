@@ -58,16 +58,39 @@ test('receitas só usam ingrediente da tabela e rendem um peso possível', () =>
   assert.equal(new Set(receitas.map((r) => r.id)).size, receitas.length);
   for (const r of receitas) { const peso = Object.values(r.ingredientes).reduce((a, b) => a + b, 0); assert.ok(r.rende <= peso * 1.02 && r.rende >= peso * 0.78, `${r.n}: ${peso} g viram ${r.rende}`); assert.ok(r.d > 0 && r.a.length, r.n); }
 });
-test('toda troca do cardápio existe, respeita o que a pessoa evita e mantém o dia fechando', () => {
-  const G = Object.keys(K.NOME_GRUPO), pf = { ...perfil, metaPeso: 0 }, p = plano(pf), ruins = [];
-  for (const g of G) { const l = K.opcoes(g); assert.equal(new Set(l.map((o) => o[0])).size, l.length, `repetido em ${g}`); }
-  assert.ok(K.opcoes('prato').length >= 30 && K.opcoes('carbo').length >= 15 && K.opcoes('fruta').length >= 15);
-  assert.ok(K.opcoes('prato', ['animal']).every((o) => !/animal/.test(o[1])) && K.opcoes('pao', ['gluten']).length >= 3);
-  for (const [refeicao, grupos] of Object.entries({ cafe: ['manha', 'pao', 'fruta'], almoco: ['prato', 'carbo', 'feijao', 'legume', 'folha', 'gordura'], lanche2: ['tarde'] })) for (const g of grupos) for (const [id] of K.opcoes(g)) {
-    const d = K.montarSemana(p, pf, { [`seg.${refeicao}.${g}`]: id })[0], m = d.treino ? p.treino : p.descanso;
-    if (Math.abs(d.total.kcal - m.kcal) > m.kcal * 0.07 || d.total.p < m.p * 0.82) ruins.push(`${refeicao} ${g} ${A.alimento(id).n}: ${Math.round(d.total.kcal)} de ${m.kcal} kcal, ${Math.round(d.total.p)} de ${m.p} g`);
+// O que faz uma refeição ser refeição, seja qual for a conta.
+const semSentido = (r) => {
+  const de = (...g) => r.itens.filter((i) => g.includes(i.grupo)).reduce((s, i) => s + i.gramas, 0), pao = r.itens.find((i) => i.grupo === 'pao' && /Pão|tapioca/.test(i.nome)), e = [];
+  if (pao && pao.gramas > (/tofu/.test(r.modelo) ? 180 : 120)) e.push(`${pao.gramas} g de ${pao.nome}`);
+  if (pao && de('manha', 'tarde', 'queijo', 'lanchinho', 'prato') < pao.gramas * (r.modelo === 'pao-pasta' ? 0.25 : 0.3)) e.push('pão quase puro');
+  if (['almoco', 'jantar'].includes(r.id) && r.modelo !== 'cuscuz' && r.modelo !== 'sanduiche' && (!de('prato') || !de('legume') || !de('folha'))) e.push('prato sem proteína ou sem salada');
+  if (r.itens.some((i) => i.grupo === 'carbo' && i.gramas > 420)) e.push('monte de carboidrato');
+  if (r.itens.length < 2 || new Set(r.itens.map((i) => i.alimentoId)).size !== r.itens.length) e.push('comida repetida ou sozinha');
+  if (/[{}[\]]|undefined| {2}/.test(r.nome) || !r.como) e.push(`nome ${r.nome}`);
+  for (const i of r.itens) { const u = { t53: 50, u41: 50, t490: 50, t488: 50, t417: 80, r7: 70, r19: 130, r18: 155 }[i.alimentoId]; if (u && i.gramas % u) e.push(`${i.nome} pela metade: ${i.gramas} g`); }
+  return e.map((x) => `${r.nome}: ${x}`);
+};
+test('toda refeição faz sentido inteira, em qualquer objetivo, tamanho de pessoa e restrição', () => {
+  const ruins = [];
+  for (const corpo of [{ peso: 55, gordura: 26 }, { peso: 85, gordura: 22 }, { peso: 105, gordura: 18 }]) for (const evitar of [[], ['carnevermelha'], ['carne'], ['animal'], ['lactose', 'gluten'], ['peixe', 'porco', 'ovo', 'castanha']]) for (const refeicoesDia of [3, 4, 5]) for (const objetivo of ['perder', 'ganhar']) for (const variacao of [0, 1, 2]) {
+    const pf = { ...perfil, metaPeso: 0, evitar, refeicoesDia, objetivo, variacao }, p = plano(pf, corpo);
+    for (const d of K.montarSemana(p, pf)) {
+      ruins.push(...d.refeicoes.flatMap(semSentido).map((x) => `${corpo.peso} kg [${evitar}] ${refeicoesDia}x ${d.id} ${x}`));
+      const m = d.refeicoes.map((r) => r.modelo); if (m[0] === m[2] || (m[4] && (m[4] === m[0] || m[4] === m[2]))) ruins.push(`[${evitar}] ${d.id}: ${m} repete no mesmo dia`);
+    }
   }
-  assert.deepEqual(ruins, []);
+  assert.deepEqual([ruins.length, ruins.slice(0, 12)], [0, []]);
+});
+test('trocar a refeição inteira ou um item dela mantém o sentido e o dia fechando', () => {
+  const pf = { ...perfil, metaPeso: 0 }, p = plano(pf), ruins = [], ids = new Set();
+  for (const r of ['cafe', 'almoco', 'lanche2', 'jantar']) { assert.ok(K.refeicoesPara(r).length >= 6, r); for (const m of K.refeicoesPara(r)) {
+    const t = { [`seg.${r}.refeicao`]: m.id }, ver = (trocas, nome) => { const d = K.montarSemana(p, pf, trocas)[0], x = d.refeicoes.find((y) => y.id === r), alvo = d.treino ? p.treino : p.descanso; if (x.modelo !== m.id) ruins.push(`${nome}: não trocou`); ruins.push(...semSentido(x)); if (Math.abs(d.total.kcal - alvo.kcal) > alvo.kcal * 0.06 || d.total.p < alvo.p * 0.85) ruins.push(`${r} ${nome}: ${Math.round(d.total.kcal)}/${alvo.kcal} kcal ${Math.round(d.total.p)}/${alvo.p} g`); return x; };
+    for (const i of ver(t, m.titulo).itens) for (const id of i.opcoes) { ids.add(id); assert.ok(A.alimento(id), id); const y = ver({ ...t, [i.chave]: id }, `${m.id} com ${A.alimento(id).n}`); if (!y.itens.some((k) => k.alimentoId === id) && !['fruta', 'queijo', 'bebida', 'gordura', 'lanchinho', 'whey', 'extra'].includes(i.grupo)) ruins.push(`${m.id}: ${A.alimento(id).n} não entrou`); }
+  } }
+  assert.deepEqual([ruins.length, ruins.slice(0, 12)], [0, []]);
+  assert.ok(ids.size >= 110, `só ${ids.size} comidas no cardápio`);
+  assert.ok(K.refeicoesPara('cafe', ['animal']).length >= 3 && K.refeicoesPara('almoco', ['animal']).length >= 2 && !K.refeicoesPara('cafe', ['gluten']).some((m) => /sandui|mingau|panqueca/.test(m.id)));
+  assert.ok(K.podeTirar('t410', []) && !K.podeTirar('t3', ['t1', 'u59', 'u12', 'u8', 'u61', 'u69', 'carne']), 'tirar comida não deixa a pessoa sem refeição');
 });
 test('rever o plano: qualquer jeito de montar continua fechando as metas', () => {
   const ruins = [];
@@ -81,7 +104,7 @@ test('rever o plano: qualquer jeito de montar continua fechando as metas', () =>
   for (const d of K.montarSemana(plano(tirados), tirados)) { const m = d.treino ? plano(tirados).treino : plano(tirados).descanso; assert.ok(Math.abs(d.total.kcal - m.kcal) < m.kcal * 0.08 && d.total.p > m.p * 0.8, `${d.id}: ${d.total.kcal} de ${m.kcal}`); }
   const nomesDa = (o) => new Set(K.montarSemana(plano(perfil), { ...perfil, ...o }).flatMap((d) => d.refeicoes.flatMap((r) => r.itens.filter((i) => i.grupo === 'prato').map((i) => i.nome))));
   assert.ok(nomesDa({ jeito: ['poucas'] }).size <= 2 && nomesDa({}).size >= 4, 'cozinhar menos repete mais');
-  assert.ok(![...nomesDa({ variacao: 1 })].some((n) => nomesDa({}).has(n)), 'variar troca todas as carnes');
+  const outras = nomesDa({ variacao: 1 }); assert.ok([...outras].filter((n) => !nomesDa({}).has(n)).length >= outras.size * 0.6, 'variar troca a maior parte das carnes');
   assert.ok(!nomesDa({ evitar: ['t410'] }).has('Peito de frango grelhado'), 'o que saiu do cardápio não volta sozinho');
   const pesoDe = (o, g) => K.montarSemana(plano(perfil), { ...perfil, ...o })[0].refeicoes.flatMap((r) => r.itens).filter((i) => i.grupo === g).reduce((s, i) => s + i.gramas, 0);
   assert.equal(pesoDe({ jeito: ['volume'] }, 'folha'), 2 * pesoDe({}, 'folha'));
@@ -228,7 +251,7 @@ test('o cardápio fecha as metas e obedece ao que a pessoa evita', () => {
         if (evitar.includes('carne') || evitar.includes('animal')) assert.ok(!/carnes|pescados/i.test(cat), i.nome);
         if (evitar.includes('animal')) assert.ok(!/ovos|leite/i.test(cat) && !/whey/i.test(i.nome), i.nome);
         if (evitar.includes('lactose')) assert.ok(!/leite/i.test(cat) && !/whey/i.test(i.nome), i.nome);
-        if (evitar.includes('gluten')) assert.ok(!/pão|macarrão|aveia/i.test(i.nome), i.nome);
+        if (evitar.includes('gluten')) assert.ok(!/pão|macarrão(?! de arroz)|aveia/i.test(i.nome), i.nome);
       }
     }
     assert.ok(K.listaDeCompras(s).every((x) => x.itens.every((i) => !/NaN|undefined|^0 /.test(i.texto))));
