@@ -24,7 +24,7 @@ Cada registro tem `editadoEm`; juntar aparelhos é ficar com a edição mais nov
 
 ## Alimentos
 
-TACO (Unicamp), medidas caseiras do IBGE e 32 itens do USDA que a TACO não traz. Tudo vai junto com o app e funciona sem internet. Produtos com código de barras vêm do Open Food Facts, que é grátis e sem chave. Ele pede identificação em cada pedido, coisa que o navegador não permite, então a busca passa pelo servidor.
+TACO (Unicamp), medidas caseiras do IBGE e 58 itens do USDA que a TACO não traz. Tudo vai junto com o app e funciona sem internet. Produtos com código de barras vêm do Open Food Facts, que é grátis e sem chave. Ele pede identificação em cada pedido, coisa que o navegador não permite, então a busca passa pelo servidor.
 
 ## Servidor (`nuvem/prato/worker.mjs`)
 
