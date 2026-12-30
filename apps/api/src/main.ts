@@ -27,7 +27,7 @@ async function main() {
       .getInstance()
       .addHook('onResponse', async (req, res) => {
         if (
-          ['POST', 'PATCH', 'DELETE'].includes(req.method) &&
+          ['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method) &&
           res.statusCode < 400
         )
           events.wake();

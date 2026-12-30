@@ -3,6 +3,7 @@ import { base, carregarBase } from '@tatame/nucleo/dados.js';
 import { acompanharVirada, hoje } from '@tatame/nucleo/datas.js';
 import * as E from '@tatame/nucleo/estado.js';
 import * as Lembrete from '@tatame/nucleo/lembrete.js';
+import * as Servidor from '@tatame/nucleo/servidor.js';
 import * as S from '@tatame/nucleo/sincronizacao.js';
 import { aplicarTema } from '@tatame/nucleo/tema.js';
 import { toast } from '@tatame/nucleo/ui.js';
@@ -82,6 +83,7 @@ async function iniciar() {
   createRoot(raiz).render(<App />);
 
   S.iniciarSincronizacao();
+  Servidor.iniciarServidor();
   let mantido = false;
   S.aoMudarSituacao(() => { if (!mantido && S.usuarioAtual()) { mantido = true; Lembrete.manter(); } });
 

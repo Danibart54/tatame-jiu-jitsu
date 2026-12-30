@@ -13,6 +13,7 @@
     "import": "node dist/import.js",
     "test": "npm run build && node --test test/*.test.cjs",
     "worker": "node dist/worker.js",
+    "student": "node dist/student-file.js",
     "openapi": "node dist/openapi.js"
   },
   "dependencies": {

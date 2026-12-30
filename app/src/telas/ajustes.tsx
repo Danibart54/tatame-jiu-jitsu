@@ -4,6 +4,7 @@ import { dataCurta, hoje, paraChave } from '@tatame/nucleo/datas.js';
 import * as E from '@tatame/nucleo/estado.js';
 import * as L from '@tatame/nucleo/lembrete.js';
 import { empacotar } from '@tatame/nucleo/pacote.js';
+import * as Servidor from '@tatame/nucleo/servidor.js';
 import * as S from '@tatame/nucleo/sincronizacao.js';
 import { aplicarTema } from '@tatame/nucleo/tema.js';
 import { baixarArquivo, pct, toast } from '@tatame/nucleo/ui.js';
@@ -44,6 +45,14 @@ function Lembrete() {
     <p className="apoio mt-2 mb-0" role="status">{recado}</p></Peca>;
 }
 
+/** Segunda cópia do progresso, no servidor do Tatame. Fica calada até ter o que dizer. */
+function CopiaNoServidor() {
+  const [s, setS] = useState<any>(Servidor.obterSituacao);
+  useEffect(() => Servidor.aoMudarSituacao(setS) as () => void, []);
+  const texto = Servidor.textoServidor(s);
+  return texto ? <p className="apoio" data-servidor={s.estado}>{texto}</p> : null;
+}
+
 function Conta() {
   const { ligada, usuario, situacao } = useConta(), [entrando, setEntrando] = useState(false);
   void situacao;
@@ -54,7 +63,7 @@ function Conta() {
     await S.sair();
     toast(`Você saiu. O progresso continua salvo neste aparelho e na nuvem.${tinha ? ' O lembrete deste aparelho foi desligado.' : ''}`);
   };
-  return <Peca id="conta" titulo="Conta e nuvem">{usuario ? <><p>Conectado como <strong>{usuario.nome ?? usuario.email}</strong>{usuario.email && usuario.nome && <span className="apoio"> ({usuario.email})</span>}.</p><p className="apoio" data-sync-texto>{S.textoSituacao()}</p><div className="grid grid-cols-2 gap-2"><Botao tom="leve" data-sync-agora onClick={async () => { await S.sincronizar(); toast(S.textoSituacao()); }}>Salvar agora</Botao><Botao tom="leve" data-sair onClick={sair}>Sair desta conta</Botao></div></>
+  return <Peca id="conta" titulo="Conta e nuvem">{usuario ? <><p>Conectado como <strong>{usuario.nome ?? usuario.email}</strong>{usuario.email && usuario.nome && <span className="apoio"> ({usuario.email})</span>}.</p><p className="apoio" data-sync-texto>{S.textoSituacao()}</p><CopiaNoServidor /><div className="grid grid-cols-2 gap-2"><Botao tom="leve" data-sync-agora onClick={async () => { await S.sincronizar(); Servidor.sincronizar(); toast(S.textoSituacao()); }}>Salvar agora</Botao><Botao tom="leve" data-sair onClick={sair}>Sair desta conta</Botao></div></>
     : <><p className="apoio">Entre com a sua conta Google em cada aparelho e todo o progresso fica salvo na nuvem e aparece em todos. O que já está neste aparelho é juntado ao da nuvem no primeiro login, sem perder nada.</p><Botao largo data-entrar disabled={entrando} onClick={async () => { setEntrando(true); await entrarComGoogle(); setEntrando(false); }}>{entrando ? 'Entrando…' : 'Entrar com Google'}</Botao></>}</Peca>;
 }
 

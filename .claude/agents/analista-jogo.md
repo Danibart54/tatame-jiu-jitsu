@@ -12,7 +12,7 @@ Leia `equipe/contexto.md` (o projeto em uma página) e `equipe/metodo.md` (como 
 
 ## Passos
 
-1. Peça o backup (Progresso → Ajustes → Exportar) ou use os dados que o aluno mandou. Sem dado, diga que não há perfil a fazer.
+1. Leia `videos/aluno.json`, se existir (o dono gera com `npm run student` em `apps/api`), peça o backup (Progresso → Ajustes → Exportar) ou use os dados que o aluno mandou. Sem dado, diga que não há perfil a fazer.
 2. Conte treinos, rolas e períodos. Abaixo de **8 treinos**, o perfil é preliminar e diz isso na primeira linha.
 3. Use o que o app já calcula em vez de refazer: `public/js/regras/dna.js` (estilo), `padroes.js` (sequências que se repetem) e `mapa-jogo.js` (de onde para onde ele vai).
 4. Leia as técnicas citadas com `node tools/buscar.mjs --ficha`.

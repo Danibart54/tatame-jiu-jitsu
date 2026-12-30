@@ -48,12 +48,33 @@ test('primeira carga, reinício e bloqueio de base alheia', async () => {
       where: { id: 'public' },
       data: { checksum: 'outro' },
     });
-    assert.equal(await initializeEmpty(db), 'preservado');
-    assert.equal(
+    // Acervo diferente do publicado: a entrega nova atualiza e guarda a versão.
+    assert.equal(await initializeEmpty(db), 'Importado');
+    assert.notEqual(
       (await db.catalog.findUnique({ where: { id: 'public' } })).checksum,
       'outro',
     );
     assert.equal(await db.question.count(), count);
+    assert.ok(await db.contentVersion.count({ where: { kind: 'curation' } }));
+    assert.equal(await initializeEmpty(db), 'em dia');
+    // Uma versão restaurada à mão não é desfeita pela entrega.
+    await db.release.updateMany({ data: { actor: 'restore:1' } });
+    await db.catalog.update({
+      where: { id: 'public' },
+      data: { checksum: 'outro' },
+    });
+    assert.equal(await initializeEmpty(db), 'preservado');
+    // Migration pendente entra na inicialização.
+    await db.$executeRawUnsafe('DROP TABLE "StudentState","StudentArchive"');
+    await db.$executeRawUnsafe(
+      'ALTER TABLE "Training" DROP CONSTRAINT "valid_session", DROP COLUMN "origin", DROP COLUMN "digest", ADD CONSTRAINT "valid_session" CHECK ("version" > 0)',
+    );
+    await db.$executeRawUnsafe('ALTER TABLE "Attempt" DROP COLUMN "origin"');
+    await db.$executeRawUnsafe(
+      `DELETE FROM "_prisma_migrations" WHERE migration_name='004_student_state'`,
+    );
+    await initializeEmpty(db);
+    assert.equal(await db.studentState.count(), 0);
   } finally {
     await db.$executeRawUnsafe(
       'DROP SCHEMA IF EXISTS "' + schema + '" CASCADE',

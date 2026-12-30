@@ -811,6 +811,74 @@ export interface Grade {
   items: GradeItemsItem[];
 }
 
+export interface StoredState {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  version: number;
+  /** @nullable */
+  body: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  updatedAt: string | null;
+}
+
+export type StateVersionArchivesItem = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  year: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  version: number;
+};
+
+export interface StateVersion {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  version: number;
+  archives: StateVersionArchivesItem[];
+}
+
+export interface SendState {
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  base: number;
+  /**
+     * @minLength 2
+     * @maxLength 900000
+     */
+  body: string;
+}
+
+export interface SavedState {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  version: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  trainings: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  attempts: number;
+}
+
 export type LibraryHealth200 = { [key: string]: unknown };
 
 export type LibraryPositions200 = { [key: string]: unknown };
@@ -3306,6 +3374,428 @@ export function usePrivacyExport<TData = Awaited<ReturnType<typeof privacyExport
 
 
 
+
+export const getStateReadUrl = () => {
+
+
+
+
+  return `/api/v1/me/state`
+}
+
+export const stateRead = async ( options?: Parameters<typeof send>[1]): Promise<StoredState> => {
+
+  return send<StoredState>(getStateReadUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getStateReadQueryKey = () => {
+    const queryKey = [
+    `/api/v1/me/state`
+    ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof stateRead>>, unknown>;
+    }
+
+
+export const getStateReadQueryOptions = <TData = Awaited<ReturnType<typeof stateRead>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof stateRead>>, TError, TData>>, request?: SecondParameter<typeof send>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getStateReadQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof stateRead>>> = ({ signal }) => stateRead({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof stateRead>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof stateRead>>, TError> }
+}
+
+export type StateReadQueryResult = NonNullable<Awaited<ReturnType<typeof stateRead>>>
+export type StateReadQueryError = unknown
+
+
+export function useStateRead<TData = Awaited<ReturnType<typeof stateRead>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof stateRead>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof stateRead>>,
+          TError,
+          Awaited<ReturnType<typeof stateRead>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof stateRead>>, TError> }
+export function useStateRead<TData = Awaited<ReturnType<typeof stateRead>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof stateRead>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof stateRead>>,
+          TError,
+          Awaited<ReturnType<typeof stateRead>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof stateRead>>, TError> }
+export function useStateRead<TData = Awaited<ReturnType<typeof stateRead>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof stateRead>>, TError, TData>>, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof stateRead>>, TError> }
+export function useStateRead<TData = Awaited<ReturnType<typeof stateRead>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof stateRead>>, TError, TData>>, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof stateRead>>, TError> } {
+
+  const queryOptions = getStateReadQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof stateRead>>, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getStateSaveUrl = () => {
+
+
+
+
+  return `/api/v1/me/state`
+}
+
+export const stateSave = async (sendState: SendState, options?: Parameters<typeof send>[1]): Promise<SavedState> => {
+
+  return send<SavedState>(getStateSaveUrl(),
+  {
+    ...options,
+    method: 'PUT',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(sendState)
+  }
+);}
+
+
+
+
+
+export const getStateSaveMutationKey = () => ['stateSave'] as const;
+
+export const getStateSaveMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof stateSave>>, TError,StateSaveMutationVariables, TContext>, request?: SecondParameter<typeof send>}
+): UseMutationOptions<Awaited<ReturnType<typeof stateSave>>, TError,StateSaveMutationVariables, TContext> => {
+
+const mutationKey = getStateSaveMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof stateSave>>, StateSaveMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  stateSave(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type StateSaveMutationResult = NonNullable<Awaited<ReturnType<typeof stateSave>>>
+    export type StateSaveMutationBody = SendState
+    export type StateSaveMutationError = unknown
+    export type StateSaveMutationVariables = {data: SendState}
+
+    export const useStateSave = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof stateSave>>, TError,StateSaveMutationVariables, TContext>, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof stateSave>>,
+        TError,
+        StateSaveMutationVariables,
+        TContext
+      > => {
+      return useMutation(getStateSaveMutationOptions(options), queryClient);
+    }
+
+export const getStateVersionUrl = () => {
+
+
+
+
+  return `/api/v1/me/state/version`
+}
+
+export const stateVersion = async ( options?: Parameters<typeof send>[1]): Promise<StateVersion> => {
+
+  return send<StateVersion>(getStateVersionUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getStateVersionQueryKey = () => {
+    const queryKey = [
+    `/api/v1/me/state/version`
+    ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof stateVersion>>, unknown>;
+    }
+
+
+export const getStateVersionQueryOptions = <TData = Awaited<ReturnType<typeof stateVersion>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof stateVersion>>, TError, TData>>, request?: SecondParameter<typeof send>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getStateVersionQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof stateVersion>>> = ({ signal }) => stateVersion({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof stateVersion>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof stateVersion>>, TError> }
+}
+
+export type StateVersionQueryResult = NonNullable<Awaited<ReturnType<typeof stateVersion>>>
+export type StateVersionQueryError = unknown
+
+
+export function useStateVersion<TData = Awaited<ReturnType<typeof stateVersion>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof stateVersion>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof stateVersion>>,
+          TError,
+          Awaited<ReturnType<typeof stateVersion>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof stateVersion>>, TError> }
+export function useStateVersion<TData = Awaited<ReturnType<typeof stateVersion>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof stateVersion>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof stateVersion>>,
+          TError,
+          Awaited<ReturnType<typeof stateVersion>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof stateVersion>>, TError> }
+export function useStateVersion<TData = Awaited<ReturnType<typeof stateVersion>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof stateVersion>>, TError, TData>>, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof stateVersion>>, TError> }
+export function useStateVersion<TData = Awaited<ReturnType<typeof stateVersion>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof stateVersion>>, TError, TData>>, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof stateVersion>>, TError> } {
+
+  const queryOptions = getStateVersionQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof stateVersion>>, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getStateReadArchiveUrl = (year: number,) => {
+
+
+
+
+  return `/api/v1/me/state/archive/${year}`
+}
+
+export const stateReadArchive = async (year: number, options?: Parameters<typeof send>[1]): Promise<StoredState> => {
+
+  return send<StoredState>(getStateReadArchiveUrl(year),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getStateReadArchiveQueryKey = (year: number,) => {
+    const queryKey = [
+    `/api/v1/me/state/archive/${year}`
+    ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof stateReadArchive>>, unknown>;
+    }
+
+
+export const getStateReadArchiveQueryOptions = <TData = Awaited<ReturnType<typeof stateReadArchive>>, TError = unknown>(year: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof stateReadArchive>>, TError, TData>>, request?: SecondParameter<typeof send>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getStateReadArchiveQueryKey(year);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof stateReadArchive>>> = ({ signal }) => stateReadArchive(year, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: year !== null && year !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof stateReadArchive>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof stateReadArchive>>, TError> }
+}
+
+export type StateReadArchiveQueryResult = NonNullable<Awaited<ReturnType<typeof stateReadArchive>>>
+export type StateReadArchiveQueryError = unknown
+
+
+export function useStateReadArchive<TData = Awaited<ReturnType<typeof stateReadArchive>>, TError = unknown>(
+ year: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof stateReadArchive>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof stateReadArchive>>,
+          TError,
+          Awaited<ReturnType<typeof stateReadArchive>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof stateReadArchive>>, TError> }
+export function useStateReadArchive<TData = Awaited<ReturnType<typeof stateReadArchive>>, TError = unknown>(
+ year: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof stateReadArchive>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof stateReadArchive>>,
+          TError,
+          Awaited<ReturnType<typeof stateReadArchive>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof stateReadArchive>>, TError> }
+export function useStateReadArchive<TData = Awaited<ReturnType<typeof stateReadArchive>>, TError = unknown>(
+ year: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof stateReadArchive>>, TError, TData>>, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof stateReadArchive>>, TError> }
+export function useStateReadArchive<TData = Awaited<ReturnType<typeof stateReadArchive>>, TError = unknown>(
+ year: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof stateReadArchive>>, TError, TData>>, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof stateReadArchive>>, TError> } {
+
+  const queryOptions = getStateReadArchiveQueryOptions(year,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof stateReadArchive>>, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getStateSaveArchiveUrl = (year: number,) => {
+
+
+
+
+  return `/api/v1/me/state/archive/${year}`
+}
+
+export const stateSaveArchive = async (year: number,
+    sendState: SendState, options?: Parameters<typeof send>[1]): Promise<SavedState> => {
+
+  return send<SavedState>(getStateSaveArchiveUrl(year),
+  {
+    ...options,
+    method: 'PUT',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(sendState)
+  }
+);}
+
+
+
+
+
+export const getStateSaveArchiveMutationKey = () => ['stateSaveArchive'] as const;
+
+export const getStateSaveArchiveMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof stateSaveArchive>>, TError,StateSaveArchiveMutationVariables, TContext>, request?: SecondParameter<typeof send>}
+): UseMutationOptions<Awaited<ReturnType<typeof stateSaveArchive>>, TError,StateSaveArchiveMutationVariables, TContext> => {
+
+const mutationKey = getStateSaveArchiveMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof stateSaveArchive>>, StateSaveArchiveMutationVariables> = (props) => {
+          const {year,data} = props ?? {};
+
+          return  stateSaveArchive(year,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type StateSaveArchiveMutationResult = NonNullable<Awaited<ReturnType<typeof stateSaveArchive>>>
+    export type StateSaveArchiveMutationBody = SendState
+    export type StateSaveArchiveMutationError = unknown
+    export type StateSaveArchiveMutationVariables = {year: number;data: SendState}
+
+    export const useStateSaveArchive = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof stateSaveArchive>>, TError,StateSaveArchiveMutationVariables, TContext>, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof stateSaveArchive>>,
+        TError,
+        StateSaveArchiveMutationVariables,
+        TContext
+      > => {
+      return useMutation(getStateSaveArchiveMutationOptions(options), queryClient);
+    }
 
 export const getAdminApiAddUrl = (id: string,
     params?: AdminApiAddParams,) => {

@@ -17,6 +17,7 @@ RUN test -f node_modules/prisma/build/index.js
 COPY --chown=node:node public/data/tecnicas.json public/data/quiz-?.json public/data/trilhas.json public/data/posicoes.json /tatame/public/data/
 COPY --chown=node:node tools/videos/*.mjs /tatame/tools/videos/
 COPY --chown=node:node data/guias.json /tatame/data/
+COPY --chown=node:node data/videos/analises.json data/videos/quiz-automatico.json data/videos/prova-cega.json /tatame/data/videos/
 USER node
 EXPOSE 3000
 CMD ["node","dist/main.js"]

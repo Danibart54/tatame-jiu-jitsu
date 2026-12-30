@@ -4,6 +4,7 @@ import { Library, Quizzes } from './catalog';
 import { Training, Student } from './student';
 import { AdminApi } from './queue';
 import { Privacy } from './learning/privacy';
+import { State } from './learning/state';
 import { Operations } from './platform/operations';
 import { Dispatcher } from './platform/events';
 
@@ -11,7 +12,7 @@ import { Dispatcher } from './platform/events';
 export class ContentModule {}
 @Module({
   providers: [KnowledgeService],
-  controllers: [Training, Student, Quizzes, Privacy],
+  controllers: [Training, Student, Quizzes, Privacy, State],
 })
 export class LearningModule {}
 @Module({ controllers: [AdminApi] })

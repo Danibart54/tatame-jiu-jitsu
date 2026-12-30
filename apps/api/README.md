@@ -40,11 +40,12 @@ A documentação interativa fica em http://127.0.0.1:3000/docs no desenvolviment
 
 Use o prefixo `/api/v1`. Paginação por `limit` de 1 a 100 e `offset` a partir de zero. Confira o catálogo com `GET /catalog` e busque por exemplo em `GET /techniques?q=triangulo&limit=10`. Use `GET /techniques/G02` para obter os passos, vídeos, detalhes e perguntas sem gabarito. Há rotas para `/quiz`, `/videos`, `/related` e `/defenses` sob o mesmo código. Posições e trilhas estão em `/positions` e `/trails`.
 
-Para dados do aluno, envie `Authorization: Bearer <ID token do Firebase>`. Use o token de `auth.currentUser.getIdToken()`. O servidor verifica revogação e usa exclusivamente o UID do token. Configure FIREBASE_PROJECT_ID e credenciais padrão do Google com acesso de leitura do usuário no Firebase Auth. O servidor recusa o emulador e não possui login de teste. Guarde credenciais fora do repositório e do cliente.
+Para dados do aluno, envie `Authorization: Bearer <ID token do Firebase>`. Use o token de `auth.currentUser.getIdToken()`. O servidor confere assinatura, projeto e validade e usa exclusivamente o UID do token. Configure FIREBASE_PROJECT_ID. Não é preciso credencial do Google; se GOOGLE_APPLICATION_CREDENTIALS existir, a revogação também é conferida. O servidor recusa o emulador e não possui login de teste. Guarde credenciais fora do repositório e do cliente.
 
 | Fluxo | Contrato |
 | --- | --- |
 | Identidade | GET /me |
+| Progresso inteiro | GET e PUT /me/state, GET /me/state/version, GET e PUT /me/state/archive/{ano} ([ADR 018](../../docs/adr/018-servidor-do-tatame-como-segunda-nuvem.md)) |
 | Quiz do dia | GET /quizzes/daily usa UID e data de São Paulo, com troca à meia-noite |
 | Correção | POST /quizzes/{id da técnica}/attempts recebe attemptId UUID, revision do quiz e answers com questionId e option de 0 a 3 na ordem original |
 | Histórico | GET /quizzes/attempts |
@@ -71,7 +72,7 @@ Exemplo de corpo para criar um treino.
 
 Gere os UUIDs no cliente. Para repetir um envio offline, reutilize o mesmo corpo, inclusive operationId ou attemptId. PATCH recebe uma nova operationId, a version retornada pelo servidor e somente os campos alterados. Enviar submissions substitui a lista inteira. DELETE recebe operationId e version no JSON e apaga notas, data, duração e finalizações, preservando o identificador e a versão para sincronização. Em caso de 409, obtenha o recurso ou quiz atualizado antes de decidir como reaplicar a alteração. Use 401 para renovar a sessão e 403 para negar acesso.
 
-O mapa separa acertos acumulados das finalizações dos últimos 30 dias. A revisão vence após um dia com menos de 80% de acertos ou sete dias nos demais casos. A recomendação usa os vínculos de defesa cadastrados e prioriza as posições mais sofridas. A graduação mostra cobertura de estudo da fase de exame, sem conceder faixa. O histórico anterior no Firestore permanece separado. Antes da troca definitiva, valide a migração com dados anonimizados, compare as contagens por UID e teste a reversão. Evite gravar nos dois bancos sem reconciliação.
+O mapa separa acertos acumulados das finalizações dos últimos 30 dias. A revisão vence após um dia com menos de 80% de acertos ou sete dias nos demais casos. A recomendação usa os vínculos de defesa cadastrados e prioriza as posições mais sofridas. A graduação mostra cobertura de estudo da fase de exame, sem conceder faixa. O app grava no Firestore e manda ao PostgreSQL o progresso inteiro, com reconciliação por versão. Treinos e tentativas com origin app são um extrato desse progresso e só mudam pelo app.
 
 ## Curadoria e custos
 
@@ -83,7 +84,7 @@ O primeiro uso aguarda uma renovação diária do provedor. O banco limita a uma
 
 ## Imagem de execução
 
-Na raiz do repositório, com Docker BuildKit, execute `docker build -f apps/api/Dockerfile -t tatame-api .`. A imagem usa um usuário sem privilégios e escuta na porta 3000. Faça migrações separadamente com o pacote de desenvolvimento. Injete somente as variáveis necessárias a cada processo. O banco precisa estar acessível a partir da rede do contêiner. Use `node dist/worker.js` como comando separado se a curadoria estiver habilitada. A imagem não contém credenciais. No serviço tatame-jiu-jitsu.onrender.com com RENDER=true, conexão direta TLS para Neon e esquema public, a inicialização aplica as migrations se não houver tabelas. Faz a primeira carga apenas com o catálogo vazio. Uma base alheia interrompe a preparação. Um catálogo já preenchido é preservado. Outros destinos continuam com migração e importação manuais. Use uma base exclusiva do Tatame e confira a branch no Neon antes de configurar DATABASE_URL. A publicação do frontend e a migração do Firestore são independentes.
+Na raiz do repositório, com Docker BuildKit, execute `docker build -f apps/api/Dockerfile -t tatame-api .`. A imagem usa um usuário sem privilégios e escuta na porta 3000. Faça migrações separadamente com o pacote de desenvolvimento. Injete somente as variáveis necessárias a cada processo. O banco precisa estar acessível a partir da rede do contêiner. Use `node dist/worker.js` como comando separado se a curadoria estiver habilitada. A imagem não contém credenciais. No serviço tatame-jiu-jitsu.onrender.com com RENDER=true, conexão direta TLS para Neon e esquema public, a inicialização aplica as migrations pendentes, faz a primeira carga e atualiza o catálogo quando a entrega traz um novo, com histórico. Uma base alheia interrompe a preparação. Um catálogo restaurado à mão é preservado. Outros destinos continuam com migração e importação manuais. Use uma base exclusiva do Tatame e confira a branch no Neon antes de configurar DATABASE_URL. A publicação do frontend e a migração do Firestore são independentes.
 
 ## Fases 1 a 5
 

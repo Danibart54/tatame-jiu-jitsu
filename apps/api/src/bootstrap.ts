@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { Db } from './db';
-import { load } from './import';
+import { readdirSync } from 'node:fs';
+import { load, source, curation } from './import';
 
 // Ativação inicial limitada ao serviço de produção do Tatame no Render.
 export function renderTarget(env: NodeJS.ProcessEnv) {
@@ -19,6 +20,37 @@ export function renderTarget(env: NodeJS.ProcessEnv) {
   );
 }
 
+// Não imprimir a saída do subprocesso, que pode incluir dados da conexão.
+function migrate() {
+  execFileSync(
+    process.execPath,
+    ['node_modules/prisma/build/index.js', 'migrate', 'deploy'],
+    {
+      stdio: 'ignore',
+      timeout: 90000,
+      env: { ...process.env, PRISMA_HIDE_UPDATE_MESSAGE: '1' },
+    },
+  );
+}
+
+/** A curadoria publica no Git; cada entrega leva o resultado ao banco. Uma versão restaurada à mão fica. */
+async function refresh(db: Db) {
+  const last = await db.release.findFirst({
+    orderBy: { id: 'desc' },
+    select: { actor: true },
+  });
+  if (last?.actor.startsWith('restore:')) return 'preservado';
+  const packet = source();
+  const now = await db.catalog.findUnique({ where: { id: 'public' } });
+  if (!now) return 'preservado';
+  const result =
+    now.checksum === packet.catalog.checksum
+      ? 'em dia'
+      : await load(db, packet, 'deploy');
+  await curation(db);
+  return result;
+}
+
 export async function initializeEmpty(db: Db) {
   const tables = await db.$queryRaw<
     { name: string }[]
@@ -31,19 +63,27 @@ export async function initializeEmpty(db: Db) {
       !names.has('Release')
     )
       throw Error('schema');
-    if (await db.catalog.count()) return 'preservado';
+    const applied = await db.$queryRaw<
+      { n: number }[]
+    >`SELECT count(*)::int AS n FROM "_prisma_migrations" WHERE finished_at IS NOT NULL AND rolled_back_at IS NULL`;
+    const files = readdirSync('prisma/migrations', {
+      withFileTypes: true,
+    }).filter((entry) => entry.isDirectory());
+    if (applied[0].n < files.length) {
+      console.log('Aplicando migrations novas do Tatame.');
+      migrate();
+    }
+    if (await db.catalog.count())
+      // Um acervo que não carrega não derruba a API: fica o anterior.
+      return refresh(db).catch(() => {
+        console.error('Acervo novo não carregou. Mantido o anterior.');
+        return 'preservado';
+      });
   } else {
     console.log('Esquema vazio. Aplicando migrations do Tatame.');
-    // Não imprimir a saída do subprocesso, que pode incluir dados da conexão.
-    execFileSync(
-      process.execPath,
-      ['node_modules/prisma/build/index.js', 'migrate', 'deploy'],
-      {
-        stdio: 'ignore',
-        timeout: 90000,
-        env: { ...process.env, PRISMA_HIDE_UPDATE_MESSAGE: '1' },
-      },
-    );
+    migrate();
   }
-  return load(db, undefined, 'bootstrap');
+  const result = await load(db, undefined, 'bootstrap');
+  await curation(db);
+  return result;
 }

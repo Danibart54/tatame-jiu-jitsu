@@ -21,9 +21,7 @@ export const Uid = createParamDecorator(
 );
 @Injectable()
 export class FirebaseVerifier {
-  async verify(
-    token: string,
-  ): Promise<{
+  async verify(token: string): Promise<{
     uid: string;
     admin?: boolean;
     auditor?: boolean;
@@ -34,7 +32,12 @@ export class FirebaseVerifier {
       throw new ServiceUnavailableException('Firebase Auth não configurado');
     const app = getApps()[0] ?? initializeApp({ projectId });
     try {
-      return await getAuth(app).verifyIdToken(token, true);
+      // Sem credencial do Google, vale a assinatura do token, que dura até uma hora.
+      // Conferir a revogação exige credencial de servidor e só liga onde ela existir.
+      return await getAuth(app).verifyIdToken(
+        token,
+        !!process.env.GOOGLE_APPLICATION_CREDENTIALS,
+      );
     } catch (e: any) {
       if (
         /^auth\/(id-token-|argument-error|invalid-id-token|user-disabled|user-not-found)/.test(

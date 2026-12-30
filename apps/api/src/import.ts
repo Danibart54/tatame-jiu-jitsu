@@ -1,6 +1,6 @@
 import { saveRelease, snapshot, fingerprint } from './content/versions';
 import { Db, digest, json, normalize, lock } from './db';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { z } from 'zod';
 import assert from 'node:assert/strict';
@@ -184,6 +184,29 @@ export async function load(db: Db, s = source(), actor = 'import') {
     { timeout: 90000 },
   );
 }
+/** Decisões da curadoria automática, com histórico: cada mudança vira uma versão nova. */
+export async function curation(db: Db, dir = resolve('../../data/videos')) {
+  const rows = [
+    ['curation', 'analises'],
+    ['curation-quiz', 'quiz-automatico'],
+    ['curation-blind', 'prova-cega'],
+  ].flatMap(([kind, file]) => {
+    const path = resolve(dir, file + '.json');
+    if (!existsSync(path)) return [];
+    const body = JSON.parse(readFileSync(path, 'utf8'));
+    return Object.entries(body)
+      .filter(([, item]) => item && typeof item === 'object')
+      .map(([key, item]) => ({
+        kind,
+        key,
+        signature: fingerprint(item),
+        body: json(item),
+      }));
+  });
+  return (
+    await db.contentVersion.createMany({ data: rows, skipDuplicates: true })
+  ).count;
+}
 if (require.main === module) {
   const db = new Db();
   const run = async () => {
@@ -192,6 +215,7 @@ if (require.main === module) {
     const restore = process.argv[2];
     if (restore && !/^[1-9]\d*$/.test(restore)) throw Error('Versão inválida');
     const s = restore ? await snapshot(db, Number(restore)) : source();
+    await curation(db);
     console.log(
       await load(db, s, restore ? 'restore:' + restore : 'import'),
       s.catalog.version,
