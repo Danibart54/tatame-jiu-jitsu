@@ -10,7 +10,7 @@ import { ERRO_FITA, gorduraFita, massaMagra, ritmoPeso, serieGordura, tendencia 
 import { abrirFolha, fecharFolha, toast } from '../pecas/loja.ts';
 import { Aviso, Campo, confirmar, Icone, Redondo, Segmento } from '../pecas/base.tsx';
 
-export const METODOS: Record<string, string> = { fita: 'fita métrica', balanca: 'balança de bioimpedância', dobras: 'dobras com adipômetro', dxa: 'exame DXA', outro: 'outro método' };
+export const METODOS: Record<string, string> = { fita: 'fita métrica', balanca: 'balança de bioimpedância', dobras: 'dobras com adipômetro', dxa: 'exame DXA', estimativa: 'estimativa sua', outro: 'outro método' };
 type Fita = E.CampoMedida;
 export const LIMITES: Record<Fita, [number, number, string]> = { peso: [30, 300, 'o peso'], cintura: [45, 200, 'a cintura'], pescoco: [25, 70, 'o pescoço'], quadril: [60, 200, 'o quadril'], gordura: [3, 65, 'a gordura'] };
 /** Primeira medida fora do possível, ou undefined. */

@@ -71,6 +71,25 @@ test('contas do corpo batem com as fórmulas publicadas', () => {
   assert.equal(C.gorduraFita({ sexo: 'm', altura: 165, cintura: 75, pescoco: 32 }), null, 'mulher precisa do quadril');
   assert.equal(C.gorduraFita({ sexo: 'h', altura: 178, cintura: 38, pescoco: 39 }), null);
 });
+test('o gasto total fica perto da equação oficial de 2023, e o treino não infla a dieta', () => {
+  // Homens de 19 anos ou mais: pouco ativo e ativo leve (National Academies, 2023). Gordura comum, porque a equação não a conhece. As duas contas são médias: até 12% de diferença é aceitável.
+  const oficial = { inativo: (i, a, p) => 753.07 - 10.83 * i + 6.5 * a + 14.1 * p, leve: (i, a, p) => 581.47 - 10.83 * i + 8.3 * a + 14.94 * p };
+  for (const [peso, altura, gordura] of [[70, 172, 18], [80, 178, 20], [93, 180, 22], [100, 185, 25]]) for (const [rotina, treinosSemana, minutosTreino, ref] of [['sentado', 3, 60, 'inativo'], ['misto', 3, 90, 'leve']]) {
+    const g = C.gastoDiario({ sexo: 'h', peso, altura, anos: 30, gordura, rotina, treinosSemana, minutosTreino }).media, o = oficial[ref](30, altura, peso);
+    assert.ok(Math.abs(g / o - 1) < 0.12, `${peso} kg, ${rotina}: ${Math.round(g)} contra ${Math.round(o)}`);
+  }
+  // O caso do dono: 93 kg com 18% contam 76 kg de massa magra, e não 93.
+  const p = plano({ objetivo: 'perder', metaPeso: 0, altura: 180, rotina: 'misto', treinosSemana: 5, minutosTreino: 90 }, { peso: 93, gordura: 18 });
+  assert.ok(Math.abs(p.magra - 76.3) < 0.1 && Math.abs(p.estimado.repouso - 2017) < 2);
+  assert.ok(p.media.kcal > 2500 && p.media.kcal < 2900, p.media.kcal);
+  assert.ok(p.estimado.treino < 450, 'uma aula de 90 minutos');
+});
+test('gordura estimada pela pessoa vale até haver medida, e o plano avisa', () => {
+  const pf = { sexo: 'h', altura: 180 }, chute = { data: H, gordura: 18, metodo: 'estimativa' };
+  assert.equal(C.serieGordura([chute], pf)[0].metodo, 'estimativa');
+  assert.equal(C.serieGordura([{ data: '2026-11-01', cintura: 92, pescoco: 40 }, chute], pf)[0].metodo, 'fita', 'a medida antiga vence o palpite novo');
+  assert.match(P.montarPlano(perfil, { peso: 93, gordura: 18, estimativa: true, data: H }).avisos.join(), /estimativa sua/);
+});
 test('ritmo e gasto medido acham o valor verdadeiro e pedem dados quando falta', () => {
   const pesos = Array.from({ length: 27 }, (_, i) => ({ data: somarDias(H, i - 27), peso: 85 - i * 0.5 / 7 })), kcal = Object.fromEntries(pesos.map((p) => [p.data, 2000]));
   assert.ok(Math.abs(C.ritmoPeso(pesos, H).semana + 0.5) < 0.01);
