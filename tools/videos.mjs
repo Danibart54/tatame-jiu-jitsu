@@ -126,7 +126,7 @@ async function executar([acao,...args]) {
     return console.log(JSON.stringify(itens.filter(x=>!args[0]||x.status===args[0]),null,2));
   }
   if (acao === 'painel') {
-    criarServidor({...banco,situacao,central:central(banco,tarefas,cota,dir,remoto),somenteLeitura:remoto}).on('error', () => {
+    criarServidor({...banco,situacao,central:central(banco,tarefas,cota,dir,remoto,true),somenteLeitura:remoto}).on('error', () => {
       console.error('Não foi possível abrir a porta local 8787.'); process.exitCode = 1;
     }).listen(8787,'127.0.0.1',()=> console.log('Curadoria em http://127.0.0.1:8787/ • Ctrl+C encerra'));
     return;

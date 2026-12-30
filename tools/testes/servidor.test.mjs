@@ -54,3 +54,16 @@ test('central em modo remoto permite consulta e bloqueia alterações no servido
   assert.deepEqual(await (await fetch(origin+'/api/central')).json(),{quizzes:[]});
   assert.equal((await fetch(origin+'/api/revisar',{method:'POST',headers:{origin}})).status,403);
 });
+
+test('diagnóstico verifica o catálogo e exige recusa sem login, sem expor o corpo', async () => {
+  const {medirApi} = await import('../videos/servidor.mjs');
+  const medidas = await medirApi(async (url, opcoes) => {
+    assert.equal(opcoes.credentials, 'omit');
+    return Response.json({status:'ok',techniques:500,detalhe:'privado'});
+  });
+  assert.deepEqual(medidas.map(x=>x.ok),[true,true,false]);
+  assert.ok(!JSON.stringify(medidas).includes('privado'));
+  const erro = await medirApi(async () => {throw Error('fora');});
+  assert.equal(erro.length,1);
+  assert.equal(erro[0].ok,false);
+});

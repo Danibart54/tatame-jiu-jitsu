@@ -111,3 +111,21 @@ test('só as páginas do Tatame falam com o servidor, e o endereço é o da pol�
   const libera = headers.filter((h) => h.headers.some((x) => x.key === 'Content-Security-Policy' && x.value.includes(SERVIDOR_URL))).map((h) => h.source);
   assert.deepEqual(libera, ['/', '/index.html']);
 });
+
+test('releitura detecta conteúdo alterado mesmo sem mudar totais', async () => {
+  const s = criarServidor(), a = aparelho(s, exemplo);
+  await a.passar();
+  a.memoria.verificadoEm = 0;
+  s.conta('ana').body = JSON.stringify({ ...exemplo, planos: ['divergência'] });
+  assert.equal((await a.passar()).conferido, false);
+});
+
+test('arquivo apagado no aparelho volta do PostgreSQL mesmo com versão conhecida', async () => {
+  const s = criarServidor(), a = aparelho(s, vazio, { 2025: [{id:'x',ts:1}] });
+  await a.passar();
+  a.arquivos = {};
+  assert.ok((await a.passar()).conferido);
+  assert.equal(a.arquivos[2025][0].id, 'x');
+  a.arquivos[2025][0].ts = 2;
+  assert.equal((await a.passar()).conferido, false);
+});

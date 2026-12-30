@@ -48,26 +48,71 @@ export async function espelhar({ pedir, obter, receber, anos = () => [], arquivo
   atual();
   if (base === 0 || base !== meu.versao || enviado.marca !== meu.marca) {
     const r = await enviar(pedir, '/me/state', base, atual, puxar);
-    gravar({ versao: r.version, marca: enviado.marca, contou: { treinos: r.trainings, analises: r.attempts, daqui: enviado.daqui } });
+    gravar({ verificada: null, versao: r.version, marca: enviado.marca, contou: { treinos: r.trainings, analises: r.attempts, daqui: enviado.daqui } });
   }
 
-  // Anos encerrados: o detalhe vai uma vez por ano, e só de novo se crescer aqui ou lá.
+  // A contagem não detecta trocas de conteúdo. Releia a versão gravada, inclusive
+  // ao atualizar clientes antigos, e faça nova prova de recuperação a cada dia.
+  const agora = Date.now();
+  const recente = (em) => em <= agora && agora - em < 86400000;
+  const conferir = async (rota, versao, esperado) => {
+    const r = await pedir(rota);
+    return r.version === versao && !!r.body &&
+      JSON.stringify(await desempacotar(r.body)) === JSON.stringify(esperado);
+  };
+  let integro = true;
+  if (!recente(meu.verificadoEm) || meu.verificada !== meu.versao) {
+    const local = obter(), antes = marca(JSON.stringify(local));
+    integro = antes === meu.marca && await conferir('/me/state', meu.versao, local);
+    if (integro) gravar({ verificada: meu.versao, verificadoEm: agora });
+    else gravar({ verificada: null, versao: null });
+  }
   const arquivos = {};
-  for (const ano of new Set([...anos(), ...la.archives.map((a) => String(a.year))])) {
+  for (const ano of new Set([...anos().map(String), ...la.archives.map((a) => String(a.year))])) {
     const caminho = `/me/state/archive/${ano}`, versao = la.archives.find((a) => String(a.year) === ano)?.version ?? 0, sabido = meu.arquivos?.[ano];
     let lista = (await arquivo(ano)) ?? [];
-    if (sabido && sabido.versao === versao && lista.length <= sabido.n) { arquivos[ano] = sabido.n; continue; }
-    let remotos = 0;
+    if (versao && sabido?.versao === versao && recente(sabido.em) && sabido.marca === marca(JSON.stringify(lista))) {
+      arquivos[ano] = lista.length;
+      continue;
+    }
+    let dele = [];
     const trazer = async () => {
-      const r = await pedir(caminho), dele = r.body ? await desempacotar(r.body) : [], junto = unirPorId(dele, lista);
-      if (junto.length > lista.length) guardarArquivo(ano, junto);
-      remotos = dele.length; lista = junto;
+      const r = await pedir(caminho);
+      dele = r.body ? await desempacotar(r.body) : [];
+      const porId = new Map(dele.map(item => [item.id, item]));
+      if (lista.some(item => porId.has(item.id) && JSON.stringify(item) !== JSON.stringify(porId.get(item.id)))) {
+        // Nem uma resposta 409 deve sobrescrever uma análise arquivada divergente.
+        throw Object.assign(Error('Conflito no arquivo anual'), { conflitoArquivo: true });
+      }
+      const junto = unirPorId(dele, lista);
+      if (junto.length > lista.length) {
+        if (guardarArquivo(ano, junto) === false) throw Error('Arquivo local indisponível');
+        recebeu = true;
+      }
+      lista = junto;
       return r.version;
     };
-    let v = versao > 0 ? await trazer() : 0;
-    if (lista.length > remotos) v = (await enviar(pedir, caminho, v, () => lista, trazer)).version;
-    if (lista.length) { arquivos[ano] = lista.length; gravar({ arquivos: { ...meu.arquivos, [ano]: { versao: v, n: lista.length } } }); }
+    let v;
+    try {
+      v = versao > 0 ? await trazer() : 0;
+      if (lista.length > dele.length) v = (await enviar(pedir, caminho, v, () => lista, trazer)).version;
+    } catch (e) {
+      if (!e.conflitoArquivo) throw e;
+      integro = false;
+      arquivos[ano] = dele.length;
+      gravar({ arquivos: { ...meu.arquivos, [ano]: null } });
+      continue;
+    }
+    arquivos[ano] = lista.length;
+    const local = await arquivo(ano);
+    if (!local?.length || !await conferir(caminho, v, local)) {
+      integro = false;
+      gravar({ arquivos: { ...meu.arquivos, [ano]: null } });
+      continue;
+    }
+    gravar({ arquivos: { ...meu.arquivos, [ano]: { versao: v, marca: marca(JSON.stringify(local)), em: agora } } });
   }
   const { treinos, analises, daqui } = meu.contou;
-  return { treinos, analises, arquivos, recebeu, conferido: treinos === daqui[0] && analises === daqui[1] };
+  const conferido = integro && meu.marca === marca(JSON.stringify(obter())) && treinos === daqui[0] && analises === daqui[1];
+  return { treinos, analises, arquivos, recebeu, conferido };
 }

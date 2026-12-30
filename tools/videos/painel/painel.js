@@ -10,6 +10,20 @@ const campos = () => [...$('trechos').children];
 let central, pagina = 0;
 let videos = [], atual, alterado = false, timer;
 
+$('medir-api').onclick = async () => {
+  const botao = $('medir-api'), saida = $('resultado-api');
+  botao.disabled = true;
+  saida.textContent = 'Medindo a resposta do Render. A primeira consulta pode levar até dois minutos.';
+  try {
+    const r = await fetch('/api/saude', {headers:{'X-Tatame':'1'}});
+    if(!r.ok) throw Error();
+    const nomes = {health:'API',catalog:'Catálogo','me/state/version':'Bloqueio sem login'};
+    saida.textContent = (await r.json()).map(x => nomes[x.rota]+' · '+(x.ok?'OK':'Falha')+
+      ' ('+(x.status || 'sem resposta')+', '+(x.ms/1000).toFixed(2)+' s)').join(' | ');
+  } catch { saida.textContent = 'Falha ao consultar o diagnóstico local.'; }
+  finally { botao.disabled = false; }
+};
+
 function avisar(texto) {
   clearTimeout(timer);
   $('aviso').textContent = texto;
@@ -664,6 +678,7 @@ function preencher() {
       ['Técnicas com trecho',s.comTrecho,p.tecnicas],['Trechos com quiz',s.ligados,s.trechos],
       ['Selo de entendimento',s.selo,p.tecnicas],['Bonecos com duas fontes',s.fontes,p.tecnicas]
     ]) {
+      if(n==null) continue;
       const cartao=criar('label'), barra=criar('progress');
       barra.max=total||1;
       barra.value=n;
@@ -674,15 +689,36 @@ function preencher() {
     $('andamento').textContent=(s.sincronizado?'Perfis sincronizados':'Verifique os perfis do Codex e o Python 3.11+')+
       (r?' · Última rodada registrada em '+new Date(r.em).toLocaleString('pt-BR')+
         (Date.now()-r.avanco>=86400000?' · Sem avanço há 24 h ou mais':''):' · Aguardando relatório da fila');
-    if(central.somenteLeitura) {
+    if(s.geometria==='calculando') $('andamento').append(' · Análise 3D em segundo plano. Atualize o painel em um minuto.');
+    if(s.geometria==='erro') $('andamento').append(' · Análise 3D indisponível.');
+    if(central.somenteLeitura || s.execucoes) {
       const a=s.actions;
       const estados={queued:'na fila',in_progress:'em andamento',success:'concluída',failure:'falhou',cancelled:'cancelada',skipped:'pulada'};
       $('andamento').append(' · GitHub Actions · '+(a?(estados[a.conclusion||a.status]||'consultar execução')+' em '+new Date(a.createdAt).toLocaleString('pt-BR'):'sem consulta disponível'));
+      const rodadas=s.execucoes;
+      $('rodadas').hidden=!rodadas?.recentes.length;
+      $('lista-rodadas').replaceChildren();
+      if (rodadas?.recentes.length) {
+        if(rodadas.alerta) $('andamento').append(' · '+rodadas.alerta);
+        const ultima=rodadas.sucesso ? new Date(rodadas.sucesso).toLocaleString('pt-BR') : 'sem registro recente';
+        $('balanco-rodadas').textContent=rodadas.recentes.length+' execuções · '+rodadas.falhas+(rodadas.falhas===1?' falha':' falhas')+' · Último sucesso agendado em '+ultima;
+        for(const r of rodadas.recentes) {
+          const tipo=r.event==='schedule'?'Agendada':'Disparada ou retomada';
+          const linha=artigo($('lista-rodadas'),tipo+' · '+(estados[r.conclusion||r.status]||'ver execução'),
+            new Date(r.createdAt).toLocaleString('pt-BR')+(r.minutos===null?'':' · '+r.minutos+' min'));
+          if(Number.isSafeInteger(r.id)) {
+            const link=criar('a','Ver execução no GitHub');
+            link.href='https://github.com/Danibart54/tatame-jiu-jitsu/actions/runs/'+r.id;
+            link.rel='noreferrer'; link.target='_blank';
+            linha.append(link);
+          }
+        }
+      }
       if(a && Date.now()-Date.parse(a.createdAt)>86400000) $('andamento').append(' · Sem nova execução há 24 horas');
     }
     const b=s.bonecos;
     $('prioridades').textContent='Sem aula específica ou trecho ('+s.semAula.length+'): '+(s.semAula.join(', ')||'nenhuma')+
-      '. Comparações visuais registradas: '+s.comparacoes+'. Divergências: '+(s.divergencias.join(', ')||'nenhuma')+'. Alertas geométricos para conferir: '+(s.sinais.join(', ')||'nenhum')+'.';
+      '. Comparações visuais registradas: '+s.comparacoes+'. Divergências: '+(s.divergencias.join(', ')||'nenhuma')+'. Alertas geométricos para conferir: '+(s.sinais ? s.sinais.join(', ')||'nenhum' : 'sem resultado')+'.';
     if (b) $('prioridades').append(' Bonecos com uma ficha como referência · '+b.total+' no total, '+b.exame+' do exame. '+b.compativel+' compatíveis, '+b.diverge+' divergentes, '+b.inconclusivo+' inconclusivos, '+b.fila+' na fila e '+b.semTrecho+' sem trecho elegível.');
   }
   mostrarCota(central.cota);

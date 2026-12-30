@@ -27,7 +27,7 @@ export const obterSituacao = () => ({ ...situacao });
 export const aoMudarSituacao = (fn) => ouvintes.add(fn);
 export const usuarioAtual = () => usuario;
 /** Prova de login de curta duração, só para o lembrete. */
-export const cracha = async () => (usuario ? nuvem?.cracha() : null);
+export const cracha = async (renovar = false) => (usuario ? nuvem?.cracha(renovar) : null);
 function mudar(estado, detalhe = '') {
   situacao.estado = estado;
   situacao.detalhe = detalhe;
@@ -86,7 +86,7 @@ async function criarFirebase(cfg) {
       }
     },
     sair: () => A.signOut(auth),
-    cracha: async () => auth.currentUser?.getIdToken(),
+    cracha: async (renovar) => auth.currentUser?.getIdToken(renovar),
     observar: (uid, cb, erro) => {
       const ordem = emOrdem(cb, erro);
       const parar = F.onSnapshot(ref(uid), (snap) => { if (!snap.metadata.hasPendingWrites) ordem.receber(snap.exists() ? snap.data().estado : null); }, erro);

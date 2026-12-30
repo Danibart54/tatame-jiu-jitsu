@@ -214,12 +214,20 @@ test('agentes de jogo leem o progresso no formato do backup', async () => {
   const dir = mkdtempSync(
     require('node:path').join(require('node:os').tmpdir(), 'aluno-'),
   );
-  const { studentFile } = require('../dist/student-file');
+  const { studentFile, verifyBackup } = require('../dist/student-file');
   try {
     await assert.rejects(studentFile(db, dir + '/a.json'), /mais de um/);
     await studentFile(db, dir + '/a.json', 'ana');
     const lido = JSON.parse(readFileSync(dir + '/a.json', 'utf8'));
     assert.deepEqual([lido.app, lido.estado], ['tatame', sample]);
+    const path = dir + '/dani.json';
+    await studentFile(db, path, 'dani');
+    assert.equal(await verifyBackup(db, path, 'dani'), 2);
+    const backup = JSON.parse(readFileSync(path, 'utf8'));
+    assert.ok(backup.arquivo['2025'].length);
+    delete backup.arquivo['2025'];
+    require('node:fs').writeFileSync(path, JSON.stringify(backup));
+    await assert.rejects(verifyBackup(db, path, 'dani'), /divergente/);
   } finally {
     rmSync(dir, { recursive: true });
   }

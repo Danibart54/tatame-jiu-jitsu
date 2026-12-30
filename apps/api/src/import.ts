@@ -186,14 +186,27 @@ export async function load(db: Db, s = source(), actor = 'import') {
 }
 /** Decisões da curadoria automática, com histórico: cada mudança vira uma versão nova. */
 export async function curation(db: Db, dir = resolve('../../data/videos')) {
-  const rows = [
+  const files = [
     ['curation', 'analises'],
     ['curation-quiz', 'quiz-automatico'],
     ['curation-blind', 'prova-cega'],
   ].flatMap(([kind, file]) => {
     const path = resolve(dir, file + '.json');
     if (!existsSync(path)) return [];
-    const body = JSON.parse(readFileSync(path, 'utf8'));
+    return [{ kind, raw: readFileSync(path, 'utf8') }];
+  });
+  // Recibo gravado somente depois da importação inteira. Um lote interrompido é retomável.
+  const receipt = {
+    kind: 'import-receipt',
+    key: 'curation-v1',
+    signature: digest(files),
+  };
+  if (
+    await db.contentVersion.findFirst({ where: receipt, select: { id: true } })
+  )
+    return 0;
+  const rows = files.flatMap(({ kind, raw }) => {
+    const body = JSON.parse(raw);
     return Object.entries(body)
       .filter(([, item]) => item && typeof item === 'object')
       .map(([key, item]) => ({
@@ -203,9 +216,15 @@ export async function curation(db: Db, dir = resolve('../../data/videos')) {
         body: json(item),
       }));
   });
-  return (
-    await db.contentVersion.createMany({ data: rows, skipDuplicates: true })
-  ).count;
+  const { count } = await db.contentVersion.createMany({
+    data: rows,
+    skipDuplicates: true,
+  });
+  await db.contentVersion.createMany({
+    data: [{ ...receipt, body: { rows: rows.length } }],
+    skipDuplicates: true,
+  });
+  return count;
 }
 if (require.main === module) {
   const db = new Db();

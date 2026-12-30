@@ -15,9 +15,12 @@ COPY --from=build /tatame/apps/api/dist ./dist
 COPY --from=build /tatame/apps/api/prisma ./prisma
 RUN test -f node_modules/prisma/build/index.js
 COPY --chown=node:node public/data/tecnicas.json public/data/quiz-?.json public/data/trilhas.json public/data/posicoes.json /tatame/public/data/
+COPY --chown=node:node public/js/nucleo/servidor-config.js /tatame/public/js/nucleo/
 COPY --chown=node:node tools/videos/*.mjs /tatame/tools/videos/
 COPY --chown=node:node data/guias.json /tatame/data/
 COPY --chown=node:node data/videos/analises.json data/videos/quiz-automatico.json data/videos/prova-cega.json /tatame/data/videos/
+# Valida os pacotes uma vez por imagem, antes de iniciar no Render.
+RUN node -p "require('./dist/import').source().catalog.checksum" > dist/catalog.sha256
 USER node
 EXPOSE 3000
 CMD ["node","dist/main.js"]

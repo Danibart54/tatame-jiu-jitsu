@@ -56,7 +56,11 @@ test('primeira carga, reinício e bloqueio de base alheia', async () => {
     );
     assert.equal(await db.question.count(), count);
     assert.ok(await db.contentVersion.count({ where: { kind: 'curation' } }));
+    const receipts = () =>
+      db.contentVersion.count({ where: { kind: 'import-receipt' } });
+    assert.equal(await receipts(), 1);
     assert.equal(await initializeEmpty(db), 'em dia');
+    assert.equal(await receipts(), 1);
     // Uma versão restaurada à mão não é desfeita pela entrega.
     await db.release.updateMany({ data: { actor: 'restore:1' } });
     await db.catalog.update({
