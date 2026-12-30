@@ -5,6 +5,7 @@ import { hoje, inicioSemana, diferencaDias } from '../../../public/js/nucleo/dat
 import { montarPlano } from '../regras/plano.ts';
 import { serieGordura } from '../regras/corpo.ts';
 import { diasDeTreino } from '../regras/cardapio.ts';
+import { devolver } from '../regras/cardio.ts';
 
 // Prato e Tatame moram no mesmo site: o treino registrado lá é só lido daqui, nunca mudado.
 let treinos: Set<Dia> | null = null;
@@ -29,8 +30,16 @@ export const gorduraAtual = () => serieAtual()?.pontos.at(-1)?.valor ?? null;
 export function planoAtual(data = hoje()) {
   return montarPlano(E.obter().perfil, { peso: E.ultima('peso')?.peso ?? 0, gordura: gorduraAtual(), estimativa: serieAtual()?.metodo === 'estimativa', data });
 }
-export type MetasDoDia = Metas & { fibra: number; agua: number };
+export type MetasDoDia = Metas & { fibra: number; agua: number; cardio: number };
+/** O cardio do dia: minutos, gasto e quanto dele voltou para a meta de comida. */
+export function cardioDoDia(data: Dia) {
+  const l = E.cardiosDoDia(data), kcal = l.reduce((s, c) => s + c.kcal, 0), p = planoAtual();
+  return { minutos: l.reduce((s, c) => s + c.minutos, 0), kcal, volta: p && !p.impedido ? devolver(p, kcal, E.ultima('peso')?.peso ?? 0) : 0 };
+}
 export function metasDoDia(data: Dia): MetasDoDia | null {
   const p = planoAtual();
-  return !p || p.impedido ? null : { ...p[tipoDoDia(data).tipo], fibra: p.fibra, agua: p.agua[tipoDoDia(data).tipo] };
+  if (!p || p.impedido) return null;
+  // O que volta do cardio entra como carboidrato, que é o que o exercício mais gasta; proteína e gordura do plano ficam iguais.
+  const tipo = tipoDoDia(data).tipo, m = p[tipo], { volta, minutos } = cardioDoDia(data);
+  return { ...m, kcal: m.kcal + volta, c: m.c + Math.round(volta / 4), fibra: p.fibra, agua: p.agua[tipo] + Math.round(minutos / 10) * 100, cardio: volta };
 }

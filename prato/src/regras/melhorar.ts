@@ -4,7 +4,8 @@ import type { ComId, Comida, Dia, Estado, GastoReal, Impedido, Melhora, Nutrient
 import { somarDias, inicioSemana, diferencaDias } from '../../../public/js/nucleo/datas.js';
 import { aguaDoDia, lista, medidas, somar } from '../nucleo/estado.ts';
 import { alimento } from './alimentos.ts';
-import { gastoMedido, idade, repouso, ritmoPeso, serieGordura } from './corpo.ts';
+import { devolver, semanaCardio } from './cardio.ts';
+import { FICA, gastoMedido, idade, repouso, ritmoPeso, serieGordura } from './corpo.ts';
 
 // Ultraprocessados da base (classificação NOVA): refrigerante, biscoito, embutido, instantâneo, salgadinho e doce de pacote.
 const ULTRA = new Set(['t9', 't10', 't11', 't12', 't8', 't13', 't39', 't90', 't26', 't25', 't323', 't324', 't325', 't415', 't416', 't418', 't419', 't420', 't421', 't422', 't423', 't424', 't438', 't439', 't443', 't451', 't452', 't455', 't466', 't470', 't479', 't480', 't481', 't482', 't483', 't491', 't495', 't496', 't497', 't522', 't524', 't263', 't264', 't265', 't266', 't167', 'u18', 'u20', 'u25', 'u27', 'u29']);
@@ -32,7 +33,10 @@ export function analisar(estado: Estado, plano: Plano | Impedido | null, data: D
   // 1. Segurança vem antes de tudo.
   if (ritmo && ritmo.semana < -peso * 0.01) add(100, 'rapido', 'Você está emagrecendo rápido demais', `O peso cai ${n1(-ritmo.semana)} kg por semana, mais de 1% do seu corpo. Parte disso costuma ser músculo.`, `Some uma porção de arroz ou pão por dia (perto de ${n0(Math.min(500, (-ritmo.semana - peso * 0.007) * 1100 + 100))} kcal) e confira em duas semanas.`);
   if (!plano || plano.impedido) return { pontos: pontos.slice(0, 3), ...resumo };
-  const alvo = plano.media;
+  // O cardio muda a meta do dia e o gasto real: as comparações levam os dois em conta.
+  const cardios = lista('cardios', estado), kcalCardio = (d: Dia) => cardios.reduce((s, c) => s + (c.data === d ? c.kcal : 0), 0), volta = dias.length ? media(dias.map((d) => devolver(plano, kcalCardio(d.data), peso))) : 0;
+  const cardioPorDia = cardios.reduce((s, c) => s + (c.data > somarDias(data, -28) && c.data <= ontem ? c.kcal : 0), 0) * FICA / 28, gastoDoPlano = plano.gasto + (plano.medido ? 0 : cardioPorDia);
+  const alvo = { ...plano.media, kcal: plano.media.kcal + volta };
   if (dias.length >= 3 && resumo.medias && resumo.medias.kcal < plano.estimado.repouso * 0.95) add(95, 'pouco', 'Você está comendo menos do que o corpo gasta parado', `Média de ${n0(resumo.medias.kcal)} kcal nos dias anotados, e o seu repouso é ${n0(plano.estimado.repouso)}.`, 'Se anotou tudo, coma mais já hoje. Se esqueceu algo, anote óleo, bebida e beliscos.');
   if (dias.length < 5 || !resumo.medias) {
     add(80, 'anotar', 'Anote mais alguns dias', `${dias.length ? `Só ${dias.length} dos últimos 14 dias ${dias.length === 1 ? 'tem' : 'têm'}` : 'Nenhum dos últimos 14 dias tem'} registro completo. Com menos de 5, qualquer conclusão seria chute.`, 'Escreva no chat logo depois de comer. Uma frase por refeição basta.', { href: '#/conversa' });
@@ -59,8 +63,13 @@ export function analisar(estado: Estado, plano: Plano | Impedido | null, data: D
   }
   if (plano.faltaFita) add(90, 'fita', 'Falta medir a gordura', 'O peso sozinho não diz quanto é músculo, então o plano ainda não corta calorias.', 'Meça cintura e pescoço com uma fita métrica. Leva um minuto.', { href: '#/corpo' });
   // Peso parado: só com pesagem e anotação suficientes, e já com o gasto medido em você.
-  if (gasto.kcal && Math.abs(gasto.kcal - plano.gasto) > 120) add(60, 'ajuste', 'Seu gasto real parece diferente da conta', `Você comeu ${n0(gasto.comeu ?? 0)} kcal por dia em ${gasto.dias} dias e o peso mudou ${n1(gasto.ritmo ?? 0)} kg por semana. Isso aponta para ${n0(gasto.kcal)} kcal de gasto, e o plano usa ${n0(plano.gasto)}.`, 'Use o gasto medido para refazer as metas. Se deixou de anotar coisas, ignore este aviso.', { usarGasto: gasto.kcal });
+  if (gasto.kcal && Math.abs(gasto.kcal - gastoDoPlano) > 120) add(60, 'ajuste', 'Seu gasto real parece diferente da conta', `Você comeu ${n0(gasto.comeu ?? 0)} kcal por dia em ${gasto.dias} dias e o peso mudou ${n1(gasto.ritmo ?? 0)} kg por semana. Isso aponta para ${n0(gasto.kcal)} kcal de gasto, e o plano usa ${n0(gastoDoPlano)}${cardioPorDia > 5 && !plano.medido ? ', com o seu cardio' : ''}.`, 'Use o gasto medido para refazer as metas. Se deixou de anotar coisas, ignore este aviso.', { usarGasto: gasto.kcal });
   if (pesos.filter((p) => p.data > somarDias(data, -14)).length < 3) add(40, 'pesar', 'Pese-se mais vezes', 'O peso sobe e desce até 2 kg só com água. Com poucas pesagens não dá para ver a direção.', 'Suba na balança 3 vezes por semana, ao acordar, e escreva “peso 80,5” no chat.', { href: '#/corpo' });
+  if (pf.metaCardio) {
+    const s = [7, 14].map((n) => semanaCardio(cardios, somarDias(data, -n)).vale);
+    if (s.every((v) => v >= pf.metaCardio)) boas.push(`Meta de cardio cumprida nas duas últimas semanas (${n0(pf.metaCardio)} min).`);
+    else if (cardios.length && s.every((v) => v < pf.metaCardio / 2)) add(38, 'cardio', 'A meta de cardio está longe', `Foram ${n0(s[1])} e ${n0(s[0])} min nas duas últimas semanas, e a meta é ${n0(pf.metaCardio)}.`, 'Diminua a meta para algo que caiba na semana, ou marque dia e hora para duas caminhadas.', { href: '#/perfil' });
+  }
   // A fita conta o que a balança esconde.
   const g = serieGordura(ms, pf).find((s) => s.metodo !== 'estimativa')?.pontos.filter((x) => x.data > somarDias(data, -60)) ?? [];
   const cintura = ms.flatMap((m) => (m.cintura && m.data > somarDias(data, -60) ? [{ data: m.data, cintura: m.cintura }] : [])), fim = cintura.at(-1), ultimaG = g.at(-1);

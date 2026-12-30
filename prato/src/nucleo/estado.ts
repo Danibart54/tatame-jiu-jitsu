@@ -2,20 +2,21 @@
 // Tudo é "coleção de itens com id e editadoEm". Juntar dois aparelhos é ficar, item a item, com a edição mais nova;
 // apagar deixa uma marca (excluido), para o item não voltar do outro aparelho.
 import { comForma } from '../../../public/js/nucleo/limpar.js';
-import type { AlimentoMeu, Apagado, Colecao, Colecoes, Comida, ComId, Dia, Editado, Estado, Guardado, Medida, Nutrientes, Perfil, Pronta, RefeicaoId, TipoDia } from '../tipos.ts';
+import { ATIVIDADES, nivelDe } from '../regras/cardio.ts';
+import type { AlimentoMeu, Apagado, Atividade, Cardio, Colecao, Colecoes, Comida, ComId, Dia, Editado, Estado, Guardado, Medida, NivelCardio, Nutrientes, Perfil, Pronta, RefeicaoId, TipoDia } from '../tipos.ts';
 import { hoje } from '../../../public/js/nucleo/datas.js';
 
 export const CHAVE = 'prato.dados.v1';
 export const VERSAO = 1;
 export const REFEICOES: [RefeicaoId, string][] = [['cafe', 'Café da manhã'], ['lanche1', 'Lanche da manhã'], ['almoco', 'Almoço'], ['lanche2', 'Lanche da tarde'], ['jantar', 'Jantar'], ['ceia', 'Ceia']];
 export const nomeRefeicao = (id: string) => REFEICOES.find((r) => r[0] === id)?.[1] ?? 'Refeição';
-export const COLECOES: Colecao[] = ['comidas', 'medidas', 'agua', 'alimentos', 'prontas', 'dias'];
+export const COLECOES: Colecao[] = ['comidas', 'medidas', 'agua', 'alimentos', 'prontas', 'dias', 'cardios'];
 
 const PERFIL: Perfil = {
   sexo: '', nascimento: '', altura: 0, objetivo: '', ritmo: 'normal', rotina: 'sentado', treinosSemana: 3, minutosTreino: 60, metaPeso: 0,
-  condicoes: [], evitar: [], refeicoesDia: 4, gastoMedido: 0, editadoEm: '',
+  condicoes: [], evitar: [], refeicoesDia: 4, gastoMedido: 0, metaCardio: 0, editadoEm: '',
 };
-export const inicial = (): Estado => ({ versao: VERSAO, perfil: { ...PERFIL, condicoes: [], evitar: [] }, comidas: {}, medidas: {}, agua: {}, alimentos: {}, prontas: {}, dias: {}, cardapio: { trocas: {}, editadoEm: '' }, atualizadoEm: '' });
+export const inicial = (): Estado => ({ versao: VERSAO, perfil: { ...PERFIL, condicoes: [], evitar: [] }, comidas: {}, medidas: {}, agua: {}, alimentos: {}, prontas: {}, dias: {}, cardios: {}, cardapio: { trocas: {}, editadoEm: '' }, atualizadoEm: '' });
 
 const DATA = /^\d{4}-\d{2}-\d{2}$/, ID = /^[\w.:-]{1,60}$/;
 type Solto = Record<string, unknown>;
@@ -32,6 +33,7 @@ const REGRAS: { [C in Colecao]: (x: Solto) => Colecoes[C] | null } = {
   alimentos: (x): AlimentoMeu => ({ nome: texto(x.nome) || 'Alimento meu', porcao: num(x.porcao, 3000) || 100, ...nutri(x), codigo: typeof x.codigo === 'string' && /^\d{6,14}$/.test(x.codigo) ? x.codigo : '', fonte: texto(x.fonte, 40) }),
   prontas: (x): Pronta => ({ nome: texto(x.nome, 60) || 'Refeição', itens: (Array.isArray(x.itens) ? x.itens : []).filter(objeto).slice(0, 30).map((i) => ({ nome: texto(i.nome), gramas: num(i.gramas, 5000), alimentoId: idOu(i.alimentoId), ...nutri(i) })) }),
   dias: (x) => ({ tipo: (['treino', 'descanso'] as const).find((t) => t === x.tipo) ?? ('' as TipoDia | '') }),
+  cardios: (x): Cardio | null => { const a = (Object.keys(ATIVIDADES) as Atividade[]).find((k) => k === x.atividade), minutos = Math.round(num(x.minutos, 600)); return ehDia(x.data) && a && minutos ? { data: x.data, atividade: a, nivel: nivelDe(a, x.nivel as NivelCardio)[0], minutos, kcal: Math.round(num(x.kcal, 8000)) } : null; },
 };
 
 /** Porta de entrada: vale ao abrir, importar e sincronizar. Nunca falha, nem com arquivo estragado. */
@@ -44,7 +46,7 @@ export function limpar(salvo: unknown): Estado {
     objetivo: ['perder', 'manter', 'ganhar'].includes(p.objetivo) ? p.objetivo : '', ritmo: ['leve', 'normal', 'firme'].includes(p.ritmo) ? p.ritmo : 'normal',
     rotina: ['sentado', 'misto', 'ativo'].includes(p.rotina) ? p.rotina : 'sentado', treinosSemana: num(p.treinosSemana, 14), minutosTreino: num(p.minutosTreino, 240), metaPeso: num(p.metaPeso, 400),
     condicoes: p.condicoes.filter((x: unknown) => typeof x === 'string' && ID.test(x)), evitar: p.evitar.filter((x: unknown) => typeof x === 'string' && ID.test(x)),
-    refeicoesDia: [3, 4, 5].includes(p.refeicoesDia) ? p.refeicoesDia : 4, gastoMedido: num(p.gastoMedido, 8000), editadoEm: texto(p.editadoEm, 30),
+    refeicoesDia: [3, 4, 5].includes(p.refeicoesDia) ? p.refeicoesDia : 4, gastoMedido: num(p.gastoMedido, 8000), metaCardio: Math.round(num(p.metaCardio, 1000)), editadoEm: texto(p.editadoEm, 30),
   };
   for (const c of COLECOES) for (const [id, x] of Object.entries(objeto(e[c]) ? e[c] as Solto : {})) {
     if (!ID.test(id) || id === '__proto__' || !objeto(x) || (['agua', 'dias'].includes(c) && !DATA.test(id))) continue;
@@ -143,6 +145,7 @@ export function medidas(e = estado): Medida[] {
 }
 export const ultima = <K extends CampoMedida>(campo: K, e = estado) => (medidas(e).filter((m) => (m[campo] ?? 0) > 0).at(-1) ?? null) as (Medida & Record<K, number>) | null;
 export const aguaDoDia = (data = hoje(), e = estado) => { const x = e.agua[data]; return x && vivo(x) ? x.ml : 0; };
+export const cardiosDoDia = (data = hoje(), e = estado) => lista('cardios', e).filter((c) => c.data === data).sort((a, b) => (a.id < b.id ? -1 : 1));
 export const beber = (ml: number, data = hoje()) => guardar('agua', { ml: Math.max(0, aguaDoDia(data) + ml) }, data);
 
 /** Guarda peso ou fita de um dia: uma medida por dia, que se completa. */

@@ -13,12 +13,13 @@ import { loja, toast, usar } from '../pecas/loja.ts';
 import { Icone, Item } from '../pecas/base.tsx';
 import { editarComida, folhaBusca, folhaCadastro, folhaCodigo, folhaFoto, folhaQuantidade, incluir, quantia, refazerIndice, refeicaoAgora } from './Comida.tsx';
 import { ListaCurta } from './Hoje.tsx';
+import { folhaCardio, guardarCardio, resumoCardio } from '../pecas/Cardio.tsx';
 
 const CHAVE = 'prato.conversa', MAX = 60;
 interface Extra { estimada?: boolean; duvida?: boolean }
 interface Falta { texto: string; quantidade: number | null; medida: string | null; opcoes: string[] }
 /** Uma fala da conversa. As antigas, salvas antes de existir `k`, também abrem. */
-interface FalaDados { k?: string; em?: string; de: 'voce' | 'app'; texto?: string; ids?: string[]; extras?: Record<string, Extra>; refeicao?: RefeicaoId; data?: Dia; faltam?: Falta[]; proposta?: Sugestao; aceita?: boolean; perguntar?: string; href?: string; deIa?: boolean }
+interface FalaDados { k?: string; em?: string; de: 'voce' | 'app'; texto?: string; ids?: string[]; extras?: Record<string, Extra>; refeicao?: RefeicaoId; data?: Dia; faltam?: Falta[]; proposta?: Sugestao; aceita?: boolean; perguntar?: string; href?: string; deIa?: boolean; cardio?: string }
 const ler = (): FalaDados[] => { try { const l = JSON.parse(localStorage.getItem(CHAVE) ?? '[]'); return Array.isArray(l) ? l.filter((x) => x && typeof x === 'object') : []; } catch { return []; } };
 const falas = loja(ler());
 const guardar = (l: FalaDados[]) => { falas.mudar(l.slice(-MAX)); try { localStorage.setItem(CHAVE, JSON.stringify(falas.ler())); } catch { /* sem espaço: a conversa vale só até fechar */ } };
@@ -30,7 +31,7 @@ let recado: { texto: string; data: Dia } | null = null;
 /** Hoje deixa a frase aqui e abre a Conversa. */
 export const falarDepois = (texto: string, data: Dia) => { recado = { texto, data }; };
 
-const AJUDA = 'Escreva como você fala: “almocei 150 g de arroz, 1 concha de feijão e 1 filé de frango”. Também entendo “peso 80,5”, “bebi 500 ml de água”, “quanto falta?”, “o que comer no jantar?” e “apaga o último”.';
+const AJUDA = 'Escreva como você fala: “almocei 150 g de arroz, 1 concha de feijão e 1 filé de frango”. Também entendo “peso 80,5”, “bebi 500 ml de água”, “corri 30 min”, “quanto falta?”, “o que comer no jantar?” e “apaga o último”.';
 function resumoDoDia(data: Dia) {
   const t = E.somar(E.comidasDoDia(data)), m = metasDoDia(data);
   if (!m) return `Até agora: ${n0(t.kcal)} kcal e ${n0(t.p)} g de proteína.`;
@@ -59,6 +60,10 @@ export function receber(texto: string, data = hoje()) {
     const antes = E.ultima('peso'), dif = antes && antes.data !== data ? r.kg - antes.peso : null;
     E.medir(data, { peso: r.kg });
     dizer({ de: 'app', texto: `Peso de ${n1(r.kg)} kg guardado.${antes && dif ? ` São ${n1(Math.abs(dif))} kg a ${dif > 0 ? 'mais' : 'menos'} que em ${dataCurta(antes.data)}. Vale olhar a tendência: água muda o peso de um dia para o outro.` : ''}`, href: '#/corpo' });
+  } else if (r.tipo === 'cardio') {
+    if (!r.minutos) { dizer({ de: 'app', texto: 'Quantos minutos? Escreva, por exemplo, “corri 30 min”.' }); return; }
+    const id = guardarCardio(data, r.atividade, r.nivel, r.minutos), c = E.obter().cardios[id], m = metasDoDia(data);
+    if (c && !c.excluido) dizer({ de: 'app', cardio: id, data, texto: `${resumoCardio(c)}.${m?.cardio ? ` A meta de hoje passou para ${n0(m.kcal)} kcal.` : ''}` });
   } else if (r.tipo === 'agua') { E.beber(r.ml, data); const m = metasDoDia(data); dizer({ de: 'app', texto: `Mais ${n0(r.ml)} ml. Hoje são ${n1(E.aguaDoDia(data) / 1000)} L${m ? ` de ${n1(m.agua / 1000)}` : ''}.` }); } else if (r.tipo === 'desfazer') {
     const vivo = (id: string) => !!viva(id), u = falas.ler().findLast((f) => f.ids?.some(vivo));
     if (u?.ids) { E.excluir('comidas', u.ids); dizer({ de: 'app', texto: 'Tirei a última refeição que você escreveu aqui.' }); } else dizer({ de: 'app', texto: 'Não achei nada desta conversa para apagar. Em Hoje, toque no item para excluir.' });
@@ -83,6 +88,7 @@ function Fala({ f, comIa }: { f: FalaDados; comIa: (fazer: () => Promise<void>) 
       const { resposta } = await IA.perguntar(f.perguntar!, { objetivo: pf.objetivo, tipoDoDia: tipoDoDia(h).tipo, evita: pf.evitar, condicoes: pf.condicoes, metas: m && { kcal: m.kcal, proteina: m.p, carboidrato: m.c, gordura: m.g }, comeuHoje: { kcal: Math.round(c.kcal), proteina: Math.round(c.p) } });
       mudar(f, { perguntar: undefined }); dizer({ de: 'app', texto: resposta, deIa: true });
     })}>Perguntar à IA</button>}
+    {f.cardio && (E.obter().cardios[f.cardio]?.excluido === undefined && E.obter().cardios[f.cardio] ? <button type="button" className="botao texto" data-mudar-cardio onClick={() => folhaCardio(f.data ?? hoje(), f.cardio)}>Mudar ou apagar</button> : <p className="apoio">Este cardio foi apagado.</p>)}
     {f.href && <a className="botao texto" href={f.href}>Abrir</a>}{f.deIa && <p className="apoio">Resposta da IA. Pode ter erro.</p>}
   </li>;
 }

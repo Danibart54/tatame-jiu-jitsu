@@ -39,6 +39,23 @@ try {
   assert.ok(await js('document.querySelector(".agua").innerText.includes("0,5")'));
   passo('conversa anota comida, peso e água, e o diário mostra');
 
+  // Cardio: pela conversa, com meta, e a comida do dia acompanha sem furar o corte.
+  const meta = () => js('+document.querySelector(".tipo-dia .apoio").innerText.match(/de ([\\d.]+) kcal/)[1].replace(".","")'), antes = await meta();
+  await js('document.querySelector("[data-meta-cardio=\\"90\\"]").click()');
+  assert.ok(await ate('JSON.parse(localStorage.getItem("prato.dados.v1")).perfil.metaCardio===90'), 'a meta não foi guardada');
+  await ir('#/conversa', 'document.querySelector("#falar")');
+  await falar('corri 30 min');
+  assert.ok(await ate('document.querySelector("[data-mudar-cardio]") && document.body.innerText.includes("Corrida, 30 min")'), 'a corrida não entrou');
+  await ir('#/hoje', 'document.querySelector("[data-cardio]")');
+  assert.ok(await js('document.querySelector(".cardio").innerText.includes("60 de 90 min")'), 'minuto forte deveria valer dois');
+  assert.ok(await meta() >= antes, 'cardio nunca diminui a comida');
+  await js('document.querySelector("[data-cardio]").click()');
+  assert.ok(await ate('document.querySelector("[data-apagar-cardio]")'));
+  await js('document.querySelector("[data-apagar-cardio]").click()');
+  assert.ok(await ate('!document.querySelector("[data-cardio]")'), 'o cardio não foi apagado');
+  assert.equal(await meta(), antes, 'apagar o cardio devolve a meta de antes');
+  passo('cardio com meta: entra pela conversa, vale em dobro e muda a comida só naquele dia');
+
   // Texto malicioso em tudo que aceita texto.
   const mau = '"><img src=x onerror=window.__furou=1>';
   await mexer((e, h, m) => {

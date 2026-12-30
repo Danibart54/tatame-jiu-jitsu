@@ -6,14 +6,15 @@ import { hoje, somarDias, dataCurta, diferencaDias } from '../../../public/js/nu
 import { n0, n1 } from '../nucleo/util.ts';
 import { planoAtual } from '../nucleo/contexto.ts';
 import { analisar } from '../regras/melhorar.ts';
+import { semanaCardio } from '../regras/cardio.ts';
 import { serieGordura, serieMagra, tendencia } from '../regras/corpo.ts';
 import { Icone, Segmento } from '../pecas/base.tsx';
 import { Grafico, type DadosGrafico } from '../pecas/Grafico.tsx';
 import { Ponto } from './Hoje.tsx';
 import { METODOS } from './Corpo.tsx';
 
-type Ver = 'peso' | 'magra' | 'gordura' | 'cintura' | 'kcal' | 'proteina';
-const GRAFICOS: [Ver, string][] = [['peso', 'Peso'], ['magra', 'Massa magra'], ['gordura', 'Gordura'], ['cintura', 'Cintura'], ['kcal', 'Calorias'], ['proteina', 'Proteína']];
+type Ver = 'peso' | 'magra' | 'gordura' | 'cintura' | 'kcal' | 'proteina' | 'cardio';
+const GRAFICOS: [Ver, string][] = [['peso', 'Peso'], ['magra', 'Massa magra'], ['gordura', 'Gordura'], ['cintura', 'Cintura'], ['kcal', 'Calorias'], ['proteina', 'Proteína'], ['cardio', 'Cardio']];
 // Linha do tempo por dia: buraco no registro aparece como buraco, e não como dois pontos colados.
 function porDia<T extends { data: Dia }>(l: T[], valor: (x: T) => number) {
   if (!l.length) return { ds: [], rotulos: [], valores: [] };
@@ -27,6 +28,10 @@ function dados(ver: Ver, dias: number, h: Dia, p: Plano | Impedido | null): Dado
   if (ver === 'magra') return pontos(serieMagra(sg?.pontos ?? [], pesos), val, { formato: kg, titulo: 'Massa magra: peso sem a gordura', coluna: 'Massa magra', vazio: 'Aparece quando houver peso e gordura medidos na mesma semana.' });
   if (ver === 'gordura') return pontos(sg?.pontos ?? [], val, { formato: (v) => `${n1(v)}%`, titulo: `Gordura corporal, por ${METODOS[sg?.metodo ?? ''] ?? 'fita'}`, coluna: `Gordura (${METODOS[sg?.metodo ?? ''] ?? 'fita'})`, vazio: 'Meça cintura e pescoço em Corpo para ver a estimativa.' });
   if (ver === 'cintura') return pontos(ms.flatMap((m) => (m.cintura ? [{ data: m.data, valor: m.cintura }] : [])), val, { formato: (v) => `${n1(v)} cm`, titulo: 'Cintura', coluna: 'Cintura', vazio: 'Sem medidas de cintura no período.' });
+  if (ver === 'cardio') {
+    const l = E.lista('cardios'), s = Array.from({ length: 12 }, (_, i) => semanaCardio(l, somarDias(h, -7 * (11 - i))));
+    return { rotulos: s.map((x) => dataCurta(x.seg)), valores: l.length ? s.map((x) => x.vale) : [], tipo: 'barra', zero: true, meta: pf.metaCardio, formato: (v) => `${n0(v)} min`, titulo: 'Minutos de cardio por semana, últimas 12. Minuto forte vale dois.', coluna: 'Minutos', vazio: 'Registre um cardio em Hoje ou escreva “corri 30 min” na conversa.' };
+  }
   const campo = ver === 'kcal' ? 'kcal' as const : 'p' as const, ds = Array.from({ length: 30 }, (_, i) => somarDias(h, i - 29)), somas = new Map<Dia, number | null>(ds.map((d) => [d, null]));
   for (const c of E.lista('comidas')) if (somas.has(c.data)) somas.set(c.data, (somas.get(c.data) ?? 0) + c[campo]);
   return { rotulos: ds.map(dataCurta), valores: ds.map((d) => somas.get(d) ?? null), tipo: 'barra', zero: true, vazio: 'Nada anotado nos últimos 30 dias.', meta: p && !p.impedido ? p.media[campo] : 0, ...(ver === 'kcal' ? { formato: n0, titulo: 'Calorias por dia, últimos 30 dias', coluna: 'kcal', nomeMeta: 'Média do plano' } : { formato: (v) => `${n0(v)} g`, titulo: 'Proteína por dia, últimos 30 dias', coluna: 'Proteína' }) };
@@ -37,7 +42,7 @@ export default function Evolucao() {
   const partes = f && [f.dias > 0 && `${f.dias} ${f.dias === 1 ? 'dia anotado' : 'dias anotados'} por inteiro`, f.pesagens > 0 && `${f.pesagens} ${f.pesagens === 1 ? 'pesagem' : 'pesagens'}`].filter(Boolean).join(' e ');
   return <><h2 className="titulo-tela" tabIndex={-1}>Evolução</h2><div className="colunas"><div>
     <section className="cartao"><div className="chips rolavel" role="group" aria-label="Gráfico">{GRAFICOS.map(([id, n]) => <button key={id} type="button" className="chip" data-ver={id} aria-pressed={id === ver} onClick={(e) => { setVer(id); e.currentTarget.scrollIntoView({ inline: 'center', block: 'nearest' }); }}>{n}</button>)}</div><h3 className="mt-3">{GRAFICOS.find((x) => x[0] === ver)![1]}</h3><Grafico key={ver} {...dados(ver, dias, h, p)} />
-      {!['kcal', 'proteina'].includes(ver) && <Segmento className="mt-3" rotulo="Período" opcoes={[[30, '30 dias'], [90, '3 meses'], [365, '1 ano']]} valor={dias} aoEscolher={setDias} />}</section>
+      {!['kcal', 'proteina', 'cardio'].includes(ver) && <Segmento className="mt-3" rotulo="Período" opcoes={[[30, '30 dias'], [90, '3 meses'], [365, '1 ano']]} valor={dias} aoEscolher={setDias} />}</section>
   </div><div>
     <section className="cartao"><h3>O que melhorar</h3><p className="apoio">Pelos seus últimos 14 dias, {a.dias === 1 ? '1 deles' : `${a.dias} deles`} com registro completo.</p>{a.pontos.length ? a.pontos.map((x) => <Ponto key={x.id} p={x} />) : <p>Nada pedindo mudança agora. Siga igual.</p>}</section>
     {a.boas.length > 0 && <section className="cartao"><h3>O que já vai bem</h3><ul className="boas">{a.boas.map((x) => <li key={x}><Icone n="check" /><span>{x}</span></li>)}</ul></section>}

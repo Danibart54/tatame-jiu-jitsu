@@ -1,5 +1,6 @@
 // Entende o que você escreve no chat: comida, peso, água, pedido de resumo. Sem internet e sem IA.
 // A regra de ouro: nunca adivinhar calado. Porção que você não disse volta com `estimada`, e alimento em dúvida volta com opções.
+import { lerCardio } from './cardio.ts';
 import type { Alimento, Lido, Mensagem, RefeicaoId } from '../tipos.ts';
 import { buscar, item, palavras, simples } from './alimentos.ts';
 
@@ -13,6 +14,8 @@ const MEDIDAS: [RegExp, string][] = [
   [/^pratos? fundos?/, 'prato fundo'], [/^pratos? rasos?/, 'prato raso'], [/^pratos?\b/, 'prato raso'], [/^potes?\b/, 'pote'], [/^pacotes?\b/, 'pacote'], [/^punhados?\b/, 'punhado'], [/^porc(ao|oes)\b/, 'porção'], [/^tigelas?\b/, 'tigela'], [/^folhas?\b/, 'folha'], [/^gomos?\b/, 'gomo'], [/^ramos?\b/, 'ramo'], [/^pegador(es)?\b/, 'pegador'], [/^barras?\b(?! de cereal)/, 'barra'], [/^(quadradinhos?|quadrados?)\b/, 'quadradinho'], [/^fios?\b/, 'fio'], [/^bolas?\b/, 'bola'], [/^sache(s|ts?)?\b/, 'sachê'], [/^caixinhas?\b/, 'caixinha'],
 ];
 // Quando a base não tem a medida para aquele alimento (média de alimentos parecidos; sempre marcada como estimada).
+/** Abaixo disto é só parecido: o app mostra opções e pergunta, em vez de trocar por outra comida. */
+const PARECIDO = 0.6;
 const GENERICA: Record<string, number> = { 'colher de sopa': 20, 'colher de sobremesa': 12, 'colher de chá': 5, 'colher de café': 2.5, 'colher de arroz (de servir)': 45, concha: 130, escumadeira: 80, copo: 200, 'copo americano': 150, 'copo de requeijão': 240, 'copo grande': 300, 'xícara': 200, caneca: 300, 'taça': 150, fatia: 30, 'pedaço': 60, 'filé': 120, bife: 100, scoop: 30, dose: 30, lata: 350, garrafa: 500, 'long neck': 330, 'prato fundo': 250, 'prato raso': 200, pote: 170, punhado: 25, tigela: 300, folha: 10, fio: 5, bola: 60, 'sachê': 7, caixinha: 200 };
 const PARECIDAS: Record<string, string[]> = { copo: ['copo', 'copo médio', 'copo de requeijão'], 'xícara': ['xícara', 'xícara de chá', 'xícara de café'], lata: ['lata', 'lata (350 ml)'], garrafa: ['garrafa', 'garrafa (600 ml)'], scoop: ['scoop', 'dose'], 'filé': ['filé', 'bife', 'unidade'], bife: ['bife', 'filé', 'unidade'], 'pedaço': ['pedaço', 'fatia'], 'porção': ['porção'], unidade: ['unidade', 'fatia', 'pote'] };
 
@@ -106,6 +109,8 @@ export function entender(mensagem: string, { hora = 12 } = {}): Mensagem {
     const q = agua[1] ? NUMEROS[agua[1]] ?? +agua[1] : 1, u = agua[2] ?? (q >= 50 ? 'ml' : 'copo');
     return { tipo: 'agua', ml: Math.round(q * (/^ml/.test(u) ? 1 : /^l/.test(u) ? 1000 : /^garraf/.test(u) ? 500 : 250)) };
   }
+  const cardio = /\?$/.test(mensagem.trim()) ? null : lerCardio(s);
+  if (cardio) return { tipo: 'cardio', ...cardio };
   if (/\?$/.test(mensagem.trim()) || /^(como|por que|porque|qual|quais|quando|posso|devo|e bom|faz mal)\b/.test(s)) return { tipo: 'pergunta', texto: mensagem.trim() };
 
   const refeicao = REFEICAO.find(([re]) => re.test(s))?.[1] ?? refeicaoDaHora(hora);
@@ -116,7 +121,7 @@ export function entender(mensagem: string, { hora = 12 } = {}): Mensagem {
     const { quantidade, medida, resto } = lerQuantidade(texto);
     const achados = palavras(resto).length ? buscar(resto, 5) : [];
     const [melhor] = achados;
-    if (!melhor || melhor.certeza < 0.45) return { texto: resto || texto, alimento: null, opcoes: achados.map((a) => a.alimento), quantidade, medida };
+    if (!melhor || melhor.certeza < PARECIDO) return { texto: resto || texto, alimento: null, opcoes: achados.map((a) => a.alimento), quantidade, medida };
     const { gramas, estimada } = emGramas(melhor.alimento, quantidade, medida);
     return { texto: resto, ...item(melhor.alimento, Math.min(5000, gramas)), alimento: melhor.alimento, estimada, duvida: melhor.certeza < 0.7, opcoes: achados.slice(1).map((a) => a.alimento), quantidade, medida };
   });
@@ -128,7 +133,7 @@ export function daIa(lista: unknown): Lido[] {
     const nome = String(x?.nome ?? '').slice(0, 80), gramas = Math.min(3000, Math.max(0, Number(x?.gramas) || 0)), achados = buscar(nome, 5);
     if (!nome) return [];
     const [m] = achados;
-    if (!m || m.certeza < 0.45) return [{ texto: nome, alimento: null, opcoes: achados.map((a) => a.alimento), quantidade: gramas || null, medida: gramas ? 'g' : null }];
+    if (!m || m.certeza < PARECIDO) return [{ texto: nome, alimento: null, opcoes: achados.map((a) => a.alimento), quantidade: gramas || null, medida: gramas ? 'g' : null }];
     return [{ texto: nome, ...item(m.alimento, gramas || m.alimento.d || 100), alimento: m.alimento, estimada: true, duvida: m.certeza < 0.7 || x?.certeza === 'baixa', opcoes: achados.slice(1).map((a) => a.alimento) }];
   });
 }

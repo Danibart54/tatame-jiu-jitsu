@@ -7,6 +7,7 @@ globalThis.localStorage = { getItem: (k) => guarda.get(k) ?? null, setItem: (k, 
 // As contas são TypeScript puro: o Node lê direto, sem montar nada.
 const R = new URL('../../public/prato/', import.meta.url), J = new URL('../../prato/src/', import.meta.url);
 const E = await import(new URL('nucleo/estado.ts', J)), A = await import(new URL('regras/alimentos.ts', J)), T = await import(new URL('regras/conversa.ts', J)), C = await import(new URL('regras/corpo.ts', J)), P = await import(new URL('regras/plano.ts', J)), K = await import(new URL('regras/cardapio.ts', J)), M = await import(new URL('regras/melhorar.ts', J)), { FONTES } = await import(new URL('regras/fontes.ts', J));
+const CA = await import(new URL('regras/cardio.ts', J));
 const { montar } = await import('../prato/montar-alimentos.mjs'), { marcaDoCodigo } = await import('../prato/marca.mjs'), { atualizarReact } = await import('../versionar.mjs'), W = await import('../../nuvem/prato/worker.mjs'), { somarDias } = await import('../../public/js/nucleo/datas.js');
 const publicado = readFileSync(new URL('data/alimentos.json', R), 'utf8'), base = JSON.parse(publicado).alimentos, H = '2026-12-29';
 A.definirBase(base);
@@ -22,7 +23,7 @@ test('a tabela publicada sai das fontes, sem alimento sem energia nem número ab
     assert.ok(x.g.every((v) => Number.isFinite(v) && v >= 0) && x.g[0] <= 900 && x.g[1] + x.g[2] + x.g[3] <= 102, x.n);
     // Energia e nutrientes contam a mesma história (álcool e fibra explicam a folga).
     const conta = x.g[1] * 4 + x.g[2] * 4 + x.g[3] * 9;
-    if (x.g[0] > 60 && !/destilado|cerveja|vinho|cachaça|fermento em pó/i.test(x.n)) assert.ok(conta > x.g[0] * 0.7 && conta < x.g[0] * 1.45, `${x.n}: ${x.g[0]} e ${Math.round(conta)}`);
+    if (x.g[0] > 60 && !/destilado|cerveja|vinho|cachaça|caipirinha|fermento em pó|farelo de aveia/i.test(x.n)) assert.ok(conta > x.g[0] * 0.7 && conta < x.g[0] * 1.45, `${x.n}: ${x.g[0]} e ${Math.round(conta)}`);
   }
 });
 
@@ -46,6 +47,27 @@ test('o que não está na tabela volta como dúvida, nunca vira outro alimento c
 test('pratos que faltavam: cada um acha o alimento dele, e o acebolado são dois', () => {
   for (const [frase, esperado] of [['purê de batata', 'Purê de batata'], ['1 pedaço de lasanha', 'Lasanha à bolonhesa'], ['2 fatias de pizza de calabresa', 'Pizza de calabresa'], ['1 fatia de pizza', 'Pizza de queijo'], ['frango à parmegiana', 'Frango à parmegiana'], ['pão torrado', 'Pão de forma torrado'], ['2 salsichas', 'Salsicha cozida'], ['1 sanduíche natural', 'Sanduíche de frango com salada'], ['batata cozida', 'Batata cozida'], ['ovo frito', 'Ovo frito'], ['6 nuggets', 'Nuggets de frango']]) assert.equal(comida(frase).itens[0].nome, esperado, frase);
   assert.deepEqual(nomes(comida('1 bife acebolado com arroz')).map((x) => x.replace(/ [\d.]+$/, '')), ['Bife de patinho grelhado', 'Cebola refogada', 'Arroz branco cozido']);
+});
+test('o que se come no Brasil está na tabela, e o que não está vira pergunta', () => {
+  const pratos = 'arroz parboilizado; risoto; arroz à grega; feijão branco; tutu de feijão; pirão; crepioca; pão sírio; pão na chapa; misto quente; bauru; x-salada; x-tudo; cachorro quente; escondidinho; panqueca de carne; torta de frango; quiche; bife à parmegiana; frango xadrez; moqueca; bobó de camarão; canja; caldo verde; galinhada; macarrão alho e óleo; vinagrete; salada de frutas; vitamina de banana; mingau de aveia; brigadeiro; pudim; bolo de cenoura; esfiha; pizza de frango com catupiry; batata recheada; sushi; temaki; hot roll; poke; sashimi; bacon; pernil; cupim; fraldinha; coração de galinha; ovo de codorna; gorgonzola; kefir; shitake; tâmara; coca zero; energético; cappuccino; gelatina; donut; doritos; costelinha de porco; linguiça calabresa; carne assada; hambúrguer caseiro; queijo coalho; proteína de soja; açaí com granola'.split('; ');
+  assert.deepEqual(pratos.filter((x) => (A.buscar(x, 1)[0]?.certeza ?? 0) < 0.9), []);
+  for (const x of ['caldo de mocotó', 'barra de proteína', 'maltodextrina']) assert.equal(comida(`comi 100 g de ${x}`).itens[0].alimento, null, `${x} não pode virar outra comida`);
+});
+test('receitas só usam ingrediente da tabela e rendem um peso possível', () => {
+  const { receitas } = JSON.parse(readFileSync(new URL('../../data/prato/receitas.json', import.meta.url), 'utf8'));
+  assert.equal(new Set(receitas.map((r) => r.id)).size, receitas.length);
+  for (const r of receitas) { const peso = Object.values(r.ingredientes).reduce((a, b) => a + b, 0); assert.ok(r.rende <= peso * 1.02 && r.rende >= peso * 0.78, `${r.n}: ${peso} g viram ${r.rende}`); assert.ok(r.d > 0 && r.a.length, r.n); }
+});
+test('toda troca do cardápio existe, respeita o que a pessoa evita e mantém o dia fechando', () => {
+  const G = Object.keys(K.NOME_GRUPO), pf = { ...perfil, metaPeso: 0 }, p = plano(pf), ruins = [];
+  for (const g of G) { const l = K.opcoes(g); assert.equal(new Set(l.map((o) => o[0])).size, l.length, `repetido em ${g}`); }
+  assert.ok(K.opcoes('prato').length >= 30 && K.opcoes('carbo').length >= 15 && K.opcoes('fruta').length >= 15);
+  assert.ok(K.opcoes('prato', ['animal']).every((o) => !/animal/.test(o[1])) && K.opcoes('pao', ['gluten']).length >= 3);
+  for (const [refeicao, grupos] of Object.entries({ cafe: ['manha', 'pao', 'fruta'], almoco: ['prato', 'carbo', 'feijao', 'legume', 'folha', 'gordura'], lanche2: ['tarde'] })) for (const g of grupos) for (const [id] of K.opcoes(g)) {
+    const d = K.montarSemana(p, pf, { [`seg.${refeicao}.${g}`]: id })[0], m = d.treino ? p.treino : p.descanso;
+    if (Math.abs(d.total.kcal - m.kcal) > m.kcal * 0.07 || d.total.p < m.p * 0.82) ruins.push(`${refeicao} ${g} ${A.alimento(id).n}: ${Math.round(d.total.kcal)} de ${m.kcal} kcal, ${Math.round(d.total.p)} de ${m.p} g`);
+  }
+  assert.deepEqual(ruins, []);
 });
 test('peso, água, resumo e desfazer não viram comida', () => {
   assert.deepEqual(comida('peso 82,4'), { tipo: 'peso', kg: 82.4 });
@@ -89,6 +111,38 @@ test('gordura estimada pela pessoa vale até haver medida, e o plano avisa', () 
   assert.equal(C.serieGordura([chute], pf)[0].metodo, 'estimativa');
   assert.equal(C.serieGordura([{ data: '2026-11-01', cintura: 92, pescoco: 40 }, chute], pf)[0].metodo, 'fita', 'a medida antiga vence o palpite novo');
   assert.match(P.montarPlano(perfil, { peso: 93, gordura: 18, estimativa: true, data: H }).avisos.join(), /estimativa sua/);
+});
+test('cardio: o gasto segue o Compêndio, e a frase comum vira sessão', () => {
+  assert.equal(CA.gastoCardio(93, 30, 7.5), 302, 'meia hora de trote, além do repouso');
+  for (const { niveis } of Object.values(CA.ATIVIDADES)) { const m = niveis.map((n) => n[2]); assert.deepEqual(m, [...m].sort((a, b) => a - b)); assert.ok(m.every((x) => x >= 3 && x <= 12.5)); }
+  const l = (t) => { const r = T.entender(t); return r.tipo === 'cardio' ? [r.atividade, r.nivel, r.minutos] : r.tipo; };
+  assert.deepEqual(l('corri 30 min'), ['corrida', 'moderado', 30]);
+  assert.deepEqual(l('caminhada leve de 1h30'), ['caminhada', 'leve', 90]);
+  assert.deepEqual(l('pedalei 1 hora e 15 minutos forte'), ['bicicleta', 'forte', 75]);
+  assert.deepEqual(l('fiz meia hora de elíptico'), ['eliptico', 'moderado', 30]);
+  assert.deepEqual(l('nadei'), ['natacao', 'leve', 0], 'sem tempo, o app pergunta');
+  assert.equal(l('almocei 150 g de arroz e 1 bife'), 'comida');
+  assert.equal(l('bebi 500 ml de água'), 'agua');
+  assert.equal(l('posso correr 30 min em jejum?'), 'pergunta');
+  assert.equal(CA.vale({ atividade: 'corrida', nivel: 'leve', minutos: 30 }), 60);
+  assert.equal(CA.vale({ atividade: 'caminhada', nivel: 'forte', minutos: 30 }), 30);
+  assert.deepEqual(CA.dividir(90), { vezes: 2, minutos: 45 });
+});
+test('cardio não conta em dobro nem fura as travas da dieta', () => {
+  for (const objetivo of ['perder', 'manter', 'ganhar']) for (const ritmo of ['leve', 'normal', 'firme']) for (const [peso, gordura] of [[55, 22], [70, 14], [93, 18], [120, 35]]) for (const gastoMedido of [0, 2600]) for (const kcal of [0, 80, 300, 700, 1500]) {
+    const p = plano({ objetivo, ritmo, gastoMedido, metaPeso: 0 }, { peso, gordura }), v = CA.devolver(p, kcal, peso), q = JSON.stringify({ objetivo, ritmo, peso, gastoMedido, kcal, v });
+    assert.ok(v >= 0 && v <= kcal + 5, q);
+    if (!p.medido) assert.ok(-(p.mudanca + v - kcal * C.FICA) <= Math.max(506, -p.mudanca + 6), `corte grande demais: ${q}`);
+    if (p.media.kcal >= p.piso) assert.ok(p.media.kcal + v - kcal >= p.piso - 6, `abaixo do piso: ${q}`);
+    if (objetivo === 'manter' && !p.medido && p.media.kcal - p.piso > kcal) assert.ok(Math.abs(v - kcal * C.FICA) <= 5, `manter devolve o que fica: ${q}`);
+  }
+});
+test('cardio sobrevive a arquivo estragado e junta aparelhos', () => {
+  const e = E.limpar({ perfil: { metaCardio: 9e9 }, cardios: { a: { data: H, atividade: 'corrida', nivel: 'xx', minutos: 30, kcal: 300, editadoEm: '1' }, b: { data: H, atividade: 'voar', minutos: 30 }, c: { data: 'x', atividade: 'remo', minutos: 5 }, d: { data: H, atividade: 'remo', minutos: 0 } } });
+  assert.deepEqual(Object.keys(e.cardios), ['a']);
+  assert.equal(e.cardios.a.nivel, 'moderado');
+  assert.equal(e.perfil.metaCardio, 1000);
+  assert.ok(E.mesclar(e, { cardios: { a: { excluido: true, editadoEm: '2' } } }).cardios.a.excluido);
 });
 test('ritmo e gasto medido acham o valor verdadeiro e pedem dados quando falta', () => {
   const pesos = Array.from({ length: 27 }, (_, i) => ({ data: somarDias(H, i - 27), peso: 85 - i * 0.5 / 7 })), kcal = Object.fromEntries(pesos.map((p) => [p.data, 2000]));

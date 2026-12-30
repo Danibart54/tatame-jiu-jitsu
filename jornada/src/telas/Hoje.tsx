@@ -3,6 +3,7 @@ import * as E from '../../../prato/src/nucleo/estado.ts';
 import { metasDoDia, planoAtual, tipoDoDia } from '../../../prato/src/nucleo/contexto.ts';
 import { n0, n1 } from '../../../prato/src/nucleo/util.ts';
 import { Icone, MACROS, Redondo, Segmento, Trilho } from '../../../prato/src/pecas/base.tsx';
+import { CartaoCardio } from '../../../prato/src/pecas/Cardio.tsx';
 import { toast } from '../../../prato/src/pecas/loja.ts';
 import type { Dia } from '../../../prato/src/tipos.ts';
 import { dataLonga, diferencaDias, hoje, somarDias } from '../../../public/js/nucleo/datas.js';
@@ -86,6 +87,6 @@ export default function Hoje() {
         <p className="legenda"><span><AmostraFio fio="tatame" />Tatame</span><span><AmostraFio fio="prato" />Prato</span><span>Cruzou: os dois no mesmo dia</span></p></div>
     </section>
     <div className="dupla"><CartaoTatame dia={dia} agora={agora} /><CartaoPrato dia={dia} agora={agora} /></div>
-    {agora && <div className="dupla larga"><ComoEstou dia={dia} /><Ligacoes /></div>}
+    {agora ? <div className="dupla larga"><div><CartaoCardio data={dia} /><ComoEstou dia={dia} /></div><Ligacoes /></div> : <CartaoCardio data={dia} />}
   </>;
 }
