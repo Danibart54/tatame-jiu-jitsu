@@ -80,7 +80,7 @@ try {
     await js(`location.hash='#/${h}'`);
     assert.ok(await ate(`document.title.startsWith('${h === 'hoje' ? 'Hoje' : 'Evolução'}')`));
     await new Promise((r) => { setTimeout(r, 150); });
-    const r = await js(`({largo:document.documentElement.scrollWidth>innerWidth,sem:[...document.querySelectorAll('button,a,input')].filter(e=>e.offsetParent&&!(e.textContent.trim()||e.getAttribute('aria-label'))).length,pequenos:[...document.querySelectorAll('button,nav a,.botao,input')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<43).map(e=>e.className),lixo:/undefined|NaN|\\[object/.test(document.body.innerText)})`);
+    const r = await js(`({largo:document.documentElement.scrollWidth>visualViewport.width+1,sem:[...document.querySelectorAll('button,a,input')].filter(e=>e.offsetParent&&!(e.textContent.trim()||e.getAttribute('aria-label'))).length,pequenos:[...document.querySelectorAll('button,nav a,.botao,input')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<43).map(e=>e.className),lixo:/undefined|NaN|\\[object/.test(document.body.innerText)})`);
     assert.deepEqual(r, { largo: false, sem: 0, pequenos: [], lixo: false }, `${h} em ${largura}`);
   }
   assert.equal(await js('document.querySelectorAll(".faixa svg").length'), 7 - await js('document.querySelectorAll(".faixa > .apoio").length'));

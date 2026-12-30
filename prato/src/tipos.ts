@@ -28,12 +28,17 @@ export type Atividade = 'caminhada' | 'corrida' | 'bicicleta' | 'ergometrica' | 
 export type NivelCardio = 'leve' | 'moderado' | 'forte';
 /** `kcal`: o que gastou além do repouso, com o peso daquele dia. */
 export interface Cardio { data: Dia; atividade: Atividade; nivel: NivelCardio; minutos: number; kcal: number }
+export type PontoRevisto = 'fome' | 'muita' | 'enjoei' | 'trabalho' | 'caro' | 'refeicoes' | 'energia' | 'parado' | 'rapido';
+/** O que incomodou no plano, o que a pessoa escreveu e o que ela aceitou mudar. */
+export interface Revisao { data: Dia; pontos: PontoRevisto[]; texto: string; mudancas: string[] }
 export interface Pronta { nome: string; itens: Porcao[] }
 export interface Perfil {
   sexo: Sexo | ''; nascimento: Dia; altura: number; objetivo: Objetivo | ''; ritmo: Ritmo; rotina: Rotina; treinosSemana: number; minutosTreino: number; metaPeso: number;
-  condicoes: string[]; evitar: string[]; refeicoesDia: 3 | 4 | 5; gastoMedido: number; metaCardio: number; editadoEm: string;
+  condicoes: string[]; evitar: string[]; refeicoesDia: 3 | 4 | 5; gastoMedido: number; metaCardio: number;
+  /** Como o cardápio é montado: `volume`, `poucas` e `conta` (regras/rever.ts); `variacao` troca o conjunto de comidas. */
+  jeito: string[]; variacao: number; editadoEm: string;
 }
-export interface Colecoes { comidas: Comida; medidas: Medida; agua: { ml: number }; alimentos: AlimentoMeu; prontas: Pronta; dias: { tipo: TipoDia | '' }; cardios: Cardio }
+export interface Colecoes { comidas: Comida; medidas: Medida; agua: { ml: number }; alimentos: AlimentoMeu; prontas: Pronta; dias: { tipo: TipoDia | '' }; cardios: Cardio; revisoes: Revisao }
 export type Colecao = keyof Colecoes;
 export type Estado = { versao: number; perfil: Perfil; cardapio: { trocas: Record<string, string>; editadoEm: string }; atualizadoEm: string } & { [C in Colecao]: Record<string, Guardado<Colecoes[C]>> };
 /** Item de uma coleção com o id junto. */

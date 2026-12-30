@@ -36,15 +36,29 @@ const DESLOCA: Record<RefeicaoId, number> = { cafe: 0, lanche1: 3, almoco: 0, la
 
 export function opcoes(grupo: Grupo, evitar: string[] = []): Opcao[] {
   const tem = (o: Opcao) => o[1].split(' ').some((x) => evitar.includes(x));
-  return GRUPOS[grupo].filter((o) => !tem(o) && alimento(o[0]));
+  // `evitar` traz tipos de comida (EVITAR) e também o alimento que a pessoa tirou do cardápio, pelo id.
+  return GRUPOS[grupo].filter((o) => !tem(o) && !evitar.includes(o[0]) && alimento(o[0]));
 }
 // Quantas opções entram no rodízio da semana. As outras existem para você trocar: variar tudo todo dia dá trabalho e enche a geladeira.
 const RODIZIO: Partial<Record<Grupo, number>> = { prato: 5, manha: 2, tarde: 3, carbo: 3, pao: 2, feijao: 2, folha: 3, legume: 4, fruta: 5 };
+/** Quem pediu para cozinhar menos (rever o plano) repete mais. */
+const POUCAS: Partial<Record<Grupo, number>> = { prato: 2, manha: 1, tarde: 2, carbo: 1, pao: 1, feijao: 1, folha: 2, legume: 2, fruta: 3 };
+/** Proteínas que costumam custar menos no Brasil. É costume, não tabela de preço. */
+const SIMPLES = new Set(['t410', 't413', 't326', 't432', 't408', 't398', 't318', 't319', 't417', 't420', 't429', 't488', 't490', 'u41', 't448']);
+type Jeito = Pick<Perfil, 'jeito' | 'variacao'>;
+const PADRAO: Jeito = { jeito: [], variacao: 0 };
 /** Troca de dois em dois dias o que vai na panela; salada e fruta mudam todo dia. */
-function escolher(grupo: Grupo, evitar: string[], dia: number, refeicao: RefeicaoId): Opcao | null {
+function escolher(grupo: Grupo, evitar: string[], dia: number, refeicao: RefeicaoId, { jeito, variacao }: Jeito): Opcao | null {
   // Quem come carne não ganha tofu no rodízio por acaso; ele continua na lista de trocas.
   const todas = opcoes(grupo, evitar), carnes = grupo === 'prato' ? todas.filter((o) => o[1].startsWith(B)) : [];
-  const l = (carnes.length ? carnes : todas).slice(0, RODIZIO[grupo]), lento = ['prato', 'carbo', 'feijao'].includes(grupo);
+  let base = carnes.length ? carnes : todas;
+  // Um carboidrato só para a semana inteira precisa caber no prato: batata cozida e cará pedem quilos para fechar o dia.
+  if (jeito.includes('poucas') && grupo === 'carbo') base = base.filter((o) => alimento(o[0])!.g[0] >= 90);
+  // No lanche ficam todas: só ovo em três refeições não fecha a proteína.
+  if (jeito.includes('conta') && ['prato', 'manha'].includes(grupo)) { const b = base.filter((o) => SIMPLES.has(o[0])); if (b.length) base = b; }
+  // Cada variação começa onde a outra parou, dando a volta na lista.
+  const n = Math.min(base.length, (jeito.includes('poucas') ? POUCAS : RODIZIO)[grupo] ?? base.length), inicio = RODIZIO[grupo] ? variacao * n : 0;
+  const l = Array.from({ length: n }, (_, i) => base[(inicio + i) % base.length]), lento = ['prato', 'carbo', 'feijao'].includes(grupo);
   return l.length ? l[((lento ? Math.floor(dia / 2) : dia) + DESLOCA[refeicao]) % l.length] : null;
 }
 const COZINHA: Partial<Record<Grupo, string>> = {
@@ -56,11 +70,12 @@ const arred = (x: number, [, , min, max, passo]: Opcao) => Math.min(max, Math.ma
  * Monta um dia. metas = { kcal, p, c, g }; trocas = { "seg.almoco.prato": "t377" }.
  * Devolve { refeicoes: [{ id, itens }], total, falta }. As gramas são de comida pronta, exceto aveia, azeite e o que se come cru.
  */
-export function montarDia({ metas, dia = 0, refeicoesDia = 4, evitar = [], trocas = {} }: { metas: Metas; dia?: number; refeicoesDia?: 3 | 4 | 5; evitar?: string[]; trocas?: Record<string, string> }): DiaCardapio {
+export function montarDia({ metas, dia = 0, refeicoesDia = 4, evitar = [], trocas = {}, como = PADRAO }: { metas: Metas; dia?: number; refeicoesDia?: 3 | 4 | 5; evitar?: string[]; trocas?: Record<string, string>; como?: Jeito }): DiaCardapio {
   const vagas: { chave: string; refeicao: RefeicaoId; grupo: Grupo; o: Opcao; a: Alimento; gramas: number }[] = [];
   for (const refeicao of POR_DIA[refeicoesDia]) for (const grupo of moldeDe(refeicao, evitar)) {
     const chave = `${DIAS[dia][0]}.${refeicao}.${grupo}`, l = opcoes(grupo, evitar);
-    let o = l.find((x) => x[0] === trocas[chave]) ?? escolher(grupo, evitar, dia, refeicao);
+    let o = l.find((x) => x[0] === trocas[chave]) ?? escolher(grupo, evitar, dia, refeicao, como);
+    if (o && como.jeito.includes('volume') && ['legume', 'folha'].includes(grupo)) o = [o[0], o[1], o[2] * 2, o[3] * 2, o[4]];
     if (grupo === 'extra' && vagas.some((v) => v.refeicao === refeicao && v.a.id === o?.[0])) o = l.find((x) => x[0] !== o?.[0]) ?? null;
     if (o) vagas.push({ chave, refeicao, grupo, o, a: alimento(o[0])!, gramas: arred((o[2] + Math.min(o[3], o[2] * 2)) / 2, o) });
   }
@@ -102,9 +117,24 @@ export function diasDeTreino(n: number): number[] {
   const por: Record<number, number[]> = { 0: [], 1: [2], 2: [1, 3], 3: [0, 2, 4], 4: [0, 1, 3, 4], 5: [0, 1, 2, 3, 4], 6: [0, 1, 2, 3, 4, 5] };
   return por[Math.min(6, Math.round(n))].concat(n >= 7 ? [6] : []);
 }
+/**
+ * O jeito de montar que fecha o dia. Com o cardápio mexido (rever o plano), uma combinação pode não alcançar as metas:
+ * aí o dia tenta as variações seguintes e fica com a que chega mais perto. O cardápio original não passa por aqui.
+ */
+function jeitoQueFecha(metas: Metas, dia: number, pf: Perfil, trocas: Record<string, string>): Jeito {
+  if (!pf.jeito.length && !pf.variacao && pf.evitar.every((x) => EVITAR[x])) return pf;
+  let melhor: Jeito = pf, menor = Infinity;
+  for (let i = 0; i < 6; i++) {
+    const como = { jeito: pf.jeito, variacao: pf.variacao + i }, { total } = montarDia({ metas, dia, refeicoesDia: pf.refeicoesDia, evitar: pf.evitar, trocas, como });
+    const erro = Math.max(0, Math.abs(total.kcal / metas.kcal - 1) - 0.05) + Math.max(0, 0.86 - total.p / metas.p);
+    if (erro < menor) { menor = erro; melhor = como; }
+    if (!erro) break;
+  }
+  return melhor;
+}
 export function montarSemana(plano: Plano, perfil: Perfil, trocas: Record<string, string> = {}): DiaSemana[] {
   const treinos = diasDeTreino(perfil.treinosSemana);
-  return DIAS.map(([id, nome], dia) => ({ id, nome, treino: treinos.includes(dia), ...montarDia({ metas: treinos.includes(dia) ? plano.treino : plano.descanso, dia, refeicoesDia: perfil.refeicoesDia, evitar: perfil.evitar, trocas }) }));
+  return DIAS.map(([id, nome], dia) => { const treino = treinos.includes(dia), metas = treino ? plano.treino : plano.descanso; return { id, nome, treino, ...montarDia({ metas, dia, refeicoesDia: perfil.refeicoesDia, evitar: perfil.evitar, trocas, como: jeitoQueFecha(metas, dia, perfil, trocas) }) }; });
 }
 
 // Comida pronta → comida do mercado. A razão sai da própria tabela: energia nos grãos, proteína nas carnes.
@@ -127,10 +157,10 @@ export const dicaDe = (grupo: Grupo) => COZINHA[grupo] ?? '';
 
 /** O que ainda cabe hoje: uma refeição do cardápio, do tamanho dela e sem passar do que falta. */
 export function sugerir({ metas, comido, refeicao, dia, perfil, trocas }: { metas: Metas; comido: Nutrientes; refeicao: RefeicaoId; dia: number; perfil: Perfil; trocas: Record<string, string> }): Sugestao {
-  const molde = POR_DIA[perfil.refeicoesDia].includes(refeicao) ? refeicao : 'lanche2', vagas = moldeDe(molde, perfil.evitar);
+  const molde = POR_DIA[perfil.refeicoesDia].includes(refeicao) ? refeicao : 'lanche2', vagas = moldeDe(molde, perfil.evitar), como = jeitoQueFecha(metas, dia, perfil, trocas);
   const alvo = { kcal: Math.max(150, Math.min(metas.kcal - comido.kcal, metas.kcal * PARTE[molde])), p: Math.max(10, Math.min(metas.p - comido.p, metas.p * PARTE[molde])) };
   const itens = vagas.flatMap((grupo) => {
-    const o = opcoes(grupo, perfil.evitar).find((x) => x[0] === trocas[`${DIAS[dia][0]}.${molde}.${grupo}`]) ?? escolher(grupo, perfil.evitar, dia, molde);
+    const o = opcoes(grupo, perfil.evitar).find((x) => x[0] === trocas[`${DIAS[dia][0]}.${molde}.${grupo}`]) ?? escolher(grupo, perfil.evitar, dia, molde, como);
     return o ? [{ grupo, o, a: alimento(o[0])!, gramas: o[2] }] : [];
   }).filter((v) => !(alvo.kcal < 350 && ['feijao', 'gordura', 'lanchinho'].includes(v.grupo)));
   const kcal = () => itens.reduce((s, v) => s + v.a.g[0] * v.gramas / 100, 0), prot = () => itens.reduce((s, v) => s + v.a.g[1] * v.gramas / 100, 0);

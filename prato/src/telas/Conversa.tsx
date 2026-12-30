@@ -7,7 +7,7 @@ import { hoje, dataCurta } from '../../../public/js/nucleo/datas.js';
 import { n0, n1 } from '../nucleo/util.ts';
 import { alimento, item } from '../regras/alimentos.ts';
 import { daIa, emGramas, entender } from '../regras/conversa.ts';
-import { sugerir } from '../regras/cardapio.ts';
+import { EVITAR, sugerir } from '../regras/cardapio.ts';
 import { diaDaSemana, metasDoDia, tipoDoDia } from '../nucleo/contexto.ts';
 import { loja, toast, usar } from '../pecas/loja.ts';
 import { Icone, Item } from '../pecas/base.tsx';
@@ -85,7 +85,7 @@ function Fala({ f, comIa }: { f: FalaDados; comIa: (fazer: () => Promise<void>) 
     {f.perguntar && <button type="button" className="botao secundario" data-ia onClick={() => comIa(async () => {
       const h = hoje(), m = metasDoDia(h), c = E.somar(E.comidasDoDia(h)), pf = E.obter().perfil;
       // Só o que ajuda a responder: nada de nome, e-mail, nascimento ou foto.
-      const { resposta } = await IA.perguntar(f.perguntar!, { objetivo: pf.objetivo, tipoDoDia: tipoDoDia(h).tipo, evita: pf.evitar, condicoes: pf.condicoes, metas: m && { kcal: m.kcal, proteina: m.p, carboidrato: m.c, gordura: m.g }, comeuHoje: { kcal: Math.round(c.kcal), proteina: Math.round(c.p) } });
+      const { resposta } = await IA.perguntar(f.perguntar!, { objetivo: pf.objetivo, tipoDoDia: tipoDoDia(h).tipo, evita: pf.evitar.map((x) => EVITAR[x] ?? alimento(x)?.n ?? '').filter(Boolean), condicoes: pf.condicoes, metas: m && { kcal: m.kcal, proteina: m.p, carboidrato: m.c, gordura: m.g }, comeuHoje: { kcal: Math.round(c.kcal), proteina: Math.round(c.p) } });
       mudar(f, { perguntar: undefined }); dizer({ de: 'app', texto: resposta, deIa: true });
     })}>Perguntar à IA</button>}
     {f.cardio && (E.obter().cardios[f.cardio]?.excluido === undefined && E.obter().cardios[f.cardio] ? <button type="button" className="botao texto" data-mudar-cardio onClick={() => folhaCardio(f.data ?? hoje(), f.cardio)}>Mudar ou apagar</button> : <p className="apoio">Este cardio foi apagado.</p>)}

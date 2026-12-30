@@ -12,10 +12,11 @@ import { fonte, FONTES } from '../regras/fontes.ts';
 import { abrirFolha, fecharFolha, toast } from '../pecas/loja.ts';
 import { Aviso, Icone, Item, Redondo } from '../pecas/base.tsx';
 import { incluirVarios, quantia, refeicaoAgora } from './Comida.tsx';
+import { EntradaRever, tirarDoCardapio } from './Rever.tsx';
 
 const F = ({ id }: { id: string }) => <a href="#/fontes">{fonte(id)!.tema.toLowerCase()}</a>;
 
-const trocar = (i: ItemCardapio, evitar: string[]) => abrirFolha(`Trocar ${NOME_GRUPO[i.grupo].toLowerCase()}`, <><p className="apoio">As gramas de tudo se ajustam para o dia continuar fechando.</p><ul className="lista">{opcoes(i.grupo, evitar).map(([id]) => <li key={id}><Item nome={alimento(id)!.n} fim={<Icone n={id === i.alimentoId ? 'check' : 'seta'} />} data-id={id} aria-current={id === i.alimentoId ? 'true' : undefined} onClick={() => { fecharFolha(); E.trocarNoCardapio(i.chave, id); }} /></li>)}</ul>{dicaDe(i.grupo) && <p className="apoio">{dicaDe(i.grupo)}</p>}</>);
+const trocar = (i: ItemCardapio, evitar: string[]) => abrirFolha(`Trocar ${NOME_GRUPO[i.grupo].toLowerCase()}`, <><p className="apoio">As gramas de tudo se ajustam para o dia continuar fechando.</p><ul className="lista">{opcoes(i.grupo, evitar).map(([id]) => <li key={id}><Item nome={alimento(id)!.n} fim={<Icone n={id === i.alimentoId ? 'check' : 'seta'} />} data-id={id} aria-current={id === i.alimentoId ? 'true' : undefined} onClick={() => { fecharFolha(); E.trocarNoCardapio(i.chave, id); }} /></li>)}</ul>{dicaDe(i.grupo) && <p className="apoio">{dicaDe(i.grupo)}</p>}{i.grupo !== 'gordura' && i.grupo !== 'extra' && <button type="button" className="botao texto" data-nao-quero onClick={() => { fecharFolha(); tirarDoCardapio(i.alimentoId); }}>Não quero mais {i.nome.toLowerCase()} no cardápio</button>}</>);
 function compras(semana: DiaSemana[]) {
   const l = listaDeCompras(semana), texto = l.map((x) => `${x.secao}\n${x.itens.map((i) => `- ${i.nome}: ${i.texto}`).join('\n')}`).join('\n\n');
   const copiar = async () => { try { if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ text: texto }); else { await navigator.clipboard.writeText(texto); toast('Lista copiada.'); } } catch (e) { if ((e as Error).name !== 'AbortError') toast('Não consegui copiar.'); } };
@@ -36,6 +37,7 @@ export default function Plano({ param }: { param?: string }) {
       <div className="tabela-rolavel"><table className="tabela-metas"><thead><tr><th><span className="visual-oculto">Dia</span></th><th>kcal</th><th>Proteína</th><th>Carbo.</th><th>Gordura</th></tr></thead><tbody><Linha nome="Treino" m={p.treino} /><Linha nome="Descanso" m={p.descanso} /></tbody></table></div>
       <h4 className="mt-4">Como cheguei nisso</h4><dl className="soma">{soma.map(([nome, v], i) => <div key={nome}><dt>{nome}</dt><dd>{i ? `${v < 0 ? '−' : '+'} ${n0(Math.abs(v))}` : n0(v)}</dd></div>)}</dl><p className="apoio">{p.magra && peso ? `Contei ${n1(p.magra)} kg de massa magra e ${n1(peso - p.magra)} kg de gordura.` : 'Sem a gordura do corpo, contei só peso, altura e idade.'} <a href="#/perfil">Mudar rotina, treino ou gordura</a></p></section>
     {p.avisos.map((a) => <Aviso key={a}>{a}</Aviso>)}{p.faltaFita && <a className="botao secundario largo" href="#/corpo">Medir cintura e pescoço</a>}
+    <EntradaRever />
     <section className="cardapio"><div className="cartao-cabeca"><h3>Cardápio</h3><button type="button" className="botao texto" data-compras onClick={() => compras(semana)}><Icone n="compras" /> Lista de compras</button></div>
       <div className="chips rolavel" role="group" aria-label="Dia da semana">{semana.map((x, i) => <a key={x.id} className="chip" href={`#/plano/${x.id}`} aria-current={i === d ? 'true' : undefined}>{x.nome.slice(0, 3)}{x.treino && <><span className="ponto-treino" title="treino" /><span className="visual-oculto"> treino</span></>}</a>)}</div>
       <p className="apoio mt-3">{s.nome}, {s.treino ? 'dia de treino' : 'descanso'}: {n0(s.total.kcal)} kcal, {n0(s.total.p)} g de proteína e {n0(s.total.fibra)} g de fibra. Pesos de comida já pronta.</p>

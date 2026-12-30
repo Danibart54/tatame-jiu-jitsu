@@ -7,11 +7,11 @@ globalThis.localStorage = { getItem: (k) => guarda.get(k) ?? null, setItem: (k, 
 // As contas são TypeScript puro: o Node lê direto, sem montar nada.
 const R = new URL('../../public/prato/', import.meta.url), J = new URL('../../prato/src/', import.meta.url);
 const E = await import(new URL('nucleo/estado.ts', J)), A = await import(new URL('regras/alimentos.ts', J)), T = await import(new URL('regras/conversa.ts', J)), C = await import(new URL('regras/corpo.ts', J)), P = await import(new URL('regras/plano.ts', J)), K = await import(new URL('regras/cardapio.ts', J)), M = await import(new URL('regras/melhorar.ts', J)), { FONTES } = await import(new URL('regras/fontes.ts', J));
-const CA = await import(new URL('regras/cardio.ts', J));
+const CA = await import(new URL('regras/cardio.ts', J)), RV = await import(new URL('regras/rever.ts', J));
 const { montar } = await import('../prato/montar-alimentos.mjs'), { marcaDoCodigo } = await import('../prato/marca.mjs'), { atualizarReact } = await import('../versionar.mjs'), W = await import('../../nuvem/prato/worker.mjs'), { somarDias } = await import('../../public/js/nucleo/datas.js');
 const publicado = readFileSync(new URL('data/alimentos.json', R), 'utf8'), base = JSON.parse(publicado).alimentos, H = '2026-12-29';
 A.definirBase(base);
-const perfil = { sexo: 'h', nascimento: '1995-05-10', altura: 178, objetivo: 'perder', ritmo: 'normal', rotina: 'sentado', treinosSemana: 3, minutosTreino: 60, metaPeso: 78, condicoes: [], evitar: [], refeicoesDia: 4, gastoMedido: 0 };
+const perfil = { sexo: 'h', nascimento: '1995-05-10', altura: 178, objetivo: 'perder', ritmo: 'normal', rotina: 'sentado', treinosSemana: 3, minutosTreino: 60, metaPeso: 78, condicoes: [], evitar: [], refeicoesDia: 4, gastoMedido: 0, metaCardio: 0, jeito: [], variacao: 0 };
 const plano = (o = {}, x = {}) => P.montarPlano({ ...perfil, ...o }, { peso: 85, gordura: 22, data: H, ...x });
 const comida = (frase, hora = 13) => T.entender(frase, { hora }), nomes = (r) => r.itens.map((i) => `${i.alimento ? i.nome : `?${i.texto}`} ${i.gramas ?? ''}`.trim());
 
@@ -68,6 +68,44 @@ test('toda troca do cardápio existe, respeita o que a pessoa evita e mantém o 
     if (Math.abs(d.total.kcal - m.kcal) > m.kcal * 0.07 || d.total.p < m.p * 0.82) ruins.push(`${refeicao} ${g} ${A.alimento(id).n}: ${Math.round(d.total.kcal)} de ${m.kcal} kcal, ${Math.round(d.total.p)} de ${m.p} g`);
   }
   assert.deepEqual(ruins, []);
+});
+test('rever o plano: qualquer jeito de montar continua fechando as metas', () => {
+  const ruins = [];
+  for (const jeito of [[], ['volume'], ['poucas'], ['conta'], ['volume', 'poucas', 'conta']]) for (let variacao = 0; variacao < 8; variacao++) for (const refeicoesDia of [3, 4, 5]) for (const objetivo of ['perder', 'ganhar']) for (const evitar of [[], ['lactose', 'gluten'], ['carne']]) {
+    const pf = { ...perfil, metaPeso: 0, objetivo, refeicoesDia, evitar, jeito, variacao }, p = plano(pf);
+    for (const d of K.montarSemana(p, pf)) { const m = d.treino ? p.treino : p.descanso; if (Math.abs(d.total.kcal - m.kcal) > m.kcal * 0.08 || d.total.p < m.p * (evitar.includes('carne') ? 0.62 : 0.8)) ruins.push(`${jeito} v${variacao} ${refeicoesDia}x ${objetivo} [${evitar}] ${d.id}: ${Math.round(d.total.kcal)}/${m.kcal} kcal, ${Math.round(d.total.p)}/${m.p} g`); }
+  }
+  assert.deepEqual([ruins.length, ruins.slice(0, 12)], [0, []]);
+  // Quem tira muita coisa da lista também recebe dias que fecham.
+  const tirados = { ...perfil, metaPeso: 0, evitar: ['t410', 't326', 'u32', 't413', 't377', 't3', 't88', 't490', 't448', 'u6'] };
+  for (const d of K.montarSemana(plano(tirados), tirados)) { const m = d.treino ? plano(tirados).treino : plano(tirados).descanso; assert.ok(Math.abs(d.total.kcal - m.kcal) < m.kcal * 0.08 && d.total.p > m.p * 0.8, `${d.id}: ${d.total.kcal} de ${m.kcal}`); }
+  const nomesDa = (o) => new Set(K.montarSemana(plano(perfil), { ...perfil, ...o }).flatMap((d) => d.refeicoes.flatMap((r) => r.itens.filter((i) => i.grupo === 'prato').map((i) => i.nome))));
+  assert.ok(nomesDa({ jeito: ['poucas'] }).size <= 2 && nomesDa({}).size >= 4, 'cozinhar menos repete mais');
+  assert.ok(![...nomesDa({ variacao: 1 })].some((n) => nomesDa({}).has(n)), 'variar troca todas as carnes');
+  assert.ok(!nomesDa({ evitar: ['t410'] }).has('Peito de frango grelhado'), 'o que saiu do cardápio não volta sozinho');
+  const pesoDe = (o, g) => K.montarSemana(plano(perfil), { ...perfil, ...o })[0].refeicoes.flatMap((r) => r.itens).filter((i) => i.grupo === g).reduce((s, i) => s + i.gramas, 0);
+  assert.equal(pesoDe({ jeito: ['volume'] }, 'folha'), 2 * pesoDe({}, 'folha'));
+});
+test('rever o plano: a proposta responde ao que incomodou e respeita as travas', () => {
+  const sit = (o = {}, x = {}) => { const pf = { ...perfil, metaPeso: 0, ...o }; return { perfil: pf, plano: plano(pf, x.corpo), gasto: { falta: { dias: 4, pesagens: 2 } }, ritmo: null, ...x }; }, ids = (pts, ...a) => RV.propor(pts, sit(...a)).map((x) => x.id);
+  assert.deepEqual(ids([]), []);
+  assert.deepEqual(ids(['fome']), ['volume', 'refeicoes-5', 'ritmo-leve']);
+  assert.deepEqual(ids(['rapido'], { ritmo: 'leve' }), ['manter']);
+  assert.deepEqual(ids(['rapido'], { objetivo: 'manter' }), [], 'sem corte, não há o que afrouxar');
+  assert.deepEqual(ids(['parado']), ['dados'], 'sem registro, primeiro anotar');
+  assert.deepEqual(ids(['parado'], {}, { gasto: { kcal: 2200, dias: 14 } }), ['gasto']);
+  assert.deepEqual(ids(['parado'], {}, { corpo: { gordura: null } }), ['fita']);
+  assert.deepEqual(ids(['trabalho', 'caro']), ['poucas', 'refeicoes-3', 'conta'], 'a mesma proposta aparece uma vez só');
+  assert.deepEqual(ids(['refeicoes'], { refeicoesDia: 3 }), []);
+  for (const k of Object.keys(RV.PONTOS)) for (const objetivo of ['perder', 'manter', 'ganhar']) for (const ritmo of ['leve', 'normal', 'firme']) for (const x of RV.propor([k], sit({ objetivo, ritmo }, { gasto: { kcal: 2000, dias: 20 } }))) {
+    assert.ok(x.titulo && x.motivo && (x.mudar || x.href), k);
+    if (!x.mudar) continue;
+    const pf = { ...perfil, metaPeso: 0, objetivo, ritmo, ...x.mudar }, limpo = E.limpar({ perfil: pf }).perfil, p = plano(pf);
+    for (const c of Object.keys(x.mudar)) assert.deepEqual(limpo[c], x.mudar[c], `${x.id}: o perfil aceita a mudança`);
+    assert.ok(p.mudanca >= -511 && p.media.kcal >= p.estimado.repouso - 10, `${x.id} furou a trava`);
+  }
+  const e = E.limpar({ revisoes: { a: { data: H, pontos: ['fome', 'xx'], texto: 'x'.repeat(900), mudancas: ['ok', 3], editadoEm: '1' }, b: { data: 'nao' } } });
+  assert.deepEqual([Object.keys(e.revisoes), e.revisoes.a.pontos, e.revisoes.a.texto.length, e.revisoes.a.mudancas], [['a'], ['fome'], 400, ['ok']]);
 });
 test('peso, água, resumo e desfazer não viram comida', () => {
   assert.deepEqual(comida('peso 82,4'), { tipo: 'peso', kg: 82.4 });
