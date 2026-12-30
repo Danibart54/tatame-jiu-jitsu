@@ -25,6 +25,7 @@ try {
   assert.ok(await ate('location.hash==="#/plano" && document.querySelector(".tabela-metas")'), 'o plano não apareceu');
   assert.ok(await js('document.querySelectorAll(".refeicao").length===4'));
   assert.ok(await js('document.body.textContent.includes("massa magra de") && document.querySelector(".rotulo").textContent==="Perder gordura"'), 'a conta não usou a massa magra');
+  assert.ok(await js('/Treino: \\d+ por semana/.test(document.querySelector(".soma").innerText) && !/treinos? .*por dia/.test(document.querySelector(".soma").innerText)'), 'treino da semana não pode parecer treino por dia');
   passo('perfil vira plano com quatro refeições');
 
   await js('document.querySelector("[data-comi=almoco]").click()');
