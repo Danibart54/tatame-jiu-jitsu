@@ -2,6 +2,7 @@
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {auditarTabela} from '../prato/auditar.mjs';
 import {auditar} from '../boneco/auditor.mjs';
 import {auditarPedagogia} from './pedagogia.mjs';
 import {resumoContexto} from './pedagogia-contexto.mjs';
@@ -50,8 +51,18 @@ function auditarVisual() {
     proxima:sinais.length?'conferir contatos no auditor visual':'acompanhar',duracaoMs:performance.now()-inicio};
 }
 
+function auditarNutricao() {
+  const inicio=performance.now();
+  const relatorio=auditarTabela();
+  const {alimentos,medidas,avisos,erros}=relatorio.resumo;
+  const assinatura=createHash('sha256').update(JSON.stringify(relatorio)).digest('hex');
+  return {agente:'auditor-nutricional',etapa:'auditarNutricao',assinatura,
+    entrada:{escopo:'projeto',alimentos,medidas},resultado:{total:avisos+erros,bloqueantes:erros},
+    proxima:erros?'corrigir dados nutricionais':avisos?'conferir fontes nutricionais':'acompanhar',duracaoMs:performance.now()-inicio};
+}
+
 export function revisarProjeto() {
-  return [...inspecionar(raiz),fiscalizar(),auditarVisual(),...simularAluno()];
+  return [...inspecionar(raiz),fiscalizar(),auditarVisual(),auditarNutricao(),...simularAluno()];
 }
 
 if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {

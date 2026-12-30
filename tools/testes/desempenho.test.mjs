@@ -55,7 +55,11 @@ test('revisão e simulação são reproduzíveis e não registram treinos reais'
   nova.registrarProjeto(revisarProjeto());
   nova.otimizar([],[]);
   assert.equal(nova.salvar(),false);
-  assert.equal(nova.tarefas.length,17);
+  assert.equal(nova.tarefas.length,18);
+  const nutricao=nova.tarefas.find(t=>t.agente==='auditor-nutricional');
+  assert.equal(nutricao.etapa,'auditarNutricao');
+  assert.ok(nutricao.entrada.alimentos>0 && nutricao.entrada.medidas>=nutricao.entrada.alimentos);
+  assert.equal(nutricao.resultado.bloqueantes,0);
   const visual=nova.tarefas.find(t=>t.agente==='auditor-visual');
   assert.equal(visual.etapa,'auditarVisual');
   assert.ok(visual.entrada.quadros>=2000);
