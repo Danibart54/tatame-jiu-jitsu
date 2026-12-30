@@ -5,6 +5,7 @@ import * as E from '../nucleo/estado.ts';
 import { hoje } from '../../../public/js/nucleo/datas.js';
 import { n0, n1 } from '../nucleo/util.ts';
 import { diaDaSemana, planoAtual } from '../nucleo/contexto.ts';
+import { equivalente } from '../regras/nutricao.ts';
 import { alimento } from '../regras/alimentos.ts';
 import { DIAS, listaDeCompras, montarSemana, NOME_GRUPO, refeicoesPara } from '../regras/cardapio.ts';
 import { OBJETIVOS, semanasAteMeta } from '../regras/plano.ts';
@@ -18,7 +19,11 @@ const F = ({ id }: { id: string }) => <a href="#/fontes">{fonte(id)!.tema.toLowe
 
 /** Troca a refeição inteira: a lista já vem só com o que serve para aquela hora e para a pessoa. */
 const trocarRefeicao = (r: RefeicaoCardapio, dia: string, evitar: string[]) => abrirFolha(`Outra ideia para ${E.nomeRefeicao(r.id).toLowerCase()}`, <><p className="apoio">O tamanho se ajusta para o dia continuar fechando.</p><ul className="lista">{refeicoesPara(r.id, evitar).map((m) => <li key={m.id}><Item nome={m.titulo} meta={m.como.split('. ')[0].replace(/\.$/, '') + '.'} fim={<Icone n={m.id === r.modelo ? 'check' : 'seta'} />} data-modelo={m.id} aria-current={m.id === r.modelo ? 'true' : undefined} onClick={() => { fecharFolha(); E.trocarNoCardapio(`${dia}.${r.id}.refeicao`, m.id); }} /></li>)}</ul></>);
-const trocar = (i: ItemCardapio) => abrirFolha(`Trocar ${NOME_GRUPO[i.grupo].toLowerCase()}`, <><p className="apoio">Só aparece o que combina com esta refeição. As quantidades se ajustam sozinhas.</p><ul className="lista">{i.opcoes.map((id) => <li key={id}><Item nome={alimento(id)!.n} fim={<Icone n={id === i.alimentoId ? 'check' : 'seta'} />} data-id={id} aria-current={id === i.alimentoId ? 'true' : undefined} onClick={() => { fecharFolha(); E.trocarNoCardapio(i.chave, id); }} /></li>)}</ul>{i.grupo !== 'gordura' && i.grupo !== 'extra' && <button type="button" className="botao texto" data-nao-quero onClick={() => { fecharFolha(); tirarDoCardapio(i.alimentoId); }}>Não quero mais {i.nome.toLowerCase()} no cardápio</button>}</>);
+function comparacao(i:ItemCardapio,id:string){
+  const outra=equivalente(i.kcal,alimento(id)!);
+  return outra ? n0(outra.gramas)+' g · '+n0(outra.kcal)+' kcal · '+n1(outra.p)+' g de proteína' : 'Sem equivalência direta';
+}
+const trocar = (i: ItemCardapio) => abrirFolha(`Trocar ${NOME_GRUPO[i.grupo].toLowerCase()}`, <><p className="apoio">A comparação usa as mesmas calorias. Ao trocar, o plano reajusta as porções do dia.</p><ul className="lista">{i.opcoes.map((id) => <li key={id}><Item nome={alimento(id)!.n} meta={comparacao(i,id)} fim={<Icone n={id === i.alimentoId ? 'check' : 'seta'} />} data-id={id} aria-current={id === i.alimentoId ? 'true' : undefined} onClick={() => { fecharFolha(); E.trocarNoCardapio(i.chave, id); }} /></li>)}</ul>{i.grupo !== 'gordura' && i.grupo !== 'extra' && <button type="button" className="botao texto" data-nao-quero onClick={() => { fecharFolha(); tirarDoCardapio(i.alimentoId); }}>Não quero mais {i.nome.toLowerCase()} no cardápio</button>}</>);
 function compras(semana: DiaSemana[]) {
   const l = listaDeCompras(semana), texto = l.map((x) => `${x.secao}\n${x.itens.map((i) => `- ${i.nome}: ${i.texto}`).join('\n')}`).join('\n\n');
   const copiar = async () => { try { if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ text: texto }); else { await navigator.clipboard.writeText(texto); toast('Lista copiada.'); } } catch (e) { if ((e as Error).name !== 'AbortError') toast('Não consegui copiar.'); } };

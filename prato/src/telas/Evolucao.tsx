@@ -5,10 +5,12 @@ import * as E from '../nucleo/estado.ts';
 import { hoje, somarDias, dataCurta, diferencaDias } from '../../../public/js/nucleo/datas.js';
 import { n0, n1 } from '../nucleo/util.ts';
 import { planoAtual } from '../nucleo/contexto.ts';
+import { limitarGasto } from '../regras/plano.ts';
 import { analisar } from '../regras/melhorar.ts';
 import { semanaCardio } from '../regras/cardio.ts';
 import { serieGordura, serieMagra, tendencia } from '../regras/corpo.ts';
-import { Icone, Segmento } from '../pecas/base.tsx';
+import { toast } from '../pecas/loja.ts';
+import { confirmar, Icone, Segmento } from '../pecas/base.tsx';
 import { Grafico, type DadosGrafico } from '../pecas/Grafico.tsx';
 import { Ponto } from './Hoje.tsx';
 import { METODOS } from './Corpo.tsx';
@@ -39,6 +41,7 @@ function dados(ver: Ver, dias: number, h: Dia, p: Plano | Impedido | null): Dado
 
 export default function Evolucao() {
   const [ver, setVer] = useState<Ver>('peso'), [dias, setDias] = useState(90), h = hoje(), p = planoAtual(), a = analisar(E.obter(), p, h), g = a.gasto, f = g.falta;
+  const ajuste = p && !p.impedido && g.kcal ? Math.round(limitarGasto(p.estimado.media,g.kcal)) : 0;
   const partes = f && [f.dias > 0 && `${f.dias} ${f.dias === 1 ? 'dia anotado' : 'dias anotados'} por inteiro`, f.pesagens > 0 && `${f.pesagens} ${f.pesagens === 1 ? 'pesagem' : 'pesagens'}`].filter(Boolean).join(' e ');
   return <><h2 className="titulo-tela" tabIndex={-1}>Evolução</h2><div className="colunas"><div>
     <section className="cartao"><div className="chips rolavel" role="group" aria-label="Gráfico">{GRAFICOS.map(([id, n]) => <button key={id} type="button" className="chip" data-ver={id} aria-pressed={id === ver} onClick={(e) => { setVer(id); e.currentTarget.scrollIntoView({ inline: 'center', block: 'nearest' }); }}>{n}</button>)}</div><h3 className="mt-3">{GRAFICOS.find((x) => x[0] === ver)![1]}</h3><Grafico key={ver} {...dados(ver, dias, h, p)} />
@@ -46,7 +49,12 @@ export default function Evolucao() {
   </div><div>
     <section className="cartao"><h3>O que melhorar</h3><p className="apoio">Pelos seus últimos 14 dias, {a.dias === 1 ? '1 deles' : `${a.dias} deles`} com registro completo.</p>{a.pontos.length ? a.pontos.map((x) => <Ponto key={x.id} p={x} />) : <p>Nada pedindo mudança agora. Siga igual.</p>}</section>
     {a.boas.length > 0 && <section className="cartao"><h3>O que já vai bem</h3><ul className="boas">{a.boas.map((x) => <li key={x}><Icone n="check" /><span>{x}</span></li>)}</ul></section>}
-    <section className="cartao"><h3>Seu gasto de verdade</h3>{g.kcal ? <><p className="num num-m">{n0(g.kcal)} <span className="de">kcal por dia</span></p><p>É o que você comeu ({n0(g.comeu)} por dia) corrigido pela mudança do peso ({n1(g.ritmo)} kg por semana), em {g.dias} dias.{p && !p.impedido && ` O plano usa ${n0(p.gasto)}.`}</p><p className="apoio">Esquecer de anotar deixa este número menor do que é.</p></> : <p>Em vez de fórmula, dá para medir pelo que você come e pelo peso. Faltam {partes || 'pelo menos 13 dias entre a primeira e a última pesagem'}.</p>}</section>
+    <section className="cartao"><h3>Gasto diário estimado</h3><p className="apoio">O cálculo acompanha de 14 a 28 dias, com pelo menos quatro pesagens e registros de alimentação em 70% dos dias.</p>{g.aviso ? <p>{g.aviso}</p> : g.kcal ? <><p className="num num-m">{n0(g.kcal)} <span className="de">kcal por dia</span></p><p>É o que você comeu ({n0(g.comeu)} por dia) corrigido pela mudança do peso ({n1(g.ritmo)} kg por semana), em {g.dias} dias.{p && !p.impedido && ` O plano usa ${n0(p.gasto)}.`}</p><p className="apoio">De {dataCurta(g.inicio!)} a {dataCurta(g.fim!)}. Registros incompletos e variações de água podem distorcer a estimativa.</p>
+      {!!ajuste && p && !p.impedido && Math.abs(ajuste-p.gasto)>120 && <button className="botao secundario" type="button" onClick={async()=>{
+        if(await confirmar('Recalcular o plano?', 'O gasto de referência passa de '+n0(p.gasto)+' para '+n0(ajuste)+' kcal por dia. O ajuste é limitado a 20% da fórmula. Você pode voltar à fórmula no Perfil.', 'Aplicar')){
+          E.definirPerfil({gastoMedido:ajuste}); toast('Plano atualizado.');
+        }
+      }}>Usar gasto de {n0(ajuste)} kcal</button>}</> : <p>Para estimar pelo seu histórico, faltam {partes || 'pelo menos 13 dias entre a primeira e a última pesagem'}.</p>}</section>
     <a className="entrada" href="/jornada/#/evolucao"><span className="marca-ic"><Icone n="evolucao" /></span><span><strong>Jornada</strong><span className="desc">Seu treino e sua comida na mesma linha do tempo.</span></span><Icone n="seta" /></a>
   </div></div></>;
 }

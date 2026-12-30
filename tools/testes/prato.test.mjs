@@ -432,3 +432,66 @@ test('dados, conversa e fotos usam espaços distintos na troca de conta',async()
   assert.equal(sufixo('a','a'),'');
   assert.equal(new Set(['a','b','','visitante'].map(u=>sufixo(u,'a'))).size,4);
 });
+
+const NUT=await import(new URL('regras/nutricao.ts',J));
+test('calibração usa os mesmos dias de comida e peso e recusa dados escassos ou mudanças abruptas',()=>{
+  const dias=Array.from({length:28},(_,i)=>somarDias(H,i-28));
+  const pesos=[14,18,22,27].map(i=>({data:dias[i],peso:80}));
+  const medir=(d,p=pesos)=>C.gastoMedido({kcalPorDia:Object.fromEntries(d.map(x=>[x,x<dias[14]?3300:2300])),pesos:p,data:H,repouso:1600});
+  assert.equal(medir(dias).kcal,2300);
+  assert.equal(medir(dias).dias,14);
+  assert.ok(medir(dias.slice(0,14)).falta);
+  assert.ok(medir(dias,[...pesos.slice(1),pesos[1]]).falta);
+  assert.ok(medir(dias,pesos.map((p,i)=>({...p,peso:80-i*2}))).aviso);
+  assert.equal(P.limitarGasto(2500,3300),3000);
+  assert.equal(P.limitarGasto(2500,1500),2000);
+});
+
+test('receitas conservam nutrientes após preparo, limpeza e sincronização',()=>{
+  const ingredientes=[A.item(A.alimento('t4'),100),A.item(A.alimento('t410'),200)];
+  const r=NUT.receita('Arroz com frango',ingredientes,450,3);
+  assert.equal(r.porcao,150);
+  assert.equal(Math.round(r.kcal*4.5),676);
+  const e=E.mesclar({alimentos:{minha:{...r,kcal:0,editadoEm:'1'}}},E.inicial());
+  assert.deepEqual(e.alimentos.minha.preparo,r.preparo);
+  A.montar(E.lista('alimentos',e));
+  assert.equal(A.item(A.alimento('minha'),150).kcal,225);
+  assert.equal(T.emGramas(A.alimento('minha'),2,'porção').gramas,300);
+  A.montar([]);
+  for(const [g,n] of [[0,1],[500,0],[10,2],[450,1.5]]) assert.equal(NUT.receita('Teste',ingredientes,g,n),null);
+});
+
+test('auditoria detecta medida inválida, energia incoerente e porção divergente',()=>{
+  const a=A.alimento('t3'), i=A.item(a,150);
+  assert.equal(NUT.conferirItem(i),undefined);
+  assert.ok(NUT.conferirItem({...i,kcal:25}));
+  assert.ok(NUT.auditar({...a,m:{fatia:-10}}).length);
+  assert.ok(NUT.auditar({...a,g:[800,1,1,1,0]}).length);
+});
+
+test('o saldo é repartido entre refeições futuras sem pular nenhuma nem alterar o plano',()=>{
+  const m=plano().treino;
+  const sim=k=>K.redistribuir(m,[{refeicao:'almoco',kcal:k,p:80,g:30,c:150,fibra:10}],1,perfil,{});
+  const r=sim(m.kcal*0.55), extra=sim(m.kcal*0.55+300), alto=sim(m.kcal+100);
+  const total=x=>E.somar(x.refeicoes.flatMap(y=>y.itens)).kcal;
+  assert.ok(total(extra)<total(r));
+  for(const x of [r,extra,alto]) {
+    assert.deepEqual(x.refeicoes.map(y=>y.id),['lanche2','jantar']);
+    assert.equal(x.saldo-total(x),x.diferenca);
+    assert.ok(total(x)>0);
+  }
+  assert.equal(K.redistribuir(m,[{...A.item(A.alimento('t3'),100),refeicao:'jantar'}],1,perfil,{}).refeicoes.length,0);
+  assert.deepEqual(m,plano().treino);
+});
+
+test('equivalências preservam energia e respeitam exclusões',()=>{
+  const arroz=A.item(A.alimento('t3'),150), trocas=NUT.alternativas(arroz,[]);
+  for(const id of ['t91','t129','u8']) assert.ok(trocas.some(i=>i.alimentoId===id && Math.abs(i.kcal-arroz.kcal)<=1));
+  assert.ok(NUT.alternativas(arroz,['gluten','t129']).every(i=>!['u8','u61','t129'].includes(i.alimentoId)));
+  assert.deepEqual(NUT.alternativas(A.item(A.alimento('t410'),150),['animal']).map(i=>i.alimentoId),['t584']);
+});
+
+test('ingredientes pequenos só são arredondados depois de somar a receita',()=>{
+  const a=A.alimento('t3'), itens=Array.from({length:20},()=>NUT.ingrediente(a,1));
+  assert.equal(Math.round(NUT.receita('Arroz',itens,20,1).kcal),a.g[0]);
+});

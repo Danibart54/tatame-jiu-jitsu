@@ -2,7 +2,7 @@
 // O tamanho anda em porções de verdade e o recheio acompanha o pão: nenhuma conta separa um prato em pedaços soltos.
 import type { Alimento, DiaCardapio, DiaSemana, Grupo, ItemCardapio, Metas, Nutrientes, Perfil, Plano, RefeicaoCardapio, RefeicaoId, Sugestao } from '../tipos.ts';
 import { alimento, calcular } from './alimentos.ts';
-import { somar } from '../nucleo/estado.ts';
+import { REFEICOES, somar } from '../nucleo/estado.ts';
 import { DO_SEU_JEITO, MODELOS, PORCAO, temNele, type Faixa, type Modelo, type Parte } from './refeicoes.ts';
 
 export { EVITAR, NOME_GRUPO } from './refeicoes.ts';
@@ -205,4 +205,25 @@ export function sugerir({ metas, comido, refeicao, dia, perfil, trocas }: { meta
   ajustar([mesa], alvo);
   const { nome, itens } = servir(mesa);
   return { refeicao: refeicao === 'ceia' || molde !== 'ceia' ? molde : refeicao, nome, itens: itens.map(({ chave: _c, grupo: _g, opcoes: _o, ...i }) => i) };
+}
+
+// Recalcula as próximas refeições sem mudar o plano, excluir refeições ou compensar em outro dia.
+export function redistribuir(metas:Metas, consumidos:(Nutrientes & {refeicao:RefeicaoId})[], dia:number, perfil:Perfil, trocas:Record<string,string>) {
+  const feitas = new Set(consumidos.map(i=>i.refeicao));
+  const previstas = POR_DIA[perfil.refeicoesDia];
+  const ordem = REFEICOES.map(([r])=>r);
+  const ultima = Math.max(-1,...ordem.map((r,i)=>feitas.has(r)?i:-1));
+  const faltam = previstas.filter(([r])=>ordem.indexOf(r)>ultima);
+  const comido = somar(consumidos), saldo = metas.kcal-comido.kcal;
+  const parte = faltam.reduce((s,[,peso])=>s+peso,0);
+  const normal = metas.kcal*parte;
+  if (!faltam.length) return {saldo, normal, refeicoes:[], diferenca:saldo};
+  // Limite de ajuste das sugestões, não é uma prescrição de ingestão.
+  const limitar = (v:number,base:number)=>Math.max(base*0.8,Math.min(v,base*1.2));
+  const mesas:Mesa[]=[];
+  for (const [r,peso] of faltam)
+    mesas.push(porNaMesa(r,peso,dia,perfil.evitar,trocas,perfil,mesas.map(m=>m.modelo.id)));
+  ajustar(mesas,{kcal:limitar(saldo,normal),p:limitar(metas.p-comido.p,metas.p*parte),g:limitar(metas.g-comido.g,metas.g*parte)});
+  const refeicoes=mesas.map(servir);
+  return {saldo,normal,refeicoes,diferenca:saldo-somar(refeicoes.flatMap(r=>r.itens)).kcal};
 }

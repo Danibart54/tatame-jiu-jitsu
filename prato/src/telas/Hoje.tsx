@@ -6,7 +6,8 @@ import { hoje, somarDias, dataLonga, dataCurta, deChave } from '../../../public/
 import { n0, n1 } from '../nucleo/util.ts';
 import { metaSalva, diaDaSemana, metasDoDia, planoAtual, tipoDoDia } from '../nucleo/contexto.ts';
 import { analisar } from '../regras/melhorar.ts';
-import { sugerir } from '../regras/cardapio.ts';
+import { conferirItem } from '../regras/nutricao.ts';
+import { redistribuir, sugerir } from '../regras/cardapio.ts';
 import { toast } from '../pecas/loja.ts';
 import { confirmar, Icone, Item, Macro, MACROS, PratoDoDia, Redondo, Segmento, Trilho } from '../pecas/base.tsx';
 import { editarComida, folhaBusca, folhaFoto, folhaPronta, incluirVarios, quantia, refeicaoAgora, valorDe } from './Comida.tsx';
@@ -27,7 +28,9 @@ function Semana({ data, h, alvo }: { data: Dia; h: Dia; alvo: number }) {
 export default function Hoje({ param }: { param?: string }) {
   const h = hoje(), data = param && /^\d{4}-\d{2}-\d{2}$/.test(param) && param <= h ? param : h, ehHoje = data === h;
   const itens = E.comidasDoDia(data), t = E.somar(itens), plano = planoAtual(), metas = metasDoDia(data), tipo = tipoDoDia(data), agua = E.aguaDoDia(data), e = E.obter(), impedido = plano?.impedido, alvo = plano && !plano.impedido ? plano.media.kcal : 2000;
-  const sugestao = ehHoje && metas && metas.kcal - t.kcal > 200 ? sugerir({ metas, comido: t, refeicao: refeicaoAgora(), dia: diaDaSemana(h), perfil: e.perfil, trocas: e.cardapio.trocas }) : null;
+  const alertas = itens.flatMap(i=>{const aviso=conferirItem(i); return aviso ? [i.nome+' · '+aviso] : [];});
+  const resto = ehHoje && metas && itens.length ? redistribuir(metas,itens,diaDaSemana(h),e.perfil,e.cardapio.trocas) : null;
+  const sugestao = !resto && ehHoje && metas && metas.kcal - t.kcal > 200 ? sugerir({ metas, comido: t, refeicao: refeicaoAgora(), dia: diaDaSemana(h), perfil: e.perfil, trocas: e.cardapio.trocas }) : null;
   const melhora = ehHoje && plano && !impedido ? analisar(e, plano, h).pontos[0] : null;
   return <>
     <div className="cabeca-tela dia-nav"><div><h2 className="titulo-tela" tabIndex={-1}>{ehHoje ? 'Hoje' : dataCurta(data)}</h2><p className="data-hoje">{dataLonga(data)}</p></div><div className="linha"><Redondo icone="voltar" nome="Dia anterior" href={`#/hoje/${somarDias(data, -1)}`} />{!ehHoje && <Redondo icone="seta" nome="Dia seguinte" href={`#/hoje/${somarDias(data, 1)}`} />}</div></div>
@@ -42,6 +45,19 @@ export default function Hoje({ param }: { param?: string }) {
     </div><div>
       <section className="cartao agua"><div className="linha entre"><h3><Icone n="agua" /> Água</h3><p className="sem-margem"><strong>{n1(agua / 1000)}</strong>{metas && ` de ${n1(metas.agua / 1000)}`} L</p></div>{metas && <Trilho f={agua / metas.agua} />}<div className="linha mt-3"><button type="button" className="botao secundario" data-agua="250" onClick={() => E.beber(250, data)}>+ 250 ml</button><button type="button" className="botao secundario" onClick={() => E.beber(500, data)}>+ 500 ml</button>{agua > 0 && <button type="button" className="botao texto" onClick={() => E.beber(-250, data)}>− 250</button>}</div></section>
       <CartaoCardio data={data} />
+      {alertas.length>0 && <details className="cartao"><summary>Conferir registros ({alertas.length})</summary>
+        <p className="apoio">O diário mantém os valores originais. Toque no alimento para conferir.</p>
+        <ul>{alertas.map((a,i)=><li key={i}>{a}</li>)}</ul></details>}
+      {resto && resto.refeicoes.length>0 && <section className="cartao">
+        <h3>Restante do dia</h3>
+        <p>{resto.saldo>0 ? n0(resto.saldo)+' kcal até a meta.' : 'Você já atingiu a meta estimada.'} Não é preciso pular refeições para compensar.</p>
+        {resto.refeicoes.map(r=><details key={r.id} className="refeicao">
+          <summary>{E.nomeRefeicao(r.id)} · {n0(E.somar(r.itens).kcal)} kcal</summary>
+          <p>{r.nome}</p><ListaCurta itens={r.itens}/>
+          <button type="button" className="botao secundario" onClick={()=>incluirVarios(r.itens.map(i=>({...i,data,refeicao:r.id,origem:'cardapio'})),'Refeição registrada.')}>Comi isto</button>
+        </details>)}
+        <p className="apoio">Com essas sugestões, o dia fica {resto.diferenca===0?'na meta':n0(Math.abs(resto.diferenca))+' kcal '+(resto.diferenca>0?'abaixo':'acima')+' da meta'}. Só entra no diário o que você confirmar.</p>
+      </section>}
       {sugestao && <section className="cartao"><h3>Uma opção para {E.nomeRefeicao(sugestao.refeicao).toLowerCase()}</h3><p><strong>{sugestao.nome}</strong></p><ListaCurta itens={sugestao.itens} /><p className="apoio">{n0(E.somar(sugestao.itens).kcal)} kcal e {n0(E.somar(sugestao.itens).p)} g de proteína.</p><div className="linha"><button type="button" className="botao secundario" onClick={() => incluirVarios(sugestao.itens.map((i) => ({ ...i, data, refeicao: sugestao.refeicao, origem: 'cardapio' })), 'Entrou no dia.')}>Comi isto</button><a className="botao texto" href="#/plano">Ver o cardápio</a></div></section>}
       {melhora && <section className="cartao"><h3>O que melhorar</h3><Ponto p={melhora} /><a className="botao texto" href="#/evolucao">Ver tudo</a></section>}
       <a className="entrada" href="../#/hoje"><span className="marca-ic"><Icone n="pessoa" /></span><span><strong>Tatame</strong><span className="desc">Seus treinos e estudos de jiu-jitsu.</span></span><Icone n="seta" /></a>

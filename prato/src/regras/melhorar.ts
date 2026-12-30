@@ -3,6 +3,7 @@
 import type { ComId, Comida, Dia, Estado, GastoReal, Impedido, Melhora, Nutrientes, Pesagem, Plano, RitmoPeso } from '../tipos.ts';
 import { somarDias, inicioSemana, diferencaDias } from '../../../public/js/nucleo/datas.js';
 import { aguaDoDia, lista, medidas, somar } from '../nucleo/estado.ts';
+import { limitarGasto } from './plano.ts';
 import { alimento } from './alimentos.ts';
 import { devolver, semanaCardio } from './cardio.ts';
 import { FICA, gastoMedido, idade, repouso, ritmoPeso, serieGordura } from './corpo.ts';
@@ -67,7 +68,8 @@ export function analisar(estado: Estado, plano: Plano | Impedido | null, data: D
   }
   if (plano.faltaFita) add(90, 'fita', 'Falta medir a gordura', 'O peso sozinho não diz quanto é músculo, então o plano ainda não corta calorias.', 'Meça cintura e pescoço com uma fita métrica. Leva um minuto.', { href: '#/corpo' });
   // Peso parado: só com pesagem e anotação suficientes, e já com o gasto medido em você.
-  if (gasto.kcal && Math.abs(gasto.kcal - gastoDoPlano) > 120) add(60, 'ajuste', 'Seu gasto real parece diferente da conta', `Você comeu ${n0(gasto.comeu ?? 0)} kcal por dia em ${gasto.dias} dias e o peso mudou ${n1(gasto.ritmo ?? 0)} kg por semana. Isso aponta para ${n0(gasto.kcal)} kcal de gasto, e o plano usa ${n0(gastoDoPlano)}${cardioPorDia > 5 && !plano.medido ? ', com o seu cardio' : ''}.`, 'Use o gasto medido para refazer as metas. Se deixou de anotar coisas, ignore este aviso.', { usarGasto: gasto.kcal });
+  const ajustado = gasto.kcal ? Math.round(limitarGasto(plano.estimado.media,gasto.kcal)) : 0;
+  if (ajustado && Math.abs(ajustado - plano.gasto)>120 && Math.abs(gasto.kcal! - gastoDoPlano) > 120) add(60, 'ajuste', 'Seu gasto real parece diferente da conta', `Você comeu ${n0(gasto.comeu ?? 0)} kcal por dia em ${gasto.dias} dias e o peso mudou ${n1(gasto.ritmo ?? 0)} kg por semana. Isso aponta para ${n0(gasto.kcal!)} kcal de gasto, e o plano usa ${n0(gastoDoPlano)}${cardioPorDia > 5 && !plano.medido ? ', com o seu cardio' : ''}.`, 'Use o gasto medido para refazer as metas. Se deixou de anotar coisas, ignore este aviso.', { usarGasto: ajustado });
   if (pesos.filter((p) => p.data > somarDias(data, -14)).length < 3) add(40, 'pesar', 'Pese-se mais vezes', 'O peso sobe e desce até 2 kg só com água. Com poucas pesagens não dá para ver a direção.', 'Suba na balança 3 vezes por semana, ao acordar, e escreva “peso 80,5” no chat.', { href: '#/corpo' });
   if (pf.metaCardio) {
     const s = [7, 14].map((n) => semanaCardio(cardios, somarDias(data, -n)).vale);

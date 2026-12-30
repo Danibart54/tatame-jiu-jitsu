@@ -636,6 +636,27 @@
     "entrega": "Quadros com medidas e pendências.",
     "limite": "A visibilidade sozinha não valida o conteúdo."
    }
+  },
+  {
+   "n": 30,
+   "id": "auditor-nutricional",
+   "nome": "Auditor nutricional",
+   "fase": "controle",
+   "pergunta": "As porções e metas conferem com as fontes e os registros?",
+   "contesta": "fiscal-qualidade",
+   "roda": 3,
+   "generico": {
+    "id": "auditoria-quantitativa",
+    "nome": "Auditor de cálculos",
+    "missao": "Confere unidades, totais e estimativas.",
+    "passos": [
+     "Localize a fonte de cada quantidade.",
+     "Confira conversões e arredondamentos.",
+     "Reproduza a soma com exemplos fictícios."
+    ],
+    "entrega": "Cálculos reproduzíveis e divergências classificadas.",
+    "limite": "Uma estimativa depende da qualidade das entradas."
+   }
   }
  ]
 }

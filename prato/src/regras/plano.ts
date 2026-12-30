@@ -8,6 +8,7 @@ export const RITMOS: Record<Ritmo, [string, number]> = { leve: ['Leve', 0.0025],
 export const CONDICOES: Record<string, string> = {
   gestante: 'Gravidez ou amamentação', rim: 'Doença nos rins', diabetes: 'Diabetes com insulina ou remédio que baixa o açúcar', transtorno: 'Transtorno alimentar, agora ou no passado', coracao: 'Doença do coração ou pressão sem controle', cirurgia: 'Cirurgia bariátrica',
 };
+export const limitarGasto = (estimado:number, observado:number) => Math.min(estimado*1.2, Math.max(estimado*0.8,observado));
 export const DEFICIT_MAXIMO = 500, KCAL_POR_KG = 7700;
 /** Gordura em que emagrecer mais deixa de valer a pena, e a que já é sinal de alerta. */
 const MAGRO = { h: 10, m: 18 }, ALERTA = { h: 5, m: 12 };
@@ -36,7 +37,7 @@ export function montarPlano(perfil: Perfil, { peso, gordura = null, estimativa =
   const h = perfil.sexo === 'h', anos = idade(perfil.nascimento, data), avisos: string[] = [], magra = gordura == null ? null : massaMagra(peso, gordura), minimo = MAGRO[perfil.sexo];
   const estimado = gastoDiario({ ...perfil, peso, anos, gordura });
   // O gasto medido em você vale mais do que a fórmula, mas só até 20% de distância dela: anotação incompleta derruba o número.
-  const media = perfil.gastoMedido ? Math.min(estimado.media * 1.2, Math.max(estimado.media * 0.8, perfil.gastoMedido)) : estimado.media;
+  const media = perfil.gastoMedido ? limitarGasto(estimado.media, perfil.gastoMedido) : estimado.media;
   let objetivo: Objetivo = perfil.objetivo, mudanca = 0;
   // Sem a gordura não dá para saber se há o que perder: o peso sozinho confunde músculo com gordura.
   const faltaFita = objetivo === 'perder' && magra == null, magro = gordura != null && gordura < minimo, naMeta = perfil.metaPeso && peso <= perfil.metaPeso;

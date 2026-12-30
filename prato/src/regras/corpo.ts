@@ -83,9 +83,18 @@ export function ritmoPeso(pesos: Pesagem[], data: Dia, dias = 28): RitmoPeso | n
  * Só vale com 14 dias, 10 deles anotados por inteiro (acima de metade do repouso), e peso acompanhado.
  */
 export function gastoMedido({ kcalPorDia, pesos, data, repouso: r }: { kcalPorDia: Record<Dia, number>; pesos: Pesagem[]; data: Dia; repouso: number }): GastoReal {
-  const ritmo = ritmoPeso(pesos, data, 28);
-  const dias = Object.entries(kcalPorDia).filter(([d, k]) => d > somarDias(data, -28) && d < data && k > r * 0.5);
-  if (!ritmo || ritmo.dias < 13 || dias.length < 10) return { falta: { dias: Math.max(0, 10 - dias.length), pesagens: Math.max(0, 4 - (ritmo?.pesagens ?? pesos.filter((p) => p.data > somarDias(data, -28)).length)) } };
+  // Um peso por data. Comida e variação do peso precisam cobrir o mesmo intervalo.
+  const desde = somarDias(data,-28);
+  const validos = pesos.filter(p=>p.data>=desde && p.data<=data && p.peso>0 && Number.isFinite(p.peso));
+  const serie = [...new Map(validos.map(p=>[p.data,p])).values()].sort((a,b)=>a.data.localeCompare(b.data));
+  const ritmo = ritmoPeso(serie,data,29);
+  const inicio = serie[0]?.data ?? somarDias(data,-14), fim = serie.length>1 ? serie.at(-1)!.data : data;
+  const dias = Object.entries(kcalPorDia).filter(([d,k])=>d>=inicio && d<=fim && d<data && Number.isFinite(k) && k>r*0.5);
+  const minimo = Math.max(10,Math.ceil((diferencaDias(inicio,fim)+(fim===data?0:1))*0.7));
+  if (!ritmo || ritmo.dias<13 || dias.length<minimo) return { falta:{dias:Math.max(0,minimo-dias.length),pesagens:Math.max(0,4-serie.length)} };
   const media = dias.reduce((s, [, k]) => s + k, 0) / dias.length;
-  return { kcal: Math.round(media - ritmo.semana * 7700 / 7), comeu: Math.round(media), ritmo: ritmo.semana, dias: dias.length };
+  const kcal = Math.round(media - ritmo.semana * 7700 / 7);
+  if (kcal < r || kcal > 8000 || Math.abs(ritmo.semana)>serie.at(-1)!.peso*0.01)
+    return { aviso:'Variação de peso ou gasto fora da faixa de ajuste. Confira os registros com um nutricionista antes de alterar a meta.' };
+  return { inicio, fim, kcal, comeu: Math.round(media), ritmo: ritmo.semana, dias: dias.length };
 }

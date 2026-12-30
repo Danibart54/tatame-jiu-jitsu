@@ -1,4 +1,6 @@
 // Folhas de comida: buscar e incluir, ajustar a quantidade, cadastrar alimento e ler foto. Usadas por Hoje, Conversa e Plano.
+import { alternativas } from '../regras/nutricao.ts';
+import { folhaReceita } from './Receita.tsx';
 import { useState, type FormEvent, type SelectHTMLAttributes } from 'react';
 import type { Alimento, AlimentoMeu, Comida, Dia, Lido, Nutrientes, Porcao, RefeicaoId } from '../tipos.ts';
 import * as E from '../nucleo/estado.ts';
@@ -22,8 +24,23 @@ export const valorDe = (e: FormEvent<HTMLFormElement>, nome: string) => (e.curre
 const semPonto = (v: number) => n1(v).replace('.', '');
 
 // ---------- quantidade ----------
-interface QuantidadeProps { a: Alimento; gramas: number; refeicao: RefeicaoId; botao: string; excluir?: () => void; pronto: (gramas: number, refeicao: RefeicaoId, estimada:boolean) => void }
-function Quantidade({ a, gramas, refeicao, botao, excluir, pronto }: QuantidadeProps) {
+function Trocas({id,porcao,refeicao}:{id:string;porcao:Porcao;refeicao:RefeicaoId}){
+  const opcoes=alternativas(porcao,E.obter().perfil.evitar);
+  if (!opcoes.length) return null;
+  return <details className="mt-2"><summary>Trocar por calorias equivalentes</summary>
+    <p className="apoio">Peso do alimento pronto. Proteína e outros nutrientes podem mudar.</p>
+    <ul className="lista">{opcoes.map(i=><li key={i.alimentoId}><Item nome={i.nome}
+      meta={n0(i.gramas)+' g · '+n0(i.kcal)+' kcal · '+n1(i.p)+' g de proteína'}
+      onClick={()=>{
+        const antes=E.obter().comidas[id];
+        if(!antes || antes.excluido) return;
+        E.guardar('comidas',{...i,data:antes.data,refeicao,origem:'troca',estimada:true},id);
+        fecharFolha();
+        toast('Troca registrada.',{texto:'Desfazer',fazer:()=>E.guardar('comidas',antes,id)});
+      }}/></li>)}</ul></details>;
+}
+interface QuantidadeProps { registro?:string; a: Alimento; gramas: number; refeicao: RefeicaoId; botao: string; excluir?: () => void; pronto: (gramas: number, refeicao: RefeicaoId, estimada:boolean) => void }
+function Quantidade({ registro, a, gramas, refeicao, botao, excluir, pronto }: QuantidadeProps) {
   const m = medidasDe(a);
   // Abre na medida de cozinha quando a quantidade bate certo com ela.
   const [md, setMd] = useState(() => Math.max(0, m.findIndex(([n, g], k) => k > 0 && ['unidade', 'fatia', 'filé', 'concha', 'colher de sopa', 'scoop', 'copo'].includes(n) && Math.abs(gramas / g - Math.round(gramas / g * 2) / 2) < 0.02 && gramas / g <= 12)));
@@ -34,6 +51,7 @@ function Quantidade({ a, gramas, refeicao, botao, excluir, pronto }: QuantidadeP
       <div><label className="campo" htmlFor="md">Medida</label><select id="md" value={md} onChange={(e) => { const novo = +e.target.value; setQt(semPonto(total / m[novo][1])); setMd(novo); }}>{m.map(([n, g], i) => <option key={n} value={i}>{n === 'g' ? 'gramas' : `${n} (${n === 'ml' ? g.toLocaleString('pt-BR') : n1(g)} g)`}</option>)}</select></div></div>
     <label className="campo" htmlFor="rf">Refeição</label><Refeicoes id="rf" value={rf} onChange={(e) => setRf(e.target.value as RefeicaoId)} />
     <Nutri de={calcular(a, total)} />
+    {registro && total>0 && total<=5000 && <Trocas id={registro} porcao={item(a,total)} refeicao={rf}/>}
     <div className="linha"><button className="botao">{botao}</button>{excluir && <button type="button" className="botao perigo" onClick={() => { fecharFolha(); excluir(); }}>Excluir</button>}</div>
   </form>;
 }
@@ -43,9 +61,9 @@ export function editarComida(id: string) {
   const x = E.lista('comidas').find((i) => i.id === id);
   if (!x) return;
   // Alimento que saiu da base (ou veio de outro aparelho) ainda pode ser ajustado: a conta sai do próprio registro.
-  const f = x.gramas ? 100 / x.gramas : 0, a: Alimento = alimento(x.alimentoId) ?? { id: x.alimentoId, n: x.nome, g: [x.kcal * f, x.p * f, x.c * f, x.g * f, x.fibra * f], m: {} };
+  const f = x.gramas ? 100 / x.gramas : 0, a: Alimento = (E.lista("alimentos").some(m=>m.id===x.alimentoId && m.preparo) ? undefined : alimento(x.alimentoId)) ?? { id: x.alimentoId, n: x.nome, g: [x.kcal * f, x.p * f, x.c * f, x.g * f, x.fibra * f], m: {} };
   folhaQuantidade(a, {
-    gramas: x.gramas, refeicao: x.refeicao, botao: 'Salvar',
+    registro:id, gramas: x.gramas, refeicao: x.refeicao, botao: 'Salvar',
     excluir: () => { E.excluir('comidas', id); toast(`${x.nome} saiu do dia.`, { texto: 'Desfazer', fazer: () => E.guardar('comidas', x, id) }); },
     pronto: (g, refeicao, estimada) => E.guardar('comidas', { ...x, estimada, ...item(a, g), nome: x.nome, refeicao }, id),
   });
@@ -79,7 +97,7 @@ function Busca({ data, refeicao, texto, aoEscolher }: BuscaProps) {
   const procurarFora = async () => { setBuscando(true); try { setWeb((await IA.produtos(t)).produtos); } catch (e) { toast((e as Error).message); } finally { setBuscando(false); } };
   return <>
     <Campo id="bq" nome="Buscar alimento" type="search" placeholder="Ex.: frango grelhado" value={q} autoFocus onChange={(e) => { setQ(e.target.value); setWeb(null); }} />
-    <div className="chips rolavel mt-2">{!aoEscolher && <button type="button" className="chip" onClick={() => folhaFoto({ data, refeicao })}><Icone n="camera" /> Foto do prato</button>}<button type="button" className="chip" data-codigo onClick={() => folhaCodigo(escolher)}><Icone n="codigo" /> Código de barras</button><button type="button" className="chip" onClick={() => folhaCadastro({ nome: t }, escolher)}><Icone n="mais" /> Cadastrar</button></div>
+    <div className="chips rolavel mt-2"><button type="button" className="chip" onClick={()=>folhaReceita({pronto:escolher})}>Nova receita</button>{!aoEscolher && <button type="button" className="chip" onClick={() => folhaFoto({ data, refeicao })}><Icone n="camera" /> Foto do prato</button>}<button type="button" className="chip" data-codigo onClick={() => folhaCodigo(escolher)}><Icone n="codigo" /> Código de barras</button><button type="button" className="chip" onClick={() => folhaCadastro({ nome: t }, escolher)}><Icone n="mais" /> Cadastrar</button></div>
     {web ? (web.length ? <><h3 className="grupo-titulo">Produtos</h3><ul className="lista">{web.map((p) => <li key={p.codigo}><Item nome={p.nome} meta={`${n0(p.kcal)} kcal em 100 g · proteína ${n1(p.p)} g`} fim={<Icone n="mais" />} data-p={p.codigo} onClick={() => escolher(guardarProduto(p))} /></li>)}</ul><p className="apoio">Dados do Open Food Facts, preenchidos pela comunidade. Confira com o rótulo.</p></> : <p className="vazio">Nenhum produto encontrado.</p>) : <>
       {prontas.length > 0 && <><h3 className="grupo-titulo">Suas refeições prontas</h3><ul className="lista">{prontas.map((p) => <li key={p.id}><Item nome={p.nome} meta={`${p.itens.length} itens · ${n0(E.somar(p.itens).kcal)} kcal`} fim={<Icone n="mais" />} onClick={() => { fecharFolha(); incluirVarios(p.itens.map((i) => ({ ...i, data, refeicao, origem: 'pronta' })), `${p.nome}: ${n0(E.somar(p.itens).kcal)} kcal.`); }} /></li>)}</ul></>}
       {!t && achados.length > 0 && <h3 className="grupo-titulo">Recentes</h3>}

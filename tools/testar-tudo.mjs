@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 const raiz = fileURLToPath(new URL('..', import.meta.url));
 const unidade = readdirSync(new URL('testes/', import.meta.url)).filter(n => n.endsWith('.test.mjs')).map(n => 'tools/testes/' + n);
 export const ETAPAS = [
+  ['Auditoria nutricional do Prato', ['tools/prato/auditar.mjs']],
   ['Arquivos do app', ['tools/checar-app.mjs']],
   ['Interface montada das fontes atuais', ['tools/interface.mjs']],
   ['Segredos e dados pessoais', ['tools/vigiar.mjs']],

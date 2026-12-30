@@ -8,6 +8,7 @@ import { PONTOS } from '../regras/rever.ts';
 import type { AlimentoMeu, Apagado, Atividade, Cardio, Colecao, Colecoes, Comida, ComId, Dia, Editado, Estado, Guardado, Medida, NivelCardio, Nutrientes, Perfil, PontoRevisto, Pronta, RefeicaoId, Revisao, TipoDia } from '../tipos.ts';
 import { hoje } from '../../../public/js/nucleo/datas.js';
 
+import { receita } from '../regras/nutricao.ts';
 export const CHAVE = chaveLocal('prato.dados.v1');
 export const VERSAO = 1;
 export const REFEICOES: [RefeicaoId, string][] = [['cafe', 'Café da manhã'], ['lanche1', 'Lanche da manhã'], ['almoco', 'Almoço'], ['lanche2', 'Lanche da tarde'], ['jantar', 'Jantar'], ['ceia', 'Ceia']];
@@ -37,7 +38,14 @@ const REGRAS: { [C in Colecao]: (x: Solto) => Colecoes[C] | null } = {
     return { kcal:num(x.kcal), p:num(x.p), c:num(x.c), g:num(x.g), fibra:num(x.fibra), agua:num(x.agua), cardio:num(x.cardio), peso:num(x.peso), tipo:x.tipo, objetivo };
   },
   agua: (x) => ({ ml: num(x.ml, 10000) }),
-  alimentos: (x): AlimentoMeu => ({ nome: texto(x.nome) || 'Alimento meu', porcao: num(x.porcao, 3000) || 100, ...nutri(x), codigo: typeof x.codigo === 'string' && /^\d{6,14}$/.test(x.codigo) ? x.codigo : '', fonte: texto(x.fonte, 40) }),
+  alimentos: (x): AlimentoMeu | null => {
+    if (objeto(x.preparo)) {
+      const { ingredientes, rendimento, porcoes } = x.preparo;
+      if (!Array.isArray(ingredientes) || !ingredientes.every(objeto)) return null;
+      return receita(texto(x.nome), ingredientes.map(i=>({nome:texto(i.nome), alimentoId:idOu(i.alimentoId), gramas:num(i.gramas), ...nutri(i)})), Number(rendimento), Number(porcoes));
+    }
+    return { nome: texto(x.nome) || 'Alimento meu', porcao: num(x.porcao, 3000) || 100, ...nutri(x), codigo: typeof x.codigo === 'string' && /^\d{6,14}$/.test(x.codigo) ? x.codigo : '', fonte: texto(x.fonte, 40) };
+  },
   prontas: (x): Pronta => ({ nome: texto(x.nome, 60) || 'Refeição', itens: (Array.isArray(x.itens) ? x.itens : []).filter(objeto).slice(0, 30).map((i) => ({ nome: texto(i.nome), gramas: num(i.gramas, 5000), alimentoId: idOu(i.alimentoId), ...nutri(i) })) }),
   dias: (x) => ({ tipo: (['treino', 'descanso'] as const).find((t) => t === x.tipo) ?? ('' as TipoDia | '') }),
   revisoes: (x): Revisao | null => { const l = (y: unknown) => (Array.isArray(y) ? y : []); return ehDia(x.data) ? { data: x.data, pontos: (Object.keys(PONTOS) as PontoRevisto[]).filter((k) => l(x.pontos).includes(k)), texto: texto(x.texto, 400), mudancas: l(x.mudancas).filter((m) => typeof m === 'string').slice(0, 12).map((m) => texto(m, 80)) } : null; },

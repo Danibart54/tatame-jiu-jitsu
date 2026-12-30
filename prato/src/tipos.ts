@@ -23,7 +23,7 @@ export type Guardado<T> = (T & Editado) | Apagado;
 
 export interface Comida extends Porcao { estimada?: boolean; data: Dia; refeicao: RefeicaoId; origem: string }
 export interface Medida { data: Dia; peso?: number; cintura?: number; pescoco?: number; quadril?: number; gordura?: number; metodo?: string }
-export interface AlimentoMeu extends Nutrientes { nome: string; porcao: number; codigo: string; fonte: string }
+export interface AlimentoMeu extends Nutrientes { preparo?: { ingredientes: Porcao[]; rendimento: number; porcoes: number }; nome: string; porcao: number; codigo: string; fonte: string }
 export type Atividade = 'caminhada' | 'corrida' | 'bicicleta' | 'ergometrica' | 'eliptico' | 'remo' | 'escada' | 'corda' | 'natacao' | 'outro';
 export type NivelCardio = 'leve' | 'moderado' | 'forte';
 /** `kcal`: o que gastou além do repouso, com o peso daquele dia. */
@@ -56,7 +56,7 @@ export interface Ponto { data: Dia; valor: number }
 export interface Serie { metodo: string; pontos: Ponto[] }
 export interface Pesagem { data: Dia; peso: number }
 export interface RitmoPeso { semana: number; pesagens: number; dias: number }
-export interface GastoReal { kcal?: number; comeu?: number; ritmo?: number; dias?: number; falta?: { dias: number; pesagens: number } }
+export interface GastoReal { inicio?:Dia; fim?:Dia; aviso?:string; kcal?: number; comeu?: number; ritmo?: number; dias?: number; falta?: { dias: number; pesagens: number } }
 
 export interface Melhora { forca: number; id: string; titulo: string; motivo: string; acao: string; href?: string; usarGasto?: number }
 export interface ItemCardapio extends Porcao { chave: string; grupo: Grupo; /** O que cabe no lugar dele nesta refeição. */ opcoes: string[] }
