@@ -89,8 +89,8 @@ Rascunhos de quiz ficam em `inbox/quiz/bloco-NN.json` (um por bloco) e entram co
 
 ## Regras do Prato
 - **Identidade própria** (pedido do dono, 29/12/2026): louça branca sobre toalha xadrez, verde-couve, Bricolage e Figtree. Nada do CSS nem das cores do Tatame. Celular primeiro, tema escuro inclusive.
-- **Nada de IMC, em lugar nenhum** (regra do dono, 29/12/2026): ele confunde músculo com gordura. Repouso, proteína, piso, meta de peso e travas saem da massa magra. Sem gordura medida, o plano não corta calorias: pede a fita.
-- **O diário aceita tudo; a dieta tem travas** (`regras/plano.ts`): corte de até 500 kcal e 0,7% do peso por semana, nunca abaixo do repouso nem de 30 kcal por kg de massa magra. Menor de 18, gestante, doença ou transtorno alimentar: o app só registra. Não afrouxe sem fonte nova em `regras/fontes.ts`.
+- **Nada de IMC, em lugar nenhum** (regra do dono, 29/12/2026): ele confunde músculo com gordura. Repouso, proteína, piso, meta de peso e travas saem da massa magra. Sem saber a gordura, o plano não corta calorias: pede a fita ou a estimativa da pessoa, que vale só até haver medida (30/12/2026).
+- **O diário aceita tudo; a dieta tem travas** (`regras/plano.ts`): corte de até 500 kcal e 0,7% do peso por semana, nunca abaixo do repouso nem de 30 kcal por kg de massa magra. Menor de 18, gestante, doença ou transtorno alimentar: o app só registra. Não afrouxe sem fonte nova em `regras/fontes.ts`. O gasto total fica a até 12% da equação oficial de 2023 (há teste).
 - **A IA nunca dá nutriente nem muda o plano.** Ela diz nome e gramas, a tabela calcula e a pessoa confere. A leitura de foto do corpo é uma faixa, fora dos gráficos.
 - **Fotos do corpo ficam só no aparelho** (IndexedDB): fora da nuvem, do backup e do repositório. Só saem quando a pessoa pede a leitura e confirma, a cada vez.
 - O que não está na tabela volta como dúvida, com opções. Porção não dita aparece como “porção estimada”.

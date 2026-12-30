@@ -62,7 +62,7 @@ export function analisar(estado: Estado, plano: Plano | Impedido | null, data: D
   if (gasto.kcal && Math.abs(gasto.kcal - plano.gasto) > 120) add(60, 'ajuste', 'Seu gasto real parece diferente da conta', `Você comeu ${n0(gasto.comeu ?? 0)} kcal por dia em ${gasto.dias} dias e o peso mudou ${n1(gasto.ritmo ?? 0)} kg por semana. Isso aponta para ${n0(gasto.kcal)} kcal de gasto, e o plano usa ${n0(plano.gasto)}.`, 'Use o gasto medido para refazer as metas. Se deixou de anotar coisas, ignore este aviso.', { usarGasto: gasto.kcal });
   if (pesos.filter((p) => p.data > somarDias(data, -14)).length < 3) add(40, 'pesar', 'Pese-se mais vezes', 'O peso sobe e desce até 2 kg só com água. Com poucas pesagens não dá para ver a direção.', 'Suba na balança 3 vezes por semana, ao acordar, e escreva “peso 80,5” no chat.', { href: '#/corpo' });
   // A fita conta o que a balança esconde.
-  const g = serieGordura(ms, pf)[0]?.pontos.filter((x) => x.data > somarDias(data, -60)) ?? [];
+  const g = serieGordura(ms, pf).find((s) => s.metodo !== 'estimativa')?.pontos.filter((x) => x.data > somarDias(data, -60)) ?? [];
   const cintura = ms.flatMap((m) => (m.cintura && m.data > somarDias(data, -60) ? [{ data: m.data, cintura: m.cintura }] : [])), fim = cintura.at(-1), ultimaG = g.at(-1);
   if (g.length >= 2 && ultimaG && ritmo && Math.abs(ritmo.semana) < 0.15 && ultimaG.valor <= g[0].valor - 1) boas.push(`Peso igual e gordura caindo (${n1(g[0].valor)}% para ${n1(ultimaG.valor)}%): sinal de troca de gordura por músculo.`);
   if (cintura.length >= 2 && fim && fim.cintura <= cintura[0].cintura - 1) boas.push(`Cintura ${n1(cintura[0].cintura - fim.cintura)} cm menor em ${diferencaDias(cintura[0].data, fim.data)} dias.`);

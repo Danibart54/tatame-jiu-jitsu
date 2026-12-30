@@ -1,6 +1,6 @@
 // Do perfil às metas do dia, com travas de saúde. Funções puras; cada número tem fonte em fontes.js.
 import type { Dia, Impedido, Metas, Objetivo, Perfil, Plano, Ritmo } from '../tipos.ts';
-import { gastoDiario, idade, massaMagra } from './corpo.ts';
+import { FICA, gastoDiario, idade, massaMagra } from './corpo.ts';
 
 export const OBJETIVOS: Record<Objetivo, string> = { perder: 'Perder gordura', manter: 'Manter o peso', ganhar: 'Ganhar músculo' };
 /** Parte do peso por semana. O estudo com atletas que perderam 0,7% ganhou massa magra; o de 1,4%, não. */
@@ -29,7 +29,7 @@ export const perfilCompleto = (p: Perfil, peso: number) => !!(p.sexo && p.nascim
  * Metas do dia. `gordura` é a porcentagem medida (fita, balança, dobras), ou null. Tudo que depende do corpo sai da massa magra.
  * Devolve { impedido } ou { kcal, treino, descanso, p, g, fibra, agua, gasto, avisos, conta }.
  */
-export function montarPlano(perfil: Perfil, { peso, gordura = null, data }: { peso: number; gordura?: number | null; data: Dia }): Plano | Impedido | null {
+export function montarPlano(perfil: Perfil, { peso, gordura = null, estimativa = false, data }: { peso: number; gordura?: number | null; estimativa?: boolean; data: Dia }): Plano | Impedido | null {
   if (!perfilCompleto(perfil, peso) || !perfil.sexo || !perfil.objetivo) return null;
   const impedido = impedimentos(perfil, gordura, data);
   if (impedido.length) return { impedido };
@@ -40,10 +40,11 @@ export function montarPlano(perfil: Perfil, { peso, gordura = null, data }: { pe
   let objetivo: Objetivo = perfil.objetivo, mudanca = 0;
   // Sem a gordura não dá para saber se há o que perder: o peso sozinho confunde músculo com gordura.
   const faltaFita = objetivo === 'perder' && magra == null, magro = gordura != null && gordura < minimo, naMeta = perfil.metaPeso && peso <= perfil.metaPeso;
-  if (faltaFita) { avisos.push('Para cortar calorias com segurança, preciso saber quanto do seu peso é músculo. Meça cintura e pescoço em Corpo. Até lá, o plano é manter.'); objetivo = 'manter'; } else if (objetivo === 'perder' && (magro || naMeta)) {
+  if (faltaFita) { avisos.push('Para cortar calorias com segurança, preciso saber quanto do seu peso é músculo. Meça cintura e pescoço, ou diga no perfil a gordura que você acha que tem. Até lá, o plano é manter.'); objetivo = 'manter'; } else if (objetivo === 'perder' && (magro || naMeta)) {
     avisos.push(magro ? 'Sua gordura medida já está baixa. Emagrecer mais custa músculo, energia e hormônio: o plano ficou em manter.' : 'Você chegou ao peso da meta: o plano passou a manter.');
     objetivo = 'manter';
   }
+  if (gordura != null && estimativa) avisos.push(`Os ${String(gordura).replace('.', ',')}% de gordura são estimativa sua. Quando medir cintura e pescoço, a medida passa a valer.`);
   const menorMeta = magra == null ? 0 : magra / (1 - minimo / 100);
   if (perfil.objetivo === 'perder' && perfil.metaPeso && perfil.metaPeso < menorMeta) avisos.push(`Com a sua massa magra, chegar a ${String(perfil.metaPeso).replace('.', ',')} kg custaria músculo. Use pelo menos ${Math.ceil(menorMeta)} kg.`);
   if (objetivo === 'perder') {
@@ -53,7 +54,7 @@ export function montarPlano(perfil: Perfil, { peso, gordura = null, data }: { pe
   } else if (objetivo === 'ganhar') mudanca = media * 0.1;
 
   // Pisos: nunca abaixo do repouso, nem deixando menos de 30 kcal por kg de massa magra depois de pagar o treino.
-  const piso = Math.max(estimado.repouso, magra == null ? 0 : 30 * magra + estimado.treino * perfil.treinosSemana / 7);
+  const piso = Math.max(estimado.repouso, magra == null ? 0 : 30 * magra + estimado.treino / FICA * perfil.treinosSemana / 7);
   let kcal = media + mudanca;
   if (kcal < piso) { kcal = Math.min(piso, media); if (objetivo === 'perder') avisos.push('Subi as calorias até o mínimo que protege hormônio, osso e treino. A perda fica mais lenta, e tudo bem.'); }
   kcal = arred(kcal, 10);
