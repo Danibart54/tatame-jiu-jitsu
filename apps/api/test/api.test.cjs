@@ -60,7 +60,9 @@ async function request(
 }
 test('catálogo, pesquisa, relações e documentação', async () => {
   const c = await request('catalog');
-  assert.deepEqual([c.techniques, c.questions, c.videos], [500, 4020, 799]);
+  for (const key of ['techniques', 'questions', 'videos']) {
+    assert.equal(c[key], data[key].length, key);
+  }
   const found = await request('techniques?q=triangulo&limit=2');
   assert.equal(found.items.length, 2);
   assert.ok(found.total >= 2);

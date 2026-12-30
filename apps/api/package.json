@@ -11,7 +11,7 @@
     "dev": "npm run build && npm start",
     "migrate": "prisma migrate deploy",
     "import": "node dist/import.js",
-    "test": "npm run build && node --test test/*.test.cjs",
+    "test": "npm run build && node --test --test-concurrency=1 test/*.test.cjs",
     "worker": "node dist/worker.js",
     "student": "node dist/student-file.js",
     "openapi": "node dist/openapi.js"

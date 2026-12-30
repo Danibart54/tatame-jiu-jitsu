@@ -32,6 +32,14 @@ npm run openapi
 npm start
 ```
 
+### Conferência do catálogo e testes locais
+
+Use um PostgreSQL descartável em localhost para `npm test`. Cada arquivo cria seu próprio esquema, mas os bloqueios consultivos do catálogo são compartilhados pelo banco inteiro. Por isso, o comando executa os arquivos em sequência. Os testes de requisições concorrentes continuam enviando as chamadas em paralelo.
+
+O teste da API compara os totais retornados com os dados que foram importados. Após o build, rode também `node ops/catalog-guard.cjs` para conferir as identidades de técnicas, perguntas, vídeos e relações contra o manifesto versionado. Se a curadoria alterar o conjunto de perguntas, confira os IDs adicionados e removidos e os motivos da mudança. Depois de confirmar a alteração, execute `node ops/catalog-guard.cjs --record`, revise o diff de `ops/catalog.json` e rode a conferência novamente.
+
+### Importação
+
 Em PowerShell, use `$env:ALLOW_CATALOG_IMPORT="yes"` na sessão antes de `npm.cmd run import`. O importador compara as perguntas dos nove pacotes aos dados publicados. Ele substitui o catálogo em uma transação, preservando treinos, tentativas, fila e decisões. O mesmo checksum evita o reprocessamento. As perguntas mantêm os IDs originais e as alternativas mantêm a ordem. Os testes criam e removem um esquema aleatório em PostgreSQL local. As chamadas aos provedores externos são simuladas.
 
 A documentação interativa fica em http://127.0.0.1:3000/docs no desenvolvimento. O contrato para o React é [openapi.json](openapi.json). Gere novamente depois de alterar os DTOs. O modo de produção desativa a interface Swagger. O limite local é de 120 requisições por minuto por IP e rota. O corpo aceita até 64 KiB. Configure as origens exatas em CORS_ORIGINS, separadas por vírgula. Em múltiplas réplicas, centralize a limitação de acesso no gateway.
