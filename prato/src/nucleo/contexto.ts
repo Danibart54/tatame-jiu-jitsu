@@ -61,7 +61,7 @@ export function registrarMeta() {
     if (atual && !atual.excluido) E.excluir('metas', data);
     return;
   }
-  const alvo = { ...metasDoDia(data)!, tipo:tipoDoDia(data).tipo, peso:E.ultima('peso')?.peso ?? 0, objetivo:plano.objetivo };
+  const alvo = { ...metasDoDia(data)!, gasto:plano.gasto, tipo:tipoDoDia(data).tipo, peso:E.ultima('peso')?.peso ?? 0, objetivo:plano.objetivo };
   if (!atual || atual.excluido || Object.entries(alvo).some(([k,v]) => atual[k as keyof typeof alvo] !== v))
     E.guardar('metas', alvo, data);
 }

@@ -3,7 +3,7 @@
 import * as T from '../../public/js/nucleo/estado.js';
 import * as S from '../../public/js/nucleo/sincronizacao.js';
 import { criarArmazenamento, lerLocal, registrarErro } from '../../public/js/nucleo/armazenamento.js';
-import { base, carregarBase } from '../../public/js/nucleo/dados.js';
+import { base, carregarBase, nomeBloco } from '../../public/js/nucleo/dados.js';
 import { focoDoDia } from '../../public/js/regras/foco.js';
 import { exameAtivo } from '../../public/js/regras/exame.js';
 import type { Dia } from '../../prato/src/tipos.ts';
@@ -13,7 +13,7 @@ export interface Corpo { sono?: number; energia?: number; dor?: number }
 export interface Foco { id: string; tipo: string; motivo: string; acao: string; nome: string }
 export interface Semana { treinos: number; estudos: number; mobilidade: number; metaTreinos: number; metaEstudos: number; metaMobilidade: number; cumprida: boolean; pausa: string | null }
 export interface SemanaSerie { seg: Dia; treinos: number; horas: number; dominadas: number; acerto: number | null }
-interface EstadoTatame { treinos: Treino[]; analises: { data: Dia; tecnicaId: string }[]; pesos: { data: Dia; kg: number }[]; alem: { dias: Record<Dia, Corpo> }; config: { exame?: unknown } }
+interface EstadoTatame { progresso:Record<string,{dominada?:boolean;dominadaEm?:Dia}>; treinos: Treino[]; analises: { data: Dia; tecnicaId: string; acertos:number; total:number; revisao?:boolean; treino?:boolean }[]; pesos: { data: Dia; kg: number }[]; alem: { dias: Record<Dia, Corpo> }; config: { exame?: unknown } }
 
 const estado = () => T.obter() as unknown as EstadoTatame;
 export const mudouFora = () => lerLocal('tatame.progresso.v1')?.atualizadoEm !== T.obter().atualizadoEm;
@@ -57,3 +57,29 @@ export async function abrir(aoMudar: () => void) {
   S.aoMudarSituacao(aoMudar);
 }
 export const sincronizar = () => S.iniciarSincronizacao();
+
+export function desempenho(inicio:Dia,fim:Dia){
+  const ficha=(id:string)=>(base.porId as Map<string,{nome:string;bloco:number}>).get(id);
+  const sessoes=treinos().filter(t=>t.data>=inicio && t.data<=fim);
+  const placar=T.finalizacoes(sessoes) as Record<'eu'|'sofri',{total:number;golpes:[string,number][];posicoes:[string,number][]}>;
+  const destacar=(lado:typeof placar.eu)=>{
+    const golpe=lado.golpes.find(([id])=>ficha(id));
+    return {total:lado.total, principal:golpe?{nome:ficha(golpe[0])!.nome,n:golpe[1]}:null,posicao:lado.posicoes[0]};
+  };
+  const grupos=new Map<string,{nome:string;acertos:number;total:number}>();
+  let total=0,acertos=0,revisadas=0,retidas=0;
+  for(const a of estado().analises){
+    if(a.data<inicio || a.data>fim || !a.total) continue;
+    total+=a.total; acertos+=a.acertos;
+    if(a.revisao){revisadas+=a.total;retidas+=a.acertos;}
+    const nome=nomeBloco(ficha(a.tecnicaId)?.bloco ?? -1)||'Outras técnicas';
+    const g=grupos.get(nome)??{nome,acertos:0,total:0};
+    g.acertos+=a.acertos; g.total+=a.total; grupos.set(nome,g);
+  }
+  return {fez:destacar(placar.eu),sofreu:destacar(placar.sofri),placares:sessoes.filter(t=>'placar' in t && t.placar).length,
+    total,acertos,revisadas,retidas,grupos:[...grupos.values()].sort((a,b)=>a.acertos/a.total-b.acertos/b.total)};
+}
+
+export function novosDominios(inicio:Dia,fim:Dia){
+  return Object.values(estado().progresso).filter(p=>p.dominada && p.dominadaEm && p.dominadaEm>=inicio && p.dominadaEm<=fim).length;
+}

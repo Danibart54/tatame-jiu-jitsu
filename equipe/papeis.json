@@ -657,6 +657,90 @@
     "entrega": "Cálculos reproduzíveis e divergências classificadas.",
     "limite": "Uma estimativa depende da qualidade das entradas."
    }
+  },
+  {
+   "n": 31,
+   "id": "analista-evolucao",
+   "nome": "Analista de evolução",
+   "fase": "controle",
+   "pergunta": "Os períodos e as médias são comparáveis?",
+   "contesta": "fiscal-qualidade",
+   "roda": 3,
+   "generico": {
+    "id": "series-temporais",
+    "nome": "Analista de evolução",
+    "missao": "Separe registros parciais e dias válidos.",
+    "passos": [
+     "Separe registros parciais e dias válidos.",
+     "Compare períodos de mesma duração.",
+     "Confira a meta salva em cada data."
+    ],
+    "entrega": "Resumo com critérios e limites da análise.",
+    "limite": "Lacunas devem ficar visíveis."
+   }
+  },
+  {
+   "n": 32,
+   "id": "analista-recuperacao",
+   "nome": "Analista de recuperação",
+   "fase": "controle",
+   "pergunta": "A carga recente pede uma pausa?",
+   "contesta": "fiscal-qualidade",
+   "roda": 3,
+   "generico": {
+    "id": "carga-e-pausas",
+    "nome": "Analista de recuperação",
+    "missao": "Conte os registros completos dos últimos sete dias.",
+    "passos": [
+     "Conte os registros completos dos últimos sete dias.",
+     "Dê prioridade à dor relatada.",
+     "Sinalize valores baixos sem inferir diagnóstico."
+    ],
+    "entrega": "Resumo com critérios e limites da análise.",
+    "limite": "Dados incompletos não autorizam aumentar a carga."
+   }
+  },
+  {
+   "n": 33,
+   "id": "analista-desempenho-integrado",
+   "nome": "Analista de desempenho integrado",
+   "fase": "controle",
+   "pergunta": "A relação observada tem amostra suficiente?",
+   "contesta": "fiscal-qualidade",
+   "roda": 3,
+   "generico": {
+    "id": "associacoes",
+    "nome": "Analista de desempenho integrado",
+    "missao": "Associe cada evento à véspera pelo calendário.",
+    "passos": [
+     "Associe cada evento à véspera pelo calendário.",
+     "Conte os casos de cada grupo separadamente.",
+     "Compare médias com seis ou mais observações por grupo."
+    ],
+    "entrega": "Resumo com critérios e limites da análise.",
+    "limite": "Associação não demonstra causalidade."
+   }
+  },
+  {
+   "n": 34,
+   "id": "planejador-semanal",
+   "nome": "Planejador semanal",
+   "fase": "controle",
+   "pergunta": "A agenda respeita os sinais de recuperação?",
+   "contesta": "fiscal-qualidade",
+   "roda": 3,
+   "generico": {
+    "id": "agenda-adaptativa",
+    "nome": "Planejador semanal",
+    "missao": "Distribua as atividades conforme a frequência informada.",
+    "passos": [
+     "Distribua as atividades conforme a frequência informada.",
+     "Priorize recuperação diante de dor.",
+     "Intercale estudo e revisão em sete dias."
+    ],
+    "entrega": "Resumo com critérios e limites da análise.",
+    "limite": "A proposta não altera a agenda real."
+   }
   }
  ]
 }

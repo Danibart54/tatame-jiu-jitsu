@@ -18,7 +18,7 @@ function repousoAtual() {
   const pf = E.obter().perfil, peso = pesagens().at(-1)?.peso;
   return peso && pf.sexo && pf.altura ? repouso({ sexo: pf.sexo, peso, altura: pf.altura, anos: idade(pf.nascimento, hoje()), gordura: gorduraAtual() }) : 1500;
 }
-export const dias = (inicio: Dia, fim: Dia): DiaJunto[] => juntarDias({ treinos: T.treinos(), analises: T.analisesDoDia, contou: T.contou, corpo: T.corpoDoDia, comidas: E.lista('comidas'), agua: E.aguaDoDia, repouso: repousoAtual() }, inicio, fim);
+export const dias = (inicio: Dia, fim: Dia): DiaJunto[] => juntarDias({ meta:d=>{const m=E.obter().metas[d];return m && !m.excluido ? m : undefined;}, treinos: T.treinos(), analises: T.analisesDoDia, contou: T.contou, corpo: T.corpoDoDia, comidas: E.lista('comidas'), agua: E.aguaDoDia, repouso: repousoAtual() }, inicio, fim);
 export const semanas = (n = 12) => { const s = T.series(n); const c = E.lista('cardios'); return juntarSemanas(s, dias(s[0].seg, hoje()), pesagens(), E.medidas(), E.obter().perfil).map((x) => ({ ...x, cardio: semanaCardio(c, x.seg).minutos })); };
 
 export function ligacoes(): Ligacao[] {

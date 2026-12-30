@@ -48,7 +48,7 @@ try {
   // Dois meses de registros, com texto malicioso no que é escrito à mão e plano que não bate com a vida real.
   await js(`(()=>{${DIA}const mau='"><img src=x onerror=window.__furou=1>',p=JSON.parse(localStorage.getItem('prato.dados.v1')),t=JSON.parse(localStorage.getItem('tatame.progresso.v1')),q='2020-01-01T00:00:00Z';
     Object.assign(p.perfil,{sexo:'h',nascimento:'1995-05-10',altura:178,objetivo:'perder',treinosSemana:5,editadoEm:'2030-01-01'});
-    for(let i=0;i<60;i++){p.comidas['c'+i]={data:D(i),refeicao:'almoco',kcal:2000,p:140,c:120,g:60,fibra:20,gramas:100,nome:mau,alimentoId:'',origem:'',editadoEm:q};if(i%4===0)p.medidas['m'+i]={data:D(i),peso:85+i*0.02,editadoEm:q};if(i%20===1)p.medidas['f'+i]={data:D(i),cintura:92+i*0.05,pescoco:39,editadoEm:q};
+    for(let i=0;i<60;i++){p.comidas['c'+i]={data:D(i),refeicao:'almoco',kcal:1000,p:70,c:60,g:30,fibra:10,gramas:100,nome:mau,alimentoId:'',origem:'',editadoEm:q};p.comidas['j'+i]={...p.comidas['c'+i],refeicao:'jantar'};p.metas[D(i)]={kcal:2300,p:125,c:260,g:70,agua:2500,objetivo:"manter",tipo:"treino",gasto:2450,editadoEm:q};if(i%4===0)p.medidas['m'+i]={data:D(i),peso:85+i*0.02,editadoEm:q};if(i%20===1)p.medidas['f'+i]={data:D(i),cintura:92+i*0.05,pescoco:39,editadoEm:q};
       if(i&&i%4===0)t.treinos.push({id:'t'+i,data:D(i),criadoEm:D(i)+'T12:00:00Z',editadoEm:q,tecnicaIds:[],tipos:['aula'],kimono:'gi',intensidade:mau,duracaoMin:60,dor:'nao',caderno:mau});}
     t.planos[D(0)]={tecnicaId:'S04'};t.alem.dias={};localStorage.setItem('prato.dados.v1',JSON.stringify(p));localStorage.setItem('tatame.progresso.v1',JSON.stringify(t));})()`);
   await enviar('Page.navigate', { url: `${URL0}?${Math.random()}#/hoje` });
@@ -83,7 +83,30 @@ try {
     const r = await js(`({largo:document.documentElement.scrollWidth>visualViewport.width+1,sem:[...document.querySelectorAll('button,a,input')].filter(e=>e.offsetParent&&!(e.textContent.trim()||e.getAttribute('aria-label'))).length,pequenos:[...document.querySelectorAll('button,nav a,.botao,input')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<43).map(e=>e.className),lixo:/undefined|NaN|\\[object/.test(document.body.innerText)})`);
     assert.deepEqual(r, { largo: false, sem: 0, pequenos: [], lixo: false }, `${h} em ${largura}`);
   }
-  assert.equal(await js('document.querySelectorAll(".faixa svg").length'), 7 - await js('document.querySelectorAll(".faixa > .apoio").length'));
+  assert.equal(await js('document.querySelectorAll(".faixa svg").length'), 5 - await js('document.querySelectorAll(".faixa > .apoio").length'));
+  for(const [i,quantidade] of [[2,8],[3,7],[1,5]]){
+    await clicar('[aria-label="Gráficos"] button:nth-child('+i+')');
+    assert.ok(await ate('document.querySelectorAll(".faixa").length==='+quantidade));
+    if(i===2) assert.ok(await js('["kcal","alvo","gasto"].every(k=>document.querySelector("[data-faixa="+k+"] svg"))'));
+    if(i===3) assert.ok(await js('!!document.querySelector("[data-faixa=tendencia] svg")'));
+  }
+  await js(`(async()=>{
+    const blob=await new Promise(ok=>document.createElement('canvas').toBlob(ok));
+    await new Promise((ok,erro)=>{
+      const p=indexedDB.open('prato-fotos',1);
+      p.onupgradeneeded=()=>p.result.createObjectStore('fotos',{keyPath:'id'}).createIndex('data','data');
+      p.onerror=erro;
+      p.onsuccess=()=>{
+        const t=p.result.transaction('fotos','readwrite');
+        for(const data of ['2026-01-01','2026-02-01']) t.objectStore('fotos').put({data,id:data+'.frente',pose:'frente',blob});
+        t.oncomplete=()=>{p.result.close();ok()};t.onerror=erro;
+      };
+    });
+  })()`);
+  await clicar('[data-album] summary');
+  assert.ok(await ate('document.querySelectorAll(".par img").length===2 && [...document.querySelectorAll(".par img")].every(i=>i.naturalWidth>0)'));
+  await clicar('[data-album] summary');
+  assert.ok(await ate('!document.querySelector(".par img")'));
   await clicar('.passo-semana button');
   assert.ok(await ver('Semana de '));
   assert.equal(await js('window.__furou'), undefined, 'texto virou código');
@@ -107,7 +130,7 @@ try {
   assert.deepEqual(erros, []);
   await n.derrubar();
   await enviar('Page.reload');
-  assert.ok(await ate('document.querySelectorAll(".faixa").length===7'), 'não abriu sem internet');
+  assert.ok(await ate('document.querySelectorAll(".faixa").length===5'), 'não abriu sem internet');
   passo('abre com os dados sem internet e sem erro no console');
   console.log('\nJornada: tudo certo.');
 } finally { await n.fechar(); }

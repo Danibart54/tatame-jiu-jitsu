@@ -21,7 +21,7 @@ As regras do produto estão no `CLAUDE.md` e as decisões de arquitetura em `doc
 
 # O time de agentes
 
-São 30 perfis em `.claude/agents/`. Todos leem as mesmas duas páginas antes de trabalhar:
+São 34 perfis em `.claude/agents/`. Todos leem as mesmas duas páginas antes de trabalhar:
 
 | Página | Para quê |
 | --- | --- |
@@ -63,6 +63,10 @@ Cada perfil tem as mesmas partes: passos, como pensar, dúvidas já respondidas,
 | 28 | [Conferidor de fontes](.claude/agents/conferidor-fontes.md) | Houver correção técnica para aplicar |
 | 29 | [Auditor visual](.claude/agents/auditor-visual.md) | Conferir contatos e sobreposições das poses em 3D |
 | 30 | [Auditor nutricional](.claude/agents/auditor-nutricional.md) | Conferir alimentos, receitas e metas do Prato com `node tools/prato/auditar.mjs` |
+| 31 | [Analista de evolução](.claude/agents/analista-evolucao.md) | Os períodos e as médias são comparáveis? |
+| 32 | [Analista de recuperação](.claude/agents/analista-recuperacao.md) | A carga recente pede uma pausa? |
+| 33 | [Analista de desempenho integrado](.claude/agents/analista-desempenho-integrado.md) | A relação observada tem amostra suficiente? |
+| 34 | [Planejador semanal](.claude/agents/planejador-semanal.md) | A agenda respeita os sinais de recuperação? |
 
 ## Caminho do conteúdo
 

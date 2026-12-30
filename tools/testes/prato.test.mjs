@@ -419,10 +419,11 @@ test('os dois dias respeitam o piso e o cardio adicional preserva a referência'
 
 test('as metas históricas sobrevivem à troca de perfil e ao sincronismo',async()=>{
   const ctx=await import(new URL('nucleo/contexto.ts',J)), data='2020-01-01';
-  const alvo={kcal:2310,p:145,c:275,g:70,agua:3000,cardio:100,fibra:30,tipo:'treino',peso:81,objetivo:'manter'};
+  const alvo={gasto:2350,kcal:2310,p:145,c:275,g:70,agua:3000,cardio:100,fibra:30,tipo:'treino',peso:81,objetivo:'manter'};
   E.guardar('metas',alvo,data);
   E.definirPerfil({objetivo:'ganhar'});
   assert.equal(ctx.metasDoDia(data).kcal,2310);
+  assert.equal(E.mesclar(E.inicial(),E.obter()).metas[data].gasto,2350);
   assert.equal(ctx.tipoDoDia(data).tipo,'treino');
   assert.equal(E.mesclar(E.inicial(),E.obter()).metas[data].peso,81);
 });

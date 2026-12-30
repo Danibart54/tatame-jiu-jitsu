@@ -10,6 +10,8 @@ import { arquivosDoReact, atualizarReact } from '../versionar.mjs';
 
 const RAIZ = new URL('../../', import.meta.url), ler = (p) => readFileSync(new URL(p, RAIZ), 'utf8').replaceAll('\r', '');
 const H = '2026-12-29', d = (n) => somarDias(H, -n), comida = (data, kcal, c = 100) => ({ id: data + kcal, data, kcal, p: 50, c, g: 20, fibra: 5, nome: 'x', gramas: 1, alimentoId: '', refeicao: 'almoco', origem: '', editadoEm: '' });
+import {analisarEvolucao, analisarRecuperacao, desempenhoIntegrado, planejarSemana} from '../../jornada/src/regras/agentes.ts';
+const refeicoes=lista=>lista.flatMap(x=>['almoco','jantar'].map(refeicao=>({...x,refeicao,kcal:x.kcal/2,p:x.p/2,g:x.g/2,c:x.c/2,fibra:x.fibra/2})));
 const juntar = (o = {}, n = 6) => juntarDias({ treinos: [], analises: () => 0, contou: () => false, corpo: () => ({}), comidas: [], agua: () => 0, repouso: 1800, ...o }, d(n), H);
 
 test('cada lado conta por cuidado, não por acertar a meta', () => {
@@ -25,7 +27,7 @@ test('peso dos dois apps vira uma linha só, e o do Prato vence no mesmo dia', (
 });
 test('semana sem medida fica vazia, sem número inventado', () => {
   const s = ['2026-12-14', '2026-12-21', '2026-12-28'].map((seg) => ({ seg, treinos: 1, horas: 1, dominadas: 2, acerto: null }));
-  const r = juntarSemanas(s, juntar({ comidas: [comida('2026-12-23', 2000), comida('2026-12-24', 2000), comida('2026-12-29', 2000)] }), [{ data: '2026-12-15', peso: 85 }], [], { sexo: 'h', altura: 178 });
+  const r = juntarSemanas(s, juntar({ comidas: refeicoes([comida('2026-12-23', 2000), comida('2026-12-24', 2000), comida('2026-12-29', 2000)]) }), [{ data: '2026-12-15', peso: 85 }], [], { sexo: 'h', altura: 178 });
   assert.deepEqual(r.map((x) => [x.proteina, x.peso, x.gordura]), [[null, 85, null], [50, null, null], [null, null, null]]);
 });
 
@@ -49,13 +51,13 @@ test('o número de treinos do plano é acertado pelo que aconteceu', () => {
   assert.deepEqual(ids({ dias: juntar({ treinos }, 90), treinosDesde: d(10) }), [], 'com menos de quatro semanas, não conclui');
 });
 test('energia e comida só se ligam com dias bastantes dos dois lados', () => {
-  const monta = (n) => { const comidas = [], energia = {}; for (let i = 0; i < n; i++) { comidas.push(comida(d(4 * i + 2), 2400), comida(d(4 * i + 4), 1200)); energia[d(4 * i + 1)] = 2; energia[d(4 * i + 3)] = 1; } return juntar({ comidas, corpo: (x) => (x in energia ? { energia: energia[x] } : {}) }, 90); };
+  const monta = (n) => { const comidas = [], energia = {}; for (let i = 0; i < n; i++) { comidas.push(comida(d(4 * i + 2), 2400), comida(d(4 * i + 4), 1200)); energia[d(4 * i + 1)] = 2; energia[d(4 * i + 3)] = 1; } return juntar({ comidas:refeicoes(comidas), meta:()=>({...plano.treino,kcal:2200}), corpo: (x) => (x in energia ? { energia: energia[x] } : {}) }, 90); };
   assert.ok(ids({ dias: monta(MINIMO) }).includes('energia'));
   assert.ok(!ids({ dias: monta(MINIMO - 1) }).includes('energia'));
 });
 test('no máximo três ligações, da mais urgente para a menos', () => {
   const treinos = Array.from({ length: 8 }, (_, i) => ({ id: `t${i}`, data: d(i * 3 + 1), duracaoMin: 60 })), comidas = Array.from({ length: 28 }, (_, i) => comida(d(i), 2000, 90));
-  const l = ligar(entrada({ dias: juntar({ treinos, comidas, contou: () => true }, 90), treinosDesde: d(60), perfil: { treinosSemana: 5 }, exame: somarDias(H, 3), gordura: [{ data: d(50), valor: 24 }, { data: d(2), valor: 21 }] }));
+  const l = ligar(entrada({ dias: juntar({ treinos, comidas:refeicoes(comidas), meta:()=>plano.treino, contou: () => true }, 90), treinosDesde: d(60), perfil: { treinosSemana: 5 }, exame: somarDias(H, 3), gordura: [{ data: d(50), valor: 24 }, { data: d(2), valor: 21 }] }));
   assert.deepEqual(l.map((x) => x.id), ['exame', 'treinos', 'carbo']);
   assert.ok(!/\bIMC\b/.test(JSON.stringify(l)));
 });
@@ -80,4 +82,31 @@ test('as cores da Jornada têm contraste nos dois temas', () => {
   const razao = (a, b) => { const [x, y] = [luz(a), luz(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
   const PARES = [['tinta', 'fundo', 4.5], ['tinta', 'carta', 4.5], ['tinta', 'carta-2', 4.5], ['tinta-2', 'fundo', 4.5], ['tinta-2', 'carta', 4.5], ['tinta-2', 'carta-2', 4.5], ['sobre-acao', 'acao', 4.5], ['giz', 'noite', 4.5], ['giz-2', 'noite', 4.5], ['giz', 'noite-2', 4.5], ['tatame', 'carta', 3], ['prato', 'carta', 3], ['alerta', 'carta', 3], ['bom', 'carta', 3], ['borda', 'carta', 3]];
   for (const [i, t] of [blocos[0], { ...blocos[0], ...blocos[1] }].entries()) for (const [a, b, min] of PARES) assert.ok(razao(t[a], t[b]) >= min, `${i ? 'escuro' : 'claro'}: ${a} sobre ${b} = ${razao(t[a], t[b]).toFixed(2)}`);
+});
+
+test('refeições parciais, metas por data e peso médio independente da tendência',()=>{
+  const dias=juntar({comidas:[comida(d(2),2300),...refeicoes([comida(H,2100),comida(d(1),2000)])],
+    meta:data=>({...plano.treino,kcal:data===H?2100:2800,p:data===H?50:80})});
+  const e=analisarEvolucao(dias);
+  assert.deepEqual([e.registrados,e.validos,e.kcal,e.metaProteina,e.naFaixa],[3,2,2050,1,1]);
+  const [s]=juntarSemanas([{seg:d(1),acerto:0}],dias,[{data:d(1),peso:80},{data:H,peso:82}],[],{});
+  assert.equal(s.peso,81);
+  assert.notEqual(s.tendencia,s.peso);
+  assert.deepEqual([s.alvo,s.adesao,s.acerto],[2450,50,0]);
+  assert.equal(analisarEvolucao(juntar({comidas:refeicoes([comida(H,2200)])})).kcal,null);
+});
+test('recuperação preserva falta de informação e prioriza dor',()=>{
+  assert.equal(analisarRecuperacao(juntar()).estado,'insuficiente');
+  const r=analisarRecuperacao(juntar({treinos:[{data:H,dor:'sim',intensidade:'forte'}]}));
+  assert.equal(r.estado,'dor');
+  const agenda=planejarSemana(H,[0,2,4],r.estado,'guarda',true);
+  assert.equal(agenda.length,7);
+  assert.ok(agenda.every(x=>x.atividade==='Recuperação'));
+});
+test('energia usa a meta de carboidratos da véspera e exige seis pares por grupo',()=>{
+  const l=Array.from({length:13},(_,i)=>({data:d(12-i),treinos:1,valido:true,comeu:{c:200},alvo:{c:i%2?250:150},energia:i%2?2:0}));
+  assert.equal(desempenhoIntegrado(l.slice(1)).diferenca,null);
+  assert.equal(desempenhoIntegrado(l).diferenca,2);
+  delete l[0].alvo;
+  assert.equal(desempenhoIntegrado(l).diferenca,null);
 });

@@ -35,7 +35,7 @@ const REGRAS: { [C in Colecao]: (x: Solto) => Colecoes[C] | null } = {
   metas: (x) => {
     const objetivo = (['perder','manter','ganhar'] as const).find(o=>o===x.objetivo);
     if (!objetivo || !num(x.kcal) || (x.tipo !== 'treino' && x.tipo !== 'descanso')) return null;
-    return { kcal:num(x.kcal), p:num(x.p), c:num(x.c), g:num(x.g), fibra:num(x.fibra), agua:num(x.agua), cardio:num(x.cardio), peso:num(x.peso), tipo:x.tipo, objetivo };
+    return { ...(num(x.gasto)?{gasto:num(x.gasto)}:{}), kcal:num(x.kcal), p:num(x.p), c:num(x.c), g:num(x.g), fibra:num(x.fibra), agua:num(x.agua), cardio:num(x.cardio), peso:num(x.peso), tipo:x.tipo, objetivo };
   },
   agua: (x) => ({ ml: num(x.ml, 10000) }),
   alimentos: (x): AlimentoMeu | null => {

@@ -62,7 +62,7 @@ function auditarNutricao() {
 }
 
 export function revisarProjeto() {
-  return [...inspecionar(raiz),fiscalizar(),auditarVisual(),auditarNutricao(),...simularAluno()];
+  return [...inspecionar(raiz),fiscalizar(),auditarVisual(),auditarNutricao(),...simularAluno(),...simularJornada()];
 }
 
 if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
@@ -87,4 +87,31 @@ if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
   if(process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY,resumo);
   if(process.env.TATAME_RELATORIO) writeFileSync(process.env.TATAME_RELATORIO,JSON.stringify(tarefas),{mode:0o600});
   if(bloqueios && process.argv.includes('--ci')) process.exitCode=1;
+}
+
+import {analisarEvolucao, analisarRecuperacao, desempenhoIntegrado, planejarSemana} from '../../jornada/src/regras/agentes.ts';
+
+function simularJornada(){
+  const dias=Array.from({length:13},(_,i)=>({
+    data:'2026-12-'+(10+i),valido:true,treinos:1,minutos:45,fortes:0,sono:2,dor:0,energia:i%2?2:1,
+    agua:2000,comeu:{kcal:2100,c:200,p:110},alvo:{kcal:2200,c:i%2?250:150,p:100,agua:2000}
+  }));
+  const simular=(agente,etapa,executar)=>{
+    const inicio=performance.now(),resultado=executar();
+    return {agente,etapa,resultado,duracaoMs:performance.now()-inicio,proxima:'acompanhar',
+      entrada:{escopo:'simulacao',cenario:'Histórico fictício da Jornada'},
+      assinatura:createHash('sha256').update(JSON.stringify([etapa,resultado])).digest('hex')};
+  };
+  const recuperacao=simular('analista-recuperacao','analisarRecuperacao',()=>analisarRecuperacao(dias));
+  return [
+    simular('analista-evolucao','analisarEvolucao',()=>{
+      const {validos,metaProteina,kcal}=analisarEvolucao(dias);
+      return {validos,metaProteina,kcal};
+    }),recuperacao,
+    simular('analista-desempenho-integrado','desempenhoIntegrado',()=>desempenhoIntegrado(dias)),
+    simular('planejador-semanal','planejarSemana',()=>{
+      const plano=planejarSemana('2026-12-28',[0,2,4],recuperacao.resultado.estado,'guarda',true);
+      return {dias:plano.length,pausas:plano.filter(d=>d.atividade==='Descanso').length};
+    })
+  ];
 }

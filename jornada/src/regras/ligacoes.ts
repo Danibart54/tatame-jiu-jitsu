@@ -28,17 +28,17 @@ export function ligar({ dias, treinosDesde, plano, perfil, peso, ritmo, exame, g
     if (Math.abs(real - perfil.treinosSemana) >= 1 && usar !== perfil.treinosSemana) l.push({ id: 'treinos', forca: 70, titulo: real < perfil.treinosSemana ? 'Você treina menos do que o plano conta' : 'Você treina mais do que o plano conta', motivo: `O Prato calcula ${perfil.treinosSemana} treinos por semana. Nas últimas quatro semanas foram ${n1(real)}, pelo Tatame. ${real < perfil.treinosSemana ? 'Suas calorias estão um pouco altas.' : 'Suas calorias estão um pouco baixas.'}`, acao: 'Acerte o número para as metas baterem com a vida real.', ajuste: { texto: `Usar ${usar} por semana`, aplicar: { treinosSemana: usar } } });
   }
 
-  const treinou = mes.filter((d) => d.treinos > 0 && d.prato && d.comeu);
+  const treinou = mes.filter((d) => d.treinos > 0 && d.valido && d.alvo?.c && d.comeu);
   if (plano && treinou.length >= 4) {
-    const c = media(treinou.map((d) => d.comeu!.c)), alvo = plano.treino.c;
-    if (c < alvo * 0.75) l.push({ id: 'carbo', forca: 60, titulo: 'Pouco carboidrato nos dias de treino', motivo: `Média de ${n0(c)} g em ${treinou.length} dias de treino, e a meta é ${alvo} g. Dia de treino pede mais dele do que dia de descanso.`, acao: 'Some uma fruta e um pão, ou uma concha de arroz, nas refeições antes da aula.', href: '/prato/#/plano' });
+    const c = media(treinou.map((d) => d.comeu!.c)), alvo = media(treinou.map(d=>d.alvo!.c));
+    if (c < alvo * 0.75) l.push({ id: 'carbo', forca: 60, titulo: 'Pouco carboidrato nos dias de treino', motivo: `Média de ${n0(c)} g em ${treinou.length} dias de treino, e a meta média era ${n0(alvo)} g. Dia de treino pede mais dele do que dia de descanso.`, acao: 'Some uma fruta e um pão, ou uma concha de arroz, nas refeições antes da aula.', href: '/prato/#/plano' });
   }
 
   // Comida de ontem e energia de hoje, só com os seus registros.
   if (plano) {
-    const por = new Map(dias.map((d) => [d.data, d])), pares = dias.flatMap((d) => { const antes = por.get(somarDias(d.data, -1)); return d.energia != null && antes?.prato && antes.comeu ? [{ energia: d.energia, bem: antes.comeu.kcal >= plano.gasto * 0.85 }] : []; });
+    const por = new Map(dias.map((d) => [d.data, d])), pares = dias.flatMap((d) => { const antes = por.get(somarDias(d.data, -1)); return d.energia != null && antes?.valido && antes.alvo?.kcal && antes.comeu ? [{ energia: d.energia, bem: antes.comeu.kcal >= antes.alvo.kcal * 0.85 }] : []; });
     const bem = pares.filter((x) => x.bem).map((x) => x.energia), pouco = pares.filter((x) => !x.bem).map((x) => x.energia);
-    if (bem.length >= MINIMO && pouco.length >= MINIMO && media(bem) - media(pouco) >= 0.5) l.push({ id: 'energia', forca: 55, titulo: 'Sua energia acompanha a comida da véspera', motivo: `De 0 a 2, ela ficou em ${n1(media(bem))} depois de ${bem.length} dias bem alimentados e em ${n1(media(pouco))} depois de ${pouco.length} dias com pouca comida. Pode haver outra causa, como o sono.`, acao: 'Na véspera de treino forte, não pule o jantar.' });
+    if (bem.length >= MINIMO && pouco.length >= MINIMO && media(bem) - media(pouco) >= 0.5) l.push({ id: 'energia', forca: 55, titulo: 'Sua energia acompanha a comida da véspera', motivo: `De 0 a 2, ela ficou em ${n1(media(bem))} depois de ${bem.length} dias com pelo menos 85% da meta e em ${n1(media(pouco))} depois de ${pouco.length} dias abaixo dessa faixa. Pode haver outra causa, como o sono.`, acao: 'Na véspera de treino forte, não pule o jantar.' });
   }
 
   const g = gordura.filter((p) => p.data > somarDias(hoje, -90)), ini = g[0], fim = g.at(-1);

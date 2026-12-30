@@ -1,6 +1,8 @@
 // O livro de reservas é a fonte do consumo, inclusive antes da coordenação.
 // O mesmo pedido de vídeo pode produzir recortes, notas e respostas de quiz.
 const treino={
+  analisarEvolucao:'analista-evolucao',analisarRecuperacao:'analista-recuperacao',
+  desempenhoIntegrado:'analista-desempenho-integrado',planejarSemana:'planejador-semanal',
   diagnosticar:'analista-jogo',contextualizar:'analista-lutas',proporMissao:'designer-gamificacao',
   planejarCombate:'estrategista',identificarPadrao:'analista-derrotas',simularCombate:'simulador',
   prepararCompeticao:'preparador-competicao',medirProjecao:'analista-biomecanico',personalizar:'personalizador',

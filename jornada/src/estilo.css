@@ -129,3 +129,14 @@ details > summary { display: flex; align-items: center; justify-content: space-b
   body { padding-bottom: 40px; } :root { --base: 0px; }
   .abas { inset: 8px auto auto 50%; transform: translateX(-50%); display: flex; gap: 26px; width: auto; height: 44px; padding: 0; border: 0; background: none; color: var(--giz); position: absolute; } .abas a { grid-auto-flow: column; align-items: center; gap: 7px; font-size: .9375rem; color: var(--giz-2); } .abas a[aria-current="page"] { color: var(--giz); } .abas a[aria-current="page"]::before { display: none; } .abas svg { width: 20px; height: 20px; } .abas a[href^="/#"] svg { color: #F0525C; }
 }
+
+.dupla, .par { display:grid; grid-template-columns:minmax(0,1fr); column-gap:12px; }
+.dupla { margin-top:14px; }
+.cartao p { margin:10px 0; line-height:1.45; }
+.par { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:12px; }
+.par img, .par select { display:block; width:100%; margin:6px 0; border-radius:8px; }
+.cartao select { min-height:44px; color:var(--tinta); background:var(--carta); border:1px solid var(--linha); }
+.comparar { width:100%; table-layout:fixed; font-size:.875rem; }
+.comparar :is(td,th) { padding:9px 3px; white-space:normal; overflow-wrap:anywhere; }
+.comparar th:first-child { text-align:left; }
+@media(min-width:760px){.dupla {grid-template-columns:repeat(2,minmax(0,1fr));}}
