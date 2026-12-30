@@ -42,7 +42,7 @@ function sugestao(refeicao: RefeicaoId, data: Dia) {
   const m = metasDoDia(data), t = E.somar(E.comidasDoDia(data)), e = E.obter();
   if (!m) return dizer({ de: 'app', texto: 'Preencha o perfil primeiro: sem as suas metas eu não sei quanto sugerir.', href: '#/perfil' });
   const s = sugerir({ metas: m, comido: t, refeicao, dia: diaDaSemana(data), perfil: e.perfil, trocas: e.cardapio.trocas });
-  dizer({ de: 'app', texto: `${m.kcal - t.kcal < 150 ? 'O dia já está quase fechado, então algo leve.' : 'Cabe no que falta hoje:'} ${E.nomeRefeicao(s.refeicao)} com ${n0(E.somar(s.itens).kcal)} kcal e ${n0(E.somar(s.itens).p)} g de proteína.`, proposta: s, data });
+  dizer({ de: 'app', texto: `${m.kcal - t.kcal < 150 ? 'O dia já está quase fechado, então algo leve.' : 'Cabe no que falta hoje:'} ${s.nome}, no ${E.nomeRefeicao(s.refeicao).toLowerCase()}, com ${n0(E.somar(s.itens).kcal)} kcal e ${n0(E.somar(s.itens).p)} g de proteína.`, proposta: s, data });
 }
 
 /** Recebe a frase, faz o que ela pede e responde. */

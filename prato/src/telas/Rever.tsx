@@ -7,7 +7,7 @@ import { dataCurta, diferencaDias, hoje } from '../../../public/js/nucleo/datas.
 import { n0 } from '../nucleo/util.ts';
 import { gorduraAtual, planoAtual } from '../nucleo/contexto.ts';
 import { alimento } from '../regras/alimentos.ts';
-import { EVITAR, montarSemana, opcoes } from '../regras/cardapio.ts';
+import { EVITAR, montarSemana, podeTirar } from '../regras/cardapio.ts';
 import { analisar } from '../regras/melhorar.ts';
 import { montarPlano } from '../regras/plano.ts';
 import { PONTOS, propor, type Proposta } from '../regras/rever.ts';
@@ -22,8 +22,8 @@ function efeito(mudar: Partial<Perfil>) {
 }
 /** Tira ou devolve um alimento do cardápio. Ele continua valendo no diário. */
 export function tirarDoCardapio(id: string) {
-  const pf = E.obter().perfil, nome = alimento(id)?.n ?? 'O alimento', grupos = (['prato', 'manha', 'tarde', 'carbo', 'pao', 'feijao', 'legume', 'folha', 'fruta', 'lanchinho'] as const).filter((g) => opcoes(g, pf.evitar).some((o) => o[0] === id));
-  if (grupos.some((g) => opcoes(g, pf.evitar).length <= 3)) { toast('Restam poucas opções deste tipo. Devolva alguma antes de tirar esta.'); return; }
+  const pf = E.obter().perfil, nome = alimento(id)?.n ?? 'O alimento';
+  if (!podeTirar(id, pf.evitar)) { toast('Restam poucas opções deste tipo. Devolva alguma antes de tirar esta.'); return; }
   E.definirPerfil({ evitar: [...pf.evitar, id] });
   toast(`${nome} saiu do cardápio.`, { texto: 'Desfazer', fazer: () => devolver(id) });
 }

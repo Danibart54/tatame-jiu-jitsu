@@ -25,6 +25,7 @@ try {
   assert.ok(await ate('location.hash==="#/plano" && document.querySelector(".tabela-metas")'), 'o plano não apareceu');
   assert.ok(await js('document.querySelectorAll(".refeicao").length===4'));
   assert.ok(await js('document.body.textContent.includes("massa magra de") && document.querySelector(".rotulo").textContent==="Perder gordura"'), 'a conta não usou a massa magra');
+  assert.ok(await js('/Treino: \\d+ por semana/.test(document.querySelector(".soma").innerText) && !/treinos? .*por dia/.test(document.querySelector(".soma").innerText)'), 'treino da semana não pode parecer treino por dia');
   passo('perfil vira plano com quatro refeições');
 
   await js('document.querySelector("[data-comi=almoco]").click()');
@@ -55,6 +56,16 @@ try {
   assert.ok(await ate('!document.querySelector("[data-cardio]")'), 'o cardio não foi apagado');
   assert.equal(await meta(), antes, 'apagar o cardio devolve a meta de antes');
   passo('cardio com meta: entra pela conversa, vale em dobro e muda a comida só naquele dia');
+
+  // Refeição inteira: trocar o café por outra ideia e ver o nome e o preparo mudarem.
+  await ir('#/plano/seg', 'document.querySelector("[data-trocar-refeicao=cafe]")');
+  await js('document.querySelector("[data-trocar-refeicao=cafe]").click()');
+  assert.ok(await ate('document.querySelector("[data-modelo=tapioca]")'), 'a lista de refeições não abriu');
+  await js('document.querySelector("[data-modelo=tapioca]").click()');
+  assert.ok(await ate('/Tapioca com/.test(document.querySelector("details.refeicao summary").innerText)'), 'a refeição não trocou');
+  await js('[...document.querySelectorAll("button")].find((b) => /Desfazer todas/.test(b.innerText)).click()');
+  assert.ok(await ate('!/Tapioca com/.test(document.querySelector("details.refeicao summary").innerText)'));
+  passo('o cardápio é de refeições inteiras e dá para trocar a refeição toda');
 
   // Rever o plano: marcar, aceitar uma mudança, desfazer e tirar uma comida.
   const pf = (k) => js(`JSON.parse(localStorage.getItem("prato.dados.v1")).perfil.${k}`);

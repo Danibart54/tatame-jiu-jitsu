@@ -59,11 +59,13 @@ export interface RitmoPeso { semana: number; pesagens: number; dias: number }
 export interface GastoReal { kcal?: number; comeu?: number; ritmo?: number; dias?: number; falta?: { dias: number; pesagens: number } }
 
 export interface Melhora { forca: number; id: string; titulo: string; motivo: string; acao: string; href?: string; usarGasto?: number }
-export interface ItemCardapio extends Porcao { chave: string; grupo: Grupo }
-export type Grupo = 'prato' | 'extra' | 'manha' | 'tarde' | 'carbo' | 'pao' | 'feijao' | 'legume' | 'folha' | 'fruta' | 'gordura' | 'lanchinho';
-export interface DiaCardapio { refeicoes: { id: RefeicaoId; itens: ItemCardapio[] }[]; total: Nutrientes; falta: { kcal: number; p: number } }
+export interface ItemCardapio extends Porcao { chave: string; grupo: Grupo; /** O que cabe no lugar dele nesta refeição. */ opcoes: string[] }
+/** Uma refeição inteira: o prato, o que vai nele e como fazer. */
+export interface RefeicaoCardapio { id: RefeicaoId; modelo: string; nome: string; como: string; itens: ItemCardapio[] }
+export type Grupo = 'prato' | 'extra' | 'manha' | 'tarde' | 'carbo' | 'pao' | 'feijao' | 'legume' | 'folha' | 'fruta' | 'gordura' | 'lanchinho' | 'queijo' | 'bebida' | 'whey' | 'cereal' | 'molho';
+export interface DiaCardapio { refeicoes: RefeicaoCardapio[]; total: Nutrientes; falta: { kcal: number; p: number } }
 export interface DiaSemana extends DiaCardapio { id: string; nome: string; treino: boolean }
-export interface Sugestao { refeicao: RefeicaoId; itens: Porcao[] }
+export interface Sugestao { refeicao: RefeicaoId; nome: string; itens: Porcao[] }
 
 /** O que o chat (ou a foto) entendeu de um alimento. Sem `alimento`, não está na tabela. */
 export interface NaoAchei { texto: string; alimento: null; opcoes: Alimento[]; quantidade: number | null; medida: string | null }
