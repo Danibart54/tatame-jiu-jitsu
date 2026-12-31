@@ -1,3 +1,4 @@
+import { Rotina } from '../pecas/Rotina.tsx';
 import {Integrar} from '../../../prato/src/pecas/Integrar.tsx'
 import {Relogio} from '../pecas/Relogio.tsx'
 import {Experimento} from '../pecas/Experimento.tsx'
@@ -71,6 +72,7 @@ export default function Evolucao() {
     <a className="atalho fechar-semana" href="#/ese"><span><strong>E se?</strong><span className="apoio">Mude treino, ritmo ou cardio e veja a data da meta.</span></span><Icone n="seta" /></a>
     <a className="atalho fechar-semana" href="#/ano"><span><strong>Seu ano</strong><span className="apoio">Horas de tatame, técnicas e o corpo em uma página.</span></span><Icone n="seta" /></a>
     <a className="atalho fechar-semana" href="#/relatorio"><span><strong>Relatório do mês</strong><span className="apoio">Uma folha para o nutricionista ou o professor.</span></span><Icone n="seta" /></a>
+    <Rotina semanas={n}/>
     <Comparacao/>
     <Integrar/><div className="ferramentas-ano"><Temporada/><Experimento/><Relogio/></div><Historico/>
     <Graficos d={d}/>

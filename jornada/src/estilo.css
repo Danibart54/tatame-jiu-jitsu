@@ -180,3 +180,7 @@ details > summary { display: flex; align-items: center; justify-content: space-b
   .ferramentas-ano { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; align-items: start; }
   .ferramentas-ano > [open] { grid-column: 1/-1; }
 }
+
+.rotina-grupos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:1rem }
+.rotina-grupos > div { border-inline-start:3px solid currentColor; padding-inline-start:1rem }
+.rotina-grupos p { margin:.4rem 0 }

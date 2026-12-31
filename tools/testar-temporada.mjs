@@ -20,6 +20,12 @@ const clicar = async (t) =>
 const largura = async () => assert.ok(await js('document.documentElement.scrollWidth<=visualViewport.width+1'));
 try {
   await navegar('/jornada/#/evolucao', 'Dados do relógio');
+  await esperar('document.querySelector("[data-cruzar]") && !document.querySelector("[data-rotina]")');
+  await js('document.querySelector("[data-cruzar]").click()');
+  await esperar('document.querySelector("[data-rotina]")');
+  await largura();
+  await js('document.querySelector("[data-cruzar]").click()');
+  await esperar('!document.querySelector("[data-rotina]")');
   await abrir('Minha temporada');
   await esperar('document.body.innerText.includes("Ritmo e precisão")');
   await abrir('Dados do relógio');

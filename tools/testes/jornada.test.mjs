@@ -261,3 +261,12 @@ test('DNA só destaca eixos com amostra e indica distância entre quiz e prátic
   assert.equal(r.lacuna.nome,'Quedas');
   assert.equal(lerEixos(eixos.slice(0,1)).destaque,undefined);
 });
+
+import { compararRotina } from '../../jornada/src/regras/rotina.ts';
+test('rotina compara só dias com diário suficiente e conta treinos duplos uma vez',()=>{
+  const d = Array.from({length:12},(_,i)=>({valido:true,treinos:i<6?2:0,analises:i<2?1:0,comeu:{kcal:i<6?2100:1900,p:90}}));
+  const r = compararRotina([...d,{treinos:1, valido:false, comeu:null}]);
+  assert.deepEqual([r.suficiente,r.com.total,r.com.estudo,r.com.kcal,r.sem.kcal,r.semDiario],[true,6,2,2100,1900,1]);
+  assert.equal(compararRotina(d.slice(1)).suficiente,false);
+  assert.equal(compararRotina([]).sem.kcal,null);
+});
