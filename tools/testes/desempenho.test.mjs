@@ -14,7 +14,7 @@ test('cada perfil tem uma responsabilidade e indicadores próprios',()=>{
   const nomes=perfis().map(p=>p.nome).sort();
   const metricas=indicadores(responsaveis,[],[]);
   assert.deepEqual(metricas.map(m=>m.agente).sort(),nomes);
-  assert.equal(metricas.filter(m=>m.escopo==='Simulação local').length,15);
+  assert.equal(metricas.filter(m=>m.escopo==='Simulação local').length,17);
   assert.ok(metricas.every(m=>m.total===0 && m.ultima===null && m.mediaMs===null));
 });
 
@@ -26,9 +26,11 @@ test('revisão e simulação são reproduzíveis e não registram treinos reais'
   const relatorio=revisarProjeto();
   assert.equal(base.porId,indice);
   const sims=relatorio.filter(r=>r.entrada.escopo==='simulacao');
-  assert.equal(sims.length,15);
+  assert.equal(sims.length,17);
   assert.ok(sims.every(r=>r.entrada.cenario.includes('fictício')));
   const resultados=Object.fromEntries(sims.map(s=>[s.etapa,s.resultado]));
+  assert.equal(resultados.coordenarDia.cobertura,'alta');
+  assert.deepEqual(resultados.descobrirPadroes.grupos[0].medias,[2,1]);
   const defesa=resultados.diagnosticar.defesaId;
   assert.ok(defesa);
   assert.equal(resultados.planejarCombate.defesaId,defesa);
@@ -55,7 +57,7 @@ test('revisão e simulação são reproduzíveis e não registram treinos reais'
   nova.registrarProjeto(revisarProjeto());
   nova.otimizar([],[]);
   assert.equal(nova.salvar(),false);
-  assert.equal(nova.tarefas.length,22);
+  assert.equal(nova.tarefas.length,24);
   const nutricao=nova.tarefas.find(t=>t.agente==='auditor-nutricional');
   assert.equal(nutricao.etapa,'auditarNutricao');
   assert.ok(nutricao.entrada.alimentos>0 && nutricao.entrada.medidas>=nutricao.entrada.alimentos);

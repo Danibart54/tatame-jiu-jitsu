@@ -741,6 +741,48 @@
     "entrega": "Resumo com critérios e limites da análise.",
     "limite": "A proposta não altera a agenda real."
    }
+  },
+  {
+   "n": 35,
+   "id": "coordenador-pessoal",
+   "nome": "Coordenador pessoal",
+   "fase": "controle",
+   "pergunta": "Qual orientação cabe hoje com os dados disponíveis?",
+   "contesta": "fiscal-qualidade",
+   "roda": 3,
+   "generico": {
+    "id": "rotina-pessoal",
+    "nome": "Coordenador pessoal",
+    "missao": "Confira sono, energia e dor.",
+    "passos": [
+     "Confira sono, energia e dor.",
+     "Respeite os períodos de pausa.",
+     "Explique a cobertura e os pesos dos fatores."
+    ],
+    "entrega": "Resumo com critérios e limites da análise.",
+    "limite": "Um indicador de rotina não atesta aptidão física."
+   }
+  },
+  {
+   "n": 36,
+   "id": "analista-padroes",
+   "nome": "Analista de padrões",
+   "fase": "controle",
+   "pergunta": "O padrão se mantém em grupos com dados suficientes?",
+   "contesta": "fiscal-qualidade",
+   "roda": 3,
+   "generico": {
+    "id": "comparador-grupos",
+    "nome": "Analista de padrões",
+    "missao": "Separe os dias por condição observada.",
+    "passos": [
+     "Separe os dias por condição observada.",
+     "Exclua observações ausentes.",
+     "Compare a energia com seis registros de cada lado."
+    ],
+    "entrega": "Resumo com critérios e limites da análise.",
+    "limite": "Evite atribuir causalidade ou prescrever mudanças."
+   }
   }
  ]
 }

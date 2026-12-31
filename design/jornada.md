@@ -25,3 +25,13 @@ Ideia: **dois fios que viram um cordão**. O vermelho é o Tatame, o verde é o 
 - O cruzamento compara a energia nos dias de treino conforme a ingestão de carboidratos da véspera. Exige seis pares por grupo. Os resultados são descritivos.
 - A agenda usa os dias de treino marcados e, sem eles, uma distribuição pela frequência do Prato. Ela não altera treinos ou metas. As fotos vêm do álbum local da conta e só são abertas sob demanda.
 - Os quatro agentes executam as regras de `jornada/src/regras/agentes.ts` no aparelho. A revisão automática em `tools/videos/desenvolvimento.mjs` usa um cenário fictício.
+
+## Meu dia na tela Hoje
+
+O coordenador pessoal e o analista de padrões executam `jornada/src/regras/pessoal.ts` no aparelho. A tela usa as metas do Tatame para a semana e as metas do Prato para o dia. As metas são editadas nos aplicativos de origem.
+
+A prontidão é uma estimativa descritiva. Sono, energia e conforto físico valem até 25 pontos cada. A carga registrada vale até 15, com desconto de três por treino forte em sete dias. A fração da meta calórica de ontem vale até dez. Só entram dias alimentares válidos com meta salva. A soma é normalizada pelos pesos disponíveis. A cobertura é alta com todos os fatores e cinco check-ins, média com pelo menos 85 pontos possíveis e três check-ins, baixa nos demais casos. Uma pausa, dor importante hoje ou recorrente e um check-in incompleto suspendem a nota.
+
+O radar vem do mesmo cálculo do Tatame. Exibimos um destaque a partir de cinco relatos por eixo e sugerimos prática quando pelo menos cinco questões sustentam uma diferença de 15 pontos percentuais ou mais entre teoria acumulada e prática recente. Para as defesas, o placar identificado prevalece sobre os detalhes do mesmo treino.
+
+As descobertas comparam a energia em dias de treino nos últimos 90 dias. Cada lado exige seis observações. Sono é do mesmo dia. Água e proteína são da véspera, conforme a meta daquela data. Não há inferência de causalidade.

@@ -35,6 +35,15 @@ try {
   await js('document.querySelectorAll(".perguntas fieldset").forEach(f=>f.querySelector("button:last-child").click())');
   assert.ok(await ver('Hoje é dia de cuidar'), 'a dor não mandou no conselho');
   assert.deepEqual(await tatame('Object.values(e.alem.dias).map(x=>[x.sono,x.energia,x.dor])'), [[2, 2, 2]]);
+  assert.ok(await js('!document.querySelector("[data-nota]") && !!document.querySelector("[data-prontidao=dor]")'));
+  await clicar('[data-prontidao] .cartao-cabeca button');
+  await clicar('.perguntas fieldset:last-child button:first-child');
+  assert.ok(await ate('document.querySelector("[data-nota]")?.textContent.includes("100")'));
+  assert.ok(await js('!!document.querySelector("#t-metas") && !!document.querySelector("[data-descobertas]")'));
+  await clicar('[data-descobertas] summary');
+  assert.ok(await ver('Amostra insuficiente'));
+  await clicar('[data-descobertas] summary');
+  await clicar('.perguntas fieldset:last-child button:last-child');
   passo('comida e água vão para o Prato, e o corpo vai para o Tatame');
 
   await clicar('[data-novo-cardio]');

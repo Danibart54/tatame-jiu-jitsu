@@ -2,14 +2,15 @@ import { useState, useSyncExternalStore, type FormEvent } from 'react';
 import * as E from '../../../prato/src/nucleo/estado.ts';
 import { diaDaSemana, metasDoDia, planoAtual, tipoDoDia } from '../../../prato/src/nucleo/contexto.ts';
 import { n0, n1 } from '../../../prato/src/nucleo/util.ts';
-import { Icone, MACROS, Redondo, Segmento, Trilho } from '../../../prato/src/pecas/base.tsx';
+import { Icone, MACROS, Redondo, Trilho } from '../../../prato/src/pecas/base.tsx';
 import { CartaoCardio } from '../../../prato/src/pecas/Cardio.tsx';
 import { toast } from '../../../prato/src/pecas/loja.ts';
 import { folhaAgenda } from '../../../prato/src/pecas/Agenda.tsx';
 import { diasDaSemana, horaCurta, horaDoDia, NOME_DIA } from '../../../prato/src/regras/agenda.ts';
 import type { Dia } from '../../../prato/src/tipos.ts';
 import { dataLonga, diferencaDias, hoje, inicioSemana, somarDias } from '../../../public/js/nucleo/datas.js';
-import { PERGUNTAS_CORPO, leituraDoCorpo } from '../../../public/js/regras/alem.js';
+import { MeuDia, Descobertas } from '../pecas/Pessoal.tsx';
+import { coordenarDia } from '../regras/pessoal.ts';
 import { anotar, dias as juntarOsDias, ligacoes } from '../dados.ts';
 import { AmostraFio, Tranca, resumoDoDia } from '../pecas/Tranca.tsx';
 import { trancados } from '../regras/dias.ts';
@@ -75,14 +76,6 @@ function SuaSemana({ h }: { h: Dia }) {
     <div className="linha"><button type="button" className={marcada ? 'botao texto' : 'botao secundario'} data-agenda-abrir onClick={folhaAgenda}>{marcada ? 'Mudar os dias' : 'Marcar os dias'}</button><a className="botao texto" href="/prato/#/hoje">Ver as porções</a></div></section>;
 }
 
-function ComoEstou({ dia }: { dia: Dia }) {
-  const c = T.corpoDoDia(dia), r = leituraDoCorpo(c) as { titulo: string; texto: string } | null, [aberto, abrir] = useState(false);
-  return <section className="cartao" aria-labelledby="t-corpo"><div className="cartao-cabeca"><h3 id="t-corpo">Como você está?</h3>{r && <button type="button" className="botao texto" onClick={() => abrir(!aberto)}>{aberto ? 'Pronto' : 'Mudar'}</button>}</div>
-    {r && <p><strong>{r.titulo}.</strong> {r.texto}</p>}
-    {(!r || aberto) && <div className="perguntas">{(PERGUNTAS_CORPO as [keyof T.Corpo, string, string[]][]).map(([k, pergunta, op]) => <fieldset key={k}><legend>{pergunta}</legend><Segmento rotulo={pergunta} opcoes={op.map((o, i) => [i, o] as [number, string])} valor={c[k] ?? -1} aoEscolher={(v) => { if (!r && [...PERGUNTAS_CORPO].every(([q]) => q === k || c[q as keyof T.Corpo] != null)) abrir(false); T.responderCorpo(dia, { [k]: v }); }} /></fieldset>)}</div>}
-  </section>;
-}
-
 export function usarAjuste(l: Ligacao) {
   const antes = E.obter().perfil, volta = 'objetivo' in l.ajuste!.aplicar ? { objetivo: antes.objetivo } : { treinosSemana: antes.treinosSemana };
   E.definirPerfil(l.ajuste!.aplicar);
@@ -98,6 +91,7 @@ function Ligacoes() {
 
 export default function Hoje() {
   const h = hoje(), n = useLargo() ? 14 : 7, [escolhido, escolher] = useState<Dia>(''), lista = juntarOsDias(somarDias(h, 1 - n), h), dia = lista.some((d) => d.data === escolhido) ? escolhido : h, agora = dia === h, t = trancados(lista), atual = lista.find((d) => d.data === dia)!;
+  const leitura = coordenarDia(lista, !!T.semana(inicioSemana(h)).pausa);
   return <>
     <section className="palco" aria-labelledby="titulo">
       <div className="palco-dentro"><div className="palco-topo"><h2 className="titulo-tela" id="titulo" tabIndex={-1}>{agora ? 'Hoje' : dataLonga(dia).split(',')[0]}</h2>{!agora && <Redondo icone="x" nome="Voltar para hoje" onClick={() => escolher('')} />}</div>
@@ -109,9 +103,10 @@ export default function Hoje() {
     {agora && horaDeFechar(h) && <a className="atalho fechar-semana" href="#/semana" data-fechar-semana><span><strong>Sua semana fechou</strong><span className="apoio">Treino, comida e corpo, com um ajuste para a próxima.</span></span><Icone n="seta" /></a>}
     {agora && <Anotar />}
     {agora && <PrimeirosPassos />}
-    {agora && <LinhaDoDia h={h} />}
+    {agora && <MeuDia lista={lista} leitura={leitura} />}
+    {agora && <LinhaDoDia h={h} recuperar={['dor','pausa','leve'].includes(leitura.modo)} />}
     {agora && <SuaSemana h={h} />}
     <div className="dupla"><CartaoTatame dia={dia} agora={agora} /><CartaoPrato dia={dia} agora={agora} /></div>
-    {agora ? <div className="dupla larga"><div><CartaoCardio data={dia} /><ComoEstou dia={dia} /></div><Ligacoes /></div> : <CartaoCardio data={dia} />}
+    {agora ? <div className="dupla larga"><div><CartaoCardio data={dia} /><Descobertas h={h} /></div><Ligacoes /></div> : <CartaoCardio data={dia} />}
   </>;
 }

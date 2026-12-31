@@ -1,3 +1,6 @@
+import { somarDias } from '../../public/js/nucleo/datas.js';
+import { finalizacoesSofridas } from '../../public/js/regras/rolas.js';
+import { calcularDNA } from '../../public/js/regras/dna.js';
 // O Tatame visto da Jornada: os mesmos módulos que o site usa, com tipos só do que o painel precisa.
 // Nada é recalculado aqui: sequência, meta e foco são as regras do Tatame, e gravar passa pelas funções dele.
 import * as T from '../../public/js/nucleo/estado.js';
@@ -105,3 +108,17 @@ export const conferirCopia = (texto: string) => { T.lerBackup(texto); };
 /** Traz da nuvem o detalhe dos anos arquivados; devolve os que não vieram. */
 export const trazerAnos = () => S.baixarArquivos() as Promise<string[]>;
 export const diaDe = (iso: string): Dia => paraChave(new Date(iso));
+
+export function dna(data:Dia) {
+  const desde = somarDias(data,-89);
+  const sessoes = treinos().filter(t=>t.data>=desde && t.data<=data);
+  const perdas = sessoes.map(t=>({placar:{sofri:finalizacoesSofridas(t)}}));
+  const {sofri} = T.finalizacoes(perdas) as {sofri:{golpes:[string,number][]}};
+  const [id,n] = sofri.golpes.find(([id])=>base.porId.has(id)) ?? [];
+  const defesa = id ? {nome:base.porId.get(id).nome,n} : null;
+  const radar = calcularDNA(T.obter(),base.tecnicas,data) as unknown as {
+  perfil: { nome:string; sessoes:number };
+  eixos: { nome:string; pratica:number|null; relatos:number; teoria:number|null; perguntas:number }[];
+};
+  return {...radar,defesa};
+}

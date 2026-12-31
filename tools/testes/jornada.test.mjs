@@ -210,3 +210,54 @@ test('cópia dos três: vai e volta igual, com e sem senha, e não aceita arquiv
   assert.deepEqual([(await CP.abrir(JSON.stringify(suja))).fotos.length,(await CP.abrir(JSON.stringify(suja))).em],[0,'']);
   assert.equal(await CP.paraImagem(c.fotos[0].imagem).text(),'foto');
 });
+
+import { coordenarDia, descobrirPadroes, orientarRotina, lerEixos } from '../../jornada/src/regras/pessoal.ts';
+
+test('prontidão distingue check-in incompleto, pausa e dor mesmo sem outras respostas',()=>{
+  const l=juntar();
+  assert.equal(coordenarDia(l,false).nota,null);
+  assert.equal(coordenarDia(l,false).modo,'incompleto');
+  l.at(-1).dor=2;
+  assert.equal(coordenarDia(l,true).modo,'dor');
+  Object.assign(l.at(-1),{dor:0,energia:2,sono:2});
+  assert.equal(coordenarDia(l,true).nota,null);
+  const dia=coordenarDia(l,false);
+  assert.equal(dia.nota,100);
+  assert.equal(dia.cobertura,'baixa');
+  assert.equal(dia.fatores.filter(([, ,x])=>x==null).length,2);
+  assert.match(orientarRotina('dor',true,true),/dolorosos/);
+});
+
+test('prontidão considera só a refeição de ontem e limita a influência da carga a sete dias',()=>{
+  const l=juntar({corpo:()=>({dor:0,energia:2,sono:2}),meta:()=>plano.descanso,
+    comidas:refeicoes([comida(d(1),1680),comida(H,3000)]),
+    treinos:[0,1,7].map(i=>({data:d(i),intensidade:'forte'}))},8);
+  const r=coordenarDia(l,false);
+  assert.equal(r.cobertura,'alta');
+  assert.equal(r.nota,92);
+  l.at(-1).energia=0;
+  assert.equal(coordenarDia(l,false).modo,'leve');
+  l.at(-1).dor=2;
+  assert.equal(coordenarDia(l,false).nota,null);
+});
+
+test('descobertas separam a véspera do próprio dia, sem completar diários vazios',()=>{
+  const l=Array.from({length:13},(_,i)=>({data:d(12-i),treinos:2,energia:i%2?2:0,sono:i%2?2:1,
+    agua:i%2?1000:3000,valido:true,alvo:{agua:2000,p:125},comeu:{p:i%2?100:130}}));
+  const grupos=descobrirPadroes(l);
+  for(const g of grupos) assert.deepEqual(g.medias,[2,0]);
+  l[0].agua=0;
+  l[0].valido=false;
+  l[1].sono=undefined;
+  for(const g of descobrirPadroes(l)) assert.equal(g.medias,null);
+});
+
+test('DNA só destaca eixos com amostra e indica distância entre quiz e prática',()=>{
+  const eixos=[{nome:'Guarda',teoria:100,perguntas:7,pratica:100,relatos:2},
+    {nome:'Quedas',teoria:85,perguntas:10,pratica:55,relatos:7},
+    {nome:'Defesa',teoria:100,perguntas:1,pratica:75,relatos:5}];
+  const r=lerEixos(eixos);
+  assert.equal(r.destaque.nome,'Defesa');
+  assert.equal(r.lacuna.nome,'Quedas');
+  assert.equal(lerEixos(eixos.slice(0,1)).destaque,undefined);
+});

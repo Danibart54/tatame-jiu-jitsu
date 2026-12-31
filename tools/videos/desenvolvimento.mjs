@@ -89,11 +89,12 @@ if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
   if(bloqueios && process.argv.includes('--ci')) process.exitCode=1;
 }
 
+import {coordenarDia, descobrirPadroes} from '../../jornada/src/regras/pessoal.ts';
 import {analisarEvolucao, analisarRecuperacao, desempenhoIntegrado, planejarSemana} from '../../jornada/src/regras/agentes.ts';
 
 function simularJornada(){
   const dias=Array.from({length:13},(_,i)=>({
-    data:'2026-12-'+(10+i),valido:true,treinos:1,minutos:45,fortes:0,sono:2,dor:0,energia:i%2?2:1,
+    data:'2026-12-'+(10+i),valido:true,treinos:1,minutos:45,fortes:0,sono:i%2?2:1,dor:0,energia:i%2?2:1,
     agua:2000,comeu:{kcal:2100,c:200,p:110},alvo:{kcal:2200,c:i%2?250:150,p:100,agua:2000}
   }));
   const simular=(agente,etapa,executar)=>{
@@ -104,6 +105,11 @@ function simularJornada(){
   };
   const recuperacao=simular('analista-recuperacao','analisarRecuperacao',()=>analisarRecuperacao(dias));
   return [
+    simular('coordenador-pessoal','coordenarDia',()=>{
+      const {nota,cobertura,modo}=coordenarDia(dias,false);
+      return {nota,cobertura,modo};
+    }),
+    simular('analista-padroes','descobrirPadroes',()=>({grupos:descobrirPadroes(dias)})),
     simular('analista-evolucao','analisarEvolucao',()=>{
       const {validos,metaProteina,kcal}=analisarEvolucao(dias);
       return {validos,metaProteina,kcal};
