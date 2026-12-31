@@ -1,5 +1,5 @@
 // Service worker: app instalável e utilizável offline (os vídeos precisam de internet).
-const VERSAO = 'tatame-v115-08ef3b20f8';
+const VERSAO = 'tatame-v116-08ef3b20f8';
 const ARQUIVOS = [
   // Página e aparência
   './', 'fonts/archivo.woff2', 'icons/icone-192.png', 'icons/icone-512.png', 'icons/icone.svg', 'index.html', 'manifest.webmanifest',
@@ -15,8 +15,8 @@ const ARQUIVOS = [
   'js/regras/ciclo.js', 'js/regras/comparar.js', 'js/regras/conquistas-jogo.js', 'js/regras/criador.js', 'js/regras/dia.js', 'js/regras/dna.js',
   'js/regras/em-casa.js', 'js/regras/evolucao.js', 'js/regras/exame.js', 'js/regras/explorador.js', 'js/regras/faixas.js', 'js/regras/fala.js',
   'js/regras/filmar.js', 'js/regras/foco.js', 'js/regras/folha.js', 'js/regras/laboratorio.js', 'js/regras/manutencao.js', 'js/regras/mapa-jogo.js',
-  'js/regras/missoes.js', 'js/regras/mobilidade-dados.js', 'js/regras/padroes.js', 'js/regras/planejamento.js', 'js/regras/pretreino.js',
-  'js/regras/professor-ia.js', 'js/regras/professor-particular.js', 'js/regras/professor.js', 'js/regras/rascunho-treino.js',
+  'js/regras/mapa-posicoes.js', 'js/regras/missoes.js', 'js/regras/mobilidade-dados.js', 'js/regras/padroes.js', 'js/regras/planejamento.js',
+  'js/regras/pretreino.js', 'js/regras/professor-ia.js', 'js/regras/professor-particular.js', 'js/regras/professor.js', 'js/regras/rascunho-treino.js',
   'js/regras/revisar-rola.js', 'js/regras/rolas.js', 'js/regras/semana.js', 'js/regras/simulado.js', 'js/regras/sinta.js', 'js/regras/termos.js',
   'js/regras/treinador.js',
   // Jogos e boneco

@@ -146,7 +146,8 @@ function Formulario({ inicial, existente, sessao, fim, aoSalvar, recomecar }: { 
     // Técnicas de "Fizeram comigo" que entraram agora: o aviso fala da defesa delas.
     const antes = (anterior?.placar?.sofri ?? []).map((x: any) => x.tecnicaId), novas = (placar?.sofri ?? []).map((x: any) => x.tecnicaId).filter((id: string) => id && tecnica(id)).filter((id: string) => { const k = antes.indexOf(id); if (k >= 0) antes.splice(k, 1); return k < 0; });
     fim.encerrado = true;
-    const { caderno, ...treino } = dados, registrado: any = E.salvarTreino(treino);
+    const { caderno, corpo, ...treino } = dados, registrado: any = E.salvarTreino(treino);
+    if (corpo) E.marcarDiaAlem(dados.data, corpo);
     E.anotarTreino(registrado, caderno, anterior?.tecnicaIds ?? []);
     apagarRascunho(sessao.chave);
     fecharFolha();
