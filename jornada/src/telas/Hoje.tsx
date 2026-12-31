@@ -19,6 +19,7 @@ import { faltaPouco } from '../regras/reta.ts';
 import * as T from '../tatame.ts';
 import { registrarTreino } from './Treino.tsx';
 import { LinhaDoDia } from '../pecas/LinhaDoDia.tsx';
+import { PrimeirosPassos } from '../pecas/PrimeirosPassos.tsx';
 import { BotaoFalar } from '../../../prato/src/pecas/Voz.tsx';
 
 const LARGO = matchMedia('(min-width: 600px)');
@@ -107,6 +108,7 @@ export default function Hoje() {
     {agora && faltaPouco(T.exame()?.data ?? null, h) != null && <a className="atalho fechar-semana reta" href="#/exame" data-reta-abrir><span><strong>{faltaPouco(T.exame()!.data, h) ? 'Semana do exame' : 'O exame é hoje'}</strong><span className="apoio">O que fazer hoje e o que levar.</span></span><Icone n="seta" /></a>}
     {agora && horaDeFechar(h) && <a className="atalho fechar-semana" href="#/semana" data-fechar-semana><span><strong>Sua semana fechou</strong><span className="apoio">Treino, comida e corpo, com um ajuste para a próxima.</span></span><Icone n="seta" /></a>}
     {agora && <Anotar />}
+    {agora && <PrimeirosPassos />}
     {agora && <LinhaDoDia h={h} />}
     {agora && <SuaSemana h={h} />}
     <div className="dupla"><CartaoTatame dia={dia} agora={agora} /><CartaoPrato dia={dia} agora={agora} /></div>

@@ -188,6 +188,13 @@ test('energia usa a meta de carboidratos da véspera e exige seis pares por grup
   delete l[0].alvo;
   assert.equal(desempenhoIntegrado(l).diferenca,null);
 });
+const PS=await import('../../jornada/src/regras/passos.ts');
+test('primeiros passos: na ordem em que um destrava o outro, e some quando acaba',()=>{
+  const nada={conta:false,perfil:false,fita:false,dias:false,treino:false,comida:false,avisos:false,dispensados:[]}, ids=o=>PS.passosQueFaltam({...nada,...o}).map(x=>x.id);
+  assert.deepEqual(ids(),['conta','perfil','treino','comida','avisos','copia'],'sem perfil, fita e dias ainda não fazem sentido');
+  assert.deepEqual(ids({conta:true,perfil:true}).slice(0,2),['fita','dias']);
+  assert.deepEqual(ids({conta:true,perfil:true,fita:true,dias:true,treino:true,comida:true,avisos:true,dispensados:['copia']}),[]);
+});
 const CP=await import('../../jornada/src/regras/copia.ts');
 test('cópia dos três: vai e volta igual, com e sem senha, e não aceita arquivo estragado',async()=>{
   const c={em:'2026-12-31T10:00:00Z',tatame:JSON.stringify({app:'tatame',estado:{treinos:[],analises:[],nota:'ação 🥋'}}),prato:JSON.stringify({app:'prato',estado:{}}),fotos:[{data:'2026-12-01',pose:'frente',peso:84.5,imagem:'data:image/jpeg;base64,'+Buffer.from('foto').toString('base64')}]};

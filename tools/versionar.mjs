@@ -3,6 +3,7 @@
 //      node tools/versionar.mjs --nova   também sobe o número da versão (uma vez por publicação)
 //      node tools/versionar.mjs --conferir   só diz se está em dia
 // Também escreve em cada página os pedidos adiantados, para o app abrir mais rápido.
+import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -40,7 +41,7 @@ export const APPS_REACT = ['prato', 'jornada'];
 const DE_FORA = { prato: [], jornada: ['prato/data/alimentos.json', 'data/biblioteca.json', 'data/trilhas.json', 'data/lutas.json', 'data/novidades.json', 'data/posicoes.json'] };
 export function arquivosDoReact(app) {
   const seus = readdirSync(new URL(`${app}/`, PUBLIC), { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => `${e.parentPath}/${e.name}`.replaceAll('\\', '/').replaceAll('//', '/')).map((p) => p.slice(p.lastIndexOf(`/public/${app}/`) + app.length + 9)).filter((a) => !/^sw\.js$|\.txt$/.test(a));
-  const achados = new Set(['js/nucleo/firebase-config.js', ...DE_FORA[app]]), fila = seus.filter((a) => a.endsWith('.js')).map((a) => `${app}/${a}`), vistos = new Set();
+  const achados = new Set(['js/nucleo/firebase-config.js', 'js/nucleo/versao.js', ...DE_FORA[app]]), fila = seus.filter((a) => a.endsWith('.js')).map((a) => `${app}/${a}`), vistos = new Set();
   while (fila.length) {
     const a = fila.pop();
     if (vistos.has(a)) continue;
@@ -53,7 +54,10 @@ export function arquivosDoReact(app) {
 export function atualizarReact(sw, app) {
   const linhas = [''];
   for (const i of arquivosDoReact(app).map((a) => `'${a}',`)) { if (linhas.at(-1).length + i.length > 150) linhas.push(''); linhas[linhas.length - 1] += (linhas.at(-1) ? ' ' : '') + i; }
-  return sw.replace(/(const ARQUIVOS = \[\n)[\s\S]*?(\];)/, (_, a, b) => `${a}${linhas.map((l) => `  ${l}\n`).join('')}${b}`);
+  // A versão é o resumo do conteúdo: qualquer arquivo diferente instala um pacote novo inteiro.
+  const h = createHash('sha256'), texto = (a) => (/\.(png|woff2)$/.test(a) ? readFileSync(new URL(a, PUBLIC)) : readFileSync(new URL(a, PUBLIC), 'utf8').replaceAll('\r', ''));
+  for (const a of arquivosDoReact(app).slice(1)) h.update(`${a}\0`).update(texto(a.startsWith('../') ? a.slice(3) : `${app}/${a}`));
+  return sw.replace(/(const ARQUIVOS = \[\n)[\s\S]*?(\];)/, (_, a, b) => `${a}${linhas.map((l) => `  ${l}\n`).join('')}${b}`).replace(/const CACHE = '[^']*'/, `const CACHE = '${app}-${h.digest('hex').slice(0, 10)}'`);
 }
 
 /**
@@ -76,8 +80,10 @@ export function modulosDe(app) {
 }
 export function atualizarPagina(html, app) {
   const linhas = [...DADOS[app].map((a) => `  <link rel="preload" href="/${a}" as="fetch" crossorigin>`), ...modulosDe(app).map((a) => `  <link rel="modulepreload" href="/${a}">`)];
-  const bloco = `  <!-- adiantar: feito por tools/versionar.mjs -->\n${linhas.join('\n')}\n  <!-- /adiantar -->\n`;
-  return html.replace(/  <!-- adiantar:[\s\S]*?<!-- \/adiantar -->\n/, '').replace('</head>', () => `${bloco}</head>`);
+  // Quem escuta a troca de versão abre antes do app (ADR 011). No Tatame, a página já o chama.
+  if (app) linhas.push('  <script type="module" src="/js/nucleo/versao.js"></script>');
+  const bloco = `  <!-- adiantar: feito por tools/versionar.mjs -->\n${linhas.join('\n')}\n  <!-- /adiantar -->\n`, limpo = html.replace(/  <!-- adiantar:[\s\S]*?<!-- \/adiantar -->\n/, '');
+  return app ? limpo.replace(/  <script type="module"/, (s) => bloco + s) : limpo.replace('</head>', () => `${bloco}</head>`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -40,7 +40,9 @@ export interface Perfil {
   /** Dias de treino, de 0 (segunda) a 6 (domingo), e a hora da aula, `HH:MM`. Vazios: o app espalha os treinos. */
   diasTreino: number[]; horaTreino: string;
   /** Só os dias com hora diferente da comum: `{ '5': '10:00' }`. */
-  horasDia: Record<string, string>; editadoEm: string;
+  horasDia: Record<string, string>;
+  /** Propostas do cardápio que a pessoa mandou deixar como está (regras/aprender.ts). */
+  dispensadas: string[]; editadoEm: string;
 }
 export interface Colecoes { metas: Metas & { gasto?:number; fibra: number; agua: number; cardio: number; peso: number; tipo: TipoDia; objetivo: Objetivo }; comidas: Comida; medidas: Medida; agua: { ml: number }; alimentos: AlimentoMeu; prontas: Pronta; dias: { tipo: TipoDia | '' }; cardios: Cardio; revisoes: Revisao; compras: { marcados: string[] } }
 export type Colecao = keyof Colecoes;

@@ -10,8 +10,6 @@
   <link rel="manifest" href="/jornada/manifest.webmanifest">
   <link rel="icon" href="/jornada/icons/icone.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/jornada/icons/icone-192.png">
-  <script type="module" crossorigin src="/jornada/app.js"></script>
-  <link rel="stylesheet" crossorigin href="/jornada/index.css">
   <!-- adiantar: feito por tools/versionar.mjs -->
   <link rel="preload" href="/prato/data/alimentos.json" as="fetch" crossorigin>
   <link rel="preload" href="/data/biblioteca.json" as="fetch" crossorigin>
@@ -46,7 +44,10 @@
   <link rel="modulepreload" href="/js/nucleo/sorteio.js">
   <link rel="modulepreload" href="/js/jogos/baralho.js">
   <link rel="modulepreload" href="/js/regras/padroes.js">
+  <script type="module" src="/js/nucleo/versao.js"></script>
   <!-- /adiantar -->
+  <script type="module" crossorigin src="/jornada/app.js"></script>
+  <link rel="stylesheet" crossorigin href="/jornada/index.css">
 </head>
 <body>
   <div id="raiz"><p class="carregando">Abrindo…</p></div>

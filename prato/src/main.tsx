@@ -78,6 +78,6 @@ async function iniciar() {
   vigiarTeclado();
   raiz.render(<App />);
   N.iniciar();
-  if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('/prato/sw.js').catch((e) => registrarErro(e, 'prato: service worker'));
+  if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('/prato/sw.js').then((r) => document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => { /* sem internet */ }); })).catch((e) => registrarErro(e, 'prato: service worker'));
 }
 iniciar();

@@ -12,7 +12,7 @@ export function acima(m, limites = LIMITES) {
   const l = [], ver = (onde, medida, valor, limite, ruim = valor > limite) => { if (ruim) l.push({ onde, medida, valor, limite }); };
   ver('primeira abertura', 'ms', m.abrir, limites.abrir); ver('segunda abertura', 'ms', m.voltar, limites.voltar);
   ver('primeira abertura', 'KB até usar', m.peso, limites.pesoAbertura);
-  for (const a of m.apps ?? []) { ver(a.app, 'ms na primeira abertura', a.abrir, limites.abrirApp); ver(a.app, 'ms na segunda abertura', a.voltar, limites.voltar); ver(a.app, 'KB até usar', a.peso, limites.pesoAbertura); ver(a.app, 'abre sem internet', a.semInternet, true, !a.semInternet); }
+  for (const a of m.apps ?? []) { ver(a.app, 'ms na primeira abertura', a.abrir, limites.abrirApp); ver(a.app, 'ms na segunda abertura', a.voltar, limites.voltar); ver(a.app, 'KB até usar', a.peso, limites.pesoAbertura); ver(a.app, 'abre sem internet', a.semInternet, true, !a.semInternet); ver(a.app, 'ms com a rede presa', a.presa, limites.voltar); ver(a.app, 'versão nova entra sozinha', a.versaoNova, true, !a.versaoNova); }
   for (const t of m.telas) { ver(t.rota, 'ms para aparecer', t.ms, limites.tela); ver(t.rota, 'ms de tela travada', t.trava, limites.trava); }
   for (const [onde, fps] of Object.entries(m.fluidez)) ver(onde, 'quadros por segundo', fps, limites.fluidez, fps < limites.fluidez);
   for (const [onde, ok] of Object.entries(m.redeRuim)) ver(onde, 'funciona', ok, true, !ok);
@@ -21,7 +21,8 @@ export function acima(m, limites = LIMITES) {
 
 /** O Prato e a Jornada: primeira abertura, volta e sem internet, cada um em um navegador limpo. */
 async function medirApp(app, cpu) {
-  const { origem, enviar, js, bytes, derrubar, fechar } = await abrirNavegador();
+  let presa = false, publicada = false;
+  const { origem, enviar, js, ate, bytes, derrubar, fechar } = await abrirNavegador({ prender: () => presa, trocar: (a, d) => (!publicada ? d : a.endsWith(`${app}/sw.js`) ? String(d).replace(/const CACHE = '[^']+'/, `const CACHE = '${app}-ensaio'`) : a.endsWith(`${app}/index.html`) ? String(d).replace('<body', '<body data-ensaio="1"') : d) });
   try {
     await enviar('Emulation.setCPUThrottlingRate', { rate: cpu });
     const abrir = async () => {
@@ -33,6 +34,10 @@ async function medirApp(app, cpu) {
     await enviar('Network.emulateNetworkConditions', { ...REDE, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
     await js(`(async()=>{await navigator.serviceWorker.ready;for(let i=0;i<20&&!navigator.serviceWorker.controller;i++)await new Promise(z=>setTimeout(z,250))})()`);
     await enviar('Network.emulateNetworkConditions', REDE); m.voltar = await abrir();
+    presa = true; m.presa = await abrir(); presa = false;
+    // Versão nova no ar, sem ninguém tocar na tela: ela se instala e entra sozinha.
+    await enviar('Network.emulateNetworkConditions', { ...REDE, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
+    publicada = true; await abrir(); m.versaoNova = !!await ate(`document.body.dataset.ensaio==='1'&&document.querySelector('main h2')`);
     await derrubar(); m.semInternet = (await abrir()) < 20000;
     return m;
   } finally { await fechar(); }
@@ -135,7 +140,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   if (process.argv.includes('--json')) console.log(JSON.stringify({ ...m, ruins }, null, 1));
   else {
     console.log(`Celular ${m.cpu}x mais lento, 4G fraco: abre em ${m.abrir} ms (${m.peso} KB) e, na volta, em ${m.voltar} ms.`);
-    for (const a of m.apps) console.log(`${a.app}: abre em ${a.abrir} ms (${a.peso} KB), volta em ${a.voltar} ms, sem internet ${a.semInternet ? 'ok' : 'FALHOU'}.`);
+    for (const a of m.apps) console.log(`${a.app}: abre em ${a.abrir} ms (${a.peso} KB), volta em ${a.voltar} ms, com a rede presa em ${a.presa} ms, versão nova ${a.versaoNova ? 'ok' : 'FALHOU'}, sem internet ${a.semInternet ? 'ok' : 'FALHOU'}.`);
     console.log('Telas mais lentas:', [...m.telas].sort((a, b) => b.ms - a.ms).slice(0, 5).map((t) => `${t.rota} ${t.ms} ms`).join(' · '));
     console.log('Mais tempo travada:', [...m.telas].sort((a, b) => b.trava - a.trava).slice(0, 5).map((t) => `${t.rota} ${t.trava} ms`).join(' · '));
     console.log('Quadros por segundo:', Object.entries(m.fluidez).map((x) => x.join(' ')).join(' · '));

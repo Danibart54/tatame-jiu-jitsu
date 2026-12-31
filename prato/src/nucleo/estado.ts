@@ -17,9 +17,9 @@ export const COLECOES: Colecao[] = ['comidas', 'medidas', 'agua', 'alimentos', '
 
 const PERFIL: Perfil = {
   sexo: '', nascimento: '', altura: 0, objetivo: '', ritmo: 'normal', rotina: 'sentado', treinosSemana: 3, minutosTreino: 60, metaPeso: 0,
-  condicoes: [], evitar: [], refeicoesDia: 4, gastoMedido: 0, metaCardio: 0, jeito: [], variacao: 0, diasTreino: [], horaTreino: '', horasDia: {}, editadoEm: '',
+  condicoes: [], evitar: [], refeicoesDia: 4, gastoMedido: 0, metaCardio: 0, jeito: [], variacao: 0, diasTreino: [], horaTreino: '', horasDia: {}, dispensadas: [], editadoEm: '',
 };
-export const inicial = (): Estado => ({ versao: VERSAO, perfil: { ...PERFIL, condicoes: [], evitar: [], jeito: [], diasTreino: [], horasDia: {} }, comidas: {}, medidas: {}, agua: {}, alimentos: {}, prontas: {}, dias: {}, metas: {}, cardios: {}, revisoes: {}, compras: {}, cardapio: { trocas: {}, editadoEm: '' }, atualizadoEm: '' });
+export const inicial = (): Estado => ({ versao: VERSAO, perfil: { ...PERFIL, condicoes: [], evitar: [], jeito: [], diasTreino: [], horasDia: {}, dispensadas: [] }, comidas: {}, medidas: {}, agua: {}, alimentos: {}, prontas: {}, dias: {}, metas: {}, cardios: {}, revisoes: {}, compras: {}, cardapio: { trocas: {}, editadoEm: '' }, atualizadoEm: '' });
 
 const HORA_CERTA = /^([01]\d|2[0-3]):[0-5]\d$/;
 const DATA = /^\d{4}-\d{2}-\d{2}$/, ID = /^[\w.:-]{1,60}$/;
@@ -65,6 +65,7 @@ export function limpar(salvo: unknown): Estado {
     rotina: ['sentado', 'misto', 'ativo'].includes(p.rotina) ? p.rotina : 'sentado', treinosSemana: num(p.treinosSemana, 14), minutosTreino: num(p.minutosTreino, 240), metaPeso: num(p.metaPeso, 400),
     condicoes: p.condicoes.filter((x: unknown) => typeof x === 'string' && ID.test(x)), evitar: p.evitar.filter((x: unknown) => typeof x === 'string' && ID.test(x)),
     refeicoesDia: [3, 4, 5].includes(p.refeicoesDia) ? p.refeicoesDia : 4, gastoMedido: num(p.gastoMedido, 8000), metaCardio: Math.round(num(p.metaCardio, 1000)), jeito: ['volume', 'poucas', 'conta'].filter((j) => p.jeito.includes(j)), variacao: Math.round(num(p.variacao, 999)), diasTreino: [0, 1, 2, 3, 4, 5, 6].filter((d) => p.diasTreino.includes(d)), horaTreino: HORA_CERTA.test(p.horaTreino) ? p.horaTreino : '',
+    dispensadas: p.dispensadas.filter((x: unknown) => typeof x === 'string' && /^[\w:+.-]{3,300}$/.test(x)).slice(-40),
     horasDia: Object.fromEntries(Object.entries(objeto(e.perfil) && objeto(e.perfil.horasDia) ? e.perfil.horasDia : {}).filter((x): x is [string, string] => /^[0-6]$/.test(x[0]) && typeof x[1] === 'string' && HORA_CERTA.test(x[1]))), editadoEm: texto(p.editadoEm, 30),
   };
   for (const c of COLECOES) for (const [id, x] of Object.entries(objeto(e[c]) ? e[c] as Solto : {})) {
