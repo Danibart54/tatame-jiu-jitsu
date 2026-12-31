@@ -115,3 +115,37 @@ test('com exame marcado e nada feito, o destaque também muda todo dia', () => {
   }
   iniciar();
 });
+
+test('o reforço usa treino e quiz sem deslocar o destaque, duplicar ou alterar o histórico', () => {
+  iniciar();
+  const e = E.obter();
+  const antes = selecaoDoDia(null, dia, 'aluno');
+  const [a,b] = antes.fila.slice(30,32);
+  e.treinos = [{data:dia, plano:{tecnicaId:a, testou:'quase'}}];
+  const treino = selecaoDoDia(null, dia, 'aluno');
+  assert.equal(treino.destaque.id, antes.destaque.id);
+  assert.match(treino.sugestoes.find(s=>s.id===a).motivo,/dificuldade/);
+  e.treinos = [];
+  e.analises.push({data:somarDias(dia,-1), tecnicaId:b, acertos:2, total:5});
+  const salvo = JSON.stringify(e);
+  const quiz = selecaoDoDia(null, dia, 'aluno');
+  assert.match(quiz.sugestoes.find(s=>s.id===b).motivo,/2 de 5/);
+  assert.equal(new Set(quiz.fila).size,quiz.fila.length);
+  assert.equal(JSON.stringify(e),salvo);
+  e.analises.push({data:dia, tecnicaId:b, acertos:5, total:5});
+  assert.ok(!selecaoDoDia(null,dia,'aluno').fila.includes(b));
+});
+
+test('o histórico explica a prioridade do exame sem mudar a ordem programada', () => {
+  iniciar();
+  const e = E.obter();
+  e.config.exame = {desde:dia, data:somarDias(dia,35), dias:[0,1,2,3,4,5,6]};
+  const antes = selecaoDoDia(null,dia,'exame');
+  const alvo = antes.sugestoes.find(s=>s.motivo==='Plano do exame');
+  assert.ok(alvo);
+  e.treinos = [{data:dia,plano:{tecnicaId:alvo.id,testou:'quase'}}];
+  const depois = selecaoDoDia(null,dia,'exame');
+  assert.equal(depois.destaque.id,antes.destaque.id);
+  assert.deepEqual(depois.sugestoes.map(s=>s.id),antes.sugestoes.map(s=>s.id));
+  assert.match(depois.sugestoes.find(s=>s.id===alvo.id).motivo,/Plano do exame.*dificuldade/);
+});

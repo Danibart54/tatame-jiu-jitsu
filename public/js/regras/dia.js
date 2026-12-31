@@ -6,6 +6,7 @@ import * as E from '../nucleo/estado.js';
 import * as S from '../nucleo/sincronizacao.js';
 import { regra } from '../jogos/regra-do-dia.js';
 import { exameAtivo, planoExame } from './exame.js';
+import { orientarAluno } from './treinador.js';
 import { conferencias } from './manutencao.js';
 
 let visitante;
@@ -42,11 +43,21 @@ export function selecaoDoDia(planoId, data = hoje(), perfil = perfilDiario()) {
   const feitas = new Set(E.analisesDoDia(data).map(a => a.tecnicaId));
   const foco = ordenarPorPerfil(base.tecnicas.filter(t => serveNoFoco(t, config.foco)), perfil);
   const disponiveis = rodizioDiario(foco, data, 7).filter(t => !feitas.has(t.id));
+  // Uma vaga do rodízio aproveita dificuldades recentes sem mudar o destaque ou a meta.
+  const pausa = E.obter().pausas?.[inicioSemana(data)]?.ativa;
+  const sinais = pausa ? [] : orientarAluno(E.obter(), base.tecnicas, data, Infinity).sugestoes
+    .filter(s => ['defesa', 'dificuldade', 'quiz'].includes(s.tipo) && !feitas.has(s.id));
+  const motivos = new Map(sinais.map(s => [s.id, s.motivo]));
   const opcoes = new Map();
+  function reforcar() {
+    const alvo = rodizioDiario(sinais.slice(0, 3), data).find(s => !opcoes.has(s.id));
+    if (alvo) incluir(alvo.id, alvo.motivo);
+  }
   function incluir(id, motivo) {
     const t = tecnica(id);
     if (!t || feitas.has(id) || opcoes.has(id)) return;
     if (t !== plano && !serveNoFoco(t, config.foco)) return;
+    if (motivo === 'Plano do exame' && motivos.has(id)) motivo += ' · ' + motivos.get(id);
     opcoes.set(id, { id, motivo });
   }
   const pendentes = E.revisoesPendentes(data);
@@ -63,6 +74,7 @@ export function selecaoDoDia(planoId, data = hoje(), perfil = perfilDiario()) {
       t !== plano && t.id !== plano.continuacao), data).filter(t => !feitas.has(t.id));
     const ligadas = rodizioDiario(plano.conexoes ?? [], data);
     incluir(plano.continuacao, 'Continuação se o parceiro defender');
+    reforcar();
     incluir(bloco[0]?.id, 'Mesmo bloco do plano');
     incluir(ligadas[0], 'Conectada na mesma trilha');
     pendentes.filter(id => tecnica(id)?.bloco === plano.bloco)
@@ -81,6 +93,7 @@ export function selecaoDoDia(planoId, data = hoje(), perfil = perfilDiario()) {
     const revisao = pendentes.find(id => !opcoes.has(id) && !feitas.has(id)
       && tecnica(id) && serveNoFoco(tecnica(id), config.foco));
     incluir(revisao, 'Revisão pendente');
+    reforcar();
     incluir(disponiveis[1]?.id, 'Prática do dia');
   }
   pendentes.forEach(id => incluir(id, 'Revisão pendente'));
