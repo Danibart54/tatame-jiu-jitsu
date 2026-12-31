@@ -1,3 +1,4 @@
+import {Relogio} from '../pecas/Relogio.tsx'
 import {Experimento} from '../pecas/Experimento.tsx'
 import {Temporada} from '../pecas/Temporada.tsx'
 import {Historico} from '../pecas/Historico.tsx';
@@ -70,7 +71,7 @@ export default function Evolucao() {
     <a className="atalho fechar-semana" href="#/ano"><span><strong>Seu ano</strong><span className="apoio">Horas de tatame, técnicas e o corpo em uma página.</span></span><Icone n="seta" /></a>
     <a className="atalho fechar-semana" href="#/relatorio"><span><strong>Relatório do mês</strong><span className="apoio">Uma folha para o nutricionista ou o professor.</span></span><Icone n="seta" /></a>
     <Comparacao/>
-    <Temporada/><Experimento/><Historico/>
+    <div className="ferramentas-ano"><Temporada/><Experimento/><Relogio/></div><Historico/>
     <Graficos d={d}/>
     <Plano inicio={d[0].seg}/>
     <p className="apoio">Quando duas linhas mudam juntas, pode ser coincidência. Use como pista, não como prova.</p>

@@ -164,3 +164,19 @@ details > summary { display: flex; align-items: center; justify-content: space-b
 .historico section { border-left: 3px solid var(--linha); padding-left: 14px; margin-top: 16px; overflow-wrap: anywhere; }
 .historico li { margin: 6px 0; }
 .historico .segmento { display:flex; flex-wrap:wrap; }
+
+/* Campos de registro, inclusive os controles nativos de arquivo e hora. */
+.caderno { min-width: 0; overflow-wrap: anywhere; }
+.caderno label { display: block; margin: 12px 0; min-height: 44px; font-weight: 600; }
+.caderno :is(input:not([type=checkbox]),select) {
+  display: block; min-height: 46px; width: 100%; min-width: 0; margin-top: 6px;
+  border: 1px solid var(--borda); background: var(--carta); color: var(--tinta);
+  border-radius: 10px; padding: 10px; font: inherit; font-weight: 400;
+}
+.caderno button { margin: 4px 6px 4px 0; max-width: 100%; white-space: normal; }
+.caderno progress { width: 100%; accent-color: var(--tinta); }
+.caderno h3 { margin-top: 18px; }
+@media (min-width: 900px) {
+  .ferramentas-ano { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; align-items: start; }
+  .ferramentas-ano > [open] { grid-column: 1/-1; }
+}

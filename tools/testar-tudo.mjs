@@ -31,6 +31,8 @@ export const ETAPAS = [
   ['Contar o treino, semana e Professor com IA', ['tools/testar-conversa.mjs'], 'lenta'],
   ['Leitor de tela, teclado e contraste', ['tools/medir-acesso.mjs'], 'lenta'],
   ['Ataques de propósito', ['tools/atacar.mjs'], 'lenta'],
+  ['Temporada, restaurante e arbitragem', ['tools/testar-temporada.mjs'], 'lenta'],
+  ['Preparação, mapa e simulador', ['tools/testar-preparacao.mjs'], 'lenta'],
   ['Prato no navegador', ['tools/testar-prato.mjs'], 'lenta'],
   ['Jornada no navegador', ['tools/testar-jornada.mjs'], 'lenta'],
 ];

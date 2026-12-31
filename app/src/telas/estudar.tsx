@@ -77,7 +77,7 @@ export default function Estudar({ ancora }: Props) {
           <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Foco do estudo">
             {Object.entries(NOMES_FOCO).map(([k, r]) => <button key={k} type="button" data-foco-estudo={k} aria-pressed={foco === k} onClick={() => E.definirConfig({ foco: k })} className={cx('min-h-11 cursor-pointer rounded-controle px-4 font-semibold', foco === k ? 'bg-sol text-sobre-sol' : 'bg-white/15 hover:bg-white/25')}>{r as string}</button>)}
           </div>
-          {!termo && <p className="mt-4 mb-0 text-[.9375rem]">Descreva o que aconteceu no rola ou procure por nome, posição, código ou link do YouTube. Por exemplo: {['Defesa de single leg', 'Defesa de double leg', 'Ezequiel'].map((q, i) => <span key={q}>{i > 0 && ', '}<button type="button" data-busca-rapida className="inline min-h-8 cursor-pointer underline underline-offset-4" onClick={() => setTexto(q)}>{q}</button></span>)}.</p>}
+          {!termo && <p className="mt-4 mb-0 text-[.9375rem]">Descreva o que aconteceu no rola ou procure por nome, posição, código ou link do YouTube. Por exemplo: {['Defesa de single leg', 'Defesa de double leg', 'Ezequiel'].map((q, i) => <span key={q}>{i > 0 && ', '}<button type="button" data-busca-rapida className="inline-flex min-h-11 items-center cursor-pointer underline underline-offset-4" onClick={() => setTexto(q)}>{q}</button></span>)}.</p>}
         </div>
       </section>
       <Tela className="grid gap-8">

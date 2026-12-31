@@ -12,7 +12,7 @@ export function Quilo({ data }: { data: string }) {
     [ref, definir] = useState<RefeicaoId>('almoco');
   const peso = itens.reduce((s, x) => s + x.gramas, 0);
   return (
-    <details className="cartao">
+    <details className="cartao caderno">
       <summary>Restaurante por quilo</summary>
       <label>
         Preço por kg (R$){' '}
@@ -113,7 +113,7 @@ export function Suplementos() {
   const [lista, gravar] = useRegistro<Rotina[]>('suplementos', []),
     h = hoje();
   return (
-    <details className="cartao">
+    <details className="cartao caderno">
       <summary>Rotina de suplementos</summary>
       <p>
         Registro diário local, sem ajuste de doses ou calorias. Registre produtos calóricos também como alimentos.

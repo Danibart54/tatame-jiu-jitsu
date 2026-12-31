@@ -180,7 +180,7 @@ export default function Hoje() {
           <div className="grid gap-1.5">
             <LinhaPlacar nome="Treinos" valor={semana.treinos} de={semana.metaTreinos} feito={semana.treinos >= semana.metaTreinos} />
             <LinhaPlacar nome="Dias de estudo" valor={semana.estudos} de={semana.metaEstudos} feito={semana.estudos >= semana.metaEstudos} />
-            {!!semana.metaMobilidade && <LinhaPlacar nome={<a className="text-inherit" href="#/mobilidade">Mobilidade</a>} valor={semana.mobilidade} de={semana.metaMobilidade} feito={semana.mobilidade >= semana.metaMobilidade} />}
+            {!!semana.metaMobilidade && <LinhaPlacar nome={<a className="inline-flex min-h-11 items-center text-inherit" href="#/mobilidade">Mobilidade</a>} valor={semana.mobilidade} de={semana.metaMobilidade} feito={semana.mobilidade >= semana.metaMobilidade} />}
           </div>
           <p className="mt-3 mb-0 text-sm text-apoio">{semana.cumprida ? 'Meta cumprida nesta semana!' : semana.pausa ? 'Semana em pausa. A sequência está guardada.' : 'A sequência conta semanas cumpridas, não dias seguidos.'}</p>
           {golpe ? <p className="mt-2 mb-0 text-sm text-apoio">{golpe.nome} apareceu em {professor.participacao}% das finalizações sofridas na semana ({professor.jogo.vezes} de {professor.sofridas}). {!!E.treinarDefesas().length && <a href="#/estudar#defesas">Treinar defesas</a>}</p>

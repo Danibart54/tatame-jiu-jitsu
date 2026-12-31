@@ -11,7 +11,7 @@ const preco = campos[7];
 export function Nutricao({ itens }: { itens: Comida[] }) {
   const [aberto, set] = useState(false);
   return (
-    <details className="cartao" onToggle={(e) => set(e.currentTarget.open)}>
+    <details className="cartao caderno" onToggle={(e) => set(e.currentTarget.open)}>
       <summary>Nutrientes e custo das refeições</summary>
       {aberto && <Painel itens={itens} />}
     </details>

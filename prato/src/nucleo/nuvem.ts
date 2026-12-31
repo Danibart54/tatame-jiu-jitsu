@@ -5,7 +5,7 @@ import type { Estado } from '../tipos.ts';
 import { empacotar, desempacotar, LIMITE_NUVEM } from '../../../public/js/nucleo/pacote.js';
 import { registrarErro } from '../../../public/js/nucleo/armazenamento.js';
 
-import { CONTA, contaInicial, contaValida, selecionarConta } from './privacidade.ts';
+import { chaveLocal, CONTA, contaInicial, contaValida, selecionarConta } from './privacidade.ts';
 const TESTE = 'prato.nuvem.teste'; // só no localhost: nuvem de mentira, para os testes
 export interface Usuario { uid: string; nome: string | null; email: string | null }
 export type SituacaoId = 'desligado' | 'saiu' | 'salvando' | 'sincronizado' | 'offline' | 'erro';
@@ -125,6 +125,9 @@ export async function apagarLocal() {
   parar?.(); parar = null;
   const sairDaConta = !!usuario;
   usuario = null;
+  for (const nome of ['esforco','marco','experimento','rotulos','suplementos','relogio','precos']) {
+    localStorage.removeItem(chaveLocal('prato.'+nome+'.v1'));
+  }
   localStorage.removeItem(E.CHAVE);
   if (sairDaConta) await nuvem?.sair();
   location.reload();

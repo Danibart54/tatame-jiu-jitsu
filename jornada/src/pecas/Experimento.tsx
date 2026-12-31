@@ -7,7 +7,7 @@ export function Experimento() {
   const h = hoje();
   if (!teste)
     return (
-      <details className="cartao">
+      <details className="cartao caderno">
         <summary>Experimentar um hábito</summary>
         <form
           onSubmit={(e) => {
@@ -34,7 +34,7 @@ export function Experimento() {
   const { inicio, n, meta } = teste,
     feitos = Math.max(0, Math.min(n, diferencaDias(inicio, h)));
   return (
-    <section className="cartao">
+    <section className="cartao caderno">
       <h3>
         {meta} · {feitos}/{n} dias completos
       </h3>

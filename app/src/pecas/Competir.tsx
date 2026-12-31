@@ -134,7 +134,7 @@ function Marcos({ chave }: { chave: string }) {
           </label>
           <label>
             Conquista
-            <input name="nome" maxLength={100} required placeholder="Ex. Faixa azul" />
+            <input type="text" className="min-h-11 w-full" name="nome" maxLength={100} required placeholder="Ex. Faixa azul" />
           </label>
           <Botao type="submit">Adicionar marco</Botao>
         </form>

@@ -30,7 +30,7 @@ export function Missao() {
 export function Temporada() {
   const [aberto, set] = useState(false);
   return (
-    <details className="cartao" onToggle={(e) => set(e.currentTarget.open)}>
+    <details className="cartao caderno" onToggle={(e) => set(e.currentTarget.open)}>
       <summary>Minha temporada · metas e carga</summary>
       {aberto && <Painel />}
     </details>
@@ -89,7 +89,7 @@ function Painel() {
             ))}
           </select>
         </label>
-        <button>Iniciar meta hoje</button>
+        <button className="botao">Iniciar meta hoje</button>
       </form>
       <h3>Ritmo e precisão</h3>
       <label>
