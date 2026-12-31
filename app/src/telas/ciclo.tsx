@@ -12,8 +12,8 @@ import { Tela } from '../casca/Tela';
 import { Icone } from '../pecas/Icone';
 import { Barra, Botao, Cabeca, cx, Peca, Selo } from '../pecas/pecas';
 
-export default function Ciclo() {
-  const estado: any = useEstado(), data = hoje(), f: any = fechamentoDoCiclo(estado, base.tecnicas, data), c: any = f ? null : cicloAtivo(estado, base.tecnicas, data), [tema, setTema] = useState(''), ids: string[] = tema ? montarCiclo(estado, base.tecnicas, tema) : [];
+export default function Ciclo({ param = '' }: { param?: string }) {
+  const estado: any = useEstado(), data = hoje(), f: any = fechamentoDoCiclo(estado, base.tecnicas, data), c: any = f ? null : cicloAtivo(estado, base.tecnicas, data), [tema, setTema] = useState(TEMAS.some((t) => t.id === param) ? param : ''), ids: string[] = tema ? montarCiclo(estado, base.tecnicas, tema) : [];
   const comecar = () => { E.definirConfig({ ciclo: { tema, desde: data, ids } }); setTema(''); scrollTo(0, 0); toast('Ciclo começou. O foco de Hoje já acompanha.'); };
   const encerrar = () => { if (!confirm('Encerrar o ciclo? O que você já estudou continua guardado.')) return; E.definirConfig({ ciclo: null }); toast('Ciclo encerrado.'); };
   const Situacao = ({ feito, nome }: { feito: boolean; nome: string }) => <span className={cx('flex items-center gap-1 text-sm', feito ? 'font-semibold' : 'text-apoio')}>{feito && <Icone nome="check" className="size-4" grosso={3} />}{feito ? nome : `falta ${nome === 'quiz' ? 'o quiz' : 'treinar'}`}</span>;
