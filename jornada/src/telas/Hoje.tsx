@@ -1,12 +1,12 @@
 import { useState, useSyncExternalStore, type FormEvent } from 'react';
 import * as E from '../../../prato/src/nucleo/estado.ts';
-import { metasDoDia, planoAtual, tipoDoDia } from '../../../prato/src/nucleo/contexto.ts';
+import { diaDaSemana, metasDoDia, planoAtual, tipoDoDia } from '../../../prato/src/nucleo/contexto.ts';
 import { n0, n1 } from '../../../prato/src/nucleo/util.ts';
 import { Icone, MACROS, Redondo, Segmento, Trilho } from '../../../prato/src/pecas/base.tsx';
 import { CartaoCardio } from '../../../prato/src/pecas/Cardio.tsx';
 import { toast } from '../../../prato/src/pecas/loja.ts';
 import { folhaAgenda } from '../../../prato/src/pecas/Agenda.tsx';
-import { diasDaSemana, horaCurta, NOME_DIA } from '../../../prato/src/regras/agenda.ts';
+import { diasDaSemana, horaCurta, horaDoDia, NOME_DIA } from '../../../prato/src/regras/agenda.ts';
 import type { Dia } from '../../../prato/src/tipos.ts';
 import { dataLonga, diferencaDias, hoje, inicioSemana, somarDias } from '../../../public/js/nucleo/datas.js';
 import { PERGUNTAS_CORPO, leituraDoCorpo } from '../../../public/js/regras/alem.js';
@@ -15,6 +15,7 @@ import { AmostraFio, Tranca, resumoDoDia } from '../pecas/Tranca.tsx';
 import { trancados } from '../regras/dias.ts';
 import type { Ligacao } from '../regras/ligacoes.ts';
 import { horaDeFechar } from '../regras/fechamento.ts';
+import { faltaPouco } from '../regras/reta.ts';
 import * as T from '../tatame.ts';
 import { registrarTreino } from './Treino.tsx';
 import { LinhaDoDia } from '../pecas/LinhaDoDia.tsx';
@@ -69,7 +70,7 @@ function SuaSemana({ h }: { h: Dia }) {
   const deHoje = tipoDoDia(h).tipo === 'treino';
   return <section className="cartao" aria-labelledby="t-semana"><div className="cartao-cabeca"><h3 id="t-semana">Sua semana</h3><span className="apoio">{plural(feitos, 'feito', 'feitos')}, {plural(previstos.length, 'marcado', 'marcados')}</span></div>
     <ol className="agenda">{dias.map((d) => <li key={d.data} data-situacao={d.feito ? 'feito' : d.previsto ? (d.passou ? 'vago' : 'marcado') : 'livre'} aria-current={d.data === h ? 'date' : undefined} aria-label={`${d.nome}, ${situacao(d)}`}><span aria-hidden="true">{d.nome.slice(0, 3)}</span><i aria-hidden="true">{d.feito && <Icone n="check" />}</i></li>)}</ol>
-    <p>{deHoje ? `Hoje é dia de treino${pf.horaTreino ? `, às ${horaCurta(pf.horaTreino)}` : ''}.` : 'Hoje é dia de descanso.'}{!marcada && ' É só uma suposição: marque os seus dias.'}{dias.some((d) => d.previsto && d.passou && !d.feito) && ' O círculo tracejado é um dia sem treino registrado.'}</p>
+    <p>{deHoje ? `Hoje é dia de treino${horaDoDia(pf, diaDaSemana(h)) ? `, às ${horaCurta(horaDoDia(pf, diaDaSemana(h)))}` : ''}.` : 'Hoje é dia de descanso.'}{!marcada && ' É só uma suposição: marque os seus dias.'}{dias.some((d) => d.previsto && d.passou && !d.feito) && ' O círculo tracejado é um dia sem treino registrado.'}</p>
     <div className="linha"><button type="button" className={marcada ? 'botao texto' : 'botao secundario'} data-agenda-abrir onClick={folhaAgenda}>{marcada ? 'Mudar os dias' : 'Marcar os dias'}</button><a className="botao texto" href="/prato/#/hoje">Ver as porções</a></div></section>;
 }
 
@@ -103,6 +104,7 @@ export default function Hoje() {
         <Tranca dias={lista} dia={dia} aoEscolher={escolher} />
         <p className="legenda"><span><AmostraFio fio="tatame" />Tatame</span><span><AmostraFio fio="prato" />Prato</span><span>Cruzou: os dois no mesmo dia</span></p></div>
     </section>
+    {agora && faltaPouco(T.exame()?.data ?? null, h) != null && <a className="atalho fechar-semana reta" href="#/exame" data-reta-abrir><span><strong>{faltaPouco(T.exame()!.data, h) ? 'Semana do exame' : 'O exame é hoje'}</strong><span className="apoio">O que fazer hoje e o que levar.</span></span><Icone n="seta" /></a>}
     {agora && horaDeFechar(h) && <a className="atalho fechar-semana" href="#/semana" data-fechar-semana><span><strong>Sua semana fechou</strong><span className="apoio">Treino, comida e corpo, com um ajuste para a próxima.</span></span><Icone n="seta" /></a>}
     {agora && <Anotar />}
     {agora && <LinhaDoDia h={h} />}

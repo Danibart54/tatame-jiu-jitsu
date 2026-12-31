@@ -83,3 +83,17 @@ export function desempenho(inicio:Dia,fim:Dia){
 export function novosDominios(inicio:Dia,fim:Dia){
   return Object.values(estado().progresso).filter(p=>p.dominada && p.dominadaEm && p.dominadaEm>=inicio && p.dominadaEm<=fim).length;
 }
+/** As obrigatórias do exame, com o que já está dominado. */
+export const obrigatorias = () => (T.prontidaoExame().obrigatorias as { id: string; nome: string }[]).map((t) => ({ id: t.id, nome: t.nome, dominada: !!T.progresso(t.id).dominada }));
+export const dominadasEm = (): Dia[] => Object.values(estado().progresso).flatMap((p) => (p.dominada && p.dominadaEm ? [p.dominadaEm] : []));
+/** O quiz do ano, esteja ele aberto ou já no arquivo anual. */
+export function quizDoAno(ano: string) {
+  const arquivado = (T.obter() as { analisesArquivadas?: { anos?: Record<string, { dias?: Record<string, [string, number, number]> }> } }).analisesArquivadas?.anos?.[ano]?.dias ?? {}, r = { acertos: 0, perguntas: 0, dias: Object.keys(arquivado) };
+  for (const [, ac, q] of Object.values(arquivado)) { r.acertos += ac; r.perguntas += q; }
+  for (const a of estado().analises) if (a.data.startsWith(ano)) { r.acertos += a.acertos; r.perguntas += a.total; r.dias.push(a.data); }
+  return r;
+}
+export function golpesDoAno(ano: string): [string, number][] {
+  const p = T.finalizacoes(treinos().filter((t) => t.data.startsWith(ano))) as { eu: { golpes: [string, number][] } };
+  return p.eu.golpes.flatMap(([id, n]): [string, number][] => { const t = (base.porId as Map<string, { nome: string }>).get(id); return t ? [[t.nome, n]] : []; });
+}

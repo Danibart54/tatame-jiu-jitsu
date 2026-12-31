@@ -14,11 +14,14 @@ import { aplicarTema } from '../../public/js/nucleo/tema.js';
 import { AmostraFio, MarcaJornada } from './pecas/Tranca.tsx';
 import Evolucao from './telas/Evolucao.tsx';
 import Hoje from './telas/Hoje.tsx';
+import SeuAno from './telas/Ano.tsx';
+import ESe from './telas/ESe.tsx';
+import Exame from './telas/Exame.tsx';
 import RelatorioDoMes from './telas/Mes.tsx';
 import Semana from './telas/Semana.tsx';
 import * as T from './tatame.ts';
 
-const TELAS = { hoje: [Hoje, 'Hoje'], evolucao: [Evolucao, 'Evolução'], semana: [Semana, 'Semana fechada'], relatorio: [RelatorioDoMes, 'Relatório do mês'] } as const;
+const TELAS = { hoje: [Hoje, 'Hoje'], evolucao: [Evolucao, 'Evolução'], semana: [Semana, 'Semana fechada'], relatorio: [RelatorioDoMes, 'Relatório do mês'], exame: [Exame, 'Semana do exame'], ese: [ESe, 'E se?'], ano: [SeuAno, 'Seu ano'] } as const;
 type Rota = keyof typeof TELAS;
 const lerRota = (): Rota => { const r = location.hash.replace(/^#\/?/, '').split('/')[0]; return Object.hasOwn(TELAS, r) ? r as Rota : 'hoje'; };
 const rota = loja(lerRota());

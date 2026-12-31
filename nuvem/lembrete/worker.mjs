@@ -1,5 +1,5 @@
 // Lembrete do Tatame: um aviso no celular quando o dia ainda não contou. Roda no plano grátis do Cloudflare.
-// Guarda só o endereço de aviso do aparelho, o horário, o fuso e o último dia cumprido. Nada de treinos, caderno ou e-mail:
+// Guarda só o endereço de aviso do aparelho, os horários e dias dos avisos, o fuso e o último dia cumprido. Nada de treinos, caderno ou e-mail:
 // o aluno vira um código (hash do uid) e a conta Google só prova quem está pedindo.
 const PROJETO = 'jiu-jitsu-machine', SITE = 'https://jiu-jitsu-machine.web.app';
 const ORIGENS = [SITE, 'https://jiu-jitsu-machine.firebaseapp.com'];
@@ -31,8 +31,18 @@ export function avisoDaVez(m, agora) {
   if (!m?.hora) return null;
   const { dia } = relogio(agora, m.fuso);
   if (m.semana === true && new Date(`${dia}T12:00:00Z`).getUTCDay() === 0) { const d = deveAvisar({ ...m, feito: undefined }, agora); return d && { dia: d, tipo: 'semana' }; }
-  const d = deveAvisar(m, agora);
+  const d = m.calado ? null : deveAvisar(m, agora);
   return d && { dia: d, tipo: 'dia' };
+}
+/** Avisos a mais, cada um com hora e dias da semana (sete posições, de segunda a domingo). */
+export const EXTRAS = ['antes', 'cozinhar', 'pesar'], MAX_EXTRAS = 9;
+const UMA_HORA = 60; // passou disso, o aviso perdeu o sentido
+export const extrasValidos = (l) => Array.isArray(l) && l.length <= MAX_EXTRAS && l.every((x) => EXTRAS.includes(x?.t) && /^([01]\d|2[0-3]):[0-5]\d$/.test(x.h ?? '') && /^[01]{7}$/.test(x.d ?? ''));
+/** Os que vencem agora e ainda não saíram hoje. `m.ex` guarda o último dia de cada um. */
+export function extrasDaVez(m, agora) {
+  if (!m?.extras?.length || !m.fuso) return [];
+  const { dia, minuto } = relogio(agora, m.fuso), sem = (new Date(`${dia}T12:00:00Z`).getUTCDay() + 6) % 7;
+  return m.extras.flatMap((x, i) => { const alvo = +x.h.slice(0, 2) * 60 + +x.h.slice(3); return x.d[sem] === '1' && minuto >= alvo && minuto < alvo + UMA_HORA && m.ex?.[i] !== dia ? [{ i, tipo: x.t, dia }] : []; });
 }
 export function inscricaoValida(x) {
   const s = x?.aparelho;
@@ -104,6 +114,9 @@ const MENSAGENS = {
   dia: { titulo: 'Falta fechar o dia', texto: 'Uma rodada curta de quiz ou o registro do treino já conta.' },
   // Nada do que foi treinado sai do aparelho: o resumo é montado lá, quando a pessoa abre.
   semana: { titulo: 'Seu resumo da semana está pronto', texto: 'Um minuto para ver o que pegou e o que treinar agora.', abrir: 'semana' },
+  antes: { titulo: 'Coma antes do treino', texto: 'Uma refeição leve agora cai bem. A de hoje já está no Prato.', abrir: 'prato' },
+  cozinhar: { titulo: 'Dia de cozinhar', texto: 'As panelas e os potes dos próximos dias já estão na lista.', abrir: 'cozinhar' },
+  pesar: { titulo: 'Hora de pesar', texto: 'Antes do café, com pouca roupa. Leva um minuto.', abrir: 'corpo' },
   teste: { titulo: 'Aviso funcionando', texto: 'É assim que o lembrete chega quando o dia ainda não contou.' },
 };
 /** Manda para todos os aparelhos do aluno. Devolve os que continuam valendo. */
@@ -173,8 +186,16 @@ async function atender(pedido, env) {
       dados.aparelhos = [...dados.aparelhos.filter((a) => a.endpoint !== endpoint), { endpoint, p256dh, auth }].slice(-APARELHOS);
       // Ligar depois do horário não dispara na hora: começa amanhã.
       const { dia, minuto } = relogio(Date.now(), corpo.fuso), passou = minuto >= +corpo.hora.slice(0, 2) * 60 + +corpo.hora.slice(3);
-      await gravar(kv, id, dados, { ...m, hora: corpo.hora, fuso: corpo.fuso, semana: corpo.semana === true || undefined, ...(passou ? { enviado: dia } : { enviado: undefined }) });
+      await gravar(kv, id, dados, { ...m, hora: corpo.hora, fuso: corpo.fuso, semana: corpo.semana === true || undefined, calado: corpo.calado === true || undefined, ...(passou ? { enviado: dia } : { enviado: undefined }) });
       return Response.json({ ok: true, hora: corpo.hora });
+    }
+    case 'POST /extras': {
+      if (!extrasValidos(corpo?.extras)) return Response.json({ erro: 'avisos inválidos' }, { status: 400 });
+      if (!dados.aparelhos.length) return Response.json({ erro: 'lembrete desligado' }, { status: 409 });
+      // O que já passou hoje não dispara na hora de ligar.
+      const { dia, minuto } = relogio(Date.now(), m.fuso), ex = corpo.extras.map((x) => (minuto >= +x.h.slice(0, 2) * 60 + +x.h.slice(3) ? dia : ''));
+      await gravar(kv, id, dados, { ...m, extras: corpo.extras.length ? corpo.extras.map(({ t, h, d }) => ({ t, h, d })) : undefined, ex: corpo.extras.length ? ex : undefined });
+      return Response.json({ ok: true });
     }
     case 'POST /cumprido': {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(corpo?.dia ?? '')) return Response.json({ erro: 'dia inválido' }, { status: 400 });
@@ -213,19 +234,21 @@ export default {
     do {
       const pagina = await kv.list({ prefix: 'u:', cursor });
       for (const { name, metadata } of pagina.keys) {
-        if (!avisoDaVez(metadata, agora)) continue;
+        if (!avisoDaVez(metadata, agora) && !extrasDaVez(metadata, agora).length) continue;
         // Um aluno com problema não pode deixar os outros sem aviso.
         try {
           // A listagem pode vir atrasada: confere no registro se o dia não acabou de ser cumprido.
           const id = name.slice(2), { dados, m } = await ler(kv, id);
-          const vez = avisoDaVez(m, agora);
-          if (!vez) continue;
-          const { vivos, entregues } = await mandar(kv, dados.aparelhos, vez.tipo, agora);
+          const vez = avisoDaVez(m, agora), extra = extrasDaVez(m, agora)[0];
+          // Um por rodada: se os dois vencem juntos, o outro sai na próxima, cinco minutos depois.
+          const este = extra ?? vez;
+          if (!este) continue;
+          const { vivos, entregues } = await mandar(kv, dados.aparelhos, este.tipo, agora);
           // Serviço de aviso fora do ar: tenta na próxima rodada em vez de dar o dia por avisado.
           if (!entregues && vivos.length) continue;
           // O aluno pode ter mudado o horário ou ligado outro aparelho durante o envio: vale o que está guardado agora.
           const mortos = new Set(dados.aparelhos.filter((a) => !vivos.includes(a)).map((a) => a.endpoint)), atual = await ler(kv, id);
-          await gravar(kv, id, { aparelhos: atual.dados.aparelhos.filter((a) => !mortos.has(a.endpoint)) }, { ...atual.m, enviado: vez.dia });
+          await gravar(kv, id, { aparelhos: atual.dados.aparelhos.filter((a) => !mortos.has(a.endpoint)) }, extra ? { ...atual.m, ex: (atual.m.extras ?? []).map((_, i) => (i === extra.i ? extra.dia : atual.m.ex?.[i] ?? '')) } : { ...atual.m, enviado: vez.dia });
         } catch { /* tenta de novo daqui a cinco minutos */ }
       }
       cursor = pagina.list_complete ? null : pagina.cursor;

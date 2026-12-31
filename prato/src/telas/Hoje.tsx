@@ -4,11 +4,12 @@ import type { Dia, Melhora, Perfil, Porcao, RefeicaoCardapio } from '../tipos.ts
 import * as E from '../nucleo/estado.ts';
 import { hoje, somarDias, dataLonga, dataCurta, deChave } from '../../../public/js/nucleo/datas.js';
 import { n0, n1 } from '../nucleo/util.ts';
-import { cardapioDeHoje, metaSalva, metasDoDia, planoAtual, tipoDoDia } from '../nucleo/contexto.ts';
+import { cardapioDeHoje, diaDaSemana, metaSalva, metasDoDia, planoAtual, tipoDoDia } from '../nucleo/contexto.ts';
+import { horaDoCheckin } from '../regras/checkin.ts';
 import { analisar } from '../regras/melhorar.ts';
 import { conferirItem } from '../regras/nutricao.ts';
 import { refeicoesDoDia } from '../regras/cardapio.ts';
-import { emVolta, horaCurta } from '../regras/agenda.ts';
+import { emVolta, horaCurta, horaDoDia } from '../regras/agenda.ts';
 import { folhaAgenda } from '../pecas/Agenda.tsx';
 import { trocarRefeicao } from './Plano.tsx';
 import { folhaEmCasa, folhaFora } from './Cozinha.tsx';
@@ -31,9 +32,9 @@ function Semana({ data, h, alvo }: { data: Dia; h: Dia; alvo: number }) {
 
 /** O treino de hoje e as refeições em volta dele. */
 export function FraseTreino({ pf }: { pf: Perfil }) {
-  const v = emVolta(pf.horaTreino, refeicoesDoDia(pf.refeicoesDia)), nome = (id: string) => E.nomeRefeicao(id).toLowerCase();
+  const hora = horaDoDia(pf, diaDaSemana(hoje())), v = emVolta(hora, refeicoesDoDia(pf.refeicoesDia)), nome = (id: string) => E.nomeRefeicao(id).toLowerCase();
   if (!v) return null;
-  return <p className="apoio" data-treino-hora>Treino às {horaCurta(pf.horaTreino)}{v.antes && `, com ${nome(v.antes)} antes`}{v.depois && `${v.antes ? ' e' : ', com'} ${nome(v.depois)} depois`}.{v.longe && pf.refeicoesDia < 5 && ' São mais de 5 horas sem comer até lá: mais uma refeição no perfil ajuda.'}</p>;
+  return <p className="apoio" data-treino-hora>Treino às {horaCurta(hora)}{v.antes && `, com ${nome(v.antes)} antes`}{v.depois && `${v.antes ? ' e' : ', com'} ${nome(v.depois)} depois`}.{v.longe && pf.refeicoesDia < 5 && ' São mais de 5 horas sem comer até lá: mais uma refeição no perfil ajuda.'}</p>;
 }
 export const EmVolta = ({ r }: { r: RefeicaoCardapio }) => (r.treino ? <span className="em-volta">{r.treino === 'antes' ? 'antes do treino' : 'depois do treino'}</span> : null);
 /** Uma refeição do cardápio que ainda não foi comida: o prato, o tamanho e um toque para registrar. */
@@ -68,6 +69,7 @@ export default function Hoje({ param }: { param?: string }) {
       {alertas.length>0 && <details className="cartao"><summary>Conferir registros ({alertas.length})</summary>
         <p className="apoio">O diário mantém os valores originais. Toque no alimento para conferir.</p>
         <ul>{alertas.map((a,i)=><li key={i}>{a}</li>)}</ul></details>}
+      {ehHoje && horaDoCheckin(E.medidas(), h) && <a className="entrada" href="#/checkin"><span className="marca-ic"><Icone n="corpo" /></span><span><strong>Hora do check-in</strong><span className="desc">Medidas e fotos em uns três minutos.</span></span><Icone n="seta" /></a>}
       {melhora && <section className="cartao"><h3>O que melhorar</h3><Ponto p={melhora} /><a className="botao texto" href="#/evolucao">Ver tudo</a></section>}
       <a className="entrada" href="../#/hoje"><span className="marca-ic"><Icone n="pessoa" /></span><span><strong>Tatame</strong><span className="desc">Seus treinos e estudos de jiu-jitsu.</span></span><Icone n="seta" /></a>
     </div></div></>;

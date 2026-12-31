@@ -124,6 +124,8 @@ export default function Estudar({ ancora }: Props) {
             <Porta href="#/arvore" icone="arvore" nome="Árvore de decisões" desc="Explore reações e defesas a partir de uma técnica." />
             <Porta href="#/laboratorio" icone="alvo" nome="Laboratório de posições" desc="Escolha uma posição e teste sua próxima ação." />
             <Porta href="#/simulado" icone="prancheta" nome="Exame simulado" desc="O app chama a técnica, você demonstra e confere." />
+            <Porta href="#/ciclo" icone="alvo" nome="Ciclo de duas semanas" desc="Um tema por vez: o foco e as missões puxam para ele." />
+            <Porta href="#/emcasa" icone="corpo" nome="Aula em casa" desc="15 minutos sozinho, com o boneco e o relógio." />
             <Porta href="#/folha" icone="prancheta" nome="Folha do exame" desc="O roteiro em uma lista, para imprimir ou levar à aula." />
             <Porta href="#/caderno" icone="caderno" nome="Caderno da aula" desc="O que o professor ensinou, ligado a cada técnica." />
             <Porta href="#/guias" icone="estudar" nome={`${base.guias.length} guias de estudo`} desc="Movimentos em três passos, para consulta rápida." />

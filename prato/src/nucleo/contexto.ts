@@ -4,7 +4,7 @@ import type { Dia, DiaSemana, Metas, RefeicaoCardapio, TipoDia } from '../tipos.
 import { hoje, inicioSemana, diferencaDias } from '../../../public/js/nucleo/datas.js';
 import { montarPlano } from '../regras/plano.ts';
 import { serieGordura } from '../regras/corpo.ts';
-import { diasDaSemana } from '../regras/agenda.ts';
+import { diasDaSemana, horaDoDia } from '../regras/agenda.ts';
 import { definirMinhas, minhasRefeicoes, montarSemana, redistribuir } from '../regras/cardapio.ts';
 import { devolver } from '../regras/cardio.ts';
 
@@ -66,7 +66,7 @@ export interface DoDia { refeicoes: RefeicaoCardapio[]; /** Quanto o dia fica ab
 export function cardapioDeHoje(): DoDia | null {
   const h = hoje(), metas = metasDoDia(h);
   if (!metas) return null;
-  const e = E.obter(), dia = diaDaSemana(h), itens = E.comidasDoDia(h), hora = tipoDoDia(h).tipo === 'treino' ? e.perfil.horaTreino : '';
+  const e = E.obter(), dia = diaDaSemana(h), itens = E.comidasDoDia(h), hora = tipoDoDia(h).tipo === 'treino' ? horaDoDia(e.perfil, dia) : '';
   atualizarMinhas();
   const chave = JSON.stringify([minhasRefeicoes(), h, metas, e.perfil, e.cardapio.trocas, hora, itens.map((i) => [i.refeicao, i.kcal, i.p, i.g])]);
   if (pronto.chave === chave) return pronto.valor;

@@ -11,7 +11,7 @@ const CA = await import(new URL('regras/cardio.ts', J)), RV = await import(new U
 const { montar } = await import('../prato/montar-alimentos.mjs'), { marcaDoCodigo } = await import('../prato/marca.mjs'), { atualizarReact } = await import('../versionar.mjs'), W = await import('../../nuvem/prato/worker.mjs'), { somarDias } = await import('../../public/js/nucleo/datas.js');
 const publicado = readFileSync(new URL('data/alimentos.json', R), 'utf8'), base = JSON.parse(publicado).alimentos, H = '2026-12-29';
 A.definirBase(base);
-const perfil = { sexo: 'h', nascimento: '1995-05-10', altura: 178, objetivo: 'perder', ritmo: 'normal', rotina: 'sentado', treinosSemana: 3, minutosTreino: 60, metaPeso: 78, condicoes: [], evitar: [], refeicoesDia: 4, gastoMedido: 0, metaCardio: 0, jeito: [], variacao: 0, diasTreino: [], horaTreino: '' };
+const perfil = { sexo: 'h', nascimento: '1995-05-10', altura: 178, objetivo: 'perder', ritmo: 'normal', rotina: 'sentado', treinosSemana: 3, minutosTreino: 60, metaPeso: 78, condicoes: [], evitar: [], refeicoesDia: 4, gastoMedido: 0, metaCardio: 0, jeito: [], variacao: 0, diasTreino: [], horaTreino: '', horasDia: {} };
 const plano = (o = {}, x = {}) => P.montarPlano({ ...perfil, ...o }, { peso: 85, gordura: 22, data: H, ...x });
 const comida = (frase, hora = 13) => T.entender(frase, { hora }), nomes = (r) => r.itens.map((i) => `${i.alimento ? i.nome : `?${i.texto}`} ${i.gramas ?? ''}`.trim());
 
@@ -547,6 +547,30 @@ test('comer fora: respeita o que a pessoa não come e põe na frente o que cabe'
   // Prato pronto precisa dizer o que leva: sem isso, passaria por cima de quem não come aquilo.
   const prontos = new Set(FO.LUGARES.flatMap((l) => l.pedidos.flatMap((p) => p.itens.map(([id]) => id)))), livres = new Set(['t3', 't561', 't94', 't109', 't100', 't546', 'r35', 'u13', 'r34', 't131', 't215', 't471', 't182', 't93', 'r37']);
   for (const id of prontos) assert.ok(livres.has(id) || FO.temFora(id).length, `${A.alimento(id).n} não diz o que tem`);
+});
+const CK = await import(new URL('regras/checkin.ts', J));
+test('hora diferente por dia muda só a refeição em volta da aula daquele dia', () => {
+  const pf = { ...perfil, diasTreino: [0, 5], treinosSemana: 2, horaTreino: '19:00', horasDia: { 5: '10:00' } }, s = K.montarSemana(plano(pf), pf), v = (d) => s[d].refeicoes.filter((r) => r.treino).map((r) => [r.id, r.treino]);
+  assert.deepEqual([v(0), v(5), v(2)], [[['lanche2', 'antes'], ['jantar', 'depois']], [['cafe', 'antes'], ['almoco', 'depois']], []]);
+  assert.equal(AG.horasEmTexto(pf), 'às 19h (sábado, 10h)');
+  assert.deepEqual([AG.horaDoDia(pf, 5), AG.horaDoDia(pf, 0), AG.horaDoDia({ ...pf, horasDia: undefined }, 5), AG.horaDoDia({ treinosSemana: 1 }, 5)], ['10:00', '19:00', '19:00', '']);
+  assert.deepEqual(E.limpar({ perfil: { ...pf, horasDia: { 5: '10:00', 9: '10:00', 2: '99:99', x: '10:00', __proto__: { 1: '08:00' } } } }).perfil.horasDia, { 5: '10:00' });
+});
+test('a lista de compras sabe o que já tem em casa', () => {
+  const s = K.montarSemana(plano(), perfil), l = K.listaDeCompras(s).flatMap((x) => x.itens), tem = EC.marqueiEmCasa(['t410', 'u41']), nomes = l.filter((i) => i.ids.some((id) => tem.has(id))).map((i) => i.nome);
+  assert.ok(nomes.includes('Peito de frango') && nomes.includes('Ovos') && !nomes.includes('Arroz branco') && l.every((i) => i.ids.length));
+  assert.ok(!EC.marqueiEmCasa([]).size, 'azeite não some da lista sem a pessoa marcar');
+});
+test('check-in: compara com a medida anterior e só sugere mexer quando precisa', () => {
+  const d = (n) => { const x = new Date(Date.parse(H + 'T12:00:00Z') - n * 864e5); return x.toISOString().slice(0, 10); }, m = (n, peso, cintura) => ({ data: d(n), peso, ...(cintura ? { cintura, pescoco: 39 } : {}) });
+  const r = (l, objetivo = 'perder') => CK.resultado({ medidas: l, hoje: H, objetivo, sexo: 'h', altura: 178 });
+  assert.equal(r([m(0, 85, 92)]).titulo, 'Ponto de partida guardado');
+  assert.deepEqual([r([m(14, 85, 92), m(0, 84.2, 90.5)]).titulo, r([m(14, 85, 92), m(0, 85, 90)]).titulo, r([m(14, 85, 92), m(0, 85.1, 92)]).ponto, r([m(14, 85, 92), m(0, 82, 90)]).ponto], ['No caminho', 'Trocando gordura por músculo', 'parado', 'rapido']);
+  assert.deepEqual([r([m(14, 80, 85), m(0, 80.4, 85)], 'ganhar').titulo, r([m(14, 80, 85), m(0, 82, 87)], 'ganhar').ponto, r([m(14, 80, 85), m(0, 80.1, 85)], 'manter').titulo], ['No caminho', 'muita', 'Estável, como planejado']);
+  const x = r([m(14, 85, 92), m(0, 84.2, 90.5)]);
+  assert.ok(x.linhas.some(([n, v]) => n === 'Massa magra' && !/NaN/.test(v)) && x.linhas.length === 4);
+  assert.deepEqual([CK.horaDoCheckin([], H), CK.horaDoCheckin([m(13, 85, 92)], H), CK.horaDoCheckin([m(14, 85, 92)], H), CK.horaDoCheckin([m(1, 85)], H)], [false, false, true, false]);
+  assert.ok(Object.keys(RV.PONTOS).includes('parado') && ['rapido', 'muita'].every((k) => RV.PONTOS[k]));
 });
 test('os dias de costume saem dos registros, e agenda estragada não entra', () => {
   const datas = [], D = (i) => new Date(Date.UTC(2026, 11, 28 - i)).toISOString().slice(0, 10); // 28/12/2026 é segunda

@@ -12,9 +12,10 @@ import { OBJETIVOS, semanasAteMeta } from '../regras/plano.ts';
 import { fonte, FONTES } from '../regras/fontes.ts';
 import { abrirFolha, fecharFolha, toast, useRegistros } from '../pecas/loja.ts';
 import { folhaAgenda } from '../pecas/Agenda.tsx';
-import { diasDaSemana, horaCurta, listaDeDias } from '../regras/agenda.ts';
+import { diasDaSemana, horasEmTexto, listaDeDias } from '../regras/agenda.ts';
 import { Aviso, Icone, Item, Redondo } from '../pecas/base.tsx';
 import { incluirVarios, quantia, refeicaoAgora } from './Comida.tsx';
+import { marqueiEmCasa } from '../regras/emcasa.ts';
 import { Atalhos } from './Cozinha.tsx';
 import { EntradaRever, tirarDoCardapio } from './Rever.tsx';
 import { EmVolta } from './Hoje.tsx';
@@ -32,12 +33,15 @@ const trocar = (i: ItemCardapio) => abrirFolha(`Trocar ${NOME_GRUPO[i.grupo].toL
 const NO_CARRINHO = 'atual', SEIS_DIAS = 6 * 864e5;
 function Compras({ semana }: { semana: DiaSemana[] }) {
   useRegistros();
-  const l = listaDeCompras(semana, E.lista('alimentos')), todos = l.flatMap((x) => x.itens.map((i) => i.nome)), salvo = E.lista('compras').find((c) => c.id === NO_CARRINHO), pegos = salvo && Date.now() - Date.parse(salvo.editadoEm) < SEIS_DIAS ? salvo.marcados.filter((n) => todos.includes(n)) : [];
+  const emCasa = marqueiEmCasa(E.lista('compras').find((c) => c.id === 'casa')?.marcados ?? []), tudo = listaDeCompras(semana, E.lista('alimentos')), jaTem = tudo.flatMap((x) => x.itens.filter((i) => i.ids.some((id) => emCasa.has(id))));
+  // O que já tem em casa sai da conta e da mensagem, mas fica à vista: pode ter pouco.
+  const l = tudo.map((x) => ({ ...x, itens: x.itens.filter((i) => !jaTem.includes(i)) })).filter((x) => x.itens.length), todos = l.flatMap((x) => x.itens.map((i) => i.nome)), salvo = E.lista('compras').find((c) => c.id === NO_CARRINHO), pegos = salvo && Date.now() - Date.parse(salvo.editadoEm) < SEIS_DIAS ? salvo.marcados.filter((n) => todos.includes(n)) : [];
   const guardar = (marcados: string[]) => E.guardar('compras', { marcados }, NO_CARRINHO);
   const texto = l.map((x) => ({ ...x, itens: x.itens.filter((i) => !pegos.includes(i.nome)) })).filter((x) => x.itens.length).map((x) => `${x.secao}\n${x.itens.map((i) => `- ${i.nome}: ${i.texto}`).join('\n')}`).join('\n\n');
   const copiar = async () => { try { if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ text: texto }); else { await navigator.clipboard.writeText(texto); toast('Lista copiada.'); } } catch (e) { if ((e as Error).name !== 'AbortError') toast('Não consegui copiar.'); } };
   return <><p className="apoio">Uma pessoa, sete dias. Carnes e grãos já em peso cru.</p><div className="linha entre" role="status"><strong data-carrinho>{pegos.length} de {todos.length} no carrinho</strong>{pegos.length > 0 && <button type="button" className="botao texto" data-limpar-lista onClick={() => { guardar([]); toast('Lista nova.', { texto: 'Desfazer', fazer: () => guardar(pegos) }); }}>Desmarcar tudo</button>}</div>
     {l.map((x) => <section key={x.secao}><h3 className="grupo-titulo">{x.secao}</h3><ul className="compras">{x.itens.map((i) => <li key={i.nome}><label><input type="checkbox" checked={pegos.includes(i.nome)} onChange={(e) => guardar(e.target.checked ? [...pegos, i.nome] : pegos.filter((n) => n !== i.nome))} /><span>{i.nome}</span><span className="meta">{i.texto}</span></label></li>)}</ul></section>)}
+    {jaTem.length > 0 && <details className="cartao ja-tem" data-ja-tem><summary>Já tem em casa<span className="apoio">{jaTem.length}</span></summary><p className="apoio">Confira se dá para a semana.</p><ul className="lista-simples">{jaTem.map((i) => <li key={i.nome}><span>{i.nome}</span><span className="meta">precisa de {i.texto}</span></li>)}</ul></details>}
     {pegos.length < todos.length && <button type="button" className="botao largo mt-3" onClick={copiar}>{pegos.length ? 'Mandar o que falta' : 'Mandar a lista'}</button>}</>;
 }
 const compras = (semana: DiaSemana[]) => abrirFolha('Compras da semana', <Compras semana={semana} />);
@@ -59,7 +63,7 @@ export default function Plano({ param }: { param?: string }) {
     <section className="cardapio"><div className="cartao-cabeca"><h3>Cardápio</h3><button type="button" className="botao texto" data-compras onClick={() => compras(semana)}><Icone n="compras" /> Lista de compras</button></div>
       <div className="chips rolavel" role="group" aria-label="Dia da semana">{semana.map((x, i) => <a key={x.id} className="chip" href={`#/plano/${x.id}`} aria-current={i === d ? 'true' : undefined}>{x.nome.slice(0, 3)}{x.treino && <><span className="ponto-treino" title="treino" /><span className="visual-oculto"> treino</span></>}</a>)}</div>
       <Atalhos semana={semana} />
-      <p className="semana-treino"><span>{pf.diasTreino.length ? <>Treino: {listaDeDias(diasDaSemana(pf))}{pf.horaTreino && `, às ${horaCurta(pf.horaTreino)}`}.</> : 'Os dias de treino são uma suposição.'}</span><button type="button" className="botao texto" data-agenda-abrir onClick={folhaAgenda}>{pf.diasTreino.length ? 'Mudar' : 'Marcar os dias'}</button></p>
+      <p className="semana-treino"><span>{pf.diasTreino.length ? <>Treino: {listaDeDias(diasDaSemana(pf))}{horasEmTexto(pf) && `, ${horasEmTexto(pf)}`}.</> : 'Os dias de treino são uma suposição.'}</span><button type="button" className="botao texto" data-agenda-abrir onClick={folhaAgenda}>{pf.diasTreino.length ? 'Mudar' : 'Marcar os dias'}</button></p>
       <p className="apoio">{s.nome}, {s.treino ? 'dia de treino' : 'descanso'}: {n0(s.total.kcal)} kcal, {n0(s.total.p)} g de proteína e {n0(s.total.fibra)} g de fibra. Pesos de comida já pronta.</p>
       <p className="apoio">Meta do cardápio · {n0(s.total.kcal+s.falta.kcal)} kcal · {s.falta.kcal === 0 ? 'na meta' : n0(Math.abs(s.falta.kcal))+' kcal '+(s.falta.kcal>0?'abaixo':'acima')}. O diário soma apenas o que você registrar.</p>
       {s.falta.kcal < -0.06*(s.total.kcal+s.falta.kcal) && <Aviso>As porções mínimas ultrapassam a meta. Experimente outra combinação.</Aviso>}

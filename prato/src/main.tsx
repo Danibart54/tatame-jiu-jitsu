@@ -15,12 +15,13 @@ import { refazerIndice } from './telas/Comida.tsx';
 import Hoje from './telas/Hoje.tsx';
 import Conversa from './telas/Conversa.tsx';
 import Plano, { Fontes } from './telas/Plano.tsx';
+import Checkin from './telas/Checkin.tsx';
 import Corpo from './telas/Corpo.tsx';
 import Evolucao from './telas/Evolucao.tsx';
 import Perfil from './telas/Perfil.tsx';
 
-type Rota = 'hoje' | 'plano' | 'conversa' | 'corpo' | 'evolucao' | 'perfil' | 'fontes';
-const TELAS: Record<Rota, [ComponentType<{ param?: string }>, string]> = { hoje: [Hoje, 'Hoje'], plano: [Plano, 'Plano'], conversa: [Conversa, 'Anotar'], corpo: [Corpo, 'Corpo'], evolucao: [Evolucao, 'Evolução'], perfil: [Perfil, 'Perfil'], fontes: [Fontes, 'Fontes'] };
+type Rota = 'hoje' | 'plano' | 'conversa' | 'corpo' | 'evolucao' | 'perfil' | 'fontes' | 'checkin';
+const TELAS: Record<Rota, [ComponentType<{ param?: string }>, string]> = { hoje: [Hoje, 'Hoje'], plano: [Plano, 'Plano'], conversa: [Conversa, 'Anotar'], corpo: [Corpo, 'Corpo'], evolucao: [Evolucao, 'Evolução'], perfil: [Perfil, 'Perfil'], fontes: [Fontes, 'Fontes'], checkin: [Checkin, 'Check-in'] };
 const ABAS = ['hoje', 'plano', 'conversa', 'corpo', 'evolucao'] as const;
 const lerRota = (): { r: Rota; param?: string } => { const [r, param] = location.hash.replace(/^#\/?/, '').split('/'); return { r: Object.hasOwn(TELAS, r) ? r as Rota : 'hoje', param }; };
 const rota = loja(lerRota());
