@@ -1,10 +1,10 @@
 // O dia em ordem: refeições, treino e estudo, com um toque para registrar cada um. Nada aqui é meta nova.
 import * as E from '../../../prato/src/nucleo/estado.ts';
-import { cardapioDeHoje, tipoDoDia } from '../../../prato/src/nucleo/contexto.ts';
+import { cardapioDeHoje, diaDaSemana, tipoDoDia } from '../../../prato/src/nucleo/contexto.ts';
 import { n0 } from '../../../prato/src/nucleo/util.ts';
 import { Icone } from '../../../prato/src/pecas/base.tsx';
 import { toast } from '../../../prato/src/pecas/loja.ts';
-import { HORA, horaCurta } from '../../../prato/src/regras/agenda.ts';
+import { HORA, horaCurta, horaDoDia } from '../../../prato/src/regras/agenda.ts';
 import { refeicoesDoDia } from '../../../prato/src/regras/cardapio.ts';
 import type { Dia, RefeicaoCardapio } from '../../../prato/src/tipos.ts';
 import * as T from '../tatame.ts';
@@ -26,7 +26,7 @@ export function LinhaDoDia({ h }: { h: Dia }) {
       : { id, hora: HORA[id], fio: 'prato', rotulo: nome, titulo: 'Sem registro', feito: false, href: '/prato/#/hoje', botao: 'Anotar' };
   });
   const ehTreino = tipoDoDia(h).tipo === 'treino';
-  if (treinos.length || ehTreino) { const t = pf.horaTreino, min = treinos.reduce((s, x) => s + (Number(x.duracaoMin) || 0), 0); passos.push({ id: 'treino', hora: t ? +t.slice(0, 2) + +t.slice(3) / 60 : 18.5, fio: 'tatame', rotulo: `Treino${t ? ` às ${horaCurta(t)}` : ''}`, titulo: treinos.length ? `${min ? `${min} min` : 'Treino'} no tatame` : foco ? `Tente: ${foco.nome}` : 'Dia de tatame', feito: treinos.length > 0, fazer: () => registrarTreino(h), botao: 'Registrar' }); }
+  if (treinos.length || ehTreino) { const t = horaDoDia(pf, diaDaSemana(h)), min = treinos.reduce((s, x) => s + (Number(x.duracaoMin) || 0), 0); passos.push({ id: 'treino', hora: t ? +t.slice(0, 2) + +t.slice(3) / 60 : 18.5, fio: 'tatame', rotulo: `Treino${t ? ` às ${horaCurta(t)}` : ''}`, titulo: treinos.length ? `${min ? `${min} min` : 'Treino'} no tatame` : foco ? `Tente: ${foco.nome}` : 'Dia de tatame', feito: treinos.length > 0, fazer: () => registrarTreino(h), botao: 'Registrar' }); }
   passos.sort((a, b) => a.hora - b.hora);
   // O estudo cabe em qualquer hora: fica no fim, sem relógio.
   passos.push({ id: 'estudo', hora: 24, fio: 'tatame', rotulo: 'Estudo, a qualquer hora', titulo: meta.feitas >= meta.total ? 'Meta de análises cumprida' : `${meta.feitas} de ${meta.total} análises`, feito: meta.feitas >= meta.total, href: '/#/hoje', botao: 'Estudar' });

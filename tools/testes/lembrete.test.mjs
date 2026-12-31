@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import worker, { aluno, cifrar, contarGravacao, esquecerChaves, deveAvisar, inscricaoValida, relogio } from '../../nuvem/lembrete/worker.mjs';
+import worker, { aluno, cifrar, contarGravacao, esquecerChaves, deveAvisar, avisoDaVez, extrasDaVez, extrasValidos, inscricaoValida, relogio } from '../../nuvem/lembrete/worker.mjs';
 
 const b64 = (b) => Buffer.from(b).toString('base64url');
 const FUSO = 'America/Sao_Paulo';
@@ -176,4 +176,43 @@ test('lembrete: a fechadura do progresso vale aqui, e o envio não desfaz o que 
   durante = async () => { await ligar('07:00', b); }; await dia(2, '00:01');
   const { v, meta } = [...kv.m].find(([k]) => k.startsWith('u:'))[1];
   assert.equal(meta.hora, '07:00'); assert.equal(JSON.parse(v).aparelhos.length, 2);
+});
+
+test('lembrete: avisos a mais saem no dia e na hora certos, uma vez, e só dos tipos conhecidos', () => {
+  const m = { fuso: FUSO, extras: [{ t: 'antes', h: '16:30', d: '1010100' }, { t: 'pesar', h: '07:00', d: '1000000' }, { t: 'cozinhar', h: '10:00', d: '0010001' }] }; // 28/12/2026 é segunda
+  const v = (h, x = m) => extrasDaVez(x, as(h)).map((e) => e.tipo);
+  assert.deepEqual([v('06:59'), v('07:00'), v('07:59'), v('08:00'), v('10:00'), v('16:30'), v('17:31')], [[], ['pesar'], ['pesar'], [], [], ['antes'], []]);
+  assert.deepEqual(v('16:35', { ...m, ex: ['2026-12-28', '', ''] }), [], 'já saiu hoje');
+  assert.deepEqual(v('16:35', { ...m, ex: ['2026-12-27', '', ''] }), ['antes']);
+  assert.deepEqual([extrasDaVez(null, 0), extrasDaVez({ extras: m.extras }, 0), extrasDaVez({ fuso: FUSO }, 0)], [[], [], []]);
+  for (const ruim of [null, 'x', [{ t: 'oferta', h: '10:00', d: '1111111' }], [{ t: 'pesar', h: '25:00', d: '1111111' }], [{ t: 'pesar', h: '10:00', d: '111' }], Array(10).fill(m.extras[0])]) assert.ok(!extrasValidos(ruim));
+  assert.ok(extrasValidos([]) && extrasValidos(m.extras));
+  const dia = { hora: '20:00', fuso: FUSO };
+  assert.equal(avisoDaVez({ ...dia, calado: true }, as('20:00')), null, 'calado não avisa do dia');
+  assert.equal(avisoDaVez(dia, as('20:00')).tipo, 'dia');
+});
+test('lembrete: liga avisos a mais, manda um por rodada e religar não os apaga', async (t) => {
+  const kv = guardar(), env = { LEMBRETES: kv }, a = await aparelho(1), enviados = [];
+  t.mock.method(globalThis, 'fetch', async (url, o) => { if (String(url).includes('securetoken')) return buscarChave(); if (String(url).startsWith('https://firestore.')) return new Response(null, { status: 200 }); enviados.push(o.body); return new Response(null, { status: 201 }); });
+  const chamar = async (caminho, corpo) => worker.fetch(new Request('https://l.exemplo' + caminho, { method: 'POST', headers: { Authorization: await cracha('dono') }, body: JSON.stringify(corpo) }), env), todo = '1111111';
+  assert.equal((await chamar('/extras', { extras: [{ t: 'pesar', h: '07:00', d: todo }] })).status, 409, 'sem aparelho não há para onde mandar');
+  await chamar('/ligar', { hora: '07:00', fuso: 'UTC', aparelho: a.dados });
+  assert.equal((await chamar('/extras', { extras: [{ t: 'propaganda', h: '07:00', d: todo }] })).status, 400);
+  assert.equal((await chamar('/extras', { extras: [{ t: 'pesar', h: '07:00', d: todo, nome: 'Ana' }] })).status, 200);
+  const meta = () => [...kv.m].find(([k]) => k.startsWith('u:'))[1].meta;
+  assert.deepEqual(meta().extras, [{ t: 'pesar', h: '07:00', d: todo }], 'campo a mais não fica guardado');
+  await chamar('/ligar', { hora: '07:00', fuso: 'UTC', aparelho: a.dados });
+  assert.equal(meta().extras.length, 1, 'mudar o horário não apaga os outros');
+  const dia = new Date(Date.now() + 864e5).toISOString().slice(0, 10), rodada = (h) => worker.scheduled({ scheduledTime: Date.parse(`${dia}T${h}:00Z`) }, env), titulos = async () => Promise.all(enviados.map(async (b) => (await decifrar(a, new Uint8Array(b))).titulo));
+  await rodada('07:00'); await rodada('07:05'); await rodada('07:10');
+  assert.deepEqual(await titulos(), ['Hora de pesar', 'Falta fechar o dia']);
+  assert.ok(JSON.stringify(meta()).length < 1000, 'o rótulo do Cloudflare aceita até 1024 bytes');
+});
+test('lembrete: a hora de comer antes sai da agenda do Prato, sem mandar o motivo', async () => {
+  globalThis.localStorage ??= { getItem: () => null, setItem() {}, removeItem() {} };
+  const { montarExtras } = await import('../../public/js/nucleo/lembrete.js');
+  const agenda = [{ dia: 0, hora: '19:00' }, { dia: 2, hora: '19:00' }, { dia: 5, hora: '10:00' }, { dia: 6, hora: '06:30' }];
+  assert.deepEqual(montarExtras({ antes: true, pesar: '07:00' }, agenda), [{ t: 'antes', h: '16:30', d: '1010000' }, { t: 'antes', h: '07:30', d: '0000010' }, { t: 'pesar', h: '07:00', d: '1000000' }], 'aula cedo demais não gera aviso de madrugada');
+  assert.deepEqual(montarExtras({}, agenda), []);
+  assert.ok(extrasValidos(montarExtras({ antes: true, cozinhar: '10:00', pesar: '07:00' }, agenda)));
 });

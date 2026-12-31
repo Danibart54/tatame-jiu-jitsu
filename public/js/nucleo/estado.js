@@ -376,8 +376,8 @@ export function mesclar(local, remoto) {
   });
 }
 
-/** Vale a configuração do lado salvo por último, menos o plano "Meu jogo" e o exame: neles vale a edição mais recente. */
-const CONFIG_COM_DATA = ['jogoPessoal', 'exame'];
+/** Vale a configuração do lado salvo por último, menos o plano "Meu jogo", o exame e o ciclo: neles vale a edição mais recente. */
+const CONFIG_COM_DATA = ['jogoPessoal', 'exame', 'ciclo'];
 function juntarConfig(velho, novo) {
   const r = { ...velho, ...novo };
   for (const k of CONFIG_COM_DATA) if ((velho[k + 'Em'] ?? '') > (novo[k + 'Em'] ?? '')) {

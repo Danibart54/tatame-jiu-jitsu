@@ -130,6 +130,34 @@ test('relatório do mês: cada público recebe a sua parte, sem dado pessoal nem
   const nada=ME.textoDoMes({...m,evo:vazio,peso:null,difPeso:null,gordura:null,magra:null,objetivo:'',meta:null,quiz:{acertos:0,total:0},aplicou:[],familias:[]},'nutri');
   assert.ok(!/NaN|undefined|null|Infinity/.test(n+p+nada));
 });
+const RT=await import('../../jornada/src/regras/reta.ts'), ES=await import('../../jornada/src/regras/ese.ts'), AN=await import('../../jornada/src/regras/ano.ts');
+test('semana do exame: todas as obrigatórias passam antes da antevéspera, e o fim é leve',()=>{
+  const l=Array.from({length:6},(_,i)=>({id:'T'+i,nome:'Técnica '+i,dominada:i<2})), dias=[7,6,5,4,3,2,1,0].map(f=>RT.planejarReta(f,l,true));
+  assert.deepEqual([RT.faltaPouco(null,H),RT.faltaPouco(somarDias(H,8),H),RT.faltaPouco(somarDias(H,7),H),RT.faltaPouco(H,H),RT.faltaPouco(d(1),H)],[null,null,7,0,null]);
+  assert.equal(new Set(dias.flatMap(x=>x.tecnicas.map(t=>t.id))).size,6);
+  assert.ok(dias[0].tecnicas.every(t=>!t.dominada),'o que falta vem primeiro');
+  assert.ok(dias.slice(-2).every(x=>!x.tecnicas.length));
+  assert.ok(dias[0].comida.includes('Pare o corte') && !RT.planejarReta(5,l,false).comida.includes('corte'));
+  assert.deepEqual(RT.planejarReta(4,[],false).tecnicas,[]);
+});
+test('e se: usa as travas do Prato e nunca promete data que não existe',()=>{
+  const pf={sexo:'h',nascimento:'1996-05-10',altura:180,objetivo:'perder',ritmo:'normal',rotina:'misto',treinosSemana:4,minutosTreino:90,metaPeso:85,condicoes:[],evitar:[],refeicoesDia:4,gastoMedido:0,metaCardio:0,jeito:[],variacao:0,diasTreino:[0,1,3,4],horaTreino:'',horasDia:{}}, corpo={peso:93,gordura:18,data:H}, v=o=>ES.simularPlano(pf,corpo,{...ES.escolhasDe(pf),...o});
+  const base=v({}), mais=v({treinosSemana:6}), cardio=v({metaCardio:150}), firme=v({ritmo:'firme'});
+  assert.ok(mais.kcal>base.kcal && base.semanas>0);
+  assert.ok(cardio.porSemana<=base.porSemana && cardio.semanas<=base.semanas && cardio.kcal===base.kcal,'cardio não muda a média do plano');
+  assert.ok(firme.porSemana>=-0.93*0.7-0.01 && firme.porSemana<=base.porSemana,'nunca passa de 0,7% por semana');
+  assert.equal(ES.simularPlano({...pf,metaPeso:100},corpo,ES.escolhasDe(pf)).semanas,null,'meta para o outro lado não tem data');
+  assert.equal(ES.simularPlano({...pf,condicoes:['gestante']},corpo,ES.escolhasDe(pf)),null);
+  assert.equal(ES.simularPlano({...pf,sexo:''},corpo,ES.escolhasDe(pf)),null);
+});
+test('seu ano: soma só o ano pedido, sem número quebrado, e a mensagem não leva peso',()=>{
+  const f={ano:'2026',treinos:[{data:'2026-01-05',duracaoMin:90},{data:'2026-01-12',duracaoMin:60},{data:'2026-03-02'},{data:'2025-12-29',duracaoMin:60}],dominadas:['2026-02-01','2025-02-01'],quiz:{acertos:40,perguntas:50,dias:[]},golpes:[['Armlock',5]],diasDeComida:['2026-01-05','2026-01-05','2025-01-01'],cardioMin:30,pesos:[{data:'2026-01-01',peso:90},{data:'2026-12-01',peso:84.5}],cintura:[],gordura:[{data:'2026-05-01',valor:20}]};
+  const a=AN.resumirAno(f);
+  assert.deepEqual([a.treinos,a.horas,a.meses[0],a.meses[2],a.melhorMes,a.maiorSequencia,a.dominadas,a.diasDeComida,a.corpo],[3,2.5,2,1,{nome:'janeiro',n:2},2,1,1,[['Peso','90 → 84,5 kg']]]);
+  assert.ok(!/kg|Peso|NaN|undefined/.test(AN.textoDoAno(a)) && AN.textoDoAno(a).includes('80% certas'));
+  const vazio=AN.resumirAno({...f,ano:'2027',quiz:{acertos:0,perguntas:0,dias:[]},cardioMin:0,golpes:[]});
+  assert.ok(vazio.vazio && vazio.melhorMes===null && !/NaN/.test(JSON.stringify(vazio)));
+});
 const FE=await import('../../jornada/src/regras/fechamento.ts');
 test('a semana fecha no domingo e sai com um ajuste só, o que mais pesa',()=>{
   assert.deepEqual(['2026-12-27','2026-12-28','2026-12-31','2027-01-03'].map(FE.semanaFechada),['2026-12-21','2026-12-21','2026-12-21','2026-12-28']);

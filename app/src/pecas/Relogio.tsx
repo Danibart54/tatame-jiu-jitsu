@@ -8,9 +8,9 @@ export type Fase = { nome: string; seg: number; tipo: string; dica?: string; vol
 const mmss = (ms: number) => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 export const duracao = (fases: Fase[]) => `${Math.max(1, Math.round(fases.reduce((n, f) => n + f.seg, 0) / 60))} min`;
 
-export function Relogio({ fases, respirar, aoFim, aoSair }: { fases: Fase[]; respirar?: boolean; aoFim: () => void; aoSair: () => void }) {
+export function Relogio({ fases, respirar, aoFim, aoSair, aoFase }: { fases: Fase[]; respirar?: boolean; /** Avisa qual fase começou, para a tela mostrar junto. */ aoFase?: (i: number) => void; aoFim: () => void; aoSair: () => void }) {
   const [, tique] = useState(0), [som, setSom] = useState(!respirar), [pausado, setPausado] = useState(false), [fala, setFala] = useState('');
-  const m = useRef({ zero: Date.now(), pausa: null as number | null, i: -1, avisou: false, fim: false, tela: null as any, audio: null as AudioContext | null }).current, comSom = useRef(som), fim = useRef(aoFim), botao = useRef<HTMLDivElement>(null);
+  const m = useRef({ zero: Date.now(), pausa: null as number | null, i: -1, avisou: false, fim: false, tela: null as any, audio: null as AudioContext | null }).current, comSom = useRef(som), mudou = useRef(aoFase), fim = useRef(aoFim), botao = useRef<HTMLDivElement>(null);
   comSom.current = som; fim.current = aoFim;
   const agora = () => (m.pausa ?? Date.now()) - m.zero, total = fases.reduce((s, f) => s + f.seg, 0) * 1000;
   const apitar = (vezes: number, tom = 880) => {
@@ -28,7 +28,7 @@ export function Relogio({ fases, respirar, aoFim, aoSair }: { fases: Fase[]; res
       if (!f) { if (!m.fim) { m.fim = true; clearInterval(id); apitar(3); fim.current(); } return; }
       if (p.i !== m.i) {
         if (m.i >= 0 || f.tipo !== 'preparo') apitar(f.tipo === 'faz' ? 2 : 1, f.tipo === 'descanso' ? 520 : 880);
-        m.i = p.i; m.avisou = false;
+        m.i = p.i; m.avisou = false; mudou.current?.(p.i);
         if (!respirar || f.seg >= 4) setFala(f.nome);
       }
       if (!respirar && !m.avisou && f.seg > 30 && p.resta <= 10000) { m.avisou = true; apitar(1, 660); }

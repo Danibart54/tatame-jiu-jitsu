@@ -3,7 +3,7 @@ import type { Dia, Perfil, RefeicaoId } from '../tipos.ts';
 import { diferencaDias, inicioSemana, somarDias } from '../../../public/js/nucleo/datas.js';
 
 export const NOME_DIA = ['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo'];
-type Agenda = Pick<Perfil, 'treinosSemana' | 'minutosTreino'> & Partial<Pick<Perfil, 'diasTreino' | 'horaTreino'>>;
+type Agenda = Pick<Perfil, 'treinosSemana' | 'minutosTreino'> & Partial<Pick<Perfil, 'diasTreino' | 'horaTreino' | 'horasDia'>>;
 
 /** Sem os dias marcados, o app espalha os treinos pela semana. */
 export function diasDeTreino(n: number): number[] {
@@ -13,6 +13,13 @@ export function diasDeTreino(n: number): number[] {
 /** Os dias de treino da semana, de 0 (segunda) a 6 (domingo): os que a pessoa marcou ou, sem isso, os espalhados. */
 export const diasDaSemana = (a: Agenda) => (a.diasTreino?.length ? a.diasTreino : diasDeTreino(a.treinosSemana));
 
+/** A hora da aula naquele dia (0 = segunda): a do dia ou, sem ela, a comum. */
+export const horaDoDia = (a: Agenda, dia: number) => a.horasDia?.[dia] || a.horaTreino || '';
+/** "às 19h" ou "às 19h (sábado, 10h)". */
+export function horasEmTexto(a: Agenda): string {
+  const outros = diasDaSemana(a).filter((d) => a.horasDia?.[d] && a.horasDia[d] !== a.horaTreino).map((d) => `${NOME_DIA[d]}, ${horaCurta(a.horasDia![d])}`);
+  return a.horaTreino ? `às ${horaCurta(a.horaTreino)}${outros.length ? ` (${outros.join('; ')})` : ''}` : outros.join('; ');
+}
 /** Os dias em que a pessoa costuma treinar, pelos registros: ao menos metade das últimas seis semanas. */
 export function diasDeCostume(datas: Iterable<Dia>, hoje: Dia): number[] {
   const inicio = somarDias(inicioSemana(hoje), -42), conta = Array(7).fill(0) as number[];

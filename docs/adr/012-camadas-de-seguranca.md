@@ -23,6 +23,8 @@ Sem nada configurado, qualquer conta Google pode guardar o próprio progresso (n
 
 As regras do banco e o lembrete não vão junto com o site: `npx firebase-tools@16.0.1 deploy --only firestore:rules --project jiu-jitsu-machine` e `npx wrangler@4.177.0 deploy --config nuvem/lembrete/wrangler.jsonc`. `tools/publicar.mjs` confere no ar se os cabeçalhos chegaram.
 
+A câmera só é liberada para o próprio site (`camera=(self)`, 31/12/2026), por causa da foto do check-in do Prato. O navegador ainda pede permissão, e a imagem fica no aparelho.
+
 A política da página fica guardada junto com o app instalado: mudou o `firebase.json`, suba a versão, senão quem já instalou continua com a política antiga.
 
 ## Consequências

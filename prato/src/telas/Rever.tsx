@@ -29,9 +29,9 @@ export function tirarDoCardapio(id: string) {
 }
 const devolver = (id: string) => E.definirPerfil({ evitar: E.obter().perfil.evitar.filter((x) => x !== id) });
 
-function Rever() {
+function Rever({ inicial = [] }: { inicial?: PontoRevisto[] }) {
   useRegistros();
-  const [pontos, setPontos] = useState<PontoRevisto[]>([]), [texto, setTexto] = useState(''), [feitas, setFeitas] = useState<string[]>([]), [ideia, setIdeia] = useState(''), [pensando, setPensando] = useState(false);
+  const [pontos, setPontos] = useState<PontoRevisto[]>(inicial), [texto, setTexto] = useState(''), [feitas, setFeitas] = useState<string[]>([]), [ideia, setIdeia] = useState(''), [pensando, setPensando] = useState(false);
   const e = E.obter(), pf = e.perfil, h = hoje(), p = planoAtual();
   // As propostas saem do plano de quando a folha abriu; senão, aceitar uma faria a seguinte aparecer no lugar.
   const [base] = useState(() => { const q = planoAtual(); if (!q || q.impedido) return null; const a = analisar(e, q, h); return { perfil: pf, plano: q, gasto: a.gasto, ritmo: a.ritmo }; });
@@ -65,12 +65,12 @@ function Rever() {
     {ideia && <div className="nutri"><p>{ideia}</p><p className="apoio sem-margem">Resposta da IA. Pode ter erro, e ela não muda o plano.</p></div>}
     <button type="button" className="botao largo mt-3" data-guardar-revisao onClick={guardar}>Guardar revisão</button></div>;
 }
-export const folhaRever = () => abrirFolha('Rever o plano', <Rever />);
+export const folhaRever = (inicial?: PontoRevisto[]) => abrirFolha('Rever o plano', <Rever inicial={inicial} />);
 
 /** A entrada no Plano: a última revisão e, depois de duas semanas, o convite para olhar de novo. */
 export function EntradaRever() {
   const u = E.lista('revisoes').sort((a, b) => (a.data === b.data ? (a.editadoEm < b.editadoEm ? 1 : -1) : a.data < b.data ? 1 : -1))[0], dias = u ? diferencaDias(u.data, hoje()) : 0;
   return <section className="cartao" aria-labelledby="t-rever"><h3 id="t-rever">{u && dias >= 14 ? 'Melhorou desde a última revisão?' : 'O plano está bom para você?'}</h3>
     <p className="apoio">{u ? `Em ${dataCurta(u.data)} você marcou: ${[...u.pontos.map((x) => PONTOS[x].toLowerCase()), u.texto && `“${u.texto}”`].filter(Boolean).join(', ') || 'nada'}.${u.mudancas.length ? ` Mudou: ${u.mudancas.join('; ')}.` : ''}` : 'Diga o que não gostou ou quer melhorar, e o plano se ajusta sem perder as metas.'}</p>
-    <button type="button" className="botao secundario" data-rever onClick={folhaRever}>Rever o plano</button></section>;
+    <button type="button" className="botao secundario" data-rever onClick={() => folhaRever()}>Rever o plano</button></section>;
 }

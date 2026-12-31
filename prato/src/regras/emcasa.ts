@@ -20,9 +20,13 @@ const IGUAIS: string[][] = [['u41', 't490', 't488'], ['t410', 't408'], ['t88', '
 /** Preparos que dependem de mais de uma coisa. */
 const PEDE: Record<string, string[]> = { r7: ['u41', 'r6'], r19: ['u41', 't182', 't7'], r18: ['t326', 'u41', 'u2'], t538: ['t410', 't447'], t537: ['t377', 't447'] };
 
+/** O que a pessoa marcou, mais o que é a mesma coisa e o que nunca falta. */
+export const tudoQueTenho = (tenho: string[]) => new Set([...tenho, ...IGUAIS.filter((g) => g.some((id) => tenho.includes(id))).flat(), ...SEMPRE]);
+/** Vale para a lista de compras: ali só conta o que a pessoa marcou. */
+export const marqueiEmCasa = (tenho: string[]) => { const t = tudoQueTenho(tenho); for (const id of SEMPRE) t.delete(id); return t; };
 export interface Ideia { modelo: Modelo; refeicao: RefeicaoId; escolhas: [Grupo, string][]; falta: string | null }
 export function ideiasDeCasa(tenho: string[], refeicao: RefeicaoId, perfil: Pick<Perfil, 'evitar'>): Ideia[] {
-  const tem = new Set([...tenho, ...IGUAIS.filter((g) => g.some((id) => tenho.includes(id))).flat(), ...SEMPRE]), da = (id: string) => (PEDE[id] ? PEDE[id].every((x) => tem.has(x)) : tem.has(id));
+  const tem = tudoQueTenho(tenho), da = (id: string) => (PEDE[id] ? PEDE[id].every((x) => tem.has(x)) : tem.has(id));
   const semCarne = perfil.evitar.some((x) => x === 'carne' || x === 'animal'), pode = (id: string) => !!alimento(id) && !perfil.evitar.includes(id) && !temNele(id).some((x) => perfil.evitar.includes(x));
   return refeicoesPara(refeicao, perfil.evitar).flatMap((modelo): Ideia[] => {
     const escolhas: [Grupo, string][] = [], faltam: string[] = []; let proprios = 0;

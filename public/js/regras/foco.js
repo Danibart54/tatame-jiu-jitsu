@@ -2,6 +2,7 @@
 // Só lê os registros: não altera plano, revisões, metas nem histórico.
 import { guiasDefesa, serveNoFoco } from '../nucleo/dados.js';
 import { somarDias } from '../nucleo/datas.js';
+import { cicloAtivo } from './ciclo.js';
 import { diagnosticar, proporMissao } from './evolucao.js';
 import { orientarAluno } from './treinador.js';
 
@@ -42,6 +43,9 @@ export function focoDoDia(estado, tecnicas, data) {
           : 'Mostre a situação ao seu professor e peça uma opção de defesa.',
     };
   }
+  const ciclo = cicloAtivo(estado, tecnicas, data);
+  if (ciclo) return { tipo: 'ciclo', id: ciclo.idDeHoje, ciclo, motivo: `Ciclo de ${ciclo.tema.nome.toLowerCase()}, dia ${ciclo.dia} de 14.`,
+    acao: ciclo.revendo ? 'Reta final: feche o que falta no quiz ou no treino.' : 'Faça o quiz e tente no treino de hoje ou de amanhã.' };
   const semana = somarDias(data, -7);
   const estudada = id => (estado.analises ?? []).some(a => a.tecnicaId === id && a.aprovada && a.data >= semana && a.data <= data);
   const { sugestoes } = orientarAluno(estado, tecnicas, data, Infinity);

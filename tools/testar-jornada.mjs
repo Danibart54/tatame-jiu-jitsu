@@ -79,6 +79,21 @@ try {
   assert.equal(await tatame('e.treinos.length'), treinos, 'negação virou treino');
   passo('linha do dia e caixa única: registram o que aconteceu, e só isso');
 
+  // E se?: simular não grava; aceitar grava e desfaz.
+  await js("location.hash='#/ese'");
+  assert.ok(await ate('document.querySelector("[data-ese]")'), 'o E se? não abriu');
+  await clicar('[data-passo-ese=cardio] button:last-of-type');
+  assert.ok(await ate('!document.querySelector("[data-usar-ese]").disabled'));
+  const cardioAntes = await prato('e.perfil.metaCardio');
+  await clicar('[data-usar-ese]');
+  assert.ok(await ver('Plano do Prato atualizado.'));
+  assert.equal(await prato('e.perfil.metaCardio'), cardioAntes + 30);
+  await js('[...document.querySelectorAll(".toast-acao")].at(-1).click()');
+  assert.ok(await ate(`JSON.parse(localStorage.getItem("prato.dados.v1")).perfil.metaCardio===${cardioAntes}`), 'desfazer não voltou');
+  await js("location.hash='#/hoje'");
+  assert.ok(await ate('document.querySelector("[data-agenda-abrir]")'));
+  passo('E se?: simula sem gravar, aplica e desfaz');
+
   // A semana de treino: marcar aqui vale no Prato, e a comida em volta da aula aparece.
   await clicar('[data-agenda-abrir]');
   assert.ok(await ate('document.querySelector("[data-agenda]")'), 'a folha da semana não abriu');
@@ -106,10 +121,10 @@ try {
   assert.ok(await ate('!document.querySelector("#comi") && document.querySelector(".palco-topo button")'), 'dia passado não abriu');
   await clicar('.palco-topo button');
   assert.ok(await ate('document.querySelector("#comi")'));
-  for (const [largura, h] of [[390, 'hoje'], [320, 'hoje'], [320, 'evolucao'], [820, 'hoje'], [320, 'semana'], [390, 'semana'], [320, 'relatorio'], [390, 'relatorio'], [820, 'evolucao'], [390, 'evolucao']]) {
+  for (const [largura, h] of [[390, 'hoje'], [320, 'hoje'], [320, 'evolucao'], [820, 'hoje'], [320, 'semana'], [390, 'semana'], [320, 'relatorio'], [390, 'relatorio'], [320, 'ese'], [390, 'ano'], [320, 'exame'], [820, 'evolucao'], [390, 'evolucao']]) {
     await enviar('Emulation.setDeviceMetricsOverride', { width: largura, height: 700, deviceScaleFactor: 1, mobile: true });
     await js(`location.hash='#/${h}'`);
-    assert.ok(await ate(`document.title.startsWith('${{ hoje: 'Hoje', evolucao: 'Evolução', semana: 'Semana fechada', relatorio: 'Relatório do mês' }[h]}')`));
+    assert.ok(await ate(`document.title.startsWith('${{ hoje: 'Hoje', evolucao: 'Evolução', semana: 'Semana fechada', relatorio: 'Relatório do mês', ese: 'E se?', ano: 'Seu ano', exame: 'Semana do exame' }[h]}')`));
     await new Promise((r) => { setTimeout(r, 150); });
     const r = await js(`({largo:document.documentElement.scrollWidth>visualViewport.width+1,sem:[...document.querySelectorAll('button,a,input')].filter(e=>e.offsetParent&&!(e.textContent.trim()||e.getAttribute('aria-label'))).length,pequenos:[...document.querySelectorAll('button,nav a,.botao,input')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<43).map(e=>e.className),lixo:/undefined|NaN|\\[object/.test(document.body.innerText)})`);
     assert.deepEqual(r, { largo: false, sem: 0, pequenos: [], lixo: false }, `${h} em ${largura}`);

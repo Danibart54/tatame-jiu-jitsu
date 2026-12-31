@@ -5,7 +5,7 @@ import { alimento, calcular } from './alimentos.ts';
 import { REFEICOES, somar } from '../nucleo/estado.ts';
 import { DO_SEU_JEITO, MODELOS, PORCAO, temNele, type Faixa, type Modelo, type Parte } from './refeicoes.ts';
 
-import { diasDaSemana, emVolta } from './agenda.ts';
+import { diasDaSemana, emVolta, horaDoDia } from './agenda.ts';
 
 export { EVITAR, NOME_GRUPO } from './refeicoes.ts';
 export const DIAS: [string, string][] = [['seg', 'Segunda'], ['ter', 'Terça'], ['qua', 'Quarta'], ['qui', 'Quinta'], ['sex', 'Sexta'], ['sab', 'Sábado'], ['dom', 'Domingo']];
@@ -202,7 +202,7 @@ function diaQueFecha(metas: Metas, dia: number, pf: Perfil, trocas: Record<strin
 /** `real` é o dia de hoje como ele está sendo: treino que mudou de dia e cardio registrado já entram. */
 export function montarSemana(plano: Plano, perfil: Perfil, trocas: Record<string, string> = {}, real?: { dia: number; treino: boolean; metas: Metas }): DiaSemana[] {
   const treinos = diasDaSemana(perfil);
-  return DIAS.map(([id, nome], dia) => { const r = real?.dia === dia ? real : null, treino = r?.treino ?? treinos.includes(dia); return { id, nome, treino, ...diaQueFecha(r?.metas ?? (treino ? plano.treino : plano.descanso), dia, perfil, trocas, treino ? perfil.horaTreino : '').d }; });
+  return DIAS.map(([id, nome], dia) => { const r = real?.dia === dia ? real : null, treino = r?.treino ?? treinos.includes(dia); return { id, nome, treino, ...diaQueFecha(r?.metas ?? (treino ? plano.treino : plano.descanso), dia, perfil, trocas, treino ? horaDoDia(perfil, dia) : '').d }; });
 }
 
 // Comida pronta → comida do mercado. A razão sai da própria tabela: energia nos grãos, proteína nas carnes.
@@ -223,7 +223,7 @@ const SECAO: [RegExp, string][] = [[/^(prato|extra|manha|tarde)$/, 'Carnes, peix
 /** Em que parte do mercado mora uma comida que não veio do cardápio. */
 const grupoDe = (id: string): Grupo => { const c = alimento(id)?.cat ?? ''; return /carne|pescado|ovo/i.test(c) ? 'prato' : /cerea|legumin/i.test(c) ? 'carbo' : /verdura|fruta|hortali/i.test(c) ? 'legume' : 'molho'; };
 export function listaDeCompras(semana: DiaSemana[], receitas: ComId<AlimentoMeu>[] = []) {
-  const soma = new Map<string, { nome: string; secao: string; gramas: number }>();
+  const soma = new Map<string, { nome: string; secao: string; gramas: number; ids: Set<string> }>();
   type Compra = { alimentoId: string; gramas: number; grupo: Grupo; nome?: string };
   // Receita da pessoa vira ingredientes; preparo do app, também.
   const abrir = (x: Compra): Compra[] => {
@@ -234,12 +234,12 @@ export function listaDeCompras(semana: DiaSemana[], receitas: ComId<AlimentoMeu>
   for (const d of semana) for (const r of d.refeicoes) for (const i of r.itens.flatMap((x) => abrir(x.opcoes.length ? x : { ...x, grupo: grupoDe(x.alimentoId) }))) {
     const c = CRU[i.alimentoId], cru = c?.[0] ? alimento(c[0]) : undefined, a = alimento(i.alimentoId);
     const fator = cru && a ? a.g[c[1]] / cru.g[c[1]] : c?.[1] > 0 ? c[1] : 1, nome = c?.[2] ?? a?.n ?? i.nome ?? 'Outro item';
-    const laticinio = /leite|suplement/i.test(a?.cat ?? ''), secao = laticinio ? 'Frios e laticínios' : SECAO.find(([re]) => re.test(i.grupo))![1], k = soma.get(nome) ?? { nome, secao, gramas: 0 };
-    k.gramas += i.gramas * fator;
+    const laticinio = /leite|suplement/i.test(a?.cat ?? ''), secao = laticinio ? 'Frios e laticínios' : SECAO.find(([re]) => re.test(i.grupo))![1], k = soma.get(nome) ?? { nome, secao, gramas: 0, ids: new Set<string>() };
+    k.gramas += i.gramas * fator; k.ids.add(i.alimentoId);
     soma.set(nome, k);
   }
   const texto = ({ nome, gramas }: { nome: string; gramas: number }) => (nome === 'Ovos' ? `${Math.ceil(gramas / 50)} unidades` : gramas >= 1000 ? `${(Math.ceil(gramas / 100) / 10).toLocaleString('pt-BR')} kg` : `${Math.ceil(gramas / 10) * 10} g`);
-  return ['Carnes, peixes e ovos', 'Frios e laticínios', 'Grãos, pães e raízes', 'Hortifrúti', 'Outros'].map((secao) => ({ secao, itens: [...soma.values()].filter((x) => x.secao === secao).sort((a, b) => b.gramas - a.gramas).map((x) => ({ nome: x.nome, texto: texto(x) })) })).filter((s) => s.itens.length);
+  return ['Carnes, peixes e ovos', 'Frios e laticínios', 'Grãos, pães e raízes', 'Hortifrúti', 'Outros'].map((secao) => ({ secao, itens: [...soma.values()].filter((x) => x.secao === secao).sort((a, b) => b.gramas - a.gramas).map((x) => ({ nome: x.nome, texto: texto(x), ids: [...x.ids] })) })).filter((s) => s.itens.length);
 }
 /** O que ainda cabe hoje: a refeição do cardápio, inteira, do tamanho do que falta. */
 export function sugerir({ metas, comido, refeicao, dia, perfil, trocas, inteira = false }: { /** A pessoa já escolheu o prato: não vira lanche. */ inteira?: boolean; metas: Metas; comido: Nutrientes; refeicao: RefeicaoId; dia: number; perfil: Perfil; trocas: Record<string, string> }): Sugestao {

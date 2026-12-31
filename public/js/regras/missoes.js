@@ -2,6 +2,7 @@
 import { hoje, somarDias } from '../nucleo/datas.js';
 import { guiasDefesa, serveNoFoco } from '../nucleo/dados.js';
 import { historicoRolas, lerPadroes } from './padroes.js';
+import { cicloAtivo } from './ciclo.js';
 import { defesaPrioritaria } from './foco.js';
 
 export function registrosMissoes(lista) {
@@ -76,7 +77,10 @@ export function proximasMissoes(estado, tecnicas, data = hoje()) {
   } else if (treinos.find(t => t.placar?.inicio)?.placar.inicio === 'cima') {
     geral('passagem', 'Tentar uma passagem de guarda', 'passar', 2, 'Você começou por cima no último treino');
   } else {
-    geral('raspagem', 'Tentar uma raspagem', 'inverter', 2);
+    // Sem padrão nem dificuldade nos registros, o tema do ciclo vale mais que a missão geral.
+    const ciclo = cicloAtivo(estado, tecnicas, data);
+    if (ciclo) propor('ciclo-' + ciclo.idDeHoje, 'Tentar ' + porId.get(ciclo.idDeHoje).nome, 'Do seu ciclo de ' + ciclo.tema.nome.toLowerCase(), 2, ciclo.idDeHoje);
+    else geral('raspagem', 'Tentar uma raspagem', 'inverter', 2);
   }
 
   const opcoes = [

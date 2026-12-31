@@ -63,6 +63,8 @@ export default function Evolucao() {
       </dl>
       <Segmento rotulo="Período" opcoes={[[12, '12 semanas'], [26, '6 meses']]} valor={n} aoEscolher={setN} /></div></section>
     <a className="atalho fechar-semana" href="#/semana"><span><strong>Última semana fechada</strong><span className="apoio">Treino, comida e corpo em uma tela.</span></span><Icone n="seta" /></a>
+    <a className="atalho fechar-semana" href="#/ese"><span><strong>E se?</strong><span className="apoio">Mude treino, ritmo ou cardio e veja a data da meta.</span></span><Icone n="seta" /></a>
+    <a className="atalho fechar-semana" href="#/ano"><span><strong>Seu ano</strong><span className="apoio">Horas de tatame, técnicas e o corpo em uma página.</span></span><Icone n="seta" /></a>
     <a className="atalho fechar-semana" href="#/relatorio"><span><strong>Relatório do mês</strong><span className="apoio">Uma folha para o nutricionista ou o professor.</span></span><Icone n="seta" /></a>
     <Comparacao/>
     <Graficos d={d}/>

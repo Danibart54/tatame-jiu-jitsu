@@ -175,6 +175,17 @@ try {
   await ir('#/plano/seg', 'document.querySelector("[data-rever]")');
   passo('cozinha: dia de cozinhar, o que tem em casa e comer fora');
 
+  // Check-in: medir, pular as fotos e ver o resultado comparado com quinze dias antes.
+  await mexer((e, h) => { const d = new Date(h + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 15); const data = d.toISOString().slice(0, 10); e.medidas.antiga = { data, peso: 85.6, cintura: 94, pescoco: 39, editadoEm: '2020-01-01T00:00:00Z' }; }, null, 'checkin');
+  assert.ok(await ate('document.querySelector("[data-checkin]")'), 'o check-in não abriu');
+  for (const [k, v] of [['peso', '84,5'], ['cintura', '92'], ['pescoco', '39']]) await escrever(`#${k}`, v);
+  await js('document.querySelector("[data-checkin]").requestSubmit()');
+  assert.ok(await ate('document.querySelectorAll("[data-pose]").length===3'));
+  await js('document.querySelector("[data-resultado]").click()');
+  assert.ok(await ate('/Cintura/.test(document.querySelector("[data-resultado-final]")?.innerText) && !/NaN|undefined/.test(document.querySelector("[data-resultado-final]").innerText)'), 'o resultado não apareceu');
+  passo('check-in: mede, pula as fotos e compara com a vez anterior');
+  await ir('#/plano/seg', 'document.querySelector("[data-rever]")');
+
   // Rever o plano: marcar, aceitar uma mudança, desfazer e tirar uma comida.
   const pf = (k) => js(`JSON.parse(localStorage.getItem("prato.dados.v1")).perfil.${k}`);
   await ir('#/plano', 'document.querySelector("[data-rever]")');
