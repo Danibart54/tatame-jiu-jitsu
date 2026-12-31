@@ -463,6 +463,8 @@ function mostrarIndicadores() {
       barra.setAttribute('aria-label','Tarefas concluídas de '+a.nome);
       resumo.append(barra);
       el.append(resumo);
+      if(m.taxaConclusao!=null) detalhes.append(criar('p',m.taxaConclusao+'% de conclusão entre tarefas encerradas (concluídas ou com falha).'));
+      for(const t of m.recentes??[]) detalhes.append(criar('p',new Date(t.em).toLocaleDateString('pt-BR')+' · '+t.etapa+' · '+t.estado));
       const avisos=[['Falhas',m.falhas],['Incertas',m.incertas],['Pausadas',m.pausadas],['Alertas',m.alertas]];
       el.append(criar('p',avisos.filter(([,n])=>n>0).map(([nome,n])=>nome+' '+numero(n)).join(' · ') ||
         (m.concluidas===m.total?'Sem pendências':'Em andamento')));

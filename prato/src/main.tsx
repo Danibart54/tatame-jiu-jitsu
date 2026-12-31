@@ -81,3 +81,7 @@ async function iniciar() {
   if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('/prato/sw.js').then((r) => document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => { /* sem internet */ }); })).catch((e) => registrarErro(e, 'prato: service worker'));
 }
 iniciar();
+
+// Falhas inesperadas ficam no diagnóstico local. Nunca copiamos os valores dos formulários.
+window.addEventListener('error', () => registrarErro('Falha de execução', 'prato: janela'));
+window.addEventListener('unhandledrejection', () => registrarErro('Operação assíncrona interrompida', 'prato: promessa'));

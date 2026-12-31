@@ -185,18 +185,27 @@ export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotu
     marcas.querySelectorAll('button').forEach((b) => { b.onclick = () => aoTocar(+b.dataset.marca); });
     atualizar();
   }
+  let observador;
   if ('ResizeObserver' in globalThis) {
     let larguraAnterior;
-    new ResizeObserver(([entrada]) => {
+    observador = new ResizeObserver(([entrada]) => {
       const largura = entrada.contentRect.width;
       if (larguraAnterior !== undefined && largura !== larguraAnterior) atualizar(emMovimento);
       larguraAnterior = largura;
-    }).observe(palco);
+    });
+    observador.observe(palco);
   }
   iniciarVolume();
   marcar(contatos);
   return {
     marcar, girar,
+    encerrar() {
+      observador?.disconnect();
+      cancelAnimationFrame(viagem);
+      cancelAnimationFrame(pedido);
+      clearTimeout(descanso);
+      cancelarVolume(canvas);
+    },
     cena(novas, nova, { suave = true, ms = 900 } = {}) {
       mescla = suave ? { poses, u: 0 } : null; poses = novas; inicial = nova;
       if (suave) girar(nova[0], nova[1], 'melhor', ms); else { cancelAnimationFrame(viagem); [giro, altura] = nova; botao('melhor'); atualizar(); }

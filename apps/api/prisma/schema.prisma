@@ -188,6 +188,7 @@ model Job {
   @@unique([videoId, revision])
   @@index([state, due])
   @@index([current, state, priority, due])
+  @@index([stage, current, updatedAt(sort: Desc), id])
 }
 
 model Decision {

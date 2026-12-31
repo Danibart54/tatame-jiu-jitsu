@@ -22,13 +22,18 @@ export function errosRegistrados() {
   }
 }
 
+export const ocultarDados = valor => String(valor)
+  .replace(/(?:https?|postgres(?:ql)?):\/\/[^\s]+/gi, '[endereço]')
+  .replace(/[^\s@]+@[^\s@]+/g, '[e-mail]')
+  .replace(/(?:bearer\s+|(?:senha|token|password|api[_-]?key)\s*[:=]\s*)[^\s,]+|[a-z0-9_-]{32,}/gi, '[privado]');
+
 export function registrarErro(erro, onde = '') {
   try {
     const e = erro instanceof Error ? erro : null;
-    const msg = String(e?.message ?? erro?.message ?? erro ?? 'erro sem mensagem').slice(0, 300);
-    const pilha = String(e?.stack ?? '').split('\n').slice(0, 6).join('\n').slice(0, 1200);
-    const tela = typeof location !== 'undefined' ? location.hash.split('?')[0].slice(0, 60) : '';
-    const item = { em: new Date().toISOString(), onde: String(onde).slice(0, 40), msg, ...(pilha ? { pilha } : {}), ...(e?.code ? { codigo: String(e.code) } : {}), ...(tela ? { tela } : {}) };
+    const msg = ocultarDados(e?.message ?? erro?.message ?? erro ?? 'erro sem mensagem').slice(0, 300);
+    const pilha = ocultarDados(e?.stack ?? '').split('\n').slice(0, 6).join('\n').slice(0, 1200);
+    const tela = typeof location !== 'undefined' ? location.hash.match(/^#\/[a-z-]+/)?.[0] ?? '' : '';
+    const item = { em: new Date().toISOString(), onde: ocultarDados(onde).slice(0, 40), msg, ...(pilha ? { pilha } : {}), ...(e?.code ? { codigo: String(e.code) } : {}), ...(tela ? { tela } : {}) };
     const anteriores = errosRegistrados();
     const ultimo = anteriores.at(-1);
     // O mesmo erro repetido em seguida (ex.: a cada tentativa de sincronizar) vira um item só, com contador.

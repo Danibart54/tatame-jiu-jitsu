@@ -52,7 +52,10 @@ export function indicadores(responsaveis,tarefas,historico) {
     const duracaoMs=tempos.reduce((a,b)=>a+b,0);
     const execucoes=grupo.reduce((n,t)=>n+t.tentativas,0);
     const medicoes=etapa==='analisar'?historico:[];
-    return {agente,escopo:ambitos[etapa]??'Curadoria',
+    const encerradas=quantidade('concluida')+quantidade('falha');
+    const recentes=[...grupo].sort((a,b)=>(b.fim??b.inicio)-(a.fim??a.inicio)).slice(0,5)
+      .map(t=>({etapa:t.etapa,estado:t.estado,em:t.fim??t.inicio}));
+    return {taxaConclusao:encerradas?Math.round(100*quantidade('concluida')/encerradas):null,recentes,agente,escopo:ambitos[etapa]??'Curadoria',
       total:grupo.length,concluidas:quantidade('concluida'),falhas:quantidade('falha'),
       pausadas:quantidade('pausada'),incertas:quantidade('incerta'),execucoes,
       repeticoes:execucoes-grupo.length,duracaoMs,mediaMs:tempos.length?duracaoMs/tempos.length:null,
