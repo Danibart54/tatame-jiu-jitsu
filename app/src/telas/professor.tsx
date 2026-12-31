@@ -1,5 +1,7 @@
 import { base, tecnica } from '@tatame/nucleo/dados.js';
-import { hoje } from '@tatame/nucleo/datas.js';
+import { agendaProfessor } from '@tatame/regras/semana.js';
+import { useEstado } from '../base/estado';
+import { dataCurta, hoje } from '@tatame/nucleo/datas.js';
 import * as E from '@tatame/nucleo/estado.js';
 import * as IA from '@tatame/nucleo/professor-ia.js';
 import { usuarioAtual } from '@tatame/nucleo/sincronizacao.js';
@@ -30,6 +32,35 @@ const RespostaIA = ({ ia }: { ia: NonNullable<Troca['ia']> }) => (
       : <article className="prof-resposta mr-6 rounded-peca border-l-4 border-l-[var(--primaria-linha)] bg-peca p-4" data-ia="pronta"><p className="mb-1 text-sm font-semibold text-apoio">Com IA, a partir das fichas e dos seus últimos 30 dias</p><p>{ia.r.texto}</p>{ia.r.acao && <p><strong>No próximo treino:</strong> {ia.r.acao}</p>}<p className="apoio">{ia.r.seguranca}</p>
         {ia.r.fontes.map((t: any) => <a key={t.id} className="prof-ficha" href={`#/tecnica/${t.id}`}><span>{t.nome}</span><Modalidade t={t} /></a>)}<p className="apoio mb-0">A IA pode errar. Na dúvida, vale a ficha e o seu professor.</p></article>
 );
+
+function AgendaProfessor() {
+  const estado = useEstado(), dia = hoje();
+  const [aceitas, marcar] = useState<Record<string, string>>({});
+  const itens = agendaProfessor(estado, base.tecnicas, dia);
+  const salvas = Object.entries(aceitas).filter(([d,id]) => E.plano(d)?.tecnicaId === id);
+  return <Peca titulo="Seu plano de 7 dias">
+    <p className="apoio">Escolha o que levar ao treino. Mantive o que você já agendou.</p>
+    <ul className="lista" data-agenda-professor>
+      {salvas.map(([d,id]) => <li key={d} className="py-2">
+        <strong>{dataCurta(d)} · {tecnica(id)?.nome}</strong>
+        <Botao tom="texto" onClick={() => {
+          if (E.plano(d)?.tecnicaId === id) E.definirPlano(d, { tecnicaId: null });
+          marcar(atual => { const copia = { ...atual }; delete copia[d]; return copia; });
+        }}>Desfazer</Botao>
+      </li>)}
+      {itens.map((x:any) => <li key={x.data} className="py-3">
+        <a href={'#/tecnica/'+x.id} className="font-bold">{x.data===dia?'Hoje':dataCurta(x.data)} · {x.nome}</a>
+        <p className="apoio">{x.motivo}</p>
+        <Botao tom="contorno" data-agendar={x.data} onClick={() => {
+          if (x.data < hoje() || E.plano(x.data)?.tecnicaId) return;
+          E.definirPlano(x.data, { tecnicaId: x.id });
+          marcar(atual => ({ ...atual, [x.data]: x.id }));
+        }}>Incluir no plano</Botao>
+      </li>)}
+    </ul>
+    {!itens.length && !salvas.length && <p>Sem sugestões para os dias disponíveis. Registre suas dificuldades no próximo treino.</p>}
+  </Peca>;
+}
 
 export default function Professor({ param }: Props) {
   const [{ sugestoes, lacunas }] = useState<any>(() => sugestoesComFoco(E.obter(), base.tecnicas, hoje())), [indice, setIndice] = useState(0), [conversa, setConversa] = useState<Troca[]>([]), [texto, setTexto] = useState(''), contexto = useRef<any>(undefined), fim = useRef<HTMLDivElement>(null), campo = useRef<HTMLInputElement>(null), [comIA, setComIA] = useState(() => IA.existe() && IA.ligada());
@@ -65,6 +96,7 @@ export default function Professor({ param }: Props) {
             <div aria-live="polite">{t ? <><Selo tom="sol">{ETIQUETAS[s.guiaId ? 'guia' : s.tipo] ?? 'Estudo'}</Selo><h4 className="mt-2 text-xl">{t.nome}</h4><p>{s.motivo}</p><p className="font-semibold">{s.acao}</p>
               <div className="flex flex-wrap gap-2"><Atalho href={`#/tecnica/${t.id}`}>{s.tipo === 'orientacao' ? 'Consultar ataque' : 'Estudar técnica'}</Atalho>{s.tipo !== 'orientacao' && <Atalho tom="leve" href={`#/laboratorio/${t.id}`}>Praticar</Atalho>}{s.guiaId && <Atalho tom="leve" href={`#/guia/${s.guiaId}`}>Ler a defesa</Atalho>}<Atalho tom="leve" href={`#/arvore/${s.ataqueId ?? t.id}`}>Ver árvore</Atalho></div></>
               : <><p>Faça um quiz ou registre as técnicas que tentou no treino. Vou usar seus acertos e dificuldades para sugerir o que praticar.</p><div className="flex flex-wrap gap-2"><Atalho href="#/hoje">Ir para Hoje</Atalho><Atalho tom="leve" href="#/laboratorio">Explorar posições</Atalho></div></>}</div></Peca>
+          <AgendaProfessor key={usuarioAtual()?.uid ?? 'visitante'}/>
           <Dobra aberta={param === 'lacunas'} titulo="Lacunas técnicas" resumo={lacunas.length} className="rounded-peca bg-peca px-4">
             <p className="apoio">Comparo os ataques dominados no app ou aplicados em dois treinos nos últimos 30 dias com o estudo das defesas. O histórico indica o que revisar, sem medir sua habilidade no tatame.</p>
             {lacunas.length ? <ul className="m-0 list-none divide-y divide-costura p-0">{lacunas.map((l: any) => { const a = tecnica(l.ataqueId), d = tecnica(l.defesaId); return <li key={l.ataqueId} className="py-3"><a className="font-semibold" href={`#/arvore/${a.id}`}>{a.nome}</a><p className="my-1">{l.motivo}</p>{d ? <a href={`#/tecnica/${d.id}`}>Estudar {d.nome}</a> : l.guiaId ? <a href={`#/guia/${l.guiaId}`}>Ler o guia da defesa</a> : <span className="apoio">Peça uma defesa ao professor no próximo treino.</span>}</li>; })}</ul>

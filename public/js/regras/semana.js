@@ -105,3 +105,22 @@ export function planoDaSemana(estado, tecnicas, hoje) {
   })).sort((a,b) => a.acertos/a.total-b.acertos/b.total || b.total-a.total || a.nome.localeCompare(b.nome)).slice(0,3);
   return {plano, evolucao, exame:exame?.data, faltam:obrigatorias.length, atrasadas:revisoes.filter(x=>x.data<hoje).length};
 }
+
+// Preserva datas de revisão, dias do exame, pausas e escolhas já feitas.
+export function agendaProfessor(estado, tecnicas, data) {
+  const { plano } = planoDaSemana(estado, tecnicas, data);
+  const exame = exameAtivo(estado, data);
+  const dias = Array.from({ length: 7 }, (_, i) => somarDias(data, i));
+  const reservadas = new Set(dias.map(d => estado.planos?.[d]?.tecnicaId).filter(Boolean));
+  const livres = dias.filter(d => !estado.planos?.[d]?.tecnicaId && !estado.pausas?.[inicioSemana(d)]?.ativa &&
+    (!exame || (d <= exame.data && exame.dias.includes(deChave(d).getDay()))));
+  const agenda = [];
+  for (const item of plano) {
+    if (reservadas.has(item.id) || item.guiaId || item.tipo === 'orientacao') continue;
+    const i = livres.findIndex(d => d >= item.data);
+    if (i < 0) continue;
+    agenda.push({ ...item, data: livres.splice(i, 1)[0] });
+    reservadas.add(item.id);
+  }
+  return agenda;
+}

@@ -148,3 +148,15 @@ test('fala: aula, dúvida, o que não saiu e o corpo vão cada um para o seu cam
   const d = preencher({ tipos: ['aula'], duvidas: 'Antiga.', naoFuncionouIds: ['P01'], rolas: { faixas: [], dificuldades: ['Costas'], tentativas: [] }, placar: { eu: [], sofri: [] } }, r);
   assert.match(d.duvidas, /^Antiga\. Fiquei com dúvida/); assert.deepEqual([d.naoFuncionouIds, d.rolas.dificuldades, d.corpo, d.tipos], [['P01', 'L02'], ['Costas', 'Montada'], { energia: 0 }, ['aula', 'rola']]);
 });
+
+import { agendaProfessor } from '../../public/js/regras/semana.js';
+import { inicioSemana } from '../../public/js/nucleo/datas.js';
+test('agenda respeita escolhas, calendário do exame e semanas em pausa',()=>{
+  const data='2027-01-04';
+  const estado={config:{exame:{desde:data,data:'2027-02-01',dias:[1,3,5]}},planos:{[data]:{tecnicaId:'M01'}},progresso:{},analises:[],treinos:[]};
+  const agenda=agendaProfessor(estado,base.tecnicas,data);
+  assert.ok(agenda.length>0);
+  assert.ok(agenda.every(x=>x.id!=='M01' && ['2027-01-06','2027-01-08'].includes(x.data)));
+  assert.equal(new Set(agenda.map(x=>x.data)).size,agenda.length);
+  assert.deepEqual(agendaProfessor({...estado,pausas:{[inicioSemana(data)]:{ativa:true}}},base.tecnicas,data),[]);
+});
