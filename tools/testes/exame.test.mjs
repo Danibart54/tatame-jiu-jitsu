@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {exameAtivo,lerExame,planoExame} from '../../public/js/regras/exame.js';
+import {exameAtivo,lerExame,planoExame,TETO} from '../../public/js/regras/exame.js';
 import {deChave,diferencaDias,somarDias} from '../../public/js/nucleo/datas.js';
 import * as E from '../../public/js/nucleo/estado.js';
 
@@ -28,8 +28,9 @@ test('data impossível, sem dias ou já passada não vira plano',()=>{
 });
 
 test('o roteiro inteiro cabe nas semanas, sem repetir, com as obrigatórias primeiro',()=>{
-  for(const dias of [[0,1,2,3,4,5,6],[1,3,5],[6]]) {
-    const p=planoExame(base(dias),tecnicas,inicio), ids=p.semanas.flatMap(s=>s.novas.map(t=>t.id));
+  for(const [dias,teto] of [[[0,1,2,3,4,5,6]],[[1,3,5]],[[6],0]]) {
+    const e=base(dias); if(teto!==undefined) e.config.exame.teto=teto;
+    const p=planoExame(e,tecnicas,inicio), ids=p.semanas.flatMap(s=>s.novas.map(t=>t.id));
     assert.equal(new Set(ids).size,ids.length);
     assert.equal(ids.length+p.semLugar,roteiro.length);
     assert.equal(p.semLugar,0);
@@ -59,6 +60,42 @@ test('quem segue o plano vê tudo e domina as obrigatórias antes do exame',()=>
     assert.ok(p.dominadas>=5,'obrigatórias dominadas: '+p.dominadas);
     assert.ok(Math.max(...porDia)-Math.min(...porDia.slice(0,-3))<=3,'carga parecida: '+porDia);
   }
+});
+
+test('o limite diário vale sempre, e o que não cabe é avisado sem perder obrigatória',()=>{
+  assert.equal(lerExame({data,desde:inicio,dias:[1],teto:7}).teto,TETO,'limite desconhecido vira o comum');
+  for(const teto of [6,12,20]) for(const dias of [[0,1,2,3,4,5,6],[1,2,3,4,5],[2,4],[6]]) for(const prazo of [5,10,24,40,90]) {
+    const hoje='2026-12-31', e=base(dias); e.config.exame={data:somarDias(hoje,prazo),desde:somarDias(hoje,-30),dias,teto};
+    const p=planoExame(e,tecnicas,hoje), ids=p.semanas.flatMap(s=>s.novas.map(t=>t.id)), q=[teto,dias,prazo].join('/');
+    assert.equal(new Set([...ids,...p.fora]).size,roteiro.length,q);
+    assert.equal(p.fora.length,p.semLugar);
+    p.semanas.slice(1).forEach(s=>assert.ok(s.novas.length<=s.dias*teto,q+': semana cheia demais'));
+    assert.ok(p.hoje.fila.length<=teto,q+': '+p.hoje.fila.length);
+    if(ids.length>=6) assert.ok(!p.fora.some(id=>roteiro.find(t=>t.id===id).obrigatoria),q+': obrigatória de fora');
+  }
+});
+test('quem está atrasado estuda um dia normal até o exame, com as obrigatórias dominadas',()=>{
+  // O caso que dava 38 quizzes em um dia: 24 dias, 20 técnicas vistas, só dias úteis.
+  const hoje='2026-12-31', fim=somarDias(hoje,24), e=base([1,2,3,4,5]);
+  e.config.exame={data:fim,desde:somarDias(hoje,-60),dias:[1,2,3,4,5]};
+  roteiro.filter(t=>!t.obrigatoria).slice(0,20).forEach(t=>{e.progresso[t.id]={tentativas:1,acertos:5,perguntas:5,ultima:'2026-11-01',revisao:null,dominada:true};});
+  const antes=planoExame(e,tecnicas,hoje), cheios=[];
+  assert.ok(antes.apertado && antes.semLugar===0 && antes.hoje.fila.length>=8);
+  for(let d=hoje;d<fim;d=somarDias(d,1)) {
+    const {hoje:h}=planoExame(e,tecnicas,d);
+    assert.ok(h.fila.length<=TETO,d+': '+h.fila.length);
+    cheios.push(h.fila.length);
+    h.fila.forEach((id,i)=>quiz(e,id,d,i%9!==0));
+    assert.equal(planoExame(e,tecnicas,d).hoje.fila.length,0,'o dia não cresce depois de cumprido');
+  }
+  const p=planoExame(e,tecnicas,somarDias(fim,-1));
+  assert.ok(p.dominadas>=5,'obrigatórias dominadas: '+p.dominadas);
+  assert.ok(p.estudadas>=120,'estudadas: '+p.estudadas);
+});
+test('dias perdidos no começo da semana não viram pico no fim dela',()=>{
+  const e=base([1,2,3,4,5]), quinta='2026-12-31';
+  const p=planoExame(e,tecnicas,quinta);
+  assert.ok(p.hoje.novas.length<=Math.ceil(roteiro.length/28)+1,'hoje: '+p.hoje.novas.length);
 });
 
 test('o que ficou para trás é redistribuído e a semana em pausa não recebe técnica',()=>{

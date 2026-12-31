@@ -134,6 +134,17 @@ try {
   assert.ok(await ate('!/Tapioca com/.test(document.querySelector("details.refeicao summary").innerText)'));
   passo('o cardápio é de refeições inteiras e dá para trocar a refeição toda');
 
+  // A receita que a pessoa criou lá em cima vira uma refeição do cardápio.
+  await js('document.querySelector("[data-trocar-refeicao=cafe]").click()');
+  assert.ok(await ate('document.querySelector("[data-modelo^=\\"m:\\"]")'), 'a receita da pessoa não apareceu na troca');
+  await js('document.querySelector("[data-modelo^=\\"m:\\"]").click()');
+  assert.ok(await ate('/Arroz da casa/.test(document.querySelector("details.refeicao summary").innerText)'), 'a receita não entrou no cardápio');
+  await js('document.querySelector("[data-compras]").click()');
+  assert.ok(await ate('document.querySelector(".compras") && !document.querySelector(".compras").closest(".folha, dialog, #folha").innerText.includes("Arroz da casa")'), 'a lista deveria abrir a receita em ingredientes');
+  await ir('#/plano/seg', 'document.querySelector("[data-trocar-refeicao=cafe]")');
+  await js('[...document.querySelectorAll("button")].find((b) => /Desfazer todas/.test(b.innerText)).click()');
+  passo('a receita da pessoa entra no cardápio e vira ingrediente na lista de compras');
+
   // Rever o plano: marcar, aceitar uma mudança, desfazer e tirar uma comida.
   const pf = (k) => js(`JSON.parse(localStorage.getItem("prato.dados.v1")).perfil.${k}`);
   await ir('#/plano', 'document.querySelector("[data-rever]")');

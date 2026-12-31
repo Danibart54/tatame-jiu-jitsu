@@ -3,7 +3,7 @@ import { base, NOMES_FOCO } from '@tatame/nucleo/dados.js';
 import { dataCurta, dataLonga, hoje, somarDias } from '@tatame/nucleo/datas.js';
 import * as E from '@tatame/nucleo/estado.js';
 import { usuarioAtual } from '@tatame/nucleo/sincronizacao.js';
-import { exameAtivo } from '@tatame/regras/exame.js';
+import { exameAtivo, TETO, TETOS } from '@tatame/regras/exame.js';
 import { agendaSemanal, chavePlano, mapaVulneravel, metas, preferencias } from '@tatame/regras/planejamento.js';
 import { FAIXAS } from '@tatame/regras/rolas.js';
 import { useRef, useState, type FormEvent } from 'react';
@@ -45,8 +45,8 @@ export default function Planejamento({ param }: Props) {
   // O exame fica na conta e vale em todos os aparelhos; os outros objetivos são deste aparelho.
   const [p, setP] = useState<any>(() => {
     const x: any = preferencias(lerLocal(conta()), estado), exame: any = exameAtivo(estado, inicio);
-    if (exame) return { ...x, meta: 'exame', data: exame.data, dias: exame.dias };
-    if (param === 'exame') return { ...x, meta: 'exame', data: '', dias: [1, 2, 3, 4, 5, 6] };
+    if (exame) return { ...x, meta: 'exame', data: exame.data, dias: exame.dias, teto: exame.teto };
+    if (param === 'exame') return { ...x, meta: 'exame', data: '', dias: [1, 2, 3, 4, 5, 6], teto: TETO };
     return x.meta === 'exame' ? { ...x, meta: 'semana' } : x;
   });
   const [valendo, setValendo] = useState<any>(p), [aviso, setAviso] = useState(p.meta === 'exame' ? 'A data do exame vale em todos os seus aparelhos.' : `Preferências salvas apenas neste aparelho para ${usuarioAtual() ? 'esta conta' : 'visitantes'}.`), evento = p.meta !== 'semana', mudar = (m: any) => setP({ ...p, ...m });
@@ -56,7 +56,7 @@ export default function Planejamento({ param }: Props) {
     const op: any = preferencias({ meta: p.meta, data: evento ? p.data : '', dias: p.dias, faixa: p.faixa, foco: p.foco }, estado);
     if (op.meta === 'exame') {
       if (op.data < inicio || op.data > somarDias(inicio, 366)) { setAviso('Escolha uma data de hoje até os próximos 366 dias.'); return; }
-      E.definirConfig({ exame: { data: op.data, dias: op.dias, desde: inicio } }); setAviso('Plano do exame atualizado. Vale em todos os seus aparelhos.');
+      E.definirConfig({ exame: { data: op.data, dias: op.dias, desde: inicio, teto: p.teto ?? TETO } }); setAviso('Plano do exame atualizado. Vale em todos os seus aparelhos.');
     } else {
       if (estado.config.exame) E.definirConfig({ exame: null });
       const plano: any = agendaSemanal(E.obter(), base.tecnicas, inicio, op);
@@ -75,6 +75,7 @@ export default function Planejamento({ param }: Props) {
           {/* O roteiro do exame é fechado: faixa e modalidade não mudam o plano. */}
           {p.meta !== 'exame' && <div className="grid grid-cols-2 gap-3"><label className="font-semibold">Faixa atual<select value={p.faixa} onChange={(e) => mudar({ faixa: e.target.value })}><Opcoes de={FAIXAS as any} /></select></label><label className="font-semibold">Modalidade<select value={p.foco} onChange={(e) => mudar({ foco: e.target.value })}><Opcoes de={NOMES_FOCO as any} /></select></label></div>}
           <fieldset className="!m-0"><legend>Dias de estudo</legend><div className="!grid grid-cols-7 !gap-1">{['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'].map((d, i) => { const n = (i + 1) % 7, tem = p.dias.includes(n); return <label key={d} className={cx('grid min-h-12 cursor-pointer place-items-center rounded-[4px] text-sm font-semibold focus-within:outline-3 focus-within:outline-[var(--foco)]', tem ? 'bg-sol text-sobre-sol' : 'bg-peca-2')}><input type="checkbox" name="dias" value={n} checked={tem} className="visual-oculto" onChange={() => mudar({ dias: tem ? p.dias.filter((x: number) => x !== n) : [...p.dias, n] })} />{d}</label>; })}</div></fieldset>
+          {p.meta === 'exame' && <label className="font-semibold">Limite por dia<select name="teto" value={p.teto ?? TETO} onChange={(e) => mudar({ teto: Number(e.target.value) })}>{TETOS.map((x) => <option key={x} value={x}>{x ? `Até ${x} quizzes` : 'Sem limite'}</option>)}</select><span className="apoio mt-1 block font-normal">Soma técnica nova, revisão e conferência. As obrigatórias vêm primeiro.</span></label>}
           <Botao type="submit" largo>{p.meta === 'exame' ? 'Montar o plano' : 'Atualizar agenda'}</Botao><p className="apoio m-0" role="status">{aviso}</p></form>
         <Vulneravel mapa={mapaVulneravel(estado.treinos, base.tecnicas, inicio)} /></div>
         <div ref={alvo} aria-live="polite">{valendo.meta === 'exame' ? <PlanoExame /> : <Agenda key={JSON.stringify(valendo)} op={valendo} plano={agendaSemanal(estado, base.tecnicas, inicio, valendo)} />}</div></div>

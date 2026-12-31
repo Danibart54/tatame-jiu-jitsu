@@ -10,7 +10,7 @@ import { alimento, item } from '../regras/alimentos.ts';
 import { densidade } from '../regras/alimentos.ts';
 import { daIa, emGramas, entender } from '../regras/conversa.ts';
 import { EVITAR, sugerir } from '../regras/cardapio.ts';
-import { diaDaSemana, metasDoDia, tipoDoDia } from '../nucleo/contexto.ts';
+import { atualizarMinhas, diaDaSemana, metasDoDia, tipoDoDia } from '../nucleo/contexto.ts';
 import { loja, toast, usar } from '../pecas/loja.ts';
 import { Icone, Item } from '../pecas/base.tsx';
 import { editarComida, folhaBusca, folhaCadastro, folhaCodigo, folhaFoto, folhaQuantidade, incluir, quantia, refazerIndice, refeicaoAgora } from './Comida.tsx';
@@ -43,6 +43,7 @@ function resumoDoDia(data: Dia) {
 function sugestao(refeicao: RefeicaoId, data: Dia) {
   const m = metasDoDia(data), t = E.somar(E.comidasDoDia(data)), e = E.obter();
   if (!m) return dizer({ de: 'app', texto: 'Preencha o perfil primeiro: sem as suas metas eu não sei quanto sugerir.', href: '#/perfil' });
+  atualizarMinhas();
   const s = sugerir({ metas: m, comido: t, refeicao, dia: diaDaSemana(data), perfil: e.perfil, trocas: e.cardapio.trocas });
   dizer({ de: 'app', texto: `${m.kcal - t.kcal < 150 ? 'O dia já está quase fechado, então algo leve.' : 'Cabe no que falta hoje:'} ${s.nome}, no ${E.nomeRefeicao(s.refeicao).toLowerCase()}, com ${n0(E.somar(s.itens).kcal)} kcal e ${n0(E.somar(s.itens).p)} g de proteína.`, proposta: s, data });
 }

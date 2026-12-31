@@ -68,8 +68,9 @@ export function PlanoExame() {
   const pr = E.prontidaoExame();
   const avisos = [
     p.atrasado && 'O prazo para ver técnica nova com as três revisões já passou. O plano agora cobre o que falta até a antevéspera.',
-    p.semLugar ? `${n(p.semLugar, 'técnica não cabe', 'técnicas não cabem')} nos dias marcados. Escolha mais dias de estudo.`
-      : p.porDia > MUITAS && p.pendentes && `São cerca de ${p.porDia} técnicas novas por dia de estudo. Com mais dias marcados, fica mais leve.`,
+    p.semLugar ? `${n(p.semLugar, 'técnica não cabe', 'técnicas não cabem')} até o exame${p.teto ? `, com ${p.teto} quizzes por dia` : ' nos dias marcados'}. As obrigatórias já estão na frente. ${p.teto ? 'Marque mais dias ou aumente o limite' : 'Marque mais dias'}, ou siga assim e chegue bem no que couber.`
+      : p.apertado ? 'Para caber no seu limite, técnica nova segue até perto do exame. As obrigatórias vêm primeiro, a tempo das três revisões.'
+      : p.porDia > MUITAS && p.pendentes > 0 && `São cerca de ${p.porDia} técnicas novas por dia de estudo. Com mais dias marcados, fica mais leve.`,
   ].filter(Boolean);
   return (
     <div className="exame-plano grid gap-4">
@@ -91,7 +92,8 @@ export function PlanoExame() {
       </Peca>
       <ConviteSimulado />
       <Peca nivel={4} titulo="Semana a semana">
-        <p className="apoio">Cada técnica passa pelo quiz uma vez. As três revisões são cobradas das obrigatórias e do que você errar. Obrigatória dominada volta para conferir depois de 45 dias e perto do exame. O que ficar para trás é redistribuído na segunda-feira.</p>
+        <p className="apoio">Cada técnica passa pelo quiz uma vez. As três revisões são cobradas das obrigatórias e do que você errar. Obrigatória dominada volta para conferir depois de 45 dias e perto do exame. O que ficar para trás se espalha pelos dias que restam, sem passar do limite.</p>
+        {p.fora.length > 0 && <Dobra titulo="O que não cabe" resumo={n(p.fora.length, 'técnica', 'técnicas')}><ul className="m-0 pl-5">{[...new Set<string>(p.fora.map((id: string) => nomeBloco(base.tecnicas.find((t: any) => t.id === id)!.bloco)))].map((nome) => <li key={nome}>{nome}</li>)}</ul></Dobra>}
         <ol className={cx('m-0 list-none divide-y divide-costura p-0')}>{p.semanas.map((s: any, i: number) => <Semana key={s.de} s={s} i={i} />)}</ol>
       </Peca>
     </div>

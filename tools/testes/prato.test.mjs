@@ -488,6 +488,30 @@ test('a refeição antes e a depois saem do horário, e a de depois cresce sem m
   assert.ok(jantar(com) > jantar(sem) && Math.abs(com.total.kcal - sem.total.kcal) < p.treino.kcal * 0.04);
   assert.deepEqual([AG.horaCurta('19:30'), AG.horaCurta('07:00'), AG.listaDeDias([0, 2, 4])], ['19h30', '7h', 'segunda, quarta e sexta']);
 });
+test('a refeição da pessoa entra inteira, em porções, e o resto do dia se ajusta', () => {
+  const it = (id, g) => A.item(A.alimento(id), g), rec = NUT.receita('Marmita de carne', [it('t326', 500), it('t3', 800), it('t561', 600)], 1800, 4), alim = [{ id: 'rec1', editadoEm: '1', ...rec }], prontas = [{ id: 'pr1', editadoEm: '1', nome: 'Meu café', itens: [it('t53', 50), it('u41', 100), it('t182', 75)] }, { id: 'vazia', editadoEm: '1', nome: 'Vazia', itens: [] }];
+  A.montar(alim); K.definirMinhas(prontas, [...alim, { id: 'rotulo', editadoEm: '1', nome: 'Barra', porcao: 30, kcal: 400, p: 30, c: 40, g: 10, fibra: 2 }]);
+  try {
+    assert.deepEqual(K.minhasRefeicoes().map((m) => m.id), ['m:pr1', 'm:rec1'], 'vazia e alimento sem preparo não são refeição');
+    for (const objetivo of ['perder', 'ganhar']) for (const refeicoesDia of [3, 4, 5]) {
+      const pf = { ...perfil, metaPeso: 0, objetivo, refeicoesDia, horaTreino: '19:00' }, p = plano(pf), s = K.montarSemana(p, pf, { 'seg.cafe.refeicao': 'm:pr1', 'seg.almoco.refeicao': 'm:rec1' }), [cafe, almoco] = s[0].refeicoes;
+      assert.deepEqual([cafe.nome, almoco.nome], ['Meu café', 'Marmita de carne']);
+      const v = cafe.itens[0].gramas / 50;
+      assert.ok([0.5, 1, 1.5].includes(v) && cafe.itens[1].gramas === Math.round(100 * v), 'a proporção da pessoa não muda');
+      assert.ok([450, 900].includes(almoco.itens[0].gramas), 'receita anda em porções inteiras, até duas');
+      assert.ok(Math.abs(s[0].total.kcal - p.treino.kcal) < p.treino.kcal * 0.07, `${objetivo} ${refeicoesDia}x: ${s[0].total.kcal} de ${p.treino.kcal}`);
+      assert.ok(cafe.itens.every((i) => i.opcoes.length === 0) && new Set(cafe.itens.map((i) => i.chave)).size === 3);
+      assert.ok(s.slice(1).every((d) => d.refeicoes.every((r) => !r.modelo.startsWith('m:'))), 'só onde a pessoa pôs');
+      const l = K.listaDeCompras(s, alim).flatMap((x) => x.itens);
+      assert.ok(!l.some((i) => /Marmita|NaN|undefined/.test(i.nome + i.texto)) && l.some((i) => i.nome === 'Carne moída (acém)'), 'a receita vira ingrediente na lista');
+      const r = K.redistribuir(p.treino, cafe.itens.map((i) => ({ ...i, refeicao: 'cafe' })), 0, pf, { 'seg.almoco.refeicao': 'm:rec1' }, '19:00');
+      assert.equal(r.refeicoes[0].nome, 'Marmita de carne');
+    }
+    // Apagou a refeição? O dia volta ao cardápio, sem quebrar.
+    K.definirMinhas([], []);
+    assert.ok(!K.montarSemana(plano(), perfil, { 'seg.cafe.refeicao': 'm:pr1' })[0].refeicoes[0].modelo.startsWith('m:'));
+  } finally { K.definirMinhas([], []); A.montar([]); }
+});
 test('os dias de costume saem dos registros, e agenda estragada não entra', () => {
   const datas = [], D = (i) => new Date(Date.UTC(2026, 11, 28 - i)).toISOString().slice(0, 10); // 28/12/2026 é segunda
   for (let s = 1; s <= 6; s++) { datas.push(D(7 * s), D(7 * s)); if (s <= 3) datas.push(D(7 * s - 2)); if (s <= 2) datas.push(D(7 * s - 4)); }

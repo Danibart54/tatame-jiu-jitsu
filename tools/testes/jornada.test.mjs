@@ -103,6 +103,29 @@ test('recuperação preserva falta de informação e prioriza dor',()=>{
   assert.equal(agenda.length,7);
   assert.ok(agenda.every(x=>x.atividade==='Recuperação'));
 });
+const FE=await import('../../jornada/src/regras/fechamento.ts');
+test('a semana fecha no domingo e sai com um ajuste só, o que mais pesa',()=>{
+  assert.deepEqual(['2026-12-27','2026-12-28','2026-12-31','2027-01-03'].map(FE.semanaFechada),['2026-12-21','2026-12-21','2026-12-21','2026-12-28']);
+  assert.deepEqual(['2026-12-27','2026-12-28','2026-12-29'].map(FE.horaDeFechar),[true,true,false]);
+  const dia=(i,o={})=>({data:somarDias('2026-12-21',i),treinos:0,minutos:0,fortes:0,agua:0,valido:true,comeu:{kcal:2000,p:150,c:200,g:60,fibra:20},alvo:{kcal:2100,p:140,c:220,g:60},...o});
+  const semana=(f=()=>({}))=>Array.from({length:7},(_,i)=>dia(i,f(i))), antes=Array.from({length:7},(_,i)=>dia(i-7,{treinos:i<2?1:0,minutos:i<2?60:0}));
+  const fechar=(o={})=>FE.fecharSemana({semana:semana(i=>({treinos:i<3?1:0,minutos:i<3?90:0})),antes,marcados:3,agendaMarcada:true,pesos:[{data:'2026-12-16',peso:85},{data:'2026-12-23',peso:84.6}],ligacoes:[],temPlano:true,...o});
+  const f=fechar(), t=FE.frases(f);
+  assert.deepEqual([f.feitos,f.minutos,f.difTreinos,f.anotados,Math.round(f.difKcal),+f.difPeso.toFixed(1)],[3,270,1,7,-100,-0.4]);
+  assert.equal(f.ajuste.titulo,'Repetir a semana');
+  assert.deepEqual(t.treino,['3 dias de treino, 4,5 h no tatame.','1 dia a mais que na semana anterior.']);
+  assert.ok(t.corpo[0].includes('0,4 kg a menos') && t.comida[1].includes('100 abaixo da meta'));
+  const titulo=o=>fechar(o).ajuste.titulo;
+  assert.equal(titulo({ligacoes:[{id:'x',boa:true,titulo:'Boa'},{id:'dor',titulo:'Dor repetida',motivo:'m',acao:'a'}]}),'Dor repetida');
+  assert.equal(titulo({temPlano:false}),'Completar o perfil no Prato');
+  assert.equal(titulo({semana:semana(i=>i<3?{treinos:1}:{comeu:null,valido:false})}),'Anotar a comida em mais dias');
+  assert.equal(titulo({semana:semana(i=>({treinos:i<3?1:0,comeu:{kcal:2000,p:80,c:1,g:1,fibra:1}}))}),'Chegar na proteína em mais dias');
+  assert.equal(titulo({marcados:5}),'Acertar os dias de treino');
+  assert.equal(titulo({marcados:5,agendaMarcada:false}),'Repetir a semana','sem dias marcados não cobra treino');
+  const nada=fechar({semana:semana(()=>({comeu:null,valido:false,alvo:undefined})),pesos:[]});
+  assert.ok(nada.vazia && FE.frases(nada).comida[0]==='Nenhuma comida anotada.');
+  assert.ok(!/NaN|undefined|null/.test(JSON.stringify([t,FE.frases(nada)])));
+});
 test('energia usa a meta de carboidratos da véspera e exige seis pares por grupo',()=>{
   const l=Array.from({length:13},(_,i)=>({data:d(12-i),treinos:1,valido:true,comeu:{c:200},alvo:{c:i%2?250:150},energia:i%2?2:0}));
   assert.equal(desempenhoIntegrado(l.slice(1)).diferenca,null);

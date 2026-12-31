@@ -14,6 +14,7 @@ import { anotar, dias as juntarOsDias, ligacoes } from '../dados.ts';
 import { AmostraFio, Tranca, resumoDoDia } from '../pecas/Tranca.tsx';
 import { trancados } from '../regras/dias.ts';
 import type { Ligacao } from '../regras/ligacoes.ts';
+import { horaDeFechar } from '../regras/fechamento.ts';
 import * as T from '../tatame.ts';
 import { registrarTreino } from './Treino.tsx';
 
@@ -80,7 +81,7 @@ function ComoEstou({ dia }: { dia: Dia }) {
   </section>;
 }
 
-function usarAjuste(l: Ligacao) {
+export function usarAjuste(l: Ligacao) {
   const antes = E.obter().perfil, volta = 'objetivo' in l.ajuste!.aplicar ? { objetivo: antes.objetivo } : { treinosSemana: antes.treinosSemana };
   E.definirPerfil(l.ajuste!.aplicar);
   toast('Plano do Prato atualizado.', { texto: 'Desfazer', fazer: () => { E.definirPerfil(volta); } });
@@ -102,6 +103,7 @@ export default function Hoje() {
         <Tranca dias={lista} dia={dia} aoEscolher={escolher} />
         <p className="legenda"><span><AmostraFio fio="tatame" />Tatame</span><span><AmostraFio fio="prato" />Prato</span><span>Cruzou: os dois no mesmo dia</span></p></div>
     </section>
+    {agora && horaDeFechar(h) && <a className="atalho fechar-semana" href="#/semana" data-fechar-semana><span><strong>Sua semana fechou</strong><span className="apoio">Treino, comida e corpo, com um ajuste para a próxima.</span></span><Icone n="seta" /></a>}
     {agora && <SuaSemana h={h} />}
     <div className="dupla"><CartaoTatame dia={dia} agora={agora} /><CartaoPrato dia={dia} agora={agora} /></div>
     {agora ? <div className="dupla larga"><div><CartaoCardio data={dia} /><ComoEstou dia={dia} /></div><Ligacoes /></div> : <CartaoCardio data={dia} />}

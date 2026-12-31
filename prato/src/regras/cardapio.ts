@@ -1,6 +1,6 @@
 // Cardápio da semana. Primeiro escolhe a refeição inteira (regras/refeicoes.ts), depois o tamanho de cada parte.
 // O tamanho anda em porções de verdade e o recheio acompanha o pão: nenhuma conta separa um prato em pedaços soltos.
-import type { Alimento, DiaCardapio, DiaSemana, Grupo, ItemCardapio, Metas, Nutrientes, Perfil, Plano, RefeicaoCardapio, RefeicaoId, Sugestao } from '../tipos.ts';
+import type { Alimento, AlimentoMeu, ComId, DiaCardapio, DiaSemana, Grupo, ItemCardapio, Metas, Nutrientes, Perfil, Plano, Porcao, Pronta, RefeicaoCardapio, RefeicaoId, Sugestao } from '../tipos.ts';
 import { alimento, calcular } from './alimentos.ts';
 import { REFEICOES, somar } from '../nucleo/estado.ts';
 import { DO_SEU_JEITO, MODELOS, PORCAO, temNele, type Faixa, type Modelo, type Parte } from './refeicoes.ts';
@@ -17,6 +17,18 @@ function partes(n: 3 | 4 | 5, hora = ''): [RefeicaoId, number, ('antes' | 'depoi
 }
 export const refeicoesDoDia = (n: 3 | 4 | 5) => POR_DIA[n].map(([r]) => r);
 const PARTE: Record<RefeicaoId, number> = { cafe: 0.28, lanche1: 0.12, almoco: 0.38, lanche2: 0.2, jantar: 0.36, ceia: 0.12 };
+
+/** Uma refeição da pessoa: a que ela salvou pronta ou uma receita dela. Entra no cardápio só quando ela escolhe. */
+export interface Minha { id: string; nome: string; itens: Porcao[]; passo: number }
+let minhas: Minha[] = [];
+/** `m:` separa a refeição da pessoa das do app nas trocas. */
+export function definirMinhas(prontas: ComId<Pronta>[], receitas: ComId<AlimentoMeu>[]) {
+  minhas = [
+    ...prontas.map((p) => ({ id: `m:${p.id}`, nome: p.nome, itens: p.itens, passo: 0.5 })),
+    ...receitas.filter((r) => r.preparo).map((r) => ({ id: `m:${r.id}`, nome: r.nome, passo: 1, itens: [{ alimentoId: r.id, nome: r.nome, gramas: r.porcao, kcal: r.kcal * r.porcao / 100, p: r.p * r.porcao / 100, c: r.c * r.porcao / 100, g: r.g * r.porcao / 100, fibra: r.fibra * r.porcao / 100 }] })),
+  ].filter((m) => m.itens.length && m.itens.every((i) => i.gramas > 0) && somar(m.itens).kcal >= 40);
+}
+export const minhasRefeicoes = () => minhas;
 
 type Jeito = Pick<Perfil, 'jeito' | 'variacao'> & { salto?: number };
 const PADRAO: Jeito = { jeito: [], variacao: 0 }, semCarne = (evitar: string[]) => evitar.some((x) => x === 'carne' || x === 'animal');
@@ -70,10 +82,16 @@ function escolherId(p: Parte, evitar: string[], dia: number, refeicao: RefeicaoI
   return ids[(variacao * n + salto + ((lento ? Math.floor(dia / 2) : dia) + DESLOCA[refeicao]) % n) % ids.length];
 }
 
-interface Vaga { chave: string; grupo: Grupo; a: Alimento; ids: string[]; faixa: Faixa; por: boolean; q: number; gramas: number }
+interface Vaga { chave: string; grupo: Grupo; a: Alimento; ids: string[]; faixa: Faixa; por: boolean; q: number; gramas: number; minha?: Minha }
 interface Mesa { refeicao: RefeicaoId; modelo: Modelo; peso: number; vagas: Vaga[]; treino?: 'antes' | 'depois' }
 function porNaMesa(refeicao: RefeicaoId, peso: number, dia: number, evitar: string[], trocas: Record<string, string>, como: Jeito, jaTem: string[] = []): Mesa {
-  const base = `${DIAS[dia][0]}.${refeicao}`, pedido = refeicoesPara(refeicao, evitar).find((m) => m.id === trocas[`${base}.refeicao`]), modelo = pedido ?? escolherModelo(refeicao, evitar, dia, como, jaTem);
+  const base = `${DIAS[dia][0]}.${refeicao}`, minha = minhas.find((m) => m.id === trocas[`${base}.refeicao`]);
+  if (minha) {
+    // O prato da pessoa anda inteiro, em porções, sem mudar a proporção: até uma e meia da refeição pronta e duas da receita. Mais que isso vira cinco ovos no café.
+    const s = somar(minha.itens), a: Alimento = { id: minha.id, n: minha.nome, g: [s.kcal, s.p, s.c, s.g, s.fibra] };
+    return { refeicao, peso, modelo: { id: minha.id, titulo: minha.nome, nome: minha.nome, em: [refeicao], como: '', partes: [] }, vagas: [{ chave: `${base}.refeicao`, grupo: 'prato', a, ids: [], faixa: minha.passo === 1 ? [100, 100, 200, 100] : [100, 50, 150, 50], por: false, q: 100, gramas: 0, minha }] };
+  }
+  const pedido = refeicoesPara(refeicao, evitar).find((m) => m.id === trocas[`${base}.refeicao`]), modelo = pedido ?? escolherModelo(refeicao, evitar, dia, como, jaTem);
   // O que a pessoa pediu na troca escolhe primeiro; o resto não repete comida que já está no prato.
   const pedidos = new Map(modelo.partes.flatMap((p) => { const id = trocas[`${base}.${p.grupo}`]; return id && idsDe(p, evitar).includes(id) ? [[p.grupo, id] as const] : []; })), usados = new Set<string>();
   const vagas = modelo.partes.flatMap((p): Vaga[] => {
@@ -133,6 +151,11 @@ function nomeDe(m: Modelo, itens: { grupo: Grupo; alimentoId: string }[]) {
   return nome[0].toUpperCase() + nome.slice(1);
 }
 function servir({ refeicao, modelo, vagas, treino }: Mesa): RefeicaoCardapio {
+  const { minha, gramas: q } = vagas[0];
+  if (minha) {
+    const v = q / 100, r = (x: number) => Math.round(x * v * 10) / 10, itens = minha.itens.map((i, k): ItemCardapio => ({ alimentoId: i.alimentoId, nome: i.nome, gramas: Math.round(i.gramas * v), kcal: Math.round(i.kcal * v), p: r(i.p), c: r(i.c), g: r(i.g), fibra: r(i.fibra), chave: `${vagas[0].chave}.${k}`, grupo: 'prato', opcoes: [] }));
+    return { id: refeicao, modelo: modelo.id, nome: minha.nome, como: v === 1 ? 'Uma porção da sua receita.' : `${String(v).replace('.', ',')} ${v > 1 ? 'porções' : 'porção'} da sua receita.`, itens, ...(treino ? { treino } : {}) };
+  }
   const itens = vagas.filter((v) => v.gramas > 0.5).map((v): ItemCardapio => { const gramas = Math.round(v.gramas); return { chave: v.chave, grupo: v.grupo, opcoes: v.ids, alimentoId: v.a.id, nome: v.a.n, gramas, ...calcular(v.a, gramas) }; });
   return { id: refeicao, modelo: modelo.id, nome: nomeDe(modelo, itens), como: modelo.como, itens, ...(treino ? { treino } : {}) };
 }
@@ -191,12 +214,21 @@ const PREPARO: Record<string, [id: string, parte: number, grupo: Grupo][]> = {
 };
 const SECAO: [RegExp, string][] = [[/^(prato|extra|manha|tarde)$/, 'Carnes, peixes e ovos'], [/^(carbo|pao|feijao|cereal)$/, 'Grãos, pães e raízes'], [/^(legume|folha|fruta)$/, 'Hortifrúti'], [/./, 'Outros']];
 /** Lista de compras da semana: [{ secao, itens: [{ nome, texto }] }]. */
-export function listaDeCompras(semana: DiaSemana[]) {
+/** Em que parte do mercado mora uma comida que não veio do cardápio. */
+const grupoDe = (id: string): Grupo => { const c = alimento(id)?.cat ?? ''; return /carne|pescado|ovo/i.test(c) ? 'prato' : /cerea|legumin/i.test(c) ? 'carbo' : /verdura|fruta|hortali/i.test(c) ? 'legume' : 'molho'; };
+export function listaDeCompras(semana: DiaSemana[], receitas: ComId<AlimentoMeu>[] = []) {
   const soma = new Map<string, { nome: string; secao: string; gramas: number }>();
-  for (const d of semana) for (const r of d.refeicoes) for (const i of r.itens.flatMap((x): { alimentoId: string; gramas: number; grupo: Grupo }[] => PREPARO[x.alimentoId]?.map(([alimentoId, parte, grupo]) => ({ alimentoId, gramas: x.gramas * parte, grupo })) ?? [x])) {
-    const c = CRU[i.alimentoId], cru = c?.[0] ? alimento(c[0]) : undefined, a = alimento(i.alimentoId)!;
-    const fator = cru ? a.g[c[1]] / cru.g[c[1]] : c?.[1] > 0 ? c[1] : 1, nome = c?.[2] ?? a.n;
-    const laticinio = /leite|suplement/i.test(a.cat ?? ''), secao = laticinio ? 'Frios e laticínios' : SECAO.find(([re]) => re.test(i.grupo))![1], k = soma.get(nome) ?? { nome, secao, gramas: 0 };
+  type Compra = { alimentoId: string; gramas: number; grupo: Grupo; nome?: string };
+  // Receita da pessoa vira ingredientes; preparo do app, também.
+  const abrir = (x: Compra): Compra[] => {
+    const minha = receitas.find((r) => r.id === x.alimentoId)?.preparo;
+    return minha ? minha.ingredientes.flatMap((i) => abrir({ alimentoId: i.alimentoId, nome: i.nome, gramas: i.gramas * x.gramas / minha.rendimento, grupo: grupoDe(i.alimentoId) }))
+      : PREPARO[x.alimentoId]?.map(([alimentoId, parte, grupo]) => ({ alimentoId, gramas: x.gramas * parte, grupo })) ?? [x];
+  };
+  for (const d of semana) for (const r of d.refeicoes) for (const i of r.itens.flatMap((x) => abrir(x.opcoes.length ? x : { ...x, grupo: grupoDe(x.alimentoId) }))) {
+    const c = CRU[i.alimentoId], cru = c?.[0] ? alimento(c[0]) : undefined, a = alimento(i.alimentoId);
+    const fator = cru && a ? a.g[c[1]] / cru.g[c[1]] : c?.[1] > 0 ? c[1] : 1, nome = c?.[2] ?? a?.n ?? i.nome ?? 'Outro item';
+    const laticinio = /leite|suplement/i.test(a?.cat ?? ''), secao = laticinio ? 'Frios e laticínios' : SECAO.find(([re]) => re.test(i.grupo))![1], k = soma.get(nome) ?? { nome, secao, gramas: 0 };
     k.gramas += i.gramas * fator;
     soma.set(nome, k);
   }
