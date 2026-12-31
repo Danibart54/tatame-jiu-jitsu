@@ -1,7 +1,7 @@
 // Este diagnóstico usa somente as reservas já contabilizadas. Não solicita
 // testes de saúde ao provedor e nunca escolhe um modelo para a fila.
 import {join} from 'node:path';
-import {alternativaGratuita,controle,lerEstado,pasta,temporaria} from './cota.mjs';
+import {esperaServico,alternativaGratuita,controle,lerEstado,pasta,temporaria} from './cota.mjs';
 
 const hora=3600000;
 const modelo='gemini-3.6-flash';
@@ -79,4 +79,25 @@ if(import.meta.main) {
     process.env.GEMINI_MODEL=modelo;
     console.log(disponibilidade(lote,controle(dir).resumo(dados),dados.historico));
   }
+}
+
+// Projeção da fila atual com o ritmo observado, incluindo os dias sem avanço.
+export function saudeFila(lista,lote,cota,historico,tecnicas,agora=Date.now()) {
+  const dia=24*hora;
+  const ultimas=historico.filter(h=>h.em>agora-dia && h.em<=agora);
+  const semana=lista.filter(v=>v.oficial && Date.parse(v.avaliadoEm)>agora-7*dia && Date.parse(v.avaliadoEm)<=agora);
+  const pendentes=new Set(lote.pendentes??[]);
+  const exame=tecnicas.filter(t=>t.bloco<=10);
+  const faltam=exame.filter(t=>!t.videos?.some(v=>v.recortes?.length));
+  const comCandidato=faltam.filter(t=>t.videos?.some(v=>pendentes.has(v.youtube_id)));
+  const pausa=Math.max(lote.servicoAte??0,cota.ate??0,
+    alternativaGratuita()?0:esperaServico(historico,agora,cota.modelo));
+  return {
+    pedidos:ultimas.length, recebidos:ultimas.filter(h=>h.estado==='recebido').length,
+    temporarias:ultimas.filter(h=>temporaria(h.estado)).length,
+    limites:ultimas.filter(h=>h.estado===429).length,
+    ate:pausa>agora?pausa:null, semana:semana.length, pendentes:pendentes.size,
+    dias:!pendentes.size?0:semana.length?Math.ceil(7*pendentes.size/semana.length):null,
+    exame:exame.length, faltam:faltam.length, comCandidato:comCandidato.length,
+  };
 }

@@ -714,6 +714,18 @@ function preencher() {
       cartao.append(nome,criar('strong',n+' / '+total),barra);
       $('saude').append(cartao);
     }
+    if(s.fila) {
+      const f=s.fila, el=$('ritmo-fila'), c=central.cota;
+      el.replaceChildren();
+      const prazo=f.dias===null?'Sem previsão por falta de análises recentes.':
+        f.dias===0?'Fila concluída.':'Cerca de '+f.dias+' dias se o ritmo continuar.';
+      artigo(el,'Gemini · últimas 24 h',f.recebidos+' respostas em '+f.pedidos+' pedidos · '+f.temporarias+' falhas temporárias · '+f.limites+' bloqueios de cota',
+        !c.limites?'Cota por configurar':c.uso.rpd+'/'+c.limites.rpd+' pedidos hoje · '+numero(c.uso.tpm)+'/'+numero(c.limites.tpm)+' tokens no último minuto'+
+        (f.ate?' · Próxima tentativa elegível após '+new Date(f.ate).toLocaleString('pt-BR'):''));
+      artigo(el,'Fila de vídeos',f.pendentes+' pendentes · '+f.semana+' avaliados nos últimos 7 dias',prazo);
+      artigo(el,'Exame', (f.exame-f.faltam)+' de '+f.exame+' técnicas com recorte publicado',
+        f.comCandidato+' sem recorte com vídeo na fila · '+(f.faltam-f.comCandidato)+' sem candidato na fila');
+    }
     const r=s.rodada;
     $('andamento').textContent=(s.sincronizado?'Perfis sincronizados':'Verifique os perfis do Codex e o Python 3.11+')+
       (r?' · Última rodada registrada em '+new Date(r.em).toLocaleString('pt-BR')+

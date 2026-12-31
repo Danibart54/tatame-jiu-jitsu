@@ -1,3 +1,4 @@
+import {saudeFila} from './disponibilidade.mjs';
 import {fontesVerificadas,integrar} from './integrada.mjs';
 import {cobertura} from './saude.mjs';
 import {triagem} from '../boneco/triagem.mjs';
@@ -103,7 +104,7 @@ export function central(banco,tarefas,controle,dir,somenteLeitura,painel=false) 
     const balanco=triagem(tecnicas,lista,lote);
     const pareceres=Object.values(lote.biomecanica??{});
     const divergencias=balanco.resultado.filter(x=>x.estado==='diverge').map(x=>x.id);
-    return {...dados,integrada:integrada.resumo,vinculosAuditados:integrada.vinculos,saude:{...saude,...geometria,bonecos:balanco.resumo,rodada:lote.saude,execucoes,actions:execucoes?.recentes[0]??null,comparacoes:pareceres.length,divergencias},quizzes,versaoBase:versao,cota,integridade,
+    return {...dados,integrada:integrada.resumo,vinculosAuditados:integrada.vinculos,saude:{fila:saudeFila(lista,lote,cota,reservas,tecnicas),...saude,...geometria,bonecos:balanco.resumo,rodada:lote.saude,execucoes,actions:execucoes?.recentes[0]??null,comparacoes:pareceres.length,divergencias},quizzes,versaoBase:versao,cota,integridade,
       agentes:perfis().map(p=>({...p,ativo:Object.values(responsaveis).includes(p.nome)})),tarefas:registros,
       indicadores:indicadores(responsaveis,registros,reservas),eficiencia:eficiencia(reservas,lista,registros),
       memoria:memoria(lista,lote,'',dir),historico,
