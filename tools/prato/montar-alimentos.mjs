@@ -15,7 +15,7 @@ export function montar() {
   // Sem energia publicada não dá para contar: fica de fora, nunca vira zero.
   const daTaco = taco.alimentos.filter((x) => x.kcal != null && !apelidos[x.id]?.fora).map((x) => {
     const ap = apelidos[x.id] ?? {}, m = { ...x.medidas, ...ap.m };
-    return { id: `t${x.id}`, n: ap.n ?? x.nome, g: [x.kcal, x.p ?? 0, x.c ?? 0, x.g ?? 0, x.fibra ?? 0].map(num), ...(ap.a ? { a: ap.a } : {}), t: x.nome, cat: x.grupo, ...(Object.keys(m).length ? { m } : {}), ...(ap.d ? { d: ap.d } : {}) };
+    return { ...(x.sodio!=null?{sodio:x.sodio}:{}), id: `t${x.id}`, n: ap.n ?? x.nome, g: [x.kcal, x.p ?? 0, x.c ?? 0, x.g ?? 0, x.fibra ?? 0].map(num), ...(ap.a ? { a: ap.a } : {}), t: x.nome, cat: x.grupo, ...(Object.keys(m).length ? { m } : {}), ...(ap.d ? { d: ap.d } : {}) };
   });
   const doUsda = extra.alimentos.map((x) => ({ id: x.id, n: x.n, g: x.g, a: x.a, cat: x.grupo, m: x.m, d: x.d }));
   // Ingrediente pode estar cru e fora da lista de busca, mas precisa estar na tabela de origem. Água não tem nada.

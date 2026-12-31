@@ -13,7 +13,7 @@ export interface Nutrientes { kcal: number; p: number; c: number; g: number; fib
 /** Por 100 g: kcal, proteína, carboidrato, gordura e fibra. */
 export type Por100 = [number, number, number, number, number];
 
-export interface Alimento { id: string; n: string; g: Por100; a?: string[]; t?: string; cat?: string; m?: Record<string, number>; d?: number; meu?: boolean; codigo?: string }
+export interface Alimento { sodio?:number; id: string; n: string; g: Por100; a?: string[]; t?: string; cat?: string; m?: Record<string, number>; d?: number; meu?: boolean; codigo?: string }
 /** Uma quantidade de um alimento, já com a conta feita. */
 export interface Porcao extends Nutrientes { alimentoId: string; nome: string; gramas: number }
 
