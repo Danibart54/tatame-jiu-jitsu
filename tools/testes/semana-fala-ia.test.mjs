@@ -133,3 +133,18 @@ test('exame respeita disponibilidade e compara acertos por posição sem incluir
   assert.equal(r.evolucao[0].variacao,60);
   assert.equal(r.evolucao[0].total,5);
 });
+test('fala: aula, dúvida, o que não saiu e o corpo vão cada um para o seu campo', () => {
+  const r = entenderTreino('Treinei uma hora e meia, o professor passou raspagem de gancho e mostrou a pegada na calça, raspei duas vezes, tentei kimura do 100 kg e não deu certo, travei na montada, fiquei com dúvida em como segurar a manga e saí cansado');
+  assert.deepEqual(r.eventos.map((e) => `${e.lado}:${e.resultado}:${e.vezes}`), ['eu:raspagem:2'], 'o professor passar uma técnica não é passagem sofrida');
+  assert.equal(r.campos.duracaoMin, '90');
+  assert.match(r.campos.caderno, /^O professor passou raspagem de gancho e mostrou a pegada na calça$/);
+  assert.match(r.campos.duvidas, /como segurar a manga$/);
+  assert.match(r.campos.naoFuncionou, /kimura/); assert.deepEqual(r.campos.naoFuncionouIds, ['L02']);
+  assert.deepEqual([r.campos.dificuldades, r.campos.energia, r.sobras], [['Montada'], 0, []]);
+  assert.deepEqual(entenderTreino('dormi mal').campos, { sono: 0 });
+  assert.equal(entenderTreino('não entendi a saída de quadril. passei a guarda').eventos.length, 1);
+  assert.deepEqual(lances('passaram minha guarda e me rasparam'), ['sofri:passagem:1', 'sofri:raspagem:1']);
+  for (const x of ['', '...', 'dúvida', 'o professor passou', 'não', 'tentei', 'na aula vimos']) assert.doesNotThrow(() => entenderTreino(x), x);
+  const d = preencher({ tipos: ['aula'], duvidas: 'Antiga.', naoFuncionouIds: ['P01'], rolas: { faixas: [], dificuldades: ['Costas'], tentativas: [] }, placar: { eu: [], sofri: [] } }, r);
+  assert.match(d.duvidas, /^Antiga\. Fiquei com dúvida/); assert.deepEqual([d.naoFuncionouIds, d.rolas.dificuldades, d.corpo, d.tipos], [['P01', 'L02'], ['Costas', 'Montada'], { energia: 0 }, ['aula', 'rola']]);
+});

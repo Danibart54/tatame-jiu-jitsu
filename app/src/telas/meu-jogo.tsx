@@ -4,6 +4,7 @@ import { hoje, somarDias } from '@tatame/nucleo/datas.js';
 import * as E from '@tatame/nucleo/estado.js';
 import { toast } from '@tatame/nucleo/ui.js';
 import { caminhoJogo, consultar, lerJogo, LIMITE, orientarJogo, retirarRamo } from '@tatame/regras/criador.js';
+import { MapaDoRola } from './mapa-rola';
 import { grafoJogo, partidas } from '@tatame/regras/mapa-jogo.js';
 import { historicoRolas, lerPadroes, padroesPositivos } from '@tatame/regras/padroes.js';
 import { EVENTOS_ROLA, FAIXAS, resumoRolas } from '@tatame/regras/rolas.js';
@@ -150,7 +151,7 @@ function MapaSaber() {
 }
 
 export function MeuJogo() {
-  return <div className="grid gap-4"><Leitura /><Criador />
+  return <div className="grid gap-4"><MapaDoRola /><Leitura /><Criador />
     <nav aria-label="Aprofundar meu jogo" className="grid gap-1.5 sm:grid-cols-3">{[['#/professor/lacunas', 'conversa', 'Minhas lacunas técnicas'], ['#/arvore', 'arvore', 'Árvore de decisões'], ['#/laboratorio', 'alvo', 'Laboratório de posições']].map(([href, icone, nome]) => <a key={href} href={href} className="flex min-h-14 items-center gap-3 rounded-peca bg-peca p-4 font-semibold text-tinta no-underline hover:bg-sol hover:text-sobre-sol"><Icone nome={icone} />{nome}</a>)}</nav>
     <Desempenho /><Padroes /><Finalizacoes /><MapaJogo /><MapaSaber /><RevisarRola /></div>;
 }

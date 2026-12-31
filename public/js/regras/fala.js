@@ -1,5 +1,5 @@
 // Registro contado: "tomei armlock da guarda, raspei duas vezes" vira placar. Tudo no aparelho, sem IA.
-// Só entende o que reconhece com segurança. O que sobra volta em `sobras`, e nada é salvo daqui.
+// Separa também aula, dúvidas, o que não saiu e como o corpo ficou. Só entende o que reconhece com segurança; o resto volta em `sobras`, e nada é salvo daqui.
 import { base, tecnica, textoBusca } from '../nucleo/dados.js';
 import { interpretar } from '../nucleo/linguagem.js';
 
@@ -103,19 +103,72 @@ function geral(frase, r) {
   return JSON.stringify(r) !== antes;
 }
 
-/** { eventos: [{ lado, resultado, vezes, tecnicaId? | opcoes?, posicao? }], campos: { duracaoMin?, kimono?, … }, sobras: [frase] } */
-export function entenderTreino(texto) {
-  const eventos = [], campos = {}, sobras = [];
-  for (const f of frases(String(texto ?? '').slice(0, 1500))) {
-    const e = acontecimento(f, eventos.at(-1)), g = geral(f, campos);
-    if (e) eventos.push(e); else if (!g && f.length > 2) sobras.push(f);
+// ---------- o que vai para outros campos: aula, dúvida, o que não saiu e como o corpo ficou ----------
+// A frase da aula e a da dúvida saem antes de tudo: "o professor passou raspagem" não é ele passando a sua guarda.
+const PEDACOS = [
+  ['duvidas', /(?:(?:fiquei com|tenho|tive|minha|deu) (?:uma |a |alguma )?d[úu]vidas?\b|n[ãa]o entendi\b|(?:quero|preciso|tenho que|vou) perguntar\b)/iu],
+  ['caderno', /(?:(?:hoje )?\b[oa] (?:professora?|prof|mestre|sensei) (?:me |nos )?(?:ensinou|mostrou|passou|falou|explicou|corrigiu|deu|pediu|disse)\b|\bna aula (?:a gente )?(?:vimos|viu|fizemos|fez|teve)\b|\b(?:aprendi|aprendemos|vimos|treinamos)\b)/iu],
+];
+const VOLTA = /(?:,|\s)\s*(?:(?:e|depois|a[íi]|mas|ent[ãa]o)\s+)*(?=(?:tomei|sofri|raspei|passei|montei|finalizei|derrubei|peguei|encaixei|bati|fui|rolei|treinei|dormi|acordei|estou|t[ôo]|nos? rolas?|consegui|tentei|travei|machuquei|sa[íi] (?:cansad|esgotad|acabad|mort)[oa])(?:[\s,.]|$))|(?:,|\se)\s+(?=(?:me|n[ãa]o) (?:finaliz|rasp|peg|pass|mont|derrub|consegui)\p{L}*)/iu;
+function separar(texto) {
+  const achados = { duvidas: [], caderno: [] };
+  let resto = texto;
+  for (let volta = 0; volta < 12; volta++) {
+    const l = PEDACOS.map(([campo, p]) => ({ campo, m: p.exec(resto) })).filter((x) => x.m).sort((a, b) => a.m.index - b.m.index)[0];
+    if (!l) break;
+    const { campo, m } = l, depois = resto.slice(m.index + m[0].length), fins = [/[.;!?\n]/u.exec(depois)?.index, VOLTA.exec(depois)?.index, ...PEDACOS.map(([, p]) => p.exec(depois)?.index)].filter((x) => x != null && x >= 0), fim = Math.min(depois.length, ...fins);
+    const frase = (m[0] + depois.slice(0, fim)).replace(/[\s,]+(?:e|mas|depois|a[íi])?\s*$/iu, '').trim();
+    if (depois.slice(0, fim).trim().length > 2) achados[campo].push(frase[0].toUpperCase() + frase.slice(1));
+    resto = `${resto.slice(0, m.index).replace(/\s+(?:e|mas|depois)\s*$/iu, '')}. ${depois.slice(fim)}`;
   }
-  return { eventos, campos, sobras };
+  return { achados, resto };
+}
+const NAO_SAIU = /\b(?:nao consegui|tentei|travei|fiquei pres[oa]|nao (?:deu certo|deu|saiu|funcionou|encaixou|encaixei)|errei)\b/, PRESO = /\b(?:travei|fiquei pres[oa]|nao consegui (?:sair|escapar|fugir|levantar))\b/;
+/** O que a pessoa tentou e não saiu: o texto, a ficha quando só uma serve e, se ficou presa, a posição. */
+function naoSaiu(frase, c, campos, anterior) {
+  if (!NAO_SAIU.test(c) || /\b(?:tentaram|tentou|quase)\b/.test(c)) return false;
+  // "Tentei armlock" e "não deu certo" são a mesma coisa, dita em duas partes.
+  if (anterior && /^nao (?:deu certo|deu|saiu|funcionou|encaixou)$/.test(c)) return true;
+  if (PRESO.test(c)) { const p = posicaoDe(c); if (p) { campos.dificuldades = [...new Set([...(campos.dificuldades ?? []), p])]; return true; } }
+  (campos.naoFuncionou ??= []).push(frase);
+  const ids = ['finalizar', 'inverter', 'passar', 'derrubar', 'sair'].map((o) => (o === 'finalizar' ? golpe(frase) : citadas(frase, o))).find((l) => l.length === 1);
+  if (ids) campos.naoFuncionouIds = [...new Set([...(campos.naoFuncionouIds ?? []), ...ids])];
+  return true;
+}
+function corpo(c, campos) {
+  const antes = campos.sono ?? campos.energia ?? null, sono = /\bdormi\b/.test(c) ? (/\b(?:mal|pouco|pessimo|quase nada)\b/.test(c) ? 0 : /\b(?:mais ou menos|regular)\b/.test(c) ? 1 : /\b(?:bem|otimo|bastante)\b/.test(c) ? 2 : null) : null;
+  if (sono != null) campos.sono = sono;
+  if (/\b(?:cansad[oa]|sem energia|esgotad[oa]|acabad[oa]|exaust[oa]|mort[oa])\b/.test(c)) campos.energia = 0; else if (/\b(?:com energia|dispost[oa]|inteir[oa]|bem de energia)\b/.test(c)) campos.energia = 2;
+  return (campos.sono ?? campos.energia ?? null) !== antes || sono != null;
 }
 
+/** { eventos: [{ lado, resultado, vezes, tecnicaId? | opcoes?, posicao? }], campos: { duracaoMin?, kimono?, duvidas?, caderno?, naoFuncionou?, dificuldades?, sono?, energia?, … }, sobras: [frase] } */
+export function entenderTreino(texto) {
+  const { achados, resto } = separar(String(texto ?? '').slice(0, MAX_FALA)), eventos = [], campos = {}, sobras = [];
+  let falhou = false;
+  for (const f of frases(resto)) {
+    const c = limpar(f);
+    if (naoSaiu(f, c, campos, falhou)) { falhou = true; continue; }
+    falhou = false;
+    const e = acontecimento(f, eventos.at(-1)), g = geral(f, campos), k = corpo(c, campos);
+    if (e) eventos.push(e); else if (!g && !k && f.length > 2) sobras.push(f);
+  }
+  for (const [campo, l] of Object.entries(achados)) if (l.length) campos[campo] = l.join('. ');
+  if (campos.naoFuncionou) campos.naoFuncionou = campos.naoFuncionou.join('. ');
+  return { eventos, campos, sobras };
+}
+export const MAX_FALA = 2500;
+
+const LIMITE = { duvidas: 140, naoFuncionou: 140, caderno: 1200 };
 /** Soma o que foi entendido ao formulário, sem apagar o que já estava marcado. */
 export function preencher(d, { eventos, campos }) {
-  const { inicio, ...outros } = campos, placar = { inicio: inicio ?? d.placar?.inicio ?? '', eu: [...(d.placar?.eu ?? [])], sofri: [...(d.placar?.sofri ?? [])] };
+  const { inicio, sono, energia, dificuldades, naoFuncionouIds, ...outros } = campos, placar = { inicio: inicio ?? d.placar?.inicio ?? '', eu: [...(d.placar?.eu ?? [])], sofri: [...(d.placar?.sofri ?? [])] };
   for (const { lado, resultado, vezes, tecnicaId, posicao } of eventos) for (let i = 0; i < vezes; i++) placar[lado].push({ resultado, ...(tecnicaId ? { tecnicaId } : {}), ...(posicao ? { posicao } : {}) });
-  return { ...d, ...outros, placar, ...(eventos.length && !d.tipos.includes('rola') ? { tipos: [...d.tipos, 'rola'] } : {}) };
+  for (const [k, max] of Object.entries(LIMITE)) if (outros[k]) outros[k] = [String(d[k] ?? '').trim().replace(/\.$/, ''), outros[k]].filter(Boolean).join('. ').slice(0, max);
+  const corpo = { ...(sono != null ? { sono } : {}), ...(energia != null ? { energia } : {}) }, rola = eventos.length || dificuldades?.length;
+  return { ...d, ...outros, placar,
+    ...(naoFuncionouIds ? { naoFuncionouIds: [...new Set([...(d.naoFuncionouIds ?? []), ...naoFuncionouIds])] } : {}),
+    ...(dificuldades ? { rolas: { ...d.rolas, dificuldades: [...new Set([...(d.rolas?.dificuldades ?? []), ...dificuldades])] } } : {}),
+    ...(Object.keys(corpo).length ? { corpo: { ...d.corpo, ...corpo } } : {}),
+    ...(rola && !d.tipos.includes('rola') ? { tipos: [...d.tipos, 'rola'] } : {}) };
 }
