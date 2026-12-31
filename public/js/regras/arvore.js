@@ -1,4 +1,5 @@
 // Árvore de decisões: por onde dá para seguir a partir de uma técnica.
+import { sorteador } from '../nucleo/sorteio.js';
 import { serveNoFoco, tecnica } from '../nucleo/dados.js';
 
 /** Tipos de ramo, na ordem em que aparecem. */
@@ -64,3 +65,18 @@ export function planoB(t, ramos, progresso = {}) {
 }
 
 export const enderecoArvore = (caminho) => '#/arvore/' + caminho.map((t) => encodeURIComponent(t.id)).join('~');
+
+// Só a reação escrita na ficha define uma resposta. Outros ramos são caminhos
+// de estudo legítimos, mas não comprovam que aquela reação leva a eles.
+export function desafioArvore(atual, ramos, semente) {
+  const certo = ramos.find(r => r.tipo === 'continuacao' && r.alvo.id === atual.continuacao && r.reacao?.trim());
+  if (!certo) return null;
+  const sorteio = sorteador(semente);
+  const demais = sorteio.misturar(ramos.filter(r => r !== certo && r.alvo.nome !== certo.alvo.nome));
+  const opcoes = [certo];
+  for (const r of demais) {
+    if (!opcoes.some(o => o.alvo.nome === r.alvo.nome)) opcoes.push(r);
+    if (opcoes.length === 3) break;
+  }
+  return opcoes.length > 1 ? { certo, opcoes: sorteio.misturar(opcoes) } : null;
+}

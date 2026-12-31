@@ -61,3 +61,15 @@ test('plano B exige reação explicitamente ligada ou variação compatível do 
   assert.equal(planoB(t,[{tipo:'variacao',alvo}]).alvo.id,'X');
   assert.equal(planoB(t,[{tipo:'variacao',alvo:{...alvo,posicao_partida:'outra'}}]),null);
 });
+
+import { desafioArvore } from '../../public/js/regras/arvore.js';
+test('decisão exige reação explícita, continuação autorizada e alternativas distintas',()=>{
+  const t=resolver('G02'), ramos=ramosArvore(t,'todas',resolver);
+  const d=desafioArvore(t,ramos,1);
+  assert.equal(d.certo.alvo.id,t.continuacao);
+  assert.ok(d.opcoes.includes(d.certo));
+  assert.equal(new Set(d.opcoes.map(r=>r.alvo.nome)).size,d.opcoes.length);
+  assert.equal(desafioArvore(t,[d.certo],1),null);
+  assert.equal(desafioArvore(t,ramos.map(r=>({...r,reacao:''})),1),null);
+  assert.equal(desafioArvore(t,ramos.filter(r=>r!==d.certo),1),null);
+});
