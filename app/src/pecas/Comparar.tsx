@@ -4,21 +4,41 @@ import { paresDoPasso } from '@tatame/jogos/comparar.js';
 import { montarVista } from '@tatame/jogos/vista3d.js';
 import { tecnicasDaFase } from '@tatame/nucleo/dados.js';
 import { Botao } from './pecas';
-function Modelo({ q, banco, camera, titulo }: { q: any; banco: any; camera: number[]; titulo: string }) {
+type Vista = ReturnType<typeof montarVista>;
+type Ligacao = { vistas: Set<Vista>; camera?: number[] };
+
+function Modelo({ q, banco, camera, titulo, par, grupo }: {
+  q: any; banco: any; camera: number[]; titulo: string; par: any; grupo: Ligacao;
+}) {
   const ref = useRef<HTMLDivElement>(null);
+  const vista = useRef<Vista | null>(null);
   useEffect(() => {
-    const el = ref.current!,
-      pose = banco.poses[q.pose];
-    const v = montarVista(el, { pose, camera, rotulo: titulo, angulos: false, proporcao: 0.8 });
-    v.mostrar(pose, { destaque: q.destaque ?? [] } as any);
+    const el = ref.current!;
+    const poses = [banco.poses[par.erro.pose], banco.poses[par.certo.pose]];
+    const aoGirar = (g: number, a: number, movendo: boolean) => {
+      grupo.camera = [g, a];
+      for (const outra of grupo.vistas) if (outra !== vista.current) outra.orientar(g, a, movendo);
+    };
+    const v = montarVista(el, {
+      pose: banco.poses[q.pose], poses, camera: grupo.camera ?? camera, rotulo: titulo,
+      angulos: false, proporcao: 0.8, aoGirar,
+    } as any);
+    grupo.vistas.add(v);
+    vista.current = v;
     return () => {
+      grupo.vistas.delete(v);
+      vista.current = null;
       v.encerrar();
       el.replaceChildren();
     };
-  }, [q, banco, camera, titulo]);
+  }, [banco, camera, par.erro, par.certo, grupo]);
+  useEffect(() => {
+    vista.current?.mostrar(banco.poses[q.pose], { destaque: q.destaque ?? [] } as any);
+    ref.current?.querySelector('.boneco3d-palco')?.setAttribute('aria-label', titulo + '. Arraste ou use as setas para girar');
+  }, [q, banco, titulo, camera, par.erro, par.certo, grupo]);
   return (
     <figure className="m-0 min-w-0">
-      <figcaption className="font-bold">{titulo}</figcaption>
+      <figcaption aria-live="polite" className="font-bold">{titulo}</figcaption>
       <div ref={ref} />
     </figure>
   );
@@ -30,6 +50,8 @@ const angulos = [
   [0, 78],
 ];
 function Par({ t }: { t: any }) {
+  const [modo, mudarModo] = useState<'duplo' | 'erro' | 'certo'>('duplo');
+  const [grupo, ligar] = useState<Ligacao>(() => ({ vistas: new Set() }));
   const [banco, set] = useState<any>(),
     [i, ir] = useState(-1),
     [angulo, girar] = useState(0),
@@ -68,12 +90,11 @@ function Par({ t }: { t: any }) {
   return (
     <>
       <p className="apoio">
-        {s.origem === 'ficha' ? 'Ilustração baseada na ficha. ' : ''}Estudo livre, sem nota. Arraste os modelos
-        para girar.
+        {s.origem === 'ficha' ? 'Ilustração baseada na ficha. ' : ''}Estudo livre, sem nota. Arraste para girar os dois modelos juntos ou use as setas do teclado.
       </p>
       <label>
         Ângulo dos dois modelos
-        <select value={angulo} onChange={(e) => girar(+e.target.value)}>
+        <select value={angulo} onChange={(e) => { ligar({ vistas: new Set() }); girar(+e.target.value); }}>
           {['Recomendado', 'De frente', 'De lado', 'De cima'].map((x, k) => (
             <option key={x} value={k}>
               {x}
@@ -81,9 +102,17 @@ function Par({ t }: { t: any }) {
           ))}
         </select>
       </label>
-      <div data-comparacao={t.id} className="grid gap-3 sm:grid-cols-2">
-        <Modelo titulo="Erro" q={p.erro} banco={banco} camera={camera} />
-        <Modelo titulo="Correção" q={p.certo} banco={banco} camera={camera} />
+      <div className="my-3 flex flex-wrap gap-2" role="group" aria-label="Como comparar">
+        {(['duplo', 'erro', 'certo'] as const).map((m, k) => (
+          <button type="button" key={m} data-vista={m} className="chip" aria-pressed={modo === m}
+            onClick={() => mudarModo(m)}>{['Ambos', 'Erro', 'Correção'][k]}</button>
+        ))}
+        <Botao tom="leve" onClick={() => { girar(0); ligar({ vistas: new Set() }); }}>Repor câmera</Botao>
+      </div>
+      <div data-comparacao={t.id} className={modo === 'duplo' ? 'grid gap-3 sm:grid-cols-2' : 'mx-auto max-w-xl'}>
+        <Modelo titulo={modo === 'certo' ? 'Correção' : 'Erro'} q={modo === 'certo' ? p.certo : p.erro}
+          banco={banco} par={p} grupo={grupo} camera={camera} />
+        {modo === 'duplo' && <Modelo titulo="Correção" q={p.certo} banco={banco} par={p} grupo={grupo} camera={camera} />}
       </div>
       <p>
         <strong>Consequência do erro · </strong>

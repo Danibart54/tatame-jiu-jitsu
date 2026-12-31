@@ -106,7 +106,21 @@ try {
   );
   await esperar('document.querySelectorAll("[data-comparacao=D01] canvas").length===2');
   await largura();
-  console.log('Exame · seleção de técnica e câmera dos dois modelos');
+  await esperar('Array.from(document.querySelectorAll("[data-comparacao] canvas")).every(c=>c.width>0 && c.width!==300)');
+  await js(`(() => {
+    window.antesDoGiro = Array.from(document.querySelectorAll('[data-comparacao] canvas'), c=>c.toDataURL());
+    document.querySelector('[data-comparacao] .boneco3d-palco').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));
+  })()`);
+  await esperar('Array.from(document.querySelectorAll("[data-comparacao] canvas")).every((c,i)=>c.toDataURL()!==window.antesDoGiro[i])');
+  await js('document.querySelector("[data-vista=erro]").click()');
+  await esperar('document.querySelectorAll("[data-comparacao] canvas").length===1');
+  await js('window.telaUnica=document.querySelector("[data-comparacao] canvas");document.querySelector("[data-vista=certo]").click()');
+  await esperar('document.querySelector("[data-comparacao] figcaption").textContent==="Correção"');
+  assert.ok(await js('window.telaUnica===document.querySelector("[data-comparacao] canvas")'));
+  await js('document.querySelector("[data-vista=duplo]").click()');
+  await esperar('document.querySelectorAll("[data-comparacao] canvas").length===2');
+  await largura();
+  console.log('Exame · giro sincronizado, quadro único e comparação lado a lado');
   await navegar('/#/progresso', 'Passaporte técnico');
   await abrir('Passaporte técnico');
   await preencher('form input[name=nome]', 'Faixa azul');

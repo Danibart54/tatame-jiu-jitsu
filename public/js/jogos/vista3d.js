@@ -83,7 +83,7 @@ export function miniatura(el, pose, { camera = [-26, 20], rotulo = '', proporcao
  * cena: troca o que cabe no quadro e leva a câmera até lá sem corte.
  * poses: todas as que vão aparecer (o quadro não pula). contatos: [{ ponto }] numerados sobre o corpo.
  */
-export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotulo, proporcao = 0.66, contatos = [], aoTocar = null, angulos = true, dica = true, acelerarPausa = false }) {
+export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotulo, proporcao = 0.66, contatos = [], aoTocar = null, angulos = true, dica = true, acelerarPausa = false, aoGirar = null }) {
   el.classList.add('boneco3d');
   el.innerHTML = `<div class="boneco3d-palco" tabindex="0" role="${aoTocar ? 'group' : 'img'}"><canvas aria-hidden="true"></canvas><svg class="boneco3d-seta" aria-hidden="true"></svg><div class="boneco3d-marcas"></div></div>
     ${angulos ? `<div class="boneco3d-angulos" role="group" aria-label="Ângulo da vista">${ANGULOS.map(([id, nome]) => `<button type="button" class="chip" data-angulo="${id}" aria-pressed="${id === 'melhor'}">${nome}</button>`).join('')}</div>` : ''}`;
@@ -147,15 +147,21 @@ export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotu
     pedido ||= requestAnimationFrame(() => { pedido = 0; if (!el.isConnected) return; desenhar(emMovimento); if (emMovimento && dedo) descanso = setTimeout(() => atualizar(), 180); });
   }
   const botao = (id) => el.querySelectorAll('[data-angulo]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.angulo === id)));
+  // A vista parceira recebe a câmera sem retransmitir o movimento.
+  function orientar(g, a, movendo) {
+    cancelAnimationFrame(viagem);
+    giro = g; altura = a;
+    atualizar(movendo);
+  }
   function girar(g, a, id = '', ms = 420) {
     cancelAnimationFrame(viagem); botao(id);
     const g0 = giro, a0 = altura, dg = ((g - g0 + 540) % 360) - 180, inicio = performance.now();
-    if (reduzido()) { giro = g; altura = a; mescla = null; atualizar(); return; }
+    if (reduzido()) { giro = g; altura = a; mescla = null; atualizar(); aoGirar?.(giro, altura, false); return; }
     const passo = (agora) => {
       const t = limite((agora - inicio) / ms, 0, 1), u = t*t*t*(10 + t*(6*t - 15));
       giro = g0 + dg * u; altura = a0 + (a - a0) * u;
       if (mescla) mescla = t < 1 ? { ...mescla, u } : null;
-      atualizar(t < 1);
+      atualizar(t < 1); aoGirar?.(giro, altura, t < 1);
       if (t < 1) viagem = requestAnimationFrame(passo);
     };
     viagem = requestAnimationFrame(passo);
@@ -170,9 +176,9 @@ export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotu
     giro -= sentido() * (e.clientX - dedo[1]) * 0.55;
     if (e.pointerType !== 'touch') altura = limite(altura + (e.clientY - dedo[2]) * 0.4, 0, 88);
     dedo = [e.pointerId, e.clientX, e.clientY];
-    botao(''); atualizar(true);
+    botao(''); atualizar(true); aoGirar?.(giro, altura, true);
   };
-  palco.onpointerup = palco.onpointercancel = () => { if (dedo && emMovimento) atualizar(); dedo = null; };
+  palco.onpointerup = palco.onpointercancel = () => { if (dedo && emMovimento) { atualizar(); aoGirar?.(giro, altura, false); } dedo = null; };
   palco.onkeydown = (e) => {
     const passo = { ArrowLeft: [-15, 0], ArrowRight: [15, 0], ArrowUp: [0, 10], ArrowDown: [0, -10] }[e.key];
     if (!passo || e.target !== palco) return;
@@ -198,7 +204,7 @@ export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotu
   iniciarVolume();
   marcar(contatos);
   return {
-    marcar, girar,
+    marcar, girar, orientar,
     encerrar() {
       observador?.disconnect();
       cancelAnimationFrame(viagem);
