@@ -149,7 +149,7 @@ async function provarPerguntas(tecnicas,cota,persistir,lote,principios,autoria=t
   let proposta;
   const recuperando=retomar(lote);
   if(process.env.CURADORIA_AUTONOMA==='sim' && (recuperando || (autoria && podeHoje(historico) && !cota.resumo().ate))) {
-    try { proposta=await escrever({tecnicas,catalogo:catalogo(),cota,historico,lote,principios}); }
+    try { proposta=await escrever({tecnicas,catalogo:catalogo(),cota,historico,lote,principios,registro}); }
     catch { /* a ficha antiga fica intacta */ }
     if(proposta && aprovada(proposta,lote.seloPendente?.parecer??{})) {
       // Sem encaixe na ficha, o quiz é descartado e a fila de vídeos segue.
@@ -163,7 +163,7 @@ async function provarPerguntas(tecnicas,cota,persistir,lote,principios,autoria=t
     gravarEstado(join(pasta,'fila.json'),lote);
     persistir();
   }
-  const itens=[...(proposta?.itens??[]),...escolher(tecnicas.filter(t=>t.id!==proposta?.t.id),registro,comSelo,proposta?56:64,ordem)];
+  const itens=[...(proposta?.itens??[]),...escolher(tecnicas.filter(t=>t.id!==proposta?.t.id),registro,comSelo,64-(proposta?.itens.length??0),ordem)];
   let feitas=0;
   if(itens.length && !cota.resumo().ate && podeHoje(lerEstado(join(pasta,'cota.json')).historico)) {
     let novas;

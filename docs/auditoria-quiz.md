@@ -32,3 +32,9 @@ Use `node tools/videos.mjs integrada` para ver os totais ou acrescente `--json` 
 - A nota usa compatibilidade (30%), clareza (20%), explicação (20%), detalhes (15%), segurança (10%) e áudio (5%). A faixa acompanha o menor valor entre a média arredondada, a compatibilidade e a segurança. A partir de 85 é excelente, de 70 a 84 pede revisão e abaixo de 70 pede alternativa.
 - A prova cega verifica o gabarito da versão atual de uma questão geral. O parecer compara a resposta com uma execução demonstrada. O recorte indica uma referência aprovada da mesma técnica, incluindo o segundo inicial e excluindo o final. São contagens independentes. Uma questão pode passar na prova e ter um parecer divergente.
 - Antes de cada rodada, a automação registra totais e ordena as perguntas elegíveis dentro dos grupos existentes de prioridade. A fila preserva a preferência por selos e exame. Uma versão já respondida não é enviada novamente por causa de um conflito. Edições voltam à fila. O limite continua em uma prova por dia, com até 64 itens, incluindo propostas e respeitando a cota compartilhada. A triagem por si só não altera gabaritos nem publica recortes.
+
+## Reparo automático da v128
+
+No escopo de escrita da curadoria (blocos 11 a 18), a autoria diária também atende questões ambíguas de quizzes com selo e oito perguntas. A versão é reconstruída a partir da ficha porque a pergunta pode estar suspensa no app. Questões mantidas ou vinculadas a vídeo ficam protegidas.
+
+O autor recebe os dados técnicos e o tipo de raciocínio. A proposta precisa de cenário novo, passa pela triagem do conjunto e ocupa uma vaga na prova cega. Só a questão corrigida é trocada, com o mesmo ID, se o parecer da nova versão conferir e a ficha original permanecer intacta. Uma divergência com vídeo isolada não dispara reescrita.
