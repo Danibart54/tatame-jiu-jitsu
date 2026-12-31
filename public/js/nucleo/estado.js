@@ -48,6 +48,7 @@ function estadoInicial() {
     jogos: { partidas: [], baralho: { ids: [], editadoEm: null }, principios: {}, consertos: {}, leitura: {}, simulados: [], domino: null },
     // Caderno da aula: [{ id, data, texto, tecnicaIds, treinoId?, criadoEm, editadoEm }].
     caderno: [],
+    passaporte: [],
     // Além do tatame: como o corpo está e o hábito por dia, o hábito escolhido e os planos "se acontecer, eu faço".
     alem: { dias: {}, habito: null, planos: { lista: [], em: '' } },
     // Perfil declarado pelo aluno (Progresso → Ajustes); vale o editado por último.
@@ -114,6 +115,7 @@ export function migrar(salvo) {
     pausas: normalizarPausas(salvo.pausas),
     cadeia: { ...ini.cadeia, ...salvo.cadeia, partidas: salvo.cadeia?.partidas ?? [] },
     jogos: normalizarJogos(salvo.jogos),
+    passaporte: normalizarMarcos(salvo.passaporte),
     caderno: normalizarCaderno(salvo.caderno),
     alem: normalizarAlem(salvo.alem),
     excluidos: { ...salvo.excluidos },
@@ -275,7 +277,7 @@ export const temRegistros = () => idsRegistros(estado).length > 0;
 export const aoMudarDeFora = (fn) => ouvintesMudanca.add(fn);
 
 /** Ids dos registros de um estado (análises, treinos, mobilidade, cadeia). */
-const idsRegistros = (e) => [...e.analises, ...e.treinos, ...e.mobilidade.sessoes, ...e.cadeia.partidas, ...e.simulacoes, ...(e.jogos?.partidas ?? []), ...(e.caderno ?? [])].map((x) => x?.id).filter(Boolean);
+const idsRegistros = (e) => [...e.analises, ...e.treinos, ...e.mobilidade.sessoes, ...e.cadeia.partidas, ...e.simulacoes, ...(e.jogos?.partidas ?? []), ...(e.caderno ?? []), ...(e.passaporte ?? [])].map((x) => x?.id).filter(Boolean);
 
 /**
  * Importar um backup é "voltar àquele ponto" (decisão do dono, item 20): o lado com `importadoEm` mais
@@ -356,6 +358,7 @@ export function mesclar(local, remoto) {
     analises: semJaArquivadas(unir(velho.analises, novo.analises, 'id'), analisesArquivadas).sort((x, y) => (x.ts ?? 0) - (y.ts ?? 0)),
     simulacoes: unir(velho.simulacoes, novo.simulacoes, 'id').sort((x, y) => x.ts - y.ts || x.id.localeCompare(y.id)),
     treinos: unir(velho.treinos, novo.treinos, 'id', maisNovo),
+    passaporte: normalizarMarcos(unir(velho.passaporte, novo.passaporte, "id")),
     caderno: normalizarCaderno(unir(velho.caderno, novo.caderno, 'id', maisNovo)),
     alem: juntarAlem(velho.alem, novo.alem),
     pesos: unir(velho.pesos, novo.pesos, 'data').sort((x, y) => x.data.localeCompare(y.data)),
@@ -1099,6 +1102,31 @@ export function escolherHabito(id) {
 }
 export function salvarPlanos(lista) {
   estado.alem = normalizarAlem({ ...estado.alem, planos: { lista, em: new Date().toISOString() } });
+  salvar();
+}
+
+function normalizarMarcos(lista) {
+  if (!Array.isArray(lista)) return [];
+  return lista.filter(x => x && typeof x.id === 'string' && /^[a-z0-9-]{1,60}$/.test(x.id)
+    && typeof x.data === 'string' && /^20\d\d-\d\d-\d\d$/.test(x.data)
+    && Number.isFinite(Date.parse(x.data)) && new Date(x.data).toISOString().startsWith(x.data)
+    && ['Graduação','Medalha','Campeonato','Certificado'].includes(x.tipo)
+    && typeof x.nome === 'string' && x.nome.trim() && x.nome.length<=100)
+    .map(({id,data,tipo,nome})=>({id,data,tipo,nome:nome.trim()}))
+    .sort((a,b)=>b.data.localeCompare(a.data)||a.id.localeCompare(b.id));
+}
+export function adicionarMarcos(lista) {
+  const novos = normalizarMarcos(lista.map(x=>({...x,id:novoId()})));
+  if(novos.length!==lista.length)return false;
+  for(const x of novos)if(!estado.passaporte.some(m=>m.data===x.data&&m.tipo===x.tipo&&m.nome===x.nome))estado.passaporte.push(x);
+  estado.passaporte=normalizarMarcos(estado.passaporte);
+  salvar();
+  return true;
+}
+export function removerMarco(id) {
+  if(!estado.passaporte.some(x=>x.id===id))return;
+  estado.passaporte=estado.passaporte.filter(x=>x.id!==id);
+  estado.excluidos[id]=new Date().toISOString();
   salvar();
 }
 

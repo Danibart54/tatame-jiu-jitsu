@@ -1,3 +1,5 @@
+import { useEstado } from '../base/estado';
+import { adicionarMarcos, removerMarco } from '@tatame/nucleo/estado.js';
 import { useState } from 'react';
 import { gravarLocal, lerLocal } from '@tatame/nucleo/armazenamento.js';
 import { usuarioAtual } from '@tatame/nucleo/sincronizacao.js';
@@ -88,22 +90,28 @@ export function Passaporte() {
   return <Marcos key={uid ?? 'local'} chave={'tatame.passaporte.' + (uid ?? 'local')} />;
 }
 function Marcos({ chave }: { chave: string }) {
-  const [itens, set] = useState<Marco[]>(() => lerLocal(chave) ?? []);
-  function mudar(n: Marco[]) {
-    if (
-      chave !== 'tatame.passaporte.' + (usuarioAtual()?.uid ?? 'local') ||
-      !gravarLocal(chave, n.length ? n : null)
-    ) {
-      alert('Não foi possível salvar. Confira a conta e o espaço.');
-      return;
-    }
-    set(n);
-  }
+  const itens: (Marco & { id: string })[] = useEstado().passaporte;
+  const [antigos, setAntigos] = useState<Marco[]>(() => {
+    const v = lerLocal(chave);
+    return Array.isArray(v) ? v : [];
+  });
+  const valida = () => chave === 'tatame.passaporte.' + (usuarioAtual()?.uid ?? 'local');
   return (
     <Peca>
       <details>
         <summary>Passaporte técnico · {itens.length} marcos</summary>
-        <p>Histórico pessoal neste aparelho. Os certificados são autodeclarados.</p>
+        <p>Sincronizado com o progresso ao entrar na conta. Os certificados são autodeclarados.</p>
+        {!!antigos.length && (
+          <Botao
+            onClick={() => {
+              if (valida() && adicionarMarcos(antigos)) {
+                if (gravarLocal(chave, null)) setAntigos([]);
+              } else alert('Confira a conta e os dados anteriores.');
+            }}
+          >
+            Incluir {antigos.length} marcos locais no progresso
+          </Botao>
+        )}
         <form
           className="grid gap-2"
           onSubmit={(e) => {
@@ -114,8 +122,7 @@ function Marcos({ chave }: { chave: string }) {
               tipo: String(f.get('tipo')),
               nome: String(f.get('nome')).trim(),
             };
-            if (x.nome) {
-              mudar([x, ...itens].sort((a, b) => b.data.localeCompare(a.data)));
+            if (x.nome && valida() && adicionarMarcos([x])) {
               e.currentTarget.reset();
             }
           }}
@@ -134,14 +141,21 @@ function Marcos({ chave }: { chave: string }) {
           </label>
           <label>
             Conquista
-            <input type="text" className="min-h-11 w-full" name="nome" maxLength={100} required placeholder="Ex. Faixa azul" />
+            <input
+              type="text"
+              className="min-h-11 w-full"
+              name="nome"
+              maxLength={100}
+              required
+              placeholder="Ex. Faixa azul"
+            />
           </label>
           <Botao type="submit">Adicionar marco</Botao>
         </form>
-        {itens.map((x, i) => (
-          <p key={i} className="break-words">
+        {itens.map((x) => (
+          <p key={x.id} className="break-words">
             {x.data.split('-').reverse().join('/')} · {x.tipo} · {x.nome}{' '}
-            <Botao tom="texto" onClick={() => mudar(itens.filter((_, j) => i !== j))}>
+            <Botao tom="texto" onClick={() => valida() && removerMarco(x.id)}>
               Remover
             </Botao>
           </p>

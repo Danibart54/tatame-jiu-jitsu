@@ -67,7 +67,7 @@ function Painel({ itens }: { itens: Comida[] }) {
           }}
         >
           <h3>{a.n}</h3>
-          <p>Deixe em branco o que não souber. Salvo neste aparelho.</p>
+          <p>Deixe em branco o que não souber.</p>
           {campos.map((c) => (
             <p key={c}>
               <label>

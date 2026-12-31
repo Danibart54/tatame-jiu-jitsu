@@ -1,3 +1,4 @@
+import {idRegistro,validarRegistro,type Grupo,separar} from '../regras/registros.ts';
 import { chaveLocal } from './privacidade.ts';
 // O que o Prato guarda: perfil, o que você comeu, medidas, água, alimentos seus e refeições prontas.
 // Tudo é "coleção de itens com id e editadoEm". Juntar dois aparelhos é ficar, item a item, com a edição mais nova;
@@ -13,13 +14,13 @@ export const CHAVE = chaveLocal('prato.dados.v1');
 export const VERSAO = 1;
 export const REFEICOES: [RefeicaoId, string][] = [['cafe', 'Café da manhã'], ['lanche1', 'Lanche da manhã'], ['almoco', 'Almoço'], ['lanche2', 'Lanche da tarde'], ['jantar', 'Jantar'], ['ceia', 'Ceia']];
 export const nomeRefeicao = (id: string) => REFEICOES.find((r) => r[0] === id)?.[1] ?? 'Refeição';
-export const COLECOES: Colecao[] = ['comidas', 'medidas', 'agua', 'alimentos', 'prontas', 'dias', 'cardios', 'revisoes', 'metas', 'compras'];
+export const COLECOES: Colecao[] = ['comidas', 'medidas', 'agua', 'alimentos', 'prontas', 'dias', 'cardios', 'revisoes', 'metas', 'compras', 'temporada'];
 
 const PERFIL: Perfil = {
   sexo: '', nascimento: '', altura: 0, objetivo: '', ritmo: 'normal', rotina: 'sentado', treinosSemana: 3, minutosTreino: 60, metaPeso: 0,
   condicoes: [], evitar: [], refeicoesDia: 4, gastoMedido: 0, metaCardio: 0, jeito: [], variacao: 0, diasTreino: [], horaTreino: '', horasDia: {}, dispensadas: [], editadoEm: '',
 };
-export const inicial = (): Estado => ({ versao: VERSAO, perfil: { ...PERFIL, condicoes: [], evitar: [], jeito: [], diasTreino: [], horasDia: {}, dispensadas: [] }, comidas: {}, medidas: {}, agua: {}, alimentos: {}, prontas: {}, dias: {}, metas: {}, cardios: {}, revisoes: {}, compras: {}, cardapio: { trocas: {}, editadoEm: '' }, atualizadoEm: '' });
+export const inicial = (): Estado => ({ versao: VERSAO, perfil: { ...PERFIL, condicoes: [], evitar: [], jeito: [], diasTreino: [], horasDia: {}, dispensadas: [] }, comidas: {}, medidas: {}, agua: {}, alimentos: {}, prontas: {}, dias: {}, metas: {}, cardios: {}, revisoes: {}, compras: {}, temporada: {}, cardapio: { trocas: {}, editadoEm: '' }, atualizadoEm: '' });
 
 const HORA_CERTA = /^([01]\d|2[0-3]):[0-5]\d$/;
 const DATA = /^\d{4}-\d{2}-\d{2}$/, ID = /^[\w.:-]{1,60}$/;
@@ -48,6 +49,7 @@ const REGRAS: { [C in Colecao]: (x: Solto) => Colecoes[C] | null } = {
     return { nome: texto(x.nome) || 'Alimento meu', porcao: num(x.porcao, 3000) || 100, ...nutri(x), codigo: typeof x.codigo === 'string' && /^\d{6,14}$/.test(x.codigo) ? x.codigo : '', fonte: texto(x.fonte, 40) };
   },
   prontas: (x): Pronta => ({ nome: texto(x.nome, 60) || 'Refeição', itens: (Array.isArray(x.itens) ? x.itens : []).filter(objeto).slice(0, 30).map((i) => ({ nome: texto(i.nome), gramas: num(i.gramas, 5000), alimentoId: idOu(i.alimentoId), ...nutri(i) })) }),
+  temporada: validarRegistro,
   compras: (x) => ({ marcados: (Array.isArray(x.marcados) ? x.marcados : []).filter((m): m is string => typeof m === 'string').slice(0, 200).map((m) => texto(m, 80)) }),
   dias: (x) => ({ tipo: (['treino', 'descanso'] as const).find((t) => t === x.tipo) ?? ('' as TipoDia | '') }),
   revisoes: (x): Revisao | null => { const l = (y: unknown) => (Array.isArray(y) ? y : []); return ehDia(x.data) ? { data: x.data, pontos: (Object.keys(PONTOS) as PontoRevisto[]).filter((k) => l(x.pontos).includes(k)), texto: texto(x.texto, 400), mudancas: l(x.mudancas).filter((m) => typeof m === 'string').slice(0, 12).map((m) => texto(m, 80)) } : null; },
@@ -69,9 +71,14 @@ export function limpar(salvo: unknown): Estado {
     horasDia: Object.fromEntries(Object.entries(objeto(e.perfil) && objeto(e.perfil.horasDia) ? e.perfil.horasDia : {}).filter((x): x is [string, string] => /^[0-6]$/.test(x[0]) && typeof x[1] === 'string' && HORA_CERTA.test(x[1]))), editadoEm: texto(p.editadoEm, 30),
   };
   for (const c of COLECOES) for (const [id, x] of Object.entries(objeto(e[c]) ? e[c] as Solto : {})) {
-    if (!ID.test(id) || id === '__proto__' || !objeto(x) || (['agua', 'dias', 'metas'].includes(c) && !DATA.test(id))) continue;
+    if (!(c==='temporada'?/^[a-z]+:[0-9a-f]{2,1440}$/.test(id):ID.test(id)) || id === '__proto__' || !objeto(x) || (['agua', 'dias', 'metas'].includes(c) && !DATA.test(id))) continue;
     const alvo = r[c] as Record<string, Guardado<Colecoes[Colecao]>>;
     if (x.excluido) { alvo[id] = { excluido: true, editadoEm: texto(x.editadoEm, 30) }; continue; }
+    if(c==='temporada'){
+      const item=validarRegistro(x)
+      if(item&&id===idRegistro(item.grupo,item.chave))r.temporada[id]={...item,editadoEm:texto(x.editadoEm,30)}
+      continue
+    }
     const v = REGRAS[c](x);
     if (v) alvo[id] = { ...v, editadoEm: texto(x.editadoEm, 30) };
   }
@@ -198,4 +205,23 @@ export function conferirCopia(texto: string) {
 export function importar(texto: string) {
   estado = mesclar(estado, conferirCopia(texto));
   salvar();
+}
+
+// Somente os itens alterados ganham uma nova data. Ausências explícitas deixam tombstones.
+export function guardarRegistros(grupo:Grupo,valor:unknown,importar=false){
+const antes=estado.temporada,novo={...antes}
+const itens=separar(grupo,valor)
+const presentes=new Set<string>()
+const editar=(id:string)=>new Date(Math.max(Date.now(),(Date.parse(antes[id]?.editadoEm)||0)+1)).toISOString()
+for(const item of itens){
+const id=idRegistro(grupo,item.chave),x=antes[id]
+presentes.add(id)
+if(x&&(importar||(!('excluido' in x)&&JSON.stringify(x.valor)===JSON.stringify(item.valor))))continue
+novo[id]={...item,editadoEm:editar(id)}
+}
+if(!importar)for(const [id,x] of Object.entries(antes)){
+if(!('excluido' in x)&&x.grupo===grupo&&!presentes.has(id))novo[id]={excluido:true,editadoEm:editar(id)}
+}
+estado.temporada=novo
+return salvar()
 }

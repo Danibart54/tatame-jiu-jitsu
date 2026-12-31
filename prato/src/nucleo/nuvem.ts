@@ -125,7 +125,7 @@ export async function apagarLocal() {
   parar?.(); parar = null;
   const sairDaConta = !!usuario;
   usuario = null;
-  for (const nome of ['esforco','marco','experimento','rotulos','suplementos','relogio','precos']) {
+  for (const nome of ['esforco','marco','experimento','rotulos','suplementos','relogio','relogio-conta','precos']) {
     localStorage.removeItem(chaveLocal('prato.'+nome+'.v1'));
   }
   localStorage.removeItem(E.CHAVE);

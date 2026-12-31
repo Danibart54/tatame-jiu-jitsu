@@ -116,7 +116,7 @@ export function Suplementos() {
     <details className="cartao caderno">
       <summary>Rotina de suplementos</summary>
       <p>
-        Registro diário local, sem ajuste de doses ou calorias. Registre produtos calóricos também como alimentos.
+        Registro diário, sem ajuste de doses ou calorias. Registre produtos calóricos também como alimentos.
       </p>
       <form
         onSubmit={(ev) => {

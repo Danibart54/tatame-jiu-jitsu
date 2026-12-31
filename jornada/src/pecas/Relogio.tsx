@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react';
 import { hoje } from '../../../public/js/nucleo/datas.js';
-import { useRegistro } from '../../../prato/src/pecas/registro.ts';
+import { usuarioAtual } from '../../../prato/src/nucleo/nuvem.ts';
+import { mudarRelogio, useRegistro } from '../../../prato/src/pecas/registro.ts';
 import { lerCSV, lerTCX, cabecalho, type Leitura } from '../regras/relogio.ts';
 export function Relogio() {
-  const [base, salvar] = useRegistro<Record<string, Leitura>>('relogio', {});
+  const [base, salvar, sincronizar] = useRegistro<Record<string, Leitura>>('relogio', {});
   const [previa, mostrar] = useState<Leitura[]>([]),
     [aceito, aceitar] = useState(false),
     [aviso, dizer] = useState(''),
@@ -37,9 +38,33 @@ export function Relogio() {
     <details className="cartao caderno nao-imprime">
       <summary>Dados do relógio · {lista.length} dias</summary>
       <p>
-        TCX de uma atividade ou CSV diário. Horário local. Os dados ficam só neste navegador e não alteram calorias
-        ou treinos. Em dispositivo compartilhado, apague os dados após usar.
+        TCX de uma atividade ou CSV diário. Horário local. Os dados não alteram calorias ou treinos. Em
+        dispositivo compartilhado, apague os dados após usar.
       </p>
+      <p>
+        {sincronizar
+          ? 'Medições no diário, incluídas na sincronização da conta e no backup.'
+          : 'Modo local. As novas medições ficam apenas neste navegador.'}
+      </p>
+      {(sincronizar || usuarioAtual()) && (
+        <button
+          className="botao secundario"
+          onClick={() => {
+            if (
+              confirm(
+                sincronizar
+                  ? 'Parar neste aparelho? As medições já enviadas continuam na conta. Para apagá-las, use a exclusão antes de desativar.'
+                  : 'Autoriza incluir atividade, sono e batimentos locais no diário, backup e sincronização desta conta? Se a data já existir, prevalecem os dados da conta.',
+              )
+            ) {
+              if (!mudarRelogio(!sincronizar)) dizer('Não foi possível atualizar a autorização.');
+              else limpar();
+            }
+          }}
+        >
+          {sincronizar ? 'Voltar ao modo local' : 'Sincronizar dados do relógio'}
+        </button>
+      )}
       <details>
         <summary>Modelo CSV</summary>
         <p style={{ overflowWrap: 'anywhere' }}>
@@ -65,9 +90,10 @@ export function Relogio() {
           <h3>Prévia · {previa.length} dias</h3>
           {previa.slice(0, 3).map(resumo)}
           <label>
-            <input type="checkbox" checked={aceito} onChange={(e) => aceitar(e.target.checked)} /> Autorizo guardar
-            localmente e substituir as medições informadas nas mesmas datas (
-            {previa.filter((x) => base[x.data]).length} existentes).
+            <input type="checkbox" checked={aceito} onChange={(e) => aceitar(e.target.checked)} /> Autorizo
+            guardar
+            {sincronizar ? 'no diário sincronizado' : 'localmente'} e substituir as medições informadas nas mesmas
+            datas ({previa.filter((x) => base[x.data]).length} existentes).
           </label>
           <button
             className="botao"
@@ -95,7 +121,14 @@ export function Relogio() {
           <button
             className="botao secundario"
             onClick={() => {
-              if (confirm('Apagar todas as medições importadas?') && salvar({})) {
+              if (
+                confirm(
+                  sincronizar
+                    ? 'Apagar todas as medições da conta e dos aparelhos sincronizados?'
+                    : 'Apagar todas as medições locais?',
+                ) &&
+                salvar({})
+              ) {
                 limpar();
                 dizer('Medições apagadas.');
               }

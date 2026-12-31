@@ -1,4 +1,4 @@
-# Tatame, Prato e Evolução · v118 a v123
+# Tatame, Prato e Evolução · v118 a v126
 
 ## Onde testar
 
@@ -11,13 +11,17 @@
 | 122 | Tatame → Jogar e Progresso | Simule um placar adulto simplificado e registre conquistas pessoais. |
 | 122 | Prato → Hoje e Evolução → Experimentar um hábito | Monte um prato por peso, acompanhe horários e compare dias completos com período anterior de mesma duração. |
 | 123 | Evolução → Dados do relógio e Seu ano | Confira a prévia, importe, escolha um mês e apague os dados de teste. |
+| 124 | Ficha de exame ou Congela e conserta → Comparar em 3D | Escolha o ângulo comum, gire cada pose e percorra os pares disponíveis por passo. As sequências da ficha são estudo livre. |
+| 125 | GitHub Actions → Curadoria gratuita | O [procedimento do Neon](fila-neon.md) mantém um único executor, com transferência opcional para PostgreSQL. |
+| 126 | Progresso, Prato e Evolução | Entre na mesma conta e confira a sincronização. Registros anteriores são incorporados pelo botão de inclusão. |
 
 ## Interpretação
 
 - Carga é a soma dos minutos de cada sessão multiplicados pelo esforço percebido. Confira a cobertura antes de comparar períodos. A leitura de estabilidade compara duas quinzenas. Exige 15 questões em cada uma para a precisão e três pesagens em cada uma para o peso. Os limites de 3 pontos percentuais e 0,5% são descritivos.
 - O Prato usa o sódio disponível na TACO e os valores digitados dos rótulos. Nutrientes sem cobertura ficam em branco. A comparação de proteínas usa preços por kg do rótulo. As receitas usam os preços da lista de compras, incluindo ovos por dúzia. O painel de gasto usa a análise já existente do diário e preserva as proteções do plano.
 - A sequência utiliza as animações disponíveis, uma por técnica. Quando não há modelo ou o aparelho reduz movimento, use os controles manuais. O rival considera até 20 partidas. O placar depende da marcação dos lances e segue o subconjunto descrito na tela.
-- As novas notas de esforço, metas, experimentos, rótulos, suplementos, medições e marcos ficam no navegador. Não entram na cópia sincronizada. As refeições registradas seguem a sincronização do diário. Apagar dados locais no Prato remove também os registros locais do Prato e da Jornada. O passaporte tem remoção própria no Tatame.
+- O passaporte acompanha o progresso do Tatame. As notas de esforço, metas, experimentos, preços, rótulos e suplementos acompanham o diário do Prato. Sem login, os registros continuam no navegador. O botão de inclusão permite trazer registros antigos e preserva os itens já existentes ou excluídos na conta. Os itens do passaporte anterior têm botão próprio em Progresso.
+- Edições de itens diferentes se combinam. Para o mesmo item do diário vence a última edição segundo o relógio dos aparelhos. Uma rotina de suplemento conta como um item, inclusive seu histórico. Para conferir a sincronização, veja a situação da conta no aplicativo antes de apagar os dados locais.
 
 ## Relógio
 
@@ -29,7 +33,7 @@ data,passos,sono_min,bpm_medio,atividade_min
 2025-03-02,6200,,,25
 ```
 
-Não há sincronização automática com fabricantes. A prévia é local e o arquivo original não é salvo. Os valores não entram na contagem calórica, nos treinos ou no texto compartilhado do ano.
+Não há sincronização automática com fabricantes. A prévia é local e o arquivo original não é salvo. O modo inicial é local. Em Dados do relógio, entre na conta e autorize a sincronização neste aparelho para incluir as medições no diário e nas cópias de segurança. Se a mesma data já existir no diário ao ativar, ela tem prioridade. Voltar ao modo local mantém os dados já enviados. Para excluí-los use Apagar dados do relógio em modo sincronizado. Os valores não entram na contagem calórica, nos treinos ou no texto compartilhado do ano.
 
 ## Operação
 

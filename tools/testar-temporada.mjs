@@ -9,10 +9,14 @@ const navegar = async (rota, trecho) => {
 };
 const abrir = async (t) =>
   js(
-    '[...document.querySelectorAll("summary")].find(e=>e.textContent.includes(' + JSON.stringify(t) + ')).click()',
+    '[...document.querySelectorAll("summary")].find(e=>e.textContent.includes(' +
+      JSON.stringify(t) +
+      ')).click()',
   );
 const clicar = async (t) =>
-  js('[...document.querySelectorAll("button")].find(e=>e.textContent.trim()===' + JSON.stringify(t) + ').click()');
+  js(
+    '[...document.querySelectorAll("button")].find(e=>e.textContent.trim()===' + JSON.stringify(t) + ').click()',
+  );
 const largura = async () => assert.ok(await js('document.documentElement.scrollWidth<=visualViewport.width+1'));
 try {
   await navegar('/jornada/#/evolucao', 'Dados do relógio');
@@ -79,18 +83,52 @@ try {
   await esperar(
     '[...document.querySelectorAll("figure canvas")].every(c=>c.width>0&&c.height>0&&c.getContext("2d").getImageData(0,0,c.width,c.height).data.some(n=>n))',
   );
-  assert.equal(await js('new Set([...document.querySelectorAll("figure canvas")].map(c=>c.toDataURL())).size'), 2);
+  assert.equal(
+    await js('new Set([...document.querySelectorAll("figure canvas")].map(c=>c.toDataURL())).size'),
+    2,
+  );
   await largura();
   console.log('Biblioteca · erro e correção renderizados');
+  await abrir('Comparar em 3D');
+  await esperar('document.querySelectorAll("[data-comparacao] canvas").length===2');
+  await js(
+    `(()=>{const el=document.querySelector('[data-comparacao]').closest('details').querySelector('select');el.value='D01';el.dispatchEvent(new Event('change',{bubbles:true}))})()`,
+  );
+  await esperar('document.querySelectorAll("[data-comparacao=D01] canvas").length===2');
+  await js(
+    `(()=>{const el=document.querySelector('[data-comparacao]').closest('details').querySelectorAll('select')[1];el.value='3';el.dispatchEvent(new Event('change',{bubbles:true}))})()`,
+  );
+  await esperar('document.querySelectorAll("[data-comparacao=D01] canvas").length===2');
+  await largura();
+  console.log('Exame · seleção de técnica e câmera dos dois modelos');
   await navegar('/#/progresso', 'Passaporte técnico');
   await abrir('Passaporte técnico');
   await preencher('form input[name=nome]', 'Faixa azul');
   await clicar('Adicionar marco');
   await esperar('document.body.innerText.includes("Graduação · Faixa azul")');
-  await js('document.querySelector("form input[name=nome]").closest("details").querySelector("p button").click()');
+  await js(
+    'document.querySelector("form input[name=nome]").closest("details").querySelector("p button").click()',
+  );
   await esperar('!document.body.innerText.includes("Graduação · Faixa azul")');
   await largura();
   console.log('Passaporte · gravação e remoção');
+  await js(`localStorage.setItem("prato.nuvem.teste","1");
+  localStorage.setItem("prato.conta","teste");localStorage.setItem("prato.donoLegado","teste");
+  localStorage.setItem("prato.relogio.v1", JSON.stringify({"2024-05-10":{data:"2024-05-10",passos:8321}}));
+  localStorage.setItem("prato.esforco.v1", JSON.stringify({treino123:6}))`);
+  await navegar('/jornada/?sync126#/evolucao', 'Incluir registros locais no diário');
+  await clicar('Incluir registros locais no diário');
+  const remoto = 'localStorage.getItem("prato.nuvem.teste.dados")';
+  await esperar(remoto + '?.includes("treino123")');
+  assert.equal(await js(remoto + '.includes("8321")'), false);
+  await abrir('Dados do relógio');
+  await esperar('document.body.innerText.includes("Sincronizar dados do relógio")');
+  await js('window.confirm=()=>true');
+  await clicar('Sincronizar dados do relógio');
+  await esperar(remoto + '?.includes("8321")');
+  await clicar('Apagar dados do relógio');
+  await esperar('!' + remoto + '.includes("8321")');
+  console.log('Conta simulada · migração, permissão do relógio e exclusão sincronizada');
 } finally {
   await n.fechar();
 }

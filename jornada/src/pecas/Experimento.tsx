@@ -55,7 +55,7 @@ export function Experimento() {
       ) : (
         <p>A primeira comparação aparece amanhã.</p>
       )}
-      <p>Somente registros deste aparelho. A comparação não prova causa.</p>
+      <p>A comparação não prova causa.</p>
       <button
         className="botao secundario"
         onClick={() => {

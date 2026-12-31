@@ -1,37 +1,18 @@
 import { useState } from 'react';
-import { chaveLocal, contaValida } from '../nucleo/privacidade.ts';
+import { useRegistro } from './registro.ts';
 import { custoSemanal, type ItemCusto, type Precos } from '../regras/orcamento.ts';
 
-const chave = chaveLocal('prato.precos.v1');
 const real = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-function ler(): Precos {
-  try {
-    const p = JSON.parse(localStorage.getItem(chave) ?? '{}');
-    return p && typeof p === 'object' && !Array.isArray(p) ? p : {};
-  } catch {
-    return {};
-  }
-}
 export function Orcamento({ itens, casa }: { itens: ItemCusto[]; casa: ItemCusto[] }) {
-  const [precos, salvar] = useState(ler),
+  const [precos, salvar] = useRegistro<Precos>('precos', {}),
     [falhou, falha] = useState(false);
-  const atualizar = (p: Precos) => {
-    salvar(p);
-    try {
-      if (!contaValida()) throw Error();
-      localStorage.setItem(chave, JSON.stringify(p));
-      falha(false);
-    } catch {
-      falha(true);
-    }
-  };
+  const atualizar = (p: Precos) => falha(!salvar(p));
   const c = custoSemanal(itens, precos, new Set(casa.map((x) => x.nome)));
   return (
     <details className="orcamento">
       <summary>Quanto custa o cardápio?</summary>
       <p className="apoio">
-        Informe preços em reais por kg ou por dúzia de ovos. Ficam neste aparelho. Calculamos o consumo, sem
-        arredondar para embalagens.
+        Informe preços em reais por kg ou por dúzia de ovos. Calculamos o consumo, sem arredondar para embalagens.
       </p>
       <div role="status">
         <strong>

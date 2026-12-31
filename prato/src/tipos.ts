@@ -44,7 +44,7 @@ export interface Perfil {
   /** Propostas do cardápio que a pessoa mandou deixar como está (regras/aprender.ts). */
   dispensadas: string[]; editadoEm: string;
 }
-export interface Colecoes { metas: Metas & { gasto?:number; fibra: number; agua: number; cardio: number; peso: number; tipo: TipoDia; objetivo: Objetivo }; comidas: Comida; medidas: Medida; agua: { ml: number }; alimentos: AlimentoMeu; prontas: Pronta; dias: { tipo: TipoDia | '' }; cardios: Cardio; revisoes: Revisao; compras: { marcados: string[] } }
+export interface Colecoes { temporada: import("./regras/registros.ts").Registro; metas: Metas & { gasto?:number; fibra: number; agua: number; cardio: number; peso: number; tipo: TipoDia; objetivo: Objetivo }; comidas: Comida; medidas: Medida; agua: { ml: number }; alimentos: AlimentoMeu; prontas: Pronta; dias: { tipo: TipoDia | '' }; cardios: Cardio; revisoes: Revisao; compras: { marcados: string[] } }
 export type Colecao = keyof Colecoes;
 export type Estado = { versao: number; perfil: Perfil; cardapio: { trocas: Record<string, string>; editadoEm: string }; atualizadoEm: string } & { [C in Colecao]: Record<string, Guardado<Colecoes[C]>> };
 /** Item de uma coleção com o id junto. */

@@ -126,7 +126,7 @@ function Painel() {
       <details>
         <summary>Registrar esforço · minutos × percepção</summary>
         <p>
-          1 muito leve a 10 máximo. Dados só neste aparelho. Treinos sem duração ou esforço ficam fora da soma.
+          1 muito leve a 10 máximo. Treinos sem duração ou esforço ficam fora da soma.
         </p>
         {todos.slice(0, 30).map((t) => (
           <p key={t.id}>
