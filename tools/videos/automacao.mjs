@@ -238,8 +238,8 @@ async function executar() {
     gravarEstado(join(pasta,'fila.json'),lote);
     checkpoint();
   }
-  const publicados=comTrechoPublicado();
-  if(ordenarPendentes(lote,banco.listar(),tecnicas,publicados)) {
+  const publicados=new Set(tecnicas.filter(t=>t.videos?.some(v=>v.recortes?.length)).map(t=>t.id));
+  if(ordenarPendentes(lote,banco.listar(),tecnicas,publicados,dados.cota.historico)) {
     gravarEstado(join(pasta,'fila.json'),lote);
     checkpoint();
   }

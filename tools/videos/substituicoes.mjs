@@ -91,9 +91,11 @@ export function aulaExame(lista,lote,tecnicas,foco) {
   const vistos=new Set((lote.pesquisas??[]).map(p=>p.tecnica_id));
   for(const v of lista) if(v.oficial===false && !['indisponivel','rejeitado'].includes(v.status))
     for(const t of v.tecnicas) vistos.add(t.id);
+  const fila=new Set(lote.pendentes??[]);
+  const naFila=t=>Number(t.videos.some(v=>fila.has(v.youtube_id)));
   const t=tecnicas.filter(t=>t.bloco<=10 && (!foco || foco.has(t.id)) && !vistos.has(t.id) &&
     !t.fontesExtras?.length && t.videos?.length && t.videos.every(v=>v.revisao && !v.recortes?.length))
-    .sort((a,b)=>Number(!!b.obrigatoria)-Number(!!a.obrigatoria)||a.bloco-b.bloco)[0];
+    .sort((a,b)=>Number(!!b.obrigatoria)-Number(!!a.obrigatoria)||naFila(a)-naFila(b)||a.bloco-b.bloco)[0];
   if(t) return {especifica:true,tecnica_id:t.id,nome:t.nome,youtube_id:t.videos[0].youtube_id,motivo:'Exame só com revisão geral'};
 }
 

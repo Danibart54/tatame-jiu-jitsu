@@ -57,7 +57,15 @@ export function vagasDoDia(exame,historico,porRodada,agora=Date.now()) {
 // Exame na frente: primeiro o que ainda não tem trecho, na ordem do plano de estudo do app (obrigatórias e depois
 // bloco 1 ao 10, como em public/js/regras/exame.js), para o trecho chegar perto da semana do bloco. No mesmo bloco,
 // o vídeo que cobre mais técnicas que faltam por pedido. Depois as segundas opções, o resto do roteiro e o resto.
-export function priorizarExame(lista,tecnicas,publicados) {
+export function priorizarExame(lista,tecnicas,publicados,historico=[],agora=Date.now()) {
+  // Uma falha do provedor não reprova a fonte. Só desempata as próximas 24 h.
+  const instaveis=new Set();
+  for(const h of historico) {
+    if(h.em>agora || h.em<=agora-86400000) continue;
+    if(temporaria(h.estado)) instaveis.add(h.id);
+    if(h.estado==='recebido') instaveis.delete(h.id);
+  }
+  const custo=v=>[Number(instaveis.has(v.youtube_id)),v.duracao_seg||Infinity];
   const porId=new Map(tecnicas.map(t=>[t.id,t]));
   const faltam=semTrecho(tecnicas,publicados??new Set(lista.filter(v=>v.trechos).flatMap(curtas)));
   const peso=v=>Math.min(...v.tecnicas.map(({id})=>{
@@ -75,7 +83,10 @@ export function priorizarExame(lista,tecnicas,publicados) {
       if(!novas.length) continue;
       const vez=novas.some(t=>porId.get(t.id).obrigatoria) ? 0 : Math.min(...novas.map(t=>porId.get(t.id).bloco));
       const n=novas.length/Math.max(1,Math.ceil((v.duracao_seg||0)/1385))-vez*1000;
-      if(n>nota) { melhor=v; nota=n; }
+      if(n===nota && melhor) {
+        const [falhou,duracao]=custo(v),[anterior,tempo]=custo(melhor);
+        if(falhou<anterior || (falhou===anterior && duracao<tempo)) melhor=v;
+      } else if(n>nota) { melhor=v; nota=n; }
     }
     if(!melhor) break;
     escolhidos.push(melhor);
@@ -87,11 +98,11 @@ export function priorizarExame(lista,tecnicas,publicados) {
 }
 
 // Só muda a ordem dos pendentes. Vídeo com janelas já analisadas termina primeiro: a cota dele já foi gasta.
-export function ordenarPendentes(lote,lista,tecnicas,publicados) {
+export function ordenarPendentes(lote,lista,tecnicas,publicados,historico=[]) {
   // Só os da fila contam na cobertura: vídeo que já falhou não pode esconder a outra opção da mesma técnica.
   const naFila=new Set(lote.pendentes);
   publicados??=new Set(lista.filter(v=>v.trechos).flatMap(curtas));
-  const posicao=new Map(priorizarExame(lista.filter(v=>naFila.has(v.youtube_id)),tecnicas,publicados).map((v,i)=>[v.youtube_id,i]));
+  const posicao=new Map(priorizarExame(lista.filter(v=>naFila.has(v.youtube_id)),tecnicas,publicados,historico).map((v,i)=>[v.youtube_id,i]));
   const comecou=id=>Number(!!lote.parciais?.[id]?.resultados?.length);
   const antes=lote.pendentes.join();
   lote.pendentes.sort((a,b)=>comecou(b)-comecou(a) || (posicao.get(a)??Infinity)-(posicao.get(b)??Infinity) || 0);

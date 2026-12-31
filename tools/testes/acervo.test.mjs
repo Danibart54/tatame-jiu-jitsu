@@ -190,3 +190,14 @@ test('entre os do exame sem trecho, o vídeo que cobre mais técnicas por pedido
   ordenarPendentes(lote,lista,tecnicas,publicados);
   assert.deepEqual(lote.pendentes,['longo','n']);
 });
+
+test('exame desempata por estabilidade e duração sem perder a primeira opção',()=>{
+  const tecnicas=[{id:'E',bloco:2}];
+  const lista=[video('a',['E'],500),video('b',['E'],80)];
+  const ordem=h=>priorizarExame(lista,tecnicas,new Set(),h,100000000).map(v=>v.youtube_id);
+  const falha={em:99999999,id:'b',estado:503};
+  assert.deepEqual(ordem([]),['b','a']);
+  assert.deepEqual(ordem([falha]),['a','b']);
+  assert.deepEqual(ordem([falha,{...falha,estado:'recebido'}]),['b','a']);
+  assert.deepEqual(ordem([{...falha,em:1}]),['b','a']);
+});
