@@ -45,7 +45,7 @@ export const responderCorpo = (d: Dia, c: Corpo) => T.marcarDiaAlem(d, c);
 export const salvarTreino = (t: { data: Dia; tipos: string[]; duracaoMin: string; intensidade: string; dor: string; kimono: string }) => T.salvarTreino({ tecnicaIds: [], dorLocal: '', funcionou: '', funcionouRola: '', naoFuncionou: '', naoFuncionouIds: [], duvidas: '', ...t }) as Treino;
 export const apagarTreino = (id: string) => T.excluirTreino(id);
 
-export const conta = () => S.usuarioAtual() as { nome: string | null; email: string | null } | null;
+export const conta = () => S.usuarioAtual() as { uid: string; nome: string | null; email: string | null } | null;
 export const situacao = () => S.textoSituacao() as string;
 export const entrar = () => S.entrar() as Promise<void>;
 export const sair = () => S.sair() as Promise<void>;
