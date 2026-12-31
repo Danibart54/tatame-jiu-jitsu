@@ -184,14 +184,16 @@ export function controle(dir=pasta,relogio=Date.now) {
     const extra=d.externo?.dia===dia(agora)?d.externo.extra:0;
     const uso={rpd:hoje.length+extra,rpm:minuto.length,tpm:minuto.reduce((n,h)=>n+h.entrada,0),
       tokens:hoje.reduce((n,h)=>n+(h.total??0),0),semMedicao:hoje.filter(h=>h.total==null).length};
-    const servico=process.env.CURADORIA_AUTONOMA==='sim' && !alternativaGratuita()
+    // Ler o estado não inicia a janela de confirmação nem grava uma reserva.
+    const reserva=reservaLivre({...d},agora,uso,1);
+    const servico=process.env.CURADORIA_AUTONOMA==='sim' && !reserva
       ? esperaServico(d.historico,agora,modelo) : 0;
     const ate=Math.max(d.ate||0,d.inicio||0,servico,
       ativo && uso.rpd>=limites.rpd ? renovacao(agora) : 0,
       ativo && uso.rpm>=limites.rpm ? minuto.at(-1).em+60001 : 0);
     const videoSeg=d.historico.filter(h=>h.em>agora-janela || dia(h.em)===dia(agora))
       .reduce((s,h)=>s+(h.videoSeg??0),0);
-    return {modelo,limites,uso,extra,videoSeg,tetoVideo,renova:renovacao(agora),ate:ate>agora?ate:null,
+    return {modelo,limites,uso,extra,videoSeg,tetoVideo,reserva,renova:renovacao(agora),ate:ate>agora?ate:null,
       motivo:!ativo?'Análises pausadas. Confirme o plano gratuito e configure RPM, TPM e RPD.':
       d.ate>agora?d.motivo:d.inicio>agora?'Aguardando o primeiro dia completo de medição.':
       servico?'Pausa automática após falhas temporárias do Gemini.':
@@ -226,17 +228,21 @@ export function controle(dir=pasta,relogio=Date.now) {
       if(uso.tpm+estimativa>limites.tpm)
         throw pausa('Reserva de tokens do minuto esgotada.',d.historico.at(-1).em+60001);
       const em=relogio(), principal=modeloAtual();
-      const modelo=!videoSeg ? principal : !falhou ? escolherModelo(d,em,uso,estimativa) :
+      const modelo=!videoSeg && id!=='prova-cega' ? principal : !falhou ? escolherModelo(d,em,uso,estimativa) :
         falhou===principal ? reservaLivre(d,em,uso,estimativa) : principal;
       if(!modelo) throw Error('Sem modelo reserva disponível.');
+      if(process.env.CURADORIA_AUTONOMA==='sim' && modelo===principal && !falhou) {
+        const fim=esperaServico(d.historico,em,principal);
+        if(fim && !reservaLivre(d,em,uso,estimativa)) throw pausa('Aguardando recuperação do Gemini.',fim);
+      }
       const indice=d.historico.push({em,id,videoSeg,modelo,entrada:estimativa,estado:'reservado'})-1;
-      return {indice,modelo};
+      return {indice,modelo,prova:id==='prova-cega'};
     });
   }
-  async function chamar({indice,modelo},consulta,videoSeg) {
+  async function chamar({indice,modelo,prova},consulta,videoSeg) {
     registrarReserva();
     let resposta,erro;
-    try { resposta=videoSeg ? await consulta(modelo) : await consulta(); }
+    try { resposta=videoSeg || prova ? await consulta(modelo) : await consulta(); }
     catch(e) { erro=e; }
     alterar(d=>{
       const h=d.historico[indice], u=resposta?.usageMetadata;

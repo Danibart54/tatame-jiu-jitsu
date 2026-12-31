@@ -722,6 +722,7 @@ function preencher() {
       artigo(el,'Gemini · últimas 24 h',f.recebidos+' respostas em '+f.pedidos+' pedidos · '+f.temporarias+' falhas temporárias · '+f.limites+' bloqueios de cota',
         !c.limites?'Cota por configurar':c.uso.rpd+'/'+c.limites.rpd+' pedidos hoje · '+numero(c.uso.tpm)+'/'+numero(c.limites.tpm)+' tokens no último minuto'+
         (f.ate?' · Próxima tentativa elegível após '+new Date(f.ate).toLocaleString('pt-BR'):''));
+      artigo(el,'Modelo reserva', c.reserva ? c.reserva+' · sujeito à cota disponível para cada pedido' : 'Nenhum modelo reserva liberado neste momento.');
       artigo(el,'Fila de vídeos',f.pendentes+' pendentes · '+f.semana+' avaliados nos últimos 7 dias',prazo);
       artigo(el,'Exame', (f.exame-f.faltam)+' de '+f.exame+' técnicas com recorte publicado',
         f.comCandidato+' sem recorte com vídeo na fila · '+(f.faltam-f.comCandidato)+' sem candidato na fila');

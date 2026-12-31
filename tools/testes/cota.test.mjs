@@ -230,3 +230,25 @@ test('duas falhas pausam a automação inteira e a retomada mantém as reservas'
   assert.equal(c.resumo().ate,null);
   assert.equal(c.resumo().uso.rpd,3);
 });
+
+test('a prova cega usa a reserva confirmada depois de quedas sem repetir o pedido', async t=>{
+  const anterior=process.env;
+  t.after(()=>{process.env=anterior;});
+  const modelo='gemini-3.8-flash';
+  process.env={...anterior,GEMINI_MODEL:'gemini-3.6-flash',GEMINI_ALTERNATIVA_GRATUITA:
+    JSON.stringify({modelo,gratuito:true,videoConfirmado:true,rpm:5,tpm:250000,rpd:20})};
+  const {c,avancar}=ambiente(t);
+  c.configurar({...limites,rpd:20});
+  avancar(86400000);
+  await c.executar('video',10,ok,10);
+  assert.equal(c.resumo().reserva,null);
+  avancar(86400000);
+  const falha=async()=>{throw Object.assign(Error('queda'),{status:503});};
+  await assert.rejects(c.executar('texto',10,falha));
+  await assert.rejects(c.executar('texto',10,falha));
+  const modelos=[];
+  await assert.rejects(c.executar('prova-cega',10,async m=>{modelos.push(m);return falha();}));
+  assert.deepEqual(modelos,[modelo]);
+  assert.equal(c.resumo().uso.rpd,3);
+  assert.equal(c.resumo().reserva,null);
+});

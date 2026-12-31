@@ -91,7 +91,7 @@ export function saudeFila(lista,lote,cota,historico,tecnicas,agora=Date.now()) {
   const faltam=exame.filter(t=>!t.videos?.some(v=>v.recortes?.length));
   const comCandidato=faltam.filter(t=>t.videos?.some(v=>pendentes.has(v.youtube_id)));
   const pausa=Math.max(lote.servicoAte??0,cota.ate??0,
-    alternativaGratuita()?0:esperaServico(historico,agora,cota.modelo));
+    cota.reserva?0:esperaServico(historico,agora,cota.modelo));
   return {
     pedidos:ultimas.length, recebidos:ultimas.filter(h=>h.estado==='recebido').length,
     temporarias:ultimas.filter(h=>temporaria(h.estado)).length,

@@ -3,7 +3,7 @@
 // Só saem daqui códigos, versões e o resultado; nunca texto de pergunta nem a resposta dada.
 import { createHash } from 'node:crypto';
 import { chave, requisitar } from './apis.mjs';
-import { controle, modeloAtual } from './cota.mjs';
+import { controle } from './cota.mjs';
 import { perguntaGeral, versaoPergunta } from './evidencia.mjs';
 
 export const POR_DIA = 64;
@@ -61,8 +61,8 @@ export function podeHoje(historico, agora = Date.now()) {
 
 export async function provar(itens, dir) {
   const key = chave('GEMINI_API_KEY'), body = JSON.stringify(montarPedido(itens));
-  const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + modeloAtual() + ':generateContent';
-  const r = await controle(dir).executar(TAREFA, Buffer.byteLength(body) + 4096, () => requisitar('Gemini', url, 180000,
+  const url = modelo => 'https://generativelanguage.googleapis.com/v1beta/models/' + modelo + ':generateContent';
+  const r = await controle(dir).executar(TAREFA, Buffer.byteLength(body) + 4096, modelo => requisitar('Gemini', url(modelo), 180000,
     { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body }));
   const texto = r?.candidates?.[0]?.content?.parts?.filter((p) => !p.thought).map((p) => p.text ?? '').join('');
   return corrigir(JSON.parse(texto), itens, new Date().toISOString().slice(0, 10));
