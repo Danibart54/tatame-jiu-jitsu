@@ -212,3 +212,21 @@ test('demora além do prazo vira 504 e queda de conexão continua 503',async t=>
   erro=new TypeError('fetch failed');
   await assert.rejects(requisitar('Gemini','https://example.invalid',10),{status:503});
 });
+
+test('duas falhas pausam a automação inteira e a retomada mantém as reservas',async t=>{
+  const anterior=process.env;
+  process.env={...anterior,CURADORIA_AUTONOMA:'sim',GEMINI_ALTERNATIVA_GRATUITA:''};
+  t.after(()=>{process.env=anterior;});
+  const {c,avancar,agora}=ambiente(t);
+  c.configurar({...limites,rpd:20});
+  avancar(86400000);
+  const falha=async()=>{throw Object.assign(Error('temporária'),{status:503});};
+  for(const id of ['prova-cega','video']) await assert.rejects(c.executar(id,10,falha));
+  assert.equal(c.resumo().ate,agora()+3600000);
+  await assert.rejects(c.executar('outra',10,ok),/Pausa automática/);
+  assert.equal(c.resumo().uso.rpd,2);
+  avancar(3600001);
+  await c.executar('video',10,ok);
+  assert.equal(c.resumo().ate,null);
+  assert.equal(c.resumo().uso.rpd,3);
+});

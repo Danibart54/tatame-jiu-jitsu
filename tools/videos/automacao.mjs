@@ -148,7 +148,8 @@ async function provarPerguntas(tecnicas,cota,persistir,lote,principios,autoria=t
   const historico=lerEstado(join(pasta,'cota.json')).historico;
   let proposta;
   const recuperando=retomar(lote);
-  if(process.env.CURADORIA_AUTONOMA==='sim' && (recuperando || (autoria && podeHoje(historico) && !cota.resumo().ate))) {
+  const liberado=()=>!(lote.servicoAte>Date.now()) && !cota.resumo().ate;
+  if(process.env.CURADORIA_AUTONOMA==='sim' && (recuperando || (autoria && podeHoje(historico) && liberado()))) {
     try { proposta=await escrever({tecnicas,catalogo:catalogo(),cota,historico,lote,principios,registro}); }
     catch { /* a ficha antiga fica intacta */ }
     if(proposta && aprovada(proposta,lote.seloPendente?.parecer??{})) {
@@ -165,7 +166,7 @@ async function provarPerguntas(tecnicas,cota,persistir,lote,principios,autoria=t
   }
   const itens=[...(proposta?.itens??[]),...escolher(tecnicas.filter(t=>t.id!==proposta?.t.id),registro,comSelo,64-(proposta?.itens.length??0),ordem)];
   let feitas=0;
-  if(itens.length && !cota.resumo().ate && podeHoje(lerEstado(join(pasta,'cota.json')).historico)) {
+  if(itens.length && liberado() && podeHoje(lerEstado(join(pasta,'cota.json')).historico)) {
     let novas;
     try { novas=await provar(itens,pasta); }
     catch { /* ausência de resposta não aprova nem descarta a proposta */ }

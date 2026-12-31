@@ -125,6 +125,20 @@ export async function erroLimite(resposta,agora=Date.now()) {
 let registrarReserva = () => {};
 export function aoReservar(fn) { registrarReserva=fn; }
 
+// Reabre na próxima execução elegível. Nunca faz sondagens nem apaga reservas.
+export function esperaServico(historico,agora,modelo) {
+  let n=0, ultima=0;
+  for(let i=historico.length-1;i>=0;i--) {
+    const h=historico[i];
+    if(h.modelo!==modelo) continue;
+    if(h.em>agora || agora-h.em>=24*hora || !temporaria(h.estado)) break;
+    if(!n) ultima=h.em;
+    n++;
+  }
+  const fim=ultima+(n>=5?4:n>=3?2:n>=2?1:0)*hora;
+  return fim>agora?fim:0;
+}
+
 export function controle(dir=pasta,relogio=Date.now) {
   const arquivo=join(dir,'cota.json');
   function ler(){
@@ -170,7 +184,9 @@ export function controle(dir=pasta,relogio=Date.now) {
     const extra=d.externo?.dia===dia(agora)?d.externo.extra:0;
     const uso={rpd:hoje.length+extra,rpm:minuto.length,tpm:minuto.reduce((n,h)=>n+h.entrada,0),
       tokens:hoje.reduce((n,h)=>n+(h.total??0),0),semMedicao:hoje.filter(h=>h.total==null).length};
-    const ate=Math.max(d.ate||0,d.inicio||0,
+    const servico=process.env.CURADORIA_AUTONOMA==='sim' && !alternativaGratuita()
+      ? esperaServico(d.historico,agora,modelo) : 0;
+    const ate=Math.max(d.ate||0,d.inicio||0,servico,
       ativo && uso.rpd>=limites.rpd ? renovacao(agora) : 0,
       ativo && uso.rpm>=limites.rpm ? minuto.at(-1).em+60001 : 0);
     const videoSeg=d.historico.filter(h=>h.em>agora-janela || dia(h.em)===dia(agora))
@@ -178,6 +194,7 @@ export function controle(dir=pasta,relogio=Date.now) {
     return {modelo,limites,uso,extra,videoSeg,tetoVideo,renova:renovacao(agora),ate:ate>agora?ate:null,
       motivo:!ativo?'Análises pausadas. Confirme o plano gratuito e configure RPM, TPM e RPD.':
       d.ate>agora?d.motivo:d.inicio>agora?'Aguardando o primeiro dia completo de medição.':
+      servico?'Pausa automática após falhas temporárias do Gemini.':
       ate>agora?'Teto local de requisições atingido.':''};
   }
   // Queda de um modelo: tenta o outro uma única vez, com nova reserva no mesmo teto diário.
