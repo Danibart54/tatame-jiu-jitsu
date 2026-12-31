@@ -2,6 +2,7 @@ import * as E from '@tatame/nucleo/estado.js';
 import { ROTAS } from '@tatame/nucleo/rotas.js';
 import * as S from '@tatame/nucleo/sincronizacao.js';
 import { toast } from '@tatame/nucleo/ui.js';
+import { aoChegarVersao, temVersaoNova } from '@tatame/nucleo/versao.js';
 import { useSyncExternalStore, type ReactNode } from 'react';
 import { useEstado } from '../base/estado';
 import { irPara, useRota } from '../base/rota';
@@ -63,6 +64,12 @@ const Recado = () => {
 
 const NAVE = 'bg-[#0B1E46] text-white [--foco:#FFC72E]';
 
+/** A versão nova já está no aparelho; entra na troca de tela ou neste botão. */
+function VersaoNova() {
+  const pronta = useSyncExternalStore(aoChegarVersao as (f: () => void) => () => void, temVersaoNova);
+  return <div role="status">{pronta && <p className="fixed inset-x-2 bottom-[calc(var(--altura-abas)+env(safe-area-inset-bottom)+8px)] z-30 m-0 flex items-center justify-between gap-x-3 rounded-peca bg-sol px-4 py-1 font-semibold text-sobre-sol shadow-lg lg:right-6 lg:bottom-6 lg:left-auto" data-versao-nova>Versão nova pronta.<button type="button" className="min-h-11 cursor-pointer font-bold underline underline-offset-4" onClick={() => location.reload()}>Atualizar agora</button></p>}</div>;
+}
+
 export function Casca({ children }: { children: ReactNode }) {
   useEstado();
   const { rota } = useRota(), aba = (ROTAS as Record<string, string>)[rota];
@@ -97,6 +104,7 @@ export function Casca({ children }: { children: ReactNode }) {
         </div>
       </header>
       <div className="min-w-0 pb-[calc(var(--altura-abas)+env(safe-area-inset-bottom)+32px)]">
+        <VersaoNova />
         <Recado />
         {children}
       </div>

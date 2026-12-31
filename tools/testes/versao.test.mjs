@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { vigiar } from '../../public/js/nucleo/versao.js';
+import { aoChegarVersao, temVersaoNova, vigiar } from '../../public/js/nucleo/versao.js';
 
 function abrir({ controller = {}, protocol = 'https:' } = {}) {
   const sw = Object.assign(new EventTarget(), { controller }), janela = new EventTarget();
@@ -23,6 +23,13 @@ test('versão nova espera quem já tocou no app e entra na troca de tela', () =>
     a.trocar(); assert.equal(a.recargas(), 0);
     a.fazer('hashchange'); assert.equal(a.recargas(), 1);
   }
+});
+
+test('quem fica na mesma tela recebe o aviso, e só quando a versão está pronta', () => {
+  let avisos = 0; const parar = aoChegarVersao(() => { avisos++; }), a = abrir();
+  a.fazer('pointerdown'); assert.equal(avisos, 0);
+  a.trocar(); a.trocar(); assert.deepEqual([avisos, temVersaoNova(), a.recargas()], [1, true, 0]);
+  parar();
 });
 
 test('na primeira visita e sem service worker nada recarrega', () => {
