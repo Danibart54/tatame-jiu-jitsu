@@ -7,7 +7,7 @@ import * as E from '@tatame/nucleo/estado.js';
 import { toast } from '@tatame/nucleo/ui.js';
 import { temaDe } from '@tatame/regras/ciclo.js';
 import { useEffect, useState } from 'react';
-import { useConta } from '../casca/Casca';
+import { entrarComGoogle, useConta } from '../casca/Casca';
 import { irPara } from '../base/rota';
 import { Botao, Peca } from '../pecas/pecas';
 
@@ -35,7 +35,8 @@ export function AjustesDosAgentes() {
   // O servidor pode levar um minuto para acordar: a tela não espera por ele.
   const conferir = () => { setFalhou(false); A.situacaoDosAgentes().then(setS).catch(() => setFalhou(true)); };
   useEffect(() => { setS(null); setChave(''); if (pode) conferir(); }, [usuario?.uid, pode]);
-  if (!pode) return null;
+  // Sem a conta o cartão explica o que falta, em vez de sumir.
+  if (!pode) return A.existe() ? <Peca titulo="Agentes" id="agentes"><p data-agentes="sem-conta">Para criar a chave dos agentes, entre primeiro com a sua conta Google neste aparelho.</p><Botao tom="leve" data-entrar-agentes disabled={ocupado} onClick={async () => { setOcupado(true); try { await entrarComGoogle(); } finally { setOcupado(false); } }}>Entrar com Google</Botao></Peca> : null;
   const fazer = async (f: () => Promise<any>, ok: string) => { setOcupado(true); try { await f(); toast(ok); } catch (e) { registrarErro(e, 'agentes'); toast('O servidor não respondeu. Tente de novo em um minuto.'); } finally { setOcupado(false); conferir(); } };
   const criar = () => { if (s?.on && !confirm('Criar outra chave desliga a atual. Continuar?')) return; fazer(async () => setChave(await A.criarChave()), 'Chave criada. Copie agora: ela não aparece de novo.'); };
   const copiar = async () => { try { await navigator.clipboard.writeText(chave); toast('Chave copiada.'); } catch { toast('Não deu para copiar. Segure o dedo sobre a chave.'); } };

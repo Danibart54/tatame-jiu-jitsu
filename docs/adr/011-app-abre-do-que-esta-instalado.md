@@ -44,3 +44,7 @@ Os dois ainda buscavam tudo na rede e esperavam até 3 s por arquivo. Com a rede
 - A versão é o resumo do conteúdo dos arquivos, escrito por `tools/versionar.mjs`: qualquer mudança, inclusive nos módulos do Tatame que a Jornada usa, instala um pacote novo inteiro.
 - `versao.js` é chamado antes do app nas duas páginas, com as mesmas regras de troca. Ao voltar para o app, ele pergunta se há versão nova.
 - Conferência: `node tools/medir-uso.mjs --apps` (rede presa, versão nova e sem internet).
+
+## Complemento de 31/12/2026 (2): aviso para quem não troca de tela
+
+As partes de Progresso não trocam o endereço, então a versão nova ficava pronta e não entrava para quem ia direto a Ajustes. O dono passou por isso com a v128. Agora aparece “Versão nova pronta” acima das abas, com o botão “Atualizar agora”. Quem ainda não tocou em nada continua recebendo a versão sozinho.

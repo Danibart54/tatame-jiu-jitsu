@@ -15,6 +15,8 @@ const ouvintes = new Set();
 export const aoMudarAgentes = (fn) => { ouvintes.add(fn); return () => ouvintes.delete(fn); };
 const gravar = (m) => { gravarLocal(CHAVE, { ...ler(), ...m, uid: uid() }); ouvintes.forEach((fn) => fn()); };
 export const ligado = () => ler().ligado === true;
+/** Há servidor neste endereço? Sem conta aberta, o cartão ainda explica como ligar. */
+export const existe = () => temServidor();
 export const disponivel = () => temServidor() && !!uid();
 
 /** Só entra na tela o que o app sabe abrir. O texto vem de fora e aparece como texto puro. */
