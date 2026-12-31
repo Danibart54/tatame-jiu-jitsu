@@ -1,3 +1,4 @@
+import {fontesVerificadas,integrar} from './integrada.mjs';
 import {cobertura} from './saude.mjs';
 import {triagem} from '../boneco/triagem.mjs';
 import {biomecanica} from '../boneco/biomecanica.mjs';
@@ -80,25 +81,29 @@ export function central(banco,tarefas,controle,dir,somenteLeitura,painel=false) 
   };
   return ()=>{
     const lista=banco.listar(),lote=tarefas.ler(),cota=controle.resumo();
-    const {tecnicas,versao,guias}=lerEstado(join(raiz,'public/data/tecnicas.json'));
+    const {tecnicas,versao,guias,principios}=lerEstado(join(raiz,'public/data/tecnicas.json'));
     const reservas=lerEstado(join(dir,'cota.json'),{historico:[]}).historico;
     const historico=consumo(reservas);
     const registros=historicoAgentes(dir);
-    const dados=relatorio({tecnicas,lista,lote,cota,tarefas:registros,reservas});
-    const revisao=auditarPedagogia(tecnicas);
+    const analises=lerEstado(join(raiz,'data/videos/analises.json'),{});
+    const dados=relatorio({tecnicas,lista,lote,cota,tarefas:registros,reservas,videosQuiz:fontesVerificadas(lista,analises)});
+    const revisao=auditarPedagogia(tecnicas,principios);
+    const integrada=integrar({tecnicas,lista,pedagogia:revisao,
+      analises,quizzes:dados.quizzes,
+      provas:lerEstado(join(raiz,'data/videos/prova-cega.json'),{})});
     const fichas=new Map(tecnicas.map(t=>[t.id,t]));
     const quizzes=dados.quizzes.map((q,i)=>{
       const p=fichas.get(q.tecnica_id).perguntas[q.numero-1];
       const {prioridade,alertas,pergunta_id}=revisao[i];
       if(revisao[i].tecnica_id!==q.tecnica_id || revisao[i].enunciado!==q.enunciado)
         throw Error('Ordem divergente na auditoria de perguntas.');
-      return {...q,prioridade,alertas,chave:pergunta_id,alternativas:p.alternativas,explicacoes:p.explicacoes,explicacao:p.explicacao};
+      return {...q,triagem:integrada.perguntas[i],prioridade,alertas,chave:pergunta_id,alternativas:p.alternativas,explicacoes:p.explicacoes,explicacao:p.explicacao};
     });
     const execucoes=(painel || somenteLeitura) ? rodadas() : null;
     const balanco=triagem(tecnicas,lista,lote);
     const pareceres=Object.values(lote.biomecanica??{});
     const divergencias=balanco.resultado.filter(x=>x.estado==='diverge').map(x=>x.id);
-    return {...dados,saude:{...saude,...geometria,bonecos:balanco.resumo,rodada:lote.saude,execucoes,actions:execucoes?.recentes[0]??null,comparacoes:pareceres.length,divergencias},quizzes,versaoBase:versao,cota,integridade,
+    return {...dados,integrada:integrada.resumo,vinculosAuditados:integrada.vinculos,saude:{...saude,...geometria,bonecos:balanco.resumo,rodada:lote.saude,execucoes,actions:execucoes?.recentes[0]??null,comparacoes:pareceres.length,divergencias},quizzes,versaoBase:versao,cota,integridade,
       agentes:perfis().map(p=>({...p,ativo:Object.values(responsaveis).includes(p.nome)})),tarefas:registros,
       indicadores:indicadores(responsaveis,registros,reservas),eficiencia:eficiencia(reservas,lista,registros),
       memoria:memoria(lista,lote,'',dir),historico,

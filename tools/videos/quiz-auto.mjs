@@ -4,7 +4,7 @@ import { vinculos } from './vinculos.mjs';
 import { assinaturaRecorte,versaoPergunta,momentoQuiz } from './evidencia.mjs';
 import { auditarPedagogia } from './pedagogia.mjs';
 
-function combinar(v,analises) {
+export function combinar(v,analises) {
   const a=analises[v.youtube_id];
   // A aprovação automática existe no arquivo exportado e não sobrescreve
   // a decisão do painel. A auditoria deve continuar vendo conflitos privados.

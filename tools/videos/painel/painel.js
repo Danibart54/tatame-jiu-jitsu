@@ -330,11 +330,37 @@ function linkVideo(pai, id, texto='Ver vídeo') {
   pai.append(abrirVideo);
 }
 
+const nomesAcao={corrigir_vinculo:'Corrigir vínculo',conflito:'Investigar conflito',trocar_fonte:'Procurar alternativa',revisar_texto:'Revisar enunciado',revalidar_fonte:'Revalidar fonte',comparar:'Comparar execução',revisar_opcoes:'Revisar opções',prova_cega:'Agendar prova cega',acompanhar:'Acompanhar'};
+const nomesFaixa={revisao:'Revisão',alternativa:'Procurar alternativa',sem_nota:'Sem nota',excelente:'Excelente'};
+const nomesProva={nao_aplicavel:'não se aplica',confere:'confere',pendente:'pendente',desatualizada:'versão antiga',ambigua:'ambígua',diverge:'diverge'};
+let exibidos=20;
+function filtrarVinculos(){
+  const termo=normalizar($('busca-integrada').value.trim()),faixa=$('faixa-integrada').value;
+  const lista=(central.vinculosAuditados??[]).filter(v=>(!faixa||v.faixa===faixa)&&normalizar(v.tecnica_id+' '+v.youtube_id).includes(termo));
+  $('total-integrado').textContent=Math.min(lista.length,exibidos)+' de '+lista.length+' vínculos';
+  const el=$('lista-integrada');
+  el.replaceChildren();
+  for(const v of lista.slice(0,exibidos)){
+    const item=artigo(el,v.tecnica_id+' · '+nomesFaixa[v.faixa]+(v.nota==null?'':' · '+v.nota+'/100'),v.estado.replaceAll('_',' '));
+    linkVideo(item,v.youtube_id,v.youtube_id);
+  }
+  $('mais-integrada').hidden=lista.length<=exibidos;
+}
+$('mais-integrada').onclick=()=>{exibidos+=20;filtrarVinculos()};
+$('faixa-integrada').onchange=$('busca-integrada').oninput=()=>{exibidos=20;filtrarVinculos()};
+function opcoesAuditoria(id,nomes,contagens){
+  const select=$(id),previa=select.value;
+  select.replaceChildren(new Option('Todas',''));
+  for(const [k,nome] of Object.entries(nomes))select.add(new Option(nome+' ('+(contagens[k]??0)+')',k));
+  select.value=previa||'';
+}
+
 function listarQuiz(n=0) {
+  const acao=$('acao-integrada').value;
   const busca = normalizar($('busca-quiz').value.trim());
   const status = $('status-quiz').value;
   const prioridade = $('prioridade-quiz').value;
-  const lista = central.quizzes.filter(q => (!prioridade || q.prioridade===prioridade) && (!status || status === q.status) &&
+  const lista = central.quizzes.filter(q => (!acao || q.triagem?.acao===acao) && (!prioridade || q.prioridade===prioridade) && (!status || status === q.status) &&
     normalizar([q.chave,q.enunciado,...(q.alternativas??[]),q.resposta,q.tecnica_id,q.youtube_id,q.motivo,...(q.fontes ?? []).map(f=>f.youtube_id)].join(' ')).includes(busca));
   const tamanho = 20;
   pagina = Math.max(0, Math.min(n, Math.ceil(lista.length/tamanho)-1));
@@ -348,6 +374,7 @@ function listarQuiz(n=0) {
     const el = artigo($('perguntas'), [q.tecnica_id,q.numero && 'Questão '+q.numero,classificacoes[q.status]].filter(Boolean).join(' · '),
       q.enunciado, q.resposta && 'Resposta da base · '+q.resposta, q.motivo);
     el.className = q.status;
+    if(q.triagem) el.append(criar('p',nomesAcao[q.triagem.acao]+' · Prova cega · '+nomesProva[q.triagem.prova]+' · '+q.triagem.vinculo.replaceAll('_',' ')));
     if (q.alertas?.length) el.append(criar('p','Revisar · '+q.alertas.join(' · ')));
     const detalhes = criar('details');
     detalhes.append(criar('summary','Conferir alternativas e explicações'));
@@ -374,7 +401,7 @@ $('relato-aluno').onchange = async e => {
     if (r.app!=='tatame'||r.tipo!=='problema'||r.versao!==1||typeof r.motivo!=='string'||r.motivo.length>160) throw Error();
     const aviso=r.base===central.versaoBase?'':'Outra versão da base. Confira se o conteúdo mudou. ';
     if (r.pergunta_id && central.quizzes.some(q=>q.chave===r.pergunta_id && q.tecnica_id===r.tecnica_id)) {
-      $('status-quiz').value=$('prioridade-quiz').value='';
+      $('acao-integrada').value=$('status-quiz').value=$('prioridade-quiz').value='';
       $('busca-quiz').value=r.pergunta_id;
       listarQuiz();
     } else if (r.youtube_id && videos.some(v=>v.oficial && v.youtube_id===r.youtube_id && v.tecnicas.some(t=>t.id===r.tecnica_id))) {
@@ -384,7 +411,7 @@ $('relato-aluno').onchange = async e => {
   } catch { saida.textContent='Relato inválido ou item ausente no catálogo atual.'; }
   e.target.value='';
 };
-$('prioridade-quiz').onchange = $('busca-quiz').oninput = $('status-quiz').onchange = () => listarQuiz();
+$('acao-integrada').onchange = $('prioridade-quiz').onchange = $('busca-quiz').oninput = $('status-quiz').onchange = () => listarQuiz();
 $('classe').onchange = listar;
 $('recarregar').onclick = () => location.reload();
 
@@ -571,7 +598,7 @@ function listarLacunas() {
       const botao = criar('button','Conferir perguntas');
       botao.onclick = () => {
         $('status-quiz').value = '';
-        $('prioridade-quiz').value = '';
+        $('acao-integrada').value=$('prioridade-quiz').value = '';
         $('busca-quiz').value = l.tecnica_id;
         listarQuiz();
         mostrar('quizzes');
@@ -733,6 +760,13 @@ function preencher() {
     $('status-quiz').add(new Option(nome+' ('+numero(qtd)+')',id));
   }
   $('status-quiz').value = status;
+  const auditada=central.integrada;
+  if(auditada){
+    opcoesAuditoria('acao-integrada',nomesAcao,auditada.acoes);
+    opcoesAuditoria('faixa-integrada',nomesFaixa,auditada.qualidade);
+    $('resumo-integrado').textContent=numero(auditada.videos)+' vídeos · '+numero(auditada.vinculos)+' vínculos · '+numero(auditada.recortes.recorte??0)+' perguntas com recorte · '+numero(auditada.prova.confere??0)+' gabaritos conferidos na versão atual';
+    filtrarVinculos();
+  }
   const contar = nivel => quizzes.filter(q=>q.prioridade===nivel).length;
   $('resumo-pedagogia').textContent = 'Triagem automática · '+contar('alta')+' de prioridade alta · '+contar('media')+' média · '+contar('baixa')+' baixa · '+contar('sem_alertas')+' sem alertas. O vínculo com o vídeo depende de evidência verificada.';
   listarQuiz(pagina);

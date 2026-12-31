@@ -1,3 +1,4 @@
+import {integrar,prioridades} from './integrada.mjs';
 import {escrever,integrarSelo,aprovada,retomar,anotar} from './selo.mjs';
 import {monitorarVideos} from './monitor.mjs';
 import {aulasAutomaticas,exportarAlternativas} from './aulas-auto.mjs';
@@ -140,7 +141,7 @@ function liberarTrechos(banco,lote,legado,atualizadas) {
 }
 const catalogo=()=>{ try { return lerCatalogo(); } catch { return []; } };
 // Prova cega das perguntas. Uma falha aqui nunca para a fila de vídeos.
-async function provarPerguntas(tecnicas,cota,persistir,lote,principios,autoria=true) {
+async function provarPerguntas(tecnicas,cota,persistir,lote,principios,autoria=true,ordem) {
   const inicio=Date.now();
   const arq=join(raiz,'data/videos/prova-cega.json'),registro=lerEstado(arq,{});
   const comSelo=new Set(catalogo().filter(t=>t.quiz?.entendimento).map(t=>t.id));
@@ -162,7 +163,7 @@ async function provarPerguntas(tecnicas,cota,persistir,lote,principios,autoria=t
     gravarEstado(join(pasta,'fila.json'),lote);
     persistir();
   }
-  const itens=[...(proposta?.itens??[]),...escolher(tecnicas.filter(t=>t.id!==proposta?.t.id),registro,comSelo,proposta?56:64)];
+  const itens=[...(proposta?.itens??[]),...escolher(tecnicas.filter(t=>t.id!==proposta?.t.id),registro,comSelo,proposta?56:64,ordem)];
   let feitas=0;
   if(itens.length && !cota.resumo().ate && podeHoje(lerEstado(join(pasta,'cota.json')).historico)) {
     let novas;
@@ -246,7 +247,10 @@ async function executar() {
   const doExame=()=>tarefas.ler().pendentes.filter(id=>porVideo.get(id)?.tecnicas.some(t=>faltam.has(t.id))).length;
   const foco=doExame()?faltam:undefined;
   const vagas=vagasDoDia(!!foco,lerEstado(join(pasta,'cota.json')).historico,POR_RODADA);
-  const prova=await provarPerguntas(tecnicas,cota,checkpoint,lote,lerEstado(join(raiz,'public/data/tecnicas.json')).principios,vagas.autoria);
+  const principiosBase=lerEstado(join(raiz,'public/data/tecnicas.json')).principios;
+  const cruzada=integrar({tecnicas,principios:principiosBase,lista:banco.listar(),
+    analises:lerEstado(join(raiz,'data/videos/analises.json'),{}),provas:lerEstado(join(raiz,'data/videos/prova-cega.json'),{})});
+  const prova=await provarPerguntas(tecnicas,cota,checkpoint,lote,principiosBase,vagas.autoria,prioridades(cruzada.perguntas));
   // Pergunta que mudou perde a ligação com o vídeo. Vai na frente da fila, dentro das vagas do dia.
   const analises=()=>lerEstado(join(raiz,'data/videos/analises.json'),{});
   let religados=0;
@@ -301,7 +305,9 @@ async function executar() {
   const t=liberarTrechos(banco,filaAtual,process.env.CURADORIA_AUTONOMA!=='sim',tecnicas);
   const notas=atual.reduce((n,v)=>n+Object.keys(v.qualidade??{}).length,0);
   const extras=temExtras(atual,filaAtual,guias,tecnicas)?'Há complementos ou pesquisas pendentes.':'Sem complementos ou pesquisas pendentes.';
-  const resumo=`### Curadoria gratuita\n${pareceres.length} vídeos triados · ${equipe.tarefas.length} tarefas registradas (inclui verificações e simulações)\n\n${p.processados}/${p.videos} vídeos · ${p.avaliadas}/${p.tecnicas} técnicas avaliadas · ${p.pendentes} pendentes · ${p.falhas} falhas\n\n${notas} avaliações de qualidade · ${filaAtual.pesquisas?.length??0} pesquisas registradas. ${extras}\n\nHoje, ${uso.rpd}/18 solicitações · ${uso.tokens} tokens informados · ${uso.semMedicao} sem medição.\n\n`+
+  const {resumo:auditada}=cruzada;
+  const resumo=`### Triagem antes da rodada\n${auditada.perguntas} perguntas · ${auditada.videos} vídeos únicos · ${auditada.acoes.conflito??0} conflitos · ${auditada.acoes.corrigir_vinculo??0} vínculos inválidos\n\n`+
+    `### Curadoria gratuita\n${pareceres.length} vídeos triados · ${equipe.tarefas.length} tarefas registradas (inclui verificações e simulações)\n\n${p.processados}/${p.videos} vídeos · ${p.avaliadas}/${p.tecnicas} técnicas avaliadas · ${p.pendentes} pendentes · ${p.falhas} falhas\n\n${notas} avaliações de qualidade · ${filaAtual.pesquisas?.length??0} pesquisas registradas. ${extras}\n\nHoje, ${uso.rpd}/18 solicitações · ${uso.tokens} tokens informados · ${uso.semMedicao} sem medição.\n\n`+
     `Regra automática: ${t.trechos} trechos em ${t.videos} vídeos, para ${t.tecnicas} técnicas · ${t.naoPassaram} vídeos não passaram · ${t.semVerificacao} sem análise ou com consulta vencida\n\n`+
     `Lotes: ${migrados} vínculos migrados · ${recebidos.novos} candidatos novos · ${recebidos.recusados} lotes recusados · ${recebidos.itens} itens recusados\n`+recebidos.motivos.map(m=>m+'\n').join('');
   // Só contagens: o registro da rodada é público e o resumo exige login.

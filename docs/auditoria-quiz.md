@@ -23,3 +23,12 @@ O segundo comando identifica cada pergunta por técnica e ID. Em `contexto`, os 
 Das 2.222 perguntas, 406 compartilharam vocabulário entre opções. Dessas, 87 eram permutações verificadas, restando 319 sugestões de contraste. A origem foi inconclusiva em 1.004 perguntas. O relatório de integridade manteve outras 20 sugestões de quiz e 10 do restante do acervo. Nenhum erro bloqueante foi identificado.
 
 As regras têm vocabulário limitado. Podem deixar passar paráfrases e alternativas plausíveis em situações diferentes. A triagem não certifica a execução técnica nem comprova o que foi mostrado em vídeo.
+
+## Triagem integrada da v127
+
+Use `node tools/videos.mjs integrada` para ver os totais ou acrescente `--json` para consultar os registros individuais localmente. O comando lê a cópia de curadoria selecionada, sem atualizar o YouTube nem chamar o Gemini. Preserve os resultados detalhados no ambiente privado. A aba Quizzes de `node tools/videos.mjs painel` permite filtrar por ação, faixa de qualidade, técnica e vídeo.
+
+- A disponibilidade conta cada vídeo uma vez. Consultas com mais de sete dias precisam de revalidação. Cada combinação de vídeo e técnica recebe sua própria avaliação. Sem demonstração ou com critérios incompletos, o vínculo fica sem nota.
+- A nota usa compatibilidade (30%), clareza (20%), explicação (20%), detalhes (15%), segurança (10%) e áudio (5%). A faixa acompanha o menor valor entre a média arredondada, a compatibilidade e a segurança. A partir de 85 é excelente, de 70 a 84 pede revisão e abaixo de 70 pede alternativa.
+- A prova cega verifica o gabarito da versão atual de uma questão geral. O parecer compara a resposta com uma execução demonstrada. O recorte indica uma referência aprovada da mesma técnica, incluindo o segundo inicial e excluindo o final. São contagens independentes. Uma questão pode passar na prova e ter um parecer divergente.
+- Antes de cada rodada, a automação registra totais e ordena as perguntas elegíveis dentro dos grupos existentes de prioridade. A fila preserva a preferência por selos e exame. Uma versão já respondida não é enviada novamente por causa de um conflito. Edições voltam à fila. O limite continua em uma prova por dia, com até 64 itens, incluindo propostas e respeitando a cota compartilhada. A triagem por si só não altera gabaritos nem publica recortes.

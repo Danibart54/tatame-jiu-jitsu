@@ -11,11 +11,13 @@ export const TAREFA = 'prova-cega';
 const valida = (p) => p.id && !p.origem_quiz && perguntaGeral(p) && p.alternativas?.length === 4;
 
 /** Ordem: técnicas com selo, obrigatórias, resto do exame, demais. Pergunta editada volta para a prova. */
-export function escolher(tecnicas, registro, comSelo = new Set(), limite = POR_DIA) {
+export function escolher(tecnicas, registro, comSelo = new Set(), limite = POR_DIA, prioridades = new Map()) {
   const peso = (t) => comSelo.has(t.id) ? 0 : t.obrigatoria ? 1 : t.bloco <= 10 ? 2 : 3;
-  return tecnicas.toSorted((a, b) => peso(a) - peso(b)).flatMap((t) => (t.perguntas ?? []).filter(valida)
+  return tecnicas.flatMap((t) => (t.perguntas ?? []).filter(valida)
     .map((p) => ({ t, p, versao: versaoPergunta(t.id, p) }))
-    .filter((x) => registro[x.p.id]?.versao !== x.versao)).slice(0, limite);
+    .filter((x) => registro[x.p.id]?.versao !== x.versao || !['confere','diverge','ambigua'].includes(registro[x.p.id]?.estado)))
+    .sort((a,b)=>peso(a.t)-peso(b.t)||(prioridades.get(b.p.id)??0)-(prioridades.get(a.p.id)??0))
+    .slice(0, Math.min(POR_DIA,Math.max(0,limite)));
 }
 
 // Embaralha de forma repetível, para a posição não ajudar.

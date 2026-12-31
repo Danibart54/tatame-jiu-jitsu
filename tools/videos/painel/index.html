@@ -106,13 +106,21 @@
       <p id="resumo-pedagogia"></p>
       <label>Localizar relato de aluno <input type="file" id="relato-aluno" accept=".json,application/json"></label>
       <p id="motivo-relato" role="status"></p>
-      <p>As classificações orientam a revisão do professor. Perguntas gerais independem de um vídeo.</p>
+      <p id="resumo-integrado"></p>
+      <p>A prova cega avalia a resposta sem expor o gabarito. A comparação com o vídeo avalia a execução. Uma divergência pode indicar uma variação técnica.</p>
+      <details><summary>Qualidade por técnica e vídeo</summary>
+        <label>Faixa <select id="faixa-integrada"></select></label>
+        <label>Filtrar por técnica ou vídeo <input type="search" id="busca-integrada"></label>
+        <p id="total-integrado" role="status"></p><div id="lista-integrada"></div>
+        <button id="mais-integrada">Mostrar mais</button>
+      </details>
       <div class="filtros">
         <label>Buscar pergunta <input id="busca-quiz" type="search" placeholder="Texto, técnica ou vídeo"></label>
         <label>Prioridade pedagógica <select id="prioridade-quiz">
           <option value="">Todas</option><option value="alta">Alta</option><option value="media">Média</option>
           <option value="baixa">Baixa</option><option value="sem_alertas">Sem alertas</option>
         </select></label>
+        <label>Próxima ação <select id="acao-integrada"></select></label>
         <label>Classificação <select id="status-quiz" ></select></label>
       </div>
       <p id="resultado-quiz" role="status"></p>

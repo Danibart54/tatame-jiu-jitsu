@@ -1,3 +1,4 @@
+import {integrar} from './videos/integrada.mjs';
 // CLI administrativa local. As chaves só são lidas pelos conectores em operações explícitas.
 import {fileURLToPath} from 'node:url';
 import {curadoria, piloto, ler} from './videos/curadoria.mjs';
@@ -34,7 +35,7 @@ if (process.argv[2] !== 'limites') {
 }
 const situacao=()=>({...cota.resumo(),pendentes:tarefas.ler().pendentes});
 const uso = `node tools/videos.mjs
-  catalogar | revisao-privada | expansao [ID] | resumo | conselho | lacunas [tipo] | memoria [ID ou termo] | painel | indicadores | agentes [perfil ou ID] | piloto-agentes | auditoria [status] | vinculos [--pendentes ou --propostas] | propostas | exportar | cota | cobertura
+  integrada [--json] | catalogar | revisao-privada | expansao [ID] | resumo | conselho | lacunas [tipo] | memoria [ID ou termo] | painel | indicadores | agentes [perfil ou ID] | piloto-agentes | auditoria [status] | vinculos [--pendentes ou --propostas] | propostas | exportar | cota | cobertura
   limites RPM TPM RPD --gratuito
   sincronizar RPD_USADO
   acervo [--aguardar] | andamento
@@ -45,8 +46,13 @@ const uso = `node tools/videos.mjs
   importar caminho/rascunho.json`;
 
 async function executar([acao,...args]) {
-  if(remoto && (!['revisao-privada','expansao','conselho','lacunas','indicadores','agentes','piloto-agentes','painel','auditoria','vinculos','propostas','memoria','resumo','andamento','cota','cobertura'].includes(acao) || !existsSync(join(dir,'fila.json'))))
+  if(remoto && (!['integrada','revisao-privada','expansao','conselho','lacunas','indicadores','agentes','piloto-agentes','painel','auditoria','vinculos','propostas','memoria','resumo','andamento','cota','cobertura'].includes(acao) || !existsSync(join(dir,'fila.json'))))
     throw Error('Fila transferida. Execute node tools/videos/automacao.mjs consultar e use somente comandos de leitura.');
+  if(acao==='integrada'){
+    const {tecnicas,principios}=ler(new URL('../public/data/tecnicas.json',import.meta.url));
+    const r=integrar({tecnicas,principios,lista:banco.listar(),analises:lerAnalises(),provas:ler(new URL('../data/videos/prova-cega.json',import.meta.url))});
+    return console.log(JSON.stringify(args[0]==='--json'?r:r.resumo,null,2));
+  }
   if (acao==='vinculos') {
     if(args.length>1 || (args.length && !['--pendentes','--propostas'].includes(args[0])))
       throw Error('Use vinculos, vinculos --pendentes ou vinculos --propostas.');

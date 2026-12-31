@@ -60,10 +60,10 @@ export function consolidar({lista,progresso,quizzes,propostas,lacunas,tarefas,re
     aprovacoes,lacunas:totais,recomendacoes,usoHoje:cota.uso,tetos:cota.limites};
 }
 
-export function relatorio({tecnicas,lista,lote,cota,tarefas,reservas}) {
+export function relatorio({tecnicas,lista,lote,cota,tarefas,reservas,videosQuiz=lista}) {
   const dados=nome=>lerEstado(new URL('../../public/data/'+nome+'.json',import.meta.url),{});
   const {lacunas,coberturaPosicoes}=analisarBase(tecnicas,lista,dados('posicoes').posicoes,dados('trilhas').sequencia);
   const base={progresso:{...progresso(lista,lote,cota),tecnicas:tecnicas.length},
-    quizzes:auditar(tecnicas,lista),propostas:propostas(lista,lote),lacunas,coberturaPosicoes};
+    quizzes:auditar(tecnicas,videosQuiz),propostas:propostas(lista,lote),lacunas,coberturaPosicoes};
   return {...base,conselho:consolidar({...base,lista,cota,tarefas,reservas})};
 }
