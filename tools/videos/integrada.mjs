@@ -3,7 +3,7 @@ import { combinar } from './quiz-auto.mjs';
 import { auditar } from './auditoria.mjs';
 import { auditarPedagogia } from './pedagogia.mjs';
 import { erroEvidencia, perguntaGeral, versaoPergunta } from './evidencia.mjs';
-import { pesos } from './qualidade.mjs';
+import { pesos, pisoTecnico } from './qualidade.mjs';
 
 const contar = (itens, campo) =>
   Object.fromEntries(Object.entries(Object.groupBy(itens, (x) => x[campo])).map(([k, v]) => [k, v.length]));
@@ -29,7 +29,7 @@ function qualidade(v, t, estado) {
   )
     return { faixa: 'sem_nota', nota: null };
   const nota = Math.round(Object.entries(pesos).reduce((n, [k, p]) => n + p * c[k], 0) / 100);
-  const menor = Math.min(nota, c.seguranca, c.compatibilidade);
+  const menor = pisoTecnico({nota, criterios:c});
   return { nota, faixa: menor < 70 ? 'alternativa' : menor < 85 ? 'revisao' : 'excelente' };
 }
 function checar(t, p, analises) {

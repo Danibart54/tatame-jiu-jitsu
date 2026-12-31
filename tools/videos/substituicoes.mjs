@@ -1,3 +1,4 @@
+import {pisoTecnico} from './qualidade.mjs';
 // A extensão da fila usa o mesmo executor, histórico e reserva prévia do acervo.
 import {propostaAula} from './aulas-guias.mjs';
 import {join} from 'node:path';
@@ -24,9 +25,9 @@ export function propostas(lista,lote) {
         !v || v.status==='rejeitado' || v.status==='indisponivel'?'Descartado':
         v.status==='candidato'?'Revalidar disponibilidade':
         !v.modelo?'A analisar':
-        !trechos.length || qualidade?.nota<70?'Buscar outra fonte':
+        !trechos.length || pisoTecnico(qualidade)<70?'Buscar outra fonte':
         !qualidade?'Sem nota':
-        qualidade.nota<85?'Abaixo da nota automática':'Verificar critérios automáticos');
+        pisoTecnico(qualidade)<85?'Abaixo da nota automática':'Verificar critérios automáticos');
       return {...alvo,candidato,titulo:v?.titulo,canal:v?.canal,url:'https://www.youtube.com/watch?v='+candidato,
         nota:qualidade?.nota,qualidade,trechos,status};
     }).sort((a,b)=>(b.nota??-1)-(a.nota??-1));
@@ -69,7 +70,7 @@ function proximoGuia(lista,lote,guias) {
     const v=porId.get(id);
     const fontes=lista.filter(x=>x.tecnicas.some(t=>t.id===guia.id));
     if (fontes.length!==(id?1:0) || (id && (!v || fontes[0]!==v || v.oficial || v.revisado || ['aprovado','rejeitado'].includes(v.status)))) continue;
-    if (!id || v.status==='indisponivel' || (v.modelo && (v.qualidade?.[guia.id]?.nota<70 || (guia.defende?.length && !propostaAula(v,guia)?.completo) ||
+    if (!id || v.status==='indisponivel' || (v.modelo && (pisoTecnico(v.qualidade?.[guia.id])<70 || (guia.defende?.length && !propostaAula(v,guia)?.completo) ||
         !v.trechos.some(t=>t.tecnica_id===guia.id && t.confianca==='alta' && t.fim_seg-t.inicio_seg<=30)))) {
       return {guia:true, tecnica_id:guia.id, nome:guia.nome, segunda:true, motivo:'Guia sem demonstração compatível'};
     }

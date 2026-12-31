@@ -1,3 +1,4 @@
+import {pisoTecnico} from './qualidade.mjs';
 // Agente 15. Só sugere fontes novas. O resultado da busca não é evidência técnica.
 import {chave, consultarVideos, requisitar} from './apis.mjs';
 
@@ -7,8 +8,10 @@ const idCanal = id => typeof id === 'string' && /^UC[\w-]{22}$/.test(id);
 function problema(v, id) {
   if (v.status === 'indisponivel') return 'Vídeo indisponível';
   if (v.status === 'rejeitado') return 'Rejeitado na revisão humana';
-  const nota = v.qualidade?.[id]?.nota ?? v.complemento?.qualidade?.[id]?.nota;
+  const q = v.qualidade?.[id] ?? v.complemento?.qualidade?.[id];
+  const nota = q?.nota;
   if (Number.isFinite(nota) && nota < 70) return 'Qualidade abaixo de 70';
+  if (!v.analiseVencida && pisoTecnico(q)<70) return 'Segurança ou compatibilidade abaixo de 70';
   // Um candidato ainda não verificado e metadados expirados não indicam remoção.
   const analisado = v.modelo || ['analisado', 'aprovado', 'revisao'].includes(v.status);
   const temTrecho = [v.trechos, v.complemento?.trechos].some(lista => lista?.some(t => t.tecnica_id === id));

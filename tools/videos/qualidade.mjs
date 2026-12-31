@@ -18,9 +18,13 @@ export function formatoQualidade(tecnicas) {
   }}};
 }
 
+// Notas antigas podem ter somente a média. Dimensões ausentes não recebem nota inventada.
+export function pisoTecnico(q) {
+  return Math.min(...[q?.nota,q?.criterios?.seguranca,q?.criterios?.compatibilidade].filter(Number.isFinite));
+}
 function pontuar(criterios,justificativa) {
   const nota=Math.round(chaves.reduce((total,k)=>total+criterios[k]*pesos[k],0)/100);
-  return {nota,criterios,justificativa,classe:nota>=85?'excelente':nota>=70?'revisao':'alternativa'};
+  return {nota,criterios,justificativa,classe:pisoTecnico({nota,criterios})>=85?'excelente':pisoTecnico({nota,criterios})>=70?'revisao':'alternativa'};
 }
 
 function valida(q) {
