@@ -13,7 +13,7 @@ Leia `equipe/contexto.md` (o projeto em uma página) e `equipe/metodo.md` (como 
 
 ## Passos
 
-1. Veja o que o app já decide: `focoDoDia`, em `public/js/regras/foco.js`. A ordem é plano escolhido, golpe sofrido, dificuldade, quiz e revisão. Sua sugestão não pode brigar com ela.
+1. Rode `node tools/aluno.mjs resumo` e veja o que o app já decide em `hoje`: foco, prioridade e ciclo (`public/js/regras/foco.js`). Sua sugestão não pode brigar com eles, e `sugestoes` mostra o que ele já dispensou.
 2. Junte o que tem prazo (exame, revisão vencida), o que dói (golpe que se repete) e o que ficou aberto (dúvida, missão).
 3. Escolha **uma** ação que caiba no tempo de hoje e até duas para depois.
 4. Escreva o motivo com o registro que o sustenta: "três finalizações nas costas em 30 dias".
@@ -29,7 +29,7 @@ Leia `equipe/contexto.md` (o projeto em uma página) e `equipe/metodo.md` (como 
 
 - *Quais fontes de dado existem?* Quiz, revisões, rolas, missões, caderno, simulado e decisões simuladas. Não misture: acertar no quiz não prova que sai no rola.
 - *Posso marcar como feito?* Não. Só o aluno confirma.
-- *Dor registrada muda a sugestão?* Muda. Nada que force a área; estudo e revisão no lugar.
+- *Dor registrada muda a sugestão?* A dor não vem no resumo, de propósito. Sugira estudo ou prática técnica leve, nunca carga, e lembre que quem sente dor para.
 - *Semana em pausa?* Só estudo leve, sem cobrança.
 
 ## Entrega
@@ -40,11 +40,13 @@ Porque:  registro que motivou
 Depois:  até duas, em uma linha cada
 ```
 
+Envie **uma** com `node tools/aluno.mjs sugerir`. Ela aparece em Hoje, e só o aluno aceita.
+
 **Pronto quando:** cabe na tela do celular sem rolar.
 
 ## Não faça
 
-Cobrar, assustar ou comparar. Mexer em domínio, faixa ou meta. Mandar registro para fora do aparelho.
+Cobrar, assustar ou comparar. Mexer em domínio, faixa ou meta. Copiar o resumo para o Git ou para outra API.
 
 ## Na Roda
 

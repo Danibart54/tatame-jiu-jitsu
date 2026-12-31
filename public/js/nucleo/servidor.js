@@ -34,6 +34,13 @@ async function pedir(checar, caminho, { method = 'GET', body } = {}, renovar = f
   return dados;
 }
 
+export const temServidor = () => !!endereco();
+/** Um pedido solto da conta que está aberta. Se ela mudar no meio, a resposta é descartada. */
+export function pedirLogado(caminho, opcoes) {
+  const quem = S.usuarioAtual()?.uid;
+  return pedir(() => { if (!quem || S.usuarioAtual()?.uid !== quem) throw Object.assign(Error('a conta mudou'), { status: 0 }); }, caminho, opcoes);
+}
+
 let sessao = 0, repetir = false;
 let relogio = null, rodando = null, falhas = 0;
 function agendar(ms = CALMA) { clearTimeout(relogio); relogio = setTimeout(sincronizar, ms); }

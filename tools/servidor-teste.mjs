@@ -14,6 +14,12 @@ export function criarServidor() {
     if (!uid) return erro(401);
     const c = conta(uid), ano = /^\/me\/state\/archive\/(20\d\d)$/.exec(caminho)?.[1];
     if (metodo === 'GET' && caminho === '/me/state/version') return { status: 200, dados: { version: c.version, archives: Object.entries(c.anos).map(([a, v]) => ({ year: +a, version: v.version })) } };
+    // O contrato de verdade destas rotas é testado em apps/api/test/agents.test.cjs.
+    const a = c.agentes ??= { on: false, sugestoes: [] }, decisao = /^\/me\/agents\/suggestions\/([\w-]+)$/.exec(caminho)?.[1];
+    if (caminho === '/me/agents') { if (metodo === 'DELETE') a.on = false; return { status: 200, dados: { on: a.on, createdAt: null, lastUsedAt: null } }; }
+    if (caminho === '/me/agents/key') { a.on = true; return { status: 201, dados: { key: 'tatame_agente_teste' } }; }
+    if (caminho === '/me/agents/suggestions') return { status: 200, dados: a.sugestoes.filter((s) => s.status === 'pending') };
+    if (decisao) { const s = a.sugestoes.find((x) => x.id === decisao); if (!s) return erro(404); if (s.status === 'pending') s.status = corpo.status; return { status: 201, dados: s }; }
     if (caminho !== '/me/state' && !ano) return erro(404);
     const linha = ano ? c.anos[ano] ?? { version: 0, body: null } : c;
     if (metodo === 'GET') return { status: 200, dados: { version: linha.version, body: linha.body, updatedAt: null } };
@@ -29,7 +35,7 @@ export function criarServidor() {
 /** O mesmo servidor atrás de uma porta, para o navegador. */
 export async function abrirServidor(s = criarServidor()) {
   const http = createServer(async (q, r) => {
-    const cab = { 'access-control-allow-origin': q.headers.origin ?? '*', 'access-control-allow-headers': 'Authorization, Content-Type', 'access-control-allow-methods': 'GET, PUT', 'content-type': 'application/json' };
+    const cab = { 'access-control-allow-origin': q.headers.origin ?? '*', 'access-control-allow-headers': 'Authorization, Content-Type', 'access-control-allow-methods': 'GET, PUT, POST, DELETE', 'content-type': 'application/json' };
     if (q.method === 'OPTIONS') { r.writeHead(204, cab).end(); return; }
     let t = ''; for await (const p of q) t += p;
     const { status, dados } = await s.atender(/^Bearer (.+)$/.exec(q.headers.authorization ?? '')?.[1], q.method, q.url.replace(/^\/api\/v1/, ''), t ? JSON.parse(t) : null);

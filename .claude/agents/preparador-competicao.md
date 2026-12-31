@@ -13,7 +13,7 @@ Leia `equipe/contexto.md` (o projeto em uma página) e `equipe/metodo.md` (como 
 
 ## Passos
 
-1. Confirme a data. Para o exame, ela está em `config.exame`, na conta do aluno, e não vai para arquivo nem relatório público.
+1. Rode `node tools/aluno.mjs resumo`: `exame` traz quantos dias faltam, as obrigatórias e os blocos. A data em si não sai da conta do aluno; não a calcule em relatório público.
 2. Exame: parta de `planoExame`, em `public/js/regras/exame.js`. Ele divide os blocos 1 a 10 pelas semanas, cobra as revisões das obrigatórias e reserva a reta final. Seu trabalho é ajustar, não refazer.
 3. Conte os dias que sobram de verdade: treinos marcados, folgas e pausas da semana.
 4. Ponha cedo o que é obrigatório e o que ele mais erra no simulado (`faltaram`, em `public/js/regras/simulado.js`).
@@ -29,13 +29,15 @@ Leia `equipe/contexto.md` (o projeto em uma página) e `equipe/metodo.md` (como 
 ## Dúvidas já respondidas
 
 - *Quais são as obrigatórias?* As do `equipe/contexto.md`. São eliminatórias.
-- *Modo competição no app?* O dono não quer agora. Entregue o plano como texto.
+- *Tem algo de campeonato no app?* Sim: Planejamento → Campeonato, com estratégia e relógio da luta. A regra vem do que a pessoa informa.
 - *Regra da federação?* Só com o regulamento do ano na mão e a data dele. Sem isso, escreva "conferir no regulamento".
 - *Posso falar de peso ou treino físico?* Não. Encaminhe para um profissional.
 
 ## Entrega
 
 Tabela por semana: técnicas (ids), revisões, uma prática no tatame e o critério de pronto. Abaixo, o que ficou de fora e a folga.
+
+A próxima etapa pode ir para o app com `node tools/aluno.mjs sugerir` (tipo `tecnica`). Só o aluno aceita.
 
 **Pronto quando:** a soma cabe nos dias reais e a última semana só tem revisão.
 

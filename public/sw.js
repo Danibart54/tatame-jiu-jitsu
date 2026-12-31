@@ -1,12 +1,12 @@
 // Service worker: app instalável e utilizável offline (os vídeos precisam de internet).
-const VERSAO = 'tatame-v127-08ef3b20f8';
+const VERSAO = 'tatame-v128-08ef3b20f8';
 const ARQUIVOS = [
   // Página e aparência
   './', 'fonts/archivo.woff2', 'icons/icone-192.png', 'icons/icone-512.png', 'icons/icone.svg', 'index.html', 'manifest.webmanifest',
   // Núcleo
-  'js/nucleo/armazenamento.js', 'js/nucleo/chaves.js', 'js/nucleo/comparar.js', 'js/nucleo/dados.js', 'js/nucleo/datas.js', 'js/nucleo/espelho.js',
-  'js/nucleo/estado.js', 'js/nucleo/firebase-config.js', 'js/nucleo/graficos.js', 'js/nucleo/leitor.js', 'js/nucleo/lembrete-config.js',
-  'js/nucleo/lembrete.js', 'js/nucleo/limpar.js', 'js/nucleo/linguagem.js', 'js/nucleo/pacote.js', 'js/nucleo/player.js',
+  'js/nucleo/agentes.js', 'js/nucleo/armazenamento.js', 'js/nucleo/chaves.js', 'js/nucleo/comparar.js', 'js/nucleo/dados.js', 'js/nucleo/datas.js',
+  'js/nucleo/espelho.js', 'js/nucleo/estado.js', 'js/nucleo/firebase-config.js', 'js/nucleo/graficos.js', 'js/nucleo/leitor.js',
+  'js/nucleo/lembrete-config.js', 'js/nucleo/lembrete.js', 'js/nucleo/limpar.js', 'js/nucleo/linguagem.js', 'js/nucleo/pacote.js', 'js/nucleo/player.js',
   'js/nucleo/professor-config.js', 'js/nucleo/professor-ia.js', 'js/nucleo/relatar.js', 'js/nucleo/rotas.js', 'js/nucleo/servidor-config.js',
   'js/nucleo/servidor.js', 'js/nucleo/sessao.js', 'js/nucleo/sincronizacao.js', 'js/nucleo/sorteio.js', 'js/nucleo/tema.js', 'js/nucleo/ui.js',
   'js/nucleo/versao.js', 'js/nucleo/video.js',
@@ -17,8 +17,8 @@ const ARQUIVOS = [
   'js/regras/filmar.js', 'js/regras/foco.js', 'js/regras/folha.js', 'js/regras/laboratorio.js', 'js/regras/manutencao.js', 'js/regras/mapa-jogo.js',
   'js/regras/mapa-posicoes.js', 'js/regras/missoes.js', 'js/regras/mobilidade-dados.js', 'js/regras/padroes.js', 'js/regras/planejamento.js',
   'js/regras/preparacao.js', 'js/regras/pretreino.js', 'js/regras/professor-ia.js', 'js/regras/professor-particular.js', 'js/regras/professor.js',
-  'js/regras/rascunho-treino.js', 'js/regras/revisar-rola.js', 'js/regras/rolas.js', 'js/regras/semana.js', 'js/regras/simulado.js',
-  'js/regras/sinta.js', 'js/regras/termos.js', 'js/regras/treinador.js',
+  'js/regras/rascunho-treino.js', 'js/regras/resumo-agentes.js', 'js/regras/revisar-rola.js', 'js/regras/rolas.js', 'js/regras/semana.js',
+  'js/regras/simulado.js', 'js/regras/sinta.js', 'js/regras/termos.js', 'js/regras/treinador.js',
   // Jogos e boneco
   'js/jogos/acervo.js', 'js/jogos/apoios.js', 'js/jogos/atlas.js', 'js/jogos/baralho.js', 'js/jogos/boneco.js', 'js/jogos/boneco3d.js',
   'js/jogos/capas-exame.js', 'js/jogos/cena.js', 'js/jogos/comparar.js', 'js/jogos/conserta.js', 'js/jogos/detalhe-worker.js', 'js/jogos/detalhe.js',

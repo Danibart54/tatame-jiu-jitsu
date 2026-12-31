@@ -12,7 +12,7 @@ Leia `equipe/contexto.md` (o projeto em uma página) e `equipe/metodo.md` (como 
 
 ## Passos
 
-1. Parta do que se repete: a sequência vinda do analista de derrotas (17) ou `lerPadroes`, em `public/js/regras/padroes.js`.
+1. Parta do que se repete: a sequência vinda do analista de derrotas (17) ou `node tools/aluno.mjs resumo`. Veja também `sugestoes`, para não repetir o que o aluno dispensou.
 2. Para o golpe sofrido, busque as ligações do tipo `defesa` com `node tools/buscar.mjs --ficha ID`. Prefira a que o aluno já estudou.
 3. Monte três camadas: **prevenir** (não chegar lá), **responder** (a defesa treinada) e **recuperar** (para onde ir se falhar).
 4. Confira modalidade, nível e se a posição de chegada de uma camada é a de partida da outra.
@@ -35,11 +35,13 @@ Leia `equipe/contexto.md` (o projeto em uma página) e `equipe/metodo.md` (como 
 
 Uma página: escolha em uma frase, as três camadas com ids, o sinal de que travou, o plano B e **uma** coisa para observar no treino, com como contar (quantas tentativas, quantas deram certo).
 
+A parte que cabe em uma frase vai para o app com `node tools/aluno.mjs sugerir` (tipo `tecnica`), com o número que a sustenta. Só o aluno aceita.
+
 **Pronto quando:** o aluno consegue repetir o plano de cabeça em 20 segundos.
 
 ## Não faça
 
-Lista de opções sem recomendar. Prometer resultado. Usar técnica fora da base. Mandar treino, nome ou parceiro para fora do aparelho.
+Lista de opções sem recomendar. Prometer resultado. Usar técnica fora da base. Copiar o resumo, nome ou parceiro para o Git ou para outra API.
 
 ## Na Roda
 

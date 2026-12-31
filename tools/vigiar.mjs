@@ -13,6 +13,7 @@ export const PADROES = [
   ['chave privada', /-----BEGIN [A-Z ]*PRIVATE KEY-----|"private_key"\s*:\s*"[^"]{20}/],
   ['conta de serviço', /[\w-]+@[\w-]+\.iam\.gserviceaccount\.com/],
   ['chave do Google', /AIza[\w-]{35}/],
+  ['chave dos agentes', /tatame_agente_[\w-]{43}/],
   ['chave do GitHub', /\bgh[pousr]_[A-Za-z0-9]{30,}|\bgithub_pat_\w{30,}/],
   ['chave de API', /\bsk-[A-Za-z0-9_-]{24,}|\bxox[abp]-[\w-]{12,}|\bAKIA[A-Z0-9]{16}\b/],
   ['e-mail pessoal', /(?<![\w.+-])(?!(?:seu|sua|voce|nome|email|exemplo|fulano)[\w.-]*@)[\w.+-]+@(?:gmail|hotmail|outlook|yahoo|icloud|live|bol|uol)\.com(?:\.br)?\b/i],

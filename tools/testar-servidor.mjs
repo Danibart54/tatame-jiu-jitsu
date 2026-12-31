@@ -64,6 +64,33 @@ try {
   await conferir(`JSON.parse(localStorage.getItem('tatame.nuvem.teste.dados') ?? '{}').treinos?.some((t) => t.id === 'outro-aparelho')`);
   console.log('  ✓ o que outro aparelho enviou chega aqui e segue para o Firestore');
 
+  // Agentes: a chave nasce no app, a sugestão aparece em Hoje e só muda algo com o toque.
+  await conferir(`document.querySelector('[data-agentes="desligado"]')`);
+  await js(`document.querySelector('[data-criar-chave]').click()`);
+  await conferir(`document.querySelector('[data-chave]')?.textContent.startsWith('tatame_agente_') && document.querySelector('[data-agentes="ligado"]')`);
+  assert.ok(!await js(`Object.values(localStorage).some((v) => v.includes('tatame_agente_'))`), 'a chave não fica no aparelho');
+  if (servidor.conta) {
+    const texto = { agent: 'estrategista', reason: 'Três armlocks sofridos em 30 dias.', status: 'pending', createdAt: new Date().toISOString() };
+    servidor.conta('teste').agentes.sugestoes.push({ ...texto, id: 'ruim', kind: 'tecnica', target: 'ZZ99', title: 'Ficha que não existe' }, { ...texto, id: 's1', kind: 'tecnica', target: 'S15', title: '<img src=x onerror=window.furou=1>' }, { ...texto, id: 's2', kind: 'ciclo', target: 'saidas', title: 'Duas semanas de saídas' });
+    await js(`import('./js/nucleo/agentes.js').then((A) => A.atualizarAgentes(true)).then(() => { location.hash = '#/hoje'; })`);
+    await conferir(`document.querySelector('[data-sugestao="tecnica"] h3')?.textContent.startsWith('<img')`);
+    assert.ok(!await js('window.furou'), 'texto de fora não vira código');
+    const plano = `Object.values(JSON.parse(localStorage.getItem('tatame.progresso.v1')).planos ?? {}).some((p) => p.tecnicaId === 'S15')`;
+    assert.ok(!await js(plano), 'nada muda antes do toque');
+    await js(`document.querySelector('[data-aceitar-sugestao]').click()`);
+    await conferir(plano);
+    await conferir(`document.querySelector('[data-sugestao="ciclo"]')`);
+    await js(`document.querySelector('[data-dispensar-sugestao]').click()`);
+    await conferir(`!document.querySelector('[data-sugestao]')`);
+    await js('new Promise((ok) => setTimeout(ok, 1500))');
+    assert.deepEqual(servidor.conta('teste').agentes.sugestoes.map((s) => s.status), ['pending', 'accepted', 'dismissed']);
+    await js(`location.hash = '#/progresso#ajustes'`);
+    await conferir(`document.querySelector('[data-desligar-agentes]')`);
+    await js(`document.querySelector('[data-desligar-agentes]').click()`);
+    await conferir(`document.querySelector('[data-agentes="desligado"]')`);
+  }
+  console.log('  ✓ agentes: chave criada no app, sugestão só vale com o toque, e desligar corta');
+
   if (servidor.derrubar) {
     servidor.derrubar(true); await agora();
     await conferir(`${cartao}?.dataset.servidor === 'esperando'`);

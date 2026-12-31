@@ -30,6 +30,8 @@ Uma pessoa só: o dono, que é aluno, estuda sozinho e tem exame de faixa pela f
 | Fila de quiz e selo | `node tools/quiz-qualidade.mjs` |
 | O que já se decidiu | `decisions/regras-do-dono.md`, depois `decisions/<data>.md` |
 | Memória dos vídeos | `node tools/videos.mjs memoria ID` |
+| O que o aluno fez, em números | `node tools/aluno.mjs resumo` (ADR 020). Sem caderno, dor, nomes nem datas. Nunca copie para o Git |
+| Deixar uma sugestão para o aluno | `node tools/aluno.mjs sugerir '{…}'`, depois de `sugestoes`. Só ele aceita |
 | Regras do app em código | `public/js/regras/` (funções puras, com teste em `tools/testes/`) |
 | O app em celular lento e sem internet | `node tools/medir-uso.mjs` |
 | Leitor de tela, teclado e contraste | `node tools/medir-acesso.mjs` |
