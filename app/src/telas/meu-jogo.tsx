@@ -1,3 +1,4 @@
+import {Sequencia} from '../pecas/Sequencia';
 // Progresso → Meu jogo: o plano que o aluno monta, o que os registros dizem dele e os mapas.
 import { base, buscar, buscarGuias, posicaoDoTexto, tecnica } from '@tatame/nucleo/dados.js';
 import { hoje, somarDias } from '@tatame/nucleo/datas.js';
@@ -62,7 +63,7 @@ function Criador() {
           {!sugestoes.length && !coberta && <p className="apoio mt-2">Sem novas opções confirmadas para este passo. Combine a próxima ação com seu professor.</p>}
           {revisar?.id === atual && <p className="mt-3"><strong>Na próxima prática</strong><br />{t.dica_drill || t.pontos_atencao?.[0] || t.cuidado || t.passos?.[0]}<span className="apoio mt-1 block">Com supervisão, registre se saiu ou quase saiu. Pare ao primeiro sinal de dor ou desistência.</span></p>}
           <div className="mt-2 flex flex-wrap gap-x-4"><Atalho tom="texto" href={link(t.id)}>Estudar</Atalho><Botao tom="texto" data-trocar onClick={() => pedir('Substituir e manter continuações', (id) => editar(id, no.pai, no.id))}>Trocar técnica</Botao><Botao tom="texto" data-remover onClick={excluir}>Excluir ramo</Botao></div>
-          {caminho.length > 1 && <Dobra titulo="Estudar caminho até aqui"><ol>{caminho.map((n) => <li key={n.id}><a href={link(n.tecnicaId)}>{nome(n)}</a></li>)}</ol></Dobra>}</div></div>}
+          {caminho.length > 1 && <Dobra titulo="Estudar caminho até aqui"><Sequencia key={caminho.map(n=>n.tecnicaId).join()} lista={caminho.map(n=>tecnica(n.tecnicaId)).filter(Boolean)}/><ol>{caminho.map((n) => <li key={n.id}><a href={link(n.tecnicaId)}>{nome(n)}</a></li>)}</ol></Dobra>}</div></div>}
     </Peca>
   );
 }

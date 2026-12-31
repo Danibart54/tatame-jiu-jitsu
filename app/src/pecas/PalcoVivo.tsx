@@ -8,7 +8,8 @@ import { cx } from './pecas';
 const PASSO = 1150, PARADA = 420;
 
 /** A técnica acontecendo: os dois bonecos fazem o movimento uma vez e param no fim. Arrastar gira; o botão repete. */
-export function PalcoVivo({ t, className, proporcao = 0.66, inicial=false, fallback }: { inicial?:boolean; fallback?: React.ReactNode; t: any; className?: string; proporcao?: number }) {
+export function PalcoVivo({ t, className, proporcao = 0.66, inicial=false, fallback, aoTerminar }: { aoTerminar?:()=>void; inicial?:boolean; fallback?: React.ReactNode; t: any; className?: string; proporcao?: number }) {
+  const fim=useRef(aoTerminar);fim.current=aoTerminar;
   const ref = useRef<HTMLDivElement>(null), repetir = useRef<() => void>(() => {});
   const [pronto, setPronto] = useState(false), [andando, setAndando] = useState(false);
   useEffect(() => {
@@ -36,7 +37,7 @@ export function PalcoVivo({ t, className, proporcao = 0.66, inicial=false, fallb
           if (casa.checkVisibility?.()===false || casa.getBoundingClientRect().bottom<0 || casa.getBoundingClientRect().top>innerHeight){setAndando(false);return;}
           // O horário do primeiro quadro pode preceder a chamada a performance.now().
           const tempo = Math.max(0, agora - inicio);
-          if (tempo >= total) { vista.mostrar(poses.at(-1)); setAndando(false); return; }
+          if (tempo >= total) { vista.mostrar(poses.at(-1)); setAndando(false); fim.current?.(); return; }
           const i = Math.floor(tempo / (PASSO + PARADA)), u = Math.min(1, (tempo % (PASSO + PARADA)) / PASSO);
           if (u < 1 || tempo % (PASSO + PARADA) < PASSO + 40) vista.mostrar(transicao(poses[i], poses[i + 1], u * u * u * (10 + u * (6 * u - 15)), memoria), { movendo: true });
           quadro = requestAnimationFrame(passo);

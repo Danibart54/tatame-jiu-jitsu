@@ -25,7 +25,7 @@ function Relogio({ segundos, esgotar }: { segundos: number; esgotar: () => void 
 import {PalcoVivo} from '../pecas/PalcoVivo';
 export default function Simulador({param=''}:{param?:string}) {
   const rival=Object.hasOwn(estilos,param)?param:'pressao';
-  const [vista,ver]=useState(true);
+  const [vista,ver]=useState(true),[auto,seguir]=useState(false);
   const historico: any[] = E.obter().simulacoes ?? [], [estilo, setEstilo] = useState(rival), [nivel, setNivel] = useState<number>(() => Number(nivelSugerido(historico, rival))), [partida, setPartida] = useState(''), [tempo, setTempo] = useState(false);
   const [aviso, setAviso] = useState(''), [abrindo, setAbrindo] = useState(false), [passos, setPassos] = useState<any[] | null>(null), [jogadas, setJogadas] = useState<Jogada[]>([]), [vendo, setVendo] = useState(false), casa = useRef<HTMLDivElement>(null), vivo = useRef(true);
   useEffect(() => { vivo.current = true; return () => { vivo.current = false; }; }, []);
@@ -52,6 +52,11 @@ export default function Simulador({param=''}:{param?:string}) {
   };
 
   if (!passos) {
+    const recentes=historico.slice(-20)
+    const rivalFoco=Object.keys(ESTILOS).map(id=>{
+      const jogos=recentes.filter(s=>s.estilo===id&&s.total>0)
+      return {id,n:jogos.length,taxa:jogos.reduce((s,j)=>s+j.acertos,0)/jogos.reduce((s,j)=>s+j.total,0)}
+    }).filter(r=>r.n).sort((a,b)=>a.taxa-b.taxa)[0]
     const lista = historico.filter((s) => s.estilo === estilo), ultimo = lista.at(-1);
     return (
       <Tela><div ref={casa} className="sim41"><Cabeca titulo={<span tabIndex={-1} data-foco>Simulador de combate</span>} voltar={['#/jogar', 'Jogar']}><p>Leia a reação do parceiro e decida como seguir. Cada erro abre um desafio de recuperação na mesma técnica.</p></Cabeca>
@@ -59,6 +64,8 @@ export default function Simulador({param=''}:{param?:string}) {
           <fieldset className="!m-0"><legend className="text-xl font-bold">Escolha seu adversário</legend><div className="grid gap-1 sm:grid-cols-3">{Object.entries(ESTILOS).map(([id, e]: any) => (
             <label key={id} className={cx('flex cursor-pointer flex-col gap-1 rounded-peca p-4 focus-within:outline-3 focus-within:outline-[var(--foco)]', id === estilo ? 'bg-sol text-sobre-sol' : 'bg-peca')}><input type="radio" name="estilo" value={id} checked={id === estilo} onChange={() => { setEstilo(id); setNivel(Number(nivelSugerido(historico, id))); setPartida(''); }} className="visual-oculto" /><strong className="text-lg leading-tight font-bold">{e.nome}</strong><span className="text-[.9375rem] leading-snug">{e.plano}</span></label>))}</div></fieldset>
           <Peca className="grid gap-4">
+            {rivalFoco&&<Botao type="button" tom="texto" onClick={()=>{setEstilo(rivalFoco.id);setNivel(Number(nivelSugerido(historico,rivalFoco.id)));setPartida('')}}>Treinar dificuldade · {ESTILOS[rivalFoco.id].nome} ({Math.round(rivalFoco.taxa*100)}% em {rivalFoco.n} partidas)</Botao>}
+            {vista&&<label className="flex min-h-11 items-center gap-2"><input type="checkbox" checked={auto} onChange={e=>seguir(e.target.checked)}/>Avançar após a demonstração 3D</label>}
             <label className="font-semibold">Ritmo da sequência<select value={nivel} onChange={(e) => { setNivel(Number(e.target.value)); setPartida(''); }}>{Object.entries(NIVEIS).map(([i, n]: any) => <option key={i} value={i}>{n.nome} · {n.total} decisões</option>)}</select></label>
             <label className="font-semibold">Posição de partida<select value={partida} disabled={!opcoes.length} onChange={(e) => setPartida(e.target.value)}>{!!opcoes.length && <option value="">Adaptativa · {opcoes[0].t.nome}</option>}{opcoes.map((o) => <option key={o.t.id} value={o.t.id}>{o.t.nome}</option>)}</select></label>
             <p className="apoio m-0">{opcao ? (partida ? opcao.t.posicao_partida : opcao.motivo) : 'Escolha outro estilo ou ritmo para seu foco.'}</p>
@@ -76,7 +83,7 @@ export default function Simulador({param=''}:{param?:string}) {
     const j = jogadas.at(-1)!, alt = j.pergunta.alternativas, acabou = jogadas.length === passos.length;
     return <Tela estreita><div ref={casa}><TopoJogo sair={[sair, 'Sair']} />{placar}<Peca><h2 tabIndex={-1} data-foco>{j.acertou ? 'Boa leitura!' : j.escolha === null ? 'Tempo esgotado' : 'Reveja a decisão'}</h2>
       {j.escolha !== null && <p>Você escolheu <strong>{alt[j.escolha]}</strong></p>}<p>{j.consequencia}</p>{!j.acertou && <><h3>{alt[j.pergunta.correta]}</h3><p>{j.ajuste}</p></>}
-      {vista && <div className="mb-8"><PalcoVivo className="palco-contido" t={j.t} key={j.t.id}/></div>}
+      {vista && <div className="mb-8"><PalcoVivo className="palco-contido" t={j.t} aoTerminar={()=>{if(auto)setVendo(false)}} key={j.t.id}/></div>}
       <a className="block py-3" href={`#/arvore/${j.t.id}`}>Explorar alternativas na árvore</a>
       <Botao largo alto data-avancar onClick={() => setVendo(false)}>{acabou ? 'Ver resultado' : (decisao(passos, jogadas) as any).recuperacao ? 'Recuperar posição' : 'Seguir a sequência'}</Botao></Peca></div></Tela>;
   }

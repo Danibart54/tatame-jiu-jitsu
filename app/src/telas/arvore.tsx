@@ -1,3 +1,4 @@
+import {Sequencia} from '../pecas/Sequencia';
 import { guiasDefesa, NOMES_MODALIDADE } from '@tatame/nucleo/dados.js';
 import * as E from '@tatame/nucleo/estado.js';
 import { caminhoArvore, enderecoArvore, planoB, RAMOS, ramosArvore } from '@tatame/regras/arvore.js';
@@ -29,6 +30,7 @@ export default function Arvore({ param = 'G02' }: Props) {
       <Cabeca titulo="Árvore de decisões" voltar={['#/estudar', 'Estudar']}><Botao tom="contorno" className="mt-2" data-arv-busca onClick={async () => { const id = await pedirTecnica('Novo ponto de partida'); if (id) irPara(`#/arvore/${encodeURIComponent(id)}`); }}><Icone nome="busca" />Escolher outra técnica</Botao></Cabeca>
       {!atual ? <p role="status">Técnica não encontrada. Escolha um novo ponto de partida.</p> : <>
         {caminho.length !== param.split('~').length && <p role="status">O caminho mudou ou saiu do seu foco. Exibindo a última etapa disponível.</p>}
+        {caminho.length>1&&<details><summary>Reproduzir caminho em 3D</summary><Sequencia key={param} lista={caminho}/></details>}
         {caminho.length > 1 && <nav aria-label="Caminho explorado" className="mb-4 flex flex-wrap items-center gap-2"><Atalho tom="leve" href={enderecoArvore(caminho.slice(0, -1))}><Icone nome="voltar" />Voltar um passo</Atalho>{caminho.map((t, i) => i === caminho.length - 1 ? <strong key={t.id} aria-current="page">{t.nome}</strong> : <span key={t.id} className="flex items-center gap-2"><a className="inline-flex min-h-11 items-center" href={enderecoArvore(caminho.slice(0, i + 1))}>{t.nome}</a><span aria-hidden="true">›</span></span>)}</nav>}
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:items-start">
           <article className="lg:sticky lg:top-6"><Peca fundo="placa"><div className="mb-3 flex flex-wrap items-center gap-3 [&_.nivel]:text-white"><Nivel n={atual.nivel} /><Modalidade t={atual} /></div>

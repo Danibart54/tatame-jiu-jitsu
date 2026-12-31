@@ -1,5 +1,5 @@
 // Service worker: app instalável e utilizável offline (os vídeos precisam de internet).
-const VERSAO = 'tatame-v120-08ef3b20f8';
+const VERSAO = 'tatame-v121-08ef3b20f8';
 const ARQUIVOS = [
   // Página e aparência
   './', 'fonts/archivo.woff2', 'icons/icone-192.png', 'icons/icone-512.png', 'icons/icone.svg', 'index.html', 'manifest.webmanifest',
@@ -31,8 +31,8 @@ const ARQUIVOS = [
   'app/estudar.js', 'app/exame3d.js', 'app/filmar.js', 'app/filme.js', 'app/folha.js', 'app/folha2.js', 'app/guias.js', 'app/jogar.js',
   'app/laboratorio.js', 'app/leitura.js', 'app/luta.js', 'app/lutas.js', 'app/mobilidade.js', 'app/na-aula.js', 'app/placar.js', 'app/planejamento.js',
   'app/posicoes.js', 'app/Preparacao.js', 'app/pretreino.js', 'app/principio.js', 'app/professor.js', 'app/progresso.js', 'app/registrar.js',
-  'app/Relogio.js', 'app/roleta.js', 'app/semana.js', 'app/sentir.js', 'app/simulador.js', 'app/sinta.js', 'app/tecnica.js', 'app/trilha.js',
-  'app/Video.js',
+  'app/Relogio.js', 'app/roleta.js', 'app/semana.js', 'app/sentir.js', 'app/Sequencia.js', 'app/simulador.js', 'app/sinta.js', 'app/tecnica.js',
+  'app/trilha.js', 'app/Video.js',
   // Dados
   'data/atlas.json', 'data/biblioteca.json', 'data/bonecos-01.json', 'data/bonecos-02.json', 'data/bonecos-03.json', 'data/bonecos-04.json',
   'data/bonecos-05.json', 'data/bonecos-06.json', 'data/bonecos-07.json', 'data/bonecos-08.json', 'data/bonecos-09.json', 'data/bonecos-10.json',

@@ -103,5 +103,17 @@ export default function Conserta({ param = '' }: Props) {
       <ParaRever titulo="Rever o movimento" ids={[...new Set<string>(lista.filter((_, k) => resultados[k] === 'viu').map((x) => x.tecnica_id))]} />
       <div className="mt-4 flex flex-wrap gap-2"><Botao data-outra onClick={() => { setI(0); setResultados([]); setRodada(rodada + 1); }}>Outra rodada</Botao><Atalho tom="leve" href="#/jogar">Voltar a Jogar</Atalho></div><TreinoLivre /></div></Tela>;
   }
-  return <Tela estreita><div ref={casa}><Exercicio key={`${rodada}-${i}`} x={lista[i]} banco={banco} onde={`${i + 1} de ${lista.length}`} ultimo={i === lista.length - 1} fechar={(r) => { E.registrarConserto(lista[i].id, r); setResultados([...resultados, r]); }} seguir={() => setI(i + 1)} /></div></Tela>;
+  return <Tela estreita><div ref={casa}><Exercicio key={`${rodada}-${i}`} x={lista[i]} banco={banco} onde={`${i + 1} de ${lista.length}`} ultimo={i === lista.length - 1} fechar={(r) => { E.registrarConserto(lista[i].id, r); setResultados([...resultados, r]); }} seguir={() => setI(i + 1)} /><Biblioteca banco={banco}/></div></Tela>;
 }
+function Biblioteca({banco}:{banco:any}){
+const [id,escolher]=useState(''),[aberta,abrir]=useState(false)
+const antes=useRef<HTMLCanvasElement>(null),depois=useRef<HTMLCanvasElement>(null)
+const x=banco.consertos.find((c:any)=>c.id===id)??banco.consertos[0]
+useEffect(()=>{if(!aberta||!x)return
+pintarCena(antes.current!,C.poseErrada(x,banco.poses),{vista:x.vista})
+pintarCena(depois.current!,banco.poses[x.pose],{vista:x.vista})
+},[aberta,x,banco])
+if(!x)return null
+return <details className="mt-6" onToggle={e=>abrir(e.currentTarget.open)}><summary>Biblioteca de erros · comparar posições</summary>
+<select className="w-full" aria-label="Escolher correção" value={x.id} onChange={ev=>escolher(ev.target.value)}>{banco.consertos.map((c:any)=><option key={c.id} value={c.id}>{tecnica(c.tecnica_id)?.nome} · passo {c.passo+1} · {C.PONTOS[c.errado.ponto as keyof typeof C.PONTOS]}</option>)}</select>
+<div className="grid gap-2 sm:grid-cols-2">{[antes,depois].map((ref,i)=><figure key={i} className="m-0"><figcaption>{i?'Correção':'Erro'}</figcaption><canvas ref={ref} className="w-full aspect-[8/5]" /></figure>)}</div><p>{x.porque}</p></details>}
