@@ -59,6 +59,8 @@ Para dados do aluno, envie `Authorization: Bearer <ID token do Firebase>`. Use o
 | Histórico | GET /quizzes/attempts |
 | Treino | GET e POST /training, GET, PATCH e DELETE /training/{id} |
 | Evolução | GET /progress, /knowledge-map, /recommendations, /graduation |
+| Agentes, com a chave do aluno | GET /agents/brief, GET e POST /agents/suggestions ([ADR 020](../../docs/adr/020-agentes-leem-um-resumo.md)) |
+| Agentes, com o login do aluno | GET e DELETE /me/agents, POST /me/agents/key, GET /me/agents/suggestions, POST /me/agents/suggestions/{id} |
 | Administração | GET /admin/agents, /admin/jobs, /admin/jobs/{id}, /admin/quality, /admin/history e /admin/usage |
 | Enfileirar | POST /admin/videos/{ID do YouTube}/jobs aceita apenas vídeos cadastrados |
 

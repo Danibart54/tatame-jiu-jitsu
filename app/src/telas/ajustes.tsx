@@ -5,6 +5,7 @@ import * as E from '@tatame/nucleo/estado.js';
 import * as L from '@tatame/nucleo/lembrete.js';
 import { empacotar } from '@tatame/nucleo/pacote.js';
 import * as Servidor from '@tatame/nucleo/servidor.js';
+import { AjustesDosAgentes } from './agentes';
 import * as S from '@tatame/nucleo/sincronizacao.js';
 import { aplicarTema } from '@tatame/nucleo/tema.js';
 import { baixarArquivo, pct, toast } from '@tatame/nucleo/ui.js';
@@ -102,7 +103,7 @@ export function Ajustes() {
       <Peca titulo="Perfil de jogo"><p className="apoio m-0">A faixa pinta a sua meta do dia em Hoje. Toque de novo para desmarcar.</p><fieldset><legend>Faixa</legend>{opcoes('faixa', E.FAIXAS)}</fieldset><fieldset><legend>Estilo declarado</legend>{opcoes('estilo', E.ESTILOS)}</fieldset><fieldset><legend>Guardas preferidas <span className="sutil font-normal">(uma ou mais)</span></legend><div className="chips">{(E.guardasDaBase() as string[]).map((g) => <Chip key={g} data-guarda={g} marcado={perfil.guardas.includes(g)} onClick={() => E.definirPerfil({ guardas: perfil.guardas.includes(g) ? perfil.guardas.filter((x: string) => x !== g) : [...perfil.guardas, g] })}>{g}</Chip>)}</div></fieldset></Peca>
       <Peca titulo="Tema"><div className="grid grid-cols-3 gap-1">{[['auto', 'Automático'], ['claro', 'Claro'], ['escuro', 'Escuro']].map(([v, r]) => <Chip key={v} data-tema={v} marcado={config.tema === v} className={cx('justify-center !px-1 max-[359px]:text-sm')} onClick={() => { E.definirConfig({ tema: v }); aplicarTema(v); }}>{r}</Chip>)}</div></Peca>
       <Peca titulo="Trechos marcados"><p className="apoio">{E.totalTrechos() ? `${E.totalTrechos()} ${E.totalTrechos() === 1 ? 'trecho marcado' : 'trechos marcados'} no player.` : 'Nenhum trecho marcado ainda: na página da técnica, toque em “Marcar trecho” embaixo do vídeo.'} O arquivo leva os trechos para a base de técnicas, que é pública. Suas notas não vão junto.</p><Botao tom="leve" largo data-exportar-trechos onClick={() => { if (E.totalTrechos()) baixarArquivo(`tatame-trechos-${hoje()}.json`, E.exportarTrechos()); else toast('Nenhum trecho marcado ainda.'); }}>Exportar trechos marcados</Botao></Peca></div>
-      <div className="grid gap-4"><Conta /><Lembrete /><Copia /></div>
+      <div className="grid gap-4"><Conta /><Lembrete /><AjustesDosAgentes /><Copia /></div>
       <p className="apoio m-0 lg:col-span-2">Biblioteca com {base.guias.length} guias e {base.tecnicas.length} técnicas com quiz ({E.prontidaoExame().total} do exame, {base.fases.filter((f: any) => f.id !== 'exame').map((f: any) => `${tecnicasDaFase(f.id).length} de ${f.nome}`).join(', ')}; {mod.tecnicas.gi.total} dependem do kimono, {mod.tecnicas.nogi.total} são de sem kimono e {mod.tecnicas.ambos.total} servem para os dois), versão {base.versao}. Vídeos tocam dentro do app pelo player do YouTube.</p></div>
   );
 }

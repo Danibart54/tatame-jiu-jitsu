@@ -269,3 +269,26 @@ model AgentQueue {
   tasks     Int
   updatedAt DateTime @updatedAt
 }
+
+// A chave dos agentes é criada no app pelo aluno. Aqui fica só a impressão dela.
+model AgentAccess {
+  uid        String    @id
+  keyHash    String    @unique
+  createdAt  DateTime  @default(now())
+  lastUsedAt DateTime?
+}
+
+model AgentSuggestion {
+  id        String    @id @db.Uuid
+  uid       String
+  agent     String
+  kind      String
+  target    String
+  title     String
+  reason    String
+  status    String    @default("pending")
+  createdAt DateTime  @default(now())
+  decidedAt DateTime?
+
+  @@index([uid, status, createdAt])
+}

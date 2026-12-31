@@ -879,6 +879,76 @@ export interface SavedState {
   attempts: number;
 }
 
+export interface AccessState {
+  on: boolean;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  createdAt: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  lastUsedAt: string | null;
+}
+
+export interface NewKey {
+  key: string;
+}
+
+export interface Suggestion {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  agent: string;
+  kind: string;
+  target: string;
+  title: string;
+  reason: string;
+  status: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+}
+
+export type DecideStatus = typeof DecideStatus[keyof typeof DecideStatus];
+
+
+export const DecideStatus = {
+  accepted: 'accepted',
+  dismissed: 'dismissed',
+} as const;
+
+export interface Decide {
+  status: DecideStatus;
+}
+
+export type SuggestKind = typeof SuggestKind[keyof typeof SuggestKind];
+
+
+export const SuggestKind = {
+  tecnica: 'tecnica',
+  ciclo: 'ciclo',
+  observar: 'observar',
+} as const;
+
+export interface Suggest {
+  /** @pattern ^[a-z][a-z-]{2,40}$ */
+  agent: string;
+  kind: SuggestKind;
+  /** @maxLength 20 */
+  target: string;
+  /**
+     * @minLength 8
+     * @maxLength 80
+     */
+  title: string;
+  /**
+     * @minLength 8
+     * @maxLength 240
+     */
+  reason: string;
+}
+
 export type LibraryHealth200 = { [key: string]: unknown };
 
 export type LibraryPositions200 = { [key: string]: unknown };
@@ -940,6 +1010,8 @@ export type StudentHistoryParams = {
 };
 
 export type PrivacyExport200 = { [key: string]: unknown };
+
+export type AgentsBrief200 = { [key: string]: unknown };
 
 export type AdminApiAddParams = {
   reason?: AdminApiAddReason;
@@ -3795,6 +3867,659 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getStateSaveArchiveMutationOptions(options), queryClient);
+    }
+
+export const getMyAgentsStateUrl = () => {
+
+
+
+
+  return `/api/v1/me/agents`
+}
+
+export const myAgentsState = async ( options?: Parameters<typeof send>[1]): Promise<AccessState> => {
+
+  return send<AccessState>(getMyAgentsStateUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getMyAgentsStateQueryKey = () => {
+    const queryKey = [
+    `/api/v1/me/agents`
+    ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof myAgentsState>>, unknown>;
+    }
+
+
+export const getMyAgentsStateQueryOptions = <TData = Awaited<ReturnType<typeof myAgentsState>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof myAgentsState>>, TError, TData>>, request?: SecondParameter<typeof send>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getMyAgentsStateQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof myAgentsState>>> = ({ signal }) => myAgentsState({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof myAgentsState>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof myAgentsState>>, TError> }
+}
+
+export type MyAgentsStateQueryResult = NonNullable<Awaited<ReturnType<typeof myAgentsState>>>
+export type MyAgentsStateQueryError = unknown
+
+
+export function useMyAgentsState<TData = Awaited<ReturnType<typeof myAgentsState>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof myAgentsState>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof myAgentsState>>,
+          TError,
+          Awaited<ReturnType<typeof myAgentsState>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof myAgentsState>>, TError> }
+export function useMyAgentsState<TData = Awaited<ReturnType<typeof myAgentsState>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof myAgentsState>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof myAgentsState>>,
+          TError,
+          Awaited<ReturnType<typeof myAgentsState>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof myAgentsState>>, TError> }
+export function useMyAgentsState<TData = Awaited<ReturnType<typeof myAgentsState>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof myAgentsState>>, TError, TData>>, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof myAgentsState>>, TError> }
+export function useMyAgentsState<TData = Awaited<ReturnType<typeof myAgentsState>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof myAgentsState>>, TError, TData>>, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof myAgentsState>>, TError> } {
+
+  const queryOptions = getMyAgentsStateQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof myAgentsState>>, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getMyAgentsOffUrl = () => {
+
+
+
+
+  return `/api/v1/me/agents`
+}
+
+export const myAgentsOff = async ( options?: Parameters<typeof send>[1]): Promise<AccessState> => {
+
+  return send<AccessState>(getMyAgentsOffUrl(),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getMyAgentsOffMutationKey = () => ['myAgentsOff'] as const;
+
+export const getMyAgentsOffMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof myAgentsOff>>, TError,void, TContext>, request?: SecondParameter<typeof send>}
+): UseMutationOptions<Awaited<ReturnType<typeof myAgentsOff>>, TError,void, TContext> => {
+
+const mutationKey = getMyAgentsOffMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof myAgentsOff>>, void> = () => {
+
+
+          return  myAgentsOff(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type MyAgentsOffMutationResult = NonNullable<Awaited<ReturnType<typeof myAgentsOff>>>
+
+    export type MyAgentsOffMutationError = unknown
+
+
+    export const useMyAgentsOff = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof myAgentsOff>>, TError,void, TContext>, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof myAgentsOff>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getMyAgentsOffMutationOptions(options), queryClient);
+    }
+
+export const getMyAgentsCreateUrl = () => {
+
+
+
+
+  return `/api/v1/me/agents/key`
+}
+
+export const myAgentsCreate = async ( options?: Parameters<typeof send>[1]): Promise<NewKey> => {
+
+  return send<NewKey>(getMyAgentsCreateUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getMyAgentsCreateMutationKey = () => ['myAgentsCreate'] as const;
+
+export const getMyAgentsCreateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof myAgentsCreate>>, TError,void, TContext>, request?: SecondParameter<typeof send>}
+): UseMutationOptions<Awaited<ReturnType<typeof myAgentsCreate>>, TError,void, TContext> => {
+
+const mutationKey = getMyAgentsCreateMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof myAgentsCreate>>, void> = () => {
+
+
+          return  myAgentsCreate(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type MyAgentsCreateMutationResult = NonNullable<Awaited<ReturnType<typeof myAgentsCreate>>>
+
+    export type MyAgentsCreateMutationError = unknown
+
+
+    export const useMyAgentsCreate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof myAgentsCreate>>, TError,void, TContext>, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof myAgentsCreate>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getMyAgentsCreateMutationOptions(options), queryClient);
+    }
+
+export const getMyAgentsOpenUrl = () => {
+
+
+
+
+  return `/api/v1/me/agents/suggestions`
+}
+
+export const myAgentsOpen = async ( options?: Parameters<typeof send>[1]): Promise<Suggestion[]> => {
+
+  return send<Suggestion[]>(getMyAgentsOpenUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getMyAgentsOpenQueryKey = () => {
+    const queryKey = [
+    `/api/v1/me/agents/suggestions`
+    ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof myAgentsOpen>>, unknown>;
+    }
+
+
+export const getMyAgentsOpenQueryOptions = <TData = Awaited<ReturnType<typeof myAgentsOpen>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof myAgentsOpen>>, TError, TData>>, request?: SecondParameter<typeof send>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getMyAgentsOpenQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof myAgentsOpen>>> = ({ signal }) => myAgentsOpen({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof myAgentsOpen>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof myAgentsOpen>>, TError> }
+}
+
+export type MyAgentsOpenQueryResult = NonNullable<Awaited<ReturnType<typeof myAgentsOpen>>>
+export type MyAgentsOpenQueryError = unknown
+
+
+export function useMyAgentsOpen<TData = Awaited<ReturnType<typeof myAgentsOpen>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof myAgentsOpen>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof myAgentsOpen>>,
+          TError,
+          Awaited<ReturnType<typeof myAgentsOpen>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof myAgentsOpen>>, TError> }
+export function useMyAgentsOpen<TData = Awaited<ReturnType<typeof myAgentsOpen>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof myAgentsOpen>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof myAgentsOpen>>,
+          TError,
+          Awaited<ReturnType<typeof myAgentsOpen>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof myAgentsOpen>>, TError> }
+export function useMyAgentsOpen<TData = Awaited<ReturnType<typeof myAgentsOpen>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof myAgentsOpen>>, TError, TData>>, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof myAgentsOpen>>, TError> }
+export function useMyAgentsOpen<TData = Awaited<ReturnType<typeof myAgentsOpen>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof myAgentsOpen>>, TError, TData>>, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof myAgentsOpen>>, TError> } {
+
+  const queryOptions = getMyAgentsOpenQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof myAgentsOpen>>, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getMyAgentsDecideUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/me/agents/suggestions/${id}`
+}
+
+export const myAgentsDecide = async (id: string,
+    decide: Decide, options?: Parameters<typeof send>[1]): Promise<Suggestion> => {
+
+  return send<Suggestion>(getMyAgentsDecideUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(decide)
+  }
+);}
+
+
+
+
+
+export const getMyAgentsDecideMutationKey = () => ['myAgentsDecide'] as const;
+
+export const getMyAgentsDecideMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof myAgentsDecide>>, TError,MyAgentsDecideMutationVariables, TContext>, request?: SecondParameter<typeof send>}
+): UseMutationOptions<Awaited<ReturnType<typeof myAgentsDecide>>, TError,MyAgentsDecideMutationVariables, TContext> => {
+
+const mutationKey = getMyAgentsDecideMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof myAgentsDecide>>, MyAgentsDecideMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  myAgentsDecide(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type MyAgentsDecideMutationResult = NonNullable<Awaited<ReturnType<typeof myAgentsDecide>>>
+    export type MyAgentsDecideMutationBody = Decide
+    export type MyAgentsDecideMutationError = unknown
+    export type MyAgentsDecideMutationVariables = {id: string;data: Decide}
+
+    export const useMyAgentsDecide = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof myAgentsDecide>>, TError,MyAgentsDecideMutationVariables, TContext>, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof myAgentsDecide>>,
+        TError,
+        MyAgentsDecideMutationVariables,
+        TContext
+      > => {
+      return useMutation(getMyAgentsDecideMutationOptions(options), queryClient);
+    }
+
+export const getAgentsBriefUrl = () => {
+
+
+
+
+  return `/api/v1/agents/brief`
+}
+
+export const agentsBrief = async ( options?: Parameters<typeof send>[1]): Promise<AgentsBrief200> => {
+
+  return send<AgentsBrief200>(getAgentsBriefUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getAgentsBriefQueryKey = () => {
+    const queryKey = [
+    `/api/v1/agents/brief`
+    ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof agentsBrief>>, unknown>;
+    }
+
+
+export const getAgentsBriefQueryOptions = <TData = Awaited<ReturnType<typeof agentsBrief>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof agentsBrief>>, TError, TData>>, request?: SecondParameter<typeof send>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getAgentsBriefQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof agentsBrief>>> = ({ signal }) => agentsBrief({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof agentsBrief>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof agentsBrief>>, TError> }
+}
+
+export type AgentsBriefQueryResult = NonNullable<Awaited<ReturnType<typeof agentsBrief>>>
+export type AgentsBriefQueryError = unknown
+
+
+export function useAgentsBrief<TData = Awaited<ReturnType<typeof agentsBrief>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof agentsBrief>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof agentsBrief>>,
+          TError,
+          Awaited<ReturnType<typeof agentsBrief>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof agentsBrief>>, TError> }
+export function useAgentsBrief<TData = Awaited<ReturnType<typeof agentsBrief>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof agentsBrief>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof agentsBrief>>,
+          TError,
+          Awaited<ReturnType<typeof agentsBrief>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof agentsBrief>>, TError> }
+export function useAgentsBrief<TData = Awaited<ReturnType<typeof agentsBrief>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof agentsBrief>>, TError, TData>>, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof agentsBrief>>, TError> }
+export function useAgentsBrief<TData = Awaited<ReturnType<typeof agentsBrief>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof agentsBrief>>, TError, TData>>, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof agentsBrief>>, TError> } {
+
+  const queryOptions = getAgentsBriefQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof agentsBrief>>, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getAgentsHistoryUrl = () => {
+
+
+
+
+  return `/api/v1/agents/suggestions`
+}
+
+export const agentsHistory = async ( options?: Parameters<typeof send>[1]): Promise<Suggestion[]> => {
+
+  return send<Suggestion[]>(getAgentsHistoryUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getAgentsHistoryQueryKey = () => {
+    const queryKey = [
+    `/api/v1/agents/suggestions`
+    ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof agentsHistory>>, unknown>;
+    }
+
+
+export const getAgentsHistoryQueryOptions = <TData = Awaited<ReturnType<typeof agentsHistory>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof agentsHistory>>, TError, TData>>, request?: SecondParameter<typeof send>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getAgentsHistoryQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof agentsHistory>>> = ({ signal }) => agentsHistory({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof agentsHistory>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof agentsHistory>>, TError> }
+}
+
+export type AgentsHistoryQueryResult = NonNullable<Awaited<ReturnType<typeof agentsHistory>>>
+export type AgentsHistoryQueryError = unknown
+
+
+export function useAgentsHistory<TData = Awaited<ReturnType<typeof agentsHistory>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof agentsHistory>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof agentsHistory>>,
+          TError,
+          Awaited<ReturnType<typeof agentsHistory>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof agentsHistory>>, TError> }
+export function useAgentsHistory<TData = Awaited<ReturnType<typeof agentsHistory>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof agentsHistory>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof agentsHistory>>,
+          TError,
+          Awaited<ReturnType<typeof agentsHistory>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof agentsHistory>>, TError> }
+export function useAgentsHistory<TData = Awaited<ReturnType<typeof agentsHistory>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof agentsHistory>>, TError, TData>>, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof agentsHistory>>, TError> }
+export function useAgentsHistory<TData = Awaited<ReturnType<typeof agentsHistory>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof agentsHistory>>, TError, TData>>, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof agentsHistory>>, TError> } {
+
+  const queryOptions = getAgentsHistoryQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof agentsHistory>>, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getAgentsSuggestUrl = () => {
+
+
+
+
+  return `/api/v1/agents/suggestions`
+}
+
+export const agentsSuggest = async (suggest: Suggest, options?: Parameters<typeof send>[1]): Promise<Suggestion> => {
+
+  return send<Suggestion>(getAgentsSuggestUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(suggest)
+  }
+);}
+
+
+
+
+
+export const getAgentsSuggestMutationKey = () => ['agentsSuggest'] as const;
+
+export const getAgentsSuggestMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof agentsSuggest>>, TError,AgentsSuggestMutationVariables, TContext>, request?: SecondParameter<typeof send>}
+): UseMutationOptions<Awaited<ReturnType<typeof agentsSuggest>>, TError,AgentsSuggestMutationVariables, TContext> => {
+
+const mutationKey = getAgentsSuggestMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof agentsSuggest>>, AgentsSuggestMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  agentsSuggest(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AgentsSuggestMutationResult = NonNullable<Awaited<ReturnType<typeof agentsSuggest>>>
+    export type AgentsSuggestMutationBody = Suggest
+    export type AgentsSuggestMutationError = unknown
+    export type AgentsSuggestMutationVariables = {data: Suggest}
+
+    export const useAgentsSuggest = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof agentsSuggest>>, TError,AgentsSuggestMutationVariables, TContext>, request?: SecondParameter<typeof send>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof agentsSuggest>>,
+        TError,
+        AgentsSuggestMutationVariables,
+        TContext
+      > => {
+      return useMutation(getAgentsSuggestMutationOptions(options), queryClient);
     }
 
 export const getAdminApiAddUrl = (id: string,

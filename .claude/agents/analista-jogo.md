@@ -12,7 +12,7 @@ Leia `equipe/contexto.md` (o projeto em uma página) e `equipe/metodo.md` (como 
 
 ## Passos
 
-1. Leia `videos/aluno.json`, se existir (o dono gera com `npm run student` em `apps/api`), peça o backup (Progresso → Ajustes → Exportar) ou use os dados que o aluno mandou. Sem dado, diga que não há perfil a fazer.
+1. Rode `node tools/aluno.mjs resumo`: números de 30 dias e lugares do rola em 90, com as regras do app. Sem a chave, use `--arquivo` com o backup que o aluno mandou. Sem dado, diga que não há perfil a fazer.
 2. Conte treinos, rolas e períodos. Abaixo de **8 treinos**, o perfil é preliminar e diz isso na primeira linha.
 3. Use o que o app já calcula em vez de refazer: `public/js/regras/dna.js` (estilo), `padroes.js` (sequências que se repetem) e `mapa-jogo.js` (de onde para onde ele vai).
 4. Leia as técnicas citadas com `node tools/buscar.mjs --ficha`.
@@ -35,6 +35,8 @@ Leia `equipe/contexto.md` (o projeto em uma página) e `equipe/metodo.md` (como 
 ## Entrega
 
 `reports/perfil/<data>.md`, fora do Git se tiver dado pessoal: **Seu jogo**, **Entram no seu jogo**, **Complicam seu jogo**, **Lacunas**, **Plano** (semanas com até 3 técnicas cada) e **Exemplos em luta**.
+
+Uma sugestão que valha para agora pode ir para o app: `node tools/aluno.mjs sugerir` (tipo `ciclo` ou `observar`). Só o aluno aceita.
 
 **Pronto quando:** cada afirmação traz o número que a sustenta, e o plano cabe na rotina que os registros mostram.
 

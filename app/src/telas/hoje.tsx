@@ -22,6 +22,7 @@ import { Atalho, Botao, Chip, cx, ItemTecnica, LinhaPlacar, Oculto, Peca } from 
 import { BotaoExame, prazo, resumoHoje } from './exame';
 import { Missoes } from './missoes';
 import { RegraDoDia } from './regra';
+import { SugestaoDoTime } from './agentes';
 import { abrirModoTatame, abrirTreino } from './treino';
 
 const LETRAS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
@@ -175,6 +176,7 @@ export default function Hoje() {
 
       <div className="mx-auto grid max-w-[calc(var(--largura)+2*var(--margem))] gap-4 px-[var(--margem)] pt-5 lg:grid-cols-6">
         {fechou && <a href="#/ciclo" data-ciclo-fechou className="flex min-h-[72px] items-center gap-4 rounded-peca bg-sol p-4 text-sobre-sol no-underline lg:col-span-6"><Icone nome="alvo" className="size-8" /><span className="flex-1"><strong className="block text-lg leading-tight">Seu ciclo fechou</strong><span className="text-sm">{fechou.tema.nome}: o que saiu e o próximo tema</span></span><Icone nome="seta" className="size-5" /></a>}
+        <SugestaoDoTime />
         {resumoPronto && <a href="#/semana" data-resumo-semana className="flex min-h-[72px] items-center gap-4 rounded-peca bg-sol p-4 text-sobre-sol no-underline lg:col-span-6"><Icone nome="progresso" className="size-8" /><span className="flex-1"><strong className="block text-lg leading-tight">Sua semana em um minuto</strong><span className="text-sm">O que pegou e a prioridade agora</span></span><Icone nome="seta" className="size-6" grosso={3} /></a>}
         <Peca fundo="placa" titulo="Semana" className="lg:col-span-2" ao_lado={<span className="text-sm font-semibold text-sol">{semanas} {semanas === 1 ? 'semana seguida' : 'semanas seguidas'}</span>}>
           <div className="grid gap-1.5">
