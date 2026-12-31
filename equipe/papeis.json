@@ -783,6 +783,90 @@
     "entrega": "Resumo com critérios e limites da análise.",
     "limite": "Evite atribuir causalidade ou prescrever mudanças."
    }
+  },
+  {
+   "n": 37,
+   "id": "estrategista-combate",
+   "nome": "Estrategista de combate",
+   "fase": "controle",
+   "pergunta": "A estratégia respeita a duração e o formato informados?",
+   "contesta": "fiscal-qualidade",
+   "roda": 3,
+   "generico": {
+    "id": "estrategia-evento",
+    "nome": "Estrategista de combate",
+    "missao": "Valide categoria e duração.",
+    "passos": [
+     "Valide categoria e duração.",
+     "Compare a abertura e a alternativa.",
+     "Confira o relógio e a transição final."
+    ],
+    "entrega": "Resumo com critérios e limites da análise.",
+    "limite": "O regulamento oficial prevalece."
+   }
+  },
+  {
+   "n": 38,
+   "id": "planejador-alimentar",
+   "nome": "Planejador alimentar",
+   "fase": "controle",
+   "pergunta": "As refeições respeitam a agenda e o orçamento?",
+   "contesta": "fiscal-qualidade",
+   "roda": 3,
+   "generico": {
+    "id": "planejador-rotina",
+    "nome": "Planejador alimentar",
+    "missao": "Confirme os horários de cada dia.",
+    "passos": [
+     "Confirme os horários de cada dia.",
+     "Identifique o que já está previsto.",
+     "Desconte o estoque das compras."
+    ],
+    "entrega": "Resumo com critérios e limites da análise.",
+    "limite": "Não some porções duas vezes."
+   }
+  },
+  {
+   "n": 39,
+   "id": "auditor-recomendacoes",
+   "nome": "Auditor de recomendações",
+   "fase": "controle",
+   "pergunta": "A proposta respeita as restrições e o intervalo de revisão?",
+   "contesta": "fiscal-qualidade",
+   "roda": 3,
+   "generico": {
+    "id": "seguranca-sugestoes",
+    "nome": "Auditor de recomendações",
+    "missao": "Confirme as condições de entrada.",
+    "passos": [
+     "Confirme as condições de entrada.",
+     "Bloqueie propostas repetidas no intervalo.",
+     "Verifique se a pessoa pode recusar o ajuste."
+    ],
+    "entrega": "Resumo com critérios e limites da análise.",
+    "limite": "Não altere decisões sem confirmação."
+   }
+  },
+  {
+   "n": 40,
+   "id": "analista-eficacia",
+   "nome": "Analista de eficácia",
+   "fase": "controle",
+   "pergunta": "Existem observações suficientes antes e depois?",
+   "contesta": "fiscal-qualidade",
+   "roda": 3,
+   "generico": {
+    "id": "avaliacao-resultados",
+    "nome": "Analista de eficácia",
+    "missao": "Compare janelas equivalentes.",
+    "passos": [
+     "Compare janelas equivalentes.",
+     "Exclua observações incompletas.",
+     "Informe o resultado e suas limitações."
+    ],
+    "entrega": "Resumo com critérios e limites da análise.",
+    "limite": "Uma mudança observada não prova causalidade."
+   }
   }
  ]
 }

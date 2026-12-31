@@ -29,11 +29,13 @@ function Vulneravel({ mapa }: { mapa: any }) {
       : <p className="m-0">Registre no placar os golpes que sofreu para ver as regiões mais frequentes.</p>}</Peca>;
 }
 
+import {Campeonato} from '../pecas/Preparacao';
 function Agenda({ op, plano }: { op: any; plano: any }) {
   const [n, setN] = useState(0);
   if (plano.erro) return <Peca><p className="m-0">{plano.erro}</p></Peca>;
   const { dias } = plano.semanas[Math.min(n, plano.semanas.length - 1)], evento = op.meta !== 'semana', varias = plano.semanas.length > 1;
   return <Peca titulo={`${dataCurta(dias[0].data)}${dias.length > 1 ? ` a ${dataCurta(dias.at(-1).data)}` : ''}`} ao_lado={varias && <span className="flex items-center gap-1 text-sm"><button type="button" className="icone-botao" aria-label="Semana anterior" disabled={!n} onClick={() => setN(n - 1)}><Icone nome="voltar" /></button>{n + 1} de {plano.semanas.length}<button type="button" className="icone-botao" aria-label="Semana seguinte" disabled={n + 1 === plano.semanas.length} onClick={() => setN(n + 1)}><Icone nome="seta" /></button></span>}>
+    {op.meta==='campeonato' && <Campeonato chave={conta()+'.evento.'+op.data}/>}
     <Selo tom="sol">{METAS[op.meta]}</Selo>{evento && <p className="mt-3">{plano.prazo === 0 ? 'Evento hoje' : plano.prazo === 1 ? 'Amanhã' : `${plano.prazo} dias até o evento`}, {dataLonga(op.data)}.</p>}
     <p className="apoio mt-2">{op.meta === 'campeonato' ? 'Confira categoria, duração e golpes permitidos no regulamento do evento. A faixa ajuda a ordenar os estudos.' : 'A semana de pausa prevalece sobre os dias escolhidos.'}</p>
     <ol className="m-0 grid list-none gap-1 p-0">{dias.map((d: any) => <li key={d.data} className={cx('flex gap-3 rounded-[5px] p-3', d.tecnica ? 'bg-peca-2' : 'text-apoio')}><time dateTime={d.data} className="w-24 shrink-0 text-sm font-semibold">{maiuscula(dataLonga(d.data).split(' de ')[0])}</time>

@@ -239,7 +239,7 @@ export function listaDeCompras(semana: DiaSemana[], receitas: ComId<AlimentoMeu>
     soma.set(nome, k);
   }
   const texto = ({ nome, gramas }: { nome: string; gramas: number }) => (nome === 'Ovos' ? `${Math.ceil(gramas / 50)} unidades` : gramas >= 1000 ? `${(Math.ceil(gramas / 100) / 10).toLocaleString('pt-BR')} kg` : `${Math.ceil(gramas / 10) * 10} g`);
-  return ['Carnes, peixes e ovos', 'Frios e laticínios', 'Grãos, pães e raízes', 'Hortifrúti', 'Outros'].map((secao) => ({ secao, itens: [...soma.values()].filter((x) => x.secao === secao).sort((a, b) => b.gramas - a.gramas).map((x) => ({ nome: x.nome, texto: texto(x), ids: [...x.ids] })) })).filter((s) => s.itens.length);
+  return ['Carnes, peixes e ovos', 'Frios e laticínios', 'Grãos, pães e raízes', 'Hortifrúti', 'Outros'].map((secao) => ({ secao, itens: [...soma.values()].filter((x) => x.secao === secao).sort((a, b) => b.gramas - a.gramas).map((x) => ({ nome: x.nome, gramas:x.gramas, texto: texto(x), ids: [...x.ids] })) })).filter((s) => s.itens.length);
 }
 /** O que ainda cabe hoje: a refeição do cardápio, inteira, do tamanho do que falta. */
 export function sugerir({ metas, comido, refeicao, dia, perfil, trocas, inteira = false }: { /** A pessoa já escolheu o prato: não vira lanche. */ inteira?: boolean; metas: Metas; comido: Nutrientes; refeicao: RefeicaoId; dia: number; perfil: Perfil; trocas: Record<string, string> }): Sugestao {

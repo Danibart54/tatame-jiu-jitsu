@@ -1,3 +1,4 @@
+import {codigoValido} from '../regras/orcamento.ts';
 // Folhas de comida: buscar e incluir, ajustar a quantidade, cadastrar alimento e ler foto. Usadas por Hoje, Conversa e Plano.
 import { alternativas } from '../regras/nutricao.ts';
 import { folhaReceita } from './Receita.tsx';
@@ -135,13 +136,19 @@ function guardarProduto(p: IA.Produto): Alimento {
 const LeitorDeBarras = (globalThis as { BarcodeDetector?: new (o: { formats: string[] }) => { detect(i: ImageBitmap): Promise<{ rawValue: string }[]> } }).BarcodeDetector;
 function Codigo({ pronto }: { pronto: Escolher }) {
   const [v, setV] = useState(''), [ocupado, setOcupado] = useState(false);
-  const ir = async (codigo: string) => { if (codigo.length < 6) { toast('Escreva o código inteiro.'); return; } setOcupado(true); try { pronto(porCodigo(codigo) ?? guardarProduto(await IA.produto(codigo))); } catch (e) { toast((e as Error).message); } finally { setOcupado(false); } };
+  const ir = async (codigo: string) => { if (!codigoValido(codigo)) { toast('Confira os números e o dígito final do código.'); return; } setOcupado(true); try { pronto(porCodigo(codigo) ?? guardarProduto(await IA.produto(codigo))); } catch (e) { toast((e as Error).message); } finally { setOcupado(false); } };
   const lerCamera = async () => {
     const f = await escolherFoto(), Leitor = LeitorDeBarras;
     if (!f || !Leitor) return;
-    const [x] = await new Leitor({ formats: ['ean_13', 'ean_8', 'upc_a'] }).detect(await createImageBitmap(f)).catch((): { rawValue: string }[] => []);
-    if (!x) { toast('Não achei o código na foto. Escreva os números.'); return; }
-    setV(x.rawValue); ir(x.rawValue);
+    let imagem: ImageBitmap | undefined;
+    try {
+      imagem = await createImageBitmap(f);
+      const [x] = await new Leitor({ formats: ['ean_13','ean_8','upc_a'] }).detect(imagem);
+      if (!x) throw Error();
+      setV(x.rawValue);
+      await ir(x.rawValue);
+    } catch { toast('Não consegui ler o código. Digite os números.'); }
+    finally { imagem?.close(); }
   };
   return <form onSubmit={(e) => { e.preventDefault(); ir(v.replace(/\D/g, '')); }}><Campo id="cb" nome="Números embaixo das barras" inputMode="numeric" maxLength={14} placeholder="789…" value={v} autoFocus onChange={(e) => setV(e.target.value)} />
     <div className="linha mt-3"><button className="botao" disabled={ocupado}>{ocupado ? 'Buscando…' : 'Buscar'}</button>{LeitorDeBarras && <button type="button" className="botao secundario" onClick={lerCamera}><Icone n="camera" /> Ler pela câmera</button>}<button type="button" className="botao discreto" data-rotulo onClick={() => lerRotulo(pronto)}><Icone n="camera" /> Fotografar o rótulo</button></div>

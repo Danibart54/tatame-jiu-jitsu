@@ -18,3 +18,15 @@ export function simularPlano(perfil: Perfil, corpo: { peso: number; gordura: num
   const some = p.objetivo === 'perder' ? Math.max(0, cada * FICA - devolver(p, cada, corpo.peso)) * sessoes : 0, porSemana = p.porSemana - some / KCAL_POR_KG, falta = perfil.metaPeso ? perfil.metaPeso - corpo.peso : 0;
   return { kcal: p.media.kcal, treino: p.treino.kcal, descanso: p.descanso.kcal, proteina: p.media.p, porSemana, avisos: p.avisos, semanas: falta && Math.abs(porSemana) >= 0.05 && Math.sign(falta) === Math.sign(porSemana) ? Math.ceil(Math.abs(falta / porSemana)) : null };
 }
+
+/** Cenários de sensibilidade, sem extrapolar além do objetivo na direção do plano. */
+export function horizontes(peso:number,ritmo:number,meta:number){
+  if(!Number.isFinite(peso)||peso<=0||!Number.isFinite(ritmo))return [];
+  return [30,60,90].map(dias=>{
+    const projetar=(fracao:number)=>{
+      const delta=ritmo*fracao*dias/7;
+      return meta>0 && (meta-peso)*ritmo>=0 && Math.abs(delta)>=Math.abs(meta-peso)?meta:peso+delta;
+    };
+    return {dias,metade:projetar(0.5),previsto:projetar(1)};
+  });
+}

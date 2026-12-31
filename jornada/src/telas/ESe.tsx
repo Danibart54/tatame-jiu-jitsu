@@ -9,7 +9,7 @@ import { toast } from '../../../prato/src/pecas/loja.ts';
 import { RITMOS } from '../../../prato/src/regras/plano.ts';
 import type { Ritmo } from '../../../prato/src/tipos.ts';
 import { dataLonga, hoje, somarDias } from '../../../public/js/nucleo/datas.js';
-import { escolhasDe, simularPlano, type Cenario, type Escolhas } from '../regras/ese.ts';
+import { horizontes, escolhasDe, simularPlano, type Cenario, type Escolhas } from '../regras/ese.ts';
 
 export default function ESe() {
   const pf = E.obter().perfil, peso = E.ultima('peso')?.peso ?? 0, corpo = { peso, gordura: gorduraAtual(), data: hoje() }, [e, setE] = useState<Escolhas>(() => escolhasDe(pf)), antes = simularPlano(pf, corpo, escolhasDe(pf)), depois = simularPlano(pf, corpo, e), mudou = JSON.stringify(e) !== JSON.stringify(escolhasDe(pf));
@@ -29,5 +29,11 @@ export default function ESe() {
   return <>{topo}<section className="cartao"><Passo id="treinos" nome="Treinos por semana" valor={String(e.treinosSemana)} mudar={mais('treinosSemana', 1, 0, 7)} /><Passo id="minutos" nome="Minutos por treino" valor={`${e.minutosTreino} min`} mudar={mais('minutosTreino', 15, 30, 180)} /><Passo id="cardio" nome="Cardio por semana" valor={`${e.metaCardio} min`} mudar={mais('metaCardio', 30, 0, 300)} />
       {pf.objetivo === 'perder' && <fieldset><legend>Ritmo para perder gordura</legend><Segmento rotulo="Ritmo" opcoes={Object.entries(RITMOS).map(([k, [n]]) => [k as Ritmo, n] as [Ritmo, string])} valor={e.ritmo} aoEscolher={(r) => setE({ ...e, ritmo: r })} /></fieldset>}</section>
     <section className="cartao" aria-live="polite" data-ese><table className="comparar"><thead><tr><th></th><th>Hoje</th><th>E se</th></tr></thead><tbody>{linhas.map(([n, f]) => <tr key={n}><th scope="row">{n}</th><td>{f(antes)}</td><td><b>{f(depois)}</b></td></tr>)}</tbody></table>{depois.avisos.filter((a) => !antes.avisos.includes(a)).map((a) => <p key={a}>{a}</p>)}{e.metaCardio !== pf.metaCardio && pf.objetivo === 'perder' && Math.abs(depois.porSemana - antes.porSemana) < 0.02 && <p>O cardio não acelera aqui: o plano já corta o máximo seguro, então o que você gasta a mais volta como comida no dia. Para o fôlego, ele vale do mesmo jeito.</p>}<p className="apoio">Estimativa. O cardio é contado como caminhada em ritmo normal, e as travas de segurança do Prato valem aqui também.</p>
+      <details data-horizontes><summary>Daqui a 30, 60 e 90 dias</summary>
+        <p className="apoio">Dois cenários com o ritmo simulado, a partir da última pesagem. São exemplos, sem garantia de resultado. A projeção para na meta cadastrada quando ela está na direção do plano.</p>
+        <table className="comparar"><thead><tr><th>Prazo</th><th>Metade do ritmo</th><th>Ritmo previsto</th></tr></thead><tbody>
+        {horizontes(peso,depois.porSemana,pf.metaPeso).map(x=><tr key={x.dias}><th>{x.dias} dias</th><td>{n1(x.metade)} kg</td><td>{n1(x.previsto)} kg</td></tr>)}
+        </tbody></table>
+      </details>
       <div className="linha"><button type="button" className="botao" data-usar-ese disabled={!mudou} onClick={usar}>Usar no meu plano</button>{mudou && <button type="button" className="botao texto" onClick={() => setE(escolhasDe(pf))}>Voltar ao de hoje</button>}</div></section></>;
 }

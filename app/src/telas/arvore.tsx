@@ -19,6 +19,7 @@ const No = ({ href, nome, meta, reacao, volta }: { href: string; nome: string; m
     <span className="min-w-0 flex-1">{reacao && <span className="mb-1 block text-sm leading-snug font-semibold text-[var(--coral-texto)] group-hover:text-inherit">Se ele {reacao.charAt(0).toLowerCase() + reacao.slice(1).replace(/\.$/, '')}</span>}<strong className="block text-lg leading-tight font-bold">{nome}</strong><span className="text-sm">{meta}{volta && ' · Retomar neste ponto'}</span></span><Icone nome={volta ? 'trocar' : 'seta'} /></a>
 );
 
+import {PalcoVivo} from '../pecas/PalcoVivo';
 export default function Arvore({ param = 'G02' }: Props) {
   const foco = E.obter().config?.foco ?? 'todas', caminho: any[] = caminhoArvore(param, foco), atual = caminho.at(-1), ramos: any[] = atual ? ramosArvore(atual, foco) : [], guias: any[] = atual ? guiasDefesa(atual.id) : [];
   const grupo = (tipo: string, titulo: string, nos: React.ReactNode) => <section key={tipo} data-ramo={tipo} className="mb-6"><h4 className="mb-2">{titulo}</h4><div className="ml-2 grid gap-1.5 border-l-4 border-sol pl-5">{nos}</div></section>;
@@ -31,6 +32,7 @@ export default function Arvore({ param = 'G02' }: Props) {
         {caminho.length > 1 && <nav aria-label="Caminho explorado" className="mb-4 flex flex-wrap items-center gap-2"><Atalho tom="leve" href={enderecoArvore(caminho.slice(0, -1))}><Icone nome="voltar" />Voltar um passo</Atalho>{caminho.map((t, i) => i === caminho.length - 1 ? <strong key={t.id} aria-current="page">{t.nome}</strong> : <span key={t.id} className="flex items-center gap-2"><a className="inline-flex min-h-11 items-center" href={enderecoArvore(caminho.slice(0, i + 1))}>{t.nome}</a><span aria-hidden="true">›</span></span>)}</nav>}
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:items-start">
           <article className="lg:sticky lg:top-6"><Peca fundo="placa"><div className="mb-3 flex flex-wrap items-center gap-3 [&_.nivel]:text-white"><Nivel n={atual.nivel} /><Modalidade t={atual} /></div>
+            <PalcoVivo t={atual} key={atual.id} className="mb-8" />
             <h3 className="letreiro mb-2 text-[1.875rem]">{atual.nome}</h3><p className="text-apoio">{atual.posicao_partida} → {atual.posicao_chegada}</p><p>{atual.objetivo}</p><p><strong className="block text-sol">Atenção ao detalhe</strong>{atual.pontos_atencao[0]}</p>{atual.seguranca && <p className="text-sm">{atual.seguranca}</p>}
             <div className="flex flex-wrap gap-2"><Atalho tom="sol" href={`#/laboratorio/${atual.id}`}>Praticar no laboratório</Atalho><Atalho tom="texto" href={`#/tecnica/${atual.id}`}>Estudar técnica</Atalho></div></Peca><PlanoB t={atual} ramos={ramos} /></article>
           <div>{!!guias.length && grupo('guia', 'Defesa em três passos', guias.map((g) => <No key={g.id} href={`#/guia/${g.id}`} nome={g.nome} meta={g.posicao_partida} />))}

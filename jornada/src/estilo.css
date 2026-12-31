@@ -160,3 +160,7 @@ details > summary { display: flex; align-items: center; justify-content: space-b
 .arquivo-copia { position: relative; cursor: pointer; } .arquivo-copia input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; } .arquivo-copia:focus-within { outline: 3px solid var(--foco, currentColor); outline-offset: 2px; }
 .passos-lista { margin: 0; padding: 0; list-style: none; } .passos-lista li { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--linha); } .passos-lista li > :first-child { flex: 1; min-height: 56px; padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; } .passos-lista strong { display: block; text-decoration: underline; text-underline-offset: 3px; }
 .meta-tatame .trilho i { background: var(--tatame); }
+
+.historico section { border-left: 3px solid var(--linha); padding-left: 14px; margin-top: 16px; overflow-wrap: anywhere; }
+.historico li { margin: 6px 0; }
+.historico .segmento { display:flex; flex-wrap:wrap; }

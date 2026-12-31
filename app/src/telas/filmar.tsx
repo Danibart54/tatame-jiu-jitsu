@@ -1,3 +1,4 @@
+import { LeituraLocal } from '../pecas/LeituraLocal';
 // Filme-se e compare: o vídeo do aluno ao lado do trecho do professor. O arquivo nunca sai do aparelho.
 import { base, tecnica } from '@tatame/nucleo/dados.js';
 import { hoje } from '@tatame/nucleo/datas.js';
@@ -98,6 +99,7 @@ function Comparar({ t }: { t: any }) {
         <div className="filmar-corte"><h3>Ajustar o seu vídeo</h3><input type="range" min="0" max={meu.current?.duration || 0} step="0.01" value={agora} aria-label="Posição no seu vídeo" onChange={(e) => irAte(Number(e.target.value))} />
           <div className="flex flex-wrap gap-2"><Botao tom="contorno" aria-label="Voltar um quadro" onClick={() => irAte(meu.current!.currentTime - 1 / 30)}>−1 quadro</Botao><Botao tom="contorno" aria-label="Avançar um quadro" onClick={() => irAte(meu.current!.currentTime + 1 / 30)}>+1 quadro</Botao><Chip marcado={espelho} onClick={() => setEspelho(!espelho)}>Espelhar</Chip><Botao tom="contorno" onClick={() => marcar('ini')}>Começa aqui</Botao><Botao tom="contorno" onClick={() => marcar('fim')}>Termina aqui</Botao></div>
           {corte.fim != null && <p className="apoio mt-2">Seu trecho: {virgula(corte.ini)} s a {virgula(corte.fim)} s</p>}</div></>}
+      {arquivo && aberto && <LeituraLocal key={arquivo.url+corte.ini+"-"+corte.fim} url={arquivo.url} ini={corte.ini} fim={corte.fim} t={t}/>}
       <Peca titulo="O que você fez?" className="mt-5"><p className="apoio">Marque só o que dá para ver no seu vídeo.</p><Passos t={t} marcados={feitos} mudar={(s) => { setFeitos(s); setAnotado(false); }} /><p className="mt-3"><strong>Erro comum:</strong> {t.erro_comum}</p>
         <Botao tom="contorno" largo data-anotar disabled={anotado} onClick={() => { E.salvarNota({ data: hoje(), texto: F.textoDaNota(t.passos, feitos), tecnicaIds: [t.id] } as any); setAnotado(true); toast('Guardado no caderno.'); }}>Guardar no caderno</Botao></Peca>
     </div></Tela>

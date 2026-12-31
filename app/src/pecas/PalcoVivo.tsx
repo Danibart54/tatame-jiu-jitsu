@@ -8,7 +8,7 @@ import { cx } from './pecas';
 const PASSO = 1150, PARADA = 420;
 
 /** A técnica acontecendo: os dois bonecos fazem o movimento uma vez e param no fim. Arrastar gira; o botão repete. */
-export function PalcoVivo({ t, className, proporcao = 0.66 }: { t: any; className?: string; proporcao?: number }) {
+export function PalcoVivo({ t, className, proporcao = 0.66, inicial=false, fallback }: { inicial?:boolean; fallback?: React.ReactNode; t: any; className?: string; proporcao?: number }) {
   const ref = useRef<HTMLDivElement>(null), repetir = useRef<() => void>(() => {});
   const [pronto, setPronto] = useState(false), [andando, setAndando] = useState(false);
   useEffect(() => {
@@ -41,15 +41,16 @@ export function PalcoVivo({ t, className, proporcao = 0.66 }: { t: any; classNam
         quadro = requestAnimationFrame(passo);
       };
       // Começa sozinho só quando a tela já respondeu, e uma vez.
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) espera = setTimeout(() => { if (casa.checkVisibility() && !document.querySelector('dialog[open]')) repetir.current(); }, 1400);
+      if (!inicial && !matchMedia('(prefers-reduced-motion: reduce)').matches) espera = setTimeout(() => { if (casa.checkVisibility() && !document.querySelector('dialog[open]')) repetir.current(); }, 1400);
     }).catch(() => { /* sem o arquivo do bloco, o palco fica só com o chão */ });
     return () => { vivo = false; clearTimeout(espera); cancelAnimationFrame(quadro); repetir.current = () => {}; casa.remove(); };
-  }, [t.id]);
+  }, [t.id,inicial,proporcao]);
   return (
     <div className={cx('palco-vivo', className)}>
       <div className="palco-chao" aria-hidden="true" />
       <div ref={ref} className="relative" style={{ aspectRatio: `1 / ${proporcao}` }} />
-      {pronto && !andando && <button type="button" onClick={() => repetir.current()} className="absolute right-0 -bottom-5 flex min-h-11 cursor-pointer items-center gap-2 rounded-controle bg-[#0B1E46] px-3 text-sm font-semibold text-white"><Icone nome="tocar" className="size-4" />Ver o movimento</button>}
+      {!pronto && fallback && <div className="absolute inset-0">{fallback}</div>}
+      {pronto && !inicial && !andando && <button type="button" onClick={() => repetir.current()} className="absolute right-0 -bottom-5 flex min-h-11 cursor-pointer items-center gap-2 rounded-controle bg-[#0B1E46] px-3 text-sm font-semibold text-white"><Icone nome="tocar" className="size-4" />Ver o movimento</button>}
     </div>
   );
 }

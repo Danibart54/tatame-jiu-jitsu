@@ -91,6 +91,7 @@ try {
   // E se?: simular não grava; aceitar grava e desfaz.
   await js("location.hash='#/ese'");
   assert.ok(await ate('document.querySelector("[data-ese]")'), 'o E se? não abriu');
+  assert.equal(await js('document.querySelectorAll("[data-horizontes] tbody tr").length'),3);
   await clicar('[data-passo-ese=cardio] button:last-of-type');
   assert.ok(await ate('!document.querySelector("[data-usar-ese]").disabled'));
   const cardioAntes = await prato('e.perfil.metaCardio');
@@ -138,6 +139,9 @@ try {
     const r = await js(`({largo:document.documentElement.scrollWidth>visualViewport.width+1,sem:[...document.querySelectorAll('button,a,input')].filter(e=>e.offsetParent&&!(e.textContent.trim()||e.getAttribute('aria-label')||e.labels?.[0]?.textContent.trim())).length,pequenos:[...document.querySelectorAll('button,nav a,.botao,input')].filter(e=>e.offsetParent&&(e.labels?.[0]??e).getBoundingClientRect().height<43).map(e=>e.className),lixo:/undefined|NaN|\\[object/.test(document.body.innerText)})`);
     assert.deepEqual(r, { largo: false, sem: 0, pequenos: [], lixo: false }, `${h} em ${largura}`);
   }
+  await clicar('.historico summary');
+  assert.ok(await ate('document.querySelector(".historico li")'));
+  await clicar('.historico summary');
   assert.equal(await js('document.querySelectorAll(".faixa svg").length'), 5 - await js('document.querySelectorAll(".faixa > .apoio").length'));
   for(const [i,quantidade] of [[2,8],[3,7],[1,5]]){
     await clicar('[aria-label="Gráficos"] button:nth-child('+i+')');

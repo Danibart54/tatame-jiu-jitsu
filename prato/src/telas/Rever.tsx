@@ -1,3 +1,5 @@
+import {avaliarRitmo,auditarAjuste,compararRevisao} from '../regras/orcamento.ts';
+import {somarDias} from '../../../public/js/nucleo/datas.js';
 // Rever o plano: o que incomodou, o que tirar do cardápio e as propostas. Só muda o que a pessoa aceitar, e tudo tem desfazer.
 import { useState } from 'react';
 import type { Perfil, PontoRevisto } from '../tipos.ts';
@@ -72,5 +74,36 @@ export function EntradaRever() {
   const u = E.lista('revisoes').sort((a, b) => (a.data === b.data ? (a.editadoEm < b.editadoEm ? 1 : -1) : a.data < b.data ? 1 : -1))[0], dias = u ? diferencaDias(u.data, hoje()) : 0;
   return <section className="cartao" aria-labelledby="t-rever"><h3 id="t-rever">{u && dias >= 14 ? 'Melhorou desde a última revisão?' : 'O plano está bom para você?'}</h3>
     <p className="apoio">{u ? `Em ${dataCurta(u.data)} você marcou: ${[...u.pontos.map((x) => PONTOS[x].toLowerCase()), u.texto && `“${u.texto}”`].filter(Boolean).join(', ') || 'nada'}.${u.mudancas.length ? ` Mudou: ${u.mudancas.join('; ')}.` : ''}` : 'Diga o que não gostou ou quer melhorar, e o plano se ajusta sem perder as metas.'}</p>
+    <RitmoReal revisao={u?.data}/>
     <button type="button" className="botao secundario" data-rever onClick={() => folhaRever()}>Rever o plano</button></section>;
+}
+
+function RitmoReal({revisao}:{revisao?:string}){
+  const p=planoAtual(),e=E.obter(),h=hoje();
+  if(!p || p.impedido || p.objetivo==='manter') return null;
+  const ritmo=analisar(e,p,h).ritmo?.semana??null;
+  const intervalo=(inicio:string,n:number)=>{
+    const valores:number[]=[];
+    for(let i=0;i<n;i++){
+      const data=somarDias(inicio,i),meta=e.metas[data];
+      if(data>=h||!meta||meta.excluido||meta.objetivo!==p.objetivo||!meta.kcal)continue;
+      const itens=E.comidasDoDia(data).filter(x=>x.kcal>0),energia=E.somar(itens).kcal;
+      if(new Set(itens.map(x=>x.refeicao)).size>=2 && energia>meta.kcal/2)valores.push(energia/meta.kcal);
+    }
+    return valores;
+  };
+  const pendente=!!revisao&&diferencaDias(revisao,h)<14;
+  const efeito=revisao?compararRevisao(intervalo(somarDias(revisao,-7),7),intervalo(somarDias(revisao,1),7)):null;
+  const valores=intervalo(somarDias(h,-14),14),dias=valores.length,atingiu=valores.filter(x=>Math.abs(x-1)<=0.100001).length;
+  const ajuste=avaliarRitmo(p.porSemana,ritmo,dias,atingiu);
+  const proposta=auditarAjuste(ajuste,p.objetivo,!!p.impedido,pendente);
+  const frase={insuficiente:'Para comparar, precisamos de pesagens recentes, uma meta de mudança e pelo menos dez dias com registros suficientes.',rapido:'Seu peso caiu mais rápido que o planejado. Confira a opção de reduzir o ritmo.',parado:'O peso variou pouco, mesmo com registros próximos da meta. Confira o gasto estimado.',rotina:'Revise as porções e os dias incompletos antes de mudar as metas.',acompanhar:'O ritmo observado está próximo do planejado.',rever:'O ritmo observado difere do plano. Confira a rotina e as pesagens.'};
+  return <details><summary>Meu ritmo e o plano</summary>
+    <p>Últimos 14 dias encerrados · {atingiu} de {dias} dias válidos a até 10% da meta calórica da época.</p>
+    {ritmo!=null && <p>Variação semanal observada {ritmo.toLocaleString('pt-BR',{maximumFractionDigits:2})} kg · prevista {p.porSemana.toLocaleString('pt-BR',{maximumFractionDigits:2})} kg.</p>}
+    <p>{frase[ajuste]}</p>
+    {efeito && <p>Na faixa da meta calórica · {n0(efeito.antes*100)}% dos dias válidos na semana anterior à revisão e {n0(efeito.depois*100)}% na seguinte. Outros fatores também influenciam.</p>}
+    {pendente && <p>Acompanhe duas semanas antes de repetir o ajuste.</p>}
+    {proposta && <button type="button" className="botao" onClick={()=>folhaRever([proposta])}>Conferir ajuste</button>}
+  </details>;
 }

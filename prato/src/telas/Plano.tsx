@@ -1,3 +1,6 @@
+import {refeicoesDaAula} from '../regras/orcamento.ts';
+import {horaDoDia} from '../regras/agenda.ts';
+import {Orcamento} from '../pecas/Orcamento.tsx';
 // Plano: as metas, o cardápio da semana, a lista de compras, a conta aberta e as fontes.
 import type { ReactNode } from 'react';
 import type { DiaSemana, ItemCardapio, Metas, RefeicaoCardapio } from '../tipos.ts';
@@ -40,7 +43,7 @@ function Compras({ semana }: { semana: DiaSemana[] }) {
   const guardar = (marcados: string[]) => E.guardar('compras', { marcados }, NO_CARRINHO);
   const texto = l.map((x) => ({ ...x, itens: x.itens.filter((i) => !pegos.includes(i.nome)) })).filter((x) => x.itens.length).map((x) => `${x.secao}\n${x.itens.map((i) => `- ${i.nome}: ${i.texto}`).join('\n')}`).join('\n\n');
   const copiar = async () => { try { if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ text: texto }); else { await navigator.clipboard.writeText(texto); toast('Lista copiada.'); } } catch (e) { if ((e as Error).name !== 'AbortError') toast('Não consegui copiar.'); } };
-  return <><p className="apoio">Uma pessoa, sete dias. Carnes e grãos já em peso cru.</p><div className="linha entre" role="status"><strong data-carrinho>{pegos.length} de {todos.length} no carrinho</strong>{pegos.length > 0 && <button type="button" className="botao texto" data-limpar-lista onClick={() => { guardar([]); toast('Lista nova.', { texto: 'Desfazer', fazer: () => guardar(pegos) }); }}>Desmarcar tudo</button>}</div>
+  return <><Orcamento itens={tudo.flatMap(x=>x.itens)} casa={jaTem}/><p className="apoio">Uma pessoa, sete dias. Carnes e grãos já em peso cru.</p><div className="linha entre" role="status"><strong data-carrinho>{pegos.length} de {todos.length} no carrinho</strong>{pegos.length > 0 && <button type="button" className="botao texto" data-limpar-lista onClick={() => { guardar([]); toast('Lista nova.', { texto: 'Desfazer', fazer: () => guardar(pegos) }); }}>Desmarcar tudo</button>}</div>
     {l.map((x) => <section key={x.secao}><h3 className="grupo-titulo">{x.secao}</h3><ul className="compras">{x.itens.map((i) => <li key={i.nome}><label><input type="checkbox" checked={pegos.includes(i.nome)} onChange={(e) => guardar(e.target.checked ? [...pegos, i.nome] : pegos.filter((n) => n !== i.nome))} /><span>{i.nome}</span><span className="meta">{i.texto}</span></label></li>)}</ul></section>)}
     {jaTem.length > 0 && <details className="cartao ja-tem" data-ja-tem><summary>Já tem em casa<span className="apoio">{jaTem.length}</span></summary><p className="apoio">Confira se dá para a semana.</p><ul className="lista-simples">{jaTem.map((i) => <li key={i.nome}><span>{i.nome}</span><span className="meta">precisa de {i.texto}</span></li>)}</ul></details>}
     {pegos.length < todos.length && <button type="button" className="botao largo mt-3" onClick={copiar}>{pegos.length ? 'Mandar o que falta' : 'Mandar a lista'}</button>}</>;
@@ -66,6 +69,7 @@ export default function Plano({ param }: { param?: string }) {
       <Atalhos semana={semana} />
       <p className="semana-treino"><span>{pf.diasTreino.length ? <>Treino: {listaDeDias(diasDaSemana(pf))}{horasEmTexto(pf) && `, ${horasEmTexto(pf)}`}.</> : 'Os dias de treino são uma suposição.'}</span><button type="button" className="botao texto" data-agenda-abrir onClick={folhaAgenda}>{pf.diasTreino.length ? 'Mudar' : 'Marcar os dias'}</button></p>
       <p className="apoio">{s.nome}, {s.treino ? 'dia de treino' : 'descanso'}: {n0(s.total.kcal)} kcal, {n0(s.total.p)} g de proteína e {n0(s.total.fibra)} g de fibra. Pesos de comida já pronta.</p>
+      {s.treino && refeicoesDaAula(horaDoDia(pf,d),s.refeicoes).map(x=><p className="apoio" key={x.turno}><b>{x.turno==='antes'?'Antes':'Depois'} da aula das {x.hora}</b> · {x.nome} · {n0(x.kcal)} kcal e {n0(x.p)} g de proteína, já no plano.</p>)}
       <p className="apoio">Meta do cardápio · {n0(s.total.kcal+s.falta.kcal)} kcal · {s.falta.kcal === 0 ? 'na meta' : n0(Math.abs(s.falta.kcal))+' kcal '+(s.falta.kcal>0?'abaixo':'acima')}. O diário soma apenas o que você registrar.</p>
       {s.falta.kcal < -0.06*(s.total.kcal+s.falta.kcal) && <Aviso>As porções mínimas ultrapassam a meta. Experimente outra combinação.</Aviso>}
       {s.falta.kcal > (s.total.kcal+s.falta.kcal) * 0.06 && <Aviso>Faltam {n0(s.falta.kcal)} kcal neste dia: caberiam em porções grandes demais. {pf.refeicoesDia < 5 ? 'Aumente o número de refeições no perfil.' : 'Junte uma vitamina ou uma fruta com castanhas.'}</Aviso>}

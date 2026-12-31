@@ -22,8 +22,11 @@ function Relogio({ segundos, esgotar }: { segundos: number; esgotar: () => void 
   return <strong role="timer" className="digito block pt-1 text-6xl text-elo">{falta}</strong>;
 }
 
-export default function Simulador() {
-  const historico: any[] = E.obter().simulacoes ?? [], [estilo, setEstilo] = useState('pressao'), [nivel, setNivel] = useState<number>(() => Number(nivelSugerido(historico, 'pressao'))), [partida, setPartida] = useState(''), [tempo, setTempo] = useState(false);
+import {PalcoVivo} from '../pecas/PalcoVivo';
+export default function Simulador({param=''}:{param?:string}) {
+  const rival=Object.hasOwn(estilos,param)?param:'pressao';
+  const [vista,ver]=useState(true);
+  const historico: any[] = E.obter().simulacoes ?? [], [estilo, setEstilo] = useState(rival), [nivel, setNivel] = useState<number>(() => Number(nivelSugerido(historico, rival))), [partida, setPartida] = useState(''), [tempo, setTempo] = useState(false);
   const [aviso, setAviso] = useState(''), [abrindo, setAbrindo] = useState(false), [passos, setPassos] = useState<any[] | null>(null), [jogadas, setJogadas] = useState<Jogada[]>([]), [vendo, setVendo] = useState(false), casa = useRef<HTMLDivElement>(null), vivo = useRef(true);
   useEffect(() => { vivo.current = true; return () => { vivo.current = false; }; }, []);
   const opcoes: any[] = useMemo(() => partidas(base.porId, E.obter(), estilo, nivel, hoje()), [estilo, nivel]), opcao = opcoes.find((o) => o.t.id === partida) ?? opcoes[0];
@@ -60,6 +63,7 @@ export default function Simulador() {
             <label className="font-semibold">Posição de partida<select value={partida} disabled={!opcoes.length} onChange={(e) => setPartida(e.target.value)}>{!!opcoes.length && <option value="">Adaptativa · {opcoes[0].t.nome}</option>}{opcoes.map((o) => <option key={o.t.id} value={o.t.id}>{o.t.nome}</option>)}</select></label>
             <p className="apoio m-0">{opcao ? (partida ? opcao.t.posicao_partida : opcao.motivo) : 'Escolha outro estilo ou ritmo para seu foco.'}</p>
             <label className="flex min-h-11 cursor-pointer items-center gap-3"><input type="checkbox" checked={tempo} onChange={(e) => setTempo(e.target.checked)} className="size-6 accent-[var(--fita)]" />Cronômetro de {NIVEIS[nivel].segundos} s por decisão</label>
+            <label className="flex min-h-11 cursor-pointer items-center gap-3"><input type="checkbox" checked={vista} onChange={e=>ver(e.target.checked)} className="size-6"/>Posições em 3D</label>
             <p className="apoio m-0">{ultimo ? `${lista.length} ${lista.length === 1 ? 'sequência' : 'sequências'} contra esse estilo. Último placar: ${ultimo.acertos}/${ultimo.total}.` : 'Primeiro combate contra esse estilo.'}</p>
             <Botao type="submit" largo alto disabled={abrindo || !opcoes.length}>Começar combate</Botao><p className="apoio m-0" role="status">{aviso}</p>
           </Peca></form>
@@ -72,6 +76,8 @@ export default function Simulador() {
     const j = jogadas.at(-1)!, alt = j.pergunta.alternativas, acabou = jogadas.length === passos.length;
     return <Tela estreita><div ref={casa}><TopoJogo sair={[sair, 'Sair']} />{placar}<Peca><h2 tabIndex={-1} data-foco>{j.acertou ? 'Boa leitura!' : j.escolha === null ? 'Tempo esgotado' : 'Reveja a decisão'}</h2>
       {j.escolha !== null && <p>Você escolheu <strong>{alt[j.escolha]}</strong></p>}<p>{j.consequencia}</p>{!j.acertou && <><h3>{alt[j.pergunta.correta]}</h3><p>{j.ajuste}</p></>}
+      {vista && <div className="mb-8"><PalcoVivo t={j.t} key={j.t.id}/></div>}
+      <a className="block py-3" href={`#/arvore/${j.t.id}`}>Explorar alternativas na árvore</a>
       <Botao largo alto data-avancar onClick={() => setVendo(false)}>{acabou ? 'Ver resultado' : (decisao(passos, jogadas) as any).recuperacao ? 'Recuperar posição' : 'Seguir a sequência'}</Botao></Peca></div></Tela>;
   }
   if (!atual) {
@@ -82,9 +88,10 @@ export default function Simulador() {
       <Peca className="mt-4" titulo="Seu caminho">{jogadas.map((j, i) => <Dobra key={i} className="border-t border-costura" titulo={`${i + 1}. ${j.t.nome}`} resumo={j.acertou ? 'Acerto' : 'Rever'}><p>{j.pergunta.enunciado}</p><strong>{j.pergunta.alternativas[j.pergunta.correta]}</strong><p>{j.ajuste || j.consequencia}</p><a href={`#/tecnica/${j.t.id}`}>Estudar técnica</a></Dobra>)}</Peca></div></Tela>;
   }
   const t = atual.t;
+  const desenho=<Desenho pos={(posicaoDoTexto(t.posicao_partida) as any)?.id} className="!m-0 w-36 lg:w-72" />;
   return (
     <Tela><div ref={casa}><TopoJogo sair={[sair, 'Abandonar']} />{placar}
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.3fr)]"><div className="flex items-center gap-4 lg:flex-col lg:items-start"><Desenho pos={(posicaoDoTexto(t.posicao_partida) as any)?.id} className="!m-0 w-36 lg:w-72" /><div><p className="apoio m-0">{atual.recuperacao ? 'Recuperação' : 'Decisão'} {jogadas.length + 1} de {passos.length}</p><h2 tabIndex={-1} data-foco className="mb-1">{t.posicao_partida}</h2><p className="m-0">{t.nome}</p>{tempo && <Relogio key={jogadas.length} segundos={NIVEIS[nivel].segundos} esgotar={() => responder(null)} />}</div></div>
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.3fr)]"><div className="flex items-center gap-4 lg:flex-col lg:items-start">{vista?<div className="w-36 shrink-0 lg:w-full"><PalcoVivo key={t.id} t={t} inicial fallback={desenho}/><small>Arraste para girar</small></div>:desenho}<div><p className="apoio m-0">{atual.recuperacao ? 'Recuperação' : 'Decisão'} {jogadas.length + 1} de {passos.length}</p><h2 tabIndex={-1} data-foco className="mb-1">{t.posicao_partida}</h2><p className="m-0">{t.nome}</p>{tempo && <Relogio key={jogadas.length} segundos={NIVEIS[nivel].segundos} esgotar={() => responder(null)} />}</div></div>
         <div><h3 className="text-[1.375rem]">{q.enunciado}</h3><div className="mb-4"><CenaDaPergunta p={q} t={t} cena={false} /></div><Alternativas titulo={q.enunciado} certa="" escolha={null} opcoes={ordem.map((i) => ({ id: String(i), texto: q.alternativas[i] }))} aoEscolher={(id) => responder(Number(id))} /></div></div></div></Tela>
   );
 }

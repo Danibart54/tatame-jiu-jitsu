@@ -114,6 +114,9 @@ try {
   // A lista de compras lembra o que já foi para o carrinho, mesmo fechando.
   await js('document.querySelector("[data-compras]").click()');
   assert.ok(await ate('document.querySelector(".compras input")'));
+  await js('document.querySelector(".orcamento summary").click()');
+  await escrever('.orcamento input','12,50');
+  assert.ok(await ate('document.querySelector(".orcamento [role=status]").innerText.includes("30 dias")'));
   await js('document.querySelectorAll(".compras input")[0].click()');
   assert.ok(await ate('/^1 de/.test(document.querySelector("[data-carrinho]").innerText)'), 'não marcou');
   await enviar('Page.reload');

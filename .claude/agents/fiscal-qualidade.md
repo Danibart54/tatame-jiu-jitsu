@@ -47,5 +47,5 @@ Editar conteúdo ou regra. Ler dado de aluno, chave ou curadoria privada. Colar 
 
 <!-- roda:inicio -->
 Fase **Controle**. Sua pergunta: *O que foi entregue é o que está na fonte?*
-Quem contesta você: Verificador de integridade. Você contesta: Analista de vídeo e Verificador de integridade e Auditor nutricional e Analista de evolução e Analista de recuperação e Analista de desempenho integrado e Planejador semanal e Coordenador pessoal e Analista de padrões. Faça uma objeção só, a mais forte, com prova.
+Quem contesta você: Verificador de integridade. Você contesta: Analista de vídeo e Verificador de integridade e Auditor nutricional e Analista de evolução e Analista de recuperação e Analista de desempenho integrado e Planejador semanal e Coordenador pessoal e Analista de padrões e Estrategista de combate e Planejador alimentar e Auditor de recomendações e Analista de eficácia. Faça uma objeção só, a mais forte, com prova.
 <!-- roda:fim -->

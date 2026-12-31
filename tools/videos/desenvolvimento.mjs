@@ -1,3 +1,5 @@
+import {estrategiaEvento} from '../../public/js/regras/preparacao.js';
+import {refeicoesDaAula,auditarAjuste,compararRevisao} from '../../prato/src/regras/orcamento.ts';
 // Executado em etapa sem chaves. Somente código e dados públicos entram neste relatório.
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
@@ -105,6 +107,10 @@ function simularJornada(){
   };
   const recuperacao=simular('analista-recuperacao','analisarRecuperacao',()=>analisarRecuperacao(dias));
   return [
+    simular('estrategista-combate','estrategiaEvento',()=>estrategiaEvento('pressao',5,'pontos','adulto')),
+    simular('planejador-alimentar','refeicoesDaAula',()=>({refeicoes:refeicoesDaAula('18:00',[{nome:'Lanche',treino:'antes',itens:[{p:12,kcal:200}]}])})),
+    simular('auditor-recomendacoes','auditarAjuste',()=>({bloqueou:auditarAjuste('rapido','perder',true,false)===null})),
+    simular('analista-eficacia','compararRevisao',()=>compararRevisao([1,1,1,1,1.4],[1,1,1,1,1])),
     simular('coordenador-pessoal','coordenarDia',()=>{
       const {nota,cobertura,modo}=coordenarDia(dias,false);
       return {nota,cobertura,modo};

@@ -1,3 +1,4 @@
+import {Historico} from '../pecas/Historico.tsx';
 import { Comparacao, Plano, Resumo } from './Relatorio.tsx';
 // Tudo na mesma linha do tempo: um gráfico por medida, cada um com a sua escala, e uma semana marcada em todos.
 import { useState } from 'react';
@@ -67,6 +68,7 @@ export default function Evolucao() {
     <a className="atalho fechar-semana" href="#/ano"><span><strong>Seu ano</strong><span className="apoio">Horas de tatame, técnicas e o corpo em uma página.</span></span><Icone n="seta" /></a>
     <a className="atalho fechar-semana" href="#/relatorio"><span><strong>Relatório do mês</strong><span className="apoio">Uma folha para o nutricionista ou o professor.</span></span><Icone n="seta" /></a>
     <Comparacao/>
+    <Historico/>
     <Graficos d={d}/>
     <Plano inicio={d[0].seg}/>
     <p className="apoio">Quando duas linhas mudam juntas, pode ser coincidência. Use como pista, não como prova.</p>
