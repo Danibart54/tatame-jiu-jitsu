@@ -188,10 +188,13 @@ export function medir(data: Dia, campos: Partial<Medida>) {
 
 export const exportar = () => JSON.stringify({ app: 'prato', exportadoEm: agora(), estado }, null, 1);
 /** Importar junta com o que já existe: nada daqui se perde. */
-export function importar(texto: string) {
+export function conferirCopia(texto: string) {
   let d: Solto;
   try { d = JSON.parse(texto); } catch { throw Error('Este arquivo não é um backup do Prato.'); }
   if (d?.app !== 'prato' || !objeto(d.estado)) throw Error('Este arquivo não é um backup do Prato.');
-  estado = mesclar(estado, d.estado);
+  return d.estado;
+}
+export function importar(texto: string) {
+  estado = mesclar(estado, conferirCopia(texto));
   salvar();
 }

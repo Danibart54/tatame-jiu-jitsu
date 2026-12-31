@@ -2,6 +2,7 @@
 // Uso: node tools/versionar.mjs          atualiza a lista e o selo da base
 //      node tools/versionar.mjs --nova   também sobe o número da versão (uma vez por publicação)
 //      node tools/versionar.mjs --conferir   só diz se está em dia
+// Também escreve em cada página os pedidos adiantados, para o app abrir mais rápido.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -55,7 +56,37 @@ export function atualizarReact(sw, app) {
   return sw.replace(/(const ARQUIVOS = \[\n)[\s\S]*?(\];)/, (_, a, b) => `${a}${linhas.map((l) => `  ${l}\n`).join('')}${b}`);
 }
 
+/**
+ * Pedidos adiantados: sem isto o navegador só descobre cada arquivo depois de ler o anterior, em quatro ou cinco idas à rede.
+ * A lista sai dos imports de verdade e vai para dentro de cada página, entre os dois comentários.
+ */
+const DADOS = { '': ['data/biblioteca.json', 'data/trilhas.json', 'data/lutas.json', 'data/novidades.json', 'data/posicoes.json'], prato: ['prato/data/alimentos.json'],
+  jornada: ['prato/data/alimentos.json', 'data/biblioteca.json', 'data/trilhas.json', 'data/lutas.json', 'data/novidades.json', 'data/posicoes.json'] };
+const ENTRADA = { '': 'app/app.js', prato: 'prato/app.js', jornada: 'jornada/app.js' };
+export const PAGINAS = Object.keys(ENTRADA);
+export function modulosDe(app) {
+  const vistos = new Set(), fila = [ENTRADA[app]];
+  while (fila.length) {
+    const a = fila.shift();
+    if (vistos.has(a)) continue;
+    vistos.add(a);
+    for (const m of readFileSync(new URL(a, PUBLIC), 'utf8').matchAll(/\b(?:import|from)\s*["']((?:\.{1,2}|\/js)\/[^"']+\.js)["']/g)) fila.push(new URL(m[1], `http://x/${a}`).pathname.slice(1));
+  }
+  return [...vistos].slice(1);
+}
+export function atualizarPagina(html, app) {
+  const linhas = [...DADOS[app].map((a) => `  <link rel="preload" href="/${a}" as="fetch" crossorigin>`), ...modulosDe(app).map((a) => `  <link rel="modulepreload" href="/${a}">`)];
+  const bloco = `  <!-- adiantar: feito por tools/versionar.mjs -->\n${linhas.join('\n')}\n  <!-- /adiantar -->\n`;
+  return html.replace(/  <!-- adiantar:[\s\S]*?<!-- \/adiantar -->\n/, '').replace('</head>', () => `${bloco}</head>`);
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  for (const app of PAGINAS) {
+    const url = new URL(app ? `${app}/index.html` : 'index.html', PUBLIC), a = readFileSync(url, 'utf8'), d = atualizarPagina(a, app);
+    if (a === d) continue;
+    if (process.argv.includes('--conferir')) { console.log(`${app || 'tatame'}/index.html desatualizado: rode node tools/versionar.mjs`); process.exit(1); }
+    writeFileSync(url, d);
+  }
   for (const app of APPS_REACT) {
     const url = new URL(`${app}/sw.js`, PUBLIC), a = readFileSync(url, 'utf8'), d = atualizarReact(a, app);
     if (a === d) continue;

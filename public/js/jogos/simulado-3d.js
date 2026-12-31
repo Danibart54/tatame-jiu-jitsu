@@ -15,7 +15,7 @@ export const cenas = [
   ['S23', 1, 'Saída', 'Você já virou de frente para o parceiro. Como desfazer o ângulo que ele usa na americana?', 'Alongar o braço em direção ao quadril', 'Conservar o braço dobrado junto à cabeça', 'Elevar o cotovelo mantendo o punho parado', 'Levar o braço para baixo desfaz a alavanca com o cotovelo dobrado.'],
   ['G02', 2, 'Finalização', 'O azul controla um braço contra o peito e passa a perna diante do rosto. Qual ataque ele está montando?', 'Armlock da guarda', 'Omoplata', 'Triângulo', 'O controle da cabeça com a perna e o braço isolado sobre o quadril preparam a extensão do cotovelo.'],
   ['G05', 2, 'Finalização', 'O parceiro ficou com um braço dentro e outro fora. Qual ataque usa o encaixe de uma perna atrás do joelho da outra?', 'Triângulo', 'Omoplata', 'Armlock da guarda', 'O ângulo do quadril permite fechar as pernas em torno do pescoço e de um braço.'],
-  ['L01', 1, 'Finalização', 'O punho está preso ao chão, perto da cabeça, com o cotovelo dobrado. Qual chave usa essa figura quatro?', 'Americana', 'Kimura', 'Chave de braço reta', 'Na americana, o punho permanece apoiado enquanto o cotovelo sobe. Na kimura, a mão segue na direção das costas.']
+  ['L01', 1, 'Finalização', 'O punho está preso ao chão, perto da cabeça, com o cotovelo dobrado. Qual chave termina assim?', 'Americana', 'Kimura', 'Chave de braço reta', 'Na americana, o punho permanece apoiado enquanto o cotovelo sobe. Na kimura, a mão segue na direção das costas.']
 ];
 
 export function prova() {

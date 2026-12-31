@@ -3,10 +3,11 @@ import { dataCurta, dataLonga, deChave, hoje, somarDias } from '@tatame/nucleo/d
 import * as E from '@tatame/nucleo/estado.js';
 import { estudar } from '@tatame/nucleo/sessao.js';
 import { escolherTecnica, toast } from '@tatame/nucleo/ui.js';
+import { fechamentoDoCiclo } from '@tatame/regras/ciclo.js';
 import { filaPreAula, selecaoDoDia } from '@tatame/regras/dia.js';
 import { contextualizar } from '@tatame/regras/evolucao.js';
 import { planoExame } from '@tatame/regras/exame.js';
-import { focoDoDia } from '@tatame/regras/foco.js';
+import { focoDoDia, prioridadeAtual } from '@tatame/regras/foco.js';
 import { professorSemanal } from '@tatame/regras/professor.js';
 import { rascunhoNovo } from '@tatame/regras/rascunho-treino.js';
 import { resumoDaSemana, semanaDoResumo } from '@tatame/regras/semana.js';
@@ -99,7 +100,7 @@ export default function Hoje() {
   const estado = useEstado(), conta = useConta(), [vistas, setVistas] = useState(0);
   const data = hoje(), plano: any = E.plano(data) ?? {}, planejada = plano.tecnicaId && tecnica(plano.tecnicaId);
   const pend = E.revisoesPendentes(), semana: any = E.resumoSemana(), semanas = E.sequenciaSemanas(), treinou = E.treinosDoDia(data).length > 0;
-  // Um foco só: plano escolhido, golpe sofrido, dificuldade, quiz ou revisão, nessa ordem.
+  // Um foco só: plano escolhido, golpe sofrido, ciclo, dificuldade, quiz ou revisão. A mesma técnica não fica dois dias seguidos.
   const foco: any = focoDoDia(estado, base.tecnicas, data), guia: any = foco?.guiaId && guiasDefesa(foco.ataqueId)[0];
   const luta = foco?.tipo === 'defesa' ? contextualizar(foco.jogo, base.tecnicas, base.lutas) : null;
   const meta = E.metaAnalisesDoDia(data), feitas = E.analisesFeitasNoDia(data), faltam = Math.max(0, meta - feitas), tamanho = faltam || meta;
@@ -108,7 +109,8 @@ export default function Hoje() {
   const exame: any = planoExame(estado, base.tecnicas, data), exameAgora = !!exame?.hoje.fila.length;
   const porque = foco ? `${foco.motivo} ${foco.acao}` : exame?.hoje.fila.includes(destaque.id) ? 'Esta técnica vem do seu plano do exame.'
     : !estado.treinos.length && !estado.analises.length ? 'Esta técnica vem do rodízio do dia. Faça um quiz ou registre um treino para o foco ser seu.'
-      : 'Nada pendente nos seus registros. Esta técnica vem do rodízio do dia.';
+      : prioridadeAtual(estado, base.tecnicas, data) ? 'Hoje é dia de variar: esta técnica vem do rodízio. O que está pendente volta nos próximos dias.'
+        : 'Nada pendente nos seus registros. Esta técnica vem do rodízio do dia.';
   const professor: any = professorSemanal(estado, base.tecnicas, data), golpe = tecnica(professor.jogo?.ataqueId);
   const novidades: any[] = E.novidadesParaHoje({ data });
 
@@ -119,6 +121,7 @@ export default function Hoje() {
     estudar('pre-aula', { fila, data, tecnicaId: fila[0] }, irPara);
   };
   const treino = () => abrirTreino(data);
+  const fechou: any = fechamentoDoCiclo(estado, base.tecnicas, data);
   // Domingo e segunda: a semana acabou de fechar.
   const resumoPronto = [0, 1].includes(deChave(data).getDay()) && !(resumoDaSemana(E.obter(), base.tecnicas, semanaDoResumo(data), data) as any).vazia;
 
@@ -171,6 +174,7 @@ export default function Hoje() {
       </div>
 
       <div className="mx-auto grid max-w-[calc(var(--largura)+2*var(--margem))] gap-4 px-[var(--margem)] pt-5 lg:grid-cols-6">
+        {fechou && <a href="#/ciclo" data-ciclo-fechou className="flex min-h-[72px] items-center gap-4 rounded-peca bg-sol p-4 text-sobre-sol no-underline lg:col-span-6"><Icone nome="alvo" className="size-8" /><span className="flex-1"><strong className="block text-lg leading-tight">Seu ciclo fechou</strong><span className="text-sm">{fechou.tema.nome}: o que saiu e o próximo tema</span></span><Icone nome="seta" className="size-5" /></a>}
         {resumoPronto && <a href="#/semana" data-resumo-semana className="flex min-h-[72px] items-center gap-4 rounded-peca bg-sol p-4 text-sobre-sol no-underline lg:col-span-6"><Icone nome="progresso" className="size-8" /><span className="flex-1"><strong className="block text-lg leading-tight">Sua semana em um minuto</strong><span className="text-sm">O que pegou e a prioridade agora</span></span><Icone nome="seta" className="size-6" grosso={3} /></a>}
         <Peca fundo="placa" titulo="Semana" className="lg:col-span-2" ao_lado={<span className="text-sm font-semibold text-sol">{semanas} {semanas === 1 ? 'semana seguida' : 'semanas seguidas'}</span>}>
           <div className="grid gap-1.5">

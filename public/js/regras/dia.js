@@ -70,6 +70,9 @@ export function selecaoDoDia(planoId, data = hoje(), perfil = perfilDiario()) {
     ligadas.forEach(id => incluir(id, 'Conectada na mesma trilha'));
     bloco.forEach(t => incluir(t.id, 'Mesmo bloco do plano'));
   } else {
+    // O que sobrou de ontem na fila do exame não fica parado no destaque: cada dia começa por outra.
+    const abertas = doExame.filter(id => !feitas.has(id)).sort();
+    incluir(rodizioDiario(abertas, data)[0], 'Plano do exame');
     doExame.forEach(id => incluir(id, 'Plano do exame'));
     incluir(disponiveis[0]?.id, 'Sugestão do dia');
     incluir(conferir?.id, 'Conferir se ainda lembra');

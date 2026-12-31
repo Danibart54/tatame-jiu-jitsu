@@ -8,12 +8,19 @@ const ler = (p) => JSON.parse(readFileSync(new URL('../../public/data/' + p, imp
 Object.assign(base, t, { posicoes: ler('posicoes.json').posicoes, porId: new Map(t.tecnicas.map((x) => [x.id, x])) });
 const perguntas = t.tecnicas.flatMap((x) => x.perguntas.map((p) => ({ p, t: x })));
 
-test('toda pergunta que fala em figura 4 explica a pegada e mostra o desenho', () => {
-  const com = perguntas.filter(({ p }) => /figura (4|quatro)/i.test(p.enunciado));
+test('toda pergunta que fala em pegada de kimura explica a pegada e mostra o desenho', () => {
+  const com = perguntas.filter(({ p }) => /pegada de kimura/i.test(p.enunciado));
   assert.ok(com.length > 20);
-  for (const { p, t: x } of com) assert.ok(termosDaPergunta(p, { t: x, respondida: true }).some((y) => y.id === 'figura-4' && y.foto), p.id);
+  for (const { p, t: x } of com) assert.ok(termosDaPergunta(p, { t: x, respondida: true }).some((y) => y.id === 'pegada-kimura' && y.foto), p.id);
   // Quem ainda não respondeu só fica sem a explicação quando a pergunta é justamente essa.
-  assert.deepEqual(com.filter(({ p, t: x }) => !termosDaPergunta(p, { t: x }).some((y) => y.id === 'figura-4')).map(({ p }) => p.id), Object.keys(SO_DEPOIS));
+  assert.deepEqual(com.filter(({ p, t: x }) => !termosDaPergunta(p, { t: x }).some((y) => y.id === 'pegada-kimura')).map(({ p }) => p.id), Object.keys(SO_DEPOIS));
+});
+// Pedido do dono (31/12/2026): o nome é pegada de kimura. Com as pernas é triângulo, nunca kimura.
+test('“figura 4” não volta para as fichas, o quiz, os termos nem os bonecos', () => {
+  const l = [];
+  for (const f of ['tecnicas.json', 'posicoes.json', 'bonecos.json', 'trilhas.json', 'lutas.json']) for (const m of JSON.stringify(ler(f)).matchAll(/.{30}figura[ -]?(?:4|quatro).{20}/gi)) l.push(`${f}: ${m[0]}`);
+  for (const x of TERMOS) if (/figura (4|quatro)/i.test(`${x.nome} ${x.texto ?? ''}`)) l.push(x.id);
+  assert.deepEqual(l, []);
 });
 test('nenhuma pergunta manda ver um vídeo que não está na tela', () => {
   const pedem = perguntas.filter(({ p }) => /observe o v[ií]deo|veja o v[ií]deo/i.test(p.enunciado));

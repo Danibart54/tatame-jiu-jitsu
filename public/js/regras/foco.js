@@ -1,56 +1,100 @@
 // Uma só escolha por dia. A tela Hoje, as missões e o Professor particular mostram o mesmo foco.
 // Só lê os registros: não altera plano, revisões, metas nem histórico.
 import { guiasDefesa, serveNoFoco } from '../nucleo/dados.js';
-import { somarDias } from '../nucleo/datas.js';
+import { diferencaDias, somarDias } from '../nucleo/datas.js';
 import { cicloAtivo } from './ciclo.js';
 import { diagnosticar, proporMissao } from './evolucao.js';
 import { orientarAluno } from './treinador.js';
 
-/**
- * Golpe sofrido mais importante dos últimos 30 dias cuja resposta ainda não foi trabalhada.
- * O que termina hoje continua na tela até o fim do dia; amanhã o foco passa para o próximo.
- */
-export function defesaPrioritaria(estado, tecnicas, data) {
+/** Golpes sofridos nos últimos 30 dias cuja resposta ainda não foi trabalhada, do mais importante ao menos.
+ * O que termina hoje continua na lista até o fim do dia; amanhã sai. */
+function* defesasAbertas(estado, tecnicas, data) {
   const entrada = { treinos: estado.treinos ?? [], analises: estado.analises ?? [], progresso: estado.progresso ?? {},
     tecnicas: tecnicas.filter(t => serveNoFoco(t, estado.config?.foco)), data };
-  const ontem = somarDias(data, -1), resolvidos = new Set();
+  const ontem = somarDias(data, -1), vistos = new Set();
   for (;;) {
-    const jogo = diagnosticar({ ...entrada, ignorar: resolvidos });
-    if (!jogo) return null;
+    const jogo = diagnosticar({ ...entrada, ignorar: vistos });
+    if (!jogo) return;
+    vistos.add(jogo.ataqueId);
     const resolvido = jogo.defesaId ? proporMissao(jogo, { ...entrada, data: ontem }).concluida
       : entrada.treinos.some(t => t.data > jogo.ultima && t.data < data);
-    if (!resolvido) return { jogo, missao: proporMissao(jogo, entrada) };
-    resolvidos.add(jogo.ataqueId);
+    if (!resolvido) yield { jogo, missao: proporMissao(jogo, entrada) };
   }
 }
+/** O golpe sofrido mais importante ainda em aberto. As missões usam este, todo dia. */
+export const defesaPrioritaria = (estado, tecnicas, data) => defesasAbertas(estado, tecnicas, data).next().value ?? null;
 
-/** { tipo, id, motivo, acao, ataqueId?, guiaId?, jogo?, missao? } ou null quando os registros não indicam nada. */
-export function focoDoDia(estado, tecnicas, data) {
-  const porId = new Map(tecnicas.map(t => [t.id, t]));
-  const defesa = defesaPrioritaria(estado, tecnicas, data);
-  const planoId = estado.planos?.[data]?.tecnicaId;
-  if (porId.has(planoId) && planoId !== defesa?.jogo.defesaId)
-    return { tipo: 'plano', id: planoId, motivo: 'Você escolheu esta técnica para hoje.', acao: 'Faça o quiz e tente a técnica no treino.' };
-  if (defesa) {
-    const { jogo } = defesa;
-    const guia = jogo.defesaId ? null : guiasDefesa(jogo.ataqueId)[0];
-    return {
-      ...defesa, ataqueId: jogo.ataqueId, id: jogo.defesaId ?? jogo.ataqueId,
-      tipo: jogo.defesaId ? 'defesa' : 'orientacao', ...(guia ? { guiaId: guia.id } : {}),
-      motivo: `Você registrou “${porId.get(jogo.ataqueId).nome}” contra você ${jogo.vezes === 1 ? '1 vez' : jogo.vezes + ' vezes'} nos últimos 30 dias.`,
-      acao: jogo.defesaId ? 'Acerte o quiz da defesa e teste com orientação no treino.'
-        : guia ? 'Leia os três passos do guia e teste devagar no próximo treino.'
-          : 'Mostre a situação ao seu professor e peça uma opção de defesa.',
-    };
-  }
-  const ciclo = cicloAtivo(estado, tecnicas, data);
-  if (ciclo) return { tipo: 'ciclo', id: ciclo.idDeHoje, ciclo, motivo: `Ciclo de ${ciclo.tema.nome.toLowerCase()}, dia ${ciclo.dia} de 14.`,
-    acao: ciclo.revendo ? 'Reta final: feche o que falta no quiz ou no treino.' : 'Faça o quiz e tente no treino de hoje ou de amanhã.' };
-  const semana = somarDias(data, -7);
+function focoDaDefesa(defesa, nome) {
+  const { jogo } = defesa, guia = jogo.defesaId ? null : guiasDefesa(jogo.ataqueId)[0];
+  return {
+    ...defesa, ataqueId: jogo.ataqueId, id: jogo.defesaId ?? jogo.ataqueId, desde: jogo.ultima,
+    tipo: jogo.defesaId ? 'defesa' : 'orientacao', ...(guia ? { guiaId: guia.id } : {}),
+    motivo: `Você registrou “${nome(jogo.ataqueId)}” contra você ${jogo.vezes === 1 ? '1 vez' : jogo.vezes + ' vezes'} nos últimos 30 dias.`,
+    acao: jogo.defesaId ? 'Acerte o quiz da defesa e teste com orientação no treino.'
+      : guia ? 'Leia os três passos do guia e teste devagar no próximo treino.'
+        : 'Mostre a situação ao seu professor e peça uma opção de defesa.',
+  };
+}
+
+/** Tudo o que os registros pedem, em ordem: { defesas, resto }. */
+function pendencias(estado, tecnicas, data) {
+  const porId = new Map(tecnicas.map(t => [t.id, t])), semana = somarDias(data, -7);
   const estudada = id => (estado.analises ?? []).some(a => a.tecnicaId === id && a.aprovada && a.data >= semana && a.data <= data);
-  const { sugestoes } = orientarAluno(estado, tecnicas, data, Infinity);
-  return sugestoes.find(s => !['defesa', 'orientacao', 'aplicacao'].includes(s.tipo) &&
-    !(s.tipo === 'dificuldade' && estudada(s.id))) ?? null;
+  const defesas = [...defesasAbertas(estado, tecnicas, data)].map(d => focoDaDefesa(d, id => porId.get(id).nome)), ja = new Set(defesas.map(d => d.id));
+  const resto = orientarAluno(estado, tecnicas, data, Infinity).sugestoes.filter(s => !['defesa', 'orientacao', 'aplicacao'].includes(s.tipo) &&
+    !ja.has(s.id) && !(s.tipo === 'dificuldade' && estudada(s.id)));
+  return { defesas, resto };
+}
+
+/** Em que dias depois do registro a pendência vira foco. Depois do último, uma vez por semana. */
+const VOLTAS = [1, 4, 8, 13, 19, 26];
+/** As pendências que têm vez neste dia. As que nasceram no mesmo dia entram em fila, uma por dia. */
+function comVez(lista, data) {
+  const fila = new Map();
+  return lista.filter(x => {
+    const lugar = fila.get(x.desde) ?? 0, idade = diferencaDias(x.desde ?? '2026-01-01', data) - lugar;
+    fila.set(x.desde, lugar + 1);
+    return VOLTAS.includes(idade) || (idade > 26 && (idade - 26) % 7 === 0);
+  });
+}
+
+function planejado(estado, tecnicas, data) {
+  const id = estado.planos?.[data]?.tecnicaId;
+  return tecnicas.some(t => t.id === id) ? { tipo: 'plano', id, motivo: 'Você escolheu esta técnica para hoje.', acao: 'Faça o quiz e tente a técnica no treino.' } : null;
+}
+function doCiclo(estado, tecnicas, data) {
+  const ciclo = cicloAtivo(estado, tecnicas, data);
+  return ciclo && { tipo: 'ciclo', id: ciclo.idDeHoje, ciclo, motivo: `Ciclo de ${ciclo.tema.nome.toLowerCase()}, dia ${ciclo.dia} de 14.`,
+    acao: ciclo.revendo ? 'Reta final: feche o que falta no quiz ou no treino.' : 'Faça o quiz e tente no treino de hoje ou de amanhã.' };
+}
+
+/** O que os registros mais pedem agora, sem olhar de quem é a vez. O resumo da semana usa este. */
+export function prioridadeAtual(estado, tecnicas, data) {
+  const { defesas, resto } = pendencias(estado, tecnicas, data), plano = planejado(estado, tecnicas, data);
+  if (plano && plano.id !== defesas[0]?.id) return plano;
+  return defesas[0] ?? doCiclo(estado, tecnicas, data) ?? resto[0] ?? null;
+}
+
+/** Os registros como estavam no começo do dia: o que foi feito depois não muda o que a tela mostrou. */
+function deManha(estado, data) {
+  const antes = x => x.data < data;
+  return { ...estado, treinos: (estado.treinos ?? []).filter(antes), analises: (estado.analises ?? []).filter(antes) };
+}
+
+/**
+ * O foco do dia: { tipo, id, motivo, acao, ataqueId?, guiaId?, jogo?, missao? }, ou null quando é a vez do rodízio.
+ * A mesma técnica não fica dois dias seguidos (pedido do dono, 31/12/2026): a pendência volta espaçada.
+ * As exceções são escolhas da pessoa: o plano do dia e o ciclo, que dá dois dias a cada técnica.
+ */
+export function focoDoDia(estado, tecnicas, data, conferir = 3) {
+  const { defesas, resto } = pendencias(estado, tecnicas, data), plano = planejado(estado, tecnicas, data);
+  // Escolheu justamente a defesa que está em aberto? Ela vem com as etapas da defesa.
+  if (plano) return defesas.find(d => d.jogo.defesaId === plano.id) ?? plano;
+  const ciclo = doCiclo(estado, tecnicas, data), d = comVez(defesas, data), r = ciclo ? [] : comVez(resto, data);
+  if (!d.length && !r.length) return ciclo;
+  // O que esteve aqui ontem dá a vez. Ontem também pulou o que veio antes dele: por isso a conta volta alguns dias.
+  const antes = somarDias(data, -1), ontem = conferir ? focoDoDia(deManha(estado, antes), tecnicas, antes, conferir - 1)?.id : null, outra = l => l.find(x => x.id !== ontem);
+  return outra(d) ?? ciclo ?? outra(r) ?? null;
 }
 
 /** Sugestões do professor com o foco do dia sempre em primeiro. */

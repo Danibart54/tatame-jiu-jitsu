@@ -4,7 +4,7 @@ import { serveNoFoco } from '../nucleo/dados.js';
 import { exameAtivo } from './exame.js';
 import { orientarAluno } from './treinador.js';
 
-import { focoDoDia } from './foco.js';
+import { prioridadeAtual } from './foco.js';
 import { finalizacoesSofridas } from './rolas.js';
 
 const contar = (ids) => { const m = new Map(); for (const id of ids) if (id) m.set(id, (m.get(id) ?? 0) + 1); return [...m].map(([id, n]) => ({ id, n })).sort((a, b) => b.n - a.n || a.id.localeCompare(b.id)); };
@@ -42,7 +42,7 @@ export function resumoDaSemana(estado, tecnicas, seg, data) {
     funcionou: conhecidas(contar(treinos.flatMap((t) => [...(t.placar?.eu ?? []).map((x) => x.tecnicaId), t.plano?.testou === 'saiu' ? t.plano.tecnicaId : null]))).slice(0, 3),
     fracas: fracas.filter((a) => porId.has(a.tecnicaId)).slice(0, 3).map((a) => ({ id: a.tecnicaId, acertos: a.acertos, total: a.total, revisao: !!a.revisao })),
     duvidas: treinos.filter((t) => t.duvidas?.trim() && t.duvidaPerguntada !== t.duvidas).map((t) => ({ id: t.id, texto: t.duvidas.trim() })),
-    prioridade: focoDoDia(estado, tecnicas, data),
+    prioridade: prioridadeAtual(estado, tecnicas, data),
   };
 }
 

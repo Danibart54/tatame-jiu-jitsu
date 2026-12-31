@@ -188,3 +188,18 @@ test('energia usa a meta de carboidratos da véspera e exige seis pares por grup
   delete l[0].alvo;
   assert.equal(desempenhoIntegrado(l).diferenca,null);
 });
+const CP=await import('../../jornada/src/regras/copia.ts');
+test('cópia dos três: vai e volta igual, com e sem senha, e não aceita arquivo estragado',async()=>{
+  const c={em:'2026-12-31T10:00:00Z',tatame:JSON.stringify({app:'tatame',estado:{treinos:[],analises:[],nota:'ação 🥋'}}),prato:JSON.stringify({app:'prato',estado:{}}),fotos:[{data:'2026-12-01',pose:'frente',peso:84.5,imagem:'data:image/jpeg;base64,'+Buffer.from('foto').toString('base64')}]};
+  const limpa=await CP.fechar(c), cifrada=await CP.fechar(c,'três faixas');
+  assert.deepEqual(await CP.abrir(limpa),c);
+  assert.deepEqual(await CP.abrir(cifrada,'três faixas'),c);
+  assert.deepEqual([CP.pedeSenha(limpa),CP.pedeSenha(cifrada)],[false,true]);
+  assert.ok(!cifrada.includes('ação')&&!cifrada.includes('2026-12-01')&&!cifrada.includes('base64'),'com senha, nada fica legível além da data da cópia');
+  assert.notEqual(cifrada,await CP.fechar(c,'três faixas'),'sal novo a cada cópia');
+  await assert.rejects(CP.abrir(cifrada,'outra'),/senha/);
+  for(const ruim of ['','{','[]','{"app":"tatame"}','{"app":"jornada","tipo":"copia"}','{"app":"jornada","tipo":"copia","versao":9}'])await assert.rejects(CP.abrir(ruim),Error,ruim);
+  const suja=JSON.parse(limpa);suja.em='<b>';suja.fotos=[{data:'x',pose:'frente',imagem:c.fotos[0].imagem},{data:'2026-12-01',pose:'frente',imagem:'data:text/html;base64,AAAA'},{data:'2026-12-01',pose:'lado',imagem:'javascript:1'},null];
+  assert.deepEqual([(await CP.abrir(JSON.stringify(suja))).fotos.length,(await CP.abrir(JSON.stringify(suja))).em],[0,'']);
+  assert.equal(await CP.paraImagem(c.fotos[0].imagem).text(),'foto');
+});
