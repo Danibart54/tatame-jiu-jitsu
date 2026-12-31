@@ -100,5 +100,6 @@ try {
   }
   await js(`document.querySelector('[data-sair]').click()`);
   await conferir(`!${cartao}`);
+  await conferir(`document.querySelector('[data-agentes="sem-conta"]') && document.querySelector('[data-entrar-agentes]')`);
   console.log('  ✓ ao sair da conta, o envio para');
 } finally { await fechar(); await servidor.fechar(); }
