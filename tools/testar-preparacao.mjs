@@ -20,10 +20,27 @@ try {
   await ok('document.querySelector("[data-mapa-dor]")');
   await clicar('[data-mapa-dor] summary');
   assert.ok(await js('document.querySelectorAll("[data-mapa-dor] circle").length>8'));
+  await clicar('[aria-controls="meu-jogo"]');
+  await ok('document.querySelector("[data-lugar=guarda]")');
+  await clicar('[data-lugar=guarda]');
+  await ok('document.querySelectorAll("[data-evolucao-lugar] tbody tr").length===3');
+  assert.ok(await js('document.documentElement.scrollWidth<=321'));
+  await js('location.hash="#/professor"');
+  await ok('document.querySelector("[data-agendar]")');
+  const dia = await js('document.querySelector("[data-agendar]").dataset.agendar');
+  await clicar('[data-agendar]');
+  await ok('document.querySelector("[data-agenda-professor]").innerText.includes("Desfazer")');
+  assert.ok(await js('document.documentElement.scrollWidth<=321'));
+  await js(`[...document.querySelectorAll('[data-agenda-professor] button')].find(b=>b.innerText.includes('Desfazer')).click()`);
+  await ok(`document.querySelector('[data-agendar="${dia}"]')`);
   await js('location.hash="#/arvore/G02"');
   await ok('document.querySelector(".palco-vivo canvas")');
   assert.ok(await js('document.documentElement.scrollWidth<=321'));
-  console.log('Mapa e árvore ok');
+  await clicar('[data-decisao] summary');
+  await clicar('[data-opcao=G05]');
+  await ok('document.querySelector("[data-decisao] a")?.href.includes("G05")');
+  assert.ok(await js('document.documentElement.scrollWidth<=321'));
+  console.log('Mapa, agenda e árvore ok');
   await js('location.hash="#/planejamento"');
   await ok('document.querySelector(".ag59 form")');
   await js(

@@ -52,3 +52,30 @@ export function estudarDaqui(estado, posicoes, lugar, situacao) {
   return [...new Map(l.map((t) => [t.id, t])).values()].filter((t) => !estado.progresso?.[t.id]?.aprovacoes && !estado.progresso?.[t.id]?.dominada)
     .sort((a, b) => Number(!!quer && !quer.includes(a.objetivo_tipo)) - Number(!!quer && !quer.includes(b.objetivo_tipo)) || Number(!!b.obrigatoria) - Number(!!a.obrigatoria) || a.bloco - b.bloco || a.nivel - b.nivel).slice(0, 3);
 }
+
+// Compare sessões com registro em vez de inferir uma taxa de defesa sem
+// saber quantas vezes o adversário tentou. Vários lances contam uma vez por treino.
+export function evolucaoLugar(estado, data, dias, id) {
+  if (![30, 90].includes(dias) || !LUGARES.some(l => l.id === id)) return null;
+  function janela(fim) {
+    const inicio = somarDias(fim, 1 - dias);
+    let treinos = 0, ataques = 0, sofridos = 0, defesas = 0;
+    for (const t of estado.treinos ?? []) {
+      if (!t.data || t.data < inicio || t.data > fim) continue;
+      treinos++;
+      if (t.placar?.eu?.some(x => ondeFoi(x, 'eu') === id)) ataques++;
+      const contra = [...(t.placar?.sofri ?? []).filter(x => x.resultado !== 'finalizacao'), ...finalizacoesSofridas(t)];
+      if (contra.some(x => ondeFoi(x, 'sofri') === id)) sofridos++;
+      if (t.rolas?.detalhes?.some(r => r.eventos?.some(e => {
+        if (e.tipo !== 'defesa') return false;
+        const ficha = tecnica(e.tecnicaId);
+        if (!ficha) return false;
+        const lado = ['sair','proteger'].includes(ficha.objetivo_tipo) ? 'eu' : 'sofri';
+        return ondeFoi(e, lado) === id;
+      }))) defesas++;
+    }
+    return { treinos, ataques, sofridos, defesas };
+  }
+  const atual = janela(data), anterior = janela(somarDias(data,-dias));
+  return { atual, anterior, comparavel: Math.min(atual.treinos, anterior.treinos) >= MINIMO };
+}

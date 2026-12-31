@@ -33,3 +33,15 @@ test('para estudar dali: saída primeiro quando trava, e nada que já passou', (
   assert.ok(trava.every((t) => ['sair', 'proteger'].includes(t.objetivo_tipo)), trava.map((t) => t.id).join());
   assert.ok(!estudarDaqui({ progresso: { [trava[0].id]: { aprovacoes: 1 } } }, base.posicoes, 'montada', 'trava').some((t) => t.id === trava[0].id));
 });
+
+import { evolucaoLugar } from '../../public/js/regras/mapa-posicoes.js';
+test('evolução compara janelas distintas por sessão e separa defesa de ataque sofrido',()=>{
+  const lance={resultado:'queda'}, defesa={tipo:'defesa',tecnicaId:'G02'};
+  const estado={treinos:[treino([lance,lance],[],{rolas:{detalhes:[{eventos:[defesa,defesa]}]}}),
+    treino([],[lance],{data:'2026-12-02'}),treino([lance],[],{data:'2026-12-01'}),
+    treino([],[lance],{data:'2027-01-01'})]};
+  const {atual,anterior,comparavel}=evolucaoLugar(estado,D,30,'em-pe');
+  assert.deepEqual([atual.treinos,atual.ataques,atual.sofridos,anterior.treinos,anterior.ataques,comparavel],[2,1,1,1,1,false]);
+  assert.equal(evolucaoLugar(estado,D,30,'passando').atual.defesas,1);
+  assert.equal(evolucaoLugar(estado,D,0,'em-pe'),null);
+});

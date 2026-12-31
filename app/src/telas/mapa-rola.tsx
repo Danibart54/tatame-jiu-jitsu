@@ -3,13 +3,30 @@ import { base, tecnica } from '@tatame/nucleo/dados.js';
 import { hoje } from '@tatame/nucleo/datas.js';
 import * as E from '@tatame/nucleo/estado.js';
 import { temaDe } from '@tatame/regras/ciclo.js';
-import { estudarDaqui, mapaDoRola } from '@tatame/regras/mapa-posicoes.js';
+import { estudarDaqui, mapaDoRola, evolucaoLugar } from '@tatame/regras/mapa-posicoes.js';
 import { useMemo, useState } from 'react';
 import { useVersao } from '../base/estado';
 import { Atalho, Chip, cx, Peca } from '../pecas/pecas';
 
 const NOME: Record<string, string> = { forte: 'Seu forte', trava: 'Onde trava', disputa: 'Em disputa', vazio: 'Sem registro' };
 const vezes = (n: number) => `${n} ${n === 1 ? 'vez' : 'vezes'}`;
+function EvolucaoLugar({ dias, id }: { dias:number; id:string }) {
+  const dados = evolucaoLugar(E.obter(), hoje(), dias, id);
+  if (!dados) return <p className="apoio">Escolha 30 ou 90 dias para comparar períodos.</p>;
+  const { atual, anterior, comparavel } = dados;
+  const linhas = [['ataques','A favor'],['defesas','Defendi'],['sofridos','Contra mim']] as const;
+  return <div className="my-4" data-evolucao-lugar>
+    <h4 className="text-base">Treinos com registro nesta posição</h4>
+    <p className="apoio">Últimos {dias} dias e os {dias} anteriores. Cada treino conta uma vez por linha.</p>
+    <table className="w-full text-left text-sm">
+      <thead><tr><th scope="col">Lances</th><th scope="col">Antes</th><th scope="col">Agora</th></tr></thead>
+      <tbody>{linhas.map(([k,nome]) => <tr key={k}><th scope="row" className="py-2">{nome}</th>
+        {[anterior,atual].map((x,i) => <td key={i}>{x.treinos ? x[k]+' / '+x.treinos : '—'}</td>)}</tr>)}</tbody>
+    </table>
+    <p className="apoio">{comparavel ? 'A defesa vem dos lances marcados como “Defendi” com técnica identificada.' : 'Com menos de cinco treinos em um período, a comparação ainda é preliminar.'} A falta de anotação não indica falha.</p>
+  </div>;
+}
+
 export function MapaDoRola() {
   const v = useVersao(), [dias, setDias] = useState(90), [aberto, setAberto] = useState(''), m: any = useMemo(() => mapaDoRola(E.obter(), hoje(), dias), [v, dias]), maior = Math.max(1, ...m.lugares.map((x: any) => x.deu + x.contra)), l: any = m.lugares.find((x: any) => x.id === aberto);
   const Lista = ({ titulo, itens }: { titulo: string; itens: [string, number][] }) => <div><h4 className="mb-1 text-base">{titulo}</h4><ul className="m-0 list-none p-0">{itens.map(([id, n]) => <li key={id} className="py-1"><a className="font-semibold" href={`#/tecnica/${id}`}>{tecnica(id).nome}</a> <span className="apoio">{vezes(n)}</span></li>)}</ul></div>;
@@ -23,6 +40,7 @@ export function MapaDoRola() {
     <p className="apoio mt-2 mb-0">Azul: a seu favor. Amarelo: contra você.</p>
     {l && <div className="mt-4 rounded-[6px] bg-peca-2 p-4" data-lugar-aberto={l.id}><h3 className="text-lg">{l.nome}</h3>
       {l.situacao === 'vazio' ? <p>Nada registrado aqui neste período.</p> : <p>{[l.deu && `${vezes(l.deu)} a seu favor`, l.levou && `${vezes(l.levou)} contra`, l.travou && `${l.travou} ${l.travou === 1 ? 'marcação' : 'marcações'} de dificuldade`].filter(Boolean).join(', ')}.</p>}
+      <EvolucaoLugar dias={dias} id={l.id}/>
       <div className="grid gap-4 md:grid-cols-2">{!!l.seus.length && <Lista titulo="O que saiu" itens={l.seus} />}{!!l.dele.length && <Lista titulo="O que te pegou" itens={l.dele} />}
         {(() => { const t: any[] = estudarDaqui(E.obter(), base.posicoes, l.id, l.situacao); return t.length > 0 && <div><h4 className="mb-1 text-base">Para estudar daqui</h4><ul className="m-0 list-none p-0">{t.map((x) => <li key={x.id} className="py-1"><a className="font-semibold" href={`#/tecnica/${x.id}`}>{x.nome}</a></li>)}</ul></div>; })()}</div>
       <Atalho tom="contorno" className="mt-3" href={`#/ciclo/${l.tema}`}>Ciclo de {(temaDe(l.tema) as any).nome.toLowerCase()}</Atalho></div>}</div></Peca>;
