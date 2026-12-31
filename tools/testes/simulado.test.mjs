@@ -92,3 +92,30 @@ test('escrever não prova que o corpo faz', () => {
   assert.equal(S.placar([{ id: 'S01', r: 'fez' }, S.daEscrita('S02', 4, 4), S.daEscrita('S04', 1, 4)]), '1 de 1 feita inteira · 1 de 2 escritas sem faltar passo');
   assert.equal(S.textoEscrita(['A', 'B'], new Set([0])), 'De memória, faltou: “B”.');
 });
+
+test('preparação separa demonstração de escrita e respeita o roteiro', () => {
+  const t = tecnicas.find(t => t.obrigatoria && t.bloco <= 10);
+  const a = sim(1, {[t.id]:'travou'});
+  const b = sim(2, {});
+  b.itens = [S.daEscrita(t.id, 5, 5)];
+  const r = S.preparacao(tecnicas, [a,b], [{id:t.id,tipo:'quiz'},{id:'inválida',tipo:'defesa'}]);
+  assert.deepEqual([r.demonstradas,r.completas,r.completasObrigatorias],[1,0,0]);
+  assert.deepEqual(r.reforcos,[{id:t.id,origem:'simulado'}]);
+  assert.equal(S.preparacao(tecnicas,[b]).demonstradas,0);
+  const c = sim(3, {[t.id]:'fez'});
+  assert.equal(S.preparacao(tecnicas,[a,b,c]).completasObrigatorias,1);
+});
+
+test('personalizado mantém tamanhos, obrigatórias e revisão de falhas sem duplicação', () => {
+  const t = tecnicas.find(t => !t.obrigatoria && t.bloco <= 10);
+  const o = tecnicas.find(t => t.obrigatoria && t.bloco <= 10);
+  const r = S.preparacao(tecnicas,[],[{id:t.id,tipo:'dificuldade'},{id:o.id,tipo:'quiz'}]);
+  for (const [k,n] of Object.entries(S.TAMANHOS)) {
+    assert.deepEqual(S.personalizado(tecnicas,[],k,1,[]),S.sortear(tecnicas,[],k,1));
+    const ids = S.personalizado(tecnicas,[],k,2,r.reforcos);
+    assert.ok(ids.includes(t.id) && ids.includes(o.id));
+    assert.equal(new Set(ids).size,n);
+    assert.equal(ids.filter(id=>porId.get(id).obrigatoria).length,{curto:2,medio:3,longo:6}[k]);
+    assert.ok(ids.every(id=>porId.get(id).bloco<=10));
+  }
+});

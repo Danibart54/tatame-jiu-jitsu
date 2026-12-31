@@ -47,6 +47,16 @@ for (const largura of [360, 1280]) {
     assert.match(salvo.nota, /^De memória, faltou/);
     assert.ok(!salvo.tudo.includes('Depois subo'), 'o texto escrito não pode ser salvo');
     assert.equal(salvo.analises, 0);
+    await clicar('[data-outro]');
+    await conferir('document.querySelector("[data-preparo]")?.textContent.includes("1 / 1")');
+    await clicar('[data-personalizar]');
+    await conferir('document.querySelector("[data-personalizar]").checked');
+    await foto('personalizar');
+    await clicar('[data-tamanho="curto"]');
+    await conferir('document.querySelector("[data-escrever]")');
+    const ids = await js("JSON.parse(localStorage.getItem('tatame.simulado.v1.visitante')).ids");
+    assert.equal(ids.length, 6);
+    assert.ok(ids.includes(salvo.itens[0].id));
 
     await js(`(async () => {
       const E = await import('./js/nucleo/estado.js'), { hoje, somarDias } = await import('./js/nucleo/datas.js'), { base } = await import('./js/nucleo/dados.js'), e = E.obter();

@@ -7,6 +7,7 @@ import { estudar } from '@tatame/nucleo/sessao.js';
 import { usuarioAtual } from '@tatame/nucleo/sincronizacao.js';
 import { toast } from '@tatame/nucleo/ui.js';
 import { MAX_TEXTO } from '@tatame/regras/caderno.js';
+import { orientarAluno } from '@tatame/regras/treinador.js';
 import * as S from '@tatame/regras/simulado.js';
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { irPara } from '../base/rota';
@@ -28,6 +29,7 @@ export function simuladoAberto(): Aberto | null {
 
 export default function Simulado() {
   const [x, setX] = useState<Aberto | null>(null), [fim, setFim] = useState<any[] | null>(null), [anotado, setAnotado] = useState(false), [, refazer] = useState(0), casa = useRef<HTMLDivElement>(null), primeira = useRef(true);
+  const [adaptar, setAdaptar] = useState(false);
   const feitos: any[] = E.obter().jogos.simulados;
   const guardar = (novo: Omit<Aberto, 'em'> | null) => { const y = novo && { ...novo, em: Date.now() }; gravarLocal(chave(), y); setX(y); };
   const comecar = (ids: string[]) => { setFim(null); setAnotado(false); guardar({ ids, itens: [], conferindo: '' }); };
@@ -49,12 +51,30 @@ export default function Simulado() {
       <p className="apoio m-0">O resultado não muda a meta do dia nem as revisões. Sem técnica nova para ver, o plano do exame reforça primeiro o que travou aqui.</p></div>);
   }
   if (!x) {
-    const aberto = simuladoAberto(), c: any = S.cobertura(feitos, base.tecnicas), falta: any[] = S.faltaram(feitos, base.tecnicas), ultimo: any = S.inteiros(feitos).at(-1);
+    const sinais = orientarAluno(E.obter(), base.tecnicas, hoje(), Infinity).sugestoes;
+    const preparo = S.preparacao(base.tecnicas, feitos, sinais);
+    const pessoal = adaptar && preparo.reforcos.length > 0;
+    const fontes = ['simulado', 'treino', 'quiz'].map((origem) => {
+      const total = preparo.reforcos.filter((r: any) => r.origem === origem).length;
+      return total ? `${total} do ${origem}` : null;
+    }).filter(Boolean).join(' · ');
+    const aberto = simuladoAberto(), falta: any[] = S.faltaram(feitos, base.tecnicas), ultimo: any = S.inteiros(feitos).at(-1);
     return casca('', <><h2 className="titulo-tela" tabIndex={-1} data-foco>Exame simulado</h2><p>O app chama uma técnica do roteiro. Você demonstra sem consultar, confere os passos e marca como foi.</p>
       <div className="grid gap-4">{aberto && <Peca fundo="sol" titulo="Simulado em andamento"><p>Você está na técnica {aberto.itens.length + 1} de {aberto.ids.length}.</p><div className="flex flex-wrap gap-2"><Botao data-continuar onClick={() => setX(aberto)}>Continuar</Botao><button type="button" className="botao texto !text-sobre-sol" data-descartar onClick={() => { guardar(null); refazer((k) => k + 1); }}>Descartar</button></div></Peca>}
-        <Peca titulo={aberto ? 'Ou comece outro' : 'Quantas técnicas?'}><div className="grid grid-cols-3 gap-1">{([['curto', 'Rápido'], ['medio', 'Médio'], ['longo', 'Completo']] as const).map(([k, nome]) => <button key={k} type="button" data-tamanho={k} onClick={() => comecar(S.sortear(base.tecnicas, feitos, k, Date.now()) as any)} className="cursor-pointer rounded-[5px] bg-acao p-3 text-left text-sobre-acao"><span className="digito block pt-1 text-5xl">{(S.TAMANHOS as any)[k]}</span><span className="font-semibold">{nome}</span></button>)}</div>
-          <p className="apoio mt-3">Entram obrigatórias e técnicas de vários blocos, primeiro as que nunca caíram. É um sorteio do app: o examinador pode cobrar de outro jeito.</p><p className="apoio m-0"><strong>Com parceiro:</strong> combine o ritmo e solte ao primeiro sinal. <strong>Sozinho:</strong> faça devagar, no ar, e fale os passos em voz alta. Quedas, só no tatame e com parceiro.</p></Peca>
-        {ultimo && <Peca titulo="Como está"><p>Último, em {dataCurta(ultimo.data)}: {S.placar(ultimo.itens)}.</p><p className="apoio">{c.vistas} de {c.total} técnicas do roteiro já caíram. {c.feitas} saíram inteiras na última vez.</p>{!!falta.length && <Botao tom="contorno" largo data-refazer onClick={() => comecar(falta.slice(0, S.TAMANHOS.medio).map((t) => t.id))}>Refazer {falta.length === 1 ? 'a que faltou' : `${Math.min(falta.length, S.TAMANHOS.medio)} que faltaram`}</Botao>}</Peca>}</div></>);
+        {(preparo.demonstradas > 0 || preparo.reforcos.length > 0) && <Peca titulo="Sua preparação">
+          <div className="grid grid-cols-2 gap-3" data-preparo>
+            <div><strong className="digito block text-3xl">{preparo.demonstradas ? `${preparo.completas} / ${preparo.demonstradas}` : '—'}</strong> demonstrações completas</div>
+            <div><strong className="digito block text-3xl">{preparo.completasObrigatorias} / {preparo.obrigatorias}</strong> obrigatórias completas</div>
+          </div>
+          <p className="apoio mt-3">Você tentou demonstrar {preparo.demonstradas} de {preparo.total} técnicas. Só a última tentativa física de cada uma entra no placar.</p>
+          {preparo.reforcos.length > 0 && <label className="flex min-h-11 cursor-pointer items-center gap-3">
+            <input type="checkbox" data-personalizar checked={pessoal} onChange={e => setAdaptar(e.target.checked)} />
+            <span><strong>Personalizar simulado</strong><span className="apoio block">Reforço · {fontes}</span></span>
+          </label>}
+        </Peca>}
+        <Peca titulo={aberto ? 'Ou comece outro' : 'Quantas técnicas?'}><div className="grid grid-cols-3 gap-1">{([['curto', 'Rápido'], ['medio', 'Médio'], ['longo', 'Completo']] as const).map(([k, nome]) => <button key={k} type="button" data-tamanho={k} onClick={() => comecar(pessoal ? S.personalizado(base.tecnicas, feitos, k, Date.now(), preparo.reforcos) : S.sortear(base.tecnicas, feitos, k, Date.now()) as any)} className="cursor-pointer rounded-[5px] bg-acao p-3 text-left text-sobre-acao"><span className="digito block pt-1 text-5xl">{(S.TAMANHOS as any)[k]}</span><span className="font-semibold">{nome}</span></button>)}</div>
+          <p className="apoio mt-3">{pessoal ? 'Até metade das vagas é reservada para reforço. As demais seguem o sorteio do roteiro.' : 'Entram obrigatórias e técnicas de vários blocos, primeiro as que nunca caíram.'} O examinador pode pedir outras técnicas.</p><p className="apoio m-0"><strong>Com parceiro:</strong> combine o ritmo e solte ao primeiro sinal. <strong>Sozinho:</strong> faça devagar, no ar, e fale os passos em voz alta. Quedas, só no tatame e com parceiro.</p></Peca>
+        {ultimo && <Peca titulo="Último simulado"><p>Em {dataCurta(ultimo.data)}: {S.placar(ultimo.itens)}.</p>{!!falta.length && <Botao tom="contorno" largo data-refazer onClick={() => comecar(falta.slice(0, S.TAMANHOS.medio).map((t) => t.id))}>Refazer {falta.length === 1 ? 'a que faltou' : `${Math.min(falta.length, S.TAMANHOS.medio)} que faltaram`}</Botao>}</Peca>}</div></>);
   }
 
   const t = tecnica(x.ids[x.itens.length]), texto = typeof x.texto === 'string' ? x.texto : '', lembrados = new Set((Array.isArray(x.lembrados) ? x.lembrados : []).filter((i) => t.passos[i])), antes: any = x.conferindo === 'escrita' && S.ultimaEscrita(feitos, t.id);

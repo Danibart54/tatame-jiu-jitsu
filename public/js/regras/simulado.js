@@ -104,3 +104,48 @@ export function girar(tecnicas, simulados, filtro, chave, recentes = []) {
   // Dobra a chance do que nunca caiu ou falhou, sem tirar a surpresa.
   return s.um(lista.flatMap((t) => (m.get(t.id)?.r === 'fez' ? [t] : [t, t])))?.id ?? null;
 }
+
+// O placar físico considera só a demonstração mais recente, mesmo se o aluno
+// escreveu sobre a mesma técnica depois. Uma escrita incompleta ainda sugere revisão.
+export function preparacao(tecnicas, simulados, sugestoes = []) {
+  const roteiro = tecnicas.filter(t => t.bloco >= 1 && t.bloco <= 10);
+  const validas = new Set(roteiro.map(t => t.id));
+  const fisico = ultimos(simulados.map(s => ({ ...s, itens: s.itens.filter(x => !x.escrita) })));
+  const obrigatorias = roteiro.filter(t => t.obrigatoria);
+  const feitas = lista => lista.filter(t => fisico.get(t.id)?.r === 'fez').length;
+  const reforcos = new Map();
+  for (const t of faltaram(simulados, roteiro)) reforcos.set(t.id, 'simulado');
+  for (const s of sugestoes) {
+    if (validas.has(s.id) && !reforcos.has(s.id) && ['defesa', 'dificuldade', 'quiz'].includes(s.tipo))
+      reforcos.set(s.id, s.tipo === 'quiz' ? 'quiz' : 'treino');
+  }
+  return {
+    total: roteiro.length, demonstradas: roteiro.filter(t => fisico.has(t.id)).length,
+    completas: feitas(roteiro), obrigatorias: obrigatorias.length, completasObrigatorias: feitas(obrigatorias),
+    reforcos: [...reforcos].map(([id, origem]) => ({ id, origem })),
+  };
+}
+
+// No máximo metade de cada grupo vem do reforço. O restante mantém o rodízio
+// clássico, com a mesma quantidade de obrigatórias e sem repetir técnicas.
+export function personalizado(tecnicas, simulados, tamanho, chave, reforcos) {
+  const normal = sortear(tecnicas, simulados, tamanho, chave);
+  if (!reforcos.length) return normal;
+  const porId = new Map(tecnicas.filter(t => t.bloco >= 1 && t.bloco <= 10).map(t => [t.id, t]));
+  const escolhidas = [];
+  for (const obrigatoria of [true, false]) {
+    const pertence = id => porId.has(id) && !!porId.get(id).obrigatoria === obrigatoria;
+    const grupo = normal.filter(pertence);
+    const alvos = [...new Set(reforcos.map(r => r.id).filter(pertence))].slice(0, Math.floor(grupo.length / 2));
+    const fila = grupo.filter(id => !alvos.includes(id));
+    const blocos = new Set(alvos.map(id => porId.get(id).bloco));
+    while (alvos.length < grupo.length) {
+      const i = fila.findIndex(id => !blocos.has(porId.get(id).bloco));
+      const [id] = fila.splice(Math.max(0, i), 1);
+      blocos.add(porId.get(id).bloco);
+      alvos.push(id);
+    }
+    escolhidas.push(...alvos);
+  }
+  return sorteador(chave).misturar(escolhidas);
+}
