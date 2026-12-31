@@ -1,12 +1,14 @@
 import { useState, useSyncExternalStore, type FormEvent } from 'react';
 import * as E from '../../../prato/src/nucleo/estado.ts';
-import { metasDoDia, planoAtual, tipoDoDia } from '../../../prato/src/nucleo/contexto.ts';
+import { cardapioDeHoje, metasDoDia, planoAtual, tipoDoDia } from '../../../prato/src/nucleo/contexto.ts';
 import { n0, n1 } from '../../../prato/src/nucleo/util.ts';
 import { Icone, MACROS, Redondo, Segmento, Trilho } from '../../../prato/src/pecas/base.tsx';
 import { CartaoCardio } from '../../../prato/src/pecas/Cardio.tsx';
 import { toast } from '../../../prato/src/pecas/loja.ts';
+import { folhaAgenda } from '../../../prato/src/pecas/Agenda.tsx';
+import { diasDaSemana, horaCurta, NOME_DIA } from '../../../prato/src/regras/agenda.ts';
 import type { Dia } from '../../../prato/src/tipos.ts';
-import { dataLonga, diferencaDias, hoje, somarDias } from '../../../public/js/nucleo/datas.js';
+import { dataLonga, diferencaDias, hoje, inicioSemana, somarDias } from '../../../public/js/nucleo/datas.js';
 import { PERGUNTAS_CORPO, leituraDoCorpo } from '../../../public/js/regras/alem.js';
 import { anotar, dias as juntarOsDias, ligacoes } from '../dados.ts';
 import { AmostraFio, Tranca, resumoDoDia } from '../pecas/Tranca.tsx';
@@ -56,6 +58,20 @@ function CartaoPrato({ dia, agora }: { dia: Dia; agora: boolean }) {
   </section>;
 }
 
+/** A semana de treino: o que está marcado, o que já foi e a comida em volta da aula de hoje. */
+function SuaSemana({ h }: { h: Dia }) {
+  const pf = E.obter().perfil, previstos = diasDaSemana(pf), inicio = inicioSemana(h), marcada = pf.diasTreino.length > 0;
+  if (!pf.sexo) return null;
+  const dias = NOME_DIA.map((nome, i) => { const data = somarDias(inicio, i), feito = T.treinosDoDia(data).length > 0, previsto = previstos.includes(i); return { nome, data, feito, previsto, passou: data < h }; }), feitos = dias.filter((d) => d.feito).length;
+  const situacao = (d: typeof dias[number]) => (d.feito ? 'treino feito' : d.previsto ? (d.passou ? 'sem registro' : 'treino marcado') : 'descanso');
+  const deHoje = tipoDoDia(h).tipo === 'treino', em = deHoje ? (cardapioDeHoje()?.refeicoes ?? []).filter((r) => r.treino) : [];
+  return <section className="cartao" aria-labelledby="t-semana"><div className="cartao-cabeca"><h3 id="t-semana">Sua semana</h3><span className="apoio">{plural(feitos, 'feito', 'feitos')}, {plural(previstos.length, 'marcado', 'marcados')}</span></div>
+    <ol className="agenda">{dias.map((d) => <li key={d.data} data-situacao={d.feito ? 'feito' : d.previsto ? (d.passou ? 'vago' : 'marcado') : 'livre'} aria-current={d.data === h ? 'date' : undefined} aria-label={`${d.nome}, ${situacao(d)}`}><span aria-hidden="true">{d.nome.slice(0, 3)}</span><i aria-hidden="true">{d.feito && <Icone n="check" />}</i></li>)}</ol>
+    <p>{deHoje ? `Hoje é dia de treino${pf.horaTreino ? `, às ${horaCurta(pf.horaTreino)}` : ''}.` : 'Hoje é dia de descanso.'}{!marcada && ' É só uma suposição: marque os seus dias.'}{dias.some((d) => d.previsto && d.passou && !d.feito) && ' O círculo tracejado é um dia sem treino registrado.'}</p>
+    {em.map((r) => <p className="sem-margem" key={r.id}><strong>{r.treino === 'antes' ? 'Antes' : 'Depois'}:</strong> {r.nome}</p>)}
+    <div className="linha"><button type="button" className={marcada ? 'botao texto' : 'botao secundario'} data-agenda-abrir onClick={folhaAgenda}>{marcada ? 'Mudar os dias' : 'Marcar os dias'}</button>{em.length > 0 && <a className="botao texto" href="/prato/#/hoje">Ver as porções</a>}</div></section>;
+}
+
 function ComoEstou({ dia }: { dia: Dia }) {
   const c = T.corpoDoDia(dia), r = leituraDoCorpo(c) as { titulo: string; texto: string } | null, [aberto, abrir] = useState(false);
   return <section className="cartao" aria-labelledby="t-corpo"><div className="cartao-cabeca"><h3 id="t-corpo">Como você está?</h3>{r && <button type="button" className="botao texto" onClick={() => abrir(!aberto)}>{aberto ? 'Pronto' : 'Mudar'}</button>}</div>
@@ -86,6 +102,7 @@ export default function Hoje() {
         <Tranca dias={lista} dia={dia} aoEscolher={escolher} />
         <p className="legenda"><span><AmostraFio fio="tatame" />Tatame</span><span><AmostraFio fio="prato" />Prato</span><span>Cruzou: os dois no mesmo dia</span></p></div>
     </section>
+    {agora && <SuaSemana h={h} />}
     <div className="dupla"><CartaoTatame dia={dia} agora={agora} /><CartaoPrato dia={dia} agora={agora} /></div>
     {agora ? <div className="dupla larga"><div><CartaoCardio data={dia} /><ComoEstou dia={dia} /></div><Ligacoes /></div> : <CartaoCardio data={dia} />}
   </>;

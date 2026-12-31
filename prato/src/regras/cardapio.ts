@@ -5,9 +5,17 @@ import { alimento, calcular } from './alimentos.ts';
 import { REFEICOES, somar } from '../nucleo/estado.ts';
 import { DO_SEU_JEITO, MODELOS, PORCAO, temNele, type Faixa, type Modelo, type Parte } from './refeicoes.ts';
 
+import { diasDaSemana, emVolta } from './agenda.ts';
+
 export { EVITAR, NOME_GRUPO } from './refeicoes.ts';
 export const DIAS: [string, string][] = [['seg', 'Segunda'], ['ter', 'Terça'], ['qua', 'Quarta'], ['qui', 'Quinta'], ['sex', 'Sexta'], ['sab', 'Sábado'], ['dom', 'Domingo']];
 const POR_DIA: Record<3 | 4 | 5, [RefeicaoId, number][]> = { 3: [['cafe', 0.28], ['almoco', 0.37], ['jantar', 0.35]], 4: [['cafe', 0.23], ['almoco', 0.32], ['lanche2', 0.17], ['jantar', 0.28]], 5: [['cafe', 0.21], ['almoco', 0.29], ['lanche2', 0.16], ['jantar', 0.26], ['ceia', 0.08]] };
+/** As refeições do dia e a parte de cada uma. Em volta do treino elas crescem um pouco; o total do dia não muda. Os 10% e 15% são escolha nossa. */
+function partes(n: 3 | 4 | 5, hora = ''): [RefeicaoId, number, ('antes' | 'depois')?][] {
+  const v = emVolta(hora, POR_DIA[n].map(([r]) => r));
+  return POR_DIA[n].map(([r, peso]) => (r === v?.depois ? [r, peso * 1.15, 'depois'] : r === v?.antes ? [r, peso * 1.1, 'antes'] : [r, peso]));
+}
+export const refeicoesDoDia = (n: 3 | 4 | 5) => POR_DIA[n].map(([r]) => r);
 const PARTE: Record<RefeicaoId, number> = { cafe: 0.28, lanche1: 0.12, almoco: 0.38, lanche2: 0.2, jantar: 0.36, ceia: 0.12 };
 
 type Jeito = Pick<Perfil, 'jeito' | 'variacao'> & { salto?: number };
@@ -63,7 +71,7 @@ function escolherId(p: Parte, evitar: string[], dia: number, refeicao: RefeicaoI
 }
 
 interface Vaga { chave: string; grupo: Grupo; a: Alimento; ids: string[]; faixa: Faixa; por: boolean; q: number; gramas: number }
-interface Mesa { refeicao: RefeicaoId; modelo: Modelo; peso: number; vagas: Vaga[] }
+interface Mesa { refeicao: RefeicaoId; modelo: Modelo; peso: number; vagas: Vaga[]; treino?: 'antes' | 'depois' }
 function porNaMesa(refeicao: RefeicaoId, peso: number, dia: number, evitar: string[], trocas: Record<string, string>, como: Jeito, jaTem: string[] = []): Mesa {
   const base = `${DIAS[dia][0]}.${refeicao}`, pedido = refeicoesPara(refeicao, evitar).find((m) => m.id === trocas[`${base}.refeicao`]), modelo = pedido ?? escolherModelo(refeicao, evitar, dia, como, jaTem);
   // O que a pessoa pediu na troca escolhe primeiro; o resto não repete comida que já está no prato.
@@ -124,30 +132,30 @@ function nomeDe(m: Modelo, itens: { grupo: Grupo; alimentoId: string }[]) {
   const nome = m.nome.replace(/\[(.*?)\]/g, (_, s: string) => (de(/\{(\w+)\}/.exec(s)![1]) ? s : '')).replace(/\{(\w+)\}/g, (_, x: string) => de(x));
   return nome[0].toUpperCase() + nome.slice(1);
 }
-function servir({ refeicao, modelo, vagas }: Mesa): RefeicaoCardapio {
+function servir({ refeicao, modelo, vagas, treino }: Mesa): RefeicaoCardapio {
   const itens = vagas.filter((v) => v.gramas > 0.5).map((v): ItemCardapio => { const gramas = Math.round(v.gramas); return { chave: v.chave, grupo: v.grupo, opcoes: v.ids, alimentoId: v.a.id, nome: v.a.n, gramas, ...calcular(v.a, gramas) }; });
-  return { id: refeicao, modelo: modelo.id, nome: nomeDe(modelo, itens), como: modelo.como, itens };
+  return { id: refeicao, modelo: modelo.id, nome: nomeDe(modelo, itens), como: modelo.como, itens, ...(treino ? { treino } : {}) };
 }
 
-/** Monta um dia. trocas = { "seg.cafe.refeicao": "cuscuz", "seg.almoco.prato": "t377" }. As gramas são de comida pronta, exceto aveia, goma e o que se come cru. */
-export function montarDia({ metas, dia = 0, refeicoesDia = 4, evitar = [], trocas = {}, como = PADRAO }: { metas: Metas; dia?: number; refeicoesDia?: 3 | 4 | 5; evitar?: string[]; trocas?: Record<string, string>; como?: Jeito }): DiaCardapio {
+/** Todas as refeições do dia, já escolhidas e ainda sem o tamanho. */
+function porMesa(n: 3 | 4 | 5, dia: number, evitar: string[], trocas: Record<string, string>, como: Jeito, hora: string) {
   const mesas: Mesa[] = [];
-  for (const [r, peso] of POR_DIA[refeicoesDia]) mesas.push(porNaMesa(r, peso, dia, evitar, trocas, como, mesas.map((m) => m.modelo.id)));
+  for (const [r, peso, treino] of partes(n, hora)) mesas.push({ ...porNaMesa(r, peso, dia, evitar, trocas, como, mesas.map((m) => m.modelo.id)), treino });
+  return mesas;
+}
+/** Monta um dia. `hora` é a do treino, vazia no descanso. trocas = { "seg.cafe.refeicao": "cuscuz", "seg.almoco.prato": "t377" }. As gramas são de comida pronta, exceto aveia, goma e o que se come cru. */
+export function montarDia({ metas, dia = 0, refeicoesDia = 4, evitar = [], trocas = {}, como = PADRAO, hora = '' }: { metas: Metas; hora?: string; dia?: number; refeicoesDia?: 3 | 4 | 5; evitar?: string[]; trocas?: Record<string, string>; como?: Jeito }): DiaCardapio {
+  const mesas = porMesa(refeicoesDia, dia, evitar, trocas, como, hora);
   ajustar(mesas, metas);
   const refeicoes = mesas.map(servir), total = somar(refeicoes.flatMap((r) => r.itens));
   return { refeicoes, total, falta: { kcal: Math.round(metas.kcal - total.kcal), p: Math.round(metas.p - total.p) } };
 }
 
-/** Quais dias da semana são de treino: espalhados, a não ser que você marque. */
-export function diasDeTreino(n: number): number[] {
-  const por: Record<number, number[]> = { 0: [], 1: [2], 2: [1, 3], 3: [0, 2, 4], 4: [0, 1, 3, 4], 5: [0, 1, 2, 3, 4], 6: [0, 1, 2, 3, 4, 5] };
-  return por[Math.min(6, Math.round(n))].concat(n >= 7 ? [6] : []);
-}
 /** Se uma combinação não alcança as metas (muita coisa evitada, por exemplo), o dia tenta as variações seguintes e fica com a que chega mais perto. */
-function diaQueFecha(metas: Metas, dia: number, pf: Perfil, trocas: Record<string, string>): { como: Jeito; d: DiaCardapio } {
+function diaQueFecha(metas: Metas, dia: number, pf: Perfil, trocas: Record<string, string>, hora = ''): { como: Jeito; d: DiaCardapio } {
   let melhor: { como: Jeito; d: DiaCardapio } | null = null, menor = Infinity;
   for (let i = 0; i < 24; i++) {
-    const como = { jeito: pf.jeito, variacao: pf.variacao + i, salto: Math.floor(i / 6) }, d = montarDia({ metas, dia, refeicoesDia: pf.refeicoesDia, evitar: pf.evitar, trocas, como });
+    const como = { jeito: pf.jeito, variacao: pf.variacao + i, salto: Math.floor(i / 6) }, d = montarDia({ metas, dia, refeicoesDia: pf.refeicoesDia, evitar: pf.evitar, trocas, como, hora });
     const erro = Math.max(0, Math.abs(d.total.kcal / metas.kcal - 1) - 0.04) + Math.max(0, 0.9 - d.total.p / metas.p);
     if (erro < menor) { menor = erro; melhor = { como, d }; }
     if (!erro) break;
@@ -156,8 +164,7 @@ function diaQueFecha(metas: Metas, dia: number, pf: Perfil, trocas: Record<strin
   // recolocar ingredientes excluídos quando as combinações não atingirem a meta.
   const escolhido = melhor!;
   if (Math.abs(escolhido.d.falta.kcal) > metas.kcal * 0.04) {
-    const mesas: Mesa[] = [];
-    for (const [r,peso] of POR_DIA[pf.refeicoesDia]) mesas.push(porNaMesa(r,peso,dia,pf.evitar,trocas,escolhido.como,mesas.map(m=>m.modelo.id)));
+    const mesas = porMesa(pf.refeicoesDia, dia, pf.evitar, trocas, escolhido.como, hora);
     const direcao = Math.sign(escolhido.d.falta.kcal);
     for (const ajuste of [0.04,0.08,0.14]) {
       ajustar(mesas,{...metas,kcal:metas.kcal*(1+direcao*ajuste)});
@@ -169,9 +176,10 @@ function diaQueFecha(metas: Metas, dia: number, pf: Perfil, trocas: Record<strin
   }
   return escolhido;
 }
-export function montarSemana(plano: Plano, perfil: Perfil, trocas: Record<string, string> = {}): DiaSemana[] {
-  const treinos = diasDeTreino(perfil.treinosSemana);
-  return DIAS.map(([id, nome], dia) => { const treino = treinos.includes(dia); return { id, nome, treino, ...diaQueFecha(treino ? plano.treino : plano.descanso, dia, perfil, trocas).d }; });
+/** `real` é o dia de hoje como ele está sendo: treino que mudou de dia e cardio registrado já entram. */
+export function montarSemana(plano: Plano, perfil: Perfil, trocas: Record<string, string> = {}, real?: { dia: number; treino: boolean; metas: Metas }): DiaSemana[] {
+  const treinos = diasDaSemana(perfil);
+  return DIAS.map(([id, nome], dia) => { const r = real?.dia === dia ? real : null, treino = r?.treino ?? treinos.includes(dia); return { id, nome, treino, ...diaQueFecha(r?.metas ?? (treino ? plano.treino : plano.descanso), dia, perfil, trocas, treino ? perfil.horaTreino : '').d }; });
 }
 
 // Comida pronta → comida do mercado. A razão sai da própria tabela: energia nos grãos, proteína nas carnes.
@@ -208,9 +216,9 @@ export function sugerir({ metas, comido, refeicao, dia, perfil, trocas }: { meta
 }
 
 // Recalcula as próximas refeições sem mudar o plano, excluir refeições ou compensar em outro dia.
-export function redistribuir(metas:Metas, consumidos:(Nutrientes & {refeicao:RefeicaoId})[], dia:number, perfil:Perfil, trocas:Record<string,string>) {
+export function redistribuir(metas:Metas, consumidos:(Nutrientes & {refeicao:RefeicaoId})[], dia:number, perfil:Perfil, trocas:Record<string,string>, hora='') {
   const feitas = new Set(consumidos.map(i=>i.refeicao));
-  const previstas = POR_DIA[perfil.refeicoesDia];
+  const previstas = partes(perfil.refeicoesDia, hora);
   const ordem = REFEICOES.map(([r])=>r);
   const ultima = Math.max(-1,...ordem.map((r,i)=>feitas.has(r)?i:-1));
   const faltam = previstas.filter(([r])=>ordem.indexOf(r)>ultima);
@@ -220,9 +228,9 @@ export function redistribuir(metas:Metas, consumidos:(Nutrientes & {refeicao:Ref
   if (!faltam.length) return {saldo, normal, refeicoes:[], diferenca:saldo};
   // Limite de ajuste das sugestões, não é uma prescrição de ingestão.
   const limitar = (v:number,base:number)=>Math.max(base*0.8,Math.min(v,base*1.2));
-  const mesas:Mesa[]=[];
-  for (const [r,peso] of faltam)
-    mesas.push(porNaMesa(r,peso,dia,perfil.evitar,trocas,perfil,mesas.map(m=>m.modelo.id)));
+  // Os mesmos pratos do cardápio do dia: o que muda é só o tamanho.
+  const { como } = diaQueFecha(metas,dia,perfil,trocas,hora);
+  const mesas = porMesa(perfil.refeicoesDia,dia,perfil.evitar,trocas,como,hora).filter(m=>faltam.some(([r])=>r===m.refeicao));
   ajustar(mesas,{kcal:limitar(saldo,normal),p:limitar(metas.p-comido.p,metas.p*parte),g:limitar(metas.g-comido.g,metas.g*parte)});
   const refeicoes=mesas.map(servir);
   return {saldo,normal,refeicoes,diferenca:saldo-somar(refeicoes.flatMap(r=>r.itens)).kcal};

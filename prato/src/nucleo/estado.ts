@@ -13,13 +13,13 @@ export const CHAVE = chaveLocal('prato.dados.v1');
 export const VERSAO = 1;
 export const REFEICOES: [RefeicaoId, string][] = [['cafe', 'Café da manhã'], ['lanche1', 'Lanche da manhã'], ['almoco', 'Almoço'], ['lanche2', 'Lanche da tarde'], ['jantar', 'Jantar'], ['ceia', 'Ceia']];
 export const nomeRefeicao = (id: string) => REFEICOES.find((r) => r[0] === id)?.[1] ?? 'Refeição';
-export const COLECOES: Colecao[] = ['comidas', 'medidas', 'agua', 'alimentos', 'prontas', 'dias', 'cardios', 'revisoes', 'metas'];
+export const COLECOES: Colecao[] = ['comidas', 'medidas', 'agua', 'alimentos', 'prontas', 'dias', 'cardios', 'revisoes', 'metas', 'compras'];
 
 const PERFIL: Perfil = {
   sexo: '', nascimento: '', altura: 0, objetivo: '', ritmo: 'normal', rotina: 'sentado', treinosSemana: 3, minutosTreino: 60, metaPeso: 0,
-  condicoes: [], evitar: [], refeicoesDia: 4, gastoMedido: 0, metaCardio: 0, jeito: [], variacao: 0, editadoEm: '',
+  condicoes: [], evitar: [], refeicoesDia: 4, gastoMedido: 0, metaCardio: 0, jeito: [], variacao: 0, diasTreino: [], horaTreino: '', editadoEm: '',
 };
-export const inicial = (): Estado => ({ versao: VERSAO, perfil: { ...PERFIL, condicoes: [], evitar: [], jeito: [] }, comidas: {}, medidas: {}, agua: {}, alimentos: {}, prontas: {}, dias: {}, metas: {}, cardios: {}, revisoes: {}, cardapio: { trocas: {}, editadoEm: '' }, atualizadoEm: '' });
+export const inicial = (): Estado => ({ versao: VERSAO, perfil: { ...PERFIL, condicoes: [], evitar: [], jeito: [], diasTreino: [] }, comidas: {}, medidas: {}, agua: {}, alimentos: {}, prontas: {}, dias: {}, metas: {}, cardios: {}, revisoes: {}, compras: {}, cardapio: { trocas: {}, editadoEm: '' }, atualizadoEm: '' });
 
 const DATA = /^\d{4}-\d{2}-\d{2}$/, ID = /^[\w.:-]{1,60}$/;
 type Solto = Record<string, unknown>;
@@ -47,6 +47,7 @@ const REGRAS: { [C in Colecao]: (x: Solto) => Colecoes[C] | null } = {
     return { nome: texto(x.nome) || 'Alimento meu', porcao: num(x.porcao, 3000) || 100, ...nutri(x), codigo: typeof x.codigo === 'string' && /^\d{6,14}$/.test(x.codigo) ? x.codigo : '', fonte: texto(x.fonte, 40) };
   },
   prontas: (x): Pronta => ({ nome: texto(x.nome, 60) || 'Refeição', itens: (Array.isArray(x.itens) ? x.itens : []).filter(objeto).slice(0, 30).map((i) => ({ nome: texto(i.nome), gramas: num(i.gramas, 5000), alimentoId: idOu(i.alimentoId), ...nutri(i) })) }),
+  compras: (x) => ({ marcados: (Array.isArray(x.marcados) ? x.marcados : []).filter((m): m is string => typeof m === 'string').slice(0, 200).map((m) => texto(m, 80)) }),
   dias: (x) => ({ tipo: (['treino', 'descanso'] as const).find((t) => t === x.tipo) ?? ('' as TipoDia | '') }),
   revisoes: (x): Revisao | null => { const l = (y: unknown) => (Array.isArray(y) ? y : []); return ehDia(x.data) ? { data: x.data, pontos: (Object.keys(PONTOS) as PontoRevisto[]).filter((k) => l(x.pontos).includes(k)), texto: texto(x.texto, 400), mudancas: l(x.mudancas).filter((m) => typeof m === 'string').slice(0, 12).map((m) => texto(m, 80)) } : null; },
   cardios: (x): Cardio | null => { const a = (Object.keys(ATIVIDADES) as Atividade[]).find((k) => k === x.atividade), minutos = Math.round(num(x.minutos, 600)); return ehDia(x.data) && a && minutos ? { data: x.data, atividade: a, nivel: nivelDe(a, x.nivel as NivelCardio)[0], minutos, kcal: Math.round(num(x.kcal, 8000)) } : null; },
@@ -62,7 +63,7 @@ export function limpar(salvo: unknown): Estado {
     objetivo: ['perder', 'manter', 'ganhar'].includes(p.objetivo) ? p.objetivo : '', ritmo: ['leve', 'normal', 'firme'].includes(p.ritmo) ? p.ritmo : 'normal',
     rotina: ['sentado', 'misto', 'ativo'].includes(p.rotina) ? p.rotina : 'sentado', treinosSemana: num(p.treinosSemana, 14), minutosTreino: num(p.minutosTreino, 240), metaPeso: num(p.metaPeso, 400),
     condicoes: p.condicoes.filter((x: unknown) => typeof x === 'string' && ID.test(x)), evitar: p.evitar.filter((x: unknown) => typeof x === 'string' && ID.test(x)),
-    refeicoesDia: [3, 4, 5].includes(p.refeicoesDia) ? p.refeicoesDia : 4, gastoMedido: num(p.gastoMedido, 8000), metaCardio: Math.round(num(p.metaCardio, 1000)), jeito: ['volume', 'poucas', 'conta'].filter((j) => p.jeito.includes(j)), variacao: Math.round(num(p.variacao, 999)), editadoEm: texto(p.editadoEm, 30),
+    refeicoesDia: [3, 4, 5].includes(p.refeicoesDia) ? p.refeicoesDia : 4, gastoMedido: num(p.gastoMedido, 8000), metaCardio: Math.round(num(p.metaCardio, 1000)), jeito: ['volume', 'poucas', 'conta'].filter((j) => p.jeito.includes(j)), variacao: Math.round(num(p.variacao, 999)), diasTreino: [0, 1, 2, 3, 4, 5, 6].filter((d) => p.diasTreino.includes(d)), horaTreino: /^([01]\d|2[0-3]):[0-5]\d$/.test(p.horaTreino) ? p.horaTreino : '', editadoEm: texto(p.editadoEm, 30),
   };
   for (const c of COLECOES) for (const [id, x] of Object.entries(objeto(e[c]) ? e[c] as Solto : {})) {
     if (!ID.test(id) || id === '__proto__' || !objeto(x) || (['agua', 'dias', 'metas'].includes(c) && !DATA.test(id))) continue;

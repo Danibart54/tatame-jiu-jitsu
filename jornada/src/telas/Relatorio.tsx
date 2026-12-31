@@ -3,7 +3,7 @@ import { dataCurta, hoje, inicioSemana, somarDias } from '../../../public/js/nuc
 import { n0,n1 } from '../../../prato/src/nucleo/util.ts';
 import { obter, medidas } from '../../../prato/src/nucleo/estado.ts';
 import { listar, POSES, type FotoCorpo, type Pose } from '../../../prato/src/nucleo/fotos.ts';
-import { diasDeTreino } from '../../../prato/src/regras/cardapio.ts';
+import { diasDaSemana } from '../../../prato/src/regras/agenda.ts';
 import { semanasAteMeta } from '../../../prato/src/regras/plano.ts';
 import { serieGordura,serieMagra } from '../../../prato/src/regras/corpo.ts';
 import { dias, pesagens, planoPronto } from '../dados.ts';
@@ -12,6 +12,7 @@ import { analisarEvolucao, analisarRecuperacao, desempenhoIntegrado, planejarSem
 import { mediaDe } from '../regras/dias.ts';
 
 const valor=(v:number|null,u='',f=n0)=>v==null?'—':f(v)+u;
+const dias_=(n:number)=>`${n0(n)} ${n===1?'dia':'dias'}`;
 const taxa=(n:number,total:number)=>total?valor(100*n/total,'%'):'—';
 
 export function Comparacao(){
@@ -27,10 +28,10 @@ export function Comparacao(){
     ]};
   }
   const atual=periodo(hoje()), anterior=periodo(somarDias(atual.inicio,-1));
-  return <details className="cartao"><summary>Últimos 28 dias e os 28 anteriores</summary>
+  return <details className="cartao"><summary>Este mês e o anterior</summary>
     <table className="comparar"><thead><tr><th>Indicador</th>{[anterior,atual].map(p=><th key={p.fim}>{dataCurta(p.inicio)} a {dataCurta(p.fim)}</th>)}</tr></thead>
-    <tbody>{['Treino','Sessões','Novos domínios','Acerto no quiz','Consumo diário','Dias na meta de proteína','Peso médio','Gordura média','Massa magra média'].map((nome,i)=><tr key={nome}><th scope="row">{nome}</th><td>{anterior.valores[i]}</td><td><b>{atual.valores[i]}</b></td></tr>)}</tbody></table>
-    <p className="apoio">Contagens incluem só registros disponíveis. O traço indica média ou taxa sem dados suficientes. Quiz e revisões detalhados usam o histórico ativo.</p>
+    <tbody>{['Treino','Sessões','Técnicas dominadas','Acerto no quiz','Calorias por dia','Dias na meta de proteína','Peso médio','Gordura média','Massa magra média'].map((nome,i)=><tr key={nome}><th scope="row">{nome}</th><td>{anterior.valores[i]}</td><td><b>{atual.valores[i]}</b></td></tr>)}</tbody></table>
+    <p className="apoio">São os últimos 28 dias e os 28 antes deles. O traço quer dizer que faltou registro.</p>
   </details>;
 }
 
@@ -42,14 +43,14 @@ export function Resumo({seg}:{seg:string}){
       <p>{e.minutos} min de treino · {t.total?taxa(t.acertos,t.total)+' de acerto em '+t.total+' questões':'Sem respostas de quiz'}</p>
       {t.placares?<>{[t.fez,t.sofreu].map((x,i)=><p key={i}><b>{i?'Sofri':'Apliquei'} · {x.total}</b>{x.principal && ' · '+x.principal.nome+' ('+x.principal.n+')'}</p>)}
       {t.sofreu.posicao && <p>Rever a defesa em {t.sofreu.posicao[0]} ({t.sofreu.posicao[1]} ocorrências).</p>}</>:<p className="apoio">Registre o placar dos rolas para comparar finalizações.</p>}
-      <p>{t.revisadas?'Retenção nas revisões · '+t.retidas+' de '+t.revisadas+' respostas certas':'Sem revisões registradas nesta semana.'}</p>
+      <p>{t.revisadas?'Nas revisões, '+t.retidas+' de '+t.revisadas+' respostas certas':'Sem revisões registradas nesta semana.'}</p>
       {!!t.grupos.length && <details><summary>Acerto por família</summary>{t.grupos.map(g=><p key={g.nome}>{g.nome} · {g.acertos}/{g.total} ({taxa(g.acertos,g.total)})</p>)}</details>}
     </section>
     <section className="cartao"><h3>No prato</h3>
-      <p>{e.validos} de {e.registrados} dias com refeições entraram na média.</p>
-      {e.comMeta>0?<p>Meta de proteína em {e.metaProteina}/{e.comMeta} dias. Consumo a até 10% da meta calórica em {e.naFaixa}/{e.comMeta} dias.</p>:<p>Sem dias válidos com metas salvas.</p>}
-      <p>Água · {valor(e.agua,' ml/dia')} ({e.diasAgua} dias registrados)</p>
-      <p className="apoio">Cada média alimentar exige dois dias com ao menos duas refeições distintas e mais de metade da meta calórica ou, sem meta, do gasto em repouso estimado. Isso reduz o efeito de diários incompletos.</p>
+      <p>{e.registrados?`Você anotou comida em ${dias_(e.registrados)}${e.validos<e.registrados?`; ${dias_(e.validos)} com registro completo`:''}.`:'Nenhuma comida anotada nesta semana.'}</p>
+      {e.comMeta>0?<p>Bateu a proteína em {e.metaProteina} de {dias_(e.comMeta)} e ficou perto da meta de calorias em {e.naFaixa}.</p>:null}
+      {e.diasAgua>0 && <p>Água: {valor(e.agua,' ml')} por dia, em {dias_(e.diasAgua)}.</p>}
+      <p className="apoio">Um dia conta como completo com duas refeições e mais da metade da meta de calorias.</p>
     </section>
   </div>;
 }
@@ -58,26 +59,26 @@ export function Plano({inicio}:{inicio:string}){
   const h=hoje(), historico=dias(inicio,h), e=analisarEvolucao(historico), p=desempenhoIntegrado(historico);
   const r=analisarRecuperacao(historico), exame=T.prontidao(), perfil=obter().perfil, plano=planoPronto();
   const prazo=semanasAteMeta(plano,pesagens().at(-1)?.peso,perfil.metaPeso);
-  const agenda=planejarSemana(somarDias(inicioSemana(h),7),diasDeTreino(perfil.treinosSemana),r.estado,T.foco(h)?.nome??'a técnica do dia',!!plano);
+  const agenda=planejarSemana(somarDias(inicioSemana(h),7),diasDaSemana(perfil),r.estado,T.foco(h)?.nome??'a técnica do dia',!!plano);
   const aviso={dor:'Priorize a recuperação. Evite movimentos dolorosos e procure avaliação profissional se a dor persistir.',leve:'Reduza a intensidade e reavalie como se sente antes do treino.',insuficiente:'Registre sono, energia e dor em pelo menos três dias para avaliar a recuperação.',acompanhar:'Mantenha o acompanhamento de sono, energia e dor.'};
   return <>
     <section className="cartao"><h3>Recuperação · últimos 7 dias</h3>
       <p>{aviso[r.estado]}</p>
-      <p className="apoio">{r.fortes} treinos fortes · {r.dor} dias com dor forte ou dor no treino · {r.respostas} registros completos ({r.sono} de sono ruim e {r.baixa} de energia baixa).</p>
-      <p className="apoio">Registros abaixo da meta de água em {r.agua} dias e abaixo de 85% das calorias em {r.comida} dias. Confira se faltou anotar algo.</p>
+      <p className="apoio">Treinos fortes: {r.fortes}. Dor: {dias_(r.dor)}. Sono ruim: {dias_(r.sono)}. Energia baixa: {dias_(r.baixa)}. Você respondeu como estava em {dias_(r.respostas)}.</p>
+      {r.agua+r.comida>0 && <p className="apoio">Pouca água em {dias_(r.agua)} e pouca comida em {dias_(r.comida)}. Confira se faltou anotar algo.</p>}
       <details><summary>Sugestão para a próxima semana</summary>
-        <p>Distribuição sugerida pela frequência do Prato. Ajuste à sua agenda e a como estiver no dia.</p>
+        <p>{perfil.diasTreino.length?'Segue os dias de treino que você marcou.':'Os dias de treino são uma suposição. Marque os seus em Hoje.'} Ajuste a como estiver no dia.</p>
         {agenda.map(d=><p key={d.data}><b>{dataCurta(d.data)} · {d.atividade}</b><br/>{d.estudo} · {d.refeicao}</p>)}
       </details>
     </section>
-    <details className="cartao"><summary>Alimentação e energia no período</summary>
-      <p>Consumo médio com treino · {valor(e.kcalTreino,' kcal')} ({e.diasTreino} dias). Sem treino registrado · {valor(e.kcalSem,' kcal')} ({e.diasSem} dias).</p>
-      <p>Energia nos dias de treino após atingir a meta de carboidratos da véspera ({p.nCom} dias) e após ficar abaixo ({p.nSem} dias).</p>
-      <p>{p.diferenca==null?'Para comparar, faltam '+Math.max(0,6-p.nCom)+' dias no primeiro grupo e '+Math.max(0,6-p.nSem)+' no segundo.':'Médias de '+n1(p.com!)+' e '+n1(p.sem!)+', respectivamente, na escala de 0 a 2. Sono e intensidade também podem influenciar.'}</p>
+    <details className="cartao"><summary>Comida e energia</summary>
+      <p>Em dia de treino você comeu {valor(e.kcalTreino,' kcal')} em média ({dias_(e.diasTreino)}). Nos outros, {valor(e.kcalSem,' kcal')} ({dias_(e.diasSem)}).</p>
+      <p>Será que comer bem na véspera dá mais energia no treino?</p>
+      <p>{p.diferenca==null?`Ainda não dá para dizer. Preciso de 6 treinos depois de bater o carboidrato e 6 depois de ficar abaixo; você tem ${p.nCom} e ${p.nSem}.`:`De 0 a 2, sua energia ficou em ${n1(p.com!)} quando bateu o carboidrato da véspera (${dias_(p.nCom)}) e em ${n1(p.sem!)} quando ficou abaixo (${dias_(p.nSem)}). O sono e a força do treino também pesam.`}</p>
     </details>
     <details className="cartao"><summary>Exame e meta de peso</summary>
-      <p>{exame.pronto?'Critérios de estudo atingidos':'Preparação em andamento'} · {exame.estudadas}/{exame.total} técnicas estudadas. Faltam {exame.faltam.length} obrigatórias.</p>
-      <p>{prazo && r.estado!=='dor'?'Cerca de '+prazo+' semanas até '+n1(perfil.metaPeso)+' kg se o ritmo planejado se mantiver. O ritmo real pode variar.':'Sem projeção de prazo para o peso agora.'}</p>
+      <p>{exame.pronto?'Você já estudou o que o exame pede':'Preparação em andamento'}: {exame.estudadas} de {exame.total} técnicas estudadas. {exame.faltam.length===1?'Falta 1 obrigatória':`Faltam ${exame.faltam.length} obrigatórias`}.</p>
+      <p>{prazo && r.estado!=='dor'?'Cerca de '+prazo+' semanas até '+n1(perfil.metaPeso)+' kg, se o ritmo do plano se mantiver.':'Sem previsão para o peso agora.'}</p>
     </details>
     <Fotos/>
   </>;

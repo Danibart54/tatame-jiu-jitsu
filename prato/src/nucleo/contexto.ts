@@ -1,10 +1,11 @@
 // O que várias telas precisam: metas de um dia, tipo do dia e a ponte com o Tatame.
 import * as E from './estado.ts';
-import type { Dia, Metas, TipoDia } from '../tipos.ts';
+import type { Dia, DiaSemana, Metas, RefeicaoCardapio, TipoDia } from '../tipos.ts';
 import { hoje, inicioSemana, diferencaDias } from '../../../public/js/nucleo/datas.js';
 import { montarPlano } from '../regras/plano.ts';
 import { serieGordura } from '../regras/corpo.ts';
-import { diasDeTreino } from '../regras/cardapio.ts';
+import { diasDaSemana } from '../regras/agenda.ts';
+import { montarSemana, redistribuir } from '../regras/cardapio.ts';
 import { devolver } from '../regras/cardio.ts';
 
 // Prato e Tatame moram no mesmo site: o treino registrado lá é só lido daqui, nunca mudado.
@@ -27,7 +28,7 @@ export function tipoDoDia(data: Dia): { tipo: TipoDia; origem: 'voce' | 'tatame'
   const e = E.obter(), d = e.dias[data], marcado = d && !d.excluido ? d.tipo : '';
   if (marcado) return { tipo: marcado, origem: 'voce' };
   if (treinosDoTatame().has(data)) return { tipo: 'treino', origem: 'tatame' };
-  return { tipo: diasDeTreino(e.perfil.treinosSemana).includes(diaDaSemana(data)) ? 'treino' : 'descanso', origem: 'plano' };
+  return { tipo: diasDaSemana(e.perfil).includes(diaDaSemana(data)) ? 'treino' : 'descanso', origem: 'plano' };
 }
 /** A última gordura medida, de qualquer método, ou null. Sem medida, vale a estimativa da pessoa. */
 const serieAtual = () => serieGordura(E.medidas(), E.obter().perfil)[0];
@@ -49,6 +50,27 @@ export function metasDoDia(data: Dia): MetasDoDia | null {
   // O que volta do cardio entra como carboidrato, que é o que o exercício mais gasta; proteína e gordura do plano ficam iguais.
   const tipo = tipoDoDia(data).tipo, m = p[tipo], { volta, minutos } = cardioDoDia(data);
   return { ...m, kcal: m.kcal + volta, c: m.c + Math.round(volta / 4), fibra: p.fibra, agua: p.agua[tipo] + Math.round(minutos / 10) * 100, cardio: volta };
+}
+
+/** A semana do cardápio. Hoje entra como está sendo, com a meta e o tipo de dia que a tela Hoje mostra. */
+export function semanaDoCardapio(): DiaSemana[] {
+  const p = planoAtual(), e = E.obter(), h = hoje();
+  return p && !p.impedido ? montarSemana(p, e.perfil, e.cardapio.trocas, { dia: diaDaSemana(h), treino: tipoDoDia(h).tipo === 'treino', metas: metasDoDia(h)! }) : [];
+}
+let pronto = { chave: '', valor: null as DoDia | null };
+export interface DoDia { refeicoes: RefeicaoCardapio[]; /** Quanto o dia fica abaixo (ou acima, negativo) da meta se a pessoa seguir o que falta. */ diferenca: number }
+/** O que falta comer hoje, em refeições inteiras. Antes do primeiro registro é o dia todo; depois, o resto se reparte. */
+export function cardapioDeHoje(): DoDia | null {
+  const h = hoje(), metas = metasDoDia(h);
+  if (!metas) return null;
+  const e = E.obter(), dia = diaDaSemana(h), itens = E.comidasDoDia(h), hora = tipoDoDia(h).tipo === 'treino' ? e.perfil.horaTreino : '';
+  const chave = JSON.stringify([h, metas, e.perfil, e.cardapio.trocas, hora, itens.map((i) => [i.refeicao, i.kcal, i.p, i.g])]);
+  if (pronto.chave === chave) return pronto.valor;
+  let valor: DoDia;
+  if (itens.length) valor = redistribuir(metas, itens, dia, e.perfil, e.cardapio.trocas, hora);
+  else { const d = semanaDoCardapio()[dia]; valor = { refeicoes: d.refeicoes, diferenca: d.falta.kcal }; }
+  pronto = { chave, valor };
+  return valor;
 }
 
 export function metaSalva(data: Dia) {

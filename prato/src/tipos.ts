@@ -36,9 +36,11 @@ export interface Perfil {
   sexo: Sexo | ''; nascimento: Dia; altura: number; objetivo: Objetivo | ''; ritmo: Ritmo; rotina: Rotina; treinosSemana: number; minutosTreino: number; metaPeso: number;
   condicoes: string[]; evitar: string[]; refeicoesDia: 3 | 4 | 5; gastoMedido: number; metaCardio: number;
   /** Como o cardápio é montado: `volume`, `poucas` e `conta` (regras/rever.ts); `variacao` troca o conjunto de comidas. */
-  jeito: string[]; variacao: number; editadoEm: string;
+  jeito: string[]; variacao: number;
+  /** Dias de treino, de 0 (segunda) a 6 (domingo), e a hora da aula, `HH:MM`. Vazios: o app espalha os treinos. */
+  diasTreino: number[]; horaTreino: string; editadoEm: string;
 }
-export interface Colecoes { metas: Metas & { gasto?:number; fibra: number; agua: number; cardio: number; peso: number; tipo: TipoDia; objetivo: Objetivo }; comidas: Comida; medidas: Medida; agua: { ml: number }; alimentos: AlimentoMeu; prontas: Pronta; dias: { tipo: TipoDia | '' }; cardios: Cardio; revisoes: Revisao }
+export interface Colecoes { metas: Metas & { gasto?:number; fibra: number; agua: number; cardio: number; peso: number; tipo: TipoDia; objetivo: Objetivo }; comidas: Comida; medidas: Medida; agua: { ml: number }; alimentos: AlimentoMeu; prontas: Pronta; dias: { tipo: TipoDia | '' }; cardios: Cardio; revisoes: Revisao; compras: { marcados: string[] } }
 export type Colecao = keyof Colecoes;
 export type Estado = { versao: number; perfil: Perfil; cardapio: { trocas: Record<string, string>; editadoEm: string }; atualizadoEm: string } & { [C in Colecao]: Record<string, Guardado<Colecoes[C]>> };
 /** Item de uma coleção com o id junto. */
@@ -61,7 +63,7 @@ export interface GastoReal { inicio?:Dia; fim?:Dia; aviso?:string; kcal?: number
 export interface Melhora { forca: number; id: string; titulo: string; motivo: string; acao: string; href?: string; usarGasto?: number }
 export interface ItemCardapio extends Porcao { chave: string; grupo: Grupo; /** O que cabe no lugar dele nesta refeição. */ opcoes: string[] }
 /** Uma refeição inteira: o prato, o que vai nele e como fazer. */
-export interface RefeicaoCardapio { id: RefeicaoId; modelo: string; nome: string; como: string; itens: ItemCardapio[] }
+export interface RefeicaoCardapio { id: RefeicaoId; modelo: string; nome: string; como: string; itens: ItemCardapio[]; treino?: 'antes' | 'depois' }
 export type Grupo = 'prato' | 'extra' | 'manha' | 'tarde' | 'carbo' | 'pao' | 'feijao' | 'legume' | 'folha' | 'fruta' | 'gordura' | 'lanchinho' | 'queijo' | 'bebida' | 'whey' | 'cereal' | 'molho';
 export interface DiaCardapio { refeicoes: RefeicaoCardapio[]; total: Nutrientes; falta: { kcal: number; p: number } }
 export interface DiaSemana extends DiaCardapio { id: string; nome: string; treino: boolean }
