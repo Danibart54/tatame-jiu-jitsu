@@ -78,3 +78,6 @@ input[type="search"] { border-radius: var(--raio-controle); }
   input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
 }
 .mov-extras select { min-width: 4.5rem; padding: 0 2rem 0 .75rem; }
+
+/* Dentro de cartões, o chão acompanha a largura da cena. */
+.palco-contido .palco-chao { width: 100%; }
