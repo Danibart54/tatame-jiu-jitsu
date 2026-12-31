@@ -7,11 +7,11 @@ globalThis.localStorage = { getItem: (k) => guarda.get(k) ?? null, setItem: (k, 
 // As contas são TypeScript puro: o Node lê direto, sem montar nada.
 const R = new URL('../../public/prato/', import.meta.url), J = new URL('../../prato/src/', import.meta.url);
 const E = await import(new URL('nucleo/estado.ts', J)), A = await import(new URL('regras/alimentos.ts', J)), T = await import(new URL('regras/conversa.ts', J)), C = await import(new URL('regras/corpo.ts', J)), P = await import(new URL('regras/plano.ts', J)), K = await import(new URL('regras/cardapio.ts', J)), M = await import(new URL('regras/melhorar.ts', J)), { FONTES } = await import(new URL('regras/fontes.ts', J));
-const CA = await import(new URL('regras/cardio.ts', J)), RV = await import(new URL('regras/rever.ts', J));
+const CA = await import(new URL('regras/cardio.ts', J)), RV = await import(new URL('regras/rever.ts', J)), AG = await import(new URL('regras/agenda.ts', J));
 const { montar } = await import('../prato/montar-alimentos.mjs'), { marcaDoCodigo } = await import('../prato/marca.mjs'), { atualizarReact } = await import('../versionar.mjs'), W = await import('../../nuvem/prato/worker.mjs'), { somarDias } = await import('../../public/js/nucleo/datas.js');
 const publicado = readFileSync(new URL('data/alimentos.json', R), 'utf8'), base = JSON.parse(publicado).alimentos, H = '2026-12-29';
 A.definirBase(base);
-const perfil = { sexo: 'h', nascimento: '1995-05-10', altura: 178, objetivo: 'perder', ritmo: 'normal', rotina: 'sentado', treinosSemana: 3, minutosTreino: 60, metaPeso: 78, condicoes: [], evitar: [], refeicoesDia: 4, gastoMedido: 0, metaCardio: 0, jeito: [], variacao: 0 };
+const perfil = { sexo: 'h', nascimento: '1995-05-10', altura: 178, objetivo: 'perder', ritmo: 'normal', rotina: 'sentado', treinosSemana: 3, minutosTreino: 60, metaPeso: 78, condicoes: [], evitar: [], refeicoesDia: 4, gastoMedido: 0, metaCardio: 0, jeito: [], variacao: 0, diasTreino: [], horaTreino: '' };
 const plano = (o = {}, x = {}) => P.montarPlano({ ...perfil, ...o }, { peso: 85, gordura: 22, data: H, ...x });
 const comida = (frase, hora = 13) => T.entender(frase, { hora }), nomes = (r) => r.itens.map((i) => `${i.alimento ? i.nome : `?${i.texto}`} ${i.gramas ?? ''}`.trim());
 
@@ -468,6 +468,41 @@ test('auditoria detecta medida inválida, energia incoerente e porção divergen
   assert.ok(NUT.conferirItem({...i,kcal:25}));
   assert.ok(NUT.auditar({...a,m:{fatia:-10}}).length);
   assert.ok(NUT.auditar({...a,g:[800,1,1,1,0]}).length);
+});
+
+test('os dias marcados valem no cardápio, na média da semana e nos pisos', () => {
+  for (const diasTreino of [[1], [1, 3, 5], [0, 1, 2, 3, 4], [5, 6], [0, 1, 2, 3, 4, 5, 6]]) for (const extra of [0, 2]) for (const objetivo of ['perder', 'ganhar']) {
+    const pf = { ...perfil, metaPeso: 0, objetivo, diasTreino, treinosSemana: diasTreino.length + extra, minutosTreino: 90, horaTreino: '19:30' }, p = plano(pf), s = K.montarSemana(p, pf), n = diasTreino.length;
+    assert.deepEqual(s.flatMap((d, i) => (d.treino ? [i] : [])), diasTreino);
+    assert.ok(Math.abs((p.treino.kcal * n + p.descanso.kcal * (7 - n)) / 7 - p.media.kcal) < 8, `${diasTreino}: a média da semana mudou`);
+    assert.ok(p.treino.kcal >= p.pisoTreino && p.descanso.kcal >= p.pisoDescanso && p.treino.kcal >= p.descanso.kcal);
+    for (const d of s) { const m = d.treino ? p.treino : p.descanso; assert.ok(Math.abs(d.total.kcal - m.kcal) < m.kcal * 0.06, `${diasTreino} ${d.id}: ${d.total.kcal} de ${m.kcal}`); assert.equal(d.refeicoes.some((r) => r.treino), d.treino, 'só dia de treino tem refeição em volta da aula'); }
+  }
+  assert.deepEqual(AG.diasDaSemana(perfil), [0, 2, 4], 'sem marcar, continua espalhado');
+});
+test('a refeição antes e a depois saem do horário, e a de depois cresce sem mudar o dia', () => {
+  const q = ['cafe', 'almoco', 'lanche2', 'jantar'], v = (h, r = q) => { const x = AG.emVolta(h, r); return x && [x.antes, x.depois, x.longe]; };
+  assert.deepEqual([v('06:30'), v('07:00'), v('12:00'), v('16:00'), v('19:00'), v('21:30'), v('')], [[null, 'cafe', false], [null, 'cafe', false], ['cafe', 'almoco', false], ['almoco', 'lanche2', false], ['lanche2', 'jantar', false], ['jantar', null, false], null]);
+  assert.deepEqual(v('19:00', ['cafe', 'almoco', 'jantar']), [null, 'jantar', true], 'seis horas sem comer não é refeição antes do treino');
+  const p = plano(), kcal = (hora) => K.montarDia({ metas: p.treino, dia: 0, hora }), sem = kcal(''), com = kcal('19:00'), jantar = (d) => E.somar(d.refeicoes[3].itens).kcal;
+  assert.ok(jantar(com) > jantar(sem) && Math.abs(com.total.kcal - sem.total.kcal) < p.treino.kcal * 0.04);
+  assert.deepEqual([AG.horaCurta('19:30'), AG.horaCurta('07:00'), AG.listaDeDias([0, 2, 4])], ['19h30', '7h', 'segunda, quarta e sexta']);
+});
+test('os dias de costume saem dos registros, e agenda estragada não entra', () => {
+  const datas = [], D = (i) => new Date(Date.UTC(2026, 11, 28 - i)).toISOString().slice(0, 10); // 28/12/2026 é segunda
+  for (let s = 1; s <= 6; s++) { datas.push(D(7 * s), D(7 * s)); if (s <= 3) datas.push(D(7 * s - 2)); if (s <= 2) datas.push(D(7 * s - 4)); }
+  assert.deepEqual(AG.diasDeCostume(datas, '2026-12-31'), [0, 2], 'segunda sempre, quarta em metade, sexta pouco');
+  const lim = (o) => { const x = E.limpar({ perfil: { ...perfil, ...o } }).perfil; return [x.diasTreino, x.horaTreino]; };
+  assert.deepEqual([lim({ diasTreino: [9, 3, 1, 1, '2'], horaTreino: '25:00' }), lim({ diasTreino: 'x', horaTreino: 7 }), lim({ diasTreino: [6], horaTreino: '19:30' })], [[[1, 3], ''], [[], ''], [[6], '19:30']]);
+  const c = E.limpar({ compras: { atual: { marcados: ['Ovos', 3, 'x'.repeat(200)], editadoEm: '1' }, b: { marcados: 'não' } } }).compras;
+  assert.deepEqual([c.atual.marcados.map((x) => x.length), c.b.marcados], [[4, 80], []]);
+});
+test('depois do primeiro registro, os pratos que faltam continuam os mesmos do cardápio', () => {
+  for (const evitar of [[], ['lactose', 'gluten'], ['carne']]) for (let dia = 0; dia < 7; dia++) {
+    const pf = { ...perfil, evitar, diasTreino: [0, 1, 2, 3, 4], horaTreino: '19:00', treinosSemana: 5 }, p = plano(pf), s = K.montarSemana(p, pf)[dia], cafe = s.refeicoes[0].itens.map((i) => ({ ...i, refeicao: 'cafe' }));
+    const r = K.redistribuir(s.treino ? p.treino : p.descanso, cafe, dia, pf, {}, s.treino ? '19:00' : '');
+    assert.deepEqual(r.refeicoes.map((x) => [x.id, x.modelo, x.treino]), s.refeicoes.slice(1).map((x) => [x.id, x.modelo, x.treino]), `${evitar} dia ${dia}`);
+  }
 });
 
 test('o saldo é repartido entre refeições futuras sem pular nenhuma nem alterar o plano',()=>{

@@ -25,6 +25,7 @@ try {
   assert.ok(await ate('location.hash==="#/plano" && document.querySelector(".tabela-metas")'), 'o plano não apareceu');
   assert.ok(await js('document.querySelectorAll(".refeicao").length===4'));
   assert.ok(await js('document.body.textContent.includes("massa magra de") && document.querySelector(".rotulo").textContent==="Perder gordura"'), 'a conta não usou a massa magra');
+  await js('document.querySelector(".conta-aberta summary").click()');
   assert.ok(await js('/Treino: \\d+ por semana/.test(document.querySelector(".soma").innerText) && !/treinos? .*por dia/.test(document.querySelector(".soma").innerText)'), 'treino da semana não pode parecer treino por dia');
   passo('perfil vira plano com quatro refeições');
   await ir('#/hoje','document.querySelector("[data-mais=cafe]")');
@@ -44,7 +45,7 @@ try {
   await clicarTexto('button','Salvar receita');
   assert.ok(await ate('document.querySelector("#qt") && document.body.innerText.includes("64 kcal")'));
   await js('document.querySelector("#qt").form.requestSubmit()');
-  assert.ok(await ate('document.body.innerText.includes("Restante do dia") && document.body.innerText.includes("Arroz da casa")'));
+  assert.ok(await ate('document.querySelector("[data-resto]")?.innerText.includes("Seguindo o que falta") && document.querySelector("[data-prevista=almoco]") && !document.querySelector("[data-prevista=cafe]") && document.body.innerText.includes("Arroz da casa")'));
   await js('document.querySelector("[data-mais=almoco]").click()');
   assert.ok(await ate('document.querySelector("#bq")'));
   await escrever('#bq','Arroz branco cozido');
@@ -99,6 +100,29 @@ try {
   assert.ok(await ate('!document.querySelector("[data-cardio]")'), 'o cardio não foi apagado');
   assert.equal(await meta(), antes, 'apagar o cardio devolve a meta de antes');
   passo('cardio com meta: entra pela conversa, vale em dobro e muda a comida só naquele dia');
+
+  // A semana de treino: marcar dias e horário em Hoje, e o plano, o cardápio e as refeições em volta da aula acompanharem.
+  await ir('#/hoje', 'document.querySelector("[data-agenda-abrir]")');
+  await js('document.querySelector("[data-agenda-abrir]").click()');
+  assert.ok(await ate('document.querySelector("[data-agenda]")'), 'a folha da semana não abriu');
+  await js('document.querySelectorAll("[data-agenda] [name=diasTreino]").forEach((c)=>c.click())');
+  assert.equal(await js('document.querySelector("[data-agenda] [name=treinosSemana]").value'), '7', 'o número acompanha os dias');
+  await js('document.querySelector("#horaTreino").value="19:00";document.querySelector("[data-agenda]").requestSubmit()');
+  assert.ok(await ate('document.querySelector("[data-treino-hora]")?.innerText.includes("Treino às 19h, com lanche da tarde antes e jantar depois")'), 'Hoje não mostrou o treino');
+  await ir('#/plano', 'document.querySelector(".semana-treino")');
+  assert.ok(await js('document.querySelector(".semana-treino").innerText.includes("às 19h") && document.querySelectorAll(".em-volta").length===2'));
+  // A lista de compras lembra o que já foi para o carrinho, mesmo fechando.
+  await js('document.querySelector("[data-compras]").click()');
+  assert.ok(await ate('document.querySelector(".compras input")'));
+  await js('document.querySelectorAll(".compras input")[0].click()');
+  assert.ok(await ate('/^1 de/.test(document.querySelector("[data-carrinho]").innerText)'), 'não marcou');
+  await enviar('Page.reload');
+  assert.ok(await ate('document.querySelector("[data-compras]")'));
+  await js('document.querySelector("[data-compras]").click()');
+  assert.ok(await ate('document.querySelector(".compras input")?.checked && /^1 de/.test(document.querySelector("[data-carrinho]").innerText)'), 'a lista esqueceu o que estava marcado');
+  await js('document.querySelector("[data-limpar-lista]").click()');
+  assert.ok(await ate('!document.querySelector(".compras input:checked")'));
+  passo('dias e horário de treino valem em Hoje e no Plano, e a lista de compras não esquece');
 
   // Refeição inteira: trocar o café por outra ideia e ver o nome e o preparo mudarem.
   await ir('#/plano/seg', 'document.querySelector("[data-trocar-refeicao=cafe]")');

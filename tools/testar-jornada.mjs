@@ -60,6 +60,18 @@ try {
   assert.ok(await ate('JSON.parse(localStorage.getItem("prato.dados.v1")).perfil.treinosSemana===5'), 'desfazer não voltou o plano');
   passo('a ligação acerta o plano do Prato, e dá para desfazer');
 
+  // A semana de treino: marcar aqui vale no Prato, e a comida em volta da aula aparece.
+  await clicar('[data-agenda-abrir]');
+  assert.ok(await ate('document.querySelector("[data-agenda]")'), 'a folha da semana não abriu');
+  await js('document.querySelectorAll("[data-agenda] [name=diasTreino]").forEach((c)=>{if(!c.checked)c.click()});document.querySelector("#horaTreino").value="19:30";document.querySelector("[data-agenda]").requestSubmit()');
+  assert.ok(await ver('Semana guardada.'));
+  assert.deepEqual(await prato('[e.perfil.diasTreino.length,e.perfil.horaTreino,e.perfil.treinosSemana]'), [7, '19:30', 7]);
+  assert.ok(await ate('document.querySelectorAll(".agenda li").length===7 && document.querySelector("#t-semana").closest("section").innerText.includes("às 19h30")'), 'a semana não mostrou o treino');
+  assert.equal(await js('document.querySelectorAll(".agenda [data-situacao=livre]").length'), 0);
+  await js('[...document.querySelectorAll(".toast-acao")].at(-1).click()');
+  assert.ok(await ate('!JSON.parse(localStorage.getItem("prato.dados.v1")).perfil.diasTreino.length'), 'desfazer não devolveu a semana');
+  passo('sua semana: dias e horário valem no Prato, com desfazer');
+
   await clicar('.lado-tatame .atalho');
   assert.ok(await ate('location.hash==="#/tecnica/S04" && location.pathname==="/" && document.querySelector("#conteudo h2")'), 'o foco não abriu a ficha no Tatame');
   await js('history.back()');

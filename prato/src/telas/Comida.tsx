@@ -16,7 +16,7 @@ import { Aviso, Campo, Icone, Item, Redondo } from '../pecas/base.tsx';
 const agora = () => { const d = new Date(); return d.getHours() + d.getMinutes() / 60; };
 export const refeicaoAgora = () => refeicaoDaHora(agora());
 export const refazerIndice = () => montar(E.lista('alimentos'));
-export const quantia = (i: Pick<Porcao, 'alimentoId' | 'gramas'>) => { const m = emMedida(alimento(i.alimentoId), i.gramas); return m ? `${m} · ${n0(i.gramas)} g` : `${n0(i.gramas)} g`; };
+export const quantia = (i: Pick<Porcao, 'alimentoId' | 'gramas'>) => { const m = emMedida(alimento(i.alimentoId), i.gramas); return m ? `${m} · ${n0(i.gramas)}\u00a0g` : `${n0(i.gramas)}\u00a0g`; };
 export const Refeicoes = (p: SelectHTMLAttributes<HTMLSelectElement>) => <select {...p}>{E.REFEICOES.map(([id, nome]) => <option key={id} value={id}>{nome}</option>)}</select>;
 export const Nutri = ({ de: x }: { de: Nutrientes }) => <p className="nutri" role="status"><strong>{n0(x.kcal)} kcal</strong> · proteína {n1(x.p)} g · carboidrato {n1(x.c)} g · gordura {n1(x.g)} g</p>;
 /** O valor de um campo do formulário que acabou de ser enviado. */

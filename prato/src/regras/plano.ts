@@ -56,11 +56,12 @@ export function montarPlano(perfil: Perfil, { peso, gordura = null, estimativa =
 
   // Separar repouso e dias ativos antes de calcular a média. A média não pode
   // deixar o dia com exercício abaixo da referência ao redistribuir carboidrato.
-  const n = Math.min(7, Math.round(perfil.treinosSemana));
+  // Com os dias marcados, quem treina duas vezes no mesmo dia tem menos dias do que treinos.
+  const n = perfil.diasTreino?.length || Math.min(7, Math.round(perfil.treinosSemana));
   const acima = (v: number) => Math.ceil(v / 10) * 10;
   const base = magra == null ? 0 : 30 * magra;
   const pisoDescanso = acima(Math.max(estimado.repouso, base));
-  const custoAtivo = estimado.treino / FICA * Math.max(1, perfil.treinosSemana / 7);
+  const custoAtivo = estimado.treino / FICA * Math.max(1, perfil.treinosSemana / (perfil.diasTreino?.length || 7));
   const pisoTreino = Math.max(pisoDescanso, acima(base ? base + custoAtivo : 0));
   const piso = acima((pisoTreino * n + pisoDescanso * (7 - n)) / 7);
   const kcal = Math.max(piso, acima(media + mudanca));
