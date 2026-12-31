@@ -1,3 +1,4 @@
+import {Arbitro} from '../pecas/Competir'
 // Área Jogar: o tatame de encaixe, com um jogo em cada peça. Tudo é treino livre.
 import * as B from '@tatame/jogos/baralho.js';
 import { DECISOES } from '@tatame/jogos/cena.js';
@@ -62,6 +63,7 @@ export default function Jogar() {
   return (
     <Tela className="grid gap-7">
       <Cabeca titulo="Jogar"><p>Treino livre: nada aqui conta para a meta do dia nem para as sequências.</p></Cabeca>
+      <Arbitro/>
       <div className="-mt-4 grid gap-4 lg:grid-cols-2 lg:items-start">
         <section aria-labelledby="t-baralho" className="flex flex-col justify-between gap-6 overflow-hidden rounded-peca bg-[#0B1E46] p-5 text-white [--foco:#FFC72E] sm:p-7 lg:sticky lg:top-6">
           <div><h3 id="t-baralho" className="letreiro mb-3 text-[2.25rem]">Baralho de luta</h3><p className="m-0 max-w-[44ch]">Suas técnicas aprovadas viram cartas. Escolha a certa para a posição, responda sobre ela e leia o ataque dele.</p></div>
