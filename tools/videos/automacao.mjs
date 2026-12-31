@@ -18,7 +18,7 @@ import {fila} from './fila.mjs';
 import {complementarFila,temExtras} from './substituicoes.mjs';
 import {coordenador} from './coordenador.mjs';
 import {relatorio} from './conselho.mjs';
-import {escolher,podeHoje,provar} from './prova-cega.mjs';
+import {loteProva,podeHoje,provar} from './prova-cega.mjs';
 import {aReconferir,reconferir,POR_RODADA} from './reconferir.mjs';
 import {resumo as selo} from '../quiz-qualidade.mjs';
 import {lerCatalogo} from '../catalogo.mjs';
@@ -164,12 +164,19 @@ async function provarPerguntas(tecnicas,cota,persistir,lote,principios,autoria=t
     gravarEstado(join(pasta,'fila.json'),lote);
     persistir();
   }
-  const itens=[...(proposta?.itens??[]),...escolher(tecnicas.filter(t=>t.id!==proposta?.t.id),registro,comSelo,64-(proposta?.itens.length??0),ordem)];
+  const {limites,uso}=cota.resumo();
+  const itens=loteProva({tecnicas,registro,comSelo,ordem,proposta,ultima:lote.ultimaProva,
+    disponivel:(limites?.tpm??0)-(uso?.tpm??0)});
   let feitas=0;
   if(itens.length && liberado() && podeHoje(lerEstado(join(pasta,'cota.json')).historico)) {
     let novas;
     try { novas=await provar(itens,pasta); }
     catch { /* ausência de resposta não aprova nem descarta a proposta */ }
+    const tentativa=lerEstado(join(pasta,'cota.json')).historico.at(-1);
+    if(tentativa?.id==='prova-cega' && tentativa.em>=inicio && tentativa.estado==='recebido') {
+      lote.ultimaProva={enviadas:itens.length,validas:Object.keys(novas??{}).length};
+      gravarEstado(join(pasta,'fila.json'),lote);
+    }
     if(novas) {
       if(proposta) {
         const pendente=lote.seloPendente;

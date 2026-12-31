@@ -12,12 +12,35 @@ const valida = (p) => p.id && !p.origem_quiz && perguntaGeral(p) && p.alternativ
 
 /** Ordem: técnicas com selo, obrigatórias, resto do exame, demais. Pergunta editada volta para a prova. */
 export function escolher(tecnicas, registro, comSelo = new Set(), limite = POR_DIA, prioridades = new Map()) {
+  return ordenar(tecnicas,registro,comSelo,prioridades).slice(0,Math.min(POR_DIA,Math.max(0,limite)));
+}
+function ordenar(tecnicas, registro, comSelo, prioridades) {
   const peso = (t) => comSelo.has(t.id) ? 0 : t.obrigatoria ? 1 : t.bloco <= 10 ? 2 : 3;
   return tecnicas.flatMap((t) => (t.perguntas ?? []).filter(valida)
     .map((p) => ({ t, p, versao: versaoPergunta(t.id, p) }))
     .filter((x) => registro[x.p.id]?.versao !== x.versao || !['confere','diverge','ambigua'].includes(registro[x.p.id]?.estado)))
-    .sort((a,b)=>peso(a.t)-peso(b.t)||(prioridades.get(b.p.id)??0)-(prioridades.get(a.p.id)??0))
-    .slice(0, Math.min(POR_DIA,Math.max(0,limite)));
+    .sort((a,b)=>peso(a.t)-peso(b.t)||(prioridades.get(b.p.id)??0)-(prioridades.get(a.p.id)??0));
+}
+
+export function tamanhoProva(ultima) {
+  if(!Number.isInteger(ultima?.enviadas) || ultima.enviadas<1 || ultima.enviadas>96) return POR_DIA;
+  return ultima.validas===ultima.enviadas ? Math.min(96,Math.max(32,ultima.enviadas+16))
+    : Math.max(16,Math.floor(ultima.enviadas/2));
+}
+const custo = itens => Buffer.byteLength(JSON.stringify(montarPedido(itens))) + 4096;
+
+// A proposta de autoria entra inteira ou fica para a próxima rodada.
+export function loteProva({tecnicas,registro,comSelo,ordem=new Map(),proposta,ultima,disponivel}) {
+  const fixas=proposta?.itens??[];
+  const candidatas=ordenar(tecnicas.filter(t=>t.id!==proposta?.t.id),registro,comSelo,ordem);
+  const lista=[...fixas,...candidatas].slice(0,tamanhoProva(ultima));
+  let inicio=0, fim=lista.length;
+  while(inicio<fim) {
+    const n=Math.ceil((inicio+fim)/2);
+    if(custo(lista.slice(0,n))<=disponivel) inicio=n;
+    else fim=n-1;
+  }
+  return inicio<fixas.length ? [] : lista.slice(0,inicio);
 }
 
 // Embaralha de forma repetível, para a posição não ajudar.
