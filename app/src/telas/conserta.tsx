@@ -1,3 +1,4 @@
+import {Comparar} from '../pecas/Comparar'
 // Congela e conserta: achar a parte errada e arrastar até o lugar. Dedo, botões ou teclado.
 import { interpolar } from '@tatame/jogos/boneco.js';
 import * as C from '@tatame/jogos/conserta.js';
@@ -96,14 +97,14 @@ export default function Conserta({ param = '' }: Props) {
   const pronto = banco && banco !== 'erro', lista: any[] = useMemo(() => (pronto ? C.montarRodada(banco.consertos ?? [], E.obter().jogos.consertos, Date.now(), param) : []), [banco, rodada, param]);
   useEtapa(`${rodada} ${i}`, casa);
   if (!pronto) return <Tela estreita><TopoJogo /><h2 className="titulo-tela">Congela e conserta</h2><p role="status">{banco ? 'Não deu para carregar os bonecos. Confira a internet.' : 'Carregando os bonecos…'}</p>{banco && <Botao tom="contorno" onClick={() => setVez(vez + 1)}>Tentar de novo</Botao>}</Tela>;
-  if (!lista.length) return <Tela estreita><TopoJogo /><h2 className="titulo-tela">Congela e conserta</h2><p className="vazio">Esta técnica ainda não tem exercício.</p></Tela>;
+  if (!lista.length) return <Tela estreita><TopoJogo /><h2 className="titulo-tela">Congela e conserta</h2><p className="vazio">Esta técnica ainda não tem exercício.</p><Comparar/></Tela>;
   if (i >= lista.length) {
     const n = (r: string) => resultados.filter((x) => x === r).length, feitos: any = E.obter().jogos.consertos, certos = banco.consertos.filter((x: any) => ['direto', 'tentou'].includes(feitos[x.id]?.resultado)).length;
     return <Tela estreita><div ref={casa}><TopoJogo onde="Fim da rodada" /><Peca fundo="sol"><h2 className="letreiro mb-2 text-[2.25rem]" tabIndex={-1} data-foco>{n('direto') + n('tentou')} de {lista.length} consertados</h2><p className="m-0">{n('direto')} de primeira. No total, você já consertou {certos} de {banco.consertos.length}.</p></Peca>
       <ParaRever titulo="Rever o movimento" ids={[...new Set<string>(lista.filter((_, k) => resultados[k] === 'viu').map((x) => x.tecnica_id))]} />
       <div className="mt-4 flex flex-wrap gap-2"><Botao data-outra onClick={() => { setI(0); setResultados([]); setRodada(rodada + 1); }}>Outra rodada</Botao><Atalho tom="leve" href="#/jogar">Voltar a Jogar</Atalho></div><TreinoLivre /></div></Tela>;
   }
-  return <Tela estreita><div ref={casa}><Exercicio key={`${rodada}-${i}`} x={lista[i]} banco={banco} onde={`${i + 1} de ${lista.length}`} ultimo={i === lista.length - 1} fechar={(r) => { E.registrarConserto(lista[i].id, r); setResultados([...resultados, r]); }} seguir={() => setI(i + 1)} /><Biblioteca banco={banco}/></div></Tela>;
+  return <Tela estreita><div ref={casa}><Exercicio key={`${rodada}-${i}`} x={lista[i]} banco={banco} onde={`${i + 1} de ${lista.length}`} ultimo={i === lista.length - 1} fechar={(r) => { E.registrarConserto(lista[i].id, r); setResultados([...resultados, r]); }} seguir={() => setI(i + 1)} /><Comparar/><Biblioteca banco={banco}/></div></Tela>;
 }
 function Biblioteca({banco}:{banco:any}){
 const [id,escolher]=useState(''),[aberta,abrir]=useState(false)

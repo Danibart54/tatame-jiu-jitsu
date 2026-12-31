@@ -1,3 +1,4 @@
+import {Comparar} from '../pecas/Comparar'
 import { carregarBonecos } from '@tatame/jogos/acervo.js';
 import { base, baseDoExame, faseDe, nomeBloco, tecnica } from '@tatame/nucleo/dados.js';
 import * as E from '@tatame/nucleo/estado.js';
@@ -83,6 +84,7 @@ export default function Tecnica({ param, ancora }: Props) {
         <div className="grid min-w-0 gap-5">
           <Video t={t} aoSelecionar={(id) => { youtube.current = id; }} />
           {boneco && <Movimento t={t} chegar={ancora === 'movimento'} />}
+          {boneco && faseDe(t)==="exame" && <Comparar key={t.id} tecnica={t}/>}
         </div>
         <div className="grid min-w-0 gap-4">
           <div className="flex items-center gap-3 rounded-peca bg-peca p-4"><PontaTecnica p={p} tamanho="m" /><p className="m-0 text-[.9375rem] leading-snug">{p.tentativas ? `${p.tentativas} ${p.tentativas === 1 ? 'análise' : 'análises'}, ${p.perguntas ? Math.round((p.acertos / p.perguntas) * 100) : 0}% de acerto.` : 'Ainda não estudada.'}{p.revisao && ` Próxima revisão em ${p.revisao.proxima.split('-').reverse().join('/')}, ${p.revisao.etapa}ª de 3.`}</p></div>
