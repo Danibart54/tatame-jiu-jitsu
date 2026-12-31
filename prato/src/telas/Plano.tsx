@@ -17,6 +17,7 @@ import { Aviso, Icone, Item, Redondo } from '../pecas/base.tsx';
 import { incluirVarios, quantia, refeicaoAgora } from './Comida.tsx';
 import { marqueiEmCasa } from '../regras/emcasa.ts';
 import { Atalhos } from './Cozinha.tsx';
+import { Aprendidos } from './Aprendido.tsx';
 import { EntradaRever, tirarDoCardapio } from './Rever.tsx';
 import { EmVolta } from './Hoje.tsx';
 
@@ -71,6 +72,7 @@ export default function Plano({ param }: { param?: string }) {
       {falta && <Aviso>Com o que você não come, faltam {n0(s.falta.p)} g de proteína para a meta deste dia. {pf.refeicoesDia < 5 ? 'Aumente o número de refeições no perfil' : 'Repita a fonte de proteína no lanche'} ou inclua uma proteína em pó que sirva para você.</Aviso>}
       {s.refeicoes.map((r) => <details className="refeicao" key={s.id + r.id} open={r.id === aberta}><summary><span className="corpo"><span className="apoio">{E.nomeRefeicao(r.id)} <EmVolta r={r} /></span><br />{r.nome}</span><span className="apoio">{n0(E.somar(r.itens).kcal)} kcal</span></summary><p className="apoio">{r.como}</p><ul className="lista">{r.itens.map((i) => <li key={i.chave} className="linha sem-quebra item-plano"><span className="corpo"><span className="nome">{i.nome}</span><br /><span className="meta">{quantia(i)}</span></span>{i.opcoes.length > 0 && <Redondo icone="trocar" nome={`Trocar ${i.nome}`} data-trocar={i.chave} onClick={() => trocar(i)} />}</li>)}</ul><button type="button" className="botao texto" data-trocar-refeicao={r.id} onClick={() => trocarRefeicao(r, pf.evitar, s.id)}><Icone n="trocar" /> Trocar a refeição inteira</button><button type="button" className="botao secundario largo" data-comi={r.id} onClick={() => incluirVarios(r.itens.map((i) => ({ ...i, data: hoje(), refeicao: r.id, origem: 'cardapio' })), `${E.nomeRefeicao(r.id)} entrou em Hoje.`)}>Comi isto hoje</button></details>)}
       {Object.keys(E.obter().cardapio.trocas).length > 0 && <button type="button" className="botao texto" onClick={() => { E.limparTrocas(); toast('Cardápio original de volta.'); }}>Desfazer todas as trocas</button>}</section>
+    <Aprendidos semana={semana} />
     <EntradaRever />
   </div><div>
     <details className="cartao"><summary>Como deixar fácil</summary><ul className="dicas"><li>Cozinhe duas vezes por semana, domingo e quarta: um tipo de carne ou frango, arroz e um legume.</li><li>Congele feijão em potes de uma concha.</li><li>Lave e seque as folhas de uma vez; guarde com papel-toalha.</li><li>Almoço e jantar são o mesmo prato montado com proteínas trocadas. Sobrou? Vira a próxima refeição.</li><li>Comeu fora do cardápio? Anote e siga na próxima refeição. Não pule nem compense.</li></ul></details>

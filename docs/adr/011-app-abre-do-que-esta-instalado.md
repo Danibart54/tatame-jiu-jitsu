@@ -36,3 +36,11 @@ O app só passava a escutar o `controllerchange` depois de montar a tela. Em cel
 - `public/js/nucleo/versao.js` cuida só disso, e o `index.html` o chama logo antes do `app.js`. As regras são as mesmas: recarrega já se ninguém tocou em nada; senão, na próxima troca de tela.
 - O lugar foi escolhido por medida, com o processador quatro vezes mais lento. No topo da página, com `async`, reabrir ficou cerca de 0,2 s mais lento. No fim, com 32 aberturas de cada, não houve custo: média de 921 ms com o arquivo e 963 ms sem. A escuta começou até 327 ms; antes, até 1261 ms.
 - Testes: `tools/testes/versao.test.mjs` e a ordem dos scripts em `sw.test.mjs`.
+
+## Complemento de 31/12/2026: o Prato e a Jornada também
+
+Os dois ainda buscavam tudo na rede e esperavam até 3 s por arquivo. Com a rede presa, abriam em 6 s; agora abrem do que está instalado, em 0,1 s (0,4 s no celular lento).
+
+- A versão é o resumo do conteúdo dos arquivos, escrito por `tools/versionar.mjs`: qualquer mudança, inclusive nos módulos do Tatame que a Jornada usa, instala um pacote novo inteiro.
+- `versao.js` é chamado antes do app nas duas páginas, com as mesmas regras de troca. Ao voltar para o app, ele pergunta se há versão nova.
+- Conferência: `node tools/medir-uso.mjs --apps` (rede presa, versão nova e sem internet).

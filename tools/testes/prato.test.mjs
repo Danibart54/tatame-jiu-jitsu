@@ -11,7 +11,7 @@ const CA = await import(new URL('regras/cardio.ts', J)), RV = await import(new U
 const { montar } = await import('../prato/montar-alimentos.mjs'), { marcaDoCodigo } = await import('../prato/marca.mjs'), { atualizarReact } = await import('../versionar.mjs'), W = await import('../../nuvem/prato/worker.mjs'), { somarDias } = await import('../../public/js/nucleo/datas.js');
 const publicado = readFileSync(new URL('data/alimentos.json', R), 'utf8'), base = JSON.parse(publicado).alimentos, H = '2026-12-29';
 A.definirBase(base);
-const perfil = { sexo: 'h', nascimento: '1995-05-10', altura: 178, objetivo: 'perder', ritmo: 'normal', rotina: 'sentado', treinosSemana: 3, minutosTreino: 60, metaPeso: 78, condicoes: [], evitar: [], refeicoesDia: 4, gastoMedido: 0, metaCardio: 0, jeito: [], variacao: 0, diasTreino: [], horaTreino: '', horasDia: {} };
+const perfil = { sexo: 'h', nascimento: '1995-05-10', altura: 178, objetivo: 'perder', ritmo: 'normal', rotina: 'sentado', treinosSemana: 3, minutosTreino: 60, metaPeso: 78, condicoes: [], evitar: [], refeicoesDia: 4, gastoMedido: 0, metaCardio: 0, jeito: [], variacao: 0, diasTreino: [], horaTreino: '', horasDia: {}, dispensadas: [] };
 const plano = (o = {}, x = {}) => P.montarPlano({ ...perfil, ...o }, { peso: 85, gordura: 22, data: H, ...x });
 const comida = (frase, hora = 13) => T.entender(frase, { hora }), nomes = (r) => r.itens.map((i) => `${i.alimento ? i.nome : `?${i.texto}`} ${i.gramas ?? ''}`.trim());
 
@@ -547,6 +547,32 @@ test('comer fora: respeita o que a pessoa não come e põe na frente o que cabe'
   // Prato pronto precisa dizer o que leva: sem isso, passaria por cima de quem não come aquilo.
   const prontos = new Set(FO.LUGARES.flatMap((l) => l.pedidos.flatMap((p) => p.itens.map(([id]) => id)))), livres = new Set(['t3', 't561', 't94', 't109', 't100', 't546', 'r35', 'u13', 'r34', 't131', 't215', 't471', 't182', 't93', 'r37']);
   for (const id of prontos) assert.ok(livres.has(id) || FO.temFora(id).length, `${A.alimento(id).n} não diz o que tem`);
+});
+const AP = await import(new URL('regras/aprender.ts', J));
+test('cardápio que aprende: propõe o que se repete e o que nunca é comido, só com base e só quando faz sentido', () => {
+  const dia = (n) => new Date(Date.parse(H + 'T12:00:00Z') - n * 864e5).toISOString().slice(0, 10), semana = K.montarSemana(plano(), perfil), item = (id, gramas, x) => { const a = A.alimento(id); return { alimentoId: id, nome: a.n, gramas, kcal: Math.round(a.g[0] * gramas / 100), p: a.g[1], c: a.g[2], g: a.g[3], fibra: 0, origem: 'conversa', ...x }; };
+  let k = 0; const c = (n, refeicao, l, x) => l.map(([id, g]) => ({ id: `c${k++}`, data: dia(n), refeicao, ...item(id, g), ...x }));
+  const roda = (comidas, pf = perfil, prontas = []) => AP.aprender({ hoje: H, comidas, semana, perfil: pf, prontas, nomeRefeicao: E.nomeRefeicao });
+  // Café com tapioca e banana todo dia, almoço de arroz e carne; nada no lanche da tarde.
+  const base = (dias, x) => Array.from({ length: dias }, (_, i) => [...c(i + 1, 'cafe', [['u15', 100], ['t182', 75 + i]], x), ...c(i + 1, 'almoco', [['t3', 150], ['t377', 120]], x)]).flat();
+  assert.deepEqual(roda([]), []);
+  assert.deepEqual(roda(base(AP.MINIMO - 1)), [], 'pouco registro não vira conselho');
+  const l = roda(base(20)), por = l.find((x) => x.tipo === 'por'), menos = l.find((x) => x.tipo === 'menos'), tirar = l.filter((x) => x.tipo === 'tirar');
+  assert.ok(l.length <= 3 && por && menos, JSON.stringify(l.map((x) => x.id)));
+  assert.ok(por.dias.length <= 3 && por.itens.length === 2 && por.itens.every((i) => i.gramas > 0 && i.kcal > 0 && !Number.isNaN(i.p)));
+  assert.equal(menos.refeicoesDia, 3);
+  assert.equal(l.filter((x) => x.tipo === 'por').length, 1);
+  assert.ok(!roda(Array.from({ length: 20 }, (_, i) => [...c(i + 1, 'cafe', [['t182', 75]]), ...c(i + 1, 'jantar', [['t3', 150]])]).flat()).some((x) => x.refeicao === 'jantar'), 'jantar só de arroz não vira refeição');
+  for (const x of tirar) assert.ok(!/frango|arroz|contrafil|bovin/i.test(A.alimento(x.alimentoId).n) || x.alimentoId !== 't3');
+  assert.ok(!roda(base(20, { origem: 'cardapio' })).some((x) => x.tipo === 'por'), 'comer o que o cardápio mandou não é hábito novo');
+  assert.deepEqual(roda(base(20), { ...perfil, dispensadas: l.map((x) => x.id) }).filter((x) => l.some((y) => y.id === x.id)), [], 'dispensada não volta');
+  assert.deepEqual(E.limpar({ perfil: { ...perfil, dispensadas: [l[0].id, 3, '<b>', 'x'.repeat(400)] } }).perfil.dispensadas, [l[0].id]);
+  // Tudo o que ele manda tirar pode mesmo sair, e a pronta cabe no cardápio.
+  for (const x of tirar) assert.ok(K.podeTirar(x.alimentoId, perfil.evitar));
+  K.definirMinhas([{ id: 'pp', nome: 'Café de sempre', itens: por.itens, editadoEm: '' }], []);
+  const s = K.montarSemana(plano(), perfil, { [`${por.dias[0]}.${por.refeicao}.refeicao`]: 'm:pp' }), d = s.find((x) => x.id === por.dias[0]);
+  assert.equal(d.refeicoes.find((r) => r.id === por.refeicao).nome, 'Café de sempre');
+  K.definirMinhas([], []);
 });
 const CK = await import(new URL('regras/checkin.ts', J));
 test('hora diferente por dia muda só a refeição em volta da aula daquele dia', () => {

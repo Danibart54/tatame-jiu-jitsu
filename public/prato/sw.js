@@ -1,20 +1,21 @@
-// Prato sem internet. Rede primeiro, para a versão nova chegar logo; sem rede (ou com ela presa por 3 s), vale a cópia guardada.
-// A lista é escrita por node tools/versionar.mjs. Nada de fora do site passa por aqui: login, banco e IA vão direto.
-const CACHE = 'prato-v2';
+// Prato instalado: o que está guardado abre na hora, com ou sem internet (ADR 011). A versão nova se instala inteira por trás.
+// A lista e a versão são escritas por node tools/versionar.mjs: mudou um arquivo, muda a versão. Login, banco e IA vão direto.
+const CACHE = 'prato-165bc97562';
 const ARQUIVOS = [
-  './', '../js/nucleo/firebase-config.js', 'app.js', 'data/alimentos.json', 'fonts/bricolage.woff2', 'fonts/figtree.woff2', 'icons/icone-192.png',
-  'icons/icone-512.png', 'icons/icone.svg', 'index.css', 'index.html', 'manifest.webmanifest',
+  './', '../js/nucleo/firebase-config.js', '../js/nucleo/versao.js', 'app.js', 'data/alimentos.json', 'fonts/bricolage.woff2', 'fonts/figtree.woff2',
+  'icons/icone-192.png', 'icons/icone-512.png', 'icons/icone.svg', 'index.css', 'index.html', 'manifest.webmanifest',
 ];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARQUIVOS.map((a) => new Request(a, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('prato-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
+const DIRETO = false; // tools/servidor.mjs troca por true, para quem está mexendo no código ver a mudança na hora
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  if (DIRETO || e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.endsWith('/sw.js')) return;
   e.respondWith((async () => {
-    const c = await caches.open(CACHE), rede = fetch(e.request).then(async (r) => { if (r.ok) await c.put(e.request, r.clone()); return r; });
-    const guardado = () => c.match(e.request, { ignoreSearch: true }).then((r) => r ?? (e.request.mode === 'navigate' ? c.match('./') : undefined));
-    const primeiro = await Promise.race([rede.catch(() => null), new Promise((ok) => { setTimeout(() => ok(null), 3000); })]);
-    if (primeiro) return primeiro;
-    return await guardado() ?? rede;
+    const c = await caches.open(CACHE), guardado = await c.match(e.request, { ignoreSearch: true }) ?? (e.request.mode === 'navigate' ? await c.match('./') : undefined);
+    if (guardado) return guardado;
+    const r = await fetch(e.request);
+    if (r.ok) await c.put(e.request, r.clone());
+    return r;
   })());
 });

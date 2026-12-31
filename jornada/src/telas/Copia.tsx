@@ -8,6 +8,7 @@ import { toast } from '../../../prato/src/pecas/loja.ts';
 import { registrarErro } from '../../../public/js/nucleo/armazenamento.js';
 import { dataCurta, hoje } from '../../../public/js/nucleo/datas.js';
 import { abrir, fechar, paraImagem, pedeSenha } from '../regras/copia.ts';
+import { marcarPasso } from '../pecas/PrimeirosPassos.tsx';
 import * as T from '../tatame.ts';
 
 export default function CopiaDeSeguranca() {
@@ -19,12 +20,12 @@ export default function CopiaDeSeguranca() {
       const faltam = await T.trazerAnos(), fotos = comFotos ? await Promise.all((await Fotos.listar()).map(async (f) => ({ data: f.data, pose: f.pose, peso: f.peso, imagem: await Fotos.paraTexto(f.blob) }))) : [];
       const texto = await fechar({ em: new Date().toISOString(), tatame: T.exportar(), prato: E.exportar(), fotos }, senha), nome = `jornada-copia-${hoje()}.json`, f = new File([texto], nome, { type: 'application/json' });
       // O celular só abre a folha de guardar logo depois de um toque, e montar a cópia demora: por isso o segundo botão.
-      if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [f] })) setPronta(f); else baixar(nome, texto);
+      if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [f] })) setPronta(f); else { baixar(nome, texto); marcarPasso('copia'); }
       toast(faltam.length ? `Cópia feita. Só o resumo de ${faltam.join(', ')} entrou, sem o detalhe.` : 'Cópia feita.');
     } catch (e) { registrarErro(e, 'jornada: cópia'); toast('Não consegui fazer a cópia. Tente de novo.'); }
     setOcupado('');
   };
-  const guardarNoCelular = () => navigator.share({ files: [pronta!] }).then(() => setPronta(null)).catch(async (e) => { if ((e as Error).name !== 'AbortError') baixar(pronta!.name, await pronta!.text()); });
+  const guardarNoCelular = () => navigator.share({ files: [pronta!] }).then(() => { setPronta(null); marcarPasso('copia'); }).catch(async (e) => { if ((e as Error).name !== 'AbortError') baixar(pronta!.name, await pronta!.text()); });
   const trazer = async (texto: string, s: string) => {
     setOcupado('trazer');
     try {

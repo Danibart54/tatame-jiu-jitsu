@@ -85,6 +85,6 @@ async function iniciar() {
   raiz.render(<App />);
   T.sincronizar();
   N.iniciar();
-  if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('/jornada/sw.js').catch((e) => registrarErro(e, 'jornada: service worker'));
+  if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('/jornada/sw.js').then((r) => document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => { /* sem internet */ }); })).catch((e) => registrarErro(e, 'jornada: service worker'));
 }
 iniciar();
