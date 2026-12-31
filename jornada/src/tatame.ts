@@ -4,6 +4,7 @@ import * as T from '../../public/js/nucleo/estado.js';
 import * as S from '../../public/js/nucleo/sincronizacao.js';
 import { criarArmazenamento, lerLocal, registrarErro } from '../../public/js/nucleo/armazenamento.js';
 import { base, carregarBase, nomeBloco } from '../../public/js/nucleo/dados.js';
+import { paraChave } from '../../public/js/nucleo/datas.js';
 import { focoDoDia } from '../../public/js/regras/foco.js';
 import { exameAtivo } from '../../public/js/regras/exame.js';
 import type { Dia } from '../../prato/src/tipos.ts';
@@ -97,3 +98,10 @@ export function golpesDoAno(ano: string): [string, number][] {
   const p = T.finalizacoes(treinos().filter((t) => t.data.startsWith(ano))) as { eu: { golpes: [string, number][] } };
   return p.eu.golpes.flatMap(([id, n]): [string, number][] => { const t = (base.porId as Map<string, { nome: string }>).get(id); return t ? [[t.nome, n]] : []; });
 }
+/** Cópia de segurança: as mesmas funções do backup do Tatame. */
+export const exportar = () => T.exportar() as string;
+export const importar = (texto: string) => T.importar(texto);
+export const conferirCopia = (texto: string) => { T.lerBackup(texto); };
+/** Traz da nuvem o detalhe dos anos arquivados; devolve os que não vieram. */
+export const trazerAnos = () => S.baixarArquivos() as Promise<string[]>;
+export const diaDe = (iso: string): Dia => paraChave(new Date(iso));

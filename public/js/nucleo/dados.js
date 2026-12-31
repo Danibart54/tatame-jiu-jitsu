@@ -189,7 +189,9 @@ export function extrairId(texto) {
 }
 
 // Nomes usados no tatame e em aulas internacionais. Nunca altera o nome da ficha.
+// “Figura 4” é o nome antigo da pegada de kimura: não aparece mais, mas a busca continua achando.
 const sinonimos = {
+  G04: 'figura 4 figura quatro pegada de kimura', L02: 'figura 4 figura quatro pegada de kimura', PE04: 'figura 4 figura quatro pegada de kimura',
   Q06: 'baiana double leg queda duas pernas morote gari',
   Q07: 'single leg queda uma perna one leg',
   NE08: 'defesa single leg one leg whizzer whizer overhook',

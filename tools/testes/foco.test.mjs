@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { base, buscar, textoBusca } from '../../public/js/nucleo/dados.js';
-import { focoDoDia, sugestoesComFoco } from '../../public/js/regras/foco.js';
+import { focoDoDia, prioridadeAtual, sugestoesComFoco } from '../../public/js/regras/foco.js';
+import { somarDias } from '../../public/js/nucleo/datas.js';
 import { proximasMissoes } from '../../public/js/regras/missoes.js';
 import { responderProfessor } from '../../public/js/regras/professor-particular.js';
 
@@ -66,4 +67,44 @@ test('apelidos do glossário acham a técnica sem depender do nome em português
   for (const [q, id] of Object.entries(casos)) assert.ok(buscar(q).slice(0, 3).some(t => t.id === id), q);
   assert.equal(textoBusca('Side Control'), '100 kg');
   assert.ok(base.tecnicas.every(t => t.apelidos?.length));
+});
+
+// Pedido do dono (31/12/2026): "as técnicas não estão mudando diariamente".
+const dia0 = '2026-12-01', em = (n) => somarDias(dia0, n);
+const quiz = (id, acertos, d) => ({ tecnicaId: id, acertos, total: 5, aprovada: acertos >= 4, data: d, ts: Date.parse(d) });
+test('uma pendência parada não prende a técnica do dia: aparece no dia seguinte e volta espaçada', () => {
+  for (const [nome, e] of Object.entries({
+    quiz: { analises: [quiz('S04', 2, dia0)] }, dificuldade: { treinos: [{ data: dia0, naoFuncionouIds: ['P01'] }] }, defesa: { treinos: [golpe(dia0, 'G05')] } })) {
+    const dias = Array.from({ length: 30 }, (_, i) => (focoDoDia(e, base.tecnicas, em(i)) ? i : null)).filter((x) => x !== null);
+    assert.deepEqual(dias, [1, 4, 8, 13, 19, 26], nome);
+    assert.ok(prioridadeAtual(e, base.tecnicas, em(2)), nome + ': o resumo da semana continua sabendo o que falta');
+  }
+  const revisao = { progresso: { S04: { aprovacoes: 1, revisao: { proxima: dia0, etapa: 1 } } } };
+  assert.equal(focoDoDia(revisao, base.tecnicas, dia0)?.id, 'S04', 'a revisão aparece no dia dela');
+  assert.ok(Array.from({ length: 14 }, (_, i) => focoDoDia(revisao, base.tecnicas, em(60 + i))).filter(Boolean).length === 2, 'atrasada há muito tempo: uma vez por semana');
+});
+test('muitas pendências do mesmo dia se revezam em vez de sumir', () => {
+  const ids = ['S04', 'P01', 'R01', 'G01'], e = { analises: ids.map((id) => quiz(id, 2, dia0)) };
+  const vistas = Array.from({ length: 12 }, (_, i) => focoDoDia(e, base.tecnicas, em(i))?.id).filter(Boolean);
+  assert.deepEqual([...new Set(vistas)].sort(), [...ids].sort());
+});
+test('em históricos sorteados, a técnica não se repete de um dia para o outro sem a pessoa escolher', () => {
+  let s = 7; const n = (k) => (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) % k, ids = base.tecnicas.map((t) => t.id), sorte = () => ids[n(ids.length)];
+  for (let caso = 0; caso < 12; caso++) {
+    const e = { treinos: [], analises: [], progresso: {}, planos: {} };
+    let antes, repetiu = 0, focos = 0;
+    for (let i = 0; i < 45; i++) {
+      const d = em(i), f = focoDoDia(e, base.tecnicas, d);
+      if (f) { focos++; if (f.id === antes) repetiu++; }
+      antes = f?.id;
+      if (n(3) === 0) e.treinos.push({ ...golpe(d, sorte()), naoFuncionouIds: [sorte()] });
+      if (n(2) === 0) { const id = n(2) && f ? f.id : sorte(), ac = n(6); e.analises.push(quiz(id, ac, d)); if (ac >= 4) e.progresso[id] = { aprovacoes: 1, tentativas: 1, ultima: d, revisao: { proxima: somarDias(d, 1), etapa: 1 } }; }
+    }
+    assert.ok(focos > 15, `caso ${caso}: só ${focos} focos`);
+    assert.equal(repetiu, 0, `caso ${caso}: ${repetiu} repetições em ${focos} focos`);
+  }
+});
+test('escolha da pessoa vale todo dia, mesmo repetida', () => {
+  const planos = Object.fromEntries([0, 1, 2].map((i) => [em(i), { tecnicaId: 'R01' }]));
+  assert.deepEqual([0, 1, 2].map((i) => focoDoDia({ planos }, base.tecnicas, em(i)).id), ['R01', 'R01', 'R01']);
 });

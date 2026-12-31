@@ -100,3 +100,18 @@ test('a mesma conta reproduz a fila e contas diferentes têm rodízios pessoais'
     selecaoDoDia(null,dia,'conta-'+i).fila.slice(0,7).join(',')));
   assert.equal(lotes.size,100);
 });
+
+test('com exame marcado e nada feito, o destaque também muda todo dia', () => {
+  for (const teto of [6, 12, 20]) {
+    E.iniciar({ carregar: () => E.migrar({ versao: 2, config: { exame: { data: somarDias(dia, 50), desde: dia, dias: [0, 1, 2, 3, 4, 5, 6], teto } } }), salvar() {} });
+    let antes;
+    for (let n = 0; n < 45; n++) {
+      const s = selecaoDoDia(null, somarDias(dia, n)), id = s.destaque.id;
+      assert.equal(s.fila[0], id);
+      assert.ok(tecnica(id).bloco <= 10, 'continua no roteiro do exame');
+      assert.notEqual(id, antes, `teto ${teto}, dia ${n}`);
+      antes = id;
+    }
+  }
+  iniciar();
+});

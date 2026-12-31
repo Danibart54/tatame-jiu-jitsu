@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { cicloAtivo, DIAS, montarCiclo, TECNICAS, TEMAS } from '../../public/js/regras/ciclo.js';
+import { cicloAtivo, DIAS, FECHA, fechamentoDoCiclo, montarCiclo, TECNICAS, TEMAS } from '../../public/js/regras/ciclo.js';
 import { fasesDaAula, montarAula, QUANTOS, SOLOS } from '../../public/js/regras/em-casa.js';
 import { focoDoDia } from '../../public/js/regras/foco.js';
 import { proximasMissoes } from '../../public/js/regras/missoes.js';
@@ -32,7 +32,7 @@ test('o ciclo entra no foco e nas missões depois do plano do dia e do golpe sof
   const ids = montarCiclo(estado(), tecnicas, 'raspagem'), config = { ciclo: { tema: 'raspagem', desde: D, ids } }, f = (o) => focoDoDia(estado({ config, ...o }), tecnicas, D);
   assert.deepEqual([f().tipo, f().id], ['ciclo', ids[0]]);
   assert.equal(f({ planos: { [D]: { tecnicaId: 'S04' } } }).tipo, 'plano');
-  const sofreu = [{ data: D, criadoEm: D + 'T10:00:00Z', placar: { eu: [], sofri: [{ resultado: 'finalizacao', tecnicaId: 'G03' }] } }], s = f({ treinos: sofreu });
+  const ontem = somarDias(D, -1), sofreu = [{ data: ontem, criadoEm: ontem + 'T10:00:00Z', placar: { eu: [], sofri: [{ resultado: 'finalizacao', tecnicaId: 'G03' }] } }], s = f({ treinos: sofreu });
   assert.ok(['defesa', 'orientacao'].includes(s.tipo), s.tipo);
   assert.ok(proximasMissoes(estado({ config }), tecnicas, D).some((m) => m.tecnicaId === ids[0] && /ciclo/.test(m.motivo)));
   assert.ok(!proximasMissoes(estado(), tecnicas, D).some((m) => /ciclo/.test(m.motivo)));
@@ -51,4 +51,15 @@ test('aula em casa: 15 minutos, só movimento que se faz sozinho, e o que deu tr
   const a = montarAula(estado(), D), fases = fasesDaAula(a.itens, (id) => por.get(id).nome, (id) => por.get(id).passos[0]), seg = fases.reduce((n, f) => n + f.seg, 0);
   assert.ok(seg >= 14 * 60 && seg <= 16 * 60, `${seg} s`);
   assert.ok(fases.every((f) => f.nome && f.dica && f.item >= -1 && f.item < QUANTOS));
+});
+test('fechamento: no 14º dia mostra o que passou, o que saiu e um próximo tema com motivo', () => {
+  const ids = montarCiclo(estado(), tecnicas, 'passagem'), ciclo = { tema: 'passagem', desde: D, ids }, dia = (n) => somarDias(D, n - 1), e = (o = {}, c = {}) => estado({ config: { ciclo: { ...ciclo, ...c } }, ...o }), f = (n, o, c) => fechamentoDoCiclo(e(o, c), tecnicas, dia(n));
+  assert.deepEqual([f(13), f(DIAS + FECHA + 1), f(DIAS, {}, { visto: true })], [null, null, null]);
+  assert.ok(f(DIAS) && f(DIAS + FECHA));
+  const o = { analises: [{ tecnicaId: ids[0], aprovada: true, data: dia(2) }, { tecnicaId: ids[1], aprovada: true, data: dia(DIAS + 2) }], treinos: [{ data: dia(3), placar: { eu: [{ tecnicaId: ids[0], resultado: 'passagem' }], sofri: [] }, naoFuncionouIds: [ids[2]] }] }, r = f(DIAS + 2, o);
+  assert.deepEqual([r.quiz, r.treino, r.saiu, r.faltam.length], [1, 2, 1, 5], 'o que veio depois do ciclo não conta nele');
+  const golpe = f(DIAS, { treinos: [{ data: dia(4), placar: { eu: [], sofri: [{ resultado: 'finalizacao', tecnicaId: 'G03' }] } }] }).proximo;
+  assert.ok(golpe.tema.id !== 'passagem' && golpe.motivo.includes(por.get('G03').nome));
+  for (const t of TEMAS) { const p = fechamentoDoCiclo(estado({ config: { ciclo: { tema: t.id, desde: D, ids: montarCiclo(estado(), tecnicas, t.id) } } }), tecnicas, dia(DIAS)).proximo; assert.ok(p.tema && p.tema.id !== t.id && p.motivo); }
+  for (const ruim of [null, { tema: 'passagem', desde: D }, { tema: 'x', desde: D, ids }]) assert.equal(fechamentoDoCiclo(estado({ config: { ciclo: ruim } }), tecnicas, dia(DIAS)), null);
 });

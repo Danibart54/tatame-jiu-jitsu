@@ -1,11 +1,11 @@
-// Palavras do jiu-jitsu que aparecem nas perguntas e quem começa não tem como adivinhar. "Figura 4" é uma pegada, não um desenho.
+// Palavras do jiu-jitsu que aparecem nas perguntas e quem começa não tem como adivinhar. A “pegada de kimura” se chamava “figura 4” até 31/12/2026.
 // O texto diz só como a coisa é, nunca para que serve: a explicação não pode entregar a resposta. Fontes em decisions/2026-12-30.md.
 import { base, tecnica } from '../nucleo/dados.js';
 
 /** `foto`: quadro do boneco conferido que mostra o termo de perto. `ficha`: o termo é uma técnica do acervo. `pos`: é uma posição do mapa. */
 export const TERMOS = [
-  { id: 'figura-4', nome: 'Figura 4', padrao: /figura (?:4|quatro)/i, foto: { tecnica: 'G04', quadro: 2, foco: ['', 'v.antebraco_e', -20, 45, false, ['voce.braco_e', 'voce.braco_d', 'parceiro.braco_e']] },
-    texto: 'É a pegada da kimura. Uma mão segura o punho dele; o outro braço passa pelo braço dele e segura o seu próprio punho. Com as pernas, é um pé preso atrás do outro joelho.' },
+  { id: 'pegada-kimura', nome: 'Pegada de kimura', padrao: /pegada de kimura/i, foto: { tecnica: 'G04', quadro: 2, foco: ['', 'v.antebraco_e', -20, 45, false, ['voce.braco_e', 'voce.braco_d', 'parceiro.braco_e']] },
+    texto: 'Uma mão segura o punho dele; o outro braço passa pelo braço dele e segura o seu próprio punho. No pé é igual: a primeira mão segura o pé em vez do punho.' },
   { id: 'underhook', nome: 'Underhook', padrao: /underhooks?/i, foto: { tecnica: 'R17', quadro: 0, foco: ['', 'v.antebraco_e', 60, 30, false, ['voce.braco_e']] }, texto: 'Braço por baixo: o seu braço entra por baixo da axila dele, com a mão nas costas ou no ombro.' },
   { id: 'overhook', nome: 'Overhook (whizzer)', padrao: /overhooks?|whizzer/i, texto: 'Braço por cima: o seu braço passa por cima do braço dele e o abraça.' },
   { id: 'crossface', nome: 'Crossface', padrao: /crossface/i, texto: 'Quem está por cima passa o braço por trás da cabeça e encosta o ombro no rosto do outro, que fica virado para o lado.' },
@@ -27,7 +27,7 @@ export const TERMOS = [
     ['Kesa-gatame', /kesa/i, 'kesa-gatame-por-cima'], ['Crucifixo', /crucifixo/i, 'crucifixo-por-cima'], ['Norte-sul', /norte-sul/i, 'norte-sul-por-cima']].map(([nome, padrao, pos]) => ({ id: pos, nome, padrao, pos })),
 ];
 /** A pergunta é justamente o que o termo é: a explicação só aparece depois da resposta. */
-export const SO_DEPOIS = { 'CA05-Q7': ['figura-4'] };
+export const SO_DEPOIS = { 'CA05-Q7': ['pegada-kimura'] };
 const familia = (pos = '') => pos.replace(/-(?:por-baixo|por-cima|atacando|defendendo)$/, '');
 
 /** Termos do enunciado primeiro, depois os das alternativas. Fora o que a tela já mostra: a própria técnica e a posição da cena. */

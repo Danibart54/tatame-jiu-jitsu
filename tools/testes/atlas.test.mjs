@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { espelhar, trocar } from '../../public/js/jogos/boneco.js';
 import { lugar, renderizar } from '../../public/js/jogos/boneco3d.js';
 import { nomeContato, posicaoNoAtlas } from '../../public/js/jogos/atlas.js';
 import { ARQUIVO, assinatura, gerarAtlas, posesMontadas } from '../boneco/montar.mjs';
-import { atualizar } from '../versionar.mjs';
+import { atualizar, atualizarPagina, modulosDe, PAGINAS } from '../versionar.mjs';
 
 const ler = (p) => JSON.parse(readFileSync(new URL('../../' + p, import.meta.url), 'utf8'));
 const atlas = ler('public/data/atlas.json'), { posicoes } = ler('public/data/posicoes.json');
@@ -17,6 +17,14 @@ test('as poses montadas e o service worker estão em dia com as fontes', () => {
   assert.equal(atualizar(sw).replace(/\r/g, ''), sw.replace(/\r/g, ''), 'rode node tools/versionar.mjs');
 });
 
+test('cada página pede adiantado tudo o que vai usar ao abrir', () => {
+  for (const app of PAGINAS) {
+    const html = readFileSync(new URL(`../../public/${app ? app + '/' : ''}index.html`, import.meta.url), 'utf8');
+    assert.equal(atualizarPagina(html, app), html, `${app || 'tatame'}: rode node tools/versionar.mjs`);
+    for (const [, a] of html.matchAll(/rel="(?:module)?preload" href="\/?([^"]+)"/g)) assert.ok(existsSync(new URL(`../../public/${a}`, import.meta.url)), a);
+  }
+  assert.ok(modulosDe('jornada').includes('js/nucleo/estado.js') && modulosDe('').length > 30);
+});
 test('atlas: toda posição do mapa tem desenho, contatos no corpo e o trabalho de cada um', () => {
   for (const p of posicoes.filter((x) => !x.especial)) {
     const a = posicaoNoAtlas(atlas, p.id);

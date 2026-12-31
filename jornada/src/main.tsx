@@ -15,13 +15,14 @@ import { AmostraFio, MarcaJornada } from './pecas/Tranca.tsx';
 import Evolucao from './telas/Evolucao.tsx';
 import Hoje from './telas/Hoje.tsx';
 import SeuAno from './telas/Ano.tsx';
+import CopiaDeSeguranca from './telas/Copia.tsx';
 import ESe from './telas/ESe.tsx';
 import Exame from './telas/Exame.tsx';
 import RelatorioDoMes from './telas/Mes.tsx';
 import Semana from './telas/Semana.tsx';
 import * as T from './tatame.ts';
 
-const TELAS = { hoje: [Hoje, 'Hoje'], evolucao: [Evolucao, 'Evolução'], semana: [Semana, 'Semana fechada'], relatorio: [RelatorioDoMes, 'Relatório do mês'], exame: [Exame, 'Semana do exame'], ese: [ESe, 'E se?'], ano: [SeuAno, 'Seu ano'] } as const;
+const TELAS = { hoje: [Hoje, 'Hoje'], evolucao: [Evolucao, 'Evolução'], semana: [Semana, 'Semana fechada'], relatorio: [RelatorioDoMes, 'Relatório do mês'], exame: [Exame, 'Semana do exame'], ese: [ESe, 'E se?'], ano: [SeuAno, 'Seu ano'], copia: [CopiaDeSeguranca, 'Cópia de segurança'] } as const;
 type Rota = keyof typeof TELAS;
 const lerRota = (): Rota => { const r = location.hash.replace(/^#\/?/, '').split('/')[0]; return Object.hasOwn(TELAS, r) ? r as Rota : 'hoje'; };
 const rota = loja(lerRota());
@@ -39,7 +40,7 @@ function Conta() {
   return <>{u && <p>{u.nome ?? u.email}</p>}
     <ul className="situacoes"><li><AmostraFio fio="tatame" /><span><strong>Tatame</strong><span className="apoio">{T.situacao()}</span></span></li><li><AmostraFio fio="prato" /><span><strong>Prato</strong><span className="apoio">{N.textoSituacao(N.obterSituacao())}</span></span></li></ul>
     {u ? <button type="button" className="botao discreto" onClick={() => T.sair()}>Sair</button> : <button type="button" className="botao" onClick={entrar}>Entrar com Google</button>}
-    <p className="apoio mt-4">A conta é a mesma nos três. A Jornada não guarda nada: o treino fica no Tatame, e a comida e as medidas ficam no Prato. O backup se faz em cada um.</p></>;
+    <p className="apoio mt-4">A conta é a mesma nos três. A Jornada não guarda nada: o treino fica no Tatame, e a comida e as medidas ficam no Prato.</p><a className="botao secundario" href="#/copia" data-copia-abrir onClick={() => fecharFolha()}>Cópia de segurança dos três</a></>;
 }
 function App() {
   useRegistros();

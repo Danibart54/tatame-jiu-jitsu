@@ -1,10 +1,10 @@
 // Mede o app como ele é no dia a dia: celular quatro vezes mais lento que este computador, 4G fraco, toque e sem internet.
-// Uso: node tools/medir-uso.mjs [--cpu 4] [--json]   (precisa de Chrome ou Edge). Falha se algo passar do limite.
+// Uso: node tools/medir-uso.mjs [--cpu 4] [--json] [--apps, só Prato e Jornada]   (precisa de Chrome ou Edge). Falha se algo passar do limite.
 import { pathToFileURL } from 'node:url';
 import { abrirNavegador, rotas } from './navegador.mjs';
 
 /** Limites para o celular lento. Só mudam com motivo escrito em decisions/. */
-export const LIMITES = { abrir: 7000, voltar: 3500, tela: 900, trava: 700, fluidez: 30, pesoAbertura: 900, alvo: 40 };
+export const LIMITES = { abrir: 7000, voltar: 3500, tela: 900, trava: 700, fluidez: 30, pesoAbertura: 900, alvo: 40, abrirApp: 5000 };
 const REDE = { offline: false, latency: 150, downloadThroughput: 200_000, uploadThroughput: 90_000 }; // 1,6 Mb/s e 150 ms
 
 /** Compara as medidas com os limites: lista de { onde, medida, valor, limite }. */
@@ -12,10 +12,30 @@ export function acima(m, limites = LIMITES) {
   const l = [], ver = (onde, medida, valor, limite, ruim = valor > limite) => { if (ruim) l.push({ onde, medida, valor, limite }); };
   ver('primeira abertura', 'ms', m.abrir, limites.abrir); ver('segunda abertura', 'ms', m.voltar, limites.voltar);
   ver('primeira abertura', 'KB até usar', m.peso, limites.pesoAbertura);
+  for (const a of m.apps ?? []) { ver(a.app, 'ms na primeira abertura', a.abrir, limites.abrirApp); ver(a.app, 'ms na segunda abertura', a.voltar, limites.voltar); ver(a.app, 'KB até usar', a.peso, limites.pesoAbertura); ver(a.app, 'abre sem internet', a.semInternet, true, !a.semInternet); }
   for (const t of m.telas) { ver(t.rota, 'ms para aparecer', t.ms, limites.tela); ver(t.rota, 'ms de tela travada', t.trava, limites.trava); }
   for (const [onde, fps] of Object.entries(m.fluidez)) ver(onde, 'quadros por segundo', fps, limites.fluidez, fps < limites.fluidez);
   for (const [onde, ok] of Object.entries(m.redeRuim)) ver(onde, 'funciona', ok, true, !ok);
   return l;
+}
+
+/** O Prato e a Jornada: primeira abertura, volta e sem internet, cada um em um navegador limpo. */
+async function medirApp(app, cpu) {
+  const { origem, enviar, js, bytes, derrubar, fechar } = await abrirNavegador();
+  try {
+    await enviar('Emulation.setCPUThrottlingRate', { rate: cpu });
+    const abrir = async () => {
+      const t = Date.now(); await enviar('Page.navigate', { url: `${origem}/${app}/` });
+      for (;;) { if (await js(`!!document.querySelector('main h2, main h3') && document.querySelector('main').innerText.length > 80`).catch(() => false)) return Date.now() - t; if (Date.now() - t > 20000) return Infinity; await new Promise((r) => setTimeout(r, 40)); }
+    };
+    await enviar('Network.emulateNetworkConditions', REDE);
+    const m = { app, abrir: await abrir() }; m.peso = Math.round(bytes() / 1024);
+    await enviar('Network.emulateNetworkConditions', { ...REDE, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
+    await js(`(async()=>{await navigator.serviceWorker.ready;for(let i=0;i<20&&!navigator.serviceWorker.controller;i++)await new Promise(z=>setTimeout(z,250))})()`);
+    await enviar('Network.emulateNetworkConditions', REDE); m.voltar = await abrir();
+    await derrubar(); m.semInternet = (await abrir()) < 20000;
+    return m;
+  } finally { await fechar(); }
 }
 
 async function medir({ cpu = 4 } = {}) {
@@ -106,10 +126,16 @@ async function medir({ cpu = 4 } = {}) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  const i = process.argv.indexOf('--cpu'), m = await medir({ cpu: i > 0 ? Number(process.argv[i + 1]) : 4 }), ruins = acima(m);
+  const i = process.argv.indexOf('--cpu'), cpu = i > 0 ? Number(process.argv[i + 1]) : 4, apps = [];
+  for (const app of ['prato', 'jornada']) apps.push(await medirApp(app, cpu));
+  const m = process.argv.includes('--apps') ? null : await medir({ cpu });
+  if (!m) { const ruins = acima({ apps, telas: [], fluidez: {}, redeRuim: {} }); console.log(apps, ruins); process.exit(ruins.length ? 1 : 0); }
+  m.apps = apps;
+  const ruins = acima(m);
   if (process.argv.includes('--json')) console.log(JSON.stringify({ ...m, ruins }, null, 1));
   else {
     console.log(`Celular ${m.cpu}x mais lento, 4G fraco: abre em ${m.abrir} ms (${m.peso} KB) e, na volta, em ${m.voltar} ms.`);
+    for (const a of m.apps) console.log(`${a.app}: abre em ${a.abrir} ms (${a.peso} KB), volta em ${a.voltar} ms, sem internet ${a.semInternet ? 'ok' : 'FALHOU'}.`);
     console.log('Telas mais lentas:', [...m.telas].sort((a, b) => b.ms - a.ms).slice(0, 5).map((t) => `${t.rota} ${t.ms} ms`).join(' · '));
     console.log('Mais tempo travada:', [...m.telas].sort((a, b) => b.trava - a.trava).slice(0, 5).map((t) => `${t.rota} ${t.trava} ms`).join(' · '));
     console.log('Quadros por segundo:', Object.entries(m.fluidez).map((x) => x.join(' ')).join(' · '));
