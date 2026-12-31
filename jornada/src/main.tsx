@@ -14,9 +14,10 @@ import { aplicarTema } from '../../public/js/nucleo/tema.js';
 import { AmostraFio, MarcaJornada } from './pecas/Tranca.tsx';
 import Evolucao from './telas/Evolucao.tsx';
 import Hoje from './telas/Hoje.tsx';
+import Semana from './telas/Semana.tsx';
 import * as T from './tatame.ts';
 
-const TELAS = { hoje: [Hoje, 'Hoje'], evolucao: [Evolucao, 'Evolução'] } as const;
+const TELAS = { hoje: [Hoje, 'Hoje'], evolucao: [Evolucao, 'Evolução'], semana: [Semana, 'Semana fechada'] } as const;
 type Rota = keyof typeof TELAS;
 const lerRota = (): Rota => { const r = location.hash.replace(/^#\/?/, '').split('/')[0]; return Object.hasOwn(TELAS, r) ? r as Rota : 'hoje'; };
 const rota = loja(lerRota());

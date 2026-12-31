@@ -2,7 +2,7 @@ import { Comparacao, Plano, Resumo } from './Relatorio.tsx';
 // Tudo na mesma linha do tempo: um gráfico por medida, cada um com a sua escala, e uma semana marcada em todos.
 import { useState } from 'react';
 import { n0, n1 } from '../../../prato/src/nucleo/util.ts';
-import { Redondo, Segmento } from '../../../prato/src/pecas/base.tsx';
+import { Icone, Redondo, Segmento } from '../../../prato/src/pecas/base.tsx';
 import { dataCurta } from '../../../public/js/nucleo/datas.js';
 import { semanas } from '../dados.ts';
 import type { SemanaJunta } from '../regras/dias.ts';
@@ -62,6 +62,7 @@ export default function Evolucao() {
         <div><dt>dias de comida</dt><dd>{dias}</dd></div>
       </dl>
       <Segmento rotulo="Período" opcoes={[[12, '12 semanas'], [26, '6 meses']]} valor={n} aoEscolher={setN} /></div></section>
+    <a className="atalho fechar-semana" href="#/semana"><span><strong>Última semana fechada</strong><span className="apoio">Treino, comida e corpo em uma tela.</span></span><Icone n="seta" /></a>
     <Comparacao/>
     <Graficos d={d}/>
     <Plano inicio={d[0].seg}/>

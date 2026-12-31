@@ -37,7 +37,7 @@ function Rever() {
   const [base] = useState(() => { const q = planoAtual(); if (!q || q.impedido) return null; const a = analisar(e, q, h); return { perfil: pf, plano: q, gasto: a.gasto, ritmo: a.ritmo }; });
   if (!p || p.impedido || !base) return null;
   const lista = propor(pontos, base), fora = pf.evitar.filter((x) => !EVITAR[x] && alimento(x));
-  const daSemana = [...new Map(montarSemana(p, pf, e.cardapio.trocas).flatMap((d) => d.refeicoes.flatMap((r) => r.itens)).filter((i) => i.grupo !== 'gordura' && i.grupo !== 'extra').map((i) => [i.alimentoId, i.nome])).entries()];
+  const daSemana = [...new Map(montarSemana(p, pf, e.cardapio.trocas).flatMap((d) => d.refeicoes.flatMap((r) => r.itens)).filter((i) => i.opcoes.length > 0 && i.grupo !== 'gordura' && i.grupo !== 'extra').map((i) => [i.alimentoId, i.nome])).entries()];
   const aceitar = (x: Proposta) => {
     // Jeito é uma lista: soma ao que já foi aceito agora, em vez de trocar.
     const antes = E.obter().perfil, trocas = E.obter().cardapio.trocas, m: Partial<Perfil> = x.mudar!.jeito ? { jeito: [...antes.jeito.filter((j) => x.mudar!.jeito!.includes(j) || !base.perfil.jeito.includes(j)), ...x.mudar!.jeito.filter((j) => !antes.jeito.includes(j))] } : x.mudar!;

@@ -87,10 +87,10 @@ try {
   assert.ok(await ate('!document.querySelector("#comi") && document.querySelector(".palco-topo button")'), 'dia passado não abriu');
   await clicar('.palco-topo button');
   assert.ok(await ate('document.querySelector("#comi")'));
-  for (const [largura, h] of [[390, 'hoje'], [320, 'hoje'], [320, 'evolucao'], [820, 'hoje'], [820, 'evolucao'], [390, 'evolucao']]) {
+  for (const [largura, h] of [[390, 'hoje'], [320, 'hoje'], [320, 'evolucao'], [820, 'hoje'], [320, 'semana'], [390, 'semana'], [820, 'evolucao'], [390, 'evolucao']]) {
     await enviar('Emulation.setDeviceMetricsOverride', { width: largura, height: 700, deviceScaleFactor: 1, mobile: true });
     await js(`location.hash='#/${h}'`);
-    assert.ok(await ate(`document.title.startsWith('${h === 'hoje' ? 'Hoje' : 'Evolução'}')`));
+    assert.ok(await ate(`document.title.startsWith('${{ hoje: 'Hoje', evolucao: 'Evolução', semana: 'Semana fechada' }[h]}')`));
     await new Promise((r) => { setTimeout(r, 150); });
     const r = await js(`({largo:document.documentElement.scrollWidth>visualViewport.width+1,sem:[...document.querySelectorAll('button,a,input')].filter(e=>e.offsetParent&&!(e.textContent.trim()||e.getAttribute('aria-label'))).length,pequenos:[...document.querySelectorAll('button,nav a,.botao,input')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<43).map(e=>e.className),lixo:/undefined|NaN|\\[object/.test(document.body.innerText)})`);
     assert.deepEqual(r, { largo: false, sem: 0, pequenos: [], lixo: false }, `${h} em ${largura}`);

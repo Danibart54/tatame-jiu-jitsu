@@ -5,7 +5,7 @@ import { hoje, inicioSemana, diferencaDias } from '../../../public/js/nucleo/dat
 import { montarPlano } from '../regras/plano.ts';
 import { serieGordura } from '../regras/corpo.ts';
 import { diasDaSemana } from '../regras/agenda.ts';
-import { montarSemana, redistribuir } from '../regras/cardapio.ts';
+import { definirMinhas, minhasRefeicoes, montarSemana, redistribuir } from '../regras/cardapio.ts';
 import { devolver } from '../regras/cardio.ts';
 
 // Prato e Tatame moram no mesmo site: o treino registrado lá é só lido daqui, nunca mudado.
@@ -52,8 +52,11 @@ export function metasDoDia(data: Dia): MetasDoDia | null {
   return { ...m, kcal: m.kcal + volta, c: m.c + Math.round(volta / 4), fibra: p.fibra, agua: p.agua[tipo] + Math.round(minutos / 10) * 100, cardio: volta };
 }
 
+/** As refeições da pessoa ficam no estado; o cardápio é regra pura e as recebe por aqui. */
+export const atualizarMinhas = () => definirMinhas(E.lista('prontas'), E.lista('alimentos'));
 /** A semana do cardápio. Hoje entra como está sendo, com a meta e o tipo de dia que a tela Hoje mostra. */
 export function semanaDoCardapio(): DiaSemana[] {
+  atualizarMinhas();
   const p = planoAtual(), e = E.obter(), h = hoje();
   return p && !p.impedido ? montarSemana(p, e.perfil, e.cardapio.trocas, { dia: diaDaSemana(h), treino: tipoDoDia(h).tipo === 'treino', metas: metasDoDia(h)! }) : [];
 }
@@ -64,7 +67,8 @@ export function cardapioDeHoje(): DoDia | null {
   const h = hoje(), metas = metasDoDia(h);
   if (!metas) return null;
   const e = E.obter(), dia = diaDaSemana(h), itens = E.comidasDoDia(h), hora = tipoDoDia(h).tipo === 'treino' ? e.perfil.horaTreino : '';
-  const chave = JSON.stringify([h, metas, e.perfil, e.cardapio.trocas, hora, itens.map((i) => [i.refeicao, i.kcal, i.p, i.g])]);
+  atualizarMinhas();
+  const chave = JSON.stringify([minhasRefeicoes(), h, metas, e.perfil, e.cardapio.trocas, hora, itens.map((i) => [i.refeicao, i.kcal, i.p, i.g])]);
   if (pronto.chave === chave) return pronto.valor;
   let valor: DoDia;
   if (itens.length) valor = redistribuir(metas, itens, dia, e.perfil, e.cardapio.trocas, hora);

@@ -7,16 +7,19 @@ import { deChave, diferencaDias, hoje as dataHoje, inicioSemana, somarDias } fro
 export const FOLGA_REVISOES = 12;
 export const RETA_FINAL = 7;
 export const REFORCO_DIA = 5;
+/** Quizzes por dia que o plano pede, somando novas, revisões e conferências. 0 = sem limite. */
+export const TETOS = [6, 12, 20, 0];
+export const TETO = 12;
 const PLANO_MAXIMO = 366;
 
 const dataValida = (d) => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) && somarDias(d, 0) === d;
 
-/** { data, dias, desde } ou null. dias: 0 (domingo) a 6 (sábado). */
+/** { data, dias, desde, teto } ou null. dias: 0 (domingo) a 6 (sábado). */
 export function lerExame(x) {
   if (!x || !dataValida(x.data) || !dataValida(x.desde) || x.desde > x.data) return null;
   if (diferencaDias(x.desde, x.data) > PLANO_MAXIMO) return null;
   const dias = Array.isArray(x.dias) ? [...new Set(x.dias.filter((d) => Number.isInteger(d) && d >= 0 && d < 7))] : [];
-  return dias.length ? { data: x.data, desde: x.desde, dias } : null;
+  return dias.length ? { data: x.data, desde: x.desde, dias, teto: TETOS.includes(x.teto) ? x.teto : TETO } : null;
 }
 
 /** O exame marcado, enquanto não passou. */
@@ -32,7 +35,7 @@ export const exameAtivo = (estado, hoje = dataHoje()) => {
 export function planoExame(estado, tecnicas, hoje = dataHoje()) {
   const exame = exameAtivo(estado, hoje);
   if (!exame) return null;
-  const { data, desde, dias } = exame;
+  const { data, desde, dias } = exame, teto = exame.teto || 1e6;
   const roteiro = tecnicas.filter((t) => t.bloco <= 10);
   const p = (id) => estado.progresso?.[id] ?? {};
   const inicio = [desde, inicioSemana(hoje)].sort()[1];
@@ -54,13 +57,15 @@ export function planoExame(estado, tecnicas, hoje = dataHoje()) {
   const prazoIdeal = total >= 2 * FOLGA_REVISOES ? somarDias(data, -FOLGA_REVISOES) : somarDias(desde, Math.floor(total / 2));
   // Passou do prazo com técnica por ver: cabe só a primeira leitura, até a antevéspera.
   const atrasado = hoje > prazoIdeal && pendentes.length > 0;
-  const limite = atrasado ? somarDias(data, -2) : prazoIdeal;
   const pausada = (d) => !!estado.pausas?.[inicioSemana(d)]?.ativa;
   const diasDeEstudo = (de, ate) => {
     let n = 0;
     for (let d = de; d <= ate; d = somarDias(d, 1)) if (dias.includes(deChave(d).getDay()) && !pausada(d)) n++;
     return n;
   };
+  // Não coube no limite diário até o prazo das revisões: técnica nova segue até a antevéspera. As obrigatórias já foram na frente.
+  const apertado = !atrasado && pendentes.length + novasDeHoje.length > diasDeEstudo(hoje, prazoIdeal) * teto;
+  const limite = atrasado || apertado ? somarDias(data, -2) : prazoIdeal;
   const menor = (a, b) => (a < b ? a : b), maior = (a, b) => (a > b ? a : b);
 
   const semanas = [];
@@ -69,40 +74,41 @@ export function planoExame(estado, tecnicas, hoje = dataHoje()) {
     semanas.push({ seg, de, ate: maior(de, ate), dias: diasDeEstudo(de, menor(ate, limite)), estudo: diasDeEstudo(de, ate), pausa: pausada(seg), novas: [], feitas: 0,
       fase: seg > limite || !pendentes.length ? (diferencaDias(seg, data) < RETA_FINAL ? 'Reta final' : 'Revisar') : 'Estudar' });
   }
-  const somaDias = semanas.reduce((n, s) => n + s.dias, 0);
   const atual = semanas[0];
-  const aDividir = pendentes.length + novasDaSemana.length;
-  // Semana atual: a parte dela já conta o que foi visto desde segunda.
-  const parte = somaDias ? Math.ceil((aDividir * atual.dias) / somaDias) : 0;
-  const faltamNaSemana = Math.min(pendentes.length, Math.max(0, parte - novasDaSemana.length));
+  // Divide pelos dias que ainda restam, e não pela semana inteira: segunda perdida não vira pico na sexta.
+  const restamDias = diasDeEstudo(hoje, menor(atual.ate, limite)), diasResto = semanas.slice(1).reduce((n, s) => n + s.dias, 0), somaDias = restamDias + diasResto;
+  // O que já foi visto hoje entra na conta, para o dia não crescer depois de cumprido.
+  const aDividir = pendentes.length + novasDeHoje.length;
+  const parte = somaDias ? Math.min(restamDias * teto, Math.ceil((aDividir * restamDias) / somaDias)) : 0;
+  const faltamNaSemana = Math.min(pendentes.length, Math.max(0, parte - novasDeHoje.length));
   atual.feitas = novasDaSemana.length;
   atual.novas = pendentes.slice(0, faltamNaSemana);
-  // As seguintes dividem o resto pelos dias de estudo de cada uma.
-  const resto = pendentes.slice(faltamNaSemana), diasResto = somaDias - atual.dias;
+  // As seguintes dividem o resto pelos dias de estudo de cada uma, sem passar do limite.
+  const resto = pendentes.slice(faltamNaSemana);
   let acumulado = 0, usado = 0;
   for (const s of semanas.slice(1)) {
     acumulado += s.dias;
-    const ate = diasResto ? Math.ceil((resto.length * acumulado) / diasResto) : 0;
+    const ate = diasResto ? Math.min(usado + s.dias * teto, Math.ceil((resto.length * acumulado) / diasResto)) : 0;
     s.novas = resto.slice(usado, ate);
     usado = Math.max(usado, ate);
   }
-  const semLugar = diasResto ? 0 : resto.length;
+  const fora = resto.slice(usado), semLugar = fora.length;
 
   // Hoje
   const diaDeEstudo = hoje < data && dias.includes(deChave(hoje).getDay()) && !pausada(hoje);
-  const restamDias = diasDeEstudo(hoje, menor(atual.ate, limite));
-  const cota = restamDias ? Math.ceil((faltamNaSemana + novasDeHoje.length) / restamDias) : 0;
-  const novasHoje = hoje < data ? pendentes.slice(0, diaDeEstudo ? Math.min(faltamNaSemana, Math.max(0, cota - novasDeHoje.length)) : 0) : [];
+  const cota = restamDias ? Math.min(teto, Math.ceil(parte / restamDias)) : 0;
   const vencidas = roteiro.filter((t) => p(t.id).revisao?.proxima <= hoje);
   const essencial = (t) => t.obrigatoria || ultimaAprovada.get(t.id) === false;
-  const revisoes = vencidas.filter(essencial).sort(ordem);
-  const conferir = diaDeEstudo ? conferencias(estado, roteiro, hoje, data) : [];
+  const feitasHoje = roteiro.filter((t) => p(t.id).ultima === hoje).length;
+  // Primeiro o que está vencendo, depois técnica nova. O que passar do limite fica para o próximo dia.
+  const vagas = Math.max(0, teto - feitasHoje), revisoes = vencidas.filter(essencial).sort(ordem).slice(0, vagas);
+  const conferir = diaDeEstudo ? conferencias(estado, roteiro, hoje, data).slice(0, vagas - revisoes.length) : [];
+  const novasHoje = diaDeEstudo ? pendentes.slice(0, Math.max(0, Math.min(faltamNaSemana, cota - novasDeHoje.length, vagas - revisoes.length - conferir.length))) : [];
   const opcionais = vencidas.length - revisoes.length;
   const acerto = (t) => (p(t.id).perguntas ? p(t.id).acertos / p(t.id).perguntas : 0);
   // Sem técnica nova para ver: volta ao que travou no simulado e, depois, ao que está mais fraco.
   const praticou = ultimos(estado.jogos?.simulados);
   const travou = (t) => praticou.has(t.id) && praticou.get(t.id).r !== 'fez';
-  const feitasHoje = roteiro.filter((t) => p(t.id).ultima === hoje).length;
   const reforco = pendentes.length || novasDeHoje.length || !diaDeEstudo ? [] : estudadas
     .filter((t) => p(t.id).ultima !== hoje && !revisoes.includes(t) && !conferir.includes(t))
     .sort((a, b) => Number(travou(b)) - Number(travou(a)) || Number(!!b.obrigatoria && !p(b.id).dominada) - Number(!!a.obrigatoria && !p(a.id).dominada) ||
@@ -111,7 +117,7 @@ export function planoExame(estado, tecnicas, hoje = dataHoje()) {
   const obrigatorias = roteiro.filter((t) => t.obrigatoria);
 
   return {
-    ...exame, prazo: diferencaDias(hoje, data), limite, atrasado, semLugar, semanas,
+    ...exame, prazo: diferencaDias(hoje, data), limite, atrasado, apertado, semLugar, fora: fora.map((t) => t.id), semanas,
     total: roteiro.length, estudadas: estudadas.length, pendentes: pendentes.length,
     obrigatorias: obrigatorias.length, dominadas: obrigatorias.filter((t) => p(t.id).dominada).length,
     porDia: somaDias ? Math.ceil(aDividir / somaDias) : 0,
