@@ -1,3 +1,4 @@
+import {Missao} from './Temporada.tsx'
 import { useState } from 'react';
 import { inicioSemana, somarDias } from '../../../public/js/nucleo/datas.js';
 import { PERGUNTAS_CORPO } from '../../../public/js/regras/alem.js';
@@ -45,6 +46,7 @@ export function MeuDia({ lista, leitura }: { lista: DiaJunto[]; leitura: ReturnT
           </div>
         )}
         <p role="status">{orientarRotina(leitura.modo, !!atual.treinos, tipoDoDia(h).tipo === 'treino')}</p>
+        <Missao/>
         {(!completo || editar) && (
           <div className="perguntas">
             {(PERGUNTAS_CORPO as [keyof T.Corpo, string, string[]][]).map(([k, pergunta, op]) => (
