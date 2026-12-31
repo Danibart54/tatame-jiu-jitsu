@@ -10,6 +10,7 @@ import { semanaCardio } from '../../prato/src/regras/cardio.ts';
 import * as T from './tatame.ts';
 import { juntarDias, juntarPesos, juntarSemanas, type DiaJunto } from './regras/dias.ts';
 import { ligar, type Ligacao } from './regras/ligacoes.ts';
+import { lerRecado } from './regras/recado.ts';
 
 export const pesagens = () => juntarPesos(E.medidas(), T.pesos());
 /** O plano é o do Prato, sem outra conta: os dois apps mostram sempre as mesmas metas. */
@@ -28,12 +29,29 @@ export function ligacoes(): Ligacao[] {
   return ligar({ dias: dias(somarDias(h, -90), h), treinosDesde: ts[0] ?? null, plano: planoPronto(), perfil: pf, peso: pesos.at(-1)?.peso ?? 0, ritmo: ritmoPeso(pesos, h), exame: T.exame()?.data ?? null, gordura: serieGordura(E.medidas(), pf).find((s) => s.metodo !== 'estimativa')?.pontos ?? [], hoje: h, diasComDor: doeu.size });
 }
 
-/** O recado do campo de anotar. Comida, peso e água entram aqui; o resto é conversa do Prato. */
-export function anotar(texto: string): { texto: string; desfazer?: () => void; href?: string } {
+const FORCA = { leve: 'leve', media: 'ritmo médio', forte: 'forte' }, SONO = ['mal', 'mais ou menos', 'bem'], ENERGIA = ['baixa', 'média', 'alta'], DOR = ['sem dor', 'incômodo', 'dor que atrapalha'];
+type Resposta = { texto: string; desfazer?: () => void; href?: string };
+/** O campo que entende tudo: treino, sono, energia e dor vão para o Tatame; comida, água, peso e cardio, para o Prato. */
+export function anotar(texto: string): Resposta {
+  const h = hoje(), { treino, corpo, resto } = lerRecado(texto), feitos: Resposta[] = [];
+  if (treino) {
+    const minutos = treino.minutos ?? (E.obter().perfil.minutosTreino || 60), t = T.salvarTreino({ data: h, tipos: treino.tipos, duracaoMin: String(minutos), intensidade: treino.intensidade, dor: treino.dor, kimono: treino.kimono });
+    feitos.push({ texto: `Treino de ${minutos} min${treino.minutos ? '' : ' (a sua duração de costume)'}, ${FORCA[treino.intensidade]}${treino.kimono === 'nogi' ? ', sem kimono' : ''}.`, desfazer: () => T.apagarTreino(t.id) });
+  }
+  if (corpo) {
+    const antes = T.corpoDoDia(h), partes = [corpo.sono != null && `sono ${SONO[corpo.sono]}`, corpo.energia != null && `energia ${ENERGIA[corpo.energia]}`, corpo.dor != null && DOR[corpo.dor]].filter(Boolean).join(', ');
+    T.responderCorpo(h, corpo);
+    feitos.push({ texto: `Anotei: ${partes}.`, desfazer: () => T.responderCorpo(h, { sono: antes.sono, energia: antes.energia, dor: antes.dor }) });
+  }
+  for (const r of resto) feitos.push(anotarNoPrato(r));
+  return { texto: feitos.map((x) => x.texto).join(' '), href: feitos.find((x) => x.href)?.href, desfazer: feitos.every((x) => x.desfazer) ? () => feitos.slice().reverse().forEach((x) => x.desfazer?.()) : undefined };
+}
+/** Comida, peso, água e cardio; o resto é conversa do Prato. */
+function anotarNoPrato(texto: string): { texto: string; desfazer?: () => void; href?: string } {
   const d = new Date(), h = hoje(), r = entender(texto, { hora: d.getHours() + d.getMinutes() / 60 }), n = (x: number) => (Math.round(x * 10) / 10).toLocaleString('pt-BR');
   if (r.tipo === 'rever') return {texto:r.aviso};
   if (r.tipo === 'varios') {
-    const resultados = r.partes.map(anotar);
+    const resultados = r.partes.map(anotarNoPrato);
     return {texto:resultados.map(x=>x.texto).join(' '), href:resultados.find(x=>x.href)?.href,
       desfazer:resultados.every(x=>x.desfazer) ? ()=>resultados.slice().reverse().forEach(x=>x.desfazer?.()) : undefined};
   }

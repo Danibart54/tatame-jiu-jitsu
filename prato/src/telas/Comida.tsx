@@ -9,7 +9,7 @@ import { escolherFoto, lerNumero, n0, n1 } from '../nucleo/util.ts';
 import { paraTexto, reduzir } from '../nucleo/fotos.ts';
 import { alimento, buscar, calcular, emMedida, item, medidasDe, montar, porCodigo } from '../regras/alimentos.ts';
 import { daIa, refeicaoDaHora } from '../regras/conversa.ts';
-import { hoje } from '../../../public/js/nucleo/datas.js';
+import { hoje, dataCurta, somarDias } from '../../../public/js/nucleo/datas.js';
 import { abrirFolha, fecharFolha, toast } from '../pecas/loja.ts';
 import { Aviso, Campo, Icone, Item, Redondo } from '../pecas/base.tsx';
 
@@ -90,7 +90,13 @@ const recentes = () => {
 };
 type Escolher = (a: Alimento) => void;
 interface BuscaProps { data: Dia; refeicao: RefeicaoId; texto: string; aoEscolher?: Escolher }
+/** A última vez que esta refeição foi anotada, até sete dias atrás. */
+export function ultimaIgual(data: Dia, refeicao: RefeicaoId) {
+  for (let d = 1; d <= 7; d++) { const dia = somarDias(data, -d), itens = E.comidasDoDia(dia).filter((i) => i.refeicao === refeicao); if (itens.length) return { dia, itens, quando: d === 1 ? 'ontem' : dataCurta(dia) }; }
+  return null;
+}
 function Busca({ data, refeicao, texto, aoEscolher }: BuscaProps) {
+  const antes = aoEscolher ? null : ultimaIgual(data, refeicao);
   const [q, setQ] = useState(texto), [web, setWeb] = useState<IA.Produto[] | null>(null), [buscando, setBuscando] = useState(false);
   const t = q.trim(), prontas = !t && !aoEscolher ? E.lista('prontas') : [], achados = t ? buscar(t, 25).map((x) => x.alimento) : recentes();
   const escolher: Escolher = (a) => { if (aoEscolher) { fecharFolha(); aoEscolher(a); } else folhaQuantidade(a, { refeicao, pronto: (g, r, est) => incluir(a, data, r, g, 'busca', est) }); };
@@ -99,6 +105,7 @@ function Busca({ data, refeicao, texto, aoEscolher }: BuscaProps) {
     <Campo id="bq" nome="Buscar alimento" type="search" placeholder="Ex.: frango grelhado" value={q} autoFocus onChange={(e) => { setQ(e.target.value); setWeb(null); }} />
     <div className="chips rolavel mt-2"><button type="button" className="chip" onClick={()=>folhaReceita({pronto:escolher})}>Nova receita</button>{!aoEscolher && <button type="button" className="chip" onClick={() => folhaFoto({ data, refeicao })}><Icone n="camera" /> Foto do prato</button>}<button type="button" className="chip" data-codigo onClick={() => folhaCodigo(escolher)}><Icone n="codigo" /> Código de barras</button><button type="button" className="chip" onClick={() => folhaCadastro({ nome: t }, escolher)}><Icone n="mais" /> Cadastrar</button></div>
     {web ? (web.length ? <><h3 className="grupo-titulo">Produtos</h3><ul className="lista">{web.map((p) => <li key={p.codigo}><Item nome={p.nome} meta={`${n0(p.kcal)} kcal em 100 g · proteína ${n1(p.p)} g`} fim={<Icone n="mais" />} data-p={p.codigo} onClick={() => escolher(guardarProduto(p))} /></li>)}</ul><p className="apoio">Dados do Open Food Facts, preenchidos pela comunidade. Confira com o rótulo.</p></> : <p className="vazio">Nenhum produto encontrado.</p>) : <>
+      {!t && antes && <button type="button" className="item igual-antes" data-igual onClick={() => { fecharFolha(); incluirVarios(antes.itens.map(({ id: _i, editadoEm: _e, ...i }) => ({ ...i, data, refeicao, origem: 'repetida' })), `Igual a ${antes.quando}: ${n0(E.somar(antes.itens).kcal)} kcal.`); }}><Icone n="repetir" /><span className="corpo"><span className="nome">Igual a {antes.quando}</span><br /><span className="meta">{antes.itens.map((i) => i.nome).join(', ').slice(0, 90)} · {n0(E.somar(antes.itens).kcal)} kcal</span></span></button>}
       {prontas.length > 0 && <><h3 className="grupo-titulo">Suas refeições prontas</h3><ul className="lista">{prontas.map((p) => <li key={p.id}><Item nome={p.nome} meta={`${p.itens.length} itens · ${n0(E.somar(p.itens).kcal)} kcal`} fim={<Icone n="mais" />} onClick={() => { fecharFolha(); incluirVarios(p.itens.map((i) => ({ ...i, data, refeicao, origem: 'pronta' })), `${p.nome}: ${n0(E.somar(p.itens).kcal)} kcal.`); }} /></li>)}</ul></>}
       {!t && achados.length > 0 && <h3 className="grupo-titulo">Recentes</h3>}
       <ul className="lista mt-2">{achados.map((a) => <li key={a.id}><Item nome={a.n} meta={`${n0(a.g[0])} kcal em 100 g · proteína ${n1(a.g[1])} g${a.meu ? ' · seu' : ''}`} fim={<Icone n="mais" />} data-id={a.id} onClick={() => escolher(a)} /></li>)}</ul>

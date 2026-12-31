@@ -21,7 +21,7 @@ export function diasDeCostume(datas: Iterable<Dia>, hoje: Dia): number[] {
 }
 
 // A que horas cada refeição costuma acontecer. Só serve para saber qual vem antes e qual vem depois do treino.
-const HORA: Record<RefeicaoId, number> = { cafe: 7.5, lanche1: 10, almoco: 12.5, lanche2: 16, jantar: 20, ceia: 22 };
+export const HORA: Record<RefeicaoId, number> = { cafe: 7.5, lanche1: 10, almoco: 12.5, lanche2: 16, jantar: 20, ceia: 22 };
 const emHoras = (h: string) => +h.slice(0, 2) + +h.slice(3) / 60;
 export interface EmVolta { antes: RefeicaoId | null; depois: RefeicaoId | null; /** Mais de 5 horas entre a última refeição e o treino. */ longe: boolean }
 /** Qual refeição do cardápio fica antes do treino e qual fica depois. */

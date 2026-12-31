@@ -145,6 +145,36 @@ try {
   await js('[...document.querySelectorAll("button")].find((b) => /Desfazer todas/.test(b.innerText)).click()');
   passo('a receita da pessoa entra no cardápio e vira ingrediente na lista de compras');
 
+  // Cozinha: panelas da semana, ideia com o que tem em casa, pedido em restaurante e repetir a refeição de antes.
+  const fecharFolha = async () => { await js('document.querySelector("dialog[open] .folha-topo button")?.click()'); assert.ok(await ate('!document.querySelector("dialog[open]")')); };
+  await js('document.querySelector("[data-preparo]").click()');
+  assert.ok(await ate('document.querySelectorAll("[data-panelas] li").length>3'), 'o dia de cozinhar não abriu');
+  await fecharFolha();
+  await js('document.querySelector("[data-em-casa]").click()');
+  assert.ok(await ate('document.querySelector("[data-tenho=t53]")'));
+  await js('[...document.querySelectorAll("dialog[open] .segmento button")].find((b)=>b.textContent==="Café").click()');
+  for (const id of ['t53', 'u41', 't461']) { await js(`document.querySelector("[data-tenho=${id}]").click()`); assert.ok(await ate(`document.querySelector("[data-tenho=${id}]").getAttribute("aria-pressed")==="true"`)); }
+  assert.ok(await ate('document.querySelector("[data-ideia=pao-ovo]")'), 'pão com ovo deveria aparecer');
+  const quantas = () => js('Object.values(JSON.parse(localStorage.getItem("prato.dados.v1")).comidas).filter((c)=>!c.excluido).length'), tinha = await quantas();
+  await js('document.querySelector("[data-ideia=pao-ovo]").click()');
+  assert.ok(await ate('document.querySelector("[data-comi-ideia]")'));
+  await js('document.querySelector("[data-comi-ideia]").click()');
+  assert.ok(await ate('!document.querySelector("dialog[open]")') && await quantas() > tinha, 'a ideia não entrou no diário');
+  await js('document.querySelector("[data-fora]").click()');
+  assert.ok(await ate('document.querySelector("[data-lugar=pizza]")'));
+  await js('document.querySelector("[data-lugar=pizza]").click()');
+  assert.ok(await ate('document.querySelectorAll("[data-pedido]").length>=3'));
+  await js('document.querySelector("[data-pedido] button").click()');
+  assert.ok(await ate('Object.values(JSON.parse(localStorage.getItem("prato.dados.v1")).comidas).some((c)=>c.origem==="fora"&&c.estimada)'), 'o pedido não entrou como estimado');
+  await mexer((e, h) => { const d = new Date(h + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 1); e.comidas.ontem = { data: d.toISOString().slice(0, 10), refeicao: 'jantar', nome: 'Sopa de ontem', gramas: 200, kcal: 177, p: 9, c: 20, g: 5, fibra: 2, alimentoId: '', origem: 'busca', editadoEm: '2020-01-01T00:00:00Z' }; }, null, 'hoje');
+  assert.ok(await ate('document.querySelector("[data-mais=jantar]")'));
+  await js('document.querySelector("[data-mais=jantar]").click()');
+  assert.ok(await ate('/Igual a ontem/.test(document.querySelector("[data-igual]")?.innerText)'), 'não ofereceu repetir a refeição de ontem');
+  await js('document.querySelector("[data-igual]").click()');
+  assert.ok(await ate('Object.values(JSON.parse(localStorage.getItem("prato.dados.v1")).comidas).filter((c)=>c.nome==="Sopa de ontem").length===2'), 'não repetiu');
+  await ir('#/plano/seg', 'document.querySelector("[data-rever]")');
+  passo('cozinha: dia de cozinhar, o que tem em casa e comer fora');
+
   // Rever o plano: marcar, aceitar uma mudança, desfazer e tirar uma comida.
   const pf = (k) => js(`JSON.parse(localStorage.getItem("prato.dados.v1")).perfil.${k}`);
   await ir('#/plano', 'document.querySelector("[data-rever]")');

@@ -39,7 +39,7 @@ export function BotaoExame({ p, tom = 'acao' }: { p: any; tom?: 'acao' | 'contor
 /** Convite para o exame simulado, com o último resultado. */
 export function ConviteSimulado() {
   const u: any = S.inteiros(E.obter().jogos.simulados).at(-1);
-  return <Peca nivel={4} titulo="Exame simulado"><p>{u ? `Último: ${S.placar(u.itens)}, em ${dataCurta(u.data)}.` : 'O quiz mostra se você sabe. O simulado mostra se você faz.'}</p><Atalho tom="contorno" href="#/simulado">{simuladoAberto() ? 'Continuar o simulado' : 'Fazer um simulado'}</Atalho></Peca>;
+  return <Peca nivel={4} titulo="Exame simulado"><p>{u ? `Último: ${S.placar(u.itens)}, em ${dataCurta(u.data)}.` : 'O quiz mostra se você sabe. O simulado mostra se você faz.'}</p><Atalho tom="contorno" href="#/simulado">{simuladoAberto() ? 'Continuar o simulado' : 'Fazer um simulado'}</Atalho> <Atalho tom="texto" href="#/folha">Folha do exame</Atalho></Peca>;
 }
 
 function Semana({ s, i }: { s: any; i: number }) {

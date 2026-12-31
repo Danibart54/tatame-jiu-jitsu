@@ -207,6 +207,12 @@ export function montarSemana(plano: Plano, perfil: Perfil, trocas: Record<string
 
 // Comida pronta → comida do mercado. A razão sai da própria tabela: energia nos grãos, proteína nas carnes.
 const CRU: Record<string, [string | null, number, string]> = { t3: ['t4', 0, 'Arroz branco'], t1: ['t2', 0, 'Arroz integral'], t561: ['t562', 0, 'Feijão carioca'], t567: ['t568', 0, 'Feijão preto'], t577: ['t578', 0, 'Lentilha'], u13: ['t575', 0, 'Grão-de-bico'], u8: ['t40', 0, 'Macarrão'], t533: ['t43', 0, 'Flocão ou fubá de milho'], t410: ['t409', 1, 'Peito de frango'], t408: ['t409', 1, 'Peito de frango'], t413: ['t414', 1, 'Sobrecoxa sem pele'], t326: ['t327', 1, 'Carne moída (acém)'], t377: ['t376', 1, 'Patinho em bife'], t432: ['t433', 1, 'Lombo de porco'], t488: [null, 0, 'Ovos'], t490: [null, 0, 'Ovos'], u41: [null, 0, 'Ovos'], t489: [null, 0, 'Ovos'], t35: [null, 0, 'Farinha de trigo'], r6: [null, 0, 'Goma de tapioca'], u61: [null, 0.42, 'Macarrão integral'], r76: [null, 0.34, 'Proteína de soja seca'], u59: ['t4', 0, 'Arroz parboilizado'], u31: [null, 1.2, 'Batata-doce'], u87: [null, 1.2, 'Batata'], u33: [null, 1, 'Batata'], u32: [null, 1.3, 'Filé de tilápia'], t88: [null, 1, 'Batata-doce'], t91: [null, 1, 'Batata'], t129: [null, 1, 'Mandioca'], t100: [null, 1.1, 'Brócolis'], t109: [null, 1.1, 'Cenoura'], t72: [null, 1.1, 'Abobrinha'], t64: [null, 1.1, 'Abóbora'], t116: [null, 1.1, 'Couve'], t546: [null, 1.1, 'Legumes variados'] };
+/** Quanto comprar ou pôr na panela para aquele peso pronto. Sem conta conhecida, null. */
+export function pesoCru(id: string, gramas: number): { nome: string; gramas: number } | null {
+  const c = CRU[id], a = alimento(id), cru = c?.[0] ? alimento(c[0]) : undefined;
+  if (!c || !a || c[2] === 'Ovos') return null;
+  return { nome: c[2], gramas: gramas * (cru ? a.g[c[1]] / cru.g[c[1]] : c[1] || 1) };
+}
 // Preparo de receita → o que se compra para ele, em parte do peso pronto (data/prato/receitas.json; no estrogonofe, uma receita comum).
 const PREPARO: Record<string, [id: string, parte: number, grupo: Grupo][]> = {
   r7: [['t489', 0.71, 'prato'], ['r6', 0.33, 'pao']], r19: [['t489', 0.38, 'prato'], ['t182', 0.58, 'fruta'], ['t7', 0.12, 'cereal']], r18: [['t326', 0.32, 'prato'], ['t35', 0.13, 'pao'], ['u1', 0.26, 'bebida'], ['t489', 0.08, 'prato'], ['t159', 0.26, 'molho']],
@@ -236,10 +242,10 @@ export function listaDeCompras(semana: DiaSemana[], receitas: ComId<AlimentoMeu>
   return ['Carnes, peixes e ovos', 'Frios e laticínios', 'Grãos, pães e raízes', 'Hortifrúti', 'Outros'].map((secao) => ({ secao, itens: [...soma.values()].filter((x) => x.secao === secao).sort((a, b) => b.gramas - a.gramas).map((x) => ({ nome: x.nome, texto: texto(x) })) })).filter((s) => s.itens.length);
 }
 /** O que ainda cabe hoje: a refeição do cardápio, inteira, do tamanho do que falta. */
-export function sugerir({ metas, comido, refeicao, dia, perfil, trocas }: { metas: Metas; comido: Nutrientes; refeicao: RefeicaoId; dia: number; perfil: Perfil; trocas: Record<string, string> }): Sugestao {
+export function sugerir({ metas, comido, refeicao, dia, perfil, trocas, inteira = false }: { /** A pessoa já escolheu o prato: não vira lanche. */ inteira?: boolean; metas: Metas; comido: Nutrientes; refeicao: RefeicaoId; dia: number; perfil: Perfil; trocas: Record<string, string> }): Sugestao {
   const naMesa = POR_DIA[perfil.refeicoesDia].some(([r]) => r === refeicao), falta = metas.kcal - comido.kcal;
   // Sobrou pouco: um prato inteiro não cabe, então vira lanche.
-  const molde: RefeicaoId = falta < 380 ? 'ceia' : naMesa || principal(refeicao) ? refeicao : 'lanche2';
+  const molde: RefeicaoId = inteira ? refeicao : falta < 380 ? 'ceia' : naMesa || principal(refeicao) ? refeicao : 'lanche2';
   const alvo = { kcal: Math.max(150, Math.min(falta, metas.kcal * PARTE[molde])), p: Math.max(10, Math.min(metas.p - comido.p, metas.p * PARTE[molde])) };
   const { como } = naMesa ? diaQueFecha(metas, dia, perfil, trocas) : { como: perfil }, mesa = porNaMesa(molde, 1, dia, perfil.evitar, trocas, como);
   ajustar([mesa], alvo);
