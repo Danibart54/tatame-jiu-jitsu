@@ -512,6 +512,42 @@ test('a refeição da pessoa entra inteira, em porções, e o resto do dia se aj
     assert.ok(!K.montarSemana(plano(), perfil, { 'seg.cafe.refeicao': 'm:pr1' })[0].refeicoes[0].modelo.startsWith('m:'));
   } finally { K.definirMinhas([], []); A.montar([]); }
 });
+const PP = await import(new URL('regras/preparo.ts', J)), EC = await import(new URL('regras/emcasa.ts', J)), FO = await import(new URL('regras/fora.ts', J)), MO = await import(new URL('regras/refeicoes.ts', J));
+test('dia de cozinhar: os potes somam as panelas, e o quarto dia vai para o congelador', () => {
+  for (const evitar of [[], ['carne'], ['lactose', 'gluten']]) for (const objetivo of ['perder', 'ganhar']) {
+    const pf = { ...perfil, metaPeso: 0, evitar, objetivo }, s = K.montarSemana(plano(pf), pf), l = PP.planejarPreparo(s);
+    assert.deepEqual(l.map((x) => [x.quando, x.dias]), [['Domingo', 'Segunda a quarta'], ['Quarta à noite', 'Quinta a domingo']]);
+    for (const x of l) {
+      for (const p of x.panelas) { const nos = x.potes.flatMap((o) => o.itens).filter((i) => i.alimentoId === p.alimentoId).reduce((a, i) => a + i.gramas, 0); assert.ok(p.gramas >= nos && p.gramas - nos < 10, p.nome); assert.ok(!p.cru || (p.cru.gramas > 0 && Number.isFinite(p.cru.gramas))); }
+      assert.ok(x.potes.every((o) => ['almoco', 'jantar'].includes(o.refeicao) && o.congelar === (o.dia === 'Domingo')));
+      assert.ok(!x.panelas.some((p) => /ovo|atum|alface|rúcula|azeite/i.test(p.nome)), 'o que se faz na hora não vai para o pote');
+    }
+  }
+});
+test('o que tenho em casa: só sugere o que dá, e diz a única coisa que falta', () => {
+  const t = (ids, r, evitar = []) => EC.ideiasDeCasa(ids, r, { evitar }), nomes = (l) => l.filter((i) => !i.falta).map((i) => i.modelo.id);
+  assert.deepEqual([t([], 'cafe'), nomes(t(['t53', 'u41'], 'cafe'))], [[], ['pao-ovo']]);
+  assert.ok(nomes(t(['t3', 't561', 't410', 't78', 't100'], 'almoco')).includes('pf'));
+  assert.ok(!nomes(t(['t3', 't410', 't78', 't100'], 'almoco')).includes('estrogonofe'), 'estrogonofe pede creme de leite');
+  assert.ok(!t(['t53', 'u41', 't461'], 'cafe', ['ovo']).some((i) => i.escolhas.some(([, id]) => ['u41', 't490', 't488', 'r7'].includes(id))));
+  for (const [, l] of EC.DESPENSA) for (const id of l) assert.ok(A.alimento(id), id);
+  for (const r of ['cafe', 'almoco', 'lanche2', 'jantar']) for (const i of t(EC.DESPENSA.flatMap(([, l]) => l), r)) assert.ok(!i.falta || i.falta.length > 2, i.modelo.id);
+  const pf = { ...perfil, horaTreino: '' }, metas = plano().treino, i = t(['t3', 't561', 't410', 't78', 't100'], 'almoco')[0];
+  const s = K.sugerir({ metas, comido: { kcal: metas.kcal - 200, p: 60 }, refeicao: 'almoco', dia: 0, perfil: pf, inteira: true, trocas: { 'seg.almoco.refeicao': i.modelo.id, ...Object.fromEntries(i.escolhas.map(([g, id]) => [`seg.almoco.${g}`, id])) } });
+  assert.ok(s.refeicao === 'almoco' && s.itens.some((x) => x.alimentoId === 't410'), 'a pessoa escolheu o prato: não vira ceia');
+});
+test('comer fora: respeita o que a pessoa não come e põe na frente o que cabe', () => {
+  for (const l of FO.LUGARES) {
+    for (const x of l.pedidos) for (const [id, g] of x.itens) assert.ok(A.alimento(id) && g > 0, `${x.nome}: ${id}`);
+    const o = FO.pedirEm(l.id, { kcal: 600, p: 40 }, []), passa = o.findIndex((x) => !x.cabe);
+    assert.ok(o.length >= 3 && (passa < 0 || o.slice(passa).every((x) => !x.cabe)), l.nome);
+  }
+  const proibido = { carne: /carnes|pescados/i, gluten: /pão(?! de queijo)|macarr|pizza|sandu|coxinha|lasanha|x-/i };
+  for (const [e, re] of Object.entries(proibido)) for (const l of FO.LUGARES) for (const o of FO.pedirEm(l.id, { kcal: 900, p: 40 }, [e])) for (const i of o.itens) assert.ok(!re.test(e === 'carne' ? A.alimento(i.alimentoId).cat ?? '' : i.nome), `${e}: ${o.nome} tem ${i.nome}`);
+  // Prato pronto precisa dizer o que leva: sem isso, passaria por cima de quem não come aquilo.
+  const prontos = new Set(FO.LUGARES.flatMap((l) => l.pedidos.flatMap((p) => p.itens.map(([id]) => id)))), livres = new Set(['t3', 't561', 't94', 't109', 't100', 't546', 'r35', 'u13', 'r34', 't131', 't215', 't471', 't182', 't93', 'r37']);
+  for (const id of prontos) assert.ok(livres.has(id) || FO.temFora(id).length, `${A.alimento(id).n} não diz o que tem`);
+});
 test('os dias de costume saem dos registros, e agenda estragada não entra', () => {
   const datas = [], D = (i) => new Date(Date.UTC(2026, 11, 28 - i)).toISOString().slice(0, 10); // 28/12/2026 é segunda
   for (let s = 1; s <= 6; s++) { datas.push(D(7 * s), D(7 * s)); if (s <= 3) datas.push(D(7 * s - 2)); if (s <= 2) datas.push(D(7 * s - 4)); }

@@ -60,6 +60,25 @@ try {
   assert.ok(await ate('JSON.parse(localStorage.getItem("prato.dados.v1")).perfil.treinosSemana===5'), 'desfazer não voltou o plano');
   passo('a ligação acerta o plano do Prato, e dá para desfazer');
 
+  // A linha do dia registra com um toque, e a caixa única separa treino, corpo e comida.
+  await js(`(()=>{const p=JSON.parse(localStorage.getItem('prato.dados.v1'));for(const k of ['c0','j0'])p.comidas[k]={excluido:true,editadoEm:'2030-01-01'};localStorage.setItem('prato.dados.v1',JSON.stringify(p))})()`);
+  await enviar('Page.navigate', { url: `${URL0}?${Math.random()}#/hoje` });
+  assert.ok(await ate('document.querySelectorAll(".linha-dia li").length>=5 && document.querySelector(".linha-dia [data-fio=prato] [data-fazer]")'), 'a linha do dia não apareceu');
+  const n1 = await prato('Object.values(e.comidas).filter(x=>!x.excluido).length');
+  await clicar('.linha-dia [data-fio=prato] [data-fazer]');
+  assert.ok(await ver('registrado.'));
+  assert.ok(await prato('Object.values(e.comidas).filter(x=>!x.excluido).length') > n1 && await js('!!document.querySelector(".linha-dia [data-feito]")'), 'o passo não ficou feito');
+  await escrever('#comi', 'treinei 75 min forte, dormi bem e bebi 300 ml de água');
+  await js('document.querySelector(".barra-anotar").requestSubmit()');
+  assert.ok(await ver('Treino de 75 min, forte.'), 'a caixa única não leu o treino');
+  assert.deepEqual(await tatame('e.treinos.filter(t=>t.duracaoMin==75).map(t=>t.intensidade)'), ['forte']);
+  const treinos = await tatame('e.treinos.length');
+  await escrever('#comi', 'não treinei hoje');
+  await js('document.querySelector(".barra-anotar").requestSubmit()');
+  assert.ok(await ver('Não registrei nada.'));
+  assert.equal(await tatame('e.treinos.length'), treinos, 'negação virou treino');
+  passo('linha do dia e caixa única: registram o que aconteceu, e só isso');
+
   // A semana de treino: marcar aqui vale no Prato, e a comida em volta da aula aparece.
   await clicar('[data-agenda-abrir]');
   assert.ok(await ate('document.querySelector("[data-agenda]")'), 'a folha da semana não abriu');
@@ -80,17 +99,17 @@ try {
   assert.ok(await ate('location.pathname==="/" && document.querySelector("#conteudo h2")'));
   await js(`(async()=>{const E=await import('/js/nucleo/estado.js'),D=await import('/js/nucleo/datas.js');E.salvarTreino({data:D.hoje(),tipos:['aula'],duracaoMin:'90',intensidade:'media',dor:'nao',tecnicaIds:[]});})()`);
   await js('history.back()');
-  assert.ok(await ate('location.pathname==="/jornada/" && document.querySelector(".lado-tatame")?.innerText.includes("1h30 de treino")'), 'o treino feito no Tatame não apareceu ao voltar');
+  assert.ok(await ate('location.pathname==="/jornada/" && document.querySelector(".lado-tatame")?.innerText.includes("2h45 de treino")'), 'o treino feito no Tatame não apareceu ao voltar');
   passo('o foco abre a ficha no Tatame, e o que muda lá aparece ao voltar');
 
   await js('document.querySelectorAll(".tranca button")[2].click()');
   assert.ok(await ate('!document.querySelector("#comi") && document.querySelector(".palco-topo button")'), 'dia passado não abriu');
   await clicar('.palco-topo button');
   assert.ok(await ate('document.querySelector("#comi")'));
-  for (const [largura, h] of [[390, 'hoje'], [320, 'hoje'], [320, 'evolucao'], [820, 'hoje'], [320, 'semana'], [390, 'semana'], [820, 'evolucao'], [390, 'evolucao']]) {
+  for (const [largura, h] of [[390, 'hoje'], [320, 'hoje'], [320, 'evolucao'], [820, 'hoje'], [320, 'semana'], [390, 'semana'], [320, 'relatorio'], [390, 'relatorio'], [820, 'evolucao'], [390, 'evolucao']]) {
     await enviar('Emulation.setDeviceMetricsOverride', { width: largura, height: 700, deviceScaleFactor: 1, mobile: true });
     await js(`location.hash='#/${h}'`);
-    assert.ok(await ate(`document.title.startsWith('${{ hoje: 'Hoje', evolucao: 'Evolução', semana: 'Semana fechada' }[h]}')`));
+    assert.ok(await ate(`document.title.startsWith('${{ hoje: 'Hoje', evolucao: 'Evolução', semana: 'Semana fechada', relatorio: 'Relatório do mês' }[h]}')`));
     await new Promise((r) => { setTimeout(r, 150); });
     const r = await js(`({largo:document.documentElement.scrollWidth>visualViewport.width+1,sem:[...document.querySelectorAll('button,a,input')].filter(e=>e.offsetParent&&!(e.textContent.trim()||e.getAttribute('aria-label'))).length,pequenos:[...document.querySelectorAll('button,nav a,.botao,input')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<43).map(e=>e.className),lixo:/undefined|NaN|\\[object/.test(document.body.innerText)})`);
     assert.deepEqual(r, { largo: false, sem: 0, pequenos: [], lixo: false }, `${h} em ${largura}`);

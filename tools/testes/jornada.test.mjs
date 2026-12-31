@@ -103,6 +103,33 @@ test('recuperação preserva falta de informação e prioriza dor',()=>{
   assert.equal(agenda.length,7);
   assert.ok(agenda.every(x=>x.atividade==='Recuperação'));
 });
+const RE=await import('../../jornada/src/regras/recado.ts'), ME=await import('../../jornada/src/regras/mes.ts');
+test('a caixa única lê treino e corpo, e nunca registra o que não aconteceu',()=>{
+  const l=x=>{const r=RE.lerRecado(x);return [r.treino?[r.treino.minutos,r.treino.intensidade,r.treino.kimono,r.treino.tipos.join('+'),r.treino.dor].join():null,r.corpo??null,r.resto];};
+  const casos={
+    'treinei 90 min forte':['90,forte,gi,aula,nao',null,[]],
+    'treinei uma hora e meia sem kimono, rolei pesado':['90,forte,nogi,aula+rola,nao',null,[]],
+    'treinei 1h30 leve, comi 2 ovos e 1 banana':['90,leve,gi,aula,nao',null,['comi 2 ovos e 1 banana']],
+    'treinei 60 min com dor forte no ombro':['60,media,gi,aula,sim',{dor:2},[]],
+    'dormi mal e estou cansado':[null,{sono:0,energia:0},[]],
+    'acordei bem disposto':[null,{sono:2,energia:2},[]],
+    'bebi 500 ml de água e dormi bem':[null,{sono:2},['bebi 500 ml de água']],
+    'fiz drill 40 min':['40,media,gi,drill,nao',null,[]],
+  };
+  for(const [frase,certo] of Object.entries(casos)) assert.deepEqual(l(frase),certo,frase);
+  for(const frase of ['não treinei hoje','vou treinar amanhã','ontem treinei 90 min','quero treinar 90 min','treinei pouco?','treinei perna na academia 50 min','comi arroz, feijão e frango','peso 84,5','corri 30 min','','treinei 90 min e não senti dor'])
+    assert.deepEqual(l(frase),[null,null,[frase]],frase);
+  assert.equal(RE.lerRecado('treinei 900 min').treino.minutos,null,'duração impossível vira a de costume');
+});
+test('relatório do mês: cada público recebe a sua parte, sem dado pessoal nem número quebrado',()=>{
+  const evo=analisarEvolucao(juntar({treinos:[{id:'a',data:d(2),duracaoMin:90}],comidas:refeicoes([comida(d(2),2000),comida(d(1),2100)]),meta:()=>({kcal:2100,p:50,c:200,g:60})},27)), vazio=analisarEvolucao(juntar({},27)), rec=analisarRecuperacao(juntar({},27));
+  const m={inicio:'2 dez',fim:'29 dez',evo,antes:vazio,rec,peso:84.4,difPeso:-0.8,gordura:21,difGordura:null,magra:66,objetivo:'Perder gordura',meta:{kcal:2100,p:150},quiz:{acertos:40,total:50},dominadas:3,estudadas:'20 de 198 técnicas',aplicou:['Armlock (3×)'],sofreu:[],familias:['Raspagens']};
+  const n=ME.textoDoMes(m,'nutri'), p=ME.textoDoMes(m,'professor');
+  assert.ok(n.includes('Peso médio: 84,4 kg, −0,8 kg') && !n.includes('quiz') && !n.includes('Armlock'));
+  assert.ok(p.includes('80% de 50 perguntas') && p.includes('Armlock') && !p.includes('Peso') && !p.includes('kcal'));
+  const nada=ME.textoDoMes({...m,evo:vazio,peso:null,difPeso:null,gordura:null,magra:null,objetivo:'',meta:null,quiz:{acertos:0,total:0},aplicou:[],familias:[]},'nutri');
+  assert.ok(!/NaN|undefined|null|Infinity/.test(n+p+nada));
+});
 const FE=await import('../../jornada/src/regras/fechamento.ts');
 test('a semana fecha no domingo e sai com um ajuste só, o que mais pesa',()=>{
   assert.deepEqual(['2026-12-27','2026-12-28','2026-12-31','2027-01-03'].map(FE.semanaFechada),['2026-12-21','2026-12-21','2026-12-21','2026-12-28']);

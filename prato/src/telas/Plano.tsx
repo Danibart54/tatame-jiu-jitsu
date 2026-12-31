@@ -15,6 +15,7 @@ import { folhaAgenda } from '../pecas/Agenda.tsx';
 import { diasDaSemana, horaCurta, listaDeDias } from '../regras/agenda.ts';
 import { Aviso, Icone, Item, Redondo } from '../pecas/base.tsx';
 import { incluirVarios, quantia, refeicaoAgora } from './Comida.tsx';
+import { Atalhos } from './Cozinha.tsx';
 import { EntradaRever, tirarDoCardapio } from './Rever.tsx';
 import { EmVolta } from './Hoje.tsx';
 
@@ -57,6 +58,7 @@ export default function Plano({ param }: { param?: string }) {
     {p.avisos.map((a) => <Aviso key={a}>{a}</Aviso>)}{p.faltaFita && <a className="botao secundario largo" href="#/corpo">Medir cintura e pescoço</a>}
     <section className="cardapio"><div className="cartao-cabeca"><h3>Cardápio</h3><button type="button" className="botao texto" data-compras onClick={() => compras(semana)}><Icone n="compras" /> Lista de compras</button></div>
       <div className="chips rolavel" role="group" aria-label="Dia da semana">{semana.map((x, i) => <a key={x.id} className="chip" href={`#/plano/${x.id}`} aria-current={i === d ? 'true' : undefined}>{x.nome.slice(0, 3)}{x.treino && <><span className="ponto-treino" title="treino" /><span className="visual-oculto"> treino</span></>}</a>)}</div>
+      <Atalhos semana={semana} />
       <p className="semana-treino"><span>{pf.diasTreino.length ? <>Treino: {listaDeDias(diasDaSemana(pf))}{pf.horaTreino && `, às ${horaCurta(pf.horaTreino)}`}.</> : 'Os dias de treino são uma suposição.'}</span><button type="button" className="botao texto" data-agenda-abrir onClick={folhaAgenda}>{pf.diasTreino.length ? 'Mudar' : 'Marcar os dias'}</button></p>
       <p className="apoio">{s.nome}, {s.treino ? 'dia de treino' : 'descanso'}: {n0(s.total.kcal)} kcal, {n0(s.total.p)} g de proteína e {n0(s.total.fibra)} g de fibra. Pesos de comida já pronta.</p>
       <p className="apoio">Meta do cardápio · {n0(s.total.kcal+s.falta.kcal)} kcal · {s.falta.kcal === 0 ? 'na meta' : n0(Math.abs(s.falta.kcal))+' kcal '+(s.falta.kcal>0?'abaixo':'acima')}. O diário soma apenas o que você registrar.</p>

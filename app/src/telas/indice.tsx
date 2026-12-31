@@ -29,6 +29,7 @@ export const TELAS: Record<string, ComponentType<any>> = {
   caderno: lazy(() => import('./caderno')),
   alem: lazy(() => import('./alem')),
   simulado: lazy(() => import('./simulado')),
+  folha: lazy(() => import('./folha')),
   lutas: lazy(() => import('./lutas')),
   posicoes: lazy(() => import('./posicoes')),
   calendario: lazy(() => import('./calendario')),

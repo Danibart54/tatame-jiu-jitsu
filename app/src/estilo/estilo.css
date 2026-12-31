@@ -71,3 +71,12 @@
 @keyframes sair { to { opacity: 0; } }
 @keyframes chegar { from { opacity: 0; transform: translateY(14px); } }
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+
+/* Papel: só o conteúdo, em preto no branco. */
+@media print {
+  .nao-imprime, nav, header, .toast, .voltar, #avisos { display: none !important; }
+  main header { display: block !important; } main header p { display: none; }
+  html, body, main { background: #FFF !important; color: #000 !important; padding: 0 !important; }
+  main header *, .folha-exame, .folha-exame * { background: none !important; color: #000 !important; box-shadow: none !important; }
+  .folha-exame a { min-height: 0 !important; padding: 2px 0 !important; font-size: 11px; } .folha-exame ul { columns: 2; } .folha-exame > * { padding: 6px 0 !important; break-inside: auto; }
+}
