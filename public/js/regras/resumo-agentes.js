@@ -47,3 +47,33 @@ export function resumoParaAgentes(bruto, data) {
     hoje: { foco: semTexto(focoDoDia(estado, tecnicas, data)), prioridade: semTexto(prioridadeAtual(estado, tecnicas, data)), ciclo: ciclo && { tema: ciclo.tema.id, dia: ciclo.dia, faltam: ciclo.itens.filter((x) => !x.quiz || !x.treino).map((x) => x.id) } },
   };
 }
+
+// Duas semanas por lado, sem o dia do aceite (não há horário em todos os registros).
+// O resumo só recebe decisões aceitas da conta autenticada, em ordem da mais recente.
+export function acompanharTecnicas(estado, aceitas, hoje) {
+  const saida = [], vistas = new Set();
+  for (const { alvo, dia } of aceitas) {
+    if (!tecnica(alvo) || vistas.has(alvo) || dia > hoje || dia < somarDias(hoje, -30)) continue;
+    vistas.add(alvo);
+    function medir(inicio, fim) {
+      const dentro = x => typeof x?.data === 'string' && x.data >= inicio && x.data <= fim && x.data <= hoje;
+      const quizzes = lista(estado?.analises).filter(q => dentro(q) && q.tecnicaId === alvo &&
+        Number.isSafeInteger(q.total) && q.total > 0 && Number.isSafeInteger(q.acertos) && q.acertos >= 0 && q.acertos <= q.total);
+      const perguntas = quizzes.reduce((n,q) => n + q.total, 0);
+      const acertos = quizzes.reduce((n,q) => n + q.acertos, 0);
+      const treinos = lista(estado?.treinos).filter(t => dentro(t) && t.plano?.tecnicaId === alvo &&
+        t.plano.tentou !== 'nao' && t.plano.testou !== 'nao' &&
+        (['saiu','quase'].includes(t.plano.testou) || ['sim','nao','parcial'].includes(t.plano.funcionou)));
+      return { diasDeQuiz: new Set(quizzes.map(q => q.data)).size, perguntas,
+        percentual: perguntas ? Math.round(100 * acertos / perguntas) : null,
+        treinos: treinos.length, funcionou: treinos.filter(t => t.plano.testou === 'saiu' || t.plano.funcionou === 'sim').length };
+    }
+    const antes = medir(somarDias(dia,-14), somarDias(dia,-1));
+    const depois = medir(somarDias(dia,1), somarDias(dia,14));
+    const suficiente = [antes,depois].every(x => x.diasDeQuiz >= 2 && x.perguntas >= 5);
+    saida.push({ tecnica: alvo, antes, depois, emCurso: hoje <= somarDias(dia,14),
+      variacaoPontos: suficiente ? depois.percentual - antes.percentual : null });
+    if (saida.length === 5) break;
+  }
+  return saida;
+}

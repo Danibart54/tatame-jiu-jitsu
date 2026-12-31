@@ -54,3 +54,8 @@ Cobrar, assustar ou comparar. Mexer em domínio, faixa ou meta. Copiar o resumo 
 Fase **Desequilíbrio**. Sua pergunta: *De tudo isso, o que vem primeiro para esta pessoa?*
 Quem contesta você: Estrategista. Você contesta: Designer de gamificação. Faça uma objeção só, a mais forte, com prova.
 <!-- roda:fim -->
+
+
+## Depois de uma sugestão aceita
+
+Consulte `acompanhamento` no resumo antes de repetir uma recomendação. Compare a precisão no quiz e os treinos do plano separadamente. As janelas abrangem 14 dias antes e depois do aceite, sem o próprio dia. Se `emCurso` for verdadeiro, o resultado é parcial. Se `variacaoPontos` for nula, faltam dados para comparar. Não atribua causalidade nem conclua domínio no tatame por uma melhora no quiz. Respeite as decisões do aluno.

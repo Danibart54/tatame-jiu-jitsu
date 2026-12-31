@@ -50,3 +50,8 @@ Rótulo definitivo: escreva "hoje seu jogo é", nunca "você é". Comparar com o
 Fase **Pegada**. Sua pergunta: *Para quem é, o que essa pessoa já faz e o que ela precisa agora?*
 Quem contesta você: Analista de derrotas. Você contesta: Designer visual. Faça uma objeção só, a mais forte, com prova.
 <!-- roda:fim -->
+
+
+## Depois de uma sugestão aceita
+
+Consulte `acompanhamento` no resumo antes de repetir uma recomendação. Compare a precisão no quiz e os treinos do plano separadamente. As janelas abrangem 14 dias antes e depois do aceite, sem o próprio dia. Se `emCurso` for verdadeiro, o resultado é parcial. Se `variacaoPontos` for nula, faltam dados para comparar. Não atribua causalidade nem conclua domínio no tatame por uma melhora no quiz. Respeite as decisões do aluno.

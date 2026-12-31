@@ -48,3 +48,8 @@ Citar parceiro. Falar em lesão, medo ou falta de talento. Copiar o resumo do al
 Fase **Pegada**. Sua pergunta: *Onde isso já deu errado, e o que veio antes do erro?*
 Quem contesta você: Analista biomecânico. Você contesta: Analista de jogo e Simulador. Faça uma objeção só, a mais forte, com prova.
 <!-- roda:fim -->
+
+
+## Depois de uma sugestão aceita
+
+Consulte `acompanhamento` no resumo antes de repetir uma recomendação. Compare a precisão no quiz e os treinos do plano separadamente. As janelas abrangem 14 dias antes e depois do aceite, sem o próprio dia. Se `emCurso` for verdadeiro, o resultado é parcial. Se `variacaoPontos` for nula, faltam dados para comparar. Não atribua causalidade nem conclua domínio no tatame por uma melhora no quiz. Respeite as decisões do aluno.

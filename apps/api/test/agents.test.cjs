@@ -131,6 +131,7 @@ test("o resumo traz números e nenhum texto pessoal, data ou dor", async () => {
     { id: "G02", nome: r.rola.sofridas[0].nome, vezes: 3 },
   ]);
   assert.equal(r.exame.diasQueFaltam, 20);
+  assert.deepEqual(r.acompanhamento, []);
   assert.equal(r.hoje.prioridade.tipo, "defesa");
   for (const s of SECRETS) assert.ok(!text.includes(s), s);
   assert.ok(!/\d{4}-\d{2}-\d{2}/.test(text), "nenhuma data");
@@ -217,6 +218,34 @@ test("sugestão: valida, não repete, tem limite, e só o dono decide", async ()
     { ...suggest, target: "P04" },
     409,
   );
+});
+
+test("o resumo compara apenas técnicas aceitas da conta, sem texto da sugestão", async () => {
+  const { key } = await call("me/agents/key", "ana", "POST");
+  const data = {
+    ...suggest,
+    uid: "ana",
+    status: "accepted",
+    decidedAt: new Date(),
+    id: uuid(),
+    target: "P01",
+  };
+  await db.agentSuggestion.createMany({
+    data: [
+      data,
+      { ...data, id: uuid(), uid: "bia", target: "P02" },
+      { ...data, id: uuid(), status: "dismissed", target: "P03" },
+      { ...data, id: uuid(), kind: "ciclo", target: "saidas" },
+    ],
+  });
+  const r = await call("agents/brief", key);
+  assert.deepEqual(
+    r.acompanhamento.map((x) => x.tecnica),
+    ["P01"],
+  );
+  assert.equal(r.acompanhamento[0].antes.percentual, 40);
+  assert.equal(r.acompanhamento[0].variacaoPontos, null);
+  assert.ok(!JSON.stringify(r.acompanhamento).includes(suggest.title));
 });
 
 test("trocar a chave ou desligar corta o acesso na hora, e apagar a conta leva tudo", async () => {

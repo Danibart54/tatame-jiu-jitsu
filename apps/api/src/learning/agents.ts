@@ -100,6 +100,11 @@ const view = {
 export class Rules {
   private ready?: Promise<{
     summary: (state: unknown, date: string) => unknown;
+    follow: (
+      state: unknown,
+      accepted: { alvo: string; dia: string }[],
+      date: string,
+    ) => unknown;
     themes: Set<string>;
     places: Set<string>;
   }>;
@@ -130,6 +135,7 @@ export class Rules {
     const ids = (l: { id: string }[]) => new Set(l.map((x) => x.id));
     return {
       summary: brief.resumoParaAgentes,
+      follow: brief.acompanharTecnicas,
       themes: ids(cycle.TEMAS),
       places: ids(map.LUGARES),
     };
@@ -150,10 +156,30 @@ export class Agents {
   async brief(@Uid() uid: string) {
     const row = await this.db.studentState.findUnique({ where: { uid } });
     if (!row) throw new NotFoundException("Nenhum progresso no servidor");
-    const { summary } = await this.rules.load();
+    const { summary, follow } = await this.rules.load();
+    const accepted = await this.db.agentSuggestion.findMany({
+      where: {
+        uid,
+        kind: "tecnica",
+        status: "accepted",
+        decidedAt: { gte: new Date(Date.now() - 31 * DAY) },
+      },
+      select: { target: true, decidedAt: true },
+      orderBy: { decidedAt: "desc" },
+      take: 30,
+    });
+    const state = unpack(row.body),
+      date = today();
     return {
       copiaDeHaDias: Math.floor((Date.now() - row.updatedAt.getTime()) / DAY),
-      ...(summary(unpack(row.body), today()) as object),
+      ...(summary(state, date) as object),
+      acompanhamento: follow(
+        state,
+        accepted.flatMap((s) =>
+          s.decidedAt ? [{ alvo: s.target, dia: today(s.decidedAt) }] : [],
+        ),
+        date,
+      ),
     };
   }
   @Get("suggestions")

@@ -44,3 +44,21 @@ test('sugestão: a conferência local acusa o que o servidor recusaria', () => {
 test('os perfis que falam do aluno usam o resumo, e a chave nunca está no repositório', () => {
   for (const a of ['analista-jogo', 'analista-derrotas', 'estrategista', 'personalizador', 'preparador-competicao']) assert.match(readFileSync(new URL(`../../.claude/agents/${a}.md`, import.meta.url), 'utf8'), /tools\/aluno\.mjs resumo/, a);
 });
+
+import { acompanharTecnicas } from '../../public/js/regras/resumo-agentes.js';
+
+test('aceite compara 14 dias por lado, exclui o próprio dia e distingue falta de dados de zero',()=>{
+  const quiz=(n,acertos)=>({data:dia(n),tecnicaId:'P01',total:5,acertos});
+  const aceite={alvo:'P01',dia:dia(15)};
+  const e={analises:[quiz(30,5),quiz(29,0),quiz(16,0),quiz(15,5),quiz(14,4),quiz(1,5),quiz(0,0)],
+    treinos:[{data:dia(13),plano:{tecnicaId:'P01',testou:'saiu'}},{data:dia(2),plano:{tecnicaId:'P01',testou:'nao'}}]};
+  const itens=acompanharTecnicas(e,[aceite,aceite,{alvo:'P02',dia:dia(31)}],D);
+  assert.equal(itens.length,1);
+  const [r]=itens;
+  assert.deepEqual([r.antes.percentual,r.depois.percentual,r.variacaoPontos,r.emCurso],[0,90,90,false]);
+  assert.deepEqual([r.depois.treinos,r.depois.funcionou],[1,1]);
+  assert.doesNotMatch(JSON.stringify(r),/\d{4}-\d{2}-\d{2}/);
+  e.analises=[quiz(14,0),quiz(14,0)];
+  const [sem]=acompanharTecnicas(e,[aceite],D);
+  assert.deepEqual([sem.antes.percentual,sem.depois.percentual,sem.variacaoPontos],[null,0,null]);
+});

@@ -38,3 +38,9 @@ Use `node tools/videos.mjs integrada` para ver os totais ou acrescente `--json` 
 No escopo de escrita da curadoria (blocos 11 a 18), a autoria diária também atende questões ambíguas de quizzes com selo e oito perguntas. A versão é reconstruída a partir da ficha porque a pergunta pode estar suspensa no app. Questões mantidas ou vinculadas a vídeo ficam protegidas.
 
 O autor recebe os dados técnicos e o tipo de raciocínio. A proposta precisa de cenário novo, passa pela triagem do conjunto e ocupa uma vaga na prova cega. Só a questão corrigida é trocada, com o mesmo ID, se o parecer da nova versão conferir e a ficha original permanecer intacta. Uma divergência com vídeo isolada não dispara reescrita.
+
+## Operação da fila gratuita
+
+Na automação com um único modelo, duas falhas consecutivas de serviço (500, 502, 503 ou 504) no histórico de 24 horas pausam as reservas por uma hora. A partir da terceira, a espera é de duas horas e a partir da quinta, quatro. A próxima execução agendada elegível tenta trabalho real. Uma resposta recebida zera a sequência. O limite de uma prova cega por dia, as reservas feitas, eventuais pausas mais longas e o tratamento de 429 continuam valendo. A configuração opcional de modelo reserva tem sua própria política de tentativa.
+
+O painel privado estima os dias para concluir a fila principal dividindo o número de pendentes pela média diária de vídeos oficiais avaliados nos sete dias anteriores. Sem avaliações não há estimativa. Um vídeo avaliado pode não render trecho. O total de técnicas cobertas considera os recortes visíveis no app. Em empate entre vídeos do exame, a fila prefere fontes sem falha temporária recente e depois vídeos mais curtos. A pesquisa de aulas específicas prioriza, entre técnicas de mesma obrigatoriedade elegíveis, as que estão sem candidato na fila.
