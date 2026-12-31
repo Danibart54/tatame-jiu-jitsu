@@ -5,7 +5,7 @@ import {gerarQuizAutomatico} from './quiz-auto.mjs';
 import {disponibilidade,prolongarPausa} from './disponibilidade.mjs';
 import {ordenarPendentes,recuperarServico,semTrecho,vagasDoDia} from './acervo.mjs';
 import {ampliar,vincularDefesas} from './expansao.mjs';
-import {baixar,gravarRemoto,destinoOcupado,publicarTrechos} from './estado-remoto.mjs';
+import {transferirPostgres,baixar,gravarRemoto,destinoOcupado,publicarTrechos} from './estado-remoto.mjs';
 import {createECDH} from 'node:crypto';
 import {mkdtempSync,rmSync,mkdirSync,writeFileSync,appendFileSync,existsSync,renameSync,readdirSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
@@ -204,6 +204,8 @@ async function executar() {
   const l=dados.cota.limites;
   if(!l?.gratuito || l.modelo!==process.env.GEMINI_MODEL || l.rpm!==5 || l.tpm!==250000 || l.rpd!==20 ||
     dados.fila.modelo!==l.modelo) throw Error('Limites não confirmados.');
+  if(process.env.CURADORIA_POSTGRES==='sim')
+    transferirPostgres({origem,conteudo},dados);
   const guias=lerEstado(join(raiz,'data/guias.json'),[]);
   const migrados=vincularDefesas(dados,guias);
   restaurar(dados,pasta);

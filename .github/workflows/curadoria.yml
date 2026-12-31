@@ -45,10 +45,18 @@ jobs:
         env:
           TATAME_RELATORIO: ${{ runner.temp }}/projeto-tatame.json
         run: node tools/videos/desenvolvimento.mjs
+      - name: Preparar cliente da fila PostgreSQL
+        if: "!inputs.preparar && vars.CURADORIA_ATIVA == 'sim' && vars.CURADORIA_POSTGRES == 'sim'"
+        working-directory: apps/api
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          ./node_modules/.bin/prisma generate
       - name: Processar fila privada
         if: "!inputs.preparar && vars.CURADORIA_ATIVA == 'sim'"
         env:
           CURADORIA_CHAVE: ${{ secrets.CURADORIA_CHAVE }}
+          CURADORIA_POSTGRES: ${{ vars.CURADORIA_POSTGRES }}
+          CURADORIA_DATABASE_URL: ${{ vars.CURADORIA_POSTGRES == 'sim' && secrets.CURADORIA_DATABASE_URL || '' }}
           CREDENCIAL_GIT: ${{ github.token }}
           TATAME_RELATORIO: ${{ runner.temp }}/projeto-tatame.json
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

@@ -259,3 +259,13 @@ model Erasure {
   uid       String   @id
   createdAt DateTime @default(now())
 }
+
+// O executor do Actions reserva a cota e o lote na mesma versão cifrada.
+model AgentQueue {
+  id        String   @id @db.Uuid
+  revision  Int      @default(1)
+  envelope  String
+  pending   Int
+  tasks     Int
+  updatedAt DateTime @updatedAt
+}

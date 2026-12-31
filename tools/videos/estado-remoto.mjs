@@ -1,3 +1,7 @@
+import {filaPostgres} from './fila-postgres.mjs';
+const pg=filaPostgres(process.env.CURADORIA_DATABASE_URL);
+delete process.env.CURADORIA_DATABASE_URL;
+let ativa=false;
 import {fileURLToPath} from 'node:url';
 import {cifrar} from './cofre.mjs';
 import {execFileSync} from 'node:child_process';
@@ -38,11 +42,27 @@ let anterior;
 export function baixar() {
   git(['fetch','--no-tags','origin',ref]);
   anterior=git(['rev-parse','FETCH_HEAD']);
-  return JSON.parse(git(['show',anterior+':estado.enc']));
+  const pacote=JSON.parse(git(['show',anterior+':estado.enc']));
+  ativa=pacote.destino==='postgres-v1';
+  if(ativa) return pg.carregar(pacote.fila);
+  if(pacote.destino)throw Error('Destino desconhecido.');
+  return pacote;
 }
 // Árvore isolada de um único arquivo. Uma corrida ou falha no push interrompe o lote.
 export function gravarRemoto(chave,origem,dados) {
   const pacote=JSON.stringify({origem,conteudo:cifrar(chave,dados)});
+  if(ativa)return pg.guardar(pacote,dados);
+  publicarEstado(pacote);
+}
+// Só troca o apontador depois de ler a cópia de volta. O push normal rejeita corridas.
+export function transferirPostgres(pacote,dados) {
+  if(ativa)return;
+  if(!anterior||!dados.cota?.historico||!dados.fila?.acervo)throw Error('Estado incompleto.');
+  const fila=pg.iniciar(JSON.stringify(pacote),dados);
+  publicarEstado(JSON.stringify({destino:'postgres-v1',fila}));
+  ativa=true;
+}
+function publicarEstado(pacote){
   const blob=git(['hash-object','-w','--stdin'],pacote);
   const arvore=git(['mktree'],'100644 blob '+blob+'\testado.enc\n');
   const commit=git(['commit-tree',arvore,...(anterior?['-p',anterior]:[]),'-m','Salvar curadoria cifrada']);
