@@ -8,6 +8,7 @@ import * as E from '../../public/js/nucleo/estado.js';
 import { avancar, iniciarSessao } from '../../public/js/nucleo/sessao.js';
 import { filaPreAula, selecaoDoDia } from '../../public/js/regras/dia.js';
 import { descansa, DESCANSO, feita } from '../../public/js/regras/descanso.js';
+import { resumoParaAgentes } from '../../public/js/regras/resumo-agentes.js';
 import { cicloAtivo, montarCiclo } from '../../public/js/regras/ciclo.js';
 
 globalThis.fetch = async (u) => ({ ok: true, json: async () => JSON.parse(readFileSync(new URL('../../public/' + u, import.meta.url), 'utf8')) });
@@ -61,4 +62,11 @@ test('o que foi agendado em 1, 3 e 7 dias entra na regra nova, sem perder nada e
   assert.deepEqual(e.progresso.S08, velho.progresso.S08);
   assert.deepEqual(E.migrar(e).progresso, e.progresso);
   assert.deepEqual(E.mesclar(e, velho).progresso, e.progresso, 'aparelho com versão antiga não traz a regra velha de volta');
+});
+
+test('o resumo dos agentes usa a regra nova mesmo com a cópia antiga no servidor', () => {
+  const ids = base.tecnicas.slice(0, 5).map((t) => t.id), analises = ids.map((id, i) => ({ id: 'a' + i, data: '2026-12-28', ts: i, tecnicaId: id, acertos: i ? 5 : 2, total: 5, aprovada: i > 0 }));
+  const progresso = Object.fromEntries(ids.map((id, i) => [id, { tentativas: 1, aprovacoes: i ? 1 : 0, acertos: i ? 5 : 2, perguntas: 5, ultima: '2026-12-28', revisao: { etapa: 1, proxima: '2026-12-29' }, dominada: false }])), antes = JSON.stringify(progresso);
+  assert.equal(resumoParaAgentes({ analises, progresso, treinos: [] }, '2027-01-01').quiz.revisoesVencidas, 1);
+  assert.equal(JSON.stringify(progresso), antes, 'só lê');
 });

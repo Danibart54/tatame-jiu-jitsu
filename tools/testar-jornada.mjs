@@ -54,6 +54,25 @@ try {
   assert.deepEqual(await prato('Object.values(e.cardios).map(x=>[x.atividade,x.minutos])'), [['caminhada', 40]]);
   passo('cardio registrado na Jornada vai para o Prato');
 
+  const comidas = () => prato('Object.values(e.comidas).filter(x=>!x.excluido).length'), tinha = await comidas();
+  await clicar('[data-busca]');
+  assert.ok(await ate('document.activeElement?.type==="search" && document.querySelectorAll("[data-grupo=atalhos] li").length===6'));
+  await escrever('.campo-busca input', 'guilhotina');
+  assert.ok(await ate('document.querySelector("[data-grupo=tecnicas] a")?.getAttribute("href").startsWith("/#/tecnica/")'));
+  await escrever('.campo-busca input', 'arroz branco');
+  assert.ok(await ate('document.querySelector("[data-comida=t3]")'));
+  await clicar('[data-comida=t3]');
+  assert.ok(await ate('document.querySelector("[data-registrar-comida]")'));
+  await js('document.querySelector("[data-registrar-comida]").requestSubmit()');
+  assert.ok(await ver('Arroz branco cozido:'));
+  assert.equal(await comidas(), tinha + 1);
+  // O aviso do cardio ainda pode estar na tela: desfaz o da comida.
+  await js('[...document.querySelectorAll(".toast")].find(x=>x.textContent.includes("Arroz branco")).querySelector("button").click()');
+  assert.ok(await ate(`Object.values(JSON.parse(localStorage.getItem("prato.dados.v1")).comidas).filter(x=>!x.excluido).length===${tinha}`));
+  await js('location.hash="#/hoje"');
+  assert.ok(await ate('!document.querySelector(".campo-busca") && !!document.querySelector("[data-agua]")'));
+  passo('a busca acha técnica, comida e tela, e registra a comida no Prato');
+
   // Dois meses de registros, com texto malicioso no que é escrito à mão e plano que não bate com a vida real.
   await js(`(()=>{${DIA}const mau='"><img src=x onerror=window.__furou=1>',p=JSON.parse(localStorage.getItem('prato.dados.v1')),t=JSON.parse(localStorage.getItem('tatame.progresso.v1')),q='2020-01-01T00:00:00Z';
     Object.assign(p.perfil,{sexo:'h',nascimento:'1995-05-10',altura:178,objetivo:'perder',treinosSemana:5,editadoEm:'2030-01-01'});

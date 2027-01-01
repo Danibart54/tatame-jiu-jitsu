@@ -1,3 +1,4 @@
+import {ROTAS} from '../../public/js/nucleo/rotas.js';
 // Jornada: o que junta os dois apps, as ligações, as cores e a montagem.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -131,6 +132,18 @@ test('relatório do mês: cada público recebe a sua parte, sem dado pessoal nem
   assert.ok(!/NaN|undefined|null|Infinity/.test(n+p+nada));
 });
 const RT=await import('../../jornada/src/regras/reta.ts'), ES=await import('../../jornada/src/regras/ese.ts'), AN=await import('../../jornada/src/regras/ano.ts');
+const BU=await import(new URL('../../jornada/src/regras/busca.ts',import.meta.url));
+test('busca única: junta os três apps, mostra a última vez que comeu e toda tela existe',()=>{
+  const arroz={id:'t3',n:'Arroz branco cozido',g:[128,2.5,28,0.2,1.6],m:{}}, f={tecnicas:(q)=>/arm/.test(q)?[{id:'G02',nome:'Armlock da guarda fechada',posicao_partida:'Guarda fechada'}]:[],guias:()=>[],comidas:(q)=>/arroz/.test(q)?[{alimento:arroz,certeza:1},{alimento:{...arroz,id:'x'},certeza:0.3}]:[],diario:[{data:'2026-12-20',alimentoId:'t3'},{data:'2026-12-28',alimentoId:'t3'}],feita:(id)=>id==='G02'};
+  assert.deepEqual(BU.procurar('armlock',f).tecnicas,[{app:'tatame',href:'/#/tecnica/G02',nome:'Armlock da guarda fechada',meta:'Guarda fechada · feita'}]);
+  assert.deepEqual(BU.procurar('arroz',f).comidas.map(c=>[c.alimento.id,c.ultima,c.vezes]),[['t3','2026-12-28',2]]);
+  assert.ok(BU.procurar('copia seguranca',f).telas.some(x=>x.href==='#/copia'));
+  assert.ok(BU.procurar('marmita',f).telas.some(x=>x.href==='/prato/#/plano'));
+  assert.ok(BU.procurar('zzzz',f).nada && !BU.procurar(' ',f).nada && !BU.procurar('a',f).telas.length);
+  assert.equal(new Set(BU.TELAS.map(x=>x.href)).size,BU.TELAS.length,'tela repetida');
+  const jornada=readFileSync(new URL('../../jornada/src/main.tsx',import.meta.url),'utf8'), prato=readFileSync(new URL('../../prato/src/main.tsx',import.meta.url),'utf8');
+  for(const x of BU.TELAS) { const r=x.href.split('#/')[1].split(/[/#]/)[0]; assert.ok(x.app==='tatame'?r in ROTAS:new RegExp('\\b'+r+': \\[').test(x.app==='prato'?prato:jornada),x.href); }
+});
 test('semana do exame: todas as obrigatórias passam antes da antevéspera, e o fim é leve',()=>{
   const l=Array.from({length:6},(_,i)=>({id:'T'+i,nome:'Técnica '+i,feita:i<2})), dias=[7,6,5,4,3,2,1,0].map(f=>RT.planejarReta(f,l,true));
   assert.deepEqual([RT.faltaPouco(null,H),RT.faltaPouco(somarDias(H,8),H),RT.faltaPouco(somarDias(H,7),H),RT.faltaPouco(H,H),RT.faltaPouco(d(1),H)],[null,null,7,0,null]);

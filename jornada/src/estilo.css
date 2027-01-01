@@ -185,3 +185,5 @@ details > summary { display: flex; align-items: center; justify-content: space-b
 .rotina-grupos > div { border-inline-start:3px solid currentColor; padding-inline-start:1rem }
 .rotina-grupos p { margin:.4rem 0 }
 .mes-civil { display:flex; gap:10px; align-items:center; min-height:48px; margin:12px 0; }
+.topo-botoes { display: flex; gap: 8px; } .campo-busca { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 0 14px; border-radius: 12px; background: var(--giz); color: var(--noite); } .campo-busca input { flex: 1; min-width: 0; min-height: 52px; border: 0; background: none; color: inherit; color-scheme: light; font-size: 1.0625rem; } .campo-busca input::placeholder { color: #5A5A69; opacity: 1; } .campo-busca:focus-within { outline: 3px solid var(--giz-2); outline-offset: 2px; } .campo-busca input:focus-visible { outline: none; } .campo-busca + .palco-frase { margin-top: 12px; } [data-registrar-comida] [role=status] { margin: 16px 0; }
+[data-grupo] .item { color: inherit; text-align: left; text-decoration: none; } [data-grupo] .corpo { flex: 1; min-width: 0; line-height: 1.35; } [data-grupo] .corpo > * { display: block; }

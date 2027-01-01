@@ -12,6 +12,7 @@ import { acompanharVirada } from '../../public/js/nucleo/datas.js';
 import { lerLocal, registrarErro } from '../../public/js/nucleo/armazenamento.js';
 import { aplicarTema } from '../../public/js/nucleo/tema.js';
 import { AmostraFio, MarcaJornada } from './pecas/Tranca.tsx';
+import Busca from './telas/Busca.tsx';
 import Evolucao from './telas/Evolucao.tsx';
 import Hoje from './telas/Hoje.tsx';
 import SeuAno from './telas/Ano.tsx';
@@ -22,7 +23,7 @@ import RelatorioDoMes from './telas/Mes.tsx';
 import Semana from './telas/Semana.tsx';
 import * as T from './tatame.ts';
 
-const TELAS = { hoje: [Hoje, 'Hoje'], evolucao: [Evolucao, 'Evolução'], semana: [Semana, 'Semana fechada'], relatorio: [RelatorioDoMes, 'Relatório do mês'], exame: [Exame, 'Semana do exame'], ese: [ESe, 'E se?'], ano: [SeuAno, 'Seu ano'], copia: [CopiaDeSeguranca, 'Cópia de segurança'] } as const;
+const TELAS = { hoje: [Hoje, 'Hoje'], evolucao: [Evolucao, 'Evolução'], semana: [Semana, 'Semana fechada'], relatorio: [RelatorioDoMes, 'Relatório do mês'], exame: [Exame, 'Semana do exame'], ese: [ESe, 'E se?'], ano: [SeuAno, 'Seu ano'], copia: [CopiaDeSeguranca, 'Cópia de segurança'], busca: [Busca, 'Buscar'] } as const;
 type Rota = keyof typeof TELAS;
 const lerRota = (): Rota => { const r = location.hash.replace(/^#\/?/, '').split('/')[0]; return Object.hasOwn(TELAS, r) ? r as Rota : 'hoje'; };
 const rota = loja(lerRota());
@@ -45,10 +46,10 @@ function Conta() {
 function App() {
   useRegistros();
   const r = usar(rota), [Tela, nome] = TELAS[r], main = useRef<HTMLElement>(null), primeira = useRef(true), u = T.conta();
-  useLayoutEffect(() => { document.title = `${nome} · Jornada`; scrollTo(0, 0); if (!primeira.current) main.current?.querySelector('h2')?.focus({ preventScroll: true }); primeira.current = false; }, [r, nome]);
+  useLayoutEffect(() => { document.title = `${nome} · Jornada`; scrollTo(0, 0); if (!primeira.current) (main.current?.querySelector<HTMLElement>('.campo-busca input') ?? main.current?.querySelector('h2'))?.focus({ preventScroll: true }); primeira.current = false; }, [r, nome]);
   return <>
     <a className="pular" href="#conteudo" onClick={(e) => { e.preventDefault(); main.current?.focus(); }}>Pular para o conteúdo</a>
-    <header className="topo"><div className="topo-dentro"><h1><a href="#/hoje" aria-label="Jornada, ir para Hoje"><MarcaJornada />Jornada</a></h1><button type="button" className="botao-conta" data-conta aria-label={u ? 'Conta' : 'Conta e entrar'} onClick={() => abrirFolha('Conta', <Conta />)}>{u ? (u.nome ?? u.email ?? '?').trim()[0]?.toUpperCase() : <Icone n="pessoa" />}</button></div></header>
+    <header className="topo"><div className="topo-dentro"><h1><a href="#/hoje" aria-label="Jornada, ir para Hoje"><MarcaJornada />Jornada</a></h1><div className="topo-botoes"><a className="botao-conta" href="#/busca" data-busca aria-label="Buscar" aria-current={r === 'busca' ? 'page' : undefined}><Icone n="busca" /></a><button type="button" className="botao-conta" data-conta aria-label={u ? 'Conta' : 'Conta e entrar'} onClick={() => abrirFolha('Conta', <Conta />)}>{u ? (u.nome ?? u.email ?? '?').trim()[0]?.toUpperCase() : <Icone n="pessoa" />}</button></div></div></header>
     <nav className="abas" aria-label="Seções"><a href="#/hoje" aria-current={r === 'hoje' ? 'page' : undefined}><Icone n="hoje" /><span>Hoje</span></a><a href="#/evolucao" aria-current={r === 'evolucao' ? 'page' : undefined}><Icone n="evolucao" /><span>Evolução</span></a><a className="para-fora" href="/#/hoje"><svg className="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h20v5H2zM10 8h4v7h-4zM10.500 15L8 21M13.500 15l2.500 6" /></svg><span>Tatame</span></a><a className="para-fora" href="/prato/#/hoje"><MarcaPrato /><span>Prato</span></a></nav>
     <main id="conteudo" ref={main} tabIndex={-1}><Seguro key={r} nome={r}><Tela /></Seguro></main>
     <Avisos /><Folha />
@@ -78,6 +79,7 @@ async function iniciar() {
     return;
   }
   E.aoMudar(() => montar(E.lista('alimentos')));
+  addEventListener('keydown', (e) => { if (((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !(e.target as HTMLElement).closest?.('input, textarea, select'))) && !folha.ler()) { e.preventDefault(); location.hash = '#/busca'; } });
   addEventListener('hashchange', () => { if (folha.ler()) fecharFolha(); rota.mudar(lerRota()); });
   acompanharVirada(() => { esquecerTreinos(); registrarMeta(); refazer(); });
   window.visualViewport?.addEventListener('resize', () => document.body.classList.toggle('teclado', innerHeight - visualViewport!.height > 140));

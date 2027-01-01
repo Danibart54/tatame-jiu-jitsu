@@ -1,6 +1,6 @@
 // O que os agentes podem saber do aluno (ADR 020): números prontos, com as mesmas regras das telas.
 // Nunca saem daqui caderno, dúvidas, dor, sono, apelidos, textos, datas, idade, nome ou e-mail. O servidor e o tools/aluno.mjs usam esta função.
-import { feita } from './descanso.js';
+import { comDescanso, feita } from './descanso.js';
 import { base, tecnica } from '../nucleo/dados.js';
 import { diferencaDias, somarDias } from '../nucleo/datas.js';
 import { cicloAtivo } from './ciclo.js';
@@ -24,6 +24,8 @@ const semTexto = (f) => (f && tecnica(f.id) ? { tipo: f.tipo, ...ficha(f.id) } :
 export function resumoParaAgentes(bruto, data) {
   // O servidor lê o que está guardado: registro pela metade não derruba o resumo inteiro.
   const estado = { ...bruto, treinos: lista(bruto?.treinos).filter((t) => t?.data), analises: lista(bruto?.analises).filter((a) => a?.data && a.tecnicaId) };
+  // A cópia do servidor só muda quando o aluno registra algo: o agendamento antigo (1, 3 e 7 dias) é convertido aqui também.
+  if (estado.progresso && typeof estado.progresso === 'object') estado.progresso = comDescanso(Object.fromEntries(Object.entries(estado.progresso).filter(([, p]) => p && typeof p === 'object')), estado.analises);
   const desde = somarDias(data, 1 - DIAS), dentro = (x) => x?.data >= desde && x.data <= data;
   const treinos = lista(estado.treinos).filter(dentro), analises = lista(estado.analises).filter((a) => dentro(a) && a.total > 0), p = estado.progresso ?? {};
   const soma = (l, f) => l.reduce((s, x) => s + (Number(f(x)) || 0), 0), minutos = soma(treinos, (t) => t.duracaoMin), perguntas = soma(analises, (a) => a.total);

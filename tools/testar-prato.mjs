@@ -156,6 +156,20 @@ try {
   const fecharFolha = async () => { await js('document.querySelector("dialog[open] .folha-topo button")?.click()'); assert.ok(await ate('!document.querySelector("dialog[open]")')); };
   await js('document.querySelector("[data-preparo]").click()');
   assert.ok(await ate('document.querySelectorAll("[data-panelas] li").length>3'), 'o dia de cozinhar não abriu');
+  const passos = () => js('document.querySelectorAll("[data-passo]").length'), eram = await passos();
+  if (await js('!!document.querySelector("[data-juntar] button")')) {
+    await js('document.querySelector("[data-juntar] button").click()');
+    assert.ok(await ate(`document.querySelectorAll("[data-passo]").length<${eram} && !document.querySelector("[data-juntar]")`), 'juntar deveria poupar panelas');
+  }
+  await js('document.querySelector("[data-comecar]").click()');
+  assert.ok(await ate('/perto das/.test(document.querySelector("[data-fogao]").innerText)'));
+  await js('document.querySelector("[data-passo] input").click()');
+  assert.ok(await ate('document.querySelectorAll("[data-feito]").length===1'));
+  await fecharFolha();
+  await js('document.querySelector("[data-preparo]").click()');
+  assert.ok(await ate('document.querySelectorAll("[data-feito]").length===1'), 'o que foi marcado no fogão deveria continuar');
+  await js('document.querySelector("[data-recomecar]").click()');
+  assert.ok(await ate('!document.querySelector("[data-feito]") && !!document.querySelector("[data-comecar]")'));
   await fecharFolha();
   await js('document.querySelector("[data-em-casa]").click()');
   assert.ok(await ate('document.querySelector("[data-tenho=t53]")'));

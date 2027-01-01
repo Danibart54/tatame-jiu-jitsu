@@ -250,3 +250,4 @@ details.refeicao { padding: 0 14px 0 16px; } details.refeicao[open] { padding-bo
 .caderno button { margin: 4px 6px 4px 0; max-width: 100%; white-space: normal; }
 .caderno progress { width: 100%; accent-color: var(--tinta); }
 .caderno h3 { margin-top: 18px; }
+.fogao { margin: var(--e-3) 0; padding: 0; list-style: none; } .fogao li + li { border-top: 1px solid var(--linha); } .fogao label { display: flex; align-items: flex-start; gap: var(--e-3); padding: 12px 0; line-height: 1.4; cursor: pointer; } .fogao input { flex: none; width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--folha); } .fogao [data-feito] strong { text-decoration: line-through; }
