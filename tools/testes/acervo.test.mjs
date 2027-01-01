@@ -164,6 +164,7 @@ test('exame vem na frente sem perder vídeo nem interromper análise começada',
 test('com vídeo do exame na fila, os pedidos do dia vão para ele',()=>{
   const agora=Date.parse('2026-01-15T20:00Z'),feita=em=>[{id:'reconferir',em:Date.parse(em)},{id:'prova-cega',em:agora}];
   assert.deepEqual(vagasDoDia(false,feita('2026-01-15T19:00Z'),3,agora),{autoria:true,comparacao:true,reconferir:3});
+  assert.deepEqual([11,12,20].map(n=>vagasDoDia(false,Array.from({length:n},()=>feita('2026-01-15T19:00Z')[0]),3,agora).reconferir),[1,0,0],'oito rodadas não gastam a cota do dia só com reconferência');
   assert.deepEqual(vagasDoDia(true,[],3,agora),{autoria:false,comparacao:false,reconferir:1});
   assert.equal(vagasDoDia(true,feita('2026-01-15T09:00Z'),3,agora).reconferir,0);
   assert.equal(vagasDoDia(true,feita('2026-01-15T07:00Z'),3,agora).reconferir,1); // antes da meia-noite do Pacífico: outro dia

@@ -59,9 +59,10 @@ export default function Simulado() {
       const total = preparo.reforcos.filter((r: any) => r.origem === origem).length;
       return total ? `${total} do ${origem}` : null;
     }).filter(Boolean).join(' · ');
-    const aberto = simuladoAberto(), falta: any[] = S.faltaram(feitos, base.tecnicas), ultimo: any = S.inteiros(feitos).at(-1);
+    const semana = S.daSemana(E.obter(), base.tecnicas, hoje()), aberto = simuladoAberto(), falta: any[] = S.faltaram(feitos, base.tecnicas), ultimo: any = S.inteiros(feitos).at(-1);
     return casca('', <><h2 className="titulo-tela" tabIndex={-1} data-foco>Exame simulado</h2><p>O app chama uma técnica do roteiro. Você demonstra sem consultar, confere os passos e marca como foi.</p>
       <div className="grid gap-4">{aberto && <Peca fundo="sol" titulo="Simulado em andamento"><p>Você está na técnica {aberto.itens.length + 1} de {aberto.ids.length}.</p><div className="flex flex-wrap gap-2"><Botao data-continuar onClick={() => setX(aberto)}>Continuar</Botao><button type="button" className="botao texto !text-sobre-sol" data-descartar onClick={() => { guardar(null); refazer((k) => k + 1); }}>Descartar</button></div></Peca>}
+        {semana && <Peca fundo={semana.feito || aberto ? undefined : 'sol'} titulo={semana.diario ? 'Simulado de hoje' : 'Simulado da semana'} ao_lado={semana.feito && <span className="selo certo">Feito</span>}><p>{semana.feito ? semana.diario ? 'O de hoje já foi. Amanhã vem outro, com as próximas da fila.' : 'O desta semana já foi. Na segunda vem outro.' : `${n(semana.ids.length, 'técnica', 'técnicas')} que você já passou no quiz, começando pelas que estão há mais tempo paradas.${semana.dias > 6 ? ` A mais antiga, há ${semana.dias} dias.` : ''}`}</p><Botao tom={semana.feito || aberto ? 'contorno' : 'acao'} data-semanal onClick={() => comecar(semana.ids)}>{semana.feito ? 'Fazer mais um' : 'Começar'}</Botao></Peca>}
         {(preparo.demonstradas > 0 || preparo.reforcos.length > 0) && <Peca titulo="Sua preparação">
           <div className="grid grid-cols-2 gap-3" data-preparo>
             <div><strong className="digito block text-3xl">{preparo.demonstradas ? `${preparo.completas} / ${preparo.demonstradas}` : '—'}</strong> demonstrações completas</div>

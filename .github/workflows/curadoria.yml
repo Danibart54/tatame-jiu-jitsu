@@ -11,7 +11,8 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: '23 8,14,20,2 * * *'
+    # O GitHub pula horários, e uma queda do Gemini pausa a fila por horas. Oito chances por dia; a cota diária continua a mesma.
+    - cron: '23 2-23/3 * * *'
 
 permissions:
   contents: write

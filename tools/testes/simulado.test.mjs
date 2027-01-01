@@ -1,3 +1,4 @@
+import { somarDias } from '../../public/js/nucleo/datas.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -118,4 +119,23 @@ test('personalizado mantém tamanhos, obrigatórias e revisão de falhas sem dup
     assert.equal(ids.filter(id=>porId.get(id).obrigatoria).length,{curto:2,medio:3,longo:6}[k]);
     assert.ok(ids.every(id=>porId.get(id).bloco<=10));
   }
+});
+
+test('simulado da semana: dez já feitas, a mais parada primeiro, e some quando é cumprido', () => {
+  const hoje = '2027-01-06', roteiro = tecnicas.filter((t) => t.bloco <= 10), p = (ultima) => ({ tentativas: 1, aprovacoes: 1, acertos: 5, perguntas: 5, ultima, revisao: { etapa: 2, proxima: '2027-02-01' } });
+  const progresso = Object.fromEntries(roteiro.slice(0, 14).map((t, i) => [t.id, p(`2026-12-${String(10 + i).padStart(2, '0')}`)])), e = { progresso, jogos: { simulados: [] } }, ids = roteiro.slice(0, 14).map((t) => t.id);
+  assert.deepEqual(S.daSemana(e, tecnicas, hoje), { ids: ids.slice(0, 10), feito: false, dias: 27, diario: false });
+  assert.equal(S.daSemana({ progresso: Object.fromEntries(Object.entries(progresso).slice(0, 4)) }, tecnicas, hoje), null, 'pouca técnica feita');
+  assert.equal(S.daSemana({ ...e, pausas: { '2027-01-04': { ativa: true } } }, tecnicas, hoje), null);
+  const itens = (l, r = 'fez') => l.map((id) => ({ id, r })), com = (simulados) => S.daSemana({ ...e, jogos: { simulados } }, tecnicas, hoje);
+  const semana = com([{ id: 'a', ts: 1, data: '2027-01-04', itens: itens(ids.slice(0, 10)) }]);
+  assert.equal(semana.feito, true);
+  assert.deepEqual(semana.ids.slice(0, 4), ids.slice(10), 'as demonstradas vão para o fim da fila');
+  assert.equal(com([{ id: 'a', ts: 1, data: '2027-01-03', itens: itens(ids.slice(0, 10)) }]).feito, false, 'o de domingo passado não vale para esta semana');
+  assert.equal(com([{ id: 'a', ts: 1, data: '2027-01-05', itens: itens(ids.slice(0, 4)) }]).feito, false, 'encerrar com quatro não cumpre');
+  assert.equal(com(ids.slice(0, 6).map((id, i) => ({ id: 'r' + i, ts: i, data: '2027-01-05', roleta: true, itens: itens([id]) }))).feito, false, 'roleta não é simulado');
+  const todas = Object.fromEntries(roteiro.map((t) => [t.id, p('2026-12-10')])), reta = (dias, simulados = []) => S.daSemana({ progresso: todas, jogos: { simulados }, config: { exame: { data: somarDias(hoje, dias) } } }, tecnicas, hoje);
+  assert.deepEqual([reta(20).ids.length, reta(20).diario, reta(7).ids.length, reta(7).diario, reta(0), reta(-1).diario], [20, false, 15, true, null, false]);
+  assert.equal(reta(5, [{ id: 'a', ts: 1, data: '2027-01-05', itens: itens(ids) }]).feito, false, 'na reta final, o de ontem não vale para hoje');
+  assert.equal(com([{ id: 'a', ts: 1, data: '2026-12-31', itens: itens([ids[13]], 'travou') }]).ids[0], ids[13], 'o que travou vem primeiro');
 });
