@@ -132,10 +132,10 @@ test('relatório do mês: cada público recebe a sua parte, sem dado pessoal nem
 });
 const RT=await import('../../jornada/src/regras/reta.ts'), ES=await import('../../jornada/src/regras/ese.ts'), AN=await import('../../jornada/src/regras/ano.ts');
 test('semana do exame: todas as obrigatórias passam antes da antevéspera, e o fim é leve',()=>{
-  const l=Array.from({length:6},(_,i)=>({id:'T'+i,nome:'Técnica '+i,dominada:i<2})), dias=[7,6,5,4,3,2,1,0].map(f=>RT.planejarReta(f,l,true));
+  const l=Array.from({length:6},(_,i)=>({id:'T'+i,nome:'Técnica '+i,feita:i<2})), dias=[7,6,5,4,3,2,1,0].map(f=>RT.planejarReta(f,l,true));
   assert.deepEqual([RT.faltaPouco(null,H),RT.faltaPouco(somarDias(H,8),H),RT.faltaPouco(somarDias(H,7),H),RT.faltaPouco(H,H),RT.faltaPouco(d(1),H)],[null,null,7,0,null]);
   assert.equal(new Set(dias.flatMap(x=>x.tecnicas.map(t=>t.id))).size,6);
-  assert.ok(dias[0].tecnicas.every(t=>!t.dominada),'o que falta vem primeiro');
+  assert.ok(dias[0].tecnicas.every(t=>!t.feita),'o que falta vem primeiro');
   assert.ok(dias.slice(-2).every(x=>!x.tecnicas.length));
   assert.ok(dias[0].comida.includes('Pare o corte') && !RT.planejarReta(5,l,false).comida.includes('corte'));
   assert.deepEqual(RT.planejarReta(4,[],false).tecnicas,[]);

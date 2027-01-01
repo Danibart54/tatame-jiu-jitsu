@@ -1,4 +1,5 @@
 // O que estudar hoje: a técnica em destaque, as sugestões e a fila do quiz pré-aula.
+import { descansa, feita } from './descanso.js';
 import { lerLocal, gravarLocal } from '../nucleo/armazenamento.js';
 import { base, nomeBloco, serveNoFoco, tecnica } from '../nucleo/dados.js';
 import { hoje, inicioSemana, rodizioDiario } from '../nucleo/datas.js';
@@ -43,9 +44,9 @@ export function selecaoDoDia(planoId, data = hoje(), perfil = perfilDiario()) {
   const feitas = new Set(E.analisesDoDia(data).map(a => a.tecnicaId));
   const foco = ordenarPorPerfil(base.tecnicas.filter(t => serveNoFoco(t, config.foco)), perfil);
   // Já passou no quiz? Não volta ao destaque nem ao rodízio (pedido do dono, 01/01/2027): quem cobra são as revisões.
-  const passou = id => { const p = E.obter().progresso?.[id]; return !!p && (p.aprovacoes > 0 || !!p.dominada); };
+  const passou = id => feita(E.obter().progresso?.[id]), descansando = id => descansa(E.obter().progresso?.[id], data);
   const naOrdem = rodizioDiario(foco, data, 7).filter(t => !feitas.has(t.id)), novas = naOrdem.filter(t => !passou(t.id));
-  const disponiveis = novas.length ? novas : naOrdem;
+  const disponiveis = novas.length ? novas : naOrdem.filter(t => !descansando(t.id));
   // Uma vaga do rodízio aproveita dificuldades recentes sem mudar o destaque ou a meta.
   const pausa = E.obter().pausas?.[inicioSemana(data)]?.ativa;
   const sinais = pausa ? [] : orientarAluno(E.obter(), base.tecnicas, data, Infinity).sugestoes
@@ -59,6 +60,8 @@ export function selecaoDoDia(planoId, data = hoje(), perfil = perfilDiario()) {
   function incluir(id, motivo) {
     const t = tecnica(id);
     if (!t || feitas.has(id) || opcoes.has(id)) return;
+    // Passou há menos de 30 dias: só volta se a pessoa escolheu para hoje.
+    if (t !== plano && descansando(id)) return;
     if (t !== plano && !serveNoFoco(t, config.foco)) return;
     if (motivo === 'Plano do exame' && motivos.has(id)) motivo += ' · ' + motivos.get(id);
     opcoes.set(id, { id, motivo });

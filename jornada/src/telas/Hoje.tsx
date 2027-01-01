@@ -37,7 +37,7 @@ function CartaoTatame({ dia, agora }: { dia: Dia; agora: boolean }) {
       : <><p className="num vago">Sem treino <span className="de">{agora ? 'até agora' : 'neste dia'}</span></p><button type="button" className="botao" data-treino onClick={() => registrarTreino(dia)}><Icone n="mais" />Registrar treino</button></>}
     <div className="medidor"><div className="linha entre"><span>Análises</span><span><strong>{n}</strong>{agora && ` de ${m.total}`}</span></div>{agora && <Trilho f={m.feitas / m.total} />}</div>
     {foco && <a className="atalho" href={`/#/tecnica/${foco.id}`}><span><strong>{foco.nome}</strong><span className="apoio">{foco.motivo}</span></span><Icone n="seta" /></a>}
-    {exame && <p className="apoio">{exame.data === dia ? 'O exame é hoje.' : `Exame em ${plural(diferencaDias(dia, exame.data), 'dia', 'dias')}.`} {(() => { const p = T.prontidao(); return `${p.obrigatorias.length - p.faltam.length} de ${p.obrigatorias.length} obrigatórias dominadas.`; })()}</p>}
+    {exame && <p className="apoio">{exame.data === dia ? 'O exame é hoje.' : `Exame em ${plural(diferencaDias(dia, exame.data), 'dia', 'dias')}.`} {(() => { const p = T.prontidao(); return `${p.obrigatorias.length - p.faltam.length} de ${p.obrigatorias.length} obrigatórias feitas.`; })()}</p>}
   </section>;
 }
 

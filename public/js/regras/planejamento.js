@@ -1,4 +1,5 @@
 // Agenda de estudo local. O exame tem plano próprio em exame.js.
+import { descansa } from './descanso.js';
 import { deChave, diferencaDias, inicioSemana, somarDias } from '../nucleo/datas.js';
 import { FAIXAS, finalizacoesSofridas } from './rolas.js';
 import { serveNoFoco } from '../nucleo/dados.js';
@@ -72,7 +73,7 @@ export function agendaSemanal(estado, tecnicas, hoje, preferenciasSalvas) {
       if (prioridade.has(t.id)) return 2;
       if (p.meta === 'campeonato' && faltam <= 14 && conhecidas(t)) return 3;
       if (p.meta === 'campeonato' && faltam <= 21 && ['sair','proteger'].includes(t.objetivo_tipo)) return 4;
-      return progresso(t).dominada ? 7 : 6;
+      return descansa(progresso(t), data) ? 8 : progresso(t).dominada ? 7 : 6;
     };
     const t = indice.get(fixo) ?? [...base].sort((a,b) =>
       (vistos.get(a.id) ?? -1) - (vistos.get(b.id) ?? -1) ||
@@ -85,7 +86,7 @@ export function agendaSemanal(estado, tecnicas, hoje, preferenciasSalvas) {
       final ? 'Revisão' : prioridade.has(t.id) ? 'Do seu histórico' : 'Estudo';
     dia.acao = p.meta === 'campeonato' ? (final ? 'Recorde a primeira ação antes de rever a ficha.' :
       'Escolha uma reação no laboratório e explique a decisão.') :
-      prioridades.find(s => s.id === t.id)?.acao ?? 'Revise o erro comum e faça o quiz.';
+      prioridades.find(s => s.id === t.id)?.acao ?? (descansa(progresso(t), data) ? 'O quiz está feito. Repita os passos no treino.' : 'Revise o erro comum e faça o quiz.');
     dia.destino = (p.meta === 'campeonato' && !final ? '#/laboratorio/' : '#/tecnica/') + t.id;
   }
   return {semanas,prazo};

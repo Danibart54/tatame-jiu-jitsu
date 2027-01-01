@@ -57,7 +57,8 @@ function sortear() {
   else return null;
   // Modos aleatórios respeitam o foco escolhido (kimono, sem kimono ou tudo).
   const foco = E.obter().config.foco;
-  pool = pool.filter((id) => serveNoFoco(tecnica(id), foco));
+  // Quem passou descansa 30 dias: não entra em sorteio.
+  pool = pool.filter((id) => serveNoFoco(tecnica(id), foco) && !E.descansaAte(id));
   const livres = pool.filter((id) => !fora.has(id));
   const lista = livres.length ? livres : pool.filter((id) => id !== s.atual);
   return lista.length ? lista[Math.floor(Math.random() * lista.length)] : null;
@@ -69,7 +70,8 @@ export function avancar() {
   sessao.youtubeId = null;
   if (sessao.modo === 'trilha') {
     const tr = base.trilhaPorId.get(sessao.trilhaId);
-    sessao.passo += 1;
+    // O próximo do percurso que não está descansando.
+    do sessao.passo += 1; while (E.descansaAte(sessao.percurso[sessao.passo]));
     sessao.atual = sessao.percurso[sessao.passo] ?? null;
     if (sessao.atual) {
       sessao.indice = tr.ids.indexOf(sessao.atual);
@@ -95,7 +97,7 @@ export function estudar(modo, opcoes, irPara) {
   comecos += 1;
   const id = iniciarSessao(modo, opcoes);
   if (!id && modo !== 'pre-aula') {
-    toast(modo === 'revisao-aleatoria' ? 'Estude algumas posições primeiro para usar a revisão.' : 'Nenhuma posição disponível neste modo.');
+    toast(modo === 'revisao-aleatoria' ? 'Nada para revisar: o que você passou descansa 30 dias.' : 'Nenhuma posição disponível neste modo.');
     sessao = null;
     return;
   }

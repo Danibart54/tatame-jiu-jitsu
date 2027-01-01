@@ -37,8 +37,8 @@ export function Ponta({ graus = 0, total = 3, estados, dominada, vazia, nova = -
 }
 export function PontaTecnica({ p, atual, tamanho = 'p' }: { p: any; atual?: boolean; tamanho?: 'p' | 'm' }) {
   const graus = grausTecnica(p);
-  const rotulo = p.dominada ? 'dominada, 4 de 4 graus' : p.aprovacoes ? `aprovada, ${graus} de 4 graus` : p.tentativas ? 'estudada, ainda não aprovada' : 'não estudada';
-  return <Ponta graus={graus} total={4} dominada={!!p.dominada} vazia={!p.tentativas} tamanho={tamanho} atual={atual} rotulo={atual ? `${rotulo}; próxima da trilha` : rotulo} />;
+  const rotulo = p.dominada ? 'dominada' : p.aprovacoes ? 'feita' : p.tentativas ? 'estudada, ainda não feita' : 'não estudada';
+  return <Ponta graus={graus} total={2} dominada={!!p.dominada} vazia={!p.tentativas} tamanho={tamanho} atual={atual} rotulo={atual ? `${rotulo}; próxima da trilha` : rotulo} />;
 }
 
 export const Barra = ({ parte, cheia }: { parte: number; cheia?: boolean }) => <span className={cx('barra', cheia && 'cheia')} aria-hidden="true"><span style={{ width: `${Math.max(0, Math.min(100, parte * 100))}%` }} /></span>;

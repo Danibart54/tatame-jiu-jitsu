@@ -1,4 +1,5 @@
 // Orientação por regras locais. A conversa existe apenas enquanto a tela está aberta.
+import { feita } from './descanso.js';
 import { sugestoesComFoco } from './foco.js';
 import { ataqueCitado, base, buscar, faseDe, guiasDefesa, serveNoFoco, tecnica, textoBusca } from '../nucleo/dados.js';
 import { interpretar } from '../nucleo/linguagem.js';
@@ -71,16 +72,16 @@ function porTema(q, estado) {
   return fichas.length ? { fichas, titulo: titulo + (posicao ? ' partindo de ' + posicao : '') } : null;
 }
 
-// Obrigatórias ainda não dominadas primeiro; depois, a ordem dos blocos do exame.
+// Obrigatórias que ainda não passaram no quiz primeiro; depois, a ordem dos blocos do exame.
 function paraExame(estado) {
   const p = id => estado.progresso?.[id] ?? {};
-  const faltam = base.tecnicas.filter(t => faseDe(t) === 'exame' && !p(t.id).dominada)
-    .sort((a, b) => Number(!!b.obrigatoria) - Number(!!a.obrigatoria) || Number(!!p(a.id).aprovacoes) - Number(!!p(b.id).aprovacoes) || a.bloco - b.bloco);
+  const faltam = base.tecnicas.filter(t => faseDe(t) === 'exame' && !feita(p(t.id)))
+    .sort((a, b) => Number(!!b.obrigatoria) - Number(!!a.obrigatoria) || a.bloco - b.bloco);
   const obrigatorias = faltam.filter(t => t.obrigatoria).length;
-  if (!faltam.length) return { texto: 'Você já dominou todas as técnicas do roteiro do exame. Mantenha as revisões em dia.' };
+  if (!faltam.length) return { texto: 'Todas as técnicas do roteiro do exame estão feitas. Faça um exame simulado para provar no corpo.' };
   return {
-    texto: obrigatorias ? `Comece pelas obrigatórias. ${obrigatorias === 1 ? 'Falta 1' : 'Faltam ' + obrigatorias} para dominar, e no exame elas eliminam.`
-      : `As obrigatórias estão dominadas. Restam ${faltam.length} técnicas do roteiro.`,
+    texto: obrigatorias ? `Comece pelas obrigatórias. ${obrigatorias === 1 ? 'Falta 1' : 'Faltam ' + obrigatorias} para passar no quiz, e no exame elas eliminam.`
+      : `As obrigatórias estão feitas. Restam ${faltam.length} técnicas do roteiro.`,
     fontes: faltam.slice(0, 3),
     contexto: { id: faltam[0].id, opcoes: faltam.slice(1, 3).map(t => t.id) },
   };

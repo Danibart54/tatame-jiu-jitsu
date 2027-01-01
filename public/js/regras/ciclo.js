@@ -1,5 +1,6 @@
 // Ciclo de duas semanas: um tema, seis técnicas, dois dias em cada uma e dois para rever.
 // Entra no foco do dia depois do plano escolhido e do golpe sofrido. Não muda meta, revisões nem domínio.
+import { descansa } from './descanso.js';
 import { serveNoFoco } from '../nucleo/dados.js';
 import { diferencaDias, somarDias } from '../nucleo/datas.js';
 import { finalizacoesSofridas } from './rolas.js';
@@ -21,12 +22,12 @@ export function montarCiclo(estado, tecnicas, temaId) {
   return tecnicas.filter((t) => tema.blocos.includes(t.bloco) && serveNoFoco(t, estado.config?.foco))
     .sort((a, b) => peso(a) - peso(b) || tema.blocos.indexOf(a.bloco) - tema.blocos.indexOf(b.bloco) || a.nivel - b.nivel || a.id.localeCompare(b.id)).slice(0, TECNICAS).map((t) => t.id);
 }
-/** O que foi feito com cada técnica entre dois dias: passou no quiz, foi tentada e saiu no treino. */
+/** O que foi feito com cada técnica entre dois dias: passou no quiz (ou passou há menos de 30 dias), foi tentada e saiu no treino. */
 function andamento(estado, ids, desde, ate) {
   const dentro = (x) => x.data >= desde && x.data <= ate, treinos = (estado.treinos ?? []).filter(dentro), analises = (estado.analises ?? []).filter(dentro);
   return ids.map((id) => {
     const saiu = treinos.filter((t) => (t.placar?.eu ?? []).some((x) => x.tecnicaId === id) || (t.plano?.tecnicaId === id && t.plano.testou === 'saiu')).length;
-    return { id, quiz: analises.some((a) => a.tecnicaId === id && a.aprovada), saiu,
+    return { id, quiz: analises.some((a) => a.tecnicaId === id && a.aprovada) || descansa(estado.progresso?.[id], ate), saiu,
       treino: saiu > 0 || treinos.some((t) => (t.tecnicaIds ?? []).includes(id) || (t.naoFuncionouIds ?? []).includes(id) || (t.plano?.tecnicaId === id && ['quase', 'nao'].includes(t.plano.testou))) };
   });
 }

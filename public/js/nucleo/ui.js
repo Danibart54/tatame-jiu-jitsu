@@ -38,21 +38,19 @@ export function pontaHtml({ graus = 0, total = 3, hoje = false, erro = [], estad
 }
 
 /**
- * Graus de uma técnica (0 a 4), só a partir do progresso salvo (a regra não muda):
- * 1 pela primeira aprovação, +1 por revisão concluída (etapa − 1); dominada = 4.
+ * Graus de uma técnica (0 a 2), só a partir do progresso salvo: 1 = feita (passou no quiz), 2 = dominada (passou de novo depois de 30 dias).
  */
 export function grausTecnica(p) {
-  if (p.dominada) return 4;
-  return (p.aprovacoes >= 1 ? 1 : 0) + (p.revisao ? Math.max(0, p.revisao.etapa - 1) : 0);
+  return p.dominada ? 2 : p.aprovacoes >= 1 ? 1 : 0;
 }
 
-/** Ponta de uma técnica para listas e trilhas (4 graus). */
+/** Ponta de uma técnica para listas e trilhas (2 graus). */
 export function pontaTecnicaHtml(p, { atual = false, tamanho = 'p' } = {}) {
   const graus = grausTecnica(p);
-  const rotulo = p.dominada ? 'dominada, 4 de 4 graus'
-    : p.aprovacoes ? `aprovada, ${graus} de 4 graus`
-      : p.tentativas ? 'estudada, ainda não aprovada' : 'não estudada';
-  return pontaHtml({ graus, total: 4, dominada: !!p.dominada, vazia: !p.tentativas, tamanho, rotulo: atual ? `${rotulo}; próxima da trilha` : rotulo, classe: atual ? 'atual' : '' });
+  const rotulo = p.dominada ? 'dominada'
+    : p.aprovacoes ? 'feita'
+      : p.tentativas ? 'estudada, ainda não feita' : 'não estudada';
+  return pontaHtml({ graus, total: 2, dominada: !!p.dominada, vazia: !p.tentativas, tamanho, rotulo: atual ? `${rotulo}; próxima da trilha` : rotulo, classe: atual ? 'atual' : '' });
 }
 
 /** Ícones de traço usados nas telas (decorativos: o significado fica no texto). */

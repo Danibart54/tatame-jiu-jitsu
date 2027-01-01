@@ -1,3 +1,4 @@
+import { descansa } from './descanso.js';
 import { finalizacoesSofridas } from './rolas.js';
 // A orientação é derivada dos registros do próprio aparelho. Não altera o plano,
 // o agendamento de revisões, a sequência nem os registros do aluno.
@@ -69,7 +70,8 @@ export function proporMissao(jogo, { treinos, analises, progresso, data }) {
   if (!jogo?.defesaId) return null;
   const id = jogo.defesaId;
   const revisao = progresso[id]?.revisao?.proxima;
-  const quiz = analises.some(a => a.tecnicaId === id && a.aprovada &&
+  // Passou há menos de 30 dias: o quiz já está feito, falta a prática.
+  const quiz = descansa(progresso[id], data) || analises.some(a => a.tecnicaId === id && a.aprovada &&
     posterior(jogo, a.data, a.ts, data) && (!revisao || revisao > data || a.data >= revisao));
   const pratica = treinos.some(t => t.plano?.tecnicaId === id &&
     ['quase', 'saiu'].includes(t.plano.testou) && posterior(jogo, t.data, Date.parse(t.criadoEm), data));

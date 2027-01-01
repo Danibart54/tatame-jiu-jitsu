@@ -44,7 +44,7 @@ function Estudo({ t, comecar }: { t: any; comecar: (q: Quiz) => void }) {
   const oficial = t.videos.some((v: any) => v.youtube_id === video);
   const avisos = [
     E.erradasDaUltima(t.id).length > 0 && 'O quiz prioriza as perguntas que você errou e que se aplicam a esta análise.',
-    E.ehRevisaoFinal(t.id) && 'Revisão de 7 dias: 1 das 5 perguntas é de uma técnica vizinha e conta para aprovar.',
+    E.ehRevisaoFinal(t.id) && 'Faz 30 dias que você passou: 1 das 5 perguntas é de uma técnica vizinha e conta para aprovar.',
     !E.primeiraDoDia(t.id) && 'Você já analisou esta posição hoje: esta tentativa é treino e não soma na sequência de análises.',
     video !== undefined && !oficial && (video ? 'Com seu vídeo pessoal, o quiz usa perguntas gerais da técnica.' : 'Sem vídeo disponível, o quiz usa perguntas gerais da técnica.'),
   ].filter(Boolean);
@@ -57,7 +57,7 @@ function Estudo({ t, comecar }: { t: any; comecar: (q: Quiz) => void }) {
     if (!vivo.current || sessaoAtual() !== s || s.atual !== t.id) return;
     setAbrindo(false);
     const youtubeId = navigator.onLine ? s.youtubeId ?? null : null;
-    // As erradas da última vez primeiro; na revisão de 7 dias, uma de técnica vizinha. As alternativas trocam de lugar a cada tentativa,
+    // As erradas da última vez primeiro; na volta de 30 dias, uma de técnica vizinha. As alternativas trocam de lugar a cada tentativa,
     // e `original` guarda de onde cada uma veio, para achar a explicação dela.
     const perguntas = E.montarQuiz(t, { diaPreAula: s.modo === 'pre-aula' ? s.data : undefined, youtubeId, prioridade: perfil?.prioridade, semVideo: !youtubeId } as any)
       .map((p: any) => ({ ...p, ordem: embaralhar(p.alternativas.map((texto: string, i: number) => ({ texto, certa: i === p.correta, original: i }))) }));

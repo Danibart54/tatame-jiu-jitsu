@@ -11,12 +11,12 @@ test('a folha do exame traz o roteiro inteiro, com as obrigatórias na frente de
   for (const b of f) { const o = b.itens.map((t) => t.obrigatoria); assert.ok(o.lastIndexOf(true) < Math.max(1, o.filter(Boolean).length), 'obrigatória no meio do bloco'); }
   assert.equal(folhaDoExame(tecnicas, {}, 'obrigatorias').flatMap((b) => b.itens).length, 6);
 });
-test('a situação vem do estudo, e o filtro do que falta tira só a dominada', () => {
-  assert.deepEqual([undefined, { tentativas: 1 }, { tentativas: 1, revisao: { etapa: 1 } }, { dominada: true, revisao: null }].map(situacaoDe), ['nova', 'vista', 'revisao', 'dominada']);
-  const p = { [roteiro[0].id]: { dominada: true, tentativas: 4 }, [roteiro[1].id]: { tentativas: 1 } }, falta = folhaDoExame(tecnicas, p, 'falta').flatMap((b) => b.itens);
-  assert.equal(falta.length, roteiro.length - 1);
+test('a situação vem do estudo, e o filtro do que falta tira o que já passou no quiz', () => {
+  assert.deepEqual([undefined, { tentativas: 1 }, { tentativas: 1, aprovacoes: 1, revisao: { etapa: 2 } }, { dominada: true, revisao: null }].map(situacaoDe), ['nova', 'vista', 'feita', 'dominada']);
+  const p = { [roteiro[0].id]: { dominada: true, tentativas: 4 }, [roteiro[1].id]: { tentativas: 1 }, [roteiro[2].id]: { tentativas: 1, aprovacoes: 1 } }, falta = folhaDoExame(tecnicas, p, 'falta').flatMap((b) => b.itens);
+  assert.equal(falta.length, roteiro.length - 2);
   assert.ok(falta.every((t) => SITUACOES[t.situacao]) && !falta.some((t) => t.id === roteiro[0].id));
   const texto = textoDaFolha(folhaDoExame(tecnicas, p), (b) => `Bloco ${b}`);
-  assert.equal((texto.match(/\[x\]/g) ?? []).length, 1);
+  assert.equal((texto.match(/\[x\]/g) ?? []).length, 2);
   assert.ok(!/undefined|null/.test(texto));
 });

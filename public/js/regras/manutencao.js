@@ -1,10 +1,11 @@
 // Conferência das obrigatórias dominadas: 45 dias depois da última prova e uma vez perto do exame.
 // Tudo sai de `ultima`. Não grava em `revisao`: ali a técnica dominada ficaria vencida para sempre.
+import { DESCANSO } from './descanso.js';
 import { diferencaDias, somarDias } from '../nucleo/datas.js';
 
 export const INTERVALO = 45;
 export const POR_DIA = 2;
-// Perto do exame: começa 21 dias antes e para 11 antes, para quem errar ainda refazer 1, 3 e 7 dias.
+// Perto do exame: começa 21 dias antes e para 11 antes, para quem errar ainda ter tempo de refazer. Nunca antes dos 30 dias de descanso.
 export const JANELA = { abre: 21, fecha: 11 };
 
 const data = (d) => (typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) && somarDias(d, 0) === d ? d : null);
@@ -13,6 +14,7 @@ const data = (d) => (typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) && som
 export function devida(p, hoje, exame = null) {
   if (p?.dominada !== true) return false;
   const ultima = data(p.ultima) ?? data(p.dominadaEm);
+  if (ultima && diferencaDias(ultima, hoje) < DESCANSO) return false;
   if (exame) {
     const faltam = diferencaDias(hoje, exame);
     if (faltam < JANELA.fecha) return false;

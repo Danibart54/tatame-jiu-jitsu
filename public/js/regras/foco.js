@@ -1,5 +1,6 @@
 // Uma só escolha por dia. A tela Hoje, as missões e o Professor particular mostram o mesmo foco.
 // Só lê os registros: não altera plano, revisões, metas nem histórico.
+import { feita as passouNoQuiz } from './descanso.js';
 import { guiasDefesa, serveNoFoco } from '../nucleo/dados.js';
 import { diferencaDias, somarDias } from '../nucleo/datas.js';
 import { cicloAtivo } from './ciclo.js';
@@ -30,7 +31,7 @@ function focoDaDefesa(defesa, nome) {
     ...defesa, ataqueId: jogo.ataqueId, id: jogo.defesaId ?? jogo.ataqueId, desde: jogo.ultima,
     tipo: jogo.defesaId ? 'defesa' : 'orientacao', ...(guia ? { guiaId: guia.id } : {}),
     motivo: `Você registrou “${nome(jogo.ataqueId)}” contra você ${jogo.vezes === 1 ? '1 vez' : jogo.vezes + ' vezes'} nos últimos 30 dias.`,
-    acao: jogo.defesaId ? 'Acerte o quiz da defesa e teste com orientação no treino.'
+    acao: jogo.defesaId ? defesa.missao.quiz ? 'O quiz da defesa está feito. Falta testar com orientação no treino.' : 'Acerte o quiz da defesa e teste com orientação no treino.'
       : guia ? 'Leia os três passos do guia e teste devagar no próximo treino.'
         : 'Mostre a situação ao seu professor e peça uma opção de defesa.',
   };
@@ -58,7 +59,7 @@ function porFazer(lista, estado, data) {
     const antes = ultima.get(a.tecnicaId);
     if (!antes || a.data > antes.data || (a.data === antes.data && (a.ts ?? 0) >= (antes.ts ?? 0))) ultima.set(a.tecnicaId, a);
   }
-  const feita = id => { const a = ultima.get(id), p = estado.progresso?.[id]; return a ? !!a.aprovada : !hoje.has(id) && !!(p?.aprovacoes > 0 || p?.dominada); };
+  const feita = id => { const a = ultima.get(id), p = estado.progresso?.[id]; return a ? !!a.aprovada : !hoje.has(id) && passouNoQuiz(p); };
   return lista.filter(x => x.tipo !== 'revisao' && !feita(x.id));
 }
 

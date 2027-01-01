@@ -1,10 +1,11 @@
 // Plano até o dia do exame. Só lê os registros: não cria treino, não muda revisão nem meta.
+import { descansa, feita } from './descanso.js';
 import { ultimos } from './simulado.js';
 import { conferencias } from './manutencao.js';
 import { deChave, diferencaDias, hoje as dataHoje, inicioSemana, somarDias } from '../nucleo/datas.js';
 
-// Quem faz o primeiro quiz até aqui ainda consegue as revisões de 1, 3 e 7 dias antes do exame.
-export const FOLGA_REVISOES = 12;
+// Técnica nova vai até uma semana antes: sobra tempo para refazer o que errar.
+export const FOLGA = 7;
 export const RETA_FINAL = 7;
 export const REFORCO_DIA = 5;
 /** Quizzes por dia que o plano pede, somando novas, revisões e conferências. 0 = sem limite. */
@@ -30,7 +31,7 @@ export const exameAtivo = (estado, hoje = dataHoje()) => {
 
 /**
  * Divide por semana o que falta estudar do roteiro.
- * Toda técnica passa pelo quiz uma vez; as três revisões são cobradas das obrigatórias e do que foi errado.
+ * Toda técnica passa pelo quiz uma vez. Quem passou está feita e descansa 30 dias; volta o que foi errado e a obrigatória que completou o descanso.
  */
 export function planoExame(estado, tecnicas, hoje = dataHoje()) {
   const exame = exameAtivo(estado, hoje);
@@ -54,7 +55,7 @@ export function planoExame(estado, tecnicas, hoje = dataHoje()) {
   const pendentes = roteiro.filter((t) => !p(t.id).tentativas).sort(ordem);
 
   const total = diferencaDias(desde, data);
-  const prazoIdeal = total >= 2 * FOLGA_REVISOES ? somarDias(data, -FOLGA_REVISOES) : somarDias(desde, Math.floor(total / 2));
+  const prazoIdeal = total >= 2 * FOLGA ? somarDias(data, -FOLGA) : somarDias(desde, Math.floor(total / 2));
   // Passou do prazo com técnica por ver: cabe só a primeira leitura, até a antevéspera.
   const atrasado = hoje > prazoIdeal && pendentes.length > 0;
   const pausada = (d) => !!estado.pausas?.[inicioSemana(d)]?.ativa;
@@ -63,7 +64,7 @@ export function planoExame(estado, tecnicas, hoje = dataHoje()) {
     for (let d = de; d <= ate; d = somarDias(d, 1)) if (dias.includes(deChave(d).getDay()) && !pausada(d)) n++;
     return n;
   };
-  // Não coube no limite diário até o prazo das revisões: técnica nova segue até a antevéspera. As obrigatórias já foram na frente.
+  // Não coube no limite diário até a última semana: técnica nova segue até a antevéspera. As obrigatórias já foram na frente.
   const apertado = !atrasado && pendentes.length + novasDeHoje.length > diasDeEstudo(hoje, prazoIdeal) * teto;
   const limite = atrasado || apertado ? somarDias(data, -2) : prazoIdeal;
   const menor = (a, b) => (a < b ? a : b), maior = (a, b) => (a > b ? a : b);
@@ -110,16 +111,16 @@ export function planoExame(estado, tecnicas, hoje = dataHoje()) {
   const praticou = ultimos(estado.jogos?.simulados);
   const travou = (t) => praticou.has(t.id) && praticou.get(t.id).r !== 'fez';
   const reforco = pendentes.length || novasDeHoje.length || !diaDeEstudo ? [] : estudadas
-    .filter((t) => p(t.id).ultima !== hoje && !revisoes.includes(t) && !conferir.includes(t))
-    .sort((a, b) => Number(travou(b)) - Number(travou(a)) || Number(!!b.obrigatoria && !p(b.id).dominada) - Number(!!a.obrigatoria && !p(a.id).dominada) ||
+    .filter((t) => p(t.id).ultima !== hoje && !descansa(p(t.id), hoje) && !revisoes.includes(t) && !conferir.includes(t))
+    .sort((a, b) => Number(travou(b)) - Number(travou(a)) || Number(!!b.obrigatoria && !feita(p(b.id))) - Number(!!a.obrigatoria && !feita(p(a.id))) ||
       acerto(a) - acerto(b) || (p(a.id).ultima ?? '').localeCompare(p(b.id).ultima ?? ''))
     .slice(0, Math.max(0, REFORCO_DIA - feitasHoje - revisoes.length - conferir.length));
   const obrigatorias = roteiro.filter((t) => t.obrigatoria);
 
   return {
     ...exame, prazo: diferencaDias(hoje, data), limite, atrasado, apertado, semLugar, fora: fora.map((t) => t.id), semanas,
-    total: roteiro.length, estudadas: estudadas.length, pendentes: pendentes.length,
-    obrigatorias: obrigatorias.length, dominadas: obrigatorias.filter((t) => p(t.id).dominada).length,
+    total: roteiro.length, estudadas: estudadas.length, feitas: roteiro.filter((t) => feita(p(t.id))).length, pendentes: pendentes.length,
+    obrigatorias: obrigatorias.length, obrigatoriasFeitas: obrigatorias.filter((t) => feita(p(t.id))).length,
     porDia: somaDias ? Math.ceil(aDividir / somaDias) : 0,
     hoje: { estudo: diaDeEstudo, novas: novasHoje, feitas: novasDeHoje.length, revisoes, conferir, opcionais, reforco,
       fila: [...revisoes, ...conferir, ...novasHoje, ...reforco].map((t) => t.id) },

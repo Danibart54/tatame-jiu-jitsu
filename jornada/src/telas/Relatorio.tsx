@@ -91,7 +91,7 @@ export function Plano({inicio}:{inicio:string}){
       <p>{p.diferenca==null?`Ainda não dá para dizer. Preciso de 6 treinos depois de bater o carboidrato e 6 depois de ficar abaixo; você tem ${p.nCom} e ${p.nSem}.`:`De 0 a 2, sua energia ficou em ${n1(p.com!)} quando bateu o carboidrato da véspera (${dias_(p.nCom)}) e em ${n1(p.sem!)} quando ficou abaixo (${dias_(p.nSem)}). O sono e a força do treino também pesam.`}</p>
     </details>
     <details className="cartao"><summary>Exame e meta de peso</summary>
-      <p>{exame.pronto?'Você já estudou o que o exame pede':'Preparação em andamento'}: {exame.estudadas} de {exame.total} técnicas estudadas. {exame.faltam.length===1?'Falta 1 obrigatória':`Faltam ${exame.faltam.length} obrigatórias`}.</p>
+      <p>{exame.pronto?'Você já estudou o que o exame pede':'Preparação em andamento'}: {exame.feitas} de {exame.total} técnicas feitas. {exame.faltam.length===1?'Falta 1 obrigatória':`Faltam ${exame.faltam.length} obrigatórias`}.</p>
       <p>{prazo && r.estado!=='dor'?'Cerca de '+prazo+' semanas até '+n1(perfil.metaPeso)+' kg, se o ritmo do plano se mantiver.':'Sem previsão para o peso agora.'}</p>
     </details>
     <Fotos/>

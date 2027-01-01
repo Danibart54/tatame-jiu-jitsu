@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { conferencias, devida, INTERVALO, JANELA, POR_DIA } from '../../public/js/regras/manutencao.js';
 import { planoExame, REFORCO_DIA } from '../../public/js/regras/exame.js';
 import { deChave, somarDias } from '../../public/js/nucleo/datas.js';
+import { DESCANSO } from '../../public/js/regras/descanso.js';
 import { base } from '../../public/js/nucleo/dados.js';
 import * as E from '../../public/js/nucleo/estado.js';
 import { selecaoDoDia } from '../../public/js/regras/dia.js';
@@ -25,12 +26,13 @@ test('volta 45 dias depois da última prova, só se dominada', () => {
   assert.equal(devida({ dominada: true, dominadaEm: '2026-12-30' }, '2027-01-01'), false);
 });
 
-test('perto do exame: uma prova entre 21 e 11 dias antes, nada depois', () => {
+test('perto do exame: uma prova entre 21 e 11 dias antes, nunca antes dos 30 de descanso', () => {
   const abre = somarDias(exame, -JANELA.abre), fecha = somarDias(exame, -JANELA.fecha), ontem = somarDias(abre, -1);
   assert.equal(devida(boa(somarDias(ontem, -3)), ontem, exame), false);
-  assert.equal(devida(boa(ontem), abre, exame), true);
+  assert.equal(devida(boa(ontem), abre, exame), false, 'passou ontem: descansa');
+  assert.equal(devida(boa(somarDias(abre, -DESCANSO)), abre, exame), true);
   assert.equal(devida(boa(abre), fecha, exame), false, 'já provou dentro da janela');
-  assert.equal(devida(boa(ontem), fecha, exame), true);
+  assert.equal(devida(boa(somarDias(fecha, -DESCANSO)), fecha, exame), true);
   assert.equal(devida(boa('2026-01-01'), somarDias(fecha, 1), exame), false);
 });
 
@@ -52,7 +54,7 @@ test('plano do exame: ocupa a vaga do reforço, respeita dia livre e semana em p
   assert.equal(planoExame(livre, tecnicas, dia).hoje.conferir.length, 0);
 });
 
-test('quem cumpre o plano chega ao exame com as seis provadas na reta final, sem pico', () => {
+test('quem cumpre o plano chega ao exame com as seis provadas há pouco, sem pico', () => {
   const e = comExame(todas('2026-12-26')); let pior = 0, provas = 0;
   for (let d = '2026-12-27'; d < exame; d = somarDias(d, 1)) {
     const h = planoExame(e, tecnicas, d).hoje;
@@ -62,10 +64,10 @@ test('quem cumpre o plano chega ao exame com as seis provadas na reta final, sem
   }
   assert.ok(pior <= REFORCO_DIA);
   assert.ok(provas <= 24, 'conferências: ' + provas);
-  for (const t of obrigatorias) assert.ok(e.progresso[t.id].ultima >= somarDias(exame, -JANELA.abre), t.id);
+  for (const t of obrigatorias) assert.ok(e.progresso[t.id].ultima >= somarDias(exame, -JANELA.fecha - DESCANSO), t.id);
 });
 
-test('quiz de verdade: passar adia, errar volta às três revisões, sem exame aparece em Hoje', () => {
+test('quiz de verdade: passar adia, errar traz de volta amanhã, sem exame aparece em Hoje', () => {
   Object.assign(base, { tecnicas, porId: new Map(tecnicas.map((t) => [t.id, t])) });
   E.iniciar({ carregar: () => null, salvar() {} });
   const e = E.obter(); e.progresso.S01 = boa('2026-01-01'); e.progresso.S02 = boa('2026-01-01');
@@ -77,6 +79,6 @@ test('quiz de verdade: passar adia, errar volta às três revisões, sem exame a
   const r = E.registrarAnalise({ tecnicaId: 'S02', acertos: 2, total: 5, modo: 'exame' });
   assert.equal(E.obter().progresso.S02.dominada, false);
   assert.equal(E.obter().progresso.S02.revisao.etapa, 1);
-  assert.ok(JSON.stringify(r).includes('volta às três revisões'));
+  assert.ok(JSON.stringify(r).includes('volta para refazer amanhã'));
   assert.deepEqual(conferencias(E.obter(), tecnicas, E.obter().progresso.S01.ultima), []);
 });

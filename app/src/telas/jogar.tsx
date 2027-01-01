@@ -104,7 +104,7 @@ export function Baralho() {
   };
   return (
     <Tela estreita>
-      <Cabeca titulo="Meu baralho" voltar={['#/jogar', 'Jogar']}><p>Aprove uma técnica no quiz e ela vira carta. As revisões deixam a carta mais forte. Com a revisão vencida, ela fica cansada e gasta mais fôlego.</p></Cabeca>
+      <Cabeca titulo="Meu baralho" voltar={['#/jogar', 'Jogar']}><p>Aprove uma técnica no quiz e ela vira carta. Passar de novo deixa a carta mais forte. Quando o quiz volta e você não faz, ela fica cansada e gasta mais fôlego.</p></Cabeca>
       <div className="mb-3 flex flex-wrap items-center gap-3 rounded-peca bg-placa p-4 text-white"><span className="digito pt-1 text-5xl">{ids.length}<span className="text-[.5em] opacity-75">/{B.TAMANHO}</span></span><span className="flex-1 text-sm leading-snug">cartas{automatico ? ' escolhidas pelo app' : ''}</span><Botao tom="sol" className="!px-3 whitespace-nowrap" data-auto onClick={() => { E.salvarBaralho(B.montarSozinho(livres)); toast('Baralho montado.'); }}>Montar para mim</Botao></div>
       <p className="apoio">Faltou carta para uma posição? O parceiro empresta uma básica na hora. O mínimo são {B.MINIMO} cartas.</p>
       {[...grupos.values()].sort((a, b) => a.ordem - b.ordem).map((g) => <fieldset key={g.nome} className="cartas-grupo"><legend>{g.nome}</legend>{g.cartas.map((c: any) => { const t = tecnica(c.id); return (

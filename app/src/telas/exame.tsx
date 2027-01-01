@@ -50,8 +50,8 @@ function Semana({ s, i }: { s: any; i: number }) {
   }
   const resumo = s.pausa ? 'Semana em pausa' : s.fase !== 'Estudar' ? s.fase
     : `${n(s.novas.length, 'técnica', 'técnicas')}${s.feitas ? ` · ${s.feitas} já ${s.feitas === 1 ? 'vista' : 'vistas'}` : ''}`;
-  const texto = s.fase === 'Reta final' ? 'Só revisão: as obrigatórias e o que teve menos acertos. Nada novo.'
-    : s.fase === 'Revisar' ? 'Revisões do que você errou e das obrigatórias. O app escolhe pelo seu resultado.' : '';
+  const texto = s.fase === 'Reta final' ? 'Nada novo. Só refazer o que você errou, e provar no simulado o que já passou.'
+    : s.fase === 'Revisar' ? 'Refazer o que você errou. Quem já passou descansa.' : '';
   return (
     <li><Dobra aberta={i === 0} titulo={i === 0 ? 'Esta semana' : `${dataCurta(s.de)} a ${dataCurta(s.ate)}`} resumo={resumo}>
       {texto && !s.novas.length && <p className="apoio">{texto}</p>}
@@ -67,9 +67,9 @@ export function PlanoExame() {
   if (!p) return <div className="grid gap-4"><Peca><p className="m-0">Escolha a data do exame e os dias em que você estuda. O app divide o roteiro por semana.</p></Peca><ConviteSimulado /></div>;
   const pr = E.prontidaoExame();
   const avisos = [
-    p.atrasado && 'O prazo para ver técnica nova com as três revisões já passou. O plano agora cobre o que falta até a antevéspera.',
+    p.atrasado && 'O prazo para ver técnica nova com folga já passou. O plano agora cobre o que falta até a antevéspera.',
     p.semLugar ? `${n(p.semLugar, 'técnica não cabe', 'técnicas não cabem')} até o exame${p.teto ? `, com ${p.teto} quizzes por dia` : ' nos dias marcados'}. As obrigatórias já estão na frente. ${p.teto ? 'Marque mais dias ou aumente o limite' : 'Marque mais dias'}, ou siga assim e chegue bem no que couber.`
-      : p.apertado ? 'Para caber no seu limite, técnica nova segue até perto do exame. As obrigatórias vêm primeiro, a tempo das três revisões.'
+      : p.apertado ? 'Para caber no seu limite, técnica nova segue até perto do exame. As obrigatórias vêm primeiro, a tempo de refazer.'
       : p.porDia > MUITAS && p.pendentes > 0 && `São cerca de ${p.porDia} técnicas novas por dia de estudo. Com mais dias marcados, fica mais leve.`,
   ].filter(Boolean);
   return (
@@ -78,21 +78,21 @@ export function PlanoExame() {
         <h3 className="letreiro mb-1 text-[2rem]">{prazo(p)}</h3>
         <p className="mb-4 text-apoio">{dataLonga(p.data)}</p>
         <div className="grid gap-1.5">
-          <LinhaPlacar nome="Roteiro estudado" valor={p.estudadas} de={p.total} feito={p.estudadas === p.total} />
-          <LinhaPlacar nome="Obrigatórias dominadas" valor={p.dominadas} de={p.obrigatorias} feito={p.dominadas === p.obrigatorias} />
+          <LinhaPlacar nome="Técnicas feitas" valor={p.feitas} de={p.total} feito={p.feitas === p.total} />
+          <LinhaPlacar nome="Obrigatórias feitas" valor={p.obrigatoriasFeitas} de={p.obrigatorias} feito={p.obrigatoriasFeitas === p.obrigatorias} />
           <LinhaPlacar nome={`Acerto geral (meta ${pct(E.META_EXAME)})`} valor={pr.perguntas ? pct(pr.acerto) : '—'} feito={!!pr.perguntas && pr.acerto! >= E.META_EXAME} />
         </div>
       </Peca>
       {avisos.map((x) => <p key={x as string} role="note" className="exame-aviso m-0">{x}</p>)}
       <Peca nivel={4} titulo="Hoje" className="exame-hoje">
         <p>{resumoHoje(p)}</p>
-        {!!p.hoje.conferir.length && <p className="apoio"><strong>Ainda está na mão?</strong> {p.hoje.conferir.map((t: any) => t.nome).join(' e ')}. Você já dominou; é só para conferir. Sem passar no quiz, a técnica volta às três revisões.</p>}
+        {!!p.hoje.conferir.length && <p className="apoio"><strong>Ainda está na mão?</strong> {p.hoje.conferir.map((t: any) => t.nome).join(' e ')}. Você já dominou; é só para conferir. Sem passar no quiz, a técnica volta para refazer.</p>}
         <BotaoExame p={p} />
         {!!p.hoje.opcionais && <p className="apoio mt-3 mb-0">Se sobrar tempo, há mais {n(p.hoje.opcionais, 'revisão', 'revisões')} em <a href="#/hoje">Hoje</a>.</p>}
       </Peca>
       <ConviteSimulado />
       <Peca nivel={4} titulo="Semana a semana">
-        <p className="apoio">Cada técnica passa pelo quiz uma vez. As três revisões são cobradas das obrigatórias e do que você errar. Obrigatória dominada volta para conferir depois de 45 dias e perto do exame. O que ficar para trás se espalha pelos dias que restam, sem passar do limite.</p>
+        <p className="apoio">Passou no quiz com 4 acertos, a técnica está feita e o quiz descansa 30 dias. O que você errar volta no dia seguinte. Obrigatória volta uma vez depois do descanso. O que ficar para trás se espalha pelos dias que restam, sem passar do limite.</p>
         {p.fora.length > 0 && <Dobra titulo="O que não cabe" resumo={n(p.fora.length, 'técnica', 'técnicas')}><ul className="m-0 pl-5">{[...new Set<string>(p.fora.map((id: string) => nomeBloco(base.tecnicas.find((t: any) => t.id === id)!.bloco)))].map((nome) => <li key={nome}>{nome}</li>)}</ul></Dobra>}
         <ol className={cx('m-0 list-none divide-y divide-costura p-0')}>{p.semanas.map((s: any, i: number) => <Semana key={s.de} s={s} i={i} />)}</ol>
       </Peca>
