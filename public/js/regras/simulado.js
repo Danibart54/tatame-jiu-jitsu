@@ -1,6 +1,8 @@
 // Exame simulado: sorteio de técnicas do roteiro para demonstrar com o corpo. Quem avalia é o próprio aluno.
 // Não é quiz: não conta para a meta, as sequências, as revisões nem o domínio.
+import { diferencaDias, inicioSemana } from '../nucleo/datas.js';
 import { sorteador } from '../nucleo/sorteio.js';
+import { feita } from './descanso.js';
 
 export const TAMANHOS = { curto: 6, medio: 12, longo: 20 };
 const OBRIGATORIAS = { curto: 2, medio: 3, longo: 6 };
@@ -81,6 +83,30 @@ export function sortear(tecnicas, simulados, tamanho, chave) {
     for (const b of blocos) if (b[volta] && escolhidas.length < TAMANHOS[tamanho]) escolhidas.push(b[volta]);
   }
   return s.misturar(escolhidas).map((t) => t.id);
+}
+
+/** Técnicas por simulado: cresce com o que está parado há mais de duas semanas. Na reta final, um por dia, de 15. */
+export const SEMANAL = [10, 15, 20], DIARIO = 15, RETA = 7, MINIMO = 5;
+/**
+ * Simulado da semana: o que já passou no quiz e está há mais tempo sem ser visto (01/01/2027). O quiz descansa 30 dias; é aqui
+ * que se descobre o que sumiu. Vale qualquer simulado da semana, a partir de cinco técnicas. Não conta para meta nem sequência.
+ * Nos 7 dias antes do exame não há técnica nova: o simulado passa a ser diário, e é ele que evita chegar com técnica esquecida.
+ * Devolve { ids, feito, dias, diario } ou null, quando há pouca técnica feita, a semana está em pausa ou o exame é hoje. `dias` é o tempo da mais parada.
+ */
+export function daSemana(estado, tecnicas, hoje) {
+  const seg = inicioSemana(hoje), p = (t) => estado.progresso?.[t.id], simulados = estado.jogos?.simulados ?? [];
+  const exame = estado.config?.exame?.data, prazo = exame >= hoje ? diferencaDias(hoje, exame) : null, diario = prazo !== null && prazo <= RETA;
+  if (estado.pausas?.[seg]?.ativa || prazo === 0) return null;
+  const falhou = new Map([...ultimos(simulados)].filter(([, x]) => x.r !== 'fez')), demonstrada = new Map();
+  for (const s of simulados) for (const x of s.itens) if (!(demonstrada.get(x.id) >= s.data)) demonstrada.set(x.id, s.data);
+  const vista = (t) => [p(t).ultima ?? '', demonstrada.get(t.id) ?? ''].sort()[1];
+  const lista = tecnicas.filter((t) => t.bloco <= 10 && feita(p(t)));
+  if (lista.length < MINIMO) return null;
+  const feito = inteiros(simulados).filter((s) => s.data >= (diario ? hoje : seg) && s.data <= hoje).reduce((n, s) => n + s.itens.length, 0) >= MINIMO;
+  const paradas = lista.filter((t) => !vista(t) || diferencaDias(vista(t), hoje) > 14).length, tamanho = diario ? DIARIO : SEMANAL[paradas > 40 ? 2 : paradas > 20 ? 1 : 0];
+  const fila = [...lista].sort((a, b) => Number(falhou.has(b.id)) - Number(falhou.has(a.id)) || vista(a).localeCompare(vista(b)) || Number(!!b.obrigatoria) - Number(!!a.obrigatoria) || a.bloco - b.bloco || a.id.localeCompare(b.id)).slice(0, tamanho);
+  const antiga = fila.map(vista).filter(Boolean).sort()[0];
+  return { ids: fila.map((t) => t.id), feito, dias: antiga ? diferencaDias(antiga, hoje) : 0, diario };
 }
 
 /** Quanto do roteiro já foi demonstrado e quanto saiu inteiro na última vez. */

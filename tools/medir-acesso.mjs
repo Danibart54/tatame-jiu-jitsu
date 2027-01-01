@@ -1,5 +1,6 @@
-// Mede o app para quem usa leitor de tela, teclado, letra grande ou precisa de contraste. Passa por todas as telas nos dois temas.
+// Mede o app para quem usa leitor de tela, teclado, letra grande ou precisa de contraste. Passa por todas as telas dos três apps nos dois temas.
 // Uso: node tools/medir-acesso.mjs [--json]   (precisa de Chrome ou Edge). Falha se achar algo.
+import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { abrirNavegador, rotas } from './navegador.mjs';
 
@@ -31,7 +32,7 @@ const naPagina = function () {
     const chave = `${e.className}|${s.color}|${f}`; if (razao < (grande ? 3 : 4.5) && !vistos.has(chave)) { vistos.add(chave); ver(`contraste ${razao.toFixed(2)}`, e); }
   }
   // 5. Com o teclado, dá para ver onde está o foco.
-  const estilos = new Set(), marca = (e) => { const s = getComputedStyle(e); return [s.outlineStyle === 'none' || s.outlineWidth === '0px' ? '' : s.outlineColor, s.boxShadow, s.borderColor, s.backgroundColor].join('|'); };
+  const estilos = new Set(), uma = (e) => { const s = getComputedStyle(e); return [s.outlineStyle === 'none' || s.outlineWidth === '0px' ? '' : s.outlineColor, s.boxShadow, s.borderColor, s.backgroundColor].join('|'); }, marca = (e) => uma(e) + (e.matches('input') ? uma(e.parentElement) : ''); // o campo pode mostrar o foco na moldura dele
   for (const e of document.querySelectorAll('header button, header a, nav a, main button, main a, main input:not([type=hidden]), main select, main textarea, main summary, main [tabindex="0"]')) {
     if (!visivel(e) || e.disabled || estilos.has(e.tagName + e.className)) continue; estilos.add(e.tagName + e.className);
     document.activeElement?.blur(); const sem = marca(e); e.focus({ preventScroll: true }); if (document.activeElement === e && marca(e) === sem) ver('foco do teclado não aparece', e);
@@ -41,6 +42,11 @@ const naPagina = function () {
 };
 /* A página cabe em 320 px, o que equivale a zoom de 400% no computador e letra grande no celular? */
 const SOBRA = `(()=>{const L=document.documentElement.clientWidth,rola=e=>{for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement)if(/auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowX))return true;return false};const r=[...document.querySelectorAll('header *, main *, nav *')].map(e=>[e,e.getBoundingClientRect()]).filter(([e,b])=>b.width>1&&b.height>1&&b.right>L+1&&!rola(e)).sort((a,b)=>b[1].right-a[1].right)[0];return r?(r[0].className||r[0].tagName)+' passa '+Math.round(r[1].right-L)+' px':''})()`;
+
+/** As telas do Prato e da Jornada, lidas do `TELAS` de cada main.tsx: tela nova entra na medição sozinha. */
+export const telasDe = (app) => [...readFileSync(new URL(`../${app}/src/main.tsx`, import.meta.url), 'utf8').match(/^const TELAS\b.*$/m)[0].split('= {')[1].matchAll(/(\w+): \[/g)].map((m) => m[1]);
+/** Perfil e medida de mentira: sem eles, plano e evolução mostrariam só o convite. */
+const SEMENTE = `(()=>{const q=new Date().toISOString(),d=new Date().toLocaleDateString('sv');localStorage.setItem('prato.dados.v1',JSON.stringify({versao:1,atualizadoEm:q,perfil:{sexo:'h',nascimento:'1995-05-10',altura:178,objetivo:'perder',ritmo:'normal',rotina:'sentado',treinosSemana:3,minutosTreino:60,metaPeso:78,refeicoesDia:4,editadoEm:q},medidas:{m1:{data:d,peso:85,gordura:22,editadoEm:q}}}))})()`;
 
 export async function medirAcesso() {
   const n = await abrirNavegador({ escala: 1 }), achados = new Map(), telas = rotas();
@@ -52,12 +58,22 @@ export async function medirAcesso() {
     await tema('light');
     // Uma tecla antes: o navegador só mostra o foco para quem está no teclado.
     for (const type of ['keyDown', 'keyUp']) await n.enviar('Input.dispatchKeyEvent', { type, key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
-    for (const rota of telas) {
-      await n.js(`(async()=>{location.hash=${JSON.stringify(rota)};await new Promise(z=>setTimeout(z,380))})()`);
+    const medir = async (rota, hash) => {
+      await n.js(`(async()=>{location.hash=${JSON.stringify(hash)};await new Promise(z=>setTimeout(z,380))})()`);
       anotar(rota, 'claro', await n.js(`(${naPagina})()`));
       await tema('dark'); anotar(rota, 'escuro', await n.js(`(${naPagina})()`));
       await largura(320); const s = await n.js(`(async()=>{await new Promise(z=>setTimeout(z,60));return ${SOBRA}})()`); if (s) anotar(rota, '320 px', [{ tipo: 'não cabe em 320 px', onde: s }]);
       await largura(390); await tema('light');
+    };
+    for (const rota of telas) await medir(rota, rota);
+    await n.js(SEMENTE);
+    for (const app of ['prato', 'jornada']) {
+      await n.enviar('Page.navigate', { url: `${n.origem}/${app}/` });
+      // Na primeira vez, o app instala o próprio pacote e recarrega: medir no meio disso derruba a página.
+      await new Promise((z) => setTimeout(z, 2500));
+      if (!await n.ate(`document.querySelector('main h2') && /${app}/.test(location.pathname)`)) throw new Error(`${app} não abriu`);
+      for (const type of ['keyDown', 'keyUp']) await n.enviar('Input.dispatchKeyEvent', { type, key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+      for (const t of telasDe(app)) { telas.push(`${app}/${t}`); await medir(`${app}/${t}`, `#/${t}`); }
     }
     return { telas: telas.length, achados: [...achados.values()].map((a) => ({ ...a, telas: [...a.telas], temas: [...a.temas] })) };
   } finally { await n.fechar(); }

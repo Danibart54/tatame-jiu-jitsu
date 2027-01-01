@@ -7,7 +7,7 @@ import {controle,modeloAtual} from './cota.mjs';
 import {lerAuditoria,prepararAuditoria} from './auditoria.mjs';
 
 export const TAREFA='reconferir';
-export const POR_RODADA=3; // quatro rodadas por dia: até 12 dos 18 pedidos, o resto segue para a fila
+export const POR_RODADA=3; // o teto do dia fica em vagasDoDia: até 12 dos 18 pedidos, o resto segue para a fila
 export const TENTATIVAS=3;
 const MARGEM=5, JANELA=1400;
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');

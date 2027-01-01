@@ -48,9 +48,10 @@ export const semTrecho=(tecnicas,comTrecho)=>new Set(tecnicas.filter(t=>t.bloco<
 
 // Quem gasta os pedidos do dia além da fila. Enquanto o exame tem vídeo na fila, quiz novo dos blocos 11 a 18 e
 // comparação de boneco esperam, e uma só reconferência por dia passa na frente. Sem isso, de 18 pedidos sobravam 2 ou 3.
+export const RECONFERIR_DIA=12;
 export function vagasDoDia(exame,historico,porRodada,agora=Date.now()) {
-  if(!exame) return {autoria:true,comparacao:true,reconferir:porRodada};
   const hoje=historico.filter(h=>h.id==='reconferir' && renovacao(h.em)===renovacao(agora)).length;
+  if(!exame) return {autoria:true,comparacao:true,reconferir:Math.max(0,Math.min(porRodada,RECONFERIR_DIA-hoje))};
   return {autoria:false,comparacao:false,reconferir:hoje?0:1};
 }
 

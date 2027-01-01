@@ -78,6 +78,9 @@ export function miniatura(el, pose, { camera = [-26, 20], rotulo = '', proporcao
   return canvas;
 }
 
+/** Até onde, do centro de um número, o toque ainda vale para ele: um alvo de 48 px. */
+export const ALCANCE = 24;
+
 /**
  * Boneco que gira. Devolve { mostrar(pose, { destaque, seta, movendo }), girar(giro, altura), marcar(contatos, atual), cena(poses, camera) }.
  * cena: troca o que cabe no quadro e leva a câmera até lá sem corte.
@@ -168,17 +171,24 @@ export function montarVista(el, { pose, poses = [pose], camera = [-26, 20], rotu
   }
   el.querySelectorAll('[data-angulo]').forEach((b) => { b.onclick = () => { const [g, a] = ANGULOS.find(([id]) => id === b.dataset.angulo)[2] ?? inicial; girar(g, a, b.dataset.angulo); }; });
   // No toque, o dedo na horizontal gira e na vertical continua rolando a página.
-  let dedo = null;
-  palco.onpointerdown = (e) => { if (e.button || e.target.closest('button')) return; cancelAnimationFrame(viagem); if (mescla) { mescla = null; atualizar(); } dedo = [e.pointerId, e.clientX, e.clientY]; };
+  let dedo = null, girou = false;
+  palco.onpointerdown = (e) => { girou = false; if (e.button || e.target.closest('button')) return; cancelAnimationFrame(viagem); if (mescla) { mescla = null; atualizar(); } dedo = [e.pointerId, e.clientX, e.clientY]; };
   palco.onpointermove = (e) => {
     if (dedo?.[0] !== e.pointerId) return;
     if (!palco.hasPointerCapture(e.pointerId)) { if (Math.abs(e.clientX - dedo[1]) + Math.abs(e.clientY - dedo[2]) < 4) return; palco.setPointerCapture(e.pointerId); }
+    girou = true;
     giro -= sentido() * (e.clientX - dedo[1]) * 0.55;
     if (e.pointerType !== 'touch') altura = limite(altura + (e.clientY - dedo[2]) * 0.4, 0, 88);
     dedo = [e.pointerId, e.clientX, e.clientY];
     botao(''); atualizar(true); aoGirar?.(giro, altura, true);
   };
   palco.onpointerup = palco.onpointercancel = () => { if (dedo && emMovimento) { atualizar(); aoGirar?.(giro, altura, false); } dedo = null; };
+  // O número tem 28 px, e dois podem estar a 30: aumentar encavalaria. Tocar perto vale para o mais próximo.
+  palco.onclick = (e) => {
+    if (!aoTocar || girou || e.target.closest('button')) return;
+    const perto = [...marcas.querySelectorAll('button')].map((b) => { const r = b.getBoundingClientRect(); return [Math.hypot(r.x + r.width / 2 - e.clientX, r.y + r.height / 2 - e.clientY), b]; }).sort((a, b) => a[0] - b[0])[0];
+    if (perto?.[0] <= ALCANCE) perto[1].click();
+  };
   palco.onkeydown = (e) => {
     const passo = { ArrowLeft: [-15, 0], ArrowRight: [15, 0], ArrowUp: [0, 10], ArrowDown: [0, -10] }[e.key];
     if (!passo || e.target !== palco) return;

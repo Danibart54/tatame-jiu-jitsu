@@ -3,7 +3,7 @@
 import { pathToFileURL } from 'node:url';
 import { abrirNavegador, rotas } from './navegador.mjs';
 
-/** Limites para o celular lento. Só mudam com motivo escrito em decisions/. */
+/** Limites para o celular lento. Só mudam com motivo escrito em decisions/. Os números sobre o boneco ficam fora do alvo: o toque perto deles já vale (vista3d.js). */
 export const LIMITES = { abrir: 7000, voltar: 3500, tela: 900, trava: 700, fluidez: 30, pesoAbertura: 900, alvo: 40, abrirApp: 5000 };
 const REDE = { offline: false, latency: 150, downloadThroughput: 200_000, uploadThroughput: 90_000 }; // 1,6 Mb/s e 150 ms
 
@@ -66,7 +66,7 @@ async function medir({ cpu = 4 } = {}) {
       const r = await js(`(async()=>{const antes=document.querySelector('main').innerHTML;__travas.length=0;const t=performance.now();location.hash=${JSON.stringify(rota)};
         for(let i=0;i<300;i++){await new Promise(z=>setTimeout(z,20));const x=document.querySelector('main');if(x.innerHTML!==antes&&x.innerText.trim().length>40)break}
         const ms=performance.now()-t;await new Promise(z=>setTimeout(z,900));
-        const ruins=[...document.querySelectorAll('main button, main a, main input, main select, main summary')].filter(e=>{const b=e.getBoundingClientRect();if(b.width<2||b.height<2||e.disabled||getComputedStyle(e).display==='inline')return false;return b.height<${LIMITES.alvo}&&e.type!=='range'&&e.type!=='checkbox'&&e.type!=='radio'}).map(e=>(e.className||e.tagName)+':'+Math.round(e.getBoundingClientRect().height));
+        const ruins=[...document.querySelectorAll('main button, main a, main input, main select, main summary')].filter(e=>{const b=e.getBoundingClientRect();if(b.width<2||b.height<2||e.disabled||getComputedStyle(e).display==='inline'||e.matches('.boneco3d-marcas button'))return false;return b.height<${LIMITES.alvo}&&e.type!=='range'&&e.type!=='checkbox'&&e.type!=='radio'}).map(e=>(e.className||e.tagName)+':'+Math.round(e.getBoundingClientRect().height));
         return{ms:Math.round(ms),trava:Math.round(Math.max(0,...__travas.map(x=>x[1]))),alvos:[...new Set(ruins)].slice(0,4)}})()`);
       m.telas.push({ rota, ms: r.ms, trava: r.trava }); if (r.alvos.length) m.alvos.push(`${rota} ${r.alvos.join(', ')}`);
     }

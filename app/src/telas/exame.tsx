@@ -38,8 +38,9 @@ export function BotaoExame({ p, tom = 'acao' }: { p: any; tom?: 'acao' | 'contor
 
 /** Convite para o exame simulado, com o último resultado. */
 export function ConviteSimulado() {
+  const semana = S.daSemana(E.obter(), base.tecnicas, hoje());
   const u: any = S.inteiros(E.obter().jogos.simulados).at(-1);
-  return <Peca nivel={4} titulo="Exame simulado"><p>{u ? `Último: ${S.placar(u.itens)}, em ${dataCurta(u.data)}.` : 'O quiz mostra se você sabe. O simulado mostra se você faz.'}</p><Atalho tom="contorno" href="#/simulado">{simuladoAberto() ? 'Continuar o simulado' : 'Fazer um simulado'}</Atalho> <Atalho tom="texto" href="#/folha">Folha do exame</Atalho></Peca>;
+  return <Peca nivel={4} titulo="Exame simulado"><p>{u ? `Último: ${S.placar(u.itens)}, em ${dataCurta(u.data)}.` : 'O quiz mostra se você sabe. O simulado mostra se você faz.'}{semana && !semana.feito && ` O ${semana.diario ? 'de hoje' : 'desta semana'} tem ${semana.ids.length} técnicas que você já passou.`}</p><Atalho tom="contorno" href="#/simulado">{simuladoAberto() ? 'Continuar o simulado' : 'Fazer um simulado'}</Atalho> <Atalho tom="texto" href="#/folha">Folha do exame</Atalho></Peca>;
 }
 
 function Semana({ s, i }: { s: any; i: number }) {
@@ -50,7 +51,7 @@ function Semana({ s, i }: { s: any; i: number }) {
   }
   const resumo = s.pausa ? 'Semana em pausa' : s.fase !== 'Estudar' ? s.fase
     : `${n(s.novas.length, 'técnica', 'técnicas')}${s.feitas ? ` · ${s.feitas} já ${s.feitas === 1 ? 'vista' : 'vistas'}` : ''}`;
-  const texto = s.fase === 'Reta final' ? 'Nada novo. Só refazer o que você errou, e provar no simulado o que já passou.'
+  const texto = s.fase === 'Reta final' ? 'Nada novo. Um simulado por dia com o que você já passou, e refazer o que errou.'
     : s.fase === 'Revisar' ? 'Refazer o que você errou. Quem já passou descansa.' : '';
   return (
     <li><Dobra aberta={i === 0} titulo={i === 0 ? 'Esta semana' : `${dataCurta(s.de)} a ${dataCurta(s.ate)}`} resumo={resumo}>

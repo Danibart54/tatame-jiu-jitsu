@@ -6,6 +6,7 @@ import { escolherTecnica, toast } from '@tatame/nucleo/ui.js';
 import { fechamentoDoCiclo } from '@tatame/regras/ciclo.js';
 import { filaPreAula, selecaoDoDia } from '@tatame/regras/dia.js';
 import { contextualizar } from '@tatame/regras/evolucao.js';
+import { daSemana } from '@tatame/regras/simulado.js';
 import { planoExame } from '@tatame/regras/exame.js';
 import { focoDoDia, prioridadeAtual } from '@tatame/regras/foco.js';
 import { professorSemanal } from '@tatame/regras/professor.js';
@@ -108,7 +109,7 @@ export default function Hoje() {
   const meta = E.metaAnalisesDoDia(data), feitas = E.analisesFeitasNoDia(data), faltam = Math.max(0, meta - feitas), tamanho = faltam || meta;
   const alvo = plano.tecnicaId ?? (foco?.guiaId ? undefined : foco?.id);
   const { destaque, sugestoes }: any = selecaoDoDia(alvo, data);
-  const exame: any = planoExame(estado, base.tecnicas, data), exameAgora = !!exame?.hoje.fila.length;
+  const semanal = daSemana(estado, base.tecnicas, data), exame: any = planoExame(estado, base.tecnicas, data), exameAgora = !!exame?.hoje.fila.length;
   const porque = foco ? `${foco.motivo} ${foco.acao}` : exame?.hoje.fila.includes(destaque.id) ? 'Esta técnica vem do seu plano do exame.'
     : !estado.treinos.length && !estado.analises.length ? 'Esta técnica vem do rodízio do dia. Faça um quiz ou registre um treino para o foco ser seu.'
       : prioridadeAtual(estado, base.tecnicas, data) ? 'Esta técnica é nova para você e vem do rodízio. O que você já fez descansa 30 dias.'
@@ -194,7 +195,8 @@ export default function Hoje() {
         <div className="grid content-start gap-4 lg:col-span-4 lg:grid-cols-2">
           <Peca titulo="Exame de faixa" className="lg:col-span-2">
             {exame ? <><p className="mb-3"><strong>{prazo(exame)}{exame.prazo > 1 ? ' para o exame' : ''}.</strong> {resumoHoje(exame)}</p>
-              <div className="grid gap-x-3 sm:grid-cols-[1fr_auto] sm:items-center">{exameAgora ? <BotaoExame p={exame} /> : <span />}<Atalho tom="texto" href="#/planejamento/exame">Ver o plano do exame</Atalho></div></>
+              <div className="grid gap-x-3 sm:grid-cols-[1fr_auto] sm:items-center">{exameAgora ? <BotaoExame p={exame} /> : <span />}<Atalho tom="texto" href="#/planejamento/exame">Ver o plano do exame</Atalho></div>
+              {semanal && !semanal.feito && exame.prazo > 0 && <a href="#/simulado" data-simulado-semana className="mt-3 flex min-h-[64px] items-center gap-3 rounded-[5px] bg-peca-2 p-3 text-tinta no-underline"><Icone nome="prancheta" className="size-7 text-elo" /><span className="min-w-0 flex-1"><strong className="block leading-tight">{semanal.diario ? 'Simulado de hoje' : 'Simulado da semana'}</strong><span className="text-sm text-apoio">{semanal.ids.length} técnicas já feitas, para ver se ainda lembra</span></span><Icone nome="seta" className="size-5 text-apoio" /></a>}</>
               : <div className="flex flex-wrap items-center gap-x-4 gap-y-2"><p className="m-0 flex-[1_1_240px]">Com a data marcada, o app divide o roteiro pelas semanas que faltam.</p><Atalho tom="contorno" href="#/planejamento/exame">Marcar a data do exame</Atalho></div>}
           </Peca>
           <Missoes /><div className="grid content-start gap-4"><RegraDoDia />
