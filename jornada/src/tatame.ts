@@ -95,6 +95,7 @@ export function novosDominios(inicio:Dia,fim:Dia){
   return Object.values(estado().progresso).filter(p=>p.dominada && p.dominadaEm && p.dominadaEm>=inicio && p.dominadaEm<=fim).length;
 }
 /** As obrigatórias do exame, com o que já passou no quiz. */
+export const feita = (id: string) => T.feita(id) as boolean;
 export const obrigatorias = () => (T.prontidaoExame().obrigatorias as { id: string; nome: string }[]).map((t) => ({ id: t.id, nome: t.nome, feita: T.feita(t.id) as boolean }));
 export const dominadasEm = (): Dia[] => Object.values(estado().progresso).flatMap((p) => (p.dominada && p.dominadaEm ? [p.dominadaEm] : []));
 /** O quiz do ano, esteja ele aberto ou já no arquivo anual. */

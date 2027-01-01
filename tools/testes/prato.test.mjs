@@ -524,6 +524,30 @@ test('dia de cozinhar: os potes somam as panelas, e o quarto dia vai para o cong
     }
   }
 });
+const MA = await import(new URL('regras/marmita.ts', J));
+test('ordem no fogão: uma mão por vez, cada lugar no seu limite, e juntar panelas não muda a carne', () => {
+  let juntou = 0;
+  for (const evitar of [[], ['carne'], ['lactose', 'gluten'], ['carne', 'ovo', 'lactose']]) for (const objetivo of ['perder', 'ganhar']) for (const variacao of [0, 1, 2, 3]) {
+    const pf = { ...perfil, metaPeso: 0, evitar, objetivo, variacao }, s = K.montarSemana(plano(pf), pf);
+    for (const [k, x] of PP.planejarPreparo(s).entries()) {
+      const c = MA.ordemDeCozinhar(x);
+      assert.deepEqual(c.passos.map((p) => p.id).sort(), x.panelas.map((p) => p.alimentoId).sort(), 'nenhuma panela se perde');
+      assert.ok(c.passos.every((p, i) => p.fim > p.inicio && p.como && (!i || p.inicio > c.passos[i - 1].inicio)), 'duas coisas não começam juntas');
+      for (const f of Object.keys(MA.CABEM)) for (const p of c.passos.filter((y) => y.fogo === f)) assert.ok(c.passos.filter((y) => y.fogo === f && y.inicio <= p.inicio && y.fim > p.inicio).length <= MA.CABEM[f], f);
+      assert.ok(c.total > 0 && c.total <= 240, 'total: ' + c.total);
+      assert.equal(c.depois.length > 0, x.potes.some((p) => p.congelar));
+      const j = MA.juntarPanelas(x);
+      if (!j.nomes.length) { assert.deepEqual(j.trocas, {}); continue; }
+      juntou++;
+      const y = PP.planejarPreparo(K.montarSemana(plano(pf), pf, j.trocas))[k], carnes = (z) => z.potes.map((o) => o.itens.filter((i) => i.grupo === 'prato').map((i) => i.alimentoId));
+      assert.deepEqual(MA.juntarPanelas(y).nomes, []);
+      assert.deepEqual(carnes(y), carnes(x));
+      assert.ok(y.panelas.length < x.panelas.length);
+    }
+  }
+  assert.ok(juntou > 5);
+  assert.deepEqual(MA.ordemDeCozinhar({ id: 'domingo', quando: '', dias: '', panelas: [], potes: [] }), { antes: [], passos: [], total: 0, depois: [] });
+});
 test('o que tenho em casa: só sugere o que dá, e diz a única coisa que falta', () => {
   const t = (ids, r, evitar = []) => EC.ideiasDeCasa(ids, r, { evitar }), nomes = (l) => l.filter((i) => !i.falta).map((i) => i.modelo.id);
   assert.deepEqual([t([], 'cafe'), nomes(t(['t53', 'u41'], 'cafe'))], [[], ['pao-ovo']]);
