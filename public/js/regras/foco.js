@@ -46,6 +46,22 @@ function pendencias(estado, tecnicas, data) {
   return { defesas, resto };
 }
 
+/**
+ * O que a pessoa já fez não volta ao destaque (pedido do dono, 01/01/2027): passou no quiz, sai a partir do dia seguinte.
+ * Só um quiz errado depois disso traz de volta. Levou o mesmo golpe? As missões cobram. Revisão vencida mora no botão de
+ * revisões e no quiz pré-aula. O plano escolhido e o ciclo são decisão da pessoa e não passam por aqui.
+ */
+function porFazer(lista, estado, data) {
+  const ultima = new Map(), hoje = new Set();
+  for (const a of estado.analises ?? []) {
+    if (a.data >= data) { hoje.add(a.tecnicaId); continue; }
+    const antes = ultima.get(a.tecnicaId);
+    if (!antes || a.data > antes.data || (a.data === antes.data && (a.ts ?? 0) >= (antes.ts ?? 0))) ultima.set(a.tecnicaId, a);
+  }
+  const feita = id => { const a = ultima.get(id), p = estado.progresso?.[id]; return a ? !!a.aprovada : !hoje.has(id) && !!(p?.aprovacoes > 0 || p?.dominada); };
+  return lista.filter(x => x.tipo !== 'revisao' && !feita(x.id));
+}
+
 /** Em que dias depois do registro a pendência vira foco. Depois do último, uma vez por semana. */
 const VOLTAS = [1, 4, 8, 13, 19, 26];
 /** As pendências que têm vez neste dia. As que nasceram no mesmo dia entram em fila, uma por dia. */
@@ -90,7 +106,7 @@ export function focoDoDia(estado, tecnicas, data, conferir = 3) {
   const { defesas, resto } = pendencias(estado, tecnicas, data), plano = planejado(estado, tecnicas, data);
   // Escolheu justamente a defesa que está em aberto? Ela vem com as etapas da defesa.
   if (plano) return defesas.find(d => d.jogo.defesaId === plano.id) ?? plano;
-  const ciclo = doCiclo(estado, tecnicas, data), d = comVez(defesas, data), r = ciclo ? [] : comVez(resto, data);
+  const ciclo = doCiclo(estado, tecnicas, data), d = comVez(porFazer(defesas, estado, data), data), r = ciclo ? [] : comVez(porFazer(resto, estado, data), data);
   if (!d.length && !r.length) return ciclo;
   // O que esteve aqui ontem dá a vez. Ontem também pulou o que veio antes dele: por isso a conta volta alguns dias.
   const antes = somarDias(data, -1), ontem = conferir ? focoDoDia(deManha(estado, antes), tecnicas, antes, conferir - 1)?.id : null, outra = l => l.find(x => x.id !== ontem);

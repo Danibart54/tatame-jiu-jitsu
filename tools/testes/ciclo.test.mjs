@@ -63,3 +63,9 @@ test('fechamento: no 14º dia mostra o que passou, o que saiu e um próximo tema
   for (const t of TEMAS) { const p = fechamentoDoCiclo(estado({ config: { ciclo: { tema: t.id, desde: D, ids: montarCiclo(estado(), tecnicas, t.id) } } }), tecnicas, dia(DIAS)).proximo; assert.ok(p.tema && p.tema.id !== t.id && p.motivo); }
   for (const ruim of [null, { tema: 'passagem', desde: D }, { tema: 'x', desde: D, ids }]) assert.equal(fechamentoDoCiclo(estado({ config: { ciclo: ruim } }), tecnicas, dia(DIAS)), null);
 });
+test('no ciclo, o que já teve quiz e treino dá a vez para a próxima que falta', () => {
+  const ids = montarCiclo(estado(), tecnicas, 'passagem'), e = (analises, treinos) => estado({ config: { ciclo: { tema: 'passagem', desde: D, ids } }, analises, treinos }), d2 = somarDias(D, 1), passou = [{ tecnicaId: ids[0], aprovada: true, data: D }], treinou = [{ data: D, tecnicaIds: [ids[0]] }];
+  assert.equal(cicloAtivo(e(passou, []), tecnicas, d2).idDeHoje, ids[0], 'só o quiz: falta tentar no treino');
+  assert.equal(cicloAtivo(e(passou, treinou), tecnicas, d2).idDeHoje, ids[1]);
+  assert.ok(cicloAtivo(e(ids.map((id) => ({ tecnicaId: id, aprovada: true, data: D })), [{ data: D, tecnicaIds: ids }]), tecnicas, d2).idDeHoje, 'tudo feito não quebra');
+});

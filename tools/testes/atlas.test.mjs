@@ -17,6 +17,13 @@ test('as poses montadas e o service worker estão em dia com as fontes', () => {
   assert.equal(atualizar(sw).replace(/\r/g, ''), sw.replace(/\r/g, ''), 'rode node tools/versionar.mjs');
 });
 
+test('a versão sai do conteúdo, e a curadoria atualiza os três apps', () => {
+  const sw = readFileSync(new URL('../../public/sw.js', import.meta.url), 'utf8');
+  assert.match(atualizar(sw.replace(/(tatame-v\d+)-\w+/, '$1-0000000000')), /tatame-v\d+-(?!0{10})[0-9a-f]{10}'/);
+  const passo = readFileSync(new URL('../../.github/workflows/curadoria.yml', import.meta.url), 'utf8');
+  assert.ok(passo.includes('node tools/versionar.mjs') && passo.includes('public/{jornada,prato}/sw.js') && !/sed -i.*VERSAO/.test(passo));
+});
+
 test('cada página pede adiantado tudo o que vai usar ao abrir', () => {
   for (const app of PAGINAS) {
     const html = readFileSync(new URL(`../../public/${app ? app + '/' : ''}index.html`, import.meta.url), 'utf8');

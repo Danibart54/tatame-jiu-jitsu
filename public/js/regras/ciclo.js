@@ -30,6 +30,8 @@ function andamento(estado, ids, desde, ate) {
       treino: saiu > 0 || treinos.some((t) => (t.tecnicaIds ?? []).includes(id) || (t.naoFuncionouIds ?? []).includes(id) || (t.plano?.tecnicaId === id && ['quase', 'nao'].includes(t.plano.testou))) };
   });
 }
+/** A técnica do dia; se ela já passou no quiz e foi ao treino, a vez é da próxima que falta. */
+const daVez = (itens, i) => ([itens[i], ...itens.slice(i + 1), ...itens.slice(0, i)].find((x) => x && !(x.quiz && x.treino)) ?? itens[i] ?? itens.at(-1)).id;
 /** O ciclo salvo, se ainda vale naquele dia: { tema, desde, ate, dia, ids, idDeHoje, revendo, itens }. */
 export function cicloAtivo(estado, tecnicas, data) {
   const c = estado.config?.ciclo, tema = temaDe(c?.tema);
@@ -38,7 +40,7 @@ export function cicloAtivo(estado, tecnicas, data) {
   if (dia < 1 || dia > DIAS || !ids.length) return null;
   const ate = somarDias(c.desde, DIAS - 1), itens = andamento(estado, ids, c.desde, data);
   // Dois dias em cada; no fim, o que ainda não passou no quiz ou não foi ao tatame.
-  const revendo = dia > ids.length * 2, faltam = itens.filter((x) => !x.quiz || !x.treino), idDeHoje = revendo ? (faltam[(dia - 1) % Math.max(1, faltam.length)] ?? itens[(dia - 1) % itens.length]).id : ids[Math.floor((dia - 1) / 2)];
+  const revendo = dia > ids.length * 2, faltam = itens.filter((x) => !x.quiz || !x.treino), idDeHoje = revendo ? (faltam[(dia - 1) % Math.max(1, faltam.length)] ?? itens[(dia - 1) % itens.length]).id : daVez(itens, Math.floor((dia - 1) / 2));
   return { tema, desde: c.desde, ate, dia, ids, idDeHoje, revendo, itens };
 }
 

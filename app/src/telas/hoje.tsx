@@ -110,7 +110,7 @@ export default function Hoje() {
   const exame: any = planoExame(estado, base.tecnicas, data), exameAgora = !!exame?.hoje.fila.length;
   const porque = foco ? `${foco.motivo} ${foco.acao}` : exame?.hoje.fila.includes(destaque.id) ? 'Esta técnica vem do seu plano do exame.'
     : !estado.treinos.length && !estado.analises.length ? 'Esta técnica vem do rodízio do dia. Faça um quiz ou registre um treino para o foco ser seu.'
-      : prioridadeAtual(estado, base.tecnicas, data) ? 'Hoje é dia de variar: esta técnica vem do rodízio. O que está pendente volta nos próximos dias.'
+      : prioridadeAtual(estado, base.tecnicas, data) ? 'Esta técnica é nova para você e vem do rodízio. O que você já fez fica em Revisões e nas missões.'
         : 'Nada pendente nos seus registros. Esta técnica vem do rodízio do dia.';
   const professor: any = professorSemanal(estado, base.tecnicas, data), golpe = tecnica(professor.jogo?.ataqueId);
   const novidades: any[] = E.novidadesParaHoje({ data });
