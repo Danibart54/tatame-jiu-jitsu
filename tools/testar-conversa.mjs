@@ -71,6 +71,7 @@ for (const largura of [360, 1280]) {
 
     await enviar('Page.navigate', { url: origem + '/?c#/professor' });
     await conferir('document.querySelector("[data-ligar-ia]") && !document.querySelector("[data-ligar-ia]").checked');
+    await conferir('document.querySelector("main").textContent.includes("Você sofreu essa finalização em 2 de")');
     const perguntar = async (x) => { await escrever('#prof-duvida', x); await js('document.querySelector("#prof-duvida").form.requestSubmit()'); };
     pedidos.length = 0;
     await perguntar('Como defender o armlock da guarda?');

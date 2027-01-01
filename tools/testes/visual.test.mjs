@@ -72,11 +72,11 @@ test('reutilizar o trajeto mantém articulações, apoios e a troca de direção
   }
 });
 
-test('lotes 5 a 8 têm 40 capas do exame e 283 quadros com detalhe', async()=>{
+test('lotes 5 a 9 têm 50 capas do exame e 364 quadros com detalhe', async()=>{
   const {lotes}=await import('../../public/js/jogos/capas-exame.js');
   const ler=nome=>JSON.parse(readFileSync('public/data/'+nome+'.json'));
   const {tecnicas}=ler('tecnicas'), ids=new Set();
-  assert.equal(lotes.length,4);
+  assert.equal(lotes.length,5);
   for(const [,grupo] of lotes) {
     assert.equal(Object.keys(grupo).length,10);
     for(const [id,[n,giro,altura]] of Object.entries(grupo)){
@@ -89,8 +89,9 @@ test('lotes 5 a 8 têm 40 capas do exame e 283 quadros com detalhe', async()=>{
       assert.equal(s.detalhes.length,s.quadros.length+s.erro.quadros.length);
     }
   }
-  assert.equal(ids.size,40);
+  assert.equal(ids.size,50);
+  for(const t of tecnicas.filter(t=>t.obrigatoria)) assert.ok(ids.has(t.id));
   const quadros=auditar([...ids]);
-  assert.equal(quadros.length,283);
+  assert.equal(quadros.length,364);
   assert.deepEqual(quadros.filter(x=>x.avisos.length),[]);
 });

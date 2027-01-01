@@ -12,7 +12,7 @@ for (const largura of [360,1280]) {
   try {
     await enviar('Page.navigate',{url:origem+'/#/estudar'});
     await clicar('.galeria-exame summary');
-    for (let i=0;i<4;i++) {
+    for (const i of [0,1,2,4,3]) {
       await js(`{const s=document.querySelector('.galeria-exame select');s.value='${i}';s.dispatchEvent(new Event('change',{bubbles:true}))}`);
       await conferir('document.querySelectorAll(".grade-exame button").length===10');
       await js('document.querySelector(".grade-exame button").scrollIntoView({block:"center"})');

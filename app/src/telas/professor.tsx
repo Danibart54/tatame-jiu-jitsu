@@ -1,3 +1,4 @@
+import { leituraJogo } from '@tatame/regras/leitura.js';
 import { base, tecnica } from '@tatame/nucleo/dados.js';
 import { agendaProfessor } from '@tatame/regras/semana.js';
 import { useEstado } from '../base/estado';
@@ -32,6 +33,27 @@ const RespostaIA = ({ ia }: { ia: NonNullable<Troca['ia']> }) => (
       : <article className="prof-resposta mr-6 rounded-peca border-l-4 border-l-[var(--primaria-linha)] bg-peca p-4" data-ia="pronta"><p className="mb-1 text-sm font-semibold text-apoio">Com IA, a partir das fichas e dos seus últimos 30 dias</p><p>{ia.r.texto}</p>{ia.r.acao && <p><strong>No próximo treino:</strong> {ia.r.acao}</p>}<p className="apoio">{ia.r.seguranca}</p>
         {ia.r.fontes.map((t: any) => <a key={t.id} className="prof-ficha" href={`#/tecnica/${t.id}`}><span>{t.nome}</span><Modalidade t={t} /></a>)}<p className="apoio mb-0">A IA pode errar. Na dúvida, vale a ficha e o seu professor.</p></article>
 );
+
+function Leitura() {
+  const { atual, anterior, treinos, alertas, combo } = leituraJogo(useEstado(), base.tecnicas, hoje());
+  if (!atual.sessoes && !alertas.length && !combo) return null;
+  return <Peca titulo="Seu jogo no treino">
+    <p><strong>{atual.nome}</strong> · {atual.sessoes} treinos com ações em 90 dias. {atual.sessoes < 3 ? 'Em formação' : atual.sessoes < 8 ? 'Preliminar' : 'Recorrente'}.</p>
+    {atual.sessoes >= 3 && anterior.sessoes >= 3 && <p className="apoio">Nos 90 dias anteriores, o perfil era {anterior.nome} ({anterior.sessoes} treinos).</p>}
+    {alertas.map(({ataque,n,defesa}:any)=><div key={ataque.id} className="my-3">
+      <strong>{ataque.nome}</strong>
+      <p>Você sofreu essa finalização em {n[1]} de {treinos[1]} treinos nos últimos 30 dias. {treinos[0] ? 'Nos 30 anteriores, em '+n[0]+' de '+treinos[0]+'.' : 'Sem treinos no período anterior.'}</p>
+      {defesa ? <a href={'#/tecnica/'+defesa.id}>Praticar {defesa.nome}</a> : <a href={'#/tecnica/'+ataque.id}>Rever a entrada do ataque</a>}
+      <p className="apoio">No próximo treino, registre se conseguiu defender.</p>
+    </div>)}
+    {combo && <div className="mt-3"><strong>Sequência para testar</strong>
+      <p>A primeira técnica apareceu a seu favor em {combo.n} treino(s) nos últimos 30 dias.</p>
+      <ol className="list-decimal pl-5">{combo.passos.map((t:any,i:number)=><li key={t.id}>
+        {i===1 && combo.reacao && <p>{combo.reacao}</p>}<a href={'#/tecnica/'+t.id}>{t.nome}</a></li>)}</ol>
+      <a href={'#/arvore/'+combo.passos.map((t:any)=>t.id).join('~')}>Explorar sequência</a>
+    </div>}
+  </Peca>;
+}
 
 function AgendaProfessor() {
   const estado = useEstado(), dia = hoje();
@@ -96,6 +118,7 @@ export default function Professor({ param }: Props) {
             <div aria-live="polite">{t ? <><Selo tom="sol">{ETIQUETAS[s.guiaId ? 'guia' : s.tipo] ?? 'Estudo'}</Selo><h4 className="mt-2 text-xl">{t.nome}</h4><p>{s.motivo}</p><p className="font-semibold">{s.acao}</p>
               <div className="flex flex-wrap gap-2"><Atalho href={`#/tecnica/${t.id}`}>{s.tipo === 'orientacao' ? 'Consultar ataque' : 'Estudar técnica'}</Atalho>{s.tipo !== 'orientacao' && <Atalho tom="leve" href={`#/laboratorio/${t.id}`}>Praticar</Atalho>}{s.guiaId && <Atalho tom="leve" href={`#/guia/${s.guiaId}`}>Ler a defesa</Atalho>}<Atalho tom="leve" href={`#/arvore/${s.ataqueId ?? t.id}`}>Ver árvore</Atalho></div></>
               : <><p>Faça um quiz ou registre as técnicas que tentou no treino. Vou usar seus acertos e dificuldades para sugerir o que praticar.</p><div className="flex flex-wrap gap-2"><Atalho href="#/hoje">Ir para Hoje</Atalho><Atalho tom="leve" href="#/laboratorio">Explorar posições</Atalho></div></>}</div></Peca>
+          <Leitura />
           <AgendaProfessor key={usuarioAtual()?.uid ?? 'visitante'}/>
           <Dobra aberta={param === 'lacunas'} titulo="Lacunas técnicas" resumo={lacunas.length} className="rounded-peca bg-peca px-4">
             <p className="apoio">Comparo os ataques dominados no app ou aplicados em dois treinos nos últimos 30 dias com o estudo das defesas. O histórico indica o que revisar, sem medir sua habilidade no tatame.</p>

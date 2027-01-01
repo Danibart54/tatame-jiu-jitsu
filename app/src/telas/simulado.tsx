@@ -1,7 +1,7 @@
 // Exame simulado: o app chama a técnica, o aluno demonstra, confere os passos e diz como foi.
 import { gravarLocal, lerLocal } from '@tatame/nucleo/armazenamento.js';
 import { base, nomeBloco, tecnica } from '@tatame/nucleo/dados.js';
-import { dataCurta, hoje } from '@tatame/nucleo/datas.js';
+import { dataCurta, hoje, somarDias } from '@tatame/nucleo/datas.js';
 import * as E from '@tatame/nucleo/estado.js';
 import { estudar } from '@tatame/nucleo/sessao.js';
 import { usuarioAtual } from '@tatame/nucleo/sincronizacao.js';
@@ -53,6 +53,7 @@ export default function Simulado() {
   if (!x) {
     const sinais = orientarAluno(E.obter(), base.tecnicas, hoje(), Infinity).sugestoes;
     const preparo = S.preparacao(base.tecnicas, feitos, sinais);
+    preparo.reforcos = S.priorizarErros(preparo.reforcos, E.obter(), somarDias(hoje(), -29), hoje());
     const pessoal = adaptar && preparo.reforcos.length > 0;
     const fontes = ['simulado', 'treino', 'quiz'].map((origem) => {
       const total = preparo.reforcos.filter((r: any) => r.origem === origem).length;
@@ -69,7 +70,7 @@ export default function Simulado() {
           <p className="apoio mt-3">Você tentou demonstrar {preparo.demonstradas} de {preparo.total} técnicas. Só a última tentativa física de cada uma entra no placar.</p>
           {preparo.reforcos.length > 0 && <label className="flex min-h-11 cursor-pointer items-center gap-3">
             <input type="checkbox" data-personalizar checked={pessoal} onChange={e => setAdaptar(e.target.checked)} />
-            <span><strong>Personalizar simulado</strong><span className="apoio block">Reforço · {fontes}</span></span>
+            <span><strong>Personalizar simulado</strong><span className="apoio block">Reforço · {fontes}. Erros em dias diferentes nos últimos 30 dias e técnicas ainda em estudo ganham prioridade.</span></span>
           </label>}
         </Peca>}
         <Peca titulo={aberto ? 'Ou comece outro' : 'Quantas técnicas?'}><div className="grid grid-cols-3 gap-1">{([['curto', 'Rápido'], ['medio', 'Médio'], ['longo', 'Completo']] as const).map(([k, nome]) => <button key={k} type="button" data-tamanho={k} onClick={() => comecar(pessoal ? S.personalizado(base.tecnicas, feitos, k, Date.now(), preparo.reforcos) : S.sortear(base.tecnicas, feitos, k, Date.now()) as any)} className="cursor-pointer rounded-[5px] bg-acao p-3 text-left text-sobre-acao"><span className="digito block pt-1 text-5xl">{(S.TAMANHOS as any)[k]}</span><span className="font-semibold">{nome}</span></button>)}</div>

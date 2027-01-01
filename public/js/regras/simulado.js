@@ -149,3 +149,15 @@ export function personalizado(tecnicas, simulados, tamanho, chave, reforcos) {
   }
   return sorteador(chave).misturar(escolhidas);
 }
+
+// Compara erros de dias distintos sem inflar o peso de várias tentativas no mesmo dia.
+export function priorizarErros(reforcos, estado, inicio, fim) {
+  const falhas = new Map();
+  for (const a of estado.analises ?? []) {
+    if (!(a.data>=inicio && a.data<=fim && a.total>0 && a.acertos>=0 && a.acertos<a.total)) continue;
+    if (!falhas.has(a.tecnicaId)) falhas.set(a.tecnicaId,new Set());
+    falhas.get(a.tecnicaId).add(a.data);
+  }
+  const peso = id => (falhas.get(id)?.size ?? 0) + (estado.progresso?.[id]?.dominada ? 0 : 1);
+  return [...reforcos].sort((a,b)=>peso(b.id)-peso(a.id));
+}
