@@ -1,6 +1,6 @@
 // Jornada instalado: o que está guardado abre na hora, com ou sem internet (ADR 011). A versão nova se instala inteira por trás.
 // A lista e a versão são escritas por node tools/versionar.mjs: mudou um arquivo, muda a versão. Login, banco e IA vão direto.
-const CACHE = 'jornada-7dd52843fa';
+const CACHE = 'jornada-089035b096';
 const ARQUIVOS = [
   './', '../data/biblioteca.json', '../data/lutas.json', '../data/novidades.json', '../data/posicoes.json', '../data/trilhas.json',
   '../js/jogos/baralho.js', '../js/jogos/domino.js', '../js/nucleo/armazenamento.js', '../js/nucleo/chaves.js', '../js/nucleo/dados.js',
