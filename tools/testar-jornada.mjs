@@ -136,6 +136,11 @@ try {
     await js(`location.hash='#/${h}'`);
     assert.ok(await ate(`document.title.startsWith('${{ hoje: 'Hoje', evolucao: 'Evolução', semana: 'Semana fechada', relatorio: 'Relatório do mês', ese: 'E se?', ano: 'Seu ano', exame: 'Semana do exame', copia: 'Cópia de segurança' }[h]}')`));
     await new Promise((r) => { setTimeout(r, 150); });
+    if(h==='evolucao' && largura===320) {
+      await js('document.querySelector(".mes-civil").closest("details").open=true');
+      await clicar('.mes-civil input');
+      assert.ok(await ate('document.querySelector(".mes-civil input").checked && !document.body.innerText.includes("São os últimos 28 dias")'));
+    }
     const r = await js(`({largo:document.documentElement.scrollWidth>visualViewport.width+1,sem:[...document.querySelectorAll('button,a,input')].filter(e=>e.offsetParent&&!(e.textContent.trim()||e.getAttribute('aria-label')||e.labels?.[0]?.textContent.trim())).length,pequenos:[...document.querySelectorAll('button,nav a,.botao,input')].filter(e=>e.offsetParent&&(e.labels?.[0]??e).getBoundingClientRect().height<43).map(e=>e.className),lixo:/undefined|NaN|\\[object/.test(document.body.innerText)})`);
     assert.deepEqual(r, { largo: false, sem: 0, pequenos: [], lixo: false }, `${h} em ${largura}`);
   }

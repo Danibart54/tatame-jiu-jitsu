@@ -62,6 +62,13 @@ export async function abrir(aoMudar: () => void) {
 }
 export const sincronizar = () => S.iniciarSincronizacao();
 
+export function placarDasDatas(datas:string[]) {
+  const em=new Set(datas);
+  const sessoes=treinos().filter(t=>em.has(t.data) && 'placar' in t && t.placar);
+  const placar=T.finalizacoes(sessoes);
+  return {n:sessoes.length,fez:placar.eu.total,sofreu:placar.sofri.total};
+}
+
 export function desempenho(inicio:Dia,fim:Dia){
   const ficha=(id:string)=>(base.porId as Map<string,{nome:string;bloco:number}>).get(id);
   const sessoes=treinos().filter(t=>t.data>=inicio && t.data<=fim);

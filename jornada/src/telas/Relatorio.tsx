@@ -8,7 +8,7 @@ import { semanasAteMeta } from '../../../prato/src/regras/plano.ts';
 import { serieGordura,serieMagra } from '../../../prato/src/regras/corpo.ts';
 import { dias, pesagens, planoPronto } from '../dados.ts';
 import * as T from '../tatame.ts';
-import { analisarEvolucao, analisarRecuperacao, desempenhoIntegrado, planejarSemana } from '../regras/agentes.ts';
+import { recorteTreinos, focoSemanal, analisarEvolucao, analisarRecuperacao, desempenhoIntegrado, planejarSemana } from '../regras/agentes.ts';
 import { mediaDe } from '../regras/dias.ts';
 
 const valor=(v:number|null,u='',f=n0)=>v==null?'—':f(v)+u;
@@ -17,8 +17,9 @@ const taxa=(n:number,total:number)=>total?valor(100*n/total,'%'):'—';
 
 export function Comparacao(){
   const pesos=pesagens(), gordura=serieGordura(medidas(),obter().perfil)[0]?.pontos??[], magra=serieMagra(gordura,pesos);
+  const [calendario,mudar]=useState(false);
   function periodo(fim:string){
-    const inicio=somarDias(fim,-27);
+    const inicio=calendario ? fim.slice(0,8)+'01' : somarDias(fim,-27);
     const dentro=(x:{data:string})=>x.data>=inicio && x.data<=fim;
     const e=analisarEvolucao(dias(inicio,fim)), t=T.desempenho(inicio,fim);
     return {inicio,fim,valores:[
@@ -27,18 +28,31 @@ export function Comparacao(){
       valor(mediaDe(gordura.filter(dentro),x=>x.valor),'%',n1),valor(mediaDe(magra.filter(dentro),x=>x.valor),' kg',n1)
     ]};
   }
-  const atual=periodo(hoje()), anterior=periodo(somarDias(atual.inicio,-1));
+  const atual=periodo(hoje()), ultimo=somarDias(atual.inicio,-1);
+  const anterior=periodo(calendario ? ultimo.slice(0,8)+[ultimo.slice(8),atual.fim.slice(8)].sort()[0] : ultimo);
+  const conjunto=recorteTreinos(dias(somarDias(hoje(),-89),hoje()),pesos);
+  const placar=T.placarDasDatas(conjunto.datas);
   return <details className="cartao"><summary>Este mês e o anterior</summary>
+    <label className="mes-civil"><input type="checkbox" checked={calendario} onChange={e=>mudar(e.target.checked)}/> Comparar do dia 1 até hoje com os mesmos dias do mês anterior</label>
     <table className="comparar"><thead><tr><th>Indicador</th>{[anterior,atual].map(p=><th key={p.fim}>{dataCurta(p.inicio)} a {dataCurta(p.fim)}</th>)}</tr></thead>
     <tbody>{['Treino','Sessões','Técnicas dominadas','Acerto no quiz','Calorias por dia','Dias na meta de proteína','Peso médio','Gordura média','Massa magra média'].map((nome,i)=><tr key={nome}><th scope="row">{nome}</th><td>{anterior.valores[i]}</td><td><b>{atual.valores[i]}</b></td></tr>)}</tbody></table>
-    <p className="apoio">São os últimos 28 dias e os 28 antes deles. O traço quer dizer que faltou registro.</p>
+    <p className="apoio">{!calendario && 'São os últimos 28 dias e os 28 antes deles.'} O traço quer dizer que faltou registro.</p>
+    <h3>Treino, alimentação e recuperação</h3>
+    <p>Em 90 dias, {conjunto.n} dias de treino com refeições suficientes para análise, pesagem, sono e energia registrados juntos.</p>
+    {conjunto.n>=3 && placar.n>0 && <p>Em {placar.n} sessões com placar nesses dias, você aplicou {placar.fez} finalizações e sofreu {placar.sofreu}.</p>}
+    {conjunto.n>=3 ? <p>Médias nesses dias · {valor(conjunto.minutos,' min')} de treino · {valor(conjunto.kcal,' kcal')} · {valor(conjunto.peso,' kg',n1)} · sono {valor(conjunto.sono,' / 2',n1)} · energia {valor(conjunto.energia,' / 2',n1)}. Os registros não demonstram causa e efeito.</p> : <p>As médias aparecem a partir de três dias completos.</p>}
   </details>;
 }
 
 export function Resumo({seg}:{seg:string}){
   const fim=somarDias(seg,6)>hoje()?hoje():somarDias(seg,6);
-  const e=analisarEvolucao(dias(seg,fim)), t=T.desempenho(seg,fim);
+  const lista=dias(seg,fim), e=analisarEvolucao(lista), t=T.desempenho(seg,fim);
+  const antes=analisarEvolucao(dias(somarDias(seg,-7),somarDias(fim,-7)));
   return <div className="dupla">
+    <section className="cartao"><h3>Foco da semana</h3><p>{focoSemanal(lista)}</p>
+      <p>Nos mesmos dias da semana anterior, você registrou {antes.minutos} min de treino. Nesta semana, {e.minutos} min.</p>
+      {antes.kcal!=null && e.kcal!=null && <p>Média dos dias com alimentação registrada para análise · {n0(antes.kcal)} para {n0(e.kcal)} kcal.</p>}
+    </section>
     <section className="cartao"><h3>No tatame</h3>
       <p>{e.minutos} min de treino · {t.total?taxa(t.acertos,t.total)+' de acerto em '+t.total+' questões':'Sem respostas de quiz'}</p>
       {t.placares?<>{[t.fez,t.sofreu].map((x,i)=><p key={i}><b>{i?'Sofri':'Apliquei'} · {x.total}</b>{x.principal && ' · '+x.principal.nome+' ('+x.principal.n+')'}</p>)}

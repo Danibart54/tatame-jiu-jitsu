@@ -27,6 +27,10 @@ try {
   assert.ok(await js('document.body.textContent.includes("massa magra de") && document.querySelector(".rotulo").textContent==="Perder gordura"'), 'a conta não usou a massa magra');
   await js('document.querySelector(".conta-aberta summary").click()');
   assert.ok(await js('/Treino: \\d+ por semana/.test(document.querySelector(".soma").innerText) && !/treinos? .*por dia/.test(document.querySelector(".soma").innerText)'), 'treino da semana não pode parecer treino por dia');
+  await js('document.querySelector("[data-previsao] summary").click(); document.querySelector("[data-previsao] button").click()');
+  assert.ok(await ate('document.querySelector("[data-previsao]").innerText.includes("Simulação com as metas padrão")'));
+  await js('document.querySelector("[data-previsao] button").click()');
+  assert.ok(await js('document.querySelector(".auditoria-tabela summary").textContent.includes("alimentos")'));
   passo('perfil vira plano com quatro refeições');
   await ir('#/hoje','document.querySelector("[data-mais=cafe]")');
   const clicarTexto = async (sel,t) => {

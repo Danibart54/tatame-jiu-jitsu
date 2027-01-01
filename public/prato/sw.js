@@ -1,6 +1,6 @@
 // Prato instalado: o que está guardado abre na hora, com ou sem internet (ADR 011). A versão nova se instala inteira por trás.
 // A lista e a versão são escritas por node tools/versionar.mjs: mudou um arquivo, muda a versão. Login, banco e IA vão direto.
-const CACHE = 'prato-fa56793146';
+const CACHE = 'prato-3b8a657395';
 const ARQUIVOS = [
   './', '../js/nucleo/firebase-config.js', '../js/nucleo/versao.js', 'app.js', 'data/alimentos.json', 'fonts/bricolage.woff2', 'fonts/figtree.woff2',
   'icons/icone-192.png', 'icons/icone-512.png', 'icons/icone.svg', 'index.css', 'index.html', 'manifest.webmanifest',

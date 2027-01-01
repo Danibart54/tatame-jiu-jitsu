@@ -29,9 +29,9 @@ function Trocas({id,porcao,refeicao}:{id:string;porcao:Porcao;refeicao:RefeicaoI
   const opcoes=alternativas(porcao,E.obter().perfil.evitar);
   if (!opcoes.length) return null;
   return <details className="mt-2"><summary>Trocar por calorias equivalentes</summary>
-    <p className="apoio">Peso do alimento pronto. Proteína e outros nutrientes podem mudar.</p>
+    <p className="apoio">Porções de energia semelhante, em ordem de proximidade dos macronutrientes. Confira ingredientes e alergênicos.</p>
     <ul className="lista">{opcoes.map(i=><li key={i.alimentoId}><Item nome={i.nome}
-      meta={n0(i.gramas)+' g · '+n0(i.kcal)+' kcal · '+n1(i.p)+' g de proteína'}
+      meta={n0(i.gramas)+' g · '+n0(i.kcal)+' kcal · '+n1(i.p)+' g de proteína · '+n1(i.c)+' g de carboidrato · '+n1(i.g)+' g de gordura'}
       onClick={()=>{
         const antes=E.obter().comidas[id];
         if(!antes || antes.excluido) return;

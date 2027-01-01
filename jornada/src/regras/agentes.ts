@@ -53,3 +53,21 @@ export function planejarSemana(inicio:string, treino:number[], estado:string, fo
       refeicao:!temPlano?'Anotar refeições':pausa?'Conferir a rotina no Prato':pratica?'Organizar refeições antes e depois da aula':'Seguir o plano de descanso'};
   });
 }
+
+// Uma observação por data, com pesagem no mesmo dia e sem imputar dias ausentes.
+export function recorteTreinos(dias:DiaJunto[], pesos:{data:string;peso:number}[]) {
+  const medidas = new Map(pesos.map(p=>[p.data,p.peso]));
+  const amostra = dias.filter(d=>d.treinos && d.valido && d.comeu && d.sono!=null && d.energia!=null && medidas.has(d.data));
+  return { datas:amostra.map(d=>d.data), n:amostra.length, peso:mediaDe(amostra,d=>medidas.get(d.data),3),
+    energia:mediaDe(amostra,d=>d.energia??undefined,3), sono:mediaDe(amostra,d=>d.sono??undefined,3),
+    kcal:mediaDe(amostra,d=>d.comeu?.kcal,3), minutos:mediaDe(amostra,d=>d.minutos,3) };
+}
+export function focoSemanal(lista:DiaJunto[]) {
+  const r=analisarRecuperacao(lista), e=analisarEvolucao(lista);
+  if (r.estado==='dor') return 'Interrompa movimentos dolorosos e procure avaliação profissional.';
+  if (r.estado==='leve') return 'Revise a recuperação com seu treinador antes de aumentar a intensidade.';
+  if (r.estado==='insuficiente') return 'Registre sono, energia e dor em pelo menos três dias para avaliar sua recuperação.';
+  if (e.validos<3) return 'Complete os registros das refeições para comparar a alimentação com os treinos.';
+  if (e.comMeta>=3 && e.metaProteina*2<e.comMeta) return 'Confira no plano quais refeições ajudam a atingir sua meta de proteína.';
+  return 'Registre o placar dos próximos treinos para identificar quais defesas praticar.';
+}

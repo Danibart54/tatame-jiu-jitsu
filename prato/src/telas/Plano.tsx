@@ -2,15 +2,15 @@ import {refeicoesDaAula} from '../regras/orcamento.ts';
 import {horaDoDia} from '../regras/agenda.ts';
 import {Orcamento} from '../pecas/Orcamento.tsx';
 // Plano: as metas, o cardápio da semana, a lista de compras, a conta aberta e as fontes.
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { DiaSemana, ItemCardapio, Metas, RefeicaoCardapio } from '../tipos.ts';
 import * as E from '../nucleo/estado.ts';
 import { hoje } from '../../../public/js/nucleo/datas.js';
 import { n0, n1 } from '../nucleo/util.ts';
-import { diaDaSemana, planoAtual, semanaDoCardapio } from '../nucleo/contexto.ts';
-import { equivalente } from '../regras/nutricao.ts';
-import { alimento } from '../regras/alimentos.ts';
-import { DIAS, listaDeCompras, minhasRefeicoes, NOME_GRUPO, refeicoesPara } from '../regras/cardapio.ts';
+import { metasDoDia, diaDaSemana, planoAtual, semanaDoCardapio } from '../nucleo/contexto.ts';
+import { equivalente, revisarTabela } from '../regras/nutricao.ts';
+import { alimento, catalogoAtual } from '../regras/alimentos.ts';
+import { montarSemana, DIAS, listaDeCompras, minhasRefeicoes, NOME_GRUPO, refeicoesPara } from '../regras/cardapio.ts';
 import { OBJETIVOS, semanasAteMeta } from '../regras/plano.ts';
 import { fonte, FONTES } from '../regras/fontes.ts';
 import { abrirFolha, fecharFolha, toast, useRegistros } from '../pecas/loja.ts';
@@ -51,9 +51,14 @@ function Compras({ semana }: { semana: DiaSemana[] }) {
 const compras = (semana: DiaSemana[]) => abrirFolha('Compras da semana', <Compras semana={semana} />);
 
 export default function Plano({ param }: { param?: string }) {
+  const [simular,mostrar] = useState(false);
   const p = planoAtual(), pf = E.obter().perfil, peso = E.ultima('peso')?.peso;
   if (!p || p.impedido) return <><h2 className="titulo-tela" tabIndex={-1}>Plano</h2><section className="cartao painel-plano"><h3>{p ? 'Este plano precisa de um profissional' : 'Falta o seu perfil'}</h3>{p ? <>{p.impedido.map((x) => <p key={x}>{x}</p>)}<p>O Prato continua anotando comida, água, peso e fotos. Leve esses registros para a consulta.</p></> : <p>O cardápio sai da sua altura, peso, idade, rotina e objetivo.</p>}<a className="botao" href="#/perfil">Abrir perfil</a></section></>;
   const pedido = DIAS.findIndex(([id]) => id === param), d = pedido >= 0 ? pedido : diaDaSemana(hoje()), semana = semanaDoCardapio(), s = semana[d], sem = semanasAteMeta(p, peso, pf.metaPeso);
+  const tabela = catalogoAtual(), alertas = revisarTabela(tabela);
+  const normal = s.treino ? p.treino : p.descanso;
+  const meta = d===diaDaSemana(hoje()) ? metasDoDia(hoje()) ?? normal : normal;
+  const outro = simular ? montarSemana(p,pf,E.obter().cardapio.trocas,{dia:d,treino:!s.treino,metas:s.treino?p.descanso:p.treino})[d] : null;
   // Abre só a refeição da hora: no celular, a lista inteira aberta dá sete telas de rolagem.
   const agora = refeicaoAgora(), aberta = s.refeicoes.some((r) => r.id === agora) ? agora : 'almoco', falta = s.falta.p > (s.treino ? p.treino : p.descanso).p * 0.12;
   const soma: [string, number][] = [['Corpo parado', p.estimado.repouso], ['Rotina do dia', p.estimado.semTreino - p.estimado.repouso], [`Treino: ${pf.treinosSemana} por semana`, p.estimado.media - p.estimado.semTreino], ...(p.medido ? [['Ajuste pelos seus registros', p.gasto - p.estimado.media] as [string, number]] : []), ...(p.mudanca ? [[p.mudanca < 0 ? 'Corte para perder gordura' : p.objetivo === 'ganhar' ? 'Sobra para ganhar músculo' : 'Arredondamento', p.mudanca] as [string, number]] : [])].filter(([, v]) => Math.abs(v as number) >= 6) as [string, number][];
@@ -62,6 +67,10 @@ export default function Plano({ param }: { param?: string }) {
     <section className="cartao painel-plano"><p className="rotulo">{OBJETIVOS[p.objetivo]}</p><h3 className="nome-plano">{n0(p.media.kcal)} <small>kcal por dia, em média</small></h3>
       <p>{p.porSemana < -0.05 ? `Ritmo esperado: perto de ${n1(-p.porSemana)} kg a menos por semana.` : p.porSemana > 0.05 ? `Ritmo esperado: perto de ${n1(p.porSemana)} kg a mais por semana.` : 'Seu peso deve ficar parecido.'}{sem && ` Faltam cerca de ${sem} semanas para ${n1(pf.metaPeso)} kg.`}</p>
       <div className="tabela-rolavel"><table className="tabela-metas"><thead><tr><th><span className="visual-oculto">Dia</span></th><th>kcal</th><th>Proteína</th><th>Carbo.</th><th>Gordura</th></tr></thead><tbody><Linha nome="Treino" m={p.treino} /><Linha nome="Descanso" m={p.descanso} /></tbody></table></div>
+      <details className="auditoria-tabela"><summary>Conferência de {tabela.length} alimentos · {alertas.length} com aviso</summary>
+        <p>Triagem por 100 g e por medida caseira. Fibras e arredondamentos podem explicar diferenças. Os valores originais foram preservados.</p>
+        {alertas.map(a=><p key={a.id}><strong>{a.nome}</strong> · {a.avisos.join(' ')}</p>)}
+      </details>
       <details className="conta-aberta"><summary>Como cheguei nisso</summary><p className="apoio">Calorias por dia, na média da semana.</p><dl className="soma">{soma.map(([nome, v], i) => <div key={nome}><dt>{nome}</dt><dd>{i ? `${v < 0 ? '−' : '+'} ${n0(Math.abs(v))}` : n0(v)}</dd></div>)}</dl><p className="apoio">{p.magra && peso ? `Contei ${n1(p.magra)} kg de massa magra e ${n1(peso - p.magra)} kg de gordura.` : 'Sem a gordura do corpo, contei só peso, altura e idade.'}{pf.treinosSemana > 0 && ` Cada treino de ${pf.minutosTreino} min gasta perto de ${n0(p.estimado.treino)} kcal; ${pf.treinosSemana === 1 ? 'o' : 'os'} ${pf.treinosSemana} da semana ${pf.treinosSemana === 1 ? 'foi dividido' : 'foram divididos'} pelos 7 dias.`} <a href="#/perfil">Mudar rotina, treino ou gordura</a></p></details></section>
     {p.avisos.map((a) => <Aviso key={a}>{a}</Aviso>)}{p.faltaFita && <a className="botao secundario largo" href="#/corpo">Medir cintura e pescoço</a>}
     <section className="cardapio"><div className="cartao-cabeca"><h3>Cardápio</h3><button type="button" className="botao texto" data-compras onClick={() => compras(semana)}><Icone n="compras" /> Lista de compras</button></div>
@@ -69,6 +78,18 @@ export default function Plano({ param }: { param?: string }) {
       <Atalhos semana={semana} />
       <p className="semana-treino"><span>{pf.diasTreino.length ? <>Treino: {listaDeDias(diasDaSemana(pf))}{horasEmTexto(pf) && `, ${horasEmTexto(pf)}`}.</> : 'Os dias de treino são uma suposição.'}</span><button type="button" className="botao texto" data-agenda-abrir onClick={folhaAgenda}>{pf.diasTreino.length ? 'Mudar' : 'Marcar os dias'}</button></p>
       <p className="apoio">{s.nome}, {s.treino ? 'dia de treino' : 'descanso'}: {n0(s.total.kcal)} kcal, {n0(s.total.p)} g de proteína e {n0(s.total.fibra)} g de fibra. Pesos de comida já pronta.</p>
+      <details className="conta-aberta" data-previsao><summary>Comparar cardápio com a meta de {s.treino?'treino':'descanso'}</summary>
+        <p>Previsão para {s.nome}. O consumo real aparece em Hoje.</p>
+        {([['kcal','Energia'],['p','Proteína'],['c','Carboidratos'],['g','Gorduras']] as const).map(([k,nome])=>{
+          const delta=Math.round(s.total[k]-meta[k]), u=k==='kcal'?' kcal':' g';
+          return <p key={k}>{nome} · {n0(s.total[k])} de {n0(meta[k])}{u} ({delta>0?'+':''}{delta}{u})</p>;
+        })}
+        <button type="button" className="chip" aria-expanded={simular} onClick={()=>mostrar(!simular)}>{simular?'Fechar simulação':'Simular dia de '+(s.treino?'descanso':'treino')}</button>
+        {outro && <div><p><b>{outro.treino?'Treino':'Descanso'}</b> · {n0(outro.total.kcal)} kcal · {n0(outro.total.p)} g de proteína</p>
+          {outro.refeicoes.map(r=><p key={r.id}><strong>{E.nomeRefeicao(r.id)}</strong> · {r.itens.map(i=>n0(i.gramas)+' g de '+i.nome).join(', ')}</p>)}
+          <p>Simulação com as metas padrão, sem ajuste de cardio. Sua agenda e seus registros continuam iguais.</p>
+        </div>}
+      </details>
       {s.treino && refeicoesDaAula(horaDoDia(pf,d),s.refeicoes).map(x=><p className="apoio" key={x.turno}><b>{x.turno==='antes'?'Antes':'Depois'} da aula das {x.hora}</b> · {x.nome} · {n0(x.kcal)} kcal e {n0(x.p)} g de proteína, já no plano.</p>)}
       <p className="apoio">Meta do cardápio · {n0(s.total.kcal+s.falta.kcal)} kcal · {s.falta.kcal === 0 ? 'na meta' : n0(Math.abs(s.falta.kcal))+' kcal '+(s.falta.kcal>0?'abaixo':'acima')}. O diário soma apenas o que você registrar.</p>
       {s.falta.kcal < -0.06*(s.total.kcal+s.falta.kcal) && <Aviso>As porções mínimas ultrapassam a meta. Experimente outra combinação.</Aviso>}

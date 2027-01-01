@@ -184,3 +184,4 @@ details > summary { display: flex; align-items: center; justify-content: space-b
 .rotina-grupos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:1rem }
 .rotina-grupos > div { border-inline-start:3px solid currentColor; padding-inline-start:1rem }
 .rotina-grupos p { margin:.4rem 0 }
+.mes-civil { display:flex; gap:10px; align-items:center; min-height:48px; margin:12px 0; }

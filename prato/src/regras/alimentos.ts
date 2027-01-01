@@ -71,3 +71,5 @@ export function densidade(a: Alimento): number | undefined {
 }
 /** Medidas de um alimento para escolher na tela: [[nome, gramas]]. Grama sempre existe. */
 export const medidasDe = (a: Alimento): [string, number][] => [['g', 1], ...(densidade(a) ? [['ml', densidade(a)!] as [string,number]] : []), ...Object.entries(a?.m ?? {})];
+
+export const catalogoAtual = () => [...porId.values()];

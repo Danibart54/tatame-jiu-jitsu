@@ -38,8 +38,8 @@ export function alternativas(i:Porcao, evitar:string[]) {
     const a=alimento(id);
     if (!a || id===i.alimentoId || evitar.includes(id) || temNele(id).some(x=>evitar.includes(x))) return [];
     const troca=equivalente(i.kcal,a);
-    return troca && troca.gramas <= 600 ? [troca] : [];
-  });
+    return troca && !auditar(a).length && Math.abs(troca.kcal-i.kcal)<=Math.max(2,i.kcal*0.05) && troca.gramas <= 600 ? [troca] : [];
+  }).sort((a,b)=>distanciaNutricional(i,a)-distanciaNutricional(i,b));
 }
 
 // A conta 4/4/9 é uma triagem. Fibras, polióis e arredondamento podem explicar diferenças.
@@ -62,4 +62,15 @@ export function conferirItem(i:Porcao) {
   if (!(i.gramas>0) || campos.some(k=>Math.abs(atual[k]-i[k])>(k==='kcal'?1:0.2)))
     return 'O registro difere da tabela atual. Verifique a porção e possíveis mudanças na receita.';
   return auditar(a)[0];
+}
+
+// Compara a energia de cada macro para não dar o mesmo peso a um grama de gordura e de proteína.
+export function distanciaNutricional(a: Nutrientes,b: Nutrientes) {
+  return Math.abs(a.kcal-b.kcal)+4*Math.abs(a.p-b.p)+4*Math.abs(a.c-b.c)+9*Math.abs(a.g-b.g);
+}
+export function revisarTabela(lista:Alimento[]) {
+  return lista.flatMap(a=>{
+    const avisos=auditar(a);
+    return avisos.length ? [{id:a.id,nome:a.n,avisos}] : [];
+  });
 }
