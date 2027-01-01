@@ -156,6 +156,7 @@ async function extractTrainings(
       where: { uid, origin: 'app', id: { in: old } },
     });
   const fresh = rows.filter((r) => !same.has(r.id));
+  if (!fresh.length) return rows.length;
   await tx.training.createMany({
     data: fresh.map(({ submissions, ...r }) => ({
       ...r,
@@ -188,7 +189,12 @@ async function extractAttempts(
   const ids = new Set(rows.map((r) => r.id));
   // Ao fechar o ano, a tentativa passa do progresso para o arquivo sem se repetir.
   const stored = await tx.attempt.findMany({
-    where: { uid, origin: { not: 'api' } },
+    where: {
+      uid,
+      origin: { not: 'api' },
+      // Outros anos só interessam se a tentativa mudou de arquivo.
+      ...(ids.size <= 10000 ? { OR: [{ origin }, { id: { in: [...ids] } }] } : {}),
+    },
     select: { id: true, origin: true },
   });
   const gone = stored

@@ -279,14 +279,21 @@ async function acquire(db: Db, now: Date, pausedUntil: number) {
   return db.$transaction(async (tx) => {
     await lock(tx, 'queue');
     const stages: Stage[] = ['audit'];
+    // Uma consulta por reserva para os dois limites, dentro do mesmo lock.
+    const totals = await tx.usage.groupBy({
+      by: ['provider'],
+      where: { createdAt: { gt: new Date(+now - day) }, provider: { in: ['gemini', 'youtube'] } },
+      _count: { _all: true },
+      _max: { createdAt: true },
+    });
     for (const provider of ['gemini', 'youtube'] as const) {
       if (provider === 'gemini' && pausedUntil > +now) continue;
-      const usage = await tx.usage.aggregate({
-        where: { provider, createdAt: { gt: new Date(+now - day) } },
-        _count: true,
-        _max: { createdAt: true },
-      });
-      if (usage._count >= limits[provider]) continue;
+      const usage = totals.find(row => row.provider === provider);
+      if (!usage) {
+        stages.push(provider);
+        continue;
+      }
+      if (usage._count._all >= limits[provider]) continue;
       if (
         provider === 'gemini' &&
         usage._max.createdAt &&

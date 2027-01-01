@@ -201,3 +201,32 @@ test('exame desempata por estabilidade e duração sem perder a primeira opção
   assert.deepEqual(ordem([falha,{...falha,estado:'recebido'}]),['b','a']);
   assert.deepEqual(ordem([{...falha,em:1}]),['b','a']);
 });
+
+test('restaura a última janela salva mesmo sem saldo, sem chamar a API',async t=>{
+  const {dir,c}=preparar(t), v=video('1234567890a',['F01']);
+  const {processar}=await import('../videos/acervo.mjs');
+  const assinatura=JSON.stringify([v.vinculo,v.titulo,v.duracao_seg,janelas(v.duracao_seg,c.resumo().limites.tpm)]);
+  const resultado={trechos:[],avisos:[],uso:{totalTokenCount:10}};
+  const lote={pendentes:[v.youtube_id],parciais:{[v.youtube_id]:{assinatura,resultados:[resultado]}}};
+  c.sincronizar(20);
+  assert.ok(c.resumo().ate);
+  let gravou=false;
+  await processar({obter:()=>v,analisar:()=>{gravou=true;return v;}},lote,dir,()=>{},{analisar:()=>assert.fail()});
+  assert.ok(gravou);
+});
+
+test('automação elimina repetição e só consolida janelas da mesma versão',async t=>{
+  const {c}=preparar(t), v=video('1234567890a',['F01']);
+  const {restaurarConcluidos}=await import('../videos/acervo.mjs');
+  const id=v.youtube_id, cota=c.resumo();
+  const lote={modelo:cota.modelo,acervo:true,pendentes:[id,id],parciais:{[id]:{
+    assinatura:'antiga',resultados:[{trechos:[],avisos:[],uso:{}}]}}};
+  let n=0;
+  const banco={obter:()=>v,analisar:()=>n++};
+  assert.equal(restaurarConcluidos(banco,lote,cota),1);
+  assert.equal(n,0);
+  lote.parciais[id].assinatura=JSON.stringify([v.vinculo,v.titulo,v.duracao_seg,janelas(v.duracao_seg,cota.limites.tpm)]);
+  assert.equal(restaurarConcluidos(banco,lote,cota),1);
+  assert.equal(restaurarConcluidos(banco,lote,cota),0);
+  assert.equal(n,1);
+});

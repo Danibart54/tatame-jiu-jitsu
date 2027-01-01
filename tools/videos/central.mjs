@@ -61,6 +61,20 @@ function rodadas() {
   if(r.status!==0) return null;
   try { return resumoRodadas(JSON.parse(r.stdout)); } catch { return null; }
 }
+export function situacaoOperacional(lote, registros, cota, agora=Date.now()) {
+  const fila=new Set(lote.pendentes??[]);
+  const recentes=registros.filter(t=>t.inicio>=agora-86400000 && t.inicio<=agora);
+  const ate=Math.max(lote.servicoAte??0,cota.ate??0);
+  return {
+    pendentes:fila.size, parciais:[...fila].filter(id=>lote.parciais?.[id]?.resultados?.length).length,
+    falhas:recentes.filter(t=>t.estado==='falha').length,
+    incertas:registros.filter(t=>t.estado==='incerta').length,
+    rpd:cota.limites ? Math.max(0,cota.limites.rpd-cota.uso.rpd) : null,
+    tpm:cota.limites ? Math.max(0,cota.limites.tpm-cota.uso.tpm) : null,
+    ate:ate>agora?ate:null
+  };
+}
+
 export function central(banco,tarefas,controle,dir,somenteLeitura,painel=false) {
   const integridade=verificar();
   const geometria = {};
@@ -104,7 +118,7 @@ export function central(banco,tarefas,controle,dir,somenteLeitura,painel=false) 
     const balanco=triagem(tecnicas,lista,lote);
     const pareceres=Object.values(lote.biomecanica??{});
     const divergencias=balanco.resultado.filter(x=>x.estado==='diverge').map(x=>x.id);
-    return {...dados,integrada:integrada.resumo,vinculosAuditados:integrada.vinculos,saude:{fila:saudeFila(lista,lote,cota,reservas,tecnicas),...saude,...geometria,bonecos:balanco.resumo,rodada:lote.saude,execucoes,actions:execucoes?.recentes[0]??null,comparacoes:pareceres.length,divergencias},quizzes,versaoBase:versao,cota,integridade,
+    return {...dados,operacao:situacaoOperacional(lote,registros,cota),integrada:integrada.resumo,vinculosAuditados:integrada.vinculos,saude:{fila:saudeFila(lista,lote,cota,reservas,tecnicas),...saude,...geometria,bonecos:balanco.resumo,rodada:lote.saude,execucoes,actions:execucoes?.recentes[0]??null,comparacoes:pareceres.length,divergencias},quizzes,versaoBase:versao,cota,integridade,
       agentes:perfis().map(p=>({...p,ativo:Object.values(responsaveis).includes(p.nome)})),tarefas:registros,
       indicadores:indicadores(responsaveis,registros,reservas),eficiencia:eficiencia(reservas,lista,registros),
       memoria:memoria(lista,lote,'',dir),historico,

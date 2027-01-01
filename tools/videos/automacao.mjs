@@ -4,7 +4,7 @@ import {monitorarVideos} from './monitor.mjs';
 import {aulasAutomaticas,exportarAlternativas} from './aulas-auto.mjs';
 import {gerarQuizAutomatico} from './quiz-auto.mjs';
 import {disponibilidade,prolongarPausa} from './disponibilidade.mjs';
-import {ordenarPendentes,recuperarServico,semTrecho,vagasDoDia} from './acervo.mjs';
+import {restaurarConcluidos,ordenarPendentes,recuperarServico,semTrecho,vagasDoDia} from './acervo.mjs';
 import {ampliar,vincularDefesas} from './expansao.mjs';
 import {transferirPostgres,baixar,gravarRemoto,destinoOcupado,publicarTrechos} from './estado-remoto.mjs';
 import {createECDH} from 'node:crypto';
@@ -239,6 +239,10 @@ async function executar() {
   const estado=cota.resumo();
   if(!estado.limites) throw Error('Sem cota.');
   const lote=tarefas.ler();
+  if(restaurarConcluidos(banco,lote,estado)) {
+    gravarEstado(join(pasta,'fila.json'),lote);
+    checkpoint();
+  }
   const monitor=await monitorarVideos(banco,lote,pasta,checkpoint,equipe.verificar);
   const lista=banco.listar();
   if(recuperarServico(lote,lista)) {

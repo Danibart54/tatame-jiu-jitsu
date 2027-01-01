@@ -47,6 +47,7 @@ export function fila(banco,dir=pasta,dormir=esperar) {
         let ate;
         try {
           const lote=ler(),id=lote.pendentes[0];
+          lote.pendentes=[...new Set(lote.pendentes)];
           if(!id || lote.servicoAte>Date.now()) return;
           if(lote.modelo!==modeloAtual()) throw Error('Use o modelo da fila ou cancele o lote.');
           if(lote.acervo) {

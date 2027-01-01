@@ -100,7 +100,17 @@ export function coordenador({dir,tecnicas,conectores={}}) {
   }
 
   // Uma execução interrompida após reservar a janela não deve reenviá-la às cegas.
-  async function externo(etapa,entrada,dados,proxima,executar,resumir) {
+  const emCurso=new Map();
+  function externo(etapa,entrada,dados,proxima,executar,resumir) {
+    const chave=hash([etapa,entrada,dados]);
+    if (!emCurso.has(chave)) {
+      const pedido=Promise.resolve().then(()=>enviar(etapa,entrada,dados,proxima,executar,resumir))
+        .finally(()=>emCurso.delete(chave));
+      emCurso.set(chave,pedido);
+    }
+    return emCurso.get(chave);
+  }
+  async function enviar(etapa,entrada,dados,proxima,executar,resumir) {
     const t=iniciar(etapa,entrada,dados);
     if(etapa==='analisar' && ['executando','concluida','incerta'].includes(t.estado)) {
       t.estado='incerta';

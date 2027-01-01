@@ -26,6 +26,11 @@ function analisar(t, q, i, frequencias, campos, comparar) {
     marcar(3, 'Conferir as quatro alternativas e o índice da resposta.');
   } else {
     if (new Set(alternativas).size !== 4) marcar(3, 'Alternativas repetidas após normalizar acentos e pontuação.');
+    // A ordem importa para contrastar duas execuções. Ignore só artigos internos,
+    // mantendo negações, preposições e a ordem dos gestos.
+    const assinatura = alternativas.map(a=>a.replace(/ (?:o|a|os|as|um|uma) (?=[a-z])/g,' '));
+    if (new Set(assinatura).size < new Set(alternativas).size)
+      marcar(2,'Duas opções diferem apenas por artigos. Confira se há uma decisão distinta.');
     const palavras = termos(certa);
     const repetidas = [...termos(enunciado)].filter(p => palavras.has(p) &&
       !outras.some(a => a.split(' ').includes(p)));
@@ -36,6 +41,10 @@ function analisar(t, q, i, frequencias, campos, comparar) {
         (repetidas.length && /\bobjetivo (de|da|do)\b/.test(enunciado))) {
       marcar(3, 'Possível pista no enunciado. Confira se ele entrega a resposta.');
     }
+    const pistas = [...termos(t.nome)].filter(p=>palavras.has(p) && !outras.some(a=>a.split(' ').includes(p)));
+    if (pistas.length>=2 && !alertas.some(x=>x.includes('pista no enunciado')) &&
+        normalizar(t.nome).length>=6 && enunciado.includes(normalizar(t.nome)))
+      marcar(3,'Só a resposta correta repete termos distintivos do nome da técnica.');
     // Alternativas tiradas de outras fichas são uma pista, mas podem ser legítimas em comparações.
     const copiadas = outras.filter(a => a.length >= 18 && campos.has(a) && !campos.get(a).has(t.id));
     if (copiadas.length >= 2 && !['comparacao','continuacao'].includes(q.tipo)) {

@@ -783,6 +783,13 @@ function preencher() {
   const contar = nivel => quizzes.filter(q=>q.prioridade===nivel).length;
   $('resumo-pedagogia').textContent = 'Triagem automática · '+contar('alta')+' de prioridade alta · '+contar('media')+' média · '+contar('baixa')+' baixa · '+contar('sem_alertas')+' sem alertas. O vínculo com o vídeo depende de evidência verificada.';
   listarQuiz(pagina);
+  const op=central.operacao;
+  if(op) $('operacao').textContent=[
+    op.pendentes+' vídeos na fila',op.parciais+' com janelas salvas',
+    op.falhas+' tarefas em falha iniciadas nas últimas 24 h',op.incertas+' reservas incertas',
+    op.rpd==null?'Cota não confirmada':op.rpd+' pedidos livres hoje e '+numero(op.tpm)+' tokens livres no minuto (saldo local)',
+    ...(op.ate?['Pausa até '+new Date(op.ate).toLocaleString('pt-BR')]:[])
+  ].join(' · ');
   $('resumo-equipe').textContent=agentes.filter(a=>a.ativo).length+' de '+agentes.length+' perfis habilitados.';
   const area=$('escopo-agente').value, perfil=$('responsavel').value;
   $('escopo-agente').replaceChildren(new Option('Todas as áreas',''));

@@ -130,12 +130,40 @@ export function progresso(lista,lote,cota) {
     diasMinimos:cota.limites?Math.max(Math.ceil(pedidos/cota.limites.rpd),Math.ceil(segundos/cota.tetoVideo)):null};
 }
 
+const chaveJanelas=(v,partes)=>JSON.stringify([v.vinculo,v.titulo,v.duracao_seg,partes]);
+
+// Executado sob a trava da automação. Só consolida respostas completas do mesmo
+// vídeo e da mesma configuração. Nunca dispara uma chamada ao provedor.
+export function restaurarConcluidos(banco,lote,cota) {
+  if (!lote.acervo || lote.modelo!==cota.modelo || !cota.limites) return 0;
+  const antes=lote.pendentes.length;
+  const fila=[];
+  for (const id of new Set(lote.pendentes)) {
+    const parcial=lote.parciais?.[id];
+    if (parcial?.resultados?.length) {
+      const v=banco.obter(id);
+      if (v.status==='disponivel' && v.duracao_seg>0) {
+        const partes=janelas(v.duracao_seg,cota.limites.tpm);
+        if (partes.length===parcial.resultados.length && parcial.assinatura===chaveJanelas(v,partes)) {
+          banco.analisar(v,consolidarResultados(parcial.resultados));
+          delete lote.parciais[id];
+          if(lote.tentativas) delete lote.tentativas[id];
+          continue;
+        }
+      }
+    }
+    fila.push(id);
+  }
+  lote.pendentes=fila;
+  return antes-fila.length;
+}
+
 export async function processar(banco,lote,dir,gravar,equipe={}) {
   const id=lote.pendentes[0];
   const cota=controle(dir).resumo();
   if(!cota.limites || cota.modelo!=='gemini-3.6-flash') throw Error('Acervo exige Gemini 3.6 Flash com limites gratuitos confirmados.');
-  if(cota.ate) throw pausa(cota.motivo,cota.ate);
   let v=banco.obter(id);
+  if(cota.ate && v.status==='candidato') throw pausa(cota.motivo,cota.ate);
   if(v.status==='candidato') {
     // Apenas IDs já presentes na fila e no catálogo, em lotes de até 50.
     const ids=new Set(lote.pendentes.slice(0,50));
@@ -149,10 +177,13 @@ export async function processar(banco,lote,dir,gravar,equipe={}) {
   }
   if(v.status!=='disponivel') return;
   const partes=janelas(v.duracao_seg,cota.limites.tpm);
-  const assinatura=JSON.stringify([v.vinculo,v.titulo,v.duracao_seg,partes]);
+  const assinatura=chaveJanelas(v,partes);
   const parcial=lote.parciais[id]??={assinatura,resultados:[]};
   if(parcial.assinatura!==assinatura) throw Error('Vídeo ou limites mudaram durante a análise. Confira os recortes salvos.');
+  // Um encerramento entre o último checkpoint e a consolidação não exige nova reserva.
+  if(parcial.resultados.length>partes.length) throw Error('Quantidade de janelas incompatível.');
   for(const janela of partes.slice(parcial.resultados.length)) {
+    if(cota.ate) throw pausa(cota.motivo,cota.ate);
     const resultado=await (equipe.analisar??analisarVideo)(v,dir,janela);
     parcial.resultados.push(resultado);
     gravar();
