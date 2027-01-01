@@ -9,6 +9,7 @@ import { useEstado } from '../base/estado';
 import { Ilha } from '../base/Ilha';
 import { irPara } from '../base/rota';
 import { Tela } from '../casca/Tela';
+import { BotaoQuiz } from '../pecas/BotaoQuiz';
 import { Icone } from '../pecas/Icone';
 import { Botao, ItemTecnica, Modalidade, Nivel, Peca, PontaTecnica, Selo } from '../pecas/pecas';
 import { Video } from '../pecas/Video';
@@ -28,7 +29,7 @@ export function PlacaTecnica({ t, topo, children }: { t: any; topo: ReactNode; c
         <h2 className="letreiro mt-1 mb-3 text-[clamp(1.75rem,7.4vw,3.25rem)] text-balance [overflow-wrap:anywhere]">{t.nome}</h2>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[.9375rem] [&_.nivel]:text-white [&_.selo:not(.sol,.certo)]:bg-white/15 [&_.selo:not(.sol,.certo)]:text-white [&_.selo:not(.sol,.certo)]:shadow-none">
           <Nivel n={t.nivel} /><span>{nomeBloco(t.bloco)}</span><Modalidade t={t} />
-          {t.obrigatoria && <Selo tom="sol">Obrigatória do exame</Selo>}{E.dominada(t.id) && <Selo tom="certo">Dominada</Selo>}
+          {t.obrigatoria && <Selo tom="sol">Obrigatória do exame</Selo>}{E.feita(t.id) && <Selo tom="certo">{E.dominada(t.id) ? 'Dominada' : 'Feita'}</Selo>}
         </div>
         {children}
       </div>
@@ -75,7 +76,7 @@ export default function Tecnica({ param, ancora }: Props) {
       <PlacaTecnica t={t} topo={<button type="button" className="voltar !m-0 !text-white" data-voltar onClick={() => irPara('voltar')}><Icone nome="voltar" />Voltar</button>}>
         {!!t.apelidos?.length && <p className="mt-3 mb-0 text-[.9375rem] text-[#C9D5F2]">Também chamada de {t.apelidos.slice(0, 4).join(', ')}</p>}
         <div className="mt-5 flex flex-wrap gap-2">
-          <Botao tom="sol" alto className="flex-[1_1_260px] lg:flex-none lg:px-8" data-analisar onClick={() => estudar('avulsa', { tecnicaId: t.id, youtubeId: youtube.current }, irPara)}>Analisar esta posição, 5 perguntas</Botao>
+          <BotaoQuiz id={t.id} refazer opcoes={() => ({ youtubeId: youtube.current })} tom="sol" alto className="flex-[1_1_260px] lg:flex-none lg:px-8" data-analisar>Analisar esta posição, 5 perguntas</BotaoQuiz>
           {boneco && <button type="button" data-ver-movimento className="botao alto flex-1 !bg-white/15 !text-white lg:flex-none" onClick={() => { const m = document.getElementById('movimento')!; m.scrollIntoView({ block: 'start' }); m.focus({ preventScroll: true }); }}><Icone nome="expandir" className="size-5" />Ver em 3D</button>}
           <button type="button" data-na-aula className="botao alto flex-1 !bg-white/15 !text-white lg:flex-none" onClick={() => abrirModoTatame(t)}><Icone nome="corpo" className="size-5" />Na aula</button>
         </div>
@@ -87,7 +88,7 @@ export default function Tecnica({ param, ancora }: Props) {
           {boneco && faseDe(t)==="exame" && <Comparar key={t.id} tecnica={t}/>}
         </div>
         <div className="grid min-w-0 gap-4">
-          <div className="flex items-center gap-3 rounded-peca bg-peca p-4"><PontaTecnica p={p} tamanho="m" /><p className="m-0 text-[.9375rem] leading-snug">{p.tentativas ? `${p.tentativas} ${p.tentativas === 1 ? 'análise' : 'análises'}, ${p.perguntas ? Math.round((p.acertos / p.perguntas) * 100) : 0}% de acerto.` : 'Ainda não estudada.'}{p.revisao && ` Próxima revisão em ${p.revisao.proxima.split('-').reverse().join('/')}, ${p.revisao.etapa}ª de 3.`}</p></div>
+          <div className="flex items-center gap-3 rounded-peca bg-peca p-4"><PontaTecnica p={p} tamanho="m" /><p className="m-0 text-[.9375rem] leading-snug">{p.tentativas ? `${p.tentativas} ${p.tentativas === 1 ? 'análise' : 'análises'}, ${p.perguntas ? Math.round((p.acertos / p.perguntas) * 100) : 0}% de acerto.` : 'Ainda não estudada.'}{p.revisao && ` ${E.feita(t.id) && p.revisao.etapa > 1 ? 'Feita. O quiz volta' : 'Para refazer'} em ${p.revisao.proxima.split('-').reverse().join('/')}.`}</p></div>
           <Ficha t={t} aberta links />
           <NotasDaTecnica id={t.id} editavel />
           <nav aria-label="Praticar esta técnica" className="grid grid-cols-2 gap-1.5">{praticas.map(([rota, icone, nome]) => <a key={rota} href={`#/${rota}/${t.id}`} className="flex min-h-[76px] flex-col justify-between rounded-peca bg-peca p-3.5 font-semibold text-tinta no-underline hover:bg-sol hover:text-sobre-sol"><Icone nome={icone} /><span className="leading-tight">{nome}</span></a>)}</nav>

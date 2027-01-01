@@ -43,11 +43,11 @@ export default function Simulado() {
   const casca = (onde: string, c: ReactNode) => <Tela estreita><div ref={casa} className="simulado"><TopoJogo voltar={['#/planejamento/exame', 'Exame']} onde={onde} />{c}</div></Tela>;
 
   if (fim) {
-    const de = (r: string) => fim.filter((i) => i.r === r).map((i) => tecnica(i.id)), falta = [...de('esqueceu'), ...de('travou')], ids = falta.map((t) => t.id);
+    const de = (r: string) => fim.filter((i) => i.r === r).map((i) => tecnica(i.id)), falta = [...de('esqueceu'), ...de('travou')], ids = falta.map((t) => t.id), quiz = ids.filter((id) => !E.descansaAte(id));
     const grupo = (titulo: string, ts: any[]) => !!ts.length && <Peca titulo={titulo}><ul className="lista">{ts.map((t) => <li key={t.id}><ItemTecnica t={t} meta={`${nomeBloco(t.bloco)}${t.obrigatoria ? ' · obrigatória' : ''}`} /></li>)}</ul></Peca>;
     return casca('Fim do simulado', <div className="grid gap-4"><Peca fundo="sol"><h2 className="letreiro mb-3 text-[2rem]" tabIndex={-1} data-foco>{S.placar(fim)}</h2><p className="m-0">{falta.length ? `${n(falta.length, 'técnica precisa', 'técnicas precisam')} de treino. Leve a lista para a próxima aula.` : fim.some((i) => i.escrita) ? 'Os passos estão na memória. No tatame, demonstre as que você só escreveu.' : 'Tudo saiu do começo ao fim. No próximo, tente o tamanho maior.'}</p></Peca>
       {grupo('Esqueci', de('esqueceu'))}{grupo('Travei', de('travou'))}
-      <div className="flex flex-wrap gap-2">{!!falta.length && <><Botao data-estudar onClick={() => estudar('simulado', { fila: ids, tecnicaId: ids[0] }, irPara)}>Fazer o quiz delas</Botao><Botao tom="contorno" data-refazer onClick={() => comecar(ids)}>Refazer só essas</Botao></>}<Botao tom="leve" data-outro onClick={() => setFim(null)}>Novo simulado</Botao></div>
+      <div className="flex flex-wrap gap-2">{!!falta.length && <>{!!quiz.length && <Botao data-estudar onClick={() => estudar('simulado', { fila: quiz, tecnicaId: quiz[0] }, irPara)}>Fazer o quiz delas</Botao>}<Botao tom="contorno" data-refazer onClick={() => comecar(ids)}>Refazer só essas</Botao></>}<Botao tom="leve" data-outro onClick={() => setFim(null)}>Novo simulado</Botao></div>
       <p className="apoio m-0">O resultado não muda a meta do dia nem as revisões. Sem técnica nova para ver, o plano do exame reforça primeiro o que travou aqui.</p></div>);
   }
   if (!x) {

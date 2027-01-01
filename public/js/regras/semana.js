@@ -1,4 +1,5 @@
 // Resumo da semana: o que foi treinado, o que pegou, o que o quiz mostrou e uma prioridade só. Só lê os registros.
+import { feita } from './descanso.js';
 import { deChave, diferencaDias, inicioSemana, somarDias } from '../nucleo/datas.js';
 import { serveNoFoco } from '../nucleo/dados.js';
 import { exameAtivo } from './exame.js';
@@ -65,7 +66,7 @@ export function planoDaSemana(estado, tecnicas, hoje) {
   const sugestoes = orientarAluno(estado, fichas, hoje, 20).sugestoes;
   const defesas = sugestoes.filter(x => x.tipo === 'defesa' || x.tipo === 'orientacao');
   const reforcos = sugestoes.filter(x => ['quiz', 'dificuldade'].includes(x.tipo));
-  const obrigatorias = fichas.filter(t => t.obrigatoria && !progresso[t.id]?.dominada);
+  const obrigatorias = fichas.filter(t => t.obrigatoria && !feita(progresso[t.id]));
   const revisoes = fichas.flatMap(t => {
     const p = progresso[t.id], data = p?.revisao?.proxima;
     if (!data || data > fim || p.dominada) return [];
@@ -75,7 +76,7 @@ export function planoDaSemana(estado, tecnicas, hoje) {
       : 'Revisão programada para esta semana.'}];
   }).sort((a,b) => a.data.localeCompare(b.data));
   const exameItens = obrigatorias.filter(t => !progresso[t.id]?.revisao?.proxima && progresso[t.id]?.ultima !== hoje)
-    .map(t => ({id:t.id, tipo:'exame', motivo:'Obrigatória do exame ainda sem domínio registrado.'}));
+    .map(t => ({id:t.id, tipo:'exame', motivo:'Obrigatória do exame que ainda não passou no quiz.'}));
   const plano = [], usados = new Set();
   const blocos = [defesas, revisoes, exame ? exameItens : reforcos, reforcos, exameItens];
   for (const data of dias) {

@@ -1,5 +1,6 @@
 // Uma só escolha por dia. A tela Hoje, as missões e o Professor particular mostram o mesmo foco.
 // Só lê os registros: não altera plano, revisões, metas nem histórico.
+import { feita as passouNoQuiz } from './descanso.js';
 import { guiasDefesa, serveNoFoco } from '../nucleo/dados.js';
 import { diferencaDias, somarDias } from '../nucleo/datas.js';
 import { cicloAtivo } from './ciclo.js';
@@ -30,7 +31,7 @@ function focoDaDefesa(defesa, nome) {
     ...defesa, ataqueId: jogo.ataqueId, id: jogo.defesaId ?? jogo.ataqueId, desde: jogo.ultima,
     tipo: jogo.defesaId ? 'defesa' : 'orientacao', ...(guia ? { guiaId: guia.id } : {}),
     motivo: `Você registrou “${nome(jogo.ataqueId)}” contra você ${jogo.vezes === 1 ? '1 vez' : jogo.vezes + ' vezes'} nos últimos 30 dias.`,
-    acao: jogo.defesaId ? 'Acerte o quiz da defesa e teste com orientação no treino.'
+    acao: jogo.defesaId ? defesa.missao.quiz ? 'O quiz da defesa está feito. Falta testar com orientação no treino.' : 'Acerte o quiz da defesa e teste com orientação no treino.'
       : guia ? 'Leia os três passos do guia e teste devagar no próximo treino.'
         : 'Mostre a situação ao seu professor e peça uma opção de defesa.',
   };
@@ -44,6 +45,22 @@ function pendencias(estado, tecnicas, data) {
   const resto = orientarAluno(estado, tecnicas, data, Infinity).sugestoes.filter(s => !['defesa', 'orientacao', 'aplicacao'].includes(s.tipo) &&
     !ja.has(s.id) && !(s.tipo === 'dificuldade' && estudada(s.id)));
   return { defesas, resto };
+}
+
+/**
+ * O que a pessoa já fez não volta ao destaque (pedido do dono, 01/01/2027): passou no quiz, sai a partir do dia seguinte.
+ * Só um quiz errado depois disso traz de volta. Levou o mesmo golpe? As missões cobram. Revisão vencida mora no botão de
+ * revisões e no quiz pré-aula. O plano escolhido e o ciclo são decisão da pessoa e não passam por aqui.
+ */
+function porFazer(lista, estado, data) {
+  const ultima = new Map(), hoje = new Set();
+  for (const a of estado.analises ?? []) {
+    if (a.data >= data) { hoje.add(a.tecnicaId); continue; }
+    const antes = ultima.get(a.tecnicaId);
+    if (!antes || a.data > antes.data || (a.data === antes.data && (a.ts ?? 0) >= (antes.ts ?? 0))) ultima.set(a.tecnicaId, a);
+  }
+  const feita = id => { const a = ultima.get(id), p = estado.progresso?.[id]; return a ? !!a.aprovada : !hoje.has(id) && passouNoQuiz(p); };
+  return lista.filter(x => x.tipo !== 'revisao' && !feita(x.id));
 }
 
 /** Em que dias depois do registro a pendência vira foco. Depois do último, uma vez por semana. */
@@ -90,7 +107,7 @@ export function focoDoDia(estado, tecnicas, data, conferir = 3) {
   const { defesas, resto } = pendencias(estado, tecnicas, data), plano = planejado(estado, tecnicas, data);
   // Escolheu justamente a defesa que está em aberto? Ela vem com as etapas da defesa.
   if (plano) return defesas.find(d => d.jogo.defesaId === plano.id) ?? plano;
-  const ciclo = doCiclo(estado, tecnicas, data), d = comVez(defesas, data), r = ciclo ? [] : comVez(resto, data);
+  const ciclo = doCiclo(estado, tecnicas, data), d = comVez(porFazer(defesas, estado, data), data), r = ciclo ? [] : comVez(porFazer(resto, estado, data), data);
   if (!d.length && !r.length) return ciclo;
   // O que esteve aqui ontem dá a vez. Ontem também pulou o que veio antes dele: por isso a conta volta alguns dias.
   const antes = somarDias(data, -1), ontem = conferir ? focoDoDia(deManha(estado, antes), tecnicas, antes, conferir - 1)?.id : null, outra = l => l.find(x => x.id !== ontem);

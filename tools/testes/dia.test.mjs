@@ -149,3 +149,23 @@ test('o histórico explica a prioridade do exame sem mudar a ordem programada', 
   assert.deepEqual(depois.sugestoes.map(s=>s.id),antes.sugestoes.map(s=>s.id));
   assert.match(depois.sugestoes.find(s=>s.id===alvo.id).motivo,/Plano do exame.*dificuldade/);
 });
+
+test('o destaque nunca repete o que já passou no quiz, com ou sem exame, até acabar', () => {
+  for (const exame of [null, { data: somarDias(dia, 60), desde: dia, dias: [0, 1, 2, 3, 4, 5, 6], teto: 6 }]) {
+    E.iniciar({ carregar: () => (exame ? E.migrar({ versao: 2, config: { exame } }) : null), salvar() {} });
+    const feitas = new Set(), e = E.obter();
+    for (let n = 0; n < 50; n++) {
+      const d = somarDias(dia, n), { destaque } = selecaoDoDia(null, d);
+      assert.ok(!feitas.has(destaque.id), `${destaque.id} voltou no dia ${n}${exame ? ', com exame' : ''}`);
+      feitas.add(destaque.id);
+      e.analises.push({ id: 'f' + n, tecnicaId: destaque.id, acertos: 5, total: 5, aprovada: true, data: d, ts: n });
+      e.progresso[destaque.id] = { aprovacoes: 1, tentativas: 1, ultima: d, revisao: { proxima: somarDias(d, 1), etapa: 1 } };
+    }
+    assert.ok(E.revisoesPendentes(somarDias(dia, 50)).length > 20, 'as revisões continuam sendo cobradas');
+  }
+  // Tudo feito: o rodízio recomeça em vez de ficar sem técnica.
+  E.iniciar({ carregar: () => null, salvar() {} });
+  for (const t of base.tecnicas) E.obter().progresso[t.id] = { aprovacoes: 1 };
+  assert.ok(selecaoDoDia(null, dia).destaque);
+  iniciar();
+});

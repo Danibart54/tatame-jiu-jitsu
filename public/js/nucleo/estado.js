@@ -12,11 +12,11 @@ export { FAIXAS, POSICOES_FINAL };
 // conquistas) e estatísticas derivadas. Tudo salvo localmente.
 import { base, guiasDefesa, tecnica, nomeBloco, tecnicasDaFase } from './dados.js';
 import { limparArquivo, limparEstado } from './limpar.js';
+import { CONFIRMAR, descansa, DESCANSO, feita as passouNoQuiz, REFAZER } from '../regras/descanso.js';
 import { hoje, somarDias, inicioSemana, paraChave, diferencaDias, rodizioDiario } from './datas.js';
 
 // v1 → v2 (ADR 006): análises de anos encerrados viram resumo em `analisesArquivadas`; o detalhe vai para o arquivo anual.
 export const VERSAO_ESTADO = 2;
-export const INTERVALOS_REVISAO = [1, 3, 7]; // dias
 export const TAMANHOS_SEQUENCIA = [3, 5, 7];
 export const SEQUENCIAS_PARA_SUBIR = 5; // sequências completas em cada nível para subir
 export const APROVACAO = 4; // acertos em 5
@@ -109,6 +109,7 @@ export function migrar(salvo) {
   salvo = limparEstado(e, ini);
   return {
     ...ini, ...salvo,
+    progresso: comDescanso(salvo.progresso, salvo.analises),
     config: { ...ini.config, ...salvo.config },
     sequencia: { ...ini.sequencia, ...salvo.sequencia },
     mobilidade: { ...ini.mobilidade, ...salvo.mobilidade },
@@ -129,6 +130,26 @@ export function migrar(salvo) {
     simulacoes: Array.isArray(salvo.simulacoes) ? salvo.simulacoes.filter(simulacaoValida) : [],
     treinos: (salvo.treinos ?? []).map(normalizarTreino),
   };
+}
+
+/**
+ * Quem passou na última vez descansa 30 dias. Traz para a regra de 01/01/2027 o que foi agendado em 1, 3 e 7 dias,
+ * aqui ou em um aparelho com versão antiga. Repetir não muda nada, então os aparelhos não brigam.
+ */
+function comDescanso(progresso, analises) {
+  const ultima = new Map();
+  for (const a of Array.isArray(analises) ? analises : []) {
+    const b = ultima.get(a.tecnicaId);
+    if (!b || a.data > b.data || (a.data === b.data && (a.ts ?? 0) >= (b.ts ?? 0))) ultima.set(a.tecnicaId, a);
+  }
+  const r = {};
+  for (const [id, p] of Object.entries(progresso ?? {})) {
+    const a = ultima.get(id), passou = a && a.data === p.ultima ? a.aprovada === true : p.revisao?.etapa >= CONFIRMAR;
+    if (p.dominada || !p.revisao || !passou || !/^\d{4}-\d\d-\d\d$/.test(p.ultima ?? '')) { r[id] = p; continue; }
+    const volta = somarDias(p.ultima, DESCANSO);
+    r[id] = p.revisao.etapa === CONFIRMAR && p.revisao.proxima === volta ? p : { ...p, revisao: { etapa: CONFIRMAR, proxima: volta } };
+  }
+  return r;
 }
 
 /** Trechos salvos: só listas por vídeo, cada item com id e início numérico (o resto é descartado sem erro). */
@@ -720,10 +741,14 @@ function editarProgresso(id, fn) {
 }
 export const estudada = (id) => progresso(id).tentativas > 0;
 export const dominada = (id) => progresso(id).dominada;
+/** Passou no quiz: conta como feita em Estudar e no exame. */
+export const feita = (id) => passouNoQuiz(progresso(id));
+/** O quiz está nos 30 dias de descanso? Devolve o dia em que volta, ou null. */
+export const descansaAte = (id, data = hoje()) => (descansa(progresso(id), data) ? somarDias(progresso(id).ultima, DESCANSO) : null);
 
 function agendarRevisao(id, data = hoje()) {
   editarProgresso(id, (p) => {
-    p.revisao = { etapa: 1, proxima: somarDias(data, INTERVALOS_REVISAO[0]) };
+    p.revisao = { etapa: REFAZER, proxima: somarDias(data, 1) };
     p.dominada = false;
     p.dominadaEm = null;
   });
@@ -774,14 +799,14 @@ export function erradasDaUltima(tecnicaId) {
   return abrirChaves(tecnicaId, estado.analisesArquivadas?.tecnicas?.[tecnicaId]?.erradas);
 }
 
-/** A revisão de agora é a última (a de 7 dias)? */
+/** É a confirmação, 30 dias depois de passar? */
 export function ehRevisaoFinal(tecnicaId, data = hoje()) {
   const r = progresso(tecnicaId).revisao;
-  return !!(r && r.proxima <= data && r.etapa >= INTERVALOS_REVISAO.length);
+  return !!(r && r.proxima <= data && r.etapa >= CONFIRMAR);
 }
 
 /**
- * Técnica vizinha para misturar na revisão de 7 dias: primeiro a `tecnica_relacionada`
+ * Técnica vizinha para misturar na confirmação de 30 dias: primeiro a `tecnica_relacionada`
  * das perguntas, depois a continuação e, por fim, as conexões. Só técnicas com perguntas.
  */
 export function tecnicaVizinha(t, ordenar = misturar) {
@@ -847,8 +872,8 @@ export const primeiraDoDia = (tecnicaId, data = hoje()) => !estado.analises.some
 /**
  * Registra uma análise (5 perguntas). Regras:
  * - aprovada com 4/5;
- * - reprovada → revisão em 1 dia (e perde o "dominada");
- * - 1ª aprovação → revisões em 1, 3 e 7 dias; acertar as três → dominada;
+ * - reprovada → volta amanhã para refazer (e perde o "dominada");
+ * - aprovada → está feita, e o quiz descansa 30 dias; passar de novo depois disso → dominada;
  * - só a 1ª tentativa do dia em cada posição soma na sequência de análises (3 → 5 → 7);
  *   "Refazer" a mesma posição no mesmo dia é treino e não soma.
  * `perguntas` e `erradas` (chaves) ficam guardadas para a próxima tentativa começar pelas erradas.
@@ -878,21 +903,13 @@ export function registrarAnalise({ tecnicaId, acertos, total, modo, perguntas, e
 
   if (!aprovada) {
     agendarRevisao(tecnicaId, data);
-    eventos.push({ tipo: 'revisao', texto: antes.dominada ? 'Bom achar isso agora: esta posição volta às três revisões, a partir de amanhã.' : 'Posição agendada para revisão amanhã.' });
-  } else if (!antes.dominada) {
-    if (!antes.revisao) {
-      editarProgresso(tecnicaId, (p) => { p.revisao = { etapa: 1, proxima: somarDias(data, INTERVALOS_REVISAO[0]) }; });
-      eventos.push({ tipo: 'revisao', texto: 'Revisões agendadas em 1, 3 e 7 dias.' });
-    } else if (eraRevisao) {
-      const etapa = antes.revisao.etapa;
-      if (etapa >= INTERVALOS_REVISAO.length) {
-        editarProgresso(tecnicaId, (p) => { p.revisao = null; p.dominada = true; p.dominadaEm = data; });
-        eventos.push({ tipo: 'dominada', texto: `Posição dominada: ${tecnica(tecnicaId)?.nome}!` });
-      } else {
-        editarProgresso(tecnicaId, (p) => { p.revisao = { etapa: etapa + 1, proxima: somarDias(data, INTERVALOS_REVISAO[etapa]) }; });
-        eventos.push({ tipo: 'revisao', texto: `Revisão ${etapa} de 3 concluída. Próxima em ${INTERVALOS_REVISAO[etapa]} dias.` });
-      }
-    }
+    eventos.push({ tipo: 'revisao', texto: antes.dominada ? 'Bom achar isso agora: esta posição volta para refazer amanhã.' : 'Esta posição volta amanhã, para refazer.' });
+  } else if (!antes.dominada && eraRevisao && antes.revisao.etapa >= CONFIRMAR) {
+    editarProgresso(tecnicaId, (p) => { p.revisao = null; p.dominada = true; p.dominadaEm = data; });
+    eventos.push({ tipo: 'dominada', texto: `Posição dominada: ${tecnica(tecnicaId)?.nome}!` });
+  } else {
+    if (!antes.dominada) editarProgresso(tecnicaId, (p) => { p.revisao = { etapa: CONFIRMAR, proxima: somarDias(data, DESCANSO) }; });
+    eventos.push({ tipo: 'revisao', texto: `Feita! O quiz desta posição descansa por ${DESCANSO} dias.` });
   }
 
   if (aprovada && contaSequencia) {
@@ -930,15 +947,11 @@ export const TESTOU = {
   nao: { tentou: 'nao', funcionou: '' },
 };
 
-/** "Quase" no treino: a técnica volta para revisão amanhã (se já estava em revisão, só antecipa, sem perder a etapa). */
+/** O treino pede para rever: o quiz volta amanhã, se não estiver nos 30 dias de descanso. Na pausa, quem cobra são as missões. */
 function revisarAmanha(id, data) {
-  const amanha = somarDias(data, 1);
   const p = progresso(id);
-  if (p.revisao && !p.dominada) {
-    if (p.revisao.proxima > amanha) editarProgresso(id, (q) => { q.revisao = { ...q.revisao, proxima: amanha }; });
-  } else {
-    agendarRevisao(id, data);
-  }
+  if (descansa(p, data) || (p.revisao && !p.dominada && p.revisao.proxima <= somarDias(data, 1))) return;
+  agendarRevisao(id, data);
 }
 
 export function salvarTreino(dados) {
@@ -951,11 +964,11 @@ export function salvarTreino(dados) {
   if (treino.plano?.testou && TESTOU[treino.plano.testou]) treino.plano = { ...treino.plano, ...TESTOU[treino.plano.testou] };
   const i = estado.treinos.findIndex((t) => t.id === treino.id);
   if (i >= 0) estado.treinos[i] = treino; else estado.treinos.push(treino);
-  // O que não funcionou entra na fila de revisão do quiz.
+  // O que não funcionou entra na fila de revisão do quiz, se ele não estiver descansando.
   // Só o que entrou agora: corrigir a data ou um texto não reinicia a revisão do que já estava marcado.
   const paraRevisar = new Set((treino.naoFuncionouIds ?? []).filter((id) => !anterior?.naoFuncionouIds?.includes(id)));
   if (treino.plano?.tecnicaId && treino.plano.funcionou === 'nao' && anterior?.plano?.funcionou !== 'nao') paraRevisar.add(treino.plano.tecnicaId);
-  paraRevisar.forEach((id) => agendarRevisao(id, treino.data));
+  paraRevisar.forEach((id) => { if (!descansa(progresso(id), treino.data)) agendarRevisao(id, treino.data); });
   // "Quase" agenda a revisão para amanhã (só quando a resposta muda para "Quase", não a cada edição).
   if (treino.plano?.tecnicaId && treino.plano.testou === 'quase' && anterior?.plano?.testou !== 'quase') revisarAmanha(treino.plano.tecnicaId, treino.data);
   // "Fizeram comigo" com técnica: revisa a defesa ligada a ela (não o ataque).
@@ -969,7 +982,7 @@ export function salvarTreino(dados) {
   return treino;
 }
 
-// Índice de acompanhamento. A regra oficial de domínio continua sendo vencer as três revisões.
+// Índice de acompanhamento. A regra oficial de domínio é passar de novo depois dos 30 dias de descanso.
 export function mapaConhecimento(data = hoje()) {
   const pratica = new Map();
   for (const t of estado.treinos) {
@@ -995,12 +1008,12 @@ export function mapaConhecimento(data = hoje()) {
   return base.tecnicas.map((t) => {
     const p = progresso(t.id);
     const { treinos, pontos } = pratica.get(t.id) ?? { treinos: 0, pontos: 0 };
-    const revisoes = p.dominada ? INTERVALOS_REVISAO.length : (p.revisao?.etapa ?? 1) - 1;
+    const confirmada = !!p.dominada, quizFeito = confirmada ? 25 : p.revisao?.etapa >= CONFIRMAR ? 10 : 0;
     const intervalo = typeof p.ultima === 'string' ? diferencaDias(p.ultima, data) : NaN;
     const dias = Number.isFinite(intervalo) ? Math.max(0, intervalo) : null;
     const recente = dias === null ? 0 : Math.min(10, Math.max(0, 10 - (dias - 7) / 3));
     const avaliar = () => {
-      const estudo = 50 * p.acertos / p.perguntas + 25 * revisoes / INTERVALOS_REVISAO.length + recente;
+      const estudo = 50 * p.acertos / p.perguntas + quizFeito + recente;
       // Sem relato de execução, não contar ausência como falha.
       return Math.round(treinos ? estudo + 15 * pontos / treinos : estudo * 100 / 85);
     };
@@ -1008,7 +1021,7 @@ export function mapaConhecimento(data = hoje()) {
     const nota = Number.isFinite(indice) ? Math.max(0, Math.min(100, indice)) : null;
     const faixa = nota === null ? 'novo' : nota >= 85 ? 'forte' : nota >= 60 ? 'curso' : 'reforcar';
     return {
-      tecnica: t, nota, faixa, revisoes, treinos, pontos, dias, acertos: p.acertos, perguntas: p.perguntas,
+      tecnica: t, nota, faixa, confirmada, treinos, pontos, dias, acertos: p.acertos, perguntas: p.perguntas,
       revisar: !!p.revisao && p.revisao.proxima <= data,
     };
   });
@@ -1595,14 +1608,15 @@ export function resumoModalidades(desde = null) {
 export function dominioPorBloco() {
   return base.blocos.map((b) => {
     const ts = base.tecnicas.filter((t) => t.bloco === b.id);
-    let acertos = 0, perguntas = 0, estudadas = 0, dominadas = 0;
+    let acertos = 0, perguntas = 0, estudadas = 0, feitas = 0, dominadas = 0;
     for (const t of ts) {
       const p = progresso(t.id);
       acertos += p.acertos; perguntas += p.perguntas;
       if (p.tentativas) estudadas++;
+      if (passouNoQuiz(p)) feitas++;
       if (p.dominada) dominadas++;
     }
-    return { bloco: b, total: ts.length, estudadas, dominadas, acerto: perguntas ? acertos / perguntas : null };
+    return { bloco: b, total: ts.length, estudadas, feitas, dominadas, acerto: perguntas ? acertos / perguntas : null };
   });
 }
 
@@ -1613,9 +1627,10 @@ export function prontidaoExame() {
   for (const t of doExame) { const p = progresso(t.id); acertos += p.acertos; perguntas += p.perguntas; }
   const acerto = perguntas ? acertos / perguntas : 0;
   const obrigatorias = doExame.filter((t) => t.obrigatoria);
-  const faltam = obrigatorias.filter((t) => !dominada(t.id));
-  const estudadas = doExame.filter((t) => estudada(t.id)).length;
-  return { acerto, perguntas, obrigatorias, faltam, estudadas, total: doExame.length, pronto: acerto >= META_EXAME && faltam.length === 0 && perguntas > 0 };
+  // Feita = passou no quiz. É o que conta no exame (pedido do dono, 01/01/2027).
+  const faltam = obrigatorias.filter((t) => !feita(t.id));
+  const estudadas = doExame.filter((t) => estudada(t.id)).length, feitas = doExame.filter((t) => feita(t.id)).length;
+  return { acerto, perguntas, obrigatorias, faltam, estudadas, feitas, total: doExame.length, pronto: acerto >= META_EXAME && faltam.length === 0 && perguntas > 0 };
 }
 
 /** Resumo da fase de evolução (técnicas além do exame). */
@@ -1624,6 +1639,7 @@ export function resumoEvolucao() {
   return {
     total: ts.length,
     estudadas: ts.filter((t) => estudada(t.id)).length,
+    feitas: ts.filter((t) => feita(t.id)).length,
     dominadas: ts.filter((t) => dominada(t.id)).length,
   };
 }

@@ -80,8 +80,8 @@ test('uma pendência parada não prende a técnica do dia: aparece no dia seguin
     assert.ok(prioridadeAtual(e, base.tecnicas, em(2)), nome + ': o resumo da semana continua sabendo o que falta');
   }
   const revisao = { progresso: { S04: { aprovacoes: 1, revisao: { proxima: dia0, etapa: 1 } } } };
-  assert.equal(focoDoDia(revisao, base.tecnicas, dia0)?.id, 'S04', 'a revisão aparece no dia dela');
-  assert.ok(Array.from({ length: 14 }, (_, i) => focoDoDia(revisao, base.tecnicas, em(60 + i))).filter(Boolean).length === 2, 'atrasada há muito tempo: uma vez por semana');
+  assert.ok(Array.from({ length: 40 }, (_, i) => focoDoDia(revisao, base.tecnicas, em(i))).every((f) => !f), 'revisão é do botão de revisões, não do destaque');
+  assert.equal(prioridadeAtual(revisao, base.tecnicas, em(1))?.id, 'S04', 'mas continua sendo cobrada');
 });
 test('muitas pendências do mesmo dia se revezam em vez de sumir', () => {
   const ids = ['S04', 'P01', 'R01', 'G01'], e = { analises: ids.map((id) => quiz(id, 2, dia0)) };
@@ -107,4 +107,16 @@ test('em históricos sorteados, a técnica não se repete de um dia para o outro
 test('escolha da pessoa vale todo dia, mesmo repetida', () => {
   const planos = Object.fromEntries([0, 1, 2].map((i) => [em(i), { tecnicaId: 'R01' }]));
   assert.deepEqual([0, 1, 2].map((i) => focoDoDia({ planos }, base.tecnicas, em(i)).id), ['R01', 'R01', 'R01']);
+});
+
+// Pedido do dono (01/01/2027): "a posição não aparecer novamente caso seja feita".
+test('passou no quiz, sai do destaque; só um quiz errado depois disso traz de volta', () => {
+  const sofreu = (n) => golpe(em(n), 'G05'), base0 = { treinos: [sofreu(0)], analises: [] }, id = focoDoDia(base0, base.tecnicas, em(1)).id, dias = (e, de, ate) => Array.from({ length: ate - de }, (_, i) => focoDoDia(e, base.tecnicas, em(de + i))?.id);
+  const passou = { ...base0, analises: [quiz(id, 5, em(1))] };
+  assert.equal(focoDoDia(passou, base.tecnicas, em(1))?.id, id, 'no próprio dia continua na tela');
+  assert.ok(!dias(passou, 2, 40).includes(id));
+  assert.ok(!dias({ ...passou, treinos: [sofreu(0), sofreu(5)] }, 2, 40).includes(id), 'levou de novo: quem cobra são as missões');
+  assert.equal(proximasMissoes({ ...passou, treinos: [sofreu(0), sofreu(5)] }, base.tecnicas, em(6))[0].tecnicaId, id);
+  assert.ok(dias({ ...passou, analises: [...passou.analises, quiz(id, 1, em(6))] }, 7, 20).includes(id), 'errou depois: volta');
+  assert.ok(!dias({ progresso: { [id]: { aprovacoes: 2 } }, treinos: [sofreu(0)] }, 1, 40).includes(id), 'vale também para o que já saiu da lista recente');
 });

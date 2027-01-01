@@ -57,7 +57,7 @@ Onde está:
 | Obrigatórias dominadas (Progresso) | `m`, 6 graus | "2 de 6 obrigatórias dominadas" |
 | Sessões para subir (Mobilidade) | `m` | "2 de 4 sessões no nível" |
 
-**Graus de uma técnica** (`grausTecnica(p)`, só leitura de `E.progresso(id)`, sem mudar a regra): 1 pela primeira aprovação (`aprovacoes ≥ 1`), +1 por revisão concluída (`revisao.etapa − 1`), dominada = 4 com ponta de ouro.
+**Graus de uma técnica** (`grausTecnica(p)`, só leitura de `E.progresso(id)`): são dois. 1 = feita (passou no quiz), 2 = dominada (passou de novo depois dos 30 dias), com ponta de ouro.
 
 **Faixa mini** (marca no topo): corpo amarelo + ponta vermelha com 2 graus, decorativa.
 

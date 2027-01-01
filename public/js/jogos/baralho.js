@@ -52,11 +52,11 @@ export function ehDefesa(t) {
   return ehResposta(t) && ligadas.has(t.id);
 }
 
-/** Força 1 (aprovada), 2 (já passou por revisão) ou 3 (dominada). Com a revisão vencida, a carta fica cansada. */
+/** Força 1 (aprovada), 2 (já passou no quiz mais de uma vez) ou 3 (dominada). Com a revisão vencida, a carta fica cansada. */
 export function carta(id, progresso = {}, vencidas = []) {
   const p = progresso[id];
   const aprovada = (p?.aprovacoes ?? 0) > 0;
-  return { id, forca: p?.dominada ? 3 : aprovada && (p.revisao?.etapa ?? 0) > 1 ? 2 : 1, cansada: vencidas.includes(id), emprestada: !aprovada };
+  return { id, forca: p?.dominada ? 3 : (p?.aprovacoes ?? 0) > 1 ? 2 : 1, cansada: vencidas.includes(id), emprestada: !aprovada };
 }
 
 /** Cartas liberadas: as aprovadas no quiz e as emprestadas. */

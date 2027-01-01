@@ -1,5 +1,6 @@
 // O que os agentes podem saber do aluno (ADR 020): números prontos, com as mesmas regras das telas.
 // Nunca saem daqui caderno, dúvidas, dor, sono, apelidos, textos, datas, idade, nome ou e-mail. O servidor e o tools/aluno.mjs usam esta função.
+import { feita } from './descanso.js';
 import { base, tecnica } from '../nucleo/dados.js';
 import { diferencaDias, somarDias } from '../nucleo/datas.js';
 import { cicloAtivo } from './ciclo.js';
@@ -42,8 +43,8 @@ export function resumoParaAgentes(bruto, data) {
       lugares: { periodoDias: 90, lances: mapa.total, pouco: mapa.pouco, itens: mapa.lugares.filter((l) => l.situacao !== 'vazio').map((l) => ({ id: l.id, nome: l.nome, aFavor: l.deu, contra: l.contra, situacao: mapa.pouco ? 'poucos lances' : l.situacao })) },
       antesDeSerFinalizado: padroes.ataques.filter((a) => a.padrao && ficha(a.id)).slice(0, 3).map((a) => ({ ...ficha(a.id), sequencia: a.padrao.serie, vezes: a.padrao.n, de: a.total })),
     },
-    exame: { diasQueFaltam: exame ? diferencaDias(data, exame.data) : null, obrigatorias: obrigatorias.map((t) => ({ ...ficha(t.id), dominada: !!p[t.id]?.dominada })),
-      blocos: base.blocos.filter((b) => b.id <= 10).map((b) => { const l = tecnicas.filter((t) => t.bloco === b.id); return { id: b.id, nome: b.nome, total: l.length, passaram: l.filter((t) => p[t.id]?.aprovacoes > 0 || p[t.id]?.dominada).length, dominadas: l.filter((t) => p[t.id]?.dominada).length }; }) },
+    exame: { diasQueFaltam: exame ? diferencaDias(data, exame.data) : null, obrigatorias: obrigatorias.map((t) => ({ ...ficha(t.id), passou: feita(p[t.id]), dominada: !!p[t.id]?.dominada })),
+      blocos: base.blocos.filter((b) => b.id <= 10).map((b) => { const l = tecnicas.filter((t) => t.bloco === b.id); return { id: b.id, nome: b.nome, total: l.length, passaram: l.filter((t) => feita(p[t.id])).length, dominadas: l.filter((t) => p[t.id]?.dominada).length }; }) },
     hoje: { foco: semTexto(focoDoDia(estado, tecnicas, data)), prioridade: semTexto(prioridadeAtual(estado, tecnicas, data)), ciclo: ciclo && { tema: ciclo.tema.id, dia: ciclo.dia, faltam: ciclo.itens.filter((x) => !x.quiz || !x.treino).map((x) => x.id) } },
   };
 }

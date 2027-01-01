@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { useEstado } from '../base/estado';
 import { irPara } from '../base/rota';
 import { Tela } from '../casca/Tela';
+import { BotaoQuiz } from '../pecas/BotaoQuiz';
 import { Icone } from '../pecas/Icone';
 import { Atalho, Botao, Cabeca, ItemTecnica, LinhaPlacar, Peca } from '../pecas/pecas';
 import { estudar } from '@tatame/nucleo/sessao.js';
@@ -55,7 +56,7 @@ export default function Semana() {
             <div className="grid gap-1.5"><LinhaPlacar nome="Dias de estudo" valor={meta.estudos} de={meta.metaEstudos} feito={meta.estudos >= meta.metaEstudos} />{!!r.n.perguntas && <LinhaPlacar nome="Acertos no quiz" valor={r.n.acertos} de={r.n.perguntas} />}{!!(r.n.fiz + r.n.sofri) && <><LinhaPlacar nome="A seu favor no rola" valor={r.n.fiz} /><LinhaPlacar nome="Contra você no rola" valor={r.n.sofri} /></>}</div>
             {(frase || meta.cumprida) && <p className="mt-3 mb-0 text-sm text-apoio">{meta.cumprida && 'Meta da semana cumprida. '}{frase}</p>}</Peca>
           {atual && p && (guia || alvo) && <Peca fundo="sol" titulo="Uma coisa só agora" id="prioridade"><p className="letreiro mb-2 text-[1.75rem]">{guia ? guia.nome : alvo.nome}</p><p>{p.motivo} {p.acao}</p>
-            {guia ? <Atalho href={`#/guia/${guia.id}`}>Ler a defesa</Atalho> : <div className="flex flex-wrap gap-2"><Botao data-prioridade onClick={() => estudar('avulsa', { tecnicaId: alvo.id }, irPara)}>Fazer o quiz</Botao><Atalho tom="leve" href={`#/tecnica/${alvo.id}`}>Ver a ficha</Atalho></div>}</Peca>}
+            {guia ? <Atalho href={`#/guia/${guia.id}`}>Ler a defesa</Atalho> : <div className="flex flex-wrap gap-2"><BotaoQuiz id={alvo.id} data-prioridade>Fazer o quiz</BotaoQuiz><Atalho tom="leve" href={`#/tecnica/${alvo.id}`}>Ver a ficha</Atalho></div>}</Peca>}
           {!!r.sofridas.length && <Peca titulo="O que mais pegou você"><ul className="lista">{r.sofridas.map((x: any) => <li key={x.id}><ItemTecnica t={tecnica(x.id)} meta={`${vezes(x.n)} nesta semana`} /></li>)}</ul></Peca>}
           {!!r.funcionou.length && <Peca titulo="O que funcionou"><ul className="lista">{r.funcionou.map((x: any) => <li key={x.id}><ItemTecnica t={tecnica(x.id)} meta={vezes(x.n)} /></li>)}</ul></Peca>}
           {!!r.fracas.length && <Peca titulo="O que escapou no quiz"><ul className="lista">{r.fracas.map((x: any) => <li key={x.id}><ItemTecnica t={tecnica(x.id)} meta={`${x.acertos} de ${x.total}${x.revisao ? ', na revisão' : ''}`} /></li>)}</ul></Peca>}

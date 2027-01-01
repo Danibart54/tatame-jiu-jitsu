@@ -16,6 +16,7 @@ import { useEstado } from '../base/estado';
 import { irPara } from '../base/rota';
 import { entrarComGoogle, useConta } from '../casca/Casca';
 import { Dobra } from '../pecas/Dobra';
+import { BotaoQuiz } from '../pecas/BotaoQuiz';
 import { Icone } from '../pecas/Icone';
 import { PalcoVivo } from '../pecas/PalcoVivo';
 import { Atalho, Botao, Chip, cx, ItemTecnica, LinhaPlacar, Oculto, Peca } from '../pecas/pecas';
@@ -110,7 +111,7 @@ export default function Hoje() {
   const exame: any = planoExame(estado, base.tecnicas, data), exameAgora = !!exame?.hoje.fila.length;
   const porque = foco ? `${foco.motivo} ${foco.acao}` : exame?.hoje.fila.includes(destaque.id) ? 'Esta técnica vem do seu plano do exame.'
     : !estado.treinos.length && !estado.analises.length ? 'Esta técnica vem do rodízio do dia. Faça um quiz ou registre um treino para o foco ser seu.'
-      : prioridadeAtual(estado, base.tecnicas, data) ? 'Hoje é dia de variar: esta técnica vem do rodízio. O que está pendente volta nos próximos dias.'
+      : prioridadeAtual(estado, base.tecnicas, data) ? 'Esta técnica é nova para você e vem do rodízio. O que você já fez descansa 30 dias.'
         : 'Nada pendente nos seus registros. Esta técnica vem do rodízio do dia.';
   const professor: any = professorSemanal(estado, base.tecnicas, data), golpe = tecnica(professor.jogo?.ataqueId);
   const novidades: any[] = E.novidadesParaHoje({ data });
@@ -146,7 +147,7 @@ export default function Hoje() {
           <div className="relative lg:col-start-1 lg:row-start-2 lg:self-end">
             {!guia && <p className="mt-0 mb-4 max-w-xl text-[.9375rem]">{porque}</p>}
             <div className="flex flex-wrap gap-2">
-              <Botao tom="sol" alto className="flex-[1_1_260px]" data-quiz-dia onClick={() => estudar('avulsa', { tecnicaId: destaque.id }, irPara)}>Iniciar quiz, 5 perguntas</Botao>
+              <BotaoQuiz id={destaque.id} tom="sol" alto className="flex-[1_1_260px]" data-quiz-dia>Iniciar quiz, 5 perguntas</BotaoQuiz>
               <a className="botao alto flex-[1_1_130px] !bg-white !text-[#0B1E46]" href={`#/tecnica/${destaque.id}`}><Icone nome="tocar" className="size-5" />Ver a aula</a>
             </div>
             {foco?.tipo === 'defesa' && <EtapasDaDefesa foco={foco} luta={luta} />}

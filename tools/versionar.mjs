@@ -1,6 +1,6 @@
 // Lista de arquivos e versão do service worker, feitas pelo programa: ninguém mais edita public/sw.js à mão.
 // Uso: node tools/versionar.mjs          atualiza a lista e o selo da base
-//      node tools/versionar.mjs --nova   também sobe o número da versão (uma vez por publicação)
+//      node tools/versionar.mjs --nova   também sobe o número da versão, que é para pessoas lerem. Quem avisa o app instalado é o resumo do conteúdo
 //      node tools/versionar.mjs --conferir   só diz se está em dia
 // Também escreve em cada página os pedidos adiantados, para o app abrir mais rápido.
 import { createHash } from 'node:crypto';
@@ -30,8 +30,11 @@ export function montarLista(arquivos = arquivosDoApp()) {
     return `  // ${nome}\n${linhas.map((l) => '  ' + l).join('\n')}`;
   }).join('\n');
 }
+/** Resumo do conteúdo, igual no Windows e no Linux. Mudou um arquivo, muda a versão, e o app instalado percebe. */
+const textoDe = (a) => (/\.(png|webp|woff2)$/.test(a) ? readFileSync(new URL(a, PUBLIC)) : readFileSync(new URL(a, PUBLIC), 'utf8').replaceAll('\r', ''));
+function resumoDe(arquivos) { const h = createHash('sha256'); for (const a of arquivos) h.update(`${a}\0`).update(textoDe(a)); return h.digest('hex').slice(0, 10); }
 export function atualizar(sw, nova = false) {
-  const base = JSON.parse(readFileSync(new URL('data/biblioteca.json', PUBLIC), 'utf8')).versao;
+  const base = resumoDe(arquivosDoApp());
   return sw.replace(/(const ARQUIVOS = \[\n)[\s\S]*?(\n\];)/, (_, a, b) => a + montarLista() + b)
     .replace(/'tatame-v(\d+)-[0-9a-f]+'/, (_, n) => `'tatame-v${+n + (nova ? 1 : 0)}-${base}'`);
 }

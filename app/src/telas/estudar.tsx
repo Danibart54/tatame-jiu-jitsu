@@ -13,7 +13,7 @@ import { ListaGuias } from './guias';
 import type { Props } from './indice';
 import { Pedidos } from './pedidos';
 
-const feitas = (tr: any) => tr.ids.filter((id: string) => E.progresso(id).aprovacoes > 0).length;
+const feitas = (tr: any) => tr.ids.filter((id: string) => E.feita(id)).length;
 
 /** Cada trilha é uma faixa: a cor cobre o que já foi aprovado. */
 export function FaixaTrilha({ tr, atual }: { tr: any; atual?: boolean }) {
@@ -44,7 +44,7 @@ function Defesas({ aberta }: { aberta: boolean }) {
           return <div key={id} className="mb-4"><p className="mb-2">{t.nome}</p><div className="flex flex-wrap gap-2">
             <a className="chip" href={`#/tecnica/${id}`}>{t.videos.some((v: any) => !v.revisao) ? 'Ver vídeo' : t.videos.length ? 'Vídeo de revisão' : 'Ver ficha'}</a>
             {base.tecnicasComBoneco?.includes(id) && <a className="chip" href={`#/tecnica/${id}#movimento`}>Treinar em 3D</a>}
-            <Chip data-defesa={id} onClick={() => estudar('avulsa', { tecnicaId: id }, irPara)}>Quiz da defesa</Chip></div></div>;
+            {!E.descansaAte(id) && <Chip data-defesa={id} onClick={() => estudar('avulsa', { tecnicaId: id }, irPara)}>Quiz da defesa</Chip>}</div></div>;
         })}</div>)}
     </Dobra>
   );
@@ -55,11 +55,11 @@ export default function Estudar({ ancora }: Props) {
   const estado = useEstado(), foco: string = estado.config.foco ?? 'todas', [texto, setTexto] = useState(lembrado), termo = useDeferredValue(texto.trim());
   const [aba, setAba] = useState<'sequencia' | 'principio' | 'bloco'>('sequencia'), [todas, setTodas] = useState(false), evolucao = useRef<HTMLHeadingElement>(null);
   lembrado = texto;
-  const pend = E.revisoesPendentes().length, estudadas = base.tecnicas.filter((t: any) => E.estudada(t.id)).length, seq = estado.sequencia, tam = E.tamanhoSequencia();
+  const pend = E.revisoesPendentes().length, sorteio = base.tecnicas.filter((t: any) => E.estudada(t.id) && !E.descansaAte(t.id) && serveNoFoco(t, foco)).length, seq = estado.sequencia, tam = E.tamanhoSequencia();
   const atual: any = estado.trilhaAtual, trAtual: any = atual && base.trilhaPorId.get(atual.id), serve = (id: string) => serveNoFoco(tecnica(id), foco);
   // Trilha aparece se pelo menos metade das técnicas serve para o foco.
   const trilhas: any[] = (base.trilhas as any)[aba].filter((tr: any) => foco === 'todas' || tr.ids.filter(serve).length * 2 >= tr.ids.length);
-  const noFoco = base.tecnicas.filter((t: any) => serveNoFoco(t, foco)).length, evo = E.resumoEvolucao(), pr = E.prontidaoExame();
+  const noFoco = base.tecnicas.filter((t: any) => serveNoFoco(t, foco) && !E.descansaAte(t.id)).length, evo = E.resumoEvolucao(), pr = E.prontidaoExame();
   const achadas: any[] = termo ? buscar(termo, base.tecnicas.length, estado.videosCustom) : [], guias = termo ? buscarGuias(termo) : [];
   const dentro = achadas.filter((t) => serveNoFoco(t, foco)), vistas = [...dentro, ...achadas.filter((t) => !serveNoFoco(t, foco))].slice(0, 30);
   const videos = new Set(vistas.flatMap((t) => t.videos.map((v: any) => v.youtube_id))).size;
@@ -98,8 +98,8 @@ export default function Estudar({ ancora }: Props) {
           <h3 id="t-quiz" className="col-span-full mb-2 text-2xl">Treinar com perguntas</h3>
           {trAtual && <button type="button" data-continuar onClick={() => estudar('trilha', { trilhaId: trAtual.id, indice: atual.indice < trAtual.ids.length ? atual.indice : 0 }, irPara)} className="encaixe col-span-full flex min-h-[96px] cursor-pointer items-center gap-4 rounded-peca bg-sol p-4 text-left text-sobre-sol sm:p-5">
             <Icone nome="tocar" className="size-9" grosso={2.6} /><span className="min-w-0"><strong className="letreiro block text-[1.375rem]">{atual.indice < trAtual.ids.length ? tecnica(trAtual.ids[atual.indice])?.nome : 'Recomeçar trilha'}</strong><span className="mt-1 block text-[.9375rem]">Continuar {trAtual.nome}, {Math.min(atual.indice + 1, trAtual.ids.length)} de {trAtual.ids.length}</span></span></button>}
-          {([['revisoes', 'Revisões pendentes', pend ? `${pend} para hoje` : 'Nada para revisar agora', !pend], ['revisao-aleatoria', 'Sorteio de revisão', estudadas ? `Entre as ${estudadas} que você já estudou` : 'Estude a primeira para liberar', !estudadas],
-            ['desafio', 'Desafio', foco === 'todas' ? `Entre todas as ${noFoco}` : `Entre as ${noFoco} que servem para ${(NOMES_FOCO as any)[foco].toLowerCase()}`, false], ['desafio-evolucao', 'Desafio de evolução', `${evo.total} técnicas além do exame`, false]] as [string, string, string, boolean][]).map(([id, nome, meta, parado]) => (
+          {([['revisoes', 'Revisões pendentes', pend ? `${pend} para hoje` : 'Nada para revisar agora', !pend], ['revisao-aleatoria', 'Sorteio de revisão', sorteio ? `${sorteio} ${sorteio === 1 ? 'técnica disponível' : 'técnicas disponíveis'} agora` : 'O que você passou descansa 30 dias', !sorteio],
+            ['desafio', 'Desafio', foco === 'todas' ? `Entre ${noFoco} técnicas` : `Entre as ${noFoco} que servem para ${(NOMES_FOCO as any)[foco].toLowerCase()}`, false], ['desafio-evolucao', 'Desafio de evolução', `${evo.total} técnicas além do exame`, false]] as [string, string, string, boolean][]).map(([id, nome, meta, parado]) => (
             <button key={id} type="button" data-modo={id} disabled={parado} onClick={() => modo(id)} className="flex min-h-[84px] cursor-pointer flex-col justify-center rounded-peca bg-peca p-4 text-left text-tinta hover:bg-sol-suave disabled:cursor-default disabled:bg-peca-2"><strong className="text-lg leading-tight font-bold">{nome}</strong><span className="text-sm text-apoio">{meta}</span></button>))}
           <p className="col-span-full mt-2 mb-0 flex flex-wrap items-center gap-3 text-sm text-apoio"><Ponta graus={seq.progresso} total={tam} rotulo={`${seq.progresso} de ${tam} análises aprovadas`} />{seq.progresso} de {tam} análises aprovadas. {seq.completasNoNivel} de {E.SEQUENCIAS_PARA_SUBIR} sequências para subir de nível{seq.nivel === 2 ? ' (nível máximo)' : ''}.</p>
         </section>
@@ -133,8 +133,8 @@ export default function Estudar({ ancora }: Props) {
             <Porta href="#/professor" icone="conversa" nome="Professor particular" desc="Tire uma dúvida com a base do app." />
           </div></nav>
 
-        <Peca fundo="placa" titulo="Além do exame" ao_lado={<span className="digito text-3xl">{evo.estudadas}<span className="text-[.6em] opacity-75">/{evo.total}</span></span>}>
-          <p className="max-w-[60ch]">{evo.estudadas} estudadas e {evo.dominadas} dominadas. Cada técnica mostra a base do exame que ela pressupõe.{pr.estudadas / pr.total < 0.3 ? ' Avance antes na base do exame.' : ''}</p>
+        <Peca fundo="placa" titulo="Além do exame" ao_lado={<span className="digito text-3xl">{evo.feitas}<span className="text-[.6em] opacity-75">/{evo.total}</span></span>}>
+          <p className="max-w-[60ch]">{evo.feitas} feitas e {evo.dominadas} dominadas. Cada técnica mostra a base do exame que ela pressupõe.{pr.estudadas / pr.total < 0.3 ? ' Avance antes na base do exame.' : ''}</p>
           <Atalho tom="contorno" href="#/estudar" data-trilhas-evo onClick={(e) => { e.preventDefault(); if (aba === 'principio') setAba('sequencia'); setTodas(true); setTimeout(() => { evolucao.current?.scrollIntoView({ block: 'center' }); evolucao.current?.focus({ preventScroll: true }); }, 60); }}>Ver trilhas de evolução</Atalho>
         </Peca>
       </Tela>

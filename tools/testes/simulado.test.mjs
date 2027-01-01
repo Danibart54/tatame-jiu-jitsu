@@ -40,7 +40,7 @@ test('estado: simulados se juntam entre aparelhos e lixo sai', () => {
 
 test('plano do exame: o que travou no simulado abre o reforço', () => {
   const roteiro = tecnicas.filter((t) => t.bloco <= 10);
-  const progresso = Object.fromEntries(roteiro.map((t) => [t.id, { tentativas: 1, perguntas: 5, acertos: 5, ultima: '2026-12-01', revisao: null, dominada: true }]));
+  const progresso = Object.fromEntries(roteiro.map((t) => [t.id, { tentativas: 1, perguntas: 5, acertos: 5, ultima: '2026-11-01', revisao: null, dominada: true }]));
   const estado = { config: { exame: { data: '2027-02-19', desde: '2026-12-01', dias: [0, 1, 2, 3, 4, 5, 6] } }, analises: [], progresso };
   const fraco = roteiro.at(-1).id;
   assert.notEqual(planoExame(estado, tecnicas, '2026-12-22').hoje.reforco[0].id, fraco);

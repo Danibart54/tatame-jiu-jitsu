@@ -55,18 +55,18 @@ assert.deepEqual(E.revisoesPendentes(), ['S01']);
 ok('revisão aparece como pendente no dia seguinte');
 r = E.registrarAnalise({ tecnicaId: 'S01', acertos: 4, total: 5, modo: 'revisoes' });
 assert.equal(r.aprovada, true);
-assert.deepEqual(E.progresso('S01').revisao, { etapa: 2, proxima: '2026-12-18' });
-avancarDias(3);
-E.registrarAnalise({ tecnicaId: 'S01', acertos: 5, total: 5, modo: 'revisoes' });
-assert.deepEqual(E.progresso('S01').revisao, { etapa: 3, proxima: '2026-12-25' });
-avancarDias(2);
-E.registrarAnalise({ tecnicaId: 'S01', acertos: 5, total: 5, modo: 'avulsa' }); // antes do prazo: não muda
-assert.equal(E.progresso('S01').revisao.etapa, 3);
-avancarDias(5);
+assert.deepEqual(E.progresso('S01').revisao, { etapa: 2, proxima: '2027-01-14' });
+assert.equal(E.feita('S01'), true);
+assert.equal(E.descansaAte('S01'), '2027-01-14');
+avancarDias(29);
+assert.deepEqual(E.revisoesPendentes(), [], 'passou com 4: nada por 30 dias');
+avancarDias(1);
+assert.deepEqual(E.revisoesPendentes(), ['S01']);
+assert.equal(E.descansaAte('S01'), null);
 E.registrarAnalise({ tecnicaId: 'S01', acertos: 4, total: 5, modo: 'revisoes' });
 assert.equal(E.progresso('S01').dominada, true);
 assert.equal(E.progresso('S01').revisao, null);
-ok('acertando as revisões de 1, 3 e 7 dias a posição fica dominada');
+ok('4/5 conta como feita e descansa 30 dias; passar de novo depois disso domina');
 E.registrarAnalise({ tecnicaId: 'S01', acertos: 2, total: 5, modo: 'avulsa' });
 assert.equal(E.dominada('S01'), false);
 ok('errar depois volta a posição para revisão');
@@ -132,18 +132,18 @@ console.log('Conquista por bloco e prontidão para o exame');
 salvo = null; E.iniciar(arm);
 const dominar = (id) => {
   E.registrarAnalise({ tecnicaId: id, acertos: 5, total: 5, modo: 'avulsa' });
-  for (const n of [1, 3, 7]) { avancarDias(n); E.registrarAnalise({ tecnicaId: id, acertos: 5, total: 5, modo: 'revisoes' }); }
-  avancarDias(-11);
+  avancarDias(30); E.registrarAnalise({ tecnicaId: id, acertos: 5, total: 5, modo: 'revisoes' });
+  avancarDias(-30);
   assert.equal(E.dominada(id), true, id);
 };
 base.tecnicas.filter((x) => x.bloco === 8).forEach((x) => dominar(x.id));
 assert.ok(conquistas.includes('bloco-8'));
 ok('dominar as 15 técnicas da Montada dá “Dominou Montada”');
 assert.equal(E.prontidaoExame().pronto, false);
-base.tecnicas.filter((x) => x.obrigatoria).forEach((x) => dominar(x.id));
+base.tecnicas.filter((x) => x.obrigatoria).forEach((x) => E.registrarAnalise({ tecnicaId: x.id, acertos: 5, total: 5, modo: 'avulsa' }));
 assert.equal(E.prontidaoExame().faltam.length, 0);
 assert.equal(E.prontidaoExame().pronto, true);
-ok('6 obrigatórias dominadas + acerto ≥ 85% = pronto pela regra do roteiro');
+ok('6 obrigatórias feitas + acerto ≥ 85% = pronto pela regra do roteiro');
 
 console.log('Treino: o que não funcionou vai para a revisão');
 E.salvarTreino({ data: '2026-12-01', naoFuncionouIds: ['G05'], plano: { tecnicaId: 'G02', tentou: 'sim', funcionou: 'nao' } });
@@ -326,12 +326,11 @@ console.log('Item 1: revisão volta no que você errou');
   assert.deepEqual(E.erradasDaUltima('S01'), ['S01-Q4']);
   ok('pergunta com id: a errada (S01-Q4) abre a próxima tentativa');
   assert.equal(E.montarQuiz(tS).some((p) => p.vizinha), false);
-  // Leva S01 até a revisão de 7 dias (etapa 3)
+  // Passou e completou os 30 dias de descanso.
   avancarDias(1); E.registrarAnalise({ tecnicaId: 'S01', acertos: 5, total: 5, modo: 'revisoes' });
-  avancarDias(3); E.registrarAnalise({ tecnicaId: 'S01', acertos: 5, total: 5, modo: 'revisoes' });
-  assert.equal(E.progresso('S01').revisao.etapa, 3);
+  assert.equal(E.progresso('S01').revisao.etapa, 2);
   assert.equal(E.ehRevisaoFinal('S01'), false);
-  avancarDias(7);
+  avancarDias(30);
   assert.equal(E.ehRevisaoFinal('S01'), true);
   const q7 = E.montarQuiz(tS);
   // A vizinha não foi exibida, mesmo quando compartilha o vídeo da técnica principal.
@@ -354,13 +353,13 @@ console.log('Item 1: revisão volta no que você errou');
   } finally {
     base.porId.set('P01', original);
   }
-  ok('revisão de 7 dias usa pergunta geral da vizinha ou completa com a própria técnica');
+  ok('a volta de 30 dias usa pergunta geral da vizinha ou completa com a própria técnica');
   assert.equal(q7.length, 5);
   const viz = q7.filter((p) => p.vizinha);
   assert.equal(viz.length, 1);
   const vizinhasOk = new Set([...tS.perguntas.map((p) => p.tecnica_relacionada).filter(Boolean), tS.continuacao, ...tS.conexoes]);
   assert.ok(vizinhasOk.has(viz[0].vizinha), viz[0].vizinha);
-  ok(`revisão de 7 dias: 4 perguntas da técnica + 1 de vizinha (${viz[0].vizinha})`);
+  ok(`volta de 30 dias: 4 perguntas da técnica + 1 de vizinha (${viz[0].vizinha})`);
   // A pergunta vizinha conta: errar só ela (4/5) aprova e domina.
   const r7 = E.registrarAnalise({ tecnicaId: 'S01', acertos: 4, total: 5, modo: 'revisoes', perguntas: q7.map((p) => p.chave), erradas: [viz[0].chave] });
   assert.equal(r7.aprovada, true);
@@ -455,13 +454,18 @@ console.log('Item 4: "Testou a técnica?" depois do treino');
   assert.equal(tn.plano.tentou, 'nao');
   assert.equal(E.progresso('G04').revisao ?? null, null);
   ok('"Saiu" e "Não tentei" só ficam registrados');
-  // Técnica no meio das revisões: "Quase" antecipa para amanhã sem perder a etapa.
+  // Técnica feita há pouco: nem "Quase", nem "não funcionou", nem golpe sofrido trazem o quiz antes dos 30 dias.
   E.registrarAnalise({ tecnicaId: 'G07', acertos: 5, total: 5, modo: 'avulsa' });
   avancarDias(1); E.registrarAnalise({ tecnicaId: 'G07', acertos: 5, total: 5, modo: 'revisoes' });
   assert.equal(E.progresso('G07').revisao.etapa, 2);
   E.salvarTreino({ data: hojeO(), tipos: ['rola'], naoFuncionouIds: [], plano: { tecnicaId: 'G07', testou: 'quase' } });
-  assert.deepEqual(E.progresso('G07').revisao, { etapa: 2, proxima: somarO(hojeO(), 1) });
-  ok('"Quase" numa técnica em revisão antecipa para amanhã e mantém a etapa');
+  E.salvarTreino({ data: hojeO(), tipos: ['rola'], naoFuncionouIds: ['G07'] });
+  assert.deepEqual(E.progresso('G07').revisao, { etapa: 2, proxima: somarO(hojeO(), 30) });
+  avancarDias(30); E.registrarAnalise({ tecnicaId: 'G07', acertos: 5, total: 5, modo: 'revisoes' });
+  avancarDias(31); E.salvarTreino({ data: hojeO(), tipos: ['rola'], naoFuncionouIds: ['G07'] });
+  assert.deepEqual([E.dominada('G07'), E.progresso('G07').revisao.proxima], [false, somarO(hojeO(), 1)]);
+  avancarDias(-61);
+  ok('o treino não traz de volta o quiz que descansa; depois dos 30 dias, traz');
 }
 
 console.log('Item 6: conquista de bloco em 3 etapas');
@@ -803,11 +807,12 @@ console.log('Item 15: "Mudou no tatame"');
   assert.deepEqual(n.map((x) => x.chave), ['FA13|2026-12-16', 'C07|2026-12-16', 'S01|2026-12-10']);
   ok('só os últimos 60 dias até hoje (nada do futuro), uma por chave, técnica existente');
   // S01 dominada: vem primeiro e continua dominada.
-  for (const d of [0, 1, 3, 7]) {
+  for (const d of [0, 30]) {
     if (d) avancarDias(d);
     E.registrarAnalise({ tecnicaId: 'S01', acertos: 5, total: 5, modo: d ? 'revisoes' : 'avulsa' });
   }
   assert.equal(E.dominada('S01'), true);
+  avancarDias(-19);
   n = E.novidadesParaHoje({ data: '2026-12-16' });
   assert.equal(n.length, 2);
   assert.equal(n[0].tecnica_id, 'S01');
@@ -1221,8 +1226,8 @@ console.log('Mapa de conhecimento');
   assert.equal(ficha().revisar, false);
   assert.equal(ficha('2026-12-19').revisar, true);
   assert.equal(ficha('2027-01-31').nota, 47);
-  e.progresso.G03.revisao.etapa = 3;
-  assert.equal(ficha().revisoes, 2);
+  e.progresso.G03.revisao.etapa = 2;
+  assert.equal(ficha().confirmada, false);
   assert.equal(ficha().faixa, 'curso');
   e.progresso.G03 = { perguntas: 20, acertos: 20, ultima: data, dominada: true };
   assert.equal(ficha().nota, 100);

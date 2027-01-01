@@ -36,3 +36,7 @@ Desligue em Ajustes: o acesso cai na hora. Para tirar do servidor, remova `Agent
 O campo `acompanhamento` do resumo considera até cinco técnicas distintas entre as 30 decisões de aceite de técnica mais recentes da conta nos últimos 30 dias. O último aceite de cada técnica define duas janelas de 14 dias completos, uma antes e outra depois, em horário de São Paulo. O dia da decisão fica de fora. Aceites offline contam a partir da decisão recebida pelo servidor. A janela posterior em andamento é marcada com `emCurso`.
 
 São enviados o ID da técnica e contagens agregadas de quizzes e treinos com resultado do plano. O percentual usa o total de perguntas respondidas em cada janela. A diferença em pontos percentuais exige ao menos dois dias de quiz e cinco perguntas em cada uma. A comparação é descritiva. Não comprova que a sugestão causou uma mudança. Ciclos e observações não têm um único alvo técnico comparável e ficam fora desta métrica. Não há gravação adicional de dados nem envio automático de novas sugestões.
+
+## Complemento de 01/01/2027: `passou` nas obrigatórias
+
+Com a regra dos 30 dias, passar no quiz já conta como feito no exame. Sem o campo `passou`, o agente só via “dominada” e diria que falta o que o aluno já fez. É um sim ou não por técnica, e os blocos já traziam essa contagem.
