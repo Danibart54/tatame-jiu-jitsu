@@ -32,7 +32,7 @@ const FORCA: Record<string, string> = { leve: 'leve', media: 'médio', forte: 'f
 function CartaoTatame({ dia, agora }: { dia: Dia; agora: boolean }) {
   const treinos = T.treinosDoDia(dia), min = treinos.reduce((s, t) => s + (Number(t.duracaoMin) || 0), 0), m = T.meta(), s = T.sequencia(), foco = agora ? T.foco(dia) : null, exame = agora ? T.exame() : null, n = agora ? m.feitas : T.analisesDoDia(dia);
   return <section className="cartao lado-tatame" aria-labelledby="t-tatame">
-    <div className="cartao-cabeca"><h3 id="t-tatame"><AmostraFio fio="tatame" />Tatame</h3>{agora && s.atual > 0 && <span className="apoio">{plural(s.atual, 'dia seguido', 'dias seguidos')}</span>}</div>
+    <div className="cartao-cabeca"><h3 id="t-tatame"><AmostraFio fio="tatame" />Tatame</h3>{agora && s.atual > 0 && <span className="apoio">{`${plural(s.atual, 'dia', 'dias')} de ofensiva`}</span>}</div>
     {treinos.length ? <><p className="num">{min ? duracao(min) : plural(treinos.length, 'treino', 'treinos')} <span className="de">de treino{treinos.length === 1 && FORCA[treinos[0].intensidade ?? ''] ? ` ${FORCA[treinos[0].intensidade!]}` : ''}</span></p><button type="button" className="botao texto" data-treino onClick={() => registrarTreino(dia)}>Registrar outro</button></>
       : <><p className="num vago">Sem treino <span className="de">{agora ? 'até agora' : 'neste dia'}</span></p><button type="button" className="botao" data-treino onClick={() => registrarTreino(dia)}><Icone n="mais" />Registrar treino</button></>}
     <div className="medidor"><div className="linha entre"><span>Análises</span><span><strong>{n}</strong>{agora && ` de ${m.total}`}</span></div>{agora && <Trilho f={m.feitas / m.total} />}</div>

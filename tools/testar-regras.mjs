@@ -247,11 +247,11 @@ assert.deepEqual([E.sequenciaDias().atual, E.sequenciaDias().emRisco], [1, true]
 E.salvarTreino({ data: (await import('../public/js/nucleo/datas.js')).hoje(), tipos: ['aula'], naoFuncionouIds: [] });
 assert.equal(E.sequenciaDias().atual, 2);
 ok('registrar uma aula também conta; antes disso a sequência fica "em risco", sem zerar');
-// Pula um dia: zera, mas o recorde fica
+// Pula um dia: perde um, sem zerar, e o recorde fica
 avancarDias(2);
 analisar('F02', 'desafio');
-assert.deepEqual([E.sequenciaDias().atual, E.sequenciaDias().recorde], [0, 2]);
-ok('um dia sem nada zera a sequência e o recorde continua 2');
+assert.deepEqual([E.sequenciaDias().atual, E.sequenciaDias().recorde, E.sequenciaDias().perdidos], [1, 2, 1]);
+ok('um dia sem nada tira um da ofensiva, sem zerar, e o recorde continua 2');
 // Registrar treino no dia que passou não recupera a sequência (sem escudo)
 const { hoje: hojeT, somarDias: somarT } = await import('../public/js/nucleo/datas.js');
 const ontem = somarT(hojeT(), -1);
