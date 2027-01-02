@@ -36,7 +36,7 @@ A ideia: **o app é um tatame**. As áreas são as cores da área de luta, as pe
 ### 1.1 Base fixa
 
 Só duas cores, as duas da faixa:
-- **Amarelo-sol** `#FFC72E` = o treino e o dia: botão principal (registrar treino, próxima pergunta), faixa de dias seguidos, contador do topo, chip marcado, selo de semanas, ponta de ouro.
+- **Amarelo-sol** `#FFC72E` = o treino e o dia: botão principal (registrar treino, próxima pergunta), faixa da ofensiva de dias, contador do topo, chip marcado, selo de semanas, ponta de ouro.
 - **Fita vermelha** `#CC1A26` = estudo e graus: a ponta da faixa, botão de estudo (quiz pré-aula, continuar trilha, analisar), placa da técnica no quiz, aba ativa no claro, links.
 
 | Papel | Claro | Escuro (carmim-noite) |
@@ -158,7 +158,7 @@ Barlow Condensed 600 e 700 (SIL OFL 1.1, `public/fonts/` com o `OFL.txt`), `font
 | `h4`, `.fase-titulo` | 1,125rem, título 600 | subseções (sem caixa alta espaçada) |
 | corpo | 1rem (16 px) / 1,5 | todo texto corrido |
 | `.apoio`, `.pequeno` | 0,875rem (14 px) / 1,4 | legenda e metadado. **Nada abaixo de 14 px** |
-| `.num-gg` / `.num-g` / `.num-m` | 4rem / 2,75rem / 2rem, `tabular-nums` | dias seguidos / placar / métricas ("2 de 3", com o "de 3" em `.de`) |
+| `.num-gg` / `.num-g` / `.num-m` | 4rem / 2,75rem / 2rem, `tabular-nums` | dias de ofensiva / placar / métricas ("2 de 3", com o "de 3" em `.de`) |
 
 Exceção conhecida: o texto dos eixos dos gráficos SVG (`graficos.js`) ainda escala abaixo de 14 px em 360 px.
 

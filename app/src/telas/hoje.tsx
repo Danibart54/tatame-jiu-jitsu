@@ -35,14 +35,14 @@ const posicoes = (n: number) => (n === 1 ? '1 posição' : `${n} posições`);
 
 const TextoRitmo = ({ className }: { className?: string }) => {
   const r: any = E.sequenciaDias();
-  return <p className={cx('m-0 text-sm leading-tight', className)}><strong className="block text-base font-bold">{r.atual} {r.atual === 1 ? 'dia seguido' : 'dias seguidos'}</strong>{r.hojeFeito ? 'Hoje já conta' : r.atual ? 'Falta contar hoje' : 'Comece hoje'}</p>;
+  return <p className={cx('m-0 text-sm leading-tight', className)}><strong className="block text-base font-bold">{r.atual} {r.atual === 1 ? 'dia' : 'dias'} de ofensiva</strong>{r.hojeFeito ? 'Hoje já conta' : !r.atual ? 'Comece hoje' : r.perdidos ? `${r.perdidos === 1 ? 'Um dia perdido' : `${r.perdidos} dias perdidos`}. Faça hoje` : 'Falta contar hoje'}</p>;
 };
 
 /** Os últimos sete dias como sete peças de tatame. */
 export function SeteDias({ claro, semTexto }: { claro?: boolean; semTexto?: boolean }) {
   const r = E.sequenciaDias();
   return (
-    <section aria-label="Dias seguidos" className="flex flex-wrap items-center gap-x-4 gap-y-2">
+    <section aria-label="Ofensiva" className="flex flex-wrap items-center gap-x-4 gap-y-2">
       {!semTexto && <TextoRitmo />}
       <ol className="m-0 flex list-none gap-[3px] p-0">
         {r.semana.map((d: any, i: number) => (
@@ -96,7 +96,7 @@ function Pausa({ semana, data }: { semana: any; data: string }) {
     : s.cumprida ? null : <div key={nome} className="mb-2"><p className="mb-1 text-sm">{nome}</p><div className="flex flex-wrap gap-2">{Object.entries(E.MOTIVOS_PAUSA).map(([k, r]) => <Chip key={k} data-pausa={k} onClick={() => pausar(s, k)}>{r}</Chip>)}</div></div>;
   const linhas = [linha(semana, 'Esta semana'), linha(passada, 'Semana passada')].filter(Boolean);
   if (!linhas.length) return null;
-  return <Dobra titulo={semana.pausa ? 'Semana em pausa' : 'Pausar a semana'} aberta={!!semana.pausa} className="mt-1"><p className="apoio">A semana em pausa não soma nem zera as semanas seguidas. Os dias seguidos não mudam.</p>{linhas}</Dobra>;
+  return <Dobra titulo={semana.pausa ? 'Semana em pausa' : 'Pausar a semana'} aberta={!!semana.pausa} className="mt-1"><p className="apoio">A semana em pausa não soma nem zera as semanas seguidas. Na ofensiva, cada dia sem treino nem estudo continua tirando um.</p>{linhas}</Dobra>;
 }
 
 export default function Hoje() {
@@ -186,7 +186,7 @@ export default function Hoje() {
             <LinhaPlacar nome="Dias de estudo" valor={semana.estudos} de={semana.metaEstudos} feito={semana.estudos >= semana.metaEstudos} />
             {!!semana.metaMobilidade && <LinhaPlacar nome={<a className="inline-flex min-h-11 items-center text-inherit" href="#/mobilidade">Mobilidade</a>} valor={semana.mobilidade} de={semana.metaMobilidade} feito={semana.mobilidade >= semana.metaMobilidade} />}
           </div>
-          <p className="mt-3 mb-0 text-sm text-apoio">{semana.cumprida ? 'Meta cumprida nesta semana!' : semana.pausa ? 'Semana em pausa. A sequência está guardada.' : 'A sequência conta semanas cumpridas, não dias seguidos.'}</p>
+          <p className="mt-3 mb-0 text-sm text-apoio">{semana.cumprida ? 'Meta cumprida nesta semana!' : semana.pausa ? 'Semana em pausa. A sequência está guardada.' : 'A sequência conta semanas cumpridas, não a ofensiva de dias.'}</p>
           {golpe ? <p className="mt-2 mb-0 text-sm text-apoio">{golpe.nome} apareceu em {professor.participacao}% das finalizações sofridas na semana ({professor.jogo.vezes} de {professor.sofridas}). {!!E.treinarDefesas().length && <a href="#/estudar#defesas">Treinar defesas</a>}</p>
             : !!professor.sofridas && <p className="mt-2 mb-0 text-sm text-apoio">Identifique o golpe no placar do treino para receber a defesa certa.</p>}
           <div className="mt-2 flex flex-wrap gap-x-5"><a className="inline-flex min-h-11 items-center" href="#/semana">Resumo da semana</a><a className="inline-flex min-h-11 items-center" href="#/progresso#ajustes">Ajustar meta</a></div>

@@ -1486,29 +1486,25 @@ export function diaCumprido(data = hoje()) {
 }
 
 /**
- * atual: dias seguidos até hoje. Se hoje ainda não foi cumprido, a sequência
- * de ontem continua valendo (em risco) até o fim do dia, como no Duolingo.
- * recorde: maior sequência já feita.
+ * Ofensiva (pedido do dono, 02/01/2027): cada dia feito soma um, e cada dia perdido tira um. Não volta a zero de uma vez nem fica
+ * abaixo de zero. Hoje só conta como perdido quando acaba: até lá, vale o que havia ontem (em risco).
+ * recorde: o ponto mais alto. perdidos: quantos dias faltaram desde o último feito.
  */
 export function sequenciaDias() {
   const { treinos, posicoes, cumprido } = mapasDoDia();
-  const h = hoje();
-  const hojeFeito = cumprido(h);
-  let atual = 0;
-  let d = hojeFeito ? h : somarDias(h, -1);
-  while (cumprido(d)) { atual++; d = somarDias(d, -1); }
-
-  const datas = [...treinos, ...posicoes.keys()].sort();
-  let recorde = 0, corrida = 0, anterior = null;
-  for (const dia of new Set(datas)) {
-    if (!cumprido(dia)) { corrida = 0; anterior = null; continue; }
-    corrida = anterior && somarDias(anterior, 1) === dia ? corrida + 1 : 1;
-    anterior = dia;
-    recorde = Math.max(recorde, corrida);
+  const h = hoje(), hojeFeito = cumprido(h), dias = [...new Set([...treinos, ...posicoes.keys()])].filter((d) => d <= h && cumprido(d)).sort();
+  let atual = 0, recorde = 0, ultimo = null;
+  const faltas = (ate) => (ultimo ? Math.max(0, diferencaDias(ultimo, ate) - 1) : 0);
+  for (const dia of dias) {
+    atual = Math.max(0, atual - faltas(dia)) + 1;
+    recorde = Math.max(recorde, atual);
+    ultimo = dia;
   }
+  const perdidos = hojeFeito ? 0 : faltas(h);
+  atual = Math.max(0, atual - perdidos);
   // Últimos 7 dias (do mais antigo para hoje), para os pontinhos da tela Hoje.
   const semana = Array.from({ length: 7 }, (_, i) => { const dia = somarDias(h, i - 6); return { data: dia, feito: cumprido(dia) }; });
-  return { atual, recorde: Math.max(recorde, atual), hojeFeito, emRisco: !hojeFeito && atual > 0, semana };
+  return { atual, recorde, perdidos, hojeFeito, emRisco: !hojeFeito && atual > 0, semana };
 }
 
 // ---------- mobilidade ----------
@@ -1756,7 +1752,7 @@ export function definicoesConquistas() {
     // Conta posições diferentes aprovadas (quem já ganhou pela regra antiga mantém a conquista).
     ...marcos([10, 50, 100], 'analises', (n) => `${n} análises`, (n) => `Aprovou ${n} posições diferentes.`, posicoesAprovadas),
     ...marcos([5, 25, 50], 'mobilidade', (n) => `${n} sessões de mobilidade`, (n) => `Fez ${n} sessões da rotina de mobilidade.`, () => estado.mobilidade.sessoes.length),
-    ...marcos([3, 7, 30, 100, 365], 'dias', (n) => `${n} dias seguidos`, (n) => `Manteve a sequência por ${n} dias seguidos.`, () => sequenciaDias().recorde),
+    ...marcos([3, 7, 30, 100, 365], 'dias', (n) => `Ofensiva de ${n} dias`, (n) => `Chegou a ${n} dias de ofensiva.`, () => sequenciaDias().recorde),
     ...marcos([4, 12, 26, 52], 'semanas', (n) => `${n} semanas`, (n) => `Cumpriu a meta semanal ${n} vezes.`, semanasCumpridas),
     { id: 'nivel-5', grupo: 'sequencia', nome: 'Sequência de 5', descricao: 'Subiu a sequência de análises de 3 para 5.', teste: () => estado.sequencia.nivel >= 1 },
     { id: 'nivel-7', grupo: 'sequencia', nome: 'Sequência de 7', descricao: 'Subiu a sequência de análises de 5 para 7.', teste: () => estado.sequencia.nivel >= 2 },

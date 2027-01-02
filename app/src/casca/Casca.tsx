@@ -35,7 +35,7 @@ const Marca = () => (
 function Seguidos({ className }: { className?: string }) {
   const s = E.sequenciaDias();
   return (
-    <a id="ofensiva" href="#/progresso" data-feito={String(s.hojeFeito)} aria-label={`${s.atual} dia(s) seguidos${s.hojeFeito ? ', hoje já conta' : s.atual ? ', faça hoje para manter' : ''}`}
+    <a id="ofensiva" href="#/progresso" data-feito={String(s.hojeFeito)} aria-label={`Ofensiva: ${s.atual} ${s.atual === 1 ? 'dia' : 'dias'}${s.hojeFeito ? ', hoje já conta' : s.atual ? ', faça hoje para não perder um' : ''}`}
       className={cx('flex min-h-11 items-center gap-1.5 rounded-controle px-2.5 no-underline', s.hojeFeito ? 'bg-sol text-sobre-sol' : 'text-inherit shadow-[inset_0_0_0_1.5px_rgb(255_255_255/.45)]', className)}>
       <Icone nome="chama" className="size-5" grosso={2.4} /><span className="digito pt-1 text-[1.625rem]">{s.atual}</span>
     </a>

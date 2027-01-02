@@ -53,15 +53,15 @@ Rascunhos de quiz ficam em `inbox/quiz/bloco-NN.json` (um por bloco) e entram co
 - Sequência de análises: 3 → 5 → 7 (máximo).
 - **Meta do dia** = tamanho da sequência (3, 5 ou 7) análises de posições diferentes, em qualquer modo
   (quiz pré-aula, aleatório, trilha, revisão ou escolhida). O quiz pré-aula tem o tamanho do que falta da meta.
-- **Sequência de dias (estilo Duolingo)**: o dia conta quando há uma aula/treino registrado **ou** a meta de análises
-  do dia foi cumprida. Se hoje ainda não contou, a sequência de ontem vale até o fim do dia. Sem escudo/protetor.
-  Treino registrado depois do dia não conta na sequência de dias.
+- **Ofensiva de dias** (`sequenciaDias`, em `public/js/nucleo/estado.js`): o dia conta quando há uma aula/treino registrado **ou** a meta de análises
+  do dia foi cumprida. Dia feito soma um; **dia perdido tira um, sem zerar** e sem ficar abaixo de zero (pedido do dono, 02/01/2027). Hoje só conta
+  como perdido quando acaba. Sem escudo/protetor. Treino registrado depois do dia não conta. Na tela o nome é “dias de ofensiva”, não “dias seguidos”.
 - Meta semanal: treinos + dias de estudo + mobilidade (1-2x por semana), conta semanas cumpridas.
 - Técnica nova fica fora dos blocos 1-10 (roteiro fechado do exame); o roteiro do exame só muda por decisão explícita do dono.
 - Visual do Tatame: **o app é um tatame** (`design/tokens.md`): vermelho do tapete, azul, amarelo-sol `#FFC72E` e marinho, letra Archivo, temas claro e escuro. **Sem laranja nem pêssego**
   (única exceção: `--faixa-marrom`, só no nível da técnica). Nos bonecos, você é azul e o parceiro é amarelo.
 - **Navegação**: cinco abas (Hoje, Estudar, Jogar, Calendário, Progresso); no celular, em barra fixa embaixo; no computador, em trilho lateral. Busca em qualquer tela (Ctrl+K ou `/`). Peças repetidas ficam em `app/src/pecas/`; use-as em vez de criar outras.
-- **Pausa da semana** (lesão, viagem ou descanso): a semana atual ou a anterior pode ser pausada; não soma nem zera a sequência de semanas. Não mexe nos dias seguidos e não é escudo.
+- **Pausa da semana** (lesão, viagem ou descanso): a semana atual ou a anterior pode ser pausada; não soma nem zera a sequência de semanas. Não mexe na ofensiva de dias e não é escudo.
 - **Um foco por dia** (`public/js/regras/foco.js`): plano escolhido, golpe sofrido, ciclo, dificuldade, quiz ou revisão, nessa ordem. **A mesma técnica não fica dois dias seguidos** (pedido do dono, 31/12/2026): a pendência aparece no dia seguinte ao registro e volta depois de 4, 8, 13, 19 e 26 dias; nos outros dias vem o rodízio, que troca à meia-noite. **Passou no quiz, não volta ao destaque** (pedido do dono, 01/01/2027): sai a partir do dia seguinte, e o rodízio só traz técnica que ainda não passou, até acabarem. Só um quiz errado depois disso traz de volta; quiz que completou os 30 dias fica no botão de revisões e no quiz pré-aula. No ciclo, o que já teve quiz e treino dá a vez à próxima. Só o plano escolhido e o ciclo podem repetir. As missões seguem o golpe sofrido todo dia, e o resumo da semana usa `prioridadeAtual`, sem o rodízio. Com exame marcado, o destaque também começa cada dia por outra técnica da fila.
 - **Plano do exame** (`public/js/regras/exame.js`, tela em Planejamento e cartão em Hoje): a data fica em `config.exame`, na conta do aluno, nunca no código (o repositório é público). Divide os blocos 1-10 pelas semanas; cada técnica passa pelo quiz uma vez; volta o que foi errado e a obrigatória que completou os 30 dias. Conta técnicas feitas, não dominadas. Não muda a meta do dia nem o foco.
 - **Limite diário do plano do exame** (pedido do dono, 31/12/2026): `config.exame.teto`, 6, 12 (comum), 20 ou sem limite, somando novas, revisões e conferências. O que falta se divide pelos dias que restam, então dia perdido não vira pico. Não coube até 7 dias antes? Técnica nova segue até a antevéspera, com as obrigatórias na frente; o que ainda sobra aparece em “O que não cabe”.
@@ -141,7 +141,7 @@ Rascunhos de quiz ficam em `inbox/quiz/bloco-NN.json` (um por bloco) e entram co
 - **Seu ano** (`#/ano`, regras em `regras/ano.ts`): só soma. O texto de mandar nunca leva peso nem medidas.
 - **Semana fechada** (`#/semana`, regras em `regras/fechamento.ts`): treino, comida e corpo de segunda a domingo, com **um só** ajuste, o da ligação mais forte ou o que falta para enxergar a próxima semana. O cartão aparece em Hoje no domingo e na segunda.
 - **Texto da Evolução em português comum:** nada de “dias válidos” ou regra de cálculo à vista. Porcentagem vai de 0 a 100 no gráfico, e medida que não muda fica no meio, nunca no chão.
-- **Um lado conta por cuidado, não por acerto:** o Tatame, pela regra dos dias seguidos; o Prato, quando o dia foi anotado (mais da metade do repouso). Comer acima da meta não quebra a trança.
+- **Um lado conta por cuidado, não por acerto:** o Tatame, pela regra do dia que conta na ofensiva; o Prato, quando o dia foi anotado (mais da metade do repouso). Comer acima da meta não quebra a trança.
 - **Ligações** (`jornada/src/regras/ligacoes.ts`): no máximo três, sempre com o número que as sustenta. Exame em até 14 dias ou dor em 3 dos últimos 14 sugerem pausar o corte. Comparar dois grupos pede ao menos 6 dias em cada. Nada muda no plano sem o toque da pessoa, e todo ajuste tem desfazer.
 - Não cria meta, sequência nem pontuação nova. Coincidência não é tratada como causa.
 

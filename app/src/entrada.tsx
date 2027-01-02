@@ -67,7 +67,7 @@ async function iniciar() {
   addEventListener('pageshow', (e) => { if (e.persisted && (lerLocal('tatame.progresso.v1') as any)?.atualizadoEm !== (E.obter() as any).atualizadoEm) location.reload(); });
   E.aoSalvar(() => {
     const s = E.sequenciaDias();
-    if (s.hojeFeito && !contava) toast(`${s.atual} dia(s) seguidos! Hoje já conta.`);
+    if (s.hojeFeito && !contava) toast(`Ofensiva: ${s.atual} ${s.atual === 1 ? 'dia' : 'dias'}. Hoje já conta.`);
     contava = s.hojeFeito;
     avisarMudanca();
     Lembrete.avisarCumprido();
